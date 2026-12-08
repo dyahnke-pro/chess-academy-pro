@@ -94,14 +94,15 @@
    "i": 61,
    "ideas": [
     {
-     "kind": "other",
+     "kind": "decision-weight",
      "about": "board",
-     "text": "He says he has an idea.",
+     "text": "He has an idea of his own here, while many viewers will be tempted by g4.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "fragment-filled",
+     "textWas": "He says he has an idea."
     }
    ]
   },

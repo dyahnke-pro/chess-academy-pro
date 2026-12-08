@@ -1,1 +1,140 @@
-{"moments": [{"i": 5, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Calls Nf6 a great move for Black.", "moves": ["Nf6"], "squares": ["f6"], "pieces": [{"piece": "N", "color": "b", "square": "f6"}]}]}, {"i": 6, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says ...d5 is fine after White's e5 push.", "moves": ["d5"], "squares": ["d5", "e5"], "pieces": [{"piece": "P", "color": "w", "square": "e5"}]}]}, {"i": 7, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Notes Black's knight is retreating to g8.", "moves": ["Ng8"], "squares": ["g8"], "pieces": [{"piece": "N", "color": "b", "square": "g8"}]}]}, {"i": 8, "ideas": [{"kind": "plan", "about": "board", "text": "Black has to play d6 right now.", "moves": ["d6"], "squares": ["d6"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Ng8 was a weird reply to this pressure.", "moves": ["Ng8"], "squares": ["g8"], "pieces": [{"piece": "N", "color": "b", "square": "g8"}]}]}, {"i": 9, "ideas": []}, {"i": 10, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says Nd5 is what they discussed; calls it confusing.", "moves": ["Nd5"], "squares": ["d5"], "pieces": [{"piece": "N", "color": "b", "square": "d5"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls Nf6 a great move for Black.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says ...d5 is fine after White's e5 push.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Notes Black's knight is retreating to g8.",
+     "moves": [
+      "Ng8"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black has to play d6 right now.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Ng8 was a weird reply to this pressure.",
+     "moves": [
+      "Ng8"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": []
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Nd5 is what they discussed; calls it confusing.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d5"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

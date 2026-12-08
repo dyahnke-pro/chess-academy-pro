@@ -107,13 +107,15 @@
      "pieces": []
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Chasing that mating idea is not what the speed run is about.",
      "moves": [],
      "squares": [],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   }

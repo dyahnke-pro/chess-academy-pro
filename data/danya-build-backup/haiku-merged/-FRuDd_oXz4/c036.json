@@ -1,1 +1,155 @@
-{"moments": [{"i": 131, "ideas": [{"kind": "plan", "about": "board", "text": "Now the transition is to move the rook to c1.", "moves": ["Rc1"], "squares": ["c1"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "After Re5, Bg4 and Qxf4 is the line he is following.", "moves": ["Re5", "Bg4", "Qxf4"], "squares": ["e5", "g4", "f4"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "With the rook on e1 instead, Qxf4 would give Black an insane attack.", "moves": ["Qxf4"], "squares": ["f4"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "The rook on c1 is necessary here, not on e1.", "moves": ["Rc1"], "squares": ["c1", "e1"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "He mentions Be2 check and then says it is not the answer.", "moves": ["Be2"], "squares": ["e2"], "pieces": []}, {"kind": "practical", "about": "board", "text": "He sets a puzzle: Black to play and win, and asks viewers to find the move.", "moves": [], "squares": [], "pieces": []}]}, {"i": 132, "ideas": [{"kind": "tactic-found", "about": "try", "text": "A bishop check to f2 (transcribed as P2) wins the game.", "moves": ["Bf2"], "squares": ["f2"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "If White captures with any of the three highlighted pieces, White loses the queen.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "White must capture with the knight, but Qh3 is then checkmate.", "moves": ["Qh3"], "squares": ["h3"], "pieces": []}, {"kind": "piece-square", "about": "try", "text": "With the rook on c1, the king would have an escape square.", "moves": ["Rc1"], "squares": ["c1"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "This is tactical chess at its finest.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Ne2 check is a resource White can use in the same way here.", "moves": ["Ne2"], "squares": ["e2"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Now the transition is to move the rook to c1.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Re5, Bg4 and Qxf4 is the line he is following.",
+     "moves": [
+      "Re5",
+      "Bg4",
+      "Qxf4"
+     ],
+     "squares": [
+      "e5",
+      "g4",
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "With the rook on e1 instead, Qxf4 would give Black an insane attack.",
+     "moves": [
+      "Qxf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The rook on c1 is necessary here, not on e1.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1",
+      "e1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He mentions Be2 check and then says it is not the answer.",
+     "moves": [
+      "Be2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He sets a puzzle: Black to play and win, and asks viewers to find the move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A bishop check to f2 (transcribed as P2) wins the game.",
+     "moves": [
+      "Bf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White captures with any of the three highlighted pieces, White loses the queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "White must capture with the knight, but Qh3 is then checkmate.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "With the rook on c1, the king would have an escape square.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [],
+     "kindWas": "piece-square",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This is tactical chess at its finest.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Ne2 check is a resource White can use in the same way here.",
+     "moves": [
+      "Ne2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

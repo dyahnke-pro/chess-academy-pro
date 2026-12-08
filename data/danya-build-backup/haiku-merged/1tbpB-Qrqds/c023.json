@@ -30,9 +30,9 @@
      "pieces": []
     },
     {
-     "kind": "other",
+     "kind": "plan",
      "about": "try",
-     "text": "He has a secondary idea that he will not reveal yet, and it starts with g4.",
+     "text": "His secondary idea starts with g4 and comes after Black's forced Nd6, once the rooks are at maximum activity.",
      "moves": [
       "g4"
      ],
@@ -42,7 +42,8 @@
      "pieces": [],
      "checked": "added-by-checker",
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "fragment-filled",
+     "textWas": "He has a secondary idea that he will not reveal yet, and it starts with g4."
     }
    ]
   },
@@ -72,7 +73,7 @@
      "checked": "fixed"
     },
     {
-     "kind": "plan",
+     "kind": "pawn-break",
      "about": "try",
      "text": "f4 breaks through to create a passed pawn, supported by a rook that cuts the king off on the seventh rank.",
      "moves": [
@@ -81,7 +82,9 @@
      "squares": [
       "f4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   }

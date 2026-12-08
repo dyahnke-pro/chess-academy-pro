@@ -36,7 +36,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "opening-name",
      "about": "try",
      "text": "Nc3 is the gateway to the lines he is covering.",
      "moves": [
@@ -45,7 +45,9 @@
      "squares": [
       "c3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -100,7 +102,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "Black's move here is d6.",
      "moves": [
@@ -116,7 +118,9 @@
        "square": "d6"
       }
      ],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -124,12 +128,14 @@
    "i": 3,
    "ideas": [
     {
-     "kind": "principle",
+     "kind": "practical",
      "about": "general",
      "text": "Your second move depends on which open Sicilian system you plan to play.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
     },
     {
      "kind": "opening-name",

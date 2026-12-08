@@ -1,1 +1,72 @@
-{"moments": [{"i": 155, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Here there is only one winning move, so the position needs a careful look before moving.", "moves": [], "squares": [], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "principle", "about": "board", "text": "The queen cannot drop back to protect the bishop, because d7 is controlled, and that is why the knight cannot go to just any square.", "moves": ["Qd7"], "squares": ["d7"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "After the knight move, the bishop comes to f3 next, whatever Black answers.", "moves": ["Bf3"], "squares": ["f3"], "pieces": [], "boardCheck": "needs-screen"}]}, {"i": 156, "ideas": [{"kind": "principle", "about": "general", "text": "Whenever you put a bishop on the long diagonal, remember that it is a two-move operation, and the rook is very vulnerable in the meantime.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "general", "text": "The same concept appears in the old Queen's Gambit trap, where Qf3 traps the rook.", "moves": ["Qf3"], "squares": ["f3"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 155,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Here there is only one winning move, so the position needs a careful look before moving.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "The queen cannot drop back to protect the bishop, because d7 is controlled, and that is why the knight cannot go to just any square.",
+     "moves": [
+      "Qd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After the knight move, the bishop comes to f3 next, whatever Black answers.",
+     "moves": [
+      "Bf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 156,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Whenever you put a bishop on the long diagonal, remember that it is a two-move operation, and the rook is very vulnerable in the meantime.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "The same concept appears in the old Queen's Gambit trap, where Qf3 traps the rook.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

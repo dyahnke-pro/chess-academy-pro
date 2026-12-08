@@ -8,7 +8,7 @@
    "i": 85,
    "ideas": [
     {
-     "kind": "decision-weight",
+     "kind": "threat-answered",
      "about": "board",
      "text": "White should not be afraid of a5, because most of White's pieces are developed.",
      "moves": [
@@ -17,7 +17,9 @@
      "squares": [
       "a5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",
@@ -95,7 +97,7 @@
     {
      "kind": "other",
      "about": "board",
-     "text": "He calls it lame and says he will explain it later.",
+     "text": "He says the idea needs no explanation, since the moves showed it.",
      "moves": [
       "cxb4"
      ],
@@ -104,7 +106,8 @@
      ],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "meta",
+     "textWas": "He calls it lame and says he will explain it later."
     }
    ]
   },

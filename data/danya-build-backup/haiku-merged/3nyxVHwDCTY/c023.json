@@ -69,7 +69,7 @@
      "boardCheck": "needs-screen"
     },
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "Taking on d4 and then playing a6 is the plan he has in mind.",
      "moves": [
@@ -81,7 +81,9 @@
       "a6"
      ],
      "pieces": [],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "other-game",

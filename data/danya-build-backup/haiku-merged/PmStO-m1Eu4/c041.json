@@ -1,1 +1,124 @@
-{"moments": [{"i": 131, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Bishop to c6 is a very calm move.", "moves": ["Bc6"], "squares": ["c6"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "If White takes on d6, you liquidate into an endgame where White gets a minuscule edge, and Black should be able to draw.", "moves": ["Bxd6"], "squares": ["d6"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "This is basically a draw, and one way to bail out.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Now the streamer played b6, the top engine move.", "moves": ["b6"], "squares": ["b6"], "pieces": [], "checked": "fixed"}]}, {"i": 132, "ideas": [{"kind": "evaluation", "about": "try", "text": "After bishop to b7 it is still equal-ish, but practically the position got unpleasant.", "moves": ["Bb7"], "squares": ["b7"], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "Rook to d8 was a serious mistake.", "moves": ["Rad8"], "squares": ["d8"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "After bishop to g5, White already has an edge.", "moves": ["Bg5"], "squares": ["g5"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "Playing e5 was a huge mistake and a panic reaction, taking it from slight edge to plus over minus.", "moves": ["e5"], "squares": ["e5"], "pieces": []}, {"kind": "decision-weight", "about": "general", "text": "Black made a series of smaller mistakes, not one big one, and e5 was the move that turned a slight edge for White into a clear one.", "moves": ["e5"], "squares": ["e5"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to c6 is a very calm move.",
+     "moves": [
+      "Bc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If White takes on d6, you liquidate into an endgame where White gets a minuscule edge, and Black should be able to draw.",
+     "moves": [
+      "Bxd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This is basically a draw, and one way to bail out.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Now the streamer played b6, the top engine move.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After bishop to b7 it is still equal-ish, but practically the position got unpleasant.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Rook to d8 was a serious mistake.",
+     "moves": [
+      "Rad8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After bishop to g5, White already has an edge.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Playing e5 was a huge mistake and a panic reaction, taking it from slight edge to plus over minus.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Black made a series of smaller mistakes, not one big one, and e5 was the move that turned a slight edge for White into a clear one.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

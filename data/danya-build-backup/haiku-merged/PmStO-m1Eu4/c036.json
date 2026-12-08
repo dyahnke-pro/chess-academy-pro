@@ -142,7 +142,7 @@
    "i": 120,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "Knight to d7 was the choice.",
      "moves": [
@@ -151,7 +151,9 @@
      "squares": [
       "d7"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

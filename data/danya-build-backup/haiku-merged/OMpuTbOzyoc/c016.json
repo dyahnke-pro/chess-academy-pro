@@ -12,7 +12,7 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "evaluation",
      "about": "board",
      "text": "Black's a6 gives White full control of the centre and nice piece development.",
      "moves": [
@@ -27,7 +27,9 @@
        "color": "b",
        "square": "a6"
       }
-     ]
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",
@@ -43,7 +45,7 @@
    "i": 77,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "try",
      "text": "Black should play the knight to f6.",
      "moves": [
@@ -58,7 +60,9 @@
        "color": "b",
        "square": "g8"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -66,7 +70,7 @@
    "i": 78,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "try",
      "text": "Knight to f3 is the next move.",
      "moves": [
@@ -81,7 +85,9 @@
        "color": "w",
        "square": "g1"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -89,7 +95,7 @@
    "i": 79,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "try",
      "text": "Black plays b5.",
      "moves": [
@@ -104,7 +110,9 @@
        "color": "b",
        "square": "b7"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

@@ -1,1 +1,100 @@
-{"moments": [{"i": 195, "ideas": [{"kind": "principle", "about": "general", "text": "A type two undefended piece is defended by exactly one other piece.", "moves": [], "squares": [], "pieces": []}, {"kind": "weakness", "about": "board", "text": "The knight on d6 is type one undefended, and the rook is type two, which he calls flimsy.", "moves": [], "squares": ["d6"], "pieces": [{"piece": "N", "color": "w", "square": "d6"}]}]}, {"i": 196, "ideas": [{"kind": "threat-made", "about": "board", "text": "Rc6 attacks the knight, which is undefended, so moving the knight loses the rook.", "moves": ["Rc6"], "squares": ["c6", "d6"], "pieces": []}]}, {"i": 197, "ideas": [{"kind": "move-purpose", "about": "board", "text": "If the rook moves, White loses it.", "moves": [], "squares": [], "pieces": []}]}, {"i": 198, "ideas": [{"kind": "plan", "about": "board", "text": "He has to bail out by taking Black's knight with his bishop.", "moves": [], "squares": ["f6"], "pieces": []}]}, {"i": 199, "ideas": [{"kind": "trade", "about": "board", "text": "Black recaptures on f6.", "moves": [], "squares": ["f6"], "pieces": []}]}, {"i": 200, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 195,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A type two undefended piece is defended by exactly one other piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The knight on d6 is type one undefended, and the rook is type two, which he calls flimsy.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 196,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Rc6 attacks the knight, which is undefended, so moving the knight loses the rook.",
+     "moves": [
+      "Rc6"
+     ],
+     "squares": [
+      "c6",
+      "d6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 197,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "If the rook moves, White loses it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 198,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He has to bail out by taking Black's knight with his bishop.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 199,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black recaptures on f6.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "kindWas": "trade",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 200,
+   "ideas": []
+  }
+ ]
+}

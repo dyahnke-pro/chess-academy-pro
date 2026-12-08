@@ -1,1 +1,178 @@
-{"moments": [{"i": 9, "ideas": [{"kind": "tactic-found", "about": "board", "text": "The knight landing on c2 with check forks the king and the queen.", "moves": ["Nxc2"], "squares": ["c2", "e1", "e3"], "pieces": [{"piece": "N", "color": "b", "square": "c2"}]}, {"kind": "why-not-move", "about": "try", "text": "Taking the rook on a1 is not the right move.", "moves": ["Nxa1"], "squares": ["a1"], "pieces": [{"piece": "N", "color": "b", "square": "c2"}]}, {"kind": "move-purpose", "about": "try", "text": "Taking the queen on e3 is the better choice.", "moves": ["Nxe3"], "squares": ["e3"], "pieces": [{"piece": "N", "color": "b", "square": "c2"}]}, {"kind": "evaluation", "about": "try", "text": "Winning the queen leaves Black a queen up with White's king exposed.", "moves": ["Nxe3"], "squares": [], "pieces": [{"piece": "K", "color": "w", "square": "e1"}]}, {"kind": "evaluation", "about": "board", "text": "He says the game is already over for White.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He will then talk about converting advantages if White does not resign.", "moves": [], "squares": [], "pieces": []}]}, {"i": 10, "ideas": [{"kind": "principle", "about": "general", "text": "Converting an advantage is discussed through trades.", "moves": [], "squares": [], "pieces": []}]}, {"i": 11, "ideas": []}, {"i": 12, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black has just captured the queen on e3 with the knight.", "moves": ["Nxe3"], "squares": ["e3"], "pieces": [{"piece": "N", "color": "b", "square": "e3"}]}, {"kind": "principle", "about": "general", "text": "Up a queen with the enemy king exposed, you must open the centre to convert.", "moves": [], "squares": [], "pieces": []}]}, {"i": 13, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Pawn to d5 is how Black opens the centre.", "moves": ["d5"], "squares": ["d5"], "pieces": [{"piece": "P", "color": "b", "square": "d7"}]}]}, {"i": 14, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The knight landing on c2 with check forks the king and the queen.",
+     "moves": [
+      "Nxc2"
+     ],
+     "squares": [
+      "c2",
+      "e1",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c2"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking the rook on a1 is not the right move.",
+     "moves": [
+      "Nxa1"
+     ],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c2"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking the queen on e3 is the better choice.",
+     "moves": [
+      "Nxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c2"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Winning the queen leaves Black a queen up with White's king exposed.",
+     "moves": [
+      "Nxe3"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "e1"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the game is already over for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will then talk about converting advantages if White does not resign.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Converting an advantage is discussed through trades.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": []
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black has just captured the queen on e3 with the knight.",
+     "moves": [
+      "Nxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e3"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Up a queen with the enemy king exposed, you must open the centre to convert.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Pawn to d5 is how Black opens the centre.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": []
+  }
+ ]
+}

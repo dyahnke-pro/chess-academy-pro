@@ -115,12 +115,14 @@
      "pieces": []
     },
     {
-     "kind": "decision-weight",
+     "kind": "why-not-move",
      "about": "board",
      "text": "Advises against taking the bishop, though it is possible.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
      "kind": "weakness",

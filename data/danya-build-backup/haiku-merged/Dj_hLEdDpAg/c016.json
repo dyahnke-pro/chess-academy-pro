@@ -75,7 +75,7 @@
      "pieces": []
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "board",
      "text": "Hopes White does not resign, since the mate needs White to play f4.",
      "moves": [
@@ -85,7 +85,9 @@
       "f4"
      ],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },

@@ -67,7 +67,7 @@
    "i": 114,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "piece-square",
      "about": "try",
      "text": "In positions like this he likes to develop the light-squared bishop to d3.",
      "moves": [
@@ -82,7 +82,9 @@
        "color": "w",
        "square": "f1"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -118,7 +120,7 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "king-safety",
      "about": "board",
      "text": "The next step is simply to castle.",
      "moves": [
@@ -133,7 +135,9 @@
        "color": "w",
        "square": "e1"
       }
-     ]
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   },

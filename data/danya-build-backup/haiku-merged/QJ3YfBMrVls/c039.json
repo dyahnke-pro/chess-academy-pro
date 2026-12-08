@@ -35,20 +35,24 @@
    "i": 151,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He is not a specialist in this opening, so his files are thinner than they should be.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He will not show a recent variation file yet, because it is too fresh.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   }

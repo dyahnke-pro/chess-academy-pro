@@ -1,1 +1,93 @@
-{"moments": [{"i": 131, "ideas": [{"kind": "plan", "about": "general", "text": "Describes White's knight heading to the queenside and his own knight heading to the centre.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Says Kh2 improves White's king by moving it away from danger.", "moves": ["Kh2"], "squares": ["h2"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Says a6 reinforces his bishop, while the pawn on a7 is a worry for him.", "moves": ["a6"], "squares": ["a6", "a7"], "pieces": []}, {"kind": "history", "about": "general", "text": "Compares White's knight manoeuvre to a Ruy Lopez-style plan.", "moves": [], "squares": [], "pieces": []}]}, {"i": 132, "ideas": [{"kind": "threat-made", "about": "try", "text": "Says if his rook ever leaves, White could take the pawn on a7.", "moves": [], "squares": ["a7"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "Says White's Rd2 could have been Rt1, and his own Bf8 was a waiting move.", "moves": ["Rd2", "Bf8"], "squares": ["d2", "f8"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Says after c4 the battle moved away from the d4 pawn into a maneuvering phase.", "moves": ["c4"], "squares": ["d4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Describes White's knight heading to the queenside and his own knight heading to the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Says Kh2 improves White's king by moving it away from danger.",
+     "moves": [
+      "Kh2"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says a6 reinforces his bishop, while the pawn on a7 is a worry for him.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6",
+      "a7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Compares White's knight manoeuvre to a Ruy Lopez-style plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says if his rook ever leaves, White could take the pawn on a7.",
+     "moves": [],
+     "squares": [
+      "a7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says White's Rd2 could have been Rt1, and his own Bf8 was a waiting move.",
+     "moves": [
+      "Rd2",
+      "Bf8"
+     ],
+     "squares": [
+      "d2",
+      "f8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says after c4 the battle moved away from the d4 pawn into a maneuvering phase.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

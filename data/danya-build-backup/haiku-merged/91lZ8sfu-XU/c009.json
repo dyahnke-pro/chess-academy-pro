@@ -30,13 +30,15 @@
      "pieces": []
     },
     {
-     "kind": "evaluation",
+     "kind": "other",
      "about": "general",
      "text": "He says the opponent is defending resiliently and could have made it hard for Black.",
      "moves": [],
      "squares": [],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     }
    ]
   },
@@ -125,7 +127,7 @@
      ]
     },
     {
-     "kind": "piece-square",
+     "kind": "move-only",
      "about": "board",
      "text": "The knight is sitting on g5.",
      "moves": [],
@@ -138,7 +140,9 @@
        "color": "b",
        "square": "g5"
       }
-     ]
+     ],
+     "kindWas": "piece-square",
+     "sweep": "rekind"
     }
    ]
   },

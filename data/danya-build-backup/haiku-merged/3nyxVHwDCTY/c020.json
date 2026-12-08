@@ -4,7 +4,7 @@
    "i": 86,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "history",
      "about": "general",
      "text": "Most people play g6 here, and they try to fianchetto the bishop.",
      "moves": [
@@ -14,10 +14,12 @@
       "g6"
      ],
      "pieces": [],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
-     "kind": "move-purpose",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Some people play bishop to h6 to chase the queen away, but he does not like that setup.",
      "moves": [
@@ -27,7 +29,9 @@
       "h6"
      ],
      "pieces": [],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

@@ -1,1 +1,66 @@
-{"moments": [{"i": 79, "ideas": [{"kind": "other-game", "about": "general", "text": "He says Jasmine does not matter in the last second run.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says he is too slow in this game.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He says Ronald finished fifth.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He is surprised Nihal did not do better, since Nihal scored 24 out of 29 and his bullet is unbelievable.", "moves": [], "squares": [], "pieces": []}]}, {"i": 80, "ideas": [{"kind": "practical", "about": "general", "text": "He says players rated 2500 are very dangerous.", "moves": [], "squares": [], "pieces": []}]}, {"i": 81, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says Jasmine does not matter in the last second run.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he is too slow in this game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says Ronald finished fifth.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is surprised Nihal did not do better, since Nihal scored 24 out of 29 and his bullet is unbelievable.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says players rated 2500 are very dangerous.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": []
+  }
+ ]
+}

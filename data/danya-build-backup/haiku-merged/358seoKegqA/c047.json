@@ -32,7 +32,7 @@
      "checked": "fixed"
     },
     {
-     "kind": "plan",
+     "kind": "evaluation",
      "about": "board",
      "text": "b4 was an accurate defence, and he kept the draw.",
      "moves": [
@@ -41,7 +41,9 @@
      "squares": [
       "b4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -59,12 +61,14 @@
    "i": 189,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He will not report the opponent, but will study the game himself.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

@@ -1,1 +1,90 @@
-{"moments": [{"i": 133, "ideas": [{"kind": "principle", "about": "general", "text": "Says both sides agree on a quiet stretch, so each must improve its pieces before fighting resumes.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Says he drops his knight back to f7 so that it covers g5.", "moves": ["Nf7"], "squares": ["f7", "g5"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Says the knight capture on e5 is tempting, but it would give the opponent a strong outpost.", "moves": ["Nxe5"], "squares": ["e5"], "pieces": []}]}, {"i": 134, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Says White's Bb6 was a mistake, since it gave up control of the d-file.", "moves": ["Bb6"], "squares": ["b6", "d-file"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Says a bishop trade on h6 would be fine for him, since he could drop his knight back to f7 with tempo.", "moves": ["Bh6", "Nf7"], "squares": ["h6", "f7"], "pieces": []}, {"kind": "plan", "about": "general", "text": "Says his rook on d3 is strong, and he now starts improving his other pieces.", "moves": ["Rd3"], "squares": ["d3"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says both sides agree on a quiet stretch, so each must improve its pieces before fighting resumes.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says he drops his knight back to f7 so that it covers g5.",
+     "moves": [
+      "Nf7"
+     ],
+     "squares": [
+      "f7",
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says the knight capture on e5 is tempting, but it would give the opponent a strong outpost.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 134,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White's Bb6 was a mistake, since it gave up control of the d-file.",
+     "moves": [
+      "Bb6"
+     ],
+     "squares": [
+      "b6",
+      "d-file"
+     ],
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says a bishop trade on h6 would be fine for him, since he could drop his knight back to f7 with tempo.",
+     "moves": [
+      "Bh6",
+      "Nf7"
+     ],
+     "squares": [
+      "h6",
+      "f7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says his rook on d3 is strong, and he now starts improving his other pieces.",
+     "moves": [
+      "Rd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

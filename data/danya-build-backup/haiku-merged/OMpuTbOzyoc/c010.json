@@ -65,7 +65,7 @@
    "i": 46,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "try",
      "text": "A GM would play Nf3 or Nh3 with the knight on g5.",
      "moves": [
@@ -83,7 +83,9 @@
        "color": "b",
        "square": "g5"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "move-purpose",

@@ -1,1 +1,176 @@
-{"moments": [{"i": 214, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Black will simply laugh off White's idea and ignore it.", "moves": ["Nf4", "g5"], "squares": ["f4", "g5"], "pieces": [], "checked": "fixed"}]}, {"i": 215, "ideas": [{"kind": "principle", "about": "general", "text": "Black can calmly ignore White's idea and let it come to nothing.", "moves": [], "squares": [], "pieces": []}]}, {"i": 216, "ideas": [{"kind": "habit", "about": "general", "text": "A stronger player stops preventing every idea as their level rises.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "Before preventing an idea, evaluate whether it is actually dangerous.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}, {"kind": "principle", "about": "general", "text": "Prophylaxis should not be overused.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 217, "ideas": [{"kind": "evaluation", "about": "board", "text": "White's knight has reached f4, yet it is not a serious problem.", "moves": [], "squares": ["f4"], "pieces": [{"piece": "knight", "color": "white", "square": "f4"}]}, {"kind": "threat-made", "about": "board", "text": "The knight on f4 threatens two pieces at once.", "moves": [], "squares": ["f4"], "pieces": [{"piece": "knight", "color": "white", "square": "f4"}], "checked": "added-by-checker"}, {"kind": "threat-answered", "about": "board", "text": "Black brings the queen back to defend the d-pawn.", "moves": [], "squares": ["d5"], "pieces": [], "checked": "added-by-checker"}, {"kind": "plan", "about": "try", "text": "Black can later chase the knight away with g5.", "moves": ["g5"], "squares": ["g5"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 218, "ideas": [{"kind": "principle", "about": "general", "text": "Allowing an idea is often more effective than preventing it at the cost of your advantage.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}, {"kind": "plan", "about": "general", "text": "Black continues operating on the queenside.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 219, "ideas": [{"kind": "plan", "about": "general", "text": "Black wants to double rooks on the c-file.", "moves": [], "squares": ["c7", "c8"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 214,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black will simply laugh off White's idea and ignore it.",
+     "moves": [
+      "Nf4",
+      "g5"
+     ],
+     "squares": [
+      "f4",
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 215,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "general",
+     "text": "Black can calmly ignore White's idea and let it come to nothing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 216,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A stronger player stops preventing every idea as their level rises.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Before preventing an idea, evaluate whether it is actually dangerous.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Prophylaxis should not be overused.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 217,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "White's knight has reached f4, yet it is not a serious problem.",
+     "moves": [],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "knight",
+       "color": "white",
+       "square": "f4"
+      }
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The knight on f4 threatens two pieces at once.",
+     "moves": [],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "knight",
+       "color": "white",
+       "square": "f4"
+      }
+     ],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black brings the queen back to defend the d-pawn.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can later chase the knight away with g5.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 218,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Allowing an idea is often more effective than preventing it at the cost of your advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black continues operating on the queenside.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 219,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black wants to double rooks on the c-file.",
+     "moves": [],
+     "squares": [
+      "c7",
+      "c8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

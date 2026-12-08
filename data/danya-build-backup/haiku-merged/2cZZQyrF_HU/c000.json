@@ -1,1 +1,159 @@
-{"moments": [{"i": 0, "ideas": [{"kind": "move-purpose", "about": "board", "text": "White plays e4, the move viewers already know.", "moves": ["e4"], "squares": ["e4"], "pieces": [{"piece": "P", "color": "w", "square": "e4"}], "checked": "fixed"}]}, {"i": 1, "ideas": [{"kind": "opening-name", "about": "general", "text": "The line is the Four Knights Scotch, their opening in the speedrun.", "moves": ["Nf3"], "squares": ["f3"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Nf3 is the knight move, and he assumes Black answers with Nc6.", "moves": ["Nf3", "Nc6"], "squares": ["f3", "c6"], "pieces": []}]}, {"i": 2, "ideas": [{"kind": "practical", "about": "general", "text": "The appeal of this Scotch is that you don't have to learn a separate line.", "moves": [], "squares": [], "pieces": []}]}, {"i": 3, "ideas": [{"kind": "opening-name", "about": "try", "text": "Against the Petrov, you can simply play Nc3.", "moves": ["Nc3"], "squares": ["c3"], "pieces": []}]}, {"i": 4, "ideas": [{"kind": "practical", "about": "general", "text": "Nc3 saves some work.", "moves": ["Nc3"], "squares": ["c3"], "pieces": []}, {"kind": "history", "about": "general", "text": "The Petrov is not that popular, he says.", "moves": [], "squares": [], "pieces": []}]}, {"i": 5, "ideas": [{"kind": "opening-name", "about": "board", "text": "Black's d6 is a souped-up Philidor, he says.", "moves": ["d6"], "squares": ["d6"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "d6 is actually quite passive.", "moves": ["d6"], "squares": ["d6"], "pieces": []}, {"kind": "plan", "about": "try", "text": "d4 is still a perfectly good move here, and the reaction does not change.", "moves": ["d4"], "squares": ["d4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "White plays e4, the move viewers already know.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The line is the Four Knights Scotch, their opening in the speedrun.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Nf3 is the knight move, and he assumes Black answers with Nc6.",
+     "moves": [
+      "Nf3",
+      "Nc6"
+     ],
+     "squares": [
+      "f3",
+      "c6"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The appeal of this Scotch is that you don't have to learn a separate line.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "Against the Petrov, you can simply play Nc3.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Nc3 saves some work.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The Petrov is not that popular, he says.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Black's d6 is a souped-up Philidor, he says.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "d6 is actually quite passive.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "d4 is still a perfectly good move here, and the reaction does not change.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

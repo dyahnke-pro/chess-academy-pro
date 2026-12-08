@@ -1,1 +1,131 @@
-{"moments": [{"i": 74, "ideas": [{"kind": "habit", "about": "general", "text": "Before choosing a move, break the position down and ask what the opponent is doing.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "He says g6 is a good move, but he still needs to think.", "moves": ["g6"], "squares": ["g6"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 75, "ideas": [{"kind": "habit", "about": "general", "text": "Imagine Black to move in this position and ask what Black's threat is.", "moves": [], "squares": [], "pieces": []}]}, {"i": 76, "ideas": [{"kind": "threat-made", "about": "board", "text": "Black wants to take on c3 with the rook.", "moves": ["Rxc3"], "squares": ["c8", "c3"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "If the rook takes c3, White is left with the pawn on a2 and not much else, and he does not think that is very serious.", "moves": ["Rxc3"], "squares": ["c3", "a2"], "pieces": []}]}, {"i": 77, "ideas": []}, {"i": 78, "ideas": [{"kind": "move-purpose", "about": "try", "text": "If White plays g7, the king simply steps aside, so the pawn on g6 is restrained by the king.", "moves": ["g7"], "squares": ["g7"], "pieces": [], "checked": "fixed"}, {"kind": "evaluation", "about": "try", "text": "After Rf3 and Rxc3+, the trade follows, and he is not convinced the resulting position is winning for White.", "moves": ["Rf3", "Rxc3+"], "squares": ["f3", "c3"], "pieces": [], "checked": "fixed"}, {"kind": "evaluation", "about": "try", "text": "If Black plays accurately, he thinks White should be totally fine, though he does not know how to evaluate the line.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "evaluation", "about": "try", "text": "He thinks White has some interesting options in this line.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Before choosing a move, break the position down and ask what the opponent is doing.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says g6 is a good move, but he still needs to think.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Imagine Black to move in this position and ask what Black's threat is.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black wants to take on c3 with the rook.",
+     "moves": [
+      "Rxc3"
+     ],
+     "squares": [
+      "c8",
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If the rook takes c3, White is left with the pawn on a2 and not much else, and he does not think that is very serious.",
+     "moves": [
+      "Rxc3"
+     ],
+     "squares": [
+      "c3",
+      "a2"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": []
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If White plays g7, the king simply steps aside, so the pawn on g6 is restrained by the king.",
+     "moves": [
+      "g7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Rf3 and Rxc3+, the trade follows, and he is not convinced the resulting position is winning for White.",
+     "moves": [
+      "Rf3",
+      "Rxc3+"
+     ],
+     "squares": [
+      "f3",
+      "c3"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black plays accurately, he thinks White should be totally fine, though he does not know how to evaluate the line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He thinks White has some interesting options in this line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

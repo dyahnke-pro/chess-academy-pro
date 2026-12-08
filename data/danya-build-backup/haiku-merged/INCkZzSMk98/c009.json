@@ -160,14 +160,15 @@
      ]
     },
     {
-     "kind": "other",
+     "kind": "tactic-found",
      "about": "general",
-     "text": "He also sees a potential idea.",
+     "text": "His potential tactical idea is Rb8, which he thinks is very strong, though Black then has a capture on g2.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "fragment-filled",
+     "textWas": "He also sees a potential idea."
     }
    ]
   }

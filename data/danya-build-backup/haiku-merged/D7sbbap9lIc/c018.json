@@ -31,7 +31,7 @@
      "pieces": []
     },
     {
-     "kind": "threat-made",
+     "kind": "threat-answered",
      "about": "general",
      "text": "Black's fear of Bxh6 is misplaced, because White has no other pieces ready on the kingside.",
      "moves": [
@@ -40,7 +40,9 @@
      "squares": [
       "h6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "threat-made",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -63,7 +65,7 @@
    "i": 97,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "try",
      "text": "Bd3 is a very good move he did not notice at the time, because it prepares a discovered check.",
      "moves": [
@@ -79,7 +81,9 @@
        "color": "w",
        "square": "f1"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",

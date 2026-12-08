@@ -4,7 +4,7 @@
    "i": 12,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "White's queen returns to d1, but the Black queen already sits on c1.",
      "moves": [
@@ -25,7 +25,9 @@
        "color": "b",
        "square": "c1"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

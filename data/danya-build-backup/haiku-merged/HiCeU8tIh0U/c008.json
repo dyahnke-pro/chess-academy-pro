@@ -1,1 +1,143 @@
-{"moments": [{"i": 45, "ideas": []}, {"i": 46, "ideas": [{"kind": "principle", "about": "general", "text": "When up this much, you do not need to hunt for the win.", "moves": ["Re2"], "squares": [], "pieces": []}]}, {"i": 47, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black's rook to d1 goes straight for mate on the back rank.", "moves": ["Rd1+"], "squares": ["d1", "h1"], "pieces": [{"piece": "R", "color": "b", "square": "d1"}]}, {"kind": "tactic-found", "about": "try", "text": "With a pawn on g7 the rook to the eighth rank would be mate.", "moves": ["Rd8"], "squares": ["g7"], "pieces": [{"piece": "P", "color": "b", "square": "g6"}]}]}, {"i": 48, "ideas": [{"kind": "tactic-found", "about": "board", "text": "He plans a check on d1 and then mate on h1.", "moves": ["Rd1+"], "squares": ["d1", "h1"], "pieces": [{"piece": "Q", "color": "b", "square": "f3"}]}, {"kind": "decision-weight", "about": "try", "text": "Taking the rook and bishop and promoting the c-pawn also works but is slower.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He recalls an earlier game where a queen check won the rook on b1.", "moves": ["Qb2"], "squares": ["b1"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "practical", "about": "general", "text": "When completely winning, there are many ways to finish the game.", "moves": [], "squares": [], "pieces": []}]}, {"i": 49, "ideas": [{"kind": "move-purpose", "about": "board", "text": "White's bishop to c4 was played here.", "moves": ["Bc4"], "squares": ["c4"], "pieces": [{"piece": "B", "color": "w", "square": "c4"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 45,
+   "ideas": []
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When up this much, you do not need to hunt for the win.",
+     "moves": [
+      "Re2"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's rook to d1 goes straight for mate on the back rank.",
+     "moves": [
+      "Rd1+"
+     ],
+     "squares": [
+      "d1",
+      "h1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d1"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "With a pawn on g7 the rook to the eighth rank would be mate.",
+     "moves": [
+      "Rd8"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He plans a check on d1 and then mate on h1.",
+     "moves": [
+      "Rd1+"
+     ],
+     "squares": [
+      "d1",
+      "h1"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking the rook and bishop and promoting the c-pawn also works but is slower.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He recalls an earlier game where a queen check won the rook on b1.",
+     "moves": [
+      "Qb2"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "When completely winning, there are many ways to finish the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "White's bishop to c4 was played here.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

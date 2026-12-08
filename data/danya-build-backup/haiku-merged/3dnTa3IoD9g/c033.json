@@ -1,1 +1,157 @@
-{"moments": [{"i": 87, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Rb7 cannot be played, because of the back-rank mate.", "moves": ["Rb7"], "squares": ["b7"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "White played h4 to make luft.", "moves": ["h4"], "squares": ["h4"], "pieces": [], "checked": "fixed"}, {"kind": "king-safety", "about": "general", "text": "Making luft is the standard answer to a back-rank problem.", "moves": [], "squares": [], "pieces": []}, {"kind": "threat-answered", "about": "board", "text": "Black has no immediate answer to the threat.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "h3 was the best move, but h4 wins in a very similar way.", "moves": ["h3", "h4"], "squares": ["h3", "h4"], "pieces": []}, {"kind": "tactic-found", "about": "board", "text": "Black finds the tricky move Bd5, after which Rb7 loses.", "moves": ["Bd5", "Rb7"], "squares": ["d5", "b7"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "White is not in a hurry because White's pieces are so active.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 88, "ideas": [{"kind": "tactic-found", "about": "try", "text": "Check followed by Rh1 is one winning line.", "moves": ["Rh1"], "squares": ["h1"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Qh3 is a classic idea, and he thinks it works here.", "moves": ["Qh3"], "squares": ["h3"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "Either Rh1 or Qh3 wins, which he calls super rare.", "moves": ["Rh1", "Qh3"], "squares": ["h1", "h3"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Bf4 gives checkmate in two, a third way to win.", "moves": ["Bf4"], "squares": ["f4"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Bf4 also mates in two, but he calls the other win the beautiful one.", "moves": ["Bf4"], "squares": ["f4"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rb7 cannot be played, because of the back-rank mate.",
+     "moves": [
+      "Rb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White played h4 to make luft.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Making luft is the standard answer to a back-rank problem.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black has no immediate answer to the threat.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "threat-answered",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "h3 was the best move, but h4 wins in a very similar way.",
+     "moves": [
+      "h3",
+      "h4"
+     ],
+     "squares": [
+      "h3",
+      "h4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black finds the tricky move Bd5, after which Rb7 loses.",
+     "moves": [
+      "Bd5",
+      "Rb7"
+     ],
+     "squares": [
+      "d5",
+      "b7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is not in a hurry because White's pieces are so active.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Check followed by Rh1 is one winning line.",
+     "moves": [
+      "Rh1"
+     ],
+     "squares": [
+      "h1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qh3 is a classic idea, and he thinks it works here.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Either Rh1 or Qh3 wins, which he calls super rare.",
+     "moves": [
+      "Rh1",
+      "Qh3"
+     ],
+     "squares": [
+      "h1",
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bf4 gives checkmate in two, a third way to win.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bf4 also mates in two, but he calls the other win the beautiful one.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

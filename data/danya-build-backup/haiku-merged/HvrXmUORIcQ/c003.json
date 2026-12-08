@@ -1,1 +1,206 @@
-{"moments": [{"i": 17, "ideas": [{"kind": "king-safety", "about": "board", "text": "The king goes all the way to g8.", "moves": ["Kg8"], "squares": ["g8"], "pieces": [{"piece": "K", "color": "b", "square": "g8"}]}]}, {"i": 18, "ideas": [{"kind": "plan", "about": "general", "text": "Step two: Black has spent tempi and now must act in the centre and finish development.", "moves": [], "squares": [], "pieces": []}, {"kind": "weakness", "about": "board", "text": "Black's pawn construction looks pretty but is flimsy and must be broken up.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "If Black does nothing, White gets total positional domination.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He played this same c5 break in his last speedrun.", "moves": ["c5"], "squares": ["c5"], "pieces": []}, {"kind": "pawn-break", "about": "try", "text": "The c5 pawn break is the answer he chooses.", "moves": ["c5"], "squares": ["c5"], "pieces": [{"piece": "P", "color": "b", "square": "c7"}]}]}, {"i": 19, "ideas": [{"kind": "plan", "about": "board", "text": "Black should break up White's centre as quickly as possible, starting with c5.", "moves": ["c5"], "squares": ["c5"], "pieces": [{"piece": "P", "color": "b", "square": "c5"}]}, {"kind": "evaluation", "about": "board", "text": "White is making progress on the kingside, so Black has no time to waste.", "moves": [], "squares": [], "pieces": []}, {"kind": "threat-answered", "about": "try", "text": "White's h5 is not dangerous.", "moves": ["h5"], "squares": ["h5"], "pieces": []}]}, {"i": 20, "ideas": [{"kind": "threat-answered", "about": "board", "text": "White's h5 is not a real threat, and the structure is very solid.", "moves": ["h5"], "squares": ["h5", "g6"], "pieces": [{"piece": "P", "color": "w", "square": "h5"}]}, {"kind": "threat-answered", "about": "try", "text": "If White captures hxg6, Black just recaptures with the h-pawn.", "moves": ["hxg6", "hxg6"], "squares": ["g6", "h7"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Black should begin by capturing on d4.", "moves": ["cxd4"], "squares": ["d4"], "pieces": []}]}, {"i": 21, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black takes on d4 with the c-pawn.", "moves": ["cxd4"], "squares": ["d4"], "pieces": [{"piece": "P", "color": "b", "square": "d4"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The king goes all the way to g8.",
+     "moves": [
+      "Kg8"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Step two: Black has spent tempi and now must act in the centre and finish development.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's pawn construction looks pretty but is flimsy and must be broken up.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "If Black does nothing, White gets total positional domination.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He played this same c5 break in his last speedrun.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "pawn-break",
+     "about": "try",
+     "text": "The c5 pawn break is the answer he chooses.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should break up White's centre as quickly as possible, starting with c5.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c5"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is making progress on the kingside, so Black has no time to waste.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "White's h5 is not dangerous.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "White's h5 is not a real threat, and the structure is very solid.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5",
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "h5"
+      }
+     ]
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If White captures hxg6, Black just recaptures with the h-pawn.",
+     "moves": [
+      "hxg6",
+      "hxg6"
+     ],
+     "squares": [
+      "g6",
+      "h7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black should begin by capturing on d4.",
+     "moves": [
+      "cxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black takes on d4 with the c-pawn.",
+     "moves": [
+      "cxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

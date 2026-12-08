@@ -1,1 +1,100 @@
-{"moments": [{"i": 78, "ideas": [{"kind": "evaluation", "about": "try", "text": "Says White can keep dynamic equality with the correct move, though it is far from easy.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Says long castling takes the king out of the checking zone of Black's queen.", "moves": ["O-O-O"], "squares": [], "pieces": []}, {"kind": "threat-answered", "about": "try", "text": "Says after f5, White still has Qg5 and is totally fine.", "moves": ["f5", "Qg5"], "squares": [], "pieces": []}, {"kind": "threat-answered", "about": "try", "text": "Says after Qb4, White can stabilise with Nc3.", "moves": ["Qb4", "Nc3"], "squares": [], "pieces": []}]}, {"i": 79, "ideas": [{"kind": "threat-answered", "about": "try", "text": "Says a6 will not trap the bishop, since it can capture on c4.", "moves": ["a6", "Bxc4"], "squares": ["c4"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "Says the position is extremely complicated and unclear.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Says Black can capture on d3 and then push e5 to open the light-squared bishop.", "moves": ["e5"], "squares": ["d3"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Says White collapses with Qf3 in the game, allowing immediate devastation after Qb4 check.", "moves": ["Qf3", "Qb4+"], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says White can keep dynamic equality with the correct move, though it is far from easy.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Says long castling takes the king out of the checking zone of Black's queen.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says after f5, White still has Qg5 and is totally fine.",
+     "moves": [
+      "f5",
+      "Qg5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says after Qb4, White can stabilise with Nc3.",
+     "moves": [
+      "Qb4",
+      "Nc3"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says a6 will not trap the bishop, since it can capture on c4.",
+     "moves": [
+      "a6",
+      "Bxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says the position is extremely complicated and unclear.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Black can capture on d3 and then push e5 to open the light-squared bishop.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White collapses with Qf3 in the game, allowing immediate devastation after Qb4 check.",
+     "moves": [
+      "Qf3",
+      "Qb4+"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

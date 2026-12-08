@@ -1,1 +1,61 @@
-{"moments": [{"i": 168, "ideas": [{"kind": "weakness", "about": "general", "text": "In this pawn structure the queenside pawns get attacked, and he has lost many games this way.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "A bishop reaching e3 can hit the pawn there, and then the knight can travel over to b3.", "moves": ["Be3"], "squares": ["e3", "b3"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He does not really like this exact pawn structure.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 169, "ideas": [{"kind": "history", "about": "general", "text": "He tried a Grand Prix-style plan with the bishop going to g7 and the pawn push to e6, and his opponent took on c6 when he hoped it would slip by.", "moves": ["Bg7", "e6"], "squares": ["g7", "e6", "c6"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 168,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "In this pawn structure the queenside pawns get attacked, and he has lost many games this way.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A bishop reaching e3 can hit the pawn there, and then the knight can travel over to b3.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3",
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He does not really like this exact pawn structure.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 169,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He tried a Grand Prix-style plan with the bishop going to g7 and the pawn push to e6, and his opponent took on c6 when he hoped it would slip by.",
+     "moves": [
+      "Bg7",
+      "e6"
+     ],
+     "squares": [
+      "g7",
+      "e6",
+      "c6"
+     ],
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

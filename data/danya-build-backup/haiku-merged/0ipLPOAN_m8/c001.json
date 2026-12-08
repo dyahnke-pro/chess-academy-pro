@@ -1,1 +1,117 @@
-{"moments": [{"i": 3, "ideas": [{"kind": "evaluation", "about": "general", "text": "Says the fianchetto is one of the most reputable lines against the King's Indian.", "moves": ["g3"], "squares": [], "pieces": []}, {"kind": "history", "about": "general", "text": "Says Boris Avrukh popularised this line, with a two-volume 1.d4 series around 2008 or 2009.", "moves": [], "squares": [], "pieces": []}, {"kind": "history", "about": "general", "text": "Says Avrukh made many influential discoveries in the opening.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 4, "ideas": [{"kind": "history", "about": "general", "text": "Says Avrukh recommended a fianchetto repertoire based on the Catalan.", "moves": [], "squares": [], "pieces": []}]}, {"i": 5, "ideas": [{"kind": "history", "about": "general", "text": "Says Avrukh consistently recommended the fianchetto against the King's Indian.", "moves": [], "squares": [], "pieces": []}]}, {"i": 6, "ideas": [{"kind": "history", "about": "general", "text": "Says the fianchetto has stayed incredibly popular since then.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "Says the fianchetto is one of White's best ways to fight for an advantage.", "moves": ["g3"], "squares": [], "pieces": []}]}, {"i": 7, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says Black responds with d6.", "moves": ["d6"], "squares": [], "pieces": []}]}, {"i": 8, "ideas": [{"kind": "plan", "about": "board", "text": "Says Black is going to castle next.", "moves": ["O-O"], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the fianchetto is one of the most reputable lines against the King's Indian.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says Boris Avrukh popularised this line, with a two-volume 1.d4 series around 2008 or 2009.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says Avrukh made many influential discoveries in the opening.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says Avrukh recommended a fianchetto repertoire based on the Catalan.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says Avrukh consistently recommended the fianchetto against the King's Indian.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says the fianchetto has stayed incredibly popular since then.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the fianchetto is one of White's best ways to fight for an advantage.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Says Black responds with d6.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black is going to castle next.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -80,7 +80,7 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "opening-name",
      "about": "board",
      "text": "Nf6 is the other main move for Black here.",
      "moves": [
@@ -89,7 +89,9 @@
      "squares": [
       "f6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   },

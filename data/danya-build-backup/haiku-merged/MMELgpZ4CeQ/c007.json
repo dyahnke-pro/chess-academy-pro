@@ -23,12 +23,14 @@
    "i": 36,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He will check this with an engine because he is not sure of his reaction.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },

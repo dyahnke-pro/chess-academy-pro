@@ -4,7 +4,7 @@
    "i": 229,
    "ideas": [
     {
-     "kind": "why-not-move",
+     "kind": "principle",
      "about": "general",
      "text": "The belief that Black always plays e5 against whatever White does is not the case.",
      "moves": [
@@ -13,7 +13,9 @@
      "squares": [
       "e5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
     },
     {
      "kind": "decision-weight",

@@ -4,7 +4,7 @@
    "i": 0,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "He chooses e4 as White's first move.",
      "moves": [
@@ -19,7 +19,9 @@
        "color": "w",
        "square": "e4"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "opening-name",
@@ -35,12 +37,14 @@
    "i": 1,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He has played the Alapin a lot on this speedrun and is tired of it.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -53,20 +57,24 @@
      "sub": "story-history"
     },
     {
-     "kind": "history",
+     "kind": "other",
      "about": "general",
      "text": "The Smith-Morra is a line he has not played much.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He does not know the Smith well but is willing to try it.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

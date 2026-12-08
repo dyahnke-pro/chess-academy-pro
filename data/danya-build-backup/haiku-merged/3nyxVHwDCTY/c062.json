@@ -1,1 +1,145 @@
-{"moments": [{"i": 239, "ideas": [{"kind": "evaluation", "about": "try", "text": "Bh6 is the best move and it is winning.", "moves": ["Bh6"], "squares": ["h6"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Simply taking the rook does not work, since White gets two minor pieces for it.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "White is better in that line.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "The correct approach is to combine ideas rather than rely on one move.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Starting with Bh6 is not even necessary.", "moves": ["Bh6"], "squares": ["h6"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "He says f5 is the move he finally plays.", "moves": ["f5"], "squares": ["f5"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "After f5, White has no answer to the threat of f4, which wins the rook.", "moves": ["f4"], "squares": ["f4"], "pieces": []}]}, {"i": 240, "ideas": [{"kind": "move-purpose", "about": "board", "text": "The bishop joins the fight with Bh6.", "moves": ["Bh6"], "squares": ["h6"], "pieces": [{"piece": "B", "color": "b", "square": "g7"}]}, {"kind": "principle", "about": "general", "text": "Activating the heavy pieces came first, before the bishop joined.", "moves": [], "squares": [], "pieces": []}, {"kind": "piece-square", "about": "general", "text": "Bh6 is typical in the King's Indian, especially when the centre is closed and the dark bishop eyes the e5 pawn.", "moves": ["Bh6"], "squares": ["h6", "e5"], "pieces": []}, {"kind": "trade", "about": "general", "text": "The dark-squared bishop can be deployed in several ways or traded for White's dark bishop.", "moves": [], "squares": [], "pieces": []}, {"kind": "trade", "about": "general", "text": "Trading your dark bishop for the opponent's dark bishop is also very typical.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 239,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bh6 is the best move and it is winning.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Simply taking the rook does not work, since White gets two minor pieces for it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White is better in that line.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The correct approach is to combine ideas rather than rely on one move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Starting with Bh6 is not even necessary.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "He says f5 is the move he finally plays.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After f5, White has no answer to the threat of f4, which wins the rook.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 240,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The bishop joins the fight with Bh6.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Activating the heavy pieces came first, before the bishop joined.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "Bh6 is typical in the King's Indian, especially when the centre is closed and the dark bishop eyes the e5 pawn.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6",
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "trade",
+     "about": "general",
+     "text": "The dark-squared bishop can be deployed in several ways or traded for White's dark bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "trade",
+     "about": "general",
+     "text": "Trading your dark bishop for the opponent's dark bishop is also very typical.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

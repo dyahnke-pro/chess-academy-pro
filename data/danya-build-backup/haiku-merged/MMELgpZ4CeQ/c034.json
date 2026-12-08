@@ -1,1 +1,160 @@
-{"moments": [{"i": 142, "ideas": [{"kind": "evaluation", "about": "try", "text": "After Ke7 he did not see a forced win.", "moves": ["Ke7"], "squares": ["e7"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Nxg5 is not convincing, since Black just blocks the check with the bishop.", "moves": ["Nxg5"], "squares": ["g5"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Do not sacrifice a piece unless you are confident it wins.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Bd3 is a developing move, played patiently.", "moves": ["Bd3"], "squares": ["d3"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "C4 is a move to protect the pawn.", "moves": ["c4"], "squares": ["c4"], "pieces": []}, {"kind": "threat-answered", "about": "try", "text": "If Black plays e4, Re1 answers it, and the e-file opening exposes Black.", "moves": ["e4", "Re1"], "squares": ["e4", "e1"], "pieces": []}]}, {"i": 143, "ideas": [{"kind": "evaluation", "about": "try", "text": "If the king moves, Black's position is busted.", "moves": [], "squares": [], "pieces": []}, {"kind": "piece-square", "about": "try", "text": "If the king moves, White gets the d4 square and access to e6.", "moves": [], "squares": ["d4", "e6"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "E4 should not be feared here.", "moves": ["e4"], "squares": ["e4"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Even after dropping a piece, opening the e-file is probably good for White.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "Bg6 and Ba6 are patient moves that build the attack without sacrifices.", "moves": ["Bg6", "Ba6"], "squares": ["g6", "a6"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Tactics tend to appear on their own, so you wait for your chance.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "board", "text": "The chance came when the bishop took a knight and then something took on e5.", "moves": [], "squares": ["e5"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Ke7 he did not see a forced win.",
+     "moves": [
+      "Ke7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxg5 is not convincing, since Black just blocks the check with the bishop.",
+     "moves": [
+      "Nxg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not sacrifice a piece unless you are confident it wins.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bd3 is a developing move, played patiently.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "C4 is a move to protect the pawn.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If Black plays e4, Re1 answers it, and the e-file opening exposes Black.",
+     "moves": [
+      "e4",
+      "Re1"
+     ],
+     "squares": [
+      "e4",
+      "e1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If the king moves, Black's position is busted.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "If the king moves, White gets the d4 square and access to e6.",
+     "moves": [],
+     "squares": [
+      "d4",
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "E4 should not be feared here.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Even after dropping a piece, opening the e-file is probably good for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Bg6 and Ba6 are patient moves that build the attack without sacrifices.",
+     "moves": [
+      "Bg6",
+      "Ba6"
+     ],
+     "squares": [
+      "g6",
+      "a6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Tactics tend to appear on their own, so you wait for your chance.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Patience paid off: the chance came with Bxe5 on the knight and the e-file opening.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "sweep": "cutoff",
+     "textWas": "The chance came when the bishop took a knight and then something took on e5.",
+     "sub": "fragment-filled"
+    }
+   ]
+  }
+ ]
+}

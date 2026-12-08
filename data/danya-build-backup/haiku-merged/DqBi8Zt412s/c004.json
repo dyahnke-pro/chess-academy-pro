@@ -1,1 +1,136 @@
-{"moments": [{"i": 13, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black is fine if he plays correctly, though it is less clear than it looks.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Ng6 is Black's best move here.", "moves": ["Ng6"], "squares": ["g6"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "After Nc6 and our capture on g7, the rook hangs.", "moves": ["Nc6", "Qxg7"], "squares": ["g7", "h8"], "pieces": []}]}, {"i": 14, "ideas": [{"kind": "threat-answered", "about": "try", "text": "Ng6 defends the rook on h8, so Black's hands are untied.", "moves": ["Ng6"], "squares": ["g6", "h8"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "That gives Black a tempo.", "moves": [], "squares": [], "pieces": []}]}, {"i": 15, "ideas": [{"kind": "decision-weight", "about": "try", "text": "He does not like taking on g7 at first, then reconsiders.", "moves": ["Qxg7"], "squares": ["g7"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "Qf6 is Black's nasty response to the capture on g7.", "moves": ["Qf6"], "squares": ["f6"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "After Qxe4 check, White cannot take the queen because of the pin.", "moves": ["Qxe4+"], "squares": ["e4"], "pieces": []}, {"kind": "weakness", "about": "try", "text": "The c2 pawn would then be hanging.", "moves": [], "squares": ["c2"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "This leads to a complete mess.", "moves": [], "squares": [], "pieces": []}]}, {"i": 16, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is fine if he plays correctly, though it is less clear than it looks.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Ng6 is Black's best move here.",
+     "moves": [
+      "Ng6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "After Nc6 and our capture on g7, the rook hangs.",
+     "moves": [
+      "Nc6",
+      "Qxg7"
+     ],
+     "squares": [
+      "g7",
+      "h8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Ng6 defends the rook on h8, so Black's hands are untied.",
+     "moves": [
+      "Ng6"
+     ],
+     "squares": [
+      "g6",
+      "h8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "That gives Black a tempo.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He does not like taking on g7 at first, then reconsiders.",
+     "moves": [
+      "Qxg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Qf6 is Black's nasty response to the capture on g7.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Qxe4 check, White cannot take the queen because of the pin.",
+     "moves": [
+      "Qxe4+"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "The c2 pawn would then be hanging.",
+     "moves": [],
+     "squares": [
+      "c2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "This leads to a complete mess.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": []
+  }
+ ]
+}

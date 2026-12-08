@@ -1,1 +1,40 @@
-{"moments": [{"i": 70, "ideas": [{"kind": "plan", "about": "general", "text": "h4 is a classic GM idea, and h6 only forces a trade that helps White open the h-file.", "moves": [], "squares": [], "pieces": []}]}, {"i": 71, "ideas": [{"kind": "habit", "about": "general", "text": "When your queen hangs, the opponent can give up its own queen at any moment, so be careful.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-missed", "about": "general", "text": "Do not miss checks that also win the queen, such as Qxc7 with check.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "h4 is a classic GM idea, and h6 only forces a trade that helps White open the h-file.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When your queen hangs, the opponent can give up its own queen at any moment, so be careful.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not miss checks that also win the queen, such as Qxc7 with check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "tactic-missed",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

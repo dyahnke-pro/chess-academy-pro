@@ -1,1 +1,148 @@
-{"moments": [{"i": 15, "ideas": [{"kind": "move-purpose", "about": "try", "text": "a6 is the move he picks here, to make White decide what to do with the bishop.", "moves": ["a6"], "squares": ["a6", "b5"], "pieces": [{"piece": "P", "color": "b", "square": "a6"}], "boardCheck": "needs-screen"}, {"kind": "decision-weight", "about": "try", "text": "White must choose between taking the knight on d7 and dropping the bishop back.", "moves": ["Bxd7", "Bd2"], "squares": ["b5", "d7"], "pieces": [], "checked": "fixed"}, {"kind": "practical", "about": "try", "text": "He expects White to take the knight.", "moves": ["Bxd7"], "squares": ["d7"], "pieces": []}]}, {"i": 16, "ideas": [{"kind": "plan", "about": "try", "text": "Black is going to carry out the plan just described.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 17, "ideas": [{"kind": "evaluation", "about": "general", "text": "White's play is passive, so Black has gained what Black wanted on the queenside.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "Completing development comes next, starting with the bishop going to b7.", "moves": ["Bb7"], "squares": ["b7"], "pieces": [{"piece": "B", "color": "b", "square": "c8"}]}]}, {"i": 18, "ideas": []}, {"i": 19, "ideas": []}, {"i": 20, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Black wants to stop White from opening the centre with d4.", "moves": ["d4"], "squares": ["d4"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "If d4 happens, it leads to a very comfortable Najdorf-style structure for Black.", "moves": ["d4"], "squares": ["d4"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Taking away unpleasant options for the opponent is worth doing even when they are not scary.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "a6 is the move he picks here, to make White decide what to do with the bishop.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "a6"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "White must choose between taking the knight on d7 and dropping the bishop back.",
+     "moves": [
+      "Bxd7",
+      "Bd2"
+     ],
+     "squares": [
+      "b5",
+      "d7"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He expects White to take the knight.",
+     "moves": [
+      "Bxd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black is going to carry out the plan just described.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White's play is passive, so Black has gained what Black wanted on the queenside.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Completing development comes next, starting with the bishop going to b7.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": []
+  },
+  {
+   "i": 19,
+   "ideas": []
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black wants to stop White from opening the centre with d4.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If d4 happens, it leads to a very comfortable Najdorf-style structure for Black.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Taking away unpleasant options for the opponent is worth doing even when they are not scary.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

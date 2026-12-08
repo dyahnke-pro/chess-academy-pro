@@ -27,12 +27,14 @@
      ]
     },
     {
-     "kind": "habit",
+     "kind": "practical",
      "about": "general",
      "text": "Spotting these mates comes from solving puzzles; there is no hidden method.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
     }
    ]
   },
@@ -58,14 +60,16 @@
      "sub": "game-summary"
     },
     {
-     "kind": "why-not-move",
+     "kind": "decision-weight",
      "about": "try",
      "text": "The better idea for White was a knight move that counterattacks, leaving a double-edged position.",
      "moves": [],
      "squares": [
       "c5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

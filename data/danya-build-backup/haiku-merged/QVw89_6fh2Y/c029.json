@@ -34,7 +34,7 @@
      "sub": "taste-style"
     },
     {
-     "kind": "tactic-missed",
+     "kind": "why-not-move",
      "about": "board",
      "text": "Black made a big blunder with Re8.",
      "moves": [
@@ -44,7 +44,9 @@
       "e8"
      ],
      "pieces": [],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "tactic-missed",
+     "sweep": "rekind"
     },
     {
      "kind": "why-not-move",

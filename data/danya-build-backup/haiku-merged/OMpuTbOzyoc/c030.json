@@ -4,7 +4,7 @@
    "i": 119,
    "ideas": [
     {
-     "kind": "why-not-move",
+     "kind": "decision-weight",
      "about": "try",
      "text": "He would have played h4, and the move order matters here.",
      "moves": [
@@ -13,7 +13,9 @@
      "squares": [
       "h4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
     },
     {
      "kind": "why-not-move",

@@ -52,12 +52,14 @@
      ]
     },
     {
-     "kind": "history",
+     "kind": "other",
      "about": "general",
      "text": "He says this is a line his coach taught him many years ago.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
     },
     {
      "kind": "why-not-move",
@@ -85,7 +87,7 @@
    "i": 3,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "opening-name",
      "about": "board",
      "text": "Bb5 with check is a move he calls one of the most reputable lines.",
      "moves": [
@@ -100,7 +102,9 @@
        "color": "w",
        "square": "b5"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "history",
@@ -140,7 +144,7 @@
    "i": 5,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "Bishop back to e2, and Black takes on d5 after it.",
      "moves": [
@@ -157,7 +161,9 @@
        "color": "w",
        "square": "e2"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   }

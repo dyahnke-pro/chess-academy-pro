@@ -1,1 +1,169 @@
-{"moments": [{"i": 23, "ideas": [{"kind": "weakness", "about": "board", "text": "g6 is a very weakening move for Black.", "moves": ["g6"], "squares": ["g6"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Make a couple of general improving moves before playing the pawn break.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "board", "text": "The bishop on b2 stores potential energy that turns into kinetic energy later.", "moves": [], "squares": ["b2"], "pieces": [{"piece": "B", "color": "w", "square": "b2"}], "checked": "added-by-checker"}]}, {"i": 24, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Qd2 is a standard connecting move, and he likes it in positions like this.", "moves": ["Qd2"], "squares": ["d2"], "pieces": [{"piece": "Q", "color": "w", "square": "d2"}]}]}, {"i": 25, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black puts the rook on c8 to get it behind the queen.", "moves": ["Rc8"], "squares": ["c8"], "pieces": [{"piece": "R", "color": "b", "square": "c8"}], "checked": "fixed"}]}, {"i": 26, "ideas": [{"kind": "plan", "about": "board", "text": "Rd1 prepares the d5 pawn break, and the other rook can go to e1.", "moves": ["Rad1", "d5"], "squares": ["d1", "d5", "e1"], "pieces": [{"piece": "R", "color": "w", "square": "d1"}]}]}, {"i": 27, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Qh6 is interesting, but Bf8 chases the queen away, so he does not like it.", "moves": ["Qh6", "Bf8"], "squares": ["h6", "f8"], "pieces": []}, {"kind": "plan", "about": "board", "text": "d5 has to be considered seriously, because the bishop's diagonal is what matters now.", "moves": ["d5"], "squares": ["d5"], "pieces": []}]}, {"i": 28, "ideas": [{"kind": "principle", "about": "general", "text": "Be patient: prepare slowly, then attack fast.", "moves": ["Rfe1"], "squares": ["e1"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "g6 is a very weakening move for Black.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Make a couple of general improving moves before playing the pawn break.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop on b2 stores potential energy that turns into kinetic energy later.",
+     "moves": [],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "checked": "added-by-checker",
+     "kindWas": "principle",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qd2 is a standard connecting move, and he likes it in positions like this.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black puts the rook on c8 to get it behind the queen.",
+     "moves": [
+      "Rc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Rd1 prepares the d5 pawn break, and the other rook can go to e1.",
+     "moves": [
+      "Rad1",
+      "d5"
+     ],
+     "squares": [
+      "d1",
+      "d5",
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qh6 is interesting, but Bf8 chases the queen away, so he does not like it.",
+     "moves": [
+      "Qh6",
+      "Bf8"
+     ],
+     "squares": [
+      "h6",
+      "f8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "d5 has to be considered seriously, because the bishop's diagonal is what matters now.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Be patient: prepare slowly, then attack fast.",
+     "moves": [
+      "Rfe1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

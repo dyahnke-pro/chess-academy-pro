@@ -12,7 +12,7 @@
      "pieces": []
     },
     {
-     "kind": "decision-weight",
+     "kind": "plan",
      "about": "try",
      "text": "Rf5 is a move he considers trying.",
      "moves": [
@@ -29,15 +29,18 @@
       }
      ],
      "kindWas": "try",
-     "sub": "re-kinded"
+     "sub": "re-kinded",
+     "sweep": "rekind"
     },
     {
-     "kind": "habit",
+     "kind": "other",
      "about": "general",
      "text": "The lesson of this game is that the opponent needed very little time to outplay him.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
     },
     {
      "kind": "other-game",
@@ -104,7 +107,7 @@
      "pieces": []
     },
     {
-     "kind": "decision-weight",
+     "kind": "plan",
      "about": "try",
      "text": "Qf4 looks like a good defensive move from the queen on g4.",
      "moves": [
@@ -119,7 +122,9 @@
        "color": "w",
        "square": "g4"
       }
-     ]
+     ],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     }
    ]
   }

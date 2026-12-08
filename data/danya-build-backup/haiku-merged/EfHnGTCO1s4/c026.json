@@ -1,1 +1,107 @@
-{"moments": [{"i": 148, "ideas": [{"kind": "principle", "about": "board", "text": "d5 is ready because every white piece now sits on an ideal square.", "moves": ["d5"], "squares": ["d5"], "pieces": [{"piece": "P", "color": "w", "square": "d5"}]}]}, {"i": 149, "ideas": []}, {"i": 150, "ideas": []}, {"i": 151, "ideas": [{"kind": "threat-made", "about": "board", "text": "Black can simply retake on d5 with the knight.", "moves": ["Nxd5"], "squares": ["d5"], "pieces": [{"piece": "N", "color": "b", "square": "f6"}], "checked": "added-by-checker"}]}, {"i": 152, "ideas": [{"kind": "decision-weight", "about": "general", "text": "Rd1 was played on autopilot, and Black's ...Qc7 answered it.", "moves": ["Rad1"], "squares": ["d1"], "pieces": [{"piece": "R", "color": "w", "square": "d1"}]}, {"kind": "decision-weight", "about": "general", "text": "Rac1 might have been more accurate than Rad1.", "moves": ["Rac1"], "squares": ["c1"], "pieces": [{"piece": "R", "color": "w", "square": "a1"}], "checked": "added-by-checker"}]}, {"i": 153, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 148,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "d5 is ready because every white piece now sits on an ideal square.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 149,
+   "ideas": []
+  },
+  {
+   "i": 150,
+   "ideas": []
+  },
+  {
+   "i": 151,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black can simply retake on d5 with the knight.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 152,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Rd1 was played on autopilot, and Black's ...Qc7 answered it.",
+     "moves": [
+      "Rad1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Rac1 might have been more accurate than Rad1.",
+     "moves": [
+      "Rac1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 153,
+   "ideas": []
+  }
+ ]
+}

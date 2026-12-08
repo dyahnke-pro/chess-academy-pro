@@ -1,1 +1,126 @@
-{"moments": [{"i": 101, "ideas": [{"kind": "endgame-technique", "about": "general", "text": "Up a knight and two pawns, the rest is easy, but endgame wins are where players slip.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He admits he always misses wins in the endgame himself.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 102, "ideas": []}, {"i": 103, "ideas": [{"kind": "weakness", "about": "general", "text": "Players in this spot often do not know how to convert the advantage.", "moves": [], "squares": [], "pieces": []}]}, {"i": 104, "ideas": []}, {"i": 105, "ideas": [{"kind": "move-purpose", "about": "board", "text": "c3 protects the knight on d4 so it can be established there.", "moves": ["c3"], "squares": ["c3", "d4"], "pieces": [{"piece": "n", "color": "w", "square": "d4"}]}, {"kind": "plan", "about": "general", "text": "Up this much material there are two main ways to win, and the simplest comes first.", "moves": [], "squares": [], "pieces": []}]}, {"i": 106, "ideas": [{"kind": "principle", "about": "general", "text": "A passed pawn has no enemy pawns ahead of it on its file; pieces can still stop it.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "board", "text": "White has a queenside majority, three pawns against two, to create a passer.", "moves": [], "squares": ["a4", "b2", "c2"], "pieces": [{"piece": "p", "color": "w", "square": "a4"}, {"piece": "p", "color": "w", "square": "b2"}, {"piece": "p", "color": "w", "square": "c2"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Up a knight and two pawns, the rest is easy, but endgame wins are where players slip.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He admits he always misses wins in the endgame himself.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": []
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Players in this spot often do not know how to convert the advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "weakness",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": []
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c3 protects the knight on d4 so it can be established there.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "n",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Up this much material there are two main ways to win, and the simplest comes first.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "A passed pawn has no enemy pawns ahead of it on its file; pieces can still stop it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White has a queenside majority, three pawns against two, to create a passer.",
+     "moves": [],
+     "squares": [
+      "a4",
+      "b2",
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "w",
+       "square": "a4"
+      },
+      {
+       "piece": "p",
+       "color": "w",
+       "square": "b2"
+      },
+      {
+       "piece": "p",
+       "color": "w",
+       "square": "c2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

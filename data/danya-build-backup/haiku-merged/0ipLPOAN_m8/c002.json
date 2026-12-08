@@ -4,20 +4,24 @@
    "i": 9,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Says he has tried almost every system against the fianchetto over his career.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
-     "kind": "plan",
+     "kind": "opening-name",
      "about": "general",
      "text": "Says Black will play the classical system, the oldest of the options.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -52,12 +56,14 @@
      "pieces": []
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Says this is what he plays in his serious blitz games.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },
@@ -65,14 +71,16 @@
    "i": 11,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "opening-name",
      "about": "board",
      "text": "Says Nbd7 is the first move of the system.",
      "moves": [
       "Nbd7"
      ],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   },

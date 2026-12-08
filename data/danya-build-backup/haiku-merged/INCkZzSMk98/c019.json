@@ -22,12 +22,14 @@
      "sub": "theory-popularity"
     },
     {
-     "kind": "other-game",
+     "kind": "opening-name",
      "about": "general",
      "text": "He compares it to a Catalan main line, where Black checks and then returns to e7.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
     },
     {
      "kind": "move-purpose",

@@ -1,1 +1,175 @@
-{"moments": [{"i": 18, "ideas": [{"kind": "plan", "about": "try", "text": "c4 is the move he wants to play next.", "moves": ["c4"], "squares": ["c4"], "pieces": []}]}, {"i": 19, "ideas": [{"kind": "move-purpose", "about": "board", "text": "c4 reinforces the d5 pawn, which may hint at a later c5.", "moves": ["c4", "c5"], "squares": ["c4", "d5", "c5"], "pieces": [{"piece": "P", "color": "w", "square": "d5"}]}, {"kind": "plan", "about": "try", "text": "c5 is a possible follow-up from White.", "moves": ["c5"], "squares": ["c5"], "pieces": []}]}, {"i": 20, "ideas": [{"kind": "evaluation", "about": "general", "text": "The opponent plays this very confidently, and he gives him credit for it.", "moves": ["b6"], "squares": ["b6"], "pieces": []}, {"kind": "plan", "about": "board", "text": "White will keep developing pieces normally rather than playing a flashy move.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Bg5 would catch people's eye, but Black can answer h6 and chase the bishop.", "moves": ["Bg5", "h6"], "squares": ["g5", "h6"], "pieces": []}]}, {"i": 21, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Be3 develops the bishop, which is already away from the queenside anyway.", "moves": ["Be3"], "squares": ["e3"], "pieces": [{"piece": "B", "color": "w", "square": "e3"}]}]}, {"i": 22, "ideas": [{"kind": "plan", "about": "board", "text": "Development is complete, so White should operate on the kingside where the advantage lies.", "moves": ["Qe7"], "squares": ["g2", "h3"], "pieces": []}, {"kind": "plan", "about": "try", "text": "c5 can never work on the queenside, while the kingside has more pieces assembled and interesting ideas.", "moves": ["c5"], "squares": ["c5"], "pieces": []}, {"kind": "plan", "about": "general", "text": "The streamer will carry out a kingside plan quickly during the game.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 23, "ideas": [{"kind": "practical", "about": "general", "text": "He will break the game down step by step after it is over.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "c4 is the move he wants to play next.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c4 reinforces the d5 pawn, which may hint at a later c5.",
+     "moves": [
+      "c4",
+      "c5"
+     ],
+     "squares": [
+      "c4",
+      "d5",
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d5"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "c5 is a possible follow-up from White.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The opponent plays this very confidently, and he gives him credit for it.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White will keep developing pieces normally rather than playing a flashy move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bg5 would catch people's eye, but Black can answer h6 and chase the bishop.",
+     "moves": [
+      "Bg5",
+      "h6"
+     ],
+     "squares": [
+      "g5",
+      "h6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Be3 develops the bishop, which is already away from the queenside anyway.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Development is complete, so White should operate on the kingside where the advantage lies.",
+     "moves": [
+      "Qe7"
+     ],
+     "squares": [
+      "g2",
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "c5 can never work on the queenside, while the kingside has more pieces assembled and interesting ideas.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The streamer will carry out a kingside plan quickly during the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will break the game down step by step after it is over.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

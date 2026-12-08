@@ -1,1 +1,96 @@
-{"moments": [{"i": 31, "ideas": [{"kind": "plan", "about": "general", "text": "Lifting a piece to f4 may come later, but right now nothing can be done.", "moves": [], "squares": ["f4"], "pieces": []}, {"kind": "principle", "about": "general", "text": "White needs more pieces in the game.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "threat-made", "about": "board", "text": "Black wants to take on g2.", "moves": [], "squares": ["g2"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Many would play g3, but you will not recover from a piece down with moves like g3.", "moves": ["g3"], "squares": ["g3"], "pieces": []}]}, {"i": 32, "ideas": [{"kind": "habit", "about": "general", "text": "Look for something unpredictable and interesting rather than a straightforward move.", "moves": [], "squares": [], "pieces": []}, {"kind": "piece-square", "about": "board", "text": "White's knight is out of the game, leaving White almost no minor pieces, so the one left must stay active.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "habit", "about": "general", "text": "The Sam Shanklin question: what happens if you ignore the pawn on g2 anyway?", "moves": [], "squares": ["g2"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Ignoring the g2 pawn and playing Nf3 is worth considering.", "moves": ["Nf3"], "squares": ["f3"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Lifting a piece to f4 may come later, but right now nothing can be done.",
+     "moves": [],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White needs more pieces in the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black wants to take on g2.",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Many would play g3, but you will not recover from a piece down with moves like g3.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look for something unpredictable and interesting rather than a straightforward move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "White's knight is out of the game, leaving White almost no minor pieces, so the one left must stay active.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The Sam Shanklin question: what happens if you ignore the pawn on g2 anyway?",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Ignoring the g2 pawn and playing Nf3 is worth considering.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

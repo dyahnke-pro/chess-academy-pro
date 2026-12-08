@@ -1,1 +1,139 @@
-{"moments": [{"i": 18, "ideas": [{"kind": "decision-weight", "about": "board", "text": "He now prefers c5 over e5.", "moves": ["c5", "e5"], "squares": ["c5", "e5"], "pieces": []}, {"kind": "plan", "about": "try", "text": "After White's d5 there is a tactical idea to jump in.", "moves": ["d5"], "squares": ["d5"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "White's standard reply d5 means Black will face the c5 break more often, which is good for Black.", "moves": ["d5", "c5"], "squares": ["d5", "c5"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 19, "ideas": [{"kind": "plan", "about": "try", "text": "Knight to e4 can expose the bishop on b2 and potentially win the bishop pair.", "moves": ["Ne4"], "squares": ["e4", "b2"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "Queen to a5 could be very unpleasant for White.", "moves": ["Qa5"], "squares": ["a5"], "pieces": []}, {"kind": "plan", "about": "general", "text": "Black will pressure White's centre, but carefully.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Nc6 now allows White d5 with tempo, so that move is reserved for later.", "moves": ["Nc6", "d5"], "squares": ["c6", "d5"], "pieces": []}]}, {"i": 20, "ideas": []}, {"i": 21, "ideas": [{"kind": "evaluation", "about": "board", "text": "Qa5 is a challenging move for White to face.", "moves": ["Qa5"], "squares": ["a5"], "pieces": []}, {"kind": "plan", "about": "board", "text": "Qa5 prepares the standard Ne4 idea while Black plays on the queenside.", "moves": ["Qa5", "Ne4"], "squares": ["a5", "e4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He now prefers c5 over e5.",
+     "moves": [
+      "c5",
+      "e5"
+     ],
+     "squares": [
+      "c5",
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After White's d5 there is a tactical idea to jump in.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "White's standard reply d5 means Black will face the c5 break more often, which is good for Black.",
+     "moves": [
+      "d5",
+      "c5"
+     ],
+     "squares": [
+      "d5",
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to e4 can expose the bishop on b2 and potentially win the bishop pair.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4",
+      "b2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Queen to a5 could be very unpleasant for White.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black will pressure White's centre, but carefully.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nc6 now allows White d5 with tempo, so that move is reserved for later.",
+     "moves": [
+      "Nc6",
+      "d5"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": []
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Qa5 is a challenging move for White to face.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qa5 prepares the standard Ne4 idea while Black plays on the queenside.",
+     "moves": [
+      "Qa5",
+      "Ne4"
+     ],
+     "squares": [
+      "a5",
+      "e4"
+     ],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

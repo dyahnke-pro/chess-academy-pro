@@ -1,1 +1,146 @@
-{"moments": [{"i": 128, "ideas": [{"kind": "principle", "about": "general", "text": "Use the pieces you already know where they belong to work out where the others go, like sudoku.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "e5, Ng3, then Na5 and now a4 follow in this sequence.", "moves": ["Ng3", "Na5", "a4"], "squares": ["g3", "a5", "a4"], "pieces": []}]}, {"i": 129, "ideas": [{"kind": "move-purpose", "about": "board", "text": "a4 strikes at the pawn on b5, right where it hurts.", "moves": ["a4"], "squares": ["a4", "b5"], "pieces": []}]}, {"i": 130, "ideas": [{"kind": "threat-made", "about": "board", "text": "The a4 pawn sticks out, and Black will regret allowing it.", "moves": ["a4"], "squares": ["a4"], "pieces": []}]}, {"i": 131, "ideas": [{"kind": "tactic-found", "about": "try", "text": "b4 wins the knight simply.", "moves": ["b4"], "squares": ["b4"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "After Nc4, axb5 wins the knight, and then another pawn.", "moves": ["axb5"], "squares": ["b5", "c4"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "After cxb5, b4 wins the pawn.", "moves": ["cxb5", "b4"], "squares": ["b5", "b4"], "pieces": [], "checked": "added-by-checker"}, {"kind": "evaluation", "about": "board", "text": "This is just bad for Black.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}, {"kind": "decision-weight", "about": "try", "text": "Black's better try is Bb7, which loses the pawn.", "moves": ["Bb7"], "squares": ["b7"], "pieces": [], "checked": "added-by-checker"}, {"kind": "habit", "about": "general", "text": "Look for the drawbacks of every move, since his mind is tuned to do this automatically.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Use the pieces you already know where they belong to work out where the others go, like sudoku.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "e5, Ng3, then Na5 and now a4 follow in this sequence.",
+     "moves": [
+      "Ng3",
+      "Na5",
+      "a4"
+     ],
+     "squares": [
+      "g3",
+      "a5",
+      "a4"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "a4 strikes at the pawn on b5, right where it hurts.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The a4 pawn sticks out, and Black will regret allowing it.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "b4 wins the knight simply.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nc4, axb5 wins the knight, and then another pawn.",
+     "moves": [
+      "axb5"
+     ],
+     "squares": [
+      "b5",
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After cxb5, b4 wins the pawn.",
+     "moves": [
+      "cxb5",
+      "b4"
+     ],
+     "squares": [
+      "b5",
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is just bad for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black's better try is Bb7, which loses the pawn.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look for the drawbacks of every move, since his mind is tuned to do this automatically.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

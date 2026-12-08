@@ -115,7 +115,7 @@
      ]
     },
     {
-     "kind": "decision-weight",
+     "kind": "threat-answered",
      "about": "board",
      "text": "Says the d4 pawn is not hanging, since it has two defenders.",
      "moves": [],
@@ -128,10 +128,12 @@
        "color": "w",
        "square": "d4"
       }
-     ]
+     ],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
-     "kind": "decision-weight",
+     "kind": "piece-square",
      "about": "board",
      "text": "Says the bishop on f2 is not really doing anything.",
      "moves": [
@@ -147,7 +149,9 @@
        "square": "f2"
       }
      ],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     }
    ]
   },

@@ -1,1 +1,124 @@
-{"moments": [{"i": 45, "ideas": []}, {"i": 46, "ideas": [{"kind": "plan", "about": "board", "text": "Says Black will simply push the h-pawn.", "moves": ["h4"], "squares": ["h4"], "pieces": [{"piece": "P", "color": "b", "square": "h4"}]}]}, {"i": 47, "ideas": []}, {"i": 48, "ideas": [{"kind": "plan", "about": "general", "text": "Asks what the fastest method is with the bishop.", "moves": ["Bf4"], "squares": ["f4"], "pieces": [{"piece": "B", "color": "b", "square": "f4"}]}]}, {"i": 49, "ideas": [{"kind": "plan", "about": "general", "text": "Asks viewers to suggest a plan for winning from here.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Says Black is well ahead in material.", "moves": [], "squares": [], "pieces": []}, {"kind": "endgame-technique", "about": "general", "text": "Says Black does not need the king, and the bishop and pawn are not quite enough to tackle the king.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Says the bishop can go to e3, and if White plays Kg3, Black can simply make another passed pawn.", "moves": ["Be3", "Kg3"], "squares": ["e3", "g3"], "pieces": []}]}, {"i": 50, "ideas": [{"kind": "plan", "about": "try", "text": "Plans f5, g5 and g4 to create two connected passed pawns.", "moves": ["f5", "g5", "g4"], "squares": ["f5", "g5", "g4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 45,
+   "ideas": []
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black will simply push the h-pawn.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "h4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": []
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Asks what the fastest method is with the bishop.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Asks viewers to suggest a plan for winning from here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black is well ahead in material.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Says Black does not need the king, and the bishop and pawn are not quite enough to tackle the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the bishop can go to e3, and if White plays Kg3, Black can simply make another passed pawn.",
+     "moves": [
+      "Be3",
+      "Kg3"
+     ],
+     "squares": [
+      "e3",
+      "g3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Plans f5, g5 and g4 to create two connected passed pawns.",
+     "moves": [
+      "f5",
+      "g5",
+      "g4"
+     ],
+     "squares": [
+      "f5",
+      "g5",
+      "g4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

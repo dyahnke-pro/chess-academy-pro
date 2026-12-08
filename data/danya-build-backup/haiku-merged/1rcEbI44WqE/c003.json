@@ -60,7 +60,7 @@
    "i": 20,
    "ideas": [
     {
-     "kind": "decision-weight",
+     "kind": "threat-made",
      "about": "try",
      "text": "Says if White castles, Black can win the d4 pawn by taking on f3 twice and then capturing on d4.",
      "moves": [
@@ -72,7 +72,9 @@
       "f3",
       "d4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
      "kind": "principle",
@@ -91,7 +93,7 @@
      ]
     },
     {
-     "kind": "decision-weight",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Says pushing d5 comes to mind, but then Black's bishop takes and retaking loses the e-pawn.",
      "moves": [
@@ -102,7 +104,9 @@
       "d5",
       "e5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
      "kind": "move-purpose",
@@ -136,7 +140,7 @@
      "pieces": []
     },
     {
-     "kind": "decision-weight",
+     "kind": "history",
      "about": "general",
      "text": "Says giving up d5 used to be judged not worth it.",
      "moves": [],
@@ -144,7 +148,9 @@
       "d5"
      ],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
      "kind": "other-game",
@@ -201,7 +207,7 @@
    "i": 23,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "move-purpose",
      "about": "board",
      "text": "Says Black's knight jump to d5 starts the attack, and he thinks this line is correct.",
      "moves": [
@@ -216,7 +222,9 @@
        "color": "b",
        "square": "d5"
       }
-     ]
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "decision-weight",

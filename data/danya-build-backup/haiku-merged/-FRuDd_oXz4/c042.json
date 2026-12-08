@@ -61,7 +61,7 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "decision-weight",
      "about": "try",
      "text": "A knight capture on e5 would have been the better opening move.",
      "moves": [
@@ -70,7 +70,9 @@
      "squares": [
       "e5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

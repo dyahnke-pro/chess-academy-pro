@@ -4,7 +4,7 @@
    "i": 127,
    "ideas": [
     {
-     "kind": "other-game",
+     "kind": "why-not-move",
      "about": "general",
      "text": "Knight to c5 was the wrong idea, forgetting that White can send the knight back with b4.",
      "moves": [
@@ -15,7 +15,9 @@
       "c5",
       "b4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
     },
     {
      "kind": "weakness",
@@ -66,7 +68,7 @@
      "pieces": []
     },
     {
-     "kind": "evaluation",
+     "kind": "decision-weight",
      "about": "try",
      "text": "At a lower depth the engine prefers a6, though queen to c7 is also pretty decent.",
      "moves": [
@@ -77,7 +79,9 @@
       "a6",
       "c7"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

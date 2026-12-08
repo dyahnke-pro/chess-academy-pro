@@ -50,7 +50,8 @@
      "text": "Says becoming a grandmaster needs three grandmaster norms.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "sweep": "ambiguous:other"
     },
     {
      "kind": "other",

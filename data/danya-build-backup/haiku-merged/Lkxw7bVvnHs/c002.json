@@ -107,7 +107,7 @@
      "checked": "fixed"
     },
     {
-     "kind": "principle",
+     "kind": "opening-name",
      "about": "general",
      "text": "Bc4 is what you are supposed to start with, he says.",
      "moves": [
@@ -124,7 +124,8 @@
       }
      ],
      "kindWas": "other",
-     "sub": "re-kinded"
+     "sub": "re-kinded",
+     "sweep": "rekind"
     },
     {
      "kind": "principle",

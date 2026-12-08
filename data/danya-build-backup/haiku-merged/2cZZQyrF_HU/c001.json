@@ -1,1 +1,135 @@
-{"moments": [{"i": 6, "ideas": []}, {"i": 7, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black takes on d4, and White's knight recaptures.", "moves": ["exd4", "Nxd4"], "squares": ["d4"], "pieces": []}]}, {"i": 8, "ideas": [{"kind": "evaluation", "about": "board", "text": "After taking on d4, White has an advantage, he says.", "moves": ["Nxd4"], "squares": ["d4"], "pieces": []}]}, {"i": 9, "ideas": [{"kind": "practical", "about": "general", "text": "Recapturing with the queen is a very common way to play at this level.", "moves": ["Qxd4"], "squares": ["d4"], "pieces": []}]}, {"i": 10, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black trading everything on d4 still leaves White's queen very well placed.", "moves": [], "squares": ["d4"], "pieces": []}, {"kind": "threat-answered", "about": "try", "text": "c5 is not a real threat; it only weakens Black further.", "moves": ["c5"], "squares": ["c5"], "pieces": []}, {"kind": "weakness", "about": "try", "text": "After c5, the d6 pawn becomes a huge weakness.", "moves": [], "squares": ["d6"], "pieces": []}, {"kind": "piece-square", "about": "try", "text": "d5 becomes a potential outpost, probably for the knight.", "moves": [], "squares": ["d5"], "pieces": []}, {"kind": "habit", "about": "general", "text": "Don't be afraid of your queen being attacked; it is not inherently dangerous.", "moves": [], "squares": [], "pieces": []}]}, {"i": 11, "ideas": [{"kind": "plan", "about": "try", "text": "Bg5 is the natural developing move, he thinks.", "moves": ["Bg5"], "squares": ["g5"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": []
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black takes on d4, and White's knight recaptures.",
+     "moves": [
+      "exd4",
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After taking on d4, White has an advantage, he says.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Recapturing with the queen is a very common way to play at this level.",
+     "moves": [
+      "Qxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "sweep": "ambiguous:history"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black trading everything on d4 still leaves White's queen very well placed.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "c5 is not a real threat; it only weakens Black further.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After c5, the d6 pawn becomes a huge weakness.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "d5 becomes a potential outpost, probably for the knight.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Don't be afraid of your queen being attacked; it is not inherently dangerous.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bg5 is the natural developing move, he thinks.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

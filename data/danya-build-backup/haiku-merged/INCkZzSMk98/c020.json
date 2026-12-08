@@ -4,7 +4,7 @@
    "i": 108,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "White can play c3 or Be3.",
      "moves": [
@@ -15,7 +15,9 @@
       "c3",
       "e3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",
@@ -71,7 +73,7 @@
    "i": 109,
    "ideas": [
     {
-     "kind": "tactic-found",
+     "kind": "threat-made",
      "about": "board",
      "text": "c4 is tempting because it threatens a fork.",
      "moves": [
@@ -80,7 +82,9 @@
      "squares": [
       "c4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "threat-made",

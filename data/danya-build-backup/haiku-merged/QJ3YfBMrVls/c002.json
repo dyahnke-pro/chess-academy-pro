@@ -64,14 +64,16 @@
    "i": 11,
    "ideas": [
     {
-     "kind": "other-game",
+     "kind": "other",
      "about": "board",
      "text": "He played this line once as a GM, to beat a super-GM.",
      "moves": [
       "Nbd2"
      ],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
     }
    ]
   },
@@ -79,14 +81,16 @@
    "i": 12,
    "ideas": [
     {
-     "kind": "other-game",
+     "kind": "other",
      "about": "general",
      "text": "He has good experience with this line against Yakovenko.",
      "moves": [
       "a6"
      ],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
     }
    ]
   },

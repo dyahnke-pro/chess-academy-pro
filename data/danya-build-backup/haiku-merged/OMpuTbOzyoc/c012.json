@@ -22,7 +22,7 @@
      "sub": "re-kinded"
     },
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "try",
      "text": "Black is trying Nh7.",
      "moves": [
@@ -37,7 +37,9 @@
        "color": "b",
        "square": "f8"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -45,15 +47,17 @@
    "i": 54,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "board",
      "text": "Black's best is to defend.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
-     "kind": "plan",
+     "kind": "decision-weight",
      "about": "try",
      "text": "The move to play is Nf6.",
      "moves": [
@@ -62,7 +66,9 @@
      "squares": [
       "f6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   },
@@ -74,7 +80,7 @@
    "i": 56,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "decision-weight",
      "about": "try",
      "text": "Nf6 is the move to play.",
      "moves": [
@@ -89,7 +95,9 @@
        "color": "w",
        "square": "e4"
       }
-     ]
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",

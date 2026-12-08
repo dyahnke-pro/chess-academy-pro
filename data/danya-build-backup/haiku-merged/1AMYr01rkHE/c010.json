@@ -22,12 +22,14 @@
      ]
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Describes the opponent as strong, playing at a high level with ease.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },
@@ -57,9 +59,9 @@
      ]
     },
     {
-     "kind": "decision-weight",
+     "kind": "move-purpose",
      "about": "board",
-     "text": "Says the rook on d3 will be replaced by something, but the sentence is cut off.",
+     "text": "He sacrifices the exchange; the rook will be replaced by a monster pawn.",
      "moves": [],
      "squares": [
       "d3"
@@ -70,7 +72,10 @@
        "color": "b",
        "square": "d3"
       }
-     ]
+     ],
+     "textWas": "Says the rook on d3 will be replaced by something, but the sentence is cut off.",
+     "kindWas": "decision-weight",
+     "sub": "fragment-filled"
     }
    ]
   },
@@ -105,9 +110,9 @@
    "i": 65,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "other",
      "about": "board",
-     "text": "Says Qe6 is there to defend something.",
+     "text": "He meant Qe6 to defend, then realises he blundered and gets nervous.",
      "moves": [
       "Qe6"
      ],
@@ -120,7 +125,11 @@
        "color": "b",
        "square": "e6"
       }
-     ]
+     ],
+     "sweep": "cutoff",
+     "textWas": "Says Qe6 is there to defend something.",
+     "sub": "self-assessment",
+     "kindWas": "move-purpose"
     },
     {
      "kind": "other",

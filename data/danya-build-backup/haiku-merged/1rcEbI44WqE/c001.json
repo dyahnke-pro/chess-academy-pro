@@ -1,1 +1,186 @@
-{"moments": [{"i": 6, "ideas": [{"kind": "plan", "about": "try", "text": "Says the classical main line is exd6, and Black then recaptures on d6 with either pawn.", "moves": ["exd6"], "squares": ["d6"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Says the Four Pawns line is ambitious and may be the best way to fight for an advantage.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "Warns that without knowing the line well, White can get crushed in a few moves.", "moves": [], "squares": [], "pieces": []}]}, {"i": 7, "ideas": [{"kind": "opening-name", "about": "general", "text": "Says the idea is attack, and that this is the Four Pawns Attack.", "moves": [], "squares": [], "pieces": []}]}, {"i": 8, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says f4 supports the e5 pawn and goes straight for the attack.", "moves": ["f4"], "squares": ["f4", "e5"], "pieces": [{"piece": "P", "color": "w", "square": "f4"}]}]}, {"i": 9, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says Black takes on e5 with the d-pawn, which is the central response.", "moves": ["dxe5"], "squares": ["e5"], "pieces": [{"piece": "P", "color": "b", "square": "e5"}]}]}, {"i": 10, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Says fxe5 wins back the pawn, but at the cost of development.", "moves": ["fxe5"], "squares": ["e5"], "pieces": [{"piece": "P", "color": "w", "square": "e5"}]}]}, {"i": 11, "ideas": [{"kind": "weakness", "about": "board", "text": "Says White is behind in development, so the centre must be guarded very carefully.", "moves": ["Nc6"], "squares": ["e5", "d4"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Says the automatic Nf3 is a serious inaccuracy because of Bg4.", "moves": ["Nf3", "Bg4"], "squares": ["f3", "g4"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Says c5 would give up the strong outpost on d5, creating a gaping hole in the centre.", "moves": ["c5"], "squares": ["c5", "d5"], "pieces": []}, {"kind": "plan", "about": "board", "text": "Says the next task is to find a different way to defend e4.", "moves": [], "squares": ["e4"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "Says the classical main line is exd6, and Black then recaptures on d6 with either pawn.",
+     "moves": [
+      "exd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the Four Pawns line is ambitious and may be the best way to fight for an advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Warns that without knowing the line well, White can get crushed in a few moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Says the idea is attack, and that this is the Four Pawns Attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says f4 supports the e5 pawn and goes straight for the attack.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Black takes on e5 with the d-pawn, which is the central response.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says fxe5 wins back the pawn, but at the cost of development.",
+     "moves": [
+      "fxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says White is behind in development, so the centre must be guarded very carefully.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "e5",
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says the automatic Nf3 is a serious inaccuracy because of Bg4.",
+     "moves": [
+      "Nf3",
+      "Bg4"
+     ],
+     "squares": [
+      "f3",
+      "g4"
+     ],
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says c5 would give up the strong outpost on d5, creating a gaping hole in the centre.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5",
+      "d5"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the next task is to find a different way to defend e4.",
+     "moves": [],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

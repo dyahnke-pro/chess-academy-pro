@@ -4,7 +4,7 @@
    "i": 123,
    "ideas": [
     {
-     "kind": "decision-weight",
+     "kind": "weakness",
      "about": "general",
      "text": "Says the Black c5 pawn is weak, and White can pick it off with the bishop to e3.",
      "moves": [
@@ -14,7 +14,9 @@
       "e3",
       "c5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
      "kind": "why-not-move",
@@ -34,12 +36,14 @@
      "sub": "re-kinded"
     },
     {
-     "kind": "decision-weight",
+     "kind": "other",
      "about": "general",
      "text": "Says he underestimated these ideas and the position became very complicated.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
      "kind": "threat-made",

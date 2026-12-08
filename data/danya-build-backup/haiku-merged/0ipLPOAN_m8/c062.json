@@ -4,14 +4,15 @@
    "i": 282,
    "ideas": [
     {
-     "kind": "habit",
+     "kind": "practical",
      "about": "general",
      "text": "Says positions with reversed colours are often hard to remember, but this one is not.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "re-kinded"
+     "sub": "re-kinded",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",
@@ -22,7 +23,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "try",
      "text": "Says the correct move for White is Bf4, which he is double-checking.",
      "moves": [
@@ -31,7 +32,9 @@
      "squares": [
       "f4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",
@@ -141,12 +144,14 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "plan-change",
      "about": "general",
      "text": "Says the plan turned from restraining a pawn to collecting it.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   }

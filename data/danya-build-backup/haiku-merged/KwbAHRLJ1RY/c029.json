@@ -19,12 +19,14 @@
    "i": 110,
    "ideas": [
     {
-     "kind": "opening-name",
+     "kind": "evaluation",
      "about": "general",
      "text": "The Ruy Lopez gave few winning chances, because the opponent played the opening so well.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "opening-name",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

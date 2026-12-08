@@ -4,7 +4,7 @@
    "i": 128,
    "ideas": [
     {
-     "kind": "decision-weight",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Knight to bd7 is inaccurate, because it blocks Black's own bishop.",
      "moves": [
@@ -20,10 +20,12 @@
        "color": "b",
        "square": "b8"
       }
-     ]
+     ],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
-     "kind": "other",
+     "kind": "opening-name",
      "about": "try",
      "text": "Knight to f6 is the main line.",
      "moves": [
@@ -34,7 +36,8 @@
      ],
      "pieces": [],
      "kindWas": "other",
-     "sub": "theory-popularity"
+     "sub": "theory-popularity",
+     "sweep": "rekind"
     }
    ]
   },
@@ -42,7 +45,7 @@
    "i": 129,
    "ideas": [
     {
-     "kind": "other",
+     "kind": "opening-name",
      "about": "try",
      "text": "Bishop to d7 is the theoretical move; he would have taken and then castled.",
      "moves": [
@@ -53,7 +56,8 @@
      ],
      "pieces": [],
      "kindWas": "other",
-     "sub": "theory-popularity"
+     "sub": "theory-popularity",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",
@@ -64,24 +68,28 @@
      "pieces": []
     },
     {
-     "kind": "weakness",
+     "kind": "principle",
      "about": "general",
      "text": "In an isolated queen's pawn position, the key question is who controls the square in front of the pawn.",
      "moves": [],
      "squares": [
       "d5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "weakness",
+     "sweep": "rekind"
     },
     {
-     "kind": "plan",
+     "kind": "evaluation",
      "about": "general",
      "text": "White controls the square in front of the pawn, so White is in charge.",
      "moves": [],
      "squares": [
       "d5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   }

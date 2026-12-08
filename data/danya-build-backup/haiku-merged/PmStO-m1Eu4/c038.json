@@ -4,7 +4,7 @@
    "i": 125,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "evaluation",
      "about": "board",
      "text": "E6 is very logical here.",
      "moves": [
@@ -13,7 +13,9 @@
      "squares": [
       "e6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -92,14 +94,16 @@
      "checked": "fixed"
     },
     {
-     "kind": "tactic-missed",
+     "kind": "decision-weight",
      "about": "try",
      "text": "He should have played knight to e5 there, and did not.",
      "moves": [],
      "squares": [
       "e5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "tactic-missed",
+     "sweep": "rekind"
     }
    ]
   }

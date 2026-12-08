@@ -1,1 +1,110 @@
-{"moments": [{"i": 0, "ideas": [{"kind": "principle", "about": "general", "text": "Keep activating your pieces.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}]}, {"i": 1, "ideas": [{"kind": "move-purpose", "about": "board", "text": "He recommends playing d4 here as the set-up he wants.", "moves": ["d4"], "squares": ["d4"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 2, "ideas": [{"kind": "history", "about": "general", "text": "He has mostly been playing e4 lately, so this d4 setup is a change for him.", "moves": ["e4"], "squares": ["e4"], "pieces": []}]}, {"i": 3, "ideas": [{"kind": "opening-name", "about": "general", "text": "This is the Queen's Gambit, and Black's reply is a declining defence.", "moves": ["c4", "c6"], "squares": ["c4", "c6"], "pieces": []}, {"kind": "opening-name", "about": "general", "text": "After e6 this is the Queen's Gambit Declined, while c6 is a different way of declining.", "moves": ["e6", "c6"], "squares": ["e6", "c6"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 4, "ideas": [{"kind": "opening-name", "about": "general", "text": "The c6 and d5 setup with Nc3 is called the Slav.", "moves": ["Nc3"], "squares": ["c3"], "pieces": []}]}, {"i": 5, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Keep activating your pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He recommends playing d4 here as the set-up he wants.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He has mostly been playing e4 lately, so this d4 setup is a change for him.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This is the Queen's Gambit, and Black's reply is a declining defence.",
+     "moves": [
+      "c4",
+      "c6"
+     ],
+     "squares": [
+      "c4",
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "After e6 this is the Queen's Gambit Declined, while c6 is a different way of declining.",
+     "moves": [
+      "e6",
+      "c6"
+     ],
+     "squares": [
+      "e6",
+      "c6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The c6 and d5 setup with Nc3 is called the Slav.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "ideas": []
+  }
+ ]
+}

@@ -4,7 +4,7 @@
    "i": 73,
    "ideas": [
     {
-     "kind": "pawn-break",
+     "kind": "evaluation",
      "about": "board",
      "text": "After cxd6, the pawn structure is balanced: White gets a queenside majority and Black gets a central majority.",
      "moves": [
@@ -15,7 +15,9 @@
       "c4",
       "d4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "pawn-break",
+     "sweep": "rekind"
     }
    ]
   },
@@ -63,7 +65,7 @@
    "i": 78,
    "ideas": [
     {
-     "kind": "pawn-break",
+     "kind": "opening-name",
      "about": "board",
      "text": "f4 is the principled move here.",
      "moves": [
@@ -78,10 +80,12 @@
        "color": "w",
        "square": "f4"
       }
-     ]
+     ],
+     "kindWas": "pawn-break",
+     "sweep": "rekind"
     },
     {
-     "kind": "pawn-break",
+     "kind": "plan",
      "about": "try",
      "text": "After dxe5, fxe5 follows.",
      "moves": [
@@ -91,7 +95,9 @@
      "squares": [
       "e5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "pawn-break",
+     "sweep": "rekind"
     }
    ]
   }

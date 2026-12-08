@@ -49,14 +49,15 @@
      "pieces": []
     },
     {
-     "kind": "other",
+     "kind": "other-game",
      "about": "general",
      "text": "Another example is a 2400-rated game against Judit Polgar's sister.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "story-history"
+     "sub": "story-history",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",

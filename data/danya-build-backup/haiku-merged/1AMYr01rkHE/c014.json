@@ -1,1 +1,54 @@
-{"moments": [{"i": 84, "ideas": []}, {"i": 85, "ideas": []}, {"i": 86, "ideas": []}, {"i": 87, "ideas": []}, {"i": 88, "ideas": [{"kind": "evaluation", "about": "board", "text": "Says Rb7 is another really good move by White.", "moves": ["Rb7"], "squares": ["b7"], "pieces": []}]}, {"i": 89, "ideas": [{"kind": "practical", "about": "general", "text": "Says the opponent might be beating him here.", "moves": ["Qf4"], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 84,
+   "ideas": []
+  },
+  {
+   "i": 85,
+   "ideas": []
+  },
+  {
+   "i": 86,
+   "ideas": []
+  },
+  {
+   "i": 87,
+   "ideas": []
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Rb7 is another really good move by White.",
+     "moves": [
+      "Rb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says the opponent might be beating him here.",
+     "moves": [
+      "Qf4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

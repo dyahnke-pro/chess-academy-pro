@@ -26,7 +26,7 @@
      "pieces": []
     },
     {
-     "kind": "threat-made",
+     "kind": "other",
      "about": "try",
      "text": "After a4 the opponent would panic and play Nc4.",
      "moves": [
@@ -38,7 +38,9 @@
       "c4"
      ],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "threat-made",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",
@@ -105,13 +107,15 @@
      "pieces": []
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He calls the opponent good and competent.",
      "moves": [],
      "squares": [],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   }

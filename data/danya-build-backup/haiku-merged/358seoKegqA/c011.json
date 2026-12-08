@@ -99,7 +99,7 @@
      "checked": "fixed"
     },
     {
-     "kind": "move-purpose",
+     "kind": "other",
      "about": "try",
      "text": "He expects Black's bishop to go to e8.",
      "moves": [
@@ -108,7 +108,9 @@
      "squares": [
       "e8"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "why-not-move",

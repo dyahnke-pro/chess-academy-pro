@@ -53,13 +53,15 @@
      "checked": "added-by-checker"
     },
     {
-     "kind": "principle",
+     "kind": "threat-answered",
      "about": "board",
      "text": "The side he plays is not afraid of the knight trick, since its pieces give perfect support.",
      "moves": [],
      "squares": [],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "principle",
+     "sweep": "rekind"
     }
    ]
   },

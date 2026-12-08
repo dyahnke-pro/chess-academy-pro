@@ -1,1 +1,68 @@
-{"moments": [{"i": 73, "ideas": [{"kind": "practical", "about": "general", "text": "He says he plays tactically against this opponent, who always seems to play very well.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "board", "text": "He wants space for the knight here.", "moves": [], "squares": [], "pieces": []}, {"kind": "threat-answered", "about": "general", "text": "He is trying to avoid getting checkmated.", "moves": [], "squares": [], "pieces": []}]}, {"i": 74, "ideas": [{"kind": "evaluation", "about": "board", "text": "He says he may actually be winning on the board.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says he is playing nervously, and catching up to Sasha is brutal.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He says he wants Sasha to win this one, because Sasha deserves it.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he plays tactically against this opponent, who always seems to play very well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He wants space for the knight here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "general",
+     "text": "He is trying to avoid getting checkmated.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he may actually be winning on the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he is playing nervously, and catching up to Sasha is brutal.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he wants Sasha to win this one, because Sasha deserves it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

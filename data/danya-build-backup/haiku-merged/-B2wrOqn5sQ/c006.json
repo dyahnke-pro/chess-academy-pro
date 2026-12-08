@@ -1,1 +1,104 @@
-{"moments": [{"i": 24, "ideas": [{"kind": "threat-made", "about": "try", "text": "If White castles, something is left hanging.", "moves": ["O-O"], "squares": [], "pieces": []}, {"kind": "plan", "about": "board", "text": "Black should play Bd7 now, then Nf6.", "moves": ["Bd7", "Nf6"], "squares": ["d7", "f6"], "pieces": [{"piece": "N", "color": "b", "square": "g8"}]}, {"kind": "evaluation", "about": "board", "text": "Black is still fine here.", "moves": [], "squares": [], "pieces": []}]}, {"i": 25, "ideas": [{"kind": "tactic-found", "about": "try", "text": "A queen move with tempo is an easy one to find, and he says the opponent will not miss it.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "threat-made", "about": "board", "text": "Says a knight is still pinned.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "The bishop move is not great; the player misses the point.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Nf6 and e6 are underrated for Black.", "moves": ["Nf6", "e6"], "squares": ["f6", "e6"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Develop your pieces first, before anything else.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If White castles, a pawn is left hanging; White needs to defend the pawn first.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "sweep": "cutoff",
+     "textWas": "If White castles, something is left hanging.",
+     "sub": "fragment-filled"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should play Bd7 now, then Nf6.",
+     "moves": [
+      "Bd7",
+      "Nf6"
+     ],
+     "squares": [
+      "d7",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g8"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is still fine here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A queen move with tempo is an easy one to find, and he says the opponent will not miss it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says a knight is still pinned.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The bishop move is not great; the player misses the point.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nf6 and e6 are underrated for Black.",
+     "moves": [
+      "Nf6",
+      "e6"
+     ],
+     "squares": [
+      "f6",
+      "e6"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Develop your pieces first, before anything else.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

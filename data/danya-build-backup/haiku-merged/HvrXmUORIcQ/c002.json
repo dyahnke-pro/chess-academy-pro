@@ -1,1 +1,135 @@
-{"moments": [{"i": 11, "ideas": [{"kind": "plan", "about": "board", "text": "He will simply bring the king back to e8.", "moves": ["Ke8"], "squares": ["e8"], "pieces": [{"piece": "K", "color": "b", "square": "e7"}]}]}, {"i": 12, "ideas": [{"kind": "plan", "about": "board", "text": "After Bg7 the manual castle is only two steps away.", "moves": ["Bg7"], "squares": ["g7"], "pieces": [{"piece": "B", "color": "b", "square": "g7"}]}]}, {"i": 13, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Rook to f8 is ruled out, since it would block the king's route to f8.", "moves": ["Rf8"], "squares": ["f8"], "pieces": []}, {"kind": "plan", "about": "try", "text": "The rook should go to e8 instead.", "moves": ["Re8"], "squares": ["e8"], "pieces": []}]}, {"i": 14, "ideas": [{"kind": "plan", "about": "board", "text": "Re8 completes the first step of the manual castle.", "moves": ["Re8"], "squares": ["e8"], "pieces": [{"piece": "R", "color": "b", "square": "e8"}]}]}, {"i": 15, "ideas": [{"kind": "king-safety", "about": "board", "text": "The king reaches f8 for safety.", "moves": ["Kf8"], "squares": ["f8"], "pieces": [{"piece": "K", "color": "b", "square": "f8"}]}]}, {"i": 16, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "He will simply bring the king back to e8.",
+     "moves": [
+      "Ke8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "After Bg7 the manual castle is only two steps away.",
+     "moves": [
+      "Bg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rook to f8 is ruled out, since it would block the king's route to f8.",
+     "moves": [
+      "Rf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The rook should go to e8 instead.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Re8 completes the first step of the manual castle.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The king reaches f8 for safety.",
+     "moves": [
+      "Kf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "f8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": []
+  }
+ ]
+}

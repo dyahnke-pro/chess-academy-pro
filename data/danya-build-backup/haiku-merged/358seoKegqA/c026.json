@@ -1,1 +1,118 @@
-{"moments": [{"i": 111, "ideas": [{"kind": "evaluation", "about": "try", "text": "If White can play c6, the position may still be holdable.", "moves": ["c6"], "squares": ["c6"], "pieces": [{"piece": "P", "color": "w", "square": "c5"}]}]}, {"i": 112, "ideas": [{"kind": "evaluation", "about": "general", "text": "A GM should be able to beat him here, but he says the game is far from over.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Rd2 and Rb2 look bad, while Rd3 lets the rook step back and clear a square.", "moves": ["Rd2", "Rb2", "Rd3"], "squares": ["d2", "b2", "d3"], "pieces": [{"piece": "R", "color": "w", "square": "d4"}], "boardCheck": "needs-screen"}, {"kind": "principle", "about": "general", "text": "He cannot give away a second pawn, because that would allow connected passed pawns and end the game.", "moves": [], "squares": [], "pieces": []}]}, {"i": 113, "ideas": [{"kind": "evaluation", "about": "general", "text": "He says the game is over.", "moves": [], "squares": [], "pieces": []}]}, {"i": 114, "ideas": []}, {"i": 115, "ideas": [{"kind": "practical", "about": "try", "text": "Rg3 is a trap he laid, though he does not expect Black to fall for it.", "moves": ["Rg3"], "squares": ["g3"], "pieces": [{"piece": "R", "color": "w", "square": "d4"}], "boardCheck": "needs-screen"}]}, {"i": 116, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If White can play c6, the position may still be holdable.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "A GM should be able to beat him here, but he says the game is far from over.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rd2 and Rb2 look bad, while Rd3 lets the rook step back and clear a square.",
+     "moves": [
+      "Rd2",
+      "Rb2",
+      "Rd3"
+     ],
+     "squares": [
+      "d2",
+      "b2",
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "He cannot give away a second pawn, because that would allow connected passed pawns and end the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the game is over.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": []
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "Rg3 is a trap he laid, though he does not expect Black to fall for it.",
+     "moves": [
+      "Rg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 116,
+   "ideas": []
+  }
+ ]
+}

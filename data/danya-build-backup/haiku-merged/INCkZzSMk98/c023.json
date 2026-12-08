@@ -71,7 +71,7 @@
      "pieces": []
     },
     {
-     "kind": "habit",
+     "kind": "other",
      "about": "general",
      "text": "He missed this, played Nd2, and that left the bishop on e2 hanging.",
      "moves": [
@@ -81,7 +81,9 @@
       "d2",
       "e2"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
     }
    ]
   }

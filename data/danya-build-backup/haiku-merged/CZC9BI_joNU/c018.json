@@ -1,1 +1,114 @@
-{"moments": [{"i": 70, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black is up two pawns, which he says is the result of playing f6.", "moves": ["f6"], "squares": ["f6"], "pieces": [], "checked": "fixed"}, {"kind": "habit", "about": "general", "text": "You never play f6, and he says the two-pawn lead is the result of playing f6.", "moves": ["f6"], "squares": ["f6"], "pieces": [], "checked": "fixed"}, {"kind": "principle", "about": "general", "text": "Taking with the f-pawn on e3 is a positional move, not a crazy tactical one.", "moves": ["fxe3"], "squares": ["f3"], "pieces": [], "checked": "fixed"}, {"kind": "threat-made", "about": "board", "text": "Black threatens to win another pawn.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}, {"kind": "tactic-found", "about": "try", "text": "If the opponent plays a5, b4 answers it, so there was nothing he could have done.", "moves": ["a5", "b4"], "squares": ["a5", "b4"], "pieces": [], "checked": "added-by-checker"}, {"kind": "evaluation", "about": "board", "text": "Black's centre remains as solid as ever.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 71, "ideas": [{"kind": "plan", "about": "try", "text": "Locking the centre with d5 is reasonable, though it leaves Black's own pieces very passive.", "moves": ["d5"], "squares": ["d5"], "pieces": [], "checked": "fixed"}, {"kind": "weakness", "about": "board", "text": "D5 blocks Black's own pieces behind Black's own pawns.", "moves": ["d5"], "squares": ["d5"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is up two pawns, which he says is the result of playing f6.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "You never play f6, and he says the two-pawn lead is the result of playing f6.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "habit",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Taking with the f-pawn on e3 is a positional move, not a crazy tactical one.",
+     "moves": [
+      "fxe3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black threatens to win another pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the opponent plays a5, b4 answers it, so there was nothing he could have done.",
+     "moves": [
+      "a5",
+      "b4"
+     ],
+     "squares": [
+      "a5",
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's centre remains as solid as ever.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Locking the centre with d5 is reasonable, though it leaves Black's own pieces very passive.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "D5 blocks Black's own pieces behind Black's own pawns.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

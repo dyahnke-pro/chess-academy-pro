@@ -75,12 +75,14 @@
    "i": 123,
    "ideas": [
     {
-     "kind": "tactic-found",
+     "kind": "plan",
      "about": "try",
      "text": "He will try to set up a checkmate.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

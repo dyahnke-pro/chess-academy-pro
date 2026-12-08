@@ -1,1 +1,42 @@
-{"moments": [{"i": 89, "ideas": [{"kind": "practical", "about": "general", "text": "Players who avoid theory and then switch openings go through growing pains, but they are rewarded once they get through them.", "moves": [], "squares": [], "pieces": []}, {"kind": "weakness", "about": "general", "text": "He admits his own games skip the experience of playing bad positions and recovering, and that is a gap he does not cover.", "moves": [], "squares": [], "pieces": []}]}, {"i": 90, "ideas": [{"kind": "plan", "about": "general", "text": "He may add lessons on getting out of bad positions in future.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Players who avoid theory and then switch openings go through growing pains, but they are rewarded once they get through them.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He admits his own games skip the experience of playing bad positions and recovering, and that is a gap he does not cover.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "weakness",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He may add lessons on getting out of bad positions in future.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

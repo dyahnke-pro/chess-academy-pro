@@ -4,7 +4,7 @@
    "i": 132,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "piece-square",
      "about": "board",
      "text": "Bishop on b2 is strong on the long diagonal, and it is still fine if Black does not take on b4.",
      "moves": [
@@ -19,7 +19,9 @@
        "color": "w",
        "square": "b2"
       }
-     ]
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "practical",
@@ -68,7 +70,7 @@
      ]
     },
     {
-     "kind": "plan",
+     "kind": "move-purpose",
      "about": "board",
      "text": "Bishop to b2 is a prophylactic move that discourages Black from using the long diagonal.",
      "moves": [
@@ -83,7 +85,9 @@
        "color": "w",
        "square": "b2"
       }
-     ]
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "why-not-move",

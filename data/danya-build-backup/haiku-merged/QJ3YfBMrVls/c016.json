@@ -1,1 +1,74 @@
-{"moments": [{"i": 80, "ideas": [{"kind": "why-not-move", "about": "general", "text": "Bc4 does not work the same way against the Sicilian as in the Italian.", "moves": ["Bc4"], "squares": [], "pieces": []}]}, {"i": 81, "ideas": []}, {"i": 82, "ideas": []}, {"i": 83, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Black can challenge the bishop with e6, he says.", "moves": ["e6"], "squares": [], "pieces": [{"piece": "B", "color": "w", "square": "c4"}]}]}, {"i": 84, "ideas": []}, {"i": 85, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Black can also play d5 here.", "moves": ["d5"], "squares": ["d5"], "pieces": [], "checked": "fixed"}]}]}
+{
+ "moments": [
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Bc4 does not work the same way against the Sicilian as in the Italian.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": []
+  },
+  {
+   "i": 82,
+   "ideas": []
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black can challenge the bishop with e6, he says.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": []
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can also play d5 here.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

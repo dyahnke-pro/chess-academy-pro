@@ -99,7 +99,7 @@
    "i": 68,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "He chooses to start with e4.",
      "moves": [
@@ -108,7 +108,9 @@
      "squares": [
       "e4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

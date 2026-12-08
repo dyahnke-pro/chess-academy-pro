@@ -119,7 +119,8 @@
      ],
      "squares": [],
      "pieces": [],
-     "checked": "fixed"
+     "checked": "fixed",
+     "sweep": "ambiguous:practical"
     }
    ]
   },
@@ -127,7 +128,7 @@
    "i": 176,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "opening-name",
      "about": "general",
      "text": "Nc3 is a standard White setup.",
      "moves": [
@@ -136,7 +137,9 @@
      "squares": [
       "c3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

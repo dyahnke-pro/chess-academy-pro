@@ -29,7 +29,7 @@
      ]
     },
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "Capturing on d4 is the other option White has here.",
      "moves": [
@@ -44,7 +44,9 @@
        "color": "b",
        "square": "d4"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -135,7 +137,7 @@
    "i": 135,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "Knight to c3 comes to mind, to speed up getting the knight to one of the key squares while keeping the other knight out of play.",
      "moves": [
@@ -150,7 +152,9 @@
        "color": "w",
        "square": "b1"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -198,7 +202,7 @@
    "i": 136,
    "ideas": [
     {
-     "kind": "principle",
+     "kind": "decision-weight",
      "about": "try",
      "text": "Taking on d4 is not a bad idea, but as a matter of principle he wants to leave the knight on d4 for as long as possible.",
      "moves": [
@@ -213,7 +217,9 @@
        "color": "b",
        "square": "d4"
       }
-     ]
+     ],
+     "kindWas": "principle",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",

@@ -1,1 +1,32 @@
-{"moments": [{"i": 215, "ideas": [{"kind": "tactic-missed", "about": "try", "text": "Black shouldn't have taken with the knight.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "evaluation", "about": "board", "text": "White is better, but Black could have held with accurate defence.", "moves": [], "squares": [], "pieces": []}]}, {"i": 216, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 215,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black shouldn't have taken with the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "tactic-missed",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is better, but Black could have held with accurate defence.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 216,
+   "ideas": []
+  }
+ ]
+}

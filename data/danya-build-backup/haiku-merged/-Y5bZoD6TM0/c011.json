@@ -35,14 +35,16 @@
      "pieces": []
     },
     {
-     "kind": "principle",
+     "kind": "move-purpose",
      "about": "try",
      "text": "Says Nd7 avoids playing into White's hands by offering a bishop exchange.",
      "moves": [
       "Nd7"
      ],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
     }
    ]
   },

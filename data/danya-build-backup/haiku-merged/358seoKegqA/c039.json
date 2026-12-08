@@ -1,1 +1,142 @@
-{"moments": [{"i": 172, "ideas": [{"kind": "plan", "about": "board", "text": "White plans Be3 and queenside castling.", "moves": ["Be3"], "squares": ["e3"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Be2 is an obscure move, and he doubts the opponent knows it well.", "moves": ["Be2"], "squares": ["e2"], "pieces": [], "checked": "fixed"}, {"kind": "evaluation", "about": "board", "text": "Black's h6 is a good move, and White struggles to equalize after Bg5.", "moves": ["h6", "Bg5"], "squares": ["h6", "g5"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "Nh5 was not intuitive to him, since Black ends up with a bad bishop.", "moves": ["Nh5"], "squares": ["h5"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He calls the opponent's setup with f6, c6, Nc6, Nf3, Be7 and castling very normal and instructive.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 173, "ideas": [{"kind": "evaluation", "about": "board", "text": "The knight coming to f4 is a very strong idea.", "moves": ["Nf4"], "squares": ["f4"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "g3 was played out of desperation, fearing the knight coming to f4.", "moves": ["g3"], "squares": ["g3"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "The engine's top moves Bd3 and Be4 would have kept equality.", "moves": ["Bd3", "Be4"], "squares": ["d3", "e4"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "After Nf4 and Bb7, Qe7, White is probably already slightly worse.", "moves": ["Nf4", "Bb7", "Qe7"], "squares": ["f4"], "pieces": [], "checked": "added-by-checker"}, {"kind": "evaluation", "about": "board", "text": "According to the engine, g3 is the second-best move.", "moves": ["g3"], "squares": ["g3"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 172,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White plans Be3 and queenside castling.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Be2 is an obscure move, and he doubts the opponent knows it well.",
+     "moves": [
+      "Be2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's h6 is a good move, and White struggles to equalize after Bg5.",
+     "moves": [
+      "h6",
+      "Bg5"
+     ],
+     "squares": [
+      "h6",
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Nh5 was not intuitive to him, since Black ends up with a bad bishop.",
+     "moves": [
+      "Nh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls the opponent's setup with f6, c6, Nc6, Nf3, Be7 and castling very normal and instructive.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 173,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The knight coming to f4 is a very strong idea.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "g3 was played out of desperation, fearing the knight coming to f4.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The engine's top moves Bd3 and Be4 would have kept equality.",
+     "moves": [
+      "Bd3",
+      "Be4"
+     ],
+     "squares": [
+      "d3",
+      "e4"
+     ],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Nf4 and Bb7, Qe7, White is probably already slightly worse.",
+     "moves": [
+      "Nf4",
+      "Bb7",
+      "Qe7"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "According to the engine, g3 is the second-best move.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

@@ -91,12 +91,14 @@
      "pieces": []
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He knows this type of idea well, so it was easier for him to spot.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
      "kind": "decision-weight",

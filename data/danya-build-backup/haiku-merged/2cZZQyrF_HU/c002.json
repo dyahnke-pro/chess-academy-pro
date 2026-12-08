@@ -1,1 +1,89 @@
-{"moments": [{"i": 12, "ideas": [{"kind": "move-purpose", "about": "board", "text": "He gives the queen already being out as a reason for Bg5.", "moves": ["Bg5"], "squares": ["g5"], "pieces": []}]}, {"i": 13, "ideas": [{"kind": "plan", "about": "try", "text": "Getting out of d1, castling queenside is the principled path.", "moves": ["O-O-O"], "squares": ["c1", "d1"], "pieces": []}]}, {"i": 14, "ideas": [{"kind": "plan", "about": "board", "text": "After castling queenside, White can steamroll Black on the kingside and in the centre.", "moves": ["O-O-O"], "squares": [], "pieces": []}]}, {"i": 15, "ideas": [{"kind": "threat-made", "about": "board", "text": "c5 attacks the queen on d4, and it is a very common move at this level.", "moves": ["c5"], "squares": ["c5", "d4"], "pieces": []}, {"kind": "habit", "about": "general", "text": "Don't rush into a move; the question of where to put the queen already contains the seeds of a mistake.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "The best move is not a queen move, he says.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He gives the queen already being out as a reason for Bg5.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Getting out of d1, castling queenside is the principled path.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [
+      "c1",
+      "d1"
+     ],
+     "pieces": [],
+     "sweep": "ambiguous:king-safety"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "After castling queenside, White can steamroll Black on the kingside and in the centre.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "c5 attacks the queen on d4, and it is a very common move at this level.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5",
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Don't rush into a move; the question of where to put the queen already contains the seeds of a mistake.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The best move is not a queen move, he says.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

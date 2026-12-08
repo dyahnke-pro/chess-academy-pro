@@ -1,1 +1,124 @@
-{"moments": [{"i": 33, "ideas": []}, {"i": 34, "ideas": []}, {"i": 35, "ideas": [{"kind": "opening-name", "about": "general", "text": "This is a traditional Queen's Gambit setup, which Black will play.", "moves": ["Nf3"], "squares": ["f3"], "pieces": [{"piece": "N", "color": "w", "square": "f3"}]}]}, {"i": 36, "ideas": [{"kind": "evaluation", "about": "board", "text": "Nf6 is the original solid choice.", "moves": ["Nf6"], "squares": ["f6"], "pieces": [{"piece": "N", "color": "b", "square": "f6"}]}]}, {"i": 37, "ideas": [{"kind": "opening-name", "about": "board", "text": "g3 avoids the Queen's Gambit.", "moves": ["g3"], "squares": ["g3"], "pieces": [{"piece": "P", "color": "w", "square": "g3"}]}, {"kind": "evaluation", "about": "board", "text": "g3 is not particularly dangerous.", "moves": ["g3"], "squares": ["g3"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "In the Queen's Gambit Declined, e6 is tempting in this position.", "moves": ["e6"], "squares": ["e6"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Because White does not challenge the centre right away, it allows Black something.", "moves": ["g3"], "squares": ["d5"], "pieces": []}]}, {"i": 38, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": []
+  },
+  {
+   "i": 34,
+   "ideas": []
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This is a traditional Queen's Gambit setup, which Black will play.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nf6 is the original solid choice.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "g3 avoids the Queen's Gambit.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "g3"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "g3 is not particularly dangerous.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "In the Queen's Gambit Declined, e6 is tempting in this position.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Because g3 does not challenge the centre at once, Black can bring the bishop to f5, much as in the Caro-Kann.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "sweep": "cutoff",
+     "textWas": "Because White does not challenge the centre right away, it allows Black something.",
+     "sub": "fragment-filled"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": []
+  }
+ ]
+}

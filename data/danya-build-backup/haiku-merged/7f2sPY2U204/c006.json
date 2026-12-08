@@ -110,7 +110,7 @@
    "i": 39,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "endgame-technique",
      "about": "board",
      "text": "Black must bring the king into the picture.",
      "moves": [
@@ -125,7 +125,9 @@
        "color": "b",
        "square": "f7"
       }
-     ]
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",
@@ -168,14 +170,15 @@
    "i": 41,
    "ideas": [
     {
-     "kind": "other",
+     "kind": "principle",
      "about": "board",
-     "text": "He says the position is treated as a middlegame, though the sentence is cut off.",
+     "text": "He treats the position as a middlegame because the same ideas apply.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "fragment-filled",
+     "textWas": "He says the position is treated as a middlegame, though the sentence is cut off."
     }
    ]
   }

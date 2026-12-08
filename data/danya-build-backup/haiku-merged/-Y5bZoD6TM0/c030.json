@@ -1,1 +1,109 @@
-{"moments": [{"i": 84, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Nf3 check looks tempting but fails: after the bishop takes on f3, the e-pawn and then the queen recapture there.", "moves": ["Nf3", "Bxf3", "exf3", "Qxf3"], "squares": ["f3"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Black has huge piece activity and light-square weaknesses in White's camp to exploit.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "Pause and ask what you would play with the Black pieces here before reading on.", "moves": [], "squares": [], "pieces": []}]}, {"i": 85, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Re1 is tempting, but White blockades with Qg2 or Qd3 and the attack dead-ends.", "moves": ["Re1", "Qg2", "Qd3"], "squares": ["e1", "g2", "d3"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Nf3 and Ng4 both nearly work, but White has just enough to keep the knight away.", "moves": ["Nf3", "Ng4"], "squares": ["f3", "g4"], "pieces": []}, {"kind": "habit", "about": "general", "text": "Look at the side of the board the attack is not on and ask which piece is not joining.", "moves": [], "squares": [], "pieces": []}, {"kind": "piece-square", "about": "board", "text": "Black's bishop on c8 is the piece not taking part in the attack.", "moves": [], "squares": ["c8"], "pieces": [{"piece": "B", "color": "b", "square": "c8"}]}, {"kind": "plan", "about": "board", "text": "Once that bishop is noticed, the bishop move he names comes naturally.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nf3 check looks tempting but fails: after the bishop takes on f3, the e-pawn and then the queen recapture there.",
+     "moves": [
+      "Nf3",
+      "Bxf3",
+      "exf3",
+      "Qxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black has huge piece activity and light-square weaknesses in White's camp to exploit.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Pause and ask what you would play with the Black pieces here before reading on.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Re1 is tempting, but White blockades with Qg2 or Qd3 and the attack dead-ends.",
+     "moves": [
+      "Re1",
+      "Qg2",
+      "Qd3"
+     ],
+     "squares": [
+      "e1",
+      "g2",
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nf3 and Ng4 both nearly work, but White has just enough to keep the knight away.",
+     "moves": [
+      "Nf3",
+      "Ng4"
+     ],
+     "squares": [
+      "f3",
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look at the side of the board the attack is not on and ask which piece is not joining.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black's bishop on c8 is the piece not taking part in the attack.",
+     "moves": [],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Once that bishop is noticed, the bishop move he names comes naturally.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

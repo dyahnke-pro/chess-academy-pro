@@ -58,7 +58,7 @@
    "i": 90,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "board",
      "text": "f6 is the move he recommends here.",
      "moves": [
@@ -67,7 +67,9 @@
      "squares": [
       "f6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",
@@ -102,7 +104,7 @@
      "pieces": []
     },
     {
-     "kind": "piece-square",
+     "kind": "weakness",
      "about": "board",
      "text": "The knight on b6 is now a little looser.",
      "moves": [],
@@ -115,7 +117,9 @@
        "color": "b",
        "square": "b6"
       }
-     ]
+     ],
+     "kindWas": "piece-square",
+     "sweep": "rekind"
     },
     {
      "kind": "pawn-break",
@@ -140,7 +144,7 @@
    "i": 93,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "White plays d5 here.",
      "moves": [
@@ -155,7 +159,9 @@
        "color": "w",
        "square": "d5"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "threat-made",

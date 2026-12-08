@@ -29,12 +29,14 @@
      "pieces": []
     },
     {
-     "kind": "weakness",
+     "kind": "habit",
      "about": "general",
      "text": "A reluctance to develop pieces.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "weakness",
+     "sweep": "rekind"
     }
    ]
   },
@@ -50,7 +52,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "evaluation",
      "about": "try",
      "text": "Bd2 is not terrible, but development is the worry.",
      "moves": [
@@ -59,7 +61,9 @@
      "squares": [
       "d2"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

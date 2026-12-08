@@ -1,1 +1,111 @@
-{"moments": [{"i": 14, "ideas": [{"kind": "evaluation", "about": "general", "text": "He says he will get a terrible position and lose if he does not simplify.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "He wants to get his knight back, trade pieces off, and simplify the game.", "moves": ["Ng4"], "squares": ["g4"], "pieces": []}, {"kind": "tactic-missed", "about": "general", "text": "He says he has already blundered in this game.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says this opponent is too strong in middlegames and plays flawlessly.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "He wants to try to trick the opponent with Bb5.", "moves": ["Bb5"], "squares": ["b5"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "He says playing c6 would be not very pleasant for him, and not an advantage.", "moves": ["c6"], "squares": ["c6"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 15, "ideas": [{"kind": "tactic-missed", "about": "board", "text": "He says the opponent blundered a queen, the worst move of the game.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says he is one tempo ahead in time now.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says he has to play for the clock all game long.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says he has won a piece and has confirmed it.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he will get a terrible position and lose if he does not simplify.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He wants to get his knight back, trade pieces off, and simplify the game.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "He says he has already blundered in this game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says this opponent is too strong in middlegames and plays flawlessly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He wants to try to trick the opponent with Bb5.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says playing c6 would be not very pleasant for him, and not an advantage.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He says the opponent blundered a queen, the worst move of the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He says he is one tempo ahead in time now.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he has to play for the clock all game long.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he has won a piece and has confirmed it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

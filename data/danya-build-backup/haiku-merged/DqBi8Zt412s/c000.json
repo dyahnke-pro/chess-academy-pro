@@ -1,1 +1,128 @@
-{"moments": [{"i": 0, "ideas": [{"kind": "practical", "about": "general", "text": "His opponent is rated 1685, so he wants to see how that level plays.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "board", "text": "Plays e4 to start, aiming for another Danish gambit.", "moves": ["e4"], "squares": ["e4"], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He has recently played gambits such as the Danish, Vienna and Scotch.", "moves": [], "squares": [], "pieces": []}]}, {"i": 1, "ideas": []}, {"i": 2, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black's Nc6 is not a bad move, even though the Danish was declined.", "moves": ["Nc6"], "squares": ["c6"], "pieces": []}, {"kind": "opening-name", "about": "board", "text": "This usually transposes to a Nimzowitsch, via Nc6, d4 and e5.", "moves": ["Nc6", "d4", "e5"], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "d5 is strong here, because it comes with tempo.", "moves": ["d5"], "squares": ["d5"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Closing the center this way helps White less than it seems.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "He prefers an open centre.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 3, "ideas": [{"kind": "move-purpose", "about": "board", "text": "dxe5 forces the knight to relocate a second time.", "moves": ["dxe5"], "squares": ["e5"], "pieces": [{"piece": "P", "color": "w", "square": "e5"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "His opponent is rated 1685, so he wants to see how that level plays.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Plays e4 to start, aiming for another Danish gambit.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He has recently played gambits such as the Danish, Vienna and Scotch.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": []
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Nc6 is not a bad move, even though the Danish was declined.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "This usually transposes to a Nimzowitsch, via Nc6, d4 and e5.",
+     "moves": [
+      "Nc6",
+      "d4",
+      "e5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "d5 is strong here, because it comes with tempo.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Closing the center this way helps White less than it seems.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He prefers an open centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "dxe5 forces the knight to relocate a second time.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

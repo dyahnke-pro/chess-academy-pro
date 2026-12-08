@@ -1,1 +1,184 @@
-{"moments": [{"i": 48, "ideas": [{"kind": "move-purpose", "about": "board", "text": "White recaptures on d5 with the bishop.", "moves": ["Bxd5"], "squares": ["d5"], "pieces": [{"piece": "B", "color": "w", "square": "d5"}]}, {"kind": "plan", "about": "try", "text": "Black should retake with the queen to prepare a battery.", "moves": ["Qxd5"], "squares": ["d5"], "pieces": [{"piece": "Q", "color": "b", "square": "d6"}]}]}, {"i": 49, "ideas": [{"kind": "plan", "about": "board", "text": "Qxd5 builds a battery for the future.", "moves": ["Qxd5"], "squares": ["d5", "e4"], "pieces": [{"piece": "Q", "color": "b", "square": "d5"}, {"piece": "N", "color": "b", "square": "e4"}]}, {"kind": "principle", "about": "general", "text": "Chess means playing the short-term game and the long-term game at once.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "If White's queen leaves g4, for example to h4, the circumstances change.", "moves": ["Qh4"], "squares": ["g4", "h4"], "pieces": [{"piece": "Q", "color": "w", "square": "g4"}]}, {"kind": "decision-weight", "about": "board", "text": "There is no downside to taking with the queen.", "moves": ["Qxd5"], "squares": ["d5"], "pieces": []}]}, {"i": 50, "ideas": [{"kind": "plan", "about": "try", "text": "He might also play Nf6.", "moves": ["Nf6"], "squares": ["f6"], "pieces": [{"piece": "N", "color": "b", "square": "e4"}]}]}, {"i": 51, "ideas": [{"kind": "move-purpose", "about": "board", "text": "White's rook goes to f3.", "moves": ["Rf3"], "squares": ["f3"], "pieces": [{"piece": "R", "color": "w", "square": "f3"}]}, {"kind": "why-not-move", "about": "try", "text": "Nf6 is possible, but he sees no point, since it does not attack the rook.", "moves": ["Nf6"], "squares": ["f6", "f3"], "pieces": []}, {"kind": "habit", "about": "general", "text": "Look around for which pieces can be improved and activated.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "White recaptures on d5 with the bishop.",
+     "moves": [
+      "Bxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black should retake with the queen to prepare a battery.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Qxd5 builds a battery for the future.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d5"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Chess means playing the short-term game and the long-term game at once.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White's queen leaves g4, for example to h4, the circumstances change.",
+     "moves": [
+      "Qh4"
+     ],
+     "squares": [
+      "g4",
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g4"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "There is no downside to taking with the queen.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He might also play Nf6.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "White's rook goes to f3.",
+     "moves": [
+      "Rf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nf6 is possible, but he sees no point, since it does not attack the rook.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6",
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look around for which pieces can be improved and activated.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

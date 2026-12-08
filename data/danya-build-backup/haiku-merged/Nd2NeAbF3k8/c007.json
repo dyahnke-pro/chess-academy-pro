@@ -4,7 +4,7 @@
    "i": 29,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "threat-answered",
      "about": "board",
      "text": "Black's Nb4 doesn't change anything.",
      "moves": [
@@ -19,7 +19,9 @@
        "color": "b",
        "square": "b4"
       }
-     ]
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "trade",

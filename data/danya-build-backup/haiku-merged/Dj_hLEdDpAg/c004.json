@@ -148,12 +148,14 @@
      "pieces": []
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Admits this is very high-level thinking.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",
@@ -183,7 +185,7 @@
    "i": 27,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "Plays the simple move ...e6.",
      "moves": [
@@ -198,7 +200,9 @@
        "color": "b",
        "square": "e6"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "habit",

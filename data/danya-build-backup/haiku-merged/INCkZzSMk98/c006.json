@@ -4,7 +4,7 @@
    "i": 35,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "board",
      "text": "He says he has to play the knight to h4.",
      "moves": [
@@ -19,7 +19,9 @@
        "color": "w",
        "square": "h4"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -90,13 +92,15 @@
      "checked": "added-by-checker"
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "The opponent is playing very well.",
      "moves": [],
      "squares": [],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },

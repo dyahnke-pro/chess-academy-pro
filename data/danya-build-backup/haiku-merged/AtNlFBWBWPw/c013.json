@@ -1,1 +1,109 @@
-{"moments": [{"i": 39, "ideas": [{"kind": "principle", "about": "general", "text": "Experience tells you when to break basic principles and when to follow them.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "The opponent is burning clock, with about ten and a half minutes left.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "With Black's f-pawn eliminated, there is one idea he wants to explain in his plan.", "moves": [], "squares": ["f7"], "pieces": []}]}, {"i": 40, "ideas": [{"kind": "decision-weight", "about": "general", "text": "That idea will be much stronger than it would be with the f-pawn still on the board.", "moves": [], "squares": ["f7"], "pieces": []}]}, {"i": 41, "ideas": [{"kind": "threat-made", "about": "board", "text": "Black's c5 attacks the knight on d4.", "moves": ["c5"], "squares": ["c5", "d4"], "pieces": [{"piece": "N", "color": "w", "square": "d4"}, {"piece": "p", "color": "b", "square": "c5"}]}, {"kind": "plan-change", "about": "try", "text": "The earlier claim that c5 would win a piece no longer holds, because the situation has changed.", "moves": ["c5"], "squares": ["c5"], "pieces": []}, {"kind": "plan", "about": "board", "text": "The first task is to move the knight off d4.", "moves": [], "squares": ["d4"], "pieces": [{"piece": "N", "color": "w", "square": "d4"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Experience tells you when to break basic principles and when to follow them.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent is burning clock, with about ten and a half minutes left.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "With Black's f-pawn eliminated, there is one idea he wants to explain in his plan.",
+     "moves": [],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "That idea will be much stronger than it would be with the f-pawn still on the board.",
+     "moves": [],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's c5 attacks the knight on d4.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      },
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "c5"
+      }
+     ]
+    },
+    {
+     "kind": "plan-change",
+     "about": "try",
+     "text": "The earlier claim that c5 would win a piece no longer holds, because the situation has changed.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The first task is to move the knight off d4.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,94 @@
-{"moments": [{"i": 42, "ideas": [{"kind": "tactic-missed", "about": "general", "text": "He blundered when he was completely winning, and calls it pathetic.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He will try something sharp now, since doing what he did before is not the answer.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He says Terry always beats him, and that Terry's style makes him blunder.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He must rebuild his winning streak quickly, because Bortnick is catching up.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He calls the opponent good but very beatable.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He decides to play more aggressively, but carefully.", "moves": [], "squares": [], "pieces": []}]}, {"i": 43, "ideas": [{"kind": "tactic-missed", "about": "board", "text": "He says he keeps missing the only move that wins, several times over.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "He says this wins through Anastasia's mate, a pattern you rarely get in real chess, though he does not yet know exactly how.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says he will play quickly.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "He blundered when he was completely winning, and calls it pathetic.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He will try something sharp now, since doing what he did before is not the answer.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says Terry always beats him, and that Terry's style makes him blunder.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He must rebuild his winning streak quickly, because Bortnick is catching up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He calls the opponent good but very beatable.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He decides to play more aggressively, but carefully.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He says he keeps missing the only move that wins, several times over.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He says this wins through Anastasia's mate, a pattern you rarely get in real chess, though he does not yet know exactly how.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he will play quickly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

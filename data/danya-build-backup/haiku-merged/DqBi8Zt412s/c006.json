@@ -1,1 +1,121 @@
-{"moments": [{"i": 20, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Kd1 opens the attack on the queen and the e-file.", "moves": ["Kd1"], "squares": ["d1", "e-file"], "pieces": []}, {"kind": "plan", "about": "board", "text": "The plan is a race to bring a rook onto the e-file.", "moves": [], "squares": ["e1"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "A rook reaching the e-file would be decisive for White.", "moves": [], "squares": [], "pieces": []}, {"kind": "king-safety", "about": "try", "text": "Black will have a hard time castling short.", "moves": ["O-O"], "squares": [], "pieces": []}, {"kind": "weakness", "about": "try", "text": "If the attack fails, the White king will be weak.", "moves": [], "squares": ["d1"], "pieces": [{"piece": "K", "color": "w", "square": "d1"}]}]}, {"i": 21, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Taking the dark-squared bishop is an important gain.", "moves": ["Bxc3"], "squares": ["c3"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Recapturing with the pawn is too risky.", "moves": ["bxc3"], "squares": ["c3"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "Recapturing with the queen is the choice he prefers.", "moves": ["Qxc3"], "squares": ["c3"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "Black could chase the queen with Nf5.", "moves": ["Nf5"], "squares": ["f5"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Kd1 opens the attack on the queen and the e-file.",
+     "moves": [
+      "Kd1"
+     ],
+     "squares": [
+      "d1",
+      "e-file"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The plan is a race to bring a rook onto the e-file.",
+     "moves": [],
+     "squares": [
+      "e1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A rook reaching the e-file would be decisive for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Black will have a hard time castling short.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "If the attack fails, the White king will be weak.",
+     "moves": [],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "d1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Taking the dark-squared bishop is an important gain.",
+     "moves": [
+      "Bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Recapturing with the pawn is too risky.",
+     "moves": [
+      "bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Recapturing with the queen is the choice he prefers.",
+     "moves": [
+      "Qxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black could chase the queen with Nf5.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

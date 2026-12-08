@@ -1,1 +1,98 @@
-{"moments": [{"i": 158, "ideas": [{"kind": "move-purpose", "about": "general", "text": "Pushing the e-pawn to e5 is strong because it lets the bishop come out.", "moves": ["e5"], "squares": ["e5"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Move order matters a great deal, and paying attention to it is the first habit to build.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Qc7 stops Bxc6, which would double the pawns, so it is the right queen move.", "moves": ["Qc7", "Bxc6"], "squares": ["c7", "c6"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Calls Ne7 a little sloppy; Nh6 might be better, since it keeps the bishop connected to the pawn and still reaches f5.", "moves": ["g6", "Nh6", "Nf5"], "squares": ["h6", "f5"], "pieces": [], "checked": "fixed"}]}, {"i": 159, "ideas": [{"kind": "principle", "about": "general", "text": "Doubled pawns are not a problem here, because they open a file that helps Black.", "moves": [], "squares": [], "pieces": []}, {"kind": "weakness", "about": "general", "text": "Giving up the dark-squared bishop leaves d4 weak and gives White nowhere to castle.", "moves": [], "squares": ["d4"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Rushing to take on e3 is not the accurate choice; calculating that g4 is harmless and then closing the queenside at the right moment is better.", "moves": ["Bxe3", "g4"], "squares": ["e3", "g4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 158,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Pushing the e-pawn to e5 is strong because it lets the bishop come out.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Move order matters a great deal, and paying attention to it is the first habit to build.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Qc7 stops Bxc6, which would double the pawns, so it is the right queen move.",
+     "moves": [
+      "Qc7",
+      "Bxc6"
+     ],
+     "squares": [
+      "c7",
+      "c6"
+     ],
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Calls Ne7 a little sloppy; Nh6 might be better, since it keeps the bishop connected to the pawn and still reaches f5.",
+     "moves": [
+      "g6",
+      "Nh6",
+      "Nf5"
+     ],
+     "squares": [
+      "h6",
+      "f5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 159,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Doubled pawns are not a problem here, because they open a file that helps Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Giving up the dark-squared bishop leaves d4 weak and gives White nowhere to castle.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rushing to take on e3 is not the accurate choice; calculating that g4 is harmless and then closing the queenside at the right moment is better.",
+     "moves": [
+      "Bxe3",
+      "g4"
+     ],
+     "squares": [
+      "e3",
+      "g4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

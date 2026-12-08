@@ -59,7 +59,7 @@
    "i": 24,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "White takes on f6 now with the bishop.",
      "moves": [
@@ -74,7 +74,9 @@
        "color": "w",
        "square": "f6"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",
@@ -99,7 +101,8 @@
      "text": "He asks whether viewers see an idea here that might win the game.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "sweep": "ambiguous:other"
     },
     {
      "kind": "habit",

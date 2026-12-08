@@ -42,7 +42,7 @@
    "i": 1,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "move-purpose",
      "about": "board",
      "text": "Says e5 is going for the absolute maximum.",
      "moves": [
@@ -58,7 +58,9 @@
        "square": "e5"
       }
      ],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   },
@@ -91,7 +93,7 @@
     {
      "kind": "history",
      "about": "general",
-     "text": "Says they have played this Alekhine structure before, though he trails off mid-thought.",
+     "text": "They played the Alekhine with Black during the speedrun; he does not recall facing it as White.",
      "moves": [
       "d4"
      ],
@@ -104,7 +106,9 @@
        "color": "w",
        "square": "d4"
       }
-     ]
+     ],
+     "textWas": "Says they have played this Alekhine structure before, though he trails off mid-thought.",
+     "sub": "fragment-filled"
     }
    ]
   },

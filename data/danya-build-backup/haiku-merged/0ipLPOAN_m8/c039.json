@@ -1,1 +1,101 @@
-{"moments": [{"i": 164, "ideas": [{"kind": "evaluation", "about": "try", "text": "Qb6 is the best defence for Black and it equalises with best play.", "moves": ["Qb6"], "squares": ["b6"], "pieces": []}, {"kind": "practical", "about": "general", "text": "This fantasy setup is practical, because few people know Qb6.", "moves": ["Qb6"], "squares": ["b6"], "pieces": [], "checked": "fixed"}, {"kind": "evaluation", "about": "board", "text": "After the knight move to f6 and e5, White is already in a good position.", "moves": [], "squares": ["e5"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 165, "ideas": [{"kind": "move-purpose", "about": "general", "text": "Qd2 is the move to watch, a pawn sacrifice in this variation.", "moves": ["Qd2"], "squares": ["d2"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "The downside of Qd2 is that c5 undermines White's pawn chain.", "moves": ["c5"], "squares": ["c5"], "pieces": []}, {"kind": "plan", "about": "try", "text": "After c5, dxc5 is the answer, and if Black takes on c5 White takes on d5.", "moves": ["dxc5"], "squares": ["c5", "d5"], "pieces": []}, {"kind": "decision-weight", "about": "general", "text": "Qd2 with a pawn sacrifice is the generally recommended choice.", "moves": ["Qd2"], "squares": ["d2"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 164,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Qb6 is the best defence for Black and it equalises with best play.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "This fantasy setup is practical, because few people know Qb6.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After the knight move to f6 and e5, White is already in a good position.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 165,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Qd2 is the move to watch, a pawn sacrifice in this variation.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The downside of Qd2 is that c5 undermines White's pawn chain.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "sweep": "ambiguous:weakness"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After c5, dxc5 is the answer, and if Black takes on c5 White takes on d5.",
+     "moves": [
+      "dxc5"
+     ],
+     "squares": [
+      "c5",
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Qd2 with a pawn sacrifice is the generally recommended choice.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

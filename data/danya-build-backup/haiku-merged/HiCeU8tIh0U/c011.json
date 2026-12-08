@@ -1,1 +1,68 @@
-{"moments": [{"i": 59, "ideas": [{"kind": "evaluation", "about": "general", "text": "Completing your development is totally fine.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Preparing d5 with a pawn is sensible, though not necessary.", "moves": ["d5"], "squares": ["d5"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Knight to f3, fianchettoing the bishop and knight to c3 are all development moves.", "moves": ["Nf3", "g6", "Nc3"], "squares": ["f3", "g7", "c3"], "pieces": []}]}, {"i": 60, "ideas": [{"kind": "principle", "about": "general", "text": "Whether to trade when up material depends on the position; it is about 50-50.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "There are cases where you want to trade and cases where you do not.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Completing your development is totally fine.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Preparing d5 with a pawn is sensible, though not necessary.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to f3, fianchettoing the bishop and knight to c3 are all development moves.",
+     "moves": [
+      "Nf3",
+      "g6",
+      "Nc3"
+     ],
+     "squares": [
+      "f3",
+      "g7",
+      "c3"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Whether to trade when up material depends on the position; it is about 50-50.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "There are cases where you want to trade and cases where you do not.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

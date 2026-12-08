@@ -27,12 +27,14 @@
    "i": 54,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "endgame-technique",
      "about": "general",
      "text": "Black has to see the potential for creating passed pawns.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",

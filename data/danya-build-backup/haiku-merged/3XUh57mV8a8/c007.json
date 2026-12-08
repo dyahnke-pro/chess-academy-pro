@@ -1,1 +1,181 @@
-{"moments": [{"i": 41, "ideas": [{"kind": "plan", "about": "try", "text": "The king goes to the centre via f5 or e6.", "moves": ["Kg7"], "squares": ["f5", "e6"], "pieces": [{"piece": "K", "color": "b", "square": "g7"}]}, {"kind": "evaluation", "about": "general", "text": "If the opponent draws the bishop endgame, that is his achievement.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "Black makes improving moves while the opponent is busy trading rooks.", "moves": [], "squares": [], "pieces": []}]}, {"i": 42, "ideas": []}, {"i": 43, "ideas": [{"kind": "why-not-move", "about": "try", "text": "f5 is possible, but White can answer f3, and he does not see the point.", "moves": ["f5", "f3"], "squares": ["f5", "f3"], "pieces": []}, {"kind": "trade", "about": "board", "text": "Black is now going to trade rooks.", "moves": ["Re1"], "squares": ["e1"], "pieces": []}]}, {"i": 44, "ideas": [{"kind": "decision-weight", "about": "board", "text": "There is no point dallying any longer; the rooks go now.", "moves": ["Rxe1+"], "squares": ["e1"], "pieces": [{"piece": "R", "color": "b", "square": "e4"}]}]}, {"i": 45, "ideas": [{"kind": "move-purpose", "about": "try", "text": "White's c3 would keep the bishop confined to its diagonal.", "moves": ["c3"], "squares": ["c3", "c5"], "pieces": [{"piece": "B", "color": "b", "square": "c5"}]}, {"kind": "weakness", "about": "try", "text": "The d5 push and then Bd6 are not possible because c7 would hang.", "moves": ["d5", "Bd6"], "squares": ["c7"], "pieces": [], "checked": "fixed"}, {"kind": "decision-weight", "about": "board", "text": "Black has a chance to centralise the bishop now, before c3.", "moves": [], "squares": [], "pieces": []}]}, {"i": 46, "ideas": [{"kind": "habit", "about": "general", "text": "Do not assume the opponent will skip c3; the chance may never come again.", "moves": ["c3"], "squares": ["c3"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "He likes the move Bd4.", "moves": ["Bd4"], "squares": ["d4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The king goes to the centre via f5 or e6.",
+     "moves": [
+      "Kg7"
+     ],
+     "squares": [
+      "f5",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g7"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "If the opponent draws the bishop endgame, that is his achievement.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black makes improving moves while the opponent is busy trading rooks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": []
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "f5 is possible, but White can answer f3, and he does not see the point.",
+     "moves": [
+      "f5",
+      "f3"
+     ],
+     "squares": [
+      "f5",
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black is now going to trade rooks.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "There is no point dallying any longer; the rooks go now.",
+     "moves": [
+      "Rxe1+"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "White's c3 would keep the bishop confined to its diagonal.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3",
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c5"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "The d5 push and then Bd6 are not possible because c7 would hang.",
+     "moves": [
+      "d5",
+      "Bd6"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black has a chance to centralise the bishop now, before c3.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not assume the opponent will skip c3; the chance may never come again.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He likes the move Bd4.",
+     "moves": [
+      "Bd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,131 @@
-{"moments": [{"i": 136, "ideas": [{"kind": "tactic-missed", "about": "try", "text": "Knight to d7 is wrong, because the rook takes on d7 and White cannot recapture since the queen is undefended.", "moves": ["Nd7", "Rxd7"], "squares": ["d7", "e5"], "pieces": [{"piece": "N", "color": "w", "square": "d7"}, {"piece": "Q", "color": "w", "square": "e5"}]}, {"kind": "habit", "about": "general", "text": "Always check for undefended pieces, especially in queen standoffs, which are hotbeds of tactics.", "moves": [], "squares": [], "pieces": []}]}, {"i": 137, "ideas": [{"kind": "threat-made", "about": "board", "text": "Queen to e5 puts more pressure on the g7 pawn, and Black's bishop goes back.", "moves": ["Qe5"], "squares": ["e5", "g7"], "pieces": [{"piece": "Q", "color": "w", "square": "e5"}]}, {"kind": "decision-weight", "about": "try", "text": "He says there is no need to take the bishop or rush to trade, and that the knight is very strong.", "moves": [], "squares": [], "pieces": [{"piece": "N", "color": "w", "square": "e5"}], "checked": "fixed"}, {"kind": "weakness", "about": "board", "text": "The bishop on b2 is still undefended, and that needs to be noted.", "moves": [], "squares": ["b2"], "pieces": [{"piece": "B", "color": "w", "square": "b2"}]}, {"kind": "plan", "about": "board", "text": "Rook to d1 is played, and e3 is no longer dangerous because Black has no pieces to follow it up.", "moves": ["Rad1"], "squares": ["d1", "e3"], "pieces": [{"piece": "R", "color": "w", "square": "d1"}]}, {"kind": "evaluation", "about": "try", "text": "If Black takes on d7, Black gets two pieces for the rook.", "moves": ["Rxd7"], "squares": ["d7"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 136,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight to d7 is wrong, because the rook takes on d7 and White cannot recapture since the queen is undefended.",
+     "moves": [
+      "Nd7",
+      "Rxd7"
+     ],
+     "squares": [
+      "d7",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d7"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "kindWas": "tactic-missed",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Always check for undefended pieces, especially in queen standoffs, which are hotbeds of tactics.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 137,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Queen to e5 puts more pressure on the g7 pawn, and Black's bishop goes back.",
+     "moves": [
+      "Qe5"
+     ],
+     "squares": [
+      "e5",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He says there is no need to take the bishop or rush to trade, and that the knight is very strong.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The bishop on b2 is still undefended, and that needs to be noted.",
+     "moves": [],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Rook to d1 is played, and e3 is no longer dangerous because Black has no pieces to follow it up.",
+     "moves": [
+      "Rad1"
+     ],
+     "squares": [
+      "d1",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black takes on d7, Black gets two pieces for the rook.",
+     "moves": [
+      "Rxd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

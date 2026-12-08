@@ -14,7 +14,7 @@
      "pieces": []
     },
     {
-     "kind": "tactic-found",
+     "kind": "tactic-missed",
      "about": "try",
      "text": "Nf5 check does not work, and Bxf5 is the answer.",
      "moves": [
@@ -24,7 +24,9 @@
      "squares": [
       "f5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",

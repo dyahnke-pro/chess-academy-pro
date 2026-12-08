@@ -1,1 +1,113 @@
-{"moments": [{"i": 33, "ideas": []}, {"i": 34, "ideas": [{"kind": "piece-square", "about": "board", "text": "White's rook comes to e1 and the knight heads for d5, so White has big potential energy.", "moves": ["Re1", "Nd5"], "squares": ["e1", "d5"], "pieces": []}, {"kind": "practical", "about": "board", "text": "Black must be extremely careful not to lose more material.", "moves": [], "squares": [], "pieces": []}]}, {"i": 35, "ideas": [{"kind": "plan", "about": "board", "text": "Rhe1 is the natural move, while Nb5 is the more ambitious try.", "moves": ["Rhe1", "Nb5"], "squares": ["e1", "b5"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Nb5 is met by Rc8, and then a queen drop back allows a check fork.", "moves": ["Nb5", "Rc8"], "squares": ["b5", "c8"], "pieces": []}]}, {"i": 36, "ideas": [{"kind": "king-safety", "about": "general", "text": "Kb1 is a useful move in such positions, to avoid tactics against the king on c1.", "moves": ["Kb1"], "squares": ["b1", "c1"], "pieces": []}, {"kind": "plan", "about": "board", "text": "Here the plan is Kg1 and bringing the rook into the game.", "moves": ["Kg1"], "squares": ["g1"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Knight to d5 is the move he likes a little more than Kb1.", "moves": ["Nd5"], "squares": ["d5"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": []
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "White's rook comes to e1 and the knight heads for d5, so White has big potential energy.",
+     "moves": [
+      "Re1",
+      "Nd5"
+     ],
+     "squares": [
+      "e1",
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black must be extremely careful not to lose more material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Rhe1 is the natural move, while Nb5 is the more ambitious try.",
+     "moves": [
+      "Rhe1",
+      "Nb5"
+     ],
+     "squares": [
+      "e1",
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nb5 is met by Rc8, and then a queen drop back allows a check fork.",
+     "moves": [
+      "Nb5",
+      "Rc8"
+     ],
+     "squares": [
+      "b5",
+      "c8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Kb1 is a useful move in such positions, to avoid tactics against the king on c1.",
+     "moves": [
+      "Kb1"
+     ],
+     "squares": [
+      "b1",
+      "c1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Here the plan is Kg1 and bringing the rook into the game.",
+     "moves": [
+      "Kg1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Knight to d5 is the move he likes a little more than Kb1.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

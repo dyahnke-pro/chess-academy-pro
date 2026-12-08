@@ -1,1 +1,123 @@
-{"moments": [{"i": 37, "ideas": [{"kind": "evaluation", "about": "general", "text": "That leads to complications, and there is more to calculate.", "moves": [], "squares": [], "pieces": []}, {"kind": "threat-made", "about": "board", "text": "Black's rook on f7 is attacked from two places, and Black cannot cover the diagonal the bishop controls.", "moves": ["Rf7"], "squares": ["f7"], "pieces": []}]}, {"i": 38, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Bd5 lets Black cover the diagonal that the rook controls.", "moves": ["Bd5"], "squares": ["d5", "f7"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Nxf7 is the important move, which he saw when he played knight takes f7.", "moves": ["Nxf7"], "squares": ["f7"], "pieces": []}]}, {"i": 39, "ideas": [{"kind": "evaluation", "about": "board", "text": "White gets two pieces for the rook.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}]}, {"i": 40, "ideas": [{"kind": "habit", "about": "general", "text": "Be very careful with combinations that try to win material, because if they backfire, the whole attack collapses.", "moves": [], "squares": [], "pieces": []}]}, {"i": 41, "ideas": [{"kind": "tactic-found", "about": "board", "text": "Black's queen walks into another pin on f7.", "moves": ["Qf7"], "squares": ["f7"], "pieces": []}]}, {"i": 42, "ideas": [{"kind": "tactic-found", "about": "board", "text": "e5 pins Black's queen.", "moves": ["e5"], "squares": ["e5", "f7"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "That leads to complications, and there is more to calculate.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's rook on f7 is attacked from two places, and Black cannot cover the diagonal the bishop controls.",
+     "moves": [
+      "Rf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Bd5 lets Black cover the diagonal that the rook controls.",
+     "moves": [
+      "Bd5"
+     ],
+     "squares": [
+      "d5",
+      "f7"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Nxf7 is the important move, which he saw when he played knight takes f7.",
+     "moves": [
+      "Nxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White gets two pieces for the rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Be very careful with combinations that try to win material, because if they backfire, the whole attack collapses.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black's queen walks into another pin on f7.",
+     "moves": [
+      "Qf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "e5 pins Black's queen.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5",
+      "f7"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

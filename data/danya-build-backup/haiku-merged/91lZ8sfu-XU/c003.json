@@ -1,1 +1,296 @@
-{"moments": [{"i": 17, "ideas": [{"kind": "practical", "about": "general", "text": "He thinks players around 1400 to 1500 do not handle being cramped well.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He judges White's b3 a good move.", "moves": ["b3"], "squares": ["b3"], "pieces": [{"piece": "P", "color": "w", "square": "b3"}]}, {"kind": "plan", "about": "try", "text": "Bishop to a3 is one of the best ideas against this setup, he says.", "moves": ["Ba3"], "squares": ["a3"], "pieces": [{"piece": "B", "color": "w", "square": "c1"}]}, {"kind": "plan", "about": "board", "text": "Black has several improving moves, and Re8 is one of them.", "moves": ["Re8"], "squares": ["e8"], "pieces": [{"piece": "R", "color": "b", "square": "f8"}]}, {"kind": "piece-square", "about": "try", "text": "He likes the idea of putting the knight on e4.", "moves": ["Ne4"], "squares": ["e4"], "pieces": [{"piece": "N", "color": "b", "square": "f6"}]}, {"kind": "why-not-move", "about": "try", "text": "Pawn to c5 defeats the purpose of this idea, so he prefers c6.", "moves": ["c5"], "squares": ["c5"], "pieces": [{"piece": "P", "color": "b", "square": "c7"}]}, {"kind": "plan", "about": "try", "text": "He would put the pawn on c6 rather than c5.", "moves": ["c6"], "squares": ["c6"], "pieces": [{"piece": "P", "color": "b", "square": "c7"}]}]}, {"i": 18, "ideas": [{"kind": "principle", "about": "general", "text": "Opening up a clamped centre goes against the plan, since it gives the opponent more room to breathe.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "He likes either Re8 or a second move he only names as 94.", "moves": ["Re8"], "squares": ["e8"], "pieces": [{"piece": "R", "color": "b", "square": "f8"}]}]}, {"i": 19, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Re8 is the most flexible move here.", "moves": ["Re8"], "squares": ["e8"], "pieces": [{"piece": "R", "color": "b", "square": "e8"}]}, {"kind": "piece-square", "about": "board", "text": "The rook on e8 gets onto a good square.", "moves": ["Re8"], "squares": ["e8"], "pieces": [{"piece": "R", "color": "b", "square": "e8"}]}, {"kind": "plan", "about": "try", "text": "If White plays Ba3, Black has a reply, though his words on it are garbled.", "moves": ["Ba3"], "squares": ["a3"], "pieces": [{"piece": "B", "color": "w", "square": "c1"}]}, {"kind": "decision-weight", "about": "try", "text": "Pawn to g6 is not bad, but it is not really necessary.", "moves": ["g6"], "squares": ["g6"], "pieces": [{"piece": "P", "color": "b", "square": "g7"}]}, {"kind": "threat-answered", "about": "board", "text": "He says Black's queen is doing a fine job of defending.", "moves": [], "squares": ["d7"], "pieces": [{"piece": "Q", "color": "b", "square": "d7"}]}]}, {"i": 20, "ideas": [{"kind": "plan", "about": "try", "text": "Knight to e4 is still possible and still good, he says.", "moves": ["Ne4"], "squares": ["e4"], "pieces": [{"piece": "N", "color": "b", "square": "f6"}]}, {"kind": "trade", "about": "try", "text": "If White takes on e4, Black recaptures, though the rest of that thought is cut off.", "moves": ["Nxe4"], "squares": ["e4"], "pieces": [{"piece": "N", "color": "w", "square": "d2"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He thinks players around 1400 to 1500 do not handle being cramped well.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He judges White's b3 a good move.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "b3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop to a3 is one of the best ideas against this setup, he says.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black has several improving moves, and Re8 is one of them.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f8"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "He likes the idea of putting the knight on e4.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Pawn to c5 defeats the purpose of this idea, so he prefers c6.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c7"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He would put the pawn on c6 rather than c5.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Opening up a clamped centre goes against the plan, since it gives the opponent more room to breathe.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He likes either Re8 or a second move he only names as 94.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Re8 is the most flexible move here.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The rook on e8 gets onto a good square.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Re8 is the flexible move here; g6 is possible but not needed, since the queen already defends.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "sweep": "cutoff",
+     "textWas": "If White plays Ba3, Black has a reply, though his words on it are garbled.",
+     "sub": "fragment-filled"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Pawn to g6 is not bad, but it is not really necessary.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g7"
+      }
+     ]
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "He says Black's queen is doing a fine job of defending.",
+     "moves": [],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to e4 is still possible and still good, he says.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Ne4 is still good: if it is taken, recapture, then c6 protects d5, and the b8 knight reroutes via a6 to c7.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "textWas": "If White takes on e4, Black recaptures, though the rest of that thought is cut off.",
+     "kindWas": "trade",
+     "sub": "fragment-filled"
+    }
+   ]
+  }
+ ]
+}

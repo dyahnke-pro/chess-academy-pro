@@ -12,7 +12,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "Queen to d2 is the obvious move.",
      "moves": [
@@ -27,7 +27,9 @@
        "color": "w",
        "square": "d1"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -55,7 +57,7 @@
      "sub": "prediction"
     },
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "Queen to h6 comes next.",
      "moves": [
@@ -71,7 +73,9 @@
        "square": "d1"
       }
      ],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -148,12 +152,14 @@
    "i": 148,
    "ideas": [
     {
-     "kind": "habit",
+     "kind": "practical",
      "about": "general",
      "text": "Sometimes a student has to see the same game again and again until a theme settles in their head, and that is part of his coaching approach.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
     },
     {
      "kind": "other-game",

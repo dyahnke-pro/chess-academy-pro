@@ -26,12 +26,15 @@
      ]
     },
     {
-     "kind": "decision-weight",
+     "kind": "tactic-found",
      "about": "try",
-     "text": "Says that if White takes the knight, Black gets something back, though the sentence is cut off.",
+     "text": "Nh3 sacrifices the knight; if it is taken, the opponent gets mated.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "textWas": "Says that if White takes the knight, Black gets something back, though the sentence is cut off.",
+     "kindWas": "decision-weight",
+     "sub": "fragment-filled"
     }
    ]
   },
@@ -45,12 +48,13 @@
     {
      "kind": "other",
      "about": "general",
-     "text": "Says 'checkmated', though no mate is on the board.",
+     "text": "A passing remark ('checkmated') with no position behind it; he wonders aloud what the opponent knows.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "meta",
+     "textWas": "Says 'checkmated', though no mate is on the board."
     }
    ]
   },
@@ -58,12 +62,14 @@
    "i": 76,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Thinks his opponent may already know the answer.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },
@@ -71,12 +77,14 @@
    "i": 77,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Says the opponent is playing against him with his best, as he always does.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   }

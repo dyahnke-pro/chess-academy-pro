@@ -1,1 +1,68 @@
-{"moments": [{"i": 52, "ideas": [{"kind": "evaluation", "about": "general", "text": "The likeliest outcome is a loss, since being a piece down against a decent player usually loses.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He understands how players at this level tend to think.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Nf7 here is the exciting move.", "moves": ["Nf7"], "squares": ["f7"], "pieces": []}]}, {"i": 53, "ideas": [{"kind": "evaluation", "about": "board", "text": "White is getting somewhere with the plan.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}]}, {"i": 54, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Taking one of the rooks no longer works, because the knight gets to d6.", "moves": [], "squares": ["d6"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The likeliest outcome is a loss, since being a piece down against a decent player usually loses.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He understands how players at this level tend to think.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Nf7 here is the exciting move.",
+     "moves": [
+      "Nf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is getting somewhere with the plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking one of the rooks no longer works, because the knight gets to d6.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -12,14 +12,15 @@
      "pieces": []
     },
     {
-     "kind": "other",
+     "kind": "decision-weight",
      "about": "try",
      "text": "He calls the knight move he names a perfectly sufficient and easy-to-learn option.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "theory-popularity"
+     "sub": "theory-popularity",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",

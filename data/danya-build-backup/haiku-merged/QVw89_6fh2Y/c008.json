@@ -1,1 +1,137 @@
-{"moments": [{"i": 36, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Bishop to g4 is a great move, trading another pair of minor pieces.", "moves": ["Bg4"], "squares": ["g4"], "pieces": []}, {"kind": "plan", "about": "board", "text": "To win efficiently, the instinct is to open up this rook.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Playing a5 and a4 at once creates a weak square on b5 that White's bishop could occupy.", "moves": ["a5", "a4"], "squares": ["b5"], "pieces": []}, {"kind": "practical", "about": "general", "text": "The b5 point is pedantic and will not matter here.", "moves": [], "squares": [], "pieces": []}]}, {"i": 37, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Bd7 makes the a5 and a4 pushes smoother.", "moves": ["Bd7", "a5", "a4"], "squares": ["d7"], "pieces": []}, {"kind": "practical", "about": "general", "text": "His opponent would probably not play Bb5 at this level.", "moves": ["Bb5"], "squares": ["b5"], "pieces": []}]}, {"i": 38, "ideas": [{"kind": "habit", "about": "general", "text": "The point of the speedrun is to build good habits.", "moves": [], "squares": [], "pieces": []}]}, {"i": 39, "ideas": [{"kind": "habit", "about": "general", "text": "These good habits should be built early.", "moves": [], "squares": [], "pieces": []}]}, {"i": 40, "ideas": []}, {"i": 41, "ideas": [{"kind": "why-not-move", "about": "try", "text": "f5 is worse than a5, because if you push the pawn to f4 you want to make sure your opponent can't do something.", "moves": ["f5", "a5", "f4"], "squares": ["f5", "f4"], "pieces": [], "checked": "fixed"}]}]}
+{
+ "moments": [
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Bishop to g4 is a great move, trading another pair of minor pieces.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "To win efficiently, the instinct is to open up this rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Playing a5 and a4 at once creates a weak square on b5 that White's bishop could occupy.",
+     "moves": [
+      "a5",
+      "a4"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The b5 point is pedantic and will not matter here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bd7 makes the a5 and a4 pushes smoother.",
+     "moves": [
+      "Bd7",
+      "a5",
+      "a4"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "His opponent would probably not play Bb5 at this level.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The point of the speedrun is to build good habits.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "These good habits should be built early.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": []
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "f5 is worse than a5: after the pawn goes to f4 you must make sure the opponent cannot keep things locked up.",
+     "moves": [
+      "f5",
+      "a5",
+      "f4"
+     ],
+     "squares": [
+      "f5",
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "sweep": "cutoff",
+     "textWas": "f5 is worse than a5, because if you push the pawn to f4 you want to make sure your opponent can't do something.",
+     "sub": "fragment-filled"
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,40 @@
-{"moments": [{"i": 144, "ideas": [{"kind": "practical", "about": "general", "text": "Once a long preparation file is built, you memorize it.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "Grandmasters do the same work viewers could do, just at a deeper level; there is no magic.", "moves": [], "squares": [], "pieces": []}]}, {"i": 145, "ideas": [{"kind": "practical", "about": "general", "text": "He will show one of his own preparation files, a non-compromising one.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Once a long preparation file is built, you memorize it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Grandmasters do the same work viewers could do, just at a deeper level; there is no magic.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will show one of his own preparation files, a non-compromising one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

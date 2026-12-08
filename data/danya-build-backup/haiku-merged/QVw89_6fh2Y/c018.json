@@ -50,14 +50,15 @@
    "i": 88,
    "ideas": [
     {
-     "kind": "other",
+     "kind": "other-game",
      "about": "general",
      "text": "These ideas happen in real games; a 1957 East German Championship game shows one.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "story-history"
+     "sub": "story-history",
+     "sweep": "rekind"
     }
    ]
   }

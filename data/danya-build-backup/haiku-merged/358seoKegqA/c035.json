@@ -4,12 +4,14 @@
    "i": 164,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "other",
      "about": "general",
      "text": "Accuracy around 95 is rarely reached by 2000-rated players.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -22,13 +24,15 @@
      "sub": "opponent-read"
     },
     {
-     "kind": "evaluation",
+     "kind": "other",
      "about": "general",
      "text": "He felt the opponent always had an accurate reply ready, which left him feeling helpless.",
      "moves": [],
      "squares": [],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     }
    ]
   },
@@ -36,12 +40,14 @@
    "i": 165,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He will check the critical moments with an engine to see whether they were top moves.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   }

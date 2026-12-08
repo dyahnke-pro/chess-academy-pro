@@ -1,1 +1,193 @@
-{"moments": [{"i": 90, "ideas": [{"kind": "plan", "about": "board", "text": "He says White is preparing something; the sentence is cut off.", "moves": ["bxc5"], "squares": ["c5"], "pieces": []}]}, {"i": 91, "ideas": [{"kind": "evaluation", "about": "board", "text": "He says Black just gives up a piece by taking.", "moves": ["Bxc5"], "squares": ["c5"], "pieces": [{"piece": "B", "color": "b", "square": "c5"}]}]}, {"i": 92, "ideas": [{"kind": "plan", "about": "board", "text": "White develops the knight to d2.", "moves": ["Nbd2"], "squares": ["d2"], "pieces": [{"piece": "N", "color": "w", "square": "b1"}]}]}, {"i": 93, "ideas": [{"kind": "piece-square", "about": "board", "text": "Nd2 keeps the bishop's control of the long diagonal open.", "moves": ["Nbd2"], "squares": ["d2"], "pieces": [{"piece": "B", "color": "w", "square": "b2"}]}, {"kind": "threat-made", "about": "board", "text": "Black's Qb6 skewers the two bishops on b5 and b2.", "moves": ["Qb6"], "squares": ["b6", "b5", "b2"], "pieces": [{"piece": "Q", "color": "b", "square": "b6"}, {"piece": "B", "color": "w", "square": "b5"}, {"piece": "B", "color": "w", "square": "b2"}]}, {"kind": "why-not-move", "about": "board", "text": "Taking on f6 is not needed, and White does not need to panic.", "moves": [], "squares": ["f6"], "pieces": []}, {"kind": "plan", "about": "board", "text": "He asks how to protect this bishop in the most robust way.", "moves": [], "squares": [], "pieces": [{"piece": "B", "color": "w", "square": "b5"}]}]}, {"i": 94, "ideas": [{"kind": "plan", "about": "board", "text": "a4 is one of several ways to protect the bishop.", "moves": ["a4"], "squares": ["a4"], "pieces": []}]}, {"i": 95, "ideas": [{"kind": "plan", "about": "board", "text": "White is going to play a4.", "moves": ["a4"], "squares": ["a4"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Queen to b3 is another option that could have been played.", "moves": ["Qb3"], "squares": ["b3"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He was preparing a plan when the opponent simply gave up a piece.",
+     "moves": [
+      "bxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "textWas": "He says White is preparing something; the sentence is cut off.",
+     "kindWas": "plan",
+     "sub": "fragment-filled"
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says Black just gives up a piece by taking.",
+     "moves": [
+      "Bxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White develops the knight to d2.",
+     "moves": [
+      "Nbd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Nd2 keeps the bishop's control of the long diagonal open.",
+     "moves": [
+      "Nbd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's Qb6 skewers the two bishops on b5 and b2.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [
+      "b6",
+      "b5",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "b6"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Taking on f6 is not needed, and White does not need to panic.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks how to protect this bishop in the most robust way.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "a4 is one of several ways to protect the bishop.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White is going to play a4.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to b3 is another option that could have been played.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

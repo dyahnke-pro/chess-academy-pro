@@ -54,7 +54,7 @@
      "pieces": []
     },
     {
-     "kind": "evaluation",
+     "kind": "other",
      "about": "board",
      "text": "Black is thinking about whether to take on e6.",
      "moves": [],
@@ -67,7 +67,9 @@
        "color": "w",
        "square": "e6"
       }
-     ]
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     }
    ]
   }

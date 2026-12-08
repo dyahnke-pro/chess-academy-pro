@@ -1,1 +1,136 @@
-{"moments": [{"i": 129, "ideas": [{"kind": "plan", "about": "board", "text": "Getting the king out of g2 is the idea; he carried it out in the actual game.", "moves": [], "squares": ["g2"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Nh3 is wrong because it walks into a line that loses the knight.", "moves": ["Nh3"], "squares": ["h3"], "pieces": []}, {"kind": "plan", "about": "try", "text": "With the king on h2, the queen can drop back to g2.", "moves": ["Qg2"], "squares": ["g2"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "A rook move he calls rookie one is a mistake here, because after the king moves Black can play Rg5.", "moves": ["Rg5"], "squares": ["g5"], "pieces": []}]}, {"i": 130, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Kf1 is bad: the king gets pinned and stuck there, where it would be massacred.", "moves": ["Kf1"], "squares": ["f1"], "pieces": []}, {"kind": "plan", "about": "board", "text": "The correct move is the rook to c1.", "moves": ["Rfc1"], "squares": ["c1"], "pieces": []}, {"kind": "practical", "about": "board", "text": "The right move here is a non-obvious engine move that has to be found.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "Compare the rook on c1 with the rook on e1.", "moves": ["Rc1", "Re1"], "squares": ["c1", "e1"], "pieces": []}, {"kind": "plan", "about": "try", "text": "With the rook on e1, the correct move is Re5, which he will explain.", "moves": ["Re5"], "squares": ["e5"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "After Re5 Black plays Bg4 now.", "moves": ["Re5", "Bg4"], "squares": ["e5", "g4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Getting the king out of g2 is the idea; he carried it out in the actual game.",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nh3 is wrong because it walks into a line that loses the knight.",
+     "moves": [
+      "Nh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "With the king on h2, the queen can drop back to g2.",
+     "moves": [
+      "Qg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "A rook move he calls rookie one is a mistake here, because after the king moves Black can play Rg5.",
+     "moves": [
+      "Rg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Kf1 is bad: the king gets pinned and stuck there, where it would be massacred.",
+     "moves": [
+      "Kf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The correct move is the rook to c1.",
+     "moves": [
+      "Rfc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The right move here is a non-obvious engine move that has to be found.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Compare the rook on c1 with the rook on e1.",
+     "moves": [
+      "Rc1",
+      "Re1"
+     ],
+     "squares": [
+      "c1",
+      "e1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "With the rook on e1, the correct move is Re5, which he will explain.",
+     "moves": [
+      "Re5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After Re5 Black plays Bg4 now.",
+     "moves": [
+      "Re5",
+      "Bg4"
+     ],
+     "squares": [
+      "e5",
+      "g4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -59,12 +59,14 @@
      "checked": "fixed"
     },
     {
-     "kind": "practical",
+     "kind": "endgame-technique",
      "about": "general",
      "text": "Says this kind of rook method has won many games and is sometimes the only winning way.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },

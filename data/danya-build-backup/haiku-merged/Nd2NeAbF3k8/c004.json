@@ -52,12 +52,14 @@
      ]
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He analyzed this line about a year ago.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },

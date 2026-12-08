@@ -25,7 +25,7 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "decision-weight",
      "about": "board",
      "text": "Simply Ba4, not Bc4.",
      "moves": [
@@ -34,7 +34,9 @@
      "squares": [
       "a4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "why-not-move",
@@ -71,7 +73,7 @@
    "i": 114,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "move-purpose",
      "about": "board",
      "text": "Ba4 attacks the pawn on c6.",
      "moves": [
@@ -81,7 +83,9 @@
       "a4",
       "c6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

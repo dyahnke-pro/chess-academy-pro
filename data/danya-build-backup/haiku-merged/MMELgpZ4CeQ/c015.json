@@ -1,1 +1,150 @@
-{"moments": [{"i": 68, "ideas": [{"kind": "plan", "about": "try", "text": "The move is c3, because it kills two birds with one stone.", "moves": ["c3"], "squares": ["c3"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "a3 is the right idea, but c3 is better to cover d4 and prepare b4 and a4.", "moves": ["a3", "c3", "b4", "a4"], "squares": ["d4"], "pieces": []}, {"kind": "plan", "about": "try", "text": "The queen can also join the attack if necessary.", "moves": [], "squares": [], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "After Kb8, b4 and a4 force Black into a very weakening move such as a5.", "moves": ["Kb8", "b4", "a4", "a5"], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Queen to b1 is a very cute move: it unpins the knight and creates an x-ray against the king on the b-file.", "moves": ["Qb1"], "squares": ["b1", "b8"], "pieces": []}]}, {"i": 69, "ideas": [{"kind": "evaluation", "about": "general", "text": "The situation is dire for Black either way.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "Knight to a4 is a very common theme in most positions.", "moves": ["Na4"], "squares": ["a4"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "Black's best move here is a5.", "moves": ["a5"], "squares": ["a5"], "pieces": []}, {"kind": "plan", "about": "general", "text": "Even if Black castles kingside, his recommendation is still Na4 to collect the bishop pair.", "moves": ["Na4"], "squares": ["a4"], "pieces": []}]}, {"i": 70, "ideas": []}, {"i": 71, "ideas": []}, {"i": 72, "ideas": [{"kind": "opening-name", "about": "board", "text": "Black's c6 means the game is a Caro-Kann.", "moves": ["c6"], "squares": ["c6"], "pieces": []}]}, {"i": 73, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The move is c3, because it kills two birds with one stone.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "a3 is the right idea, but c3 is better to cover d4 and prepare b4 and a4.",
+     "moves": [
+      "a3",
+      "c3",
+      "b4",
+      "a4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The queen can also join the attack if necessary.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Kb8, b4 and a4 force Black into a very weakening move such as a5.",
+     "moves": [
+      "Kb8",
+      "b4",
+      "a4",
+      "a5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Queen to b1 is a very cute move: it unpins the knight and creates an x-ray against the king on the b-file.",
+     "moves": [
+      "Qb1"
+     ],
+     "squares": [
+      "b1",
+      "b8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The situation is dire for Black either way.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Knight to a4 is a very common theme in most positions.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black's best move here is a5.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Even if Black castles kingside, his recommendation is still Na4 to collect the bishop pair.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": []
+  },
+  {
+   "i": 71,
+   "ideas": []
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Black's c6 means the game is a Caro-Kann.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": []
+  }
+ ]
+}

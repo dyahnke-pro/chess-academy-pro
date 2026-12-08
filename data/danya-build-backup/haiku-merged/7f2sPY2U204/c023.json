@@ -4,14 +4,15 @@
    "i": 124,
    "ideas": [
     {
-     "kind": "other",
+     "kind": "other-game",
      "about": "general",
      "text": "He says a famous earlier game ended in a very similar way, with a queen sacrifice.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "story-history"
+     "sub": "story-history",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",

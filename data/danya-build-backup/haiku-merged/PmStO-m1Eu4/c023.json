@@ -1,1 +1,49 @@
-{"moments": [{"i": 68, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Qxc2 wins only a pawn at terrible risk, so the risk-reward is poor.", "moves": ["Qxc2"], "squares": ["c2"], "pieces": []}, {"kind": "plan", "about": "board", "text": "By elimination, after Nb5 the reply is Qc6.", "moves": ["Nb5", "Qc6"], "squares": ["c6"], "pieces": []}]}, {"i": 69, "ideas": [{"kind": "practical", "about": "general", "text": "He would hate to win on the clock, and such complications show how strong players get lost in long lines.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qxc2 wins only a pawn at terrible risk, so the risk-reward is poor.",
+     "moves": [
+      "Qxc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "By elimination, after Nb5 the reply is Qc6.",
+     "moves": [
+      "Nb5",
+      "Qc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He would hate to win on the clock, and such complications show how strong players get lost in long lines.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

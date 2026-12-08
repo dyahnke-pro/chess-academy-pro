@@ -1,1 +1,115 @@
-{"moments": [{"i": 50, "ideas": [{"kind": "evaluation", "about": "board", "text": "The d5 square is a weakness, and many games are lost to White's control of it, but that is not the whole story.", "moves": ["e5"], "squares": ["d5"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "After h6 a pesky idea arises with Bxf6 and Nxf6.", "moves": ["h6", "Bxf6", "Nxf6"], "squares": ["f6"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He praises the opponent's positional play.", "moves": [], "squares": [], "pieces": []}]}, {"i": 51, "ideas": [{"kind": "threat-made", "about": "board", "text": "The b6 pawn is hanging, and Black does not want to give it away.", "moves": [], "squares": ["b6"], "pieces": [{"piece": "P", "color": "b", "square": "b6"}]}, {"kind": "principle", "about": "general", "text": "Giving up d5 makes the game more double-edged than it appears.", "moves": [], "squares": ["d5"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "If Black gives up the b6 pawn, White gets three pawns against one on the queenside.", "moves": [], "squares": ["b6"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 52, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Bc6 followed by Bxf6 is not what Black wants.", "moves": ["Bc6", "Bxf6"], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "b5 does not work.", "moves": ["b5"], "squares": ["b5"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The d5 square is a weakness, and many games are lost to White's control of it, but that is not the whole story.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After h6 a pesky idea arises with Bxf6 and Nxf6.",
+     "moves": [
+      "h6",
+      "Bxf6",
+      "Nxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He praises the opponent's positional play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The b6 pawn is hanging, and Black does not want to give it away.",
+     "moves": [],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b6"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Giving up d5 makes the game more double-edged than it appears.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If Black gives up the b6 pawn, White gets three pawns against one on the queenside.",
+     "moves": [],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bc6 followed by Bxf6 is not what Black wants.",
+     "moves": [
+      "Bc6",
+      "Bxf6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "b5 does not work.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -29,7 +29,7 @@
    "i": 64,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "piece-square",
      "about": "board",
      "text": "Says the knight on e5 is a very nice piece to have there.",
      "moves": [
@@ -44,7 +44,9 @@
        "color": "w",
        "square": "e5"
       }
-     ]
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "weakness",
@@ -83,7 +85,7 @@
    "i": 66,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "threat-made",
      "about": "board",
      "text": "Says the knight to g4 attacks the rook and prepares to take on e6.",
      "moves": [
@@ -100,7 +102,9 @@
        "color": "w",
        "square": "g4"
       }
-     ]
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "decision-weight",

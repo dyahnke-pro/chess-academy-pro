@@ -1,1 +1,145 @@
-{"moments": [{"i": 31, "ideas": [{"kind": "principle", "about": "general", "text": "A loose piece next to an exposed king invites a double attack or a fork.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Black's Na6 is weak and the king is exposed on that side.", "moves": ["Na6"], "squares": ["a6"], "pieces": [{"piece": "N", "color": "b", "square": "a6"}]}]}, {"i": 32, "ideas": [{"kind": "tactic-found", "about": "board", "text": "A ready-made fork exists with queen to e2 check, so the e-file is not needed.", "moves": ["Qe2+"], "squares": ["e2", "a6"], "pieces": [{"piece": "Q", "color": "w", "square": "e2"}]}, {"kind": "plan", "about": "try", "text": "The plan is simply to win the knight on a6 and be a full piece up.", "moves": ["Qxa6"], "squares": ["a6"], "pieces": [{"piece": "N", "color": "b", "square": "a6"}]}]}, {"i": 33, "ideas": [{"kind": "tactic-found", "about": "try", "text": "Stopping Black from castling reveals two checks on the e-file: rook to e1 and queen to e2.", "moves": ["Re1", "Qe2"], "squares": ["e1", "e2", "e8"], "pieces": [{"piece": "R", "color": "w", "square": "f1"}, {"piece": "Q", "color": "w", "square": "d1"}]}]}, {"i": 34, "ideas": []}, {"i": 35, "ideas": [{"kind": "tactic-found", "about": "board", "text": "Queen takes a6 wins the knight, which was vulnerable, and makes him a full piece up.", "moves": ["Qxa6"], "squares": ["a6"], "pieces": [{"piece": "Q", "color": "w", "square": "a6"}]}, {"kind": "evaluation", "about": "general", "text": "The downside of winning the piece is that Black gets to castle.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A loose piece next to an exposed king invites a double attack or a fork.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's Na6 is weak and the king is exposed on that side.",
+     "moves": [
+      "Na6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "a6"
+      }
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "A ready-made fork exists with queen to e2 check, so the e-file is not needed.",
+     "moves": [
+      "Qe2+"
+     ],
+     "squares": [
+      "e2",
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e2"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The plan is simply to win the knight on a6 and be a full piece up.",
+     "moves": [
+      "Qxa6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "a6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Stopping Black from castling reveals two checks on the e-file: rook to e1 and queen to e2.",
+     "moves": [
+      "Re1",
+      "Qe2"
+     ],
+     "squares": [
+      "e1",
+      "e2",
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": []
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Queen takes a6 wins the knight, which was vulnerable, and makes him a full piece up.",
+     "moves": [
+      "Qxa6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "a6"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The downside of winning the piece is that Black gets to castle.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

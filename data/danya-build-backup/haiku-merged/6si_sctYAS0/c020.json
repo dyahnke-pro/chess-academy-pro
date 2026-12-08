@@ -33,12 +33,14 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "threat-answered",
      "about": "try",
      "text": "Says Black can avoid the Greek gift by delaying.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -46,7 +48,7 @@
    "i": 84,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "Says Black can castle, or play Bd7 first.",
      "moves": [
@@ -62,7 +64,9 @@
        "color": "b",
        "square": "b6"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -102,7 +106,7 @@
    "i": 86,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "Plays Bxg6, taking the knight with the bishop.",
      "moves": [
@@ -117,7 +121,9 @@
        "color": "w",
        "square": "g6"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

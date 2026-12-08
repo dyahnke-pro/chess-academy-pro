@@ -1,1 +1,95 @@
-{"moments": [{"i": 23, "ideas": [{"kind": "evaluation", "about": "board", "text": "Says Nxd7 might be a little inferior objectively, but he wants to try it.", "moves": ["Nxd7"], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "Says he wants to show how a visually unappealing move can work out in the long run.", "moves": [], "squares": [], "pieces": []}]}, {"i": 24, "ideas": []}, {"i": 25, "ideas": [{"kind": "evaluation", "about": "board", "text": "Calls the game so far a pretty boring one.", "moves": ["Qxe7"], "squares": [], "pieces": []}]}, {"i": 26, "ideas": [{"kind": "practical", "about": "general", "text": "Says being able to outplay opponents in calm positions matters for reaching intermediate level.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "Says Ne4 is a big step in the wrong direction.", "moves": ["Ne4"], "squares": [], "pieces": []}, {"kind": "weakness", "about": "board", "text": "Says White's bishop on b5 is confined, and he is focused on it.", "moves": ["Bb5"], "squares": ["b5"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "Says after a6, White would probably be best to take on d7.", "moves": ["a6"], "squares": ["d7"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Nxd7 might be a little inferior objectively, but he wants to try it.",
+     "moves": [
+      "Nxd7"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he wants to show how a visually unappealing move can work out in the long run.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": []
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls the game so far a pretty boring one.",
+     "moves": [
+      "Qxe7"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says being able to outplay opponents in calm positions matters for reaching intermediate level.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Says Ne4 is a big step in the wrong direction.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says White's bishop on b5 is confined, and he is focused on it.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says after a6, White would probably be best to take on d7.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

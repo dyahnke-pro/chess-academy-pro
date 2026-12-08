@@ -38,12 +38,14 @@
      "boardCheck": "needs-screen"
     },
     {
-     "kind": "habit",
+     "kind": "plan",
      "about": "try",
      "text": "The right approach for Black was to finish kingside development at once.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
     }
    ]
   },

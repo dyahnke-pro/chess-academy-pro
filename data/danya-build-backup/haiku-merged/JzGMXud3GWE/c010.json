@@ -1,1 +1,130 @@
-{"moments": [{"i": 32, "ideas": [{"kind": "practical", "about": "general", "text": "He says he is trying to play very positionally against this opponent.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says the opponent is on a huge roll, so he must keep winning.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "The opponent plays a5 here, and he reacts to it.", "moves": ["a5"], "squares": ["a5"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "He considers a knight sacrifice here, and says it feels right.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-missed", "about": "try", "text": "He says a rook to c5 or a bishop to b5 was there right away, and he would have won.", "moves": ["Rc5", "Bb5"], "squares": ["c5", "b5"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "He questions why he is still going for the sacrifice.", "moves": [], "squares": [], "pieces": []}]}, {"i": 33, "ideas": [{"kind": "plan", "about": "general", "text": "He says eliminating this pawn was very important to him.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He decides to play very simple chess.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "A bishop move he names feels right to create another passed pawn.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "general", "text": "He says he should have played the queen move instead.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Next he plans to go to d5 and then a4.", "moves": ["d5", "a4"], "squares": ["d5", "a4"], "pieces": []}, {"kind": "tactic-missed", "about": "board", "text": "He admits he is completely winning, but then blunders a piece.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he is trying to play very positionally against this opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the opponent is on a huge roll, so he must keep winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "The opponent plays a5 here, and he reacts to it.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He considers a knight sacrifice here, and says it feels right.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "He says a rook to c5 or a bishop to b5 was there right away, and he would have won.",
+     "moves": [
+      "Rc5",
+      "Bb5"
+     ],
+     "squares": [
+      "c5",
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He questions why he is still going for the sacrifice.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He says eliminating this pawn was very important to him.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He decides to play very simple chess.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "A bishop move he names feels right to create another passed pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "He says he should have played the queen move instead.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Next he plans to go to d5 and then a4.",
+     "moves": [
+      "d5",
+      "a4"
+     ],
+     "squares": [
+      "d5",
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He admits he is completely winning, but then blunders a piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,141 @@
-{"moments": [{"i": 5, "ideas": [{"kind": "history", "about": "board", "text": "Says the Bb5+ idea has become very popular in recent years.", "moves": ["Bb5+"], "squares": [], "pieces": []}, {"kind": "practical", "about": "board", "text": "Says he plays Bb5+ himself with White at a high level, so Black should know the answer.", "moves": ["Bb5+"], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Says this position has more teeth than the plain check, and one he has never faced before.", "moves": ["Bb5+"], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "decision-weight", "about": "board", "text": "Says Black has four legal replies and sets aside Qd7, leaving three real choices.", "moves": ["Qd7"], "squares": [], "pieces": []}, {"kind": "practical", "about": "board", "text": "Says he will give his recommendation against Bb5+ for Black.", "moves": ["Bb5+"], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 6, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Names Nd7 and Bd7 among Black's options.", "moves": ["Nd7", "Bd7"], "squares": [], "pieces": []}]}, {"i": 7, "ideas": [{"kind": "evaluation", "about": "board", "text": "Calls the remaining Black continuations all completely viable.", "moves": ["Nd7"], "squares": [], "pieces": []}]}, {"i": 8, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Says Nd7 is the most challenging and most theoretically sound way for Black to fight for an advantage.", "moves": ["Nd7"], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "Defers a full explanation of Nd7 until after the game.", "moves": ["Nd7"], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Says Nc3 is not a mistake but is not White's most testing reply.", "moves": ["Nc3"], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "Says reacting to the opponent's reply is not the right approach.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "Says the Bb5+ idea has become very popular in recent years.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Says he plays Bb5+ himself with White at a high level, so Black should know the answer.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says this position has more teeth than the plain check, and one he has never faced before.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Black has four legal replies and sets aside Qd7, leaving three real choices.",
+     "moves": [
+      "Qd7"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says he will give his recommendation against Bb5+ for Black.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Names Nd7 and Bd7 among Black's options.",
+     "moves": [
+      "Nd7",
+      "Bd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls the remaining Black continuations all completely viable.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Nd7 is the most challenging and most theoretically sound way for Black to fight for an advantage.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Defers a full explanation of Nd7 until after the game.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Nc3 is not a mistake but is not White's most testing reply.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says reacting to the opponent's reply is not the right approach.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

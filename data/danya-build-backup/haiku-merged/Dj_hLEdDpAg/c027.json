@@ -4,12 +4,14 @@
    "i": 146,
    "ideas": [
     {
-     "kind": "tactic-found",
+     "kind": "principle",
      "about": "general",
      "text": "Trapping the rook like this wins an exchange in several openings.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "other-game",
@@ -35,7 +37,7 @@
    "i": 147,
    "ideas": [
     {
-     "kind": "other",
+     "kind": "evaluation",
      "about": "try",
      "text": "Calls the early exchange line dubious, and says White then plays Bf4.",
      "moves": [
@@ -47,7 +49,8 @@
      "pieces": [],
      "checked": "fixed",
      "kindWas": "other",
-     "sub": "theory-popularity"
+     "sub": "theory-popularity",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",

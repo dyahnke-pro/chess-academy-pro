@@ -4,12 +4,14 @@
    "i": 60,
    "ideas": [
     {
-     "kind": "opening-name",
+     "kind": "evaluation",
      "about": "general",
      "text": "The Alekhine is a high-risk, high-reward opening.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "opening-name",
+     "sweep": "rekind"
     },
     {
      "kind": "practical",
@@ -28,12 +30,14 @@
      "pieces": []
     },
     {
-     "kind": "habit",
+     "kind": "practical",
      "about": "general",
      "text": "If you forget a single line, you can end up suffering and struggling every game.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
     },
     {
      "kind": "practical",
@@ -66,12 +70,14 @@
      "pieces": []
     },
     {
-     "kind": "other-game",
+     "kind": "other",
      "about": "general",
      "text": "He has played the Alekhine himself, and says it is a very sharp opening for the most part.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

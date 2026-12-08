@@ -1,1 +1,188 @@
-{"moments": [{"i": 83, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Rook to a7 is wrong, because the rook is simply taken.", "moves": ["Ra7"], "squares": ["a7"], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "Rxa4 is wrong, though it is the move Black played.", "moves": ["Rxa4"], "squares": ["a4"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Bc3 does not address the threat.", "moves": ["Bc3"], "squares": ["c3"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Bc8 is also wrong.", "moves": ["Bc8"], "squares": ["c8"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Qf7 gives up a third pawn for the piece, which is why it does not come to mind.", "moves": ["Qf7"], "squares": ["f7"], "pieces": []}, {"kind": "plan", "about": "try", "text": "After Bf4, the queen has no room in the centre.", "moves": ["Bf4"], "squares": ["f4"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "After Black's Bf4, a queen on e4 would run into the bishop on d5.", "moves": ["Bf4", "Bd5"], "squares": ["e4", "d5"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 84, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black's bishops slice through White, and Black is better.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "The bishop has to go all the way back to e2.", "moves": ["Be2"], "squares": ["e2"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "After Bd5 White's initiative has evaporated.", "moves": ["Bd5"], "squares": ["d5"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Rb7 no longer carries any weight.", "moves": ["Rb7"], "squares": ["b7"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says White falls apart completely.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Qh4 is the prudent choice, though he would not have played it.", "moves": ["Qh4"], "squares": ["h4"], "pieces": []}, {"kind": "weakness", "about": "board", "text": "A bishop is left hanging after Bf5.", "moves": ["Bf5"], "squares": ["f5"], "pieces": []}, {"kind": "piece-square", "about": "board", "text": "Black's bishops occupy commanding posts.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rook to a7 is wrong, because the rook is simply taken.",
+     "moves": [
+      "Ra7"
+     ],
+     "squares": [
+      "a7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Rxa4 is wrong, though it is the move Black played.",
+     "moves": [
+      "Rxa4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bc3 does not address the threat.",
+     "moves": [
+      "Bc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bc8 is also wrong.",
+     "moves": [
+      "Bc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qf7 gives up a third pawn for the piece, which is why it does not come to mind.",
+     "moves": [
+      "Qf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Bf4, the queen has no room in the centre.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Black's Bf4, a queen on e4 would run into the bishop on d5.",
+     "moves": [
+      "Bf4",
+      "Bd5"
+     ],
+     "squares": [
+      "e4",
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's bishops slice through White, and Black is better.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The bishop has to go all the way back to e2.",
+     "moves": [
+      "Be2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After Bd5 White's initiative has evaporated.",
+     "moves": [
+      "Bd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rb7 no longer carries any weight.",
+     "moves": [
+      "Rb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says White falls apart completely.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qh4 is the prudent choice, though he would not have played it.",
+     "moves": [
+      "Qh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "A bishop is left hanging after Bf5.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black's bishops occupy commanding posts.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

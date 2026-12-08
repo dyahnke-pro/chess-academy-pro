@@ -1,1 +1,170 @@
-{"moments": [{"i": 119, "ideas": [{"kind": "piece-square", "about": "board", "text": "With the centre closed, the rooks have no active prospects.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "A simple exchange sacrifice can give the side that makes it excellent play.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "He expects the queen to arrive on h4.", "moves": ["Qh4"], "squares": ["h4"], "pieces": []}, {"kind": "piece-square", "about": "try", "text": "A knight can jump to e2 in some positions.", "moves": ["Ne2"], "squares": ["e2"], "pieces": []}, {"kind": "plan", "about": "try", "text": "After a4, Black can play a5 and keep the rook confined on the queenside.", "moves": ["a4", "a5"], "squares": ["a4", "a5"], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "G4 is not the correct move here.", "moves": ["g4"], "squares": ["g4"], "pieces": []}]}, {"i": 120, "ideas": [{"kind": "why-not-move", "about": "board", "text": "exf5 is not the move here; Ng5 is what he means.", "moves": ["exf5", "Ng5"], "squares": ["f5", "g5"], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "Black's f5 would have been a mistake; he is glad Black avoided it.", "moves": ["f5"], "squares": ["f5"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Black's Nf6 retreat is a great move.", "moves": ["Nf6"], "squares": ["f6"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Nxc5 is tempting, but it does not tell the whole story.", "moves": ["Nxc5"], "squares": ["c5"], "pieces": []}, {"kind": "habit", "about": "general", "text": "Always consider a tempting capture in positions like this.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "Do not stop calculating after a capture and count the material as won.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "After Nxc5, Black gets a monster knight on e5.", "moves": ["Nxc5"], "squares": ["e5"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "Nxc5 would hand Black a huge initiative.", "moves": ["Nxc5"], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "With the centre closed, the rooks have no active prospects.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A simple exchange sacrifice can give the side that makes it excellent play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He expects the queen to arrive on h4.",
+     "moves": [
+      "Qh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "A knight can jump to e2 in some positions.",
+     "moves": [
+      "Ne2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After a4, Black can play a5 and keep the rook confined on the queenside.",
+     "moves": [
+      "a4",
+      "a5"
+     ],
+     "squares": [
+      "a4",
+      "a5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "G4 is not the correct move here.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "exf5 is not the move here; Ng5 is what he means.",
+     "moves": [
+      "exf5",
+      "Ng5"
+     ],
+     "squares": [
+      "f5",
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Black's f5 would have been a mistake; he is glad Black avoided it.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Nf6 retreat is a great move.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxc5 is tempting, but it does not tell the whole story.",
+     "moves": [
+      "Nxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Always consider a tempting capture in positions like this.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not stop calculating after a capture and count the material as won.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Nxc5, Black gets a monster knight on e5.",
+     "moves": [
+      "Nxc5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Nxc5 would hand Black a huge initiative.",
+     "moves": [
+      "Nxc5"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

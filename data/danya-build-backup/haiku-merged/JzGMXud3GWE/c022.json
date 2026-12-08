@@ -1,1 +1,96 @@
-{"moments": [{"i": 56, "ideas": [{"kind": "evaluation", "about": "board", "text": "He says he is losing, unless the opponent keeps messing up, which the opponent has already started to do.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-missed", "about": "general", "text": "He blundered there and calls himself stupid for it.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "If he loses games like this he has no chance to pull ahead overall, so he must take more from the lower-rated players.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "When the opponent gives you material like that, take it; that is the lesson.", "moves": [], "squares": [], "pieces": []}]}, {"i": 57, "ideas": [{"kind": "practical", "about": "general", "text": "He says opponents rated in the 2500s and 2600s must be taken seriously, because they can play.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He says he won, though he was dead in the water at the end.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says he is already winning, and the game is over.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He calls the opponent very good but beatable, and wants another win to build the lead.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "He says e5 has to work.", "moves": ["e5"], "squares": ["e5"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he is losing, unless the opponent keeps messing up, which the opponent has already started to do.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "He blundered there and calls himself stupid for it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "If he loses games like this he has no chance to pull ahead overall, so he must take more from the lower-rated players.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When the opponent gives you material like that, take it; that is the lesson.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says opponents rated in the 2500s and 2600s must be taken seriously, because they can play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he won, though he was dead in the water at the end.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he is already winning, and the game is over.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He calls the opponent very good but beatable, and wants another win to build the lead.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He says e5 has to work.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

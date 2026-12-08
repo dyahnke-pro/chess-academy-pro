@@ -54,7 +54,7 @@
      ]
     },
     {
-     "kind": "principle",
+     "kind": "piece-square",
      "about": "general",
      "text": "The knight belongs on c6, so the move follows from where it already wants to go.",
      "moves": [
@@ -63,7 +63,9 @@
      "squares": [
       "c6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
     }
    ]
   },

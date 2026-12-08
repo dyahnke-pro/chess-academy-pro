@@ -1,1 +1,73 @@
-{"moments": [{"i": 102, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Says giving up the dark-squared bishop, even for a rook, makes your king weak, and White's threats against it become very real.", "moves": ["Bxc3"], "squares": [], "pieces": ["bishop"], "checked": "fixed"}, {"kind": "threat-made", "about": "try", "text": "Says after g5 White can play e5, creating serious threats against the king.", "moves": ["g5", "e5"], "squares": ["e5"], "pieces": ["pawn"]}, {"kind": "evaluation", "about": "try", "text": "Says even a full rook up, the bishop is stronger than both White rooks.", "moves": [], "squares": [], "pieces": ["bishop", "rook"]}]}, {"i": 103, "ideas": [{"kind": "principle", "about": "general", "text": "Says a queen trade is a legitimate weapon, like a sacrifice or a pawn storm, and not only a copout or bailout.", "moves": [], "squares": [], "pieces": ["queen"]}, {"kind": "history", "about": "general", "text": "Says he has an example from a 1972 game where the queen trade is the only path forward.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says giving up the dark-squared bishop, even for a rook, makes your king weak, and White's threats against it become very real.",
+     "moves": [
+      "Bxc3"
+     ],
+     "squares": [],
+     "pieces": [
+      "bishop"
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says after g5 White can play e5, creating serious threats against the king.",
+     "moves": [
+      "g5",
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      "pawn"
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says even a full rook up, the bishop is stronger than both White rooks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      "bishop",
+      "rook"
+     ]
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says a queen trade is a legitimate weapon, like a sacrifice or a pawn storm, and not only a copout or bailout.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      "queen"
+     ]
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Says he has an example from a 1972 game where the queen trade is the only path forward.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

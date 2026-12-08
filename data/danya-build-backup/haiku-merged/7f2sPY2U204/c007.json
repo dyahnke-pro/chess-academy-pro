@@ -144,12 +144,16 @@
      ]
     },
     {
-     "kind": "history",
+     "kind": "decision-weight",
      "about": "general",
-     "text": "He compares the idea to the Russian school of play, sentence cut off.",
+     "text": "Walking the king to g3 would be the Russian-school way; instead g3, which does not lock the position in White's favour.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind",
+     "textWas": "He compares the idea to the Russian school of play, sentence cut off.",
+     "sub": "fragment-filled"
     }
    ]
   },

@@ -28,12 +28,14 @@
      ]
     },
     {
-     "kind": "habit",
+     "kind": "principle",
      "about": "general",
      "text": "By the book, activate your pieces.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
     },
     {
      "kind": "threat-made",
@@ -162,14 +164,15 @@
      ]
     },
     {
-     "kind": "other",
+     "kind": "other-game",
      "about": "general",
      "text": "He links this rook-sacrifice theme to a famous 19th-century game by Pillsbury.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "story-history"
+     "sub": "story-history",
+     "sweep": "rekind"
     }
    ]
   }

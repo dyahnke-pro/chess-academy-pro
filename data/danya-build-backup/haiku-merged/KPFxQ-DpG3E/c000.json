@@ -8,12 +8,14 @@
    "i": 1,
    "ideas": [
     {
-     "kind": "other-game",
+     "kind": "other",
      "about": "general",
      "text": "He lost to a 1700 in round one, then won an 1800 game with 41 seconds left.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -26,7 +28,7 @@
      "sub": "analogy-joke"
     },
     {
-     "kind": "decision-weight",
+     "kind": "plan",
      "about": "try",
      "text": "He wants to play Nf6 but says he is not really sure about it.",
      "moves": [
@@ -35,7 +37,9 @@
      "squares": [
       "f6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     }
    ]
   }

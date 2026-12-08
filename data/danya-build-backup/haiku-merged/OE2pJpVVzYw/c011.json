@@ -1,1 +1,218 @@
-{"moments": [{"i": 38, "ideas": [{"kind": "king-safety", "about": "board", "text": "Black's check is not dangerous, since White can tuck the king away in the corner.", "moves": ["Qd4"], "squares": ["d4", "h1"], "pieces": [{"piece": "Q", "color": "b", "square": "d4"}]}, {"kind": "evaluation", "about": "board", "text": "White's king is perfectly safe.", "moves": [], "squares": ["g1"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "White is up two pieces.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "White will use the extra pieces to deliver checkmate.", "moves": [], "squares": [], "pieces": []}]}, {"i": 39, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Kh1 is a nice way to answer the check.", "moves": ["Kh1"], "squares": ["h1"], "pieces": [{"piece": "K", "color": "w", "square": "h1"}]}, {"kind": "threat-made", "about": "board", "text": "The bishop and the queen are both aimed at the h7 pawn.", "moves": [], "squares": ["h7", "d3", "h5"], "pieces": [{"piece": "B", "color": "w", "square": "d3"}, {"piece": "Q", "color": "w", "square": "h5"}]}]}, {"i": 40, "ideas": [{"kind": "tactic-found", "about": "try", "text": "If the rook leaves f5, Qxh7 would be checkmate.", "moves": ["Qxh7"], "squares": ["f5", "h7"], "pieces": [{"piece": "R", "color": "w", "square": "f5"}]}, {"kind": "plan", "about": "board", "text": "The rook on f5 has to move away.", "moves": [], "squares": ["f5"], "pieces": [{"piece": "R", "color": "w", "square": "f5"}]}, {"kind": "decision-weight", "about": "try", "text": "The ideal way to move the rook away is with check.", "moves": [], "squares": ["f5"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "After a rook move with check, Black must respond to the check, and White then delivers checkmate.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "The second best move is to move the rook away and attack the queen at the same time.", "moves": [], "squares": [], "pieces": []}]}, {"i": 41, "ideas": [{"kind": "decision-weight", "about": "try", "text": "Black could give up the queen instead, and then Rxg5 is literally forced.", "moves": ["Rxg5"], "squares": ["g5"], "pieces": []}]}, {"i": 42, "ideas": [{"kind": "tactic-found", "about": "board", "text": "After Rxg5+, Black must either take the rook or move the king, and then Qxh7 is checkmate.", "moves": ["Rxg5", "Qxh7"], "squares": ["g5", "h7"], "pieces": []}, {"kind": "practical", "about": "general", "text": "He calls the game very instructive because the opponent played well.", "moves": [], "squares": [], "pieces": []}]}, {"i": 43, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black's check is not dangerous, since White can tuck the king away in the corner.",
+     "moves": [
+      "Qd4"
+     ],
+     "squares": [
+      "d4",
+      "h1"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "kindWas": "king-safety",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's king is perfectly safe.",
+     "moves": [],
+     "squares": [
+      "g1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is up two pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White will use the extra pieces to deliver checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Kh1 is a nice way to answer the check.",
+     "moves": [
+      "Kh1"
+     ],
+     "squares": [
+      "h1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "h1"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The bishop and the queen are both aimed at the h7 pawn.",
+     "moves": [],
+     "squares": [
+      "h7",
+      "d3",
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the rook leaves f5, Qxh7 would be checkmate.",
+     "moves": [
+      "Qxh7"
+     ],
+     "squares": [
+      "f5",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f5"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The rook on f5 has to move away.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f5"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The ideal way to move the rook away is with check.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After a rook move with check, Black must respond to the check, and White then delivers checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The second best move is to move the rook away and attack the queen at the same time.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black could give up the queen instead, and then Rxg5 is literally forced.",
+     "moves": [
+      "Rxg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "After Rxg5+, Black must either take the rook or move the king, and then Qxh7 is checkmate.",
+     "moves": [
+      "Rxg5",
+      "Qxh7"
+     ],
+     "squares": [
+      "g5",
+      "h7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He calls the game very instructive because the opponent played well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": []
+  }
+ ]
+}

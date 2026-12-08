@@ -1,1 +1,87 @@
-{"moments": [{"i": 81, "ideas": [{"kind": "tactic-found", "about": "board", "text": "Taking on e5 wins the rook, because the rook cannot move.", "moves": [], "squares": ["e5"], "pieces": [], "checked": "fixed"}, {"kind": "why-not-move", "about": "try", "text": "Taking the rook with check does not work, because the queen just recaptures, and a trade is not what White wants while attacking.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "move-purpose", "about": "try", "text": "Queen to f5, then bishop takes c7, and that allows f7, winning the rook.", "moves": ["Qf5", "Bxc7", "f7"], "squares": ["f5", "c7", "f7"], "pieces": [], "checked": "fixed"}]}, {"i": 82, "ideas": [{"kind": "move-purpose", "about": "try", "text": "h4 is a key move: if Black takes the bishop, Qg6 takes it back.", "moves": ["h4", "Qg6"], "squares": ["h4", "g6"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Queen to g7 displaces the king and wins, because the king is the worst blockader.", "moves": ["Qg7"], "squares": ["g7"], "pieces": []}, {"kind": "principle", "about": "general", "text": "The king is the worst blockader.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Taking on e5 wins the rook, because the rook cannot move.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking the rook with check does not work, because the queen just recaptures, and a trade is not what White wants while attacking.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Queen to f5, then bishop takes c7, and that allows f7, winning the rook.",
+     "moves": [
+      "Qf5",
+      "Bxc7",
+      "f7"
+     ],
+     "squares": [
+      "f5",
+      "c7",
+      "f7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "h4 is a key move: if Black takes the bishop, Qg6 takes it back.",
+     "moves": [
+      "h4",
+      "Qg6"
+     ],
+     "squares": [
+      "h4",
+      "g6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Queen to g7 displaces the king and wins, because the king is the worst blockader.",
+     "moves": [
+      "Qg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The king is the worst blockader.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

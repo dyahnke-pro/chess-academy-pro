@@ -32,12 +32,14 @@
      ]
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "The opponent plays like a bullet game, a complete bluff.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
      "kind": "weakness",
@@ -135,14 +137,16 @@
    "i": 28,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "king-safety",
      "about": "try",
      "text": "After a bit of time, White will castle next.",
      "moves": [
       "O-O"
      ],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   }

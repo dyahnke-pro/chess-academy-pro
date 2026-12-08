@@ -38,12 +38,14 @@
      "sub": "self-assessment"
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Says the proper punishment is fairly boring and poses a question to viewers.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },

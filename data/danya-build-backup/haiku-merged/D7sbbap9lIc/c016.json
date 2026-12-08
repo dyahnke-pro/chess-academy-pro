@@ -1,1 +1,146 @@
-{"moments": [{"i": 89, "ideas": []}, {"i": 90, "ideas": [{"kind": "habit", "about": "general", "text": "Once far ahead, students often lose track of the simple way to win; he has seen this many times and calls it important.", "moves": ["Qxg8+"], "squares": ["g8"], "pieces": [{"piece": "Q", "color": "w", "square": "g8"}]}]}, {"i": 91, "ideas": [{"kind": "evaluation", "about": "board", "text": "He weighs what a queen is worth against the pieces just traded, so the material count shifts sharply.", "moves": ["Qxg8+", "Kxg8"], "squares": ["g8"], "pieces": []}]}, {"i": 92, "ideas": [{"kind": "tactic-found", "about": "board", "text": "The fastest mate is the queen capture on g8, followed by the pawn promoting on d8 with mate.", "moves": ["Qxg8+", "Kxg8", "d8=R"], "squares": ["g8", "d8"], "pieces": [{"piece": "R", "color": "w", "square": "d8"}]}, {"kind": "endgame-technique", "about": "general", "text": "Students should not be afraid to promote to a rook when it is mate, since a queen is not always needed.", "moves": [], "squares": [], "pieces": []}]}, {"i": 93, "ideas": [{"kind": "habit", "about": "general", "text": "Identify the undefended pieces, especially one that is being x-rayed, and be attentive to it.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "d5 is rejected because it blunders a piece.", "moves": ["d5"], "squares": ["d5"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "Black's bishop on c5 would be hanging once White's bishop reaches e3.", "moves": ["Be3", "Bc5"], "squares": ["c5", "e3"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "The main move here is Bb6.", "moves": ["Bb6"], "squares": ["b6"], "pieces": [], "checked": "added-by-checker"}, {"kind": "practical", "about": "general", "text": "Players around 1400 to 1500 often release the tension by capturing, a classic mistake.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 89,
+   "ideas": []
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Once far ahead, students often lose track of the simple way to win; he has seen this many times and calls it important.",
+     "moves": [
+      "Qxg8+"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He weighs what a queen is worth against the pieces just traded, so the material count shifts sharply.",
+     "moves": [
+      "Qxg8+",
+      "Kxg8"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The fastest mate is the queen capture on g8, followed by the pawn promoting on d8 with mate.",
+     "moves": [
+      "Qxg8+",
+      "Kxg8",
+      "d8=R"
+     ],
+     "squares": [
+      "g8",
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d8"
+      }
+     ]
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Students should not be afraid to promote to a rook when it is mate, since a queen is not always needed.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Identify the undefended pieces, especially one that is being x-rayed, and be attentive to it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "d5 is rejected because it blunders a piece.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black's bishop on c5 would be hanging once White's bishop reaches e3.",
+     "moves": [
+      "Be3",
+      "Bc5"
+     ],
+     "squares": [
+      "c5",
+      "e3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "The main move here is Bb6.",
+     "moves": [
+      "Bb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Players around 1400 to 1500 often release the tension by capturing, a classic mistake.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,85 @@
-{"moments": [{"i": 113, "ideas": [{"kind": "threat-answered", "about": "try", "text": "Says Black could have tried Nd8 to cling to the e6 pawn.", "moves": ["Nd8"], "squares": ["d8", "e6"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Says the idea was c3, then back to the Bb7 and Nbd2 plan, and Black castles with an extra pawn lost.", "moves": ["c3", "Bb7", "Nbd2"], "squares": ["c3", "b7", "d2"], "pieces": []}, {"kind": "piece-square", "about": "board", "text": "Calls the e6 pawn a terrible weakness, with a strong pawn chain on the queenside for White.", "moves": [], "squares": ["e6"], "pieces": [{"piece": "P", "color": "b", "square": "e6"}]}, {"kind": "evaluation", "about": "board", "text": "Says the position is about plus three, and the game goes on with White better.", "moves": [], "squares": [], "pieces": []}]}, {"i": 114, "ideas": [{"kind": "evaluation", "about": "board", "text": "Says the game is technically winning and simple, and he won't comment past this point.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "Says the game illustrates basic ideas, with nice play in a closed centre.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says Black could have tried Nd8 to cling to the e6 pawn.",
+     "moves": [
+      "Nd8"
+     ],
+     "squares": [
+      "d8",
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the idea was c3, then back to the Bb7 and Nbd2 plan, and Black castles with an extra pawn lost.",
+     "moves": [
+      "c3",
+      "Bb7",
+      "Nbd2"
+     ],
+     "squares": [
+      "c3",
+      "b7",
+      "d2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Calls the e6 pawn a terrible weakness, with a strong pawn chain on the queenside for White.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "kindWas": "piece-square",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the position is about plus three, and the game goes on with White better.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the game is technically winning and simple, and he won't comment past this point.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says the game illustrates basic ideas, with nice play in a closed centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

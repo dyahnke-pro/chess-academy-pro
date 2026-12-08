@@ -76,9 +76,9 @@
      "pieces": []
     },
     {
-     "kind": "evaluation",
+     "kind": "plan",
      "about": "try",
-     "text": "Queen on h3 with the knight to g4 puts White in a bad way, he says, though the sentence breaks off.",
+     "text": "Queen to h3 and knight to g4, where only the f3 knight holds White together; the best route is Ndf6 then Ng4.",
      "moves": [
       "Qh3",
       "Ng4"
@@ -99,7 +99,10 @@
        "square": "d7"
       }
      ],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "textWas": "Queen on h3 with the knight to g4 puts White in a bad way, he says, though the sentence breaks off.",
+     "kindWas": "evaluation",
+     "sub": "fragment-filled"
     }
    ]
   },
@@ -211,12 +214,14 @@
      ]
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He asks whether it is necessary to answer that White move, leaving it open.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   }

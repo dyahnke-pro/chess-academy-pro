@@ -57,7 +57,7 @@
    "i": 186,
    "ideas": [
     {
-     "kind": "threat-answered",
+     "kind": "tactic-found",
      "about": "board",
      "text": "Rxc7 wins the rook, but he asks what Black has in reply.",
      "moves": [
@@ -66,7 +66,9 @@
      "squares": [
       "c7"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "threat-answered",
+     "sweep": "rekind"
     }
    ]
   },

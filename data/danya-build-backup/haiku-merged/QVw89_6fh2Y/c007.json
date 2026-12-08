@@ -1,1 +1,128 @@
-{"moments": [{"i": 32, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black has a fancy move here that is also good.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Nxd5 is the idea many would think of, but he does not love it.", "moves": ["Nxd5"], "squares": ["d5"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "If White takes the rook, Black recaptures with a fork.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Black has a better way than Nxd5 here.", "moves": ["Nxa2"], "squares": ["a2"], "pieces": [], "checked": "fixed"}]}, {"i": 33, "ideas": [{"kind": "tactic-found", "about": "board", "text": "Nxa2 also hits the rook.", "moves": ["Nxa2"], "squares": ["a2", "c1"], "pieces": []}]}, {"i": 34, "ideas": [{"kind": "evaluation", "about": "board", "text": "After Nxc3 Black is up a lot of material and wins the game.", "moves": ["Nxc3+"], "squares": ["c3"], "pieces": []}, {"kind": "tactic-found", "about": "board", "text": "White's Rxc3 walks into Black's Nxc3+ recapture.", "moves": ["Rxc3", "Nxc3+"], "squares": ["c3"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 35, "ideas": [{"kind": "evaluation", "about": "board", "text": "The rest is easy, with a big queenside majority and the exchange.", "moves": ["Nxd1"], "squares": ["d1"], "pieces": []}, {"kind": "plan", "about": "general", "text": "The next step is to open files for the rooks.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Instead of Nxd5, better is to take on a2, which also hits the rook; the opponent goes for it and loses a lot of material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "sweep": "cutoff",
+     "textWas": "Black has a fancy move here that is also good.",
+     "sub": "fragment-filled",
+     "kindWas": "evaluation"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxd5 is the idea many would think of, but he does not love it.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White takes the rook, Black recaptures with a fork.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black has a better way than Nxd5 here.",
+     "moves": [
+      "Nxa2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nxa2 also hits the rook.",
+     "moves": [
+      "Nxa2"
+     ],
+     "squares": [
+      "a2",
+      "c1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After Nxc3 Black is up a lot of material and wins the game.",
+     "moves": [
+      "Nxc3+"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "White's Rxc3 walks into Black's Nxc3+ recapture.",
+     "moves": [
+      "Rxc3",
+      "Nxc3+"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The rest is easy, with a big queenside majority and the exchange.",
+     "moves": [
+      "Nxd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The next step is to open files for the rooks.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

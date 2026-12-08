@@ -1,1 +1,174 @@
-{"moments": [{"i": 7, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black's Nd7 develops the knight.", "moves": ["Nd7"], "squares": ["d7"], "pieces": [{"piece": "N", "color": "b", "square": "d7"}]}]}, {"i": 8, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Knight to f6 is his next move.", "moves": ["Nf6"], "squares": ["f6"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "He says a6 need not be rushed in this line.", "moves": ["a6"], "squares": ["a6"], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He explained this in his analysis of the Moscow variation game.", "moves": [], "squares": [], "pieces": []}]}, {"i": 9, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Black need not rush a6, since the bishop on b5 is not really a bother.", "moves": ["a6"], "squares": ["a6", "b5"], "pieces": [{"piece": "B", "color": "w", "square": "b5"}], "checked": "added-by-checker"}]}, {"i": 10, "ideas": [{"kind": "plan", "about": "try", "text": "Black can fianchetto the bishop, which does not stop the development plan.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "e6 builds a pawn wall, as in the Moscow game.", "moves": ["e6"], "squares": ["e6"], "pieces": []}, {"kind": "opening-name", "about": "board", "text": "This is transposed from the Moscow game, he says.", "moves": ["Nf3", "d6", "Bb5", "Nd7"], "squares": [], "pieces": []}]}, {"i": 11, "ideas": [{"kind": "other-game", "about": "general", "text": "This may be the exact position we reached in the Moscow game.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He calls White's last few moves non-threatening.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "White's idea is probably to prepare b4.", "moves": ["b4"], "squares": ["b4"], "pieces": []}, {"kind": "plan", "about": "board", "text": "Black should not allow White to expand on the queenside.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's Nd7 develops the knight.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to f6 is his next move.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He says a6 need not be rushed in this line.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He explained this in his analysis of the Moscow variation game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black need not rush a6, since the bishop on b5 is not really a bother.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "checked": "added-by-checker",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can fianchetto the bishop, which does not stop the development plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "e6 builds a pawn wall, as in the Moscow game.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "This is transposed from the Moscow game, he says.",
+     "moves": [
+      "Nf3",
+      "d6",
+      "Bb5",
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "This may be the exact position we reached in the Moscow game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls White's last few moves non-threatening.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White's idea is probably to prepare b4.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should not allow White to expand on the queenside.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

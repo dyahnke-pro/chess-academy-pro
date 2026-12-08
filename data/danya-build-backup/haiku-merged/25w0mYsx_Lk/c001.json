@@ -4,12 +4,14 @@
    "i": 6,
    "ideas": [
     {
-     "kind": "principle",
+     "kind": "plan",
      "about": "general",
      "text": "Completing development is the plan here.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
     }
    ]
   },

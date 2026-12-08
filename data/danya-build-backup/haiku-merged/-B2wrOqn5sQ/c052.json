@@ -35,12 +35,14 @@
      "pieces": []
     },
     {
-     "kind": "principle",
+     "kind": "practical",
      "about": "general",
      "text": "Says you will always face odd moves, given the openings you play.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
     },
     {
      "kind": "principle",

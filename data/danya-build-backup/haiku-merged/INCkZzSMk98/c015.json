@@ -1,1 +1,78 @@
-{"moments": [{"i": 88, "ideas": [{"kind": "tactic-found", "about": "try", "text": "He says a rook trade on f5 leads to mate.", "moves": [], "squares": ["f5"], "pieces": []}]}, {"i": 89, "ideas": []}, {"i": 90, "ideas": [{"kind": "habit", "about": "general", "text": "Playing sloppily was instructive, and maybe a good thing.", "moves": [], "squares": [], "pieces": []}]}, {"i": 91, "ideas": []}, {"i": 92, "ideas": [{"kind": "opening-name", "about": "general", "text": "He names this line as the Scandinavian.", "moves": [], "squares": [], "pieces": []}]}, {"i": 93, "ideas": [{"kind": "evaluation", "about": "board", "text": "He calls the knight on f6 a very solid line.", "moves": ["Nf6"], "squares": ["f6"], "pieces": [{"piece": "N", "color": "b", "square": "f6"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He says a rook trade on f5 leads to mate.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": []
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Playing sloppily was instructive, and maybe a good thing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": []
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He names this line as the Scandinavian.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls the knight on f6 a very solid line.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

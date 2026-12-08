@@ -4,15 +4,17 @@
    "i": 19,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He hopes his opponent responds accurately.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
-     "kind": "practical",
+     "kind": "plan",
      "about": "try",
      "text": "If he were Black, he would strike in the centre to distract White's attention.",
      "moves": [
@@ -21,7 +23,9 @@
      "squares": [
       "e5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },

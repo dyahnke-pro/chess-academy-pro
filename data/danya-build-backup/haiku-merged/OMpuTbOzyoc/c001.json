@@ -1,1 +1,234 @@
-{"moments": [{"i": 6, "ideas": [{"kind": "move-purpose", "about": "try", "text": "He says Black's next move is a6.", "moves": ["a6"], "squares": ["a6"], "pieces": []}]}, {"i": 7, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black's setup is already asking for trouble.", "moves": ["a6"], "squares": ["a6"], "pieces": []}, {"kind": "plan", "about": "board", "text": "The plan now is to develop the pieces.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Some players would be tempted by a4 to stop b5; a case could be made for it.", "moves": ["a4", "b5"], "squares": ["a4", "b5"], "pieces": []}, {"kind": "threat-answered", "about": "try", "text": "White does not really need to stop b5.", "moves": ["b5"], "squares": ["b5"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "b5 is not a dangerous idea for Black.", "moves": ["b5"], "squares": ["b5"], "pieces": []}, {"kind": "plan", "about": "board", "text": "Develop the knights, starting with Nc3.", "moves": ["Nc3"], "squares": ["c3"], "pieces": [{"piece": "N", "color": "w", "square": "b1"}]}]}, {"i": 8, "ideas": [{"kind": "plan", "about": "try", "text": "The next knight to develop goes to f3.", "moves": ["Nf3"], "squares": ["f3"], "pieces": [{"piece": "N", "color": "w", "square": "g1"}]}]}, {"i": 9, "ideas": []}, {"i": 10, "ideas": [{"kind": "move-purpose", "about": "try", "text": "He says Black goes b5 next.", "moves": ["b5"], "squares": ["b5"], "pieces": []}]}, {"i": 11, "ideas": [{"kind": "decision-weight", "about": "board", "text": "White does not have many choices for the f1 bishop.", "moves": [], "squares": ["f1"], "pieces": [{"piece": "B", "color": "w", "square": "f1"}]}, {"kind": "plan", "about": "board", "text": "The bishop should go to d3.", "moves": ["Bd3"], "squares": ["d3"], "pieces": [{"piece": "B", "color": "w", "square": "f1"}]}, {"kind": "piece-square", "about": "try", "text": "Bd3 lends further support to the e4 pawn.", "moves": ["Bd3"], "squares": ["d3", "e4"], "pieces": [{"piece": "B", "color": "w", "square": "f1"}]}, {"kind": "why-not-move", "about": "try", "text": "Bb2 allows the nasty b4 idea, and the e4 pawn could get loose.", "moves": ["Bb2", "b4"], "squares": ["b2", "e4"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "Bb7 from b2 would come with tempo by attacking a pawn.", "moves": ["Bb7"], "squares": ["b7"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "try",
+     "text": "He says Black's next move is a6.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's setup is already asking for trouble.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The plan now is to develop the pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Some players would be tempted by a4 to stop b5; a case could be made for it.",
+     "moves": [
+      "a4",
+      "b5"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "White does not really need to stop b5.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "b5 is not a dangerous idea for Black.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Develop the knights, starting with Nc3.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The next knight to develop goes to f3.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": []
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "try",
+     "text": "He says Black goes b5 next.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White does not have many choices for the f1 bishop.",
+     "moves": [],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The bishop should go to d3.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Bd3 lends further support to the e4 pawn.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bb2 allows the nasty b4 idea, and the e4 pawn could get loose.",
+     "moves": [
+      "Bb2",
+      "b4"
+     ],
+     "squares": [
+      "b2",
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Bb7 from b2 would come with tempo by attacking a pawn.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

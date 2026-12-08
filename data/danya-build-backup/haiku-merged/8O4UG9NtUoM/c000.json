@@ -1,1 +1,136 @@
-{"moments": [{"i": 0, "ideas": [{"kind": "opening-name", "about": "general", "text": "He hints at playing the London again.", "moves": [], "squares": [], "pieces": []}]}, {"i": 1, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Black's e6 gives White a choice between two structures.", "moves": ["e6"], "squares": ["e6"], "pieces": []}, {"kind": "opening-name", "about": "board", "text": "A French is one option here.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He guesses Chanzinio plays the French because Black played e6 so quickly.", "moves": ["e6"], "squares": [], "pieces": []}, {"kind": "opening-name", "about": "general", "text": "Keeping the Jobava London bishop setup is the other option.", "moves": [], "squares": [], "pieces": []}]}, {"i": 2, "ideas": [{"kind": "opening-name", "about": "board", "text": "The game has transposed into a French after e4.", "moves": ["e4"], "squares": ["e4"], "pieces": []}, {"kind": "practical", "about": "general", "text": "The French is a very good opening for illustrating key concepts.", "moves": [], "squares": [], "pieces": []}]}, {"i": 3, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black's Nd7 is a small but significant mistake.", "moves": ["Nd7"], "squares": ["d7"], "pieces": []}, {"kind": "weakness", "about": "board", "text": "White's own knight on c3 blocks the bishop and the queen's defence of the pawn.", "moves": [], "squares": ["c3"], "pieces": [{"piece": "N", "color": "w", "square": "c3"}]}, {"kind": "habit", "about": "general", "text": "It is very important to avoid blocking your pieces like that.", "moves": [], "squares": [], "pieces": []}]}, {"i": 4, "ideas": []}, {"i": 5, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He hints at playing the London again.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black's e6 gives White a choice between two structures.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "A French is one option here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He guesses Chanzinio plays the French because Black played e6 so quickly.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Keeping the Jobava London bishop setup is the other option.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "The game has transposed into a French after e4.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The French is a very good opening for illustrating key concepts.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Nd7 is a small but significant mistake.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's own knight on c3 blocks the bishop and the queen's defence of the pawn.",
+     "moves": [],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "It is very important to avoid blocking your pieces like that.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "ideas": []
+  },
+  {
+   "i": 5,
+   "ideas": []
+  }
+ ]
+}

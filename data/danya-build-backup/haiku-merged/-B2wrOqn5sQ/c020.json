@@ -1,1 +1,142 @@
-{"moments": [{"i": 52, "ideas": [{"kind": "evaluation", "about": "board", "text": "c5 does nothing here; the pawn should be attacked three times.", "moves": [], "squares": ["c5"], "pieces": [{"piece": "P", "color": "b", "square": "c5"}]}, {"kind": "habit", "about": "board", "text": "Develop first; worried Charlie would play a3 instead.", "moves": ["a3"], "squares": ["a3"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Nf3 is also good; if Black pushes, White takes and stays up.", "moves": ["Nf3"], "squares": ["f3"], "pieces": [{"piece": "N", "color": "w", "square": "f3"}]}]}, {"i": 53, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Nf3 or Be3 are both good for White.", "moves": ["Nf3", "Be3"], "squares": ["f3", "e3"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Bf4 is also an option.", "moves": ["Bf4"], "squares": ["f4"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "Black can defend the knight, then bring it to d4.", "moves": ["Nd4"], "squares": ["d4"], "pieces": []}, {"kind": "plan", "about": "board", "text": "Charlie needs to bring his knight out.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Black getting the knight to c6 is fine for White.", "moves": [], "squares": ["c6"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Says the last move did not free anything for Black.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}, {"kind": "evaluation", "about": "try", "text": "Says Nf3 or Be3 is on the path to victory for White.", "moves": ["Nf3", "Be3"], "squares": ["f3", "e3"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "c5 does nothing here; the pawn should be attacked three times.",
+     "moves": [],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c5"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "board",
+     "text": "Develop first; worried Charlie would play a3 instead.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Nf3 is also good; if Black pushes, White takes and stays up.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Nf3 or Be3 are both good for White.",
+     "moves": [
+      "Nf3",
+      "Be3"
+     ],
+     "squares": [
+      "f3",
+      "e3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bf4 is also an option.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black can defend the knight, then bring it to d4.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Charlie needs to bring his knight out.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black getting the knight to c6 is fine for White.",
+     "moves": [],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the last move did not free anything for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says Nf3 or Be3 is on the path to victory for White.",
+     "moves": [
+      "Nf3",
+      "Be3"
+     ],
+     "squares": [
+      "f3",
+      "e3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

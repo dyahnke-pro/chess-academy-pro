@@ -80,7 +80,7 @@
    "i": 15,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "He plays f3.",
      "moves": [
@@ -95,7 +95,9 @@
        "color": "w",
        "square": "f3"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

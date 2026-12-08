@@ -99,7 +99,7 @@
      ]
     },
     {
-     "kind": "other-game",
+     "kind": "evaluation",
      "about": "general",
      "text": "Had Black developed the queenside, with the bishop on f5, the attack on d5 would be much easier for Black to deal with.",
      "moves": [],
@@ -107,7 +107,9 @@
       "f5"
      ],
      "pieces": [],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "other-game",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

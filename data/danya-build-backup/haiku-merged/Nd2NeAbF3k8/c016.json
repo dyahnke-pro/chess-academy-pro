@@ -36,7 +36,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "The main move he sees here is c4, followed by Nf6, d5, Kd6, and then Qf7 threatening Qe6.",
      "moves": [
@@ -54,7 +54,9 @@
       "f7",
       "e6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

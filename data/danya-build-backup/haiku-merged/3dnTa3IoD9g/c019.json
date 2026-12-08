@@ -48,7 +48,7 @@
      "pieces": []
     },
     {
-     "kind": "principle",
+     "kind": "evaluation",
      "about": "general",
      "text": "Many people groan when they see e3, but the opening is very misunderstood.",
      "moves": [
@@ -57,7 +57,9 @@
      "squares": [
       "e3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
     }
    ]
   },
@@ -73,12 +75,14 @@
      "pieces": []
     },
     {
-     "kind": "history",
+     "kind": "other",
      "about": "general",
      "text": "He has played it very successfully with White, including a win in the 2021 US Championship and another in World Rapid and Blitz with a similar system.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

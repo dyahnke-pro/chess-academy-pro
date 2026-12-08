@@ -1,1 +1,274 @@
-{"moments": [{"i": 12, "ideas": [{"kind": "evaluation", "about": "board", "text": "White is still a pawn up after castling.", "moves": ["O-O"], "squares": [], "pieces": []}]}, {"i": 13, "ideas": [{"kind": "principle", "about": "general", "text": "In positions like this there are always several ways to play.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "Hess would say that restricting this knight is one of the best ideas.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Pushing the c-pawn to c3 restricts the knight and builds a pawn chain.", "moves": ["c3"], "squares": ["c3", "d4"], "pieces": [{"piece": "P", "color": "w", "square": "c2"}]}, {"kind": "plan", "about": "try", "text": "The central d4 pawn should be kept well defended.", "moves": [], "squares": ["d4"], "pieces": [{"piece": "P", "color": "w", "square": "d4"}]}, {"kind": "why-not-move", "about": "try", "text": "Playing c4 he likes less, because the centre becomes flimsy.", "moves": ["c4"], "squares": ["c4", "d4"], "pieces": [{"piece": "P", "color": "w", "square": "c2"}]}, {"kind": "plan", "about": "try", "text": "Black could answer with Bg4 at some point.", "moves": ["Bg4"], "squares": ["g4"], "pieces": []}]}, {"i": 14, "ideas": [{"kind": "decision-weight", "about": "try", "text": "He would prefer the c3 push over c4 here.", "moves": ["c3"], "squares": ["c3"], "pieces": [{"piece": "P", "color": "w", "square": "c2"}]}, {"kind": "plan", "about": "try", "text": "Bishop to g5 is a move he could start with.", "moves": ["Bg5"], "squares": ["g5"], "pieces": [{"piece": "B", "color": "w", "square": "e2"}]}]}, {"i": 15, "ideas": [{"kind": "move-purpose", "about": "board", "text": "The bishop to g5 develops it.", "moves": ["Bg5"], "squares": ["g5"], "pieces": [{"piece": "B", "color": "w", "square": "g5"}]}, {"kind": "plan", "about": "board", "text": "The next decision waits until he sees what Black does.", "moves": [], "squares": [], "pieces": []}]}, {"i": 16, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black's Bg4 is the move he was pointing to.", "moves": ["Bg4"], "squares": ["g4"], "pieces": [{"piece": "B", "color": "b", "square": "g4"}]}, {"kind": "tactic-found", "about": "try", "text": "With a pawn on c4, Black would threaten Bf3 and then Nd4.", "moves": ["Bf3", "Nd4"], "squares": ["f3", "d4"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Because the queens face each other, White could not recapture the knight.", "moves": [], "squares": [], "pieces": [{"piece": "Q", "color": "w", "square": "d1"}, {"piece": "Q", "color": "b", "square": "d7"}], "fieldCheck": "The pieces entry puts the black queen on d7, but on this board it stands on d8; the queen move to d7 comes only after the next move, so the piece field is ahead of the board."}, {"kind": "decision-weight", "about": "board", "text": "This moment is very important.", "moves": [], "squares": [], "pieces": []}]}, {"i": 17, "ideas": [{"kind": "move-purpose", "about": "board", "text": "The c3 pawn protects the d4 pawn against various tricks.", "moves": ["c3"], "squares": ["c3", "d4"], "pieces": [{"piece": "P", "color": "w", "square": "c3"}, {"piece": "P", "color": "w", "square": "d4"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is still a pawn up after castling.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In positions like this there are always several ways to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Hess would say that restricting this knight is one of the best ideas.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Pushing the c-pawn to c3 restricts the knight and builds a pawn chain.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c2"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The central d4 pawn should be kept well defended.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Playing c4 he likes less, because the centre becomes flimsy.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c2"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black could answer with Bg4 at some point.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He would prefer the c3 push over c4 here.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c2"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop to g5 is a move he could start with.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The bishop to g5 develops it.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g5"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The next decision waits until he sees what Black does.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black's Bg4 is the move he was pointing to.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "With a pawn on c4, Black would threaten Bf3 and then Nd4.",
+     "moves": [
+      "Bf3",
+      "Nd4"
+     ],
+     "squares": [
+      "f3",
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Because the queens face each other, White could not recapture the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fieldCheck": "The pieces entry puts the black queen on d7, but on this board it stands on d8; the queen move to d7 comes only after the next move, so the piece field is ahead of the board."
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "This moment is very important.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The c3 pawn protects the d4 pawn against various tricks.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c3"
+      },
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

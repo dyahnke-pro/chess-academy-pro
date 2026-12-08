@@ -19,16 +19,20 @@
    "i": 7,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "board",
-     "text": "Black's exd4 captures on d4, though he does not finish the point.",
+     "text": "After exd4 they reach the Maroczy-type structure of the last game, with one key difference: his pawn is on c7.",
      "moves": [
       "exd4"
      ],
      "squares": [
       "d4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind",
+     "textWas": "Black's exd4 captures on d4, though he does not finish the point.",
+     "sub": "fragment-filled"
     }
    ]
   },
@@ -82,7 +86,8 @@
        "color": "w",
        "square": "e4"
       }
-     ]
+     ],
+     "sweep": "ambiguous:piece-square"
     },
     {
      "kind": "plan",

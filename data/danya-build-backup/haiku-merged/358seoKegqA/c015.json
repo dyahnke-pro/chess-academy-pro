@@ -56,14 +56,15 @@
      "pieces": []
     },
     {
-     "kind": "other",
+     "kind": "evaluation",
      "about": "try",
-     "text": "He has two reasons he does not find it scary, which he goes on to explain.",
+     "text": "Rxg2 lines are not frightening: he can bail out, and he probably should, because his king stays weak for good and the knight on e3 is very strong.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "fragment-filled",
+     "textWas": "He has two reasons he does not find it scary, which he goes on to explain."
     },
     {
      "kind": "decision-weight",

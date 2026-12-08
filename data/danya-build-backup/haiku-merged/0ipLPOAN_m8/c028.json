@@ -1,1 +1,64 @@
-{"moments": [{"i": 112, "ideas": []}, {"i": 113, "ideas": [{"kind": "opening-name", "about": "board", "text": "Says this setup is called the Guggani system, and they have faced it before.", "moves": ["Bg7"], "squares": ["g7"], "pieces": ["bishop"]}]}, {"i": 114, "ideas": []}, {"i": 115, "ideas": []}, {"i": 116, "ideas": []}, {"i": 117, "ideas": [{"kind": "plan", "about": "board", "text": "Says this setup with f3 is a fantasy-style approach.", "moves": ["f3", "Nf6"], "squares": ["f3", "f6"], "pieces": ["pawn", "knight"], "checked": "fixed"}]}]}
+{
+ "moments": [
+  {
+   "i": 112,
+   "ideas": []
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Says this setup is called the Guggani system, and they have faced it before.",
+     "moves": [
+      "Bg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      "bishop"
+     ]
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": []
+  },
+  {
+   "i": 115,
+   "ideas": []
+  },
+  {
+   "i": 116,
+   "ideas": []
+  },
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Says this setup with f3 is a fantasy-style approach.",
+     "moves": [
+      "f3",
+      "Nf6"
+     ],
+     "squares": [
+      "f3",
+      "f6"
+     ],
+     "pieces": [
+      "pawn",
+      "knight"
+     ],
+     "checked": "fixed",
+     "kindWas": "plan",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

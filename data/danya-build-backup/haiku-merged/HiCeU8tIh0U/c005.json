@@ -51,9 +51,9 @@
    "i": 29,
    "ideas": [
     {
-     "kind": "other",
+     "kind": "evaluation",
      "about": "board",
-     "text": "He asks the viewer to notice something about the bishop trade on f3.",
+     "text": "Up a queen, he also opens the centre and develops; and the pinned bishop cannot move.",
      "moves": [
       "Bxf3"
      ],
@@ -68,7 +68,9 @@
       }
      ],
      "kindWas": "other",
-     "sub": "question-to-viewers"
+     "sub": "fragment-filled",
+     "sweep": "cutoff",
+     "textWas": "He asks the viewer to notice something about the bishop trade on f3."
     }
    ]
   },

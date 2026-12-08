@@ -4,7 +4,7 @@
    "i": 39,
    "ideas": [
     {
-     "kind": "decision-weight",
+     "kind": "threat-answered",
      "about": "board",
      "text": "Says Black's bishop on d3 is not as big a problem as it looks, since White can simply defend it.",
      "moves": [
@@ -19,7 +19,9 @@
        "color": "b",
        "square": "d3"
       }
-     ]
+     ],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     }
    ]
   },
@@ -51,12 +53,14 @@
    "i": 41,
    "ideas": [
     {
-     "kind": "principle",
+     "kind": "practical",
      "about": "general",
      "text": "Says this is tremendously complex, and at this level the game just happens; you make the most of the chaos.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",

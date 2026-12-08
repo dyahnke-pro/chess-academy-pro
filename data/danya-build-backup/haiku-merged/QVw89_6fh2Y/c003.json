@@ -52,12 +52,14 @@
      "pieces": []
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He also wants to show the typical King's Indian way of playing.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },
@@ -65,7 +67,7 @@
    "i": 15,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "move-only",
      "about": "board",
      "text": "So Black plays d6.",
      "moves": [
@@ -74,7 +76,9 @@
      "squares": [
       "d6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   },
@@ -82,7 +86,7 @@
    "i": 16,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "other",
      "about": "general",
      "text": "He will show how to carry out the e5 break in this game.",
      "moves": [
@@ -91,7 +95,9 @@
      "squares": [
       "e5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

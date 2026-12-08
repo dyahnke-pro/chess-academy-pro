@@ -1,1 +1,51 @@
-{"moments": [{"i": 54, "ideas": []}, {"i": 55, "ideas": [{"kind": "practical", "about": "general", "text": "He notes the clock reads 52.", "moves": [], "squares": [], "pieces": []}]}, {"i": 56, "ideas": [{"kind": "practical", "about": "general", "text": "He says there are minutes left, and almost half the clock remains.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}]}, {"i": 57, "ideas": []}, {"i": 58, "ideas": []}, {"i": 59, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 54,
+   "ideas": []
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He notes the clock reads 52.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says there are minutes left, and almost half the clock remains.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": []
+  },
+  {
+   "i": 58,
+   "ideas": []
+  },
+  {
+   "i": 59,
+   "ideas": []
+  }
+ ]
+}

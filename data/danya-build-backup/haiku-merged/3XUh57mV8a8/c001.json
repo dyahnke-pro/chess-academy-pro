@@ -1,1 +1,270 @@
-{"moments": [{"i": 6, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black captures on d4 with exd4.", "moves": ["exd4"], "squares": ["d4"], "pieces": [{"piece": "P", "color": "b", "square": "d4"}]}, {"kind": "opening-name", "about": "general", "text": "He asks viewers which is the main line after exd4.", "moves": [], "squares": [], "pieces": []}]}, {"i": 7, "ideas": [{"kind": "move-purpose", "about": "board", "text": "White recaptures with the knight on d4.", "moves": ["Nxd4"], "squares": ["d4"], "pieces": [{"piece": "N", "color": "w", "square": "d4"}]}, {"kind": "history", "about": "general", "text": "Bb4 is the most popular reply, the one in most books and videos.", "moves": ["Bb4"], "squares": ["b4"], "pieces": [{"piece": "B", "color": "b", "square": "f8"}]}, {"kind": "opening-name", "about": "try", "text": "Bb4 leads to the main line with Nxc6 and then Bd3.", "moves": ["Bb4", "Nxc6", "Bd3"], "squares": [], "pieces": []}]}, {"i": 8, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Bc5 is the move he plays, though it may look more natural.", "moves": ["Bc5"], "squares": ["c5"], "pieces": [{"piece": "B", "color": "b", "square": "c5"}]}, {"kind": "history", "about": "general", "text": "Bc5 is the second most popular move: reputable, but less popular than Bb4 and less known.", "moves": ["Bc5"], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He builds his repertoire on moves that are not sidelines but not the most popular.", "moves": [], "squares": [], "pieces": []}]}, {"i": 9, "ideas": [{"kind": "practical", "about": "board", "text": "Nxc6 is meant to make it less likely the opponent knows what to do.", "moves": ["Nxc6"], "squares": ["c6"], "pieces": [{"piece": "N", "color": "w", "square": "c6"}]}, {"kind": "why-not-move", "about": "try", "text": "Recapturing with dxc6 is rejected because it allows a queen trade.", "moves": ["dxc6"], "squares": ["c6"], "pieces": []}, {"kind": "king-safety", "about": "try", "text": "dxc6 would cost Black castling rights.", "moves": ["dxc6"], "squares": [], "pieces": []}, {"kind": "weakness", "about": "try", "text": "dxc6 would ruin Black's pawn structure.", "moves": ["dxc6"], "squares": [], "pieces": []}]}, {"i": 10, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black recaptures with the b-pawn, bxc6.", "moves": ["bxc6"], "squares": ["c6"], "pieces": [{"piece": "P", "color": "b", "square": "c6"}]}, {"kind": "principle", "about": "general", "text": "In these positions the b-pawn recapture is the right one.", "moves": [], "squares": [], "pieces": []}]}, {"i": 11, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Bg5 is one of many possible moves, nothing particularly special.", "moves": ["Bg5"], "squares": ["g5"], "pieces": [{"piece": "B", "color": "w", "square": "g5"}]}, {"kind": "threat-answered", "about": "board", "text": "White is not really threatening e5 at this point.", "moves": ["e5"], "squares": ["e5"], "pieces": []}, {"kind": "king-safety", "about": "board", "text": "Castling is one reason e5 is no real threat, and Black is going to castle.", "moves": ["O-O"], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black captures on d4 with exd4.",
+     "moves": [
+      "exd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He asks viewers which is the main line after exd4.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "White recaptures with the knight on d4.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Bb4 is the most popular reply, the one in most books and videos.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ]
+    },
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "Bb4 leads to the main line with Nxc6 and then Bd3.",
+     "moves": [
+      "Bb4",
+      "Nxc6",
+      "Bd3"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Bc5 is the move he plays, though it may look more natural.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Bc5 is the second most popular move: reputable, but less popular than Bb4 and less known.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He builds his repertoire on moves that are not sidelines but not the most popular.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Nxc6 is meant to make it less likely the opponent knows what to do.",
+     "moves": [
+      "Nxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c6"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Recapturing with dxc6 is rejected because it allows a queen trade.",
+     "moves": [
+      "dxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "dxc6 would cost Black castling rights.",
+     "moves": [
+      "dxc6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "dxc6 would ruin Black's pawn structure.",
+     "moves": [
+      "dxc6"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black recaptures with the b-pawn, bxc6.",
+     "moves": [
+      "bxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In these positions the b-pawn recapture is the right one.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bg5 is one of many possible moves, nothing particularly special.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g5"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "White is not really threatening e5 at this point.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Castling is one reason e5 is no real threat, and Black is going to castle.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

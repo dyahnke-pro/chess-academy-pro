@@ -1,1 +1,183 @@
-{"moments": [{"i": 69, "ideas": [{"kind": "habit", "about": "general", "text": "Identify the g7 pawn as a target: a queen square that attacks g7 would be a mate threat.", "moves": [], "squares": ["g7"], "pieces": [{"piece": "P", "color": "b", "square": "g7"}]}, {"kind": "threat-answered", "about": "board", "text": "Black's queen has no square from which it threatens White.", "moves": [], "squares": [], "pieces": [{"piece": "Q", "color": "b", "square": "h4"}]}, {"kind": "habit", "about": "general", "text": "Double-check for tricks before moving, like Qf3 here.", "moves": ["Qf3"], "squares": ["f3"], "pieces": [{"piece": "Q", "color": "w", "square": "f3"}]}]}, {"i": 70, "ideas": [{"kind": "evaluation", "about": "board", "text": "Taking the rook on a1 would finish it.", "moves": ["Nxa1"], "squares": ["a1"], "pieces": [{"piece": "N", "color": "b", "square": "a1"}]}, {"kind": "king-safety", "about": "board", "text": "Black's king is a bit weak, so care is needed.", "moves": [], "squares": ["h7"], "pieces": [{"piece": "K", "color": "b", "square": "h7"}]}]}, {"i": 71, "ideas": [{"kind": "move-purpose", "about": "board", "text": "White's queen takes on b7.", "moves": ["Qxb7"], "squares": ["b7"], "pieces": [{"piece": "Q", "color": "w", "square": "b7"}]}, {"kind": "decision-weight", "about": "try", "text": "A check can be thrown in here.", "moves": [], "squares": ["d1"], "pieces": []}]}, {"i": 72, "ideas": []}, {"i": 73, "ideas": [{"kind": "piece-square", "about": "board", "text": "The king on g2 is controlling the position.", "moves": ["Kg2"], "squares": ["g2"], "pieces": [{"piece": "K", "color": "w", "square": "g2"}]}]}, {"i": 74, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Nxc2 takes on c2, and then the knight swings around to e1 with devastating effect.", "moves": ["Nxc2", "Ne1"], "squares": ["c2", "e1"], "pieces": [{"piece": "N", "color": "b", "square": "c2"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Identify the g7 pawn as a target: a queen square that attacks g7 would be a mate threat.",
+     "moves": [],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g7"
+      }
+     ]
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black's queen has no square from which it threatens White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "h4"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Double-check for tricks before moving, like Qf3 here.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Taking the rook on a1 would finish it.",
+     "moves": [
+      "Nxa1"
+     ],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "a1"
+      }
+     ]
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Black's king is a bit weak, so care is needed.",
+     "moves": [],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "h7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "White's queen takes on b7.",
+     "moves": [
+      "Qxb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "b7"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "A check can be thrown in here.",
+     "moves": [],
+     "squares": [
+      "d1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": []
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The king on g2 is controlling the position.",
+     "moves": [
+      "Kg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nxc2 takes on c2, and then the knight swings around to e1 with devastating effect.",
+     "moves": [
+      "Nxc2",
+      "Ne1"
+     ],
+     "squares": [
+      "c2",
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

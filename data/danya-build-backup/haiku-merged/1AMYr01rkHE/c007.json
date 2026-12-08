@@ -1,1 +1,112 @@
-{"moments": [{"i": 42, "ideas": [{"kind": "plan", "about": "general", "text": "Says he first wants his pieces properly placed before the d-pawn plan.", "moves": [], "squares": [], "pieces": []}]}, {"i": 43, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says ...Nf7 opens up the rook so the rooks can add pressure.", "moves": ["Nf7"], "squares": ["f7"], "pieces": []}, {"kind": "piece-square", "about": "general", "text": "Says the pieces now stand on better squares.", "moves": [], "squares": [], "pieces": []}]}, {"i": 44, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says White opens the centre with dxe5, and asks which recapture to make.", "moves": ["dxe5"], "squares": ["e5"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "Says Black should recapture with the pawn rather than the knight, which is very important.", "moves": ["fxe5"], "squares": ["e5"], "pieces": []}]}, {"i": 45, "ideas": [{"kind": "decision-weight", "about": "try", "text": "Says a knight recapture on e5 would have weakened Black, though he does not finish the point.", "moves": ["Nxe5"], "squares": ["e5"], "pieces": []}]}, {"i": 46, "ideas": [{"kind": "plan", "about": "board", "text": "Says the d4 square is now the key, and that Black takes the rook.", "moves": ["Rxd2"], "squares": ["d4"], "pieces": []}]}, {"i": 47, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says he first wants his pieces properly placed before the d-pawn plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says ...Nf7 opens up the rook so the rooks can add pressure.",
+     "moves": [
+      "Nf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "Says the pieces now stand on better squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says White opens the centre with dxe5, and asks which recapture to make.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Black should recapture with the pawn rather than the knight, which is very important.",
+     "moves": [
+      "fxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Recapture with the pawn, not the knight: the knight recapture weakens d4.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "textWas": "Says a knight recapture on e5 would have weakened Black, though he does not finish the point.",
+     "kindWas": "decision-weight",
+     "sub": "fragment-filled"
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the d4 square is now the key, and that Black takes the rook.",
+     "moves": [
+      "Rxd2"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": []
+  }
+ ]
+}

@@ -80,7 +80,7 @@
    "i": 32,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "Bxh6 takes on h6.",
      "moves": [
@@ -89,7 +89,9 @@
      "squares": [
       "h6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

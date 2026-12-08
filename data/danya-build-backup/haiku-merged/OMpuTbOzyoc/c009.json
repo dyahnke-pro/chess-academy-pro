@@ -62,7 +62,7 @@
    "i": 44,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "piece-square",
      "about": "board",
      "text": "The knight on f8 covers the h7 square.",
      "moves": [],
@@ -76,7 +76,9 @@
        "color": "b",
        "square": "f8"
       }
-     ]
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",

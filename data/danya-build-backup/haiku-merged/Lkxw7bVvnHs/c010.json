@@ -74,14 +74,16 @@
      ]
     },
     {
-     "kind": "king-safety",
+     "kind": "piece-square",
      "about": "general",
      "text": "Often the London player plays h6 to give the bishop luft on h7.",
      "moves": [],
      "squares": [
       "h7"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "king-safety",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",
@@ -111,7 +113,7 @@
    "i": 42,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "Black's h6 has just been played.",
      "moves": [
@@ -128,7 +130,9 @@
        "square": "h6"
       }
      ],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "threat-answered",

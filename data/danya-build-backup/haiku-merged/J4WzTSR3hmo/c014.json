@@ -4,7 +4,7 @@
    "i": 49,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Spending a whole rook to protect a pawn is a bad use of resources.",
      "moves": [
@@ -13,7 +13,9 @@
      "squares": [
       "c1"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "principle",
@@ -75,7 +77,7 @@
    "i": 51,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "piece-square",
      "about": "try",
      "text": "The c6 square is a possible outpost for the knight, protected by the pawn on d5.",
      "moves": [
@@ -91,7 +93,9 @@
        "color": "w",
        "square": "d4"
       }
-     ]
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "principle",

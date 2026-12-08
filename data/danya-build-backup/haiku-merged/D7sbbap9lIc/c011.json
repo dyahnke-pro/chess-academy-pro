@@ -26,7 +26,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "try",
      "text": "The g-pawn takes on h6.",
      "moves": [
@@ -42,7 +42,9 @@
        "color": "w",
        "square": "g5"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

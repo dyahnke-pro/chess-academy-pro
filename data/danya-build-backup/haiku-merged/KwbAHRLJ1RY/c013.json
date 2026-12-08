@@ -1,1 +1,154 @@
-{"moments": [{"i": 50, "ideas": [{"kind": "practical", "about": "general", "text": "The game is played at a high level, so he will explain the basics to beginners after the game.", "moves": [], "squares": [], "pieces": []}]}, {"i": 51, "ideas": [{"kind": "evaluation", "about": "board", "text": "b3 did not strike him as scary, though it makes sense.", "moves": ["b3"], "squares": ["b3"], "pieces": [{"piece": "P", "color": "w", "square": "b3"}]}, {"kind": "threat-made", "about": "try", "text": "White's idea is to bring the bishop to a3 to keep pressuring the d6 pawn.", "moves": ["Ba3"], "squares": ["a3", "d6"], "pieces": []}, {"kind": "plan", "about": "board", "text": "He feels Black should trade queens now and get it out of the way.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Queen to c8 is not the right way to force that trade.", "moves": ["Qc8"], "squares": ["c8"], "pieces": []}]}, {"i": 52, "ideas": [{"kind": "weakness", "about": "try", "text": "Moving the queen away would give up control of the d6 pawn.", "moves": [], "squares": ["d6"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "White can then take the d6 pawn with the rook.", "moves": ["Rxd6"], "squares": ["d6"], "pieces": [{"piece": "R", "color": "w", "square": "d1"}]}]}, {"i": 53, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Qd7 keeps the d6 pawn protected.", "moves": ["Qd7"], "squares": ["d7", "d6"], "pieces": [{"piece": "Q", "color": "b", "square": "d7"}]}, {"kind": "decision-weight", "about": "board", "text": "Qd7 offers a queen trade that White cannot refuse, because White's queen has no good squares.", "moves": ["Qd7"], "squares": [], "pieces": [{"piece": "Q", "color": "w", "square": "e6"}]}]}, {"i": 54, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The game is played at a high level, so he will explain the basics to beginners after the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "b3 did not strike him as scary, though it makes sense.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "b3"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White's idea is to bring the bishop to a3 to keep pressuring the d6 pawn.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3",
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He feels Black should trade queens now and get it out of the way.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Queen to c8 is not the right way to force that trade.",
+     "moves": [
+      "Qc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Moving the queen away would give up control of the d6 pawn.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "kindWas": "weakness",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White can then take the d6 pawn with the rook.",
+     "moves": [
+      "Rxd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qd7 keeps the d6 pawn protected.",
+     "moves": [
+      "Qd7"
+     ],
+     "squares": [
+      "d7",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Qd7 offers a queen trade that White cannot refuse, because White's queen has no good squares.",
+     "moves": [
+      "Qd7"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": []
+  }
+ ]
+}

@@ -19,30 +19,36 @@
      "checked": "fixed"
     },
     {
-     "kind": "other-game",
+     "kind": "other",
      "about": "general",
      "text": "Says he will look at the opponent's other games, especially the loss.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
     },
     {
-     "kind": "other-game",
+     "kind": "other",
      "about": "general",
      "text": "The opponent played Black in the other game he is looking at, which he calls weird.",
      "moves": [],
      "squares": [],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "other-game",
+     "sweep": "rekind"
     },
     {
-     "kind": "evaluation",
+     "kind": "other",
      "about": "general",
      "text": "Calls the opponent very good.",
      "moves": [],
      "squares": [],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     }
    ]
   },
@@ -50,7 +56,7 @@
    "i": 112,
    "ideas": [
     {
-     "kind": "other-game",
+     "kind": "other",
      "about": "general",
      "text": "Says the rook was hanging on c3 earlier, and the opponent keeps blundering pieces.",
      "moves": [
@@ -60,7 +66,9 @@
       "c3"
      ],
      "pieces": [],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "other-game",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",
@@ -71,13 +79,15 @@
      "pieces": []
     },
     {
-     "kind": "evaluation",
+     "kind": "other",
      "about": "general",
      "text": "Says the opponent keeps dropping pieces.",
      "moves": [],
      "squares": [],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

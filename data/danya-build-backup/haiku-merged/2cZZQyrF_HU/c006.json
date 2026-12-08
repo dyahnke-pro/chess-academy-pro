@@ -1,1 +1,82 @@
-{"moments": [{"i": 25, "ideas": [{"kind": "weakness", "about": "board", "text": "Black's c5 push weakened the centre and d6, which is almost a decisive mistake.", "moves": ["c5"], "squares": ["c5", "d6"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Nd5 is the obvious strong move, and Black's position starts to collapse.", "moves": ["Nd5"], "squares": ["d5"], "pieces": []}, {"kind": "practical", "about": "general", "text": "Black must play precisely here to avoid losing.", "moves": [], "squares": [], "pieces": []}]}, {"i": 26, "ideas": [{"kind": "opening-name", "about": "general", "text": "This is a Philidor reached by transposition.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "The knight move to g4 loses a piece on c7, so it fails.", "moves": ["Ng4"], "squares": ["g4", "c7"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "h6 fails, since the pawn still wins the knight.", "moves": ["h6"], "squares": ["h6"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's c5 push weakened the centre and d6, which is almost a decisive mistake.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5",
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nd5 is the obvious strong move, and Black's position starts to collapse.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black must play precisely here to avoid losing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This is a Philidor reached by transposition.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The knight move to g4 loses a piece on c7, so it fails.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4",
+      "c7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "h6 fails, since the pawn still wins the knight.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

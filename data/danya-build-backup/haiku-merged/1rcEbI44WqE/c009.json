@@ -101,7 +101,7 @@
    "i": 49,
    "ideas": [
     {
-     "kind": "decision-weight",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Says the knight to a5 is no longer effective, since it gives up the e5 pawn and the centre would collapse.",
      "moves": [
@@ -111,7 +111,9 @@
       "a5",
       "e5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",

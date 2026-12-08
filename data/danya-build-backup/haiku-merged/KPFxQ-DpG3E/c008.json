@@ -1,1 +1,83 @@
-{"moments": [{"i": 16, "ideas": [{"kind": "evaluation", "about": "board", "text": "He says the position is still very messy, but he now thinks he will win.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says you cannot just play anything against this opponent, because he will punish it.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says flagging this opponent sounds easy but is not, so he must keep the tension for most of the game.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says he will win because the opponent does not pre-move.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}]}, {"i": 17, "ideas": [{"kind": "trade", "about": "board", "text": "He thinks the trade should be good for him.", "moves": [], "squares": [], "pieces": []}, {"kind": "threat-made", "about": "board", "text": "He says the opponent could take the pawn here.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says this opponent has been playing very well, but is very slow.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says one of the opponent's moves is not very good for him.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the position is still very messy, but he now thinks he will win.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says you cannot just play anything against this opponent, because he will punish it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says flagging this opponent sounds easy but is not, so he must keep the tension for most of the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he will win because the opponent does not pre-move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "He thinks the trade should be good for him.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "He says the opponent could take the pawn here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says this opponent has been playing very well, but is very slow.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says one of the opponent's moves is not very good for him.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

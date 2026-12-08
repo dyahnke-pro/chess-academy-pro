@@ -35,12 +35,14 @@
    "i": 5,
    "ideas": [
     {
-     "kind": "history",
+     "kind": "other",
      "about": "general",
      "text": "Early in this speedrun the opponents often chose offbeat setups.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
     }
    ]
   },
@@ -48,13 +50,15 @@
    "i": 6,
    "ideas": [
     {
-     "kind": "history",
+     "kind": "other",
      "about": "general",
      "text": "Once the opposition climbs past a certain rating, he expects many more Gleck systems.",
      "moves": [],
      "squares": [],
      "pieces": [],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "history",
+     "sweep": "rekind"
     }
    ]
   },

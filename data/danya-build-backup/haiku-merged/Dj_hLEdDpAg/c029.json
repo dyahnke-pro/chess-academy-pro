@@ -1,1 +1,124 @@
-{"moments": [{"i": 150, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black is still better here.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Play bxa4, so the a-pawn can run to a3.", "moves": ["bxa4"], "squares": ["a4", "a3"], "pieces": []}, {"kind": "principle", "about": "general", "text": "A non-standard move is fine when the position demands it.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "a6 would not have been bad, he says.", "moves": ["a6"], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "If White takes on c, the recapture with the d-pawn opens the queen's file.", "moves": [], "squares": ["c4"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 151, "ideas": [{"kind": "plan", "about": "board", "text": "Rab8 puts the rook on an open file.", "moves": ["Rab8"], "squares": ["b8"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Ba3 is the next move he saw in this line.", "moves": ["Ba3"], "squares": ["a3"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "If White moves the rook, Rc2 gives up the a-pawn.", "moves": ["Rc2"], "squares": ["c2"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "f6 is another way, but Black does not need to open the kingside.", "moves": ["f6"], "squares": ["f6"], "pieces": []}, {"kind": "plan", "about": "general", "text": "Black already dominates the queenside, so there is no need for more.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 150,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is still better here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Play bxa4, so the a-pawn can run to a3.",
+     "moves": [
+      "bxa4"
+     ],
+     "squares": [
+      "a4",
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A non-standard move is fine when the position demands it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "a6 would not have been bad, he says.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White takes on c, the recapture with the d-pawn opens the queen's file.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 151,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rab8 puts the rook on an open file.",
+     "moves": [
+      "Rab8"
+     ],
+     "squares": [
+      "b8"
+     ],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Ba3 is the next move he saw in this line.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White moves the rook, Rc2 gives up the a-pawn.",
+     "moves": [
+      "Rc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "f6 is another way, but Black does not need to open the kingside.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black already dominates the queenside, so there is no need for more.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

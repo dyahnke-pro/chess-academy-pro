@@ -91,7 +91,7 @@
    "i": 55,
    "ideas": [
     {
-     "kind": "tactic-found",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Taking here loses, because Bxb7 wins the exchange.",
      "moves": [
@@ -100,7 +100,9 @@
      "squares": [
       "b7"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "practical",
@@ -143,7 +145,7 @@
    "i": 56,
    "ideas": [
     {
-     "kind": "tactic-missed",
+     "kind": "why-not-move",
      "about": "try",
      "text": "b6 blunders the rook, because White takes the knight on c6.",
      "moves": [
@@ -154,7 +156,9 @@
       "c6"
      ],
      "pieces": [],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "tactic-missed",
+     "sweep": "rekind"
     }
    ]
   }

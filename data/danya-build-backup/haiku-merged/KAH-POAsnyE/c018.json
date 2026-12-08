@@ -1,1 +1,126 @@
-{"moments": [{"i": 84, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says Qe2 does not permanently stop d5 or d6, but it develops quickly.", "moves": ["Qe2"], "squares": ["e2"], "pieces": [{"piece": "Q", "color": "w", "square": "e2"}]}, {"kind": "why-not-move", "about": "try", "text": "Says b4 to attack the knight weakens the queenside for no good reason.", "moves": ["b4"], "squares": ["b4", "c5"], "pieces": []}, {"kind": "plan", "about": "general", "text": "Says it is time to decide which side to castle on.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "Says this is good practice for deciding which side to castle on.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 85, "ideas": [{"kind": "plan", "about": "general", "text": "Says queenside castling keeps the rook in position to block the d-pawn.", "moves": ["O-O-O"], "squares": ["d1"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Says castling long takes one move more, but that is not the real argument.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "Says stopping the d-pawn makes it hard for Black to develop the bishop.", "moves": [], "squares": ["d6"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 86, "ideas": [{"kind": "plan", "about": "general", "text": "Says queenside castling never hurts when the attack will come on the kingside.", "moves": ["Nc3"], "squares": ["c3"], "pieces": [{"piece": "N", "color": "w", "square": "c3"}]}]}, {"i": 87, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Qe2 does not permanently stop d5 or d6, but it develops quickly.",
+     "moves": [
+      "Qe2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e2"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says b4 to attack the knight weakens the queenside for no good reason.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4",
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Says it is time to decide which side to castle on.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says this is good practice for deciding which side to castle on.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Says queenside castling keeps the rook in position to block the d-pawn.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says castling long takes one move more, but that is not the real argument.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says stopping the d-pawn makes it hard for Black to develop the bishop.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Says queenside castling never hurts when the attack will come on the kingside.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": []
+  }
+ ]
+}

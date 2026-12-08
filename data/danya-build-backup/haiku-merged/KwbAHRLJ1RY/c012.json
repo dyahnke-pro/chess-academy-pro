@@ -4,7 +4,7 @@
    "i": 47,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "board",
      "text": "Qc7 is the move he would play here.",
      "moves": [
@@ -19,7 +19,9 @@
        "color": "b",
        "square": "c7"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

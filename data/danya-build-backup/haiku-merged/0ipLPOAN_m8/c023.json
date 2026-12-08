@@ -16,7 +16,7 @@
      ]
     },
     {
-     "kind": "plan",
+     "kind": "decision-weight",
      "about": "board",
      "text": "Says b5 is the best move, and it is the one he played.",
      "moves": [
@@ -26,7 +26,9 @@
      "pieces": [
       "pawn"
      ],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "threat-made",

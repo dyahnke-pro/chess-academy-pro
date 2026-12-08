@@ -1,1 +1,149 @@
-{"moments": [{"i": 16, "ideas": [{"kind": "evaluation", "about": "board", "text": "f3 seems to break some key principles, but it is known as a weakening move.", "moves": ["f3"], "squares": ["f3"], "pieces": [{"piece": "P", "color": "w", "square": "f3"}]}, {"kind": "move-purpose", "about": "board", "text": "f3 takes the g4 square away from the knight.", "moves": ["f3"], "squares": ["g4"], "pieces": []}, {"kind": "plan", "about": "general", "text": "The attack on Black's king has two elements, and the first is the bishop on g7.", "moves": [], "squares": ["g7"], "pieces": [{"piece": "B", "color": "b", "square": "g7"}]}, {"kind": "practical", "about": "general", "text": "He says the opponent has castled and is playing fast.", "moves": ["O-O"], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 17, "ideas": [{"kind": "plan", "about": "board", "text": "Trading the bishop on g7 is needed to reach the king, and he will show a typical method.", "moves": [], "squares": ["g7"], "pieces": [{"piece": "B", "color": "b", "square": "g7"}]}]}, {"i": 18, "ideas": [{"kind": "plan", "about": "board", "text": "Queen to d2 is the first step, followed by bringing the bishop to h6.", "moves": ["Qd2", "Bh6"], "squares": ["d2", "h6"], "pieces": [{"piece": "Q", "color": "w", "square": "d2"}]}, {"kind": "tactic-found", "about": "try", "text": "If Black drops the bishop back, White wins the exchange, which is not desirable for Black.", "moves": ["Bh6"], "squares": ["h6", "g7"], "pieces": [{"piece": "B", "color": "b", "square": "g7"}]}, {"kind": "trade", "about": "try", "text": "Otherwise one bishop takes the other, and the queen takes the place of White's bishop as an attacker.", "moves": [], "squares": ["h6"], "pieces": [{"piece": "Q", "color": "w", "square": "d2"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "f3 seems to break some key principles, but it is known as a weakening move.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "f3 takes the g4 square away from the knight.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The attack on Black's king has two elements, and the first is the bishop on g7.",
+     "moves": [],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the opponent has castled and is playing fast.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Trading the bishop on g7 is needed to reach the king, and he will show a typical method.",
+     "moves": [],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Queen to d2 is the first step, followed by bringing the bishop to h6.",
+     "moves": [
+      "Qd2",
+      "Bh6"
+     ],
+     "squares": [
+      "d2",
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black drops the bishop back, White wins the exchange, which is not desirable for Black.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ]
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Otherwise one bishop takes the other, and the queen takes the place of White's bishop as an attacker.",
+     "moves": [],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

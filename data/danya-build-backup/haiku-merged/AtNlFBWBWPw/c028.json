@@ -1,1 +1,95 @@
-{"moments": [{"i": 89, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Black's knight should come out to c6, which he says would be the correct move.", "moves": ["Nc6"], "squares": ["c6"], "pieces": [{"piece": "n", "color": "b", "square": "b8"}]}, {"kind": "evaluation", "about": "general", "text": "Black is too far gone, being down two pawns with a very weak king.", "moves": [], "squares": ["g8"], "pieces": [{"piece": "K", "color": "b", "square": "g8"}]}, {"kind": "habit", "about": "general", "text": "Keep all your options open, because Black may try to prolong the game.", "moves": [], "squares": [], "pieces": []}]}, {"i": 90, "ideas": [{"kind": "threat-made", "about": "board", "text": "Black's rook on e2 threatens check, and White must guard against checkmate without losing momentum.", "moves": ["Re2"], "squares": ["e2", "c2"], "pieces": [{"piece": "R", "color": "b", "square": "e2"}]}, {"kind": "plan", "about": "try", "text": "The simplest answer is to remove that rook altogether.", "moves": [], "squares": ["e2"], "pieces": []}, {"kind": "habit", "about": "general", "text": "Always watch for checks of that kind.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black's knight should come out to c6, which he says would be the correct move.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "n",
+       "color": "b",
+       "square": "b8"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is too far gone, being down two pawns with a very weak king.",
+     "moves": [],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g8"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Keep all your options open, because Black may try to prolong the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's rook on e2 threatens check, and White must guard against checkmate without losing momentum.",
+     "moves": [
+      "Re2"
+     ],
+     "squares": [
+      "e2",
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e2"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The simplest answer is to remove that rook altogether.",
+     "moves": [],
+     "squares": [
+      "e2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Always watch for checks of that kind.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

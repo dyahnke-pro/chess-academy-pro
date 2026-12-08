@@ -1,1 +1,170 @@
-{"moments": [{"i": 70, "ideas": [{"kind": "practical", "about": "board", "text": "He asks what White should play here, on the clock.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "Queen to g3 is very good.", "moves": ["Qg3"], "squares": ["g3"], "pieces": [{"piece": "Q", "color": "w", "square": "g3"}]}, {"kind": "plan", "about": "try", "text": "If the queen blockades, offer a queen trade to force her out.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "If Black blocks the rook, White uses the light squares.", "moves": [], "squares": [], "pieces": []}]}, {"i": 71, "ideas": [{"kind": "plan", "about": "try", "text": "He starts to suggest a bishop move.", "moves": [], "squares": [], "pieces": []}]}, {"i": 72, "ideas": [{"kind": "plan", "about": "board", "text": "Chasing the rook away is very straightforward.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Bishop to h3 is the way to do it.", "moves": ["Bh3"], "squares": ["h3"], "pieces": [{"piece": "B", "color": "w", "square": "g2"}]}]}, {"i": 73, "ideas": [{"kind": "plan", "about": "try", "text": "He expects Black to put a rook on c8, and is pretty sure of it.", "moves": [], "squares": ["c8"], "pieces": []}]}, {"i": 74, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Queen to c3 is the same thing, it does not matter.", "moves": ["Qc3"], "squares": ["c3"], "pieces": [{"piece": "Q", "color": "w", "square": "c3"}]}, {"kind": "plan", "about": "try", "text": "Bishop to h3 is still the plan.", "moves": ["Bh3"], "squares": ["h3"], "pieces": []}, {"kind": "habit", "about": "general", "text": "Make sure the rook is not hanging before moving.", "moves": [], "squares": [], "pieces": []}]}, {"i": 75, "ideas": [{"kind": "evaluation", "about": "board", "text": "White is good here.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He asks what White should play here, on the clock.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Queen to g3 is very good.",
+     "moves": [
+      "Qg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If the queen blockades, offer a queen trade to force her out.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black blocks the rook, White uses the light squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He starts to suggest a bishop move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Chasing the rook away is very straightforward.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to h3 is the way to do it.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He expects Black to put a rook on c8, and is pretty sure of it.",
+     "moves": [],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Queen to c3 is the same thing, it does not matter.",
+     "moves": [
+      "Qc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop to h3 is still the plan.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Make sure the rook is not hanging before moving.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is good here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

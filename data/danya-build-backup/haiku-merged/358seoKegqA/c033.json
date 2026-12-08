@@ -16,12 +16,14 @@
    "i": 156,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "other",
      "about": "general",
      "text": "Such accusations are made without proper judgment.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     }
    ]
   },

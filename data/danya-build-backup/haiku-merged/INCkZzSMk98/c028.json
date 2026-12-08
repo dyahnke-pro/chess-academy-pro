@@ -91,7 +91,7 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Playing f4 allows a knight to take on f4.",
      "moves": [
@@ -100,7 +100,9 @@
      "squares": [
       "f4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   }

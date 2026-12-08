@@ -28,14 +28,15 @@
      ]
     },
     {
-     "kind": "other",
+     "kind": "other-game",
      "about": "general",
      "text": "He says a classic game had a similar concept, and he is hoping Black allows a queen sacrifice.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "story-history"
+     "sub": "story-history",
+     "sweep": "rekind"
     }
    ]
   },

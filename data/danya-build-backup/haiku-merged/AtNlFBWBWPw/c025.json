@@ -27,7 +27,7 @@
    "i": 75,
    "ideas": [
     {
-     "kind": "threat-answered",
+     "kind": "plan",
      "about": "try",
      "text": "Black can capture the bishop on d3.",
      "moves": [
@@ -48,7 +48,9 @@
        "color": "b",
        "square": "c4"
       }
-     ]
+     ],
+     "kindWas": "threat-answered",
+     "sweep": "rekind"
     }
    ]
   },
@@ -74,7 +76,7 @@
      ]
     },
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "White now takes back on d3.",
      "moves": [
@@ -91,7 +93,9 @@
        "square": "d2"
       }
      ],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

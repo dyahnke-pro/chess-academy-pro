@@ -60,7 +60,7 @@
      "pieces": []
     },
     {
-     "kind": "evaluation",
+     "kind": "decision-weight",
      "about": "try",
      "text": "Black should have played e5, the only way to keep some chances.",
      "moves": [
@@ -69,7 +69,9 @@
      "squares": [
       "e5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

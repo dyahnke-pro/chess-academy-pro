@@ -1,1 +1,122 @@
-{"moments": [{"i": 42, "ideas": [{"kind": "king-safety", "about": "try", "text": "Taking the knight on e2 stops White castling kingside, and the king stays stranded in the centre.", "moves": ["Qxe2"], "squares": ["e2", "g1"], "pieces": [{"piece": "K", "color": "w", "square": "e1"}]}, {"kind": "tactic-found", "about": "try", "text": "After a rook to e1, the queen and king could be pinned, so White's castling has a catch.", "moves": ["Re1"], "squares": ["e1"], "pieces": []}, {"kind": "habit", "about": "general", "text": "There is a simple-looking prevention move that stops the pin, and he has already planned it.", "moves": [], "squares": [], "pieces": []}]}, {"i": 43, "ideas": [{"kind": "principle", "about": "general", "text": "The idea behind this is closer to type two prophylaxis.", "moves": [], "squares": [], "pieces": []}]}, {"i": 44, "ideas": [{"kind": "decision-weight", "about": "try", "text": "Bishop to e7 is excellent, but he is looking for something stronger.", "moves": ["Be7"], "squares": ["e7"], "pieces": []}]}, {"i": 45, "ideas": [{"kind": "decision-weight", "about": "try", "text": "Bishop to c5 is even more accurate than Bishop to e7, and he finds it hard to explain why it works.", "moves": ["Bc5"], "squares": ["c5"], "pieces": [{"piece": "B", "color": "b", "square": "c5"}], "checked": "fixed"}, {"kind": "tactic-found", "about": "try", "text": "In his line White castles, Black takes on c2, White plays Re1, and Black takes on f2 with check, which removes the rook.", "moves": ["O-O", "Qxc2", "Re1", "Bxf2+"], "squares": ["g1", "c2", "e1", "f2"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Taking the knight on e2 stops White castling kingside, and the king stays stranded in the centre.",
+     "moves": [
+      "Qxe2"
+     ],
+     "squares": [
+      "e2",
+      "g1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "e1"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After a rook to e1, the queen and king could be pinned, so White's castling has a catch.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "general",
+     "text": "There is a simple-looking prevention move that stops the pin, and he has already planned it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The idea behind this is closer to type two prophylaxis.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bishop to e7 is excellent, but he is looking for something stronger.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bishop to c5 is even more accurate than Bishop to e7, and he finds it hard to explain why it works.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "In his line White castles, Black takes on c2, White plays Re1, and Black takes on f2 with check, which removes the rook.",
+     "moves": [
+      "O-O",
+      "Qxc2",
+      "Re1",
+      "Bxf2+"
+     ],
+     "squares": [
+      "g1",
+      "c2",
+      "e1",
+      "f2"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

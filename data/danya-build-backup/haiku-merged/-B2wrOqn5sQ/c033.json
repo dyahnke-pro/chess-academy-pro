@@ -62,9 +62,9 @@
      "pieces": []
     },
     {
-     "kind": "other",
+     "kind": "threat-answered",
      "about": "try",
-     "text": "Names Qc6 without saying what it does.",
+     "text": "After a queen check and fork scare, his side has to bring the queen back to cover, to f3 or g2; Qc6 is part of that scramble.",
      "moves": [
       "Qc6"
      ],
@@ -73,7 +73,8 @@
      ],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "fragment-filled",
+     "textWas": "Names Qc6 without saying what it does."
     }
    ]
   },
@@ -81,7 +82,7 @@
    "i": 79,
    "ideas": [
     {
-     "kind": "decision-weight",
+     "kind": "plan",
      "about": "try",
      "text": "Lists Qg2 or Qf3 as the two options.",
      "moves": [
@@ -92,7 +93,9 @@
       "g2",
       "f3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

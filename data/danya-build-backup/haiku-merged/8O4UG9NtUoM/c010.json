@@ -4,7 +4,7 @@
    "i": 46,
    "ideas": [
     {
-     "kind": "tactic-found",
+     "kind": "threat-made",
      "about": "board",
      "text": "Black's bishop on a3 lines up on the same diagonal as the rook.",
      "moves": [
@@ -25,7 +25,9 @@
        "color": "w",
        "square": "a1"
       }
-     ]
+     ],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "move-purpose",
@@ -78,7 +80,7 @@
    "i": 48,
    "ideas": [
     {
-     "kind": "decision-weight",
+     "kind": "trade",
      "about": "board",
      "text": "Black's bishop takes on b4 and the trade goes ahead.",
      "moves": [
@@ -87,7 +89,9 @@
      "squares": [
       "b4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     }
    ]
   },
@@ -95,14 +99,15 @@
    "i": 49,
    "ideas": [
     {
-     "kind": "other",
+     "kind": "evaluation",
      "about": "general",
-     "text": "He starts to describe the position as two rooks against one.",
+     "text": "With only rooks left and two against one, giving up the d4 pawn does not matter; the rook advantage is what wins.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "fragment-filled",
+     "textWas": "He starts to describe the position as two rooks against one."
     }
    ]
   }

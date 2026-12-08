@@ -1,1 +1,50 @@
-{"moments": [{"i": 65, "ideas": [{"kind": "principle", "about": "general", "text": "In beginner chess, 'up' usually means a piece or more; a pawn is too small to teach.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "Against more advanced players, taking the queen may or may not be right.", "moves": [], "squares": [], "pieces": []}]}, {"i": 66, "ideas": [{"kind": "plan", "about": "general", "text": "The easiest plan when ahead is to trade off the queens.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "Cutting off the enemy king is the standard way to win after trades.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In beginner chess, 'up' usually means a piece or more; a pawn is too small to teach.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Against more advanced players, taking the queen may or may not be right.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The easiest plan when ahead is to trade off the queens.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Cutting off the enemy king is the standard way to win after trades.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

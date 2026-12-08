@@ -16,7 +16,7 @@
      "pieces": []
     },
     {
-     "kind": "other-game",
+     "kind": "other",
      "about": "general",
      "text": "Earlier speedruns recommended the Scotch with d4, which he still stands by.",
      "moves": [
@@ -25,18 +25,22 @@
      "squares": [
       "d4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
     },
     {
-     "kind": "decision-weight",
+     "kind": "evaluation",
      "about": "general",
      "text": "He thinks GLE is a great opening at all levels, and players rarely meet it.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
-     "kind": "plan-change",
+     "kind": "practical",
      "about": "general",
      "text": "He now recommends the GLE system instead of his earlier Scotch recommendation.",
      "moves": [
@@ -46,7 +50,9 @@
       "g3"
      ],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "plan-change",
+     "sweep": "rekind"
     }
    ]
   },

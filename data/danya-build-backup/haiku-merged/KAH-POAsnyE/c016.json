@@ -1,1 +1,115 @@
-{"moments": [{"i": 79, "ideas": [{"kind": "piece-square", "about": "board", "text": "Says the knight on e4 looks intimidating but can be attacked several ways.", "moves": ["Nxe4"], "squares": ["e4"], "pieces": [{"piece": "N", "color": "b", "square": "e4"}]}, {"kind": "why-not-move", "about": "try", "text": "Says Bd3 would allow d5, but Qe2 would not.", "moves": ["Bd3", "d5", "Qe2"], "squares": ["d3", "d5", "e2"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Says Bc4 is the move he really likes here.", "moves": ["Bc4"], "squares": ["c4"], "pieces": []}]}, {"i": 80, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says Bc4 stops d5 and aims at f7.", "moves": ["Bc4"], "squares": ["c4", "f7"], "pieces": [{"piece": "B", "color": "w", "square": "c4"}]}, {"kind": "threat-made", "about": "try", "text": "Says Bc4 threatens Qd5, which would hit the knight.", "moves": ["Qd5"], "squares": ["d5", "e4"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Says Bc4 will be a crusher unless Black reacts very precisely.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Says he would normally play Qd5 here, but wants to be more flexible.", "moves": ["Qd5"], "squares": ["d5"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Says the knight on e4 looks intimidating but can be attacked several ways.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Bd3 would allow d5, but Qe2 would not.",
+     "moves": [
+      "Bd3",
+      "d5",
+      "Qe2"
+     ],
+     "squares": [
+      "d3",
+      "d5",
+      "e2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says Bc4 is the move he really likes here.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Bc4 stops d5 and aims at f7.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4",
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says Bc4 threatens Qd5, which would hit the knight.",
+     "moves": [
+      "Qd5"
+     ],
+     "squares": [
+      "d5",
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Bc4 will be a crusher unless Black reacts very precisely.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says he would normally play Qd5 here, but wants to be more flexible.",
+     "moves": [
+      "Qd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

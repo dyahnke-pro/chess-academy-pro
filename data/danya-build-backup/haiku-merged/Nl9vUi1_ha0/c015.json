@@ -33,7 +33,7 @@
    "i": 84,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "move-purpose",
      "about": "board",
      "text": "Na4 roots out the bishop.",
      "moves": [
@@ -42,7 +42,9 @@
      "squares": [
       "a4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

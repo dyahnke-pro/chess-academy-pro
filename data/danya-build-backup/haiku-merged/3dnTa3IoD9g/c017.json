@@ -1,1 +1,80 @@
-{"moments": [{"i": 55, "ideas": [{"kind": "tactic-found", "about": "try", "text": "After Kh6, Black is completely lost, down a lot of material with the king wide open, and that is the combination.", "moves": ["Kh6"], "squares": ["h6"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "After Be7 Black is lost by force.", "moves": ["Be7"], "squares": ["e7"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "If Black had taken on d3, White would have the advantage, but Black could still hold on.", "moves": ["Nxd3"], "squares": ["d3"], "pieces": []}, {"kind": "history", "about": "general", "text": "The opponent in that round six game was not highly rated, and the game was not important.", "moves": [], "squares": [], "pieces": []}]}, {"i": 56, "ideas": [{"kind": "history", "about": "board", "text": "This round seven game was added to the database, and it was the first classical game he has played in two years.", "moves": [], "squares": [], "pieces": []}, {"kind": "history", "about": "general", "text": "The round seven game has some very beautiful lines, and he offers to show its critical moments.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Kh6, Black is completely lost, down a lot of material with the king wide open, and that is the combination.",
+     "moves": [
+      "Kh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Be7 Black is lost by force.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black had taken on d3, White would have the advantage, but Black could still hold on.",
+     "moves": [
+      "Nxd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent in that round six game was not highly rated, and the game was not important.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "This round seven game was added to the database, and it was the first classical game he has played in two years.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The round seven game has some very beautiful lines, and he offers to show its critical moments.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

@@ -21,12 +21,14 @@
      ]
     },
     {
-     "kind": "principle",
+     "kind": "evaluation",
      "about": "general",
      "text": "White has developed most of the pieces, so White has a clear lead in development.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -57,12 +59,14 @@
      "pieces": []
     },
     {
-     "kind": "practical",
+     "kind": "weakness",
      "about": "general",
      "text": "The opponent's queenside pieces are still on their starting squares, and he is looking for a workaround.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   }

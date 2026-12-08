@@ -57,7 +57,7 @@
    "i": 56,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "Black captures on g2 with the bishop.",
      "moves": [
@@ -72,7 +72,9 @@
        "color": "b",
        "square": "g2"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -80,7 +82,7 @@
    "i": 57,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "piece-square",
      "about": "board",
      "text": "He says the knight on g1 attacks nothing.",
      "moves": [
@@ -95,7 +97,9 @@
        "color": "w",
        "square": "g1"
       }
-     ]
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     }
    ]
   },
@@ -151,14 +155,15 @@
      ]
     },
     {
-     "kind": "move-only",
+     "kind": "other",
      "about": "board",
      "text": "He says White resigns.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "re-kinded"
+     "sub": "re-kinded",
+     "sweep": "rekind"
     }
    ]
   }

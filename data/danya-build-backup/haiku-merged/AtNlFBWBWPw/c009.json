@@ -1,1 +1,100 @@
-{"moments": [{"i": 29, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Pushing the pawn to e6 is possible.", "moves": ["e6"], "squares": ["e6"], "pieces": [{"piece": "P", "color": "w", "square": "e6"}]}, {"kind": "tactic-found", "about": "try", "text": "If Black takes on e6, the knight recaptures on e6 and forks the queen and the rook.", "moves": ["Nxe6"], "squares": ["e6", "d8", "f8"], "pieces": [{"piece": "N", "color": "w", "square": "d4"}]}, {"kind": "decision-weight", "about": "try", "text": "Black should move the knight rather than take the pawn on e6.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Black has to make White take the pawn on f7, he says.", "moves": [], "squares": ["f7"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 30, "ideas": [{"kind": "weakness", "about": "general", "text": "Removing one of the pawns that shields Black's king on the kingside is a real benefit for White.", "moves": [], "squares": ["g6", "f7"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "Black is doing great here, but the position is very hard to play.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "Without experience of these positions, there are many pitfalls.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Pushing the pawn to e6 is possible.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e6"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes on e6, the knight recaptures on e6 and forks the queen and the rook.",
+     "moves": [
+      "Nxe6"
+     ],
+     "squares": [
+      "e6",
+      "d8",
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black should move the knight rather than take the pawn on e6.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black has to make White take the pawn on f7, he says.",
+     "moves": [],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Removing one of the pawns that shields Black's king on the kingside is a real benefit for White.",
+     "moves": [],
+     "squares": [
+      "g6",
+      "f7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is doing great here, but the position is very hard to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Without experience of these positions, there are many pitfalls.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

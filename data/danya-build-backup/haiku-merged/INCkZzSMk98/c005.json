@@ -125,12 +125,14 @@
      "pieces": []
     },
     {
-     "kind": "habit",
+     "kind": "other",
      "about": "general",
      "text": "After a mistake, he got discombobulated and kept slipping.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
     }
    ]
   },

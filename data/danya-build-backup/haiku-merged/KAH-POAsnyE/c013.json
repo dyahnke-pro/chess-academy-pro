@@ -1,1 +1,142 @@
-{"moments": [{"i": 69, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Says Nc6 followed by Bf4 is a mistake; d5 was the better follow-up.", "moves": ["Nc6", "Bf4", "d5"], "squares": ["c6", "f4", "d5"], "pieces": []}, {"kind": "pawn-break", "about": "try", "text": "Says e6 is a way to undermine a White pawn.", "moves": ["e6"], "squares": ["e6", "e4"], "pieces": [], "checked": "fixed"}, {"kind": "king-safety", "about": "try", "text": "Says Bc5 keeps White from castling short, because it covers g1.", "moves": ["Bc5"], "squares": ["c5", "g1"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Says Black can sneak the knight into e5, where it gets established.", "moves": ["Ne5"], "squares": ["e5"], "pieces": [], "checked": "added-by-checker"}, {"kind": "piece-square", "about": "try", "text": "Says with White's f-pawn gone, Black's bishop can come out to c5.", "moves": ["Bc5"], "squares": ["c5"], "pieces": [], "checked": "added-by-checker"}, {"kind": "practical", "about": "general", "text": "Says players of the Blackmar might not see this idea.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 70, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Says fxe4 should have been preferred over the knight capturing on d4.", "moves": ["Nxd4", "fxe4"], "squares": ["d4", "e4"], "pieces": []}, {"kind": "trade", "about": "try", "text": "Says Nb5 invites trades, and Bxb5 would have been the right answer.", "moves": ["Nb5", "Bxb5"], "squares": ["b5"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "Says Black is up and dominating the centre in this grind.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Says Nb5 made White's problem worse.", "moves": ["Nb5"], "squares": ["b5"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Nc6 followed by Bf4 is a mistake; d5 was the better follow-up.",
+     "moves": [
+      "Nc6",
+      "Bf4",
+      "d5"
+     ],
+     "squares": [
+      "c6",
+      "f4",
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "pawn-break",
+     "about": "try",
+     "text": "Says e6 is a way to undermine a White pawn.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6",
+      "e4"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Says Bc5 keeps White from castling short, because it covers g1.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5",
+      "g1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Black can sneak the knight into e5, where it gets established.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Says with White's f-pawn gone, Black's bishop can come out to c5.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says players of the Blackmar might not see this idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says fxe4 should have been preferred over the knight capturing on d4.",
+     "moves": [
+      "Nxd4",
+      "fxe4"
+     ],
+     "squares": [
+      "d4",
+      "e4"
+     ],
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Says Nb5 invites trades, and Bxb5 would have been the right answer.",
+     "moves": [
+      "Nb5",
+      "Bxb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says Black is up and dominating the centre in this grind.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Nb5 made White's problem worse.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

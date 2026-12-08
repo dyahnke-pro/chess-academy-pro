@@ -1,1 +1,74 @@
-{"moments": [{"i": 42, "ideas": [{"kind": "tactic-found", "about": "try", "text": "After h5 and g6, Black can simply take on g6.", "moves": ["h5", "g6"], "squares": ["g6", "h5"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "Even after h6, White is nowhere close to a checkmate.", "moves": ["h6"], "squares": ["h6"], "pieces": []}, {"kind": "weakness", "about": "board", "text": "White's pieces are not coordinated, so White has no good pieces for an attack.", "moves": [], "squares": [], "pieces": []}]}, {"i": 43, "ideas": [{"kind": "habit", "about": "general", "text": "Do not fear attacks that seem to come out of nowhere.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "An attack has to be set up properly, with good piece coordination on the side being attacked.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "At 1700 to 1800, you have to start calling people's bluff.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "After h5 and g6, Black can simply take on g6.",
+     "moves": [
+      "h5",
+      "g6"
+     ],
+     "squares": [
+      "g6",
+      "h5"
+     ],
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Even after h6, White is nowhere close to a checkmate.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's pieces are not coordinated, so White has no good pieces for an attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not fear attacks that seem to come out of nowhere.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An attack has to be set up properly, with good piece coordination on the side being attacked.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "At 1700 to 1800, you have to start calling people's bluff.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

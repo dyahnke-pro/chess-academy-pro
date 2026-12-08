@@ -1,1 +1,137 @@
-{"moments": [{"i": 58, "ideas": [{"kind": "why-not-move", "about": "board", "text": "He says a rook move from e4 to f4 was probably wrong.", "moves": ["Rf4"], "squares": ["e4", "f4"], "pieces": []}, {"kind": "tactic-missed", "about": "board", "text": "He missed a move the opponent just played, but says he still wins.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He thinks the opponent is trying to confuse him.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He says 'car' started winning games in about three seconds each, so he has to do the same.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "practical", "about": "general", "text": "He calls this opponent very dangerous.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "He says a5 to a4 wins now.", "moves": ["a4"], "squares": ["a5", "a4"], "pieces": []}]}, {"i": 59, "ideas": [{"kind": "why-not-move", "about": "board", "text": "He did not mean to capture with the bishop, a mistake he says is still fine.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "He says it is still winning because of a3.", "moves": ["a3"], "squares": ["a3"], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says he plays very poorly in the opening.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "He calls c6 strong.", "moves": ["c6"], "squares": ["c6"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "He mentions Qf1 and Rc2 as options he has.", "moves": ["Qf1", "Rc2"], "squares": ["f1", "c2"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He says a rook move from e4 to f4 was probably wrong.",
+     "moves": [
+      "Rf4"
+     ],
+     "squares": [
+      "e4",
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He missed a move the opponent just played, but says he still wins.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He thinks the opponent is trying to confuse him.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says 'car' started winning games in about three seconds each, so he has to do the same.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He calls this opponent very dangerous.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He says a5 to a4 wins now.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a5",
+      "a4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He did not mean to capture with the bishop, a mistake he says is still fine.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says it is still winning because of a3.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he plays very poorly in the opening.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He calls c6 strong.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He mentions Qf1 and Rc2 as options he has.",
+     "moves": [
+      "Qf1",
+      "Rc2"
+     ],
+     "squares": [
+      "f1",
+      "c2"
+     ],
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

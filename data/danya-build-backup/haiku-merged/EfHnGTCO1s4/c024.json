@@ -1,1 +1,82 @@
-{"moments": [{"i": 136, "ideas": []}, {"i": 137, "ideas": []}, {"i": 138, "ideas": [{"kind": "move-purpose", "about": "try", "text": "In the actual game the bishop went to b2.", "moves": ["Bb2"], "squares": ["b2"], "pieces": []}]}, {"i": 139, "ideas": [{"kind": "plan", "about": "board", "text": "The plan is e4 to remove Black's d5 pawn, then d5 to open the b2 bishop.", "moves": ["e4", "d5"], "squares": ["d5", "b2"], "pieces": [{"piece": "B", "color": "w", "square": "b2"}, {"piece": "P", "color": "b", "square": "d5"}]}]}, {"i": 140, "ideas": []}, {"i": 141, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Nd2 is the next move, to prepare e4.", "moves": ["Nd2"], "squares": ["d2"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 136,
+   "ideas": []
+  },
+  {
+   "i": 137,
+   "ideas": []
+  },
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "try",
+     "text": "In the actual game the bishop went to b2.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The plan is e4 to remove Black's d5 pawn, then d5 to open the b2 bishop.",
+     "moves": [
+      "e4",
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      },
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 140,
+   "ideas": []
+  },
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Nd2 is the next move, to prepare e4.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,149 @@
-{"moments": [{"i": 6, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Developing the knight to f3 supports the pawn on c4.", "moves": ["Nf3"], "squares": ["f3", "c4"], "pieces": [{"piece": "N", "color": "w", "square": "f3"}]}]}, {"i": 7, "ideas": [{"kind": "opening-name", "about": "board", "text": "With e6 this is the Semi-Slav, a main line of the Slav.", "moves": ["e6"], "squares": ["e6"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "White now has several major choices to pick from.", "moves": [], "squares": [], "pieces": []}, {"kind": "opening-name", "about": "general", "text": "Developing both knights is the main line theory of the Slav.", "moves": ["Nf3"], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 8, "ideas": [{"kind": "plan", "about": "board", "text": "The g3 move starts the fianchetto, his usual main line.", "moves": ["g3"], "squares": ["g3", "g2"], "pieces": []}]}, {"i": 9, "ideas": [{"kind": "opening-name", "about": "general", "text": "This is the g3 variation of the Slav.", "moves": ["Nbd7"], "squares": ["d7"], "pieces": []}]}, {"i": 10, "ideas": [{"kind": "principle", "about": "general", "text": "Do not put too much weight on this line, since it is theory.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "board", "text": "The bishop goes to g2 on the fianchetto diagonal.", "moves": ["Bg2"], "squares": ["g2"], "pieces": [{"piece": "B", "color": "w", "square": "g2"}]}]}, {"i": 11, "ideas": [{"kind": "evaluation", "about": "general", "text": "He calls Black's Be7 setup a reasonable one, though he is not certain.", "moves": ["Be7"], "squares": ["e7"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Developing the knight to f3 supports the pawn on c4.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3",
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "With e6 this is the Semi-Slav, a main line of the Slav.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White now has several major choices to pick from.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Developing both knights is the main line theory of the Slav.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The g3 move starts the fianchetto, his usual main line.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3",
+      "g2"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This is the g3 variation of the Slav.",
+     "moves": [
+      "Nbd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Do not put too much weight on this line, since it is theory.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The bishop goes to g2 on the fianchetto diagonal.",
+     "moves": [
+      "Bg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He calls Black's Be7 setup a reasonable one, though he is not certain.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

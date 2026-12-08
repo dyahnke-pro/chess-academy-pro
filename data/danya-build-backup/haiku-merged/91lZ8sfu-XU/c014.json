@@ -1,1 +1,143 @@
-{"moments": [{"i": 55, "ideas": [{"kind": "practical", "about": "general", "text": "Players in that rating range would tend to recapture twice here.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "After White's trades the attack is no longer that dangerous, and White has massive counterplay.", "moves": [], "squares": [], "pieces": []}, {"kind": "piece-square", "about": "try", "text": "Without that move, White would get a massive outpost for the rook and lots of play along the d-file.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "White would then have a very solid position.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "For Black the correct approach is an incredibly nasty move, which he says is f6.", "moves": ["f6"], "squares": ["f6"], "pieces": []}]}, {"i": 56, "ideas": [{"kind": "plan", "about": "try", "text": "If the trade is forced otherwise, queen to h5 puts White in huge trouble.", "moves": ["Qh5"], "squares": ["h5"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Giving up one or two pawns to get rid of the attack is a concept he has shown examples of.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Queen to h3 would end the game.", "moves": ["Qh3"], "squares": ["h3"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Knight to f6, knight to g4, then the small tactic knight to g5 is simple attacking chess.", "moves": ["Nf6", "Ng4", "Ng5"], "squares": ["f6", "g4", "g5"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "White's defence is too passive, he says.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Knight to g5 overstrains White's defensive resources, he says.", "moves": ["Ng5"], "squares": ["g5"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 57, "ideas": [{"kind": "practical", "about": "general", "text": "He says the streamer is at 1500.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}]}]}
+{
+ "moments": [
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Players in that rating range would tend to recapture twice here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After White's trades the attack is no longer that dangerous, and White has massive counterplay.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Without that move, White would get a massive outpost for the rook and lots of play along the d-file.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White would then have a very solid position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "For Black the correct approach is an incredibly nasty move, which he says is f6.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If the trade is forced otherwise, queen to h5 puts White in huge trouble.",
+     "moves": [
+      "Qh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Giving up one or two pawns to get rid of the attack is a concept he has shown examples of.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to h3 would end the game.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to f6, knight to g4, then the small tactic knight to g5 is simple attacking chess.",
+     "moves": [
+      "Nf6",
+      "Ng4",
+      "Ng5"
+     ],
+     "squares": [
+      "f6",
+      "g4",
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White's defence is too passive, he says.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to g5 overstrains White's defensive resources, he says.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the streamer is at 1500.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

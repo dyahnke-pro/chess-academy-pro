@@ -16,7 +16,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "board",
      "text": "His usual answer to e3 is d5.",
      "moves": [
@@ -25,7 +25,9 @@
      "squares": [
       "d5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

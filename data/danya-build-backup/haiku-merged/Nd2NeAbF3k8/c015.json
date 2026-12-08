@@ -76,7 +76,7 @@
    "i": 66,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "opening-name",
      "about": "board",
      "text": "Nd7 is an old move that tries to trade the knights.",
      "moves": [
@@ -91,7 +91,9 @@
        "color": "b",
        "square": "d7"
       }
-     ]
+     ],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",

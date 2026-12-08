@@ -4,14 +4,16 @@
    "i": 33,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "The obvious idea is to take on g6 twice.",
      "moves": [],
      "squares": [
       "g6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

@@ -1,1 +1,192 @@
-{"moments": [{"i": 10, "ideas": [{"kind": "tactic-missed", "about": "board", "text": "He says this is where he could have broken out.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He calls the opponent, Pedro Martinez, pretty decent.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "He says the move b3 is what everybody plays here, and it is wrong.", "moves": ["b3"], "squares": ["b3"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "After that move, he says Black is already much better.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "On chess.com people fight in these positions instead of resigning.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "general", "text": "He admits he had a better move there.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He is concerned: he plays very well but keeps converting winning positions badly.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-missed", "about": "board", "text": "He says he missed a move he calls 'tricky1', and mentions Knight C7.", "moves": [], "squares": ["c7"], "pieces": [], "checked": "fixed"}, {"kind": "piece-square", "about": "board", "text": "He says at least his knight got centralized.", "moves": [], "squares": [], "pieces": []}]}, {"i": 11, "ideas": [{"kind": "evaluation", "about": "board", "text": "He says Black is bad here, but hard to play.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He says he should be winning again.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He calls a check stupid, but says it will pay off later.", "moves": [], "squares": [], "pieces": []}, {"kind": "endgame-technique", "about": "general", "text": "He notes stalemate is a concern in this minor-piece ending.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "He explains that putting the knight on f5 was his idea.", "moves": ["Nf5"], "squares": ["f5"], "pieces": []}, {"kind": "tactic-missed", "about": "general", "text": "He says he managed to blunder.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "board", "text": "He wants to grab this piece so the opponent cannot get away.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 12, "ideas": []}, {"i": 13, "ideas": [{"kind": "evaluation", "about": "board", "text": "He says he almost went wrong on that move.", "moves": [], "squares": [], "pieces": []}]}, {"i": 14, "ideas": [{"kind": "evaluation", "about": "general", "text": "He says he has a winning position out of the opening, but not quite.", "moves": [], "squares": [], "pieces": []}]}, {"i": 15, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He says this is where he could have broken out.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He calls the opponent, Pedro Martinez, pretty decent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He says the move b3 is what everybody plays here, and it is wrong.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After that move, he says Black is already much better.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "On chess.com people fight in these positions instead of resigning.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "He admits he had a better move there.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is concerned: he plays very well but keeps converting winning positions badly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He says he missed a move he calls 'tricky1', and mentions Knight C7.",
+     "moves": [],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He says at least his knight got centralized.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says Black is bad here, but hard to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he should be winning again.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He calls a check stupid, but says it will pay off later.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "He notes stalemate is a concern in this minor-piece ending.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He explains that putting the knight on f5 was his idea.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "He says he managed to blunder.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He wants to grab this piece so the opponent cannot get away.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "ideas": []
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he almost went wrong on that move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he has a winning position out of the opening, but not quite.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": []
+  }
+ ]
+}

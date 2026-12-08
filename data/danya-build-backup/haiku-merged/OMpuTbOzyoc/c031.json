@@ -38,7 +38,7 @@
      "pieces": []
     },
     {
-     "kind": "why-not-move",
+     "kind": "decision-weight",
      "about": "board",
      "text": "Qf6 was the last chance for the opponent, in his view.",
      "moves": [
@@ -47,7 +47,9 @@
      "squares": [
       "f6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",
@@ -99,12 +101,14 @@
      "pieces": []
     },
     {
-     "kind": "tactic-found",
+     "kind": "other",
      "about": "try",
      "text": "He asks viewers the fastest path to mate if Black had taken and played rook takes rook.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

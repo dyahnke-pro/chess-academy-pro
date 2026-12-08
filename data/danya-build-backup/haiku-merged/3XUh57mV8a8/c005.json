@@ -1,1 +1,202 @@
-{"moments": [{"i": 29, "ideas": [{"kind": "weakness", "about": "board", "text": "White's kingside pawn structure is ruined after gxf3.", "moves": ["gxf3"], "squares": ["f2", "f3"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "Black's queenside structure is damaged too, but far less badly than White's kingside.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "Black must develop actively and work out where White wants his pieces.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Bh3 is tempting but a step in the wrong direction, since it lets the rook on f1 get active.", "moves": ["Bh3"], "squares": ["h3", "f1"], "pieces": []}]}, {"i": 30, "ideas": [{"kind": "piece-square", "about": "board", "text": "The c3 knight has a very nice square on e4: centralised and anchored by a pawn.", "moves": ["Ne4"], "squares": ["e4"], "pieces": [{"piece": "N", "color": "w", "square": "c3"}]}, {"kind": "threat-made", "about": "try", "text": "From e4 the knight threatens to jump into f6.", "moves": ["Nf6"], "squares": ["f6", "e4"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Black should develop in a way that stops this.", "moves": [], "squares": [], "pieces": []}]}, {"i": 31, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Bf5 stops the knight from coming to e4.", "moves": ["Bf5"], "squares": ["f5", "e4"], "pieces": [{"piece": "B", "color": "b", "square": "f5"}]}, {"kind": "weakness", "about": "try", "text": "d5 would leave c7 hanging.", "moves": ["d5"], "squares": ["c7"], "pieces": []}]}, {"i": 32, "ideas": [{"kind": "why-not-move", "about": "try", "text": "d5 is generally preferable, but here it gives up a pawn.", "moves": ["d5"], "squares": ["d5"], "pieces": []}]}, {"i": 33, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Bf5 develops while stopping Ne4.", "moves": ["Bf5", "Ne4"], "squares": ["f5", "e4"], "pieces": [{"piece": "B", "color": "b", "square": "f5"}]}]}, {"i": 34, "ideas": [{"kind": "threat-made", "about": "board", "text": "The opponent gives the knight away anyway by playing Ne4.", "moves": ["Ne4", "Bxe4"], "squares": ["e4"], "pieces": [{"piece": "N", "color": "w", "square": "e4"}], "checked": "fixed"}]}]}
+{
+ "moments": [
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's kingside pawn structure is ruined after gxf3.",
+     "moves": [
+      "gxf3"
+     ],
+     "squares": [
+      "f2",
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black's queenside structure is damaged too, but far less badly than White's kingside.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black must develop actively and work out where White wants his pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bh3 is tempting but a step in the wrong direction, since it lets the rook on f1 get active.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3",
+      "f1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The c3 knight has a very nice square on e4: centralised and anchored by a pawn.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "From e4 the knight threatens to jump into f6.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6",
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black should develop in a way that stops this.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bf5 stops the knight from coming to e4.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "d5 would leave c7 hanging.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "kindWas": "weakness",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "d5 is generally preferable, but here it gives up a pawn.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bf5 develops while stopping Ne4.",
+     "moves": [
+      "Bf5",
+      "Ne4"
+     ],
+     "squares": [
+      "f5",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The opponent gives the knight away anyway by playing Ne4.",
+     "moves": [
+      "Ne4",
+      "Bxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "checked": "fixed",
+     "kindWas": "threat-made",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,105 @@
-{"moments": [{"i": 90, "ideas": [{"kind": "evaluation", "about": "general", "text": "Tactical concepts are often overrated; in real play they lead only to perpetual check.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Capturing on e5 wins nothing: no queen win and no checkmate.", "moves": [], "squares": ["e5"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Returning to f7 keeps going, but the material is already extracted.", "moves": [], "squares": ["f7"], "pieces": []}, {"kind": "tactic-found", "about": "board", "text": "Applying the theme here yields a really cool winning move.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "White has many different ways to win in this position.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "board", "text": "Even the prosaic move on c5 also wins.", "moves": [], "squares": ["c5"], "pieces": []}]}, {"i": 91, "ideas": [{"kind": "tactic-found", "about": "try", "text": "Rook e3 to b3 is a little rook sacrifice that Black essentially has to accept.", "moves": ["Rb3"], "squares": ["e3", "b3"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "If Black does not take, the knight on b2 simply drops.", "moves": [], "squares": ["b2"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "The idea he found makes the check Qe6 work perfectly by activating a piece nobody expected.", "moves": ["Qe6"], "squares": ["e6"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Tactical concepts are often overrated; in real play they lead only to perpetual check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Capturing on e5 wins nothing: no queen win and no checkmate.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Returning to f7 keeps going, but the material is already extracted.",
+     "moves": [],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Applying the theme here yields a really cool winning move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has many different ways to win in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Even the prosaic move on c5 also wins.",
+     "moves": [],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Rook e3 to b3 is a little rook sacrifice that Black essentially has to accept.",
+     "moves": [
+      "Rb3"
+     ],
+     "squares": [
+      "e3",
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black does not take, the knight on b2 simply drops.",
+     "moves": [],
+     "squares": [
+      "b2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The idea he found makes the check Qe6 work perfectly by activating a piece nobody expected.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

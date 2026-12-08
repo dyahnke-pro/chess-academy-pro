@@ -1,1 +1,39 @@
-{"moments": [{"i": 48, "ideas": []}, {"i": 49, "ideas": []}, {"i": 50, "ideas": []}, {"i": 51, "ideas": [{"kind": "practical", "about": "general", "text": "He says he needs a chance to win fast.", "moves": [], "squares": [], "pieces": []}]}, {"i": 52, "ideas": []}, {"i": 53, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 48,
+   "ideas": []
+  },
+  {
+   "i": 49,
+   "ideas": []
+  },
+  {
+   "i": 50,
+   "ideas": []
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he needs a chance to win fast.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": []
+  },
+  {
+   "i": 53,
+   "ideas": []
+  }
+ ]
+}

@@ -1,1 +1,104 @@
-{"moments": [{"i": 59, "ideas": [{"kind": "practical", "about": "general", "text": "The opponent seems totally legit, and he is not mistake-free himself.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He is getting completely outplayed right now.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He will probably lose a game sometimes, so there is no reason to be suspicious yet.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Rxg2 with Kxg2 is a line he mentions as a reminder.", "moves": ["Rxg2", "Kxg2"], "squares": ["g2"], "pieces": []}, {"kind": "practical", "about": "general", "text": "If the opponent plays perfectly for the rest of the game, they will look at it later.", "moves": [], "squares": [], "pieces": []}]}, {"i": 60, "ideas": [{"kind": "principle", "about": "general", "text": "Getting outplayed is what happens when you make a mistake, even when the moves felt natural.", "moves": [], "squares": [], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "There is a very high-level move he is terrified of, if the opponent plays it.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "The opponent is probably calculating Bxe4.", "moves": ["Bxe4"], "squares": ["e4"], "pieces": []}, {"kind": "practical", "about": "general", "text": "He does not say such a move out loud, just in case.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent seems totally legit, and he is not mistake-free himself.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He is getting completely outplayed right now.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will probably lose a game sometimes, so there is no reason to be suspicious yet.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Rxg2 with Kxg2 is a line he mentions as a reminder.",
+     "moves": [
+      "Rxg2",
+      "Kxg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "If the opponent plays perfectly for the rest of the game, they will look at it later.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Getting outplayed is what happens when you make a mistake, even when the moves felt natural.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "There is a very high-level move he is terrified of, if the opponent plays it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The opponent is probably calculating Bxe4.",
+     "moves": [
+      "Bxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "sweep": "ambiguous:other"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He does not say such a move out loud, just in case.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

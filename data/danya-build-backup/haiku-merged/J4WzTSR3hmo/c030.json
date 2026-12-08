@@ -1,1 +1,110 @@
-{"moments": [{"i": 105, "ideas": [{"kind": "principle", "about": "general", "text": "Restriction is a simple concept a beginner can learn: control the squares a knight can use.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "A knight with one free square is restricted, and b8 is fully restricted.", "moves": [], "squares": ["b8"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He calls this a horrendous position, objectively losing.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "After Qd7, a3 picks up the knight and ends the game.", "moves": ["Qd7", "a3"], "squares": ["d7", "a3"], "pieces": []}, {"kind": "habit", "about": "general", "text": "To find the important squares, look at the one square the enemy knight can still move to.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}, {"kind": "plan", "about": "board", "text": "With the knight restricted, White can keep developing.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 106, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Nd4 is a nice move that centralizes the knight.", "moves": ["Nd4"], "squares": ["d4"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Rb1 does not look pretty but does a lot: it defends the pawn and keeps it from being given away.", "moves": ["Rb1"], "squares": ["b1"], "pieces": []}, {"kind": "tactic-found", "about": "board", "text": "Nc6 wins both rooks and the pawn, and promoting to a queen converts easily.", "moves": ["Nc6"], "squares": ["c6"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Restriction is a simple concept a beginner can learn: control the squares a knight can use.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "A knight with one free square is restricted, and b8 is fully restricted.",
+     "moves": [],
+     "squares": [
+      "b8"
+     ],
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls this a horrendous position, objectively losing.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Qd7, a3 picks up the knight and ends the game.",
+     "moves": [
+      "Qd7",
+      "a3"
+     ],
+     "squares": [
+      "d7",
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "To find the important squares, look at the one square the enemy knight can still move to.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "With the knight restricted, White can keep developing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nd4 is a nice move that centralizes the knight.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rb1 does not look pretty but does a lot: it defends the pawn and keeps it from being given away.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nc6 wins both rooks and the pawn, and promoting to a queen converts easily.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

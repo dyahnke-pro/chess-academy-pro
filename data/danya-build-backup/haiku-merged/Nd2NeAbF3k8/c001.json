@@ -1,1 +1,158 @@
-{"moments": [{"i": 5, "ideas": [{"kind": "practical", "about": "general", "text": "He will play it, but does not know the theory well.", "moves": [], "squares": [], "pieces": []}]}, {"i": 6, "ideas": [{"kind": "practical", "about": "board", "text": "He does not normally play c4 against players at his level.", "moves": ["c4"], "squares": ["c4"], "pieces": []}]}, {"i": 7, "ideas": [{"kind": "opening-name", "about": "try", "text": "Exd6 is the relatively more positional main line.", "moves": ["exd6"], "squares": ["d6"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "the streamer is going to play something very explosive instead of exd6.", "moves": ["Nb6"], "squares": ["b6"], "pieces": [{"piece": "N", "color": "b", "square": "b6"}], "checked": "fixed"}]}, {"i": 8, "ideas": [{"kind": "opening-name", "about": "board", "text": "F4 is the four pawns attack against the Alekhine.", "moves": ["f4"], "squares": ["f4"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "The four pawns attack is considered one of the best lines, objectively, if White knows what to do.", "moves": [], "squares": [], "pieces": []}]}, {"i": 9, "ideas": [{"kind": "evaluation", "about": "board", "text": "After dxe5 White is definitely better, though not by much.", "moves": ["dxe5"], "squares": ["e5"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Dxe5 is rejected because it allows an unfavorable queen trade.", "moves": ["dxe5"], "squares": ["e5", "d1"], "pieces": []}]}, {"i": 10, "ideas": [{"kind": "move-purpose", "about": "board", "text": "We take with the f-pawn, toward the center.", "moves": ["fxe5"], "squares": ["e5"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "The pluses and minuses of this system should be clear.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will play it, but does not know the theory well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He does not normally play c4 against players at his level.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "Exd6 is the relatively more positional main line.",
+     "moves": [
+      "exd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Instead of the positional exd6 main line he plays f4, the Four Pawns Attack, one of the best lines against the Alekhine.",
+     "moves": [
+      "Nb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "checked": "fixed",
+     "sweep": "cutoff",
+     "textWas": "the streamer is going to play something very explosive instead of exd6.",
+     "sub": "fragment-filled",
+     "kindWas": "decision-weight"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "F4 is the four pawns attack against the Alekhine.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The four pawns attack is considered one of the best lines, objectively, if White knows what to do.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After dxe5 White is definitely better, though not by much.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Dxe5 is rejected because it allows an unfavorable queen trade.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5",
+      "d1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "We take with the f-pawn, toward the center.",
+     "moves": [
+      "fxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The pluses and minuses of this system should be clear.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,105 @@
-{"moments": [{"i": 47, "ideas": [{"kind": "move-purpose", "about": "try", "text": "He calls Qe4 a check and decides to play it.", "moves": ["Qe4"], "squares": ["e4"], "pieces": [{"piece": "Q", "color": "w", "square": "e3"}]}]}, {"i": 48, "ideas": [{"kind": "tactic-found", "about": "try", "text": "The queen can give check and pick off a knight again.", "moves": [], "squares": [], "pieces": [{"piece": "Q", "color": "w", "square": "h3"}]}, {"kind": "habit", "about": "general", "text": "Don't play automatic moves; question each one.", "moves": [], "squares": [], "pieces": []}]}, {"i": 49, "ideas": [{"kind": "habit", "about": "general", "text": "Don't assume a piece cannot capture; check whether it can.", "moves": [], "squares": [], "pieces": []}]}, {"i": 50, "ideas": [{"kind": "habit", "about": "general", "text": "Ask yourself what happens if you play the move; that is how you notice tactical detail.", "moves": [], "squares": [], "pieces": []}]}, {"i": 51, "ideas": []}, {"i": 52, "ideas": [{"kind": "evaluation", "about": "board", "text": "White is a full queen up.", "moves": [], "squares": [], "pieces": [{"piece": "Q", "color": "w", "square": "h3"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "try",
+     "text": "He calls Qe4 a check and decides to play it.",
+     "moves": [
+      "Qe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The queen can give check and pick off a knight again.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h3"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Don't play automatic moves; question each one.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Don't assume a piece cannot capture; check whether it can.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Ask yourself what happens if you play the move; that is how you notice tactical detail.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": []
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is a full queen up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h3"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

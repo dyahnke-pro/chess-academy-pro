@@ -1,1 +1,100 @@
-{"moments": [{"i": 6, "ideas": [{"kind": "opening-name", "about": "general", "text": "He calls this the main line but says he does not know the e6 reply well.", "moves": ["e6"], "squares": ["e6"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "He plans to go for mate here.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "He says he could have taken the pawn when going for mate.", "moves": [], "squares": [], "pieces": []}, {"kind": "weakness", "about": "board", "text": "He says his queen is tied down and the problem is that it is stuck.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "He says a rook move ending on b3 would simply win the game.", "moves": [], "squares": ["b3"], "pieces": []}, {"kind": "practical", "about": "general", "text": "He calls the opponent good.", "moves": [], "squares": [], "pieces": []}]}, {"i": 7, "ideas": [{"kind": "evaluation", "about": "board", "text": "He says the opponent can take here, but that this is still okay for him.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He says the opponent had a rook on e5 but is losing in the endgame.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He feels he is close to surviving and is confident he will win.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He calls this the main line but says he does not know the e6 reply well.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He plans to go for mate here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "threat-made",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He says he could have taken the pawn when going for mate.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He says his queen is tied down and the problem is that it is stuck.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He says a rook move ending on b3 would simply win the game.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He calls the opponent good.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the opponent can take here, but that this is still okay for him.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the opponent had a rook on e5 but is losing in the endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He feels he is close to surviving and is confident he will win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

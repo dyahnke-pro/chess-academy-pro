@@ -1,1 +1,108 @@
-{"moments": [{"i": 48, "ideas": [{"kind": "history", "about": "general", "text": "Says strong players have recently tried a4, which has become very fashionable.", "moves": ["a4"], "squares": [], "pieces": []}, {"kind": "history", "about": "general", "text": "Says Ba4 has been tried by some players, though it looks mysterious.", "moves": ["Ba4"], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "Says the line is too theoretical to cover fully, so he will show only a few variations.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "Says the a4 line is very positional.", "moves": ["a4"], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 49, "ideas": [{"kind": "opening-name", "about": "try", "text": "Says d4 is the traditional main line, answered by taking on d4.", "moves": ["d4"], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Says the point of the Moscow variation is to recapture on d4 with the queen.", "moves": ["Qxd4"], "squares": [], "pieces": []}, {"kind": "history", "about": "general", "text": "Says Qxd4 is a much less common sideline than Nxd4.", "moves": ["Qxd4", "Nxd4"], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Says with Nf6 and Nc3 included, White taking on d4 makes little sense.", "moves": ["Nf6", "Nc3"], "squares": [], "pieces": []}, {"kind": "opening-name", "about": "general", "text": "Says that in the open Sicilian White usually recaptures on d4 with a knight.", "moves": ["Nxd4"], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says strong players have recently tried a4, which has become very fashionable.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says Ba4 has been tried by some players, though it looks mysterious.",
+     "moves": [
+      "Ba4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says the line is too theoretical to cover fully, so he will show only a few variations.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the a4 line is very positional.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "Says d4 is the traditional main line, answered by taking on d4.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says the point of the Moscow variation is to recapture on d4 with the queen.",
+     "moves": [
+      "Qxd4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says Qxd4 is a much less common sideline than Nxd4.",
+     "moves": [
+      "Qxd4",
+      "Nxd4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says with Nf6 and Nc3 included, White taking on d4 makes little sense.",
+     "moves": [
+      "Nf6",
+      "Nc3"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Says that in the open Sicilian White usually recaptures on d4 with a knight.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,206 @@
-{"moments": [{"i": 12, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says Be3 is the way to defend the centre, and Black usually develops the bishop next.", "moves": ["Be3"], "squares": ["e3"], "pieces": [{"piece": "B", "color": "w", "square": "e3"}]}, {"kind": "plan", "about": "board", "text": "Says the next move is knight to c3.", "moves": ["Nc3"], "squares": ["c3"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 13, "ideas": [{"kind": "threat-made", "about": "board", "text": "Says Black's Bf5 threatens the knight jump to b4.", "moves": ["Bf5", "Nb4"], "squares": ["f5", "b4"], "pieces": [{"piece": "B", "color": "b", "square": "f5"}]}, {"kind": "plan", "about": "board", "text": "Says White must develop now, against the threat.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 14, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says Nc3 develops a piece so that a knight jump to b4 can be met with Rc1.", "moves": ["Nc3", "Rc1"], "squares": ["c3", "b4", "c1"], "pieces": [{"piece": "N", "color": "w", "square": "c3"}]}]}, {"i": 15, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Says Qd7 is one of the legitimate lines, so it makes sense to develop further.", "moves": ["Qd7"], "squares": ["d7"], "pieces": [{"piece": "Q", "color": "b", "square": "d7"}]}, {"kind": "decision-weight", "about": "try", "text": "Says Bg4 is no longer a good option for Black, since White has developed enough pieces to deal with it.", "moves": ["Bg4"], "squares": ["g4"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 16, "ideas": [{"kind": "plan", "about": "board", "text": "Says it is time to complete development with knight f3, then bishop e2.", "moves": ["Nf3", "Be2"], "squares": ["f3", "e2"], "pieces": [{"piece": "N", "color": "w", "square": "f3"}]}]}, {"i": 17, "ideas": [{"kind": "principle", "about": "try", "text": "Says Bg4 is a legitimate move; he thinks the answer is to sacrifice a pawn for development, though he is not sure.", "moves": ["Bg4", "Be2", "Bxf3"], "squares": ["g4", "e2", "f3"], "pieces": [{"piece": "B", "color": "b", "square": "g4"}], "checked": "fixed"}, {"kind": "decision-weight", "about": "try", "text": "Says the pawn on c4 can be given up, since development and the two bishops compensate.", "moves": ["Bxf3"], "squares": ["c4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Be3 is the way to defend the centre, and Black usually develops the bishop next.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the next move is knight to c3.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says Black's Bf5 threatens the knight jump to b4.",
+     "moves": [
+      "Bf5",
+      "Nb4"
+     ],
+     "squares": [
+      "f5",
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says White must develop now, against the threat.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Nc3 develops a piece so that a knight jump to b4 can be met with Rc1.",
+     "moves": [
+      "Nc3",
+      "Rc1"
+     ],
+     "squares": [
+      "c3",
+      "b4",
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Qd7 is one of the legitimate lines, so it makes sense to develop further.",
+     "moves": [
+      "Qd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "sweep": "ambiguous:opening-name"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Bg4 is no longer a good option for Black, since White has developed enough pieces to deal with it.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says it is time to complete development with knight f3, then bishop e2.",
+     "moves": [
+      "Nf3",
+      "Be2"
+     ],
+     "squares": [
+      "f3",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Bg4 is a legitimate move; he thinks the answer is to sacrifice a pawn for development, though he is not sure.",
+     "moves": [
+      "Bg4",
+      "Be2",
+      "Bxf3"
+     ],
+     "squares": [
+      "g4",
+      "e2",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "checked": "fixed",
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says the pawn on c4 can be given up, since development and the two bishops compensate.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

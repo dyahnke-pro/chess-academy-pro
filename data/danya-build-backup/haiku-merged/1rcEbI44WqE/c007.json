@@ -139,7 +139,7 @@
    "i": 38,
    "ideas": [
     {
-     "kind": "decision-weight",
+     "kind": "move-purpose",
      "about": "board",
      "text": "Says Qxa7 wins the pawn on a7.",
      "moves": [
@@ -154,7 +154,9 @@
        "color": "w",
        "square": "a7"
       }
-     ]
+     ],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     }
    ]
   }

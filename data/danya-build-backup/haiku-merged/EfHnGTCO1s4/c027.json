@@ -1,1 +1,89 @@
-{"moments": [{"i": 154, "ideas": []}, {"i": 155, "ideas": [{"kind": "principle", "about": "general", "text": "Do not just count attackers and defenders.", "moves": [], "squares": [], "pieces": []}]}, {"i": 156, "ideas": [{"kind": "principle", "about": "general", "text": "Counting attackers and defenders depends on exactly what attacks the pawn.", "moves": [], "squares": [], "pieces": []}]}, {"i": 157, "ideas": [{"kind": "decision-weight", "about": "board", "text": "On d5 White has more attackers than Black has defenders.", "moves": ["Nxd5"], "squares": ["d5"], "pieces": [{"piece": "N", "color": "w", "square": "d5"}]}]}, {"i": 158, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Capturing on d5 with the queen gives up the queen.", "moves": ["Qxd5"], "squares": ["d5", "d2"], "pieces": [{"piece": "Q", "color": "w", "square": "d2"}]}]}, {"i": 159, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 154,
+   "ideas": []
+  },
+  {
+   "i": 155,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not just count attackers and defenders.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 156,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Counting attackers and defenders depends on exactly what attacks the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 157,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "On d5 White has more attackers than Black has defenders.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 158,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Capturing on d5 with the queen gives up the queen.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5",
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 159,
+   "ideas": []
+  }
+ ]
+}

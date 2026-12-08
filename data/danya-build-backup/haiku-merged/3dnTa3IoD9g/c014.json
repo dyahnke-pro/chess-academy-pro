@@ -1,1 +1,80 @@
-{"moments": [{"i": 49, "ideas": [{"kind": "principle", "about": "general", "text": "When you attack a king, drive it to the edge of the board so it cannot run the other way, which structures the attack.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "This is the textbook double bishop sacrifice, as in the game where both bishops are sacrificed.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "general", "text": "Many people think Rf3 was played in that game, and he calls that a mistake.", "moves": ["Rf3"], "squares": ["f3"], "pieces": []}]}, {"i": 50, "ideas": [{"kind": "tactic-found", "about": "try", "text": "Kf6 followed by Qg5 is mate, and the same concept applies to the rook lift here, one to one.", "moves": ["Kf6", "Qg5"], "squares": ["f6", "g5"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Give the check first, then lift the rook, because a rook move to f3 right away would be bad, since Black can move the rook.", "moves": ["Rf3", "h3"], "squares": ["f3", "h3"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Black has a way to defend against the mate.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When you attack a king, drive it to the edge of the board so it cannot run the other way, which structures the attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "This is the textbook double bishop sacrifice, as in the game where both bishops are sacrificed.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Many people think Rf3 was played in that game, and he calls that a mistake.",
+     "moves": [
+      "Rf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Kf6 followed by Qg5 is mate, and the same concept applies to the rook lift here, one to one.",
+     "moves": [
+      "Kf6",
+      "Qg5"
+     ],
+     "squares": [
+      "f6",
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Give the check first, then lift the rook, because a rook move to f3 right away would be bad, since Black can move the rook.",
+     "moves": [
+      "Rf3",
+      "h3"
+     ],
+     "squares": [
+      "f3",
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black has a way to defend against the mate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

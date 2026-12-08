@@ -1,1 +1,116 @@
-{"moments": [{"i": 26, "ideas": [{"kind": "evaluation", "about": "general", "text": "His opponent is playing very well in the opening.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "When the opponent is on a roll, stay disciplined and stick to fundamental ideas.", "moves": [], "squares": [], "pieces": []}]}, {"i": 27, "ideas": [{"kind": "threat-made", "about": "board", "text": "Black's knight on d7 attacks the pawn on e5.", "moves": ["Nfd7"], "squares": ["d7", "e5"], "pieces": [{"piece": "N", "color": "b", "square": "d7"}]}, {"kind": "threat-made", "about": "try", "text": "Protecting e5 with a pawn allows Black to push c5, attacking the knight on d4.", "moves": ["c5"], "squares": ["c5", "d4"], "pieces": [{"piece": "N", "color": "w", "square": "d4"}]}, {"kind": "tactic-found", "about": "try", "text": "After the knight moves away, Black pushes the other pawn to d4.", "moves": ["d4"], "squares": ["d4"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 28, "ideas": [{"kind": "tactic-found", "about": "try", "text": "After c5 and a knight move, Black's pawn push would win a minor piece to a fork.", "moves": ["c5"], "squares": ["c5"], "pieces": []}, {"kind": "plan", "about": "board", "text": "White does not actually need to defend the e5 pawn.", "moves": [], "squares": ["e5"], "pieces": [{"piece": "P", "color": "w", "square": "e5"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "His opponent is playing very well in the opening.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "When the opponent is on a roll, stay disciplined and stick to fundamental ideas.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's knight on d7 attacks the pawn on e5.",
+     "moves": [
+      "Nfd7"
+     ],
+     "squares": [
+      "d7",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Protecting e5 with a pawn allows Black to push c5, attacking the knight on d4.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the knight moves away, Black pushes the other pawn to d4.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After c5 and a knight move, Black's pawn push would win a minor piece to a fork.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "White does not actually need to defend the e5 pawn.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

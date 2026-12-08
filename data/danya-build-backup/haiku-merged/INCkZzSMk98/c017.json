@@ -8,14 +8,16 @@
    "i": 101,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "He points at c6 as the square Black answers on.",
      "moves": [],
      "squares": [
       "c6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -43,12 +45,14 @@
      "pieces": []
     },
     {
-     "kind": "other-game",
+     "kind": "other",
      "about": "general",
      "text": "He says he has seen this position in earlier speedruns.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
     }
    ]
   },
@@ -56,7 +60,7 @@
    "i": 103,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "After d5 he says not to take on d5 but to play Nf6.",
      "moves": [
@@ -66,7 +70,9 @@
       "d5",
       "f6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",
@@ -93,7 +99,7 @@
      "pieces": []
     },
     {
-     "kind": "other",
+     "kind": "opening-name",
      "about": "general",
      "text": "He says the Grand Prix attack starts with Nc3.",
      "moves": [
@@ -104,15 +110,18 @@
      ],
      "pieces": [],
      "kindWas": "other",
-     "sub": "theory-popularity"
+     "sub": "theory-popularity",
+     "sweep": "rekind"
     },
     {
-     "kind": "other-game",
+     "kind": "other",
      "about": "general",
      "text": "He says he has had this position a couple of times in speedruns.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
     },
     {
      "kind": "opening-name",

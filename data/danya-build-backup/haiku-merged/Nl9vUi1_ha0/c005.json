@@ -4,7 +4,7 @@
    "i": 25,
    "ideas": [
     {
-     "kind": "tactic-found",
+     "kind": "tactic-missed",
      "about": "board",
      "text": "Missing the fork on e7 loses the game.",
      "moves": [
@@ -13,7 +13,9 @@
      "squares": [
       "e7"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "principle",

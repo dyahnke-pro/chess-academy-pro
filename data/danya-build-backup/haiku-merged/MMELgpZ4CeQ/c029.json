@@ -1,1 +1,70 @@
-{"moments": [{"i": 128, "ideas": [{"kind": "principle", "about": "try", "text": "A knight sacrifice on e5 can be judged without seeing far past dxe5; it is clearly winning.", "moves": ["Ne5", "dxe5"], "squares": ["e5"], "pieces": []}, {"kind": "practical", "about": "general", "text": "Attacking games like this are messy, and almost none of his moves were computer-best.", "moves": [], "squares": [], "pieces": []}]}, {"i": 129, "ideas": [{"kind": "practical", "about": "general", "text": "Perfect computer moves are almost impossible when many strong moves exist each turn, so the general reasoning matters more.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "Appreciate the general grounding behind each move rather than chasing exact computer choices.", "moves": [], "squares": [], "pieces": []}]}, {"i": 130, "ideas": [{"kind": "habit", "about": "general", "text": "The takeaway is the approach to attacking, more than the specific tactical details.", "moves": [], "squares": [], "pieces": []}]}, {"i": 131, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "A knight sacrifice on e5 can be judged without seeing far past dxe5; it is clearly winning.",
+     "moves": [
+      "Ne5",
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Attacking games like this are messy, and almost none of his moves were computer-best.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Perfect computer moves are almost impossible when many strong moves exist each turn, so the general reasoning matters more.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Appreciate the general grounding behind each move rather than chasing exact computer choices.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The takeaway is the approach to attacking, more than the specific tactical details.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": []
+  }
+ ]
+}

@@ -1,1 +1,227 @@
-{"moments": [{"i": 23, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Bxf6 completely hamstrings Black.", "moves": ["Bxf6"], "squares": ["f6"], "pieces": [{"piece": "B", "color": "w", "square": "f6"}]}]}, {"i": 24, "ideas": [{"kind": "evaluation", "about": "board", "text": "After gxf6 Black is borderline losing.", "moves": ["gxf6"], "squares": ["f6"], "pieces": []}, {"kind": "weakness", "about": "board", "text": "Black's kingside pawn play is cut down, and things get much worse for Black.", "moves": ["gxf6"], "squares": ["f6"], "pieces": []}, {"kind": "weakness", "about": "board", "text": "He tells the viewer to notice that the king and queen have very few squares.", "moves": [], "squares": ["e8", "d7"], "pieces": [{"piece": "K", "color": "b", "square": "e8"}, {"piece": "Q", "color": "b", "square": "d7"}]}, {"kind": "plan", "about": "board", "text": "The next move, Nd5, is automatic.", "moves": ["Nd5"], "squares": ["d5"], "pieces": []}]}, {"i": 25, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Nd5 comes next, and he says things change suddenly.", "moves": ["Nd5"], "squares": ["d5"], "pieces": [{"piece": "N", "color": "w", "square": "d5"}]}]}, {"i": 26, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black is in huge trouble after O-O-O.", "moves": ["O-O-O"], "squares": ["c8", "d8"], "pieces": []}, {"kind": "practical", "about": "general", "text": "The opponent moves instantly, but speed does not make his moves any better.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Taking on h3 or taking on f6 is rejected as making no sense.", "moves": ["Bxh3", "Nxf6"], "squares": ["h3", "f6"], "pieces": []}]}, {"i": 27, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Nxf6 takes a free pawn.", "moves": ["Nxf6"], "squares": ["f6"], "pieces": [{"piece": "N", "color": "w", "square": "f6"}]}]}, {"i": 28, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Qe6 is the only move for Black.", "moves": ["Qe6"], "squares": ["e6"], "pieces": [{"piece": "Q", "color": "b", "square": "e6"}]}, {"kind": "plan", "about": "board", "text": "White must decide between finding a forced win or winning material, or dropping the knight back to d5 to stabilise.", "moves": ["Nd5"], "squares": ["d5"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Ng5 is bad, because after Qxf6 the king steps away.", "moves": ["Ng5", "Qxf6"], "squares": ["g5", "f6"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bxf6 completely hamstrings Black.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After gxf6 Black is borderline losing.",
+     "moves": [
+      "gxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's kingside pawn play is cut down, and things get much worse for Black.",
+     "moves": [
+      "gxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He tells the viewer to notice that the king and queen have very few squares.",
+     "moves": [],
+     "squares": [
+      "e8",
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e8"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The next move, Nd5, is automatic.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nd5 comes next, and he says things change suddenly.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is in huge trouble after O-O-O.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [
+      "c8",
+      "d8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent moves instantly, but speed does not make his moves any better.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on h3 or taking on f6 is rejected as making no sense.",
+     "moves": [
+      "Bxh3",
+      "Nxf6"
+     ],
+     "squares": [
+      "h3",
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nxf6 takes a free pawn.",
+     "moves": [
+      "Nxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Qe6 is the only move for Black.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e6"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White must decide between finding a forced win or winning material, or dropping the knight back to d5 to stabilise.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Ng5 is bad, because after Qxf6 the king steps away.",
+     "moves": [
+      "Ng5",
+      "Qxf6"
+     ],
+     "squares": [
+      "g5",
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

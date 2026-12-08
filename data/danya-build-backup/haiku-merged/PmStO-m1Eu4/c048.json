@@ -1,1 +1,86 @@
-{"moments": [{"i": 145, "ideas": [{"kind": "tactic-found", "about": "try", "text": "If the queen goes back, rook to f6 and queen to h6 is literal checkmate.", "moves": ["Rf6", "Qh6"], "squares": ["f6", "h6"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "tactic-found", "about": "try", "text": "If the queen takes the pawn, rook to f6 creates a fork on e7 and wins the rook on c8.", "moves": ["Rf6"], "squares": ["f6", "e7", "c8"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "evaluation", "about": "try", "text": "White is winning here with a single move; after queen to g3, Black is already better.", "moves": ["Qg3"], "squares": ["g3"], "pieces": [], "boardCheck": "needs-screen"}]}, {"i": 146, "ideas": [{"kind": "tactic-found", "about": "try", "text": "Knight to d6 looks natural, but after bishop takes d6, White mates; rook takes d6 is not what White plays.", "moves": ["Nd6", "Bxd6"], "squares": ["d6"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "move-purpose", "about": "board", "text": "Here you play queen to g5.", "moves": ["Qg5"], "squares": ["g5"], "pieces": [], "boardCheck": "needs-screen"}]}]}
+{
+ "moments": [
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the queen goes back, rook to f6 and queen to h6 is literal checkmate.",
+     "moves": [
+      "Rf6",
+      "Qh6"
+     ],
+     "squares": [
+      "f6",
+      "h6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the queen takes the pawn, rook to f6 creates a fork on e7 and wins the rook on c8.",
+     "moves": [
+      "Rf6"
+     ],
+     "squares": [
+      "f6",
+      "e7",
+      "c8"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White is winning here with a single move; after queen to g3, Black is already better.",
+     "moves": [
+      "Qg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Knight to d6 looks natural, but after bishop takes d6, White mates; rook takes d6 is not what White plays.",
+     "moves": [
+      "Nd6",
+      "Bxd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Here you play queen to g5.",
+     "moves": [
+      "Qg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,96 @@
-{"moments": [{"i": 8, "ideas": [{"kind": "other-game", "about": "general", "text": "He says Dachi Lin looks like a good role player.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says playing h6 was far from a disaster, though not a good move.", "moves": ["h6"], "squares": ["h6"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says the knight takes on f2 is not great, but not terrible.", "moves": ["Nxf2"], "squares": ["f2"], "pieces": []}]}, {"i": 9, "ideas": [{"kind": "tactic-missed", "about": "board", "text": "He says he blundered a piece, though his opponent cannot take it right away.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says he was down a full piece but still believes he can win.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "He recalls a line where Qh6 was answered by Ke8.", "moves": ["Qh6", "Ke8"], "squares": ["h6", "e8"], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says he feels intimidated by his opponent.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "He says the exchange is interesting here, though he is not certain.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says Dachi Lin looks like a good role player.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says playing h6 was far from a disaster, though not a good move.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the knight takes on f2 is not great, but not terrible.",
+     "moves": [
+      "Nxf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He says he blundered a piece, though his opponent cannot take it right away.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he was down a full piece but still believes he can win.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He recalls a line where Qh6 was answered by Ke8.",
+     "moves": [
+      "Qh6",
+      "Ke8"
+     ],
+     "squares": [
+      "h6",
+      "e8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he feels intimidated by his opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He says the exchange is interesting here, though he is not certain.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

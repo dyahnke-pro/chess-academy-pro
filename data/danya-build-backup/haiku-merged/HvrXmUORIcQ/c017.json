@@ -1,1 +1,68 @@
-{"moments": [{"i": 74, "ideas": [{"kind": "principle", "about": "general", "text": "Against a bongcloud-type structure you do not need to work as hard to reach the king.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "One of the best ways to play against the traditional bongcloud is to open the centre as soon as possible.", "moves": [], "squares": [], "pieces": []}, {"kind": "king-safety", "about": "general", "text": "The real battle revolves around whether each side can castle by hand.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "That was a decent game.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "The games will get more interesting at around 1800 to 1900 rating, when opponents punish more.", "moves": [], "squares": [], "pieces": []}]}, {"i": 75, "ideas": [{"kind": "practical", "about": "general", "text": "Stronger players will punish this kind of play, so there is a lot to look forward to.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Against a bongcloud-type structure you do not need to work as hard to reach the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "One of the best ways to play against the traditional bongcloud is to open the centre as soon as possible.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "The real battle revolves around whether each side can castle by hand.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "That was a decent game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The games will get more interesting at around 1800 to 1900 rating, when opponents punish more.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Stronger players will punish this kind of play, so there is a lot to look forward to.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

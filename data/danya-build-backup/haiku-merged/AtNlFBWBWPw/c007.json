@@ -1,1 +1,118 @@
-{"moments": [{"i": 23, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black captures on d4 with the e-pawn.", "moves": ["exd4"], "squares": ["d4"], "pieces": [{"piece": "p", "color": "b", "square": "d4"}]}, {"kind": "plan", "about": "general", "text": "Attacking Black's king is top of the list, even at the cost of some sub-optimal development.", "moves": [], "squares": [], "pieces": []}]}, {"i": 24, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Recapturing with the knight on d4 centralises it, which is a good thing.", "moves": ["Nxd4"], "squares": ["d4"], "pieces": [{"piece": "N", "color": "w", "square": "d4"}]}, {"kind": "evaluation", "about": "general", "text": "Black is playing sensible moves in the opening.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "If he were Black, he would play d5 to keep White distracted from the bishop-training and kingside attack plan.", "moves": ["d5"], "squares": ["d5"], "pieces": []}]}, {"i": 25, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Taking on d5 is not a good idea, because it opens the centre.", "moves": [], "squares": ["d5"], "pieces": []}, {"kind": "king-safety", "about": "try", "text": "Opening the centre exposes White's own king, which would be regrettable after f3.", "moves": ["f3"], "squares": ["e1", "f3"], "pieces": []}, {"kind": "plan", "about": "board", "text": "White wants to keep the centre closed.", "moves": [], "squares": ["d5"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black captures on d4 with the e-pawn.",
+     "moves": [
+      "exd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Attacking Black's king is top of the list, even at the cost of some sub-optimal development.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Recapturing with the knight on d4 centralises it, which is a good thing.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is playing sensible moves in the opening.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If he were Black, he would play d5 to keep White distracted from the bishop-training and kingside attack plan.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on d5 is not a good idea, because it opens the centre.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Opening the centre exposes White's own king, which would be regrettable after f3.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "e1",
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White wants to keep the centre closed.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

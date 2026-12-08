@@ -1,1 +1,192 @@
-{"moments": [{"i": 96, "ideas": []}, {"i": 97, "ideas": [{"kind": "principle", "about": "general", "text": "A recurring theme is defending pieces with pawns.", "moves": ["Bh5"], "squares": ["h5"], "pieces": [{"piece": "B", "color": "b", "square": "h5"}]}, {"kind": "king-safety", "about": "board", "text": "The move h3 is played to make some luft for the king.", "moves": ["h3"], "squares": ["h3"], "pieces": []}]}, {"i": 98, "ideas": [{"kind": "threat-answered", "about": "board", "text": "Queen to b3 unpins White's pieces.", "moves": ["Qb3"], "squares": ["b3"], "pieces": [{"piece": "Q", "color": "w", "square": "b3"}]}, {"kind": "weakness", "about": "board", "text": "He is annoyed that White's pieces are pinned.", "moves": [], "squares": [], "pieces": [{"piece": "B", "color": "w", "square": "b2"}]}]}, {"i": 99, "ideas": [{"kind": "evaluation", "about": "board", "text": "The bishop is so robustly defended that Black cannot exploit the standoff.", "moves": [], "squares": ["b2"], "pieces": [{"piece": "B", "color": "w", "square": "b2"}]}, {"kind": "evaluation", "about": "board", "text": "White is the only side who could exploit the standoff.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "Stirring up chaos is what you should do when you are down a lot of material.", "moves": ["Ne4"], "squares": ["e4"], "pieces": [{"piece": "N", "color": "b", "square": "e4"}]}]}, {"i": 100, "ideas": [{"kind": "habit", "about": "board", "text": "He asks viewers what this capture specifically accomplishes.", "moves": ["Nxe4"], "squares": ["e4"], "pieces": []}]}, {"i": 101, "ideas": [{"kind": "threat-made", "about": "board", "text": "Black piles three pieces up on f2.", "moves": ["dxe4"], "squares": ["f2"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "Queen takes d5 is a more complicated choice.", "moves": ["Qxd5"], "squares": ["d5"], "pieces": []}, {"kind": "plan", "about": "board", "text": "He asks where the knight should go, in the spirit of playing actively.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "He says White should absolutely take the knight.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 96,
+   "ideas": []
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A recurring theme is defending pieces with pawns.",
+     "moves": [
+      "Bh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h5"
+      }
+     ]
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The move h3 is played to make some luft for the king.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Queen to b3 unpins White's pieces.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "b3"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He is annoyed that White's pieces are pinned.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The bishop is so robustly defended that Black cannot exploit the standoff.",
+     "moves": [],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is the only side who could exploit the standoff.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Stirring up chaos is what you should do when you are down a lot of material.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He asks viewers what this capture specifically accomplishes.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black piles three pieces up on f2.",
+     "moves": [
+      "dxe4"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Queen takes d5 is a more complicated choice.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks where the knight should go, in the spirit of playing actively.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He says White should absolutely take the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

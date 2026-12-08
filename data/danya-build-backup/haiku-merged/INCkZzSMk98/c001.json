@@ -22,7 +22,7 @@
      ]
     },
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "board",
      "text": "He is going to take the pawn on e6.",
      "moves": [
@@ -37,7 +37,9 @@
        "color": "w",
        "square": "d5"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -180,14 +182,16 @@
      ]
     },
     {
-     "kind": "plan",
+     "kind": "king-safety",
      "about": "try",
      "text": "Castling comes next, after the knight is developed.",
      "moves": [
       "O-O"
      ],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   }

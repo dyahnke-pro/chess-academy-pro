@@ -1,1 +1,60 @@
-{"moments": [{"i": 79, "ideas": [{"kind": "decision-weight", "about": "try", "text": "Queen to g6 threatens a queen trade, which is very good if Black wins a piece.", "moves": ["Qg6"], "squares": ["g6"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "evaluation", "about": "try", "text": "After Qg6 he sees no clear response for White.", "moves": ["Qg6"], "squares": [], "pieces": [], "boardCheck": "needs-screen"}]}, {"i": 80, "ideas": [{"kind": "principle", "about": "general", "text": "Humans have no chance in positions like this; you just have to play better than your opponent.", "moves": [], "squares": [], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "C3 is a one-move threat.", "moves": ["c3"], "squares": ["c3"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Queen to g6 threatens a queen trade, which is very good if Black wins a piece.",
+     "moves": [
+      "Qg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Qg6 he sees no clear response for White.",
+     "moves": [
+      "Qg6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Humans have no chance in positions like this; you just have to play better than your opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "C3 is a one-move threat.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

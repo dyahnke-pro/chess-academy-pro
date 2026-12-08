@@ -1,1 +1,137 @@
-{"moments": [{"i": 104, "ideas": [{"kind": "tactic-found", "about": "try", "text": "Nxc4 runs into a trick, where the opponent picks up the queen and recovers the lost piece.", "moves": ["Nxc4"], "squares": ["c4"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "move-purpose", "about": "try", "text": "Taking with the bishop on c4 and then castling queenside avoids that trick, which is what he would have played.", "moves": ["Bxc4", "O-O-O"], "squares": ["c4"], "pieces": [], "boardCheck": "needs-screen"}]}, {"i": 105, "ideas": []}, {"i": 106, "ideas": []}, {"i": 107, "ideas": []}, {"i": 108, "ideas": [{"kind": "opening-name", "about": "general", "text": "This is the Alapin, which he calls an alopen, with c3 played by White.", "moves": ["c3"], "squares": ["c3"], "pieces": []}, {"kind": "decision-weight", "about": "general", "text": "The top-tier replies to c3 are d5 and Nf6, with e6 also popular for players of the French.", "moves": ["d5", "Nf6", "e6"], "squares": ["d5", "f6", "e6"], "pieces": []}, {"kind": "other-game", "about": "general", "text": "g6 is a second-tier reply that Hikaru played against Gesh in the Candidates, so it is a reputable sideline.", "moves": ["g6"], "squares": ["g6"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "The reply to g6 is straightforward: push d4.", "moves": ["d4"], "squares": ["d4"], "pieces": []}]}, {"i": 109, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Pushing d4 is the move here, and it is the natural reply.", "moves": ["d4"], "squares": ["d4"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "move-purpose", "about": "try", "text": "Black typically takes on d4 with the c-pawn.", "moves": ["cxd4"], "squares": ["d4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxc4 runs into a trick, where the opponent picks up the queen and recovers the lost piece.",
+     "moves": [
+      "Nxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Taking with the bishop on c4 and then castling queenside avoids that trick, which is what he would have played.",
+     "moves": [
+      "Bxc4",
+      "O-O-O"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": []
+  },
+  {
+   "i": 106,
+   "ideas": []
+  },
+  {
+   "i": 107,
+   "ideas": []
+  },
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This is the Alapin, which he calls an alopen, with c3 played by White.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "The top-tier replies to c3 are d5 and Nf6, with e6 also popular for players of the French.",
+     "moves": [
+      "d5",
+      "Nf6",
+      "e6"
+     ],
+     "squares": [
+      "d5",
+      "f6",
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "g6 is a second-tier reply that Hikaru played against Gesh in the Candidates, so it is a reputable sideline.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The reply to g6 is straightforward: push d4.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Pushing d4 is the move here, and it is the natural reply.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black typically takes on d4 with the c-pawn.",
+     "moves": [
+      "cxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

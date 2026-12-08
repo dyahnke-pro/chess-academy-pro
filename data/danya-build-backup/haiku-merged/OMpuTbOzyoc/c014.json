@@ -96,7 +96,7 @@
      "sub": "theory-popularity"
     },
     {
-     "kind": "plan",
+     "kind": "opening-name",
      "about": "try",
      "text": "Nf6 is his recommended decline, and it transforms the game into the Alpine.",
      "moves": [
@@ -105,10 +105,12 @@
      "squares": [
       "f6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
-     "kind": "plan",
+     "kind": "opening-name",
      "about": "try",
      "text": "d3 is not quite as good, but it is a very solid line.",
      "moves": [
@@ -117,7 +119,9 @@
      "squares": [
       "d3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",

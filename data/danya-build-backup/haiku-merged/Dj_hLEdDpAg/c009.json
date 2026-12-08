@@ -101,12 +101,14 @@
    "i": 54,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "evaluation",
      "about": "board",
      "text": "The b-file is in Black's favour.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",
@@ -153,14 +155,16 @@
      ]
     },
     {
-     "kind": "plan",
+     "kind": "king-safety",
      "about": "board",
      "text": "Next, complete development by castling.",
      "moves": [
       "O-O"
      ],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   },

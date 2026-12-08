@@ -1,1 +1,84 @@
-{"moments": [{"i": 126, "ideas": [{"kind": "evaluation", "about": "board", "text": "The engine read is only about minus one, but he judges the position winning for Black.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Bd4 is good, but Kf6 is also possible.", "moves": ["Bd4", "Kf6"], "squares": ["d4", "f6"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "The engine move is b4, which deep-freezes the pawns.", "moves": ["b4"], "squares": ["b4"], "pieces": []}, {"kind": "plan", "about": "try", "text": "After Kf5 it is still winning, with Kf3 to follow.", "moves": ["Kf5", "Kf3"], "squares": ["f5", "f3"], "pieces": []}]}, {"i": 127, "ideas": [{"kind": "move-purpose", "about": "try", "text": "h5 starts to grind White down.", "moves": ["h5"], "squares": ["h5"], "pieces": []}, {"kind": "plan", "about": "board", "text": "Black's king makes inroads by force, and White runs out of pawn moves.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The engine read is only about minus one, but he judges the position winning for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bd4 is good, but Kf6 is also possible.",
+     "moves": [
+      "Bd4",
+      "Kf6"
+     ],
+     "squares": [
+      "d4",
+      "f6"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The engine move is b4, which deep-freezes the pawns.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Kf5 it is still winning, with Kf3 to follow.",
+     "moves": [
+      "Kf5",
+      "Kf3"
+     ],
+     "squares": [
+      "f5",
+      "f3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "h5 starts to grind White down.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's king makes inroads by force, and White runs out of pawn moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

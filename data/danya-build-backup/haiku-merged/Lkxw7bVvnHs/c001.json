@@ -144,7 +144,7 @@
    "i": 11,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "opening-name",
      "about": "board",
      "text": "White is already out of book after e6.",
      "moves": [
@@ -160,7 +160,9 @@
        "square": "e6"
       }
      ],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -173,13 +175,15 @@
      "sub": "theory-popularity"
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "The opponent is playing very well.",
      "moves": [],
      "squares": [],
      "pieces": [],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   }

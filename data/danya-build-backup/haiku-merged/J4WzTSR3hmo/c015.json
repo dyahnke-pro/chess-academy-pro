@@ -4,7 +4,7 @@
    "i": 52,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Pushing the b-pawn to b4 would be a blunder here.",
      "moves": [
@@ -19,7 +19,9 @@
        "color": "w",
        "square": "b2"
       }
-     ]
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     }
    ]
   },

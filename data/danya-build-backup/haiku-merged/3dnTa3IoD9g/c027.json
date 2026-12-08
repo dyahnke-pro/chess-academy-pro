@@ -4,7 +4,7 @@
    "i": 75,
    "ideas": [
     {
-     "kind": "principle",
+     "kind": "piece-square",
      "about": "general",
      "text": "The square e4 is now available to White, the side that owns the knight jump there.",
      "moves": [
@@ -13,7 +13,9 @@
      "squares": [
       "e4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

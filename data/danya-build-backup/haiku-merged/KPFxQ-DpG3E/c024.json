@@ -1,1 +1,92 @@
-{"moments": [{"i": 69, "ideas": [{"kind": "evaluation", "about": "board", "text": "He says it is a good result, and he was probably even winning by the end.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "He says the move order is wrong and he is playing too passively, with his pieces still undeveloped.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "He says he panics, and needs to find answers to these unusual moves.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "He says he needs to open his position up, so it is easier to play.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says the position should be losing for him, given how he has played.", "moves": [], "squares": [], "pieces": []}]}, {"i": 70, "ideas": [{"kind": "practical", "about": "general", "text": "He says the opponent is fast on the clock but not the strongest.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "He will mix things up and go for the pawn.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He says Jasper won again, and another player is catching up to him.", "moves": [], "squares": [], "pieces": []}, {"kind": "history", "about": "general", "text": "He recalls this opponent used to be pretty good on ICC.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says it is a good result, and he was probably even winning by the end.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He says the move order is wrong and he is playing too passively, with his pieces still undeveloped.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He says he panics, and needs to find answers to these unusual moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He says he needs to open his position up, so it is easier to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the position should be losing for him, given how he has played.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the opponent is fast on the clock but not the strongest.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He will mix things up and go for the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says Jasper won again, and another player is catching up to him.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He recalls this opponent used to be pretty good on ICC.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

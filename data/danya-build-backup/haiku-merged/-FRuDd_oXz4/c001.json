@@ -1,1 +1,214 @@
-{"moments": [{"i": 6, "ideas": [{"kind": "other-game", "about": "try", "text": "the streamer faced Edie in that line in an earlier game.", "moves": ["exd4", "Nxd4", "Bb4"], "squares": ["d4", "b4"], "pieces": [], "checked": "fixed"}]}, {"i": 7, "ideas": [{"kind": "evaluation", "about": "board", "text": "Bb4 is a decent sideline and White is slightly better in this line.", "moves": ["Bb4"], "squares": ["b4"], "pieces": [{"piece": "B", "color": "b", "square": "b4"}]}, {"kind": "why-not-move", "about": "try", "text": "The natural pawn reply is wrong here because it allows Black's knight to take on e4.", "moves": ["Nxe4"], "squares": ["e4"], "pieces": []}]}, {"i": 8, "ideas": [{"kind": "move-purpose", "about": "board", "text": "d5 gains space and forces White to close the centre, a line he sometimes plays with Black himself.", "moves": ["d5"], "squares": ["d5"], "pieces": []}]}, {"i": 9, "ideas": [{"kind": "evaluation", "about": "board", "text": "Ne7 gives Black chances to play for a win, but spatially Black is clearly worse.", "moves": ["Ne7"], "squares": ["e7"], "pieces": [{"piece": "N", "color": "b", "square": "e7"}]}, {"kind": "why-not-move", "about": "try", "text": "Going for the c5 square is rejected, because Nxe4 would then put pressure on the Nc3.", "moves": ["Nxe4"], "squares": ["c5", "e4", "c3"], "pieces": [{"piece": "N", "color": "w", "square": "c3"}]}]}, {"i": 10, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Bd3 develops the bishop and takes the sting out of Black's Nxe4 idea.", "moves": ["Bd3", "Nxe4"], "squares": ["d3", "e4"], "pieces": [{"piece": "B", "color": "w", "square": "d3"}]}, {"kind": "trade", "about": "try", "text": "Trading the bishop for the knight is acceptable: the pawn structure gets damaged, but he gets the bishop pair.", "moves": [], "squares": [], "pieces": []}]}, {"i": 11, "ideas": [{"kind": "plan", "about": "try", "text": "c4 is an option to support the centre pawns.", "moves": ["c4"], "squares": ["c4", "d5"], "pieces": []}, {"kind": "king-safety", "about": "board", "text": "Castling is available here as a natural option.", "moves": ["O-O"], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "h3 would limit the development of the bishop on b4.", "moves": ["h3"], "squares": ["h3", "b4"], "pieces": [{"piece": "B", "color": "b", "square": "b4"}]}, {"kind": "why-not-move", "about": "try", "text": "Bg4 is not something he rates as good here; the sentence is cut off.", "moves": ["Bg4"], "squares": ["g4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "try",
+     "text": "the streamer faced Edie in that line in an earlier game.",
+     "moves": [
+      "exd4",
+      "Nxd4",
+      "Bb4"
+     ],
+     "squares": [
+      "d4",
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bb4 is a decent sideline and White is slightly better in this line.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b4"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The natural pawn reply is wrong here because it allows Black's knight to take on e4.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "d5 gains space and forces White to close the centre, a line he sometimes plays with Black himself.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Ne7 gives Black chances to play for a win, but spatially Black is clearly worse.",
+     "moves": [
+      "Ne7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e7"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Going for the c5 square is rejected, because Nxe4 would then put pressure on the Nc3.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "c5",
+      "e4",
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bd3 develops the bishop and takes the sting out of Black's Nxe4 idea.",
+     "moves": [
+      "Bd3",
+      "Nxe4"
+     ],
+     "squares": [
+      "d3",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ]
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Trading the bishop for the knight is acceptable: the pawn structure gets damaged, but he gets the bishop pair.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "c4 is an option to support the centre pawns.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4",
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Castling is available here as a natural option.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "h3 would limit the development of the bishop on b4.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3",
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b4"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bg4 is not worrying in this structure because Black is passive; h3 can chase the bishop.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "textWas": "Bg4 is not something he rates as good here; the sentence is cut off.",
+     "sub": "fragment-filled"
+    }
+   ]
+  }
+ ]
+}

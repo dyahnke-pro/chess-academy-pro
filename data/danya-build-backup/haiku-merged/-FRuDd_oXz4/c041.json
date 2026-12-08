@@ -43,7 +43,8 @@
      "squares": [
       "g2"
      ],
-     "pieces": []
+     "pieces": [],
+     "sweep": "ambiguous:endgame-technique"
     },
     {
      "kind": "piece-square",

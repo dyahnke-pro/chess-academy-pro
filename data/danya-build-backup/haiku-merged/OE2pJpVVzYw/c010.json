@@ -1,1 +1,230 @@
-{"moments": [{"i": 33, "ideas": [{"kind": "move-purpose", "about": "board", "text": "f5 pushes the pawn as a sacrifice, and he invites Black to take it.", "moves": ["f5"], "squares": ["f5"], "pieces": [{"piece": "P", "color": "w", "square": "f5"}]}, {"kind": "weakness", "about": "try", "text": "If Black takes f5 with the g-pawn, it ruins the pawn structure around Black's king.", "moves": [], "squares": ["f5", "g6"], "pieces": [{"piece": "P", "color": "b", "square": "g6"}]}, {"kind": "tactic-found", "about": "try", "text": "If Black takes f5 with the bishop, White takes that bishop and Black is forced to recapture with a pawn.", "moves": [], "squares": ["f5"], "pieces": []}]}, {"i": 34, "ideas": [{"kind": "weakness", "about": "board", "text": "Black's g5 may be creating a weakness.", "moves": ["g5"], "squares": ["g5"], "pieces": [{"piece": "P", "color": "b", "square": "g5"}]}, {"kind": "habit", "about": "general", "text": "After an important move, ask how the position has changed and which squares are now available to your pieces.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "The move g5 is the change he is looking for in the position.", "moves": ["g5"], "squares": ["g5"], "pieces": []}]}, {"i": 35, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Qh5 uses the h5 square, which has opened up for the queen.", "moves": ["Qh5"], "squares": ["h5"], "pieces": [{"piece": "Q", "color": "w", "square": "h5"}]}, {"kind": "evaluation", "about": "board", "text": "The queen on h5 is a great attacking position.", "moves": ["Qh5"], "squares": ["h5"], "pieces": [{"piece": "Q", "color": "w", "square": "h5"}]}, {"kind": "practical", "about": "general", "text": "He has to play faster because he is short on time.", "moves": [], "squares": [], "pieces": []}]}, {"i": 36, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black's Bxf5 is a blunder, though Black is losing anyway.", "moves": ["Bxf5"], "squares": ["f5"], "pieces": [{"piece": "B", "color": "b", "square": "f5"}]}, {"kind": "threat-made", "about": "board", "text": "White now has two attackers on f5 against only one defender.", "moves": [], "squares": ["f5"], "pieces": []}]}, {"i": 37, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Rxf5 recaptures with the rook to involve the rook in the attack.", "moves": ["Rxf5"], "squares": ["f5"], "pieces": [{"piece": "R", "color": "w", "square": "f5"}]}, {"kind": "decision-weight", "about": "try", "text": "White could have taken the bishop instead, and that would have decided the game.", "moves": [], "squares": ["f5"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "White is up two pieces.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "White intends to deliver checkmate with the extra pieces.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "f5 pushes the pawn as a sacrifice, and he invites Black to take it.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f5"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "If Black takes f5 with the g-pawn, it ruins the pawn structure around Black's king.",
+     "moves": [],
+     "squares": [
+      "f5",
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g6"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes f5 with the bishop, White takes that bishop and Black is forced to recapture with a pawn.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's g5 may be creating a weakness.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g5"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "After an important move, ask how the position has changed and which squares are now available to your pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The move g5 is the change he is looking for in the position.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qh5 uses the h5 square, which has opened up for the queen.",
+     "moves": [
+      "Qh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h5"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The queen on h5 is a great attacking position.",
+     "moves": [
+      "Qh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h5"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He has to play faster because he is short on time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Bxf5 is a blunder, though Black is losing anyway.",
+     "moves": [
+      "Bxf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White now has two attackers on f5 against only one defender.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rxf5 recaptures with the rook to involve the rook in the attack.",
+     "moves": [
+      "Rxf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f5"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "White could have taken the bishop instead, and that would have decided the game.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is up two pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White intends to deliver checkmate with the extra pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

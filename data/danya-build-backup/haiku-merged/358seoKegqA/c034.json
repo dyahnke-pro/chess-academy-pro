@@ -42,20 +42,24 @@
    "i": 163,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "other",
      "about": "general",
      "text": "Playing at master level for a whole 15-minute game is statistically unlikely.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "High accuracy like that means the game needs a closer look.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   }

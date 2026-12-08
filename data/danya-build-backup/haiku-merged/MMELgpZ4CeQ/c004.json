@@ -31,7 +31,7 @@
      "pieces": []
     },
     {
-     "kind": "decision-weight",
+     "kind": "why-not-move",
      "about": "try",
      "text": "In this position he is not a fan of Na4, since it does nothing against Bh3.",
      "moves": [
@@ -42,7 +42,9 @@
       "a4",
       "h3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
      "kind": "trade",

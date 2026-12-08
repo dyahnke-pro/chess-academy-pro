@@ -136,12 +136,14 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "threat-made",
      "about": "board",
      "text": "Black threatens to win back the pawn.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "practical",

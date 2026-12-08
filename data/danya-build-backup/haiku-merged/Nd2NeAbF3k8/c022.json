@@ -1,1 +1,137 @@
-{"moments": [{"i": 97, "ideas": [{"kind": "threat-made", "about": "try", "text": "A queen check on e3 would fork the king and the e5 pawn.", "moves": ["Qe3+"], "squares": ["e3", "e2", "e5"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "Defending by moving the king to h1 does not stop the second threat.", "moves": ["Kh1"], "squares": ["h1"], "pieces": []}, {"kind": "tactic-missed", "about": "board", "text": "The queen and rook sit on a forkable line, and the knight on b4 is dangerous.", "moves": [], "squares": ["b4", "d1", "a1"], "pieces": [{"piece": "N", "color": "b", "square": "b4"}]}, {"kind": "tactic-found", "about": "try", "text": "The knight can go to c2, then c1 for the rook, and swing to e3 for a devastating fork.", "moves": ["Nc2", "Ne3"], "squares": ["c2", "e3"], "pieces": []}]}, {"i": 98, "ideas": [{"kind": "threat-answered", "about": "board", "text": "Qc1 defends against the knight on c2 and also covers e3.", "moves": ["Qc1"], "squares": ["c1", "c2", "e3"], "pieces": [{"piece": "Q", "color": "w", "square": "c1"}]}, {"kind": "threat-made", "about": "general", "text": "Checkmate is also threatened, so White would lose the queen.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "In an endgame, a passed pawn gains value after a queen trade, especially a protected passer.", "moves": [], "squares": [], "pieces": []}, {"kind": "pawn-break", "about": "try", "text": "If Black tries Nc6 to win a pawn, that matters for the passed pawn plan.", "moves": ["Nc6"], "squares": ["c6"], "pieces": []}, {"kind": "habit", "about": "general", "text": "Look for one move that defends against all the threats at once.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A queen check on e3 would fork the king and the e5 pawn.",
+     "moves": [
+      "Qe3+"
+     ],
+     "squares": [
+      "e3",
+      "e2",
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Defending by moving the king to h1 does not stop the second threat.",
+     "moves": [
+      "Kh1"
+     ],
+     "squares": [
+      "h1"
+     ],
+     "pieces": [],
+     "kindWas": "threat-made",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The queen and rook sit on a forkable line, and the knight on b4 is dangerous.",
+     "moves": [],
+     "squares": [
+      "b4",
+      "d1",
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "kindWas": "tactic-missed",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The knight can go to c2, then c1 for the rook, and swing to e3 for a devastating fork.",
+     "moves": [
+      "Nc2",
+      "Ne3"
+     ],
+     "squares": [
+      "c2",
+      "e3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Qc1 defends against the knight on c2 and also covers e3.",
+     "moves": [
+      "Qc1"
+     ],
+     "squares": [
+      "c1",
+      "c2",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c1"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "general",
+     "text": "Checkmate is also threatened, so White would lose the queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "In an endgame, a passed pawn gains value after a queen trade, especially a protected passer.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If Black tries Nc6 to win a pawn, that matters for the passed pawn plan.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "kindWas": "pawn-break",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look for one move that defends against all the threats at once.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

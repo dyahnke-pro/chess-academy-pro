@@ -17,7 +17,7 @@
      "pieces": []
     },
     {
-     "kind": "tactic-found",
+     "kind": "why-not-move",
      "about": "try",
      "text": "b4 lets White off the hook.",
      "moves": [
@@ -26,7 +26,9 @@
      "squares": [
       "b4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -53,20 +55,24 @@
    "i": 183,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "To check suspicious play, look at the opponent's other games.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
-     "kind": "evaluation",
+     "kind": "other",
      "about": "board",
      "text": "Only one long think was played, and that move was the game's only mistake.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "move-purpose",

@@ -26,12 +26,13 @@
     {
      "kind": "other",
      "about": "general",
-     "text": "Says 'time', with no teaching content.",
+     "text": "A remark about time, with no further content.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "clock",
+     "textWas": "Says 'time', with no teaching content."
     }
    ]
   }

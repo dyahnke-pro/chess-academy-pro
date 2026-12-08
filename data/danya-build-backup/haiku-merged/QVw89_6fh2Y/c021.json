@@ -1,1 +1,93 @@
-{"moments": [{"i": 93, "ideas": [{"kind": "threat-made", "about": "try", "text": "This move also hits the knight, so it is an annoying one.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Queen takes b3 is possible, and if White skewers the knight, Black drops back with check.", "moves": ["Qxb3"], "squares": ["b3"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Don't take on d1, because after Bxb3 the knight is trapped.", "moves": ["Qxd1", "Bxb3"], "squares": ["d1", "b3"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Desperado the queen first, then take White's queen: a classic trick.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "try", "text": "He asks viewers the best reply after Kd3 and answers with Bf5.", "moves": ["Kd3", "Bf5"], "squares": [], "pieces": []}]}, {"i": 94, "ideas": [{"kind": "evaluation", "about": "try", "text": "Once this trick happens, the game is over.", "moves": [], "squares": [], "pieces": []}]}, {"i": 95, "ideas": []}, {"i": 96, "ideas": []}, {"i": 97, "ideas": []}, {"i": 98, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "This move also hits the knight, so it is an annoying one.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Queen takes b3 is possible, and if White skewers the knight, Black drops back with check.",
+     "moves": [
+      "Qxb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Don't take on d1, because after Bxb3 the knight is trapped.",
+     "moves": [
+      "Qxd1",
+      "Bxb3"
+     ],
+     "squares": [
+      "d1",
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Desperado the queen first, then take White's queen: a classic trick.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He asks viewers the best reply after Kd3 and answers with Bf5.",
+     "moves": [
+      "Kd3",
+      "Bf5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Once this trick happens, the game is over.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": []
+  },
+  {
+   "i": 96,
+   "ideas": []
+  },
+  {
+   "i": 97,
+   "ideas": []
+  },
+  {
+   "i": 98,
+   "ideas": []
+  }
+ ]
+}

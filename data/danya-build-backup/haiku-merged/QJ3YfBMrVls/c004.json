@@ -1,1 +1,125 @@
-{"moments": [{"i": 20, "ideas": [{"kind": "why-not-move", "about": "board", "text": "Black's exd4 gives White the whole centre, which he calls not a good idea.", "moves": ["exd4"], "squares": [], "pieces": []}]}, {"i": 21, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black's bishop on a7 is annoying for White.", "moves": ["Ba7"], "squares": [], "pieces": [], "checked": "fixed"}]}, {"i": 22, "ideas": [{"kind": "move-purpose", "about": "board", "text": "h3 chases the knight on g4 away.", "moves": ["h3"], "squares": ["g4"], "pieces": []}]}, {"i": 23, "ideas": []}, {"i": 24, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Ng3 completes the knight maneuver begun earlier.", "moves": ["Ng3"], "squares": [], "pieces": []}]}, {"i": 25, "ideas": [{"kind": "evaluation", "about": "general", "text": "The opponent is already playing well, so the wins will not be easy.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "Development should not obstruct the streamer's own pawns or the streamer's control of squares.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "piece-square", "about": "try", "text": "Asks where the bishop belongs, e3 or d2; e3 is typical in the Italian.", "moves": [], "squares": ["e3", "d2"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "The e3 idea relies on tactics, but he keeps things simple in this game.", "moves": ["Be3"], "squares": ["e3"], "pieces": [{"piece": "B", "color": "w", "square": "c1"}], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Black's exd4 gives White the whole centre, which he calls not a good idea.",
+     "moves": [
+      "exd4"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's bishop on a7 is annoying for White.",
+     "moves": [
+      "Ba7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "h3 chases the knight on g4 away.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": []
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Ng3 completes the knight maneuver begun earlier.",
+     "moves": [
+      "Ng3"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent is already playing well, so the wins will not be easy.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Development should not obstruct the streamer's own pawns or the streamer's control of squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Asks where the bishop belongs, e3 or d2; e3 is typical in the Italian.",
+     "moves": [],
+     "squares": [
+      "e3",
+      "d2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The e3 idea relies on tactics, but he keeps things simple in this game.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

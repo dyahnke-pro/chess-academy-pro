@@ -28,12 +28,14 @@
      "pieces": []
     },
     {
-     "kind": "principle",
+     "kind": "other",
      "about": "general",
      "text": "He spotted an interesting idea, was skeptical of it at first, played it, and was very happy with it.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
     }
    ]
   },

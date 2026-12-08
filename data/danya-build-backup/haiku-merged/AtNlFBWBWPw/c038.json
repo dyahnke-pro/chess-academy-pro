@@ -1,1 +1,88 @@
-{"moments": [{"i": 117, "ideas": [{"kind": "principle", "about": "general", "text": "Keep the knight protected while the passed pawn advances.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "The rook supervises the passed pawn all the way to promotion.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "A second passed pawn can be created on the other side of the board.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Forcing a rook trade would be in White's favour.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}, {"kind": "practical", "about": "general", "text": "Key takeaway: do not dismiss openings like the Modern, since they are legitimate.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 118, "ideas": [{"kind": "habit", "about": "general", "text": "A beginner should first learn to occupy the centre before branching into openings like the Modern.", "moves": [], "squares": [], "pieces": []}, {"kind": "opening-name", "about": "general", "text": "The Pirc is the sister opening of the Modern, built on the same d6 idea.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "general", "text": "Develop the pieces with the knights toward the centre.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Keep the knight protected while the passed pawn advances.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "The rook supervises the passed pawn all the way to promotion.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "A second passed pawn can be created on the other side of the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Forcing a rook trade would be in White's favour.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Key takeaway: do not dismiss openings like the Modern, since they are legitimate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A beginner should first learn to occupy the centre before branching into openings like the Modern.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Pirc is the sister opening of the Modern, built on the same d6 idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Develop the pieces with the knights toward the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,91 @@
-{"moments": [{"i": 111, "ideas": [{"kind": "principle", "about": "general", "text": "Sometimes it is never too early to give back the extra piece, if you get a very good return.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "A common misconception is that you must hold on to an extra piece just because the opponent sacrificed it.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Nh7 is a mistake: Qxh6 follows, and then the knight goes to f8.", "moves": ["Nh7", "Qxh6", "Nf8"], "squares": ["h7", "h6", "f8"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "The defensive setup is interesting, but does not quite pass muster.", "moves": [], "squares": [], "pieces": []}]}, {"i": 112, "ideas": [{"kind": "tactic-found", "about": "try", "text": "After exd6, Black no longer threatens Qg5 or Bg5, so the queen on h6 is safer.", "moves": ["exd6", "Qg5", "Bg5"], "squares": ["d6", "h6"], "pieces": []}, {"kind": "plan", "about": "try", "text": "One idea is Be4, to accumulate the attacking force.", "moves": ["Be4"], "squares": ["e4"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "White has two pawns for the piece, so White keeps something even if the attack does not work.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Sometimes it is never too early to give back the extra piece, if you get a very good return.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A common misconception is that you must hold on to an extra piece just because the opponent sacrificed it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nh7 is a mistake: Qxh6 follows, and then the knight goes to f8.",
+     "moves": [
+      "Nh7",
+      "Qxh6",
+      "Nf8"
+     ],
+     "squares": [
+      "h7",
+      "h6",
+      "f8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The defensive setup is interesting, but does not quite pass muster.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "After exd6, Black no longer threatens Qg5 or Bg5, so the queen on h6 is safer.",
+     "moves": [
+      "exd6",
+      "Qg5",
+      "Bg5"
+     ],
+     "squares": [
+      "d6",
+      "h6"
+     ],
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "One idea is Be4, to accumulate the attacking force.",
+     "moves": [
+      "Be4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White has two pawns for the piece, so White keeps something even if the attack does not work.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -34,12 +34,14 @@
      "sub": "opponent-read"
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He has to calculate here, unlike the opponent who plays instantly.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",
@@ -65,7 +67,7 @@
    "i": 32,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "White sacrifices on h6 with the bishop.",
      "moves": [
@@ -80,7 +82,9 @@
        "color": "w",
        "square": "h6"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -126,7 +130,7 @@
      ]
     },
     {
-     "kind": "plan",
+     "kind": "move-purpose",
      "about": "board",
      "text": "The bishop went to d3 so that White can play e5.",
      "moves": [
@@ -142,7 +146,9 @@
        "color": "w",
        "square": "d3"
       }
-     ]
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   },

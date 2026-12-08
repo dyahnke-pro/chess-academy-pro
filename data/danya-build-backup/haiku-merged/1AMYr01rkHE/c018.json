@@ -42,12 +42,14 @@
      "pieces": []
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Says the opponent played at roughly grandmaster strength.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },
@@ -55,20 +57,24 @@
    "i": 112,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Says the game crossed 2100 and he will make it understandable.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Calls the opponent incredible and says Russian players are built differently.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -81,12 +87,14 @@
      "sub": "meta"
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Says accuracy was low because of time pressure, so it should not be trusted much.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   }

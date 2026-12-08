@@ -129,14 +129,16 @@
    "i": 39,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "board",
      "text": "Hopes the opponent will think he has already won.",
      "moves": [
       "Bh5"
      ],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   }

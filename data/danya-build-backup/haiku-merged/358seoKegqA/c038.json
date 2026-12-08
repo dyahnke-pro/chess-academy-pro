@@ -49,14 +49,15 @@
    "i": 171,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "principle",
      "about": "general",
      "text": "In Vienna-type positions the f-file becomes a one-way street for attacking the king.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "re-kinded"
+     "sub": "re-kinded",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

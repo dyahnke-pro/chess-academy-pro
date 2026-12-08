@@ -62,7 +62,7 @@
    "i": 64,
    "ideas": [
     {
-     "kind": "tactic-found",
+     "kind": "tactic-missed",
      "about": "try",
      "text": "A rook check on the h-file would win the rook, were it not for the bishop on b7.",
      "moves": [],
@@ -70,7 +70,9 @@
       "h8",
       "b7"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

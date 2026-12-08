@@ -4,7 +4,7 @@
    "i": 0,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "He answers White's e4 with the reply e5.",
      "moves": [
@@ -19,7 +19,9 @@
        "color": "b",
        "square": "e5"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -27,12 +29,14 @@
    "i": 1,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He says he is playing the most basic openings in this speedrun.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },

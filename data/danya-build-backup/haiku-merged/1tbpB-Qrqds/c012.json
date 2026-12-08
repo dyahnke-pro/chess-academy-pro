@@ -16,14 +16,15 @@
      "pieces": []
     },
     {
-     "kind": "other",
+     "kind": "practical",
      "about": "general",
-     "text": "He already sees an idea, though he does not say it yet.",
+     "text": "Even in a lost position, playing purposefully to make the opponent's task hard, without self-harm, gives real chances; that is what he wants this game to show.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "fragment-filled",
+     "textWas": "He already sees an idea, though he does not say it yet."
     },
     {
      "kind": "practical",

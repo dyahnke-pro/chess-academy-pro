@@ -1,1 +1,85 @@
-{"moments": [{"i": 40, "ideas": [{"kind": "principle", "about": "general", "text": "The best moves create a threat and improve a piece at the same time.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Ne7+ is a blunder, because Black's queen takes on e7.", "moves": ["Ne7+", "Qxe7"], "squares": ["e7"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Black's b6 would be a strong reply, and the opponent is playing well.", "moves": ["b6"], "squares": ["b6"], "pieces": [], "checked": "fixed"}]}, {"i": 41, "ideas": [{"kind": "tactic-missed", "about": "try", "text": "Putting the queen on the wrong square hangs it and loses a piece.", "moves": [], "squares": [], "pieces": []}]}, {"i": 42, "ideas": [{"kind": "plan", "about": "board", "text": "Qa3 keeps the queen working from a distance, away from b6 and Rc8.", "moves": ["Qa3"], "squares": ["a3"], "pieces": []}, {"kind": "principle", "about": "general", "text": "A queen works best from a distance and does not get over-involved.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The best moves create a threat and improve a piece at the same time.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Ne7+ is a blunder, because Black's queen takes on e7.",
+     "moves": [
+      "Ne7+",
+      "Qxe7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's b6 would be a strong reply, and the opponent is playing well.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Putting the queen on the wrong square hangs it and loses a piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "tactic-missed",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Qa3 keeps the queen working from a distance, away from b6 and Rc8.",
+     "moves": [
+      "Qa3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A queen works best from a distance and does not get over-involved.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -54,12 +54,14 @@
    "i": 71,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Says he expects White to resign the game.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },
@@ -69,7 +71,7 @@
     {
      "kind": "other",
      "about": "general",
-     "text": "Starts a sentence about the opponent not taking, which is cut off.",
+     "text": "A joke that a strong player would have to take over the opponent's account, though even that would not save a position two rooks down.",
      "moves": [
       "Bd3"
      ],
@@ -77,7 +79,8 @@
      "pieces": [],
      "boardCheck": "needs-screen",
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "meta",
+     "textWas": "Starts a sentence about the opponent not taking, which is cut off."
     }
    ]
   },

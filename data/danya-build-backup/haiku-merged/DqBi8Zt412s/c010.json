@@ -1,1 +1,142 @@
-{"moments": [{"i": 33, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Qc5 puts maximal pressure on Black's position.", "moves": ["Qc5"], "squares": ["c5"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Qb4 was also good, among many other good moves.", "moves": ["Qb4"], "squares": ["b4"], "pieces": []}, {"kind": "plan", "about": "board", "text": "Be ready to trade queens for a much better endgame.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "Qd5 is the most accurate reply, in his view.", "moves": ["Qd5"], "squares": ["d5"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Re1 would let Black take our queen, so he dislikes it.", "moves": ["Re1"], "squares": ["e1"], "pieces": []}]}, {"i": 34, "ideas": [{"kind": "decision-weight", "about": "board", "text": "The ambitious try is better than the simpler endgame.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "The opponent is strong, not a weak player.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Black's queen has only three squares to go, and Black is in big trouble.", "moves": [], "squares": [], "pieces": []}]}, {"i": 35, "ideas": [{"kind": "move-purpose", "about": "try", "text": "A check on e1 can be played first, without hurting.", "moves": ["Re1+"], "squares": ["e1"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "Before taking the queen, a check first does no harm.", "moves": ["Qxd5"], "squares": ["d5"], "pieces": []}]}, {"i": 36, "ideas": [{"kind": "threat-answered", "about": "try", "text": "Black could cover the check with the bishop.", "moves": [], "squares": ["e1"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qc5 puts maximal pressure on Black's position.",
+     "moves": [
+      "Qc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qb4 was also good, among many other good moves.",
+     "moves": [
+      "Qb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Be ready to trade queens for a much better endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qd5 is the most accurate reply, in his view.",
+     "moves": [
+      "Qd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Re1 would let Black take our queen, so he dislikes it.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The ambitious try is better than the simpler endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent is strong, not a weak player.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's queen has only three squares to go, and Black is in big trouble.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "A check on e1 can be played first, without hurting.",
+     "moves": [
+      "Re1+"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Before taking the queen, a check first does no harm.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black could cover the check with the bishop.",
+     "moves": [],
+     "squares": [
+      "e1"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

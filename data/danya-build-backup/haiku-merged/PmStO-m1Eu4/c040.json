@@ -30,7 +30,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "board",
      "text": "The engine prefers a6 or b6 here, which is what was played, so a6 was chosen.",
      "moves": [
@@ -39,7 +39,9 @@
      "squares": [
       "a6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "move-only",

@@ -82,12 +82,14 @@
      "pieces": []
     },
     {
-     "kind": "evaluation",
+     "kind": "other",
      "about": "general",
      "text": "This was an easy game.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

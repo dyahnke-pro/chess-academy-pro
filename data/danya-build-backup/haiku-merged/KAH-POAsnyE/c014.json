@@ -1,1 +1,88 @@
-{"moments": [{"i": 71, "ideas": [{"kind": "threat-made", "about": "board", "text": "Says White threatens to castle and that causes concrete problems.", "moves": ["O-O"], "squares": ["g1", "f1"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Says c6 is the way to deal with it, then Bd7 or Ke8 follows.", "moves": ["c6", "Bd7", "Ke8"], "squares": ["c6", "d7", "e8"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Says Black is up two pawns and in great shape.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "Says a grandmaster down two pawns in an endgame is basically finished, though not yet over.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 72, "ideas": [{"kind": "evaluation", "about": "board", "text": "Says the game is effectively over after White's blunder of the knight.", "moves": [], "squares": [], "pieces": []}, {"kind": "threat-answered", "about": "board", "text": "Says Black must stop the knight from reaching g5.", "moves": [], "squares": ["g5"], "pieces": []}, {"kind": "plan", "about": "general", "text": "Says the plan is to bring the rook in, move the king away and trade down.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says White threatens to castle and that causes concrete problems.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1",
+      "f1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says c6 is the way to deal with it, then Bd7 or Ke8 follows.",
+     "moves": [
+      "c6",
+      "Bd7",
+      "Ke8"
+     ],
+     "squares": [
+      "c6",
+      "d7",
+      "e8"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black is up two pawns and in great shape.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says a grandmaster down two pawns in an endgame is basically finished, though not yet over.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the game is effectively over after White's blunder of the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says Black must stop the knight from reaching g5.",
+     "moves": [],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the plan is to bring the rook in, move the king away and trade down.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

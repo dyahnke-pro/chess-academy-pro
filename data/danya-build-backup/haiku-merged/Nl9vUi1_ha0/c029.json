@@ -1,1 +1,152 @@
-{"moments": [{"i": 141, "ideas": [{"kind": "evaluation", "about": "try", "text": "After returning to a4, White should be winning and much better.", "moves": ["Ba4"], "squares": ["a4"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "plan", "about": "try", "text": "Bb3 and Rc1 put pressure on the knight.", "moves": ["Bb3", "Rc1"], "squares": ["b3", "c1"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "decision-weight", "about": "board", "text": "He did not think this won cleanly, so he dropped back to a4.", "moves": ["Ba4"], "squares": ["a4"], "pieces": []}, {"kind": "plan", "about": "try", "text": "If Black plays e5, Nxc6 is more convincing, although it may be the same thing.", "moves": ["e5", "Nxc6"], "squares": ["e5", "c6"], "pieces": [], "boardCheck": "needs-screen"}]}, {"i": 142, "ideas": [{"kind": "evaluation", "about": "try", "text": "Taking with the knight again, Black plays Nc2, which is annoying.", "moves": ["Nxc6", "Nc2"], "squares": ["c6", "c2"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "evaluation", "about": "try", "text": "Bxc2 followed by Nxc6 leaves Black okay.", "moves": ["Bxc2", "Nxc6"], "squares": ["c2", "c6"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "why-not-move", "about": "board", "text": "Rushing the check on b5 was a sloppy move; a3 would have been more precise.", "moves": ["Bb5+", "a3"], "squares": ["b5", "a3"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "The opponent's f6 is useless and counterproductive.", "moves": ["f6"], "squares": ["f6"], "pieces": []}, {"kind": "king-safety", "about": "board", "text": "f6 let us get our king to safety.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "He says E5 is no longer dangerous once Nxc6 and Qxd1 come into play.", "moves": ["e5", "Nxc6", "Qxd1"], "squares": ["e5", "c6", "d1"], "pieces": [], "boardCheck": "needs-screen"}]}]}
+{
+ "moments": [
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After returning to a4, White should be winning and much better.",
+     "moves": [
+      "Ba4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bb3 and Rc1 put pressure on the knight.",
+     "moves": [
+      "Bb3",
+      "Rc1"
+     ],
+     "squares": [
+      "b3",
+      "c1"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He did not think this won cleanly, so he dropped back to a4.",
+     "moves": [
+      "Ba4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black plays e5, Nxc6 is more convincing, although it may be the same thing.",
+     "moves": [
+      "e5",
+      "Nxc6"
+     ],
+     "squares": [
+      "e5",
+      "c6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Taking with the knight again, Black plays Nc2, which is annoying.",
+     "moves": [
+      "Nxc6",
+      "Nc2"
+     ],
+     "squares": [
+      "c6",
+      "c2"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bxc2 followed by Nxc6 leaves Black okay.",
+     "moves": [
+      "Bxc2",
+      "Nxc6"
+     ],
+     "squares": [
+      "c2",
+      "c6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Rushing the check on b5 was a sloppy move; a3 would have been more precise.",
+     "moves": [
+      "Bb5+",
+      "a3"
+     ],
+     "squares": [
+      "b5",
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The opponent's f6 is useless and counterproductive.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "f6 let us get our king to safety.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "He says E5 is no longer dangerous once Nxc6 and Qxd1 come into play.",
+     "moves": [
+      "e5",
+      "Nxc6",
+      "Qxd1"
+     ],
+     "squares": [
+      "e5",
+      "c6",
+      "d1"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

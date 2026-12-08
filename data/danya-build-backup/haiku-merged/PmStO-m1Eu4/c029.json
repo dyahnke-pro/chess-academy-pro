@@ -1,1 +1,71 @@
-{"moments": [{"i": 84, "ideas": [{"kind": "principle", "about": "general", "text": "When two minor pieces face a rook, the more pieces left on the board, the better for the side with the minor pieces.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "why-not-move", "about": "try", "text": "Taking the knight first would leave the b6 pawn as a major weakness.", "moves": [], "squares": ["b6"], "pieces": []}]}, {"i": 85, "ideas": []}, {"i": 86, "ideas": [{"kind": "evaluation", "about": "general", "text": "He calls the sequence an unstoppable combination, and the game is now an endgame.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "board", "text": "Centralise the king on e7 and cover the infiltration squares on the d-file.", "moves": ["Ke7"], "squares": ["e7", "d7"], "pieces": []}, {"kind": "principle", "about": "general", "text": "With many minor pieces on the board, ask which minor piece can improve, what its ideal square is, and which weakness to target.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When two minor pieces face a rook, the more pieces left on the board, the better for the side with the minor pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking the knight first would leave the b6 pawn as a major weakness.",
+     "moves": [],
+     "squares": [
+      "b6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": []
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He calls the sequence an unstoppable combination, and the game is now an endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "board",
+     "text": "Centralise the king on e7 and cover the infiltration squares on the d-file.",
+     "moves": [
+      "Ke7"
+     ],
+     "squares": [
+      "e7",
+      "d7"
+     ],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "With many minor pieces on the board, ask which minor piece can improve, what its ideal square is, and which weakness to target.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "principle",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

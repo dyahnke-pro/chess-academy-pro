@@ -64,7 +64,7 @@
      "pieces": []
     },
     {
-     "kind": "decision-weight",
+     "kind": "practical",
      "about": "try",
      "text": "A lower-rated player would reject g5 because of f4.",
      "moves": [
@@ -75,7 +75,9 @@
       "g5",
       "f4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
      "kind": "weakness",

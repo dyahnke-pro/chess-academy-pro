@@ -73,7 +73,8 @@
      "squares": [
       "c4"
      ],
-     "pieces": []
+     "pieces": [],
+     "sweep": "ambiguous:plan"
     },
     {
      "kind": "plan",

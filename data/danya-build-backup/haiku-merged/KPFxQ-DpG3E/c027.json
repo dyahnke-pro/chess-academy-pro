@@ -1,1 +1,94 @@
-{"moments": [{"i": 75, "ideas": [{"kind": "other-game", "about": "general", "text": "He says he is trying to knock out Jasmine's huge streak.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says second place would be very nice.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says this move is good because of the threats against the king.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "He says he is pretending to attack and playing sloppily, so he must focus and play good moves.", "moves": [], "squares": [], "pieces": []}]}, {"i": 76, "ideas": [{"kind": "threat-made", "about": "board", "text": "He says there are too many threats to deal with here.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says the opponent always goes into this line, which is not a very good line.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-missed", "about": "board", "text": "He says he had a move and missed it.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He says he is playing very poorly in this game.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says there is no mate here, so he will go back.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he is trying to knock out Jasmine's huge streak.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says second place would be very nice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says this move is good because of the threats against the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He says he is pretending to attack and playing sloppily, so he must focus and play good moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "He says there are too many threats to deal with here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the opponent always goes into this line, which is not a very good line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He says he had a move and missed it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he is playing very poorly in this game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says there is no mate here, so he will go back.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

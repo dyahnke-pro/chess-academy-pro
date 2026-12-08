@@ -1,1 +1,133 @@
-{"moments": [{"i": 30, "ideas": [{"kind": "principle", "about": "general", "text": "The second method is to use the extra piece as another attacker against the opposing king, which is good because there are more pieces in the attack.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Queen to c1 is a move that threatens the queen trade.", "moves": ["Qc1"], "squares": ["c1"], "pieces": [{"piece": "Q", "color": "w", "square": "d1"}]}, {"kind": "plan", "about": "general", "text": "Opening up the king's side is another option.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "Coaches usually teach the trade method, but he wants to push back on it slightly.", "moves": [], "squares": [], "pieces": []}]}, {"i": 31, "ideas": [{"kind": "practical", "about": "general", "text": "Players try too hard to trade everything and forget other ideas, so they make a mistake.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "To attack Black's king, White needs to open up some files around it.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "The move to open the files is f4.", "moves": ["f4"], "squares": ["f4"], "pieces": []}]}, {"i": 32, "ideas": [{"kind": "plan", "about": "try", "text": "After f4, the pawn goes to f5 to open the f-file as a route to Black's king.", "moves": ["f4", "f5"], "squares": ["f4", "f5"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "He thinks f5 is the best move.", "moves": ["f5"], "squares": ["f5"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Trading pieces is not the only way to convert an advantage.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "general", "text": "Attacking the opponent's king is a full alternative for converting many positions, and it is often better because it is quicker and more effective.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The second method is to use the extra piece as another attacker against the opposing king, which is good because there are more pieces in the attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to c1 is a move that threatens the queen trade.",
+     "moves": [
+      "Qc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Opening up the king's side is another option.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Coaches usually teach the trade method, but he wants to push back on it slightly.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Players try too hard to trade everything and forget other ideas, so they make a mistake.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "To attack Black's king, White needs to open up some files around it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The move to open the files is f4.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After f4, the pawn goes to f5 to open the f-file as a route to Black's king.",
+     "moves": [
+      "f4",
+      "f5"
+     ],
+     "squares": [
+      "f4",
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He thinks f5 is the best move.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Trading pieces is not the only way to convert an advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Attacking the opponent's king is a full alternative for converting many positions, and it is often better because it is quicker and more effective.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

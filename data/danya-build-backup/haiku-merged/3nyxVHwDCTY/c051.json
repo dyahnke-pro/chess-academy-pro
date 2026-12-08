@@ -82,9 +82,9 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "decision-weight",
      "about": "try",
-     "text": "Trapping White's queen is also raised as an option, though he does not finish the thought.",
+     "text": "Occupy the c-file first; trapping the queen is possible but there is no rush.",
      "moves": [],
      "squares": [
       "b3"
@@ -95,7 +95,10 @@
        "color": "w",
        "square": "b3"
       }
-     ]
+     ],
+     "textWas": "Trapping White's queen is also raised as an option, though he does not finish the thought.",
+     "kindWas": "plan",
+     "sub": "fragment-filled"
     }
    ]
   },
@@ -134,7 +137,7 @@
    "i": 202,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "evaluation",
      "about": "board",
      "text": "He calls White's capture on b2 an instinctive move.",
      "moves": [
@@ -151,7 +154,8 @@
       }
      ],
      "kindWas": "other",
-     "sub": "re-kinded"
+     "sub": "re-kinded",
+     "sweep": "rekind"
     }
    ]
   },
@@ -159,9 +163,9 @@
    "i": 203,
    "ideas": [
     {
-     "kind": "trade",
+     "kind": "plan",
      "about": "board",
-     "text": "He says he has given something away in the trade on b2.",
+     "text": "He has given away a pawn, but with the opponent's dark-squared bishop gone, he puts his own on h6, a typical King's Indian move.",
      "moves": [
       "axb2"
      ],
@@ -174,7 +178,11 @@
        "color": "b",
        "square": "b2"
       }
-     ]
+     ],
+     "sweep": "cutoff",
+     "textWas": "He says he has given something away in the trade on b2.",
+     "sub": "fragment-filled",
+     "kindWas": "trade"
     }
    ]
   }

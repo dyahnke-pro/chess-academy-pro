@@ -4,12 +4,14 @@
    "i": 66,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Says he is getting nervous himself.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },
@@ -38,12 +40,13 @@
     {
      "kind": "other",
      "about": "general",
-     "text": "Mentions the Russian players, without further explanation.",
+     "text": "He rates the opponent's Russian players as very strong.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "opponent-read",
+     "textWas": "Mentions the Russian players, without further explanation."
     }
    ]
   },
@@ -51,12 +54,14 @@
    "i": 70,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Says those players are extremely good.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },
@@ -66,12 +71,13 @@
     {
      "kind": "other",
      "about": "general",
-     "text": "Returns to the Russian players and repeats that they are very strong.",
+     "text": "He repeats that the Russian players are really strong.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "opponent-read",
+     "textWas": "Returns to the Russian players and repeats that they are very strong."
     }
    ]
   }

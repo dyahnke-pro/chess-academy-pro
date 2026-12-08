@@ -1,1 +1,63 @@
-{"moments": [{"i": 130, "ideas": [{"kind": "evaluation", "about": "general", "text": "He calls this a horrendous position for the side in it, and says the opening needs deep theory.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "You must know the theory and analyse the opening well to play it safely.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "The other knight cannot move, because that allows checkmate.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 131, "ideas": [{"kind": "opening-name", "about": "board", "text": "Bc4 here is called the Scholastic variation, which many kids play against the Sicilian.", "moves": ["Bc4"], "squares": ["c4"], "pieces": []}, {"kind": "why-not-move", "about": "general", "text": "Bc4 loses much of its point against the Sicilian.", "moves": ["Bc4"], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He calls this a horrendous position for the side in it, and says the opening needs deep theory.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "You must know the theory and analyse the opening well to play it safely.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The other knight cannot move, because that allows checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Bc4 here is called the Scholastic variation, which many kids play against the Sicilian.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Bc4 loses much of its point against the Sicilian.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

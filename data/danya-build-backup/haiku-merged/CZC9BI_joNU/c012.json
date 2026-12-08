@@ -1,1 +1,85 @@
-{"moments": [{"i": 58, "ideas": [{"kind": "principle", "about": "general", "text": "He calls c3 a measured positional move, the kind that lets the pawns bite on the centre.", "moves": ["c3"], "squares": ["c3"], "pieces": []}, {"kind": "plan", "about": "try", "text": "The knight could later go to d2 to continue the scheme.", "moves": ["Nd2"], "squares": ["d2"], "pieces": []}, {"kind": "history", "about": "general", "text": "He attributes the idea of biting on granite to the Russian school of chess.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}, {"kind": "other-game", "about": "general", "text": "He says this scheme is very common in the games of a player he calls Gotokamsky, who plays it against the Pirc and the Modern.", "moves": ["Nd2"], "squares": ["d2"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 59, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Bishop to d3 supports the e4 pawn and develops actively, like a London setup.", "moves": ["Bd3"], "squares": ["d3"], "pieces": []}, {"kind": "principle", "about": "general", "text": "The pawns in front act as bodyguards for the bishop, stopping the knight on e5.", "moves": [], "squares": ["e4", "c3"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "He calls c3 a measured positional move, the kind that lets the pawns bite on the centre.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The knight could later go to d2 to continue the scheme.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "He attributes the idea of biting on granite to the Russian school of chess.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He says this scheme is very common in the games of a player he calls Gotokamsky, who plays it against the Pirc and the Modern.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to d3 supports the e4 pawn and develops actively, like a London setup.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The pawns in front act as bodyguards for the bishop, stopping the knight on e5.",
+     "moves": [],
+     "squares": [
+      "e4",
+      "c3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

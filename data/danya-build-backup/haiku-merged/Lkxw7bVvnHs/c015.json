@@ -1,1 +1,175 @@
-{"moments": [{"i": 65, "ideas": []}, {"i": 66, "ideas": [{"kind": "evaluation", "about": "board", "text": "Rg3 is a good move for sure.", "moves": ["Rg3"], "squares": ["g3"], "pieces": [{"piece": "R", "color": "w", "square": "g3"}]}, {"kind": "practical", "about": "general", "text": "Black does not have to do anything fancy here.", "moves": [], "squares": [], "pieces": []}]}, {"i": 67, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Rad8 brings the rook into the game and creates an x-ray against the queen.", "moves": ["Rad8"], "squares": ["d8", "h4"], "pieces": [{"piece": "R", "color": "b", "square": "d8"}, {"piece": "Q", "color": "b", "square": "h4"}]}, {"kind": "tactic-missed", "about": "try", "text": "The f4 idea would have won the knight and pinned something, but it does not work.", "moves": ["f4"], "squares": ["f4"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "This is bad for White, of course.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "Be careful with checks, because the queen can take the checking piece.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "Ask what your move actually threatens before you settle on it.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 68, "ideas": [{"kind": "plan", "about": "try", "text": "f4 is possible, but the point is the discovery.", "moves": ["f4"], "squares": ["f4"], "pieces": []}, {"kind": "tactic-found", "about": "board", "text": "Nb3 attacks the rook in the corner.", "moves": ["Nb3"], "squares": ["b3", "a1"], "pieces": [{"piece": "N", "color": "b", "square": "b3"}, {"piece": "R", "color": "w", "square": "a1"}]}, {"kind": "threat-made", "about": "try", "text": "After f4, Rg4 is a bit iffy, because it attacks the queen.", "moves": ["f4", "Rg4"], "squares": ["g4", "h4"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "There is no compelling reason not to play Nb3.", "moves": ["Nb3"], "squares": ["b3"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 65,
+   "ideas": []
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Rg3 is a good move for sure.",
+     "moves": [
+      "Rg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "g3"
+      }
+     ]
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Black does not have to do anything fancy here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rad8 brings the rook into the game and creates an x-ray against the queen.",
+     "moves": [
+      "Rad8"
+     ],
+     "squares": [
+      "d8",
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d8"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "h4"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "The threat is a discovery: Nb3 attacks the rook in the corner; f4 is possible, but Rg4 then hits the queen.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "sweep": "cutoff",
+     "textWas": "The f4 idea would have won the knight and pinned something, but it does not work.",
+     "sub": "fragment-filled"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is bad for White, of course.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Be careful with checks, because the queen can take the checking piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Ask what your move actually threatens before you settle on it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "f4 is possible, but the point is the discovery.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nb3 attacks the rook in the corner.",
+     "moves": [
+      "Nb3"
+     ],
+     "squares": [
+      "b3",
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b3"
+      },
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After f4, Rg4 is a bit iffy, because it attacks the queen.",
+     "moves": [
+      "f4",
+      "Rg4"
+     ],
+     "squares": [
+      "g4",
+      "h4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "There is no compelling reason not to play Nb3.",
+     "moves": [
+      "Nb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,102 @@
-{"moments": [{"i": 112, "ideas": [{"kind": "tactic-found", "about": "try", "text": "Bxh3 allows some shenanigans, but g4 is not scary.", "moves": ["Bxh3", "g4"], "squares": ["h3", "g4"], "pieces": []}, {"kind": "plan", "about": "try", "text": "He feared Kh8 and Rg8, attacking down the g-file.", "moves": ["Kh8", "Rg8"], "squares": ["h8", "g8"], "pieces": []}, {"kind": "piece-square", "about": "board", "text": "Giving away the dark-squared bishop gives Black uncontested control of the dark squares.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "A pawn move attacking f6, possibly g4, might have been better.", "moves": [], "squares": ["f6"], "pieces": []}]}, {"i": 113, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Nh4 is an interesting move he missed, and he calls it very instructive.", "moves": ["Nh4"], "squares": ["h4"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Nh4 offers a bishop trade in a particular way, and he asks why that helps White.", "moves": ["Nh4"], "squares": ["h4"], "pieces": []}, {"kind": "habit", "about": "general", "text": "Think in reverse: why put the knight on h4?", "moves": [], "squares": ["h4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Bxh3 allows some shenanigans, but g4 is not scary.",
+     "moves": [
+      "Bxh3",
+      "g4"
+     ],
+     "squares": [
+      "h3",
+      "g4"
+     ],
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "He feared Kh8 and Rg8, attacking down the g-file.",
+     "moves": [
+      "Kh8",
+      "Rg8"
+     ],
+     "squares": [
+      "h8",
+      "g8"
+     ],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Giving away the dark-squared bishop gives Black uncontested control of the dark squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "A pawn move attacking f6, possibly g4, might have been better.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nh4 is an interesting move he missed, and he calls it very instructive.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nh4 offers a bishop trade in a particular way, and he asks why that helps White.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Think in reverse: why put the knight on h4?",
+     "moves": [],
+     "squares": [
+      "h4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

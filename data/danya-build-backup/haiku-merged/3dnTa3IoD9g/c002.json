@@ -75,7 +75,7 @@
    "i": 12,
    "ideas": [
     {
-     "kind": "history",
+     "kind": "other",
      "about": "board",
      "text": "This is where he learned the knight move to e7.",
      "moves": [
@@ -90,7 +90,9 @@
        "color": "b",
        "square": "e7"
       }
-     ]
+     ],
+     "kindWas": "history",
+     "sweep": "rekind"
     }
    ]
   },

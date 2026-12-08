@@ -25,7 +25,8 @@
      "squares": [
       "g5"
      ],
-     "pieces": []
+     "pieces": [],
+     "sweep": "ambiguous:other"
     },
     {
      "kind": "other",
@@ -147,7 +148,7 @@
    "i": 13,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "Black captured on c3 with the bishop, giving check.",
      "moves": [
@@ -156,7 +157,9 @@
      "squares": [
       "c3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   }

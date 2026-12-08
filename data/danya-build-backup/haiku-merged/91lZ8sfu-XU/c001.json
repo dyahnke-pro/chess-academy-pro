@@ -71,7 +71,7 @@
      ]
     },
     {
-     "kind": "plan",
+     "kind": "decision-weight",
      "about": "try",
      "text": "Black's e6 is the very nice positional move he recommends.",
      "moves": [
@@ -86,7 +86,9 @@
        "color": "b",
        "square": "e7"
       }
-     ]
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -142,10 +144,12 @@
     {
      "kind": "trade",
      "about": "try",
-     "text": "He thinks a trade gives Black something big, though the thought breaks off.",
+     "text": "If White trades, Black gets a big advantage; he is glad the opponent took.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "textWas": "He thinks a trade gives Black something big, though the thought breaks off.",
+     "sub": "fragment-filled"
     }
    ]
   },

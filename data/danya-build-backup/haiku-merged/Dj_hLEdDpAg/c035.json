@@ -52,7 +52,7 @@
    "i": 163,
    "ideas": [
     {
-     "kind": "why-not-move",
+     "kind": "threat-answered",
      "about": "try",
      "text": "After b3, taking on b3 is not scary; Black can simply capture and White is left with weak pawns.",
      "moves": [
@@ -62,7 +62,9 @@
      "squares": [
       "b3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

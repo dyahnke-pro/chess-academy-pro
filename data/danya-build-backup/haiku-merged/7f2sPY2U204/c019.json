@@ -105,14 +105,16 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "threat-made",
      "about": "try",
      "text": "Black wants to plant a rook on d2.",
      "moves": [],
      "squares": [
       "d2"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   },
@@ -120,16 +122,17 @@
    "i": 104,
    "ideas": [
     {
-     "kind": "other",
+     "kind": "plan",
      "about": "board",
-     "text": "He says viewers are forgetting something about the rook on d1 and the bishop; the sentence is cut off.",
+     "text": "A piece up, there is no hurry to bring the rook in; the move he wants is the queen swinging over to g3.",
      "moves": [],
      "squares": [
       "d1"
      ],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "fragment-filled",
+     "textWas": "He says viewers are forgetting something about the rook on d1 and the bishop; the sentence is cut off."
     },
     {
      "kind": "decision-weight",
@@ -153,12 +156,14 @@
    "i": 105,
    "ideas": [
     {
-     "kind": "habit",
+     "kind": "other",
      "about": "board",
      "text": "He asks viewers what to play here.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
     },
     {
      "kind": "decision-weight",

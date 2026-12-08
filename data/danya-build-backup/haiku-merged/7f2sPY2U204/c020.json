@@ -89,7 +89,7 @@
    "i": 109,
    "ideas": [
     {
-     "kind": "tactic-missed",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Knight to d7 carried a tactical mistake, so White takes the pawn instead.",
      "moves": [
@@ -107,10 +107,12 @@
        "square": "e5"
       }
      ],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "tactic-missed",
+     "sweep": "rekind"
     },
     {
-     "kind": "piece-square",
+     "kind": "why-not-move",
      "about": "try",
      "text": "King to h2 would put the king and the queen on the same diagonal.",
      "moves": [
@@ -131,7 +133,9 @@
        "color": "w",
        "square": "g3"
       }
-     ]
+     ],
+     "kindWas": "piece-square",
+     "sweep": "rekind"
     }
    ]
   },

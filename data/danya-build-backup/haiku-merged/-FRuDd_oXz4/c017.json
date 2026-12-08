@@ -1,1 +1,139 @@
-{"moments": [{"i": 73, "ideas": []}, {"i": 74, "ideas": [{"kind": "threat-made", "about": "try", "text": "He describes a check on c8, with the king answering on e7.", "moves": ["Qc8", "Ke7"], "squares": ["c8", "e7"], "pieces": []}]}, {"i": 75, "ideas": [{"kind": "tactic-found", "about": "try", "text": "He names a mating pattern with the rook on the sixth rank, which he calls rookie six mate, and says White is winning in several ways.", "moves": [], "squares": ["e6", "g6", "f8"], "pieces": []}, {"kind": "habit", "about": "general", "text": "This is a mating pattern you should be familiar with.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He notes that the clock shows only 48 seconds.", "moves": [], "squares": [], "pieces": []}]}, {"i": 76, "ideas": [{"kind": "plan", "about": "try", "text": "He plans to play Qc8 with check first, then take on g4 to remove that pawn and win.", "moves": ["Qc8", "Rxg4"], "squares": ["c8", "g4"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He says he is now up a full piece.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "principle", "about": "general", "text": "In this position the order of the moves does not matter much.", "moves": [], "squares": [], "pieces": []}]}, {"i": 77, "ideas": [{"kind": "threat-made", "about": "board", "text": "The queen on c8 is threatening something, he says.", "moves": ["Qc8"], "squares": ["c8"], "pieces": [{"piece": "Q", "color": "w", "square": "c8"}]}]}, {"i": 78, "ideas": [{"kind": "threat-made", "about": "try", "text": "He calls an upcoming check devastating, though the sentence is cut off.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 73,
+   "ideas": []
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "He describes a check on c8, with the king answering on e7.",
+     "moves": [
+      "Qc8",
+      "Ke7"
+     ],
+     "squares": [
+      "c8",
+      "e7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He names a mating pattern with the rook on the sixth rank, which he calls rookie six mate, and says White is winning in several ways.",
+     "moves": [],
+     "squares": [
+      "e6",
+      "g6",
+      "f8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "This is a mating pattern you should be familiar with.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He notes that the clock shows only 48 seconds.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He plans to play Qc8 with check first, then take on g4 to remove that pawn and win.",
+     "moves": [
+      "Qc8",
+      "Rxg4"
+     ],
+     "squares": [
+      "c8",
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he is now up a full piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "In this position the order of the moves does not matter much.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The queen on c8 threatens a devastating check on g8, which forces the queen trade.",
+     "moves": [
+      "Qc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c8"
+      }
+     ],
+     "sweep": "cutoff",
+     "textWas": "The queen on c8 is threatening something, he says.",
+     "sub": "fragment-filled"
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The check on g8 forces the queen trade; with queens off he can breathe and convert.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "textWas": "He calls an upcoming check devastating, though the sentence is cut off.",
+     "sub": "fragment-filled"
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,182 @@
-{"moments": [{"i": 89, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Rb7 is a bad move now.", "moves": ["Rb7"], "squares": ["b7"], "pieces": []}, {"kind": "plan", "about": "try", "text": "His second idea is the move he calls C7, which combines all the threats.", "moves": [], "squares": ["c7"], "pieces": []}, {"kind": "threat-made", "about": "board", "text": "The threat now hits Rb8 and Ba5.", "moves": ["Rb8", "Ba5"], "squares": ["b8", "a5"], "pieces": []}, {"kind": "tactic-found", "about": "board", "text": "After c7 the queen is pinned, so Qh3 is no longer possible.", "moves": ["Qh3"], "squares": ["h3"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "After c7 Black is completely overwhelmed.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Black has to go back to a8, and then simply takes on e5.", "moves": [], "squares": ["a8", "e5"], "pieces": []}, {"kind": "threat-answered", "about": "try", "text": "After c7 the back-rank mate is no longer a mate.", "moves": ["c7"], "squares": ["c7"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 90, "ideas": [{"kind": "move-purpose", "about": "try", "text": "If Black takes, White would take back and play Rb8.", "moves": ["Rb8"], "squares": ["b8"], "pieces": [], "checked": "fixed"}, {"kind": "threat-made", "about": "board", "text": "Bd6 is another threat, the final nail in the coffin.", "moves": ["Bf4", "Bd6"], "squares": ["f4", "d6"], "pieces": []}, {"kind": "tactic-found", "about": "board", "text": "Qb7 is a very inventive defence, and the reply takes on b7.", "moves": ["Qb7"], "squares": ["b7"], "pieces": []}, {"kind": "tactic-found", "about": "board", "text": "The back-rank mate is still there, because the escape square is covered.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "The queen can slide over and take on f6, then return to d8.", "moves": ["Qxf6", "Qd8"], "squares": ["f6", "d8"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "The final move White must find is the fastest mate.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He calls the finish a really nice cherry on top.", "moves": [], "squares": [], "pieces": []}, {"kind": "weakness", "about": "board", "text": "The move exposes Black's pieces and creates more weaknesses in Black's territory.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rb7 is a bad move now.",
+     "moves": [
+      "Rb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "His second idea is the move he calls C7, which combines all the threats.",
+     "moves": [],
+     "squares": [
+      "c7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The threat now hits Rb8 and Ba5.",
+     "moves": [
+      "Rb8",
+      "Ba5"
+     ],
+     "squares": [
+      "b8",
+      "a5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "After c7 the queen is pinned, so Qh3 is no longer possible.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After c7 Black is completely overwhelmed.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black has to go back to a8, and then simply takes on e5.",
+     "moves": [],
+     "squares": [
+      "a8",
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "After c7 the back-rank mate is no longer a mate.",
+     "moves": [
+      "c7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "If Black takes, White would take back and play Rb8.",
+     "moves": [
+      "Rb8"
+     ],
+     "squares": [
+      "b8"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Bd6 is another threat, the final nail in the coffin.",
+     "moves": [
+      "Bf4",
+      "Bd6"
+     ],
+     "squares": [
+      "f4",
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Qb7 is a very inventive defence, and the reply takes on b7.",
+     "moves": [
+      "Qb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The back-rank mate is still there, because the escape square is covered.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The queen can slide over and take on f6, then return to d8.",
+     "moves": [
+      "Qxf6",
+      "Qd8"
+     ],
+     "squares": [
+      "f6",
+      "d8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The final move White must find is the fastest mate.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls the finish a really nice cherry on top.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The move exposes Black's pieces and creates more weaknesses in Black's territory.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

@@ -36,12 +36,14 @@
    "i": 100,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "evaluation",
      "about": "general",
      "text": "He calls the position nerve-wracking.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },

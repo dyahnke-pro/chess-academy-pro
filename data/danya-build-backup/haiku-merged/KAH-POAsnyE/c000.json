@@ -38,12 +38,14 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "decision-weight",
      "about": "try",
      "text": "Says the best answer to the Blackmar is to take the pawn.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   },
@@ -119,12 +121,14 @@
      ]
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Says White does not seem to know how to continue.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

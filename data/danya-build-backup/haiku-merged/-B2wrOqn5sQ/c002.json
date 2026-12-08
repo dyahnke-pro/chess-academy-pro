@@ -12,7 +12,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "evaluation",
      "about": "try",
      "text": "d6 is a great move here.",
      "moves": [
@@ -21,7 +21,9 @@
      "squares": [
       "d6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "threat-made",

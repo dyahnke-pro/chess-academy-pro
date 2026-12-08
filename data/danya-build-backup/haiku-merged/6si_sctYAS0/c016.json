@@ -30,7 +30,7 @@
      ]
     },
     {
-     "kind": "other-game",
+     "kind": "history",
      "about": "general",
      "text": "Says Nimzowitsch was perhaps the seventh or eighth player to play Nf3, but he played it religiously and exclusively against the French.",
      "moves": [
@@ -39,7 +39,9 @@
      "squares": [
       "f3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
     }
    ]
   },

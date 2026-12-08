@@ -1,1 +1,176 @@
-{"moments": [{"i": 12, "ideas": [{"kind": "threat-answered", "about": "try", "text": "If White plays e5, Black answers with Re8, pinning the pawn.", "moves": ["e5", "Re8"], "squares": ["e5", "e8"], "pieces": [{"piece": "R", "color": "b", "square": "f8"}]}, {"kind": "plan", "about": "try", "text": "Next Black plays d6 to stop e5 for good.", "moves": ["d6"], "squares": ["d6"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "White is so underdeveloped that the e-pawn cannot be kept alive.", "moves": [], "squares": ["e5"], "pieces": []}]}, {"i": 13, "ideas": [{"kind": "threat-answered", "about": "board", "text": "Before Be2, e5 was no real worry; after Be2 the e5 push is kind of a thing now.", "moves": ["Be2"], "squares": ["e2"], "pieces": [{"piece": "B", "color": "w", "square": "e2"}], "checked": "fixed"}, {"kind": "threat-made", "about": "try", "text": "Now e5 is becoming a real idea.", "moves": ["e5"], "squares": ["e5"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "He likes throwing in h6 here, though in many cases it does not matter.", "moves": ["h6"], "squares": ["h6"], "pieces": []}]}, {"i": 14, "ideas": [{"kind": "move-purpose", "about": "board", "text": "He gives a specific reason for playing h6.", "moves": ["h6"], "squares": ["h6"], "pieces": [{"piece": "P", "color": "b", "square": "h6"}]}]}, {"i": 15, "ideas": []}, {"i": 16, "ideas": [{"kind": "plan", "about": "try", "text": "After d6 Black gets the idea of Re8.", "moves": ["d6", "Re8"], "squares": ["d6", "e8"], "pieces": []}]}, {"i": 17, "ideas": [{"kind": "plan", "about": "try", "text": "Black can win the e4 pawn by playing ...g5.", "moves": ["g5"], "squares": ["g5", "e4"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Re8 is good, and Qe7 with Qe5 is another way to centralise the queen.", "moves": ["Re8", "Qe7", "Qe5"], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If White plays e5, Black answers with Re8, pinning the pawn.",
+     "moves": [
+      "e5",
+      "Re8"
+     ],
+     "squares": [
+      "e5",
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f8"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Next Black plays d6 to stop e5 for good.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is so underdeveloped that the e-pawn cannot be kept alive.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Before Be2, e5 was no real worry; after Be2 the e5 push is kind of a thing now.",
+     "moves": [
+      "Be2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "checked": "fixed",
+     "sweep": "ambiguous:threat-made"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Now e5 is becoming a real idea.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He likes throwing in h6 here, though in many cases it does not matter.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He gives a specific reason for playing h6.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "h6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": []
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After d6 Black gets the idea of Re8.",
+     "moves": [
+      "d6",
+      "Re8"
+     ],
+     "squares": [
+      "d6",
+      "e8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can win the e4 pawn by playing ...g5.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5",
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Re8 is good, and Qe7 with Qe5 is another way to centralise the queen.",
+     "moves": [
+      "Re8",
+      "Qe7",
+      "Qe5"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

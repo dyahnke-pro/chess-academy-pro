@@ -1,1 +1,219 @@
-{"moments": [{"i": 20, "ideas": [{"kind": "threat-made", "about": "board", "text": "The knight on h5 is hanging.", "moves": [], "squares": ["h5", "f3"], "pieces": [{"piece": "N", "color": "b", "square": "h5"}, {"piece": "Q", "color": "w", "square": "f3"}]}, {"kind": "weakness", "about": "board", "text": "He asks what happens if Black plays d5.", "moves": ["d5"], "squares": ["d5"], "pieces": [{"piece": "P", "color": "b", "square": "d5"}], "checked": "fixed"}, {"kind": "tactic-found", "about": "try", "text": "If Black plays d5, a very tactical capture is available.", "moves": ["Nxd5"], "squares": ["d5"], "pieces": [{"piece": "N", "color": "w", "square": "c3"}]}, {"kind": "decision-weight", "about": "board", "text": "The simple move is Bb5 check, rather than the tactical option.", "moves": ["Bb5"], "squares": ["b5"], "pieces": [{"piece": "B", "color": "w", "square": "c4"}]}, {"kind": "weakness", "about": "board", "text": "The e5 pawn is hanging.", "moves": [], "squares": ["e5"], "pieces": [{"piece": "P", "color": "w", "square": "e5"}], "checked": "added-by-checker"}]}, {"i": 21, "ideas": [{"kind": "decision-weight", "about": "try", "text": "He asks which option is the insane one, and what the reality is.", "moves": ["Nxd5"], "squares": ["d5"], "pieces": []}]}, {"i": 22, "ideas": [{"kind": "evaluation", "about": "board", "text": "The exchange on d5 is not insane at all.", "moves": ["exd5"], "squares": ["d5"], "pieces": [{"piece": "P", "color": "b", "square": "d5"}]}]}, {"i": 23, "ideas": [{"kind": "evaluation", "about": "board", "text": "Bxd5 is winning for White.", "moves": ["Bxd5"], "squares": ["d5"], "pieces": [{"piece": "B", "color": "w", "square": "d5"}]}, {"kind": "tactic-found", "about": "try", "text": "A check wins the knight.", "moves": [], "squares": ["h5"], "pieces": [{"piece": "N", "color": "b", "square": "h5"}]}, {"kind": "principle", "about": "general", "text": "With the queen out and the king in the centre, the gambit mentality keeps the risk low if it fails.", "moves": [], "squares": [], "pieces": []}, {"kind": "threat-made", "about": "board", "text": "White has many threats here, and it is quite simple.", "moves": [], "squares": [], "pieces": []}, {"kind": "weakness", "about": "board", "text": "Says Black has an undeveloped knight and the king stays in the centre.", "moves": [], "squares": [], "pieces": [{"piece": "K", "color": "b", "square": "e8"}], "checked": "added-by-checker"}]}, {"i": 24, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The knight on h5 is hanging.",
+     "moves": [],
+     "squares": [
+      "h5",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks what happens if Black plays d5.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "checked": "fixed",
+     "kindWas": "weakness",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays d5, a very tactical capture is available.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The simple move is Bb5 check, rather than the tactical option.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The e5 pawn is hanging.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He asks which option is the insane one, and what the reality is.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The exchange on d5 is not insane at all.",
+     "moves": [
+      "exd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bxd5 is winning for White.",
+     "moves": [
+      "Bxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d5"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A check wins the knight.",
+     "moves": [],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "With the queen out and the king in the centre, the gambit mentality keeps the risk low if it fails.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White has many threats here, and it is quite simple.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says Black has an undeveloped knight and the king stays in the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": []
+  }
+ ]
+}

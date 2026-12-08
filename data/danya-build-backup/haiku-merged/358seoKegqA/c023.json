@@ -1,1 +1,125 @@
-{"moments": [{"i": 98, "ideas": [{"kind": "threat-made", "about": "try", "text": "A check on e8 is possible, but after Rxc4 Black can play Qc6 and pin the rook against the king.", "moves": ["Re8+", "Rxc4", "Qc6"], "squares": ["e8", "c4", "c6"], "pieces": [{"piece": "R", "color": "w", "square": "f5"}], "boardCheck": "needs-screen"}, {"kind": "threat-made", "about": "try", "text": "Black's natural answer is a rook check on a2.", "moves": ["Rxa2+"], "squares": ["a2"], "pieces": [{"piece": "R", "color": "b", "square": "a1"}]}]}, {"i": 99, "ideas": [{"kind": "decision-weight", "about": "try", "text": "Kh3 may have been an interesting try for the win, which he did not fully appreciate at the time.", "moves": ["Kh3"], "squares": ["h3"], "pieces": [{"piece": "K", "color": "w", "square": "g2"}]}]}, {"i": 100, "ideas": [{"kind": "principle", "about": "try", "text": "In an endgame the king belongs as close to the centre as possible, so Kh3 makes no sense here.", "moves": ["Kh3"], "squares": ["h3"], "pieces": [{"piece": "K", "color": "w", "square": "g2"}]}, {"kind": "threat-made", "about": "try", "text": "Qd6 would put his rook on f4 under pressure against the king, and he is not afraid of it.", "moves": ["Qd6"], "squares": ["d6", "f4"], "pieces": [{"piece": "Q", "color": "b", "square": "e6"}]}, {"kind": "evaluation", "about": "general", "text": "The position should be a draw, but a win remains possible if the opponent gets very sloppy.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A check on e8 is possible, but after Rxc4 Black can play Qc6 and pin the rook against the king.",
+     "moves": [
+      "Re8+",
+      "Rxc4",
+      "Qc6"
+     ],
+     "squares": [
+      "e8",
+      "c4",
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f5"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black's natural answer is a rook check on a2.",
+     "moves": [
+      "Rxa2+"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Kh3 may have been an interesting try for the win, which he did not fully appreciate at the time.",
+     "moves": [
+      "Kh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "try",
+     "text": "In an endgame the king belongs as close to the centre as possible, so Kh3 makes no sense here.",
+     "moves": [
+      "Kh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Qd6 would put his rook on f4 under pressure against the king, and he is not afraid of it.",
+     "moves": [
+      "Qd6"
+     ],
+     "squares": [
+      "d6",
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e6"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The position should be a draw, but a win remains possible if the opponent gets very sloppy.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

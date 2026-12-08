@@ -1,1 +1,135 @@
-{"moments": [{"i": 76, "ideas": [{"kind": "evaluation", "about": "board", "text": "He says the game is going to be won.", "moves": ["c6"], "squares": ["c6"], "pieces": [{"piece": "P", "color": "w", "square": "c6"}]}]}, {"i": 77, "ideas": [{"kind": "decision-weight", "about": "try", "text": "Rook to b1 then rook to b8 is possible, but not the most efficient.", "moves": ["Rb1", "Rb8"], "squares": ["b1", "b8"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Taking on f5 is the most efficient option.", "moves": ["Bxf5"], "squares": ["f5"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "tactic-found", "about": "try", "text": "After a rook move to f5, c8 promotes to a queen.", "moves": ["Rf5", "c8=Q"], "squares": ["f5", "c8"], "pieces": [{"piece": "P", "color": "w", "square": "c6"}]}]}, {"i": 78, "ideas": [{"kind": "habit", "about": "general", "text": "It is easy enough, but he must not blunder by accident.", "moves": [], "squares": [], "pieces": []}]}, {"i": 79, "ideas": [{"kind": "evaluation", "about": "board", "text": "He says it is over.", "moves": ["Qb6"], "squares": [], "pieces": []}]}, {"i": 80, "ideas": [{"kind": "decision-weight", "about": "board", "text": "The most efficient move is to identify the key idea.", "moves": [], "squares": [], "pieces": []}]}, {"i": 81, "ideas": [{"kind": "tactic-found", "about": "board", "text": "He notes that the two pieces are on the same diagonal.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the game is going to be won.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Rook to b1 then rook to b8 is possible, but not the most efficient.",
+     "moves": [
+      "Rb1",
+      "Rb8"
+     ],
+     "squares": [
+      "b1",
+      "b8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking on f5 is the most efficient option.",
+     "moves": [
+      "Bxf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After a rook move to f5, c8 promotes to a queen.",
+     "moves": [
+      "Rf5",
+      "c8=Q"
+     ],
+     "squares": [
+      "f5",
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "It is easy enough, but he must not blunder by accident.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says it is over.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "board",
+     "text": "The most efficient move is to identify the key idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He notes that the two pieces are on the same diagonal.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

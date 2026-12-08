@@ -1,1 +1,248 @@
-{"moments": [{"i": 26, "ideas": [{"kind": "evaluation", "about": "board", "text": "Rc1 is a very unoriginal move.", "moves": ["Rc1"], "squares": ["c1"], "pieces": [{"piece": "R", "color": "w", "square": "c1"}]}, {"kind": "evaluation", "about": "board", "text": "Rc1 is a simple and healthy move.", "moves": ["Rc1"], "squares": ["c1"], "pieces": [{"piece": "R", "color": "w", "square": "c1"}]}]}, {"i": 27, "ideas": [{"kind": "plan", "about": "try", "text": "One more move eliminates the headaches: h3.", "moves": ["h3"], "squares": ["h3"], "pieces": []}, {"kind": "practical", "about": "try", "text": "h3 is a move to make only if you have the luxury of making it.", "moves": ["h3"], "squares": ["h3"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "h3 creates some lift.", "moves": ["h3"], "squares": ["h3"], "pieces": []}, {"kind": "piece-square", "about": "try", "text": "After Nh5, the bishop can drop back to h2 in London style.", "moves": ["Nh5", "Bh2"], "squares": ["h5", "h2"], "pieces": [{"piece": "B", "color": "w", "square": "f4"}]}]}, {"i": 28, "ideas": [{"kind": "evaluation", "about": "board", "text": "h3 is not necessarily forced.", "moves": ["h3"], "squares": ["h3"], "pieces": []}]}, {"i": 29, "ideas": [{"kind": "why-not-move", "about": "board", "text": "h6 is a mistake for Black.", "moves": ["h6"], "squares": ["h6"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Black is much more passive than White.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "White's attacking capabilities here are far greater than Black's.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "board", "text": "He has played this classic idea many times against other GMs.", "moves": [], "squares": [], "pieces": []}, {"kind": "threat-made", "about": "board", "text": "The bishop on f4 is staring right at the h6 pawn.", "moves": ["Bf4"], "squares": ["f4", "h6"], "pieces": [{"piece": "B", "color": "w", "square": "f4"}]}, {"kind": "habit", "about": "general", "text": "A bishop staring at a pawn should set off a tactical alarm.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Sacrificing on h6 immediately is premature.", "moves": ["Bxh6"], "squares": ["h6"], "pieces": [{"piece": "B", "color": "w", "square": "f4"}]}, {"kind": "plan", "about": "try", "text": "White can prepare the sacrifice on h6.", "moves": [], "squares": ["h6"], "pieces": []}]}, {"i": 30, "ideas": [{"kind": "move-purpose", "about": "board", "text": "The queen goes to d2.", "moves": ["Qd2"], "squares": ["d2"], "pieces": [{"piece": "Q", "color": "w", "square": "d2"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Rc1 is a very unoriginal move.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c1"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Rc1 is a simple and healthy move.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "One more move eliminates the headaches: h3.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "h3 is a move to make only if you have the luxury of making it.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "h3 creates some lift.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "After Nh5, the bishop can drop back to h2 in London style.",
+     "moves": [
+      "Nh5",
+      "Bh2"
+     ],
+     "squares": [
+      "h5",
+      "h2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "h3 is not necessarily forced.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "h6 is a mistake for Black.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is much more passive than White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's attacking capabilities here are far greater than Black's.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He has played this classic idea many times against other GMs.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The bishop on f4 is staring right at the h6 pawn.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4",
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A bishop staring at a pawn should set off a tactical alarm.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Sacrificing on h6 immediately is premature.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can prepare the sacrifice on h6.",
+     "moves": [],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "The queen goes to d2.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,95 @@
-{"moments": [{"i": 72, "ideas": [{"kind": "threat-made", "about": "board", "text": "Nf5 attacks the bishop, which is what he expected.", "moves": ["Nf5"], "squares": ["f5"], "pieces": [{"piece": "N", "color": "w", "square": "f5"}]}, {"kind": "plan", "about": "try", "text": "Bf6 would likely lead to a repetition of moves.", "moves": ["Bf6"], "squares": ["f6"], "pieces": []}]}, {"i": 73, "ideas": [{"kind": "principle", "about": "general", "text": "When a piece moves, ask which squares it opens for the opponent.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Once the bishop leaves e7, the g5 square is open to White's queen.", "moves": ["Bxb4"], "squares": ["g5", "e7"], "pieces": [{"piece": "Q", "color": "w", "square": "e3"}]}]}, {"i": 74, "ideas": []}, {"i": 75, "ideas": [{"kind": "threat-made", "about": "try", "text": "Queen to g5 would hit the rook and the g7 pawn at once, but the line does not end there.", "moves": ["Qg5"], "squares": ["g5", "g7"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Nf5 attacks the bishop, which is what he expected.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f5"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bf6 would likely lead to a repetition of moves.",
+     "moves": [
+      "Bf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When a piece moves, ask which squares it opens for the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Once the bishop leaves e7, the g5 square is open to White's queen.",
+     "moves": [
+      "Bxb4"
+     ],
+     "squares": [
+      "g5",
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": []
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Queen to g5 would hit the rook and the g7 pawn at once, but the line does not end there.",
+     "moves": [
+      "Qg5"
+     ],
+     "squares": [
+      "g5",
+      "g7"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

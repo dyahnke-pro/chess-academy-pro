@@ -1,1 +1,88 @@
-{"moments": [{"i": 154, "ideas": [{"kind": "evaluation", "about": "general", "text": "This structure is fine for White but does not maximise the advantage.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "After h3, Black's h6 is passive and misses the purpose of the h-pawn move.", "moves": ["h6"], "squares": ["h6"], "pieces": []}, {"kind": "plan", "about": "general", "text": "Says Black can start preparing d5 on its own.", "moves": ["d5"], "squares": ["d5"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 155, "ideas": [{"kind": "evaluation", "about": "general", "text": "Black is paralysed, and the position is hard to play unless Black breaks with d5.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "White can push f4 and deploy the rooks into the centre.", "moves": ["f4"], "squares": ["f4"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Black should probably castle kingside here.", "moves": ["O-O"], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Says White can fianchetto the other bishop and impose its will in the centre.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 154,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This structure is fine for White but does not maximise the advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "After h3, Black's h6 is passive and misses the purpose of the h-pawn move.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says Black can start preparing d5 on its own.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 155,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is paralysed, and the position is hard to play unless Black breaks with d5.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can push f4 and deploy the rooks into the centre.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Black should probably castle kingside here.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says White can fianchetto the other bishop and impose its will in the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

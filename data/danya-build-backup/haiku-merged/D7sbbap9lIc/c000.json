@@ -1,1 +1,133 @@
-{"moments": [{"i": 0, "ideas": [{"kind": "move-purpose", "about": "board", "text": "The streamer picked e4 as the first move, decided before the game.", "moves": ["e4"], "squares": ["e4"], "pieces": []}]}, {"i": 1, "ideas": [{"kind": "history", "about": "board", "text": "White has not faced the reply e5 very often.", "moves": ["e5"], "squares": ["e5"], "pieces": [], "checked": "fixed"}]}, {"i": 2, "ideas": [{"kind": "opening-name", "about": "general", "text": "The streamer decided beforehand to play the Four Knights Scotch.", "moves": [], "squares": [], "pieces": []}]}, {"i": 3, "ideas": [{"kind": "practical", "about": "general", "text": "He calls the Four Knights a very good opening for beginners.", "moves": [], "squares": [], "pieces": []}]}, {"i": 4, "ideas": [{"kind": "practical", "about": "general", "text": "The opening also suits intermediate players.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "It gets all your pieces out and makes you use every piece.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "It is not a gimmick; it rests on sound principles.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "Open the centre and develop quickly.", "moves": [], "squares": [], "pieces": []}]}, {"i": 5, "ideas": [{"kind": "opening-name", "about": "board", "text": "In this position the Scotch continues with d4.", "moves": ["d4"], "squares": ["d4"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "The Scotch is dangerous for Black if Black is not accurate.", "moves": ["d4"], "squares": ["d4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "The streamer picked e4 as the first move, decided before the game.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "White has not faced the reply e5 very often.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The streamer decided beforehand to play the Four Knights Scotch.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He calls the Four Knights a very good opening for beginners.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The opening also suits intermediate players.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "It gets all your pieces out and makes you use every piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "It is not a gimmick; it rests on sound principles.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Open the centre and develop quickly.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "In this position the Scotch continues with d4.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The Scotch is dangerous for Black if Black is not accurate.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

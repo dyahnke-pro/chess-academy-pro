@@ -4,7 +4,7 @@
    "i": 0,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "Black answers 1.e4 with the traditional e5 reply.",
      "moves": [
@@ -19,7 +19,9 @@
        "color": "b",
        "square": "e5"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -47,7 +49,7 @@
      "sub": "theory-popularity"
     },
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "His planned answer to Nc3 is ...Nf6.",
      "moves": [
@@ -62,7 +64,9 @@
        "color": "b",
        "square": "f6"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

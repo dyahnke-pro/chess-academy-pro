@@ -1,1 +1,171 @@
-{"moments": [{"i": 84, "ideas": [{"kind": "evaluation", "about": "try", "text": "Rf7 and Rf2 both work, and the choice barely matters.", "moves": ["Rf7", "Rf2"], "squares": ["f7", "f2"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "Black's Rc4 is meant to hold off mate with Rh2+ and then Rh4.", "moves": ["Rc4", "Rh2+", "Rh4"], "squares": ["c4", "h2", "h4"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "White plays Rf2 now.", "moves": ["Rf2"], "squares": ["f2"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 85, "ideas": [{"kind": "habit", "about": "general", "text": "Move rooks as far from the enemy king as possible, and keep them active.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Rg7 keeps the rook active, and it squeezes more out of the position.", "moves": ["Rg7"], "squares": ["g7"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Retreating to g1 is not the best; the rook should stay active.", "moves": ["Rg1"], "squares": ["g1"], "pieces": []}]}, {"i": 86, "ideas": []}, {"i": 87, "ideas": []}, {"i": 88, "ideas": [{"kind": "evaluation", "about": "board", "text": "Rf6 is a kind of insurance policy.", "moves": ["Rf6"], "squares": ["f6"], "pieces": []}]}, {"i": 89, "ideas": [{"kind": "plan", "about": "try", "text": "If the ladder mate fails, White can still capture the pawn on d7 and win by collecting the queenside pawns.", "moves": [], "squares": ["d7"], "pieces": [], "checked": "fixed"}, {"kind": "evaluation", "about": "general", "text": "White is also up material.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "why-not-move", "about": "try", "text": "Rc6 is one candidate, but Rf6 is not quite right, and he is going to play a very tricky move.", "moves": ["Rc6"], "squares": ["c6"], "pieces": [], "checked": "fixed"}, {"kind": "plan", "about": "general", "text": "White needs to keep over-extending Black's forces.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Rf7 and Rf2 both work, and the choice barely matters.",
+     "moves": [
+      "Rf7",
+      "Rf2"
+     ],
+     "squares": [
+      "f7",
+      "f2"
+     ],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black's Rc4 is meant to hold off mate with Rh2+ and then Rh4.",
+     "moves": [
+      "Rc4",
+      "Rh2+",
+      "Rh4"
+     ],
+     "squares": [
+      "c4",
+      "h2",
+      "h4"
+     ],
+     "pieces": [],
+     "kindWas": "threat-made",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "White plays Rf2 now.",
+     "moves": [
+      "Rf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Move rooks as far from the enemy king as possible, and keep them active.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rg7 keeps the rook active, and it squeezes more out of the position.",
+     "moves": [
+      "Rg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Retreating to g1 is not the best; the rook should stay active.",
+     "moves": [
+      "Rg1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": []
+  },
+  {
+   "i": 87,
+   "ideas": []
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rf6 is a kind of insurance policy.",
+     "moves": [
+      "Rf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If the ladder mate fails, White can still capture the pawn on d7 and win by collecting the queenside pawns.",
+     "moves": [],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White is also up material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rc6 is one candidate, but Rf6 is not quite right, and he is going to play a very tricky move.",
+     "moves": [
+      "Rc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White needs to keep over-extending Black's forces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

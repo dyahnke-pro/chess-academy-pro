@@ -140,7 +140,7 @@
    "i": 9,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "White drops the bishop back to e2.",
      "moves": [
@@ -156,7 +156,9 @@
        "square": "e2"
       }
      ],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -164,7 +166,7 @@
    "i": 10,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "move-purpose",
      "about": "board",
      "text": "The point is that White gives away the d5 pawn.",
      "moves": [
@@ -179,7 +181,9 @@
        "color": "b",
        "square": "d5"
       }
-     ]
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     }
    ]
   }

@@ -4,7 +4,7 @@
    "i": 62,
    "ideas": [
     {
-     "kind": "practical",
+     "kind": "decision-weight",
      "about": "try",
      "text": "Bh5 is the obvious idea, and Nh3 is the best move here for a King's Indian player.",
      "moves": [
@@ -16,7 +16,9 @@
       "h3"
      ],
      "pieces": [],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

@@ -1,1 +1,191 @@
-{"moments": [{"i": 51, "ideas": [{"kind": "threat-made", "about": "try", "text": "If Black plays Bh5 and then Ng4, White would be getting crushed.", "moves": ["Bh5", "Ng4"], "squares": ["h5", "g4"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Bg2 was the idea of playing Bf1, getting the bishop to g2 and the knight to d4.", "moves": ["Bg2", "Nd4"], "squares": ["g2", "d4"], "pieces": [{"piece": "B", "color": "w", "square": "f1"}], "boardCheck": "needs-screen"}]}, {"i": 52, "ideas": [{"kind": "threat-answered", "about": "try", "text": "He does not find Black's Nd4 scary.", "moves": ["Nd4"], "squares": ["d4"], "pieces": []}]}, {"i": 53, "ideas": [{"kind": "threat-answered", "about": "try", "text": "The Nd4 scenario looks scary but is not, because White can take on d4.", "moves": ["Nxd4"], "squares": ["d4"], "pieces": []}]}, {"i": 54, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black's Nd4 is a mistake, though the scenario now looks very scary.", "moves": ["Nd4"], "squares": ["d4"], "pieces": [{"piece": "N", "color": "b", "square": "d4"}]}]}, {"i": 55, "ideas": [{"kind": "tactic-missed", "about": "try", "text": "A Bd5 idea is mentioned, but that tactic fails for Black.", "moves": ["Bd5"], "squares": ["d5"], "pieces": [], "boardCheck": "needs-screen"}]}, {"i": 56, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Rxd5 is tempting, but when the smoke clears Black is simply up a piece.", "moves": ["Rxd5"], "squares": ["d5"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "why-not-move", "about": "try", "text": "Nd5 is also tempting, but White should not get distracted because the job is defence.", "moves": ["Nd5"], "squares": ["d5"], "pieces": []}, {"kind": "plan", "about": "try", "text": "After Nd5 and Qf7, Nf4 can be dropped in, but e5 chases it away.", "moves": ["Nf4", "e5"], "squares": ["f4", "e5"], "pieces": []}, {"kind": "plan", "about": "board", "text": "Ne4 is the move, because it defends the f2 pawn.", "moves": ["Ne4"], "squares": ["e4", "f2"], "pieces": [], "checked": "fixed"}, {"kind": "plan", "about": "try", "text": "Next move, h3 might chase Black's knight away.", "moves": ["h3"], "squares": ["h3"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If Black plays Bh5 and then Ng4, White would be getting crushed.",
+     "moves": [
+      "Bh5",
+      "Ng4"
+     ],
+     "squares": [
+      "h5",
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bg2 was the idea of playing Bf1, getting the bishop to g2 and the knight to d4.",
+     "moves": [
+      "Bg2",
+      "Nd4"
+     ],
+     "squares": [
+      "g2",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "He does not find Black's Nd4 scary.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "The Nd4 scenario looks scary but is not, because White can take on d4.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Nd4 is a mistake, though the scenario now looks very scary.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "A Bd5 idea is mentioned, but that tactic fails for Black.",
+     "moves": [
+      "Bd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rxd5 is tempting, but when the smoke clears Black is simply up a piece.",
+     "moves": [
+      "Rxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nd5 is also tempting, but White should not get distracted because the job is defence.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Nd5 and Qf7, Nf4 can be dropped in, but e5 chases it away.",
+     "moves": [
+      "Nf4",
+      "e5"
+     ],
+     "squares": [
+      "f4",
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Ne4 is the move, because it defends the f2 pawn.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4",
+      "f2"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Next move, h3 might chase Black's knight away.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

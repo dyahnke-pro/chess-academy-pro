@@ -1,1 +1,116 @@
-{"moments": [{"i": 66, "ideas": [{"kind": "habit", "about": "general", "text": "When this diagonal is open, always watch for Qa5-type ideas.", "moves": [], "squares": ["a5"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Qa5 is not accurate, because of Bd2.", "moves": ["Qa5", "Bd2"], "squares": ["a5", "d2"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "After dxe5, Qa5 picks off a pawn.", "moves": ["dxe5", "Qa5"], "squares": ["e5", "a5"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "White has insufficient compensation there, though Black's king is vulnerable.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "Karpov still won that game, found without computers in 1993.", "moves": [], "squares": [], "pieces": []}]}, {"i": 67, "ideas": [{"kind": "why-not-move", "about": "try", "text": "He asks why not Qa3, and then considers Qh3 instead.", "moves": ["Qa3", "Qh3"], "squares": ["a3", "h3"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "g4 wins the knight, a good point.", "moves": ["g4"], "squares": ["g4"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "That line is unpopular for good reason.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "board", "text": "Get a rook to e1, one of the main sources of pressure, by bringing the king out.", "moves": ["Kd1"], "squares": ["e1", "d1"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When this diagonal is open, always watch for Qa5-type ideas.",
+     "moves": [],
+     "squares": [
+      "a5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qa5 is not accurate, because of Bd2.",
+     "moves": [
+      "Qa5",
+      "Bd2"
+     ],
+     "squares": [
+      "a5",
+      "d2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After dxe5, Qa5 picks off a pawn.",
+     "moves": [
+      "dxe5",
+      "Qa5"
+     ],
+     "squares": [
+      "e5",
+      "a5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White has insufficient compensation there, though Black's king is vulnerable.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Karpov still won that game, found without computers in 1993.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He asks why not Qa3, and then considers Qh3 instead.",
+     "moves": [
+      "Qa3",
+      "Qh3"
+     ],
+     "squares": [
+      "a3",
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "g4 wins the knight, a good point.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "That line is unpopular for good reason.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "sweep": "ambiguous:history"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Get a rook to e1, one of the main sources of pressure, by bringing the king out.",
+     "moves": [
+      "Kd1"
+     ],
+     "squares": [
+      "e1",
+      "d1"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -163,14 +163,16 @@
      ]
     },
     {
-     "kind": "why-not-move",
+     "kind": "decision-weight",
      "about": "board",
      "text": "There is no need to allow the knight to c3; Black should play g6.",
      "moves": [
       "g6"
      ],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
     }
    ]
   },
@@ -198,7 +200,7 @@
      "checked": "fixed"
     },
     {
-     "kind": "decision-weight",
+     "kind": "plan",
      "about": "try",
      "text": "He mentions a possible continuation with d3.",
      "moves": [
@@ -209,7 +211,8 @@
      ],
      "pieces": [],
      "kindWas": "other",
-     "sub": "re-kinded"
+     "sub": "re-kinded",
+     "sweep": "rekind"
     }
    ]
   },
@@ -217,7 +220,7 @@
    "i": 54,
    "ideas": [
     {
-     "kind": "decision-weight",
+     "kind": "plan",
      "about": "try",
      "text": "He mentions f6 as the next square to consider.",
      "moves": [
@@ -228,7 +231,8 @@
      ],
      "pieces": [],
      "kindWas": "other",
-     "sub": "re-kinded"
+     "sub": "re-kinded",
+     "sweep": "rekind"
     }
    ]
   },

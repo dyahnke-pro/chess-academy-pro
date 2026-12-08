@@ -1,1 +1,100 @@
-{"moments": [{"i": 56, "ideas": [{"kind": "trade", "about": "board", "text": "Says the white position collapses once the queens are traded.", "moves": ["Qa4"], "squares": [], "pieces": ["queen"]}]}, {"i": 57, "ideas": [{"kind": "principle", "about": "general", "text": "Says a queen trade can itself be a weapon, which people forget.", "moves": ["Qxa4", "Rxa4"], "squares": [], "pieces": []}]}, {"i": 58, "ideas": [{"kind": "plan", "about": "board", "text": "Says the queen trade is a weapon used to topple the opponent's position, and c2 comes next.", "moves": ["Nc1", "c2"], "squares": ["c2"], "pieces": [], "checked": "fixed"}]}, {"i": 59, "ideas": [{"kind": "threat-made", "about": "board", "text": "Says the rook on a4 is actually trapped.", "moves": ["c2"], "squares": ["a4"], "pieces": ["rook"]}]}, {"i": 60, "ideas": []}, {"i": 61, "ideas": [{"kind": "tactic-found", "about": "board", "text": "Says Black takes the rook on a1 with the bishop.", "moves": ["Bxa1"], "squares": ["a1"], "pieces": ["bishop"]}]}]}
+{
+ "moments": [
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Says the white position collapses once the queens are traded.",
+     "moves": [
+      "Qa4"
+     ],
+     "squares": [],
+     "pieces": [
+      "queen"
+     ]
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says a queen trade can itself be a weapon, which people forget.",
+     "moves": [
+      "Qxa4",
+      "Rxa4"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the queen trade is a weapon used to topple the opponent's position, and c2 comes next.",
+     "moves": [
+      "Nc1",
+      "c2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says the rook on a4 is actually trapped.",
+     "moves": [
+      "c2"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      "rook"
+     ],
+     "kindWas": "threat-made",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": []
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says Black takes the rook on a1 with the bishop.",
+     "moves": [
+      "Bxa1"
+     ],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [
+      "bishop"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,98 @@
-{"moments": [{"i": 62, "ideas": [{"kind": "other-game", "about": "general", "text": "Says this game is a classic illustration he has shown on stream several times.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "Says the game came from a Najdorf where Black made this same error.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "Says young Smyslov played Bg5, exchanged on f6, planted a knight on d5 and won.", "moves": ["Bg5", "Nd5"], "squares": ["d5"], "pieces": []}]}, {"i": 63, "ideas": [{"kind": "evaluation", "about": "try", "text": "Says Black can equalise, and the move Stockfish recently favours scores very well.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Says Rc8 is a very flexible move that puts the rook on a great square.", "moves": ["Rc8"], "squares": ["c8"], "pieces": []}, {"kind": "threat-answered", "about": "try", "text": "Says if White jumps into d5 with the knight, it is no longer dangerous for Black.", "moves": ["Nd5"], "squares": ["d5"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Says Black can later bring the knight to f6.", "moves": ["Nf6"], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Says after Bg5, Black can solve the problem tactically by delivering a check.", "moves": ["Bg5"], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Says this game is a classic illustration he has shown on stream several times.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Says the game came from a Najdorf where Black made this same error.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Says young Smyslov played Bg5, exchanged on f6, planted a knight on d5 and won.",
+     "moves": [
+      "Bg5",
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says Black can equalise, and the move Stockfish recently favours scores very well.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Rc8 is a very flexible move that puts the rook on a great square.",
+     "moves": [
+      "Rc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says if White jumps into d5 with the knight, it is no longer dangerous for Black.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Black can later bring the knight to f6.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says after Bg5, Black can solve the problem tactically by delivering a check.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

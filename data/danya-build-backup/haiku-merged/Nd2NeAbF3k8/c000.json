@@ -1,1 +1,238 @@
-{"moments": [{"i": 0, "ideas": [{"kind": "decision-weight", "about": "board", "text": "He chooses e4 this time, against Black's Nf6.", "moves": ["e4", "Nf6"], "squares": ["e4", "f6"], "pieces": [{"piece": "N", "color": "b", "square": "f6"}]}, {"kind": "opening-name", "about": "board", "text": "Black's Nf6 is the Alekhine Defense, which he likes to face.", "moves": ["Nf6"], "squares": ["f6"], "pieces": [{"piece": "N", "color": "b", "square": "f6"}]}, {"kind": "decision-weight", "about": "try", "text": "Nc3 is the main option against Nf6, but not an ambitious one.", "moves": ["Nc3"], "squares": ["c3"], "pieces": [{"piece": "N", "color": "w", "square": "b1"}]}, {"kind": "opening-name", "about": "try", "text": "After Nc3, Black's e5 would transpose into a Vienna.", "moves": ["Nc3", "e5"], "squares": ["e5"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "E5 is the natural move for White.", "moves": ["e5"], "squares": ["e5"], "pieces": []}]}, {"i": 1, "ideas": [{"kind": "decision-weight", "about": "board", "text": "He questions whether e5 is really the right move.", "moves": ["e5"], "squares": ["e5"], "pieces": []}]}, {"i": 2, "ideas": [{"kind": "plan", "about": "try", "text": "After Nd5, the plan is to play d4.", "moves": ["Nd5", "d4"], "squares": ["d5", "d4"], "pieces": [{"piece": "N", "color": "b", "square": "d5"}]}]}, {"i": 3, "ideas": [{"kind": "opening-name", "about": "board", "text": "Black generally plays d6 here, which is the main line.", "moves": ["d4", "d6"], "squares": ["d6"], "pieces": []}]}, {"i": 4, "ideas": [{"kind": "decision-weight", "about": "board", "text": "This is the first crossroads, with two principal lines for White.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Nf3 supports the pawn on e5.", "moves": ["Nf3"], "squares": ["f3", "e5"], "pieces": [{"piece": "N", "color": "w", "square": "g1"}]}, {"kind": "decision-weight", "about": "try", "text": "C4 expands in the center and harasses the knight.", "moves": ["c4"], "squares": ["c4", "d5"], "pieces": [{"piece": "P", "color": "w", "square": "c2"}, {"piece": "N", "color": "b", "square": "d5"}]}, {"kind": "decision-weight", "about": "try", "text": "For a big advantage, the most ambitious line is the four pawns attack.", "moves": [], "squares": [], "pieces": []}, {"kind": "opening-name", "about": "try", "text": "The four pawns attack is a very dangerous system against the Alekhine.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He admits he does not know this theory well himself.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "He chooses e4 this time, against Black's Nf6.",
+     "moves": [
+      "e4",
+      "Nf6"
+     ],
+     "squares": [
+      "e4",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Black's Nf6 is the Alekhine Defense, which he likes to face.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nc3 is the main option against Nf6, but not an ambitious one.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b1"
+      }
+     ]
+    },
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "After Nc3, Black's e5 would transpose into a Vienna.",
+     "moves": [
+      "Nc3",
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "E5 is the natural move for White.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He questions whether e5 is really the right move.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Nd5, the plan is to play d4.",
+     "moves": [
+      "Nd5",
+      "d4"
+     ],
+     "squares": [
+      "d5",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Black generally plays d6 here, which is the main line.",
+     "moves": [
+      "d4",
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "This is the first crossroads, with two principal lines for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Nf3 supports the pawn on e5.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g1"
+      }
+     ],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "C4 expands in the center and harasses the knight.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c2"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "For a big advantage, the most ambitious line is the four pawns attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "The four pawns attack is a very dangerous system against the Alekhine.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He admits he does not know this theory well himself.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

@@ -27,7 +27,7 @@
    "i": 31,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "White's rook goes back from e4 to e1.",
      "moves": [
@@ -43,7 +43,9 @@
        "square": "e4"
       }
      ],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",
@@ -101,7 +103,7 @@
    "i": 33,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "White plays c3, and he says he noticed the knight.",
      "moves": [
@@ -110,7 +112,9 @@
      "squares": [
       "c3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

@@ -1,1 +1,100 @@
-{"moments": [{"i": 111, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Bh6 is a classical way to keep the bishop, but Black struck in the centre with e5 instead.", "moves": ["Bh6", "e5"], "squares": ["h6", "e5"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "f4 looks tempting, but it attacks the knight and lets Black fork the knight and bishop.", "moves": ["f4"], "squares": ["f4"], "pieces": []}, {"kind": "piece-square", "about": "try", "text": "After Bh6 the bishop can slide back, since the square on f8 is now empty.", "moves": ["Bh6"], "squares": ["h6", "f8"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 112, "ideas": [{"kind": "tactic-found", "about": "board", "text": "Black's d4 push looks like it forks the knight and the bishop, and it really does.", "moves": ["d4"], "squares": ["d4"], "pieces": [{"piece": "p", "color": "w", "square": "d4"}], "checked": "fixed"}, {"kind": "pawn-break", "about": "board", "text": "Black's pawn on d4 gets isolated after White takes on c5.", "moves": ["c4"], "squares": ["c4", "d4"], "pieces": [], "checked": "fixed"}, {"kind": "evaluation", "about": "general", "text": "He says the lonely piece on d8 is the detail that won him the game.", "moves": [], "squares": ["d8"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bh6 is a classical way to keep the bishop, but Black struck in the centre with e5 instead.",
+     "moves": [
+      "Bh6",
+      "e5"
+     ],
+     "squares": [
+      "h6",
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "f4 looks tempting, but it attacks the knight and lets Black fork the knight and bishop.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "After Bh6 the bishop can slide back, since the square on f8 is now empty.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6",
+      "f8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black's d4 push looks like it forks the knight and the bishop, and it really does.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's pawn on d4 gets isolated after White takes on c5.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4",
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "pawn-break",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the lonely piece on d8 is the detail that won him the game.",
+     "moves": [],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,138 @@
-{"moments": [{"i": 36, "ideas": [{"kind": "practical", "about": "general", "text": "At his level he would probably choose a slightly different setup.", "moves": [], "squares": [], "pieces": []}]}, {"i": 37, "ideas": [{"kind": "move-purpose", "about": "board", "text": "The knight goes to c6.", "moves": ["Nc6"], "squares": ["c6"], "pieces": [{"piece": "N", "color": "b", "square": "c6"}]}]}, {"i": 38, "ideas": [{"kind": "opening-name", "about": "board", "text": "The f5 move gives an Austrian attack setup.", "moves": ["f5"], "squares": ["f5"], "pieces": []}, {"kind": "practical", "about": "general", "text": "He wanted to stay consistent with the setup he uses.", "moves": [], "squares": [], "pieces": []}, {"kind": "opening-name", "about": "board", "text": "Viewed as a reverse Pirc, it amounts to an Austrian Attack setup.", "moves": ["f5"], "squares": ["f5"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 39, "ideas": [{"kind": "other-game", "about": "general", "text": "He has earlier speedrun games in this setup that viewers can check.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Nbd7 is not played because of g5.", "moves": ["Nbd7", "g5"], "squares": ["d7", "g5"], "pieces": []}, {"kind": "plan", "about": "board", "text": "The knight takes an alternate route to c7 instead.", "moves": ["Nc7"], "squares": ["c7"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He calls the bishop-d6 and c6 setup still very solid.", "moves": ["Bd6", "c6"], "squares": ["d6", "c6"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "At his level he would probably choose a slightly different setup.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "The knight goes to c6.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "The f5 move gives an Austrian attack setup.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He wanted to stay consistent with the setup he uses.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Viewed as a reverse Pirc, it amounts to an Austrian Attack setup.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He has earlier speedrun games in this setup that viewers can check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nbd7 is not played because of g5.",
+     "moves": [
+      "Nbd7",
+      "g5"
+     ],
+     "squares": [
+      "d7",
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The knight takes an alternate route to c7 instead.",
+     "moves": [
+      "Nc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He calls the bishop-d6 and c6 setup still very solid.",
+     "moves": [
+      "Bd6",
+      "c6"
+     ],
+     "squares": [
+      "d6",
+      "c6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

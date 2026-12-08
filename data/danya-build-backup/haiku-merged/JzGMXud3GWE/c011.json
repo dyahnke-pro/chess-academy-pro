@@ -1,1 +1,94 @@
-{"moments": [{"i": 34, "ideas": [{"kind": "habit", "about": "general", "text": "He says not to panic: find the best continuation, then play calmly.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says the opponent has no time and will not make it.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He says he will still win, though it takes longer than hoped, and the game was not his best.", "moves": [], "squares": [], "pieces": []}, {"kind": "opening-name", "about": "general", "text": "He says the Alekhine is probably not the best choice against a 2100-rated player.", "moves": [], "squares": [], "pieces": []}]}, {"i": 35, "ideas": [{"kind": "practical", "about": "general", "text": "He says to keep playing on the clock for a little longer.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "He asks why he played that, then says it was his whole idea.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "general", "text": "He says he had one trick in the book and carried it out.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He tells the opponent to resign, and says it is not nice to keep playing on.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He says Magnus is playing now, and is late.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He says not to panic: find the best continuation, then play calmly.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the opponent has no time and will not make it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he will still win, though it takes longer than hoped, and the game was not his best.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says the Alekhine is probably not the best choice against a 2100-rated player.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "opening-name",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says to keep playing on the clock for a little longer.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He asks why he played that, then says it was his whole idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "He says he had one trick in the book and carried it out.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He tells the opponent to resign, and says it is not nice to keep playing on.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says Magnus is playing now, and is late.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

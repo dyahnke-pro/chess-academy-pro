@@ -1,1 +1,155 @@
-{"moments": [{"i": 123, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black got in f5 first, beating White to the idea.", "moves": ["f5"], "squares": ["f5"], "pieces": []}, {"kind": "plan", "about": "try", "text": "A liquidation on f5 is likely to follow.", "moves": [], "squares": ["f5"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "He does not think the resulting position is worse for Black; he thinks Black's is preferable.", "moves": [], "squares": [], "pieces": []}, {"kind": "weakness", "about": "board", "text": "White's pawns are bad.", "moves": [], "squares": [], "pieces": []}, {"kind": "king-safety", "about": "board", "text": "White's king is somewhat airy.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Black's knight can come to f7 and later g5 to pressure the backward f3 pawn.", "moves": ["Nf7", "Ng5"], "squares": ["f7", "g5", "f3"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "This entire type of position is not good for White.", "moves": [], "squares": [], "pieces": []}]}, {"i": 124, "ideas": [{"kind": "opening-name", "about": "general", "text": "This is a King's Indian type of position.", "moves": [], "squares": [], "pieces": []}, {"kind": "weakness", "about": "board", "text": "Crippled pawns leave no real attack on the queenside.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "Black is comfortable even where White has the space advantage, because White has no active plan on the queenside.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "He explains why he chose Bxc5 over the other option.", "moves": ["Bxc5"], "squares": ["c5"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "After Qh4+ Kg2 exf4, the bishop on c5 is attacked.", "moves": ["Qh4", "Kg2", "exf4"], "squares": ["f4", "c5"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Taking on c5 at once allows Black perpetual check.", "moves": ["Bxc5"], "squares": ["c5"], "pieces": []}, {"kind": "tactic-missed", "about": "board", "text": "He initially missed the perpetual check idea.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black got in f5 first, beating White to the idea.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A liquidation on f5 is likely to follow.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He does not think the resulting position is worse for Black; he thinks Black's is preferable.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's pawns are bad.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "White's king is somewhat airy.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's knight can come to f7 and later g5 to pressure the backward f3 pawn.",
+     "moves": [
+      "Nf7",
+      "Ng5"
+     ],
+     "squares": [
+      "f7",
+      "g5",
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This entire type of position is not good for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This is a King's Indian type of position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Crippled pawns leave no real attack on the queenside.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is comfortable even where White has the space advantage, because White has no active plan on the queenside.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He explains why he chose Bxc5 over the other option.",
+     "moves": [
+      "Bxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Qh4+ Kg2 exf4, the bishop on c5 is attacked.",
+     "moves": [
+      "Qh4",
+      "Kg2",
+      "exf4"
+     ],
+     "squares": [
+      "f4",
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking on c5 at once allows Black perpetual check.",
+     "moves": [
+      "Bxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "sweep": "ambiguous:why-not-move"
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He initially missed the perpetual check idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,171 @@
-{"moments": [{"i": 18, "ideas": [{"kind": "tactic-found", "about": "try", "text": "He describes the exchanges on f4 ending with White's knight landing on d4.", "moves": [], "squares": ["f4", "d4"], "pieces": [{"piece": "N", "color": "w", "square": "d4"}]}]}, {"i": 19, "ideas": [{"kind": "piece-square", "about": "board", "text": "Black's bishop on e5 is a nice central outpost.", "moves": ["Be5"], "squares": ["e5"], "pieces": [{"piece": "B", "color": "b", "square": "e5"}]}, {"kind": "tactic-found", "about": "board", "text": "He says there is a particular sacrifice available here, which he does not name yet.", "moves": [], "squares": [], "pieces": []}]}, {"i": 20, "ideas": [{"kind": "plan", "about": "board", "text": "He says Black can apply the typical idea immediately.", "moves": [], "squares": [], "pieces": []}, {"kind": "threat-answered", "about": "board", "text": "He says White has clamped down on the ...d5 break.", "moves": ["Nc2"], "squares": ["d5"], "pieces": [{"piece": "N", "color": "w", "square": "c2"}]}, {"kind": "pawn-break", "about": "general", "text": "In this position the typical idea is no longer ...d5.", "moves": [], "squares": ["d5"], "pieces": []}]}, {"i": 21, "ideas": [{"kind": "threat-made", "about": "board", "text": "Black's Ng3 is a check.", "moves": ["Ng3"], "squares": ["g3"], "pieces": [{"piece": "N", "color": "b", "square": "g3"}]}]}, {"i": 22, "ideas": [{"kind": "why-not-move", "about": "board", "text": "Taking the rook on f1 looks natural, but he says he will show why it is not the move.", "moves": ["Nxf1"], "squares": ["f1"], "pieces": []}, {"kind": "practical", "about": "general", "text": "Against another grandmaster he would simply take the rook on f1.", "moves": [], "squares": [], "pieces": []}]}, {"i": 23, "ideas": [{"kind": "threat-made", "about": "board", "text": "Black's queen to h4 starts an attack aimed at checkmate.", "moves": ["Qh4"], "squares": ["h4"], "pieces": [{"piece": "Q", "color": "b", "square": "h4"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He describes the exchanges on f4 ending with White's knight landing on d4.",
+     "moves": [],
+     "squares": [
+      "f4",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black's bishop on e5 is a nice central outpost.",
+     "moves": [
+      "Be5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e5"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "With the bishop centralised on e5, the typical sacrifice Ng3+ works at once.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "textWas": "He says there is a particular sacrifice available here, which he does not name yet.",
+     "sub": "fragment-filled"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He says Black can apply the typical idea immediately.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "He says White has clamped down on the ...d5 break.",
+     "moves": [
+      "Nc2"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c2"
+      }
+     ]
+    },
+    {
+     "kind": "pawn-break",
+     "about": "general",
+     "text": "In this position the typical idea is no longer ...d5.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's Ng3 is a check.",
+     "moves": [
+      "Ng3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Taking the rook on f1 looks natural, but he says he will show why it is not the move.",
+     "moves": [
+      "Nxf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Against another grandmaster he would simply take the rook on f1.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's queen to h4 starts an attack aimed at checkmate.",
+     "moves": [
+      "Qh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "h4"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

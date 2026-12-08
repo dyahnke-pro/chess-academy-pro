@@ -54,7 +54,7 @@
    "i": 30,
    "ideas": [
     {
-     "kind": "weakness",
+     "kind": "threat-made",
      "about": "board",
      "text": "Both of White's knights are hanging.",
      "moves": [],
@@ -73,7 +73,9 @@
        "color": "w",
        "square": "f6"
       }
-     ]
+     ],
+     "kindWas": "weakness",
+     "sweep": "rekind"
     },
     {
      "kind": "why-not-move",

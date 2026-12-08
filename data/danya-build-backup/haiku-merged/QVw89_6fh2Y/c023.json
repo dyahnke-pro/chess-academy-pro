@@ -1,1 +1,105 @@
-{"moments": [{"i": 105, "ideas": [{"kind": "principle", "about": "general", "text": "How White plays this matters little, as long as White keeps developing.", "moves": [], "squares": [], "pieces": []}]}, {"i": 106, "ideas": []}, {"i": 107, "ideas": [{"kind": "move-purpose", "about": "board", "text": "a4 is a stopping move, with no further purpose named.", "moves": ["a4"], "squares": ["a4"], "pieces": []}]}, {"i": 108, "ideas": []}, {"i": 109, "ideas": [{"kind": "move-purpose", "about": "board", "text": "h3 is a good idea in this setup.", "moves": ["h3"], "squares": ["h3"], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "The reason for h3 is not Bg4.", "moves": ["Bg4"], "squares": ["g4"], "pieces": []}, {"kind": "practical", "about": "general", "text": "Italian players should know this idea.", "moves": [], "squares": [], "pieces": []}]}, {"i": 110, "ideas": [{"kind": "principle", "about": "board", "text": "A prophylactic move like h6 is good at this point.", "moves": ["h6"], "squares": ["h6"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "How White plays this matters little, as long as White keeps developing.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": []
+  },
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "a4 is played to stop b5.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "sweep": "cutoff",
+     "textWas": "a4 is a stopping move, with no further purpose named.",
+     "sub": "fragment-filled"
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": []
+  },
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "h3 is a good idea in this setup.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "In the Italian, h3 is worth throwing in, not because Bg4 is scary but as a useful prophylactic move.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "sweep": "rekind;cutoff",
+     "kindWas": "why-not-move",
+     "textWas": "The reason for h3 is not Bg4.",
+     "sub": "fragment-filled"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Italian players should know this idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "A prophylactic move like h6 is good at this point.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

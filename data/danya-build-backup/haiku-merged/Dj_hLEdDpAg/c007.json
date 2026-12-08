@@ -1,1 +1,169 @@
-{"moments": [{"i": 40, "ideas": [{"kind": "why-not-move", "about": "board", "text": "Dislikes h3 followed by Bh5; there is no need to stack there.", "moves": ["h3", "Bh5"], "squares": ["h5"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "It may work, but he does not see the point.", "moves": [], "squares": [], "pieces": []}]}, {"i": 41, "ideas": [{"kind": "evaluation", "about": "board", "text": "Rc1 does not accomplish much.", "moves": ["Rc1"], "squares": ["c1"], "pieces": [{"piece": "R", "color": "w", "square": "c1"}]}, {"kind": "plan", "about": "try", "text": "Could play ...c4 to close the queenside and make the rook look bad.", "moves": ["c4"], "squares": ["c4"], "pieces": [{"piece": "P", "color": "b", "square": "c5"}]}, {"kind": "decision-weight", "about": "try", "text": "The drawback of c4 is giving up the pressure on d4.", "moves": ["c4"], "squares": ["d4"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "Argues d4 is very well protected, so there is no need to keep pressing it.", "moves": [], "squares": ["d4"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "plan", "about": "try", "text": "Other good moves are available, such as Rc8.", "moves": ["Rc8"], "squares": [], "pieces": []}]}, {"i": 42, "ideas": [{"kind": "king-safety", "about": "try", "text": "Castling kingside is also fine.", "moves": ["O-O"], "squares": [], "pieces": []}, {"kind": "practical", "about": "try", "text": "Likes c4 because it is psychologically hard for the opponent to handle.", "moves": ["c4"], "squares": [], "pieces": []}]}, {"i": 43, "ideas": [{"kind": "practical", "about": "board", "text": "Expects the opponent to get frustrated, since the rook on c1 does nothing.", "moves": ["c4"], "squares": [], "pieces": [{"piece": "R", "color": "w", "square": "c1"}]}]}, {"i": 44, "ideas": [{"kind": "plan", "about": "general", "text": "Says Black's typical plan in this structure is well known to viewers.", "moves": [], "squares": [], "pieces": []}]}, {"i": 45, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Dislikes h3 followed by Bh5; there is no need to stack there.",
+     "moves": [
+      "h3",
+      "Bh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "It may work, but he does not see the point.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Rc1 does not accomplish much.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c1"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Could play ...c4 to close the queenside and make the rook look bad.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c5"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The drawback of c4 is giving up the pressure on d4.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Argues d4 is very well protected, so there is no need to keep pressing it.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Other good moves are available, such as Rc8.",
+     "moves": [
+      "Rc8"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Castling kingside is also fine.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "Likes c4 because it is psychologically hard for the opponent to handle.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Expects the opponent to get frustrated, since the rook on c1 does nothing.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says Black's typical plan in this structure is well known to viewers.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": []
+  }
+ ]
+}

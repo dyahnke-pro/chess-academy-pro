@@ -1,1 +1,230 @@
-{"moments": [{"i": 0, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Knight to f6 is a deliberate step away from the usual queen's gambit path.", "moves": ["Nf6"], "squares": ["f6"], "pieces": [{"piece": "N", "color": "b", "square": "f6"}]}, {"kind": "practical", "about": "general", "text": "He says this game will probably not quite lift his rating over 1500.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He judges White's d4 a good move.", "moves": ["d4"], "squares": ["d4"], "pieces": [{"piece": "P", "color": "w", "square": "d4"}]}]}, {"i": 1, "ideas": [{"kind": "opening-name", "about": "board", "text": "He starts to frame White's e3 as a Colle-type setup, then breaks off.", "moves": ["e3"], "squares": ["e3"], "pieces": [{"piece": "P", "color": "w", "square": "e3"}]}]}, {"i": 2, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black's d5 is sensible because it transposes into a queen's pawn setup.", "moves": ["d5"], "squares": ["d5"], "pieces": [{"piece": "P", "color": "b", "square": "d5"}]}]}, {"i": 3, "ideas": [{"kind": "opening-name", "about": "board", "text": "He calls this the traditional Colle structure.", "moves": ["c3"], "squares": ["c3"], "pieces": [{"piece": "P", "color": "w", "square": "c3"}]}, {"kind": "plan", "about": "board", "text": "White has two routes here: f4 against the reverse Stonewall, or Bd3 for the Colle.", "moves": ["f4", "Bd3"], "squares": ["f4", "d3"], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "He calls White's c3 inaccurate and promises to explain why.", "moves": ["c3"], "squares": ["c3"], "pieces": [{"piece": "P", "color": "w", "square": "c3"}]}, {"kind": "habit", "about": "general", "text": "Spotting small subtleties in the opening is important.", "moves": [], "squares": [], "pieces": []}]}, {"i": 4, "ideas": [{"kind": "plan", "about": "board", "text": "He says White should play Bd3 straight away.", "moves": ["Bd3"], "squares": ["d3"], "pieces": [{"piece": "B", "color": "w", "square": "f1"}]}]}, {"i": 5, "ideas": [{"kind": "move-purpose", "about": "board", "text": "White's c3 hands Black a chance to develop a piece onto a nice square.", "moves": ["c3"], "squares": ["c3"], "pieces": [{"piece": "P", "color": "w", "square": "c3"}]}, {"kind": "piece-square", "about": "try", "text": "Bishop to f5 is the developing square he has in mind.", "moves": ["Bf5"], "squares": ["f5"], "pieces": [{"piece": "B", "color": "b", "square": "c8"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Knight to f6 is a deliberate step away from the usual queen's gambit path.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says this game will probably not quite lift his rating over 1500.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He judges White's d4 a good move.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "After e3 it is a Colle set-up, and d5 transposes to a queen's pawn game; c3 is the traditional Colle move.",
+     "moves": [
+      "e3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "textWas": "He starts to frame White's e3 as a Colle-type setup, then breaks off.",
+     "sub": "fragment-filled"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's d5 is sensible because it transposes into a queen's pawn setup.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "He calls this the traditional Colle structure.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White has two routes here: f4 against the reverse Stonewall, or Bd3 for the Colle.",
+     "moves": [
+      "f4",
+      "Bd3"
+     ],
+     "squares": [
+      "f4",
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He calls White's c3 inaccurate and promises to explain why.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Spotting small subtleties in the opening is important.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He says White should play Bd3 straight away.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White's c3 hands Black a chance to develop a piece onto a nice square.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Bishop to f5 is the developing square he has in mind.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

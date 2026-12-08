@@ -1,1 +1,92 @@
-{"moments": [{"i": 18, "ideas": [{"kind": "other-game", "about": "general", "text": "He says he expects the next opponent to be a player named Jasmine.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says he is being beaten on the clock here.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says it is not fun to play people who can beat him easily.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says he is playing terribly and will lose unless something changes.", "moves": [], "squares": [], "pieces": []}]}, {"i": 19, "ideas": [{"kind": "principle", "about": "general", "text": "He says getting your pieces into the centre first is the priority.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "He says he must look for a tactic in this position.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says he can take here, though it is not the end of the world.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says you cannot play passively against this opponent, who plays too strongly.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says Black is better here.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he expects the next opponent to be a player named Jasmine.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he is being beaten on the clock here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says it is not fun to play people who can beat him easily.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he is playing terribly and will lose unless something changes.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He says getting your pieces into the centre first is the priority.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He says he must look for a tactic in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he can take here, though it is not the end of the world.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says you cannot play passively against this opponent, who plays too strongly.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says Black is better here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

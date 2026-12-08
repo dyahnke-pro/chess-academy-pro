@@ -1,1 +1,144 @@
-{"moments": [{"i": 23, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black's c4 aims to stop Qd3.", "moves": ["c4"], "squares": ["c4", "d3"], "pieces": []}, {"kind": "weakness", "about": "board", "text": "The c4 pawn sticks out, and that is its drawback.", "moves": [], "squares": ["c4"], "pieces": [{"piece": "P", "color": "b", "square": "c4"}]}]}, {"i": 24, "ideas": [{"kind": "move-purpose", "about": "board", "text": "b3 undermines the c4 pawn.", "moves": ["b3"], "squares": ["b3", "c4"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "If Black takes on b3, the pawn is gone and the a-file opens.", "moves": ["cxb3"], "squares": ["b3"], "pieces": []}]}, {"i": 25, "ideas": [{"kind": "why-not-move", "about": "try", "text": "a4 is not a bad move, but after cxb3 the bishop is pulled out to b3.", "moves": ["a4", "cxb3"], "squares": ["a4", "b3"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "He wants the bishop to stay on c2.", "moves": [], "squares": ["c2"], "pieces": [{"piece": "B", "color": "w", "square": "c2"}]}, {"kind": "plan", "about": "board", "text": "Look for a less creative but more effective way to attack the pawn.", "moves": [], "squares": [], "pieces": []}]}, {"i": 26, "ideas": [{"kind": "weakness", "about": "board", "text": "Black's position becomes quite weak after b5.", "moves": ["b5"], "squares": ["b5"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "White takes first, on c4.", "moves": ["bxc4"], "squares": ["c4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's c4 aims to stop Qd3.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4",
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The c4 pawn sticks out, and that is its drawback.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "b3 undermines the c4 pawn.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3",
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "If Black takes on b3, the pawn is gone and the a-file opens.",
+     "moves": [
+      "cxb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "a4 is not a bad move, but after cxb3 the bishop is pulled out to b3.",
+     "moves": [
+      "a4",
+      "cxb3"
+     ],
+     "squares": [
+      "a4",
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He wants the bishop to stay on c2.",
+     "moves": [],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c2"
+      }
+     ],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Look for a less creative but more effective way to attack the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's position becomes quite weak after b5.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "White takes first, on c4.",
+     "moves": [
+      "bxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

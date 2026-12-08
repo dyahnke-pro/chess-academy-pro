@@ -97,12 +97,14 @@
      "pieces": []
     },
     {
-     "kind": "trade",
+     "kind": "decision-weight",
      "about": "try",
      "text": "Moving the queen loses touch with the rook, but keeps a huge initiative.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "trade",
+     "sweep": "rekind"
     },
     {
      "kind": "habit",

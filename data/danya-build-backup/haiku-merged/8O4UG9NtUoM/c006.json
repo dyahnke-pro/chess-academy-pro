@@ -118,10 +118,13 @@
     {
      "kind": "threat-answered",
      "about": "board",
-     "text": "Black needs something against the battery threat, which he starts to explain.",
+     "text": "Against the battery Black must make a concession; the rook is defended by the knight, and Bf5 can be taken thanks to an x-ray defence.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "sweep": "cutoff",
+     "textWas": "Black needs something against the battery threat, which he starts to explain.",
+     "sub": "fragment-filled"
     }
    ]
   },
@@ -180,7 +183,7 @@
      "pieces": []
     },
     {
-     "kind": "evaluation",
+     "kind": "weakness",
      "about": "try",
      "text": "g6 would tremendously weaken the king's side.",
      "moves": [
@@ -189,7 +192,9 @@
      "squares": [
       "g6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     }
    ]
   },

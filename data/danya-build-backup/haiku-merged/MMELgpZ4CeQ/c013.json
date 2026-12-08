@@ -1,1 +1,122 @@
-{"moments": [{"i": 64, "ideas": [{"kind": "plan", "about": "try", "text": "If Black castles queenside, White can castle kingside, then play Bb3, Nf2, and prepare f4.", "moves": ["O-O", "Bb3", "Nf2", "f4"], "squares": [], "pieces": []}, {"kind": "threat-answered", "about": "try", "text": "Black's Nxc4 idea, aimed at a double pin, is answered by g4.", "moves": ["Nxc4", "g4"], "squares": ["c4", "g4"], "pieces": []}, {"kind": "weakness", "about": "board", "text": "g4 highlights how misplaced the bishop is.", "moves": ["g4"], "squares": ["g4"], "pieces": []}, {"kind": "plan", "about": "board", "text": "It is good to know that Na4 is available straight away.", "moves": ["Na4"], "squares": ["a4"], "pieces": []}]}, {"i": 65, "ideas": [{"kind": "evaluation", "about": "try", "text": "Bg5 is the best move for White.", "moves": ["Bg5"], "squares": ["g5"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "After Bh3 the evaluation is about plus three for White, so this natural move is a decisive mistake.", "moves": ["Bh3"], "squares": ["h3"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Black cannot allow Bxf6, because it is positionally suicidal.", "moves": ["Bxf6"], "squares": ["f6"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Black actually has to move the knight.", "moves": [], "squares": [], "pieces": []}, {"kind": "weakness", "about": "try", "text": "After queenside castling, Black's pawn structure does not allow Black to attack on the king's side.", "moves": ["O-O-O"], "squares": [], "pieces": [], "checked": "fixed"}]}]}
+{
+ "moments": [
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black castles queenside, White can castle kingside, then play Bb3, Nf2, and prepare f4.",
+     "moves": [
+      "O-O",
+      "Bb3",
+      "Nf2",
+      "f4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black's Nxc4 idea, aimed at a double pin, is answered by g4.",
+     "moves": [
+      "Nxc4",
+      "g4"
+     ],
+     "squares": [
+      "c4",
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "g4 highlights how misplaced the bishop is.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "It is good to know that Na4 is available straight away.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bg5 is the best move for White.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Bh3 the evaluation is about plus three for White, so this natural move is a decisive mistake.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black cannot allow Bxf6, because it is positionally suicidal.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black actually has to move the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After queenside castling, Black's pawn structure does not allow Black to attack on the king's side.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  }
+ ]
+}

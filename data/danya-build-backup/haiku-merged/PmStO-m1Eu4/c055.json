@@ -29,12 +29,14 @@
      "boardCheck": "needs-screen"
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "A concrete reply to remember in this line: 95 answers 92.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
      "kind": "practical",
@@ -107,7 +109,7 @@
      "pieces": []
     },
     {
-     "kind": "habit",
+     "kind": "plan",
      "about": "general",
      "text": "Keep the pawns on d6 and b6 as long as possible.",
      "moves": [],
@@ -116,7 +118,9 @@
       "b6"
      ],
      "pieces": [],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "habit",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

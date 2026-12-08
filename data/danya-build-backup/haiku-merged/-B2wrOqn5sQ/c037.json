@@ -79,15 +79,17 @@
      "sub": "question-to-viewers"
     },
     {
-     "kind": "king-safety",
+     "kind": "endgame-technique",
      "about": "board",
      "text": "Says the player can get the king up, though sometimes it should go down.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "king-safety",
+     "sweep": "rekind"
     },
     {
-     "kind": "king-safety",
+     "kind": "endgame-technique",
      "about": "try",
      "text": "Says Ke2 then b3 is a problem, so the king should go down.",
      "moves": [
@@ -98,10 +100,12 @@
       "e2",
       "b3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "king-safety",
+     "sweep": "rekind"
     },
     {
-     "kind": "king-safety",
+     "kind": "endgame-technique",
      "about": "try",
      "text": "Says king up is fine but Kd4 needs a look.",
      "moves": [
@@ -110,7 +114,9 @@
      "squares": [
       "d4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "king-safety",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

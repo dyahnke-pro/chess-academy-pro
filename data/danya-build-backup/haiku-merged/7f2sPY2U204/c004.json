@@ -1,1 +1,226 @@
-{"moments": [{"i": 24, "ideas": [{"kind": "threat-answered", "about": "board", "text": "White's Bd4 prevents Black's idea, though only in part.", "moves": ["Bd4"], "squares": ["d4"], "pieces": [{"piece": "B", "color": "w", "square": "d4"}]}, {"kind": "evaluation", "about": "board", "text": "Bd4 is a really good move for White.", "moves": ["Bd4"], "squares": ["d4"], "pieces": []}]}, {"i": 25, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black takes the exchange on f1 with the knight.", "moves": ["Nxf1"], "squares": ["f1"], "pieces": [{"piece": "N", "color": "b", "square": "f1"}]}]}, {"i": 26, "ideas": [{"kind": "tactic-missed", "about": "board", "text": "He says White's Bxf1 forfeits an opportunity.", "moves": ["Bxf1"], "squares": ["f1"], "pieces": [{"piece": "B", "color": "w", "square": "f1"}]}, {"kind": "evaluation", "about": "board", "text": "Black has won the exchange.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "After winning material, the main danger is forgetting basic principles such as continuing development.", "moves": [], "squares": [], "pieces": []}]}, {"i": 27, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black's Be6 continues development, which he says must not be forgotten.", "moves": ["Be6"], "squares": ["e6"], "pieces": [{"piece": "B", "color": "b", "square": "e6"}]}, {"kind": "decision-weight", "about": "try", "text": "The best move for White here would be c5.", "moves": ["c5"], "squares": ["c5"], "pieces": []}]}, {"i": 28, "ideas": [{"kind": "trade", "about": "board", "text": "The bishop trade on e5 helps Black by cementing the pawn structure.", "moves": ["Bxe5", "dxe5"], "squares": ["e5"], "pieces": []}, {"kind": "plan", "about": "board", "text": "To consolidate the advantage, Black develops the knight and brings the rook to d8.", "moves": [], "squares": ["d8"], "pieces": [{"piece": "N", "color": "b", "square": "b8"}, {"piece": "R", "color": "b", "square": "e8"}]}]}, {"i": 29, "ideas": [{"kind": "decision-weight", "about": "board", "text": "He asks whether Black must defend a pawn after Qd6, or whether Black can do both.", "moves": ["Qd6"], "squares": ["d6"], "pieces": [{"piece": "Q", "color": "w", "square": "d6"}]}, {"kind": "habit", "about": "general", "text": "Take a moment to find the best move before he gives the answer.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "He says Black's knight goes to d7 anyway.", "moves": ["Nd7"], "squares": ["d7"], "pieces": [{"piece": "N", "color": "b", "square": "b8"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "White's Bd4 prevents Black's idea, though only in part.",
+     "moves": [
+      "Bd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bd4 is a really good move for White.",
+     "moves": [
+      "Bd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black takes the exchange on f1 with the knight.",
+     "moves": [
+      "Nxf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He says White's Bxf1 forfeits an opportunity.",
+     "moves": [
+      "Bxf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black has won the exchange.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "After winning material, the main danger is forgetting basic principles such as continuing development.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's Be6 continues development, which he says must not be forgotten.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e6"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The best move for White here would be c5.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "The bishop trade on e5 helps Black by cementing the pawn structure.",
+     "moves": [
+      "Bxe5",
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "To consolidate the advantage, Black develops the knight and brings the rook to d8.",
+     "moves": [],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b8"
+      },
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He asks whether Black must defend a pawn after Qd6, or whether Black can do both.",
+     "moves": [
+      "Qd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d6"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Take a moment to find the best move before he gives the answer.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He says Black's knight goes to d7 anyway.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b8"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

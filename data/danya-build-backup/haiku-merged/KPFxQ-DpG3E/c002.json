@@ -1,1 +1,72 @@
-{"moments": [{"i": 4, "ideas": [{"kind": "practical", "about": "general", "text": "He says he has to be careful, because he has to recognise a trap.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "He says he will play h5 to open some files.", "moves": ["h5"], "squares": ["h5"], "pieces": []}, {"kind": "practical", "about": "general", "text": "He notes there are about 26 seconds on the clock.", "moves": [], "squares": [], "pieces": []}]}, {"i": 5, "ideas": [{"kind": "principle", "about": "general", "text": "He says his only job here is not to get mated.", "moves": [], "squares": [], "pieces": []}, {"kind": "weakness", "about": "board", "text": "He says a mate on f3 is the way he could lose this game.", "moves": [], "squares": ["f3"], "pieces": []}, {"kind": "plan", "about": "general", "text": "He says a certain move is the right one here, but he is unsure how to follow it up.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he has to be careful, because he has to recognise a trap.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He says he will play h5 to open some files.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He notes there are about 26 seconds on the clock.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "He says his only job here is not to get mated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He says a mate on f3 is the way he could lose this game.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He says a certain move is the right one here, but he is unsure how to follow it up.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

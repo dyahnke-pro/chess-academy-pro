@@ -1,1 +1,210 @@
-{"moments": [{"i": 67, "ideas": [{"kind": "king-safety", "about": "board", "text": "Kf1 is a safe move, a sensible choice here.", "moves": ["Kf1"], "squares": ["f1"], "pieces": [{"piece": "K", "color": "w", "square": "f1"}]}, {"kind": "practical", "about": "general", "text": "He says he is entering time pressure again; the game started late at 10+0 with less counterplay.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "plan", "about": "try", "text": "Re6 was his idea, because if Black plays g4 White can give check.", "moves": ["Re6", "g4"], "squares": ["e6", "g4"], "pieces": [{"piece": "R", "color": "w", "square": "e6"}]}]}, {"i": 68, "ideas": [{"kind": "threat-made", "about": "try", "text": "Rg6 would be a check on g6, as he says.", "moves": ["Rg6"], "squares": ["g6"], "pieces": []}]}, {"i": 69, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black's attack is fizzling out, and the queen and rook are stuck on the kingside.", "moves": [], "squares": ["h4", "h5"], "pieces": [{"piece": "Q", "color": "b", "square": "h4"}, {"piece": "R", "color": "b", "square": "h5"}]}, {"kind": "plan", "about": "try", "text": "White can pick up the pawn on g5 while defending with tactics.", "moves": [], "squares": ["g5"], "pieces": []}, {"kind": "habit", "about": "general", "text": "He says he must keep playing accurately, since the black king is now very weak.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}]}, {"i": 70, "ideas": [{"kind": "evaluation", "about": "try", "text": "Qe4 is a move he plays by intuition, and he senses checkmate is close.", "moves": ["Qe4"], "squares": ["e4"], "pieces": [{"piece": "Q", "color": "w", "square": "e4"}]}]}, {"i": 71, "ideas": [{"kind": "habit", "about": "general", "text": "He says he might need to be very accurate here.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "evaluation", "about": "try", "text": "If Black plays g4, he does not see a forced mate, but he sees a very promising idea for White.", "moves": ["g4"], "squares": ["g4"], "pieces": []}, {"kind": "plan", "about": "try", "text": "His idea is to give a check first and then dive into e6 with the queen.", "moves": ["Qe6"], "squares": ["e6"], "pieces": [{"piece": "Q", "color": "w", "square": "e4"}]}]}, {"i": 72, "ideas": [{"kind": "plan", "about": "try", "text": "His idea depends on Black taking the knight on h3, which he leaves unfinished.", "moves": [], "squares": ["h3"], "pieces": [{"piece": "N", "color": "w", "square": "h3"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Kf1 is a safe move, a sensible choice here.",
+     "moves": [
+      "Kf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "f1"
+      }
+     ]
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he is entering time pressure again; the game started late at 10+0 with less counterplay.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Re6 was his idea, because if Black plays g4 White can give check.",
+     "moves": [
+      "Re6",
+      "g4"
+     ],
+     "squares": [
+      "e6",
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Rg6 would be a check on g6, as he says.",
+     "moves": [
+      "Rg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's attack is fizzling out, and the queen and rook are stuck on the kingside.",
+     "moves": [],
+     "squares": [
+      "h4",
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "h4"
+      },
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "h5"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can pick up the pawn on g5 while defending with tactics.",
+     "moves": [],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He says he must keep playing accurately, since the black king is now very weak.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Qe4 is a move he plays by intuition, and he senses checkmate is close.",
+     "moves": [
+      "Qe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He says he might need to be very accurate here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black plays g4, he does not see a forced mate, but he sees a very promising idea for White.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "His idea is to give a check first and then dive into e6 with the queen.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes the knight on h3 it is not check, and he then has a check on c8, with Ke7 forced.",
+     "moves": [],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "textWas": "His idea depends on Black taking the knight on h3, which he leaves unfinished.",
+     "kindWas": "plan",
+     "sub": "fragment-filled"
+    }
+   ]
+  }
+ ]
+}

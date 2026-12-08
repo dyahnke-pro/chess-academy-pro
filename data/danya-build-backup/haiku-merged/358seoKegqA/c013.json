@@ -24,7 +24,7 @@
     {
      "kind": "threat-made",
      "about": "try",
-     "text": "There is a move he is scared of, which threatens Nxf2 and something with the bishop (garbled).",
+     "text": "The move he fears threatens a bishop move and Nxf2 together; he answers with Qd2, hoping to lure Bxe4 Rxe4 Rxf2.",
      "moves": [
       "Nxf2"
      ],
@@ -37,7 +37,10 @@
        "color": "b",
        "square": "g4"
       }
-     ]
+     ],
+     "sweep": "cutoff",
+     "textWas": "There is a move he is scared of, which threatens Nxf2 and something with the bishop (garbled).",
+     "sub": "fragment-filled"
     }
    ]
   },

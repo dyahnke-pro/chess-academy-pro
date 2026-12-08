@@ -4,7 +4,7 @@
    "i": 66,
    "ideas": [
     {
-     "kind": "tactic-found",
+     "kind": "threat-answered",
      "about": "try",
      "text": "Rg5 looks like a nice defensive move.",
      "moves": [
@@ -16,7 +16,9 @@
       "h8"
      ],
      "pieces": [],
-     "checked": "lead"
+     "checked": "lead",
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "why-not-move",
@@ -31,7 +33,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Qh7 is just checking, and White needs to look at the whole board.",
      "moves": [
@@ -41,7 +43,9 @@
       "h7"
      ],
      "pieces": [],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

@@ -36,13 +36,15 @@
      "sub": "opponent-read"
     },
     {
-     "kind": "evaluation",
+     "kind": "other",
      "about": "general",
      "text": "He calls this first speedrun game a simple one.",
      "moves": [],
      "squares": [],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     }
    ]
   },

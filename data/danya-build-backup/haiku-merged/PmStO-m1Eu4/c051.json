@@ -1,1 +1,148 @@
-{"moments": [{"i": 151, "ideas": [{"kind": "evaluation", "about": "board", "text": "The engine shows only a modest advantage until White plays Re1.", "moves": ["Re1"], "squares": ["e1"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "Re1 is the decisive mistake, even though it looks like it defends the pawn.", "moves": ["Re1"], "squares": ["e1"], "pieces": []}, {"kind": "weakness", "about": "board", "text": "After Re1, White loses its ability to be active.", "moves": ["Re1"], "squares": [], "pieces": []}, {"kind": "piece-square", "about": "board", "text": "Black controls all the key squares, so the minor pieces prevail.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "White's only chance was to press hard and get active at once.", "moves": [], "squares": [], "pieces": []}]}, {"i": 152, "ideas": [{"kind": "plan", "about": "board", "text": "White has to get active before Black can consolidate.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Nd6 is the only move that gives White saving chances.", "moves": ["Nd6"], "squares": ["d6"], "pieces": [{"piece": "N", "color": "w", "square": "d6"}], "boardCheck": "needs-screen"}, {"kind": "tactic-found", "about": "try", "text": "If Black captures, White goes after the b6 pawn and Black must sidestep.", "moves": [], "squares": ["b6"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "If Black sidesteps, the knight swings back to c4 and targets b6, leaving Black only slightly better.", "moves": ["Nc4"], "squares": ["c4", "b6"], "pieces": [{"piece": "N", "color": "w", "square": "d6"}]}, {"kind": "evaluation", "about": "try", "text": "The computer says Black's only slight edge is to capture and then play Bc6.", "moves": ["Bc6"], "squares": ["c6"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "White should still be able to draw with a5.", "moves": ["a5"], "squares": ["a5"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 151,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The engine shows only a modest advantage until White plays Re1.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Re1 is the decisive mistake, even though it looks like it defends the pawn.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "After Re1, White loses its ability to be active.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black controls all the key squares, so the minor pieces prevail.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White's only chance was to press hard and get active at once.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 152,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White has to get active before Black can consolidate.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Nd6 is the only move that gives White saving chances.",
+     "moves": [
+      "Nd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d6"
+      }
+     ],
+     "boardCheck": "needs-screen",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black captures, White goes after the b6 pawn and Black must sidestep.",
+     "moves": [],
+     "squares": [
+      "b6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black sidesteps, the knight swings back to c4 and targets b6, leaving Black only slightly better.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4",
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d6"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The computer says Black's only slight edge is to capture and then play Bc6.",
+     "moves": [
+      "Bc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White should still be able to draw with a5.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

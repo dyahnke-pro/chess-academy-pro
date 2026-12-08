@@ -1,1 +1,70 @@
-{"moments": [{"i": 71, "ideas": [{"kind": "evaluation", "about": "try", "text": "Ba6 pins a piece, but it would only win the exchange.", "moves": ["Ba6"], "squares": ["a6"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Bb7 is the best move for Black here.", "moves": ["Bb7"], "squares": ["b7"], "pieces": []}]}, {"i": 72, "ideas": [{"kind": "evaluation", "about": "board", "text": "The engine confirms this is the only move that keeps a playable position.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "Do not assume a pawn must be protected; check whether the threat is real.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Qe2 would not be as good here.", "moves": ["Qe2"], "squares": ["e2"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Ba6 pins a piece, but it would only win the exchange.",
+     "moves": [
+      "Ba6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bb7 is the best move for Black here.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The engine confirms this is the only move that keeps a playable position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not assume a pawn must be protected; check whether the threat is real.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qe2 would not be as good here.",
+     "moves": [
+      "Qe2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

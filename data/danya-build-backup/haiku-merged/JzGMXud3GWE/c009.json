@@ -1,1 +1,80 @@
-{"moments": [{"i": 30, "ideas": [{"kind": "plan", "about": "general", "text": "He says he must play more actively before defending the pawn.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says to play for the clock, since each of the opponent's moves costs them about five seconds.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He expects the opponent will not make it on time.", "moves": [], "squares": [], "pieces": []}]}, {"i": 31, "ideas": [{"kind": "decision-weight", "about": "try", "text": "He considers f4, then f3, and asks whether he can get away with it.", "moves": ["f4", "f3"], "squares": ["f4", "f3"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "He says a mate is easy here, though not close in the time scramble.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "He says this line wins for White and ends the game.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says the opponent is down a full rook and 20 seconds, but will not resign.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He says he must play more actively before defending the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says to play for the clock, since each of the opponent's moves costs them about five seconds.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He expects the opponent will not make it on time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He considers f4, then f3, and asks whether he can get away with it.",
+     "moves": [
+      "f4",
+      "f3"
+     ],
+     "squares": [
+      "f4",
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He says a mate is easy here, though not close in the time scramble.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says this line wins for White and ends the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the opponent is down a full rook and 20 seconds, but will not resign.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

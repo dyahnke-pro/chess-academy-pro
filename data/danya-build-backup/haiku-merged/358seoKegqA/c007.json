@@ -1,1 +1,136 @@
-{"moments": [{"i": 32, "ideas": [{"kind": "move-purpose", "about": "try", "text": "He likes Bf4 because it is prophylactic and White will not have the pieces to contest a pawn push to e5.", "moves": ["Bf4"], "squares": ["f4", "e5"], "pieces": [{"piece": "B", "color": "w", "square": "c1"}]}, {"kind": "evaluation", "about": "try", "text": "Stepping into the X-ray of the rook is not all that bad, in his view.", "moves": ["Bf4"], "squares": ["f4"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Black may have a positional discovery, a discovered attack meant to engineer something rather than win a piece.", "moves": [], "squares": [], "pieces": []}]}, {"i": 33, "ideas": [{"kind": "trade", "about": "try", "text": "Black's Ne4 leads to a trade where Black removes the dark-squared bishop, easing the knight on d4.", "moves": ["Ne4", "Nxe4"], "squares": ["e4", "d4"], "pieces": []}, {"kind": "weakness", "about": "try", "text": "Bf4 has a drawback, tactical or positional, he is not sure which.", "moves": ["Bf4"], "squares": ["f4"], "pieces": []}, {"kind": "plan", "about": "try", "text": "If not Bf4, White might play b3 or Be3.", "moves": ["b3", "Be3"], "squares": ["b3", "e3"], "pieces": []}]}, {"i": 34, "ideas": [{"kind": "decision-weight", "about": "try", "text": "Bg5 is also possible and is the safest developing choice, though a bit passive.", "moves": ["Bg5"], "squares": ["g5"], "pieces": []}]}, {"i": 35, "ideas": [{"kind": "decision-weight", "about": "board", "text": "White plays Bg5 as the most natural development.", "moves": ["Bg5"], "squares": ["g5"], "pieces": [{"piece": "B", "color": "w", "square": "g5"}], "checked": "fixed"}]}]}
+{
+ "moments": [
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He likes Bf4 because it is prophylactic and White will not have the pieces to contest a pawn push to e5.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Stepping into the X-ray of the rook is not all that bad, in his view.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black may have a positional discovery, a discovered attack meant to engineer something rather than win a piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Black's Ne4 leads to a trade where Black removes the dark-squared bishop, easing the knight on d4.",
+     "moves": [
+      "Ne4",
+      "Nxe4"
+     ],
+     "squares": [
+      "e4",
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "Bf4 has a drawback, tactical or positional, he is not sure which.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If not Bf4, White might play b3 or Be3.",
+     "moves": [
+      "b3",
+      "Be3"
+     ],
+     "squares": [
+      "b3",
+      "e3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bg5 is also possible and is the safest developing choice, though a bit passive.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White plays Bg5 as the most natural development.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g5"
+      }
+     ],
+     "checked": "fixed",
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

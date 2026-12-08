@@ -1,1 +1,90 @@
-{"moments": [{"i": 48, "ideas": [{"kind": "plan", "about": "board", "text": "The bishops cover the squares ahead, so getting the knight in is the last step.", "moves": ["Nd4"], "squares": ["c2", "c3", "d4"], "pieces": [{"piece": "n", "color": "b", "square": "d4"}]}]}, {"i": 49, "ideas": []}, {"i": 50, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Playing the knight to d4 stops the opponent from giving the knight up cheaply for a pawn.", "moves": ["Nd4"], "squares": ["d4"], "pieces": [{"piece": "n", "color": "b", "square": "d4"}]}, {"kind": "evaluation", "about": "general", "text": "He says this is a very one-sided game.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He expects the opponent to simply blunder the knight.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 51, "ideas": [{"kind": "habit", "about": "general", "text": "Against a player who plays like this, stay critically engaged, since they may try bluffs.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The bishops cover the squares ahead, so getting the knight in is the last step.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "c2",
+      "c3",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "n",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": []
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Playing the knight to d4 stops the opponent from giving the knight up cheaply for a pawn.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "n",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says this is a very one-sided game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He expects the opponent to simply blunder the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Against a player who plays like this, stay critically engaged, since they may try bluffs.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

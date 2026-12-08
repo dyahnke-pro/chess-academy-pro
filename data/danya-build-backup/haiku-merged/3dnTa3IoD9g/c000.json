@@ -14,12 +14,14 @@
      "sub": "story-history"
     },
     {
-     "kind": "history",
+     "kind": "other",
      "about": "general",
      "text": "It was round six of the US Open, the second game of the second day, the last game of that day's 60-minute schedule.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
     }
    ]
   },

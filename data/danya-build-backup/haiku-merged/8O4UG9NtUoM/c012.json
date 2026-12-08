@@ -12,14 +12,15 @@
    "i": 58,
    "ideas": [
     {
-     "kind": "other",
+     "kind": "practical",
      "about": "general",
-     "text": "He starts a piece of advice about being stuck in an opening.",
+     "text": "If you are move-ordered into an opening you do not play, focus on the pressure points and on not blundering, not on accuracy; here dxc4 is a good option.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "fragment-filled",
+     "textWas": "He starts a piece of advice about being stuck in an opening."
     }
    ]
   },
@@ -31,12 +32,14 @@
    "i": 60,
    "ideas": [
     {
-     "kind": "habit",
+     "kind": "practical",
      "about": "general",
      "text": "If move order put you into an opening you do not play, focus on pressure points.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
     },
     {
      "kind": "habit",
@@ -52,7 +55,7 @@
    "i": 61,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "board",
      "text": "He says dxe4 would be a good option for Black.",
      "moves": [
@@ -61,7 +64,9 @@
      "squares": [
       "e4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   }

@@ -27,7 +27,7 @@
    "i": 94,
    "ideas": [
     {
-     "kind": "principle",
+     "kind": "endgame-technique",
      "about": "general",
      "text": "Says in endgames you want the king as close to the centre as possible, away from mating nets.",
      "moves": [
@@ -42,7 +42,9 @@
        "color": "b",
        "square": "f6"
       }
-     ]
+     ],
+     "kindWas": "principle",
+     "sweep": "rekind"
     }
    ]
   },
@@ -50,7 +52,7 @@
    "i": 95,
    "ideas": [
     {
-     "kind": "principle",
+     "kind": "endgame-technique",
      "about": "board",
      "text": "Says Ke2 is better than Ke1, because it centralises the king and avoids random mating nets.",
      "moves": [
@@ -66,7 +68,9 @@
        "color": "w",
        "square": "e2"
       }
-     ]
+     ],
+     "kindWas": "principle",
+     "sweep": "rekind"
     }
    ]
   },

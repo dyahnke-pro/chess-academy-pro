@@ -1,1 +1,97 @@
-{"moments": [{"i": 25, "ideas": [{"kind": "evaluation", "about": "board", "text": "The d6 pawn is much harder for White to reach than it appears.", "moves": [], "squares": ["d6"], "pieces": []}, {"kind": "threat-answered", "about": "try", "text": "If White takes on d7 and Black recaptures, d6 is still easy to defend.", "moves": ["Bxd7"], "squares": ["d7", "d6"], "pieces": []}, {"kind": "plan", "about": "board", "text": "Black should not force d5, since that is not the aim here.", "moves": ["d5"], "squares": ["d5"], "pieces": []}]}, {"i": 26, "ideas": [{"kind": "plan", "about": "try", "text": "d5 can be a legitimate central break if a good chance appears.", "moves": ["d5"], "squares": ["d5"], "pieces": []}]}, {"i": 27, "ideas": [{"kind": "evaluation", "about": "board", "text": "Rd1 is the best move, piling pressure on the d6 pawn.", "moves": ["Rd1"], "squares": ["d6"], "pieces": [{"piece": "R", "color": "w", "square": "d1"}]}, {"kind": "plan", "about": "board", "text": "Black should delay a6 one more move and first complete the setup with Qc7.", "moves": ["a6", "Qc7"], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The d6 pawn is much harder for White to reach than it appears.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If White takes on d7 and Black recaptures, d6 is still easy to defend.",
+     "moves": [
+      "Bxd7"
+     ],
+     "squares": [
+      "d7",
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should not force d5, since that is not the aim here.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "d5 can be a legitimate central break if a good chance appears.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Rd1 is the best move, piling pressure on the d6 pawn.",
+     "moves": [
+      "Rd1"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should delay a6 one more move and first complete the setup with Qc7.",
+     "moves": [
+      "a6",
+      "Qc7"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

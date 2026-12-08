@@ -71,12 +71,14 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "endgame-technique",
      "about": "general",
      "text": "Says bishop against king is a draw; the player just goes there.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

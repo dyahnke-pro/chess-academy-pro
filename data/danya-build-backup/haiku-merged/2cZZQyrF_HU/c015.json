@@ -1,1 +1,56 @@
-{"moments": [{"i": 60, "ideas": [{"kind": "plan", "about": "try", "text": "Bd3 aims at the king once e5 is played, and Black is worse.", "moves": ["Bd3", "e5"], "squares": ["d3", "e5"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "practical", "about": "board", "text": "Black's position is very cramped, but not structurally unsound.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Black is worse in this position.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 61, "ideas": [{"kind": "other-game", "about": "general", "text": "A famous Petrosian game in an English opening shows a similar pattern.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bd3 aims at the king once e5 is played, and Black is worse.",
+     "moves": [
+      "Bd3",
+      "e5"
+     ],
+     "squares": [
+      "d3",
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's position is very cramped, but not structurally unsound.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is worse in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "A famous Petrosian game in an English opening shows a similar pattern.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

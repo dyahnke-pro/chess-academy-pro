@@ -75,7 +75,7 @@
    "i": 10,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "He recaptures with the d-pawn, dxc6.",
      "moves": [
@@ -90,7 +90,9 @@
        "color": "b",
        "square": "c6"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "principle",

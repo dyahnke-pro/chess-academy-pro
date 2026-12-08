@@ -4,7 +4,7 @@
    "i": 29,
    "ideas": [
     {
-     "kind": "tactic-found",
+     "kind": "threat-made",
      "about": "try",
      "text": "Once the pawn moves away, the bishop on f4 would make contact with f7, which is a worry while Black has not castled.",
      "moves": [
@@ -20,7 +20,9 @@
        "color": "w",
        "square": "f4"
       }
-     ]
+     ],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "move-purpose",
@@ -94,14 +96,15 @@
    "i": 31,
    "ideas": [
     {
-     "kind": "other",
+     "kind": "decision-weight",
      "about": "general",
-     "text": "He says something really interesting is about to happen.",
+     "text": "If White drops the bishop straight back to a2, the simple answer is dxc4, though he is weighing an interesting alternative.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "fragment-filled",
+     "textWas": "He says something really interesting is about to happen."
     }
    ]
   }

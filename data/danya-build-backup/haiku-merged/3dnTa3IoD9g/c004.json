@@ -46,7 +46,7 @@
    "i": 21,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "decision-weight",
      "about": "try",
      "text": "Qb6 is the best chance for Black to equalise.",
      "moves": [
@@ -61,7 +61,9 @@
        "color": "b",
        "square": "d8"
       }
-     ]
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     }
    ]
   },

@@ -4,7 +4,7 @@
    "i": 128,
    "ideas": [
     {
-     "kind": "tactic-found",
+     "kind": "plan",
      "about": "board",
      "text": "He is trying to encourage Black to capture on d5 with the queen.",
      "moves": [
@@ -13,7 +13,9 @@
      "squares": [
       "d5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -68,12 +70,14 @@
    "i": 131,
    "ideas": [
     {
-     "kind": "other-game",
+     "kind": "other",
      "about": "general",
      "text": "This game has nothing special apart from a couple of instructive moments.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",
@@ -145,7 +149,7 @@
      "boardCheck": "needs-screen"
     },
     {
-     "kind": "plan",
+     "kind": "opening-name",
      "about": "try",
      "text": "Bc4 is one of the main lines, and Black is supposed to play Bf5.",
      "moves": [
@@ -156,7 +160,9 @@
       "c4",
       "f5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   },

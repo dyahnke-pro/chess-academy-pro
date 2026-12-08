@@ -1,1 +1,188 @@
-{"moments": [{"i": 23, "ideas": [{"kind": "move-purpose", "about": "board", "text": "c3 reinforces the d4 pawn.", "moves": ["c3"], "squares": ["d4", "c3"], "pieces": [{"piece": "P", "color": "w", "square": "c3"}]}, {"kind": "plan", "about": "board", "text": "Black now develops pieces, and there is nothing extraordinary to do, but one move is good.", "moves": [], "squares": [], "pieces": []}, {"kind": "history", "about": "board", "text": "Most players choose Bd6 here, and Black will play it too.", "moves": ["Bd6"], "squares": ["d6"], "pieces": [{"piece": "B", "color": "b", "square": "f8"}]}]}, {"i": 24, "ideas": [{"kind": "evaluation", "about": "board", "text": "Bd6 is solid, simple chess.", "moves": ["Bd6"], "squares": ["d6"], "pieces": [{"piece": "B", "color": "b", "square": "d6"}]}, {"kind": "practical", "about": "general", "text": "Bd6 is not the move he plays in his over-the-board games; he will show his after the game.", "moves": ["Bd6"], "squares": [], "pieces": []}]}, {"i": 25, "ideas": [{"kind": "evaluation", "about": "board", "text": "White keeps developing well with Nbd2.", "moves": ["Nbd2"], "squares": ["d2"], "pieces": [{"piece": "N", "color": "w", "square": "d2"}]}, {"kind": "principle", "about": "general", "text": "Knights should not be developed to the rim; you usually want them toward the centre.", "moves": [], "squares": [], "pieces": []}, {"kind": "piece-square", "about": "try", "text": "Nh6 looks awkward, so the g8 knight should be developed another way.", "moves": ["Nh6"], "squares": ["h6", "g8"], "pieces": [{"piece": "N", "color": "b", "square": "g8"}]}, {"kind": "plan", "about": "board", "text": "The g8 knight is Black's last undeveloped piece, so it needs developing next.", "moves": [], "squares": ["g8"], "pieces": [{"piece": "N", "color": "b", "square": "g8"}]}]}, {"i": 26, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Ne7 develops the knight toward the centre.", "moves": ["Ne7"], "squares": ["e7"], "pieces": [{"piece": "N", "color": "b", "square": "e7"}]}, {"kind": "history", "about": "board", "text": "White is playing all of the top theoretical moves.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c3 reinforces the d4 pawn.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "d4",
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black now develops pieces, and there is nothing extraordinary to do, but one move is good.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "Most players choose Bd6 here, and Black will play it too.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bd6 is solid, simple chess.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d6"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Bd6 is not the move he plays in his over-the-board games; he will show his after the game.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White keeps developing well with Nbd2.",
+     "moves": [
+      "Nbd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d2"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Knights should not be developed to the rim; you usually want them toward the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Nh6 looks awkward, so the g8 knight should be developed another way.",
+     "moves": [
+      "Nh6"
+     ],
+     "squares": [
+      "h6",
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g8"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The g8 knight is Black's last undeveloped piece, so it needs developing next.",
+     "moves": [],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Ne7 develops the knight toward the centre.",
+     "moves": [
+      "Ne7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e7"
+      }
+     ]
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "White is playing all of the top theoretical moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

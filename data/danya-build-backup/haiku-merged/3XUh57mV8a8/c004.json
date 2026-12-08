@@ -1,1 +1,178 @@
-{"moments": [{"i": 24, "ideas": [{"kind": "evaluation", "about": "board", "text": "e5 is not a move he expected and he thinks it is not particularly good.", "moves": ["e5"], "squares": ["e5"], "pieces": [{"piece": "P", "color": "w", "square": "e5"}]}, {"kind": "evaluation", "about": "general", "text": "e5 might avoid material losses and could give a very nice endgame.", "moves": ["e5"], "squares": [], "pieces": []}, {"kind": "threat-made", "about": "board", "text": "e5 opens the bishop's diagonal and threatens Bxc6.", "moves": ["Bxc6"], "squares": ["c6"], "pieces": [{"piece": "B", "color": "w", "square": "f3"}]}, {"kind": "decision-weight", "about": "board", "text": "Black should definitely take the bishop rather than the pawn on e5.", "moves": ["gxf3"], "squares": ["f3"], "pieces": []}]}, {"i": 25, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black takes the bishop with gxf3.", "moves": ["gxf3"], "squares": ["f3"], "pieces": [{"piece": "P", "color": "b", "square": "f3"}]}]}, {"i": 26, "ideas": [{"kind": "why-not-move", "about": "try", "text": "fxg2 would be the brazen move, which he judges too brazen for himself.", "moves": ["fxg2"], "squares": ["g2"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "Leaving the pawn on f6 creates the potential for a lobster pincer mate.", "moves": [], "squares": ["f6"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "Taking back with the queen is the safe choice.", "moves": ["Qxf6"], "squares": ["f6"], "pieces": []}]}, {"i": 27, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Qxf6 removes that pawn and gives a good position.", "moves": ["Qxf6"], "squares": ["f6"], "pieces": [{"piece": "Q", "color": "b", "square": "f6"}]}, {"kind": "why-not-move", "about": "try", "text": "Taking on f3 with the queen is not worth bothering with.", "moves": ["Qxf3"], "squares": ["f3"], "pieces": []}, {"kind": "plan", "about": "try", "text": "The plan is to trade queens and reach a good endgame.", "moves": [], "squares": [], "pieces": []}]}, {"i": 28, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "e5 is not a move he expected and he thinks it is not particularly good.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "e5 might avoid material losses and could give a very nice endgame.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "e5 opens the bishop's diagonal and threatens Bxc6.",
+     "moves": [
+      "Bxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black should definitely take the bishop rather than the pawn on e5.",
+     "moves": [
+      "gxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black takes the bishop with gxf3.",
+     "moves": [
+      "gxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "f3"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "fxg2 would be the brazen move, which he judges too brazen for himself.",
+     "moves": [
+      "fxg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Leaving the pawn on f6 creates the potential for a lobster pincer mate.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Taking back with the queen is the safe choice.",
+     "moves": [
+      "Qxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Qxf6 removes that pawn and gives a good position.",
+     "moves": [
+      "Qxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on f3 with the queen is not worth bothering with.",
+     "moves": [
+      "Qxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The plan is to trade queens and reach a good endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": []
+  }
+ ]
+}

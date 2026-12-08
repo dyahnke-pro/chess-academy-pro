@@ -4,7 +4,7 @@
    "i": 44,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "board",
      "text": "Knight takes f3, knight takes f3 is the simplest win, he says.",
      "moves": [
@@ -20,7 +20,9 @@
        "square": "g4"
       }
      ],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",
@@ -127,12 +129,15 @@
    "i": 46,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "move-purpose",
      "about": "general",
-     "text": "He calls the move great straight away, because it lets Black do something he does not finish saying.",
+     "text": "The move frees the bishop to come out to f5.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "textWas": "He calls the move great straight away, because it lets Black do something he does not finish saying.",
+     "kindWas": "evaluation",
+     "sub": "fragment-filled"
     }
    ]
   },
@@ -142,7 +147,7 @@
     {
      "kind": "move-purpose",
      "about": "board",
-     "text": "Bishop to f5 gets the bishop out, and he hopes for something after it.",
+     "text": "Bf5 gets the bishop out; the game shows why he likes this set-up.",
      "moves": [
       "Bf5"
      ],
@@ -155,7 +160,10 @@
        "color": "b",
        "square": "f5"
       }
-     ]
+     ],
+     "sweep": "cutoff",
+     "textWas": "Bishop to f5 gets the bishop out, and he hopes for something after it.",
+     "sub": "fragment-filled"
     }
    ]
   },

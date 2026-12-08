@@ -1,1 +1,144 @@
-{"moments": [{"i": 149, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Kd6 walks into a retreating check on h2, which is a beautiful move for White.", "moves": ["Kd6", "Qh2"], "squares": ["d6", "h2"], "pieces": []}, {"kind": "plan", "about": "board", "text": "The goal is to cut off the king's route to c7.", "moves": [], "squares": ["c7"], "pieces": []}]}, {"i": 150, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Re1 check is a far more effective attack than taking on g6.", "moves": ["Re1"], "squares": ["e1"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Re1 check is a very advanced attacking move.", "moves": ["Re1"], "squares": ["e1"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 151, "ideas": []}, {"i": 152, "ideas": [{"kind": "threat-made", "about": "board", "text": "Qh2 is a follow-up check on h2.", "moves": ["Qh2"], "squares": ["h2"], "pieces": [], "checked": "fixed"}, {"kind": "threat-answered", "about": "board", "text": "Black's answer is e5, which is not the end of the story.", "moves": ["e5"], "squares": ["e5"], "pieces": []}]}, {"i": 153, "ideas": [{"kind": "why-not-move", "about": "try", "text": "dxe5 would be inaccurate because it closes the e-file and Black keeps living.", "moves": ["dxe5"], "squares": ["e5", "e1"], "pieces": []}]}, {"i": 154, "ideas": [{"kind": "tactic-found", "about": "board", "text": "Rxe5 is the shot that comes next and it ends the game.", "moves": ["Rxe5"], "squares": ["e5"], "pieces": []}, {"kind": "plan", "about": "board", "text": "The knight on a4 will get its moment soon.", "moves": [], "squares": ["a4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 149,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Kd6 walks into a retreating check on h2, which is a beautiful move for White.",
+     "moves": [
+      "Kd6",
+      "Qh2"
+     ],
+     "squares": [
+      "d6",
+      "h2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The goal is to cut off the king's route to c7.",
+     "moves": [],
+     "squares": [
+      "c7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 150,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Re1 check is a far more effective attack than taking on g6.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Re1 check is a very advanced attacking move.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 151,
+   "ideas": []
+  },
+  {
+   "i": 152,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Qh2 is a follow-up check on h2.",
+     "moves": [
+      "Qh2"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black's answer is e5, which is not the end of the story.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 153,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "dxe5 would be inaccurate because it closes the e-file and Black keeps living.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5",
+      "e1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 154,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Rxe5 is the shot that comes next and it ends the game.",
+     "moves": [
+      "Rxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The knight on a4 will get its moment soon.",
+     "moves": [],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -38,12 +38,14 @@
    "i": 57,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "other",
      "about": "general",
      "text": "The game was instructive.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "why-not-move",

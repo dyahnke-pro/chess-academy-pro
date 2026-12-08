@@ -85,12 +85,16 @@
      "pieces": []
     },
     {
-     "kind": "habit",
+     "kind": "principle",
      "about": "general",
-     "text": "One of the things he would consider here for Black is something you will see often in GM games.",
+     "text": "Once a piece is sacrificed, the extra piece is a bargaining chip: you can give it back at the right moment to end the attack favourably.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "sweep": "cutoff",
+     "textWas": "One of the things he would consider here for Black is something you will see often in GM games.",
+     "sub": "fragment-filled",
+     "kindWas": "habit"
     }
    ]
   }

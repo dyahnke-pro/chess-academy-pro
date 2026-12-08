@@ -1,1 +1,56 @@
-{"moments": [{"i": 107, "ideas": [{"kind": "plan", "about": "board", "text": "Create a passed pawn on one file, then use the extra piece to escort it to promotion.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "In an endgame, keep all your pieces active, including the extra one.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He says Black's position is completely losing and would resign.", "moves": [], "squares": [], "pieces": []}]}, {"i": 108, "ideas": [{"kind": "opening-name", "about": "general", "text": "The Modern is an opening that lets White take the centre and then undermines it.", "moves": [], "squares": [], "pieces": []}, {"kind": "history", "about": "general", "text": "The Modern was laughed at about 150 years ago.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Create a passed pawn on one file, then use the extra piece to escort it to promotion.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "In an endgame, keep all your pieces active, including the extra one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says Black's position is completely losing and would resign.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Modern is an opening that lets White take the centre and then undermines it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The Modern was laughed at about 150 years ago.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

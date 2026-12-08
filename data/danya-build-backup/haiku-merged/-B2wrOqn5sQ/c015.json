@@ -27,12 +27,14 @@
      "pieces": []
     },
     {
-     "kind": "weakness",
+     "kind": "habit",
      "about": "board",
      "text": "Fear of an attack made him forget the threat.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "weakness",
+     "sweep": "rekind"
     }
    ]
   }

@@ -25,14 +25,16 @@
      "pieces": []
     },
     {
-     "kind": "decision-weight",
+     "kind": "weakness",
      "about": "general",
      "text": "Says the f6 move weakened his kingside more than he had expected.",
      "moves": [
       "f6"
      ],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -52,7 +54,7 @@
    "i": 122,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "weakness",
      "about": "general",
      "text": "Says the weakened e6 square makes d4 easier for White, since the bishop no longer guards it.",
      "moves": [
@@ -62,7 +64,9 @@
       "e6",
       "d4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "weakness",

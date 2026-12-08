@@ -62,7 +62,7 @@
      "pieces": []
     },
     {
-     "kind": "evaluation",
+     "kind": "piece-square",
      "about": "board",
      "text": "The knight on a3 looks bad, but it is only in transit.",
      "moves": [
@@ -71,7 +71,9 @@
      "squares": [
       "a3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

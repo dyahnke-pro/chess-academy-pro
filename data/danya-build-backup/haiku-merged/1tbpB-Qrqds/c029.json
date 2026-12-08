@@ -144,13 +144,15 @@
      "pieces": []
     },
     {
-     "kind": "principle",
+     "kind": "endgame-technique",
      "about": "general",
      "text": "White's king travels through the dark squares to join in.",
      "moves": [],
      "squares": [],
      "pieces": [],
-     "checked": "lead"
+     "checked": "lead",
+     "kindWas": "principle",
+     "sweep": "rekind"
     }
    ]
   }

@@ -1,1 +1,93 @@
-{"moments": [{"i": 5, "ideas": [{"kind": "principle", "about": "general", "text": "The Scotch teaches you to play with all your pieces.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "The earlier d4 opens up the center.", "moves": ["d4"], "squares": ["d4"], "pieces": [{"piece": "P", "color": "w", "square": "d4"}], "boardCheck": "needs-screen"}, {"kind": "principle", "about": "general", "text": "A closed center is a crutch, so you must learn to play when the center is closed.", "moves": [], "squares": [], "pieces": []}]}, {"i": 6, "ideas": [{"kind": "principle", "about": "general", "text": "With the center open there is less chance of blundering pieces.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "An open center teaches the importance of active development and of having all pieces on good squares.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "In an open center you are punished for your mistakes, which matters for a beginner.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Black's d6 is a passive move, though not a terrible one.", "moves": ["d6"], "squares": ["d6"], "pieces": [{"piece": "P", "color": "b", "square": "d6"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The Scotch teaches you to play with all your pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The earlier d4 opens up the center.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A closed center is a crutch, so you must learn to play when the center is closed.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "With the center open there is less chance of blundering pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An open center teaches the importance of active development and of having all pieces on good squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "In an open center you are punished for your mistakes, which matters for a beginner.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's d6 is a passive move, though not a terrible one.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d6"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

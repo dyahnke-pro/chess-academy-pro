@@ -1,1 +1,75 @@
-{"moments": [{"i": 213, "ideas": [{"kind": "principle", "about": "general", "text": "An endgame is not only the absence of queens; a queenless middlegame still has pieces on the board.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "Trading queens and two pairs of rooks is already an endgame.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 214, "ideas": [{"kind": "evaluation", "about": "board", "text": "White is probably better, since his passed pawn is protected and Black's is not.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-missed", "about": "try", "text": "Taking with the rook on g4 was the drawing defence Black needed.", "moves": ["Rxg4"], "squares": ["g4"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Black's drawing idea is to tie his rook to the h5 pawn.", "moves": [], "squares": ["h5"], "pieces": [], "checked": "added-by-checker"}, {"kind": "plan", "about": "board", "text": "White can bring the rook to d2 and the king over to win Black's pawn.", "moves": [], "squares": ["d2"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 213,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An endgame is not only the absence of queens; a queenless middlegame still has pieces on the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Trading queens and two pairs of rooks is already an endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 214,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is probably better, since his passed pawn is protected and Black's is not.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking with the rook on g4 was the drawing defence Black needed.",
+     "moves": [
+      "Rxg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "kindWas": "tactic-missed",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's drawing idea is to tie his rook to the h5 pawn.",
+     "moves": [],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White can bring the rook to d2 and the king over to win Black's pawn.",
+     "moves": [],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

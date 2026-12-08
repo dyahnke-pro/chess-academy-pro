@@ -73,12 +73,14 @@
      "boardCheck": "needs-screen"
     },
     {
-     "kind": "evaluation",
+     "kind": "other",
      "about": "board",
      "text": "He was not totally convinced by the position.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     }
    ]
   },
@@ -86,7 +88,7 @@
    "i": 140,
    "ideas": [
     {
-     "kind": "tactic-found",
+     "kind": "threat-answered",
      "about": "try",
      "text": "Black has a cool defensive trick with a6, which attacks the piece giving the discovered check.",
      "moves": [
@@ -96,7 +98,9 @@
       "a6"
      ],
      "pieces": [],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",

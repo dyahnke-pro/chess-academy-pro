@@ -1,1 +1,78 @@
-{"moments": [{"i": 143, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Knight takes on b4 with check is not the strong move, because the queen can come back.", "moves": ["Nxb4+"], "squares": ["b4"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "opening-name", "about": "general", "text": "The same idea, where Black gives up the queen, appears in the main line of the Danish Gambit.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "File this idea away as one to remember in later games.", "moves": [], "squares": [], "pieces": []}]}, {"i": 144, "ideas": [{"kind": "tactic-found", "about": "try", "text": "Knight takes on e5 with check, and the queen itself can defend against the double attack and win back the piece.", "moves": ["Nxe5+"], "squares": ["e5", "d7"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "decision-weight", "about": "try", "text": "This takes the sting out of the queen move to d7, because White now has two defenders on that square.", "moves": [], "squares": ["d7"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "principle", "about": "general", "text": "To win back the minor piece, you have to drag the queen back, so you at least get a bishop for it.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight takes on b4 with check is not the strong move, because the queen can come back.",
+     "moves": [
+      "Nxb4+"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The same idea, where Black gives up the queen, appears in the main line of the Danish Gambit.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "File this idea away as one to remember in later games.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Knight takes on e5 with check, and the queen itself can defend against the double attack and win back the piece.",
+     "moves": [
+      "Nxe5+"
+     ],
+     "squares": [
+      "e5",
+      "d7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "This takes the sting out of the queen move to d7, because White now has two defenders on that square.",
+     "moves": [],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "To win back the minor piece, you have to drag the queen back, so you at least get a bishop for it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

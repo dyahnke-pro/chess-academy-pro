@@ -81,7 +81,7 @@
    "i": 55,
    "ideas": [
     {
-     "kind": "principle",
+     "kind": "move-purpose",
      "about": "board",
      "text": "Says recapturing with the knight keeps the pawn structure intact and avoids isolated pawns.",
      "moves": [
@@ -97,7 +97,9 @@
        "color": "w",
        "square": "f3"
       }
-     ]
+     ],
+     "kindWas": "principle",
+     "sweep": "rekind"
     },
     {
      "kind": "trade",

@@ -1,1 +1,108 @@
-{"moments": [{"i": 102, "ideas": [{"kind": "move-purpose", "about": "try", "text": "If White refuses to engage, Black can still take on c2, and White may recapture with the queen.", "moves": ["Qxc2"], "squares": ["c2"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "tactic-found", "about": "try", "text": "Black keeps an extra piece in several ways, and Nd3 check is one of them.", "moves": ["Nd3+"], "squares": ["d3"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "tactic-found", "about": "try", "text": "A check on a5 unpins the knight, and the b3 push is what opened that check.", "moves": [], "squares": ["a5"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "The tactical complications stay behind the scenes, but they are real.", "moves": [], "squares": [], "pieces": []}]}, {"i": 103, "ideas": [{"kind": "decision-weight", "about": "try", "text": "Giving up the light-squared bishop with Bxc4 is not worth it, because Black will have long-term trouble defending the c4 pawn.", "moves": ["Bxc4"], "squares": ["c4"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "principle", "about": "general", "text": "Do not overestimate the value of ruining the opponent's pawn structure.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Taking with the knight on c4 is the better recapture, and giving the bishop pair in an open position is the real cost.", "moves": ["Nxc4"], "squares": ["c4"], "pieces": [], "boardCheck": "needs-screen"}]}, {"i": 104, "ideas": [{"kind": "principle", "about": "general", "text": "When the king sits in the center and the d or e file is open, keep your eyes peeled for tricks.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "If White refuses to engage, Black can still take on c2, and White may recapture with the queen.",
+     "moves": [
+      "Qxc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black keeps an extra piece in several ways, and Nd3 check is one of them.",
+     "moves": [
+      "Nd3+"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A check on a5 unpins the knight, and the b3 push is what opened that check.",
+     "moves": [],
+     "squares": [
+      "a5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The tactical complications stay behind the scenes, but they are real.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Giving up the light-squared bishop with Bxc4 is not worth it, because Black will have long-term trouble defending the c4 pawn.",
+     "moves": [
+      "Bxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not overestimate the value of ruining the opponent's pawn structure.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking with the knight on c4 is the better recapture, and giving the bishop pair in an open position is the real cost.",
+     "moves": [
+      "Nxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When the king sits in the center and the d or e file is open, keep your eyes peeled for tricks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

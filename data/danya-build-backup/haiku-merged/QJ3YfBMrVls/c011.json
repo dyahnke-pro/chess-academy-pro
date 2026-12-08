@@ -109,7 +109,7 @@
    "i": 63,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "board",
      "text": "Continuing to develop is the right approach here.",
      "moves": [
@@ -117,7 +117,9 @@
      ],
      "squares": [],
      "pieces": [],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

@@ -1,1 +1,158 @@
-{"moments": [{"i": 127, "ideas": [{"kind": "tactic-found", "about": "try", "text": "Even with the queens on an x-ray line there is no discovery after Nxh3.", "moves": ["Nxh3"], "squares": ["h3"], "pieces": []}, {"kind": "piece-square", "about": "board", "text": "The knight on g1 has real defensive power.", "moves": ["Ng1"], "squares": ["g1"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "If Black checks twice, Nh3 follows and the queen on f3 is still a factor.", "moves": ["Nh3"], "squares": ["h3", "f3"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Bg4 is a line that had to be calculated.", "moves": ["Bg4"], "squares": ["g4"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Queen back to g2 consolidates White, and then Qg3 leaves White comfortable.", "moves": ["Qg2", "Qg3"], "squares": ["g2", "g3"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "After Qxh5 and Rg1, Black is forced to trade on h3 because of a threat on g7.", "moves": ["Qxh5", "Rg1", "Nxh3"], "squares": ["h5", "g1", "h3", "g7"], "pieces": []}]}, {"i": 128, "ideas": [{"kind": "habit", "about": "general", "text": "Situations like this simply have to be calculated; there is no way around it.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "If Black starts with Bg4, Nh3 still counter-attacks the queen.", "moves": ["Bg4", "Nh3"], "squares": ["g4", "h3"], "pieces": []}, {"kind": "plan", "about": "try", "text": "The correct idea was a rook lift that does the same job without trading the bishops.", "moves": ["Rg5"], "squares": ["g5"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Do not trade the bishops when a bishop is a key attacking asset.", "moves": [], "squares": [], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "Lifting the rook to g5 threatens checkmate, so White has to run.", "moves": ["Rg5"], "squares": ["g5"], "pieces": []}, {"kind": "practical", "about": "general", "text": "Viewers can try to work out this line themselves.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Even with the queens on an x-ray line there is no discovery after Nxh3.",
+     "moves": [
+      "Nxh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The knight on g1 has real defensive power.",
+     "moves": [
+      "Ng1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "If Black checks twice, Nh3 follows and the queen on f3 is still a factor.",
+     "moves": [
+      "Nh3"
+     ],
+     "squares": [
+      "h3",
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bg4 is a line that had to be calculated.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen back to g2 consolidates White, and then Qg3 leaves White comfortable.",
+     "moves": [
+      "Qg2",
+      "Qg3"
+     ],
+     "squares": [
+      "g2",
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Qxh5 and Rg1, Black is forced to trade on h3 because of a threat on g7.",
+     "moves": [
+      "Qxh5",
+      "Rg1",
+      "Nxh3"
+     ],
+     "squares": [
+      "h5",
+      "g1",
+      "h3",
+      "g7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Situations like this simply have to be calculated; there is no way around it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black starts with Bg4, Nh3 still counter-attacks the queen.",
+     "moves": [
+      "Bg4",
+      "Nh3"
+     ],
+     "squares": [
+      "g4",
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The correct idea was a rook lift that does the same job without trading the bishops.",
+     "moves": [
+      "Rg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not trade the bishops when a bishop is a key attacking asset.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Lifting the rook to g5 threatens checkmate, so White has to run.",
+     "moves": [
+      "Rg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Viewers can try to work out this line themselves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

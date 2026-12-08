@@ -101,7 +101,7 @@
    "i": 90,
    "ideas": [
     {
-     "kind": "principle",
+     "kind": "plan",
      "about": "board",
      "text": "Says White must not give up the e5 pawn easily.",
      "moves": [],
@@ -114,7 +114,9 @@
        "color": "w",
        "square": "e5"
       }
-     ]
+     ],
+     "kindWas": "principle",
+     "sweep": "rekind"
     }
    ]
   }

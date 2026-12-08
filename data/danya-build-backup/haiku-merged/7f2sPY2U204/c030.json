@@ -1,1 +1,157 @@
-{"moments": [{"i": 138, "ideas": [{"kind": "evaluation", "about": "board", "text": "White is still better, though only up an exchange now.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Ra1 prepares the next move and brings the rook to an open file.", "moves": ["Ra1"], "squares": ["a1", "d1"], "pieces": [{"piece": "R", "color": "w", "square": "d1"}]}, {"kind": "move-purpose", "about": "board", "text": "Knight to d7 is the move he names next.", "moves": ["Nd7"], "squares": ["d7"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Taking the rook on f8 comes last.", "moves": ["Nxf8"], "squares": ["f8"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Qd6 is the queen move he names.", "moves": ["Qd6"], "squares": ["d6"], "pieces": []}, {"kind": "threat-made", "about": "board", "text": "Queen back to e5 attacks g7, and he calls it check.", "moves": ["Qe5"], "squares": ["e5", "g7"], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "He did not capture on e3, because Black's queen on a7 protected that bishop.", "moves": [], "squares": ["e3", "a7"], "pieces": [{"piece": "Q", "color": "b", "square": "a7"}]}, {"kind": "weakness", "about": "board", "text": "Black's king has no squares left.", "moves": [], "squares": ["h8"], "pieces": [{"piece": "K", "color": "b", "square": "h8"}]}]}, {"i": 139, "ideas": [{"kind": "habit", "about": "general", "text": "Many players fail to notice when the king simply has no squares.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "Categorise that scenario in your mind, since opening diagonals and files there often gives mating ideas.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Opening this diagonal would give checkmate.", "moves": [], "squares": ["h8"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is still better, though only up an exchange now.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Ra1 prepares the next move and brings the rook to an open file.",
+     "moves": [
+      "Ra1"
+     ],
+     "squares": [
+      "a1",
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      }
+     ]
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Knight to d7 is the move he names next.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Taking the rook on f8 comes last.",
+     "moves": [
+      "Nxf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Qd6 is the queen move he names.",
+     "moves": [
+      "Qd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Queen back to e5 attacks g7, and he calls it check.",
+     "moves": [
+      "Qe5"
+     ],
+     "squares": [
+      "e5",
+      "g7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He did not capture on e3, because Black's queen on a7 protected that bishop.",
+     "moves": [],
+     "squares": [
+      "e3",
+      "a7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "a7"
+      }
+     ]
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Black's king has no squares left.",
+     "moves": [],
+     "squares": [
+      "h8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "h8"
+      }
+     ],
+     "kindWas": "weakness",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Many players fail to notice when the king simply has no squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Categorise that scenario in your mind, since opening diagonals and files there often gives mating ideas.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Opening this diagonal would give checkmate.",
+     "moves": [],
+     "squares": [
+      "h8"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

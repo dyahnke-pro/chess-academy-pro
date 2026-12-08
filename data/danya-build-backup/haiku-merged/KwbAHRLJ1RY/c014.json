@@ -1,1 +1,187 @@
-{"moments": [{"i": 55, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black recaptures with the rook, Rxd7.", "moves": ["Rxd7"], "squares": ["d7"], "pieces": [{"piece": "R", "color": "b", "square": "d8"}]}, {"kind": "threat-made", "about": "try", "text": "Ba3 or a4 would be particularly annoying in this endgame.", "moves": ["Ba3", "a4"], "squares": ["a3", "a4"], "pieces": []}, {"kind": "weakness", "about": "board", "text": "Black's pawns are kind of weak now that the game is an endgame.", "moves": [], "squares": [], "pieces": []}]}, {"i": 56, "ideas": [{"kind": "move-purpose", "about": "board", "text": "a4 prepares to take on b5, which gives White's rook a wide open a-file.", "moves": ["a4"], "squares": ["a4", "b5"], "pieces": [{"piece": "P", "color": "w", "square": "a4"}]}, {"kind": "threat-made", "about": "try", "text": "The rook could then move to a6 or a8 and press Black's pawns.", "moves": ["Ra6", "Ra8"], "squares": ["a6", "a8"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Taking the a4 pawn makes matters worse, since the rook recaptures and leaves a weak a6 pawn.", "moves": ["bxa4", "Rxa4"], "squares": ["a4", "a6"], "pieces": []}]}, {"i": 57, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black cannot defend against a4 directly.", "moves": ["a4"], "squares": ["a4"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Black should make a neutral move to improve the position, such as Rf8.", "moves": ["Rf8"], "squares": ["f8"], "pieces": []}]}, {"i": 58, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Rf8 prevents White's rook from reaching a8, guarding against it in advance.", "moves": ["Rf8"], "squares": ["f8", "a8"], "pieces": [{"piece": "R", "color": "b", "square": "f8"}]}, {"kind": "plan", "about": "board", "text": "The move covers a couple of crucial squares.", "moves": [], "squares": [], "pieces": []}]}, {"i": 59, "ideas": [{"kind": "evaluation", "about": "board", "text": "Ba3 is not the move he expected, but it makes sense.", "moves": ["Ba3"], "squares": ["a3"], "pieces": [{"piece": "B", "color": "w", "square": "a3"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black recaptures with the rook, Rxd7.",
+     "moves": [
+      "Rxd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Ba3 or a4 would be particularly annoying in this endgame.",
+     "moves": [
+      "Ba3",
+      "a4"
+     ],
+     "squares": [
+      "a3",
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's pawns are kind of weak now that the game is an endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "a4 prepares to take on b5, which gives White's rook a wide open a-file.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a4"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The rook could then move to a6 or a8 and press Black's pawns.",
+     "moves": [
+      "Ra6",
+      "Ra8"
+     ],
+     "squares": [
+      "a6",
+      "a8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking the a4 pawn makes matters worse, since the rook recaptures and leaves a weak a6 pawn.",
+     "moves": [
+      "bxa4",
+      "Rxa4"
+     ],
+     "squares": [
+      "a4",
+      "a6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black cannot defend against a4 directly.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black should make a neutral move to improve the position, such as Rf8.",
+     "moves": [
+      "Rf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rf8 prevents White's rook from reaching a8, guarding against it in advance.",
+     "moves": [
+      "Rf8"
+     ],
+     "squares": [
+      "f8",
+      "a8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f8"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The move covers a couple of crucial squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Ba3 is not the move he expected, but it makes sense.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "a3"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

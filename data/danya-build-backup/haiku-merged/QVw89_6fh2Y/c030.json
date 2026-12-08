@@ -96,7 +96,7 @@
      "boardCheck": "needs-screen"
     },
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "Against that, White would reply d4.",
      "moves": [
@@ -105,7 +105,9 @@
      "squares": [
       "d4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "principle",

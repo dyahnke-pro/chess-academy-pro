@@ -1,1 +1,76 @@
-{"moments": [{"i": 33, "ideas": [{"kind": "principle", "about": "general", "text": "Combining many small nuances matters more than any one of them in non-tactical positions.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Black should complete development, since the c8 bishop still has to join the game.", "moves": ["Bb7"], "squares": [], "pieces": [{"piece": "B", "color": "b", "square": "c8"}]}]}, {"i": 34, "ideas": [{"kind": "opening-name", "about": "general", "text": "The structure resembles a hedgehog, which he says normally arises from non-e4 openings.", "moves": [], "squares": [], "pieces": []}, {"kind": "opening-name", "about": "general", "text": "Knight to f3 and a pawn to c4 can lead to the hedgehog structure.", "moves": ["Nf3", "c4"], "squares": ["f3", "c4"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 35, "ideas": [{"kind": "opening-name", "about": "general", "text": "The position on the board differs from a true hedgehog in a few details.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Combining many small nuances matters more than any one of them in non-tactical positions.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black should complete development, since the c8 bishop still has to join the game.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The structure resembles a hedgehog, which he says normally arises from non-e4 openings.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Knight to f3 and a pawn to c4 can lead to the hedgehog structure.",
+     "moves": [
+      "Nf3",
+      "c4"
+     ],
+     "squares": [
+      "f3",
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The position on the board differs from a true hedgehog in a few details.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

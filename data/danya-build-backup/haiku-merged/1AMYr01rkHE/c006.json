@@ -1,1 +1,124 @@
-{"moments": [{"i": 36, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says White's knight is reaching a better square.", "moves": ["Nf1"], "squares": ["f1"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Says Black will do the same and reroute his own knight to d6.", "moves": ["Nd6"], "squares": ["d6"], "pieces": []}]}, {"i": 37, "ideas": [{"kind": "plan", "about": "general", "text": "Says both sides are manoeuvring pieces to better squares.", "moves": ["Nd6", "Ng3"], "squares": ["d6", "g3"], "pieces": []}]}, {"i": 38, "ideas": []}, {"i": 39, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says ...a6 cements the bishop on b5.", "moves": ["a6"], "squares": ["a6", "b5"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "Says a pawn on a dark square is something he does not want to worry about.", "moves": [], "squares": [], "pieces": []}]}, {"i": 40, "ideas": [{"kind": "practical", "about": "general", "text": "Says the opponent is extremely underrated.", "moves": [], "squares": [], "pieces": []}]}, {"i": 41, "ideas": [{"kind": "plan", "about": "board", "text": "Says the bishop is heading to a better diagonal.", "moves": ["Bf8"], "squares": ["f8"], "pieces": []}, {"kind": "plan", "about": "general", "text": "Says the eventual plan is to pile up on White's d-pawn.", "moves": [], "squares": ["d4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says White's knight is reaching a better square.",
+     "moves": [
+      "Nf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Black will do the same and reroute his own knight to d6.",
+     "moves": [
+      "Nd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says both sides are manoeuvring pieces to better squares.",
+     "moves": [
+      "Nd6",
+      "Ng3"
+     ],
+     "squares": [
+      "d6",
+      "g3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": []
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says ...a6 cements the bishop on b5.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6",
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says a pawn on a dark square is something he does not want to worry about.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says the opponent is extremely underrated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the bishop is heading to a better diagonal.",
+     "moves": [
+      "Bf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the eventual plan is to pile up on White's d-pawn.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -46,14 +46,15 @@
      "pieces": []
     },
     {
-     "kind": "move-only",
+     "kind": "other",
      "about": "general",
      "text": "Says the opponent offers a draw and the player takes it.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "re-kinded"
+     "sub": "re-kinded",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

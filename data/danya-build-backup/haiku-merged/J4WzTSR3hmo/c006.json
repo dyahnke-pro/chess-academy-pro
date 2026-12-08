@@ -62,7 +62,7 @@
      ]
     },
     {
-     "kind": "principle",
+     "kind": "plan",
      "about": "general",
      "text": "Black's Be7 cannot be prevented, so apply more pressure on that bishop.",
      "moves": [
@@ -77,7 +77,9 @@
        "color": "b",
        "square": "f8"
       }
-     ]
+     ],
+     "kindWas": "principle",
+     "sweep": "rekind"
     }
    ]
   }

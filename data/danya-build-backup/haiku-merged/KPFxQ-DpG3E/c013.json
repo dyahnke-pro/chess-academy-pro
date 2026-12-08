@@ -1,1 +1,84 @@
-{"moments": [{"i": 26, "ideas": [{"kind": "evaluation", "about": "board", "text": "He says the position is a closed one.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-missed", "about": "general", "text": "He admits he allowed something, but says that is fine.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says he needs some way not to lose here.", "moves": [], "squares": [], "pieces": []}]}, {"i": 27, "ideas": [{"kind": "tactic-missed", "about": "general", "text": "He says he blundered first, though the opponent did not.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says this is a bad move, and his only chances are exposed to the king.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "He wonders whether a check is the idea, but is not sure.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "He says he must be careful and find the right move.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He does not see how the opponent wins the fight, and says that hold was not enough to win.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the position is a closed one.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He allowed it, but the position is closed, so it is fine.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "sweep": "cutoff",
+     "textWas": "He admits he allowed something, but says that is fine.",
+     "sub": "fragment-filled",
+     "kindWas": "tactic-missed"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he needs some way not to lose here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "He says he blundered first, though the opponent did not.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says this is a bad move, and his only chances are exposed to the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He wonders whether a check is the idea, but is not sure.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He says he must be careful and find the right move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He does not see how the opponent wins the fight, and says that hold was not enough to win.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

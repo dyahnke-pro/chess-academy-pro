@@ -1,1 +1,112 @@
-{"moments": [{"i": 171, "ideas": [{"kind": "move-purpose", "about": "board", "text": "b4 attacks his queen and separates it from the bishop.", "moves": ["b4"], "squares": ["b4"], "pieces": []}]}, {"i": 172, "ideas": [{"kind": "tactic-found", "about": "board", "text": "After Qxb5, White gives up the knight but takes Black's bishop on e7 with the rook.", "moves": ["Qxb5"], "squares": ["b5"], "pieces": [], "checked": "fixed"}]}, {"i": 173, "ideas": [{"kind": "evaluation", "about": "board", "text": "This is a very good position for White.", "moves": ["Rxe7"], "squares": ["e7"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "Queen to d4 threatens checkmate, now that White is ready.", "moves": ["Qd4"], "squares": ["d4"], "pieces": []}]}, {"i": 174, "ideas": [{"kind": "evaluation", "about": "board", "text": "White is in charge here.", "moves": [], "squares": [], "pieces": []}]}, {"i": 175, "ideas": []}, {"i": 176, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black plays Qc2, and the details are complicated.", "moves": ["Qc2"], "squares": ["c2"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Black is clearly on his last legs.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 171,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "b4 attacks his queen and separates it from the bishop.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 172,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "After Qxb5, White gives up the knight but takes Black's bishop on e7 with the rook.",
+     "moves": [
+      "Qxb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 173,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is a very good position for White.",
+     "moves": [
+      "Rxe7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Queen to d4 threatens checkmate, now that White is ready.",
+     "moves": [
+      "Qd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 174,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is in charge here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 175,
+   "ideas": []
+  },
+  {
+   "i": 176,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black plays Qc2, and the details are complicated.",
+     "moves": [
+      "Qc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is clearly on his last legs.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

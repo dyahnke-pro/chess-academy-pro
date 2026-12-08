@@ -1,1 +1,74 @@
-{"moments": [{"i": 105, "ideas": [{"kind": "tactic-found", "about": "try", "text": "The key move is a3, hitting the tail of the discovery.", "moves": ["a3"], "squares": ["a3"], "pieces": []}, {"kind": "habit", "about": "general", "text": "To disarm a discovered check, attack the piece giving the check, not the piece that moves.", "moves": [], "squares": [], "pieces": []}]}, {"i": 106, "ideas": [{"kind": "tactic-found", "about": "try", "text": "Once the bishop moves, the rook is poorly defended, so Bh6 after Qe7 becomes possible.", "moves": ["Bh6", "Qe7"], "squares": ["h6", "e7"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Bb4 is wrong because it gives up the attack on the knight.", "moves": ["Bb4"], "squares": ["b4"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Keep the bishop on b2 so you can take the knight; the move is Nb3.", "moves": ["Nb3"], "squares": ["b3"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The key move is a3, hitting the tail of the discovery.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "To disarm a discovered check, attack the piece giving the check, not the piece that moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Once the bishop moves, the rook is poorly defended, so Bh6 after Qe7 becomes possible.",
+     "moves": [
+      "Bh6",
+      "Qe7"
+     ],
+     "squares": [
+      "h6",
+      "e7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bb4 is wrong because it gives up the attack on the knight.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Keep the bishop on b2 so you can take the knight; the move is Nb3.",
+     "moves": [
+      "Nb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

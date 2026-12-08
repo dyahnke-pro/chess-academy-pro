@@ -48,7 +48,7 @@
    "i": 81,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "try",
      "text": "Knight takes on e4 is the simplest route, but a rook on g6 is the stronger fork.",
      "moves": [
@@ -59,7 +59,9 @@
       "e4",
       "g6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",

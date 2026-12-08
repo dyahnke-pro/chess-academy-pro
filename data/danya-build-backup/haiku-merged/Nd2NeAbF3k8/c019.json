@@ -1,1 +1,117 @@
-{"moments": [{"i": 85, "ideas": [{"kind": "principle", "about": "general", "text": "Black has to develop the bishop sooner or later, and delaying development is not possible here.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "general", "text": "Playing e6 and then developing the other bishop only blocks the bishop in, and White's big centre makes this worse.", "moves": ["e6"], "squares": ["e6"], "pieces": []}, {"kind": "move-purpose", "about": "general", "text": "He calls this a cat-and-mouse game, where White waits and Black has to commit.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "The move he means has no downsides for White.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 86, "ideas": [{"kind": "principle", "about": "general", "text": "Develop your other pieces first, and play the knight to f3 only after Black's bishop has come out.", "moves": ["Bf5", "Nf3"], "squares": ["f5", "f3"], "pieces": [{"piece": "B", "color": "b", "square": "f5"}]}, {"kind": "principle", "about": "general", "text": "Common technique: keep your plan ready, and when the opponent makes the move you wanted, you do what you wanted, having made them lose a tempo.", "moves": [], "squares": [], "pieces": []}]}, {"i": 87, "ideas": [{"kind": "king-safety", "about": "general", "text": "Both sides are about to castle.", "moves": [], "squares": [], "pieces": []}]}, {"i": 88, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black's a5 is a big mistake.", "moves": ["a5"], "squares": ["a5"], "pieces": [{"piece": "P", "color": "b", "square": "a5"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Black has to develop the bishop sooner or later, and delaying development is not possible here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Playing e6 and then developing the other bishop only blocks the bishop in, and White's big centre makes this worse.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He calls this a cat-and-mouse game, where White waits and Black has to commit.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The move he means has no downsides for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Develop your other pieces first, and play the knight to f3 only after Black's bishop has come out.",
+     "moves": [
+      "Bf5",
+      "Nf3"
+     ],
+     "squares": [
+      "f5",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Common technique: keep your plan ready, and when the opponent makes the move you wanted, you do what you wanted, having made them lose a tempo.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Both sides are about to castle.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's a5 is a big mistake.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "a5"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

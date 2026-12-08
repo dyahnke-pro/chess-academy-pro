@@ -1,1 +1,203 @@
-{"moments": [{"i": 45, "ideas": [{"kind": "threat-answered", "about": "board", "text": "White is not really threatening e4: Black has defended it three times and White attacks it only twice.", "moves": ["e4"], "squares": ["e4"], "pieces": [{"piece": "P", "color": "w", "square": "e4"}], "checked": "fixed"}, {"kind": "king-safety", "about": "board", "text": "Says castling is the next step for Black.", "moves": ["O-O"], "squares": ["g8"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 46, "ideas": [{"kind": "plan", "about": "try", "text": "c5 is the next idea, if White gives the chance.", "moves": ["c5"], "squares": ["c5"], "pieces": []}]}, {"i": 47, "ideas": []}, {"i": 48, "ideas": [{"kind": "move-purpose", "about": "board", "text": "h6 was played exactly so the bishop could go to h7.", "moves": ["h6", "Bh7"], "squares": ["h6", "h7"], "pieces": [{"piece": "P", "color": "b", "square": "h6"}, {"piece": "B", "color": "b", "square": "h7"}]}]}, {"i": 49, "ideas": [{"kind": "evaluation", "about": "board", "text": "e4 is a legitimate idea, but it will not serve White too well in this position.", "moves": ["e4"], "squares": ["e4"], "pieces": [{"piece": "P", "color": "w", "square": "e4"}]}, {"kind": "plan", "about": "board", "text": "e4 opens up the centre.", "moves": ["e4"], "squares": ["e4", "d5"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "Black has many appealing options, and the simplest is to take everything on e4.", "moves": [], "squares": ["e4"], "pieces": []}, {"kind": "weakness", "about": "try", "text": "Once the bishop is gone, White's king is a little weak.", "moves": [], "squares": [], "pieces": []}]}, {"i": 50, "ideas": [{"kind": "weakness", "about": "board", "text": "The knight on h4 is vulnerable, and its capture would ruin White's pawn structure.", "moves": ["Bxh4"], "squares": ["h4"], "pieces": [{"piece": "N", "color": "w", "square": "h4"}]}, {"kind": "tactic-found", "about": "try", "text": "Bxh4 has to be considered.", "moves": ["Bxh4"], "squares": ["h4"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Black's knight taking on e4 is the clever idea.", "moves": ["Nxe4"], "squares": ["e4"], "pieces": [{"piece": "N", "color": "b", "square": "f6"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "White is not really threatening e4: Black has defended it three times and White attacks it only twice.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Says castling is the next step for Black.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "c5 is the next idea, if White gives the chance.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": []
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "h6 was played exactly so the bishop could go to h7.",
+     "moves": [
+      "h6",
+      "Bh7"
+     ],
+     "squares": [
+      "h6",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "h6"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "e4 is a legitimate idea, but it will not serve White too well in this position.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "e4 opens up the centre.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4",
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black has many appealing options, and the simplest is to take everything on e4.",
+     "moves": [],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Once the bishop is gone, White's king is a little weak.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "weakness",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The knight on h4 is vulnerable, and its capture would ruin White's pawn structure.",
+     "moves": [
+      "Bxh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "h4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bxh4 has to be considered.",
+     "moves": [
+      "Bxh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black's knight taking on e4 is the clever idea.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

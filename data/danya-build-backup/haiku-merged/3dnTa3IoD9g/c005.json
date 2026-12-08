@@ -4,7 +4,7 @@
    "i": 26,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "He says the bishop drops back to e2, and the knight goes to c6.",
      "moves": [
@@ -20,7 +20,9 @@
        "square": "e2"
       }
      ],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -89,7 +91,7 @@
    "i": 31,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "evaluation",
      "about": "board",
      "text": "c3 is really good for White.",
      "moves": [
@@ -104,7 +106,9 @@
        "color": "w",
        "square": "c3"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   }

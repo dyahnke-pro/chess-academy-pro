@@ -112,7 +112,7 @@
      "pieces": []
     },
     {
-     "kind": "piece-square",
+     "kind": "threat-made",
      "about": "try",
      "text": "Says Black's b5 pushes the bishop away from b5.",
      "moves": [
@@ -123,7 +123,9 @@
       "b7"
      ],
      "pieces": [],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "piece-square",
+     "sweep": "rekind"
     }
    ]
   }

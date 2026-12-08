@@ -1,1 +1,137 @@
-{"moments": [{"i": 65, "ideas": []}, {"i": 66, "ideas": [{"kind": "plan", "about": "board", "text": "With the queen settled on c7, White starts picking off Black's pawns one after another.", "moves": ["Qc7"], "squares": ["c7", "a7", "b7", "f7", "g7"], "pieces": [{"piece": "Q", "color": "w", "square": "c7"}]}]}, {"i": 67, "ideas": [{"kind": "plan", "about": "board", "text": "The order of the pawn captures does not matter.", "moves": [], "squares": ["b5", "a7", "f7", "g7"], "pieces": [{"piece": "Q", "color": "w", "square": "c7"}], "checked": "fixed"}]}, {"i": 68, "ideas": [{"kind": "plan", "about": "board", "text": "Every remaining pawn is fair game now, so he simply keeps collecting them.", "moves": ["Nxb5"], "squares": ["b5"], "pieces": [{"piece": "N", "color": "w", "square": "b5"}]}]}, {"i": 69, "ideas": [{"kind": "move-purpose", "about": "board", "text": "He is looking for the next capture that also keeps the h2 pawn guarded.", "moves": [], "squares": ["h2", "a6"], "pieces": [{"piece": "Q", "color": "w", "square": "c7"}, {"piece": "R", "color": "b", "square": "h6"}]}]}, {"i": 70, "ideas": [{"kind": "plan", "about": "board", "text": "He says to go back to c7 and start taking more of the pawns.", "moves": [], "squares": ["c7", "a6", "f7", "g7"], "pieces": [{"piece": "Q", "color": "w", "square": "c7"}], "checked": "fixed"}]}]}
+{
+ "moments": [
+  {
+   "i": 65,
+   "ideas": []
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "With the queen settled on c7, White starts picking off Black's pawns one after another.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "c7",
+      "a7",
+      "b7",
+      "f7",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The order of the pawn captures does not matter.",
+     "moves": [],
+     "squares": [
+      "b5",
+      "a7",
+      "f7",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c7"
+      }
+     ],
+     "checked": "fixed",
+     "kindWas": "plan",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Every remaining pawn is fair game now, so he simply keeps collecting them.",
+     "moves": [
+      "Nxb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He is looking for the next capture that also keeps the h2 pawn guarded.",
+     "moves": [],
+     "squares": [
+      "h2",
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c7"
+      },
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "h6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He says to go back to c7 and start taking more of the pawns.",
+     "moves": [],
+     "squares": [
+      "c7",
+      "a6",
+      "f7",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c7"
+      }
+     ],
+     "checked": "fixed"
+    }
+   ]
+  }
+ ]
+}

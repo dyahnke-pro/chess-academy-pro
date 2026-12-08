@@ -4,7 +4,7 @@
    "i": 210,
    "ideas": [
     {
-     "kind": "threat-made",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Bishop to d3 is tempting, but it is only a one-move threat.",
      "moves": [
@@ -19,7 +19,9 @@
        "color": "b",
        "square": "b5"
       }
-     ]
+     ],
+     "kindWas": "threat-made",
+     "sweep": "rekind"
     }
    ]
   },

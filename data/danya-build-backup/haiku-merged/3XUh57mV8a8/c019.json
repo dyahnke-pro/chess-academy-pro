@@ -19,12 +19,14 @@
    "i": 114,
    "ideas": [
     {
-     "kind": "weakness",
+     "kind": "king-safety",
      "about": "board",
      "text": "Black has pushed many pawns in front of the king; this is a classic situation.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "weakness",
+     "sweep": "rekind"
     },
     {
      "kind": "practical",
@@ -35,7 +37,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "After Be2, Black can play Nxd4.",
      "moves": [
@@ -47,7 +49,9 @@
       "d4"
      ],
      "pieces": [],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

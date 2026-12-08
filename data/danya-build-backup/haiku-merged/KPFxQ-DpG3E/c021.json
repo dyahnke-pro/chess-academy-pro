@@ -1,1 +1,98 @@
-{"moments": [{"i": 63, "ideas": [{"kind": "evaluation", "about": "general", "text": "He says the game was topsy-turvy, though he thinks the job is done.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says this opponent is not the same in bullet as in blitz.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says he grabbed a pawn, which allows counterplay.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "board", "text": "He cannot find a move that brings all his pieces into the game.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He says the opponent's winning pace is off the charts.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "He says the opponent had a very unpleasant move with Nc4.", "moves": ["Nc4"], "squares": ["c4"], "pieces": []}]}, {"i": 64, "ideas": [{"kind": "practical", "about": "general", "text": "He says it would have been annoying if the opponent had used a minute on the clock there.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says someone plays a move like Bxd8 in these spots, about once per tournament.", "moves": ["Bxd8"], "squares": ["d8"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the game was topsy-turvy, though he thinks the job is done.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says this opponent is not the same in bullet as in blitz.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he grabbed a pawn, which allows counterplay.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He cannot find a move that brings all his pieces into the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the opponent's winning pace is off the charts.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "He says the opponent had a very unpleasant move with Nc4.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says it would have been annoying if the opponent had used a minute on the clock there.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says someone plays a move like Bxd8 in these spots, about once per tournament.",
+     "moves": [
+      "Bxd8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

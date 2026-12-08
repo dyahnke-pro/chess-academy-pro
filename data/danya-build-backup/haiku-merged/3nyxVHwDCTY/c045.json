@@ -37,12 +37,14 @@
    "i": 168,
    "ideas": [
     {
-     "kind": "history",
+     "kind": "other",
      "about": "general",
      "text": "He is showing the variation he used over the board until he became an IM, which brought him a lot of success.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
     },
     {
      "kind": "practical",

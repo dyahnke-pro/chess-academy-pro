@@ -1,1 +1,117 @@
-{"moments": [{"i": 43, "ideas": [{"kind": "plan", "about": "board", "text": "Stacking rooks on the d-file maintains pressure on the d6 knight.", "moves": ["Rd3"], "squares": ["d3", "d6"], "pieces": [], "boardCheck": "needs-screen"}]}, {"i": 44, "ideas": [{"kind": "plan", "about": "board", "text": "The rook can lift to g3 for threats, while the rooks double on d1 to trade queens.", "moves": ["Rg3", "Nf6"], "squares": ["g3", "f6"], "pieces": [], "boardCheck": "needs-screen"}]}, {"i": 45, "ideas": [{"kind": "practical", "about": "general", "text": "This is not a straightforward win, since the opponent defends very well.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Playing the queen move earlier was another option.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "White is a pawn up, though the game is not yet a straightforward win.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 46, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Qb4 was the other square, but Qa3 is protected by a pawn.", "moves": ["Qb4", "Qa3"], "squares": ["a3", "b4"], "pieces": []}, {"kind": "tactic-found", "about": "board", "text": "After g6, Nf6+ would fork the king and the rook on d7.", "moves": ["g6", "Nf6+"], "squares": ["f6", "d7"], "pieces": [], "checked": "fixed"}, {"kind": "principle", "about": "general", "text": "Long pressure makes an opponent play irrational moves like this one.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Stacking rooks on the d-file maintains pressure on the d6 knight.",
+     "moves": [
+      "Rd3"
+     ],
+     "squares": [
+      "d3",
+      "d6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The rook can lift to g3 for threats, while the rooks double on d1 to trade queens.",
+     "moves": [
+      "Rg3",
+      "Nf6"
+     ],
+     "squares": [
+      "g3",
+      "f6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This is not a straightforward win, since the opponent defends very well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Playing the queen move earlier was another option.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is a pawn up, though the game is not yet a straightforward win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qb4 was the other square, but Qa3 is protected by a pawn.",
+     "moves": [
+      "Qb4",
+      "Qa3"
+     ],
+     "squares": [
+      "a3",
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "After g6, Nf6+ would fork the king and the rook on d7.",
+     "moves": [
+      "g6",
+      "Nf6+"
+     ],
+     "squares": [
+      "f6",
+      "d7"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Long pressure makes an opponent play irrational moves like this one.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

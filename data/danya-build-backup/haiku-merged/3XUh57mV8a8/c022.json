@@ -1,1 +1,86 @@
-{"moments": [{"i": 120, "ideas": [{"kind": "plan", "about": "try", "text": "Bishop to d6 then d5, or Be6 to grind on the queenside.", "moves": ["Bd6", "d5", "Be6"], "squares": ["d6", "d5", "e6"], "pieces": []}, {"kind": "weakness", "about": "board", "text": "After the bishop trade, White no longer touches c7.", "moves": [], "squares": ["c7"], "pieces": []}, {"kind": "plan", "about": "general", "text": "Black can create a passed pawn later in the endgame.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He thinks this is a win for Black and that White cannot draw.", "moves": [], "squares": [], "pieces": []}]}, {"i": 121, "ideas": [{"kind": "evaluation", "about": "board", "text": "He thinks it is a win for Black, but wants to check the engine.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "The f4 check is a big mistake for White.", "moves": ["f4"], "squares": ["f4"], "pieces": []}, {"kind": "principle", "about": "general", "text": "White's only chance is to keep the king central and stop a passed pawn.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop to d6 then d5, or Be6 to grind on the queenside.",
+     "moves": [
+      "Bd6",
+      "d5",
+      "Be6"
+     ],
+     "squares": [
+      "d6",
+      "d5",
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "After the bishop trade, White no longer touches c7.",
+     "moves": [],
+     "squares": [
+      "c7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black can create a passed pawn later in the endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He thinks this is a win for Black and that White cannot draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He thinks it is a win for Black, but wants to check the engine.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The f4 check is a big mistake for White.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "White's only chance is to keep the king central and stop a passed pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

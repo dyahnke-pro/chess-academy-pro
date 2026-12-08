@@ -1,1 +1,86 @@
-{"moments": [{"i": 125, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says he played queen e6 to cover the diagonal once and for all, so the rook could move to d8.", "moves": ["Qe6", "Rd8"], "squares": ["e6", "d8"], "pieces": []}, {"kind": "why-not-move", "about": "general", "text": "Says he did not want to give up the d3 pawn in exchange, since he was supposed to win it.", "moves": [], "squares": ["d3"], "pieces": []}, {"kind": "decision-weight", "about": "general", "text": "Says his resources were getting stretched after White's bishop move, so he played b4 and doubled his rooks.", "moves": ["b4"], "squares": ["b4"], "pieces": []}]}, {"i": 126, "ideas": [{"kind": "principle", "about": "general", "text": "Says the position is more closed, so a fork on d3 with a rook move is good for Black.", "moves": ["Rxd3"], "squares": ["d3"], "pieces": []}, {"kind": "plan", "about": "general", "text": "Says the d4 push by White highlights the secondary problem with the move f6.", "moves": ["d4", "f6"], "squares": ["d4"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Says he starts with the broad picture of what the game revolves around, before the details.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says he played queen e6 to cover the diagonal once and for all, so the rook could move to d8.",
+     "moves": [
+      "Qe6",
+      "Rd8"
+     ],
+     "squares": [
+      "e6",
+      "d8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Says he did not want to give up the d3 pawn in exchange, since he was supposed to win it.",
+     "moves": [],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says his resources were getting stretched after White's bishop move, so he played b4 and doubled his rooks.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says the position is more closed, so a fork on d3 with a rook move is good for Black.",
+     "moves": [
+      "Rxd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "sweep": "ambiguous:evaluation"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the d4 push by White highlights the secondary problem with the move f6.",
+     "moves": [
+      "d4",
+      "f6"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says he starts with the broad picture of what the game revolves around, before the details.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

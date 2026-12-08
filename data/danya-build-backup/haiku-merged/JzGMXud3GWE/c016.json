@@ -1,1 +1,85 @@
-{"moments": [{"i": 44, "ideas": [{"kind": "practical", "about": "general", "text": "These 2600-rated opponents are not bad, and they can find moves, so these wins are not walkovers.", "moves": [], "squares": [], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "He says Nxd5 is a threat here, and the opponent finds the right move.", "moves": ["Nxd5"], "squares": ["d5"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He says the endgame is good for White.", "moves": [], "squares": [], "pieces": []}]}, {"i": 45, "ideas": [{"kind": "practical", "about": "general", "text": "He says he would never have resigned, so he does not see why people yell at opponents not to resign.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "board", "text": "He says he had Anastasia's mate and Boden's mate available in one.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says he is winning, and this is a grind to finish it.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He thinks that move ends the game.", "moves": [], "squares": [], "pieces": []}, {"kind": "trade", "about": "board", "text": "He considers a knight move, but prefers to keep the pieces on the board.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "These 2600-rated opponents are not bad, and they can find moves, so these wins are not walkovers.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "He says Nxd5 is a threat here, and the opponent finds the right move.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the endgame is good for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he would never have resigned, so he does not see why people yell at opponents not to resign.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He says he had Anastasia's mate and Boden's mate available in one.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he is winning, and this is a grind to finish it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He thinks that move ends the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "He considers a knight move, but prefers to keep the pieces on the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

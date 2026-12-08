@@ -75,19 +75,23 @@
    "i": 38,
    "ideas": [
     {
-     "kind": "threat-made",
+     "kind": "habit",
      "about": "board",
-     "text": "Black's bishop move threatens to take something.",
+     "text": "His suspicion of Bf6 comes from a standard tactical trope: e5 is the shot to keep in your pocket in such positions.",
      "moves": [
       "Bf6"
      ],
      "squares": [
       "f6"
      ],
-     "pieces": []
+     "pieces": [],
+     "sweep": "cutoff",
+     "textWas": "Black's bishop move threatens to take something.",
+     "sub": "fragment-filled",
+     "kindWas": "threat-made"
     },
     {
-     "kind": "move-purpose",
+     "kind": "threat-answered",
      "about": "board",
      "text": "He answered the threat with Bd2.",
      "moves": [
@@ -102,7 +106,9 @@
        "color": "w",
        "square": "d2"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

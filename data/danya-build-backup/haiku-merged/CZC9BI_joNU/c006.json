@@ -1,1 +1,121 @@
-{"moments": [{"i": 36, "ideas": [{"kind": "plan", "about": "general", "text": "Offering trades would make the winning process easier, and he asks for a solid move.", "moves": [], "squares": [], "pieces": []}]}, {"i": 37, "ideas": []}, {"i": 38, "ideas": [{"kind": "trade", "about": "board", "text": "Black checks with the rook on e1, and he likes the idea of trading rooks.", "moves": ["Rxe1+"], "squares": ["e1"], "pieces": [{"piece": "r", "color": "b", "square": "e1"}]}]}, {"i": 39, "ideas": []}, {"i": 40, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Black takes the pawn on c3 with the bishop.", "moves": ["Bxc3"], "squares": ["c3"], "pieces": [{"piece": "b", "color": "b", "square": "c3"}]}, {"kind": "king-safety", "about": "board", "text": "The rook on a8 is a back-rank threat he wants White to check for.", "moves": [], "squares": ["a8"], "pieces": [{"piece": "r", "color": "b", "square": "a8"}]}, {"kind": "king-safety", "about": "board", "text": "He would make luft too, but says it is not needed as long as the rook on a8 is seen.", "moves": [], "squares": ["a8"], "pieces": [{"piece": "r", "color": "b", "square": "a8"}], "checked": "added-by-checker"}, {"kind": "habit", "about": "board", "text": "Check the back rank carefully, or the king gets checkmated.", "moves": [], "squares": ["a8"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 41, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Offering trades would make the winning process easier, and he asks for a solid move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": []
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black checks with the rook on e1, and he likes the idea of trading rooks.",
+     "moves": [
+      "Rxe1+"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "r",
+       "color": "b",
+       "square": "e1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": []
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black takes the pawn on c3 with the bishop.",
+     "moves": [
+      "Bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "b",
+       "color": "b",
+       "square": "c3"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The rook on a8 is a back-rank threat he wants White to check for.",
+     "moves": [],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [
+      {
+       "piece": "r",
+       "color": "b",
+       "square": "a8"
+      }
+     ]
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "He would make luft too, but says it is not needed as long as the rook on a8 is seen.",
+     "moves": [],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [
+      {
+       "piece": "r",
+       "color": "b",
+       "square": "a8"
+      }
+     ],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "habit",
+     "about": "board",
+     "text": "Check the back rank carefully, or the king gets checkmated.",
+     "moves": [],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": []
+  }
+ ]
+}

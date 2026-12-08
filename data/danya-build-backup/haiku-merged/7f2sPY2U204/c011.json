@@ -1,1 +1,116 @@
-{"moments": [{"i": 62, "ideas": [{"kind": "threat-made", "about": "try", "text": "The idea gives a direct avenue to White's king.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "He calls this the most classical mate in history.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "general", "text": "He says he will show why he did not take the rook, and the purpose of Qh4.", "moves": ["Qh4"], "squares": ["h4"], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He will show a game against a very strong player.", "moves": [], "squares": [], "pieces": []}]}, {"i": 63, "ideas": [{"kind": "other-game", "about": "general", "text": "This was his July 2020 match game against Duda.", "moves": [], "squares": [], "pieces": []}, {"kind": "opening-name", "about": "general", "text": "He says the line is the one with King to h1.", "moves": ["Kh1"], "squares": ["h1"], "pieces": []}, {"kind": "history", "about": "general", "text": "He calls the knight to a6 a rare line he experimented with.", "moves": ["Na6"], "squares": ["a6"], "pieces": []}, {"kind": "tactic-missed", "about": "general", "text": "Duda missed the same idea that was applied in that game.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "That game was almost identical to the one just played, with the same moves.", "moves": ["Qd2", "Bb5", "Rfd1"], "squares": [], "pieces": []}, {"kind": "pawn-break", "about": "general", "text": "The f4 push is playable in that line, he says.", "moves": ["f4"], "squares": ["f4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The idea gives a direct avenue to White's king.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He calls this the most classical mate in history.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he will show why he did not take the rook, and the purpose of Qh4.",
+     "moves": [
+      "Qh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He will show a game against a very strong player.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "This was his July 2020 match game against Duda.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He says the line is the one with King to h1.",
+     "moves": [
+      "Kh1"
+     ],
+     "squares": [
+      "h1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "He calls the knight to a6 a rare line he experimented with.",
+     "moves": [
+      "Na6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "Duda missed the same idea that was applied in that game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "That game was almost identical to the one just played, with the same moves.",
+     "moves": [
+      "Qd2",
+      "Bb5",
+      "Rfd1"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "pawn-break",
+     "about": "general",
+     "text": "The f4 push is playable in that line, he says.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

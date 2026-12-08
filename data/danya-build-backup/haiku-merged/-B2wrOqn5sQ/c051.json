@@ -12,12 +12,14 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "endgame-technique",
      "about": "general",
      "text": "Says shift the bishop along the diagonal and do nothing else.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "decision-weight",

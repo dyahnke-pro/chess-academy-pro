@@ -1,1 +1,105 @@
-{"moments": [{"i": 95, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says Bg5 check is the move to play, because it wins.", "moves": ["Bg5+"], "squares": ["g5", "e8"], "pieces": [{"piece": "B", "color": "w", "square": "g5"}], "checked": "fixed"}, {"kind": "habit", "about": "general", "text": "Says before a discovered check, look at every possible discovered check.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "Says the Danish has been very successful, because people struggle with it.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "board", "text": "Says many players would take on c5 automatically, but he stops to ask what is best.", "moves": ["Bxc5"], "squares": ["c5"], "pieces": [], "checked": "added-by-checker"}, {"kind": "evaluation", "about": "try", "text": "Says the move leads to resignation.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 96, "ideas": [{"kind": "evaluation", "about": "board", "text": "Says Black is already in very big trouble, maybe.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Says Bc5 instead raises whether White can play Qd5.", "moves": ["Bc5", "Qd5"], "squares": ["c5", "d5"], "pieces": []}, {"kind": "practical", "about": "general", "text": "Says the Danish is a really fun opening to play.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Bg5 check is the move to play, because it wins.",
+     "moves": [
+      "Bg5+"
+     ],
+     "squares": [
+      "g5",
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g5"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says before a discovered check, look at every possible discovered check.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the Danish has been very successful, because people struggle with it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "board",
+     "text": "Says many players would take on c5 automatically, but he stops to ask what is best.",
+     "moves": [
+      "Bxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says the move leads to resignation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black is already in very big trouble, maybe.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Bc5 instead raises whether White can play Qd5.",
+     "moves": [
+      "Bc5",
+      "Qd5"
+     ],
+     "squares": [
+      "c5",
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says the Danish is a really fun opening to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

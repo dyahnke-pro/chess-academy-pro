@@ -1,1 +1,94 @@
-{"moments": [{"i": 216, "ideas": [{"kind": "decision-weight", "about": "board", "text": "He judges the simplest option to be far the best, though he does not name it yet.", "moves": [], "squares": [], "pieces": []}]}, {"i": 217, "ideas": []}, {"i": 218, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Bxe4 takes a free pawn and makes space for the queen.", "moves": ["Bxe4"], "squares": ["e4"], "pieces": [{"piece": "B", "color": "b", "square": "e4"}]}]}, {"i": 219, "ideas": [{"kind": "move-purpose", "about": "board", "text": "The queen goes over to the kingside, as the streamer intended.", "moves": ["Qf3"], "squares": ["f3"], "pieces": [{"piece": "Q", "color": "b", "square": "f3"}], "checked": "fixed"}]}, {"i": 220, "ideas": [{"kind": "evaluation", "about": "general", "text": "He sums the game up as a brief kingside attack with a rook on c2, and calls it a nice game.", "moves": ["Rxe4", "Qxe4"], "squares": ["c2"], "pieces": []}]}, {"i": 221, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 216,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The simplest by far is to grab the free pawn and make room for the queen: Bxe4 and swing it over.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "textWas": "He judges the simplest option to be far the best, though he does not name it yet.",
+     "sub": "fragment-filled"
+    }
+   ]
+  },
+  {
+   "i": 217,
+   "ideas": []
+  },
+  {
+   "i": 218,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bxe4 takes a free pawn and makes space for the queen.",
+     "moves": [
+      "Bxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 219,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The queen goes over to the kingside, as the streamer intended.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f3"
+      }
+     ],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 220,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He sums the game up as a brief kingside attack with a rook on c2, and calls it a nice game.",
+     "moves": [
+      "Rxe4",
+      "Qxe4"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 221,
+   "ideas": []
+  }
+ ]
+}

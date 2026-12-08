@@ -1,1 +1,77 @@
-{"moments": [{"i": 78, "ideas": [{"kind": "evaluation", "about": "board", "text": "Says this position is winning, but asks whether he can win it quickly.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "Considers Nb5 to create some tactics and try to win.", "moves": ["Nb5"], "squares": ["b5"], "pieces": [{"piece": "N", "color": "w", "square": "c3"}]}, {"kind": "other-game", "about": "general", "text": "Says he lost an earlier game to Amman.", "moves": [], "squares": [], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "habit", "about": "general", "text": "Blames easing off the gas while winning for that loss.", "moves": [], "squares": [], "pieces": []}]}, {"i": 79, "ideas": [{"kind": "habit", "about": "general", "text": "Says his lapse against Magnus was mostly mental.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "Says he must go for very quick wins and take some gambles.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says this position is winning, but asks whether he can win it quickly.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Considers Nb5 to create some tactics and try to win.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he lost an earlier game to Amman.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Blames easing off the gas while winning for that loss.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says his lapse against Magnus was mostly mental.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says he must go for very quick wins and take some gambles.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -101,12 +101,14 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "other",
      "about": "try",
      "text": "He asks the viewer to find two moves that win the bishop.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   }

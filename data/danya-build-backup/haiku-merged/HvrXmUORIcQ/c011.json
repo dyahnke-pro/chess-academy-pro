@@ -1,1 +1,170 @@
-{"moments": [{"i": 52, "ideas": [{"kind": "plan", "about": "board", "text": "Rbc8 lets the rook try to infiltrate on c2.", "moves": ["Rbc8", "Rc2"], "squares": ["c8", "c2"], "pieces": [{"piece": "R", "color": "b", "square": "c8"}]}, {"kind": "threat-answered", "about": "try", "text": "A rook lift to h3 is not a worry for Black.", "moves": ["Rh3"], "squares": ["h3"], "pieces": []}, {"kind": "habit", "about": "general", "text": "Best and worst-case test: if the opponent has a scary idea, ask what happens if you let them fully carry it out.", "moves": [], "squares": [], "pieces": []}]}, {"i": 53, "ideas": [{"kind": "move-purpose", "about": "board", "text": "White's rook lifts to h3.", "moves": ["Rh3"], "squares": ["h3"], "pieces": [{"piece": "R", "color": "w", "square": "h3"}]}, {"kind": "threat-answered", "about": "try", "text": "Queen h4 followed by Qh7 with check is not scary; Black simply answers Kf8.", "moves": ["Qh4", "Qh7", "Kf8"], "squares": ["h4", "h7", "f8"], "pieces": []}]}, {"i": 54, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Rc2 keeps activating the rook.", "moves": ["Rc2"], "squares": ["c2"], "pieces": [{"piece": "R", "color": "b", "square": "c2"}]}, {"kind": "weakness", "about": "board", "text": "White's queen on g4 is overloaded: it guards g2 and also the knight on e2.", "moves": [], "squares": ["g4", "g2", "e2"], "pieces": [{"piece": "Q", "color": "w", "square": "g4"}]}, {"kind": "threat-made", "about": "try", "text": "Nf6 is the threat.", "moves": ["Nf6"], "squares": ["f6"], "pieces": [{"piece": "N", "color": "b", "square": "e4"}]}, {"kind": "tactic-found", "about": "try", "text": "After Nf6 and Qf3, Black takes the queen, and then the knight on e2 hangs.", "moves": ["Nf6", "Qf3"], "squares": ["f6", "f3", "e2"], "pieces": [{"piece": "N", "color": "w", "square": "e2"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Rbc8 lets the rook try to infiltrate on c2.",
+     "moves": [
+      "Rbc8",
+      "Rc2"
+     ],
+     "squares": [
+      "c8",
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c8"
+      }
+     ]
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "A rook lift to h3 is not a worry for Black.",
+     "moves": [
+      "Rh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Best and worst-case test: if the opponent has a scary idea, ask what happens if you let them fully carry it out.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "White's rook lifts to h3.",
+     "moves": [
+      "Rh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Queen h4 followed by Qh7 with check is not scary; Black simply answers Kf8.",
+     "moves": [
+      "Qh4",
+      "Qh7",
+      "Kf8"
+     ],
+     "squares": [
+      "h4",
+      "h7",
+      "f8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rc2 keeps activating the rook.",
+     "moves": [
+      "Rc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c2"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's queen on g4 is overloaded: it guards g2 and also the knight on e2.",
+     "moves": [],
+     "squares": [
+      "g4",
+      "g2",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g4"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Nf6 is the threat.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nf6 and Qf3, Black takes the queen, and then the knight on e2 hangs.",
+     "moves": [
+      "Nf6",
+      "Qf3"
+     ],
+     "squares": [
+      "f6",
+      "f3",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

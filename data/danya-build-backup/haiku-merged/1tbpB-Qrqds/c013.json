@@ -1,1 +1,130 @@
-{"moments": [{"i": 43, "ideas": [{"kind": "principle", "about": "general", "text": "If you are defending a pawn, bring another piece into the game.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Rd3 is the best practical chance.", "moves": ["Rd3"], "squares": ["d3"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Rd3 prepares to lift the rook to g3, which puts all the pieces on the king side.", "moves": ["Rd3", "Rg3"], "squares": ["d3", "g3"], "pieces": []}, {"kind": "threat-made", "about": "try", "text": "Qxg2 is available for Black.", "moves": ["Qxg2"], "squares": ["g2"], "pieces": []}]}, {"i": 44, "ideas": [{"kind": "threat-made", "about": "try", "text": "This is possible but very dangerous, because queen takes f7 with check and allows a queen trade.", "moves": ["Qxg2", "Qxf7+"], "squares": ["g2", "f7"], "pieces": [], "checked": "fixed"}, {"kind": "evaluation", "about": "try", "text": "This line allows a queen trade.", "moves": [], "squares": [], "pieces": []}]}, {"i": 45, "ideas": [{"kind": "plan", "about": "try", "text": "The idea he spoke of still persists even after Qg5+.", "moves": ["Qg5+"], "squares": ["g5"], "pieces": []}, {"kind": "plan", "about": "board", "text": "White's only chance is to somehow use the knight.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}]}, {"i": 46, "ideas": [{"kind": "plan", "about": "try", "text": "Get the knight to one of Black's weak squares, perhaps d6.", "moves": [], "squares": ["d6"], "pieces": []}]}, {"i": 47, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "If you are defending a pawn, bring another piece into the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Rd3 is the best practical chance.",
+     "moves": [
+      "Rd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rd3 prepares to lift the rook to g3, which puts all the pieces on the king side.",
+     "moves": [
+      "Rd3",
+      "Rg3"
+     ],
+     "squares": [
+      "d3",
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Qxg2 is available for Black.",
+     "moves": [
+      "Qxg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "This is possible but very dangerous, because queen takes f7 with check and allows a queen trade.",
+     "moves": [
+      "Qxg2",
+      "Qxf7+"
+     ],
+     "squares": [
+      "g2",
+      "f7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "threat-made",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "This line allows a queen trade.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The idea he spoke of still persists even after Qg5+.",
+     "moves": [
+      "Qg5+"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White's only chance is to somehow use the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Get the knight to one of Black's weak squares, perhaps d6.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": []
+  }
+ ]
+}

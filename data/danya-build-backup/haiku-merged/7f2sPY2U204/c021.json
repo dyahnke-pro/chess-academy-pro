@@ -14,10 +14,12 @@
     {
      "kind": "threat-made",
      "about": "general",
-     "text": "He says White is threatening a knight move, but the sentence is cut off.",
+     "text": "Completely winning with every piece in play, the knight threat can hardly be stopped; he keeps the strong bishop and takes the other rook.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "textWas": "He says White is threatening a knight move, but the sentence is cut off.",
+     "sub": "fragment-filled"
     }
    ]
   },
@@ -111,12 +113,14 @@
      "sub": "meta"
     },
     {
-     "kind": "habit",
+     "kind": "other",
      "about": "general",
      "text": "He asks viewers to propose an approach to winning the game.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "habit",
+     "sweep": "rekind"
     }
    ]
   },

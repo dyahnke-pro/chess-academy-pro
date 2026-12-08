@@ -62,17 +62,18 @@
      "pieces": []
     },
     {
-     "kind": "other",
+     "kind": "tactic-found",
      "about": "general",
-     "text": "He says there is a way to win material here, and then the sentence is cut off.",
+     "text": "Instead of the natural Bd6, patience finds a way to win material: e5, hitting the bishop.",
      "moves": [],
      "squares": [],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "fragment-filled",
+     "textWas": "He says there is a way to win material here, and then the sentence is cut off."
     },
     {
-     "kind": "move-purpose",
+     "kind": "other",
      "about": "try",
      "text": "After Bf4, the opponent clearly expected Black's d5.",
      "moves": [
@@ -84,7 +85,9 @@
       "d5"
      ],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -92,7 +95,7 @@
    "i": 26,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "threat-made",
      "about": "try",
      "text": "He expects White to play e5 here, hitting the piece on the board.",
      "moves": [
@@ -101,7 +104,9 @@
      "squares": [
       "e5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   }

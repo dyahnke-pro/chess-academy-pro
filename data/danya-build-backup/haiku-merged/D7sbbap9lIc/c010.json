@@ -6,7 +6,7 @@
     {
      "kind": "other",
      "about": "board",
-     "text": "He declines to comment on this exchange.",
+     "text": "He skips commenting on the exchange and plays Rhg1.",
      "moves": [
       "Rxe1+"
      ],
@@ -15,7 +15,8 @@
      ],
      "pieces": [],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "meta",
+     "textWas": "He declines to comment on this exchange."
     }
    ]
   },

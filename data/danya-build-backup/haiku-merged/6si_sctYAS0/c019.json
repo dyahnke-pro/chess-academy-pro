@@ -1,1 +1,116 @@
-{"moments": [{"i": 76, "ideas": [{"kind": "tactic-found", "about": "general", "text": "Says many players castle here, and that loses the game on the spot.", "moves": ["O-O"], "squares": ["g8", "h7"], "pieces": []}]}, {"i": 77, "ideas": [{"kind": "tactic-found", "about": "board", "text": "Calls Bxh7+ a classic instance of the Greek gift.", "moves": ["Bxh7"], "squares": ["h7"], "pieces": [{"piece": "B", "color": "w", "square": "h7"}]}]}, {"i": 78, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Notes Black's king takes the bishop on h7.", "moves": ["Kxh7"], "squares": ["h7"], "pieces": [{"piece": "K", "color": "b", "square": "h7"}]}]}, {"i": 79, "ideas": [{"kind": "tactic-found", "about": "try", "text": "Says Ng5+ is the follow-up check, with Kg6 and Qg4 to come, and that this wins plenty of games.", "moves": ["Ng5", "Kg6", "Qg4"], "squares": ["g5", "g6", "g4"], "pieces": [{"piece": "N", "color": "w", "square": "g5"}]}]}, {"i": 80, "ideas": [{"kind": "threat-answered", "about": "try", "text": "Says Black does not need to fall for the Greek gift.", "moves": [], "squares": [], "pieces": []}]}, {"i": 81, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Says many players castle here, and that loses the game on the spot.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g8",
+      "h7"
+     ],
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Calls Bxh7+ a classic instance of the Greek gift.",
+     "moves": [
+      "Bxh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "h7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Notes Black's king takes the bishop on h7.",
+     "moves": [
+      "Kxh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "h7"
+      }
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says Ng5+ is the follow-up check, with Kg6 and Qg4 to come, and that this wins plenty of games.",
+     "moves": [
+      "Ng5",
+      "Kg6",
+      "Qg4"
+     ],
+     "squares": [
+      "g5",
+      "g6",
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says Black does not need to fall for the Greek gift.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": []
+  }
+ ]
+}

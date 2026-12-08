@@ -46,7 +46,7 @@
      ]
     },
     {
-     "kind": "move-purpose",
+     "kind": "other",
      "about": "try",
      "text": "He expects Black to settle down and play Bb7.",
      "moves": [
@@ -61,7 +61,9 @@
        "color": "b",
        "square": "c8"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -211,7 +213,7 @@
      ]
     },
     {
-     "kind": "move-purpose",
+     "kind": "other",
      "about": "try",
      "text": "He expects Black to play Nbd7.",
      "moves": [
@@ -226,7 +228,9 @@
        "color": "b",
        "square": "b8"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   }

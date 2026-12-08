@@ -1,1 +1,80 @@
-{"moments": [{"i": 18, "ideas": [{"kind": "plan", "about": "board", "text": "A6 can be played at any time, so Black saves it for a moment when it counts.", "moves": ["a6"], "squares": ["a6"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "The bishop on b5 is no real nuisance because the knight on d7 is well defended.", "moves": ["Bb5"], "squares": ["b5", "d7"], "pieces": [{"piece": "B", "color": "w", "square": "b5"}, {"piece": "N", "color": "b", "square": "d7"}]}]}, {"i": 19, "ideas": [{"kind": "principle", "about": "general", "text": "A threat can be stronger than its execution, so keeping tension is often better.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "In some positions the bishop on b5 is a misplaced piece.", "moves": ["Bb5"], "squares": ["b5"], "pieces": [{"piece": "B", "color": "w", "square": "b5"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "A6 can be played at any time, so Black saves it for a moment when it counts.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "The bishop on b5 is no real nuisance because the knight on d7 is well defended.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5",
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A threat can be stronger than its execution, so keeping tension is often better.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "In some positions the bishop on b5 is a misplaced piece.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

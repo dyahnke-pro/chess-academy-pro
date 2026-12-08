@@ -1,1 +1,195 @@
-{"moments": [{"i": 18, "ideas": [{"kind": "move-purpose", "about": "board", "text": "a5 discourages White from castling queenside.", "moves": ["a5"], "squares": ["a5"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "If White castles queenside, Black's knight on c7 would be lost.", "moves": ["O-O-O"], "squares": ["c7"], "pieces": [{"piece": "N", "color": "b", "square": "c7"}]}]}, {"i": 19, "ideas": [{"kind": "why-not-move", "about": "board", "text": "The knight route to d7 was avoided because of g5.", "moves": ["Nd7", "g5"], "squares": ["d7", "g5"], "pieces": []}]}, {"i": 20, "ideas": [{"kind": "threat-answered", "about": "board", "text": "White is not threatening anything, so Nd7 is fine.", "moves": ["Nd7"], "squares": ["d7"], "pieces": []}]}, {"i": 21, "ideas": [{"kind": "threat-answered", "about": "board", "text": "He is not worried about the attack with h4 and h5.", "moves": ["h4"], "squares": ["h4", "h5"], "pieces": []}, {"kind": "weakness", "about": "board", "text": "The knights should not stay where they are, and the bishop is blocked.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "If White plays Nf3, he wants to answer with Bg4.", "moves": ["Nf3", "Bg4"], "squares": ["f3", "g4"], "pieces": []}, {"kind": "plan", "about": "board", "text": "Next he will move the knight to c5.", "moves": ["Nc5"], "squares": ["c5"], "pieces": []}]}, {"i": 22, "ideas": [{"kind": "piece-square", "about": "board", "text": "c5 is a nice central square for the knight.", "moves": ["Nc5"], "squares": ["c5"], "pieces": [{"piece": "N", "color": "b", "square": "c5"}]}, {"kind": "threat-answered", "about": "try", "text": "b4 is not scary, because the knight can run to a4.", "moves": ["b4", "Na4"], "squares": ["b4", "a4"], "pieces": []}, {"kind": "threat-answered", "about": "try", "text": "d4 is not scary either.", "moves": ["d4"], "squares": ["d4"], "pieces": []}]}, {"i": 23, "ideas": [{"kind": "why-not-move", "about": "board", "text": "d4 is a really bad move for White.", "moves": ["d4"], "squares": ["d4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "a5 discourages White from castling queenside.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White castles queenside, Black's knight on c7 would be lost.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "The knight route to d7 was avoided because of g5.",
+     "moves": [
+      "Nd7",
+      "g5"
+     ],
+     "squares": [
+      "d7",
+      "g5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "White is not threatening anything, so Nd7 is fine.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "He is not worried about the attack with h4 and h5.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4",
+      "h5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The knights should not stay where they are, and the bishop is blocked.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "weakness",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White plays Nf3, he wants to answer with Bg4.",
+     "moves": [
+      "Nf3",
+      "Bg4"
+     ],
+     "squares": [
+      "f3",
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Next he will move the knight to c5.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "c5 is a nice central square for the knight.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c5"
+      }
+     ]
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "b4 is not scary, because the knight can run to a4.",
+     "moves": [
+      "b4",
+      "Na4"
+     ],
+     "squares": [
+      "b4",
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "d4 is not scary either.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "d4 is a really bad move for White.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

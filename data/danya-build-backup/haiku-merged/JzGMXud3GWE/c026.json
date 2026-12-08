@@ -1,1 +1,73 @@
-{"moments": [{"i": 64, "ideas": [{"kind": "practical", "about": "general", "text": "He likes steering into endgames against this opponent, because the opponent is a very tactical player.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "He wants a strong move that restricts the opponent's play.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He thinks he should still be able to win the game.", "moves": [], "squares": [], "pieces": []}]}, {"i": 65, "ideas": [{"kind": "evaluation", "about": "general", "text": "He says he was lost earlier, but this position is winning now.", "moves": [], "squares": [], "pieces": []}, {"kind": "trade", "about": "general", "text": "He suggests trading queens at the end.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He says this game dragged on much longer than it should have.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says it is rook against rook, and he should win quickly if he is accurate.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He likes steering into endgames against this opponent, because the opponent is a very tactical player.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He wants a strong move that restricts the opponent's play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He thinks he should still be able to win the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he was lost earlier, but this position is winning now.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "trade",
+     "about": "general",
+     "text": "He suggests trading queens at the end.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says this game dragged on much longer than it should have.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says it is rook against rook, and he should win quickly if he is accurate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,124 @@
-{"moments": [{"i": 72, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Bishop to c4 is a strong move, but it walks into a knight on b6 with tempo.", "moves": ["Bc4", "Nb6"], "squares": ["c4", "b6"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Bishop to b5 is the move he likes, because it stays out of the knight's reach.", "moves": ["Bb5"], "squares": ["b5"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Rook to f1 is a good way to reposition the rook.", "moves": ["Rf1"], "squares": ["f1"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "B4 is one of the candidate moves he lists.", "moves": ["b4"], "squares": ["b4"], "pieces": [], "checked": "added-by-checker"}, {"kind": "principle", "about": "general", "text": "Closing the centre now would undo what the earlier play was for.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 73, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Bishop to b5 builds a battery with the queen, and a7 then traps a knight on b8.", "moves": ["Bb5", "Qa4", "a7"], "squares": ["b5", "a4", "a7", "b8"], "pieces": []}, {"kind": "tactic-missed", "about": "try", "text": "The opponent has a clever idea, which he says he missed at first.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "practical", "about": "try", "text": "Black plays Bb5 now because time is short.", "moves": ["Bb5"], "squares": ["b5"], "pieces": [], "checked": "added-by-checker"}, {"kind": "principle", "about": "general", "text": "Some moves are hard to quantify, but they add pressure on the opponent.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bishop to c4 is a strong move, but it walks into a knight on b6 with tempo.",
+     "moves": [
+      "Bc4",
+      "Nb6"
+     ],
+     "squares": [
+      "c4",
+      "b6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to b5 is the move he likes, because it stays out of the knight's reach.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook to f1 is a good way to reposition the rook.",
+     "moves": [
+      "Rf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "B4 is one of the candidate moves he lists.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Closing the centre now would undo what the earlier play was for.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to b5 builds a battery with the queen, and a7 then traps a knight on b8.",
+     "moves": [
+      "Bb5",
+      "Qa4",
+      "a7"
+     ],
+     "squares": [
+      "b5",
+      "a4",
+      "a7",
+      "b8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "The opponent has a clever idea, which he says he missed at first.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "Black plays Bb5 now because time is short.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Some moves are hard to quantify, but they add pressure on the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

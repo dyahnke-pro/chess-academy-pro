@@ -4,7 +4,7 @@
    "i": 109,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "try",
      "text": "He would play gxf3 here.",
      "moves": [
@@ -13,7 +13,9 @@
      "squares": [
       "f3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",

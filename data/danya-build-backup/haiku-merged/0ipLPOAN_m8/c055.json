@@ -1,1 +1,115 @@
-{"moments": [{"i": 244, "ideas": [{"kind": "why-not-move", "about": "try", "text": "White's rook cannot go to f6 yet.", "moves": ["Rf6"], "squares": ["f6"], "pieces": [{"piece": "rook", "color": "white", "square": "f1"}]}]}, {"i": 245, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Black's rook takes the a2 pawn, which is the important next step.", "moves": ["Rxa2"], "squares": ["a2"], "pieces": [{"piece": "rook", "color": "black", "square": "a3"}], "checked": "added-by-checker"}]}, {"i": 246, "ideas": []}, {"i": 247, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Rf6 still fails because of a discovered attack that follows it.", "moves": ["Rf6"], "squares": ["f6"], "pieces": []}]}, {"i": 248, "ideas": []}, {"i": 249, "ideas": [{"kind": "plan", "about": "try", "text": "White's knight to b4 would aim at the b2 bishop, and Black calls the capture cooperative.", "moves": ["Nb4", "Nxb2"], "squares": ["b4", "b2"], "pieces": [{"piece": "knight", "color": "white", "square": "d3"}]}, {"kind": "plan", "about": "general", "text": "White wants Rf6 next, though that idea is not playable yet.", "moves": ["Rf6"], "squares": ["f6"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 244,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "White's rook cannot go to f6 yet.",
+     "moves": [
+      "Rf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "rook",
+       "color": "white",
+       "square": "f1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 245,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black's rook takes the a2 pawn, which is the important next step.",
+     "moves": [
+      "Rxa2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [
+      {
+       "piece": "rook",
+       "color": "black",
+       "square": "a3"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 246,
+   "ideas": []
+  },
+  {
+   "i": 247,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rf6 still fails because of a discovered attack that follows it.",
+     "moves": [
+      "Rf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 248,
+   "ideas": []
+  },
+  {
+   "i": 249,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White's knight to b4 would aim at the b2 bishop, and Black calls the capture cooperative.",
+     "moves": [
+      "Nb4",
+      "Nxb2"
+     ],
+     "squares": [
+      "b4",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "knight",
+       "color": "white",
+       "square": "d3"
+      }
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White wants Rf6 next, though that idea is not playable yet.",
+     "moves": [
+      "Rf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

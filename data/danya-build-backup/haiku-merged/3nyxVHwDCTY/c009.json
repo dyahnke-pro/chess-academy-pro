@@ -1,1 +1,99 @@
-{"moments": [{"i": 32, "ideas": [{"kind": "decision-weight", "about": "try", "text": "If White drops the bishop back, the simple reply is the capture on c4, though he has an alternative.", "moves": ["Ba2", "dxc4"], "squares": ["a2", "c4"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "His alternative line, with the bishop back to a2 and a knight capture on e4, would have won the game.", "moves": ["Ba2", "Nxe4"], "squares": ["a2", "e4"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Taking with the bishop to hit the knight on f3 and damage White's kingside pawns is rejected for now.", "moves": [], "squares": ["f3"], "pieces": []}]}, {"i": 33, "ideas": [{"kind": "habit", "about": "general", "text": "Keep an eye out for sudden tactics, because a king in the centre with a centre file open is a warning sign.", "moves": [], "squares": [], "pieces": []}]}, {"i": 34, "ideas": []}, {"i": 35, "ideas": [{"kind": "evaluation", "about": "try", "text": "If White had castled kingside here, Black capturing on c4 would be a mistake.", "moves": ["Nxc4"], "squares": ["c4"], "pieces": []}, {"kind": "practical", "about": "general", "text": "He is curious how many viewers would blunder by capturing on c4 in that position.", "moves": ["Nxc4"], "squares": ["c4"], "pieces": []}]}, {"i": 36, "ideas": []}]}
+{
+ "moments": [
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If White drops the bishop back, the simple reply is the capture on c4, though he has an alternative.",
+     "moves": [
+      "Ba2",
+      "dxc4"
+     ],
+     "squares": [
+      "a2",
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "His alternative line, with the bishop back to a2 and a knight capture on e4, would have won the game.",
+     "moves": [
+      "Ba2",
+      "Nxe4"
+     ],
+     "squares": [
+      "a2",
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking with the bishop to hit the knight on f3 and damage White's kingside pawns is rejected for now.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Keep an eye out for sudden tactics, because a king in the centre with a centre file open is a warning sign.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": []
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If White had castled kingside here, Black capturing on c4 would be a mistake.",
+     "moves": [
+      "Nxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is curious how many viewers would blunder by capturing on c4 in that position.",
+     "moves": [
+      "Nxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": []
+  }
+ ]
+}

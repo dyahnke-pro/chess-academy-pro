@@ -4,12 +4,14 @@
    "i": 57,
    "ideas": [
     {
-     "kind": "history",
+     "kind": "other",
      "about": "general",
      "text": "At this point he had five points from six, having lost one game in round three, and he was tired.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
     }
    ]
   },
@@ -27,12 +29,14 @@
      "sub": "opponent-read"
     },
     {
-     "kind": "history",
+     "kind": "other",
      "about": "general",
      "text": "It was his first classical game in a long time, and he feared he might forget how the pieces move, but that did not happen.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
     },
     {
      "kind": "opening-name",

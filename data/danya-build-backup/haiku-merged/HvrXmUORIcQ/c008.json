@@ -1,1 +1,146 @@
-{"moments": [{"i": 41, "ideas": []}, {"i": 42, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Bb7 gets all of Black's pieces out.", "moves": ["Bb7"], "squares": ["b7"], "pieces": [{"piece": "B", "color": "b", "square": "b7"}]}, {"kind": "evaluation", "about": "board", "text": "White's knight on e5 is a pesky piece, but not the end of the world.", "moves": [], "squares": ["e5"], "pieces": [{"piece": "N", "color": "w", "square": "e5"}]}, {"kind": "plan", "about": "try", "text": "If White plays a3, the knight drops back to d5.", "moves": ["a3", "Nd5"], "squares": ["a3", "d5"], "pieces": [{"piece": "N", "color": "b", "square": "b4"}]}, {"kind": "weakness", "about": "board", "text": "The d4 pawn is an isolated queen pawn.", "moves": [], "squares": ["d4"], "pieces": [{"piece": "P", "color": "w", "square": "d4"}]}, {"kind": "piece-square", "about": "board", "text": "d5 is an excellent blockading square in front of the isolated queen pawn.", "moves": [], "squares": ["d5", "d4"], "pieces": []}]}, {"i": 43, "ideas": [{"kind": "evaluation", "about": "board", "text": "White's queen on h3 is an ideal square.", "moves": ["Qh3"], "squares": ["h3"], "pieces": [{"piece": "Q", "color": "w", "square": "h3"}]}, {"kind": "principle", "about": "general", "text": "In this type of position you keep making active moves, looking at your pieces for what can be improved.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "board", "text": "The knight on f6 can jump to e4, which looks like an active move.", "moves": ["Ne4"], "squares": ["f6", "e4"], "pieces": [{"piece": "N", "color": "b", "square": "f6"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 41,
+   "ideas": []
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bb7 gets all of Black's pieces out.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b7"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's knight on e5 is a pesky piece, but not the end of the world.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White plays a3, the knight drops back to d5.",
+     "moves": [
+      "a3",
+      "Nd5"
+     ],
+     "squares": [
+      "a3",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b4"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The d4 pawn is an isolated queen pawn.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "d5 is an excellent blockading square in front of the isolated queen pawn.",
+     "moves": [],
+     "squares": [
+      "d5",
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "White's queen on h3 is an ideal square.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In this type of position you keep making active moves, looking at your pieces for what can be improved.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The knight on f6 can jump to e4, which looks like an active move.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "f6",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

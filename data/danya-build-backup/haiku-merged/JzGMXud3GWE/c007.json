@@ -62,20 +62,24 @@
    "i": 27,
    "ideas": [
     {
-     "kind": "tactic-found",
+     "kind": "practical",
      "about": "board",
      "text": "He calls a trick dumb, but expects it to make the opponent nervous.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He hopes the opponent makes a mistake, and says the opponent already has.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

@@ -1,1 +1,110 @@
-{"moments": [{"i": 124, "ideas": [{"kind": "principle", "about": "general", "text": "Zugzwang arises when every move you have makes your position worse.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He thinks the pawn endgame is winning for Black.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "g5 followed by g4 is the best plan here.", "moves": ["g5", "g4"], "squares": ["g5", "g4"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "The engine says Bf3 is best for White.", "moves": ["Bf3"], "squares": ["f3"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "e5 is bad, and Bb2 is the best move for White.", "moves": ["e5", "Bb2"], "squares": ["e5", "b2"], "pieces": []}]}, {"i": 125, "ideas": [{"kind": "evaluation", "about": "try", "text": "Bxg4 leads to an about-equal position.", "moves": ["Bxg4"], "squares": ["g4"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He calls White's e5 a bad move.", "moves": ["e5"], "squares": ["e5"], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "He says the computer prefers fg, which he did not want to risk.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Zugzwang arises when every move you have makes your position worse.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He thinks the pawn endgame is winning for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "g5 followed by g4 is the best plan here.",
+     "moves": [
+      "g5",
+      "g4"
+     ],
+     "squares": [
+      "g5",
+      "g4"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The engine says Bf3 is best for White.",
+     "moves": [
+      "Bf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "e5 is bad, and Bb2 is the best move for White.",
+     "moves": [
+      "e5",
+      "Bb2"
+     ],
+     "squares": [
+      "e5",
+      "b2"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bxg4 leads to an about-equal position.",
+     "moves": [
+      "Bxg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls White's e5 a bad move.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He says the computer prefers fg, which he did not want to risk.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

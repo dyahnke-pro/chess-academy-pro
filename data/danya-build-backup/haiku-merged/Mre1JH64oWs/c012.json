@@ -1,1 +1,99 @@
-{"moments": [{"i": 50, "ideas": [{"kind": "plan", "about": "board", "text": "Queen to b6 opens up lines for Black.", "moves": ["Qb6"], "squares": ["b6"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "a5 is the follow-up.", "moves": ["a5"], "squares": ["a5"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "White believes a3 stops a4, but it does not.", "moves": ["a3", "a4"], "squares": ["a3", "a4"], "pieces": []}]}, {"i": 51, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Nxb3 is too early.", "moves": ["Nxb3"], "squares": ["b3"], "pieces": []}, {"kind": "principle", "about": "general", "text": "A queen in the attack does not mean the attack works by itself.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "The a4 push is the idea he keeps returning to.", "moves": ["a4"], "squares": ["a4"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Black does not sacrifice on b4 right away, but does so a couple of moves later.", "moves": ["b4"], "squares": ["b4"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Queen to b6 opens up lines for Black.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "a5 is the follow-up.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "White believes a3 stops a4, but it does not.",
+     "moves": [
+      "a3",
+      "a4"
+     ],
+     "squares": [
+      "a3",
+      "a4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxb3 is too early.",
+     "moves": [
+      "Nxb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A queen in the attack does not mean the attack works by itself.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The a4 push is the idea he keeps returning to.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black does not sacrifice on b4 right away, but does so a couple of moves later.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,88 @@
-{"moments": [{"i": 103, "ideas": [{"kind": "evaluation", "about": "try", "text": "The engine prefers Nxe5 to d5 in this line.", "moves": ["Nxe5"], "squares": ["e5"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "After ...d5 and dxe4, Nxe4 gives White a very powerful move.", "moves": ["d5", "dxe4", "Nxe4"], "squares": ["e4"], "pieces": []}, {"kind": "history", "about": "general", "text": "The same idea appears in the old Sicilian pin variation, which nobody plays now.", "moves": [], "squares": [], "pieces": []}]}, {"i": 104, "ideas": [{"kind": "tactic-found", "about": "try", "text": "The way to refute the pin variation is e5, followed by Qg4 hitting the knight and pawn.", "moves": ["e5", "Qg4"], "squares": ["e5", "g4"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Qxg7 looks alarming because of the discovered check, but the queen only needs to be far enough away.", "moves": ["Qxg7"], "squares": ["g7"], "pieces": []}, {"kind": "threat-answered", "about": "try", "text": "If the knight moves back, c3 blocks the check.", "moves": ["c3"], "squares": ["c3"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The engine prefers Nxe5 to d5 in this line.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After ...d5 and dxe4, Nxe4 gives White a very powerful move.",
+     "moves": [
+      "d5",
+      "dxe4",
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The same idea appears in the old Sicilian pin variation, which nobody plays now.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The way to refute the pin variation is e5, followed by Qg4 hitting the knight and pawn.",
+     "moves": [
+      "e5",
+      "Qg4"
+     ],
+     "squares": [
+      "e5",
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qxg7 looks alarming because of the discovered check, but the queen only needs to be far enough away.",
+     "moves": [
+      "Qxg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If the knight moves back, c3 blocks the check.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

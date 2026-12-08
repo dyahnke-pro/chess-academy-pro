@@ -1,1 +1,76 @@
-{"moments": [{"i": 54, "ideas": [{"kind": "plan", "about": "try", "text": "Na6 followed by c5 is the route.", "moves": ["Na6", "c5"], "squares": ["a6", "c5"], "pieces": []}, {"kind": "threat-made", "about": "board", "text": "Nf4 is devastating.", "moves": ["Nf4"], "squares": ["f4"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "White should take on d3 and go Kf1 instead.", "moves": ["Kf1"], "squares": ["f1"], "pieces": []}]}, {"i": 55, "ideas": [{"kind": "threat-made", "about": "board", "text": "Bg4 pins the knight and threatens e4.", "moves": ["Bg4", "e4"], "squares": ["g4", "e4"], "pieces": []}, {"kind": "principle", "about": "general", "text": "An actionable pin is the kind of pin to look for.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Na6 followed by c5 is the route.",
+     "moves": [
+      "Na6",
+      "c5"
+     ],
+     "squares": [
+      "a6",
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Nf4 is devastating.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "White should take on d3 and go Kf1 instead.",
+     "moves": [
+      "Kf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Bg4 pins the knight and threatens e4.",
+     "moves": [
+      "Bg4",
+      "e4"
+     ],
+     "squares": [
+      "g4",
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An actionable pin is the kind of pin to look for.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

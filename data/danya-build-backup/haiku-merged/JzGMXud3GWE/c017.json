@@ -1,1 +1,141 @@
-{"moments": [{"i": 46, "ideas": [{"kind": "practical", "about": "general", "text": "He says he does not know how to play this line at all.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He says Pedro Martinez almost beat him earlier.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "general", "text": "He says premoving was a mistake, a lesson not to cut corners.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "Resist the temptation, and do not try to cut corners to win quickly.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "He considers f4, and says he is still fine.", "moves": ["f4"], "squares": ["f4"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says he is still totally fine here.", "moves": [], "squares": [], "pieces": []}, {"kind": "weakness", "about": "board", "text": "He says he gives up another pawn, which is what the opponent wants.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 47, "ideas": [{"kind": "habit", "about": "general", "text": "Against good bullet players everything is a lesson.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-missed", "about": "board", "text": "That was another terrible move, and he is now at risk of losing the game.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says the opponent takes on c4, and he will still win, though not the way he wanted.", "moves": [], "squares": ["c4"], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He calls the opponent, Salima, a good player.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "If you do not make it stressful it can just be fun, he says.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He says the position is already almost winning.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "He is trying to load up the complications here.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he does not know how to play this line at all.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says Pedro Martinez almost beat him earlier.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He says premoving was a mistake, a lesson not to cut corners.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Resist the temptation, and do not try to cut corners to win quickly.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He considers f4, and says he is still fine.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he is still totally fine here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He says he gives up another pawn, which is what the opponent wants.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Against good bullet players everything is a lesson.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "That was another terrible move, and he is now at risk of losing the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the opponent takes on c4, and he will still win, though not the way he wanted.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He calls the opponent, Salima, a good player.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "If you do not make it stressful it can just be fun, he says.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the position is already almost winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He is trying to load up the complications here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

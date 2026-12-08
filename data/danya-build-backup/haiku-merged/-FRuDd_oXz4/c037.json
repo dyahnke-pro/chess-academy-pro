@@ -1,1 +1,122 @@
-{"moments": [{"i": 133, "ideas": [{"kind": "tactic-found", "about": "try", "text": "Qh1 looks crazy but actually loses for Black.", "moves": ["Qh1"], "squares": ["h1"], "pieces": []}, {"kind": "piece-square", "about": "try", "text": "The knight can return to g1 and open a different escape square for the king.", "moves": ["Ng1"], "squares": ["g1"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "With the rook on b1 at the end of this line, White loses the exchange.", "moves": ["Rb1"], "squares": ["b1"], "pieces": []}, {"kind": "piece-square", "about": "try", "text": "With the rook on c1, the queen defends the rook's square.", "moves": ["Rc1"], "squares": ["c1"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "Rc1 is one of the most beautiful concepts he has seen in a while.", "moves": [], "squares": [], "pieces": []}]}, {"i": 134, "ideas": [{"kind": "tactic-missed", "about": "general", "text": "He says he would never have seen any of this.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "After Ke2, the queen protects the rook and White wins the game.", "moves": ["Ke2"], "squares": ["e2"], "pieces": []}, {"kind": "plan", "about": "board", "text": "White has to evacuate with the rook to c1, which is the simple reason it is needed.", "moves": ["Rfc1"], "squares": ["c1"], "pieces": []}, {"kind": "principle", "about": "general", "text": "For a newer player, the takeaway is to move the rook away and then run the king.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "Tactics are complicated because everything comes down to these small details.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qh1 looks crazy but actually loses for Black.",
+     "moves": [
+      "Qh1"
+     ],
+     "squares": [
+      "h1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "The knight can return to g1 and open a different escape square for the king.",
+     "moves": [
+      "Ng1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "kindWas": "piece-square",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "With the rook on b1 at the end of this line, White loses the exchange.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "With the rook on c1, the queen defends the rook's square.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Rc1 is one of the most beautiful concepts he has seen in a while.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 134,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he would never have seen any of this.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "tactic-missed",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Ke2, the queen protects the rook and White wins the game.",
+     "moves": [
+      "Ke2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White has to evacuate with the rook to c1, which is the simple reason it is needed.",
+     "moves": [
+      "Rfc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "For a newer player, the takeaway is to move the rook away and then run the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Tactics are complicated because everything comes down to these small details.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

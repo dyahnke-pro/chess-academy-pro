@@ -1,1 +1,180 @@
-{"moments": [{"i": 32, "ideas": [{"kind": "evaluation", "about": "board", "text": "White has a small advantage here, which he says is not the interesting part.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Qe3 was meant to head for g3 and keep c3 free for the knight, though he says it is not the best way to build the advantage.", "moves": ["Qe3"], "squares": ["e3"], "pieces": [{"piece": "Q", "color": "w", "square": "e3"}]}]}, {"i": 33, "ideas": [{"kind": "evaluation", "about": "board", "text": "Qc7 is a reasonable move for Black, and White is still slightly better.", "moves": ["Qc7"], "squares": ["c7"], "pieces": [{"piece": "Q", "color": "b", "square": "c7"}]}, {"kind": "history", "about": "board", "text": "There are still some games in the database for this position.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "Nc3 is a sloppy move, and c4 is the move he should have played in this kind of position.", "moves": ["Nc3", "c4"], "squares": ["c3", "c4"], "pieces": []}, {"kind": "plan", "about": "try", "text": "c4 stops Black's b5 and gives White a central bind.", "moves": ["c4"], "squares": ["c4", "b5"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Black should have answered with b5 at this point.", "moves": ["b5"], "squares": ["b5"], "pieces": []}]}, {"i": 34, "ideas": [{"kind": "evaluation", "about": "board", "text": "After b5 Black is doing completely fine.", "moves": ["b5"], "squares": ["b5"], "pieces": [{"piece": "P", "color": "b", "square": "b5"}]}, {"kind": "move-purpose", "about": "board", "text": "Kh1 is a standard step that prepares f4 and castling short, but the immediate f4 is risky because of Bc5 and Nd4 ideas.", "moves": ["Kh1", "f4", "Bc5", "Nd4"], "squares": ["h1", "f4", "c5", "d4"], "pieces": [{"piece": "K", "color": "w", "square": "h1"}]}, {"kind": "tactic-missed", "about": "try", "text": "After an immediate f4, Bd3 followed by Nc2 wins for Black on the spot.", "moves": ["f4", "Bd3", "Nc2"], "squares": ["f4", "d3", "c2"], "pieces": []}, {"kind": "opening-name", "about": "general", "text": "This is a very standard Sicilian position.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has a small advantage here, which he says is not the interesting part.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qe3 was meant to head for g3 and keep c3 free for the knight, though he says it is not the best way to build the advantage.",
+     "moves": [
+      "Qe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Qc7 is a reasonable move for Black, and White is still slightly better.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c7"
+      }
+     ]
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "There are still some games in the database for this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nc3 is a sloppy move, and c4 is the move he should have played in this kind of position.",
+     "moves": [
+      "Nc3",
+      "c4"
+     ],
+     "squares": [
+      "c3",
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "c4 stops Black's b5 and gives White a central bind.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4",
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black should have answered with b5 at this point.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After b5 Black is doing completely fine.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b5"
+      }
+     ]
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Kh1 is a standard step that prepares f4 and castling short, but the immediate f4 is risky because of Bc5 and Nd4 ideas.",
+     "moves": [
+      "Kh1",
+      "f4",
+      "Bc5",
+      "Nd4"
+     ],
+     "squares": [
+      "h1",
+      "f4",
+      "c5",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "h1"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After an immediate f4, Bd3 followed by Nc2 wins for Black on the spot.",
+     "moves": [
+      "f4",
+      "Bd3",
+      "Nc2"
+     ],
+     "squares": [
+      "f4",
+      "d3",
+      "c2"
+     ],
+     "pieces": [],
+     "kindWas": "tactic-missed",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This is a very standard Sicilian position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

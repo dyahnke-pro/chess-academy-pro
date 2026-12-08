@@ -1,1 +1,83 @@
-{"moments": [{"i": 97, "ideas": [{"kind": "other-game", "about": "general", "text": "Says he has analysed this line because it is very common at lower levels.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "Says after Be2 the engine gives White a sizable advantage once Black pushes c4 instead of taking on d4.", "moves": ["c4", "Be2"], "squares": ["c4", "e2"], "pieces": []}, {"kind": "weakness", "about": "try", "text": "Says Black's main early mistake was Qb6, and that Bb5 is a further inaccuracy.", "moves": ["Qb6", "Bb5"], "squares": ["b6", "b5"], "pieces": [{"piece": "Q", "color": "b", "square": "d8"}]}]}, {"i": 98, "ideas": [{"kind": "evaluation", "about": "board", "text": "Says Black's queenside is already collapsing, and the position is roughly plus over minus for White.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "try", "text": "Says White's a4 is strong in this position, and Black needed a decent queenside move to keep the queenside defended.", "moves": ["a4"], "squares": ["a4"], "pieces": [], "checked": "fixed"}]}]}
+{
+ "moments": [
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he has analysed this line because it is very common at lower levels.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says after Be2 the engine gives White a sizable advantage once Black pushes c4 instead of taking on d4.",
+     "moves": [
+      "c4",
+      "Be2"
+     ],
+     "squares": [
+      "c4",
+      "e2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Black's main early mistake was Qb6, and that Bb5 is a further inaccuracy.",
+     "moves": [
+      "Qb6",
+      "Bb5"
+     ],
+     "squares": [
+      "b6",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "kindWas": "weakness",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black's queenside is already collapsing, and the position is roughly plus over minus for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says White's a4 is strong in this position, and Black needed a decent queenside move to keep the queenside defended.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "principle",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

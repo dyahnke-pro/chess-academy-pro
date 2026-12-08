@@ -1,1 +1,150 @@
-{"moments": [{"i": 18, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Re8 is the traditional, old-school move.", "moves": ["Re8"], "squares": ["e8"], "pieces": [{"piece": "R", "color": "b", "square": "e8"}]}]}, {"i": 19, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Bf3 is the old-school move White plays here.", "moves": ["Bf3"], "squares": ["f3"], "pieces": [{"piece": "B", "color": "w", "square": "f3"}]}, {"kind": "plan", "about": "try", "text": "Black can play g5, and if Bg3 then g4; the e4 pawn is then a risky but interesting target.", "moves": ["g5", "Bg3", "g4"], "squares": ["g5", "g3", "g4", "e4"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "Taking the e4 pawn is risky but very interesting.", "moves": [], "squares": ["e4"], "pieces": []}, {"kind": "principle", "about": "general", "text": "King safety is the most important factor in any position.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "You should not always worry about pushing pawns in front of your own king.", "moves": [], "squares": [], "pieces": []}]}, {"i": 20, "ideas": []}, {"i": 21, "ideas": [{"kind": "principle", "about": "general", "text": "Pushing pawns in front of your king does not automatically mean you are in danger.", "moves": ["g5"], "squares": [], "pieces": []}]}, {"i": 22, "ideas": []}, {"i": 23, "ideas": [{"kind": "plan", "about": "try", "text": "He will walk through the g4 line and win the pawn on e4.", "moves": ["g4"], "squares": ["g4", "e4"], "pieces": []}, {"kind": "king-safety", "about": "try", "text": "He plans to show that Black's king is essentially safe.", "moves": [], "squares": [], "pieces": [{"piece": "K", "color": "b", "square": "g8"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Re8 is the traditional, old-school move.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "sweep": "ambiguous:opening-name"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bf3 is the old-school move White plays here.",
+     "moves": [
+      "Bf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "sweep": "ambiguous:opening-name"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can play g5, and if Bg3 then g4; the e4 pawn is then a risky but interesting target.",
+     "moves": [
+      "g5",
+      "Bg3",
+      "g4"
+     ],
+     "squares": [
+      "g5",
+      "g3",
+      "g4",
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Taking the e4 pawn is risky but very interesting.",
+     "moves": [],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "King safety is the most important factor in any position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "You should not always worry about pushing pawns in front of your own king.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": []
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Pushing pawns in front of your king does not automatically mean you are in danger.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": []
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He will walk through the g4 line and win the pawn on e4.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4",
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "He plans to show that Black's king is essentially safe.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g8"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

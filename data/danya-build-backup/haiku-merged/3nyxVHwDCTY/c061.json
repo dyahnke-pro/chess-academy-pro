@@ -16,7 +16,7 @@
      "pieces": []
     },
     {
-     "kind": "piece-square",
+     "kind": "plan",
      "about": "try",
      "text": "Rc1 is the rook move he mentions.",
      "moves": [
@@ -25,7 +25,9 @@
      "squares": [
       "c1"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "piece-square",
+     "sweep": "rekind"
     },
     {
      "kind": "piece-square",
@@ -62,7 +64,7 @@
      "pieces": []
     },
     {
-     "kind": "pawn-break",
+     "kind": "threat-answered",
      "about": "try",
      "text": "Black is not afraid of White's c5 push.",
      "moves": [
@@ -71,7 +73,9 @@
      "squares": [
       "c5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "pawn-break",
+     "sweep": "rekind"
     },
     {
      "kind": "weakness",

@@ -72,7 +72,7 @@
    "i": 69,
    "ideas": [
     {
-     "kind": "decision-weight",
+     "kind": "why-not-move",
      "about": "try",
      "text": "A rook move to b1 would be very passive.",
      "moves": [
@@ -81,7 +81,9 @@
      "squares": [
       "b1"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
      "kind": "evaluation",

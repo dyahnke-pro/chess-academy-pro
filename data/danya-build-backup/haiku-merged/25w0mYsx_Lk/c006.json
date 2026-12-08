@@ -1,1 +1,161 @@
-{"moments": [{"i": 25, "ideas": [{"kind": "move-purpose", "about": "try", "text": "fxg5 attacks the knight, but Black will probably take back on g5.", "moves": ["fxg5", "hxg5"], "squares": ["g5", "f6"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Opening the f-file is super good for White.", "moves": [], "squares": ["f1", "f7"], "pieces": [], "checked": "fixed"}, {"kind": "threat-made", "about": "try", "text": "After those exchanges, White's bishop and knight are both under fire, and White needs a way to defend both.", "moves": [], "squares": ["h4", "e5"], "pieces": [], "checked": "fixed"}, {"kind": "move-purpose", "about": "board", "text": "Bg3 is the way to defend both pieces at once, a move he calls nothing particularly extraordinary.", "moves": ["Bg3"], "squares": ["g3"], "pieces": [{"piece": "B", "color": "w", "square": "g3"}], "checked": "added-by-checker"}]}, {"i": 26, "ideas": [{"kind": "move-purpose", "about": "try", "text": "fxg5 protects the knight and opens the f-file.", "moves": ["fxg5"], "squares": ["g5", "f7"], "pieces": []}]}, {"i": 27, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black has a big weakening on the king side.", "moves": [], "squares": [], "pieces": []}]}, {"i": 28, "ideas": []}, {"i": 29, "ideas": [{"kind": "evaluation", "about": "general", "text": "White is still up material.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "principle", "about": "general", "text": "Stabilising moves protect everything and keep the position safe.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Rf5 is a great follow-up, but it would not protect the bishop.", "moves": ["Rf5"], "squares": ["f5", "g3"], "pieces": []}, {"kind": "threat-made", "about": "board", "text": "White has two pieces hanging, and White must protect both at the same time.", "moves": [], "squares": ["g3", "e5"], "pieces": [], "checked": "fixed"}, {"kind": "threat-answered", "about": "board", "text": "Black is not really attacking the bishop, so White only needs to keep an eye on it.", "moves": [], "squares": ["g3"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "fxg5 attacks the knight, but Black will probably take back on g5.",
+     "moves": [
+      "fxg5",
+      "hxg5"
+     ],
+     "squares": [
+      "g5",
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Opening the f-file is super good for White.",
+     "moves": [],
+     "squares": [
+      "f1",
+      "f7"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After those exchanges, White's bishop and knight are both under fire, and White needs a way to defend both.",
+     "moves": [],
+     "squares": [
+      "h4",
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bg3 is the way to defend both pieces at once, a move he calls nothing particularly extraordinary.",
+     "moves": [
+      "Bg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g3"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "fxg5 protects the knight and opens the f-file.",
+     "moves": [
+      "fxg5"
+     ],
+     "squares": [
+      "g5",
+      "f7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black has a big weakening on the king side.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": []
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White is still up material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Stabilising moves protect everything and keep the position safe.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rf5 is a great follow-up, but it would not protect the bishop.",
+     "moves": [
+      "Rf5"
+     ],
+     "squares": [
+      "f5",
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White has two pieces hanging, and White must protect both at the same time.",
+     "moves": [],
+     "squares": [
+      "g3",
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black is not really attacking the bishop, so White only needs to keep an eye on it.",
+     "moves": [],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

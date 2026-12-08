@@ -1,1 +1,98 @@
-{"moments": [{"i": 77, "ideas": [{"kind": "tactic-found", "about": "board", "text": "We need Black's queen on an undefended square, so we take the bishop, and Black must walk into the check.", "moves": [], "squares": ["h6", "f7"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "principle", "about": "general", "text": "These tactical concepts are not rocket science, but you have to apply them actively.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "White gets enough material for the queen.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}, {"kind": "tactic-found", "about": "try", "text": "Black is either down a piece or has to walk into the check.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 78, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Nd7 and Nxf7 is the line, and Bc4 pins the rook to the king.", "moves": ["Nd7", "Nxf7", "Bc4"], "squares": ["d7", "f7", "c4"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "tactic-found", "about": "try", "text": "After Bc4, any other Black move lets White win the queen.", "moves": ["Bc4"], "squares": ["c4", "f7"], "pieces": [], "checked": "fixed"}, {"kind": "why-not-move", "about": "try", "text": "Ng6 does not work, because after fxg6+ there is no follow-up.", "moves": ["Ng6", "fxg6+"], "squares": ["g6"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "We need Black's queen on an undefended square, so we take the bishop, and Black must walk into the check.",
+     "moves": [],
+     "squares": [
+      "h6",
+      "f7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "These tactical concepts are not rocket science, but you have to apply them actively.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White gets enough material for the queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black is either down a piece or has to walk into the check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Nd7 and Nxf7 is the line, and Bc4 pins the rook to the king.",
+     "moves": [
+      "Nd7",
+      "Nxf7",
+      "Bc4"
+     ],
+     "squares": [
+      "d7",
+      "f7",
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Bc4, any other Black move lets White win the queen.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4",
+      "f7"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Ng6 does not work, because after fxg6+ there is no follow-up.",
+     "moves": [
+      "Ng6",
+      "fxg6+"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

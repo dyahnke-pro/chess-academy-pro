@@ -1,1 +1,100 @@
-{"moments": [{"i": 65, "ideas": [{"kind": "evaluation", "about": "board", "text": "He says the fast move is not a good idea, but it gives the opponent some attacking chances.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "board", "text": "He sacrifices material, which he says sets up mating threats.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-missed", "about": "general", "text": "He says he could have taken the other rook as well.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-missed", "about": "board", "text": "He says the opponent does not see the sacrifice.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He says the game is not smooth at all.", "moves": [], "squares": [], "pieces": []}]}, {"i": 66, "ideas": [{"kind": "practical", "about": "general", "text": "He says he needs to win and beat this opponent.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He says Jasmine lost, so he wants to win a couple more to keep his streak going.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "He says this is a beatable opponent.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "general", "text": "He does not like one line but says he will have to play it.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "board", "text": "He says his position is solid because he defends the pawn, and he wants to take the opponent's piece.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the fast move is not a good idea, but it gives the opponent some attacking chances.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He sacrifices material, which he says sets up mating threats.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "He says he could have taken the other rook as well.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He says the opponent does not see the sacrifice.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the game is not smooth at all.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he needs to win and beat this opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says Jasmine lost, so he wants to win a couple more to keep his streak going.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says this is a beatable opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "He does not like one line but says he will have to play it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He says his position is solid because he defends the pawn, and he wants to take the opponent's piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

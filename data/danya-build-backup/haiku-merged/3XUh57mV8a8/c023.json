@@ -1,1 +1,99 @@
-{"moments": [{"i": 122, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Pushing g4 to chase the king is the tempting idea, but it freezes the pawn.", "moves": ["g4"], "squares": ["g4", "g3"], "pieces": []}, {"kind": "weakness", "about": "board", "text": "g3 becomes a serious weakness that ties down White's king.", "moves": [], "squares": ["g3"], "pieces": []}, {"kind": "principle", "about": "general", "text": "People forget that pawn endgames have weaknesses too.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Bd4 before trading the queens could be considered.", "moves": ["Bd4"], "squares": ["d4"], "pieces": []}]}, {"i": 123, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Bd4 gives up a pawn, letting the queen take on c6.", "moves": ["Bd4", "Qxc6"], "squares": ["d4", "c6"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "He is sure the pawn endgame is losing for White.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "board", "text": "Black's plan is c5, d5 and d4 to make a passed pawn.", "moves": ["c5", "d5", "d4"], "squares": ["c5", "d5", "d4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Pushing g4 to chase the king is the tempting idea, but it freezes the pawn.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4",
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "g3 becomes a serious weakness that ties down White's king.",
+     "moves": [],
+     "squares": [
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "People forget that pawn endgames have weaknesses too.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bd4 before trading the queens could be considered.",
+     "moves": [
+      "Bd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bd4 gives up a pawn, letting the queen take on c6.",
+     "moves": [
+      "Bd4",
+      "Qxc6"
+     ],
+     "squares": [
+      "d4",
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He is sure the pawn endgame is losing for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's plan is c5, d5 and d4 to make a passed pawn.",
+     "moves": [
+      "c5",
+      "d5",
+      "d4"
+     ],
+     "squares": [
+      "c5",
+      "d5",
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

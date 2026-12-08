@@ -1,1 +1,108 @@
-{"moments": [{"i": 123, "ideas": [{"kind": "evaluation", "about": "general", "text": "He says it should be a draw, and Black finds a lot of good moves.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "c6 is the move he wants to try next.", "moves": ["c6"], "squares": ["c6"], "pieces": [{"piece": "P", "color": "w", "square": "c5"}]}]}, {"i": 124, "ideas": [{"kind": "evaluation", "about": "general", "text": "The position may be lost, but he hopes Black does not find the right king move, and he says there is no way it should be winning for Black.", "moves": ["Kc8"], "squares": ["c8"], "pieces": [{"piece": "K", "color": "b", "square": "e8"}], "boardCheck": "needs-screen"}, {"kind": "plan", "about": "try", "text": "Kb7 is an idea he goes on to consider.", "moves": ["Kb7"], "squares": ["b7"], "pieces": [], "boardCheck": "needs-screen"}]}, {"i": 125, "ideas": [{"kind": "evaluation", "about": "general", "text": "He says the opponent is not being careful.", "moves": [], "squares": [], "pieces": []}]}, {"i": 126, "ideas": []}, {"i": 127, "ideas": []}, {"i": 128, "ideas": [{"kind": "practical", "about": "general", "text": "In endgames like this, people often get flustered and lose.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says it should be a draw, and Black finds a lot of good moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "c6 is the move he wants to try next.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The position may be lost, but he hopes Black does not find the right king move, and he says there is no way it should be winning for Black.",
+     "moves": [
+      "Kc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Kb7 is an idea he goes on to consider.",
+     "moves": [
+      "Kb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the opponent is not being careful.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 126,
+   "ideas": []
+  },
+  {
+   "i": 127,
+   "ideas": []
+  },
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "In endgames like this, people often get flustered and lose.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

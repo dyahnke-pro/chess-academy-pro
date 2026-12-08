@@ -1,1 +1,91 @@
-{"moments": [{"i": 101, "ideas": [{"kind": "plan", "about": "try", "text": "Black can play e6 and give up the pawn, or a5 first to defend it, though that is iffy.", "moves": ["e6", "a5"], "squares": ["e6", "a5"], "pieces": []}, {"kind": "plan", "about": "try", "text": "White plays a3 to stop b4, to remove the headache of dealing with it on every move.", "moves": ["a3"], "squares": ["a3", "b4"], "pieces": [{"piece": "P", "color": "b", "square": "b4"}]}, {"kind": "plan", "about": "general", "text": "Bf4, h3, Rc1 and a rook on h3 are all normal development.", "moves": ["Bf4", "h3", "Rc1"], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "When you develop passively, you have to be a lot more careful.", "moves": [], "squares": [], "pieces": []}]}, {"i": 102, "ideas": [{"kind": "weakness", "about": "general", "text": "Passive moves like these are weakening moves.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "After h6 and Qd2, Black parries Bxh6 with Bf8, which defends h6 by x-ray.", "moves": ["Bxh6", "Bf8"], "squares": ["h6", "f8"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can play e6 and give up the pawn, or a5 first to defend it, though that is iffy.",
+     "moves": [
+      "e6",
+      "a5"
+     ],
+     "squares": [
+      "e6",
+      "a5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White plays a3 to stop b4, to remove the headache of dealing with it on every move.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3",
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Bf4, h3, Rc1 and a rook on h3 are all normal development.",
+     "moves": [
+      "Bf4",
+      "h3",
+      "Rc1"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When you develop passively, you have to be a lot more careful.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Passive moves like these are weakening moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "After h6 and Qd2, Black parries Bxh6 with Bf8, which defends h6 by x-ray.",
+     "moves": [
+      "Bxh6",
+      "Bf8"
+     ],
+     "squares": [
+      "h6",
+      "f8"
+     ],
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

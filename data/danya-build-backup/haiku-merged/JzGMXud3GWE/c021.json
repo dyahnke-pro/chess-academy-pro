@@ -1,1 +1,64 @@
-{"moments": [{"i": 54, "ideas": [{"kind": "evaluation", "about": "general", "text": "He says he is getting what he deserves from the opening, which is a bad position.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "He reminds himself not to blunder, and to play well for a couple of moves.", "moves": [], "squares": [], "pieces": []}, {"kind": "other-game", "about": "general", "text": "He says Nick is winning and winning and winning.", "moves": [], "squares": [], "pieces": []}]}, {"i": 55, "ideas": [{"kind": "practical", "about": "general", "text": "He says trying to win the game himself is probably a bad move.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "He thinks he may have a chance to take here, probably with a pawn, and may not get another chance.", "moves": [], "squares": [], "pieces": []}, {"kind": "trade", "about": "general", "text": "He thinks the opponent wants the queens traded off.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he is getting what he deserves from the opening, which is a bad position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He reminds himself not to blunder, and to play well for a couple of moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says Nick is winning and winning and winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says trying to win the game himself is probably a bad move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He thinks he may have a chance to take here, probably with a pawn, and may not get another chance.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "trade",
+     "about": "general",
+     "text": "He thinks the opponent wants the queens traded off.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

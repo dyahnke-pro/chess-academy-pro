@@ -1,1 +1,190 @@
-{"moments": [{"i": 160, "ideas": [{"kind": "decision-weight", "about": "board", "text": "Giving up the queen for the d5 pawn is a big cost, so be careful.", "moves": ["Rxd5"], "squares": ["d5"], "pieces": [{"piece": "R", "color": "w", "square": "d5"}]}]}, {"i": 161, "ideas": [{"kind": "move-purpose", "about": "try", "text": "Nb5 is the next move.", "moves": ["Nb5"], "squares": ["b5"], "pieces": []}]}, {"i": 162, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Nb5 attacks the queen on c7 and opens the diagonal for the b2 bishop.", "moves": ["Nb5"], "squares": ["b5", "c7", "b2"], "pieces": [{"piece": "N", "color": "w", "square": "b5"}, {"piece": "Q", "color": "b", "square": "c7"}, {"piece": "B", "color": "w", "square": "b2"}]}]}, {"i": 163, "ideas": [{"kind": "threat-made", "about": "board", "text": "Black's ...Nxe4 counterattacks the queen on d2.", "moves": ["Nxe4"], "squares": ["e4", "d2"], "pieces": [{"piece": "N", "color": "b", "square": "e4"}, {"piece": "Q", "color": "w", "square": "d2"}]}, {"kind": "move-purpose", "about": "try", "text": "The simplest answer is Rxe4, taking the knight back.", "moves": ["Rxe4"], "squares": ["e4"], "pieces": [{"piece": "N", "color": "b", "square": "e4"}]}]}, {"i": 164, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Rxe4 keeps attacking the queen and the bishop.", "moves": ["Rxe4"], "squares": ["e4", "c7", "g6"], "pieces": [{"piece": "R", "color": "w", "square": "e4"}, {"piece": "Q", "color": "b", "square": "c7"}]}, {"kind": "threat-made", "about": "try", "text": "Qh6 would threaten checkmate.", "moves": ["Qh6"], "squares": ["h6"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Black's ...Bf8 would attack the queen and defend against the mate.", "moves": ["Bf8"], "squares": ["f8"], "pieces": [{"piece": "B", "color": "b", "square": "e7"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 160,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Giving up the queen for the d5 pawn is a big cost, so be careful.",
+     "moves": [
+      "Rxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 161,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Nb5 is the next move.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 162,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nb5 attacks the queen on c7 and opens the diagonal for the b2 bishop.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5",
+      "c7",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b5"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c7"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 163,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's ...Nxe4 counterattacks the queen on d2.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4",
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ]
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The simplest answer is Rxe4, taking the knight back.",
+     "moves": [
+      "Rxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 164,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rxe4 keeps attacking the queen and the bishop.",
+     "moves": [
+      "Rxe4"
+     ],
+     "squares": [
+      "e4",
+      "c7",
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e4"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c7"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Qh6 would threaten checkmate.",
+     "moves": [
+      "Qh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black's ...Bf8 would attack the queen and defend against the mate.",
+     "moves": [
+      "Bf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

@@ -40,12 +40,14 @@
      "pieces": []
     },
     {
-     "kind": "plan",
+     "kind": "threat-answered",
      "about": "board",
      "text": "Prevent it by moving the knight away and attacking the queen.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "why-not-move",
@@ -124,12 +126,14 @@
      "pieces": []
     },
     {
-     "kind": "evaluation",
+     "kind": "piece-square",
      "about": "board",
      "text": "The queen is in a pretty bad position.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "habit",

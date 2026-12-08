@@ -43,7 +43,7 @@
      "pieces": []
     },
     {
-     "kind": "trade",
+     "kind": "plan",
      "about": "board",
      "text": "The sequence cxd5, exd5, then e5 follows.",
      "moves": [
@@ -55,7 +55,9 @@
       "d5",
       "e5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "trade",
+     "sweep": "rekind"
     },
     {
      "kind": "practical",
@@ -66,7 +68,7 @@
      "pieces": []
     },
     {
-     "kind": "evaluation",
+     "kind": "decision-weight",
      "about": "try",
      "text": "The computer's top move is Ne4, which looks unfindable.",
      "moves": [
@@ -75,7 +77,9 @@
      "squares": [
       "e4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "other",
@@ -104,7 +108,7 @@
      "pieces": []
     },
     {
-     "kind": "decision-weight",
+     "kind": "plan",
      "about": "try",
      "text": "In the computer line, Black answers Ne4 with gxf4.",
      "moves": [
@@ -118,7 +122,8 @@
      "pieces": [],
      "checked": "added-by-checker",
      "kindWas": "other",
-     "sub": "re-kinded"
+     "sub": "re-kinded",
+     "sweep": "rekind"
     }
    ]
   },

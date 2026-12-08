@@ -1,1 +1,104 @@
-{"moments": [{"i": 39, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Qd2 is not in time, because after Black swings the knight to c5, f4 fails for another reason and the e4 pawn hangs.", "moves": ["Qd2", "Nc5"], "squares": ["d2", "c5", "e4"], "pieces": []}, {"kind": "plan-change", "about": "board", "text": "He thinks White should drop the f4 plan for now and go differently on the kingside.", "moves": ["f4"], "squares": ["f4"], "pieces": []}]}, {"i": 40, "ideas": [{"kind": "move-purpose", "about": "board", "text": "h4 does not come out of nowhere, because the pawn on g3 supports the advance of the h-pawn.", "moves": ["h4"], "squares": ["h4", "g3"], "pieces": [{"piece": "P", "color": "w", "square": "g3"}]}, {"kind": "tactic-found", "about": "try", "text": "The Nh4 sacrifice looks scary, but White answers gxh4 and the queen check on h4 is met by sliding the king to g2.", "moves": ["Nh4", "gxh4", "Qxh4", "Kg2"], "squares": ["h4", "g2"], "pieces": [{"piece": "N", "color": "b", "square": "g6"}]}, {"kind": "threat-answered", "about": "try", "text": "The knight on g1 plays a defensive role: once Black's knight leaves d7, Black no longer threatens the powerful check.", "moves": ["Ng1"], "squares": ["g1", "d7", "h3"], "pieces": [{"piece": "N", "color": "w", "square": "g1"}]}]}]}
+{
+ "moments": [
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qd2 is not in time, because after Black swings the knight to c5, f4 fails for another reason and the e4 pawn hangs.",
+     "moves": [
+      "Qd2",
+      "Nc5"
+     ],
+     "squares": [
+      "d2",
+      "c5",
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan-change",
+     "about": "board",
+     "text": "He thinks White should drop the f4 plan for now and go differently on the kingside.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "h4 does not come out of nowhere, because the pawn on g3 supports the advance of the h-pawn.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4",
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "g3"
+      }
+     ]
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "The Nh4 sacrifice looks scary, but White answers gxh4 and the queen check on h4 is met by sliding the king to g2.",
+     "moves": [
+      "Nh4",
+      "gxh4",
+      "Qxh4",
+      "Kg2"
+     ],
+     "squares": [
+      "h4",
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "The knight on g1 plays a defensive role: once Black's knight leaves d7, Black no longer threatens the powerful check.",
+     "moves": [
+      "Ng1"
+     ],
+     "squares": [
+      "g1",
+      "d7",
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g1"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

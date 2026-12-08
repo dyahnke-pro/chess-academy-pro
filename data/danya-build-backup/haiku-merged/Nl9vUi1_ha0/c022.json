@@ -60,7 +60,7 @@
      "pieces": []
     },
     {
-     "kind": "evaluation",
+     "kind": "decision-weight",
      "about": "try",
      "text": "He should have started with a3.",
      "moves": [
@@ -69,7 +69,9 @@
      "squares": [
       "a3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     }
    ]
   },

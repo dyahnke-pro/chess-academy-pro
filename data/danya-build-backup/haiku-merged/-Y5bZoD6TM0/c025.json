@@ -14,14 +14,16 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "Says Black responded with Nf6.",
      "moves": [
       "Nf6"
      ],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",
@@ -82,14 +84,16 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "Says Nxd7 was answered by the creative knight recapture, Nxd7.",
      "moves": [
       "Nxd7"
      ],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   }

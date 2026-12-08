@@ -46,20 +46,24 @@
      "sub": "meta"
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He usually reaches a winning position from the opening, which leaves a gap in these speedruns.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "He might repeat this at a stronger level, about 1700, to build enough complications to win.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },

@@ -1,1 +1,58 @@
-{"moments": [{"i": 124, "ideas": [{"kind": "tactic-found", "about": "try", "text": "Nxe4 is risky: Black can take on e1 with check and then take the bishop.", "moves": ["Nxe4"], "squares": ["e4", "e1"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Qc2 also forks, but Black can defend both pieces with Qe8.", "moves": ["Qc2", "Qe8"], "squares": ["c2"], "pieces": []}]}, {"i": 125, "ideas": [{"kind": "other-game", "about": "general", "text": "Morphy against the Duke of Brunswick is one of the most famous games, called the Opera Game.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "He thinks the game is one of the most overrated of all time.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxe4 is risky: Black can take on e1 with check and then take the bishop.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4",
+      "e1"
+     ],
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qc2 also forks, but Black can defend both pieces with Qe8.",
+     "moves": [
+      "Qc2",
+      "Qe8"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Morphy against the Duke of Brunswick is one of the most famous games, called the Opera Game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He thinks the game is one of the most overrated of all time.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

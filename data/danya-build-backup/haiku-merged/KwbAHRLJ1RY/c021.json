@@ -140,7 +140,7 @@
      ]
     },
     {
-     "kind": "threat-made",
+     "kind": "weakness",
      "about": "board",
      "text": "If the rook goes to b2, it stands in the way of the pawn once that pawn advances to b3.",
      "moves": [
@@ -157,7 +157,9 @@
        "square": "b4"
       }
      ],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "threat-made",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",

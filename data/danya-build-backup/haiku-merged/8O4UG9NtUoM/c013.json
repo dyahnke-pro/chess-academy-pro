@@ -12,7 +12,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Black's Nd7 starts development on the wrong foot.",
      "moves": [
@@ -21,7 +21,9 @@
      "squares": [
       "d7"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

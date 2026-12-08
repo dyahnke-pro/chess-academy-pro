@@ -4,12 +4,15 @@
    "i": 82,
    "ideas": [
     {
-     "kind": "decision-weight",
+     "kind": "tactic-found",
      "about": "board",
-     "text": "The easy move here is queen to a square he does not finish naming.",
+     "text": "Qd3 forces g6, which opens the seventh rank for a ladder mate.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "textWas": "The easy move here is queen to a square he does not finish naming.",
+     "kindWas": "decision-weight",
+     "sub": "fragment-filled"
     }
    ]
   },

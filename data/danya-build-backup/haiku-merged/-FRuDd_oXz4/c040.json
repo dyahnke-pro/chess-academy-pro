@@ -1,1 +1,142 @@
-{"moments": [{"i": 139, "ideas": [{"kind": "king-safety", "about": "board", "text": "Black's king is severely exposed, which is the first thing he sees.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "The idea is a rook to g6, which is reachable with check because g6 is accessible.", "moves": ["Rg6"], "squares": ["g6"], "pieces": []}, {"kind": "plan", "about": "try", "text": "After Rf7 and Qe4 the rest of the game is straightforward.", "moves": ["Rf7", "Qe4"], "squares": ["f7", "e4"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "According to the engine, Qa6 is the only winning move.", "moves": ["Qa6"], "squares": ["a6"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "Qa6 carries the idea of delivering checkmate.", "moves": ["Qa6"], "squares": ["a6"], "pieces": []}]}, {"i": 140, "ideas": [{"kind": "threat-answered", "about": "board", "text": "There are no other moves, because the knight is hanging.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "The knight cannot move, because moving it loses something.", "moves": [], "squares": [], "pieces": []}, {"kind": "weakness", "about": "board", "text": "Dropping the king back gives up the defence of the rook.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "After Qe6 and Qg4, the game is over.", "moves": ["Qe6", "Qg4"], "squares": ["e6", "g4"], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "Qc8 was an unnecessary finesse.", "moves": ["Qc8"], "squares": ["c8"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "According to the engine, the best move was Rxg4, as a matter of fact.", "moves": ["Rxg4"], "squares": ["g4"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Black's king is severely exposed, which is the first thing he sees.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The idea is a rook to g6, which is reachable with check because g6 is accessible.",
+     "moves": [
+      "Rg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Rf7 and Qe4 the rest of the game is straightforward.",
+     "moves": [
+      "Rf7",
+      "Qe4"
+     ],
+     "squares": [
+      "f7",
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "According to the engine, Qa6 is the only winning move.",
+     "moves": [
+      "Qa6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qa6 carries the idea of delivering checkmate.",
+     "moves": [
+      "Qa6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "There are no other moves, because the knight is hanging.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Qc8 was an unnecessary finesse; the engine's best was Rxg4, which contacts the h6 pawn directly; the Qh4 version is slightly inferior but still winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "sweep": "cutoff",
+     "textWas": "The knight cannot move, because moving it loses something.",
+     "sub": "fragment-filled",
+     "kindWas": "why-not-move"
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Dropping the king back gives up the defence of the rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Qe6 and Qg4, the game is over.",
+     "moves": [
+      "Qe6",
+      "Qg4"
+     ],
+     "squares": [
+      "e6",
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Qc8 was an unnecessary finesse.",
+     "moves": [
+      "Qc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "According to the engine, the best move was Rxg4, as a matter of fact.",
+     "moves": [
+      "Rxg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

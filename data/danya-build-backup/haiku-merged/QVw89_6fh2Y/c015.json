@@ -82,7 +82,7 @@
    "i": 82,
    "ideas": [
     {
-     "kind": "decision-weight",
+     "kind": "history",
      "about": "try",
      "text": "Nfd7 is more common than moving the knight to g4.",
      "moves": [
@@ -93,7 +93,9 @@
       "d7",
       "g4"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",

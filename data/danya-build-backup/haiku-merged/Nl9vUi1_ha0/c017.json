@@ -1,1 +1,116 @@
-{"moments": [{"i": 88, "ideas": [{"kind": "tactic-found", "about": "try", "text": "If Black moves the bishop, Bg5 and fxg5 lead to an immediate mate.", "moves": ["Bg5", "fxg5"], "squares": ["g5"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "why-not-move", "about": "try", "text": "b3 comes to mind, but it is a little slow.", "moves": ["b3"], "squares": ["b3"], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "b3 gives Black a valuable tempo for Rb7, which protects the pawn on h7 sideways.", "moves": ["b3", "Rb7"], "squares": ["b7", "h7"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "evaluation", "about": "try", "text": "That line is far from convincing, because we cannot capture on h7.", "moves": [], "squares": ["h7"], "pieces": []}]}, {"i": 89, "ideas": [{"kind": "principle", "about": "general", "text": "Whole board awareness yields a brilliant concept.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "b4 rather than b3 is the idea, and it looks outlandish but is very clear.", "moves": ["b4"], "squares": ["b4"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "If Black takes on b4, we get our rook to h2.", "moves": ["axb4", "Rh2"], "squares": ["b4", "h2"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "tactic-found", "about": "try", "text": "After Rb7 there is a secondary threat: b5.", "moves": ["Rb7", "b5"], "squares": ["b5"], "pieces": [], "boardCheck": "needs-screen"}]}]}
+{
+ "moments": [
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black moves the bishop, Bg5 and fxg5 lead to an immediate mate.",
+     "moves": [
+      "Bg5",
+      "fxg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "b3 comes to mind, but it is a little slow.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "b3 gives Black a valuable tempo for Rb7, which protects the pawn on h7 sideways.",
+     "moves": [
+      "b3",
+      "Rb7"
+     ],
+     "squares": [
+      "b7",
+      "h7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "decision-weight",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "That line is far from convincing, because we cannot capture on h7.",
+     "moves": [],
+     "squares": [
+      "h7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Whole board awareness yields a brilliant concept.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "b4 rather than b3 is the idea, and it looks outlandish but is very clear.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes on b4, we get our rook to h2.",
+     "moves": [
+      "axb4",
+      "Rh2"
+     ],
+     "squares": [
+      "b4",
+      "h2"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Rb7 there is a secondary threat: b5.",
+     "moves": [
+      "Rb7",
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  }
+ ]
+}

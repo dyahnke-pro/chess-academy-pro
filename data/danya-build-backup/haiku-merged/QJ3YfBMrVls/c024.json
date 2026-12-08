@@ -37,12 +37,14 @@
      "pieces": []
     },
     {
-     "kind": "opening-name",
+     "kind": "practical",
      "about": "general",
      "text": "The Ruy Lopez is what e4 players should know best, in his view.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "opening-name",
+     "sweep": "rekind"
     },
     {
      "kind": "other",

@@ -1,1 +1,71 @@
-{"moments": [{"i": 127, "ideas": [{"kind": "principle", "about": "general", "text": "Says the game revolves around control of the d4 square.", "moves": [], "squares": ["d4"], "pieces": []}, {"kind": "plan", "about": "general", "text": "Says Black is good if he wins the pawn or builds enough pressure on it.", "moves": [], "squares": ["d4"], "pieces": []}, {"kind": "plan", "about": "general", "text": "Says White's plan is to reach Black's weak queenside pawns while keeping the centre.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "general", "text": "Says doubling rooks increases the pressure on the d4 pawn.", "moves": [], "squares": ["d4"], "pieces": []}]}, {"i": 128, "ideas": [{"kind": "principle", "about": "general", "text": "Says deciding the move is visually obvious once you see what attacks and defends each square.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "Says he would recommend around ten minutes per move at this level.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says the game revolves around control of the d4 square.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "sweep": "ambiguous:plan"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says Black is good if he wins the pawn or builds enough pressure on it.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says White's plan is to reach Black's weak queenside pawns while keeping the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Says doubling rooks increases the pressure on the d4 pawn.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says deciding the move is visually obvious once you see what attacks and defends each square.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says he would recommend around ten minutes per move at this level.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

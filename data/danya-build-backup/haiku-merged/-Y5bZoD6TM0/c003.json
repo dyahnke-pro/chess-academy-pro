@@ -1,1 +1,149 @@
-{"moments": [{"i": 13, "ideas": [{"kind": "practical", "about": "board", "text": "Says he personally likes playing e6.", "moves": ["e6"], "squares": [], "pieces": []}]}, {"i": 14, "ideas": [{"kind": "opening-name", "about": "board", "text": "Calls Bg5 the Shenan setup and says he is partial to it.", "moves": ["Bg5"], "squares": [], "pieces": []}]}, {"i": 15, "ideas": [{"kind": "move-purpose", "about": "board", "text": "Says Be7 ends the pin on the other knight.", "moves": ["Be7"], "squares": [], "pieces": []}, {"kind": "plan", "about": "board", "text": "Says Black is now prepared to castle kingside.", "moves": ["O-O"], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "Says a Dragon-minded player can fianchetto the bishop with nothing wrong.", "moves": [], "squares": [], "pieces": []}]}, {"i": 16, "ideas": [{"kind": "evaluation", "about": "board", "text": "Says White's development is natural but not particularly dangerous.", "moves": ["e5"], "squares": [], "pieces": []}, {"kind": "threat-answered", "about": "board", "text": "Says e5 is nothing to fear, since Black's minor pieces protect each other.", "moves": ["e5"], "squares": [], "pieces": []}, {"kind": "trade", "about": "board", "text": "Says e5 leads to a series of minor-piece trades.", "moves": ["e5"], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "Says the c5 pawn gives Black better central control after the trades.", "moves": ["c5"], "squares": [], "pieces": []}]}, {"i": 17, "ideas": [{"kind": "plan", "about": "board", "text": "Says Black gets a clamp on d4, giving long-term positional pressure.", "moves": ["c5", "d3"], "squares": ["d4"], "pieces": []}]}, {"i": 18, "ideas": [{"kind": "evaluation", "about": "board", "text": "Says White has a very modest advantage, which is the point under discussion.", "moves": ["dxe5"], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says he personally likes playing e6.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Calls Bg5 the Shenan setup and says he is partial to it.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Be7 ends the pin on the other knight.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black is now prepared to castle kingside.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says a Dragon-minded player can fianchetto the bishop with nothing wrong.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White's development is natural but not particularly dangerous.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says e5 is nothing to fear, since Black's minor pieces protect each other.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Says e5 leads to a series of minor-piece trades.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the c5 pawn gives Black better central control after the trades.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black gets a clamp on d4, giving long-term positional pressure.",
+     "moves": [
+      "c5",
+      "d3"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White has a very modest advantage, which is the point under discussion.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

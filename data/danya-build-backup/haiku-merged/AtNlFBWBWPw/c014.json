@@ -28,7 +28,7 @@
      ]
     },
     {
-     "kind": "tactic-found",
+     "kind": "threat-answered",
      "about": "try",
      "text": "Black's d4 looks like it forks the bishop and the knight, but it does not really threaten either one.",
      "moves": [
@@ -50,7 +50,9 @@
        "color": "w",
        "square": "b3"
       }
-     ]
+     ],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "habit",

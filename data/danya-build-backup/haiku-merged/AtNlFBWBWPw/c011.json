@@ -1,1 +1,184 @@
-{"moments": [{"i": 33, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black's Ne5 is another very good move.", "moves": ["Ne5"], "squares": ["e5"], "pieces": [{"piece": "N", "color": "b", "square": "e5"}]}, {"kind": "weakness", "about": "board", "text": "The pawn on e6 is attacked by two pieces, so it has to go.", "moves": [], "squares": ["e6"], "pieces": [{"piece": "P", "color": "w", "square": "e6"}]}]}, {"i": 34, "ideas": [{"kind": "move-purpose", "about": "board", "text": "White captures on f7 with check, taking Black's pawn.", "moves": ["exf7+"], "squares": ["f7"], "pieces": [{"piece": "P", "color": "w", "square": "f7"}]}, {"kind": "plan", "about": "try", "text": "Black will probably recapture with a rook, keeping the knight in the centre.", "moves": ["Rxf7"], "squares": ["f7", "e5"], "pieces": [{"piece": "N", "color": "b", "square": "e5"}]}, {"kind": "weakness", "about": "general", "text": "The centre has been opened and White has to pay attention to that.", "moves": [], "squares": [], "pieces": []}]}, {"i": 35, "ideas": [{"kind": "king-safety", "about": "board", "text": "The e-file is open and White's king is on the e-file, which he does not like.", "moves": ["Rxf7"], "squares": ["e1"], "pieces": [{"piece": "K", "color": "w", "square": "e1"}]}, {"kind": "plan", "about": "board", "text": "White needs to move the king to a safer square.", "moves": [], "squares": ["e1"], "pieces": [{"piece": "K", "color": "w", "square": "e1"}]}]}, {"i": 36, "ideas": [{"kind": "king-safety", "about": "board", "text": "Castling long moves the king to safety on the queenside.", "moves": ["O-O-O"], "squares": ["c1", "d1"], "pieces": [{"piece": "K", "color": "w", "square": "c1"}]}, {"kind": "threat-answered", "about": "board", "text": "A pawn that has left its starting square does not mean Black threatens checkmate.", "moves": ["a4"], "squares": ["a4"], "pieces": [{"piece": "P", "color": "w", "square": "a4"}]}, {"kind": "habit", "about": "general", "text": "Accepting some awkwardness is the price of getting the king safe.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Ne5 is another very good move.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e5"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The pawn on e6 is attacked by two pieces, so it has to go.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White captures on f7 with check, taking Black's pawn.",
+     "moves": [
+      "exf7+"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f7"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black will probably recapture with a rook, keeping the knight in the centre.",
+     "moves": [
+      "Rxf7"
+     ],
+     "squares": [
+      "f7",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e5"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "The centre has been opened and White has to pay attention to that.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The e-file is open and White's king is on the e-file, which he does not like.",
+     "moves": [
+      "Rxf7"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "e1"
+      }
+     ]
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "White needs to move the king to a safer square.",
+     "moves": [],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Castling long moves the king to safety on the queenside.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [
+      "c1",
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "c1"
+      }
+     ]
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "A pawn that has left its starting square does not mean Black threatens checkmate.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a4"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Accepting some awkwardness is the price of getting the king safe.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

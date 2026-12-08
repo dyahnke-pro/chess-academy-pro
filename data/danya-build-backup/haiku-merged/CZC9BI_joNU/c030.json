@@ -52,7 +52,7 @@
    "i": 119,
    "ideas": [
     {
-     "kind": "weakness",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Black's b5 is a positional mistake.",
      "moves": [
@@ -61,7 +61,9 @@
      "squares": [
       "b5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "weakness",
+     "sweep": "rekind"
     },
     {
      "kind": "decision-weight",

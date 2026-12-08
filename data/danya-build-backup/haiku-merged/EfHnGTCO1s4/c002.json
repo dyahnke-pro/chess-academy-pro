@@ -1,1 +1,150 @@
-{"moments": [{"i": 12, "ideas": [{"kind": "king-safety", "about": "board", "text": "Castling puts the king on g1 and the rook on f1, which is the thing to do here.", "moves": ["O-O"], "squares": ["g1", "f1"], "pieces": [{"piece": "K", "color": "w", "square": "g1"}, {"piece": "R", "color": "w", "square": "f1"}]}]}, {"i": 13, "ideas": [{"kind": "threat-made", "about": "board", "text": "Black can take the pawn on c4 at any moment.", "moves": ["dxc4"], "squares": ["c4", "d5"], "pieces": []}, {"kind": "opening-name", "about": "general", "text": "This structure is very similar to the Catalan.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "The question is how to keep the tension while still developing.", "moves": [], "squares": [], "pieces": []}]}, {"i": 14, "ideas": [{"kind": "plan", "about": "board", "text": "b3 protects the c4 pawn, so it no longer needs worrying about.", "moves": ["b3"], "squares": ["b3", "c4"], "pieces": []}]}, {"i": 15, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Bg5 is a little useless because h6 answers it.", "moves": ["Bg5", "h6"], "squares": ["g5", "h6"], "pieces": []}, {"kind": "principle", "about": "general", "text": "A kinetic move acts now, while a potential energy move prepares for later.", "moves": [], "squares": [], "pieces": []}]}, {"i": 16, "ideas": [{"kind": "move-purpose", "about": "try", "text": "The other option, f4, is the kinetic energy move.", "moves": ["f4"], "squares": ["f4"], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Bb2 is the potential-energy move he chooses for the bishop.", "moves": ["Bb2"], "squares": ["b2"], "pieces": [{"piece": "B", "color": "w", "square": "b2"}], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Castling puts the king on g1 and the rook on f1, which is the thing to do here.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1",
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g1"
+      },
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black can take the pawn on c4 at any moment.",
+     "moves": [
+      "dxc4"
+     ],
+     "squares": [
+      "c4",
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This structure is very similar to the Catalan.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The question is how to keep the tension while still developing.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "b3 protects the c4 pawn, so it no longer needs worrying about.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3",
+      "c4"
+     ],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bg5 is a little useless because h6 answers it.",
+     "moves": [
+      "Bg5",
+      "h6"
+     ],
+     "squares": [
+      "g5",
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A kinetic move acts now, while a potential energy move prepares for later.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The other option, f4, is the kinetic energy move.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bb2 is the potential-energy move he chooses for the bishop.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

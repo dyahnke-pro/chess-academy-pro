@@ -58,7 +58,7 @@
    "i": 63,
    "ideas": [
     {
-     "kind": "threat-made",
+     "kind": "threat-answered",
      "about": "try",
      "text": "White's rook arriving on b6 looks fine for him.",
      "moves": [
@@ -73,7 +73,9 @@
        "color": "w",
        "square": "a1"
       }
-     ]
+     ],
+     "kindWas": "threat-made",
+     "sweep": "rekind"
     }
    ]
   },

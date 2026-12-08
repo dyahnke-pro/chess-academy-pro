@@ -74,7 +74,7 @@
     {
      "kind": "move-purpose",
      "about": "board",
-     "text": "Says White simply gives up the a2 pawn, and the opponent is relying on something.",
+     "text": "White simply gives up the a2 pawn; the opponent is counting on Nd4, which is not much of a threat, and many wins remain.",
      "moves": [
       "Rxa2"
      ],
@@ -83,7 +83,9 @@
      ],
      "pieces": [],
      "kindWas": "other",
-     "sub": "re-kinded"
+     "sub": "fragment-filled",
+     "sweep": "cutoff",
+     "textWas": "Says White simply gives up the a2 pawn, and the opponent is relying on something."
     }
    ]
   },

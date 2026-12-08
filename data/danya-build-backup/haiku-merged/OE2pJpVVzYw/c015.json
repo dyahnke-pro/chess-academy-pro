@@ -1,1 +1,132 @@
-{"moments": [{"i": 50, "ideas": [{"kind": "plan", "about": "try", "text": "Bc5 is possible here.", "moves": ["Bc5"], "squares": ["c5"], "pieces": [], "boardCheck": "needs-screen"}, {"kind": "other-game", "about": "general", "text": "Hikaru did not like the variational approach.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "try", "text": "A knight move is also possible here.", "moves": [], "squares": [], "pieces": []}, {"kind": "principle", "about": "general", "text": "The knight move is more classical, because you develop the knight before the bishop.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "From a theoretical perspective, the bishop and knight moves are equivalent in strength.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "If the knight takes c6, Black can still play Qf6, an intermediate move that threatens checkmate.", "moves": ["Qf6"], "squares": ["f6"], "pieces": []}]}, {"i": 51, "ideas": [{"kind": "principle", "about": "general", "text": "After Nc3, White develops the pieces.", "moves": ["Nc3"], "squares": ["c3"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Black's g6 is a big mistake.", "moves": ["g6"], "squares": ["g6"], "pieces": [{"piece": "P", "color": "b", "square": "g6"}], "boardCheck": "needs-screen"}, {"kind": "principle", "about": "general", "text": "A side cannot afford to spend two moves developing a bishop.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "For Black, Be7 would be the best move; it is passive, but better than developing slowly, because it allows castling.", "moves": ["Be7"], "squares": ["e7"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Black is slightly worse, and White has better development.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bc5 is possible here.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Hikaru did not like the variational approach.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A knight move is also possible here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The knight move is more classical, because you develop the knight before the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "From a theoretical perspective, the bishop and knight moves are equivalent in strength.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the knight takes c6, Black can still play Qf6, an intermediate move that threatens checkmate.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "After Nc3, White develops the pieces.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's g6 is a big mistake.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A side cannot afford to spend two moves developing a bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "For Black, Be7 would be the best move; it is passive, but better than developing slowly, because it allows castling.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is slightly worse, and White has better development.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

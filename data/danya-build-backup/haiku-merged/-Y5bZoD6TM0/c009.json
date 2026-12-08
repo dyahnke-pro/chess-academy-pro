@@ -44,14 +44,16 @@
      "pieces": []
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "board",
      "text": "Says the winning idea was c4, which he will explain after the game.",
      "moves": [
       "c4"
      ],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",

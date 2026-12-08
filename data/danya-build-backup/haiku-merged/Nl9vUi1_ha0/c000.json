@@ -14,13 +14,15 @@
      "sub": "meta"
     },
     {
-     "kind": "practical",
+     "kind": "other",
      "about": "general",
      "text": "Ten plus Z is a happy medium between the longer 15-minute games and blitz.",
      "moves": [],
      "squares": [],
      "pieces": [],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "practical",
+     "sweep": "rekind"
     }
    ]
   },

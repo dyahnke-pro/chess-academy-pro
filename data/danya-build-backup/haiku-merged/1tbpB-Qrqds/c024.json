@@ -1,1 +1,121 @@
-{"moments": [{"i": 71, "ideas": [{"kind": "plan", "about": "board", "text": "White pushes f4, starting a passed pawn that marches toward g7.", "moves": ["f4"], "squares": ["f4", "g7"], "pieces": [], "checked": "fixed"}, {"kind": "move-purpose", "about": "board", "text": "f4 forces the g5 pawn to take, and that opens the way for the pawn to advance.", "moves": ["f4", "gxf4"], "squares": ["f4", "g5"], "pieces": []}, {"kind": "principle", "about": "general", "text": "A passed pawn is a terrifying force, and rooks are second best at supervising its progress.", "moves": [], "squares": [], "pieces": []}, {"kind": "weakness", "about": "board", "text": "Black is passive: the bishop on b7 runs straight into its own pawn on d5.", "moves": ["Bb7"], "squares": ["b7", "d5"], "pieces": []}]}, {"i": 72, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black's rook on c8 is a poor rook: it stares at the pawn on c3 but does little there.", "moves": ["Rc8"], "squares": ["c8", "c3"], "pieces": []}, {"kind": "plan", "about": "board", "text": "White's rook on d3 is doing a perfectly good job of defending.", "moves": ["Rd3"], "squares": ["d3"], "pieces": [], "checked": "fixed"}]}, {"i": 73, "ideas": [{"kind": "plan", "about": "board", "text": "After g4, White pushes the passed pawn before Black can consolidate.", "moves": ["g4"], "squares": ["g4"], "pieces": [], "checked": "fixed"}, {"kind": "evaluation", "about": "general", "text": "White is still losing here, though accurate play still lets Black consolidate and win, and that has become harder than it was a couple of moves ago.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White pushes f4, starting a passed pawn that marches toward g7.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4",
+      "g7"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "f4 forces the g5 pawn to take, and that opens the way for the pawn to advance.",
+     "moves": [
+      "f4",
+      "gxf4"
+     ],
+     "squares": [
+      "f4",
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "A passed pawn is a terrifying force, and rooks are second best at supervising its progress.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black is passive: the bishop on b7 runs straight into its own pawn on d5.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7",
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black's rook on c8 is a poor rook: it stares at the pawn on c3 but does little there.",
+     "moves": [
+      "Rc8"
+     ],
+     "squares": [
+      "c8",
+      "c3"
+     ],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "White's rook on d3 is doing a perfectly good job of defending.",
+     "moves": [
+      "Rd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "plan",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "After g4, White pushes the passed pawn before Black can consolidate.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White is still losing here, though accurate play still lets Black consolidate and win, and that has become harder than it was a couple of moves ago.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

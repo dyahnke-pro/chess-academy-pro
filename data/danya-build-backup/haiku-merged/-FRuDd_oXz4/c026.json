@@ -1,1 +1,100 @@
-{"moments": [{"i": 111, "ideas": [{"kind": "tactic-found", "about": "try", "text": "f3 disarms the discovery against White's king.", "moves": ["f3"], "squares": ["f3"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Black's main move is Qe7, answered by Qd3 to defend the position.", "moves": ["Qe7", "Qd3"], "squares": ["e7", "d3"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Bd2 and castling on both sides gives a nice centre-game setup.", "moves": ["Bd2", "O-O", "O-O-O"], "squares": ["d2"], "pieces": []}]}, {"i": 112, "ideas": [{"kind": "plan", "about": "try", "text": "Reinforce the pawn, then start the kingside attack with g4 and g5.", "moves": ["g4", "g5"], "squares": ["g4", "g5"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "After Bc3 and Qe4, White picks up the g7 pawn and keeps a small, stable endgame edge.", "moves": ["Bc3", "Qe4", "Qxg7"], "squares": ["c3", "e4", "g7"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "He says Nxe5, not d5, is the best move.", "moves": ["Nxe5"], "squares": ["e5"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "f3 disarms the discovery against White's king.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's main move is Qe7, answered by Qd3 to defend the position.",
+     "moves": [
+      "Qe7",
+      "Qd3"
+     ],
+     "squares": [
+      "e7",
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bd2 and castling on both sides gives a nice centre-game setup.",
+     "moves": [
+      "Bd2",
+      "O-O",
+      "O-O-O"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Reinforce the pawn, then start the kingside attack with g4 and g5.",
+     "moves": [
+      "g4",
+      "g5"
+     ],
+     "squares": [
+      "g4",
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Bc3 and Qe4, White picks up the g7 pawn and keeps a small, stable endgame edge.",
+     "moves": [
+      "Bc3",
+      "Qe4",
+      "Qxg7"
+     ],
+     "squares": [
+      "c3",
+      "e4",
+      "g7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He says Nxe5, not d5, is the best move.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    }
+   ]
+  }
+ ]
+}

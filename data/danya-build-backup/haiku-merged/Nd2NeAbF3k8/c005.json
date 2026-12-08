@@ -177,9 +177,9 @@
    "i": 25,
    "ideas": [
     {
-     "kind": "other",
+     "kind": "weakness",
      "about": "board",
-     "text": "He starts an observation about the knight on b6.",
+     "text": "The knight on b6 has lost support: only the c-pawn defends it now, so Bxb6 might force a recapture away from the centre.",
      "moves": [],
      "squares": [
       "b6"
@@ -192,7 +192,8 @@
       }
      ],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "fragment-filled",
+     "textWas": "He starts an observation about the knight on b6."
     }
    ]
   }

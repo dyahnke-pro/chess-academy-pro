@@ -79,7 +79,7 @@
      "sub": "re-kinded"
     },
     {
-     "kind": "tactic-found",
+     "kind": "why-not-move",
      "about": "try",
      "text": "He says Nc5 is a mistake, because Black forks the rook and picks up the whole rook for no minor piece.",
      "moves": [
@@ -89,7 +89,9 @@
       "c5"
      ],
      "pieces": [],
-     "checked": "fixed"
+     "checked": "fixed",
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",

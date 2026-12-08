@@ -44,7 +44,7 @@
      "pieces": []
     },
     {
-     "kind": "tactic-found",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Taking on g7 would be a blunder, because Black's Bxg5 is check.",
      "moves": [
@@ -55,7 +55,9 @@
       "g7"
      ],
      "pieces": [],
-     "checked": "added-by-checker"
+     "checked": "added-by-checker",
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     }
    ]
   },

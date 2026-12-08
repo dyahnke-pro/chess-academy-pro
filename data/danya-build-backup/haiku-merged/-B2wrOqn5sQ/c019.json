@@ -99,7 +99,7 @@
    "i": 51,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "evaluation",
      "about": "try",
      "text": "Bd5 is fine here.",
      "moves": [
@@ -108,7 +108,9 @@
      "squares": [
       "d5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",
@@ -123,7 +125,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "Be3 is one of his options.",
      "moves": [
@@ -132,7 +134,9 @@
      "squares": [
       "e3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "practical",

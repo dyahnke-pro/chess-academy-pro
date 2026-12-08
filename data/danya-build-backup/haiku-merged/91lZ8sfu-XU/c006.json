@@ -98,9 +98,9 @@
      "pieces": []
     },
     {
-     "kind": "other",
+     "kind": "plan",
      "about": "board",
-     "text": "He says c5 unties Black's hands, though the sentence breaks off.",
+     "text": "c5 settles the centre and frees his hands for the kingside attack; against the attack, ask what the drawback of each defensive move like g3 is.",
      "moves": [
       "c5"
      ],
@@ -115,7 +115,8 @@
       }
      ],
      "kindWas": "other",
-     "sub": "fragment"
+     "sub": "fragment-filled",
+     "textWas": "He says c5 unties Black's hands, though the sentence breaks off."
     }
    ]
   },
@@ -137,7 +138,7 @@
      ]
     },
     {
-     "kind": "plan",
+     "kind": "other",
      "about": "try",
      "text": "He expects White to play g3 anyway.",
      "moves": [
@@ -152,7 +153,9 @@
        "color": "w",
        "square": "g2"
       }
-     ]
+     ],
+     "kindWas": "plan",
+     "sweep": "rekind"
     },
     {
      "kind": "habit",

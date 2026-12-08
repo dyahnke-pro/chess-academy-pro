@@ -1,1 +1,115 @@
-{"moments": [{"i": 117, "ideas": [{"kind": "evaluation", "about": "try", "text": "Leaving a pawn like this intact is a bad idea, so he should have taken the pawn.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "general", "text": "The deflection idea is right.", "moves": [], "squares": [], "pieces": []}, {"kind": "decision-weight", "about": "try", "text": "If Black had played Bxf3, White would have taken the bishop first, then taken on f3.", "moves": ["Bxf3"], "squares": ["f3"], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "It is too late for Black to give back the extra piece; the opportunity has left the station.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Bg5 is the move.", "moves": ["Bg5"], "squares": ["g5"], "pieces": []}]}, {"i": 118, "ideas": [{"kind": "move-purpose", "about": "try", "text": "After Ng5, an even nicer idea is d7.", "moves": ["Ng5", "d7"], "squares": ["g5", "d7"], "pieces": []}, {"kind": "plan", "about": "try", "text": "The reverse logic: distract the knight that controls h7, so it moves to d7.", "moves": ["d7"], "squares": ["h7", "d7"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Hitting the knight removes its ability to come back to h7.", "moves": [], "squares": ["h7"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Earlier the idea was to distract the knight controlling d7 so that it would move to h7.", "moves": [], "squares": ["d7", "h7"], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Leaving a pawn like this intact is a bad idea, so he should have taken the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "The deflection idea is right.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If Black had played Bxf3, White would have taken the bishop first, then taken on f3.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "It is too late for Black to give back the extra piece; the opportunity has left the station.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bg5 is the move.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After Ng5, an even nicer idea is d7.",
+     "moves": [
+      "Ng5",
+      "d7"
+     ],
+     "squares": [
+      "g5",
+      "d7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The reverse logic: distract the knight that controls h7, so it moves to d7.",
+     "moves": [
+      "d7"
+     ],
+     "squares": [
+      "h7",
+      "d7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Hitting the knight removes its ability to come back to h7.",
+     "moves": [],
+     "squares": [
+      "h7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Earlier the idea was to distract the knight controlling d7 so that it would move to h7.",
+     "moves": [],
+     "squares": [
+      "d7",
+      "h7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

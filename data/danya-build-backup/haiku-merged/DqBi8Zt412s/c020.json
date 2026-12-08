@@ -1,1 +1,99 @@
-{"moments": [{"i": 70, "ideas": [{"kind": "threat-made", "about": "try", "text": "With Black nowhere near castling, a rook on e1 is scarier.", "moves": ["Re1"], "squares": ["e1"], "pieces": []}, {"kind": "decision-weight", "about": "board", "text": "King d1 is a somewhat weakening move, but these considerations justify it.", "moves": ["Kd1"], "squares": ["d1"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Black made the decisive mistake with c6.", "moves": ["c6"], "squares": ["c6"], "pieces": []}]}, {"i": 71, "ideas": [{"kind": "why-not-move", "about": "try", "text": "Ne7 would have prepared quick castling, which was the better move.", "moves": ["Ne7"], "squares": ["e7"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "White is better here after Nf3, Black castles, and Bd3 gives two bishops.", "moves": ["Nf3", "O-O", "Bd3"], "squares": ["f3", "d3"], "pieces": []}, {"kind": "evaluation", "about": "try", "text": "Black's king is still very weak, but the queen stays intact.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "c6 is short-sighted, since he fears a pawn being taken.", "moves": ["c6"], "squares": ["c6"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "With Black nowhere near castling, a rook on e1 is scarier.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "King d1 is a somewhat weakening move, but these considerations justify it.",
+     "moves": [
+      "Kd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black made the decisive mistake with c6.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Ne7 would have prepared quick castling, which was the better move.",
+     "moves": [
+      "Ne7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White is better here after Nf3, Black castles, and Bd3 gives two bishops.",
+     "moves": [
+      "Nf3",
+      "O-O",
+      "Bd3"
+     ],
+     "squares": [
+      "f3",
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black's king is still very weak, but the queen stays intact.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "c6 is short-sighted, since he fears a pawn being taken.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

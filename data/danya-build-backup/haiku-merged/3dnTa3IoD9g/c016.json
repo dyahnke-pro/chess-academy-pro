@@ -16,7 +16,7 @@
      "pieces": []
     },
     {
-     "kind": "other-game",
+     "kind": "move-only",
      "about": "board",
      "text": "In the game his opponent played Bb7 at this point.",
      "moves": [
@@ -25,7 +25,9 @@
      "squares": [
       "b7"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "other-game",
+     "sweep": "rekind"
     },
     {
      "kind": "tactic-found",

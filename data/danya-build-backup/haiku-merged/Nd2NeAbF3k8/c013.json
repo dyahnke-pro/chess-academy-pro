@@ -38,7 +38,7 @@
      "pieces": []
     },
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "One proposal is to start with Bc5.",
      "moves": [
@@ -47,7 +47,9 @@
      "squares": [
       "c5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -188,7 +190,7 @@
      "boardCheck": "needs-screen"
     },
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "try",
      "text": "Where should the bishop go, e5 is the question.",
      "moves": [
@@ -197,7 +199,9 @@
      "squares": [
       "e5"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

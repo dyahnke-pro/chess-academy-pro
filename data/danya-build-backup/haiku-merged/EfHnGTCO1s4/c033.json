@@ -58,7 +58,7 @@
    "i": 192,
    "ideas": [
     {
-     "kind": "tactic-found",
+     "kind": "move-purpose",
      "about": "board",
      "text": "Rxf7 takes the pawn on f7.",
      "moves": [
@@ -67,7 +67,9 @@
      "squares": [
       "f7"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "tactic-found",
+     "sweep": "rekind"
     },
     {
      "kind": "threat-made",

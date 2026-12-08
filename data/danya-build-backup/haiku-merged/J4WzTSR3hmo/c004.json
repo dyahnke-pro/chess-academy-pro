@@ -4,7 +4,7 @@
    "i": 16,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Bishop to b5 looks tempting against the unprotected knight on c6, but Black can defend.",
      "moves": [
@@ -20,7 +20,9 @@
        "color": "w",
        "square": "d3"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -28,7 +30,7 @@
    "i": 17,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "why-not-move",
      "about": "try",
      "text": "Bishop to b5 wastes a tempo, since Black can unpin and defend with the bishop to d7.",
      "moves": [
@@ -46,7 +48,9 @@
        "color": "w",
        "square": "d3"
       }
-     ]
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",

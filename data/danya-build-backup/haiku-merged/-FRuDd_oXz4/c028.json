@@ -1,1 +1,82 @@
-{"moments": [{"i": 115, "ideas": [{"kind": "plan", "about": "try", "text": "The plan is g3, which he was already preparing.", "moves": ["g3"], "squares": ["g3"], "pieces": []}, {"kind": "history", "about": "general", "text": "If Black plays f5, White has several options, drawing on King's Indian ideas.", "moves": ["f5"], "squares": ["f5"], "pieces": []}, {"kind": "plan", "about": "try", "text": "If the e5 pawn were weaker, c5 could open the queenside.", "moves": ["c5"], "squares": ["c5", "e5"], "pieces": [], "checked": "added-by-checker"}]}, {"i": 116, "ideas": [{"kind": "principle", "about": "general", "text": "Playing f5 too early in the King's Indian allows a knight to reach g5 and then e6.", "moves": ["f5", "Ng5", "Ne6"], "squares": ["f5", "g5", "e6"], "pieces": []}, {"kind": "principle", "about": "general", "text": "Players often answer with h6 to cover that square, and avoid giving away the light-squared bishop.", "moves": ["h6"], "squares": ["h6"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The plan is g3, which he was already preparing.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "If Black plays f5, White has several options, drawing on King's Indian ideas.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "kindWas": "history",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If the e5 pawn were weaker, c5 could open the queenside.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5",
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Playing f5 too early in the King's Indian allows a knight to reach g5 and then e6.",
+     "moves": [
+      "f5",
+      "Ng5",
+      "Ne6"
+     ],
+     "squares": [
+      "f5",
+      "g5",
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Players often answer with h6 to cover that square, and avoid giving away the light-squared bishop.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,77 @@
-{"moments": [{"i": 118, "ideas": [{"kind": "opening-name", "about": "general", "text": "This is the main-line Italian, where most players reach the Fried Liver.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "The Fried Liver does not win for White, though it is a good opening that GMs play.", "moves": [], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "try", "text": "Black should answer with Na5, leading to sharp play.", "moves": ["Na5"], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Black should not take the knight; the move to play is Na5.", "moves": ["Na5"], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 119, "ideas": [{"kind": "evaluation", "about": "board", "text": "Black's compensation is the initiative, attacking White's pieces.", "moves": [], "squares": [], "pieces": []}, {"kind": "evaluation", "about": "general", "text": "By modern theory the position is about equal, in his opinion.", "moves": [], "squares": [], "pieces": []}, {"kind": "history", "about": "general", "text": "The main-line Italian has returned to popularity and has existed since the 1600s.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This is the main-line Italian, where most players reach the Fried Liver.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The Fried Liver does not win for White, though it is a good opening that GMs play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black should answer with Na5, leading to sharp play.",
+     "moves": [
+      "Na5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black should not take the knight; the move to play is Na5.",
+     "moves": [
+      "Na5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's compensation is the initiative, attacking White's pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "By modern theory the position is about equal, in his opinion.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The main-line Italian has returned to popularity and has existed since the 1600s.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

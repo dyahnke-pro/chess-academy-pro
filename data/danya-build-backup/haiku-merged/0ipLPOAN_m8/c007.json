@@ -1,1 +1,149 @@
-{"moments": [{"i": 38, "ideas": [{"kind": "threat-answered", "about": "board", "text": "Asks viewers which move is now available that indirectly defends h6: one that makes Qxh6 ineffective, not a direct guard like Kg7 or Bg7.", "moves": ["Ne2", "Qxh6"], "squares": ["h6"], "pieces": [], "checked": "fixed"}, {"kind": "move-purpose", "about": "board", "text": "Asks viewers which move b4 makes available.", "moves": ["b4"], "squares": [], "pieces": []}]}, {"i": 39, "ideas": [{"kind": "principle", "about": "general", "text": "Says a pawn push always clears a square for a piece.", "moves": ["b4"], "squares": [], "pieces": []}, {"kind": "move-purpose", "about": "board", "text": "Praises Bb5 as the right move.", "moves": ["Bb5"], "squares": [], "pieces": []}]}, {"i": 40, "ideas": [{"kind": "threat-made", "about": "board", "text": "Says Re1 reinforces White's threat.", "moves": ["Rfe1"], "squares": [], "pieces": []}]}, {"i": 41, "ideas": [{"kind": "threat-answered", "about": "board", "text": "Says Bg7 keeps f4 from arriving with tempo.", "moves": ["Bg7", "f4"], "squares": ["f4"], "pieces": []}]}, {"i": 42, "ideas": [{"kind": "threat-made", "about": "board", "text": "Says Nf4 does not come with tempo, so attention turns back to the queenside.", "moves": ["Nf4"], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "why-not-move", "about": "try", "text": "Says c4 is not possible yet, because it drops the b4 pawn.", "moves": ["c4"], "squares": ["b4"], "pieces": []}, {"kind": "plan", "about": "board", "text": "Says the next queenside step should prepare c4 while improving presence on the queenside.", "moves": ["c4"], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 43, "ideas": [{"kind": "plan", "about": "board", "text": "Says the obvious next queenside move is the queen; the sentence is cut off.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Asks viewers which move is now available that indirectly defends h6: one that makes Qxh6 ineffective, not a direct guard like Kg7 or Bg7.",
+     "moves": [
+      "Ne2",
+      "Qxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Asks viewers which move b4 makes available.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says a pawn push always clears a square for a piece.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Praises Bb5 as the right move.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says Re1 reinforces White's threat.",
+     "moves": [
+      "Rfe1"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says Bg7 keeps f4 from arriving with tempo.",
+     "moves": [
+      "Bg7",
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says Nf4 does not come with tempo, so attention turns back to the queenside.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "threat-made",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says c4 is not possible yet, because it drops the b4 pawn.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the next queenside step should prepare c4 while improving presence on the queenside.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The natural next queenside move is Qa5; Ra4 was an interesting alternative.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "textWas": "Says the obvious next queenside move is the queen; the sentence is cut off.",
+     "sub": "fragment-filled"
+    }
+   ]
+  }
+ ]
+}

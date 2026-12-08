@@ -1,1 +1,168 @@
-{"moments": [{"i": 18, "ideas": [{"kind": "plan", "about": "general", "text": "Says now he will do the other idea.", "moves": ["a4"], "squares": [], "pieces": []}]}, {"i": 19, "ideas": [{"kind": "plan", "about": "board", "text": "Says ...Qd7 and ...Rfd8 are the idea to pressure the d3 pawn.", "moves": ["Qd7", "Rfd8"], "squares": ["d3"], "pieces": []}, {"kind": "practical", "about": "general", "text": "Notes the opponent is rated about 2300 and that he is playing faster than usual.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "Warns that time pressure against this opponent could cause trouble.", "moves": [], "squares": [], "pieces": []}, {"kind": "plan", "about": "general", "text": "Says the aim is to attack the d3 pawn and win it.", "moves": [], "squares": ["d3"], "pieces": []}]}, {"i": 20, "ideas": []}, {"i": 21, "ideas": [{"kind": "threat-made", "about": "board", "text": "Says ...b5 gets White's knight on c4 out of the way.", "moves": ["b5"], "squares": ["b5", "c4"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "Says White's position is going to collapse.", "moves": [], "squares": [], "pieces": []}]}, {"i": 22, "ideas": [{"kind": "evaluation", "about": "board", "text": "Says White's Na3 managed to block in Black's bishop, but that is still okay.", "moves": ["Na3"], "squares": ["a3"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Says White's idea is Be3, which is annoying.", "moves": ["Be3"], "squares": ["e3"], "pieces": []}, {"kind": "plan", "about": "try", "text": "Suggests ...b4 might be what Black wants here.", "moves": ["b4"], "squares": ["b4"], "pieces": []}, {"kind": "weakness", "about": "board", "text": "Says a pawn here is weak, and he had not paid enough attention to it.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "Admits he was tricked and needs to slow down and think.", "moves": [], "squares": [], "pieces": []}]}, {"i": 23, "ideas": [{"kind": "practical", "about": "board", "text": "Says he has to find a good move here.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says now he will do the other idea.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says ...Qd7 and ...Rfd8 are the idea to pressure the d3 pawn.",
+     "moves": [
+      "Qd7",
+      "Rfd8"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Notes the opponent is rated about 2300 and that he is playing faster than usual.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Warns that time pressure against this opponent could cause trouble.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the aim is to attack the d3 pawn and win it.",
+     "moves": [],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": []
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says ...b5 gets White's knight on c4 out of the way.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5",
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White's position is going to collapse.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White's Na3 managed to block in Black's bishop, but that is still okay.",
+     "moves": [
+      "Na3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says White's idea is Be3, which is annoying.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Suggests ...b4 might be what Black wants here.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says a pawn here is weak, and he had not paid enough attention to it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Admits he was tricked and needs to slow down and think.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Says he has to find a good move here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "sweep": "ambiguous:other"
+    }
+   ]
+  }
+ ]
+}

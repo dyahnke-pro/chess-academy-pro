@@ -1,1 +1,148 @@
-{"moments": [{"i": 135, "ideas": [{"kind": "piece-square", "about": "try", "text": "The knight can later move on to c5 from a4.", "moves": ["Nc5"], "squares": ["c5", "a4"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Nc5 is not played unless strictly necessary, since the knight has a very important job on a4.", "moves": ["Nc5"], "squares": ["c5"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "The knight on a4 freezes any hope Black has harboured.", "moves": [], "squares": ["a4"], "pieces": []}]}, {"i": 136, "ideas": [{"kind": "move-purpose", "about": "board", "text": "White has more hope of mating Black than Black has of mating White.", "moves": ["h5"], "squares": ["h5"], "pieces": [], "checked": "fixed"}]}, {"i": 137, "ideas": [{"kind": "evaluation", "about": "board", "text": "The attack succeeds because it is backed by a large army of pieces.", "moves": [], "squares": [], "pieces": []}, {"kind": "why-not-move", "about": "board", "text": "Black's knight taking on h5 walks into the lion's den.", "moves": ["Nxh5"], "squares": ["h5"], "pieces": []}, {"kind": "why-not-move", "about": "try", "text": "Rxh5, gxh5 and Qg5 looks tempting but would only be mate with a pawn on f7.", "moves": ["Rxh5", "gxh5", "Qg5"], "squares": ["h5", "g5", "f7"], "pieces": []}, {"kind": "principle", "about": "general", "text": "If a king is missing its f-pawn, this kind of sacrifice rarely works.", "moves": [], "squares": [], "pieces": []}]}, {"i": 138, "ideas": [{"kind": "plan", "about": "try", "text": "The key move at the end is Rf7, which he wants you to hammer in.", "moves": ["Rf7"], "squares": ["f7"], "pieces": []}]}, {"i": 139, "ideas": [{"kind": "plan", "about": "board", "text": "The knight on h5 is simply chased away by the g-pawn pushing to g4.", "moves": ["g4"], "squares": ["g4", "h5"], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 135,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "The knight can later move on to c5 from a4.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5",
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nc5 is not played unless strictly necessary, since the knight has a very important job on a4.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The knight on a4 freezes any hope Black has harboured.",
+     "moves": [],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 136,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has more hope of mating Black than Black has of mating White.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
+    }
+   ]
+  },
+  {
+   "i": 137,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The attack succeeds because it is backed by a large army of pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Black's knight taking on h5 walks into the lion's den.",
+     "moves": [
+      "Nxh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rxh5, gxh5 and Qg5 looks tempting but would only be mate with a pawn on f7.",
+     "moves": [
+      "Rxh5",
+      "gxh5",
+      "Qg5"
+     ],
+     "squares": [
+      "h5",
+      "g5",
+      "f7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "If a king is missing its f-pawn, this kind of sacrifice rarely works.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The key move at the end is Rf7, which he wants you to hammer in.",
+     "moves": [
+      "Rf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The knight on h5 is simply chased away by the g-pawn pushing to g4.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4",
+      "h5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

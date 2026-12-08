@@ -26,12 +26,14 @@
      "pieces": []
     },
     {
-     "kind": "principle",
+     "kind": "plan",
      "about": "general",
      "text": "White has to open the position as quickly as possible.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
     },
     {
      "kind": "decision-weight",

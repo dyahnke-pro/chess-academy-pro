@@ -26,12 +26,14 @@
      ]
     },
     {
-     "kind": "principle",
+     "kind": "habit",
      "about": "general",
      "text": "Says he will see Black's reply first, then map out the next course of action.",
      "moves": [],
      "squares": [],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "principle",
+     "sweep": "rekind"
     },
     {
      "kind": "plan",

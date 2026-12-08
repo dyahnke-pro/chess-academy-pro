@@ -1,1 +1,60 @@
-{"moments": [{"i": 80, "ideas": [{"kind": "opening-name", "about": "general", "text": "Says White's move orders vary, and they aim at setups like the Grunfeld or the Slav that he does not want to play against.", "moves": [], "squares": [], "pieces": []}, {"kind": "practical", "about": "general", "text": "Says he is interested in playing the King's Indian rather than the Grunfeld or the Slav.", "moves": [], "squares": [], "pieces": []}, {"kind": "opening-name", "about": "board", "text": "Says White can also start with g3, and the move order does not really matter.", "moves": ["g3"], "squares": [], "pieces": [], "checked": "added-by-checker"}]}, {"i": 81, "ideas": [{"kind": "history", "about": "general", "text": "Says the line was first played in 1923 by Alekhine, and four early players all tried it, with Cheron playing it in Nice in 1925.", "moves": [], "squares": [], "pieces": []}, {"kind": "history", "about": "general", "text": "Says the early world champions were ahead of their time in playing this line.", "moves": [], "squares": [], "pieces": [], "checked": "added-by-checker"}]}]}
+{
+ "moments": [
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Says White's move orders vary, and they aim at setups like the Grunfeld or the Slav that he does not want to play against.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he is interested in playing the King's Indian rather than the Grunfeld or the Slav.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "practical",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Says White can also start with g3, and the move order does not really matter.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says the line was first played in 1923 by Alekhine, and four early players all tried it, with Cheron playing it in Nice in 1925.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says the early world champions were ahead of their time in playing this line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

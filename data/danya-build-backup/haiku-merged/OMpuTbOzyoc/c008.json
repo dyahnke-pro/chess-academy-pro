@@ -1,1 +1,175 @@
-{"moments": [{"i": 40, "ideas": [{"kind": "threat-made", "about": "board", "text": "White forces Black to take with the bishop or the queen.", "moves": [], "squares": ["d6"], "pieces": [{"piece": "P", "color": "w", "square": "d6"}], "checked": "fixed"}, {"kind": "weakness", "about": "try", "text": "Black's recapture would kill Black's own battery.", "moves": [], "squares": [], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "After Bf6, White has a potential fork of both of Black's pieces.", "moves": ["Bf6"], "squares": ["f6"], "pieces": [{"piece": "B", "color": "b", "square": "e7"}]}, {"kind": "evaluation", "about": "try", "text": "Bf6 is not very sustainable for Black.", "moves": ["Bf6"], "squares": ["f6"], "pieces": [{"piece": "B", "color": "b", "square": "e7"}]}, {"kind": "why-not-move", "about": "try", "text": "Bg5 is a mistake for Black, for a very beautiful reason.", "moves": ["Bg5"], "squares": ["g5"], "pieces": [{"piece": "B", "color": "b", "square": "e7"}]}, {"kind": "tactic-found", "about": "try", "text": "White takes on g5 for a very beautiful reason.", "moves": [], "squares": ["g5"], "pieces": []}]}, {"i": 41, "ideas": [{"kind": "why-not-move", "about": "board", "text": "He should have taken on h7 first.", "moves": [], "squares": ["h7"], "pieces": []}, {"kind": "evaluation", "about": "board", "text": "White's move here was a slight inaccuracy, but White is still in good shape.", "moves": [], "squares": [], "pieces": [], "checked": "fixed"}, {"kind": "decision-weight", "about": "try", "text": "Black's knight capture is a very difficult move after Bg5.", "moves": ["Bg5"], "squares": ["g5"], "pieces": []}, {"kind": "tactic-found", "about": "try", "text": "The whole idea is Qxd6, taking with the queen.", "moves": ["Qxd6"], "squares": ["d6"], "pieces": [{"piece": "Q", "color": "b", "square": "d8"}]}]}, {"i": 42, "ideas": [{"kind": "evaluation", "about": "board", "text": "There are many good moves in this position.", "moves": [], "squares": [], "pieces": []}, {"kind": "habit", "about": "general", "text": "Think about what to do before choosing a move.", "moves": [], "squares": [], "pieces": []}]}]}
+{
+ "moments": [
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White forces Black to take with the bishop or the queen.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d6"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "Black's recapture would kill Black's own battery.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Bf6, White has a potential fork of both of Black's pieces.",
+     "moves": [
+      "Bf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bf6 is not very sustainable for Black.",
+     "moves": [
+      "Bf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bg5 is a mistake for Black, for a very beautiful reason.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "White takes on g5 for a very beautiful reason.",
+     "moves": [],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He should have taken on h7 first.",
+     "moves": [],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "kindWas": "why-not-move",
+     "sweep": "rekind"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's move here was a slight inaccuracy, but White is still in good shape.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black's knight capture is a very difficult move after Bg5.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The whole idea is Qxd6, taking with the queen.",
+     "moves": [
+      "Qxd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "There are many good moves in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Think about what to do before choosing a move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

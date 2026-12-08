@@ -4,7 +4,7 @@
    "i": 6,
    "ideas": [
     {
-     "kind": "evaluation",
+     "kind": "opening-name",
      "about": "board",
      "text": "Calls Black's c5 standard fare, the normal reply.",
      "moves": [
@@ -19,7 +19,9 @@
        "color": "b",
        "square": "c5"
       }
-     ]
+     ],
+     "kindWas": "evaluation",
+     "sweep": "rekind"
     },
     {
      "kind": "move-purpose",
@@ -37,7 +39,8 @@
        "color": "w",
        "square": "c2"
       }
-     ]
+     ],
+     "sweep": "ambiguous:history"
     },
     {
      "kind": "history",

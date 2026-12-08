@@ -42,7 +42,7 @@
      "boardCheck": "needs-screen"
     },
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "try",
      "text": "Knight to d7, knight takes d6, bishop takes a6 is correct according to the engine.",
      "moves": [
@@ -56,10 +56,12 @@
       "a6"
      ],
      "pieces": [],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
-     "kind": "move-purpose",
+     "kind": "decision-weight",
      "about": "try",
      "text": "Knight to b8 is still the correct move.",
      "moves": [
@@ -69,7 +71,9 @@
       "b8"
      ],
      "pieces": [],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },
@@ -77,7 +81,7 @@
    "i": 142,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "threat-answered",
      "about": "board",
      "text": "White gets out of the situation with knight to b5 and bishop to c8.",
      "moves": [
@@ -89,7 +93,9 @@
       "c8"
      ],
      "pieces": [],
-     "boardCheck": "needs-screen"
+     "boardCheck": "needs-screen",
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "why-not-move",

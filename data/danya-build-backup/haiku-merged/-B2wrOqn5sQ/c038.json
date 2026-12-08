@@ -67,7 +67,7 @@
      "pieces": []
     },
     {
-     "kind": "king-safety",
+     "kind": "evaluation",
      "about": "try",
      "text": "Says Kd3 is fine.",
      "moves": [
@@ -76,7 +76,9 @@
      "squares": [
       "d3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "king-safety",
+     "sweep": "rekind"
     },
     {
      "kind": "decision-weight",

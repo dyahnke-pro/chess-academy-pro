@@ -4,7 +4,7 @@
    "i": 6,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "plan",
      "about": "board",
      "text": "Says Black will recapture with the d-pawn, and promises to explain why after the game.",
      "moves": [
@@ -13,7 +13,9 @@
      "squares": [
       "c6"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     }
    ]
   },

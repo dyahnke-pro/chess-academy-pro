@@ -48,7 +48,7 @@
    "i": 2,
    "ideas": [
     {
-     "kind": "plan",
+     "kind": "opening-name",
      "about": "board",
      "text": "A good positional line in the Modern is c3.",
      "moves": [
@@ -57,7 +57,9 @@
      "squares": [
       "c3"
      ],
-     "pieces": []
+     "pieces": [],
+     "kindWas": "plan",
+     "sweep": "rekind"
     }
    ]
   },

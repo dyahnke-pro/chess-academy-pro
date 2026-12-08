@@ -4,7 +4,7 @@
    "i": 32,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "Black simply takes back with the f-pawn, fxe5.",
      "moves": [
@@ -19,7 +19,9 @@
        "color": "b",
        "square": "e5"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "opening-name",
@@ -82,7 +84,7 @@
    "i": 34,
    "ideas": [
     {
-     "kind": "move-purpose",
+     "kind": "move-only",
      "about": "board",
      "text": "Black castles, O-O.",
      "moves": [
@@ -97,7 +99,9 @@
        "color": "b",
        "square": "g8"
       }
-     ]
+     ],
+     "kindWas": "move-purpose",
+     "sweep": "rekind"
     },
     {
      "kind": "threat-answered",
