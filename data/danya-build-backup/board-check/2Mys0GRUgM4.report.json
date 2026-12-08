@@ -1,0 +1,48 @@
+{
+ "video": "2Mys0GRUgM4",
+ "ideas": 122,
+ "frames": {
+  "game": 185,
+  "no-board": 29,
+  "unreadable": 34,
+  "line": 5
+ },
+ "live": {
+  "ideas": 108,
+  "checks": {
+   "ok": 79,
+   "fixed": 20,
+   "unreadable": 9
+  },
+  "onBoard": 99,
+  "sure": 90,
+  "close1": 9,
+  "close0": 0,
+  "sureShare": 0.9091,
+  "kinds": {
+   "game": 99
+  },
+  "movesLegalScreen": 0,
+  "movesLegalBank": 0,
+  "withMoves": 0
+ },
+ "review": {
+  "ideas": 14,
+  "checks": {
+   "ok": 6,
+   "unreadable": 3,
+   "fixed": 5
+  },
+  "onBoard": 11,
+  "sure": 11,
+  "close1": 0,
+  "close0": 0,
+  "sureShare": 1.0,
+  "kinds": {
+   "game": 11
+  },
+  "movesLegalScreen": 0,
+  "movesLegalBank": 0,
+  "withMoves": 0
+ }
+}
