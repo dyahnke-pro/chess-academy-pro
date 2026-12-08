@@ -522,3 +522,6 @@ this build won't be needed"). Measure first how often his games reach table posi
 - `setUpChance` says "their queen is lost" where the queen escapes (26ZX 21.Ng4).
 - Our opening book stops ~15 plies: "book move" / "heavy theory" ideas need deeper data.
 - Learn line "Take your pawn chain apart with their own pawns" reads wrong (seat).
+
+## 🔴 BUILDERS ONLY BUILD (David 2026-12-08, repeated: "builders SHOULD ONLY BE BUILDING")
+A builder writes the computer code and its fires rows, commits, pushes its branch and reports. It runs NO tests, checks, measurements or typechecks. All checks run once, at the merge, by the coordinator. A builder brief that asks for a test is wrong.
