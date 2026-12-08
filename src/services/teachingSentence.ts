@@ -3657,13 +3657,6 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
         `${Sub} points ${own} ${P(x.piece)} at ${other} king on ${x.king}: it now hits the pawn on ${x.pawn} in front of it.`,
         `${Sub} aims ${own} ${P(x.piece)} at ${other} king: it bears on the pawn on ${x.pawn}, the king's cover on ${x.king}.`,
       ], stemKeyOf(key));
-    case 'shutsOut': {
-      const n = (k: number): string => ['no', 'one', 'two', 'three', 'four', 'five'][k] ?? String(k);
-      return rotateStem([
-        `${Sub} shuts out ${other} bishop on ${x.bishop}: the pawn on ${x.pawn} blocks its diagonal toward ${x.toward}, and it has only ${n(x.left)} squares left.`,
-        `${Sub} walls off ${other} bishop on ${x.bishop}: with the pawn on ${x.pawn} in the way it loses the diagonal toward ${x.toward}, and ${n(x.left)} squares are all it has.`,
-      ], stemKeyOf(key));
-    }
     case 'clearsLine': {
       const mid = andList(x.between.map((b) => `${b.mine ? own : other} ${P(b.piece)} on ${b.square}`));
       return `${Sub} clears the line for ${own} ${P(x.slider.piece)} on ${x.slider.square}: it now stares at ${other} ${P(x.target.piece)} on ${x.target.square}, with only ${mid} between.`;
