@@ -4292,3 +4292,18 @@ export function renderMutualTie(v: { mine: boolean; pawn: string; rook: string; 
     ], stemKeyOf(`${v.pawn}|${v.queen}`))
     : `Their rook on ${v.rook} is tied to the pawn on ${v.pawn}, but your queen on ${v.queen} is just as tied to attacking it: the moment it leaves, their rook is free.`;
 }
+
+/** THE WING PUSH YOUR PAWN NOW MEETS (`pushStopped`). `mine`: the student's
+ *  pawn moved. Moves come marked (Black's with the ellipsis). */
+export function renderPushStopped(v: { mine: boolean; san: string; push: string; trades: boolean }): string {
+  const whose = v.mine ? 'their' : 'your';
+  const tail = v.trades
+    ? `now ${v.push} only trades pawns, so it is hard to arrange`
+    : `now a pawn pushed to ${v.push} is simply taken`;
+  return v.mine
+    ? rotateStem([
+      `${v.san} stops ${whose} ${v.push}: ${tail}.`,
+      `${v.san} takes ${v.push} away from them: ${tail}.`,
+    ], stemKeyOf(`${v.san}|${v.push}`))
+    : `Their ${v.san} stops your ${v.push}: ${tail}.`;
+}
