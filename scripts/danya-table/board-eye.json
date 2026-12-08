@@ -321,6 +321,22 @@
   "2942.5": {
    "verdict": "ok",
    "pick": "2r5/pb1p4/p7/3p3k/8/2P3R1/PK3R2/8"
+  },
+  "732.5": {
+   "verdict": "ok",
+   "pick": "r3k1r1/pb1pnpq1/p3p3/4N2Q/3P3R/2P5/P4PP1/2KR4"
+  },
+  "1062.5": {
+   "verdict": "ok",
+   "pick": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5"
+  },
+  "1422.5": {
+   "verdict": "ok",
+   "pick": "2r1k3/pb1p3R/p7/3p1np1/6P1/2PR4/P4P2/2K5"
+  },
+  "1612.5": {
+   "verdict": "ok",
+   "pick": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/PK6/8"
   }
  },
  "3XUh57mV8a8": {
