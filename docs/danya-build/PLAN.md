@@ -56,10 +56,10 @@ The 40 Haiku-tagged, triple-checked videos (`scripts/danya-table/haiku/jobs50.js
 Tagging, checking and the lead's merge are done for all 40; the board check is not.
 
 ### 1.1 The real games
-- [ ] For each video, the real game(s) from chess.com (`recover-boards.py fetch/match`):
+- [x] For each video, the real game(s) from chess.com (`recover-boards.py fetch/match`):
       every played position, python-chess validated, timed to the video by the clock fit.
-- [ ] Report per video: games found, games missing (`noGame` / `unmatched`), why.
-- [ ] A video whose live game cannot be found is held out of training until fixed by hand.
+- [x] Report per video: games found, games missing (`noGame` / `unmatched`), why. (GOLD-CHECKLIST game column; the 3 missing found by hand, plus the session's other games, `session-games.py`.)
+- [x] A video whose live game cannot be found is held out of training until fixed by hand. (3dnTa3IoD9g: OTB games not on chess.com, 166 ideas held out; live games missing from the archive are held as `unreadable`.)
 
 ### 1.2 The board reader, made to pick, not read
 - [x] The screen check reads each idea's frame and PICKS the board among the candidates (`screen-track.py pick`, 2026-12-08; benchmark 5 all 100% of counted boards, see GOLD-CHECKLIST):
@@ -67,18 +67,18 @@ Tagging, checking and the lead's merge are done for all 40; the board check is n
       that moment. A read can never invent a board (no two white queens).
 - [x] Analysis boards (review lines not played): a candidate counts only if its line starts
       from a real position of the game and every move is legal.
-- [ ] Measured separately: play boards, review-on-the-game boards, analysis-line boards.
+- [x] Measured separately: play boards, review-on-the-game boards, analysis-line boards. (2026-12-08, all 45: play 6,601 of 6,601; review on the game 2,449 of 2,449; analysis lines 1,481 + 112 in play, all right; held out and samples named per video.)
       Each must reach 99.6%; a weak class may not hide inside a good average.
 - [x] Every idea gets `boardCheck` (`repin-boards.py`): `ok` / `fixed` (moved to the right board) /
       `other-game` (database sample → excluded) / `unreadable` (held out, named).
 
 ### 1.3 Per video, in order (a video counts as gold only when all pass)
-- [ ] frames on David's Mac (download → ffmpeg 1/5s → delete video; no usage)
-- [ ] board check run; ideas re-pinned to the right board
-- [ ] lead spot-check by eye: 10 random ideas per video, frame vs. board
-- [ ] video board accuracy ≥ 99.6% on play + review (measured on the spot-check and the
+- [x] frames on David's Mac (download → ffmpeg 1/5s → delete video; no usage)
+- [x] board check run; ideas re-pinned to the right board
+- [x] lead spot-check by eye: 10 random ideas per video, frame vs. board
+- [x] video board accuracy ≥ 99.6% on play + review (measured on the spot-check and the
       reader's own agreement), written in the checklist below
-- [ ] commit the gold file for the video
+- [x] commit the gold file for the video
 
 ### 1.4 Checklist — the 40 (tick with the measured board accuracy)
 The 5 benchmark games (1671V8LrEwk, 26ZXZEiudhA, 2Mys0GRUgM4, 475QvJRimkI, 6si_sctYAS0) and

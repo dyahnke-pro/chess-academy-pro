@@ -275,7 +275,9 @@ def pool_cached(sl, bank_dir, frame_dir, vids, v):
         if len(X) == 0:
             continue
         if u == v:
-            Xs.append(X); Ys.append(Y); continue
+            if os.environ.get('POOL_OWN', '1') != '0':  # POOL_OWN=0: read without this video's own examples
+                Xs.append(X); Ys.append(Y)
+            continue
         if u not in vids:
             continue
         for lab in sorted(set(Y)):  # sorted: a set of str iterates in a per-process hash order, and the pool (so every read) changed run to run
