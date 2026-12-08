@@ -474,7 +474,8 @@ function safeSquares(b: Chess, sq: Square): Square[] {
 /** The bound on what a try that can wait may cost (`can-wait`). */
 export const CAN_WAIT_MAX_CP = 60;
 function canWaitReason(fen: string, m: Move, line: readonly string[], costCp: number): WhyNotReason | null {
-  if (costCp < 1 || costCp > CAN_WAIT_MAX_CP || m.captured || m.san.includes('+')) return null;
+  // A piece move: a pawn push is a commitment its own reasons answer (a lever).
+  if (costCp < 1 || costCp > CAN_WAIT_MAX_CP || m.captured || m.san.includes('+') || m.piece === 'p') return null;
   const reply = line[1];
   const tryBoard = boardAfter(fen, line.slice(0, 1));
   const post = boardAfter(fen, line.slice(0, 2));

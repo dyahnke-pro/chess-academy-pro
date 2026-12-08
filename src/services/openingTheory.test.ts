@@ -25,8 +25,10 @@ describe('openingTheoryFacts', () => {
     if (s) expect(s.sentence).toMatch(/sideline|leave the masters' moves/);
   });
   it('the reply masters give is named with their dots', () => {
-    // A split field (after 2…d5 White plays e5, Nc3, exd5 or Nd2) names no reply.
-    expect(openingTheoryFacts(fenAfter('e4 c6 d4'), 'd5', false).some((x) => x.kind === 'book-reply')).toBe(false);
+    // A split field (after 2…d5 White plays e5, Nc3, exd5 or Nd2) names no
+    // single reply; it is the next real decision (b1 2026-12-08).
+    const split = openingTheoryFacts(fenAfter('e4 c6 d4'), 'd5', false).filter((x) => x.kind === 'book-reply');
+    expect(split.some((x) => /usual reply|answer with/.test(x.sentence))).toBe(false);
     expect(openingTheoryFacts(fenAfter('e4 e5'), 'Nf3', true).find((x) => x.kind === 'book-reply')?.sentence ?? '').toMatch(/^The usual reply is …Nc6\. It /);
   });
   it('the main move is said bare (its job is the move\'s own fact), never by how many masters play it', () => {

@@ -344,6 +344,13 @@ const CENTRE_SQUARES = ['d4', 'd5', 'e4', 'e5'];
 /** Club games (Lichess 1600–2000, blitz to classical) by board: the board's
  *  results and its most played moves with theirs (`build-club-practice.py`). */
 const CLUB = CLUB_PRACTICE as unknown as Record<string, { t: [number, number, number]; m: Array<[string, number, number, number]> }>;
+/** The club games' moves at `fen` (games each), most played first — the one
+ *  read of the club table for every reader. Null where the table has no board. */
+export function clubMovesAt(fen: string): Array<{ san: string; games: number }> | null {
+  const row = CLUB[fen.split(' ').slice(0, 4).join(' ')];
+  if (!row) return null;
+  return row.m.map(([san, w, d, b]) => ({ san, games: w + d + b })).sort((a, b) => b.games - a.games);
+}
 
 /** Their pieces (not pawns, not the king) that attack a square next to or on `side`'s king. */
 function kingZoneAttackers(c: Chess, side: Color): Unit[] {

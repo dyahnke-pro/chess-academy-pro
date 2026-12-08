@@ -180,7 +180,12 @@ export function realChoice(fen: string, ucis: readonly string[], played: string 
   let b: Chess;
   try { b = new Chess(fen); } catch { return false; }
   const ms = ucis.map((u) => { try { return new Chess(fen).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; } }).filter((m): m is NonNullable<typeof m> => !!m);
-  if (new Set(ms.map((m) => moveKind(fen, m))).size >= 2) return true;
+  // Two equal moves are a choice when one trades or castles and the other does
+  // not; a lever against a quiet move needs a wider set (three or more).
+  const kinds = ms.map((m) => moveKind(fen, m));
+  const strong = new Set(kinds.map((k) => (k === 'capture' || k === 'castle' ? k : 'other')));
+  if (strong.size >= 2) return true;
+  if (ms.length >= 3 && new Set(kinds).size >= 2) return true;
   const takes = ms.filter((m) => m.captured);
   for (const t of takes) if (takes.some((x) => x.to === t.to && x.piece !== t.piece)) return true;
   const hit = (m: { from: string; piece: string; color: string }): boolean => {

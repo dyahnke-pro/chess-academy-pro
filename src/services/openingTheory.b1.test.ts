@@ -25,3 +25,15 @@ it('2Mys 5…: the masters\' moves the engine keeps within half a pawn are all s
   // A popular move the engine marks down is not in the set.
   expect(soundMasterRoads(fen, L([[32, 'd7d6'], [55, 'b7b6'], [150, 'c7c6'], [160, 'b8c6']]))).toBeNull();
 });
+
+it('475 …Bg4: the masters have no games, the club games name the next real decision', () => {
+  const fen = fenAfter('e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3');
+  const s = openingTheoryFacts(fen, 'Bg4', false).map((f) => f.sentence).join(' ');
+  expect(s).toMatch(/Your first real decision comes next: Bc4, which .*, or c3, which /);
+});
+
+it('475 before 5.Nf3: after the usual …Bg4, the club games name the decision', () => {
+  const fen = fenAfter('e4 c6 d4 d5 f3 dxe4 fxe4 e5');
+  const s = openingTheoryFacts(fen, 'Nf3', true).map((f) => f.sentence).join(' ');
+  expect(s).toMatch(/After …Bg4, your first real decision comes: Bc4, which .*, or c3, which /);
+});

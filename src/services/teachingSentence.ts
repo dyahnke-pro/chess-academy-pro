@@ -4112,6 +4112,13 @@ export function renderSoundRoads(t: { moves: readonly string[]; mine: boolean },
   ], stemKeyOf(key));
 }
 
+/** THE NEXT REAL DECISION (`openingTheory`): the board after the move splits
+ *  into two roads with different jobs, named before the decision comes. */
+export function renderNextDecision(t: { whose: 'your' | 'their'; after: string | null; a: { san: string; job: string }; b: { san: string; job: string } }): string {
+  const lead = t.after ? `After ${t.after}, ${t.whose} first real decision comes` : `${t.whose === 'your' ? 'Your' : 'Their'} first real decision comes next`;
+  return `${lead}: ${t.a.san}, which ${t.a.job}, or ${t.b.san}, which ${t.b.job}.`;
+}
+
 /** The key decision's sharper road (`openingTheory.forcingReplyOf`): the other
  *  road lets them answer with a move that hits a unit more times than it is
  *  guarded; the road chosen gives them no such reply. */

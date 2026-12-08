@@ -18,7 +18,8 @@ import { scoreWords } from './explorerTranslate';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { andList } from '../utils/andList';
 import { trendCountsSync } from './mastersContinuation';
-import { renderHeavyTheory, renderLineTrend, renderKnownAlternative, renderBookLine, renderSoundRoads, renderFewerTrickyLines } from './teachingSentence';
+import { renderHeavyTheory, renderLineTrend, renderKnownAlternative, renderBookLine, renderSoundRoads, renderFewerTrickyLines, renderNextDecision } from './teachingSentence';
+import { clubMovesAt } from './habitMoments';
 import { bookLinesThrough } from './openingDetectionService';
 
 /** Fewer master games than this and the board has no theory to state. */
@@ -224,6 +225,21 @@ export function openingTheoryFacts(fenBefore: string, san: string, mine: boolean
       ? { kind: 'book-reply', clause: `is met by ${r}, which ${replyAim}`, sentence: `The usual reply is ${r}. It ${replyAim}.`, squares: [reply.to], names: [reply.san] }
       : { kind: 'book-reply', clause: `is ${shareAdverb(reply.pct)} met by ${r} in master games`, sentence: `Masters ${shareAdverb(reply.pct)} answer with ${r}.`, squares: [reply.to], names: [reply.san] });
   }
+  // THE NEXT REAL DECISION (his 475 "after …Bg4 the first real decision was
+  // c3 or Bc4"): where a board ahead splits into two real roads with
+  // different jobs — by the masters' games, or, where they have too few, by
+  // club games at the student's level — the decision is named before it
+  // comes. Read on the board after the move, or, when the masters agree on
+  // the reply, on the board after that reply.
+  const firm = next && next.moves[0].pct >= 45 ? next.moves[0] : null;
+  const ahead = ((): { fen: string; side: Color; after: string | null } | null => {
+    if (!firm) return { fen: fenAfter, side: them, after: null };
+    try { const c = new Chess(fenAfter); c.move(firm.san); return { fen: c.fen(), side: mover, after: dotted(clean(firm.san), them) }; } catch { return null; }
+  })();
+  const decision2 = ahead ? nextDecisionAt(ahead.fen, ahead.side, ahead.side === mover ? mine : !mine) : null;
+  if (ahead && decision2) {
+    out.push({ kind: 'book-reply', clause: `sets up ${decision2.whose} first real decision`, sentence: renderNextDecision({ whose: decision2.whose, after: ahead.after, a: decision2.a, b: decision2.b }), squares: decision2.squares, names: decision2.names });
+  }
   // THE BOOK LINE ON: where the masters agree for several moves, the main
   // line itself, said as its moves (the student's next decisions included —
   // a surface that may not name them holds the fact as it holds the reply).
@@ -270,6 +286,10 @@ export function forcingReplyOf(fen: string, road: string): { reply: string; targ
  *  lines keep within SOUND_CP of the best — at least three of them. By the
  *  scores, never by a share alone: a popular move the engine marks down is
  *  not in the set, and a move absent from the engine's lines is not judged. */
+/** The next decision's roads: each at least this share; the top under the clear share; club boards from this many games. */
+export const NEXT_ROAD_SHARE = 10;
+export const NEXT_CLEAR_SHARE = 85;
+export const CLUB_MIN_GAMES = 1000;
 export const SOUND_SHARE = 3;
 export const SOUND_CP = 50;
 export function soundMasterRoads(fen: string, lines: ReadonlyArray<{ evaluation: number; mate: number | null; moves: readonly string[] }>): { moves: string[]; mover: Color } | null {
@@ -289,6 +309,27 @@ export function soundMasterRoads(fen: string, lines: ReadonlyArray<{ evaluation:
 /** The sentence for `soundMasterRoads`, the moves dotted for their side. */
 export function soundRoadsText(r: { moves: readonly string[]; mover: Color }, mine: boolean, key: string): string {
   return renderSoundRoads({ moves: r.moves.map((m) => dotted(m, r.mover)), mine }, key);
+}
+
+/** The decision at `fen` for `side` (`mine`: the student's): two real roads
+ *  (masters, or club games where the masters have too few) with different
+ *  jobs. Null where one move is plainly the move. */
+function nextDecisionAt(fen: string, side: Color, mine: boolean): { whose: 'your' | 'their'; a: { san: string; job: string }; b: { san: string; job: string }; squares: string[]; names: string[] } | null {
+  const masters = readBoard(fen, side);
+  const roads = ((): Array<{ san: string; pct: number }> | null => {
+    if (masters) return masters.moves.map((m) => ({ san: m.san, pct: m.pct }));
+    const club = clubMovesAt(fen);
+    if (!club) return null;
+    const total = club.reduce((t, m) => t + m.games, 0);
+    return total >= CLUB_MIN_GAMES ? club.map((m) => ({ san: m.san, pct: (100 * m.games) / total })) : null;
+  })();
+  const real = (roads ?? []).filter((r) => r.pct >= NEXT_ROAD_SHARE);
+  if (real.length < 2 || real[0].pct >= NEXT_CLEAR_SHARE) return null;
+  const withJob = real.map((r) => ({ san: r.san, job: aimOf(fen, r.san, side, mine) })).filter((r): r is { san: string; job: string } => !!r.job);
+  if (withJob.length < 2 || withJob[0].job === withJob[1].job) return null;
+  const [a, b] = withJob;
+  const squares = [a, b].map((r) => { try { return new Chess(fen).move(r.san).to; } catch { return ''; } }).filter(Boolean);
+  return { whose: mine ? 'your' : 'their', a: { san: dotted(clean(a.san), side), job: withoutCastleTail(a.job) }, b: { san: dotted(clean(b.san), side), job: withoutCastleTail(b.job) }, squares, names: [a.san, b.san] };
 }
 
 /** How many plies the masters' main line runs from `fen` while at least
