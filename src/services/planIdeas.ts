@@ -1975,8 +1975,35 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   if (input.prior) {
     for (const p of [guard(() => targetGone(input.prior!, input.fen), null), castleSignal(input.prior, input.fen), pawnFreed(input.prior, input.fen), targetShift(input.prior, input.fen)]) if (p) out.push(p);
   }
-  return out;
+  return input.prior ? out.filter((p) => EVENT_KINDS.has(p.kind) || planIsNew(p, input.prior!, input.fen)) : out;
 }
+
+/** Kinds read off the move that reached the board, or gated as new already:
+ *  each is new by construction. */
+const EVENT_KINDS: ReadonlySet<PlanIdea['kind']> = new Set<PlanIdea['kind']>([
+  'if-kicked', 'tension-gone', 'move-order', 'pawn-freed', 'castle-signal', 'target-gone', 'target-shift', 'material-open',
+  'grab-or-develop', 'practical-move', 'central-squares', 'storm-slow', 'line-regain', 'regain-later', 'base-choice', 'recapture-choice',
+]);
+
+/** THE POSITIONAL FIRING RULE (David 2026-12-08): a standing plan is said
+ *  only when it is NEW on the board — the move that reached it created,
+ *  changed or exposed it. Read off the squares: the plan touches the move's
+ *  own squares, or a square the moved piece hits now or hit before (what the
+ *  move opened, blocked, attacked or gave up). */
+function planIsNew(p: PlanIdea, prior: { fenBefore: string; san: string }, fen: string): boolean {
+  const b = load(prior.fenBefore); const a = load(fen);
+  if (!b || !a) return true;
+  let m: Move;
+  try { m = new Chess(prior.fenBefore).move(prior.san); } catch { return true; }
+  const touched = new Set<string>([m.from, m.to]);
+  for (const s of SQUARES) {
+    if (a.attackers(s, m.color).includes(m.to as Square)) touched.add(s);
+    if (b.attackers(s, m.color).includes(m.from as Square)) touched.add(s);
+  }
+  if (m.isKingsideCastle() || m.isQueensideCastle()) return true;
+  return planIdeaSquares(p).some((s) => touched.has(s));
+}
+const SQUARES: readonly Square[] = Array.from({ length: 64 }, (_, i) => `${'abcdefgh'[i % 8]}${Math.floor(i / 8) + 1}` as Square);
 
 /** The squares a plan idea is about (lit while it is said). */
 export function planIdeaSquares(p: PlanIdea): string[] {
@@ -1994,7 +2021,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'central-squares': return p.moves.map((m) => m.replace(/[^a-h1-8]/g, '').slice(-2));
     case 'majority-push': return [p.pawn, ...sqOf(p.push), ...(p.support ? sqOf(p.support) : [])];
     case 'rooks-centre': return [...(p.open ? sqOf(p.open.move) : []), ...(p.behind ? [p.behind.pawn] : [])];
-    case 'develop-next': return p.moves.flatMap(sqOf);
+    case 'develop-next': return [...p.moves.flatMap(sqOf), ...(p.then ? [p.then] : [])];
     case 'swing': return [...sqOf(p.move), p.king];
     case 'castle-signal': return [p.king];
     case 'pawn-freed': return [p.pawn, p.hits];

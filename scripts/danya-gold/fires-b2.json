@@ -190,5 +190,16 @@
   "student": "w",
   "computer": "purposeIdeas",
   "claim": "leaves their pawn on g6 with no pawn to guard it"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#178",
+  "idea": "Against gxf3, Black intended ...Be7",
+  "fen": "r2qk2r/pp1nbppp/2p2n2/4p3/2BPP3/2P2P2/PP5P/RNB1QRK1 w kq - 1 11",
+  "readFen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2P2/PP5P/RNB1QRK1 b kq - 0 10",
+  "san": "Be7",
+  "student": "w",
+  "computer": "moveStops",
+  "claim": "stops Bg5, which would pin their knight on f6 against their queen"
  }
 ]
