@@ -1,0 +1,248 @@
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He now prefers c5 over e5.",
+     "moves": [
+      "c5",
+      "e5"
+     ],
+     "squares": [
+      "c5",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardT": 212.5,
+     "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "c5",
+     "t": 222.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After White's d5 there is a tactical idea to jump in.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardT": 222.5,
+     "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 12,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 222.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "White's standard reply d5 means Black will face the c5 break more often, which is good for Black.",
+     "moves": [
+      "d5",
+      "c5"
+     ],
+     "squares": [
+      "d5",
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardT": 222.5,
+     "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 12,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 222.8
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to e4 can expose the bishop on b2 and potentially win the bishop pair.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4",
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R b KQ - 1 7",
+     "boardT": 237.5,
+     "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R b KQ - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 239.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Queen to a5 could be very unpleasant for White.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R b KQ - 1 7",
+     "boardT": 237.5,
+     "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R b KQ - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 239.1
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black will pressure White's centre, but carefully.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R b KQ - 1 7",
+     "boardT": 237.5,
+     "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R b KQ - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 239.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nc6 now allows White d5 with tempo, so that move is reserved for later.",
+     "moves": [
+      "Nc6",
+      "d5"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R b KQ - 1 7",
+     "boardT": 237.5,
+     "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R b KQ - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 239.1
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": []
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Qa5 is a challenging move for White to face.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R w KQ - 2 8",
+     "boardT": 257.5,
+     "fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R w KQ - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qa5",
+     "t": 264.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Qa5 prepares the standard Ne4 idea while Black plays on the queenside.",
+     "moves": [
+      "Qa5",
+      "Ne4"
+     ],
+     "squares": [
+      "a5",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R w KQ - 2 8",
+     "boardT": 257.5,
+     "fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R w KQ - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qa5",
+     "t": 264.8
+    }
+   ]
+  }
+ ]
+}

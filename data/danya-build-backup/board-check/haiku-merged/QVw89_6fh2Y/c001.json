@@ -1,0 +1,182 @@
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Until around 1560 rating, the streamer will probably not face the main King's Indian lines.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PP4/4P3/PP3PPP/RNBQKBNR w KQkq - 1 4",
+     "boardT": 52.5,
+     "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/4P3/PP3PPP/RNBQKBNR w KQkq - 1 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 55.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Understanding the ideas lets you react when an opponent plays something unexpected.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PP4/4P3/PP3PPP/RNBQKBNR w KQkq - 1 4",
+     "boardT": 52.5,
+     "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/4P3/PP3PPP/RNBQKBNR w KQkq - 1 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 55.0
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "It is impossible to cover all of White's possible setups.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PP4/1P2P3/P4PPP/RNBQKBNR b KQkq - 0 4",
+     "boardT": 62.5,
+     "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/1P2P3/P4PPP/RNBQKBNR b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 64.5
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "There are a million possible White setups.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pppppp1p/5np1/8/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 67.5,
+     "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/1P2P3/P4PPP/RNBQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 68.8
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The more important thing is understanding which setup you are going for and how to react to your opponent's setups.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardT": 72.5,
+     "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 4,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 73.5
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "b3 and e3 do not change Black's reaction so far.",
+     "moves": [
+      "b3",
+      "e3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PP4/1P2P3/P4PPP/RNBQKBNR b KQkq - 0 4",
+     "boardT": 82.5,
+     "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/1P2P3/P4PPP/RNBQKBNR b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 80.5
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The first step is to play the standard King's Indian moves, starting with castling.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/P4PPP/RNBQKBNR w KQ - 1 5",
+     "boardT": 82.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/P4PPP/RNBQKBNR w KQ - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "O-O",
+     "t": 84.8
+    }
+   ]
+  }
+ ]
+}

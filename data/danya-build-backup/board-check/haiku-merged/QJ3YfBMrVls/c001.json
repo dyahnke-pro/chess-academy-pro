@@ -1,0 +1,96 @@
+{
+ "moments": [
+  {
+   "i": 2,
+   "ideas": []
+  },
+  {
+   "i": 3,
+   "ideas": []
+  },
+  {
+   "i": 4,
+   "ideas": []
+  },
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "He calls this Italian chess and rates it very highly.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+     "boardT": 117.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 118.5
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "He raises the Fried Liver as an option for White here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+     "boardT": 122.5,
+     "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 121.8
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Simple plan: g3 next, then castle short to support the position.",
+     "moves": [
+      "g3",
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+     "boardT": 127.5,
+     "fen": "r1bqkb1r/pppp1pp1/2n2n1p/4p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 125.2
+    }
+   ]
+  }
+ ]
+}

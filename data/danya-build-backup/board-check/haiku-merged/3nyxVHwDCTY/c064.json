@@ -1,0 +1,181 @@
+{
+ "moments": [
+  {
+   "i": 243,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Most people would play f5, but that leaves the bishop imprisoned forever.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3502.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 39,
+     "t": 3505.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bh3 is played with simple tactics to trade off the bishops.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3502.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 39,
+     "t": 3505.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Qh5 check picks up the bishop.",
+     "moves": [
+      "Qh5+"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3502.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 39,
+     "t": 3505.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He points to the light squares in Black's territory.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3502.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 39,
+     "t": 3505.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The queen jumps straight in to e6.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3502.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 39,
+     "t": 3505.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The dark-squared bishop is often the unsung hero of Black's position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3502.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 39,
+     "t": 3505.0
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The dark-squared bishop was deployed straightforwardly, using the open queenside files.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3502.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 39,
+     "t": 3505.0
+    }
+   ]
+  },
+  {
+   "i": 244,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The interplay between the bishops was instructive in this game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary",
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3532.5,
+     "fen": "r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/4RNP1/PQ1N1PBP/6K1 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3535.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Do not expect to absorb this opening in five minutes; study it slowly through many games and failures.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3532.5,
+     "fen": "r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/4RNP1/PQ1N1PBP/6K1 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3535.0
+    }
+   ]
+  },
+  {
+   "i": 245,
+   "ideas": []
+  }
+ ]
+}

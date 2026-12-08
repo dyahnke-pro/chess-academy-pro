@@ -1,0 +1,211 @@
+{
+ "moments": [
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bxf7 is a sacrifice, which he calls a sack.",
+     "moves": [
+      "Bxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr3/1p1nbBpk/p1pp1n1p/4p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 b - - 0 12",
+     "boardT": 1172.5,
+     "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1174.5
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "The opponent immediately blunders on f7.",
+     "moves": [
+      "Bxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/1p1nbBpk/p1pp1n1p/4p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 w - - 1 13",
+     "boardT": 1182.5,
+     "fen": "r1bq1r2/1p1nbBpk/p1pp1n1p/4p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 w - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1182.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White should not just drop back to a2; there is a choice to make.",
+     "moves": [
+      "Ba2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/1p1nbBpk/p1pp1n1p/4p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 w - - 1 13",
+     "boardT": 1182.5,
+     "fen": "r1bq1r2/1p1nbBpk/p1pp1n1p/4p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 w - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1182.5
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Once you have won a little material, pause and check your next move before playing it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r2/1p1nbBpk/p1pp1n1p/4p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 w - - 1 13",
+     "boardT": 1182.5,
+     "fen": "r1bq1r2/1p1nbBpk/p1pp1n1p/4p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 w - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1182.5
+    }
+   ]
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "No more gains can be squeezed out of the position here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r2/1p1nb1pk/p1ppBn1p/4p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 b - - 2 13",
+     "boardT": 1192.5,
+     "fen": "r1bq1r2/1p1nbBpk/p1pp1n1p/4p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 w - - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1191.1
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": []
+  },
+  {
+   "i": 121,
+   "ideas": []
+  },
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "This sets up another trade.",
+     "moves": [
+      "Qxc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "fenBank": "r1q2r2/1p2b1pk/p1pp1n1p/2n1p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 w - - 0 15",
+     "boardT": 1197.5,
+     "fen": "r1q2r2/1p2b1pk/p1pp1n1p/2n1p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 w - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qxc8",
+     "t": 1199.6
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "The opponent has blundered another pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q2r2/1p2b1pk/p1pp1n1p/2n1p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 w - - 0 15",
+     "boardT": 1197.5,
+     "fen": "r1Bq1r2/1p2b1pk/p1pp1n1p/2n1p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 b - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1199.6
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He asks viewers whether the pawn can be taken in either order and says no.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "r1q2r2/1p2b1pk/p1pp1n1p/2n1p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 w - - 0 15",
+     "boardT": 1197.5,
+     "fen": "r1Bq1r2/1p2b1pk/p1pp1n1p/2n1p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 b - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1199.6
+    }
+   ]
+  }
+ ]
+}

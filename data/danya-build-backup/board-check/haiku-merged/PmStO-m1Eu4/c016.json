@@ -1,0 +1,163 @@
+{
+ "moments": [
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bg5 is an excellent move for White.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w - - 4 14",
+     "boardT": 1027.5,
+     "fen": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w - - 4 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1046.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After h6 White probably plays Bh4, which is hard to judge.",
+     "moves": [
+      "h6",
+      "Bh4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w - - 4 14",
+     "boardT": 1047.5,
+     "fen": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b - - 5 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1046.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "e5 pushes the queen out and is an immediate option.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w - - 4 14",
+     "boardT": 1047.5,
+     "fen": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b - - 5 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1046.2
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "e5 is typical in the Najdorf and creates a hole on d5, a positional concession.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b - - 5 14",
+     "boardT": 1077.5,
+     "fen": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b - - 5 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "e5",
+     "t": 1075.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A weak square is less weak when many pieces contest it and it is hard to occupy.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b - - 5 14",
+     "boardT": 1077.5,
+     "fen": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1075.2
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's knight and light-squared bishop are both very safe and well protected.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b - - 5 14",
+     "boardT": 1097.5,
+     "fen": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1095.1
+    }
+   ]
+  }
+ ]
+}

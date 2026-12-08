@@ -1,0 +1,248 @@
+{
+ "moments": [
+  {
+   "i": 137,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "After ...Bb7 the bishop trade on b7 is played, and then Ne4 follows.",
+     "moves": [
+      "Bxb7",
+      "Ne4"
+     ],
+     "squares": [
+      "b7",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e4"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b7"
+      }
+     ],
+     "fenBank": "1r2k2r/pb1pqp1p/np2p1p1/2p1P3/2PnB3/P1N2N2/1P3PPP/R1BQ1RK1 w k - 2 15",
+     "boardT": 1977.5,
+     "fen": "4k2r/pr1pqp1p/np2p1p1/2p1P3/2Pn4/P1N2N2/1P3PPP/R1BQ1RK1 w k - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1978.3
+    }
+   ]
+  },
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Taking on b7 is the juicier route for White.",
+     "moves": [
+      "Bxb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "1r2k2r/pB1pqp1p/np2p1p1/2p1P3/2Pn4/P1N2N2/1P3PPP/R1BQ1RK1 b k - 0 15",
+     "boardT": 1982.5,
+     "fen": "4k2r/pr1pqp1p/np2p1p1/2p1P3/2PnN3/P4N2/1P3PPP/R1BQ1RK1 b k - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1980.2
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The knight has access to both key squares, depending on what Black does next.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "4k2r/pr1pqp1p/np2p1p1/2p1P3/2Pn4/P1N2N2/1P3PPP/R1BQ1RK1 w k - 0 16",
+     "boardT": 1982.5,
+     "fen": "4k2r/pr1pqp1p/np2p1p1/2p1P3/2Pn4/P1N2N2/1P3PPP/R1BQ1RK1 w k - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Ne4",
+     "t": 1982.7
+    }
+   ]
+  },
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White will go to f6 with the knight, which is what happens after Black castles kingside.",
+     "moves": [
+      "O-O",
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "4k2r/pr1pqp1p/np2p1p1/2p1P3/2PnN3/P4N2/1P3PPP/R1BQ1RK1 b k - 1 16",
+     "boardT": 1987.5,
+     "fen": "4k2r/pr1pqp1p/np2p1p1/2p1P3/2PnN3/P4N2/1P3PPP/R1BQ1RK1 b k - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1992.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bg5 might have won faster, but the aim here is checkmate.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "4k2r/pr1pqp1p/np2p1p1/2p1P3/2PnN3/P4N2/1P3PPP/R1BQ1RK1 b k - 1 16",
+     "boardT": 1992.5,
+     "fen": "5rk1/pr1pqp1p/np2pNp1/2p1P3/2Pn4/P4N2/1P3PPP/R1BQ1RK1 b - - 3 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1992.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "It is a good moment to take on d4.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "4k2r/pr1pqp1p/np2p1p1/2p1P3/2PnN3/P4N2/1P3PPP/R1BQ1RK1 b k - 1 16",
+     "boardT": 1992.5,
+     "fen": "5rk1/pr1pqp1p/np2pNp1/2p1P3/2Pn4/P4N2/1P3PPP/R1BQ1RK1 b - - 3 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1992.6
+    }
+   ]
+  },
+  {
+   "i": 141,
+   "ideas": []
+  },
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The missing ingredient is the queen; once the queen lands in the right area, the game is won.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "5rk1/pr1pqp1p/np2pNp1/2p1P3/2Pn4/P4N2/1P3PPP/R1BQ1RK1 b - - 3 17",
+     "boardT": 2002.5,
+     "fen": "5r1k/pr1pqp1p/np2pNp1/2p1P3/2PN4/P7/1P3PPP/R1BQ1RK1 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2004.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "moments": [
+  {
+   "i": 72,
+   "ideas": []
+  },
+  {
+   "i": 73,
+   "ideas": []
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After hxg6 the opponent resigns; it was a simple game.",
+     "moves": [
+      "hxg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p2p1/3P4/6P1/4PK2/2r2P2/1n6 w - - 0 37",
+     "boardT": 607.5,
+     "fen": "6k1/4pp2/3p2p1/3P4/6P1/4PK2/2r2P2/1q6 w - - 0 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 605.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The big blunder came from choosing the right pawn break.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p2p1/3P4/6P1/4PK2/2r2P2/1n6 w - - 0 37",
+     "boardT": 607.5,
+     "fen": "6k1/4pp2/3p2p1/3P4/6P1/4PK2/2r2P2/1q6 w - - 0 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 605.8
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": []
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "e3 in itself is not a bad move.",
+     "moves": [
+      "e3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pppppp1p/5np1/8/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 617.5,
+     "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 616.8
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "The main line is Nc3, and White normally follows up with it.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardT": 617.5,
+     "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 620.0
+    }
+   ]
+  }
+ ]
+}

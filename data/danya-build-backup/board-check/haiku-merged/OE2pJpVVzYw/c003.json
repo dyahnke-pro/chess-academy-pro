@@ -1,0 +1,244 @@
+{
+ "moments": [
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He likes Bb5 less than other moves.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+     "boardT": 197.5,
+     "fen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 195.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Pins are good to like, but not every pin is effective.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+     "boardT": 197.5,
+     "fen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 195.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "After Bb5, Black can unpin with Bd7, so the pin on the knight would be empty.",
+     "moves": [
+      "Bb5",
+      "Bd7"
+     ],
+     "squares": [
+      "b5",
+      "d7",
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+     "boardT": 197.5,
+     "fen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 195.8
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "A bishop on b5 would just stare at the knight on c6, which is not particularly good.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5",
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+     "boardT": 197.5,
+     "fen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 195.8
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bc4 is much better than Bb5 because it puts sustained pressure on f7.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4",
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+     "boardT": 222.5,
+     "fen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 11,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 224.0
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Bc4 does not threaten to take the f7 pawn right away.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4",
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+     "boardT": 222.5,
+     "fen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 11,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 224.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Chess is a gradual game; one developing move will not checkmate anybody.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+     "boardT": 222.5,
+     "fen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 11,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 224.0
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White is applying long-term pressure and setting up a potential attack, which may involve this bishop.",
+     "moves": [],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+     "boardT": 222.5,
+     "fen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 11,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 224.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop on c4 controls a lot of squares.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+     "boardT": 222.5,
+     "fen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 11,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 224.0
+    }
+   ]
+  }
+ ]
+}

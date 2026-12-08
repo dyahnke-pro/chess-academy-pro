@@ -1,0 +1,138 @@
+{
+ "moments": [
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Scotch is the opening with d4 that he has been playing.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 762.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 764.8
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "He thinks the Scotch is named after Scotland.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 762.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 764.8
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Openings do not always have names tied to the first person who played them.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 762.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 764.8
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "In the 1800s, chess clubs of two cities played correspondence games by mailing each other moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 797.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 798.3
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "In 1824 a club from Edinburgh played one from London, and Edinburgh club members were among the first to play the Scotch.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 797.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 798.3
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "A couple of people had played the Scotch before that.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 797.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 798.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "moments": [
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "d3 comes at an important moment, as Black is about to castle kingside.",
+     "moves": [
+      "d3",
+      "O-O"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 b kq - 0 8",
+     "boardT": 717.5,
+     "fen": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d3",
+     "t": 719.8
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "We did not actually have to rush with Bxh6.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 w - - 1 9",
+     "boardT": 722.5,
+     "fen": "r1bq1rk1/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 w - - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 723.8
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Bxh6 is the simplest way to play now.",
+     "moves": [
+      "Bxh6",
+      "gxh6",
+      "Qd2"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardT": 727.5,
+     "fen": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 728.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black's only way to hold the game would have been Kg7.",
+     "moves": [
+      "Kg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardT": 727.5,
+     "fen": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 728.5
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Newer players have a hard time using their king for defensive purposes.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 w - - 2 11",
+     "boardT": 737.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 w - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardLine": [
+      "Kg7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 736.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "In response to Kg7 we would move our own king up to h2.",
+     "moves": [
+      "Kh2"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 w - - 2 11",
+     "boardT": 737.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 w - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardLine": [
+      "Kg7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 736.8
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Kh2 is a very thematic move in the Gleck that gets out of the pin.",
+     "moves": [
+      "Kh2"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 752.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardLine": [
+      "Kg7",
+      "Kh2"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 752.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The plan is to move the knight out of the way and push the f pawn two squares to open the king side.",
+     "moves": [],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 752.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardLine": [
+      "Kg7",
+      "Kh2"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 752.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is essentially powerless against this plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 752.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardLine": [
+      "Kg7",
+      "Kh2"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 752.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can play f5.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 752.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardLine": [
+      "Kg7",
+      "Kh2"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 752.2
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": []
+  }
+ ]
+}

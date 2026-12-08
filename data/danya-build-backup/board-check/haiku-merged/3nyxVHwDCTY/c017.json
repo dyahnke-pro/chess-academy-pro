@@ -1,0 +1,66 @@
+{
+ "moments": [
+  {
+   "i": 76,
+   "ideas": []
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He describes the position as constipated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/2k2p1p/p4n2/5P2/P6P/1p6/1r6/6K1 b - - 0 34",
+     "boardT": 832.5,
+     "fen": "8/2k2p1p/p4n2/5P2/P6P/1p6/1r6/6K1 b - - 0 34",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 37,
+     "t": 834.5
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He calls the position theoretical.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/2k2p1p/p4n2/5P2/P6P/1p6/2r5/6K1 w - - 1 35",
+     "boardT": 837.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 4,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 835.2
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": []
+  },
+  {
+   "i": 80,
+   "ideas": []
+  },
+  {
+   "i": 81,
+   "ideas": []
+  }
+ ]
+}

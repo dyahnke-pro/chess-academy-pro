@@ -1,0 +1,137 @@
+{
+ "moments": [
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Analyse each line to find White's best continuation and decide which line he would rather play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1727.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 28,
+     "t": 1714.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nxf7 is more fun, but d4 is considered a little better.",
+     "moves": [
+      "Nxf7",
+      "d4"
+     ],
+     "squares": [
+      "f7",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1727.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 28,
+     "t": 1714.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "d4 is cleaner and harder for Black to play.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1727.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 28,
+     "t": 1714.6
+    }
+   ]
+  },
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The evaluation shows White winning here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1747.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 28,
+     "t": 1744.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White's knight is very strong and Black's king is caught in the crossfire.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1747.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 28,
+     "t": 1744.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Nxf7 is much stronger because the e-file is open.",
+     "moves": [
+      "Nxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1747.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 28,
+     "t": 1744.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on f7 right away, with the e-file still closed, is harder to attack from.",
+     "moves": [
+      "Nxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1747.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 28,
+     "t": 1744.2
+    }
+   ]
+  }
+ ]
+}

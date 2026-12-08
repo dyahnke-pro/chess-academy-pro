@@ -1,0 +1,122 @@
+{
+ "moments": [
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Develop the pieces in the usual way, the same as in any opening.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp2bppp/2n2n2/2pp4/8/P1NP1N2/BPP2PPP/R1BQ1RK1 b - - 0 9",
+     "boardT": 797.5,
+     "fen": "r1bqk2r/pp2bppp/2n2n2/2pp4/8/P1N2N2/BPPP1PPP/R1BQ1RK1 b kq - 5 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 799.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black has a great position here, so normal development is enough.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/pp2bppp/2n2n2/2pp4/8/P1NP1N2/BPP2PPP/R1BQ1RK1 b - - 0 9",
+     "boardT": 797.5,
+     "fen": "r1bqk2r/pp2bppp/2n2n2/2pp4/8/P1N2N2/BPPP1PPP/R1BQ1RK1 b kq - 5 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 799.8
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "No special theory is needed here; just develop the pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp2bppp/2n2n2/2pp4/6b1/P1NP1N2/BPP2PPP/R1BQ1RK1 w - - 1 10",
+     "boardT": 807.5,
+     "fen": "r1bq1rk1/pp2bppp/2n2n2/2pp4/8/P1NP1N2/BPP2PPP/R1BQ1RK1 b - - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 807.6
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": []
+  },
+  {
+   "i": 95,
+   "ideas": []
+  },
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "h6 would stop the bishop reaching g5, but he says the bishop's development matters more.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "r2q1rk1/pp2bppp/2n2n2/2pp3b/6P1/P1NP1N1P/BPP2P2/R1BQ1RK1 b - - 0 11",
+     "boardT": 817.5,
+     "fen": "r2q1rk1/pp2bppp/2n2n2/2pp3b/8/P1NP1N1P/BPP2PP1/R1BQ1RK1 w - - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 818.1
+    }
+   ]
+  },
+  {
+   "i": 97,
+   "ideas": []
+  }
+ ]
+}

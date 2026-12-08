@@ -1,0 +1,241 @@
+{
+ "moments": [
+  {
+   "i": 159,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In these positions the light-squared bishop belongs on b5.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2377.5,
+     "fen": "r1bqkbnr/pp2pp1p/2n3p1/3pP3/3P4/8/PP3PPP/RNBQKBNR w KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppp1p/6p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "cxd4",
+      "cxd4",
+      "d5",
+      "e5",
+      "Nc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2378.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qa5 is not a blunder, because it is met by Nc3.",
+     "moves": [
+      "Qa5",
+      "Nc3"
+     ],
+     "squares": [
+      "a5",
+      "c3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2377.5,
+     "fen": "r1bqkbnr/pp2pp1p/2n3p1/3pP3/3P4/8/PP3PPP/RNBQKBNR w KQkq - 1 6",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppp1p/6p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "cxd4",
+      "cxd4",
+      "d5",
+      "e5",
+      "Nc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2378.8
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The point of this line for White is to remove the pressure on the d4 pawn, which leaves Black with a dud of a dark-squared bishop.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2377.5,
+     "fen": "r1bqkbnr/pp2pp1p/2n3p1/3pP3/3P4/8/PP3PPP/RNBQKBNR w KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppp1p/6p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "cxd4",
+      "cxd4",
+      "d5",
+      "e5",
+      "Nc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2378.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After Nf3 and ...Bg4, White should voluntarily take on c6 and then develop the queen's knight to d2.",
+     "moves": [
+      "Nf3",
+      "Bg4",
+      "Nxc6",
+      "Nd2"
+     ],
+     "squares": [
+      "f3",
+      "g4",
+      "c6",
+      "d2"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2377.5,
+     "fen": "r1bqkbnr/pp2pp1p/2n3p1/3pP3/3P4/8/PP3PPP/RNBQKBNR w KQkq - 1 6",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppp1p/6p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "cxd4",
+      "cxd4",
+      "d5",
+      "e5",
+      "Nc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2378.8
+    }
+   ]
+  },
+  {
+   "i": 160,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White establishes a blockade on c5, so Black cannot undo the pawn chain with ...c6 and ...c5.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2392.5,
+     "fen": "r1bqk1nr/pp2ppbp/2n3p1/1B1pP3/3P4/8/PP3PPP/RNBQK1NR w KQkq - 3 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppp1p/6p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "cxd4",
+      "cxd4",
+      "d5",
+      "e5",
+      "Nc6",
+      "Bb5",
+      "Bg7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2409.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "In a situation like this White wins by force: Qa4 check, then Bd7, which is the important move that makes the line work.",
+     "moves": [
+      "Qa4",
+      "Bd7"
+     ],
+     "squares": [
+      "a4",
+      "d7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2392.5,
+     "fen": "r1bqk1nr/pp2ppbp/2n3p1/1B1pP3/3P4/8/PP3PPP/RNBQK1NR w KQkq - 3 7",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppp1p/6p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "cxd4",
+      "cxd4",
+      "d5",
+      "e5",
+      "Nc6",
+      "Bb5",
+      "Bg7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2409.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Once White has castled and played Nb3, h3 chases the light-squared bishop away, and White is better.",
+     "moves": [
+      "O-O",
+      "Nb3",
+      "h3"
+     ],
+     "squares": [
+      "b3",
+      "h3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2392.5,
+     "fen": "r1bqk1nr/pp2ppbp/2n3p1/1B1pP3/3P4/8/PP3PPP/RNBQK1NR w KQkq - 3 7",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppp1p/6p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "cxd4",
+      "cxd4",
+      "d5",
+      "e5",
+      "Nc6",
+      "Bb5",
+      "Bg7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2409.3
+    }
+   ]
+  }
+ ]
+}

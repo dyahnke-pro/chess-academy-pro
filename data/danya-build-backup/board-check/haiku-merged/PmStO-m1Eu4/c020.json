@@ -1,0 +1,160 @@
+{
+ "moments": [
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The opponent is spending about a minute a move, which will be tough for them in four or five moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w - - 0 17",
+     "boardT": 1297.5,
+     "fen": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1296.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black must keep the light-squared bishop on b7, which guards d5 through c6, since giving it up hands White total control there.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w - - 0 17",
+     "boardT": 1297.5,
+     "fen": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1296.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black has lost a pawn and does not have much compensation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w - - 0 17",
+     "boardT": 1297.5,
+     "fen": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1296.5
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He thinks his mistake was allowing Nc4.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w - - 0 17",
+     "boardT": 1317.5,
+     "fen": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1316.2
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Playing e5 immediately would probably have avoided many of the problems.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b - - 0 17",
+     "boardT": 1327.5,
+     "fen": "r4rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b - - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1335.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Knight to b8 is a cool idea, and it leaves two minor pieces hanging.",
+     "moves": [
+      "Nb8"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b - - 0 17",
+     "boardT": 1337.5,
+     "fen": "b2r1rk1/2qn1ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1335.2
+    }
+   ]
+  }
+ ]
+}

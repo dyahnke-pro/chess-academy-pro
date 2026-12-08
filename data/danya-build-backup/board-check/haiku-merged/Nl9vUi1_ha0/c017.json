@@ -1,0 +1,166 @@
+{
+ "moments": [
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black moves the bishop, Bg5 and fxg5 lead to an immediate mate.",
+     "moves": [
+      "Bg5",
+      "fxg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 887.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 886.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "b3 comes to mind, but it is a little slow.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 887.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 886.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "b3 gives Black a valuable tempo for Rb7, which protects the pawn on h7 sideways.",
+     "moves": [
+      "b3",
+      "Rb7"
+     ],
+     "squares": [
+      "b7",
+      "h7"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 887.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 886.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "That line is far from convincing, because we cannot capture on h7.",
+     "moves": [],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 887.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 886.2
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Whole board awareness yields a brilliant concept.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 917.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 917.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "b4 rather than b3 is the idea, and it looks outlandish but is very clear.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 917.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 917.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes on b4, we get our rook to h2.",
+     "moves": [
+      "axb4",
+      "Rh2"
+     ],
+     "squares": [
+      "b4",
+      "h2"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 917.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 917.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Rb7 there is a secondary threat: b5.",
+     "moves": [
+      "Rb7",
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 917.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 917.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "moments": [
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is still overwhelmingly better, with the two bishops.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn2kbnr/pp2qppp/2p5/4p3/2B1P3/2N2Q2/PPP2PPP/R1B2RK1 b kq - 1 8",
+     "boardT": 542.5,
+     "fen": "rn2kbnr/pp2qppp/2p5/4p3/2B1P3/2N2Q2/PPP2PPP/R1B1K2R w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 541.3
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's queen obstructs the development of Black's bishop; Black is in bad shape.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn2kbnr/pp2qpp1/2p4p/4p3/2B1P3/2N2Q2/PPP2PPP/R1B2RK1 w kq - 0 9",
+     "boardT": 552.5,
+     "fen": "rn2kbnr/pp2qpp1/2p4p/4p3/2B1P3/2N2Q2/PPP2PPP/R1B2RK1 w kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 554.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Development need not always follow one fixed sequence.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn2kbnr/pp2qpp1/2p4p/4p3/2B1P3/2N2Q2/PPP2PPP/R1B2RK1 w kq - 0 9",
+     "boardT": 552.5,
+     "fen": "rn2kbnr/pp2qpp1/2p4p/4p3/2B1P3/2N2Q2/PPP2PPP/R1B2RK1 w kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 554.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black keeps pushing pawns out and does not seem concerned about his position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rn2kbnr/pp2qpp1/2p4p/4p3/2B1P3/2N2Q2/PPP2PPP/R1B2RK1 w kq - 0 9",
+     "boardT": 552.5,
+     "fen": "rn2kbnr/pp2qpp1/2p4p/4p3/2B1P3/2N2Q2/PPP2PPP/R1B2RK1 w kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 554.2
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": []
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook to b4 and b5 would be creative, but he prefers an open file.",
+     "moves": [
+      "Rb4",
+      "Rb5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2N2Q2/PPP2PPP/R1BR2K1 w kq - 2 10",
+     "boardT": 582.5,
+     "fen": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2N2Q2/PPP2PPP/R1BR2K1 w kq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 580.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Trading queens is not the idea, and the tempting queen move threatens nothing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2N2Q2/PPP2PPP/R1BR2K1 w kq - 2 10",
+     "boardT": 582.5,
+     "fen": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2N2Q2/PPP2PPP/R1BR2K1 w kq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 580.4
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Threaten a square not currently covered; h3 is the right answer.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2N4Q/PPP2PPP/R1BR2K1 b kq - 3 10",
+     "boardT": 597.5,
+     "fen": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2N2Q2/PPP2PPP/R1BR2K1 w kq - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 596.4
+    }
+   ]
+  }
+ ]
+}

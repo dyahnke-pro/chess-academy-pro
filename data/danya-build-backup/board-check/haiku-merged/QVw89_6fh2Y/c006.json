@@ -1,0 +1,335 @@
+{
+ "moments": [
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "After Bxc3 and Qxc3 check, White's position collapses.",
+     "moves": [
+      "Bxc3",
+      "Qxc3+"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P4PPP/R2QK2R w KQ - 0 12",
+     "boardT": 342.5,
+     "fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P4PPP/R2QK2R w KQ - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 345.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "White cannot play Qd2, a very common blunder at this level.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P4PPP/R2QK2R w KQ - 0 12",
+     "boardT": 342.5,
+     "fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P4PPP/R2QK2R w KQ - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 345.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Players who tilt play Qd2 reactively because they do not want to move their king.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P4PPP/R2QK2R w KQ - 0 12",
+     "boardT": 342.5,
+     "fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P4PPP/R2QK2R w KQ - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 345.0
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After Qd2 the rook on a1 hangs, a lesson in whole-board awareness.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P4PPP/R2QK2R w KQ - 0 12",
+     "boardT": 342.5,
+     "fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P4PPP/R2QK2R w KQ - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 345.0
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Ke2 does not bring White much relief.",
+     "moves": [
+      "Ke2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
+     "boardT": 357.5,
+     "fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 359.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A common mistake when winning a pawn is resting on one's laurels.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
+     "boardT": 357.5,
+     "fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 359.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Dropping back to d8 or trading knights with Ne5 is the wrong instinct, because there is a better way.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "d8",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
+     "boardT": 357.5,
+     "fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 359.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's knight is hanging, and that must not be forgotten.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
+     "boardT": 357.5,
+     "fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 359.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should not stop at one pawn and must seize the opportunity.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
+     "boardT": 357.5,
+     "fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 359.0
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black must seize the opportunity before White consolidates.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
+     "boardT": 372.5,
+     "fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 373.0
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nb4 hits the pawn and pressures the bishop.",
+     "moves": [
+      "Nb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/R2Q3R w - - 2 13",
+     "boardT": 377.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/R2Q3R w - - 2 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nb4",
+     "t": 386.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The knight on b4 is stable, and White is lost.",
+     "moves": [
+      "Nb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/R2Q3R w - - 2 13",
+     "boardT": 377.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/R2Q3R w - - 2 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nb4",
+     "t": 386.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Nb4 is his instinctive choice in this position.",
+     "moves": [
+      "Nb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/R2Q3R w - - 2 13",
+     "boardT": 377.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/R2Q3R w - - 2 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nb4",
+     "t": 386.0
+    }
+   ]
+  }
+ ]
+}

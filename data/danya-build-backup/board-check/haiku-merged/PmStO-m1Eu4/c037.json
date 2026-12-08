@@ -1,0 +1,224 @@
+{
+ "moments": [
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The older line that everybody used to play was d4, cxd4 and then Qxd4, now out of fashion.",
+     "moves": [
+      "d4",
+      "cxd4",
+      "Qxd4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbNn1p1/2b1p3/P3P1P1/2PR1PKP/8/1R6 b - - 12 38",
+     "boardT": 2317.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2323.8
+    }
+   ]
+  },
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "A4 has become wildly popular.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2PR1PKP/8/1R6 w - - 13 39",
+     "boardT": 2327.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1B6/3QP3/5N2/PPP2PPP/RNB1K2R b KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "d4",
+      "cxd4",
+      "Qxd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2333.4
+    }
+   ]
+  },
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He turns on the stronger Stockfish so the line can be analysed seriously.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/8/1R1R4 b - - 14 39",
+     "boardT": 2352.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2352.3
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Searching online shows lots of games from 2023 for this idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/8/1R1R4 b - - 14 39",
+     "boardT": 2352.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2352.3
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Carlsen has played this idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/8/1R1R4 b - - 14 39",
+     "boardT": 2352.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2352.3
+    }
+   ]
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The first known play was by Arne Zweig from Norway, in an obscure game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2382.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2382.1
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "A Hungarian GM played it in the early 1970s.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2382.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2382.1
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The idea has been known for a long time, and modern players picked it up until everybody played it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2382.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2382.1
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The basic idea is to keep flexibility and expand on the queenside.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2382.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2382.1
+    }
+   ]
+  }
+ ]
+}

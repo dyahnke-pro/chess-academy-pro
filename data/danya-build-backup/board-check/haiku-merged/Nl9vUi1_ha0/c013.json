@@ -1,0 +1,243 @@
+{
+ "moments": [
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "He runs through the trade on d4: exd4, Nxd4, Nxd4, Qxd4.",
+     "moves": [
+      "exd4",
+      "Nxd4",
+      "Nxd4",
+      "Qxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/2n5/8/3pP3/2N2NP1/PPP2KBP/R1BQ4 w - - 0 10",
+     "boardT": 687.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n5/8/3pP3/2N2NP1/PPP2KBP/R1BQ4 w - - 0 10",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 685.8
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's rooks will not get into the game anytime soon.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/8/8/3QP3/2N3P1/PPP2KBP/R1B5 b - - 0 11",
+     "boardT": 692.5,
+     "fen": "r1bq1rk1/pppp1ppp/8/8/3QP3/2N3P1/PPP2KBP/R1B5 b - - 0 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 692.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "White's minor pieces are already jumping into dominant central posts.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/8/8/3QP3/2N3P1/PPP2KBP/R1B5 b - - 0 11",
+     "boardT": 692.5,
+     "fen": "r1bq1rk1/pppp1ppp/8/8/3QP3/2N3P1/PPP2KBP/R1B5 b - - 0 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 692.2
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black could try f5, but White will not allow it.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp2pp/8/5p2/3QP3/2N3P1/PPP2KBP/R1B5 w - - 0 12",
+     "boardT": 697.5,
+     "fen": "r1bq1rk1/pppp2pp/8/5p2/3QP3/2N3P1/PPP2KBP/R1B5 w - - 0 12",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 698.8
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "e5 makes things even worse for Black, since the f-file is being opened.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5",
+      "f5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bq1rk1/pppp2pp/8/4Pp2/3Q4/2N3P1/PPP2KBP/R1B5 b - - 0 12",
+     "boardT": 707.5,
+     "fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQK2R w KQkq - 3 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 704.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This makes things even worse for Black.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp2pp/8/4Pp2/3Q4/2N3P1/PPP2KBP/R1B5 b - - 0 12",
+     "boardT": 707.5,
+     "fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQK2R w KQkq - 3 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 704.0
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Opening a file here is a rudimentary concept that is almost never dangerous, with some exceptions, and this is not one of them.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQ1RK1 b kq - 6 6",
+     "boardT": 712.5,
+     "fen": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NPP/PPPP1PB1/R1BQ1RK1 b kq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 710.2
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "h3 chases the knight away.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NPP/PPPP1PB1/R1BQ1RK1 b kq - 0 7",
+     "boardT": 717.5,
+     "fen": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 w kq - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 715.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The knight goes to h6.",
+     "moves": [
+      "Nh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NPP/PPPP1PB1/R1BQ1RK1 b kq - 0 7",
+     "boardT": 712.5,
+     "fen": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NPP/PPPP1PB1/R1BQ1RK1 b kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 715.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After that we open up the bishop with a move he does not name yet.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NPP/PPPP1PB1/R1BQ1RK1 b kq - 0 7",
+     "boardT": 717.5,
+     "fen": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 w kq - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 715.5
+    }
+   ]
+  }
+ ]
+}

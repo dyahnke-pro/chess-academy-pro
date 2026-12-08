@@ -1,0 +1,256 @@
+{
+ "moments": [
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "No matter where the king goes, White can recapture the queen with check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1747.5,
+     "fen": "r4bnr/p3k1p1/5pp1/8/Bn6/2N5/PPP2PPP/R1BR2K1 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardLine": [
+      "e5",
+      "Nxc6",
+      "Qxd1",
+      "Nxe5+",
+      "Ke7",
+      "Nxg6+",
+      "hxg6",
+      "Rxd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1748.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If the king goes to e7, White takes the bishop with check, then recaptures the queen, and is completely winning.",
+     "moves": [
+      "Ke7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1737.5,
+     "fen": "r2k1bnr/p5pp/5pb1/4N3/Bn6/2N5/PPP2PPP/R1BR2K1 b - - 0 14",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardLine": [
+      "e5",
+      "Nxc6",
+      "Qxd1",
+      "Nxe5+",
+      "Kd8",
+      "Rxd1+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1748.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This is a subtle point, and White is completely winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1747.5,
+     "fen": "r4bnr/p3k1p1/5pp1/8/Bn6/2N5/PPP2PPP/R1BR2K1 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardLine": [
+      "e5",
+      "Nxc6",
+      "Qxd1",
+      "Nxe5+",
+      "Ke7",
+      "Nxg6+",
+      "hxg6",
+      "Rxd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1748.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Black's last chance was e5, and the knight move to e5 is a difficult one for White.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1752.5,
+     "fen": "r2qkbnr/p3pppp/2p3b1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R b KQkq - 1 10",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1748.8
+    }
+   ]
+  },
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Re1 pins the queen, which is one candidate.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1777.5,
+     "fen": "2rqkbnr/p5pp/2p2pb1/4p3/Bn1N4/P1N5/1PP2PPP/R1BQ1RK1 w k - 4 15",
+     "boardKind": "line",
+     "boardBase": "2rqkbnr/p3p1pp/2p2pb1/8/Bn1N4/P1N5/1PP2PPP/R1BQ1RK1 b k - 0 12",
+     "boardLine": [
+      "e5",
+      "Re1",
+      "Be7",
+      "Rf1",
+      "Bf8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1782.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The crushing blow is not easy to deliver here, because Black's bishop on e7 is there.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1777.5,
+     "fen": "2rqkbnr/p5pp/2p2pb1/4p3/Bn1N4/P1N5/1PP2PPP/R1BQ1RK1 w k - 4 15",
+     "boardKind": "line",
+     "boardBase": "2rqkbnr/p3p1pp/2p2pb1/8/Bn1N4/P1N5/1PP2PPP/R1BQ1RK1 b k - 0 12",
+     "boardLine": [
+      "e5",
+      "Re1",
+      "Be7",
+      "Rf1",
+      "Bf8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1782.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A calm line is Bxb4, then Qxd4, then a move like Qe2, aiming for a6 and setting up Be3.",
+     "moves": [
+      "Bxb4",
+      "Qxd4",
+      "Qe2"
+     ],
+     "squares": [
+      "b4",
+      "d4",
+      "e2",
+      "a6",
+      "e3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1787.5,
+     "fen": "2r1kbnr/p5pp/2p2pb1/4p3/BP1q4/2N5/1PP1QPPP/R1B2RK1 b k - 1 16",
+     "boardKind": "line",
+     "boardBase": "2rqkbnr/p3p1pp/2p2pb1/8/Bn1N4/P1N5/1PP2PPP/R1BQ1RK1 b k - 0 12",
+     "boardLine": [
+      "e5",
+      "Re1",
+      "Be7",
+      "Rf1",
+      "Bf8",
+      "axb4",
+      "Qxd4",
+      "Qe2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1782.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When you do not see the direct win, make slower moves instead.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1777.5,
+     "fen": "2rqkbnr/p5pp/2p2pb1/4p3/Bn1N4/P1N5/1PP2PPP/R1BQ1RK1 w k - 4 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqkbnr/p3p1pp/2p2pb1/8/Bn1N4/P1N5/1PP2PPP/R1BQ1RK1 b k - 0 12",
+     "boardLine": [
+      "e5",
+      "Re1",
+      "Be7",
+      "Rf1",
+      "Bf8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1782.0
+    }
+   ]
+  }
+ ]
+}

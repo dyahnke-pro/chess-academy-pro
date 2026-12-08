@@ -1,0 +1,180 @@
+{
+ "moments": [
+  {
+   "i": 149,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The bishop goes from b5 to a6 to c8 to f5, the craziest path a piece has taken.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "b5",
+      "f5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3197.5,
+     "fen": "bn1r1rk1/5p1p/1pqb3Q/4pB2/P3P3/7P/2P2PP1/R2R2K1 b - - 0 26",
+     "boardKind": "line",
+     "boardBase": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w - - 0 23",
+     "boardLine": [
+      "Nbd6",
+      "Bxd6",
+      "Qg5",
+      "g6",
+      "Qh6",
+      "gxf5",
+      "Bxf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3198.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rook to d6 loses, and you can resign here, down a queen for two minor pieces.",
+     "moves": [
+      "Rd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3197.5,
+     "fen": "bn1r1rk1/5p1p/1pqb3Q/4pB2/P3P3/7P/2P2PP1/R2R2K1 b - - 0 26",
+     "boardKind": "line",
+     "boardBase": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w - - 0 23",
+     "boardLine": [
+      "Nbd6",
+      "Bxd6",
+      "Qg5",
+      "g6",
+      "Qh6",
+      "gxf5",
+      "Bxf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3198.7
+    }
+   ]
+  },
+  {
+   "i": 150,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Queen to g6 allows White to equalise with a completely inhuman move.",
+     "moves": [
+      "Qg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3232.5,
+     "fen": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b - - 1 23",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3231.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Queen to b3 is equal, and the bishop comes out again after bishop takes e4.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3",
+      "e4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3232.5,
+     "fen": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b - - 1 23",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3231.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "A bigger advantage would have been queen to f6, but nobody can find this in a rapid game.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3232.5,
+     "fen": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b - - 1 23",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3231.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "His opponent collapses, and after bishop to c5 he is worse.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3232.5,
+     "fen": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b - - 1 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3231.4
+    }
+   ]
+  }
+ ]
+}

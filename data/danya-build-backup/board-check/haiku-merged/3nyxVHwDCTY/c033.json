@@ -1,0 +1,281 @@
+{
+ "moments": [
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Stopping the opponent from castling is not much of an achievement on its own; the focus should be on the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/p2pbp1p/1p2pnp1/2p5/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 4 7",
+     "boardT": 1782.5,
+     "fen": "rnbqk2r/p2pbp1p/1p2pnp1/2p5/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 4 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1780.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "If Black plays ...Nf6 on move two, the answer is e5, a typical advance in this kind of Elephant structure.",
+     "moves": [
+      "e5",
+      "Nf6"
+     ],
+     "squares": [
+      "e5",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "rnbqk2r/p2pbp1p/1p2pnp1/2p5/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 4 7",
+     "boardT": 1782.5,
+     "fen": "rnbqk2r/p2pbp1p/1p2pnp1/2p5/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 4 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1780.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black has not fianchettoed the light-squared bishop, so he would love to put his own light-squared bishop on e4 and use the long diagonal.",
+     "moves": [
+      "Be4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "rnbqk2r/p2pbp1p/1p2pnp1/2p5/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 4 7",
+     "boardT": 1787.5,
+     "fen": "rnbqk2r/p2pbp1p/1p2pnp1/2p1P3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1780.2
+    }
+   ]
+  },
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After ...Nd5 he believes White has something close to a forced win.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "rnbqk2r/p2pbp1p/1p2pnp1/2p1P3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
+     "boardT": 1797.5,
+     "fen": "rnbqk2r/p2pbp1p/1p2pnp1/2p1P3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 13,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1802.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "the streamer is not playing Bh6 at all",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "rnbqk2r/p2pbp1p/1p2pnp1/2p1P3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
+     "boardT": 1802.5,
+     "fen": "rnbqk2r/p2pbp1p/1p2p1p1/2pnP3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1802.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The bishop goes to e4, and that can be played immediately.",
+     "moves": [
+      "Be4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "fenBank": "rnbqk2r/p2pbp1p/1p2pnp1/2p1P3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
+     "boardT": 1802.5,
+     "fen": "rnbqk2r/p2pbp1p/1p2p1p1/2pnP3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1802.0
+    }
+   ]
+  },
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Before the bishop goes to e4, c4 is played to push the knight off d5, which is a more decisive way to proceed.",
+     "moves": [
+      "c4",
+      "Be4"
+     ],
+     "squares": [
+      "c4",
+      "d5",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d5"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "fenBank": "rnbqk2r/p2pbp1p/1p2p1p1/2pnP3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 1 8",
+     "boardT": 1812.5,
+     "fen": "rnbqk2r/p2pbp1p/1p2p1p1/2pnP3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "c4",
+     "t": 1815.8
+    }
+   ]
+  },
+  {
+   "i": 123,
+   "ideas": []
+  },
+  {
+   "i": 124,
+   "ideas": []
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Be4, the push d5 would be completely devastating for Black.",
+     "moves": [
+      "Be4",
+      "d5"
+     ],
+     "squares": [
+      "e4",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "rnbqk2r/p2pbp1p/1p2p1p1/2p1P3/1nPPB3/5N2/PP3PPP/RNBQ1RK1 b kq - 2 9",
+     "boardT": 1827.5,
+     "fen": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/5N2/PP3PPP/RNBQ1RK1 w kq - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1828.2
+    }
+   ]
+  }
+ ]
+}

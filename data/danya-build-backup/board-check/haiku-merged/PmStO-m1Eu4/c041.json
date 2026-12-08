@@ -1,0 +1,248 @@
+{
+ "moments": [
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to c6 is a very calm move.",
+     "moves": [
+      "Bc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2592.5,
+     "fen": "r4rk1/1pqbbppp/p2p1n2/4p3/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardLine": [
+      "Bxd7",
+      "Bxd7",
+      "Bf4",
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2610.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If White takes on d6, you liquidate into an endgame where White gets a minuscule edge, and Black should be able to draw.",
+     "moves": [
+      "Bxd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2612.5,
+     "fen": "r4rk1/1pq1bppp/p1bppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 w - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardLine": [
+      "Bxd7",
+      "Bxd7",
+      "Bf4",
+      "Bc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2610.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This is basically a draw, and one way to bail out.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2612.5,
+     "fen": "r4rk1/1pq1bppp/p1bppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 w - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardLine": [
+      "Bxd7",
+      "Bxd7",
+      "Bf4",
+      "Bc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2610.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Now the streamer played b6, the top engine move.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2612.5,
+     "fen": "r4rk1/1pq1bppp/p1bppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 w - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardLine": [
+      "Bxd7",
+      "Bxd7",
+      "Bf4",
+      "Bc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2610.8
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After bishop to b7 it is still equal-ish, but practically the position got unpleasant.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2642.5,
+     "fen": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2643.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Rook to d8 was a serious mistake.",
+     "moves": [
+      "Rad8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2652.5,
+     "fen": "r4rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b - - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2643.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After bishop to g5, White already has an edge.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2642.5,
+     "fen": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2643.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Playing e5 was a huge mistake and a panic reaction, taking it from slight edge to plus over minus.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2642.5,
+     "fen": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2643.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Black made a series of smaller mistakes, not one big one, and e5 was the move that turned a slight edge for White into a clear one.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2642.5,
+     "fen": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2643.4
+    }
+   ]
+  }
+ ]
+}

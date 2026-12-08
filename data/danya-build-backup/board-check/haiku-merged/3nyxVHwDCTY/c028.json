@@ -1,0 +1,222 @@
+{
+ "moments": [
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "If White refuses to engage, Black can still take on c2, and White may recapture with the queen.",
+     "moves": [
+      "Qxc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1477.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/P1p1P3/3P1NB1/1Pp1NPPP/RB1QK2R w KQkq - 0 16",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardLine": [
+      "Ba2",
+      "b3",
+      "Bb1",
+      "bxc2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1482.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black keeps an extra piece in several ways, and Nd3 check is one of them.",
+     "moves": [
+      "Nd3+"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1477.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/P1p1P3/3P1NB1/1Pp1NPPP/RB1QK2R w KQkq - 0 16",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardLine": [
+      "Ba2",
+      "b3",
+      "Bb1",
+      "bxc2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1482.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A check on a5 unpins the knight, and the b3 push is what opened that check.",
+     "moves": [],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1477.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/P1p1P3/3P1NB1/1Pp1NPPP/RB1QK2R w KQkq - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardLine": [
+      "Ba2",
+      "b3",
+      "Bb1",
+      "bxc2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1482.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The tactical complications stay behind the scenes, but they are real.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1477.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/P1p1P3/3P1NB1/1Pp1NPPP/RB1QK2R w KQkq - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardLine": [
+      "Ba2",
+      "b3",
+      "Bb1",
+      "bxc2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1482.3
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Giving up the light-squared bishop with Bxc4 is not worth it, because Black will have long-term trouble defending the c4 pawn.",
+     "moves": [
+      "Bxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1497.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/3P1NB1/BPP1NPPP/R2QK2R b KQkq - 1 14",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardLine": [
+      "Ba2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1513.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not overestimate the value of ruining the opponent's pawn structure.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1527.5,
+     "fen": "r3kb1r/1b3ppp/p4n2/4N3/Pp2q3/8/1PP1NPPP/R2QK2R w KQkq - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1513.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking with the knight on c4 is the better recapture, and giving the bishop pair in an open position is the real cost.",
+     "moves": [
+      "Nxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1527.5,
+     "fen": "r3kb1r/1b3ppp/p4n2/4N3/Pp2q3/8/1PP1NPPP/R2QK2R w KQkq - 0 18",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1513.8
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When the king sits in the center and the d or e file is open, keep your eyes peeled for tricks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1547.5,
+     "fen": "r3kb1r/1b1n1ppp/p4n2/4p3/Ppq1P3/5NB1/1PP1NPPP/R2Q1RK1 b kq - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/1b1n1ppp/p4n2/4p3/Ppq1P3/5NB1/1PP1NPPP/R2QK2R w KQkq - 0 16",
+     "boardLine": [
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1545.3
+    }
+   ]
+  }
+ ]
+}

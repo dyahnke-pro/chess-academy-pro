@@ -1,0 +1,134 @@
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Combining many small nuances matters more than any one of them in non-tactical positions.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardT": 682.5,
+     "fen": "r1b2rk1/1pqnbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 b - - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 681.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black should complete development, since the c8 bishop still has to join the game.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardT": 682.5,
+     "fen": "r1b2rk1/1pqnbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 b - - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 681.8
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The structure resembles a hedgehog, which he says normally arises from non-e4 openings.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1pqnbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 b - - 1 11",
+     "boardT": 702.5,
+     "fen": "r1b2rk1/1pqnbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 b - - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 703.4
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Knight to f3 and a pawn to c4 can lead to the hedgehog structure.",
+     "moves": [
+      "Nf3",
+      "c4"
+     ],
+     "squares": [
+      "f3",
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/1pqnbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 b - - 1 11",
+     "boardT": 712.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 703.4
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The position on the board differs from a true hedgehog in a few details.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1pqnbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 b - - 1 11",
+     "boardT": 722.5,
+     "fen": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 722.9
+    }
+   ]
+  }
+ ]
+}

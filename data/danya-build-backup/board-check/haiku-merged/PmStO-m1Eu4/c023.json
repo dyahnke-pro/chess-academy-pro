@@ -1,0 +1,83 @@
+{
+ "moments": [
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qxc2 wins only a pawn at terrible risk, so the risk-reward is poor.",
+     "moves": [
+      "Qxc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardT": 1467.5,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1470.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "By elimination, after Nb5 the reply is Qc6.",
+     "moves": [
+      "Nb5",
+      "Qc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardT": 1467.5,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1470.0
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He would hate to win on the clock, and such complications show how strong players get lost in long lines.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardT": 1502.5,
+     "fen": "bn1r1rk1/5ppp/BpqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1500.8
+    }
+   ]
+  }
+ ]
+}

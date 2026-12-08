@@ -1,0 +1,302 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "This episode opens with a 10-minute game, as the series always does.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardT": 17.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 19.6
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The previous speedrun episode reached 1300, he says.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardT": 17.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 19.6
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "This game is heading into another Sicilian, with Black.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardT": 17.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "boardAdjacentVia": "e4",
+     "t": 19.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Nc3 is the gateway to the lines he is covering.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardT": 17.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 19.6
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": []
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Nc3 is an anti-Sicilian move, though not necessarily.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+     "boardT": 57.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 55.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can develop the other knight and go back into an open Sicilian with d4.",
+     "moves": [
+      "Nf3",
+      "d4"
+     ],
+     "squares": [
+      "f3",
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+     "boardT": 57.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 55.5
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Players who choose Nc3 are signalling a Grand Prix attack or the Magnus Sicilian, which became popular recently.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+     "boardT": 57.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 55.5
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Levy recommended one of these anti-Sicilians.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+     "boardT": 57.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 55.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's move here is d6.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d6"
+      }
+     ],
+     "boardCheck": "ok",
+     "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+     "boardT": 57.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 55.5
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Your second move depends on which open Sicilian system you plan to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardT": 72.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 73.5
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "In the Najdorf, Black plays d6.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardT": 77.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "d6",
+     "t": 73.5
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He names the Sveshnikov and the accelerated Dragon as the other systems, with a different second move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardT": 72.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 73.5
+    }
+   ]
+  }
+ ]
+}

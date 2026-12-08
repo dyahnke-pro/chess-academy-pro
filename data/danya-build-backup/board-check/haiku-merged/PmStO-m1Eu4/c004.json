@@ -1,0 +1,124 @@
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "A6 can be played at any time, so Black saves it for a moment when it counts.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/3ppn2/1Bp5/P2PP3/2N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 7",
+     "boardT": 312.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1Bp5/P2PP3/2N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 310.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The bishop on b5 is no real nuisance because the knight on d7 is well defended.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5",
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r1bqk2r/pp1nbppp/3ppn2/1Bp5/P2PP3/2N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 7",
+     "boardT": 312.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1Bp5/P2PP3/2N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 310.2
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A threat can be stronger than its execution, so keeping tension is often better.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2pP3/2N2N2/1PP2PPP/R1BQ1RK1 w kq - 0 8",
+     "boardT": 332.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2pP3/2N2N2/1PP2PPP/R1BQ1RK1 w kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 331.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "In some positions the bishop on b5 is a misplaced piece.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2pP3/2N2N2/1PP2PPP/R1BQ1RK1 w kq - 0 8",
+     "boardT": 332.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2pP3/2N2N2/1PP2PPP/R1BQ1RK1 w kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 331.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "moments": [
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "There is a classy move here that is not on your radar until someone points it out.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardT": 1202.5,
+     "fen": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1203.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bxc6 check is possible, but after Nxc6 Black takes the queen and you have allowed a queen trade while only up a pawn.",
+     "moves": [
+      "Bxc6+",
+      "Nxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardT": 1202.5,
+     "fen": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1203.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Simply Ba4, not Bc4.",
+     "moves": [
+      "Ba4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardT": 1202.5,
+     "fen": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1203.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bc4 runs into a very typical tactic.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardT": 1202.5,
+     "fen": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1203.0
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bc4 allows a queen takes knight tactic.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardT": 1217.5,
+     "fen": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1225.2
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Ba4 attacks the pawn on c6.",
+     "moves": [
+      "Ba4"
+     ],
+     "squares": [
+      "a4",
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3pppp/2p3b1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R b KQkq - 1 10",
+     "boardT": 1237.5,
+     "fen": "r2qkbnr/p3pppp/2p3b1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R b KQkq - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1239.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The opponent's f6 is a very strange move.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3pppp/2p3b1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R b KQkq - 1 10",
+     "boardT": 1237.5,
+     "fen": "r2qkbnr/p3pppp/2p3b1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R b KQkq - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1239.2
+    }
+   ]
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "The opponent is probably preparing e5.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 11",
+     "boardT": 1252.5,
+     "fen": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1251.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "We can already play Nxc6, but there is still no rush.",
+     "moves": [
+      "Nxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 11",
+     "boardT": 1252.5,
+     "fen": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1251.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is so underdeveloped that we can complete our development casually.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 11",
+     "boardT": 1252.5,
+     "fen": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1251.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's position is completely collapsing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 11",
+     "boardT": 1252.5,
+     "fen": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1251.0
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Let's castle and get our king out of the centre.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 11",
+     "boardT": 1252.5,
+     "fen": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1251.0
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Castling means we do not have to recapture with the king if Black takes our queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 11",
+     "boardT": 1252.5,
+     "fen": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1251.0
+    }
+   ]
+  }
+ ]
+}

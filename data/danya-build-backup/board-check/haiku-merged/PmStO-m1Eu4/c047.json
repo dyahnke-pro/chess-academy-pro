@@ -1,0 +1,180 @@
+{
+ "moments": [
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The material is about equal, but White has three unstoppable passers on the queenside.",
+     "moves": [],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3007.5,
+     "fen": "bnBr1rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 4 21",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3002.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White could even play a5 immediately, and it is completely winning.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3007.5,
+     "fen": "bnBr1rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 4 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3002.7
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "His only chance is to peck at the knight and try to get it to move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3007.5,
+     "fen": "bnBr1rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 4 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3002.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Knight to f5 is the correct move for the opponent, and it was found.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3007.5,
+     "fen": "bnBr1rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 4 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3002.7
+    }
+   ]
+  },
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "If Black had played bishop to f6, the other knight comes to d6, and the bishop can no longer drop back to e7.",
+     "moves": [
+      "Bf6",
+      "Nd6"
+     ],
+     "squares": [
+      "f6",
+      "d6",
+      "e7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3027.5,
+     "fen": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3035.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays rook takes c8, White plays knight takes c8 and the position is simply winning.",
+     "moves": [
+      "Rxc8",
+      "Nxc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3027.5,
+     "fen": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3035.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Rook to d6 is a move with a killer blow, the same after queen takes c8.",
+     "moves": [
+      "Rd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3027.5,
+     "fen": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3035.4
+    }
+   ]
+  }
+ ]
+}

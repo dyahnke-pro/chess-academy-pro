@@ -1,0 +1,294 @@
+{
+ "moments": [
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "White can even still take the queen.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1167.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/4p3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardLine": [
+      "dxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1167.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's pawns are horrible and the king is exposed.",
+     "moves": [],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1167.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/4p3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardLine": [
+      "dxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1167.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "White can pin the knight.",
+     "moves": [],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1167.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/4p3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardLine": [
+      "dxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1167.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is much better here, which is good for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1167.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/4p3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardLine": [
+      "dxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1167.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After d5 and Bg5, if the pawn takes the bishop, White takes the queen and the knight with a fork.",
+     "moves": [
+      "d5",
+      "Bg5"
+     ],
+     "squares": [
+      "g5",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1167.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/4p3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardLine": [
+      "dxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1167.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The fork is devastating because the king has to move, or the bishop blocks and then White takes the rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1167.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/4p3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardLine": [
+      "dxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1167.5
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The sequence he mentions is bishop to b7, a trade, bishop back, and castling.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1212.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1201.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "f4 opens the f-file.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1212.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1201.1
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "f5 forces a weakness, and Qh5 exploits that weakness.",
+     "moves": [
+      "f5",
+      "Qh5"
+     ],
+     "squares": [
+      "f5",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1212.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1201.1
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Black's g5 prevents a very good rook lift, but the rook can still lift to f3 and h3.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5",
+      "f3",
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1212.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1201.1
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "When attacking, the typical move h4 is useful.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1212.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1201.1
+    }
+   ]
+  }
+ ]
+}

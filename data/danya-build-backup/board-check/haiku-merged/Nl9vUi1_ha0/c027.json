@@ -1,0 +1,310 @@
+{
+ "moments": [
+  {
+   "i": 134,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black plays this very primitively.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "2N2bnr/5kpp/4ppb1/3q4/B5P1/P7/1PP2P1P/R1BQR1K1 w - - 0 19",
+     "boardT": 1462.5,
+     "fen": "rn1qkb1r/pp2pppp/2p2n2/4Nb2/2BP4/2N5/PPP2PPP/R1BQK2R b KQkq - 3 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp1pppp/8/8/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardLine": [
+      "Nf6",
+      "Nf3",
+      "c6",
+      "Bc4",
+      "Bf5",
+      "Ne5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1463.5
+    }
+   ]
+  },
+  {
+   "i": 135,
+   "ideas": []
+  },
+  {
+   "i": 136,
+   "ideas": []
+  },
+  {
+   "i": 137,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "This is really difficult to play for a newer player.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1482.5,
+     "fen": "r2qkbnr/ppp1pppp/8/3P1b2/1n1N4/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1483.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nf3 is a very patient move.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1482.5,
+     "fen": "r2qkbnr/ppp1pppp/8/3P1b2/1n1N4/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1483.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Bf5 we push d5.",
+     "moves": [
+      "Bf5",
+      "d5"
+     ],
+     "squares": [
+      "f5",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1487.5,
+     "fen": "r2qkbnr/pppbpppp/8/3P4/1n1N4/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/ppp1pppp/8/3P1b2/1n1N4/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 7",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1483.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The Nd4 idea is a concept to take to heart.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1477.5,
+     "fen": "r2qkbnr/ppp1pppp/2n5/3P1b2/8/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1483.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black should have played Bd7, which prevents Bb5.",
+     "moves": [
+      "Bd7",
+      "Bb5"
+     ],
+     "squares": [
+      "d7",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1482.5,
+     "fen": "r2qkbnr/ppp1pppp/8/3P1b2/1n1N4/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1483.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Rushing the check on b5 was an instructive mistake; a3 would have ended the game.",
+     "moves": [
+      "Bb5+",
+      "a3"
+     ],
+     "squares": [
+      "b5",
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1482.5,
+     "fen": "r2qkbnr/ppp1pppp/8/3P1b2/1n1N4/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1483.1
+    }
+   ]
+  },
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nxc6 the game is over.",
+     "moves": [
+      "Nxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1517.5,
+     "fen": "r3kbnr/p3pppp/2N3b1/1B6/1n6/2N5/PPP2PPP/R1BqK2R w KQkq - 0 11",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardLine": [
+      "Nxc6",
+      "Qxd1+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1516.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Encouraging Black to move the knight away from b4 makes the check much more devastating.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [
+      "b4",
+      "b5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1502.5,
+     "fen": "r2qkbnr/ppp1pppp/6b1/3P4/1n1N4/P1N5/1PP2PPP/R1BQKB1R b KQkq - 0 8",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/ppp1pppp/6b1/3P4/1n1N4/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 8",
+     "boardLine": [
+      "a3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1516.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black's position collapses like a house of cards, and Black loses all of its pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1517.5,
+     "fen": "r3kbnr/p3pppp/2N3b1/1B6/1n6/2N5/PPP2PPP/R1BqK2R w KQkq - 0 11",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardLine": [
+      "Nxc6",
+      "Qxd1+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1516.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays Qb6, there is a beautiful mating pattern.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1517.5,
+     "fen": "r3kbnr/p3pppp/2N3b1/1B6/1n6/2N5/PPP2PPP/R1BqK2R w KQkq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardLine": [
+      "Nxc6",
+      "Qxd1+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1516.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "moments": [
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black has a fancy move here that is also good.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/2RQ3R b - - 3 13",
+     "boardT": 402.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/2RQ3R b - - 3 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 404.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxd5 is the idea many would think of, but he does not love it.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/2RQ3R b - - 3 13",
+     "boardT": 402.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/2RQ3R b - - 3 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 404.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White takes the rook, Black recaptures with a fork.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/2RQ3R b - - 3 13",
+     "boardT": 402.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/2RQ3R b - - 3 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 404.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black has a better way than Nxd5 here.",
+     "moves": [
+      "Nxa2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/2RQ3R b - - 3 13",
+     "boardT": 402.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/2RQ3R b - - 3 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 404.8
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nxa2 also hits the rook.",
+     "moves": [
+      "Nxa2"
+     ],
+     "squares": [
+      "a2",
+      "c1"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n3KPPP/2RQ3R w - - 0 14",
+     "boardT": 422.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PnBPN2/4KPPP/3Q3R w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 419.0
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After Nxc3 Black is up a lot of material and wins the game.",
+     "moves": [
+      "Nxc3+"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PnBPN2/4KPPP/3Q3R w - - 0 15",
+     "boardT": 422.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PnBPN2/4KPPP/3Q3R w - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 424.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "White's Rxc3 walks into Black's Nxc3+ recapture.",
+     "moves": [
+      "Rxc3",
+      "Nxc3+"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PnBPN2/4KPPP/3Q3R w - - 0 15",
+     "boardT": 422.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PnBPN2/4KPPP/3Q3R w - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 424.8
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The rest is easy, with a big queenside majority and the exchange.",
+     "moves": [
+      "Nxd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1P1BPN2/3K1PPP/3n3R w - - 0 16",
+     "boardT": 427.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PnBPN2/4KPPP/3Q3R w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 437.0
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The next step is to open files for the rooks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1P1BPN2/3K1PPP/3n3R w - - 0 16",
+     "boardT": 437.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1P1BPN2/3K1PPP/3n3R w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 437.0
+    }
+   ]
+  }
+ ]
+}

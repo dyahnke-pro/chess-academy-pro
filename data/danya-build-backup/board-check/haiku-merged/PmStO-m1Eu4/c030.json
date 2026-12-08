@@ -1,0 +1,225 @@
+{
+ "moments": [
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The e4 pawn is also weak.",
+     "moves": [],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b - - 1 23",
+     "boardT": 1892.5,
+     "fen": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b - - 5 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1893.4
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Force White to play, and then the dark squares on the kingside become weak.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b - - 1 23",
+     "boardT": 1892.5,
+     "fen": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b - - 5 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1893.4
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The c3 and a4 squares are the weaknesses to aim at.",
+     "moves": [],
+     "squares": [
+      "c3",
+      "a4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b - - 1 23",
+     "boardT": 1892.5,
+     "fen": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b - - 5 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1893.4
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Set up a mating attack in the endgame, starting with a knight move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w - - 2 24",
+     "boardT": 1917.5,
+     "fen": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 b - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 61,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1916.0
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The knight to f6 idea is very hard for White to defend against.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w - - 2 24",
+     "boardT": 1917.5,
+     "fen": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 b - - 0 31",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 61,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1916.0
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Knight to f8 and then to e6 is a maneuver to bring the knight in.",
+     "moves": [],
+     "squares": [
+      "f8",
+      "e6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/2P3QP/5PP1/R2R2K1 b - - 0 24",
+     "boardT": 1932.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1934.7
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "The rooks are out of the game and stumbling in the way of the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/2P3QP/5PP1/R2R2K1 b - - 0 24",
+     "boardT": 1932.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1934.7
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "Pushing g4 is a wildly weakening move.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/2P3QP/5PP1/R2R2K1 b - - 0 24",
+     "boardT": 1932.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1934.7
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Many maneuvers exist here, but Black is going for the kill.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/2P3QP/5PP1/R2R2K1 b - - 0 24",
+     "boardT": 1932.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1934.7
+    }
+   ]
+  }
+ ]
+}

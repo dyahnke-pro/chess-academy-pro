@@ -1,0 +1,271 @@
+{
+ "moments": [
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "In this area White wins the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5r1k/pr1pqp1p/np2pNp1/2p1P3/2Pn4/P4N2/1P3PPP/R1BQ1RK1 w - - 4 18",
+     "boardT": 2012.5,
+     "fen": "5r1k/pr1pqp1p/np2pNp1/4P3/2Pp4/P7/1P1Q1PPP/R1B2RK1 b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2009.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Queen to d2 is the obvious move.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "5r1k/pr1pqp1p/np2pNp1/2p1P3/2Pn4/P4N2/1P3PPP/R1BQ1RK1 w - - 4 18",
+     "boardT": 2012.5,
+     "fen": "5r1k/pr1pqp1p/np2pNp1/4P3/2Pp4/P7/1P1Q1PPP/R1B2RK1 b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2009.8
+    }
+   ]
+  },
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Black can prolong the game with ...Rg8, but he hopes it does not happen, since the game would stop being interesting.",
+     "moves": [
+      "Rg8"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "5r1k/pr1pqp1p/np2pNp1/2p1P3/2PN4/P7/1P3PPP/R1BQ1RK1 b - - 0 18",
+     "boardT": 2017.5,
+     "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2015.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Queen to h6 comes next.",
+     "moves": [
+      "Qh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "5r1k/pr1pqp1p/np2pNp1/2p1P3/2PN4/P7/1P3PPP/R1BQ1RK1 b - - 0 18",
+     "boardT": 2012.5,
+     "fen": "5r1k/pr1pqp1p/np2pNp1/4P3/2Pp4/P7/1P1Q1PPP/R1B2RK1 b - - 1 19",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2015.4
+    }
+   ]
+  },
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black tries ...Qf6, White can take a rook.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "5r1k/pr1pqp1p/np2pNp1/4P3/2Pp4/P7/1P3PPP/R1BQ1RK1 w - - 0 19",
+     "boardT": 2022.5,
+     "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2020.2
+    }
+   ]
+  },
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Qd2 the attack is mate, so there is no need to recapture.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "5r1k/pr1pqp1p/np2pNp1/4P3/2Pp4/P7/1P1Q1PPP/R1B2RK1 b - - 1 19",
+     "boardT": 2022.5,
+     "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2024.4
+    }
+   ]
+  },
+  {
+   "i": 147,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After ...d6 the mate follows on the next move, with the queen to h6.",
+     "moves": [
+      "Qh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "5r1k/pr2qp1p/np1ppNp1/4P3/2Pp4/P7/1P1Q1PPP/R1B2RK1 w - - 0 20",
+     "boardT": 2027.5,
+     "fen": "5r1k/pr2qp1p/np1ppNp1/4P3/2Pp4/P7/1P1Q1PPP/R1B2RK1 w - - 0 20",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 2027.6
+    }
+   ]
+  },
+  {
+   "i": 148,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Sometimes a student has to see the same game again and again until a theme settles in their head, and that is part of his coaching approach.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2042.5,
+     "fen": "r1bqk2r/p2pbp1p/npn1p1p1/2pPP3/2P1B3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2043.5
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He keeps showing one game he played many years ago, to illustrate the theme of this speedrun.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2042.5,
+     "fen": "r1bqk2r/p2pbp1p/npn1p1p1/2pPP3/2P1B3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2043.5
+    }
+   ]
+  }
+ ]
+}

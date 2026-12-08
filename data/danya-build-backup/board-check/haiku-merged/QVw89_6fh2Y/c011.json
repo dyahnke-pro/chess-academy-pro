@@ -1,0 +1,229 @@
+{
+ "moments": [
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If the bishop moves again, the pawn goes to a2.",
+     "moves": [
+      "a2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/4pp1p/3p2p1/2pP4/8/p3PK2/Br3PPP/R7 w - - 4 27",
+     "boardT": 542.5,
+     "fen": "r5k1/4pp1p/3p2p1/2pP4/1r6/p3PK2/B4PPP/R7 b - - 3 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 541.5
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Now it's easy.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/4pp1p/3p2p1/2pP4/2B5/4PK2/pr3PPP/R7 w - - 0 28",
+     "boardT": 552.5,
+     "fen": "r5k1/4pp1p/3p2p1/2pP4/2B5/4PK2/pr3PPP/R7 w - - 0 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 550.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Many players are taught that trading pieces is the most important thing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/4pp1p/3p2p1/2pP4/2B5/4PK2/pr3PPP/R7 w - - 0 28",
+     "boardT": 552.5,
+     "fen": "r5k1/4pp1p/3p2p1/2pP4/2B5/4PK2/pr3PPP/R7 w - - 0 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 550.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Playing Rb1 to trade pieces gives up the a-pawn, which takes longer to convert.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1",
+      "a2"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/4pp1p/3p2p1/2pP4/2B5/4PK2/pr3PPP/R7 w - - 0 28",
+     "boardT": 552.5,
+     "fen": "r5k1/4pp1p/3p2p1/2pP4/2B5/4PK2/pr3PPP/R7 w - - 0 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 550.2
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Giving up the a-pawn takes longer to convert, so there is no reason to give it up.",
+     "moves": [],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/4pp1p/3p2p1/2pP4/2B3P1/4PK2/pr3P1P/R7 b - - 0 28",
+     "boardT": 557.5,
+     "fen": "r5k1/4pp1p/3p2p1/2pP4/2B3P1/4PK2/pr3P1P/R7 b - - 0 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 560.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The easier way to win is to chase the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/4pp1p/3p2p1/2pP4/2B3P1/4PK2/pr3P1P/R7 b - - 0 28",
+     "boardT": 557.5,
+     "fen": "r5k1/4pp1p/3p2p1/2pP4/2B3P1/4PK2/pr3P1P/R7 b - - 0 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 560.0
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Chase the bishop away with the other rook on a4.",
+     "moves": [
+      "Ra4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/4pp1p/3p2p1/2pP4/r1B3P1/4PK2/pr3P1P/R7 w - - 1 29",
+     "boardT": 562.5,
+     "fen": "6k1/4pp1p/3p2p1/2pP4/r1B3P1/4PK2/pr3P1P/R7 w - - 1 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Ra4",
+     "t": 567.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Push the c-pawn if necessary.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/4pp1p/3p2p1/2pP4/r1B3P1/4PK2/pr3P1P/R7 w - - 1 29",
+     "boardT": 567.5,
+     "fen": "6k1/4pp1p/3p2p1/2pP4/r1B3P1/4PK2/pr3P1P/R7 w - - 1 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 567.0
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": []
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "This is a bit boring for more advanced players.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/4pp1p/3p2p1/3P4/r1p3P1/3BPK2/pr3P1P/R7 w - - 0 30",
+     "boardT": 572.5,
+     "fen": "6k1/4pp1p/3p2p1/3P4/r1p3P1/3BPK2/pr3P1P/R7 w - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 573.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "moments": [
+  {
+   "i": 216,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He judges the simplest option to be far the best, though he does not name it yet.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bP1/P2N1P1P/R3Q1K1 b - - 1 31",
+     "boardT": 2927.5,
+     "fen": "2r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bP1/P2N1P1P/R3Q1K1 b - - 1 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2929.2
+    }
+   ]
+  },
+  {
+   "i": 217,
+   "ideas": []
+  },
+  {
+   "i": 218,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bxe4 takes a free pawn and makes space for the queen.",
+     "moves": [
+      "Bxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "2r3k1/1p3p1p/3p2p1/3Pp3/1P2b3/q5P1/P2Q1P1P/R5K1 w - - 0 33",
+     "boardT": 2932.5,
+     "fen": "2r3k1/1p3p1p/3p2p1/3Pp3/1P2P3/q4bP1/P2b1P1P/R3Q1K1 w - - 0 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2936.5
+    }
+   ]
+  },
+  {
+   "i": 219,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The queen goes over to the kingside, as the streamer intended.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f3"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "2r3k1/1p3p1p/3p2p1/3Pp3/1P2b3/5qP1/P2Q1P1P/4R1K1 w - - 2 34",
+     "boardT": 2937.5,
+     "fen": "2r3k1/1p3p1p/3p2p1/3Pp3/1P2b3/q5P1/P2Q1P1P/R5K1 w - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2941.2
+    }
+   ]
+  },
+  {
+   "i": 220,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He sums the game up as a brief kingside attack with a rook on c2, and calls it a nice game.",
+     "moves": [
+      "Rxe4",
+      "Qxe4"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "2r3k1/1p3p1p/3p2p1/3Pp3/1P2q3/6P1/P2Q1P1P/6K1 w - - 0 35",
+     "boardT": 2947.5,
+     "fen": "2r3k1/1p3p1p/3p2p1/3Pp3/1P2q3/6P1/P2Q1P1P/6K1 w - - 0 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2948.8
+    }
+   ]
+  },
+  {
+   "i": 221,
+   "ideas": []
+  }
+ ]
+}

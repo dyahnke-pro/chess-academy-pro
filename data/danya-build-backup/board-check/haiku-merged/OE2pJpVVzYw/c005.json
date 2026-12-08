@@ -1,0 +1,300 @@
+{
+ "moments": [
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black's queen on d8 is defended by two pieces: the knight and the king.",
+     "moves": [],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      },
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+     "boardT": 317.5,
+     "fen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 315.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White wants to decoy the king away from defending the d8 queen and the f7 pawn, which is not possible yet.",
+     "moves": [],
+     "squares": [
+      "d8",
+      "f7",
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+     "boardT": 317.5,
+     "fen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 315.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Once the queens face each other, the decoy of the king could be played, but the knight on c6 must move first.",
+     "moves": [],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+     "boardT": 317.5,
+     "fen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 315.7
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White needs two more things before the attack works: the knight must leave c6.",
+     "moves": [],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+     "boardT": 317.5,
+     "fen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 315.7
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nxc6 removes the knight on c6 from the way.",
+     "moves": [
+      "Nxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp2p1p/2Np1np1/8/2B1P3/2N5/PPP2PPP/R1BQK2R b KQkq - 0 7",
+     "boardT": 337.5,
+     "fen": "r1bqkb1r/ppp2p1p/2Np1np1/8/2B1P3/2N5/PPP2PPP/R1BQK2R b KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 337.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Taking on f7 is possible only if the d6 pawn is dealt with.",
+     "moves": [],
+     "squares": [
+      "f7",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d6"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp2p1p/2Np1np1/8/2B1P3/2N5/PPP2PPP/R1BQK2R b KQkq - 0 7",
+     "boardT": 337.5,
+     "fen": "r1bqkb1r/ppp2p1p/2Np1np1/8/2B1P3/2N5/PPP2PPP/R1BQK2R b KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 337.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "e5 is the next decoy that comes to the rescue.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2p1p/2Np1np1/8/2B1P3/2N5/PPP2PPP/R1BQK2R b KQkq - 0 7",
+     "boardT": 337.5,
+     "fen": "r1bqkb1r/ppp2p1p/2Np1np1/8/2B1P3/2N5/PPP2PPP/R1BQK2R b KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 337.5
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The pawn push e5 attacks Black's knight on f6.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardT": 347.5,
+     "fen": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 348.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If Black does not take the e5 pawn, that pawn will wreak havoc.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardT": 347.5,
+     "fen": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 348.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes the e5 pawn, White captures with the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardT": 347.5,
+     "fen": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 348.5
+    }
+   ]
+  }
+ ]
+}

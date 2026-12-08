@@ -1,0 +1,200 @@
+{
+ "moments": [
+  {
+   "i": 227,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Learning this move well can make classical results fantastic too.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3022.5,
+     "fen": "r1bq1rk1/pppn1pbp/3p1np1/4p3/2PPP3/2N2NP1/PP3PBP/R1BQ1RK1 b - - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 2 7",
+     "boardLine": [
+      "Nc3",
+      "e5",
+      "e4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3025.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White goes into the main line, he recommends c6 right away.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3022.5,
+     "fen": "r1bq1rk1/pppn1pbp/3p1np1/4p3/2PPP3/2N2NP1/PP3PBP/R1BQ1RK1 b - - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 2 7",
+     "boardLine": [
+      "Nc3",
+      "e5",
+      "e4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3025.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Against the most popular White reply, Black's queen goes to a5.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3027.5,
+     "fen": "r1bq1rk1/pp1n1pbp/2pp1np1/4p3/2PPP3/2N2NPP/PP3PB1/R1BQ1RK1 b - - 0 9",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 2 7",
+     "boardLine": [
+      "Nc3",
+      "e5",
+      "e4",
+      "c6",
+      "h3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3025.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says many viewers have seen him play this line in blitz.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3022.5,
+     "fen": "r1bq1rk1/pppn1pbp/3p1np1/4p3/2PPP3/2N2NP1/PP3PBP/R1BQ1RK1 b - - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 2 7",
+     "boardLine": [
+      "Nc3",
+      "e5",
+      "e4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3025.0
+    }
+   ]
+  },
+  {
+   "i": 228,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The opponent's d5 is not a terrible move.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3067.5,
+     "fen": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 2 7",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3055.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In the King's Indian you cannot approach the opening the way you approach the London System.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3052.5,
+     "fen": "r1bq1rk1/pppnppbp/3p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 b - - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3055.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Many people think the King's Indian works like the London, where the same moves are reliable.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3052.5,
+     "fen": "r1bq1rk1/pppnppbp/3p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 b - - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3055.0
+    }
+   ]
+  }
+ ]
+}

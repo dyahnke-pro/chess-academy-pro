@@ -1,0 +1,363 @@
+{
+ "moments": [
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is far more developed, while Black has both bishops still undeveloped.",
+     "moves": [],
+     "squares": [
+      "c8",
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "fenBank": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardT": 417.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 418.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The side that is less developed often stands to lose when the center is opened.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardT": 417.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 418.0
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An opened e-file can often be used to check an exposed king.",
+     "moves": [],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p1p1bp1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 2 10",
+     "boardT": 437.5,
+     "fen": "r1bqk2r/p1p1bp1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 437.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White's bishop on g5 is hanging, so White must be careful.",
+     "moves": [],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "r1bqk2r/p1p1bp1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 2 10",
+     "boardT": 437.5,
+     "fen": "r1bqk2r/p1p1bp1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 437.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "White should take the knight with a pawn, not with the bishop.",
+     "moves": [
+      "exf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p1p1bp1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 2 10",
+     "boardT": 437.5,
+     "fen": "r1bqk2r/p1p1bp1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 437.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking the knight with the bishop leads to equal material after Black recaptures twice.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p1p1bp1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 2 10",
+     "boardT": 437.5,
+     "fen": "r1bqk2r/p1p1bp1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 437.0
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "exf6 takes the knight with the pawn.",
+     "moves": [
+      "exf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r1bqk2r/p1p1bp1p/2p2Pp1/3p2B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 10",
+     "boardT": 447.5,
+     "fen": "r1bqk2r/p1p1bp1p/2p2Pp1/3p2B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "exf6",
+     "t": 453.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black can get at most a pawn for the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p1p1bp1p/2p2Pp1/3p2B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 10",
+     "boardT": 452.5,
+     "fen": "r1bqk2r/p1p1bp1p/2p2Pp1/3p2B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 453.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes the bishop, White takes Black's bishop and stays a piece up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p1p1bp1p/2p2Pp1/3p2B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 10",
+     "boardT": 452.5,
+     "fen": "r1bqk2r/p1p1bp1p/2p2Pp1/3p2B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 453.2
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "White should trade pieces now.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p1p2p1p/2p2bp1/3p2B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 0 11",
+     "boardT": 457.5,
+     "fen": "r1bqk2r/p1p2p1p/2p2bp1/3p2B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 19,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bxf6",
+     "t": 459.0
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Black recaptures with the queen, the bishop on c4 would be attacked and must move.",
+     "moves": [
+      "Qxf6"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r1bqk2r/p1p2p1p/2p2Bp1/3p4/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 11",
+     "boardT": 462.5,
+     "fen": "r1bqk2r/p1p2p1p/2p2Bp1/3p4/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 465.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White now has to decide where to move the bishop from c4.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r1bqk2r/p1p2p1p/2p2Bp1/3p4/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 11",
+     "boardT": 462.5,
+     "fen": "r1bqk2r/p1p2p1p/2p2Bp1/3p4/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 465.0
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Where the bishop goes does not really matter; it is a less essential decision.",
+     "moves": [
+      "Qxf6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k2r/p1p2p1p/2p2qp1/3p4/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 0 12",
+     "boardT": 467.5,
+     "fen": "r1b1k2r/p1p2p1p/2p2qp1/3p4/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qxf6",
+     "t": 472.0
+    }
+   ]
+  }
+ ]
+}

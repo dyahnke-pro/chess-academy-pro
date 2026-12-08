@@ -1,0 +1,118 @@
+{
+ "moments": [
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When you see a forkable square, the correct move can come on the other side of the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 1012.5,
+     "fen": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/1P2P3/3P1NPP/P1PQ1PB1/R4RK1 b - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1011.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "b4 chases the bishop and the knight and sets up a fork thread.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 1027.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1011.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He asks for questions about whole board awareness before the next game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 1012.5,
+     "fen": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/1P2P3/3P1NPP/P1PQ1PB1/R4RK1 b - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1011.0
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will play with the white pieces again.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardT": 1027.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1027.4
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": []
+  },
+  {
+   "i": 95,
+   "ideas": []
+  },
+  {
+   "i": 96,
+   "ideas": []
+  },
+  {
+   "i": 97,
+   "ideas": []
+  }
+ ]
+}

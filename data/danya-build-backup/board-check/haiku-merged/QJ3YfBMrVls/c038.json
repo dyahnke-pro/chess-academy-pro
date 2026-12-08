@@ -1,0 +1,99 @@
+{
+ "moments": [
+  {
+   "i": 148,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He writes long notes so he does not have to re-derive the ideas every time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1892.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 35,
+     "t": 1892.6
+    },
+    {
+     "kind": "history",
+     "about": "try",
+     "text": "d5 was the old main line and is not the most popular move now.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1892.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 35,
+     "t": 1892.6
+    }
+   ]
+  },
+  {
+   "i": 149,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A well-written file is easier to read years later, so put real effort into the notes.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1927.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 32,
+     "t": 1922.2
+    },
+    {
+     "kind": "history",
+     "about": "try",
+     "text": "Almost everyone takes on d4 automatically.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1927.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 32,
+     "t": 1922.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "That leads to a typical pawn structure with e4 and d6.",
+     "moves": [],
+     "squares": [
+      "e4",
+      "d6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1927.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 32,
+     "t": 1922.2
+    }
+   ]
+  }
+ ]
+}

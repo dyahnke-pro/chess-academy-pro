@@ -1,0 +1,263 @@
+{
+ "moments": [
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He wants to keep the centre at least partly open, so the possibility of capturing on d5 stays alive.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "boardCheck": "ok",
+     "fenBank": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1672.5,
+     "fen": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1674.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bg5 is tempting for some players, but after ...Be7 White has only helped Black develop the kingside.",
+     "moves": [
+      "Bg5",
+      "Be7"
+     ],
+     "squares": [
+      "g5",
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "fenBank": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1672.5,
+     "fen": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1674.3
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He expects Black to answer with ...Bb7 next.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1672.5,
+     "fen": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1674.3
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "In positions like this he likes to develop the light-squared bishop to d3.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1692.5,
+     "fen": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1692.2
+    }
+   ]
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "d3 is a very harmonious square for the bishop.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "fenBank": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2PB1N2/PP3PPP/RNBQK2R b KQkq - 1 5",
+     "boardT": 1702.5,
+     "fen": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2PB1N2/PP3PPP/RNBQK2R b KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1704.7
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Players of the London system should find this setup appealing.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2PB1N2/PP3PPP/RNBQK2R b KQkq - 1 5",
+     "boardT": 1702.5,
+     "fen": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2PB1N2/PP3PPP/RNBQK2R b KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1704.7
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The next step is simply to castle.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2PB1N2/PP3PPP/RNBQK2R b KQkq - 1 5",
+     "boardT": 1702.5,
+     "fen": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2PB1N2/PP3PPP/RNBQK2R b KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1704.7
+    }
+   ]
+  },
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Black's bishop going to b7 would be very awkward.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "rnbqk1nr/p2pbp1p/1p2p1p1/2p5/3PP3/2PB1N2/PP3PPP/RNBQK2R w KQkq - 2 6",
+     "boardT": 1707.5,
+     "fen": "rnbqk1nr/p2pbp1p/1p2p1p1/2p5/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 b kq - 3 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1709.5
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": []
+  }
+ ]
+}

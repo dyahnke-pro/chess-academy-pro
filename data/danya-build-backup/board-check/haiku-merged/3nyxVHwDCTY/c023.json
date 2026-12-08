@@ -1,0 +1,172 @@
+{
+ "moments": [
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He calls the fianchetto setup with the knight on e7 the Bobinik setup.",
+     "moves": [
+      "Ne7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1167.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR b KQkq - 1 3",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1167.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Fianchetto the bishop and put the knight on e7 so it does not block the long diagonal, then control the dark squares and storm the queenside with pawns.",
+     "moves": [
+      "g6",
+      "Ne7"
+     ],
+     "squares": [
+      "g6",
+      "e7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1172.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 2 4",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1167.5
+    },
+    {
+     "kind": "move-only",
+     "about": "general",
+     "text": "In the game, after the bishop check on b5, Black chose knight to d7 and White played d3.",
+     "moves": [
+      "Bb5+",
+      "Nd7",
+      "d3"
+     ],
+     "squares": [
+      "b5",
+      "d7",
+      "d3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1167.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR b KQkq - 1 3",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1167.5
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Playing d4 is not a move to punish the Sicilian; White's best try is d4, aiming to transpose into a Moscow-style position.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1187.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 2 4",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1199.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Taking on d4 and then playing a6 is the plan he has in mind.",
+     "moves": [
+      "cxd4",
+      "a6"
+     ],
+     "squares": [
+      "d4",
+      "a6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1192.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/3PP3/2N5/PPP2PPP/R1BQK1NR b KQkq - 0 4",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 2 4",
+     "boardLine": [
+      "d4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1199.0
+    },
+    {
+     "kind": "other-game",
+     "about": "try",
+     "text": "After knight to f3 this gives a very similar position to one from the previous speedrun.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1192.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/3PP3/2N5/PPP2PPP/R1BQK1NR b KQkq - 0 4",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 2 4",
+     "boardLine": [
+      "d4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1199.0
+    }
+   ]
+  }
+ ]
+}

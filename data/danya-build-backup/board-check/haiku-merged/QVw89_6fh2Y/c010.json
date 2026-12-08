@@ -1,0 +1,212 @@
+{
+ "moments": [
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Bb5 trades off White's knight, which lets Black's pawn inch forward.",
+     "moves": [
+      "Bb5",
+      "Nc4"
+     ],
+     "squares": [
+      "b5",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "rr4k1/4pp1p/3p2p1/1bpP4/p1N5/4P3/2B1KPPP/R7 w - - 4 23",
+     "boardT": 517.5,
+     "fen": "rr4k1/4pp1p/3p2p1/1bpP4/p1N5/4P3/2B1KPPP/R7 w - - 4 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bb5",
+     "t": 519.8
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Bxc4 trades the bishop for the knight.",
+     "moves": [
+      "Bxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "rr4k1/4pp1p/3p2p1/2pP4/p1b5/3BP3/4KPPP/R7 w - - 0 24",
+     "boardT": 522.5,
+     "fen": "rr4k1/4pp1p/3p2p1/2pP4/p1b5/3BP3/4KPPP/R7 w - - 0 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 522.5
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": []
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Push the pawn to a2, then Rb4 or Rb2.",
+     "moves": [
+      "a2",
+      "Rb4",
+      "Rb2"
+     ],
+     "squares": [
+      "a2",
+      "b4",
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "rr4k1/4pp1p/3p2p1/2pP4/2B5/p3PK2/5PPP/R7 b - - 1 25",
+     "boardT": 527.5,
+     "fen": "rr4k1/4pp1p/3p2p1/2pP4/2B5/p3PK2/5PPP/R7 b - - 1 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rb4",
+     "t": 527.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The follow-up is very simple: push the pawn to a2.",
+     "moves": [
+      "a2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rr4k1/4pp1p/3p2p1/2pP4/2B5/p3PK2/5PPP/R7 b - - 1 25",
+     "boardT": 527.5,
+     "fen": "r5k1/4pp1p/3p2p1/2pP4/1rB5/p3PK2/5PPP/R7 w - - 2 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 527.0
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Rb4 forces the bishop back.",
+     "moves": [
+      "Rb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/4pp1p/3p2p1/2pP4/1rB5/p3PK2/5PPP/R7 w - - 2 26",
+     "boardT": 532.5,
+     "fen": "r5k1/4pp1p/3p2p1/2pP4/1rB5/p3PK2/5PPP/R7 w - - 2 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 533.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The order of the rook moves does not really matter, so he starts with Rb4.",
+     "moves": [
+      "Rb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/4pp1p/3p2p1/2pP4/1rB5/p3PK2/5PPP/R7 w - - 2 26",
+     "boardT": 532.5,
+     "fen": "r5k1/4pp1p/3p2p1/2pP4/1rB5/p3PK2/5PPP/R7 w - - 2 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 533.5
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's next move is Rb2.",
+     "moves": [
+      "a2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/4pp1p/3p2p1/2pP4/1r6/p3PK2/B4PPP/R7 b - - 3 26",
+     "boardT": 537.5,
+     "fen": "r5k1/4pp1p/3p2p1/2pP4/1r6/p3PK2/B4PPP/R7 b - - 3 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 538.0
+    }
+   ]
+  }
+ ]
+}

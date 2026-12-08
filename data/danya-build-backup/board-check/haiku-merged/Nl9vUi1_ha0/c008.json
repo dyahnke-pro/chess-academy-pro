@@ -1,0 +1,350 @@
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "The check on g4 is a paper tiger, since we hide our king.",
+     "moves": [
+      "Neg4+"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/8/3PP1n1/2N3P1/PPP2KBP/R1BQ3R w - - 1 9",
+     "boardT": 457.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/8/3PP1n1/2N3P1/PPP2KBP/R1BQ3R w - - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5",
+      "Bxf2+",
+      "Kxf2",
+      "Nxe5",
+      "d4",
+      "Neg4+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 458.5
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "We simply hide our king on g1.",
+     "moves": [
+      "Kg1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/8/3PP1n1/2N3P1/PPP2KBP/R1BQ3R w - - 1 9",
+     "boardT": 457.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/8/3PP1n1/2N3P1/PPP2KBP/R1BQ3R w - - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5",
+      "Bxf2+",
+      "Kxf2",
+      "Nxe5",
+      "d4",
+      "Neg4+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 458.5
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "We already threaten to win a piece on e5.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/8/3PP1n1/2N3P1/PPP3BP/R1BQ2KR b - - 2 9",
+     "boardT": 467.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/8/3PP1n1/2N3P1/PPP3BP/R1BQ2KR b - - 2 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5",
+      "Bxf2+",
+      "Kxf2",
+      "Nxe5",
+      "d4",
+      "Neg4+",
+      "Kg1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 466.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's knights are terribly placed, which is unacceptably bad for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/8/3PP1n1/2N3P1/PPP3BP/R1BQ2KR b - - 2 9",
+     "boardT": 467.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/8/3PP1n1/2N3P1/PPP3BP/R1BQ2KR b - - 2 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5",
+      "Bxf2+",
+      "Kxf2",
+      "Nxe5",
+      "d4",
+      "Neg4+",
+      "Kg1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 466.8
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Bxf2 is not something to be afraid of.",
+     "moves": [
+      "Bxf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "boardCheck": "ok",
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/8/3PP1n1/2N3P1/PPP3BP/R1BQ2KR b - - 2 9",
+     "boardT": 467.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/8/3PP1n1/2N3P1/PPP3BP/R1BQ2KR b - - 2 9",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5",
+      "Bxf2+",
+      "Kxf2",
+      "Nxe5",
+      "d4",
+      "Neg4+",
+      "Kg1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 466.8
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He says Black's best response is a knight move, which he names next.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R w KQ - 5 6",
+     "boardT": 472.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n2n2/4N3/4P3/2N3P1/PPPP1KBP/R1BQ3R b - - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5",
+      "Bxf2+",
+      "Kxf2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 474.5
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After the knight trade on e5, he follows with d4 and the bishop.",
+     "moves": [
+      "Nxe5",
+      "d4"
+     ],
+     "squares": [
+      "e5",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 477.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 476.2
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bd6 is the typical way to keep the bishop, but Black is already in a little trouble.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/3b1n2/4n3/3PP3/2N3P1/PPP2PBP/R1BQK2R w KQ - 1 8",
+     "boardT": 482.5,
+     "fen": "r1bq1rk1/pppp1ppp/3b1n2/4n3/3PP3/2N3P1/PPP2PBP/R1BQK2R w KQ - 1 8",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 483.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After dxe5 and Bxe5, White castles kingside.",
+     "moves": [
+      "dxe5",
+      "Bxe5",
+      "O-O"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bq1rk1/pppp1ppp/3b1n2/4n3/3PP3/2N3P1/PPP2PBP/R1BQK2R w KQ - 1 8",
+     "boardT": 482.5,
+     "fen": "r1bq1rk1/pppp1ppp/3b1n2/4n3/3PP3/2N3P1/PPP2PBP/R1BQK2R w KQ - 1 8",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 483.2
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "We have superior control of the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 b - - 1 9",
+     "boardT": 502.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 b - - 1 9",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 502.5
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop and the pawn on e4 operate as one unit.",
+     "moves": [],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 b - - 1 9",
+     "boardT": 502.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 b - - 1 9",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 502.5
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop and pawn together clamp down on d5, so Black cannot free itself with d5.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 b - - 1 9",
+     "boardT": 502.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 b - - 1 9",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 502.5
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A bishop that looks bad can still be strong when it works with a pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 b - - 1 9",
+     "boardT": 502.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 b - - 1 9",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 502.5
+    }
+   ]
+  }
+ ]
+}

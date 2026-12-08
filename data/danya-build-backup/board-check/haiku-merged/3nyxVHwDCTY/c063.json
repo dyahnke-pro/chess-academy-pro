@@ -1,0 +1,165 @@
+{
+ "moments": [
+  {
+   "i": 241,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Dark-square weaknesses on the kingside are the theme he points to.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3442.5,
+     "fen": "r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/4RNP1/PQ1N1PBP/6K1 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3445.0
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In an earlier game the bishop went to f8, then e7, and then his side played Bg5 to trade the bishops.",
+     "moves": [
+      "Bf8",
+      "Be7",
+      "Bg5"
+     ],
+     "squares": [
+      "f8",
+      "e7",
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3442.5,
+     "fen": "r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/4RNP1/PQ1N1PBP/6K1 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3445.0
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "A different opening offers a good example, which he calls a reverse King's Indian.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3442.5,
+     "fen": "r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/4RNP1/PQ1N1PBP/6K1 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3445.0
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "The earlier game he shows is not a great illustration, though it still makes the point.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3442.5,
+     "fen": "r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/4RNP1/PQ1N1PBP/6K1 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3445.0
+    }
+   ]
+  },
+  {
+   "i": 242,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "board",
+     "text": "A strong Dutch GM he names, Picket, plays f4 here, the standard move.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3472.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 38,
+     "t": 3475.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The last two examples were about trading the light-squared bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3472.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 38,
+     "t": 3475.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "The h3 and h6 squares are important jumping-off points for the King's Indian bishop, which does not always stay on g7.",
+     "moves": [],
+     "squares": [
+      "h3",
+      "h6",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3472.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 38,
+     "t": 3475.0
+    }
+   ]
+  }
+ ]
+}

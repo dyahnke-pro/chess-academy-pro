@@ -1,0 +1,379 @@
+{
+ "moments": [
+  {
+   "i": 204,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Once the opponent's dark-squared bishop is gone, activate your own dark-squared bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/4RNP1/PQ1N1PBP/6K1 b - - 0 25",
+     "boardT": 2812.5,
+     "fen": "r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/4RNP1/PQ1N1PBP/6K1 b - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2812.2
+    }
+   ]
+  },
+  {
+   "i": 205,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bh6 is the way to bring the dark-squared bishop into play.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h6"
+      }
+     ],
+     "fenBank": "r1r3k1/1p3p1p/1q1p2pb/1b1Pp3/1P2P3/4RNP1/PQ1N1PBP/6K1 w - - 1 26",
+     "boardT": 2822.5,
+     "fen": "r1r3k1/1p3p1p/1q1p2pb/1b1Pp3/1P2P3/4RNP1/PQ1N1PBP/6K1 w - - 1 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2821.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Bh6 at the right moment is a typical King's Indian idea, not only when a rook sits on e3.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6",
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r1r3k1/1p3p1p/1q1p2pb/1b1Pp3/1P2P3/4RNP1/PQ1N1PBP/6K1 w - - 1 26",
+     "boardT": 2822.5,
+     "fen": "r1r3k1/1p3p1p/1q1p2pb/1b1Pp3/1P2P3/4RNP1/PQ1N1PBP/6K1 w - - 1 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2821.8
+    }
+   ]
+  },
+  {
+   "i": 206,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The c2 square looks very juicy for Black.",
+     "moves": [],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "r1r3k1/1p3p1p/1q1p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/4R1K1 b - - 2 26",
+     "boardT": 2832.5,
+     "fen": "r1r3k1/1p3p1p/1q1p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/4R1K1 b - - 2 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2832.5
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The rook on a8 keeps an eye on the a-file.",
+     "moves": [],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a8"
+      }
+     ],
+     "fenBank": "r1r3k1/1p3p1p/1q1p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/4R1K1 b - - 2 26",
+     "boardT": 2832.5,
+     "fen": "r1r3k1/1p3p1p/1q1p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/4R1K1 b - - 2 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2832.5
+    }
+   ]
+  },
+  {
+   "i": 207,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Queen to a7 is a retreat that uses every inch of the queenside.",
+     "moves": [
+      "Qa7"
+     ],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "a7"
+      }
+     ],
+     "fenBank": "r1r3k1/qp3p1p/3p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/4R1K1 w - - 3 27",
+     "boardT": 2842.5,
+     "fen": "r1r3k1/qp3p1p/3p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/4R1K1 w - - 3 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2841.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's pieces look completely paralyzed here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1r3k1/qp3p1p/3p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/4R1K1 w - - 3 27",
+     "boardT": 2842.5,
+     "fen": "r1r3k1/qp3p1p/3p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/4R1K1 w - - 3 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2841.8
+    }
+   ]
+  },
+  {
+   "i": 208,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After Ra1, White is at Black's mercy.",
+     "moves": [
+      "Ra1"
+     ],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "fenBank": "r1r3k1/qp3p1p/3p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/R5K1 b - - 4 27",
+     "boardT": 2847.5,
+     "fen": "r1r3k1/qp3p1p/3p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/R5K1 b - - 4 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2849.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Simplification is the order of the day.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1r3k1/qp3p1p/3p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/R5K1 b - - 4 27",
+     "boardT": 2847.5,
+     "fen": "r1r3k1/qp3p1p/3p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/R5K1 b - - 4 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2849.2
+    }
+   ]
+  },
+  {
+   "i": 209,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qa3 looks like it prolongs the game, but it shortens it.",
+     "moves": [
+      "Qa3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "a3"
+      }
+     ],
+     "fenBank": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/PQ1N1PBP/R5K1 w - - 5 28",
+     "boardT": 2862.5,
+     "fen": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/PQ1N1PBP/R5K1 w - - 5 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2864.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Without a queen on the board, White's minor pieces cannot handle their tasks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/PQ1N1PBP/R5K1 w - - 5 28",
+     "boardT": 2862.5,
+     "fen": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/PQ1N1PBP/R5K1 w - - 5 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2864.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The other rook will infiltrate to c2, and something will give.",
+     "moves": [
+      "Rc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/PQ1N1PBP/R5K1 w - - 5 28",
+     "boardT": 2862.5,
+     "fen": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/PQ1N1PBP/R5K1 w - - 5 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2864.2
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "He says the moves that follow are easy and need no calculation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/PQ1N1PBP/R5K1 w - - 5 28",
+     "boardT": 2862.5,
+     "fen": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/PQ1N1PBP/R5K1 w - - 5 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2864.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is crumbling on all sides.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/PQ1N1PBP/R5K1 w - - 5 28",
+     "boardT": 2862.5,
+     "fen": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/PQ1N1PBP/R5K1 w - - 5 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2864.2
+    }
+   ]
+  }
+ ]
+}

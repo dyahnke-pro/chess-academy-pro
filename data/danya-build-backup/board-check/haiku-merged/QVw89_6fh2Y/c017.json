@@ -1,0 +1,234 @@
+{
+ "moments": [
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Nc3 made the diagonal exploitable.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 772.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 1,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 767.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "You should be able to switch setups based on the opponent's setup, as he said in the last video.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 767.5,
+     "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 767.6
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "In the mainline King's Indian, e5 is very common, and c5 is rather dubious though legitimate.",
+     "moves": [
+      "e5",
+      "c5"
+     ],
+     "squares": [
+      "e5",
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 767.5,
+     "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 767.6
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "c5 is now a really good move.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 812.5,
+     "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "Nc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 797.9
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Black can play the Benko Gambit style.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 812.5,
+     "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "Nc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 797.9
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's h4 is a compromising move, and the white king often gets stuck in the centre.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 812.5,
+     "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "Nc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 797.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Opening the queenside often makes sense when the white king is stuck in the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 812.5,
+     "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "Nc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 797.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Don't try to remember all of this; focus on the bigger picture.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 812.5,
+     "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "Nc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 797.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White plays d5, the diagonal opens and Black has the idea Ne4.",
+     "moves": [
+      "d5",
+      "Ne4"
+     ],
+     "squares": [
+      "d5",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 812.5,
+     "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "Nc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 797.9
+    }
+   ]
+  }
+ ]
+}

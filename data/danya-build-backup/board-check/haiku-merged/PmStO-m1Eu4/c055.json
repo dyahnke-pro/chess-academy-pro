@@ -1,0 +1,270 @@
+{
+ "moments": [
+  {
+   "i": 159,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "a5 should have been automatic for the opponent, who went the wrong direction.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3522.5,
+     "fen": "r7/3k1pp1/1Rbb2p1/4p3/P3PnP1/2P2PKP/3R4/8 w - - 1 41",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2PR1PKP/8/1R6 w - - 13 39",
+     "boardLine": [
+      "Rd2",
+      "Bxd6",
+      "Rxb6",
+      "Kd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 3525.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Other good options for Black include playing e6 earlier.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "boardCheck": "ok",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3527.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 3525.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A concrete reply to remember in this line: 95 answers 92.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3527.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 3525.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "This is a concrete idea to apply in this type of position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3527.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 3525.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black takes on c4 with the knight here.",
+     "moves": [
+      "Nxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3512.5,
+     "fen": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 b - - 10 37",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 73,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 3525.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "White should probably recapture on c4 with the queen here.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "ok",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3527.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 3525.4
+    }
+   ]
+  },
+  {
+   "i": 160,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Taking with the queen leads to an equal endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3557.5,
+     "fen": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3558.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "After allowing Nc4, one has to be ultra precise.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3562.5,
+     "fen": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardLine": [
+      "Ne5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3558.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not fixate on the move e5.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3557.5,
+     "fen": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3558.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Keep the pawns on d6 and b6 as long as possible.",
+     "moves": [],
+     "squares": [
+      "d6",
+      "b6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3557.5,
+     "fen": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3558.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "A move that attacks d4 would still yield a very tenable position.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3557.5,
+     "fen": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3558.0
+    }
+   ]
+  }
+ ]
+}

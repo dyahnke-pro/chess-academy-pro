@@ -1,0 +1,326 @@
+{
+ "moments": [
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He is trying to encourage Black to capture on d5 with the queen.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "2N2bnr/4pkpp/5pb1/3Nq3/B7/P7/1PP2PPP/R1BQ1RK1 b - - 0 16",
+     "boardT": 1397.5,
+     "fen": "2N2bnr/5kpp/4ppb1/3N1q2/B5P1/P7/1PP2P1P/R1BQR1K1 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1396.0
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He expects Black to capture on c2 instead.",
+     "moves": [
+      "Qxc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "2N2bnr/4pkpp/5pb1/3Nq3/B7/P7/1PP2PPP/R1BQ1RK1 b - - 0 16",
+     "boardT": 1397.5,
+     "fen": "2N2bnr/5kpp/4ppb1/3N1q2/B5P1/P7/1PP2P1P/R1BQR1K1 b - - 0 18",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1396.0
+    }
+   ]
+  },
+  {
+   "i": 129,
+   "ideas": []
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qxd5 and then Bb8 is a lovely mate to end the game.",
+     "moves": [
+      "Qxd5",
+      "Bb8"
+     ],
+     "squares": [
+      "d5",
+      "b8"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N2bnr/5kpp/4ppb1/3Nq3/B7/P7/1PP2PPP/R1BQR1K1 b - - 1 17",
+     "boardT": 1402.5,
+     "fen": "2N2bnr/5kpp/4ppb1/3N1q2/B5P1/P7/1PP2P1P/R1BQR1K1 b - - 0 18",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1410.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "You cannot play the Scandinavian unless you know all of the theory.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2N2bnr/5kpp/4ppb1/3Nq3/B7/P7/1PP2PPP/R1BQR1K1 b - - 1 17",
+     "boardT": 1412.5,
+     "fen": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1410.8
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "This game has nothing special apart from a couple of instructive moments.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2N2bnr/5kpp/4ppb1/3N1q2/B7/P7/1PP2PPP/R1BQR1K1 w - - 2 18",
+     "boardT": 1427.5,
+     "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1426.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nc6 is a really bad move in this position.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "2N2bnr/5kpp/4ppb1/3N1q2/B7/P7/1PP2PPP/R1BQR1K1 w - - 2 18",
+     "boardT": 1427.5,
+     "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1426.2
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Nc6 is a bad move in most Scandinavian positions.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "2N2bnr/5kpp/4ppb1/3N1q2/B5P1/P7/1PP2P1P/R1BQR1K1 b - - 0 18",
+     "boardT": 1437.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1439.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "In the Scandinavian you put the pawn on c6 to clamp down on d5.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "2N2bnr/5kpp/4ppb1/3N1q2/B5P1/P7/1PP2P1P/R1BQR1K1 b - - 0 18",
+     "boardT": 1437.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1439.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Nc6, d5 is pretty terrifying.",
+     "moves": [
+      "Nc6",
+      "d5"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "2N2bnr/5kpp/4ppb1/3N1q2/B5P1/P7/1PP2P1P/R1BQR1K1 b - - 0 18",
+     "boardT": 1437.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1439.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Bb5 is a very awkward piece in the Scandinavian.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N2bnr/5kpp/4ppb1/3N1q2/B5P1/P7/1PP2P1P/R1BQR1K1 b - - 0 18",
+     "boardT": 1437.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1439.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bc4 is one of the main lines, and Black is supposed to play Bf5.",
+     "moves": [
+      "Bc4",
+      "Bf5"
+     ],
+     "squares": [
+      "c4",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "2N2bnr/5kpp/4ppb1/3N1q2/B5P1/P7/1PP2P1P/R1BQR1K1 b - - 0 18",
+     "boardT": 1437.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1439.2
+    }
+   ]
+  },
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "We play Ne5.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N2bnr/5kpp/4ppb1/3N1q2/B5P1/P7/1PP2P1P/R1BQR1K1 b - - 0 18",
+     "boardT": 1452.5,
+     "fen": "rnbqkb1r/pp2pppp/2p2n2/8/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp1pppp/8/8/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardLine": [
+      "Nf6",
+      "Nf3",
+      "c6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1454.9
+    }
+   ]
+  }
+ ]
+}

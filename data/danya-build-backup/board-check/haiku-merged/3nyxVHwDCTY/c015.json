@@ -1,0 +1,100 @@
+{
+ "moments": [
+  {
+   "i": 64,
+   "ideas": []
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "He describes White's position as having rotten fundamentals.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3rr3/2k2ppp/p4n2/8/Pp6/5P2/1PP4P/6RK b - - 6 28",
+     "boardT": 817.5,
+     "fen": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 816.0
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When the centre opens, the opponent's position makes its presence felt.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/2k2ppp/p4n2/8/Pp6/5P2/1PP1r2P/6RK w - - 7 29",
+     "boardT": 822.5,
+     "fen": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 820.5
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He blames the bishop on f4 as the main culprit.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "3r4/2k2ppp/p4n2/8/Pp6/5P2/1PP1r2P/6RK w - - 7 29",
+     "boardT": 822.5,
+     "fen": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 820.5
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": []
+  },
+  {
+   "i": 68,
+   "ideas": []
+  },
+  {
+   "i": 69,
+   "ideas": []
+  }
+ ]
+}

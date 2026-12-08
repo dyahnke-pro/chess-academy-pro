@@ -1,0 +1,160 @@
+{
+ "moments": [
+  {
+   "i": 135,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The threat is not scary.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p3qn1p/1p6/2P1P3/2N1N2P/1PP1QPP1/R4RK1 b - - 0 21",
+     "boardT": 1307.5,
+     "fen": "3r1r2/4b1pk/p3qn1p/8/2Q1P3/2N1N2P/1PP2PP1/R4RK1 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1307.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "dxc4 is the third pawn, offering a queen trade.",
+     "moves": [
+      "dxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p3qn1p/1p6/2P1P3/2N1N2P/1PP1QPP1/R4RK1 b - - 0 21",
+     "boardT": 1307.5,
+     "fen": "3r1r2/4b1pk/p3qn1p/8/2Q1P3/2N1N2P/1PP2PP1/R4RK1 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1307.7
+    },
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "The queen trade is accepted, which he is happy about.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p3qn1p/1p6/2P1P3/2N1N2P/1PP1QPP1/R4RK1 b - - 0 21",
+     "boardT": 1307.5,
+     "fen": "3r1r2/4b1pk/p3qn1p/8/2Q1P3/2N1N2P/1PP2PP1/R4RK1 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1307.7
+    }
+   ]
+  },
+  {
+   "i": 136,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "There is a fourth pawn hanging.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p3qn1p/8/2p1P3/2N1N2P/1PP1QPP1/R4RK1 w - - 0 22",
+     "boardT": 1312.5,
+     "fen": "3r1r2/4b1pk/p6p/8/2N1n3/2N4P/1PP2PP1/R4RK1 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1311.8
+    }
+   ]
+  },
+  {
+   "i": 137,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "The opponent starts blundering pieces.",
+     "moves": [
+      "Qxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p3qn1p/8/2Q1P3/2N1N2P/1PP2PP1/R4RK1 b - - 0 22",
+     "boardT": 1312.5,
+     "fen": "3r1r2/4b1pk/p6p/8/2N1n3/2N4P/1PP2PP1/R4RK1 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1313.7
+    }
+   ]
+  },
+  {
+   "i": 138,
+   "ideas": []
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The opponent resigns, and he calls it a simple game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p4n1p/8/2N1P3/2N4P/1PP2PP1/R4RK1 b - - 0 23",
+     "boardT": 1317.5,
+     "fen": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1316.8
+    }
+   ]
+  },
+  {
+   "i": 140,
+   "ideas": []
+  }
+ ]
+}

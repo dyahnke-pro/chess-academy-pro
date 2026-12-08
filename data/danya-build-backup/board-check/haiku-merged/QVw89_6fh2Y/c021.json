@@ -1,0 +1,184 @@
+{
+ "moments": [
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "This move also hits the knight, so it is an annoying one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 1012.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n1R1KPPP/3Q3R b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n3KPPP/2RQ3R w - - 0 14",
+     "boardLine": [
+      "Rc2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1009.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Queen takes b3 is possible, and if White skewers the knight, Black drops back with check.",
+     "moves": [
+      "Qxb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 1012.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n1R1KPPP/3Q3R b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n3KPPP/2RQ3R w - - 0 14",
+     "boardLine": [
+      "Rc2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1009.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Don't take on d1, because after Bxb3 the knight is trapped.",
+     "moves": [
+      "Qxd1",
+      "Bxb3"
+     ],
+     "squares": [
+      "d1",
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 1012.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n1R1KPPP/3Q3R b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n3KPPP/2RQ3R w - - 0 14",
+     "boardLine": [
+      "Rc2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1009.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Desperado the queen first, then take White's queen: a classic trick.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 1012.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n1R1KPPP/3Q3R b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n3KPPP/2RQ3R w - - 0 14",
+     "boardLine": [
+      "Rc2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1009.6
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "He asks viewers the best reply after Kd3 and answers with Bf5.",
+     "moves": [
+      "Kd3",
+      "Bf5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 1022.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/2B5/1qn1PN2/2R1KPPP/3Q3R w - - 2 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n3KPPP/2RQ3R w - - 0 14",
+     "boardLine": [
+      "Rc2",
+      "Qxb3",
+      "Bc4",
+      "Nc3+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1009.6
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Once this trick happens, the game is over.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 1037.5,
+     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1B1KPN2/2R2PPP/3n3R b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n3KPPP/2RQ3R w - - 0 14",
+     "boardLine": [
+      "Rc2",
+      "Qxb3",
+      "Bc4",
+      "Nc3+",
+      "Kd3",
+      "Nxd1+",
+      "Bxb3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1039.9
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": []
+  },
+  {
+   "i": 96,
+   "ideas": []
+  },
+  {
+   "i": 97,
+   "ideas": []
+  },
+  {
+   "i": 98,
+   "ideas": []
+  }
+ ]
+}

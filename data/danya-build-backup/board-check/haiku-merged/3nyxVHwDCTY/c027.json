@@ -1,0 +1,131 @@
+{
+ "moments": [
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "White has an extra resource, Nxe5, which comes out of nowhere and is very hard to see.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1407.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/4p3/Ppp1p3/3P1NB1/BPP1NPPP/R2QK2R w KQkq - 0 15",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardLine": [
+      "Ba2",
+      "dxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1419.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Bd6 gives up the knight for a pawn, Black is much better, but less convincingly, because the bishop returns with Bxc4.",
+     "moves": [
+      "Bd6",
+      "Bxc4"
+     ],
+     "squares": [
+      "d6",
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1407.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/4p3/Ppp1p3/3P1NB1/BPP1NPPP/R2QK2R w KQkq - 0 15",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardLine": [
+      "Ba2",
+      "dxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1419.3
+    }
+   ]
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black's best move is b3, an undermining idea against the c2 pawn.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3",
+      "c2"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1452.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/P3P3/1P1p1NB1/BP2NPPP/R2QK2R w KQkq - 0 16",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardLine": [
+      "Ba2",
+      "b3",
+      "cxb3",
+      "cxd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1450.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White takes on b3, Black takes the other pawn and goes after d3, and the real target is the e4 pawn, with a fork as the final prize.",
+     "moves": [
+      "cxb3",
+      "cxd3"
+     ],
+     "squares": [
+      "b3",
+      "d3",
+      "e4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1447.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/P1p1P3/1P1P1NB1/BP2NPPP/R2QK2R b KQkq - 0 15",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardLine": [
+      "Ba2",
+      "b3",
+      "cxb3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1450.8
+    }
+   ]
+  }
+ ]
+}

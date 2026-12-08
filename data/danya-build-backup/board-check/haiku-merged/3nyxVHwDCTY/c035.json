@@ -1,0 +1,374 @@
+{
+ "moments": [
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bg5 is a mistake, because ...Nxf3 is check and White loses the bishop.",
+     "moves": [
+      "Bg5",
+      "Nxf3"
+     ],
+     "squares": [
+      "g5",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2pbp1p/np1Pp1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 12",
+     "boardT": 1912.5,
+     "fen": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1911.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Capturing on d4 is the other option White has here.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2pbp1p/np1Pp1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 12",
+     "boardT": 1912.5,
+     "fen": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1911.8
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": []
+  },
+  {
+   "i": 133,
+   "ideas": []
+  },
+  {
+   "i": 134,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Everything is totally winning here; the rest is pedantry.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardT": 1932.5,
+     "fen": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1932.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qxd4 is not the best capture for White, because it lets the knight rejoin the game through c5.",
+     "moves": [
+      "Qxd4",
+      "Nc5"
+     ],
+     "squares": [
+      "d4",
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardT": 1932.5,
+     "fen": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1932.2
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "There is a small weakness on b3.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardT": 1932.5,
+     "fen": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1932.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "White would have to move the bishop away from the centre, which lets Black develop the bishop instead of going for an extra pawn.",
+     "moves": [],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardT": 1932.5,
+     "fen": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1932.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The real prize is on d6 and f6, and White should keep the eyes focused there.",
+     "moves": [],
+     "squares": [
+      "d6",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardT": 1932.5,
+     "fen": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1932.2
+    }
+   ]
+  },
+  {
+   "i": 135,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Knight to c3 comes to mind, to speed up getting the knight to one of the key squares while keeping the other knight out of play.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b1"
+      }
+     ],
+     "fenBank": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardT": 1952.5,
+     "fen": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1955.8
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Black might answer with ...Bb7.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardT": 1957.5,
+     "fen": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P1N2N2/1P3PPP/R1BQ1RK1 b k - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1955.8
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "If Black plays ...Bb7, White is happy to trade bishops.",
+     "moves": [
+      "Bb7",
+      "Bxb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+     "boardT": 1957.5,
+     "fen": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P1N2N2/1P3PPP/R1BQ1RK1 b k - 1 14",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1955.8
+    }
+   ]
+  },
+  {
+   "i": 136,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "try",
+     "text": "Taking on d4 is not a bad idea, but as a matter of principle he wants to leave the knight on d4 for as long as possible.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P1N2N2/1P3PPP/R1BQ1RK1 b k - 1 14",
+     "boardT": 1972.5,
+     "fen": "4k2r/pr1pqp1p/np2p1p1/2p1P3/2PnN3/P4N2/1P3PPP/R1BQ1RK1 b k - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1972.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Leaving the knight on d4 keeps two different routes open for White's pieces.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P1N2N2/1P3PPP/R1BQ1RK1 b k - 1 14",
+     "boardT": 1972.5,
+     "fen": "4k2r/pr1pqp1p/np2p1p1/2p1P3/2PnN3/P4N2/1P3PPP/R1BQ1RK1 b k - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1972.6
+    }
+   ]
+  }
+ ]
+}

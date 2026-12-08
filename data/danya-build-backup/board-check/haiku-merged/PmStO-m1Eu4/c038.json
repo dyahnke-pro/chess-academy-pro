@@ -1,0 +1,215 @@
+{
+ "moments": [
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "E6 is very logical here.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2412.5,
+     "fen": "r1bqkb1r/1p1npppp/p2p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2414.8
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "A6 is more popular according to the database.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2417.5,
+     "fen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R b KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2414.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "A6 and G6 are the two most popular moves, and Magnus has faced G6 as well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2412.5,
+     "fen": "r1bqkb1r/1p1npppp/p2p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2414.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "E6 is third in popularity, but it scores really well.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2412.5,
+     "fen": "r1bqkb1r/1p1npppp/p2p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2414.8
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "The streamer is following the game Nihal Sarin against D. Gukesh from Title Tuesday 2023.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2412.5,
+     "fen": "r1bqkb1r/1p1npppp/p2p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2414.8
+    },
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "Playing g6 gives a Dragon-style setup if Black wants it.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2412.5,
+     "fen": "r1bqkb1r/1p1npppp/p2p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2414.8
+    }
+   ]
+  },
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Against Nihal, Black played a6 and forced White's bishop to commit; Nihal then dropped the bishop back.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2437.5,
+     "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 b kq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2447.5
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "He should have played knight to e5 there, and did not.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2447.5,
+     "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 w kq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 b kq - 1 6",
+     "boardLine": [
+      "a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2447.5
+    }
+   ]
+  }
+ ]
+}

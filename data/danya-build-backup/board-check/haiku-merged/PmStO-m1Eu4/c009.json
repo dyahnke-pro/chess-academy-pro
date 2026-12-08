@@ -1,0 +1,164 @@
+{
+ "moments": [
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "a6 forces White to give up the bishop pair or retreat from b5.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardT": 622.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 622.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After a6, Black can play b6 and Bb7 in hedgehog style.",
+     "moves": [
+      "b6",
+      "Bb7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardT": 622.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 622.6
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The White knight on c3 is tied down.",
+     "moves": [],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardT": 622.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 622.6
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White can try a5 to attack the tip of Black's queenside chain.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardT": 652.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 654.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "a6 and b6 take the sting out of a5, and b5 builds a robust chain.",
+     "moves": [
+      "a6",
+      "b6",
+      "b5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardT": 652.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 654.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Small nuances matter most when combined, more than any single one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardT": 652.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 654.1
+    }
+   ]
+  }
+ ]
+}

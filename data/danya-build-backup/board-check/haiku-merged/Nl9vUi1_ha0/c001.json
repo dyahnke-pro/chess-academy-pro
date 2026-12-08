@@ -1,0 +1,234 @@
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "Ng4 is a very typical reply at this level.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQK2R w KQkq - 5 6",
+     "boardT": 82.5,
+     "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1P1P/R1BQKB1R w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 89.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Unfamiliar players may find this reply intimidating.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQK2R w KQkq - 5 6",
+     "boardT": 87.5,
+     "fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQK2R w KQkq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 89.5
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "We can simply castle here.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQ1RK1 b kq - 6 6",
+     "boardT": 97.5,
+     "fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQ1RK1 b kq - 4 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 99.5
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "After Nxf2 and Bxf2, the two minor pieces are worth more than a rook and a pawn in most of these positions.",
+     "moves": [
+      "Nxf2",
+      "Bxf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQ1RK1 b kq - 6 6",
+     "boardT": 97.5,
+     "fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQ1RK1 b kq - 4 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 99.5
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "In the middlegame the rooks will not be mobilized, so the two pieces dominate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 0 7",
+     "boardT": 117.5,
+     "fen": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 116.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "h3 can chase the knight out of g4.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 0 7",
+     "boardT": 117.5,
+     "fen": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 116.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "There is no hurry to play h3; d3 is also a possible move.",
+     "moves": [
+      "d3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 0 7",
+     "boardT": 117.5,
+     "fen": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 116.0
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "There is no reason to wait with h3.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NPP/PPPP1PB1/R1BQ1RK1 b kq - 0 7",
+     "boardT": 132.5,
+     "fen": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NPP/PPPP1PB1/R1BQ1RK1 b kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 131.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "h3 forces Black to commit.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NPP/PPPP1PB1/R1BQ1RK1 b kq - 0 7",
+     "boardT": 132.5,
+     "fen": "r1bqk2r/ppp2ppp/2np4/2b1p3/4P1n1/2N2NPP/PPPP1PB1/R1BQ1RK1 b kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 131.5
+    }
+   ]
+  }
+ ]
+}

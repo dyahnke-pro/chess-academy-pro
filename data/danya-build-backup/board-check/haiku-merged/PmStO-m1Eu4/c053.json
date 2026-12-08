@@ -1,0 +1,176 @@
+{
+ "moments": [
+  {
+   "i": 155,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Fast-forwarding to the critical moment of Vaganian against Polgar, a fascinating game between two GMs.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3392.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 62,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3394.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "In this position Black has sacrificed a rook and is looking for the winning move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3392.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 62,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3394.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "You have to set up a baiting pattern first.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3392.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 62,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3394.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxa3 is not the idea; Na1 is.",
+     "moves": [
+      "Nxa3",
+      "Na1"
+     ],
+     "squares": [
+      "a3",
+      "a1"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3392.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 62,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3394.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Na1 threatens Nb3 checkmate.",
+     "moves": [
+      "Na1",
+      "Nb3"
+     ],
+     "squares": [
+      "a1",
+      "b3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3392.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 62,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3394.7
+    }
+   ]
+  },
+  {
+   "i": 156,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qc7 check or Qc6 wins: White either loses the queen or is mated by Nb3.",
+     "moves": [
+      "Qc7+",
+      "Qc6",
+      "Nb3"
+     ],
+     "squares": [
+      "c7",
+      "c6",
+      "b3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3417.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 62,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3427.4
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "The bishop and knight mate is a pattern worth knowing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3417.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 62,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3427.4
+    }
+   ]
+  }
+ ]
+}

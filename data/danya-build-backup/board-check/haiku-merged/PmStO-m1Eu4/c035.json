@@ -1,0 +1,174 @@
+{
+ "moments": [
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "You never know what role a piece will have to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 w - - 1 33",
+     "boardT": 2172.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2174.9
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Knight to e2 check and knight takes c3 is easy to tunnel-vision past when fixated on checkmate.",
+     "moves": [],
+     "squares": [
+      "e2",
+      "c3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 w - - 1 33",
+     "boardT": 2172.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2174.9
+    }
+   ]
+  },
+  {
+   "i": 110,
+   "ideas": []
+  },
+  {
+   "i": 111,
+   "ideas": []
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Scheveningen structure is named after a city in the Netherlands.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b - - 4 34",
+     "boardT": 2197.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2198.2
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Scheveningen variation is rarely played nowadays, replaced by the Najdorf, to a lesser extent the Rauzer and the Dragon.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b - - 4 34",
+     "boardT": 2197.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2198.2
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "E6 does exist in this structure.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b - - 4 34",
+     "boardT": 2207.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2217.1
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Keres attack, starting with g4, has largely put the Scheveningen out of commission.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w - - 5 35",
+     "boardT": 2232.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w - - 5 35",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 56,
+     "t": 2232.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Not committing the e7 pawn to e6 is one benefit of this setup.",
+     "moves": [],
+     "squares": [
+      "e7",
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w - - 5 35",
+     "boardT": 2232.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w - - 5 35",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 56,
+     "t": 2232.9
+    }
+   ]
+  }
+ ]
+}

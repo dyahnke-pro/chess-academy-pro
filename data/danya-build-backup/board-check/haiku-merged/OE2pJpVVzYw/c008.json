@@ -1,0 +1,170 @@
+{
+ "moments": [
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bd3 puts the bishop near the king's side, in case White castles there.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "fenBank": "r1b1k2r/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2QK2R b KQkq - 1 12",
+     "boardT": 472.5,
+     "fen": "r1b1k2r/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2QK2R b KQkq - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Bd3",
+     "t": 478.0
+    },
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "White also needs to castle.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k2r/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2QK2R b KQkq - 1 12",
+     "boardT": 477.5,
+     "fen": "r1b1k2r/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2QK2R b KQkq - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 478.0
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is up a piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 487.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 486.8
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "This is the conversion stage, where White converts the advantage of being up a piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 487.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 486.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Being up a piece is, in grandmaster terms, decisive.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 487.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 486.8
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The first method of converting an extra piece is to trade as many pieces as possible.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p2p1p/2p3p1/3p2q1/8/2NB4/PPP2PPP/R2Q1RK1 w - - 4 14",
+     "boardT": 502.5,
+     "fen": "r1b2rk1/p1p2p1p/2p3p1/3p2q1/8/2NB4/PPP2PPP/R2Q1RK1 w - - 4 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 504.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "With only the extra piece and pawns against king and pawns, the piece has target practice, which makes winning easier.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p2p1p/2p3p1/3p2q1/8/2NB4/PPP2PPP/R2Q1RK1 w - - 4 14",
+     "boardT": 502.5,
+     "fen": "r1b2rk1/p1p2p1p/2p3p1/3p2q1/8/2NB4/PPP2PPP/R2Q1RK1 w - - 4 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 504.6
+    }
+   ]
+  }
+ ]
+}

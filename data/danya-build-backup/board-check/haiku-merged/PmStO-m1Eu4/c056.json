@@ -1,0 +1,209 @@
+{
+ "moments": [
+  {
+   "i": 161,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The opponent's combination with Nb6 and Qg5 was incredible.",
+     "moves": [
+      "Nb6",
+      "Qg5"
+     ],
+     "squares": [
+      "b6",
+      "g5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3587.5,
+     "fen": "3r1rk1/1bq1bppp/pp1ppn2/2n3B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w - - 6 15",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b - - 5 14",
+     "boardLine": [
+      "Nc5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3590.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "White could have avoided taking on a6 and brought the knight back to c4.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "a6",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3592.5,
+     "fen": "b2r1rk1/2qn1ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3590.7
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "There were other ways to convert at various points.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3592.5,
+     "fen": "b2r1rk1/2qn1ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3590.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "In a blitz game the streamer would probably play the knight back to c4, as it is easier.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3592.5,
+     "fen": "b2r1rk1/2qn1ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3590.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The next move would be Nc5, then taking with the rook, playing without risk.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3592.5,
+     "fen": "b2r1rk1/2qn1ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 b - - 0 19",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3590.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Ba6 is the correct move but a very risky one.",
+     "moves": [
+      "Ba6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3597.5,
+     "fen": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w - - 0 23",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3590.7
+    }
+   ]
+  },
+  {
+   "i": 162,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "The streamer assumes the opponent missed Nb8.",
+     "moves": [
+      "Nb8"
+     ],
+     "squares": [
+      "b8"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3622.5,
+     "fen": "b2r1rk1/2qn1ppp/pp3b2/4p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b - - 2 19",
+     "boardKind": "line",
+     "boardBase": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 19",
+     "boardLine": [
+      "Nc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3623.3
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "If you have to win with Black, play that endgame and outplay the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3622.5,
+     "fen": "b2r1rk1/2qn1ppp/pp3b2/4p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b - - 2 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 19",
+     "boardLine": [
+      "Nc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3623.3
+    }
+   ]
+  }
+ ]
+}

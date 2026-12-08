@@ -1,0 +1,287 @@
+{
+ "moments": [
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "In the last game the Grunfeld-style d5 was a good idea.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardT": 142.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 140.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Keep flexibility in deciding which pawn break to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardT": 142.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 140.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Against this setup either c5 or e5 is a good choice.",
+     "moves": [
+      "c5",
+      "e5"
+     ],
+     "squares": [
+      "c5",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardT": 142.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 140.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "c5 could create a standoff between the bishops, which is good for Black while White's king is still in the centre.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardT": 142.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 140.7
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He also wants to show the typical King's Indian way of playing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardT": 142.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 140.7
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "So Black plays d6.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardT": 162.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 162.6
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He will show how to carry out the e5 break in this game.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR w KQ - 0 6",
+     "boardT": 182.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR w KQ - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 180.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's bishop on b2 may be discouraging e5, perhaps unintentionally.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR w KQ - 0 6",
+     "boardT": 182.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR w KQ - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 180.2
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In the King's Indian you can usually force the e5 break in almost any position.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1PN1P3/PB3PPP/R2QKBNR b KQ - 1 6",
+     "boardT": 197.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1PN1P3/PB3PPP/R2QKBNR b KQ - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 200.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Playing e5 here allows a queen trade, which he does not want.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1PN1P3/PB3PPP/R2QKBNR b KQ - 1 6",
+     "boardT": 197.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1PN1P3/PB3PPP/R2QKBNR b KQ - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 200.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "After White's Nc3 he now prefers c5 to e5.",
+     "moves": [
+      "Nc3",
+      "c5",
+      "e5"
+     ],
+     "squares": [
+      "c5",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1PN1P3/PB3PPP/R2QKBNR b KQ - 1 6",
+     "boardT": 197.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1PN1P3/PB3PPP/R2QKBNR b KQ - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 200.0
+    }
+   ]
+  }
+ ]
+}

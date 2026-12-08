@@ -1,0 +1,185 @@
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White's Bc2 keeps things locked up.",
+     "moves": [
+      "Bc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c2"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r4rk1/1p1bpp1p/3p2p1/p1pP4/8/1P2PN2/2BK1PPP/R7 b - - 1 18",
+     "boardT": 487.5,
+     "fen": "r4rk1/1p1bpp1p/3p2p1/p1pP4/8/1P2PN2/2BK1PPP/R7 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 488.5
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should play b5 and then push a4.",
+     "moves": [
+      "b5",
+      "a4"
+     ],
+     "squares": [
+      "b5",
+      "a4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r4rk1/3bpp1p/3p2p1/pppP4/8/1P2PN2/2BK1PPP/R7 w - - 0 19",
+     "boardT": 487.5,
+     "fen": "r4rk1/3bpp1p/3p2p1/pppP4/8/1P2PN2/2BK1PPP/R7 w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "b5",
+     "t": 493.0
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "a4 is easy: it creates a passed pawn and opens the b-file.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/3bpp1p/3p2p1/1ppP4/p7/1P2PN2/2B1KPPP/R7 w - - 0 20",
+     "boardT": 497.5,
+     "fen": "r4rk1/3bpp1p/3p2p1/1ppP4/p7/1P2PN2/2B1KPPP/R7 w - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 499.8
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black will occupy the b-file with the other rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/3bpp1p/3p2p1/2pP4/p7/4PN2/2B1KPPP/R7 w - - 0 21",
+     "boardT": 507.5,
+     "fen": "r4rk1/3bpp1p/3p2p1/2pP4/p7/4P3/2BNKPPP/R7 b - - 1 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 505.5
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "White's c4 is not a problem for Black.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/3bpp1p/3p2p1/2pP4/p7/4P3/2BNKPPP/R7 b - - 1 21",
+     "boardT": 507.5,
+     "fen": "r4rk1/3bpp1p/3p2p1/2pP4/p7/4P3/2BNKPPP/R7 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 509.5
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Bb5 pinning the knight does not win it, but it does trade off the knight.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "rr4k1/3bpp1p/3p2p1/2pP4/p7/4P3/2BNKPPP/R7 w - - 2 22",
+     "boardT": 512.5,
+     "fen": "rr4k1/3bpp1p/3p2p1/2pP4/p7/4P3/2BNKPPP/R7 w - - 2 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 514.8
+    }
+   ]
+  }
+ ]
+}

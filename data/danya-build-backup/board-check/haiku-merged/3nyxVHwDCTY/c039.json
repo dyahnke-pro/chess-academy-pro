@@ -1,0 +1,105 @@
+{
+ "moments": [
+  {
+   "i": 151,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "a3 is not the most accurate move, because of the reply ...Qa5.",
+     "moves": [
+      "a3",
+      "Qa5"
+     ],
+     "squares": [
+      "a3",
+      "a5"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2132.5,
+     "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardWhy": "no-board",
+     "boardTop": 40,
+     "t": 2135.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A queen on a5 is a big reason why a piece on b4 can be hard to chase away, and this idea shows up a lot in the Slav and the Nimzo-Indian.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a5",
+      "b4"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2132.5,
+     "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardWhy": "no-board",
+     "boardTop": 40,
+     "t": 2135.0
+    }
+   ]
+  },
+  {
+   "i": 152,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A queen landing on a5 reinforces whatever is happening on the a5 to e1 diagonal.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a5",
+      "e1"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2167.5,
+     "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardWhy": "no-board",
+     "boardTop": 42,
+     "t": 2165.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "If you fall asleep about this kind of pin, you can suddenly find yourself in trouble; the idea exists in many different openings.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2167.5,
+     "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 42,
+     "t": 2165.5
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Keep an eye out for this type of idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2167.5,
+     "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 42,
+     "t": 2165.5
+    }
+   ]
+  }
+ ]
+}

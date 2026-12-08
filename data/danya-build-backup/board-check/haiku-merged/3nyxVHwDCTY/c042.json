@@ -1,0 +1,155 @@
+{
+ "moments": [
+  {
+   "i": 157,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The takeaway he uses: when Black plays a move, keep the idea of a bishop on the long diagonal on your radar.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2327.5,
+     "fen": "r1bqk2r/p2pbp1p/npn1p1p1/2pPP3/2P1B3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2317.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "e5 here is not good, because it comes without tempo.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2332.5,
+     "fen": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2317.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Once Black plays ...Nf6, c4 chases the knight away.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2332.5,
+     "fen": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2317.8
+    }
+   ]
+  },
+  {
+   "i": 158,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Taking on d4 is the main line, and White recaptures with the pawn.",
+     "moves": [
+      "cxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2352.5,
+     "fen": "rnbqkbnr/pp1ppp1p/6p1/8/3pP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppp1p/6p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "cxd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2348.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "In this line you do not want to take on d5; you want to push e5 instead.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "d5",
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2352.5,
+     "fen": "rnbqkbnr/pp1ppp1p/6p1/8/3pP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppp1p/6p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "cxd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2348.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "In the main line White is solidly better, and he does not think Black can equalise.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2347.5,
+     "fen": "r1bqk2r/p2pbp1p/npn1p1p1/2pPP3/2P1B3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2348.3
+    }
+   ]
+  }
+ ]
+}

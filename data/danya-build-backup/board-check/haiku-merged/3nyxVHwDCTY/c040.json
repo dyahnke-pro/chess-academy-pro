@@ -1,0 +1,84 @@
+{
+ "moments": [
+  {
+   "i": 153,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The move he calls winning forces the bishop back to e7, and it is a strong tactical follow-up.",
+     "moves": [],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2197.5,
+     "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 41,
+     "t": 2195.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Re1 is even stronger than taking the knight, and it shows why Black's position is resignable.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2197.5,
+     "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 41,
+     "t": 2195.9
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "The game he has shown many times is one of his old games, which illustrates a different theme.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2197.5,
+     "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 41,
+     "t": 2195.9
+    }
+   ]
+  },
+  {
+   "i": 154,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In an old game of his, he played ...b6 here, a huge blunder that could have lost the game on the spot, but his opponent did not notice it.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2227.5,
+     "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardWhy": "no-board",
+     "boardTop": 40,
+     "t": 2226.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "moments": [
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "He missed b4 here, which wins one of Black's pawns.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bq1bppp/pp1p1n2/2n1p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w - - 2 16",
+     "boardT": 1237.5,
+     "fen": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1244.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Even when worse in a Sicilian there is usually a trick to escape a dubious spot.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bq1bppp/pp1p1n2/2n1p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w - - 2 16",
+     "boardT": 1242.5,
+     "fen": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1244.8
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black probably gives up the d-pawn, so Nd7 keeps the complexity.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bq1bppp/pp1p1n2/2n1p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w - - 2 16",
+     "boardT": 1267.5,
+     "fen": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1271.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He keeps the position complex while watching the opponent's clock.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bq1bppp/pp1p1n2/2n1p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w - - 2 16",
+     "boardT": 1272.5,
+     "fen": "3r1rk1/1bqn1ppp/pp1p1b2/4p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1271.9
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "moments": [
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "After Nb5 Black has only one feasible reply, because moving the queen lets White free the bishop.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 19",
+     "boardT": 1412.5,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1410.9
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Taking on b6 would free White's trapped bishop, and then White is three pawns up.",
+     "moves": [
+      "Bxb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 19",
+     "boardT": 1412.5,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1410.9
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Taking on c2 with the queen is the other option after Nb5.",
+     "moves": [
+      "Qxc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 19",
+     "boardT": 1432.5,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1431.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is already flirting with disaster.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 19",
+     "boardT": 1432.5,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1431.6
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on c2 risks the queen getting trapped, and it is too scary when a viable alternative exists.",
+     "moves": [
+      "Qxc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "b2r1rk1/2qn1ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 b - - 0 19",
+     "boardT": 1447.5,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1448.2
+    }
+   ]
+  }
+ ]
+}

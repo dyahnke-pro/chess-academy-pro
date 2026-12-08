@@ -1,0 +1,346 @@
+{
+ "moments": [
+  {
+   "i": 210,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Bishop to d3 is tempting, but it is only a one-move threat.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/P2N1PBP/RQ4K1 b - - 6 28",
+     "boardT": 2882.5,
+     "fen": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/P2N1PBP/RQ4K1 b - - 6 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2881.2
+    }
+   ]
+  },
+  {
+   "i": 211,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black is threatening Bxf3.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e2"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r1r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4NP1/P2NbPBP/RQ4K1 w - - 7 29",
+     "boardT": 2892.5,
+     "fen": "r1r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4NP1/P2NbPBP/RQ4K1 w - - 7 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2894.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If the knight on d2 is lured away, Black gets a check on c1 and wins White's queen.",
+     "moves": [],
+     "squares": [
+      "d2",
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d2"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "b1"
+      }
+     ],
+     "fenBank": "r1r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4NP1/P2NbPBP/RQ4K1 w - - 7 29",
+     "boardT": 2892.5,
+     "fen": "r1r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4NP1/P2NbPBP/RQ4K1 w - - 7 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2894.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's other rook can come in to c3.",
+     "moves": [
+      "Rc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "r1r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4NP1/P2NbPBP/RQ4K1 w - - 7 29",
+     "boardT": 2892.5,
+     "fen": "r1r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4NP1/P2NbPBP/RQ4K1 w - - 7 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2894.8
+    }
+   ]
+  },
+  {
+   "i": 212,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black keeps tightening the screws, move after move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4NPB/P2NbP1P/RQ4K1 b - - 8 29",
+     "boardT": 2907.5,
+     "fen": "r1r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bPB/P2N1P1P/RQ4K1 w - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2905.2
+    }
+   ]
+  },
+  {
+   "i": 213,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is going to start losing all of its pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bPB/P2N1P1P/RQ4K1 w - - 0 30",
+     "boardT": 2907.5,
+     "fen": "r1r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bPB/P2N1P1P/RQ4K1 w - - 0 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2909.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Taking on f3 with the bishop is the time to collect.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r1r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bPB/P2N1P1P/RQ4K1 w - - 0 30",
+     "boardT": 2907.5,
+     "fen": "r1r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bPB/P2N1P1P/RQ4K1 w - - 0 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2909.2
+    }
+   ]
+  },
+  {
+   "i": 214,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He calls the material being gathered here a harvest.",
+     "moves": [
+      "Bxc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c8"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "analogy-joke",
+     "fenBank": "r1B3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bP1/P2N1P1P/RQ4K1 b - - 0 30",
+     "boardT": 2912.5,
+     "fen": "2r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bP1/P2N1P1P/RQ4K1 w - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2912.0
+    }
+   ]
+  },
+  {
+   "i": 215,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rxc8 takes the bishop on c8, and it is the faster choice.",
+     "moves": [
+      "Rxc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "2r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bP1/P2N1P1P/RQ4K1 w - - 0 31",
+     "boardT": 2917.5,
+     "fen": "2r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bP1/P2N1P1P/RQ4K1 w - - 0 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2919.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Either minor piece could be taken in that position, but taking on c8 is faster.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bP1/P2N1P1P/RQ4K1 w - - 0 31",
+     "boardT": 2917.5,
+     "fen": "2r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bP1/P2N1P1P/RQ4K1 w - - 0 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2919.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "A capture on f3 is also possible, but Rc1 fits the idea better.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "f3",
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "2r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bP1/P2N1P1P/RQ4K1 w - - 0 31",
+     "boardT": 2917.5,
+     "fen": "2r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bP1/P2N1P1P/RQ4K1 w - - 0 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2919.8
+    }
+   ]
+  }
+ ]
+}

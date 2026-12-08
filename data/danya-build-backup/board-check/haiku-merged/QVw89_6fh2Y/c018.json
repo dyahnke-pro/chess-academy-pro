@@ -1,0 +1,145 @@
+{
+ "moments": [
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Ne4 is a cool idea, maybe not immediately, instead of the planned Qa5.",
+     "moves": [
+      "Ne4",
+      "Qa5"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 832.5,
+     "fen": "rnb2rk1/pp2ppbp/3p2p1/q1pP4/2P1n3/1PN1P3/PB1Q1PPP/R3KBNR w KQ - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardLine": [
+      "d5",
+      "Ne4",
+      "Qd2",
+      "Qa5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 828.1
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "After Nxe4 you can trade queens and grab the bishop pair.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 832.5,
+     "fen": "rnb2rk1/pp2ppbp/3p2p1/q1pP4/2P1n3/1PN1P3/PB1Q1PPP/R3KBNR w KQ - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardLine": [
+      "d5",
+      "Ne4",
+      "Qd2",
+      "Qa5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 828.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is not winning yet, but has the bishop and an amazing diagonal.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 832.5,
+     "fen": "rnb2rk1/pp2ppbp/3p2p1/q1pP4/2P1n3/1PN1P3/PB1Q1PPP/R3KBNR w KQ - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardLine": [
+      "d5",
+      "Ne4",
+      "Qd2",
+      "Qa5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 828.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Tactical operations can produce positional advantages, though not always an immediate win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 832.5,
+     "fen": "rnb2rk1/pp2ppbp/3p2p1/q1pP4/2P1n3/1PN1P3/PB1Q1PPP/R3KBNR w KQ - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardLine": [
+      "d5",
+      "Ne4",
+      "Qd2",
+      "Qa5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 828.1
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "These ideas happen in real games; a 1957 East German Championship game shows one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 862.5,
+     "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 858.4
+    }
+   ]
+  }
+ ]
+}

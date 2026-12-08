@@ -1,0 +1,330 @@
+{
+ "moments": [
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After the knight is out of danger, Black's next move is the queen to a5, which he thinks is much easier to play.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1042.5,
+     "fen": "r3kb1r/pp3ppp/2n1bn2/qN1p4/8/1P6/PBPQ1PPP/1K1R1BNR b kq - 5 11",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "d4",
+      "cxd4",
+      "Qxd4",
+      "Nc6",
+      "Qd2",
+      "Nf6",
+      "b3",
+      "e6",
+      "Bb2",
+      "d5",
+      "exd5",
+      "exd5",
+      "O-O-O",
+      "Be6",
+      "Kb1",
+      "Qa5",
+      "Nb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1041.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "White has to find the knight to b5 to start the queen trade.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1037.5,
+     "fen": "r3k2r/pp3ppp/2n1bn2/q2p4/1b6/1PN2N2/PBPQ1PPP/1K1R1B1R w kq - 6 12",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "d4",
+      "cxd4",
+      "Qxd4",
+      "Nc6",
+      "Qd2",
+      "Nf6",
+      "b3",
+      "e6",
+      "Bb2",
+      "d5",
+      "exd5",
+      "exd5",
+      "O-O-O",
+      "Be6",
+      "Kb1",
+      "Qa5",
+      "Nf3",
+      "Bb4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1041.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "A standard knight to f3 after bishop to b4 puts the knight under serious fire and leaves White in huge trouble.",
+     "moves": [
+      "Nf3",
+      "Bb4"
+     ],
+     "squares": [
+      "f3",
+      "b4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1042.5,
+     "fen": "r3kb1r/pp3ppp/2n1bn2/qN1p4/8/1P6/PBPQ1PPP/1K1R1BNR b kq - 5 11",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "d4",
+      "cxd4",
+      "Qxd4",
+      "Nc6",
+      "Qd2",
+      "Nf6",
+      "b3",
+      "e6",
+      "Bb2",
+      "d5",
+      "exd5",
+      "exd5",
+      "O-O-O",
+      "Be6",
+      "Kb1",
+      "Qa5",
+      "Nb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1041.5
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He cites eleven games in the database, and says the line is still fairly well known.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1042.5,
+     "fen": "r3kb1r/pp3ppp/2n1bn2/qN1p4/8/1P6/PBPQ1PPP/1K1R1BNR b kq - 5 11",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "d4",
+      "cxd4",
+      "Qxd4",
+      "Nc6",
+      "Qd2",
+      "Nf6",
+      "b3",
+      "e6",
+      "Bb2",
+      "d5",
+      "exd5",
+      "exd5",
+      "O-O-O",
+      "Be6",
+      "Kb1",
+      "Qa5",
+      "Nb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1041.5
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to b4 develops with tempo, and the move is a subtle one that must be known.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b4"
+      }
+     ],
+     "fieldCheck": "board mismatch: the pieces entry names a white bishop on b4, but White has no bishop on this board, so Bb4 cannot be played",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1062.5,
+     "fen": "N6r/pp1k1ppp/2n1bn2/3p4/8/1P6/PBPb1PPP/1K3BNR w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "d4",
+      "cxd4",
+      "Qxd4",
+      "Nc6",
+      "Qd2",
+      "Nf6",
+      "b3",
+      "e6",
+      "Bb2",
+      "d5",
+      "exd5",
+      "exd5",
+      "O-O-O",
+      "Be6",
+      "Kb1",
+      "Qa5",
+      "Nb5",
+      "Qxd2",
+      "Rxd2",
+      "Bb4",
+      "Nc7+",
+      "Kd7",
+      "Nxa8",
+      "Bxd2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1073.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the king goes to d7, both pieces are hanging and the knight cannot get out, so the check is not to be feared.",
+     "moves": [
+      "Kd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1072.5,
+     "fen": "2kr3r/pp3ppp/2n1bn2/1N1p4/1b6/1P6/PBP1RPPP/1K3BNR w - - 3 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "d4",
+      "cxd4",
+      "Qxd4",
+      "Nc6",
+      "Qd2",
+      "Nf6",
+      "b3",
+      "e6",
+      "Bb2",
+      "d5",
+      "exd5",
+      "exd5",
+      "O-O-O",
+      "Be6",
+      "Kb1",
+      "Qa5",
+      "Nb5",
+      "Qxd2",
+      "Rxd2",
+      "Bb4",
+      "Re2",
+      "O-O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1073.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "After long castling, Black can be better, judging by piece activity and White's uncoordinated kingside.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1067.5,
+     "fen": "r3k2r/pp3ppp/2n1bn2/1N1p4/1b6/1P6/PBP1RPPP/1K3BNR b kq - 2 13",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "d4",
+      "cxd4",
+      "Qxd4",
+      "Nc6",
+      "Qd2",
+      "Nf6",
+      "b3",
+      "e6",
+      "Bb2",
+      "d5",
+      "exd5",
+      "exd5",
+      "O-O-O",
+      "Be6",
+      "Kb1",
+      "Qa5",
+      "Nb5",
+      "Qxd2",
+      "Rxd2",
+      "Bb4",
+      "Re2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1073.0
+    }
+   ]
+  }
+ ]
+}

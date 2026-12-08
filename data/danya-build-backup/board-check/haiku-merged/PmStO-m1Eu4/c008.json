@@ -1,0 +1,203 @@
+{
+ "moments": [
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qc7 is a developing move that places the queen on c7.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+     "boardT": 542.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qc7",
+     "t": 557.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The queen on c7 x-rays the c2 pawn.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+     "boardT": 542.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qc7",
+     "t": 557.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The queen on c7 also defends d6.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+     "boardT": 542.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qc7",
+     "t": 557.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The queen can jump to c5 if White's queen leaves d4.",
+     "moves": [
+      "Qc5"
+     ],
+     "squares": [
+      "c5",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+     "boardT": 557.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 557.5
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The position has morphed into an open Sicilian structure.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardT": 577.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 579.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Bd7 and Nb5 would leave the c2 pawn hanging.",
+     "moves": [
+      "Bd7",
+      "Nb5"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardT": 577.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 579.2
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The c2 pawn is very hard to defend.",
+     "moves": [],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardT": 577.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 579.2
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": []
+  }
+ ]
+}

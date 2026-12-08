@@ -1,0 +1,259 @@
+{
+ "moments": [
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Rook to h8 is only a one-move threat, because the White king can easily hold the h3 pawn.",
+     "moves": [],
+     "squares": [
+      "h8",
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/5ppp/1p4q1/1Nb1pN2/P3P3/2P3QP/5PP1/R2R2K1 w - - 1 25",
+     "boardT": 1952.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1951.7
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The weakening move creates a real weakness on the f4 square.",
+     "moves": [],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/5ppp/1p4q1/1Nb1pN2/P3P3/2P3QP/5PP1/R2R2K1 w - - 1 25",
+     "boardT": 1952.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1951.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If the knight occupies f4, the h3 pawn becomes very hard to defend.",
+     "moves": [],
+     "squares": [
+      "f4",
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/5ppp/1p4q1/1Nb1pN2/P3P3/2P3QP/5PP1/R2R2K1 w - - 1 25",
+     "boardT": 1952.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1951.7
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Playing g5 is the proposed way to fix the pawn.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "bnBr1rk1/5ppp/1p4q1/1Nb1pN2/P3P3/2P3QP/5PP1/R2R2K1 w - - 1 25",
+     "boardT": 1952.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1951.7
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The g5 move gains a tempo, and every tempo is golden.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/5ppp/1p4q1/1Nb1pN2/P3P3/2P3QP/5PP1/R2R2K1 w - - 1 25",
+     "boardT": 1967.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1968.3
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Play g5 here.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/5ppp/1p4Q1/1Nb1pN2/P3P3/2P4P/5PP1/R2R2K1 b - - 0 25",
+     "boardT": 1977.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1977.7
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The knight should go to h7.",
+     "moves": [],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "bnBr1rk1/5pp1/1p4p1/1Nb1pN2/P3P3/2P4P/5PP1/R2R2K1 w - - 0 26",
+     "boardT": 1977.5,
+     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b - - 0 32",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1979.4
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The knight can be led around through the centre to e6.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/5pp1/1p1N2p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 b - - 1 26",
+     "boardT": 1987.5,
+     "fen": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1988.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He likes going through the centre when possible, because you never know what will be needed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/5pp1/1p1N2p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 b - - 1 26",
+     "boardT": 1987.5,
+     "fen": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1988.9
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Leaving the h-file open may be wanted, and the knight may be required.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "bnBr1rk1/5pp1/1p1N2p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 b - - 1 26",
+     "boardT": 1987.5,
+     "fen": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1988.9
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": []
+  }
+ ]
+}

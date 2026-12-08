@@ -1,0 +1,109 @@
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "At some point there is a choice between the traditional e5 break, prepared by d6, and another plan.",
+     "moves": [
+      "d6",
+      "e5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardT": 97.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 96.9
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Books show the traditional d6 and e5 plan.",
+     "moves": [
+      "d6",
+      "e5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardT": 117.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 118.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The modern approach is that against certain setups it is more efficient to push c5 than e5, Benoni style.",
+     "moves": [
+      "c5",
+      "e5"
+     ],
+     "squares": [
+      "c5",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardT": 117.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 118.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not automatically play d6 and e5 against every setup.",
+     "moves": [
+      "d6",
+      "e5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardT": 117.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 118.8
+    }
+   ]
+  }
+ ]
+}

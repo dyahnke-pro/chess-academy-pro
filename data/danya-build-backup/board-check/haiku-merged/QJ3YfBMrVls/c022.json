@@ -1,0 +1,53 @@
+{
+ "moments": [
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Rules of attack: bring all the attacking pieces, not only the queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 942.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 943.4
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Snapping off the knight leads to a simple attack, he says.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 942.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 943.4
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "moments": [
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Black's exd4 gives White the whole centre, which he calls not a good idea.",
+     "moves": [
+      "exd4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2p2pp1/p1np3p/1pb5/3PP1n1/1B3N2/PP3PPP/R1BQRNK1 b - - 0 12",
+     "boardT": 227.5,
+     "fen": "r1bq1rk1/2p2pp1/p1np3p/1pb5/3PP1n1/1B3N2/PP3PPP/R1BQRNK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 229.8
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's bishop on a7 is annoying for White.",
+     "moves": [
+      "Ba7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bq1rk1/b1p2pp1/p1np3p/1p6/3PP1n1/1B3N2/PP3PPP/R1BQRNK1 w - - 1 13",
+     "boardT": 232.5,
+     "fen": "r1bq1rk1/b1p2pp1/p1np3p/1p6/3PP1n1/1B3N2/PP3PPP/R1BQRNK1 w - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ba7",
+     "t": 236.0
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "h3 chases the knight on g4 away.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/b1p2pp1/p1np3p/1p6/3PP1n1/1B3N1P/PP3PP1/R1BQRNK1 b - - 0 13",
+     "boardT": 237.5,
+     "fen": "r1bq1rk1/b1p2pp1/p1np3p/1p6/3PP1n1/1B3N1P/PP3PP1/R1BQRNK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "h3",
+     "t": 240.0
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": []
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Ng3 completes the knight maneuver begun earlier.",
+     "moves": [
+      "Ng3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3NNP/PP3PP1/R1BQR1K1 b - - 2 14",
+     "boardT": 242.5,
+     "fen": "r1bq1rk1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3NNP/PP3PP1/R1BQR1K1 b - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ng3",
+     "t": 244.5
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The opponent is already playing well, so the wins will not be easy.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3NNP/PP3PP1/R1BQR1K1 w - - 3 15",
+     "boardT": 257.5,
+     "fen": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3NNP/PP3PP1/R1BQR1K1 w - - 3 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 259.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Development should not obstruct the streamer's own pawns or the streamer's control of squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3NNP/PP3PP1/R1BQR1K1 w - - 3 15",
+     "boardT": 257.5,
+     "fen": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3NNP/PP3PP1/R1BQR1K1 w - - 3 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 259.5
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Asks where the bishop belongs, e3 or d2; e3 is typical in the Italian.",
+     "moves": [],
+     "squares": [
+      "e3",
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3NNP/PP3PP1/R1BQR1K1 w - - 3 15",
+     "boardT": 257.5,
+     "fen": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3NNP/PP3PP1/R1BQR1K1 w - - 3 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 259.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The e3 idea relies on tactics, but he keeps things simple in this game.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3NNP/PP3PP1/R1BQR1K1 w - - 3 15",
+     "boardT": 257.5,
+     "fen": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3NNP/PP3PP1/R1BQR1K1 w - - 3 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 259.5
+    }
+   ]
+  }
+ ]
+}

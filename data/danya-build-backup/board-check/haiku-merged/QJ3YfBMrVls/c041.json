@@ -1,0 +1,59 @@
+{
+ "moments": [
+  {
+   "i": 154,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Players in the old days did the same preparation, writing files down in notebooks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 2072.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 2070.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Preparation is the non-glamorous, cumbersome and often boring side of chess work.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 2072.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 2070.5
+    }
+   ]
+  },
+  {
+   "i": 155,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Sitting with Stockfish on a dull position is necessary work if you want to get better.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 2102.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 2100.2
+    }
+   ]
+  }
+ ]
+}

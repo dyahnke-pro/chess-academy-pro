@@ -1,0 +1,80 @@
+{
+ "moments": [
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Then c3 and c2, and Black wins.",
+     "moves": [
+      "c3",
+      "c2"
+     ],
+     "squares": [
+      "c3",
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/4pp1p/3p2p1/3P4/r3B1P1/2p1PK2/pr3P1P/R7 w - - 0 31",
+     "boardT": 577.5,
+     "fen": "6k1/4pp1p/3p2p1/3P4/r3B1P1/2p1PK2/pr3P1P/R7 w - - 0 31",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 578.2
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": []
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The c2 push wins.",
+     "moves": [
+      "c2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/4pp1p/3p2p1/3P4/r5P1/3BPK2/prp2P1P/R7 w - - 0 32",
+     "boardT": 582.5,
+     "fen": "6k1/4pp1p/3p2p1/3P4/r5P1/3BPK2/prp2P1P/R7 w - - 0 32",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 583.8
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": []
+  },
+  {
+   "i": 64,
+   "ideas": []
+  },
+  {
+   "i": 65,
+   "ideas": []
+  }
+ ]
+}

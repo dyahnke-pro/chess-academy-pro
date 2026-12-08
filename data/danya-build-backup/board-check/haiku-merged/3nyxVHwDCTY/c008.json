@@ -1,0 +1,194 @@
+{
+ "moments": [
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Once the pawn moves away, the bishop on f4 would make contact with f7, which is a worry while Black has not castled.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4",
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardT": 497.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bf4",
+     "t": 485.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bg3 followed by dxc4 lets the knight reach g5, and then the pawn becomes hard to defend.",
+     "moves": [
+      "Bg3",
+      "dxc4",
+      "Ng5"
+     ],
+     "squares": [
+      "g3",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardT": 487.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 485.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c4 is simpler than it looks, and it is the move Black plays.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardT": 487.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 485.1
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After dxc4 the bishop will be pushed away, and then the knight can grab the pawn safely.",
+     "moves": [
+      "dxc4",
+      "Nxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardT": 512.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 513.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The c5 square becomes available for the dark-squared bishop to develop well.",
+     "moves": [],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardT": 512.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 513.5
+    },
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Black can still castle queenside, and if the d-file opens, the queen becomes a target.",
+     "moves": [],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardT": 512.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 513.5
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says something really interesting is about to happen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment",
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2P3/1B1P1NB1/1PP1NPPP/R2QK2R b KQkq - 1 13",
+     "boardT": 527.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 528.8
+    }
+   ]
+  }
+ ]
+}

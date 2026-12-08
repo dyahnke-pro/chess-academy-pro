@@ -1,0 +1,376 @@
+{
+ "moments": [
+  {
+   "i": 147,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "This is a very nice version of the Philidor.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1522.5,
+     "fen": "r4r2/1p2b1pk/p1p1q2p/2p1N2n/P3PP2/2NP3P/1PPQ2P1/R4RK1 w - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4r2/1p2b1pk/p1p1qn1p/2p1N3/P3P3/2NP3P/1PPQ1PP1/R4RK1 w - - 1 17",
+     "boardLine": [
+      "f4",
+      "Nh5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1518.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After ...Kh7, White takes a pawn.",
+     "moves": [
+      "Kh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1507.5,
+     "fen": "r1bqrnk1/1p2bpp1/p1pp1n1p/8/P2pP3/2N1BN1P/BPPQ1PP1/R4RK1 w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11",
+     "boardLine": [
+      "Nf8",
+      "d4",
+      "exd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1518.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The bishop drops back to e6.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1507.5,
+     "fen": "r1bqrnk1/1p2bpp1/p1pp1n1p/8/P2pP3/2N1BN1P/BPPQ1PP1/R4RK1 w - - 0 13",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11",
+     "boardLine": [
+      "Nf8",
+      "d4",
+      "exd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1518.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "White then takes a second pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1522.5,
+     "fen": "r4r2/1p2b1pk/p1p1q2p/2p1N2n/P3PP2/2NP3P/1PPQ2P1/R4RK1 w - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4r2/1p2b1pk/p1p1qn1p/2p1N3/P3P3/2NP3P/1PPQ1PP1/R4RK1 w - - 1 17",
+     "boardLine": [
+      "f4",
+      "Nh5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1518.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "f4 is not played, because after Nh5 the dark squares become dicey for White.",
+     "moves": [
+      "f4",
+      "Nh5"
+     ],
+     "squares": [
+      "f4",
+      "h5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1527.5,
+     "fen": "r4r2/4b1pk/p1p1qn1p/1pp5/P1N1P3/2NP3P/1PPQ1PP1/R4RK1 w - - 0 18",
+     "boardKind": "line",
+     "boardBase": "r4r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PPQ1PP1/R4RK1 b - - 2 17",
+     "boardLine": [
+      "b5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1518.4
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not be afraid of one-move threats.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1522.5,
+     "fen": "r4r2/1p2b1pk/p1p1q2p/2p1N2n/P3PP2/2NP3P/1PPQ2P1/R4RK1 w - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4r2/1p2b1pk/p1p1qn1p/2p1N3/P3P3/2NP3P/1PPQ1PP1/R4RK1 w - - 1 17",
+     "boardLine": [
+      "f4",
+      "Nh5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1518.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "A one-move threat can deter b5, which many players see as bad for White.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1522.5,
+     "fen": "r4r2/1p2b1pk/p1p1q2p/2p1N2n/P3PP2/2NP3P/1PPQ2P1/R4RK1 w - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4r2/1p2b1pk/p1p1qn1p/2p1N3/P3P3/2NP3P/1PPQ1PP1/R4RK1 w - - 1 17",
+     "boardLine": [
+      "f4",
+      "Nh5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1518.4
+    }
+   ]
+  },
+  {
+   "i": 148,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "One-move threats are not inherently dangerous.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1547.5,
+     "fen": "r4r2/4b1pk/p1p1qn1p/2p5/Pp2P3/3PN2P/1PPQNPP1/R4RK1 b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PPQ1PP1/R4RK1 b - - 2 17",
+     "boardLine": [
+      "b5",
+      "Ne3",
+      "b4",
+      "Ne2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1549.0
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "A b4 push is only a one-move threat, not a real worry.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1557.5,
+     "fen": "3r1r2/4b1pk/p3qn1p/1pp5/4P3/2NPN2P/1PP1QPP1/R4RK1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1549.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black has weakened the light squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1547.5,
+     "fen": "r4r2/4b1pk/p1p1qn1p/2p5/Pp2P3/3PN2P/1PPQNPP1/R4RK1 b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PPQ1PP1/R4RK1 b - - 2 17",
+     "boardLine": [
+      "b5",
+      "Ne3",
+      "b4",
+      "Ne2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1549.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "This weakening helps White's knight reach better squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1547.5,
+     "fen": "r4r2/4b1pk/p1p1qn1p/2p5/Pp2P3/3PN2P/1PPQNPP1/R4RK1 b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PPQ1PP1/R4RK1 b - - 2 17",
+     "boardLine": [
+      "b5",
+      "Ne3",
+      "b4",
+      "Ne2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1549.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "b5 can look scary here, but this is not one of those cases.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1547.5,
+     "fen": "r4r2/4b1pk/p1p1qn1p/2p5/Pp2P3/3PN2P/1PPQNPP1/R4RK1 b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PPQ1PP1/R4RK1 b - - 2 17",
+     "boardLine": [
+      "b5",
+      "Ne3",
+      "b4",
+      "Ne2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1549.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qe2 keeps White alert.",
+     "moves": [
+      "Qe2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1537.5,
+     "fen": "r4r2/4b1pk/p1p1qn1p/1pp5/P3P3/2NPN2P/1PPQ1PP1/R4RK1 b - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PPQ1PP1/R4RK1 b - - 2 17",
+     "boardLine": [
+      "b5",
+      "Ne3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1549.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Then White simply takes the material Black has offered.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1547.5,
+     "fen": "r4r2/4b1pk/p1p1qn1p/2p5/Pp2P3/3PN2P/1PPQNPP1/R4RK1 b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PPQ1PP1/R4RK1 b - - 2 17",
+     "boardLine": [
+      "b5",
+      "Ne3",
+      "b4",
+      "Ne2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1549.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "moments": [
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Once a long preparation file is built, you memorize it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1772.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 41,
+     "t": 1773.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Grandmasters do the same work viewers could do, just at a deeper level; there is no magic.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1772.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 41,
+     "t": 1773.9
+    }
+   ]
+  },
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He will show one of his own preparation files, a non-compromising one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1802.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 1803.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,230 @@
+{
+ "moments": [
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Knight to c5 was the wrong idea, forgetting that White can send the knight back with b4.",
+     "moves": [
+      "Nc5",
+      "b4"
+     ],
+     "squares": [
+      "c5",
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2482.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 2480.1
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "After the knight on c4 is defended by bishop to b2, d6 cannot really be defended.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "c4",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2482.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 2480.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This is a dangerous line if Black does not play it correctly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2482.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 2480.1
+    }
+   ]
+  },
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bishop to e7 delays the move a6.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2502.5,
+     "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 b kq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2512.8
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "D4 has dozens of games in the database, and castling is the main move.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2512.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2512.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "At a lower depth the engine prefers a6, though queen to c7 is also pretty decent.",
+     "moves": [
+      "a6",
+      "Qc7"
+     ],
+     "squares": [
+      "a6",
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2512.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2512.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "It gives a very small edge for White, but nothing major.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2512.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2512.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The mistake did not come until later.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2512.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2512.8
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "Queen to c7 has nine games in the database.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2512.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2512.8
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The line is still central theory.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2512.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2512.8
+    }
+   ]
+  }
+ ]
+}

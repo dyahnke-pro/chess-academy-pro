@@ -1,0 +1,170 @@
+{
+ "moments": [
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qh3 puts the queen on a safe square, shaded by pieces and pawns.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp3pp1/n1p2q1p/4p3/2B1P3/2N4Q/PPP2PPP/R1BR2K1 w kq - 4 11",
+     "boardT": 712.5,
+     "fen": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2NQ4/PPP2PPP/R1BR2K1 b kq - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2N2Q2/PPP2PPP/R1BR2K1 w kq - 2 10",
+     "boardLine": [
+      "Qd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 713.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "From h3 the queen aims at c8 and d7, better than d3 aimed at covered d8.",
+     "moves": [
+      "Qd3"
+     ],
+     "squares": [
+      "c8",
+      "d7",
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp3pp1/n1p2q1p/4p3/2B1P3/2N4Q/PPP2PPP/R1BR2K1 w kq - 4 11",
+     "boardT": 722.5,
+     "fen": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2N4Q/PPP2PPP/R1BR2K1 b kq - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 713.5
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "The article is called Queen the Supporting Actress, a name Yasser gave.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp3pp1/n1p2q1p/4p3/2B1P3/2N4Q/PPP2PPP/R1BR2K1 w kq - 4 11",
+     "boardT": 737.5,
+     "fen": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2N4Q/PPP2PPP/R1BR2K1 b kq - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 738.6
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": []
+  },
+  {
+   "i": 77,
+   "ideas": []
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Bc4 against the Sicilian is commonly played by beginners.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+     "boardT": 762.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 762.5
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Calls it a literal transposition of the Italian.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+     "boardT": 762.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 762.5
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Bc4 does not work the same way against the Sicilian.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1ppppp/2n5/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 2 3",
+     "boardT": 772.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 771.8
+    }
+   ]
+  }
+ ]
+}

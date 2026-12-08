@@ -1,0 +1,285 @@
+{
+ "moments": [
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Castling kingside here is a mistake that very strong GMs have made, though the position is still close to equal.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R w KQ - 5 6",
+     "boardT": 427.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R w KQ - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 429.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The way to punish castling kingside here is the center fork trick, which is fairly unknown.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R w KQ - 5 6",
+     "boardT": 427.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R w KQ - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 429.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is now contending for an advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R w KQ - 5 6",
+     "boardT": 427.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R w KQ - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 429.2
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Knight takes on e5, which he has already discussed at length.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/2b1N3/4P3/2N3P1/PPPP1PBP/R1BQK2R b KQ - 0 6",
+     "boardT": 442.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1N3/4P3/2N3P1/PPPP1PBP/R1BQK2R b KQ - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 442.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bishop takes on f2 is the next idea in this line.",
+     "moves": [
+      "Bxf2+"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/2b1N3/4P3/2N3P1/PPPP1PBP/R1BQK2R b KQ - 0 6",
+     "boardT": 442.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1N3/4P3/2N3P1/PPPP1PBP/R1BQK2R b KQ - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 442.5
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Bxf2+ is nothing to fear in particular.",
+     "moves": [
+      "Bxf2+"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/4N3/4P3/2N3P1/PPPP1bBP/R1BQK2R w KQ - 0 7",
+     "boardT": 442.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n2n2/4N3/4P3/2N3P1/PPPP1bBP/R1BQK2R w KQ - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bxf2",
+     "t": 445.8
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": []
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "We can play d4 here.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/4n3/4P3/2N3P1/PPPP1KBP/R1BQ3R w - - 0 8",
+     "boardT": 452.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/4n3/4P3/2N3P1/PPPP1KBP/R1BQ3R w - - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5",
+      "Bxf2+",
+      "Kxf2",
+      "Nxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 450.8
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The king walk to f2 is close to completing a manual castle.",
+     "moves": [],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "f2"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/4n3/4P3/2N3P1/PPPP1KBP/R1BQ3R w - - 0 8",
+     "boardT": 452.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/4n3/4P3/2N3P1/PPPP1KBP/R1BQ3R w - - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5",
+      "Bxf2+",
+      "Kxf2",
+      "Nxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 450.8
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "d4 grabs control of the centre.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/4n3/3PP3/2N3P1/PPP2KBP/R1BQ3R b - - 0 8",
+     "boardT": 452.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/4n3/3PP3/2N3P1/PPP2KBP/R1BQ3R b - - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5",
+      "Bxf2+",
+      "Kxf2",
+      "Nxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d4",
+     "t": 455.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "moments": [
+  {
+   "i": 137,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's d5 asks to be played, threatening a devastating pin because the king and queen are aligned.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2802.5,
+     "fen": "r1b2rk1/2q1bppp/ppnppn2/8/P3PP2/2N4P/1PPN1QP1/R1BR1BK1 b - - 2 14",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardLine": [
+      "Ne5",
+      "f4",
+      "Nc6",
+      "Qf2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2806.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After queen to h4, the computer has another vicious idea.",
+     "moves": [
+      "Qh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2807.5,
+     "fen": "r1b2rk1/2q1bppp/ppn1pn2/3p4/P3PP2/2N4P/1PPN1QP1/R1BR1BK1 w - - 0 15",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardLine": [
+      "Ne5",
+      "f4",
+      "Nc6",
+      "Qf2",
+      "d5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2806.8
+    }
+   ]
+  },
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Recapturing with the knight to keep it protected is not the move, because the knight jumps into d4.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2852.5,
+     "fen": "r1b2rk1/2q1bppp/ppn1pn2/3p4/P3PP2/2N4P/1PPN1QP1/R1BR1BK1 w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardLine": [
+      "Ne5",
+      "f4",
+      "Nc6",
+      "Qf2",
+      "d5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2839.4
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White has no way to defend c2.",
+     "moves": [],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2852.5,
+     "fen": "r1b2rk1/2q1bppp/ppn1pn2/3p4/P3PP2/2N4P/1PPN1QP1/R1BR1BK1 w - - 0 15",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardLine": [
+      "Ne5",
+      "f4",
+      "Nc6",
+      "Qf2",
+      "d5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2839.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White plays bishop to d3, you take and then stick the knight in, a fork.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2852.5,
+     "fen": "r1b2rk1/2q1bppp/ppn1pn2/3p4/P3PP2/2N4P/1PPN1QP1/R1BR1BK1 w - - 0 15",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardLine": [
+      "Ne5",
+      "f4",
+      "Nc6",
+      "Qf2",
+      "d5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2839.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "F4 is asking for it, and no GM would ever play this move, not even in blitz.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2857.5,
+     "fen": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2839.4
+    }
+   ]
+  }
+ ]
+}

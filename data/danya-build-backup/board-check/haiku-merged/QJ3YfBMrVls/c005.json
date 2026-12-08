@@ -1,0 +1,183 @@
+{
+ "moments": [
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Bf4 is not his favourite but acceptable; Be3 is the usual way.",
+     "moves": [
+      "Bf4",
+      "Be3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 b - - 4 15",
+     "boardT": 277.5,
+     "fen": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 b - - 4 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 278.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The e4 pawn is effectively untouchable, which is why Be3 is played.",
+     "moves": [],
+     "squares": [
+      "e4",
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 b - - 4 15",
+     "boardT": 277.5,
+     "fen": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 b - - 4 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 278.2
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black gives up control of f5, and the Black king is very weak.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+     "boardT": 297.5,
+     "fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 295.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A typical sacrifice on h6 could blast open the king if prepared.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+     "boardT": 297.5,
+     "fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 295.2
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's pieces are clustered on the queenside, so the king has no pieces around it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+     "boardT": 297.5,
+     "fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 295.2
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Prepare Bxh6 so the sacrifice has greater effect.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+     "boardT": 317.5,
+     "fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 318.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nf5 is natural, but he will not give up e4 or c4 to play it.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "e4",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+     "boardT": 317.5,
+     "fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 318.8
+    }
+   ]
+  }
+ ]
+}

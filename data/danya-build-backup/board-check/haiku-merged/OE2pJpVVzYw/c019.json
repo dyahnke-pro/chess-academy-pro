@@ -1,0 +1,194 @@
+{
+ "moments": [
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A good way to attack the opponent's king is h4.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1232.5,
+     "fen": "r4rk1/p1pb1p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 w - - 2 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 b - - 1 16",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1234.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes on h4, White drops the rook to f4 and then gives check or takes on h4.",
+     "moves": [
+      "h4",
+      "Rf4"
+     ],
+     "squares": [
+      "h4",
+      "f4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1232.5,
+     "fen": "r4rk1/p1pb1p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 w - - 2 17",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 b - - 1 16",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1234.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "In either case the attack is absolutely devastating.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1232.5,
+     "fen": "r4rk1/p1pb1p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 w - - 2 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 b - - 1 16",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1234.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "When the queen moves, White can open the bishop with f6.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1232.5,
+     "fen": "r4rk1/p1pb1p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 w - - 2 17",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 b - - 1 16",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1234.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The attack is crushing, so there is really nothing to discuss.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1232.5,
+     "fen": "r4rk1/p1pb1p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 w - - 2 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 b - - 1 16",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1234.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's taking on f5 hastens the defeat, and the position is tough for Black even without it.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1232.5,
+     "fen": "r4rk1/p1pb1p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 w - - 2 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 b - - 1 16",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1234.7
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Rxg5 is a simple discovery, and then Qxh7 is checkmate.",
+     "moves": [
+      "Rxg5",
+      "Qxh7"
+     ],
+     "squares": [
+      "g5",
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1272.5,
+     "fen": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1268.2
+    }
+   ]
+  }
+ ]
+}

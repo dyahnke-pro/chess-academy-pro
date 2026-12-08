@@ -1,0 +1,192 @@
+{
+ "moments": [
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "The bishop on d2 keeps an x-ray through the knight, an important resource to remember.",
+     "moves": [],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1292.5,
+     "fen": "r3kb1r/1pqb1ppp/p2ppn2/2p5/4P3/P1NP1N2/1PPB1PPP/R2QK2R w KQkq - 0 9",
+     "boardKind": "line",
+     "boardBase": "r1b1kb1r/1pqn1ppp/p2ppn2/1Bp5/4P3/P1NP1N2/1PPB1PPP/R2QK2R w KQkq - 0 8",
+     "boardLine": [
+      "Bxd7+",
+      "Bxd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1293.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Allowing White's queenside expansion is a serious mistake, so White should take on d7.",
+     "moves": [
+      "Bxd7+"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1287.5,
+     "fen": "r1b1kb1r/1pqB1ppp/p2ppn2/2p5/4P3/P1NP1N2/1PPB1PPP/R2QK2R b KQkq - 0 8",
+     "boardKind": "line",
+     "boardBase": "r1b1kb1r/1pqn1ppp/p2ppn2/1Bp5/4P3/P1NP1N2/1PPB1PPP/R2QK2R w KQkq - 0 8",
+     "boardLine": [
+      "Bxd7+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1293.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "If you are not willing to give up the bishop here, you should not play these lines.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1292.5,
+     "fen": "r3kb1r/1pqb1ppp/p2ppn2/2p5/4P3/P1NP1N2/1PPB1PPP/R2QK2R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1kb1r/1pqn1ppp/p2ppn2/1Bp5/4P3/P1NP1N2/1PPB1PPP/R2QK2R w KQkq - 0 8",
+     "boardLine": [
+      "Bxd7+",
+      "Bxd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1293.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White is slightly worse here, and castling followed by b5 is what Black can do.",
+     "moves": [
+      "O-O",
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1292.5,
+     "fen": "r3kb1r/1pqb1ppp/p2ppn2/2p5/4P3/P1NP1N2/1PPB1PPP/R2QK2R w KQkq - 0 9",
+     "boardKind": "line",
+     "boardBase": "r1b1kb1r/1pqn1ppp/p2ppn2/1Bp5/4P3/P1NP1N2/1PPB1PPP/R2QK2R w KQkq - 0 8",
+     "boardLine": [
+      "Bxd7+",
+      "Bxd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1293.4
+    }
+   ]
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The bishop can park on c6, finish the kingside development, and aim at continued queenside expansion.",
+     "moves": [
+      "Bc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1322.5,
+     "fen": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 1324.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After dxc4, the knight jump to g5 is what he was pointing at, and the pawn on f7 is very hard to defend.",
+     "moves": [
+      "dxc4",
+      "Ng5"
+     ],
+     "squares": [
+      "c4",
+      "g5",
+      "f7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1337.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 1324.9
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "White's bishop to f4 is the decisive mistake, a one-move-itis: White gets a rush from attacking the queen and forgets that e5 is possible.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4",
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1327.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2P3/1B1P1NB1/1PP1NPPP/R2QK2R b KQkq - 1 13",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 1324.9
+    }
+   ]
+  }
+ ]
+}

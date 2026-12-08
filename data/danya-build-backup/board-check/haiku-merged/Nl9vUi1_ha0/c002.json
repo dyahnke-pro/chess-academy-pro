@@ -1,0 +1,292 @@
+{
+ "moments": [
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nh6 is a slightly odd square for the knight.",
+     "moves": [
+      "Nh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 w kq - 1 8",
+     "boardT": 132.5,
+     "fen": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 w kq - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nh6",
+     "t": 148.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black probably wants f5 quickly, which is a potentially suicidal idea with the king stuck in the centre.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 w kq - 1 8",
+     "boardT": 147.5,
+     "fen": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 w kq - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 148.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "We do not need to change strategy; we play our usual GLE moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 w kq - 1 8",
+     "boardT": 147.5,
+     "fen": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 w kq - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 148.5
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "d3 prepares to complete development.",
+     "moves": [
+      "d3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 b kq - 0 8",
+     "boardT": 162.5,
+     "fen": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 165.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "d3 creates the positional threat of Bxh6.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 b kq - 0 8",
+     "boardT": 162.5,
+     "fen": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 165.0
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not overestimate the impact of pawn structure.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 w - - 1 9",
+     "boardT": 177.5,
+     "fen": "r1bq1rk1/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 w - - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 180.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bxh6 is not a move he would play automatically.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 w - - 1 9",
+     "boardT": 177.5,
+     "fen": "r1bq1rk1/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 w - - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 180.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bxh6 is good, but not because it wrecks Black's pawn structure.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 w - - 1 9",
+     "boardT": 177.5,
+     "fen": "r1bq1rk1/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 w - - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 180.0
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black ignores the threat on h6 and castles, so the threat is no real worry for Black.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h6"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 w - - 1 9",
+     "boardT": 167.5,
+     "fen": "r1bq1rk1/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 w - - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "O-O",
+     "t": 180.0
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Bxh6 works because Black castled to the same side.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2ppp/2np3B/2b1p3/4P3/2NP1NPP/PPP2PB1/R2Q1RK1 b - - 0 9",
+     "boardT": 197.5,
+     "fen": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 194.5
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Had Black played that bishop move to b6, he would have been more hesitant about taking on h6.",
+     "moves": [],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 b kq - 0 8",
+     "boardT": 197.5,
+     "fen": "r1bqk2r/ppp2ppp/2np3n/2b1p3/4P3/2NP1NPP/PPP2PB1/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 199.0
+    }
+   ]
+  }
+ ]
+}

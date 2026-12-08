@@ -1,0 +1,220 @@
+{
+ "moments": [
+  {
+   "i": 96,
+   "ideas": []
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight to e6 carries a great deal of risk, because it allows a check.",
+     "moves": [
+      "Ne6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w - - 0 28",
+     "boardT": 2007.5,
+     "fen": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b - - 4 34",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2006.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "After White doubles rooks, he wants to pause and think before continuing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w - - 0 28",
+     "boardT": 2007.5,
+     "fen": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2006.0
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The king run to f6 is tactical and complicated, so it may not be needed.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3R1K1 b - - 1 28",
+     "boardT": 2022.5,
+     "fen": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2024.8
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "There are plenty of other things to improve in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3R1K1 b - - 1 28",
+     "boardT": 2022.5,
+     "fen": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2024.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The g5 move someone else proposed is one candidate.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3R1K1 b - - 1 28",
+     "boardT": 2022.5,
+     "fen": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2024.8
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Bishop to c6 allows the knight to a7, an undesirable trade that is still better for Black.",
+     "moves": [
+      "Bc6",
+      "Na7"
+     ],
+     "squares": [
+      "c6",
+      "a7"
+     ],
+     "pieces": [],
+     "fenBank": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3R1K1 b - - 1 28",
+     "boardT": 2022.5,
+     "fen": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2024.8
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": []
+  },
+  {
+   "i": 100,
+   "ideas": []
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Bishop to b7 is the next move he is considering.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3RK2 w - - 4 30",
+     "boardT": 2042.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w - - 5 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2043.8
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "Keeping the knight on f8 defends the d7 square.",
+     "moves": [],
+     "squares": [
+      "f8",
+      "d7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3RK2 w - - 4 30",
+     "boardT": 2042.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w - - 5 35",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2043.8
+    }
+   ]
+  }
+ ]
+}

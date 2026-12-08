@@ -1,0 +1,183 @@
+{
+ "moments": [
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Bc5 keeps the tension, and grabbing the queen would be wrong.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardT": 1767.5,
+     "fen": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/2P3QP/5PP1/R2R2K1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1767.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Keeping tension is a tricky concept, and grabbing too early opens a route for the light-squared bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardT": 1767.5,
+     "fen": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/2P3QP/5PP1/R2R2K1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1767.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If White trades queens, Black recaptures with a pawn, hits the knight, and wins a piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardT": 1767.5,
+     "fen": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/2P3QP/5PP1/R2R2K1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1767.8
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Qxg6 looks like desperation at first, but it is not totally desperation, since White is still finding ways to keep the game going, and Black takes back with the h-pawn.",
+     "moves": [
+      "Qxg6",
+      "hxg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardT": 1792.5,
+     "fen": "bnBr1rk1/5ppp/1p4q1/1Nb1pN2/P3P3/2P3QP/5PP1/R2R2K1 w - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1790.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black has no way to win a minor piece here, but can win two pieces for a rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardT": 1792.5,
+     "fen": "bnBr1rk1/5ppp/1p4q1/1Nb1pN2/P3P3/2P3QP/5PP1/R2R2K1 w - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1790.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White will probably have to give up a minor piece, and then it becomes a matter of conversion.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardT": 1792.5,
+     "fen": "bnBr1rk1/5ppp/1p4q1/1Nb1pN2/P3P3/2P3QP/5PP1/R2R2K1 w - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1790.5
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black plays rook takes c8, knight takes c8, then rook takes c8.",
+     "moves": [
+      "Rxc8",
+      "Nxc8",
+      "Rxc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardT": 1812.5,
+     "fen": "bnBr1rk1/5pp1/1p1N2p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 b - - 1 26",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1813.1
+    }
+   ]
+  }
+ ]
+}

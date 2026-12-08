@@ -1,0 +1,180 @@
+{
+ "moments": [
+  {
+   "i": 167,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "At around the 1700 to 1800 level, King's Indian players can expect to meet more mainstream lines.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 2477.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2476.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The fianchetto is often recommended as a reliable way to get a small but steady advantage, and he does not think that is true.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 2477.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2476.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Black has several compelling ways to fight for equality, and the right choice depends on the kind of position Black wants.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 2477.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2476.4
+    }
+   ]
+  },
+  {
+   "i": 168,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "He is showing the variation he used over the board until he became an IM, which brought him a lot of success.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 2502.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2504.1
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "This variation has a tremendous amount of practical value and should work well at this level.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 2502.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2504.1
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The traditional way to play the King's Indian is to prepare ...e5.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 2502.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2504.1
+    }
+   ]
+  },
+  {
+   "i": 169,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black gets ...e5 ready by playing ...Nbd7.",
+     "moves": [
+      "Nbd7",
+      "e5"
+     ],
+     "squares": [
+      "d7",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 4 7",
+     "boardT": 2517.5,
+     "fen": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 4 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nbd7",
+     "t": 2519.5
+    }
+   ]
+  }
+ ]
+}

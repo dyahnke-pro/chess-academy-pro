@@ -1,0 +1,209 @@
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The d5 square is a weakness, and many games are lost to White's control of it, but that is not the whole story.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w - - 0 15",
+     "boardT": 1117.5,
+     "fen": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1116.6
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After h6 a pesky idea arises with Bxf6 and Nxf6.",
+     "moves": [
+      "h6",
+      "Bxf6",
+      "Nxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w - - 0 15",
+     "boardT": 1117.5,
+     "fen": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1116.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He praises the opponent's positional play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w - - 0 15",
+     "boardT": 1117.5,
+     "fen": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1116.6
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The b6 pawn is hanging, and Black does not want to give it away.",
+     "moves": [],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w - - 0 15",
+     "boardT": 1137.5,
+     "fen": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1139.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Giving up d5 makes the game more double-edged than it appears.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w - - 0 15",
+     "boardT": 1137.5,
+     "fen": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1139.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If Black gives up the b6 pawn, White gets three pawns against one on the queenside.",
+     "moves": [],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w - - 0 15",
+     "boardT": 1137.5,
+     "fen": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1139.8
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bc6 followed by Bxf6 is not what Black wants.",
+     "moves": [
+      "Bc6",
+      "Bxf6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w - - 0 15",
+     "boardT": 1162.5,
+     "fen": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1163.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "b5 does not work.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w - - 0 15",
+     "boardT": 1162.5,
+     "fen": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1163.1
+    }
+   ]
+  }
+ ]
+}

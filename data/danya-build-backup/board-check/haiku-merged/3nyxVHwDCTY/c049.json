@@ -1,0 +1,182 @@
+{
+ "moments": [
+  {
+   "i": 186,
+   "ideas": []
+  },
+  {
+   "i": 187,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black takes on d5 at the moment most inconvenient for White, because White's pieces have been pushed back.",
+     "moves": [
+      "cxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r2q1rk1/1p1b1pbp/3p1np1/3pp3/nPP1P3/p4NP1/P2N1PBP/BR1Q1RK1 w - - 0 16",
+     "boardT": 2692.5,
+     "fen": "r2q1rk1/1p1b1pbp/3p1np1/3pp3/nPP1P3/p4NP1/P2N1PBP/BR1Q1RK1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2692.0
+    }
+   ]
+  },
+  {
+   "i": 188,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "No matter how White recaptures, new squares open up for Black's minor pieces.",
+     "moves": [
+      "cxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p1b1pbp/3p1np1/3Pp3/nP2P3/p4NP1/P2N1PBP/BR1Q1RK1 b - - 0 16",
+     "boardT": 2702.5,
+     "fen": "r2q1rk1/1p1b1pbp/3p1np1/3Pp3/nP2P3/p4NP1/P2N1PBP/BR1Q1RK1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2700.5
+    }
+   ]
+  },
+  {
+   "i": 189,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop on b5 has a lovely square, and Black also has the c-file at his disposal.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r2q1rk1/1p3pbp/3p1np1/1b1Pp3/nP2P3/p4NP1/P2N1PBP/BR1Q1RK1 w - - 1 17",
+     "boardT": 2702.5,
+     "fen": "r2q1rk1/1p3pbp/3p1np1/1b1Pp3/nP2P3/p4NP1/P2N1PBP/BR1Q1RK1 w - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bb5",
+     "t": 2706.0
+    }
+   ]
+  },
+  {
+   "i": 190,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In King's Indian play, as long as you are activating and improving one of your pieces, you are doing something right.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "r2q1rk1/1p3pbp/3p1np1/1b1Pp3/nP2P3/p4NP1/P2N1PBP/BR1QR1K1 b - - 2 17",
+     "boardT": 2707.5,
+     "fen": "r2q1rk1/1p3pbp/3p1np1/1b1Pp3/nP2P3/p4NP1/P2N1PBP/BR1QR1K1 b - - 2 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Re1",
+     "t": 2713.0
+    }
+   ]
+  },
+  {
+   "i": 191,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The move ...Ng4 looks mysterious, and the question is whether White can just play h3 and chase the knight away.",
+     "moves": [
+      "Ng4",
+      "h3"
+     ],
+     "squares": [
+      "g4",
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "r2q1rk1/1p3pbp/3p2p1/1b1Pp3/nP2P1n1/p4NP1/P2N1PBP/BR1QR1K1 w - - 3 18",
+     "boardT": 2717.5,
+     "fen": "r2q1rk1/1p3pbp/3p2p1/1b1Pp3/nP2P1n1/p4NP1/P2N1PBP/BR1QR1K1 w - - 3 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ng4",
+     "t": 2723.8
+    }
+   ]
+  }
+ ]
+}

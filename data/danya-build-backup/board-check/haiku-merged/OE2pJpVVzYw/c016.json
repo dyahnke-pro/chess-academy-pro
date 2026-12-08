@@ -1,0 +1,197 @@
+{
+ "moments": [
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black's position is solid, so it is not easy for White to win the game quickly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1032.5,
+     "fen": "r1bq1rk1/ppp1bppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQ1RK1 w - - 6 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+     "boardLine": [
+      "Be7",
+      "O-O",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1033.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After dxe5, White plays the bishop capture, and if the king takes on f7, the queen takes on d8.",
+     "moves": [
+      "dxe5",
+      "Bxf7",
+      "Qxd8"
+     ],
+     "squares": [
+      "e5",
+      "f7",
+      "d8"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1042.5,
+     "fen": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1033.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Sometimes allowing this is actually fine for Black, since losing the queen like that is not necessarily bad.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1032.5,
+     "fen": "r1bq1rk1/ppp1bppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQ1RK1 w - - 6 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+     "boardLine": [
+      "Be7",
+      "O-O",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1033.3
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "There is an opening called the Danish.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1032.5,
+     "fen": "r1bq1rk1/ppp1bppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQ1RK1 w - - 6 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+     "boardLine": [
+      "Be7",
+      "O-O",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1033.3
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Danish Gambit is an opening where you sacrifice pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1062.5,
+     "fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardLine": [
+      "dxe5",
+      "Bxf7+",
+      "Kxf7",
+      "Qxd8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1066.8
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "This position frequently occurs in the Danish Gambit, where Black has a knight on f6.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1062.5,
+     "fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardLine": [
+      "dxe5",
+      "Bxf7+",
+      "Kxf7",
+      "Qxd8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1066.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bxf7 with the king taking on f7 loses the queen, which looks like the earlier moment, but this is not the same.",
+     "moves": [
+      "Bxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
+     "boardT": 1062.5,
+     "fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+     "boardLine": [
+      "dxe5",
+      "Bxf7+",
+      "Kxf7",
+      "Qxd8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1066.8
+    }
+   ]
+  }
+ ]
+}

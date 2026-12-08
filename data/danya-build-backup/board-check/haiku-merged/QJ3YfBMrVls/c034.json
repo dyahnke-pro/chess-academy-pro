@@ -1,0 +1,108 @@
+{
+ "moments": [
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He wants Stockfish to reach depth 35 before he trusts its evaluation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1657.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 1655.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "At about depth 32 the engine shows White clearly better.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1657.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 1655.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Nxf7 he would go back, let the engine sit and analyse the evaluation.",
+     "moves": [
+      "Nxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1657.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 1655.3
+    }
+   ]
+  },
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "To prepare, list every move humans have played in the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1677.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 30,
+     "t": 1684.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Always include Stockfish's main move, because players are assumed to prepare for it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1677.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 30,
+     "t": 1684.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Then analyse the lines with Stockfish and save them as a file.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1677.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 30,
+     "t": 1684.9
+    }
+   ]
+  }
+ ]
+}

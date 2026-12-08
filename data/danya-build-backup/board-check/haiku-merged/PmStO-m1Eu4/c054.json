@@ -1,0 +1,219 @@
+{
+ "moments": [
+  {
+   "i": 157,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "After White's g4, Black reroutes the knight to e6.",
+     "moves": [
+      "g4",
+      "Ne6"
+     ],
+     "squares": [
+      "g4",
+      "e6"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3462.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardWhy": "no-board",
+     "boardTop": 33,
+     "t": 3460.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White had played Nd6 here, Black would already have taken on c3.",
+     "moves": [
+      "Nd6"
+     ],
+     "squares": [
+      "d6",
+      "c3"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3462.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardWhy": "no-board",
+     "boardTop": 33,
+     "t": 3460.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The flood gates open, and Black wins all the pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3462.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 33,
+     "t": 3460.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Never trading minor pieces is not a dogma.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3462.5,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 33,
+     "t": 3460.0
+    }
+   ]
+  },
+  {
+   "i": 158,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Trading minor pieces is fine when you have something concrete to gain.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3492.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w - - 5 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3492.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Rd1 would have been more resilient for White.",
+     "moves": [
+      "Rd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3492.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w - - 5 35",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3492.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black would have taken the third minor piece and defended its minor pieces with the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3492.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w - - 5 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3492.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Rd1, Black wins cleanly with Ne2.",
+     "moves": [
+      "Rd1",
+      "Ne2"
+     ],
+     "squares": [
+      "d1",
+      "e2"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3492.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w - - 5 35",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3492.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Once Black controls all the key squares, White's position gets harder to defend.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3492.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w - - 5 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3492.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White should have played a5 here.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3492.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w - - 5 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3492.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "moments": [
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He used to play the Scotch, then the Ruy Lopez, and has kept his old score sheets.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1122.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5715366841",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1121.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The Italian and the Ruy Lopez lead to different types of positions, hard to summarise.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1122.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5715366841",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1121.4
+    }
+   ]
+  },
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Italian and the Ruy Lopez transpose into each other.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1152.5,
+     "fen": "r1bqr1k1/b1p2pp1/p1np3p/1p6/3Pn3/1B2BNNP/PP3PP1/R2QR1K1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3NNP/PP3PP1/R1BQR1K1 w - - 3 15",
+     "boardLine": [
+      "Be3",
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1151.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop e3 is a common idea in both openings.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1142.5,
+     "fen": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/4P1n1/1BPP1N2/PP3PPP/R1BQRNK1 w - - 2 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1151.1
+    }
+   ]
+  }
+ ]
+}

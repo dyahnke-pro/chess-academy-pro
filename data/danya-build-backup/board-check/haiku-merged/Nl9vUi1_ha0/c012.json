@@ -1,0 +1,185 @@
+{
+ "moments": [
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Castling answers the knight on g4.",
+     "moves": [
+      "Ng4",
+      "O-O"
+     ],
+     "squares": [
+      "g4",
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQ1RK1 b kq - 6 6",
+     "boardT": 652.5,
+     "fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P3/2N2NP1/PPPP1nBP/R1BQ1RK1 w kq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQ1RK1 b kq - 4 6",
+     "boardLine": [
+      "Nxf2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 647.8
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": []
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Nxf2 and Bxf2, the position is really bad for Black.",
+     "moves": [
+      "Nxf2",
+      "Bxf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P3/2N2NP1/PPPP1RBP/R1BQ2K1 b kq - 0 7",
+     "boardT": 652.5,
+     "fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P3/2N2NP1/PPPP1nBP/R1BQ1RK1 w kq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n5/2b1p3/4P1n1/2N2NP1/PPPP1PBP/R1BQ1RK1 b kq - 4 6",
+     "boardLine": [
+      "Nxf2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 655.0
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The position is almost winning for White.",
+     "moves": [
+      "Bxf2+",
+      "Kxf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/2n5/4p3/4P3/2N2NP1/PPPP1KBP/R1BQ4 b kq - 0 8",
+     "boardT": 662.5,
+     "fen": "r1bqk2r/pppp1ppp/2n5/4p3/4P3/2N2NP1/PPPP1KBP/R1BQ4 b kq - 0 8",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 662.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The engine rates it at about plus 2.5 for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/2n5/4p3/4P3/2N2NP1/PPPP1KBP/R1BQ4 b kq - 0 8",
+     "boardT": 662.5,
+     "fen": "r1bqk2r/pppp1ppp/2n5/4p3/4P3/2N2NP1/PPPP1KBP/R1BQ4 b kq - 0 8",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 662.8
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Material is equal, since Black has a pawn and a rook for two pieces, yet the position is overwhelming for White.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/2n5/4p3/4P3/2N2NP1/PPPP1KBP/R1BQ4 w - - 1 9",
+     "boardT": 672.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n5/4p3/4P3/2N2NP1/PPPP1KBP/R1BQ4 w - - 1 9",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 672.8
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After d4 White is effectively up in minor pieces, because Black's rooks are out of the game.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/2n5/4p3/3PP3/2N2NP1/PPP2KBP/R1BQ4 b - - 0 9",
+     "boardT": 677.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n5/4p3/3PP3/2N2NP1/PPP2KBP/R1BQ4 b - - 0 9",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 680.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "d4 starts opening up the centre.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/pppp1ppp/2n5/4p3/3PP3/2N2NP1/PPP2KBP/R1BQ4 b - - 0 9",
+     "boardT": 677.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n5/4p3/3PP3/2N2NP1/PPP2KBP/R1BQ4 b - - 0 9",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 680.0
+    }
+   ]
+  }
+ ]
+}

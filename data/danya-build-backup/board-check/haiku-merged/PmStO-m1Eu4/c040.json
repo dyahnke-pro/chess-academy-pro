@@ -1,0 +1,279 @@
+{
+ "moments": [
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "White's h3 is a neutral move, played once by a Swedish GM.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2542.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2545.4
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In that game Black answered knight to e5 and lost.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2547.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2545.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The engine prefers a6 or b6 here, which is what was played, so a6 was chosen.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2547.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2545.4
+    },
+    {
+     "kind": "move-only",
+     "about": "general",
+     "text": "The bishop goes back to f1.",
+     "moves": [
+      "Bf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2547.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2545.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight to e5 is not liked, because it lets White double pawns.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2547.5,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2545.4
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "The engine's f4 is a wild tactic.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2577.5,
+     "fen": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardLine": [
+      "Bxd7",
+      "Bxd7",
+      "Bf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2578.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the knight takes, White recovers the piece: win a5, and bishop takes f6.",
+     "moves": [
+      "a5",
+      "Bxf6"
+     ],
+     "squares": [
+      "a5",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2577.5,
+     "fen": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardLine": [
+      "Bxd7",
+      "Bxd7",
+      "Bf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2578.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White is better here, plus-minus, so e5 is wrong.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2577.5,
+     "fen": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardLine": [
+      "Bxd7",
+      "Bxd7",
+      "Bf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2578.1
+    },
+    {
+     "kind": "habit",
+     "about": "try",
+     "text": "Taking with the knight looks natural but needs one more step of calculation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2577.5,
+     "fen": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardLine": [
+      "Bxd7",
+      "Bxd7",
+      "Bf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2578.1
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The engine often deepens understanding quickly through wild tactics.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2577.5,
+     "fen": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 11",
+     "boardLine": [
+      "Bxd7",
+      "Bxd7",
+      "Bf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2578.1
+    }
+   ]
+  }
+ ]
+}

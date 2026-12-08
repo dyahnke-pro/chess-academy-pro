@@ -1,0 +1,312 @@
+{
+ "moments": [
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's Nd7 develops the knight.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 2 4",
+     "boardT": 147.5,
+     "fen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 145.4
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Knight to f6 is his next move.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2NP4/PPP2PPP/R1BQK1NR b KQkq - 0 4",
+     "boardT": 152.5,
+     "fen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 152.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He says a6 need not be rushed in this line.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2NP4/PPP2PPP/R1BQK1NR b KQkq - 0 4",
+     "boardT": 152.5,
+     "fen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 152.4
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He explained this in his analysis of the Moscow variation game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2NP4/PPP2PPP/R1BQK1NR b KQkq - 0 4",
+     "boardT": 152.5,
+     "fen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 152.4
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black need not rush a6, since the bishop on b5 is not really a bother.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP4/PPP2PPP/R1BQK1NR w KQkq - 1 5",
+     "boardT": 157.5,
+     "fen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 159.2
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can fianchetto the bishop, which does not stop the development plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+     "boardT": 172.5,
+     "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 172.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "e6 builds a pawn wall, as in the Moscow game.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+     "boardT": 167.5,
+     "fen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 172.7
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "This is transposed from the Moscow game, he says.",
+     "moves": [
+      "Nf3",
+      "d6",
+      "Bb5",
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+     "boardT": 172.5,
+     "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 172.7
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "This may be the exact position we reached in the Moscow game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+     "boardT": 197.5,
+     "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/P1NP1N2/1PP2PPP/R1BQK2R b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 197.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls White's last few moves non-threatening.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+     "boardT": 197.5,
+     "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/P1NP1N2/1PP2PPP/R1BQK2R b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 197.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White's idea is probably to prepare b4.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+     "boardT": 197.5,
+     "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/P1NP1N2/1PP2PPP/R1BQK2R b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 197.7
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should not allow White to expand on the queenside.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+     "boardT": 197.5,
+     "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/P1NP1N2/1PP2PPP/R1BQK2R b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 197.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "moments": [
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The game is straightforward.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1332.5,
+     "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1334.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The d3 setup shows its merits against the Philidor.",
+     "moves": [
+      "d3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1332.5,
+     "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1334.4
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "People do not like these close-centre positions.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "taste-style",
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1332.5,
+     "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1334.4
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Black made a big blunder with Re8.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1327.5,
+     "fen": "r1bq1rk1/1ppnbppp/p2p1n2/4p3/P1B1P3/2NP1N2/1PP2PPP/R1BQ1RK1 w - - 1 8",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1334.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Re8 is acceptable, but Black should have followed it with Nf8.",
+     "moves": [
+      "Nf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1332.5,
+     "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1334.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nf8 the sacrifice is totally sound.",
+     "moves": [
+      "Nf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1332.5,
+     "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1334.4
+    }
+   ]
+  },
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Do not play the first knight to h7, because it allows the check on g6.",
+     "moves": [
+      "Ng6"
+     ],
+     "squares": [
+      "g6",
+      "h7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1362.5,
+     "fen": "r1bqrnk1/1p2bp2/p1pp1n1Q/4p3/P3P3/2NP1N1P/BPP2PP1/R4RK1 b - - 0 13",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+     "boardLine": [
+      "Qd2",
+      "Nf8",
+      "Bxh6",
+      "gxh6",
+      "Qxh6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1365.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The other knight goes to h7, and that is the better choice.",
+     "moves": [
+      "Nh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1362.5,
+     "fen": "r1bqrnk1/1p2bp2/p1pp1n1Q/4p3/P3P3/2NP1N1P/BPP2PP1/R4RK1 b - - 0 13",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+     "boardLine": [
+      "Qd2",
+      "Nf8",
+      "Bxh6",
+      "gxh6",
+      "Qxh6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1365.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "That knight holds g6, and the bishops join the defence.",
+     "moves": [
+      "Nh7"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1362.5,
+     "fen": "r1bqrnk1/1p2bp2/p1pp1n1Q/4p3/P3P3/2NP1N1P/BPP2PP1/R4RK1 b - - 0 13",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+     "boardLine": [
+      "Qd2",
+      "Nf8",
+      "Bxh6",
+      "gxh6",
+      "Qxh6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1365.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White then has no follow-up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+     "boardT": 1362.5,
+     "fen": "r1bqrnk1/1p2bp2/p1pp1n1Q/4p3/P3P3/2NP1N1P/BPP2PP1/R4RK1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+     "boardLine": [
+      "Qd2",
+      "Nf8",
+      "Bxh6",
+      "gxh6",
+      "Qxh6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1365.1
+    }
+   ]
+  }
+ ]
+}

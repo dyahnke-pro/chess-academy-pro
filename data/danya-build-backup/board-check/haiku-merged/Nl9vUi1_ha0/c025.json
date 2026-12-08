@@ -1,0 +1,354 @@
+{
+ "moments": [
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The discovered check is one option; Nxe7 is possible, but then the king recaptures.",
+     "moves": [
+      "Nxe7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardT": 1347.5,
+     "fen": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1347.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Ne5 check, Kd8 is nothing special, and Nxa7 just wins.",
+     "moves": [
+      "Ne5+",
+      "Kd8",
+      "Nxa7"
+     ],
+     "squares": [
+      "e5",
+      "d8",
+      "a7"
+     ],
+     "pieces": [],
+     "boardCheck": "ok",
+     "fenBank": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardT": 1347.5,
+     "fen": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1347.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking the rook on c8 wins material.",
+     "moves": [
+      "Nxc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardT": 1352.5,
+     "fen": "2r2bnr/N3pkpp/3q1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w - - 1 15",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1347.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes the knight, we take the queen with check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardT": 1347.5,
+     "fen": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1347.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "It does not matter whether we take the queen or the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardT": 1347.5,
+     "fen": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1347.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He sees a potential checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardT": 1347.5,
+     "fen": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1347.6
+    }
+   ]
+  },
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He will try to set up a checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardT": 1367.5,
+     "fen": "2N2bnr/4pkpp/5pb1/3Nq3/B7/P7/1PP2PPP/R1BQ1RK1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1367.3
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He hopes the opponent plays e6.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardT": 1367.5,
+     "fen": "2N2bnr/4pkpp/5pb1/3Nq3/B7/P7/1PP2PPP/R1BQ1RK1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1367.3
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He hopes the opponent takes the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardT": 1367.5,
+     "fen": "2N2bnr/4pkpp/5pb1/3Nq3/B7/P7/1PP2PPP/R1BQ1RK1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1367.3
+    }
+   ]
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He hopes the opponent takes the knight, even if it goes that way.",
+     "moves": [
+      "Nxa7+"
+     ],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "2r1kbnr/N3p1pp/3q1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 b k - 0 14",
+     "boardT": 1377.5,
+     "fen": "2N2bnr/5kpp/4ppb1/3Nq3/B7/P7/1PP2PPP/R1BQR1K1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1378.3
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the opponent takes with a pawn, it is checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r2bnr/N3pkpp/3q1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w - - 1 15",
+     "boardT": 1382.5,
+     "fen": "2N2bnr/5kpp/4ppb1/3Nq3/B7/P7/1PP2PPP/R1BQR1K1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1380.3
+    }
+   ]
+  },
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nxc8 works.",
+     "moves": [
+      "Nxc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "fenBank": "2N2bnr/4pkpp/3q1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 b - - 0 15",
+     "boardT": 1382.5,
+     "fen": "2N2bnr/5kpp/4ppb1/3Nq3/B7/P7/1PP2PPP/R1BQR1K1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1384.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He wonders whether to pre-move first and then thinks about how to set it up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "clock",
+     "fenBank": "2N2bnr/4pkpp/3q1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 b - - 0 15",
+     "boardT": 1382.5,
+     "fen": "2N2bnr/5kpp/4ppb1/3Nq3/B7/P7/1PP2PPP/R1BQR1K1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1384.8
+    }
+   ]
+  },
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He considers g4 to set this up.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "2N2bnr/4pkpp/5pb1/3nq3/B7/P1N5/1PP2PPP/R1BQ1RK1 w - - 1 16",
+     "boardT": 1387.5,
+     "fen": "2N2bnr/5kpp/4ppb1/3N1q2/B7/P7/1PP2PPP/R1BQR1K1 w - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1390.6
+    }
+   ]
+  }
+ ]
+}

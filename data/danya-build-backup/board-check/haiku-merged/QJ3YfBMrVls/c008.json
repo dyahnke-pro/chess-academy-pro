@@ -1,0 +1,102 @@
+{
+ "moments": [
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is completely winning, since White is up a queen.",
+     "moves": [
+      "Rxe1+"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/bbp2p1n/p1np3Q/1p3P2/3P4/1B3N1P/PP3PP1/R3r1K1 w - - 0 21",
+     "boardT": 432.5,
+     "fen": "r5k1/bbp2p1n/p1np3Q/1p3P2/3P4/1B3N1P/PP3PP1/R3r1K1 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rxe1",
+     "t": 435.5
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "With a queen up, White is mating Black, which is good enough.",
+     "moves": [
+      "Rxe1"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/bbp2p1n/p1np3Q/1p3P2/3P4/1B3N1P/PP3PP1/4R1K1 b - - 0 21",
+     "boardT": 437.5,
+     "fen": "r5k1/bbp2p1n/p1np3Q/1p3P2/3P4/1B3N1P/PP3PP1/4R1K1 b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 439.0
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": []
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Ng5 pins a piece, and mate follows, which he calls straightforward.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r6k/bbp2p1n/p1np3Q/1p3PN1/3P4/1B5P/PP3PP1/4R1K1 b - - 2 22",
+     "boardT": 442.5,
+     "fen": "r6k/bbp2p1n/p1np3Q/1p3PN1/3P4/1B5P/PP3PP1/4R1K1 b - - 2 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ng5",
+     "t": 446.6
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": []
+  },
+  {
+   "i": 46,
+   "ideas": []
+  }
+ ]
+}

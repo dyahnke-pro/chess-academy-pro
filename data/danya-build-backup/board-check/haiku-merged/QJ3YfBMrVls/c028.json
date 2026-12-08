@@ -1,0 +1,113 @@
+{
+ "moments": [
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qb3 forks two pawns in the Morphy game.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1297.5,
+     "fen": "rn2kbnr/ppp1qppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1299.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black's Qe7 is worse, since it blocks the bishop's development.",
+     "moves": [
+      "Qe7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1292.5,
+     "fen": "rn1qkb1r/ppp2ppp/5n2/4p3/2B1P3/1Q6/PPP2PPP/RNB1K2R b KQkq - 3 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkbnr/ppp2ppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R b KQkq - 1 6",
+     "boardLine": [
+      "Nf6",
+      "Qb3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1299.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The result is a huge material advantage for the side that attacks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1297.5,
+     "fen": "rn2kbnr/ppp1qppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1299.3
+    }
+   ]
+  },
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's blocked bishop on f8 can be brought to c5 to capture there.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1327.5,
+     "fen": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2N4Q/PPP2PPP/R1BR2K1 b kq - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1329.0
+    }
+   ]
+  }
+ ]
+}

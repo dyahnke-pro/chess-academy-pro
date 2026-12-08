@@ -1,0 +1,164 @@
+{
+ "moments": [
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black is also hitting the pawn on e4, and he calls that the beginning of the end for White.",
+     "moves": [],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12",
+     "boardT": 432.5,
+     "fen": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 431.7
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Avoid automatic thinking: a move that looks easy still needs a pause, because the position is full of tactics.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12",
+     "boardT": 432.5,
+     "fen": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 431.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bishop to d6 looks like the simple reply, but it is not what he wants here.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12",
+     "boardT": 432.5,
+     "fen": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 431.7
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He plans c4 to shut the bishop out of the position.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c4"
+      }
+     ],
+     "boardCheck": "ok",
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardT": 457.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 456.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Capturing on e4 with the pawn is not Black's best move, he says, and asks what goes wrong with it.",
+     "moves": [
+      "dxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardT": 457.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 456.7
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Before taking, ask what unpleasant reply the opponent has and how the move could be improved.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardT": 457.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 456.7
+    }
+   ]
+  }
+ ]
+}

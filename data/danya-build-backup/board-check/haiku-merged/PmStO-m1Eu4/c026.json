@@ -1,0 +1,170 @@
+{
+ "moments": [
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking on b4 could lose the game, but in practice White may not find the punishment.",
+     "moves": [
+      "Bxb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 4 21",
+     "boardT": 1657.5,
+     "fen": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1655.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White probably had a draw with Na7.",
+     "moves": [
+      "Na7"
+     ],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 4 21",
+     "boardT": 1657.5,
+     "fen": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1655.8
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Taking on c2 was the other option.",
+     "moves": [
+      "Qxc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 4 21",
+     "boardT": 1672.5,
+     "fen": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1671.5
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's bishop on e7 is hanging, because White's bishop controls e7.",
+     "moves": [
+      "Bxe7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 5 22",
+     "boardT": 1692.5,
+     "fen": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b - - 1 23",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1692.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "g6 is the most straightforward option, but it allows Qxe5 tactics and exposes the king.",
+     "moves": [
+      "g6",
+      "Qxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 5 22",
+     "boardT": 1692.5,
+     "fen": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b - - 1 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1692.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qg3 would have been the more innocuous move, creating only one threat.",
+     "moves": [
+      "Qg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 5 22",
+     "boardT": 1682.5,
+     "fen": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1692.2
+    }
+   ]
+  }
+ ]
+}

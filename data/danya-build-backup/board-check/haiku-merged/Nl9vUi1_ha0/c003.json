@@ -1,0 +1,335 @@
+{
+ "moments": [
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Black castled to this side, which makes the attack much more effective.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPP2PB1/R2Q1RK1 w - - 0 10",
+     "boardT": 207.5,
+     "fen": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPP2PB1/R2Q1RK1 w - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 208.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The pawn on h6 is an easily attackable target.",
+     "moves": [],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "h6"
+      }
+     ],
+     "fenBank": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPP2PB1/R2Q1RK1 w - - 0 10",
+     "boardT": 207.5,
+     "fen": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPP2PB1/R2Q1RK1 w - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 208.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "There is a low-hanging fruit move that attacks that target.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPP2PB1/R2Q1RK1 w - - 0 10",
+     "boardT": 207.5,
+     "fen": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPP2PB1/R2Q1RK1 w - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 208.0
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qd2 depends on a tactical detail.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardT": 212.5,
+     "fen": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qd2",
+     "t": 225.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qf6 walks into a knight jump to d5.",
+     "moves": [
+      "Qf6",
+      "Nd5"
+     ],
+     "squares": [
+      "f6",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardT": 222.5,
+     "fen": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 225.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Newer players often overlook this tactical detail.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardT": 222.5,
+     "fen": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 225.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Playing Qf6 to get the queen into the game is many players' instinct.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardT": 222.5,
+     "fen": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 225.0
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The knight jump hits c7.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5",
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppp2p1p/2np1q1p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 w - - 2 11",
+     "boardT": 232.5,
+     "fen": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 19,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 235.5
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Nd5 is exactly what happens and it hits c7.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5",
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r1b2rk1/ppp2p1p/2np1q1p/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 b - - 3 11",
+     "boardT": 242.5,
+     "fen": "r1b2rk1/ppp2p1p/2np1q1p/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 243.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop on g2 protects the knight and the pawn on h3.",
+     "moves": [],
+     "squares": [
+      "g2",
+      "d5",
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "r1b2rk1/ppp2p1p/2np1q1p/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 b - - 3 11",
+     "boardT": 242.5,
+     "fen": "r1b2rk1/ppp2p1p/2np1q1p/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 243.0
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The bishop on g2 keeps our king safe.",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "r1b2rk1/ppp2p1p/2np1q1p/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 b - - 3 11",
+     "boardT": 242.5,
+     "fen": "r1b2rk1/ppp2p1p/2np1q1p/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 243.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "A knight on d5 is a menace in many different positions.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r1b2rk1/ppp2p1p/2np1q1p/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 b - - 3 11",
+     "boardT": 242.5,
+     "fen": "r1b2rk1/ppp2p1p/2np1q1p/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 243.0
+    }
+   ]
+  }
+ ]
+}

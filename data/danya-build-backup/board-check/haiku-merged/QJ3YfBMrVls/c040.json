@@ -1,0 +1,44 @@
+{
+ "moments": [
+  {
+   "i": 152,
+   "ideas": []
+  },
+  {
+   "i": 153,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The more you memorize and understand, the better, and he has no fixed target for memorising.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 2042.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 2040.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Opening preparation like this shows why chess is a full-time occupation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 2042.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 2040.9
+    }
+   ]
+  }
+ ]
+}

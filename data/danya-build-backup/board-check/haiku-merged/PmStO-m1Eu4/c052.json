@@ -1,0 +1,185 @@
+{
+ "moments": [
+  {
+   "i": 153,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Mistakes often happen on the first move after the game changes phase, while still on autopilot.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3322.5,
+     "fen": "bn1r2k1/5pp1/1p4p1/2b1p3/P1N1P3/2P4P/5PP1/R2R2K1 b - - 3 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w - - 0 28",
+     "boardLine": [
+      "Nd6",
+      "Rd8",
+      "Nc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3329.4
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "At a phase change, stop, reassess and set your goals before moving.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3322.5,
+     "fen": "bn1r2k1/5pp1/1p4p1/2b1p3/P1N1P3/2P4P/5PP1/R2R2K1 b - - 3 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w - - 0 28",
+     "boardLine": [
+      "Nd6",
+      "Rd8",
+      "Nc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3329.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black will massacre White on every square if White does not get active immediately.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3322.5,
+     "fen": "bn1r2k1/5pp1/1p4p1/2b1p3/P1N1P3/2P4P/5PP1/R2R2K1 b - - 3 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w - - 0 28",
+     "boardLine": [
+      "Nd6",
+      "Rd8",
+      "Nc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3329.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The answer to that danger is the move Nd6.",
+     "moves": [
+      "Nd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3322.5,
+     "fen": "bn1r2k1/5pp1/1p4p1/2b1p3/P1N1P3/2P4P/5PP1/R2R2K1 b - - 3 29",
+     "boardKind": "line",
+     "boardBase": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w - - 0 28",
+     "boardLine": [
+      "Nd6",
+      "Rd8",
+      "Nc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3329.4
+    }
+   ]
+  },
+  {
+   "i": 154,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "A5 would also be very decent, giving up material to get active.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3362.5,
+     "fen": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3362.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White should probably still play a5 here.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3362.5,
+     "fen": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3362.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "A final instructive idea is the mating pattern with knights on h5 and g3.",
+     "moves": [],
+     "squares": [
+      "h5",
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3362.5,
+     "fen": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3362.0
+    }
+   ]
+  }
+ ]
+}

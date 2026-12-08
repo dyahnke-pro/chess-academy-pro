@@ -1,0 +1,340 @@
+{
+ "moments": [
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Bd3 prevents the Ne4 idea.",
+     "moves": [
+      "Bd3",
+      "Ne4"
+     ],
+     "squares": [
+      "d3",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R b KQ - 3 8",
+     "boardT": 277.5,
+     "fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R b KQ - 3 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 279.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bg4 becomes an idea for the right moment, because White's bishop is not on e2.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4",
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R b KQ - 3 8",
+     "boardT": 277.5,
+     "fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R b KQ - 3 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 279.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Bg4 is not right now, because Qa5 was played for another reason.",
+     "moves": [
+      "Bg4",
+      "Qa5"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R b KQ - 3 8",
+     "boardT": 277.5,
+     "fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R b KQ - 3 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 279.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White's Bd3 is a development move for the bishop.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R b KQ - 3 8",
+     "boardT": 277.5,
+     "fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R b KQ - 3 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 279.2
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nc6 is now possible after the queen move.",
+     "moves": [
+      "Nc6",
+      "Qa5"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2ppbp/2np1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R w KQ - 4 9",
+     "boardT": 297.5,
+     "fen": "r1b2rk1/pp2ppbp/2np1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R w KQ - 4 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 296.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black puts serious pressure on the d4 pawn.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2ppbp/2np1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R w KQ - 4 9",
+     "boardT": 297.5,
+     "fen": "r1b2rk1/pp2ppbp/2np1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R w KQ - 4 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 296.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After White's d5 Black has a simple tactic that wins a pawn.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2ppbp/2np1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R w KQ - 4 9",
+     "boardT": 297.5,
+     "fen": "r1b2rk1/pp2ppbp/2np1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R w KQ - 4 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 296.5
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Ne4 is the right idea, but taking the pawn on d5 is the better execution.",
+     "moves": [
+      "Ne4",
+      "Nxd5"
+     ],
+     "squares": [
+      "e4",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2ppbp/2np1np1/q1pP4/2P5/1PNBPN2/PB3PPP/R2QK2R b KQ - 0 9",
+     "boardT": 312.5,
+     "fen": "r1b2rk1/pp2ppbp/2np1np1/q1pP4/2P5/1PNBPN2/PB3PPP/R2QK2R b KQ - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 312.5
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nxd5 simply wins a pawn.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2ppbp/2np2p1/q1pn4/2P5/1PNBPN2/PB3PPP/R2QK2R w KQ - 0 10",
+     "boardT": 317.5,
+     "fen": "r1b2rk1/pp2ppbp/2np2p1/q1pn4/2P5/1PNBPN2/PB3PPP/R2QK2R w KQ - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nxd5",
+     "t": 325.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After cxd5, Bxc3 is check, the bishops are traded and White's position is in shambles.",
+     "moves": [
+      "cxd5",
+      "Bxc3+"
+     ],
+     "squares": [
+      "d5",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2ppbp/2np2p1/q1pn4/2P5/1PNBPN2/PB3PPP/R2QK2R w KQ - 0 10",
+     "boardT": 327.5,
+     "fen": "r1b2rk1/pp2ppbp/2np2p1/q1pn4/2P5/1PNBPN2/PB3PPP/R2QK2R w KQ - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 325.8
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The recapture cxd5 is an easy one to calculate.",
+     "moves": [
+      "cxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2ppbp/2np2p1/q1pP4/8/1PNBPN2/PB3PPP/R2QK2R b KQ - 0 10",
+     "boardT": 332.5,
+     "fen": "r1b2rk1/pp2ppbp/2np2p1/q1pP4/8/1PNBPN2/PB3PPP/R2QK2R b KQ - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 333.0
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Bxc3 is check, and White's position collapses.",
+     "moves": [
+      "Bxc3+"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2pp1p/2np2p1/q1pP4/8/1PbBPN2/PB3PPP/R2QK2R w KQ - 0 11",
+     "boardT": 332.5,
+     "fen": "r1b2rk1/pp2pp1p/2np2p1/q1pP4/8/1PbBPN2/PB3PPP/R2QK2R w KQ - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bxc3",
+     "t": 336.2
+    }
+   ]
+  }
+ ]
+}

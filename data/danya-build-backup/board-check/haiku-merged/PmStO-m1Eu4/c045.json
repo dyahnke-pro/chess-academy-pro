@@ -1,0 +1,144 @@
+{
+ "moments": [
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The f4 move creates massive weaknesses in the centre.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2872.5,
+     "fen": "3r1rk1/1bqnbppp/pp1Npn2/8/P2QP3/2N4P/1PP2PP1/R1BR1BK1 b - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w - - 4 14",
+     "boardLine": [
+      "Nxd6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2872.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rook to d8 was Black's only way of playing, and the idea was kind of sick.",
+     "moves": [
+      "Rad8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2872.5,
+     "fen": "3r1rk1/1bqnbppp/pp1Npn2/8/P2QP3/2N4P/1PP2PP1/R1BR1BK1 b - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w - - 4 14",
+     "boardLine": [
+      "Nxd6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2872.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White takes on d6, play e5 first; if the queen goes back to d2, the knight is lost.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "d6",
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2872.5,
+     "fen": "3r1rk1/1bqnbppp/pp1Npn2/8/P2QP3/2N4P/1PP2PP1/R1BR1BK1 b - - 0 14",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w - - 4 14",
+     "boardLine": [
+      "Nxd6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2872.1
+    }
+   ]
+  },
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "E5 was a completely unnecessary move that weakens d5 and helps the queen reach a better square, a mental lapse.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2902.5,
+     "fen": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b - - 5 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2904.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After knight to c5 the position remains equal; after e5 it is plus over minus, borderline winning for White.",
+     "moves": [
+      "Nc5",
+      "e5"
+     ],
+     "squares": [
+      "c5",
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2902.5,
+     "fen": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b - - 5 14",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2904.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "moments": [
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He played this game long ago, in 2007, and it illustrates a similar concept to b4 in the speedrun game.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 807.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 823.8
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The position arose from a Sveshnikov Sicilian.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 807.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 823.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has a very nice winning concept in this unbalanced position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 807.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 823.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The move should already be announcing itself, so try to understand the idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 807.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 823.8
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black has a very loose bishop on h4.",
+     "moves": [],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h4"
+      }
+     ],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 852.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 855.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The rook on a2 really wants to be on h2, where White would be winning on the spot.",
+     "moves": [],
+     "squares": [
+      "a2",
+      "h2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a2"
+      }
+     ],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 852.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 855.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After b3, the rook can go from a2 to h2.",
+     "moves": [
+      "b3",
+      "Rh2"
+     ],
+     "squares": [
+      "b3",
+      "h2"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 852.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 855.0
+    }
+   ]
+  }
+ ]
+}

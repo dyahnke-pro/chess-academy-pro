@@ -1,0 +1,289 @@
+{
+ "moments": [
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Nxd5 and then Nc7 is checkmate.",
+     "moves": [
+      "Nxd5",
+      "Nc7"
+     ],
+     "squares": [
+      "d5",
+      "c7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1547.5,
+     "fen": "r2qkbnr/p3pppp/2N3b1/1B6/1n6/2N5/PPP2PPP/R1BQK2R b KQkq - 0 10",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardLine": [
+      "Nxc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1549.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "A3 would have been a very precise move.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1547.5,
+     "fen": "r2qkbnr/p3pppp/2N3b1/1B6/1n6/2N5/PPP2PPP/R1BQK2R b KQkq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardLine": [
+      "Nxc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1549.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Giving check on b5 and playing dxc6 is totally fine.",
+     "moves": [
+      "Bb5+",
+      "dxc6"
+     ],
+     "squares": [
+      "b5",
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1542.5,
+     "fen": "r2qkbnr/ppp1pppp/6b1/3P4/1n1N4/P1N5/1PP2PPP/R1BQKB1R b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/ppp1pppp/6b1/3P4/1n1N4/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 8",
+     "boardLine": [
+      "a3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1549.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxc6 is not played because after Qxd1 check it is awkward.",
+     "moves": [
+      "Nxc6",
+      "Qxd1+"
+     ],
+     "squares": [
+      "c6",
+      "d1"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1547.5,
+     "fen": "r2qkbnr/p3pppp/2N3b1/1B6/1n6/2N5/PPP2PPP/R1BQK2R b KQkq - 0 10",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardLine": [
+      "Nxc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1549.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Kxd1 would leave the king very vulnerable.",
+     "moves": [
+      "Kxd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1552.5,
+     "fen": "r3kbnr/p3pppp/2N3b1/1B6/1n6/2N5/PPP2PPP/R1BqK2R w KQkq - 0 11",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardLine": [
+      "Nxc6",
+      "Qxd1+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1549.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He was not totally convinced by the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1547.5,
+     "fen": "r2qkbnr/p3pppp/2N3b1/1B6/1n6/2N5/PPP2PPP/R1BQK2R b KQkq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardLine": [
+      "Nxc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1549.5
+    }
+   ]
+  },
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black has a cool defensive trick with a6, which attacks the piece giving the discovered check.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1567.5,
+     "fen": "r3kbnr/p3pppp/2N3b1/1B6/1n6/2N5/PPP2PPP/R1BK3R b kq - 0 11",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardLine": [
+      "Nxc6",
+      "Qxd1+",
+      "Kxd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1582.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White plays Ba4, Bxc2 check is an unfortunate tactic that keeps Black in the game.",
+     "moves": [
+      "Ba4",
+      "Bxc2+"
+     ],
+     "squares": [
+      "a4",
+      "c2"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1577.5,
+     "fen": "r3kbnr/4pppp/p1N3b1/1B6/1n6/2N5/PPP2PPP/R1BK3R w kq - 0 12",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardLine": [
+      "Nxc6",
+      "Qxd1+",
+      "Kxd1",
+      "a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1582.7
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He asks who sees the tactical trick that keeps Black in the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1582.5,
+     "fen": "r3kbnr/4pppp/6b1/1p6/1N6/2N5/PPP2PPP/R1BK3R w kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardLine": [
+      "Nxc6",
+      "Qxd1+",
+      "Kxd1",
+      "a6",
+      "Nxb4+",
+      "axb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1582.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If the knight moves away, Black can take the bishop and keep some chances.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1582.5,
+     "fen": "r3kbnr/4pppp/6b1/1p6/1N6/2N5/PPP2PPP/R1BK3R w kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardLine": [
+      "Nxc6",
+      "Qxd1+",
+      "Kxd1",
+      "a6",
+      "Nxb4+",
+      "axb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1582.7
+    }
+   ]
+  }
+ ]
+}

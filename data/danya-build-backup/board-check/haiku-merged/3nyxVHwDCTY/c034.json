@@ -1,0 +1,302 @@
+{
+ "moments": [
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Before pushing d5, White should first drive the knight on b4 away with a3, since that knight may matter later.",
+     "moves": [
+      "a3",
+      "d5"
+     ],
+     "squares": [
+      "a3",
+      "b4",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/5N2/PP3PPP/RNBQ1RK1 w kq - 3 10",
+     "boardT": 1832.5,
+     "fen": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/5N2/PP3PPP/RNBQ1RK1 w kq - 3 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1836.0
+    }
+   ]
+  },
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The pawn on e5 is the hero of this position.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 10",
+     "boardT": 1857.5,
+     "fen": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1856.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "If Black counterattacks the bishop on e4, White can ignore it, and ...f5 can also be ignored.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "e4",
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 10",
+     "boardT": 1857.5,
+     "fen": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1856.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The knight on b4 is left hanging to the a3 pawn; if Black leaves it there, White wins a minor piece.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b4"
+      },
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a3"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 10",
+     "boardT": 1857.5,
+     "fen": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1856.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black plays ...Na6, the move is d5 and then d6 with tempo, and Black starts losing a lot of material.",
+     "moves": [
+      "Na6",
+      "d5",
+      "d6"
+     ],
+     "squares": [
+      "a6",
+      "d5",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 10",
+     "boardT": 1857.5,
+     "fen": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1856.5
+    }
+   ]
+  },
+  {
+   "i": 128,
+   "ideas": []
+  },
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The point is bigger than a rook or a minor piece; Black is buried under a pile of rubble.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2pbp1p/npn1p1p1/2pPP3/2P1B3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 11",
+     "boardT": 1887.5,
+     "fen": "r1bqk2r/p2pbp1p/np2p1p1/2pPP3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w kq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1885.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "...Nd4 is a good attempt by Black to get active, but it does not really achieve anything.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2pbp1p/npn1p1p1/2pPP3/2P1B3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 11",
+     "boardT": 1887.5,
+     "fen": "r1bqk2r/p2pbp1p/npn1p1p1/2pPP3/2P1B3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nd4",
+     "t": 1885.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "There is no need to take on d4; White simply pushes d6, and lets Black help bring the queen into the attack.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2pbp1p/npn1p1p1/2pPP3/2P1B3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 11",
+     "boardT": 1887.5,
+     "fen": "r1bqk2r/p2pbp1p/np2p1p1/2pPP3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w kq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1885.2
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After Black's knight attack he says the game is over and the bishop can simply be taken.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2pbp1p/np2p1p1/2pPP3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w kq - 1 12",
+     "boardT": 1902.5,
+     "fen": "1rbqk2r/p2pbp1p/np1Pp1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1903.1
+    }
+   ]
+  }
+ ]
+}

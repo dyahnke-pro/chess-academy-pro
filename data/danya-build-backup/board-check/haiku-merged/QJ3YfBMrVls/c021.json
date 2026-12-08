@@ -1,0 +1,160 @@
+{
+ "moments": [
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When ahead, defending every pawn is a low priority, but do not give them away carelessly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp3ppp/8/2p5/5N2/P2P1K2/BPP2P2/R4R2 b - - 0 18",
+     "boardT": 912.5,
+     "fen": "r2q1rk1/pp3ppp/8/2pN4/5b2/P2P1K2/BPP2P2/R4R2 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 911.0
+    }
+   ]
+  },
+  {
+   "i": 111,
+   "ideas": []
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The knight on f4 has replaced the bishop there.",
+     "moves": [
+      "Nxf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "r4rk1/pp3ppp/5q2/2p5/5N2/P1PP1K2/BP3P2/R4R2 b - - 0 19",
+     "boardT": 917.5,
+     "fen": "r2q1rk1/pp3ppp/8/2p5/5N2/P2P1K2/BPP2P2/R4R2 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 919.7
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The knight is a far worse defender than the bishop was.",
+     "moves": [],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "r4rk1/pp3p1p/5q2/2p3p1/5N2/P1PP1K2/BP3P2/R4R2 w - - 0 20",
+     "boardT": 922.5,
+     "fen": "r2q1rk1/pp3ppp/8/2p5/5N2/P2P1K2/BPP2P2/R4R2 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 922.0
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bringing the queen in lets Black pin the knight on f4.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r4rk1/pp3p1p/5q2/2p3p1/5N2/P1PP1K2/BP3P2/R5R1 b - - 1 20",
+     "boardT": 922.5,
+     "fen": "r2q1rk1/pp3ppp/8/2p5/5N2/P2P1K2/BPP2P2/R4R2 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 924.4
+    }
+   ]
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black can play g5 to attack the knight on f4.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP1K2/BP3P2/R5R1 w - - 0 21",
+     "boardT": 922.5,
+     "fen": "r2q1rk1/pp3ppp/8/2p5/5N2/P2P1K2/BPP2P2/R4R2 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 926.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "moments": [
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Nxe4 is risky: Black can take on e1 with check and then take the bishop.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4",
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1172.5,
+     "fen": "r1bqr1k1/b1p2pp1/p1np3p/1p6/3Pn3/1B2BNNP/PP3PP1/R2QR1K1 b - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 b - - 4 15",
+     "boardLine": [
+      "Nxe4",
+      "Be3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1180.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qc2 also forks, but Black can defend both pieces with Qe8.",
+     "moves": [
+      "Qc2",
+      "Qe8"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1172.5,
+     "fen": "r1bqr1k1/b1p2pp1/p1np3p/1p6/3Pn3/1B2BNNP/PP3PP1/R2QR1K1 b - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 b - - 4 15",
+     "boardLine": [
+      "Nxe4",
+      "Be3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1180.7
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Morphy against the Duke of Brunswick is one of the most famous games, called the Opera Game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1212.5,
+     "fen": "rn1qkbnr/ppp2ppp/3p4/4p3/3PP1b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1210.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He thinks the game is one of the most overrated of all time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1212.5,
+     "fen": "rn1qkbnr/ppp2ppp/3p4/4p3/3PP1b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1210.4
+    }
+   ]
+  }
+ ]
+}

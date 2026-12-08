@@ -1,0 +1,200 @@
+{
+ "moments": [
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's e6 is a clear sign that the opponent is at a loss.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp1p1p1p/4p1p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardT": 1617.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1614.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In the Sicilian, combining e6 and g6 is risky: with a closed centre it is usually fine for White, but with the centre open or about to open these moves create massive dark-square weaknesses.",
+     "moves": [
+      "e6",
+      "g6"
+     ],
+     "squares": [
+      "e6",
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1p1p1p/4p1p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardT": 1617.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1614.3
+    }
+   ]
+  },
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Pushing d5 is tempting, because it looks like a way to punish Black straight away.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1p1p1p/4p1p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardT": 1642.5,
+     "fen": "rnbqkbnr/pp1p1p1p/4p1p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1641.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The best way to punish the opponent here is patience, since White does not have the firepower for anything concrete yet, so Black should be given rope.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1p1p1p/4p1p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardT": 1642.5,
+     "fen": "rnbqkbnr/pp1p1p1p/4p1p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1641.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White should develop patiently, starting with Nf3.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp1p1p1p/4p1p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardT": 1642.5,
+     "fen": "rnbqkbnr/pp1p1p1p/4p1p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1641.4
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "If White pushed d5, Black would trade and then play d6, reaching a Benoni-like structure, which is not very impressive for White.",
+     "moves": [
+      "d5",
+      "d6"
+     ],
+     "squares": [
+      "d5",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1p1p1p/4p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R b KQkq - 1 4",
+     "boardT": 1662.5,
+     "fen": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1660.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "d5 is counterproductive for White",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbqkbnr/pp1p1p1p/4p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R b KQkq - 1 4",
+     "boardT": 1662.5,
+     "fen": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117961747801",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1660.2
+    }
+   ]
+  }
+ ]
+}

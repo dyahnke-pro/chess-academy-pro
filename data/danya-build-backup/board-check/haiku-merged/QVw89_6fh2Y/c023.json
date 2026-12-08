@@ -1,0 +1,171 @@
+{
+ "moments": [
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "How White plays this matters little, as long as White keeps developing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1bppp/3p1n2/4p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 b - - 2 6",
+     "boardT": 1117.5,
+     "fen": "rnbq1rk1/1pp1bppp/p2p1n2/4p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1115.8
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": []
+  },
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "a4 is a stopping move, with no further purpose named.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/1pp1bppp/p2p1n2/4p3/P1B1P3/2NP1N2/1PP2PPP/R1BQ1RK1 b - - 0 7",
+     "boardT": 1117.5,
+     "fen": "rnbq1rk1/1pp1bppp/p2p1n2/4p3/P1B1P3/2NP1N2/1PP2PPP/R1BQ1RK1 b - - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "a4",
+     "t": 1119.7
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": []
+  },
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "h3 is a good idea in this setup.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1ppnbppp/p2p1n2/4p3/P1B1P3/2NP1N1P/1PP2PP1/R1BQ1RK1 b - - 0 8",
+     "boardT": 1122.5,
+     "fen": "r1bq1rk1/1ppnbppp/p2p1n2/4p3/P1B1P3/2NP1N1P/1PP2PP1/R1BQ1RK1 b - - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "h3",
+     "t": 1126.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "The reason for h3 is not Bg4.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1ppnbppp/p2p1n2/4p3/P1B1P3/2NP1N1P/1PP2PP1/R1BQ1RK1 b - - 0 8",
+     "boardT": 1127.5,
+     "fen": "r1bq1rk1/1ppnbppp/p2p1n2/4p3/P1B1P3/2NP1N1P/1PP2PP1/R1BQ1RK1 b - - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1126.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Italian players should know this idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1ppnbppp/p2p1n2/4p3/P1B1P3/2NP1N1P/1PP2PP1/R1BQ1RK1 b - - 0 8",
+     "boardT": 1127.5,
+     "fen": "r1bq1rk1/1ppnbppp/p2p1n2/4p3/P1B1P3/2NP1N1P/1PP2PP1/R1BQ1RK1 b - - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1126.2
+    }
+   ]
+  },
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "A prophylactic move like h6 is good at this point.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1ppnbpp1/p2p1n1p/4p3/P1B1P3/2NP1N1P/1PP2PP1/R1BQ1RK1 w - - 0 9",
+     "boardT": 1127.5,
+     "fen": "r1bq1rk1/1ppnbpp1/p2p1n1p/4p3/P1B1P3/2NP1N1P/1PP2PP1/R1BQ1RK1 w - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "h6",
+     "t": 1131.8
+    }
+   ]
+  }
+ ]
+}

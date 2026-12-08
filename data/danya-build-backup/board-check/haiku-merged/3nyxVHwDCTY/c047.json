@@ -1,0 +1,219 @@
+{
+ "moments": [
+  {
+   "i": 174,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Queen to c8 and a bishop to h3 are potential ideas here.",
+     "moves": [
+      "Qc8",
+      "Bh3"
+     ],
+     "squares": [
+      "c8",
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "boardCheck": "ok",
+     "fenBank": "r2q1rk1/pppbppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/1RBQ1RK1 b - - 4 9",
+     "boardT": 2602.5,
+     "fen": "r2q1rk1/pppbppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/1RBQ1RK1 b - - 4 9",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2601.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bf5 would force the rook back to a1 and so offer a draw, but the bishop on f5 would be misplaced, because e4 comes with tempo and the knight from f3 can jump to d4 to harass it.",
+     "moves": [
+      "Bf5",
+      "e4",
+      "Nd4"
+     ],
+     "squares": [
+      "f5",
+      "e4",
+      "d4"
+     ],
+     "pieces": [],
+     "boardCheck": "ok",
+     "fenBank": "r2q1rk1/pppbppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/1RBQ1RK1 b - - 4 9",
+     "boardT": 2602.5,
+     "fen": "r2q1rk1/pppbppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/1RBQ1RK1 b - - 4 9",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2601.0
+    }
+   ]
+  },
+  {
+   "i": 175,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The move ...a5 is good because it stops b4, and it encourages White to play b3.",
+     "moves": [
+      "a5",
+      "b4",
+      "b3"
+     ],
+     "squares": [
+      "a5",
+      "b4",
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "a5"
+      }
+     ],
+     "fenBank": "r2q1rk1/1ppbppbp/1n1p1np1/p2P4/2P5/5NP1/PP1NPPBP/1RBQ1RK1 w - - 0 10",
+     "boardT": 2612.5,
+     "fen": "r2q1rk1/1ppbppbp/1n1p1np1/p2P4/2P5/5NP1/PP1NPPBP/1RBQ1RK1 w - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "a5",
+     "t": 2615.5
+    }
+   ]
+  },
+  {
+   "i": 176,
+   "ideas": []
+  },
+  {
+   "i": 177,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The plan continues with ...c6, and later ...e6 can put the heat on White.",
+     "moves": [
+      "c6",
+      "e6"
+     ],
+     "squares": [
+      "c6",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r2q1rk1/1p1bppbp/1npp1np1/p2P4/2P1P3/5NP1/PP1N1PBP/1RBQ1RK1 w - - 0 11",
+     "boardT": 2617.5,
+     "fen": "r2q1rk1/1p1bppbp/1npp1np1/p2P4/2P1P3/5NP1/PP1N1PBP/1RBQ1RK1 w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "c6",
+     "t": 2623.8
+    }
+   ]
+  },
+  {
+   "i": 178,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "...a4 puts the heat on White's queenside pawn chain; if White plays b4, then ...cxd5 follows.",
+     "moves": [
+      "a4",
+      "b4",
+      "cxd5"
+     ],
+     "squares": [
+      "a4",
+      "b4",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p1bppbp/1npp1np1/p2P4/2P1P3/1P3NP1/P2N1PBP/1RBQ1RK1 b - - 0 11",
+     "boardT": 2632.5,
+     "fen": "r2q1rk1/1p1bppbp/1npp1np1/p2P4/2P1P3/1P3NP1/P2N1PBP/1RBQ1RK1 b - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2632.2
+    }
+   ]
+  },
+  {
+   "i": 179,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Black uses pawns to keep poking at White's queenside pawn chain.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "a4"
+      }
+     ],
+     "fenBank": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/P2N1PBP/1RBQ1RK1 w - - 0 12",
+     "boardT": 2642.5,
+     "fen": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/P2N1PBP/1RBQ1RK1 w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2641.5
+    }
+   ]
+  }
+ ]
+}

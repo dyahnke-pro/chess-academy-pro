@@ -1,0 +1,383 @@
+{
+ "moments": [
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Black's check is not dangerous, since White can tuck the king away in the corner.",
+     "moves": [
+      "Qd4"
+     ],
+     "squares": [
+      "d4",
+      "h1"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r4rk1/p1p2p1p/2p5/3p1RpQ/3q4/2NB4/PPP3PP/R5K1 w - - 1 18",
+     "boardT": 677.5,
+     "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 670.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's king is perfectly safe.",
+     "moves": [],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p2p1p/2p5/3p1RpQ/3q4/2NB4/PPP3PP/R5K1 w - - 1 18",
+     "boardT": 677.5,
+     "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 670.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is up two pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p2p1p/2p5/3p1RpQ/3q4/2NB4/PPP3PP/R5K1 w - - 1 18",
+     "boardT": 677.5,
+     "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 670.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White will use the extra pieces to deliver checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p2p1p/2p5/3p1RpQ/3q4/2NB4/PPP3PP/R5K1 w - - 1 18",
+     "boardT": 677.5,
+     "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 670.2
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Kh1 is a nice way to answer the check.",
+     "moves": [
+      "Kh1"
+     ],
+     "squares": [
+      "h1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "h1"
+      }
+     ],
+     "fenBank": "r4rk1/p1p2p1p/2p5/3p1RpQ/3q4/2NB4/PPP3PP/R6K b - - 2 18",
+     "boardT": 682.5,
+     "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 682.7
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The bishop and the queen are both aimed at the h7 pawn.",
+     "moves": [],
+     "squares": [
+      "h7",
+      "d3",
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "r4rk1/p1p2p1p/2p5/3p1RpQ/3q4/2NB4/PPP3PP/R6K b - - 2 18",
+     "boardT": 682.5,
+     "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 682.7
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the rook leaves f5, Qxh7 would be checkmate.",
+     "moves": [
+      "Qxh7"
+     ],
+     "squares": [
+      "f5",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardT": 697.5,
+     "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 697.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The rook on f5 has to move away.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardT": 697.5,
+     "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 697.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The ideal way to move the rook away is with check.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardT": 697.5,
+     "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 697.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After a rook move with check, Black must respond to the check, and White then delivers checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardT": 697.5,
+     "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 697.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The second best move is to move the rook away and attack the queen at the same time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardT": 697.5,
+     "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 697.2
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black could give up the queen instead, and then Rxg5 is literally forced.",
+     "moves": [
+      "Rxg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardT": 717.5,
+     "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 36,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 715.3
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "After Rxg5+, Black must either take the rook or move the king, and then Qxh7 is checkmate.",
+     "moves": [
+      "Rxg5",
+      "Qxh7"
+     ],
+     "squares": [
+      "g5",
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4p/2p2p2/3p2RQ/3q4/2NB4/PPP3PP/R6K b - - 0 19",
+     "boardT": 722.5,
+     "fen": "r4rk1/p1p4p/2p2p2/3p2RQ/3q4/2NB4/PPP3PP/R6K b - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 36,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "boardAdjacentVia": "Rxg5",
+     "t": 735.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He calls the game very instructive because the opponent played well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p4p/2p2p2/3p2RQ/3q4/2NB4/PPP3PP/R6K b - - 0 19",
+     "boardT": 732.5,
+     "fen": "r4rk1/p1p4p/2p5/3p2pQ/3q4/2NB4/PPP3PP/R6K w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 735.0
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": []
+  }
+ ]
+}

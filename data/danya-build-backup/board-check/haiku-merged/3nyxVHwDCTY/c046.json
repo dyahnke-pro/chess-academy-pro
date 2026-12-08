@@ -1,0 +1,262 @@
+{
+ "moments": [
+  {
+   "i": 170,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "d5 is not a principal continuation and is a little premature; White has the cart before the horse, because e5 is no longer needed.",
+     "moves": [
+      "d5",
+      "e5"
+     ],
+     "squares": [
+      "d5",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r1bq1rk1/pppnppbp/3p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 b - - 0 7",
+     "boardT": 2537.5,
+     "fen": "r1bq1rk1/pppnppbp/3p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 b - - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2536.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The drawback of d5 is that the King's Indian bishop becomes very happy, and the pawn on d5 can be chipped away at the right moment with ...c6.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "d5",
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "fenBank": "r1bq1rk1/pppnppbp/3p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 b - - 0 7",
+     "boardT": 2537.5,
+     "fen": "r1bq1rk1/pppnppbp/3p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 b - - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2536.0
+    }
+   ]
+  },
+  {
+   "i": 171,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "Putting the knight on b6 is not usually done in the King's Indian, but here White cannot play b3, so the circumstances are different.",
+     "moves": [
+      "Nb6",
+      "b3"
+     ],
+     "squares": [
+      "b6",
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "r1bq1rk1/ppp1ppbp/1n1p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 w - - 1 8",
+     "boardT": 2557.5,
+     "fen": "r1bq1rk1/ppp1ppbp/1n1p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 w - - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2559.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The idea of moving this knight away, or taking on d5, is on theme.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp1ppbp/1n1p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 w - - 1 8",
+     "boardT": 2557.5,
+     "fen": "r1bq1rk1/ppp1ppbp/1n1p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 w - - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2559.2
+    }
+   ]
+  },
+  {
+   "i": 172,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "It is not so easy for White to defend the d5 pawn.",
+     "moves": [
+      "Nbd2"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r1bq1rk1/ppp1ppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/R1BQ1RK1 b - - 2 8",
+     "boardT": 2577.5,
+     "fen": "r1bq1rk1/ppp1ppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/R1BQ1RK1 b - - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2576.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "After Nbd2 the bishop on c1 is completely locked out, and White still cannot play b3.",
+     "moves": [
+      "Nbd2"
+     ],
+     "squares": [
+      "c1",
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "r1bq1rk1/ppp1ppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/R1BQ1RK1 b - - 2 8",
+     "boardT": 2577.5,
+     "fen": "r1bq1rk1/ppp1ppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/R1BQ1RK1 b - - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2576.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's plan is to prepare ...c6 and fight for total control of the centre.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp1ppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/R1BQ1RK1 b - - 2 8",
+     "boardT": 2577.5,
+     "fen": "r1bq1rk1/ppp1ppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/R1BQ1RK1 b - - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2576.0
+    }
+   ]
+  },
+  {
+   "i": 173,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "...Bd7 is a very logical move.",
+     "moves": [
+      "Bd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r2q1rk1/pppbppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/R1BQ1RK1 w - - 3 9",
+     "boardT": 2582.5,
+     "fen": "r2q1rk1/pppbppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/R1BQ1RK1 w - - 3 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bd7",
+     "t": 2586.8
+    }
+   ]
+  }
+ ]
+}

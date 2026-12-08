@@ -1,0 +1,123 @@
+{
+ "moments": [
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He asks viewers for the best answer here and warns it is a trick question, and the majority pick is dxc4.",
+     "moves": [
+      "dxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1357.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/3P1NB1/BPP1NPPP/R2QK2R b KQkq - 1 14",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardLine": [
+      "Ba2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1356.4
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bishop to d6 carries no threat, so White can take on d5 and Black's pawn chain collapses.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6",
+      "d5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1387.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/4p3/Ppp1p3/3P1NB1/BPP1NPPP/R2QK2R w KQkq - 0 15",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardLine": [
+      "Ba2",
+      "dxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1387.8
+    },
+    {
+     "kind": "other-game",
+     "about": "try",
+     "text": "Taking on c4 transposes to the position that could have come up in the game.",
+     "moves": [
+      "dxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1387.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/4p3/Ppp1p3/3P1NB1/BPP1NPPP/R2QK2R w KQkq - 0 15",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardLine": [
+      "Ba2",
+      "dxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1387.8
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In the game White took on c4 and then gave up the bishop; had White dropped it back, Black would have taken on e4.",
+     "moves": [
+      "Bxc4"
+     ],
+     "squares": [
+      "c4",
+      "e4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 1387.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/4p3/Ppp1p3/3P1NB1/BPP1NPPP/R2QK2R w KQkq - 0 15",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardLine": [
+      "Ba2",
+      "dxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1387.8
+    }
+   ]
+  }
+ ]
+}

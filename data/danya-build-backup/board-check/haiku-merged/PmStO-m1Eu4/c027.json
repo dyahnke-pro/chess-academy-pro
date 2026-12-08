@@ -1,0 +1,104 @@
+{
+ "moments": [
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Queen to g6 threatens a queen trade, which is very good if Black wins a piece.",
+     "moves": [
+      "Qg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 5 22",
+     "boardT": 1717.5,
+     "fen": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b - - 1 23",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1718.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Qg6 he sees no clear response for White.",
+     "moves": [
+      "Qg6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 5 22",
+     "boardT": 1717.5,
+     "fen": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b - - 1 23",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1718.0
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Humans have no chance in positions like this; you just have to play better than your opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 5 22",
+     "boardT": 1742.5,
+     "fen": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1743.7
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "C3 is a one-move threat.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 5 22",
+     "boardT": 1742.5,
+     "fen": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1743.7
+    }
+   ]
+  }
+ ]
+}

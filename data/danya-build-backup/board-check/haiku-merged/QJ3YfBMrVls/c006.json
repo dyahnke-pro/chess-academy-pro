@@ -1,0 +1,263 @@
+{
+ "moments": [
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qd2 is played; Nf5 would also be fine.",
+     "moves": [
+      "Qd2",
+      "Nf5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
+     "boardT": 342.5,
+     "fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 342.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Giving up e4 is acceptable, and taking on h6 is good.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "e4",
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
+     "boardT": 342.5,
+     "fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 342.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The queen should be used only for the biggest tasks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
+     "boardT": 342.5,
+     "fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 342.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "After Bxh6 the queen lands on h6, a big task for it.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
+     "boardT": 342.5,
+     "fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 342.2
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The knights defend the central pawns now, and can attack once the kingside opens.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
+     "boardT": 367.5,
+     "fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 365.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He plans to talk about kinetic and potential energy later.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
+     "boardT": 367.5,
+     "fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 365.8
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": []
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bxh6 takes on h6.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r3r1k1/bbpq1pp1/p1np1n1B/1p6/3PP3/1B3NNP/PP1Q1PP1/R3R1K1 b - - 0 17",
+     "boardT": 377.5,
+     "fen": "r3r1k1/bbpq1pp1/p1np1n1B/1p6/3PP3/1B3NNP/PP1Q1PP1/R3R1K1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bxh6",
+     "t": 380.5
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's king is busted and wide open after the queen takes on h6.",
+     "moves": [
+      "Qxh6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/bbpq1p2/p1np1n1Q/1p6/3PP3/1B3NNP/PP3PP1/R3R1K1 b - - 0 18",
+     "boardT": 382.5,
+     "fen": "r3r1k1/bbpq1p2/p1np1n1Q/1p6/3PP3/1B3NNP/PP3PP1/R3R1K1 b - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 384.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The knight to f5 comes next.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r3r1k1/bbpq1p2/p1np1n1Q/1p6/3PP3/1B3NNP/PP3PP1/R3R1K1 b - - 0 18",
+     "boardT": 382.5,
+     "fen": "r3r1k1/bbpq1p2/p1np1n1Q/1p6/3PP3/1B3NNP/PP3PP1/R3R1K1 b - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 384.8
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Nf5 is going to be incredibly strong.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r3r1k1/bbpq1p1n/p1np3Q/1p6/3PP3/1B3NNP/PP3PP1/R3R1K1 w - - 1 19",
+     "boardT": 387.5,
+     "fen": "r3r1k1/bbpq1p1n/p1np3Q/1p6/3PP3/1B3NNP/PP3PP1/R3R1K1 w - - 1 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 37,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Nf5",
+     "t": 387.8
+    }
+   ]
+  }
+ ]
+}

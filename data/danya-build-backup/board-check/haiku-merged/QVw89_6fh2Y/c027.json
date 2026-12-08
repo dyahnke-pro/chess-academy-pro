@@ -1,0 +1,291 @@
+{
+ "moments": [
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black is threatening queen takes c4.",
+     "moves": [
+      "Qxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PP1QPP1/R4RK1 b - - 4 18",
+     "boardT": 1267.5,
+     "fen": "3r1r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PP1QPP1/R4RK1 b - - 4 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1268.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Shifting the queen to e2 also stops Nh5.",
+     "moves": [
+      "Qe2",
+      "Nh5"
+     ],
+     "squares": [
+      "e2",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PP1QPP1/R4RK1 b - - 4 18",
+     "boardT": 1267.5,
+     "fen": "3r1r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PP1QPP1/R4RK1 b - - 4 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1268.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The opponent has no moves; they are stuck.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PP1QPP1/R4RK1 b - - 4 18",
+     "boardT": 1267.5,
+     "fen": "3r1r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PP1QPP1/R4RK1 b - - 4 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1268.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Opening the a-file is the next step.",
+     "moves": [
+      "axb5"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PP1QPP1/R4RK1 b - - 4 18",
+     "boardT": 1272.5,
+     "fen": "3r1r2/4b1pk/p1p1qn1p/1pp5/P1N1P3/2NP3P/1PP1QPP1/R4RK1 w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1268.6
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After the a-file opens, the next step is a drop.",
+     "moves": [],
+     "squares": [
+      "a-file"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p1p1qn1p/1pp5/P1N1P3/2NP3P/1PP1QPP1/R4RK1 w - - 0 19",
+     "boardT": 1277.5,
+     "fen": "3r1r2/4b1pk/p1p1qn1p/1Pp5/2N1P3/2NP3P/1PP1QPP1/R4RK1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1278.5
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Ne3 places the knights nicely.",
+     "moves": [
+      "Ne3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p1p1qn1p/1Pp5/2N1P3/2NP3P/1PP1QPP1/R4RK1 b - - 0 19",
+     "boardT": 1277.5,
+     "fen": "3r1r2/4b1pk/p1p1qn1p/1Pp5/2N1P3/2NP3P/1PP1QPP1/R4RK1 b - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1281.7
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "pawn-break",
+     "about": "try",
+     "text": "Black's b4 break is coming, and White must face it.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p3qn1p/1pp5/2N1P3/2NP3P/1PP1QPP1/R4RK1 w - - 0 20",
+     "boardT": 1282.5,
+     "fen": "3r1r2/4b1pk/p3qn1p/1pp5/4P3/2NPN2P/1PP1QPP1/R4RK1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1284.5
+    }
+   ]
+  },
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "board",
+     "text": "Notice that the queens are aligned, so be careful.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p3qn1p/1pp5/4P3/2NPN2P/1PP1QPP1/R4RK1 b - - 1 20",
+     "boardT": 1287.5,
+     "fen": "3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1288.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Be careful with Nd5.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p3qn1p/1pp5/4P3/2NPN2P/1PP1QPP1/R4RK1 b - - 1 20",
+     "boardT": 1287.5,
+     "fen": "3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1288.6
+    }
+   ]
+  },
+  {
+   "i": 134,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Rxd5 is a classic trick, but he calls it clear desperation.",
+     "moves": [
+      "Rxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w - - 0 21",
+     "boardT": 1297.5,
+     "fen": "3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1298.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White can simply take this pawn, and the threat is not scary.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w - - 0 21",
+     "boardT": 1297.5,
+     "fen": "3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1298.3
+    }
+   ]
+  }
+ ]
+}

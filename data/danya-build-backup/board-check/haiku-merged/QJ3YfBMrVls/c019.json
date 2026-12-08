@@ -1,0 +1,199 @@
+{
+ "moments": [
+  {
+   "i": 98,
+   "ideas": []
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The streamer, playing Black, is sacrificing a knight here and will not let White get away with it.",
+     "moves": [
+      "Bxg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r2q1rk1/pp2bppp/2n5/2pp4/6b1/P1NP1N2/BPP2P2/R1BQ1RK1 w - - 0 13",
+     "boardT": 827.5,
+     "fen": "r2q1rk1/pp2bppp/2n2n2/2pp3b/6P1/P1NP1N1P/BPP2P2/R1BQ1RK1 b - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 828.5
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The attack is probably unsound, but the king and the pin are the points to watch.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp2bppp/2n5/2pp4/5Bb1/P1NP1N2/BPP2P2/R2Q1RK1 b - - 1 13",
+     "boardT": 837.5,
+     "fen": "r2q1rk1/pp2bppp/2n5/2pp4/5Bb1/P1NP1N2/BPP2P2/R2Q1RK1 b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 839.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not throw pieces at the king at random; attack in an orderly way.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp2bppp/2n5/2pp4/5Bb1/P1NP1N2/BPP2P2/R2Q1RK1 b - - 1 13",
+     "boardT": 837.5,
+     "fen": "r2q1rk1/pp2bppp/2n5/2pp4/5Bb1/P1NP1N2/BPP2P2/R2Q1RK1 b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 839.8
+    }
+   ]
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Bxd5 would both capture and defend the knight, he says.",
+     "moves": [
+      "Bxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "a2"
+      }
+     ],
+     "fenBank": "r2q1rk1/pp2bppp/8/2pp4/3n1Bb1/P1NP1N2/BPP2P2/R2Q1RK1 w - - 2 14",
+     "boardT": 852.5,
+     "fen": "r2q1rk1/pp2bppp/2n5/2pp4/5Bb1/P1NP1N2/BPP2P2/R2Q1RK1 b - - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 852.2
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The tension on the opponent's knight is currency to turn into an advantage.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r2q1rk1/pp2bppp/8/2pp4/3n1Bb1/P1NP1N2/BPP2PK1/R2Q1R2 b - - 3 14",
+     "boardT": 867.5,
+     "fen": "r2q1rk1/pp2bppp/8/2pp4/3n1Bb1/P1NP1N2/BPP2P2/R2Q1RK1 w - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 865.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bxd5 would have defended the knight; Kg2 is a big mistake, he says.",
+     "moves": [
+      "Bxd5",
+      "Kg2"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp2bppp/8/2pp4/3n1Bb1/P1NP1N2/BPP2PK1/R2Q1R2 b - - 3 14",
+     "boardT": 867.5,
+     "fen": "r2q1rk1/pp2bppp/8/2pp4/3n1Bb1/P1NP1N2/BPP2PK1/R2Q1R2 b - - 3 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Kg2",
+     "t": 865.8
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Turn the attack into a material advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp2bppp/8/2pp4/3n1B2/P1NP1b2/BPP2PK1/R2Q1R2 w - - 0 15",
+     "boardT": 877.5,
+     "fen": "r2q1rk1/pp2bppp/8/2pp4/3n1Bb1/P1NP1N2/BPP2PK1/R2Q1R2 b - - 3 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 876.4
+    }
+   ]
+  }
+ ]
+}

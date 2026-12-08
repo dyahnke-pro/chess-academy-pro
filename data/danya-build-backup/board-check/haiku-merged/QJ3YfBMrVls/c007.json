@@ -1,0 +1,171 @@
+{
+ "moments": [
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black has no defence to checkmate and must give up the queen.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/bbpq1p1n/p1np3Q/1p3N2/3PP3/1B3N1P/PP3PP1/R3R1K1 b - - 2 19",
+     "boardT": 397.5,
+     "fen": "r3r1k1/bbpq1p1n/p1np3Q/1p3N2/3PP3/1B3N1P/PP3PP1/R3R1K1 b - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 399.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Prepare slowly and attack fast; good preparation makes the attack easy.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/bbpq1p1n/p1np3Q/1p3N2/3PP3/1B3N1P/PP3PP1/R3R1K1 b - - 2 19",
+     "boardT": 397.5,
+     "fen": "r3r1k1/bbpq1p1n/p1np3Q/1p3N2/3PP3/1B3N1P/PP3PP1/R3R1K1 b - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 399.0
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Asks what an even better preparation for Qg7 would have been.",
+     "moves": [
+      "Qg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "r3r1k1/bbpq1p1n/p1np3Q/1p6/3PP3/1B3NNP/PP3PP1/R3R1K1 w - - 1 19",
+     "boardT": 412.5,
+     "fen": "r3r1k1/bbp2p1n/p1np3Q/1p3q2/3PP3/1B3N1P/PP3PP1/R3R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 411.0
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "A better preparation would not have let Black give up the queen.",
+     "moves": [
+      "Qxf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r3r1k1/bbp2p1n/p1np3Q/1p3q2/3PP3/1B3N1P/PP3PP1/R3R1K1 w - - 0 20",
+     "boardT": 417.5,
+     "fen": "r3r1k1/bbpq1p1n/p1np3Q/1p6/3PP3/1B3NNP/PP3PP1/R3R1K1 w - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 414.5
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": []
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nh5 would have been even better than Nf5.",
+     "moves": [
+      "Nh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "r3r1k1/bbp2p1n/p1np3Q/1p3q2/3PP3/1B3N1P/PP3PP1/R3R1K1 w - - 0 20",
+     "boardT": 432.5,
+     "fen": "r3r1k1/bbp2p1n/p1np3Q/1p3P2/3P4/1B3N1P/PP3PP1/R3R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 432.0
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "exf5 is more precise, but it does not matter much.",
+     "moves": [
+      "exf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r3r1k1/bbp2p1n/p1np3Q/1p3P2/3P4/1B3N1P/PP3PP1/R3R1K1 b - - 0 20",
+     "boardT": 432.5,
+     "fen": "r3r1k1/bbp2p1n/p1np3Q/1p3P2/3P4/1B3N1P/PP3PP1/R3R1K1 b - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 433.8
+    }
+   ]
+  }
+ ]
+}

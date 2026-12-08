@@ -1,0 +1,357 @@
+{
+ "moments": [
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "This is the Scandinavian, and Qd8 is one of the viable continuations.",
+     "moves": [
+      "Qd8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp1pppp/8/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 1047.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qd8",
+     "t": 1048.8
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He thinks John Bartholomew recommends Qd8.",
+     "moves": [
+      "Qd8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp1pppp/8/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 1047.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qd8",
+     "t": 1048.8
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The traditional main move is Qa5.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp1pppp/8/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 1047.5,
+     "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1048.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Qd8 is a nondescript move; Black accepts White's development lead but is solid and not losing if treated correctly.",
+     "moves": [
+      "Qd8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp1pppp/8/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 1047.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qd8",
+     "t": 1048.8
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He talked about Black's options in the first Scandy game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp1pppp/8/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 1047.5,
+     "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1048.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Our method against Qd8 is exactly the same as against Qa5.",
+     "moves": [
+      "Qd8",
+      "Qa5"
+     ],
+     "squares": [
+      "d8",
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp1pppp/8/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 1047.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qd8",
+     "t": 1048.8
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Our response is d4, the same as against Qa5.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp1pppp/8/8/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 1067.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "d4",
+     "t": 1066.4
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The first step is to control the centre with the pawn on d4.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp1pppp/2n5/8/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+     "boardT": 1067.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1076.9
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The second step is to quickly and efficiently develop the minor pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp1pppp/2n5/8/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+     "boardT": 1077.5,
+     "fen": "r1bqkbnr/ppp1pppp/2n5/8/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1076.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nc6 is already a pretty bad move.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp1pppp/2n5/8/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+     "boardT": 1067.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1076.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "d5 is tempting, but it runs into Ne5.",
+     "moves": [
+      "d5",
+      "Ne5"
+     ],
+     "squares": [
+      "d5",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp1pppp/2n5/8/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+     "boardT": 1077.5,
+     "fen": "r1bqkbnr/ppp1pppp/2n5/8/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1076.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Pushing a pawn in the centre usually gives away a retreating square.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp1pppp/2n5/8/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+     "boardT": 1077.5,
+     "fen": "r1bqkbnr/ppp1pppp/2n5/8/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1076.9
+    }
+   ]
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Bf4 with tempo, Ng6 drops back and we can drop back to g3.",
+     "moves": [
+      "Bf4",
+      "Ng6",
+      "Bg3"
+     ],
+     "squares": [
+      "f4",
+      "g6",
+      "g3"
+     ],
+     "pieces": [],
+     "boardCheck": "ok",
+     "fenBank": "r1bqkbnr/ppp1pppp/2n5/8/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+     "boardT": 1097.5,
+     "fen": "r1bqkbnr/ppp1pppp/2n5/8/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1095.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White is better.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp1pppp/2n5/8/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+     "boardT": 1097.5,
+     "fen": "r1bqkbnr/ppp1pppp/2n5/8/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1095.4
+    }
+   ]
+  }
+ ]
+}

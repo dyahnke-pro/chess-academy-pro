@@ -1,0 +1,309 @@
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's d5 counter-attacks White's bishop on c4.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d5"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardT": 352.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d5",
+     "t": 362.9
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Distracting the king from the queen is a theme he will come back to.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardT": 362.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 362.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black's position would have been ruined regardless of taking the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardT": 362.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 362.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Taking is generally right here because it opens up the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardT": 362.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 362.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "There is a better way of taking than the obvious capture, and a viewer found it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardT": 362.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 362.9
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bg5 is the better way of taking the knight.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardT": 382.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 381.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Conceptually, the move is the bishop to g5.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardT": 382.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 381.6
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White should take the knight, and do it with the bishop.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "r1bqkb1r/p1p2p1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 1 9",
+     "boardT": 402.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 17,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 400.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bxf6 would fork Black's queen on d8 and rook on h8.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [
+      "f6",
+      "d8",
+      "h8"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/p1p2p1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 1 9",
+     "boardT": 402.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 17,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 400.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes the bishop, White can take the knight straight away.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/p1p2p1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 1 9",
+     "boardT": 402.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 17,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 400.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "White can take the queen first, and then the bishop forks a rook.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/p1p2p1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 1 9",
+     "boardT": 402.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 17,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 400.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Take the knight when the opponent is less developed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/p1p2p1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 1 9",
+     "boardT": 402.5,
+     "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 17,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 400.8
+    }
+   ]
+  }
+ ]
+}

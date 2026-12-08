@@ -1,0 +1,254 @@
+{
+ "moments": [
+  {
+   "i": 135,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Knight takes c4 is not the forced only move; you can also go knight to d7.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2742.5,
+     "fen": "r4rk1/2q1bppp/pp1ppn2/8/P1BQN3/4B2P/1PP2PP1/R2R2K1 b - - 0 16",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardLine": [
+      "Ne5",
+      "Nc4",
+      "Nxc4",
+      "Bxc4",
+      "Bb7",
+      "Be3",
+      "Bxe4",
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2741.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to b4 is super cool.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2742.5,
+     "fen": "r4rk1/2q1bppp/pp1ppn2/8/P1BQN3/4B2P/1PP2PP1/R2R2K1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardLine": [
+      "Ne5",
+      "Nc4",
+      "Nxc4",
+      "Bxc4",
+      "Bb7",
+      "Be3",
+      "Bxe4",
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2741.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White can give the bishop up for two pawns and be up a pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2742.5,
+     "fen": "r4rk1/2q1bppp/pp1ppn2/8/P1BQN3/4B2P/1PP2PP1/R2R2K1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardLine": [
+      "Ne5",
+      "Nc4",
+      "Nxc4",
+      "Bxc4",
+      "Bb7",
+      "Be3",
+      "Bxe4",
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2741.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Play d5 immediately: if White takes, you take back and two pieces are hanging.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2742.5,
+     "fen": "r4rk1/2q1bppp/pp1ppn2/8/P1BQN3/4B2P/1PP2PP1/R2R2K1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardLine": [
+      "Ne5",
+      "Nc4",
+      "Nxc4",
+      "Bxc4",
+      "Bb7",
+      "Be3",
+      "Bxe4",
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2741.4
+    }
+   ]
+  },
+  {
+   "i": 136,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is slightly better, because you can recapture with the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2772.5,
+     "fen": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P2QPP2/2N4P/1PPN2P1/R1BR1BK1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardLine": [
+      "Ne5",
+      "f4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2774.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "A lower-rated player would reject g5 because of f4.",
+     "moves": [
+      "g5",
+      "f4"
+     ],
+     "squares": [
+      "g5",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2772.5,
+     "fen": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P2QPP2/2N4P/1PPN2P1/R1BR1BK1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardLine": [
+      "Ne5",
+      "f4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2774.1
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "F4 is an incredibly weakening move.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2762.5,
+     "fen": "r4rk1/2q1bppp/pp2pN2/3p4/P1BQ4/4B2P/1PP2PP1/R2R2K1 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardLine": [
+      "Ne5",
+      "Nc4",
+      "Nxc4",
+      "Bxc4",
+      "Bb7",
+      "Be3",
+      "Bxe4",
+      "Nxe4",
+      "d5",
+      "Nxf6+"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2774.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A retreating move is not always bad, even though people feel disgusted by it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 2772.5,
+     "fen": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P2QPP2/2N4P/1PPN2P1/R1BR1BK1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "boardLine": [
+      "Ne5",
+      "f4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2774.1
+    }
+   ]
+  }
+ ]
+}

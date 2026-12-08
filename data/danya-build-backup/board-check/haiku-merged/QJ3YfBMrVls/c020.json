@@ -1,0 +1,120 @@
+{
+ "moments": [
+  {
+   "i": 104,
+   "ideas": []
+  },
+  {
+   "i": 105,
+   "ideas": []
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A bishop capture on f3 forks the queen, with the knight defending the bishop.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r2q1rk1/pp2bppp/8/2pp4/5B2/P1NP1K2/BPP2P2/R4R2 b - - 0 16",
+     "boardT": 877.5,
+     "fen": "r2q1rk1/pp2bppp/8/2pp4/3n1Bb1/P1NP1N2/BPP2PK1/R2Q1R2 b - - 3 14",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 888.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The material picture is a queen for two pieces, with pawns on top.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp2bppp/8/2pp4/5B2/P1NP1K2/BPP2P2/R4R2 b - - 0 16",
+     "boardT": 887.5,
+     "fen": "r2q1rk1/pp2bppp/8/2pp4/5B2/P1NP1K2/BPP2P2/R4R2 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 888.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Remove the last defender around the king, which is the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "r2q1rk1/pp2bppp/8/2pp4/5B2/P1NP1K2/BPP2P2/R4R2 b - - 0 16",
+     "boardT": 887.5,
+     "fen": "r2q1rk1/pp2bppp/8/2pp4/5B2/P1NP1K2/BPP2P2/R4R2 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 888.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black probably cannot hold this pawn, but he accepts that.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2q1rk1/pp2bppp/8/2pp4/5B2/P1NP1K2/BPP2P2/R4R2 b - - 0 16",
+     "boardT": 887.5,
+     "fen": "r2q1rk1/pp2bppp/8/2pp4/5B2/P1NP1K2/BPP2P2/R4R2 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 888.5
+    }
+   ]
+  },
+  {
+   "i": 107,
+   "ideas": []
+  },
+  {
+   "i": 108,
+   "ideas": []
+  },
+  {
+   "i": 109,
+   "ideas": []
+  }
+ ]
+}

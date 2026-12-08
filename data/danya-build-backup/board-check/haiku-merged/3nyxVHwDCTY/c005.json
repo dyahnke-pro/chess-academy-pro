@@ -1,0 +1,262 @@
+{
+ "moments": [
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "With the centre closed, Black has no rush to move the king out of the middle.",
+     "moves": [],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+     "boardT": 327.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 331.9
+    },
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Black's pawn structure is very solid, and nothing can really happen to it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+     "boardT": 327.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 331.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's next idea is the bishop going to b7.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+     "boardT": 327.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 331.9
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White's a4 hits the pawn on b5.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+     "boardT": 327.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 331.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He calls White's a4 another non-threatening move.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+     "boardT": 327.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 331.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black answers a4 with b4, pushing the knight away.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4",
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+     "boardT": 327.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 331.9
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black can play the straightforward bishop move to e7, or something more ambitious.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/P3P3/1BNP1N2/1PPB1PPP/R2QK2R b KQkq - 0 10",
+     "boardT": 352.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 351.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He feels White's play has been very passive.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/P3P3/1BNP1N2/1PPB1PPP/R2QK2R b KQkq - 0 10",
+     "boardT": 352.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 351.7
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White's pieces are bunched up on the first two or three ranks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1BNP1N2/1PPB1PPP/R2QK2R w KQkq - 0 11",
+     "boardT": 362.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 360.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black should look for something more ambitious than the bishop move to e7.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1BNP1N2/1PPB1PPP/R2QK2R w KQkq - 0 11",
+     "boardT": 362.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 360.6
+    }
+   ]
+  }
+ ]
+}

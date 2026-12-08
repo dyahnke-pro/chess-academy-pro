@@ -1,0 +1,207 @@
+{
+ "moments": [
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Improving the bishop also opens a path to the a4 pawn.",
+     "moves": [],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b - - 5 30",
+     "boardT": 2057.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 6 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2056.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not forget any of White's weaknesses; attack them all.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b - - 5 30",
+     "boardT": 2057.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 6 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2056.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Rook to a8 is a great move, and it allows the knight to c7, which he says does nothing.",
+     "moves": [],
+     "squares": [
+      "a8",
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b - - 5 30",
+     "boardT": 2057.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 6 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2056.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Taking on a4 is the idea, and he thinks Black wins.",
+     "moves": [],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b - - 5 30",
+     "boardT": 2057.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 6 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2056.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is now starting to make serious progress in this fight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b - - 5 30",
+     "boardT": 2057.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 6 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2056.9
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Knight to d6 is a one-move threat from the opponent, a great attempt at activity.",
+     "moves": [
+      "Nd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b - - 5 30",
+     "boardT": 2072.5,
+     "fen": "r4n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 w - - 7 36",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 70,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2077.1
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The professional reaction is not to take the knight, but to play bishop to c6.",
+     "moves": [],
+     "squares": [
+      "c6",
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 w - - 6 31",
+     "boardT": 2092.5,
+     "fen": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 w - - 9 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2091.3
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop controls the d7 square.",
+     "moves": [],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 b - - 0 31",
+     "boardT": 2097.5,
+     "fen": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 w - - 9 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2098.1
+    }
+   ]
+  }
+ ]
+}

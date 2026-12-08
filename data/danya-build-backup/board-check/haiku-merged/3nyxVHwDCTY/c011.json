@@ -1,0 +1,204 @@
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Taking the knight on e2 stops White castling kingside, and the king stays stranded in the centre.",
+     "moves": [
+      "Qxe2"
+     ],
+     "squares": [
+      "e2",
+      "g1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "r3kb1r/1b3ppp/p4n2/4N3/Pp2q3/8/1PP1NPPP/R2QK2R w KQkq - 0 18",
+     "boardT": 667.5,
+     "fen": "3rkb1r/1b3ppp/p4n2/8/Pp2q3/5N2/1PP1NPPP/R2QK2R w KQk - 2 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 667.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After a rook to e1, the queen and king could be pinned, so White's castling has a catch.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1b3ppp/p4n2/4N3/Pp2q3/8/1PP1NPPP/R2QK2R w KQkq - 0 18",
+     "boardT": 667.5,
+     "fen": "3rkb1r/1b3ppp/p4n2/8/Pp2q3/5N2/1PP1NPPP/R2QK2R w KQk - 2 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 667.7
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "There is a simple-looking prevention move that stops the pin, and he has already planned it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/1b3ppp/p4n2/4N3/Pp2q3/8/1PP1NPPP/R2QK2R w KQkq - 0 18",
+     "boardT": 667.5,
+     "fen": "3rkb1r/1b3ppp/p4n2/8/Pp2q3/5N2/1PP1NPPP/R2QK2R w KQk - 2 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 667.7
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The idea behind this is closer to type two prophylaxis.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/1b3ppp/p4n2/4N3/Pp2q3/8/1PP1NPPP/R2QK2R w KQkq - 0 18",
+     "boardT": 687.5,
+     "fen": "3rkb1r/1b3ppp/p4n2/8/Pp2q3/5N2/1PP1NPPP/R1Q1K2R b KQk - 3 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 686.0
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bishop to e7 is excellent, but he is looking for something stronger.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1b3ppp/p4n2/8/Pp2q3/5N2/1PP1NPPP/R2QK2R b KQkq - 1 18",
+     "boardT": 697.5,
+     "fen": "3rkb1r/1b3ppp/p4n2/8/Pp2q3/5N2/1PP1NPPP/R1Q1K2R b KQk - 3 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 696.8
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bishop to c5 is even more accurate than Bishop to e7, and he finds it hard to explain why it works.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "3rkb1r/1b3ppp/p4n2/8/Pp2q3/5N2/1PP1NPPP/R2QK2R w KQk - 2 19",
+     "boardT": 707.5,
+     "fen": "3rkb1r/1b3ppp/p4n2/8/Pp2q3/5N2/1PP1NPPP/R1Q1K2R b KQk - 3 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 709.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "In his line White castles, Black takes on c2, White plays Re1, and Black takes on f2 with check, which removes the rook.",
+     "moves": [
+      "O-O",
+      "Qxc2",
+      "Re1",
+      "Bxf2+"
+     ],
+     "squares": [
+      "g1",
+      "c2",
+      "e1",
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "3rkb1r/1b3ppp/p4n2/8/Pp2q3/5N2/1PP1NPPP/R2QK2R w KQk - 2 19",
+     "boardT": 707.5,
+     "fen": "3rkb1r/1b3ppp/p4n2/8/Pp2q3/5N2/1PP1NPPP/R1Q1K2R b KQk - 3 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 709.0
+    }
+   ]
+  }
+ ]
+}

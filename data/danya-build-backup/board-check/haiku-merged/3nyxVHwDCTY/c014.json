@@ -1,0 +1,91 @@
+{
+ "moments": [
+  {
+   "i": 58,
+   "ideas": []
+  },
+  {
+   "i": 59,
+   "ideas": []
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He describes the position as peaceful.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r3r/3k1ppp/p4n2/8/Pp6/5P2/1PP4P/4R2K w - - 1 26",
+     "boardT": 807.5,
+     "fen": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 807.2
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": []
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The opponent did not seem to go badly wrong, but once the centre opens, things change.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r3r/2k2ppp/p4n2/8/Pp6/5P2/1PP4P/3R3K w - - 3 27",
+     "boardT": 812.5,
+     "fen": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 810.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Once the center opens up, things change.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "3r3r/2k2ppp/p4n2/8/Pp6/5P2/1PP4P/3R3K w - - 3 27",
+     "boardT": 812.5,
+     "fen": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 810.1
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": []
+  }
+ ]
+}

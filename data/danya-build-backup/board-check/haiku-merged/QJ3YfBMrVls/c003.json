@@ -1,0 +1,280 @@
+{
+ "moments": [
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c3 is there to prepare d4, which he cannot play yet.",
+     "moves": [
+      "c3",
+      "d4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2pp1pp1/p1n2n1p/1pb1p3/4P3/1BPP1N2/PP1N1PPP/R1BQ1RK1 w - - 0 9",
+     "boardT": 177.5,
+     "fen": "r1bq1rk1/2pp1pp1/p1n2n1p/1pb1p3/4P3/1BPP1N2/PP1N1PPP/R1BQ1RK1 w - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 176.8
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Re1 is a typical maneuver that Ruy Lopez players will know.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2pp1pp1/p1n2n1p/1pb1p3/4P3/1BPP1N2/PP1N1PPP/R1BQR1K1 b - - 1 9",
+     "boardT": 182.5,
+     "fen": "r1bq1rk1/2pp1pp1/p1n2n1p/1pb1p3/4P3/1BPP1N2/PP1N1PPP/R1BQR1K1 b - - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 185.0
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The knight on d2 is going to go to g3.",
+     "moves": [],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r1bq1rk1/2p2pp1/p1np1n1p/1pb1p3/4P3/1BPP1N2/PP1N1PPP/R1BQR1K1 w - - 0 10",
+     "boardT": 187.5,
+     "fen": "r1bq1rk1/2p2pp1/p1np1n1p/1pb1p3/4P3/1BPP1N2/PP1N1PPP/R1BQR1K1 w - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 188.8
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Nf1 gives the knight access to a square he is pointing at.",
+     "moves": [
+      "Nf1"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2p2pp1/p1np1n1p/1pb1p3/4P3/1BPP1N2/PP3PPP/R1BQRNK1 b - - 1 10",
+     "boardT": 192.5,
+     "fen": "r1bq1rk1/2p2pp1/p1np1n1p/1pb1p3/4P3/1BPP1N2/PP3PPP/R1BQRNK1 b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 192.5
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "f5 is an incredibly strong square for the knight, though not immediately.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/4P1n1/1BPP1N2/PP3PPP/R1BQRNK1 w - - 2 11",
+     "boardT": 207.5,
+     "fen": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/4P1n1/1BPP1N2/PP3PPP/R1BQRNK1 w - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 206.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Nf5 would threaten, but the bishop on c8 covers that square.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/4P1n1/1BPP1N2/PP3PPP/R1BQRNK1 w - - 2 11",
+     "boardT": 207.5,
+     "fen": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/4P1n1/1BPP1N2/PP3PPP/R1BQRNK1 w - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 206.2
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black's Ng4 must be answered efficiently, using the Italian's second idea.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/4P1n1/1BPP1N2/PP3PPP/R1BQRNK1 w - - 2 11",
+     "boardT": 192.5,
+     "fen": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/4P1n1/1BPP1N2/PP3PPP/R1BQRNK1 w - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ng4",
+     "t": 206.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This shows how flexible and resilient the Italian is.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/4P1n1/1BPP1N2/PP3PPP/R1BQRNK1 w - - 2 11",
+     "boardT": 207.5,
+     "fen": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/4P1n1/1BPP1N2/PP3PPP/R1BQRNK1 w - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 206.2
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "d4 hits the bishop on c5 with tempo.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/3PP1n1/1BP2N2/PP3PPP/R1BQRNK1 b - - 0 11",
+     "boardT": 217.5,
+     "fen": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/3PP1n1/1BP2N2/PP3PPP/R1BQRNK1 b - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "d4",
+     "t": 222.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The move under discussion is useless; h3 would be more productive.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/3PP1n1/1BP2N2/PP3PPP/R1BQRNK1 b - - 0 11",
+     "boardT": 222.5,
+     "fen": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/3PP1n1/1BP2N2/PP3PPP/R1BQRNK1 b - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 222.0
+    }
+   ]
+  }
+ ]
+}

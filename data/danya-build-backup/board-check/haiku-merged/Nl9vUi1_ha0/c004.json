@@ -1,0 +1,285 @@
+{
+ "moments": [
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Qg6 creates the threat of Qxg3.",
+     "moves": [
+      "Qg6",
+      "Qxg3"
+     ],
+     "squares": [
+      "g6",
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 w - - 4 12",
+     "boardT": 247.5,
+     "fen": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 w - - 4 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qg6",
+     "t": 263.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "There is a resource: the king and queen cannot both be forked, and the forking square is reachable for the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 w - - 4 12",
+     "boardT": 262.5,
+     "fen": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 w - - 4 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 263.5
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Put on your tactical thinking cap and look for forking squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 w - - 4 12",
+     "boardT": 262.5,
+     "fen": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 w - - 4 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 263.5
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the knight on c6 can be deflected, it is basically a win.",
+     "moves": [],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 w - - 4 12",
+     "boardT": 292.5,
+     "fen": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 w - - 4 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 290.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxc5 does not work, because Black recaptures with the pawn.",
+     "moves": [
+      "Nxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "boardCheck": "ok",
+     "fenBank": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 w - - 4 12",
+     "boardT": 292.5,
+     "fen": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 w - - 4 12",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 290.5
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He has a perfect illustration for b4.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/1P2P3/3P1NPP/P1PQ1PB1/R4RK1 b - - 0 12",
+     "boardT": 302.5,
+     "fen": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/1P2P3/3P1NPP/P1PQ1PB1/R4RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "b4",
+     "t": 305.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "b4 is a move White can play here.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "b4"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/1P2P3/3P1NPP/P1PQ1PB1/R4RK1 b - - 0 12",
+     "boardT": 302.5,
+     "fen": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/1P2P3/3P1NPP/P1PQ1PB1/R4RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "b4",
+     "t": 305.5
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "The opponent's Bb6 is the illustration he means.",
+     "moves": [
+      "Bb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1b2rk1/ppp2p1p/1bnp2qp/3Np3/1P2P3/3P1NPP/P1PQ1PB1/R4RK1 w - - 1 13",
+     "boardT": 307.5,
+     "fen": "r1b2rk1/ppp2p1p/1bnp2qp/3Np3/1P2P3/3P1NPP/P1PQ1PB1/R4RK1 w - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 307.8
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "The opponent is completely unsuspecting and does not see what is coming.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "r1b2rk1/ppp2p1p/1bnp2qp/1P1Np3/4P3/3P1NPP/P1PQ1PB1/R4RK1 b - - 0 13",
+     "boardT": 307.5,
+     "fen": "r1b2rk1/ppp2p1p/1bnp2qp/1P1Np3/4P3/3P1NPP/P1PQ1PB1/R4RK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "b5",
+     "t": 310.0
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "The opponent seems to sense that something is wrong.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "r1b2rk1/ppp2p1p/1b1p2qp/1P1Np3/3nP3/3P1NPP/P1PQ1PB1/R4RK1 w - - 1 14",
+     "boardT": 312.5,
+     "fen": "r1b2rk1/ppp1Np1p/1b1p2qp/1P2p3/3nP3/3P1NPP/P1PQ1PB1/R4RK1 b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 312.0
+    }
+   ]
+  }
+ ]
+}

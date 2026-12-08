@@ -1,0 +1,119 @@
+{
+ "moments": [
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black takes the centre with d5, gaining a tempo.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp3ppp/2n5/2pp4/8/P4N2/BPPP1PPP/RNBQK2R b KQkq - 1 6",
+     "boardT": 787.5,
+     "fen": "r1bqkbnr/pp3ppp/2n1p3/2pp4/2B1P3/P4N2/1PPP1PPP/RNBQK2R w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 787.6
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black now controls the centre, he says.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp3ppp/2n2n2/2pp4/8/P4N2/BPPP1PPP/RNBQK2R w KQkq - 2 7",
+     "boardT": 787.5,
+     "fen": "r1bqkbnr/pp3ppp/2n1p3/2pp4/2B1P3/P4N2/1PPP1PPP/RNBQK2R w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714790324",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 789.6
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "ideas": []
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's bishop on a2 stares down the diagonal at the d5 pawn.",
+     "moves": [
+      "Ba2"
+     ],
+     "squares": [
+      "a2",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "a2"
+      }
+     ],
+     "fenBank": "r1bqk2r/pp2bppp/2n2n2/2pp4/8/P4N2/BPPP1PPP/RNBQ1RK1 w kq - 4 8",
+     "boardT": 792.5,
+     "fen": "r1bqk2r/pp2bppp/2n2n2/2pp4/8/P4N2/BPPP1PPP/RNBQ1RK1 w kq - 4 8",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 792.0
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The d5 pawn is well defended, he says.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp2bppp/2n2n2/2pp4/8/P1N2N2/BPPP1PPP/R1BQ1RK1 b kq - 5 8",
+     "boardT": 792.5,
+     "fen": "r1bqk2r/pp2bppp/2n2n2/2pp4/8/P1N2N2/BPPP1PPP/R1BQ1RK1 b kq - 5 8",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 793.2
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": []
+  }
+ ]
+}

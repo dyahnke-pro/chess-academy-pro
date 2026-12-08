@@ -1,0 +1,291 @@
+{
+ "moments": [
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black plays Bb6, White drives the pawns down the board and e5 becomes super strong.",
+     "moves": [
+      "Bb6",
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardT": 582.5,
+     "fen": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 50,
+     "t": 587.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Bb6, Black is in huge trouble.",
+     "moves": [
+      "Bb6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardT": 582.5,
+     "fen": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 50,
+     "t": 587.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black plays Bxc3 straight away, White still has the bishop pair and uncontested control of the dark squares.",
+     "moves": [
+      "Bxc3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardT": 582.5,
+     "fen": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 50,
+     "t": 587.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After f4 White is still slightly better.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardT": 582.5,
+     "fen": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 50,
+     "t": 587.1
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After Bb6, Black's pieces cannot find particularly good squares.",
+     "moves": [
+      "Bb6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardT": 582.5,
+     "fen": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 50,
+     "t": 587.1
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After Bb6 and e5, a Black knight is loose.",
+     "moves": [
+      "Bb6",
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardT": 582.5,
+     "fen": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 50,
+     "t": 587.1
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The position is still slightly better for White.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 b - - 0 11",
+     "boardT": 607.5,
+     "fen": "r1bq1rk1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 b - - 0 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 605.0
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "e5 is a very typical GLE idea.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/ppp2ppp/3p1n2/4P3/5P2/2P3P1/P1P3BP/R1BQ1RK1 b - - 0 12",
+     "boardT": 607.5,
+     "fen": "r1bqr1k1/ppp2ppp/3p1n2/4P3/5P2/2P3P1/P1P3BP/R1BQ1RK1 b - - 0 12",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 608.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Next comes f4.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/ppp2ppp/3p1n2/4P3/5P2/2P3P1/P1P3BP/R1BQ1RK1 b - - 0 12",
+     "boardT": 607.5,
+     "fen": "r1bqr1k1/ppp2ppp/3p1n2/4P3/5P2/2P3P1/P1P3BP/R1BQ1RK1 b - - 0 12",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 608.8
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": []
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The bishop pair is really scary.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1br2k1/ppp2ppp/5n2/4P3/8/2P3P1/P1P3BP/R1B2RK1 b - - 0 14",
+     "boardT": 617.5,
+     "fen": "r1br2k1/ppp2ppp/5n2/4P3/8/2P3P1/P1P3BP/R1B2RK1 b - - 0 14",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 617.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop on g2 is beautiful.",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "r1br2k1/ppp2ppp/5n2/4P3/8/2P3P1/P1P3BP/R1B2RK1 b - - 0 14",
+     "boardT": 617.5,
+     "fen": "r1br2k1/ppp2ppp/5n2/4P3/8/2P3P1/P1P3BP/R1B2RK1 b - - 0 14",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 617.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The other bishop comes out to g5.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1br2k1/ppp2ppp/5n2/4P3/8/2P3P1/P1P3BP/R1B2RK1 b - - 0 14",
+     "boardT": 617.5,
+     "fen": "r1br2k1/ppp2ppp/5n2/4P3/8/2P3P1/P1P3BP/R1B2RK1 b - - 0 14",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 617.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "It is very easy for Black to go wrong here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1br2k1/ppp2ppp/5n2/4P3/8/2P3P1/P1P3BP/R1B2RK1 b - - 0 14",
+     "boardT": 617.5,
+     "fen": "r1br2k1/ppp2ppp/5n2/4P3/8/2P3P1/P1P3BP/R1B2RK1 b - - 0 14",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 617.0
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nd5 is another mistake by Black.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1br2k1/ppp2ppp/8/3nP3/8/2P3P1/P1P3BP/R1B2RK1 w - - 1 15",
+     "boardT": 622.5,
+     "fen": "r1br2k1/ppp2ppp/8/3nP3/8/2P3P1/P1P3BP/R1B2RK1 w - - 1 15",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 622.5
+    }
+   ]
+  }
+ ]
+}

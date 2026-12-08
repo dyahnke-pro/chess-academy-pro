@@ -1,0 +1,153 @@
+{
+ "moments": [
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Nf5 attacks the bishop, which is what he expected.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardT": 1592.5,
+     "fen": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 5 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1593.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bf6 would likely lead to a repetition of moves.",
+     "moves": [
+      "Bf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardT": 1592.5,
+     "fen": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 5 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1593.6
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When a piece moves, ask which squares it opens for the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardT": 1622.5,
+     "fen": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1624.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Once the bishop leaves e7, the g5 square is open to White's queen.",
+     "moves": [
+      "Bxb4"
+     ],
+     "squares": [
+      "g5",
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardT": 1622.5,
+     "fen": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1624.5
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": []
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Queen to g5 would hit the rook and the g7 pawn at once, but the line does not end there.",
+     "moves": [
+      "Qg5"
+     ],
+     "squares": [
+      "g5",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "bn1r1rk1/5ppp/BpqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 3 21",
+     "boardT": 1642.5,
+     "fen": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1644.4
+    }
+   ]
+  }
+ ]
+}

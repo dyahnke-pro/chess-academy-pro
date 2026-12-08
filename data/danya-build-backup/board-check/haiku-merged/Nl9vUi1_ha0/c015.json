@@ -1,0 +1,190 @@
+{
+ "moments": [
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "exf5 merely helps us open up the king side.",
+     "moves": [
+      "exf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp3kp/2np3p/2b1pP2/8/2NP1NPP/PPPQ1PBK/R4R2 b - - 0 12",
+     "boardT": 762.5,
+     "fen": "r1bq1r2/ppp3kp/2np3p/2b1pP2/8/2NP1NPP/PPPQ1PBK/R4R2 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardLine": [
+      "Kg7",
+      "Kh2",
+      "f5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "exf5",
+     "t": 765.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "We can take and then play Na4.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp3kp/2np3p/2b1pP2/8/2NP1NPP/PPPQ1PBK/R4R2 b - - 0 12",
+     "boardT": 762.5,
+     "fen": "r1bq1r2/ppp3kp/2np3p/2b1pp2/4P3/2NP1NPP/PPPQ1PBK/R4R2 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp2p1p/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PB1/R4RK1 b - - 1 10",
+     "boardLine": [
+      "Kg7",
+      "Kh2",
+      "f5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 765.2
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Na4 roots out the bishop.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1r2/ppp3kp/2np3p/2b1pb2/N7/3P1NPP/PPPQ1PBK/R4R2 b - - 1 13",
+     "boardT": 777.5,
+     "fen": "r1b2rk1/ppp2p1p/2np1q1p/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 b - - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 772.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The engine gives about plus two, which makes sense, so this is a really bad position for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1r2/ppp3kp/2np3p/2b1pb2/N7/3P1NPP/PPPQ1PBK/R4R2 b - - 1 13",
+     "boardT": 777.5,
+     "fen": "r1b2rk1/ppp2p1p/2np1q1p/2bNp3/4P3/3P1NPP/PPPQ1PB1/R4RK1 b - - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 772.0
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "The opponent walked into Nd5.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 792.5,
+     "fen": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/1P2P3/3P1NPP/P1PQ1PB1/R4RK1 b - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 792.6
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Now comes the critical moment, and he asks how to find the move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 792.5,
+     "fen": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/1P2P3/3P1NPP/P1PQ1PB1/R4RK1 b - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 792.6
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "This is only a conceptual overview, and there will be more chances to go into the details.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 792.5,
+     "fen": "r1b2rk1/ppp2p1p/2np2qp/2bNp3/1P2P3/3P1NPP/P1PQ1PB1/R4RK1 b - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 792.6
+    }
+   ]
+  }
+ ]
+}

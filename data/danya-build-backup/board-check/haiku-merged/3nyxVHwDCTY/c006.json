@@ -1,0 +1,218 @@
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A more ambitious plan can mean attacking the king, but here the king is quite safe.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardT": 377.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 378.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The textbook ambition is opening the centre, so that pieces better placed than the opponent's matter.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardT": 377.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 378.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "While the centre stays closed, the pieces have no direct contact.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardT": 377.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 378.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Hearing 'ambitious' should already suggest the move Black is about to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardT": 377.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 378.8
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Once the centre opens, the position gets sharp, and White's bad piece placement is less obvious.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardT": 407.5,
+     "fen": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 405.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bishop to d6 is a natural-looking choice, and it is safe.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardT": 407.5,
+     "fen": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 405.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says there is a way to win material here, and then the sentence is cut off.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment",
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardT": 407.5,
+     "fen": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 405.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After Bf4, the opponent clearly expected Black's d5.",
+     "moves": [
+      "Bf4",
+      "d5"
+     ],
+     "squares": [
+      "f4",
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardT": 397.5,
+     "fen": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "d5",
+     "t": 405.2
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He expects White to play e5 here, hitting the piece on the board.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R w KQkq - 0 12",
+     "boardT": 417.5,
+     "fen": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 419.7
+    }
+   ]
+  }
+ ]
+}

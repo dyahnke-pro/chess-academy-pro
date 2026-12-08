@@ -1,0 +1,292 @@
+{
+ "moments": [
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After returning to a4, White should be winning and much better.",
+     "moves": [
+      "Ba4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1622.5,
+     "fen": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1615.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bb3 and Rc1 put pressure on the knight.",
+     "moves": [
+      "Bb3",
+      "Rc1"
+     ],
+     "squares": [
+      "b3",
+      "c1"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1617.5,
+     "fen": "r3kbnr/4pppp/p1n5/8/B7/2N5/PP3PPP/R1BK3R b k - 5 16",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardLine": [
+      "Nxc6",
+      "Qxd1+",
+      "Kxd1",
+      "a6",
+      "Ba4",
+      "Bxc2+",
+      "Bxc2",
+      "Nxc6",
+      "Ba4",
+      "Rc8",
+      "Be3",
+      "Ra8",
+      "Bc1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1615.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He did not think this won cleanly, so he dropped back to a4.",
+     "moves": [
+      "Ba4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1622.5,
+     "fen": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1615.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black plays e5, Nxc6 is more convincing, although it may be the same thing.",
+     "moves": [
+      "e5",
+      "Nxc6"
+     ],
+     "squares": [
+      "e5",
+      "c6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1617.5,
+     "fen": "r3kbnr/4pppp/p1n5/8/B7/2N5/PP3PPP/R1BK3R b k - 5 16",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardLine": [
+      "Nxc6",
+      "Qxd1+",
+      "Kxd1",
+      "a6",
+      "Ba4",
+      "Bxc2+",
+      "Bxc2",
+      "Nxc6",
+      "Ba4",
+      "Rc8",
+      "Be3",
+      "Ra8",
+      "Bc1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1615.9
+    }
+   ]
+  },
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Taking with the knight again, Black plays Nc2, which is annoying.",
+     "moves": [
+      "Nxc6",
+      "Nc2"
+     ],
+     "squares": [
+      "c6",
+      "c2"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1652.5,
+     "fen": "r2qkbnr/ppp1pppp/6b1/3P4/1n1N4/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 8",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1649.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bxc2 followed by Nxc6 leaves Black okay.",
+     "moves": [
+      "Bxc2",
+      "Nxc6"
+     ],
+     "squares": [
+      "c2",
+      "c6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1652.5,
+     "fen": "r2qkbnr/ppp1pppp/6b1/3P4/1n1N4/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 8",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1649.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Rushing the check on b5 was a sloppy move; a3 would have been more precise.",
+     "moves": [
+      "Bb5+",
+      "a3"
+     ],
+     "squares": [
+      "b5",
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1652.5,
+     "fen": "r2qkbnr/ppp1pppp/6b1/3P4/1n1N4/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1649.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The opponent's f6 is useless and counterproductive.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1652.5,
+     "fen": "r2qkbnr/ppp1pppp/6b1/3P4/1n1N4/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1649.1
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "f6 let us get our king to safety.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1652.5,
+     "fen": "r2qkbnr/ppp1pppp/6b1/3P4/1n1N4/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1649.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says E5 is no longer dangerous once Nxc6 and Qxd1 come into play.",
+     "moves": [
+      "e5",
+      "Nxc6",
+      "Qxd1"
+     ],
+     "squares": [
+      "e5",
+      "c6",
+      "d1"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1652.5,
+     "fen": "r2qkbnr/ppp1pppp/6b1/3P4/1n1N4/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 8",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1649.1
+    }
+   ]
+  }
+ ]
+}

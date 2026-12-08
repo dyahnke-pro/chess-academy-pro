@@ -1,0 +1,187 @@
+{
+ "moments": [
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Bb5 check wins in two seconds, because Black is busted.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/ppp1pppp/6b1/1B1P4/1n1N4/2N5/PPP2PPP/R1BQK2R b KQkq - 4 8",
+     "boardT": 1152.5,
+     "fen": "r2qkbnr/ppp1pppp/6b1/1B1P4/1n1N4/2N5/PPP2PPP/R1BQK2R b KQkq - 4 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bb5",
+     "t": 1155.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "We could even have started with a3 now.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r2qkbnr/ppp1pppp/6b1/1B1P4/1n1N4/2N5/PPP2PPP/R1BQK2R b KQkq - 4 8",
+     "boardT": 1152.5,
+     "fen": "r2qkbnr/ppp1pppp/6b1/3P4/1n1N4/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1155.0
+    }
+   ]
+  },
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "dxc6 is the move here.",
+     "moves": [
+      "dxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/pp2pppp/2p3b1/1B1P4/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardT": 1157.5,
+     "fen": "r2qkbnr/pp2pppp/2p3b1/1B1P4/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1160.7
+    }
+   ]
+  },
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "He allowed a queen trade, so he admits he was a little sloppy.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkbnr/pp2pppp/2P3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R b KQkq - 0 9",
+     "boardT": 1167.5,
+     "fen": "r2qkbnr/pp2pppp/2P3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R b KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1166.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He should have started with a3.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/pp2pppp/2P3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R b KQkq - 0 9",
+     "boardT": 1167.5,
+     "fen": "r2qkbnr/pp2pppp/2P3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R b KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1166.2
+    }
+   ]
+  },
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxc6 lets Black play a queen trade with check, which leads to complications.",
+     "moves": [
+      "Nxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardT": 1182.5,
+     "fen": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1180.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Do not bet on the opponent making a mistake; play objectively.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardT": 1182.5,
+     "fen": "r2qkbnr/p3pppp/2p3b1/1B6/1n1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1180.9
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "moments": [
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If White drops the bishop back, the simple reply is the capture on c4, though he has an alternative.",
+     "moves": [
+      "Ba2",
+      "dxc4"
+     ],
+     "squares": [
+      "a2",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardT": 542.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 542.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "His alternative line, with the bishop back to a2 and a knight capture on e4, would have won the game.",
+     "moves": [
+      "Ba2",
+      "Nxe4"
+     ],
+     "squares": [
+      "a2",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardT": 542.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 542.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking with the bishop to hit the knight on f3 and damage White's kingside pawns is rejected for now.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardT": 542.5,
+     "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 542.8
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Keep an eye out for sudden tactics, because a king in the centre with a centre file open is a warning sign.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+     "boardT": 567.5,
+     "fen": "r3kb1r/1b1n1ppp/p4n2/4p3/Ppq1P3/5NB1/1PP1NPPP/R2QK2R w KQkq - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 568.6
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": []
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If White had castled kingside here, Black capturing on c4 would be a mistake.",
+     "moves": [
+      "Nxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/4p3/Ppp1P3/1B3NB1/1PP1NPPP/R2QK2R w KQkq - 0 15",
+     "boardT": 592.5,
+     "fen": "r3kb1r/1b1n1ppp/p4n2/4p3/Ppq1P3/5NB1/1PP1NPPP/R2QK2R w KQkq - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 590.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He is curious how many viewers would blunder by capturing on c4 in that position.",
+     "moves": [
+      "Nxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/1bqn1ppp/p4n2/4p3/Ppp1P3/1B3NB1/1PP1NPPP/R2QK2R w KQkq - 0 15",
+     "boardT": 592.5,
+     "fen": "r3kb1r/1b1n1ppp/p4n2/4p3/Ppq1P3/5NB1/1PP1NPPP/R2QK2R w KQkq - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 590.4
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": []
+  }
+ ]
+}

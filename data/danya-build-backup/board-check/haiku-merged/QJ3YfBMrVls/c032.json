@@ -1,0 +1,159 @@
+{
+ "moments": [
+  {
+   "i": 136,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "In the database d3 is the main move here, played about 36,000 times.",
+     "moves": [
+      "d3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1537.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 24,
+     "t": 1536.6
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "White scores 54.4 percent here, which is normal for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1537.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 24,
+     "t": 1536.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The database lets you filter by the best and most frequent players.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1537.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 24,
+     "t": 1536.6
+    }
+   ]
+  },
+  {
+   "i": 137,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Ke2 is probably a mistake, though a reputable player has played it.",
+     "moves": [
+      "Ke2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1567.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 1566.3
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Fried Liver is the line he is going to discuss next.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1567.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 1566.3
+    },
+    {
+     "kind": "history",
+     "about": "try",
+     "text": "Knight takes d5 has been played about four thousand times, but knight takes f7 is the main move.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1567.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 1566.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White scores overwhelmingly after both Nxf7 and d4.",
+     "moves": [
+      "Nxf7",
+      "d4"
+     ],
+     "squares": [
+      "f7",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1567.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 1566.3
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Nxf7 is the main move, while d4 is the alternative he is weighing.",
+     "moves": [
+      "Nxf7",
+      "d4"
+     ],
+     "squares": [
+      "f7",
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1567.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 1566.3
+    }
+   ]
+  }
+ ]
+}

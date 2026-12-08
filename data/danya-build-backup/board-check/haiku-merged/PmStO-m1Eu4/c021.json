@@ -1,0 +1,155 @@
+{
+ "moments": [
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "general",
+     "text": "White has no clear way to defend both loose minor pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b - - 0 17",
+     "boardT": 1352.5,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1353.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This could turn around very quickly unless White is extremely precise.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b - - 0 17",
+     "boardT": 1352.5,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1353.6
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In the Sicilian there is always a trick somewhere, unlike a drab opening such as the Queen's Gambit Declined.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqn1ppp/pp1p1b2/4p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 18",
+     "boardT": 1372.5,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1370.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qd3 fails: Black takes the bishop, White recaptures, and Black takes the knight.",
+     "moves": [
+      "Qd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqn1ppp/pp1p1b2/4p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 18",
+     "boardT": 1372.5,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1370.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Nb5 almost saves the piece.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqn1ppp/pp1p1b2/4p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 18",
+     "boardT": 1372.5,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1370.5
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": []
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Nb5 played at once would close the escape route.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1bqn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 b - - 0 18",
+     "boardT": 1397.5,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1397.3
+    }
+   ]
+  }
+ ]
+}

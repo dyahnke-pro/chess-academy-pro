@@ -1,0 +1,411 @@
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "f5 pushes the pawn as a sacrifice, and he invites Black to take it.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p2p1p/2p2qp1/3p1P2/8/2NB4/PPP3PP/R2Q1RK1 b - - 0 15",
+     "boardT": 597.5,
+     "fen": "r1b2rk1/p1p2p1p/2p3p1/3p2q1/5P2/2NB4/PPP3PP/R2Q1RK1 b - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 606.8
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "If Black takes f5 with the g-pawn, it ruins the pawn structure around Black's king.",
+     "moves": [],
+     "squares": [
+      "f5",
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p2p1p/2p2qp1/3p1P2/8/2NB4/PPP3PP/R2Q1RK1 b - - 0 15",
+     "boardT": 607.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2qp1/3p1P2/8/2NB4/PPP3PP/R2Q1RK1 b - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 606.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes f5 with the bishop, White takes that bishop and Black is forced to recapture with a pawn.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p2p1p/2p2qp1/3p1P2/8/2NB4/PPP3PP/R2Q1RK1 b - - 0 15",
+     "boardT": 607.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2qp1/3p1P2/8/2NB4/PPP3PP/R2Q1RK1 b - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 606.8
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's g5 may be creating a weakness.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p2p1p/2p2q2/3p1Pp1/8/2NB4/PPP3PP/R2Q1RK1 w - - 0 16",
+     "boardT": 612.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2q2/3p1Pp1/8/2NB4/PPP3PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "g5",
+     "t": 624.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "After an important move, ask how the position has changed and which squares are now available to your pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p2p1p/2p2q2/3p1Pp1/8/2NB4/PPP3PP/R2Q1RK1 w - - 0 16",
+     "boardT": 622.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2q2/3p1Pp1/8/2NB4/PPP3PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 624.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The move g5 is the change he is looking for in the position.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p2p1p/2p2q2/3p1Pp1/8/2NB4/PPP3PP/R2Q1RK1 w - - 0 16",
+     "boardT": 612.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2q2/3p1Pp1/8/2NB4/PPP3PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "g5",
+     "t": 624.0
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qh5 uses the h5 square, which has opened up for the queen.",
+     "moves": [
+      "Qh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p2p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 b - - 1 16",
+     "boardT": 637.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 b - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 636.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The queen on h5 is a great attacking position.",
+     "moves": [
+      "Qh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p2p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 b - - 1 16",
+     "boardT": 637.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 b - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 636.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He has to play faster because he is short on time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p2p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 b - - 1 16",
+     "boardT": 637.5,
+     "fen": "r1b2rk1/p1p2p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 b - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 636.8
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Bxf5 is a blunder, though Black is losing anyway.",
+     "moves": [
+      "Bxf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "r4rk1/p1p2p1p/2p2q2/3p1bpQ/8/2NB4/PPP3PP/R4RK1 w - - 0 17",
+     "boardT": 647.5,
+     "fen": "r4rk1/p1p2p1p/2p2q2/3p1bpQ/8/2NB4/PPP3PP/R4RK1 w - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 32,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 645.4
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White now has two attackers on f5 against only one defender.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p2p1p/2p2q2/3p1bpQ/8/2NB4/PPP3PP/R4RK1 w - - 0 17",
+     "boardT": 647.5,
+     "fen": "r4rk1/p1p2p1p/2p2q2/3p1bpQ/8/2NB4/PPP3PP/R4RK1 w - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 32,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 645.4
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rxf5 recaptures with the rook to involve the rook in the attack.",
+     "moves": [
+      "Rxf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "r4rk1/p1p2p1p/2p2q2/3p1RpQ/8/2NB4/PPP3PP/R5K1 b - - 0 17",
+     "boardT": 647.5,
+     "fen": "r4rk1/p1p2p1p/2p2q2/3p1RpQ/8/2NB4/PPP3PP/R5K1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 32,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Rxf5",
+     "t": 656.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "White could have taken the bishop instead, and that would have decided the game.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p2p1p/2p2q2/3p1RpQ/8/2NB4/PPP3PP/R5K1 b - - 0 17",
+     "boardT": 657.5,
+     "fen": "r4rk1/p1p2p1p/2p2q2/3p1RpQ/8/2NB4/PPP3PP/R5K1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 656.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is up two pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p2p1p/2p2q2/3p1RpQ/8/2NB4/PPP3PP/R5K1 b - - 0 17",
+     "boardT": 657.5,
+     "fen": "r4rk1/p1p2p1p/2p2q2/3p1RpQ/8/2NB4/PPP3PP/R5K1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 656.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White intends to deliver checkmate with the extra pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p2p1p/2p2q2/3p1RpQ/8/2NB4/PPP3PP/R5K1 b - - 0 17",
+     "boardT": 657.5,
+     "fen": "r4rk1/p1p2p1p/2p2q2/3p1RpQ/8/2NB4/PPP3PP/R5K1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6212175556",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 656.5
+    }
+   ]
+  }
+ ]
+}

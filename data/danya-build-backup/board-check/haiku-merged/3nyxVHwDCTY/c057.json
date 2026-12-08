@@ -1,0 +1,332 @@
+{
+ "moments": [
+  {
+   "i": 229,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "The belief that Black always plays e5 against whatever White does is not the case.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3082.5,
+     "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/1P6/P1P1PPPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+     "boardLine": [
+      "b3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 3085.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Against b3, Black should push c5 rather than e5.",
+     "moves": [
+      "b3",
+      "c5"
+     ],
+     "squares": [
+      "b3",
+      "c5",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3087.5,
+     "fen": "rnbqkb1r/pp1ppppp/5n2/2p5/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+     "boardLine": [
+      "Bf4",
+      "c5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 3085.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "In his London system line he recommends c5 on move two.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3082.5,
+     "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/1P6/P1P1PPPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+     "boardLine": [
+      "b3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 3085.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Pushing e5 in the main lines here is a pretty bad move.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3082.5,
+     "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/1P6/P1P1PPPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+     "boardLine": [
+      "b3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 3085.0
+    }
+   ]
+  },
+  {
+   "i": 230,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After e5, weaknesses on the king and the e6 square can be attacked.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3117.5,
+     "fen": "r1bq1rk1/pp1nppbp/2pp1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 w - - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/pppnppbp/3p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 b - - 0 7",
+     "boardLine": [
+      "c6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3115.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Playing e5 again looks visually unappealing, because it weakens the light squares.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3117.5,
+     "fen": "r1bq1rk1/pp1nppbp/2pp1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 w - - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/pppnppbp/3p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 b - - 0 7",
+     "boardLine": [
+      "c6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3115.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The king is uncomfortable in that set-up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3112.5,
+     "fen": "r1bq1rk1/pppn2bp/3p1np1/4p3/2P5/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/pppnppbp/3p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 b - - 0 7",
+     "boardLine": [
+      "e6",
+      "dxe6",
+      "fxe6",
+      "Nc3",
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3115.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Knight to g5 is going to be annoying.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3112.5,
+     "fen": "r1bq1rk1/pppn2bp/3p1np1/4p3/2P5/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/pppnppbp/3p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 b - - 0 7",
+     "boardLine": [
+      "e6",
+      "dxe6",
+      "fxe6",
+      "Nc3",
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3115.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Playing c6 too early drops a pawn.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3112.5,
+     "fen": "r1bq1rk1/pppn2bp/3p1np1/4p3/2P5/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/pppnppbp/3p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 b - - 0 7",
+     "boardLine": [
+      "e6",
+      "dxe6",
+      "fxe6",
+      "Nc3",
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3115.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black can sacrifice this pawn, and he says that equalizes.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3112.5,
+     "fen": "r1bq1rk1/pppn2bp/3p1np1/4p3/2P5/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/pppnppbp/3p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 b - - 0 7",
+     "boardLine": [
+      "e6",
+      "dxe6",
+      "fxe6",
+      "Nc3",
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3115.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "How c6 drops a pawn: White trades and puts a knight on e5.",
+     "moves": [
+      "c6",
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3112.5,
+     "fen": "r1bq1rk1/pppn2bp/3p1np1/4p3/2P5/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/pppnppbp/3p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 b - - 0 7",
+     "boardLine": [
+      "e6",
+      "dxe6",
+      "fxe6",
+      "Nc3",
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3115.0
+    }
+   ]
+  }
+ ]
+}

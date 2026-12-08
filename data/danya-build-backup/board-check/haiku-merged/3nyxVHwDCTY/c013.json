@@ -1,0 +1,159 @@
+{
+ "moments": [
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When you can eliminate the opponent's last remaining minor piece, you should, because the resulting position is very easy to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3rk2r/1b3ppp/p4n2/8/Pp6/5N2/1PP1qbPP/R1Q1R1K1 w k - 0 22",
+     "boardT": 782.5,
+     "fen": "8/2k2p1p/p4n2/8/Pp6/5P2/1PP1r2P/6rK w - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 781.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A rook check on the first rank is one option, and dropping the rook back is the alternative he mentions.",
+     "moves": [
+      "Rd1+",
+      "Rd2"
+     ],
+     "squares": [
+      "d1",
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "3rk2r/1b3ppp/p4n2/8/Pp6/5N2/1PP1qbPP/R1Q1R1K1 w k - 0 22",
+     "boardT": 782.5,
+     "fen": "8/2k2p1p/p4n2/8/Pp6/5P2/1PP1r2P/6rK w - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 781.4
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the win comes fast from here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3rk2r/1b3ppp/p4n2/8/Pp6/5N2/1PP1qbPP/R1Q1R2K b k - 1 22",
+     "boardT": 787.5,
+     "fen": "8/2k2p1p/p4n2/8/Pp3P2/8/1r5P/6K1 w - - 0 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 786.3
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He calls this a good tip for low-time situations.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3rk2r/1b3ppp/p4n2/8/Pp6/5N2/1PP1q1PP/R1Q1b2K w k - 0 23",
+     "boardT": 792.5,
+     "fen": "8/2k2p1p/p4n2/5P2/P6P/1p6/2r5/6K1 w - - 1 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 792.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Slide the rook over and ladder checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "3rk2r/1b3ppp/p4n2/8/Pp6/5N2/1PP1q1PP/R1Q1b2K w k - 0 23",
+     "boardT": 792.5,
+     "fen": "8/2k2p1p/p4n2/5P2/P6P/1p6/2r5/6K1 w - - 1 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 792.9
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The sequence is a good illustration of how quickly things can go wrong.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3rk2r/1b3ppp/p4n2/8/Pp6/5N2/1PP1q1PP/R3Q2K b k - 0 23",
+     "boardT": 802.5,
+     "fen": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 800.5
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": []
+  },
+  {
+   "i": 57,
+   "ideas": []
+  }
+ ]
+}

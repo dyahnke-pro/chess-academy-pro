@@ -1,0 +1,76 @@
+{
+ "moments": [
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He shows a file from 2015, when he was already a grandmaster.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1842.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 31,
+     "t": 1833.2
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The file is his Chigorin, analysed from Black's side.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1842.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 31,
+     "t": 1833.2
+    }
+   ]
+  },
+  {
+   "i": 147,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "This is one of his main lines, kept as a ChessBase file that can be exported to PGN.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1852.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 30,
+     "t": 1862.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He writes long text notes in the file because he reviews it years later.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1852.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 30,
+     "t": 1862.9
+    }
+   ]
+  }
+ ]
+}

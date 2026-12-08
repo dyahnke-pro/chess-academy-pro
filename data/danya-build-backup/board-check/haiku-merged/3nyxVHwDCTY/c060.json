@@ -1,0 +1,314 @@
+{
+ "moments": [
+  {
+   "i": 235,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After exd5, Black's e7 pawn is backward.",
+     "moves": [
+      "exd5"
+     ],
+     "squares": [
+      "d5",
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3257.5,
+     "fen": "r2q1rk1/1p1bppbp/1n1p1np1/3p4/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 1 12",
+     "boardLine": [
+      "cxd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3265.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "White gets the d4 square as a useful outpost.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3262.5,
+     "fen": "r2q1rk1/1p1bppbp/1n1p1np1/3P4/p1P5/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 1 12",
+     "boardLine": [
+      "cxd5",
+      "exd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3265.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Once the bishop reaches f5, White can aim a knight at d4.",
+     "moves": [
+      "Bf5",
+      "Nd4"
+     ],
+     "squares": [
+      "f5",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3262.5,
+     "fen": "r2q1rk1/1p1bppbp/1n1p1np1/3P4/p1P5/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 1 12",
+     "boardLine": [
+      "cxd5",
+      "exd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3265.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He starts saying what White should answer to Black's e5 push.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3262.5,
+     "fen": "r2q1rk1/1p1bppbp/1n1p1np1/3P4/p1P5/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 1 12",
+     "boardLine": [
+      "cxd5",
+      "exd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3265.0
+    }
+   ]
+  },
+  {
+   "i": 236,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The position remains very double-edged, with chances for both sides.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3292.5,
+     "fen": "r2q1rk1/1p3pbp/1nppbnp1/8/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 1 12",
+     "boardLine": [
+      "e6",
+      "dxe6",
+      "Bxe6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 3295.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He would have recaptured with a bishop instead.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3292.5,
+     "fen": "r2q1rk1/1p3pbp/1nppbnp1/8/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 1 12",
+     "boardLine": [
+      "e6",
+      "dxe6",
+      "Bxe6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 3295.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He likes Black's position, but thinks White is very solid after Nd4.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3292.5,
+     "fen": "r2q1rk1/1p3pbp/1nppbnp1/8/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 1 12",
+     "boardLine": [
+      "e6",
+      "dxe6",
+      "Bxe6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 3295.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can play Re8 to pressure the e-pawn.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3292.5,
+     "fen": "r2q1rk1/1p3pbp/1nppbnp1/8/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 1 12",
+     "boardLine": [
+      "e6",
+      "dxe6",
+      "Bxe6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 3295.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "After White's b4, the pawn was driven down to a3.",
+     "moves": [
+      "b4",
+      "a3"
+     ],
+     "squares": [
+      "b4",
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3292.5,
+     "fen": "r2q1rk1/1p3pbp/1nppbnp1/8/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 1 12",
+     "boardLine": [
+      "e6",
+      "dxe6",
+      "Bxe6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 3295.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White gave Black another tempo, which makes things even worse for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3292.5,
+     "fen": "r2q1rk1/1p3pbp/1nppbnp1/8/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 1 12",
+     "boardLine": [
+      "e6",
+      "dxe6",
+      "Bxe6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 3295.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says the situation changes completely if White plays exd5.",
+     "moves": [
+      "exd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 3292.5,
+     "fen": "r2q1rk1/1p3pbp/1nppbnp1/8/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 1 12",
+     "boardLine": [
+      "e6",
+      "dxe6",
+      "Bxe6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 3295.0
+    }
+   ]
+  }
+ ]
+}

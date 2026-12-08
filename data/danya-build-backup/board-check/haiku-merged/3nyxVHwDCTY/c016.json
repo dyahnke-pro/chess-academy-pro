@@ -1,0 +1,64 @@
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": []
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He mentions the 10-minute game clock.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "clock",
+     "fenBank": "8/2k2p1p/p4n2/8/Pp6/5P2/1PP1r2P/6K1 b - - 0 31",
+     "boardT": 827.5,
+     "fen": "8/2k2p1p/p4n2/8/Pp6/5P2/1PP1r2P/6K1 b - - 0 31",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 38,
+     "t": 828.5
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He refers to the speedrun format.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "8/2k2p1p/p4n2/8/Pp6/5P2/1Pr4P/6K1 w - - 0 32",
+     "boardT": 827.5,
+     "fen": "8/2k2p1p/p4n2/8/Pp6/5P2/1Pr4P/6K1 w - - 0 32",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 38,
+     "t": 829.6
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": []
+  },
+  {
+   "i": 74,
+   "ideas": []
+  },
+  {
+   "i": 75,
+   "ideas": []
+  }
+ ]
+}

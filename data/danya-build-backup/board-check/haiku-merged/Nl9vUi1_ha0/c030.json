@@ -1,0 +1,172 @@
+{
+ "moments": [
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight takes on b4 with check is not the strong move, because the queen can come back.",
+     "moves": [
+      "Nxb4+"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1682.5,
+     "fen": "r3kbnr/p5pp/2N2pb1/4p3/Bn6/2N5/PPP2PPP/R1Bq1RK1 w kq - 0 13",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardLine": [
+      "e5",
+      "Nxc6",
+      "Qxd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1682.4
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The same idea, where Black gives up the queen, appears in the main line of the Danish Gambit.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1682.5,
+     "fen": "r3kbnr/p5pp/2N2pb1/4p3/Bn6/2N5/PPP2PPP/R1Bq1RK1 w kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardLine": [
+      "e5",
+      "Nxc6",
+      "Qxd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1682.4
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "File this idea away as one to remember in later games.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1682.5,
+     "fen": "r3kbnr/p5pp/2N2pb1/4p3/Bn6/2N5/PPP2PPP/R1Bq1RK1 w kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardLine": [
+      "e5",
+      "Nxc6",
+      "Qxd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1682.4
+    }
+   ]
+  },
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Knight takes on e5 with check, and the queen itself can defend against the double attack and win back the piece.",
+     "moves": [
+      "Nxe5+"
+     ],
+     "squares": [
+      "e5",
+      "d7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1722.5,
+     "fen": "r3kbnr/p5pp/5pb1/4p3/BN6/2N5/PPP2PPP/R1Bq1RK1 b kq - 0 13",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardLine": [
+      "e5",
+      "Nxc6",
+      "Qxd1",
+      "Nxb4+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1715.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "This takes the sting out of the queen move to d7, because White now has two defenders on that square.",
+     "moves": [],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1722.5,
+     "fen": "r3kbnr/p5pp/5pb1/4p3/BN6/2N5/PPP2PPP/R1Bq1RK1 b kq - 0 13",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardLine": [
+      "e5",
+      "Nxc6",
+      "Qxd1",
+      "Nxb4+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1715.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "To win back the minor piece, you have to drag the queen back, so you at least get a bishop for it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2N1Bbnr/5kpp/5pb1/3p4/6P1/P7/1PP2P1P/R1B1R1K1 b - - 1 20",
+     "boardT": 1722.5,
+     "fen": "r3kbnr/p5pp/5pb1/4p3/BN6/2N5/PPP2PPP/R1Bq1RK1 b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardLine": [
+      "e5",
+      "Nxc6",
+      "Qxd1",
+      "Nxb4+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1715.6
+    }
+   ]
+  }
+ ]
+}

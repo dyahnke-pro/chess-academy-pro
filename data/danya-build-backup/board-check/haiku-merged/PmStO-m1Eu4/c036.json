@@ -1,0 +1,299 @@
+{
+ "moments": [
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Scheveningen structure is defined by open Sicilians with pawns on e6 and d6.",
+     "moves": [],
+     "squares": [
+      "e6",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 6 35",
+     "boardT": 2247.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 6 35",
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
+     "boardTop": 63,
+     "t": 2246.7
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The hedgehog is usually reached by the knight-to-f3 and knight-to-c4 type move order.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 6 35",
+     "boardT": 2247.5,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 6 35",
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
+     "boardTop": 63,
+     "t": 2246.7
+    }
+   ]
+  },
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "There are a million different actual openings.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "analogy-joke",
+     "fenBank": "r4n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 w - - 7 36",
+     "boardT": 2262.5,
+     "fen": "r4n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 w - - 7 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 2258.1
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The hedgehog is a setup adopted by Black that is characterised by pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 w - - 7 36",
+     "boardT": 2262.5,
+     "fen": "r4n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 w - - 7 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 2258.1
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The hedgehog is defined by four pawns and four minor pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4n2/1b2kpp1/1p1N2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 8 36",
+     "boardT": 2272.5,
+     "fen": "r4n2/1b2kpp1/1p1N2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 8 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 2272.1
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This is the classic hedgehog setup.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4n2/1b2kpp1/1p1N2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 8 36",
+     "boardT": 2272.5,
+     "fen": "r4n2/1b2kpp1/1p1N2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 8 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 2272.1
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "This exact position has probably been reached many times.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r4n2/1b2kpp1/1p1N2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 8 36",
+     "boardT": 2272.5,
+     "fen": "r4n2/1b2kpp1/1p1N2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 8 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 2272.1
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The move orders shown are only very approximate ways to set the hedgehog up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r4n2/1b2kpp1/1p1N2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 8 36",
+     "boardT": 2272.5,
+     "fen": "r4n2/1b2kpp1/1p1N2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 8 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 2272.1
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The placement of the c-pawn greatly changes the nature of the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 w - - 9 37",
+     "boardT": 2287.5,
+     "fen": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 w - - 9 37",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 2289.1
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "With the pawn on c4 you get a Maroczy bind formation and a potential knight sacrifice.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 w - - 9 37",
+     "boardT": 2287.5,
+     "fen": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 w - - 9 37",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 2289.1
+    }
+   ]
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "One of the most exciting ideas in the hedgehog is to sack a knight on d5 for a long-term attack down the e-file.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 b - - 10 37",
+     "boardT": 2302.5,
+     "fen": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 b - - 10 37",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 2302.5
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "This is much more uncommon with the pawn on c2.",
+     "moves": [],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 b - - 10 37",
+     "boardT": 2302.5,
+     "fen": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 b - - 10 37",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 2302.5
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Knight to d7 was the choice.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbNn1p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 w - - 11 38",
+     "boardT": 2312.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2314.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will not talk about the alternatives to a4.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r7/4kpp1/1pbNn1p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 w - - 11 38",
+     "boardT": 2312.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2314.2
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Castling for White is considered the main line.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r7/4kpp1/1pbNn1p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 w - - 11 38",
+     "boardT": 2312.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2314.2
+    }
+   ]
+  }
+ ]
+}

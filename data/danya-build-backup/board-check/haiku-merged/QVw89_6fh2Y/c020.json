@@ -1,0 +1,223 @@
+{
+ "moments": [
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nc6 was not played earlier, because White can play d5 with tempo.",
+     "moves": [
+      "Nc6",
+      "d5"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 962.5,
+     "fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R w KQ - 2 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 949.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "White played d5 and walked into this tactic.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 962.5,
+     "fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R w KQ - 2 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 949.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White had castled, the idea was Bg4 to pressure the d4 pawn.",
+     "moves": [
+      "O-O",
+      "Bg4"
+     ],
+     "squares": [
+      "g4",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 962.5,
+     "fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R w KQ - 2 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 949.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "We want to encourage White to play d5, which needs subtlety.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 962.5,
+     "fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R w KQ - 2 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 949.1
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After d5, cxd5 wins a piece, because the knight move is no longer check.",
+     "moves": [
+      "d5",
+      "cxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 977.5,
+     "fen": "r4rk1/pp2ppbp/2np1np1/q1p5/2PP2b1/1PNBPN2/PB3PPP/R2Q1RK1 w - - 6 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2ppbp/2np1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R w KQ - 4 9",
+     "boardLine": [
+      "O-O",
+      "Bg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 979.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Ne5 or Nb4 are alternatives with great pressure.",
+     "moves": [
+      "Ne5",
+      "Nb4"
+     ],
+     "squares": [
+      "e5",
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 977.5,
+     "fen": "r4rk1/pp2ppbp/2np1np1/q1p5/2PP2b1/1PNBPN2/PB3PPP/R2Q1RK1 w - - 6 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2ppbp/2np1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R w KQ - 4 9",
+     "boardLine": [
+      "O-O",
+      "Bg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 979.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Once the pawn is won the game is basically over.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 977.5,
+     "fen": "r4rk1/pp2ppbp/2np1np1/q1p5/2PP2b1/1PNBPN2/PB3PPP/R2Q1RK1 w - - 6 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2ppbp/2np1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R w KQ - 4 9",
+     "boardLine": [
+      "O-O",
+      "Bg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 979.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Nxa2 was the only other move considered; Rc2 is annoying because it hits the knight.",
+     "moves": [
+      "Nxa2",
+      "Rc2"
+     ],
+     "squares": [
+      "a2",
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 977.5,
+     "fen": "r4rk1/pp2ppbp/2np1np1/q1p5/2PP2b1/1PNBPN2/PB3PPP/R2Q1RK1 w - - 6 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2ppbp/2np1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R w KQ - 4 9",
+     "boardLine": [
+      "O-O",
+      "Bg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 979.4
+    }
+   ]
+  }
+ ]
+}

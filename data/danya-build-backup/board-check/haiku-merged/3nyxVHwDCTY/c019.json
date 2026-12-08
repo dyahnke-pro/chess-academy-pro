@@ -1,0 +1,242 @@
+{
+ "moments": [
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Queen to d2 is the move that makes the D4 idea look awkward, because the queen has to come back.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fieldCheck": "board mismatch: the pieces entry names a white queen on d1, but White has no queen on this board, so Qd2 cannot be played here",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 912.5,
+     "fen": "r1bqkbnr/pp2pppp/2np4/1B6/3QP3/2N5/PPP2PPP/R1B1K1NR b KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "d4",
+      "cxd4",
+      "Qxd4",
+      "Nc6",
+      "Bb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 915.6
+    },
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "Playing the bishop first here would be an unfortunate mashup of several variations.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 917.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 915.6
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The check-over Sicilian, with queen takes on c4, is also popular in recent years.",
+     "moves": [
+      "Qxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 912.5,
+     "fen": "r1bqkbnr/pp2pppp/2np4/1B6/3QP3/2N5/PPP2PPP/R1B1K1NR b KQkq - 2 5",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "d4",
+      "cxd4",
+      "Qxd4",
+      "Nc6",
+      "Bb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 915.6
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "In the main line of that setup, the bishop goes to b5 and exchanges for the knight.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 917.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardKind": "game",
+     "boardGame": "117959967459",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 915.6
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This line is not very dangerous for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 962.5,
+     "fen": "r1bqkbnr/pp2pp1p/2np2p1/8/4P3/2N5/PPPQ1PPP/R1B1KBNR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "d4",
+      "cxd4",
+      "Qxd4",
+      "Nc6",
+      "Qd2",
+      "g6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 947.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "His recommendation is the knight to f6, and the ideas are completely different when the knight sits on c3.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 962.5,
+     "fen": "r1bqkbnr/pp2pp1p/2np2p1/8/4P3/2N5/PPPQ1PPP/R1B1KBNR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "d4",
+      "cxd4",
+      "Qxd4",
+      "Nc6",
+      "Qd2",
+      "g6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 947.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After queen to d2, White can push the f-pawn and develop the dark-squared bishop.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 962.5,
+     "fen": "r1bqkbnr/pp2pp1p/2np2p1/8/4P3/2N5/PPPQ1PPP/R1B1KBNR w KQkq - 0 6",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "d4",
+      "cxd4",
+      "Qxd4",
+      "Nc6",
+      "Qd2",
+      "g6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 947.1
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Without theory, this is a really dangerous line, so he asks the viewers what they would default to.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/2k2p1p/p4n1P/5P2/P7/8/2r5/1q4K1 w - - 0 37",
+     "boardT": 962.5,
+     "fen": "r1bqkbnr/pp2pp1p/2np2p1/8/4P3/2N5/PPPQ1PPP/R1B1KBNR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "d4",
+      "cxd4",
+      "Qxd4",
+      "Nc6",
+      "Qd2",
+      "g6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 947.1
+    }
+   ]
+  }
+ ]
+}

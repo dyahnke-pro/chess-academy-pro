@@ -1,0 +1,155 @@
+{
+ "moments": [
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Missing the fork on e7 loses the game.",
+     "moves": [
+      "Ne7+"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppp1Np1p/1b1p2qp/1P2p3/3nP3/3P1NPP/P1PQ1PB1/R4RK1 b - - 2 14",
+     "boardT": 322.5,
+     "fen": "r1b2rk1/ppp1Np1p/1b1p2qp/1P2p3/3nP3/3P1NPP/P1PQ1PB1/R4RK1 b - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 322.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Whole board awareness means a move on one side can affect the other side.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppp1Np1p/1b1p2qp/1P2p3/3nP3/3P1NPP/P1PQ1PB1/R4RK1 b - - 2 14",
+     "boardT": 322.5,
+     "fen": "r1b2rk1/ppp1Np1p/1b1p2qp/1P2p3/3nP3/3P1NPP/P1PQ1PB1/R4RK1 b - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 322.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The queen side is easy to overlook, but all three sides of the board are connected.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppp1Np1p/1b1p2qp/1P2p3/3nP3/3P1NPP/P1PQ1PB1/R4RK1 b - - 2 14",
+     "boardT": 322.5,
+     "fen": "r1b2rk1/ppp1Np1p/1b1p2qp/1P2p3/3nP3/3P1NPP/P1PQ1PB1/R4RK1 b - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 322.9
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "The opponent resigns immediately.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1b2rk1/ppp1Np1p/1b1p2qp/1P2p3/3nP3/3P1NPP/P1PQ1PB1/R4RK1 b - - 2 14",
+     "boardT": 342.5,
+     "fen": "r1b2rk1/ppp1Np1p/1b1p2qp/1P2p3/3nP3/3P1NPP/P1PQ1PB1/R4RK1 b - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 343.6
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He gives a quick overview of the first GLE system.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1b2rk1/ppp1Np1p/1b1p2qp/1P2p3/3nP3/3P1NPP/P1PQ1PB1/R4RK1 b - - 2 14",
+     "boardT": 342.5,
+     "fen": "r1b2rk1/ppp1Np1p/1b1p2qp/1P2p3/3nP3/3P1NPP/P1PQ1PB1/R4RK1 b - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 343.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The king side is intricately connected to the rest of the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/ppp1Np1p/1b1p2qp/1P2p3/3nP3/3P1NPP/P1PQ1PB1/R4RK1 b - - 2 14",
+     "boardT": 342.5,
+     "fen": "r1b2rk1/ppp1Np1p/1b1p2qp/1P2p3/3nP3/3P1NPP/P1PQ1PB1/R4RK1 b - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105394265733",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 343.6
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": []
+  },
+  {
+   "i": 28,
+   "ideas": []
+  },
+  {
+   "i": 29,
+   "ideas": []
+  }
+ ]
+}

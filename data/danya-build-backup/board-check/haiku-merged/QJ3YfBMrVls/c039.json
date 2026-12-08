@@ -1,0 +1,91 @@
+{
+ "moments": [
+  {
+   "i": 150,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Computers have grown stronger, so older preparation files will contain mistakes he would update.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1952.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 1951.9
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "His main line in the file runs through move 34.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1952.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 1951.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Deep analysis now ends this line in equality, which is what Black wants.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1952.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 1951.9
+    }
+   ]
+  },
+  {
+   "i": 151,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He is not a specialist in this opening, so his files are thinner than they should be.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1997.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 35,
+     "t": 1981.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He will not show a recent variation file yet, because it is too fresh.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardT": 1997.5,
+     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 35,
+     "t": 1981.5
+    }
+   ]
+  }
+ ]
+}

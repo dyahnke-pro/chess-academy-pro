@@ -1,0 +1,29 @@
+{
+ "moments": [
+  {
+   "i": 149,
+   "ideas": []
+  },
+  {
+   "i": 150,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "In the old game the opponent's knight to c6 was not a very good move, and ...e6 instead of a return to the main line with d5 showed the opponent did not know what he was doing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardT": 2102.5,
+     "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 41,
+     "t": 2104.5
+    }
+   ]
+  }
+ ]
+}

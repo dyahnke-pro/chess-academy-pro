@@ -1,0 +1,211 @@
+{
+ "moments": [
+  {
+   "i": 180,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is not giving ground and is playing really well, so the decision to keep going is a sensible one.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "fenBank": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 1 12",
+     "boardT": 2647.5,
+     "fen": "r2q1rk1/1p1bppbp/1npp1np1/3P4/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 b - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2648.2
+    }
+   ]
+  },
+  {
+   "i": 181,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "try",
+     "text": "...e5 shuts down White's dark-squared bishop and gives the more traditional King's Indian structure in the centre.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r2q1rk1/1p1b1pbp/1npp1np1/3Pp3/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - e6 0 13",
+     "boardT": 2657.5,
+     "fen": "r2q1rk1/1p1b1pbp/1npp1np1/3Pp3/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - e6 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2657.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Whether to start preparing ...f7-f5 depends on what White does.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p1b1pbp/1npp1np1/3Pp3/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - e6 0 13",
+     "boardT": 2657.5,
+     "fen": "r2q1rk1/1p1b1pbp/1npp1np1/3Pp3/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - e6 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2657.8
+    }
+   ]
+  },
+  {
+   "i": 182,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White plays b4, trying to push this pawn on to c5.",
+     "moves": [
+      "b4",
+      "c5"
+     ],
+     "squares": [
+      "b4",
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "r2q1rk1/1p1b1pbp/1npp1np1/3Pp3/pPP1P3/5NP1/PB1N1PBP/1R1Q1RK1 b - - 0 13",
+     "boardT": 2662.5,
+     "fen": "r2q1rk1/1p1b1pbp/1npp1np1/3Pp3/pPP1P3/5NP1/PB1N1PBP/1R1Q1RK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "b4",
+     "t": 2667.8
+    }
+   ]
+  },
+  {
+   "i": 183,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black pushes the a-pawn to a3, and the speech sets up a purpose it does not finish.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "a3"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r2q1rk1/1p1b1pbp/1npp1np1/3Pp3/1PP1P3/p4NP1/PB1N1PBP/1R1Q1RK1 w - - 0 14",
+     "boardT": 2672.5,
+     "fen": "r2q1rk1/1p1b1pbp/1npp1np1/3Pp3/1PP1P3/p4NP1/PB1N1PBP/1R1Q1RK1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2672.5
+    }
+   ]
+  },
+  {
+   "i": 184,
+   "ideas": []
+  },
+  {
+   "i": 185,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Na4 is an escape for the knight, and it comes with tempo, which White is going to exploit straight away.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "a4"
+      }
+     ],
+     "fenBank": "r2q1rk1/1p1b1pbp/2pp1np1/3Pp3/nPP1P3/p1B2NP1/P2N1PBP/1R1Q1RK1 w - - 2 15",
+     "boardT": 2682.5,
+     "fen": "r2q1rk1/1p1b1pbp/2pp1np1/3Pp3/nPP1P3/p1B2NP1/P2N1PBP/1R1Q1RK1 w - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117962393089",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2680.5
+    }
+   ]
+  }
+ ]
+}

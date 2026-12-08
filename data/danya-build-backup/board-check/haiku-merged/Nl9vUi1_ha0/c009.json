@@ -1,0 +1,272 @@
+{
+ "moments": [
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He featured this response in a previous video.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2ppp/3p1n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 10",
+     "boardT": 527.5,
+     "fen": "r1bq1rk1/ppp2ppp/3p1n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 525.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Pause and try to find the move, because this line will happen in your games.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2ppp/3p1n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 10",
+     "boardT": 527.5,
+     "fen": "r1bq1rk1/ppp2ppp/3p1n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 525.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "f4 is not the answer.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2ppp/3p1n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 10",
+     "boardT": 527.5,
+     "fen": "r1bq1rk1/ppp2ppp/3p1n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 525.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has an incredibly powerful response to Black's d6.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/ppp2ppp/3p1n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 10",
+     "boardT": 527.5,
+     "fen": "r1bq1rk1/ppp2ppp/3p1n2/4b3/4P3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 525.2
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "f4 is a mistake, because Black can capture on c3 with the bishop.",
+     "moves": [
+      "f4",
+      "Bxc3"
+     ],
+     "squares": [
+      "f4",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2ppp/3p1n2/4b3/4PP2/2N3P1/PPP3BP/R1BQ1RK1 b - - 0 10",
+     "boardT": 537.5,
+     "fen": "r1bq1rk1/ppp2ppp/3p1n2/4b3/4PP2/2N3P1/PPP3BP/R1BQ1RK1 b - - 0 10",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 58,
+     "t": 535.8
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black takes on c3 with the bishop.",
+     "moves": [
+      "Bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2ppp/3p1n2/8/4PP2/2b3P1/PPP3BP/R1BQ1RK1 w - - 0 11",
+     "boardT": 537.5,
+     "fen": "r1bq1rk1/ppp2ppp/3p1n2/8/4PP2/2b3P1/PPP3BP/R1BQ1RK1 w - - 0 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 58,
+     "t": 537.5
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "bxc3 is okay for White.",
+     "moves": [
+      "bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 b - - 0 11",
+     "boardT": 537.5,
+     "fen": "r1bq1rk1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 b - - 0 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 58,
+     "t": 539.0
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The move is Ne2, which is incredibly strong.",
+     "moves": [
+      "Ne2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardT": 562.5,
+     "fen": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 555.4
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Ne2 threatens f4, trapping the bishop.",
+     "moves": [
+      "Ne2",
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardT": 562.5,
+     "fen": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 555.4
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black still cannot play d5, because the pawn can simply be taken.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardT": 562.5,
+     "fen": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 555.4
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "Black must play an awkward move like Nd7 to make space for the bishop.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardT": 562.5,
+     "fen": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 555.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "c3, Be3 and Qc2 give White a stable advantage.",
+     "moves": [
+      "c3",
+      "Be3",
+      "Qc2"
+     ],
+     "squares": [
+      "c3",
+      "e3",
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardT": 562.5,
+     "fen": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 555.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bb3 harasses the knight.",
+     "moves": [
+      "Bb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardT": 562.5,
+     "fen": "r1bqr1k1/ppp2ppp/3p1n2/8/4PP2/2P3P1/P1P3BP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 555.4
+    }
+   ]
+  }
+ ]
+}

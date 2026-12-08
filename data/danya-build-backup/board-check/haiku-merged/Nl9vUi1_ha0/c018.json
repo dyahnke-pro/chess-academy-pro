@@ -1,0 +1,181 @@
+{
+ "moments": [
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "This is clearly winning for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 947.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 948.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the knight drops back to e7, the queen comes up to d4 with a crushing attack in the centre.",
+     "moves": [
+      "Ne7",
+      "Qd4"
+     ],
+     "squares": [
+      "e7",
+      "d4"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 947.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 948.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can try Na7, which he checks before going on.",
+     "moves": [
+      "Na7"
+     ],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 947.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 948.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Rh2 is winning, and after Bf6 Nxf6 wins.",
+     "moves": [
+      "Rh2",
+      "Bf6",
+      "Nxf6"
+     ],
+     "squares": [
+      "h2",
+      "f6"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 947.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 948.6
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nxf6 the other knight comes to d5, and the queen is still coming up to d4.",
+     "moves": [
+      "Nxf6",
+      "Nd5"
+     ],
+     "squares": [
+      "f6",
+      "d5",
+      "d4"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 977.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 979.8
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In this game the opponent gave up the bishop and a meaningless check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 977.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 979.8
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Kc2 is a really nice move, because after Qa4 and Bb3 Black runs out of checks.",
+     "moves": [
+      "Kc2",
+      "Qa4",
+      "Bb3"
+     ],
+     "squares": [
+      "c2",
+      "a4",
+      "b3"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 977.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 979.8
+    },
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black was forced to trade queens.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 977.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 979.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The theme of this game is whole board awareness.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardT": 977.5,
+     "fen": "r1bq1r2/ppp2pkp/2np3p/2b1p3/4P3/2NP1NPP/PPPQ1PBK/R4R2 b - - 3 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 979.8
+    }
+   ]
+  }
+ ]
+}

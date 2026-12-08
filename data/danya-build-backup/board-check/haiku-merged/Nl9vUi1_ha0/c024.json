@@ -1,0 +1,336 @@
+{
+ "moments": [
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's position is a little awkward.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 11",
+     "boardT": 1267.5,
+     "fen": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1268.7
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "We are finally ready for Nxc6.",
+     "moves": [
+      "Nxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQK2R w KQkq - 0 11",
+     "boardT": 1267.5,
+     "fen": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1268.7
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black plays e5, we play Nxc6 and are comfortable.",
+     "moves": [
+      "e5",
+      "Nxc6"
+     ],
+     "squares": [
+      "e5",
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardT": 1292.5,
+     "fen": "2rqkbnr/p3p1pp/2p2pb1/3n4/B2N4/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1292.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Rc8, a3 chases the knight away.",
+     "moves": [
+      "Rc8",
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardT": 1282.5,
+     "fen": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1292.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black should have played e5, the only way to keep some chances.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardT": 1292.5,
+     "fen": "2rqkbnr/p3p1pp/2p2pb1/3n4/B2N4/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1292.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The game ends very quickly after Nxc6.",
+     "moves": [
+      "Nxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardT": 1292.5,
+     "fen": "2rqkbnr/p3p1pp/2p2pb1/3n4/B2N4/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1292.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "You cannot play a whole game without developing a single piece on one side of the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardT": 1292.5,
+     "fen": "2rqkbnr/p3p1pp/2p2pb1/3n4/B2N4/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1292.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After a3 chases it, the knight goes to d5.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2qkbnr/p3p1pp/2p2pb1/8/Bn1N4/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 11",
+     "boardT": 1292.5,
+     "fen": "2rqkbnr/p3p1pp/2p2pb1/3n4/B2N4/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1292.8
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": []
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "This is why you do not play the Scandinavian at this level, because it is not really an opening.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqkbnr/p3p1pp/2p2pb1/8/Bn1N4/P1N5/1PP2PPP/R1BQ1RK1 b k - 0 12",
+     "boardT": 1312.5,
+     "fen": "2rqkbnr/p3p1pp/2N2pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 b k - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1313.2
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "At this point we can choose between the flashier wins and the utilitarian approach.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "2rqkbnr/p3p1pp/2p2pb1/3n4/B2N4/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 13",
+     "boardT": 1317.5,
+     "fen": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1319.9
+    }
+   ]
+  },
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nxc6 creates a potential discovery.",
+     "moves": [
+      "Nxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "2rqkbnr/p3p1pp/2N2pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 b k - 0 13",
+     "boardT": 1332.5,
+     "fen": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1330.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He asks how to maximize material gain using this discovery.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "2rqkbnr/p3p1pp/2N2pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 b k - 0 13",
+     "boardT": 1332.5,
+     "fen": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1330.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He recommends the utilitarian approach of taking all of Black's pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2rqkbnr/p3p1pp/2N2pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 b k - 0 13",
+     "boardT": 1332.5,
+     "fen": "2r1kbnr/p3p1pp/2Nq1pb1/3n4/B7/P1N5/1PP2PPP/R1BQ1RK1 w k - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1330.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+{
+ "moments": [
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Says the knight on f3 is the problem for this idea.",
+     "moves": [
+      "Qxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "rn1qkbnr/ppp2ppp/3p4/4P3/4P3/5Q2/PPP2PPP/RNB1KB1R b KQkq - 0 5",
+     "boardT": 502.5,
+     "fen": "rn1qkbnr/ppp2ppp/3p4/4P3/4P3/5Q2/PPP2PPP/RNB1KB1R b KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Qxf3",
+     "t": 501.2
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black had to take the knight to be able to recapture the pawn.",
+     "moves": [
+      "Bxf3",
+      "dxe5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkbnr/ppp2ppp/8/4p3/4P3/5Q2/PPP2PPP/RNB1KB1R w KQkq - 0 6",
+     "boardT": 507.5,
+     "fen": "rn1qkbnr/ppp2ppp/8/4p3/4P3/5Q2/PPP2PPP/RNB1KB1R w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 505.8
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "This is exactly how the Morphy game went.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkbnr/ppp2ppp/8/4p3/4P3/5Q2/PPP2PPP/RNB1KB1R w KQkq - 0 6",
+     "boardT": 507.5,
+     "fen": "rn1qkbnr/ppp2ppp/8/4p3/4P3/5Q2/PPP2PPP/RNB1KB1R w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 505.8
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bc4 is a very natural move.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkbnr/ppp2ppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R b KQkq - 1 6",
+     "boardT": 512.5,
+     "fen": "rn1qkbnr/ppp2ppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R b KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Bc4",
+     "t": 510.7
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He guesses Morphy's Bc4 was played to gain a tempo.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn2kbnr/ppp1qppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
+     "boardT": 512.5,
+     "fen": "rn1qkbnr/ppp2ppp/8/4p3/4P3/5Q2/PPP2PPP/RNB1KB1R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 522.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bc4 is not meant to threaten Scholar's mate; that is not the game.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn2kbnr/ppp1qppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
+     "boardT": 512.5,
+     "fen": "rn1qkbnr/ppp2ppp/8/4p3/4P3/5Q2/PPP2PPP/RNB1KB1R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 522.1
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In the Duke of Brunswick game Black played Nf6, then Morphy played Qb3.",
+     "moves": [
+      "Nf6",
+      "Qb3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn2kbnr/ppp1qppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
+     "boardT": 522.5,
+     "fen": "rn2kbnr/ppp1qppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 12,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 522.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qb3 could be played, but Black would first play Qe7.",
+     "moves": [
+      "Qb3",
+      "Qe7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn2kbnr/ppp1qppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
+     "boardT": 522.5,
+     "fen": "rn2kbnr/ppp1qppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 12,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 522.1
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Continuing to develop is the right approach here.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rn2kbnr/ppp1qppp/8/4p3/2B1P3/2N2Q2/PPP2PPP/R1B1K2R b KQkq - 3 7",
+     "boardT": 532.5,
+     "fen": "rn2kbnr/ppp1qppp/8/4p3/2B1P3/2N2Q2/PPP2PPP/R1B1K2R b KQkq - 3 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Nc3",
+     "t": 533.9
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He cannot recreate the Morphy game, so he keeps developing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn2kbnr/pp2qppp/2p5/4p3/2B1P3/2N2Q2/PPP2PPP/R1B1K2R w KQkq - 0 8",
+     "boardT": 537.5,
+     "fen": "rn2kbnr/ppp1qppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714744499",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 537.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,296 @@
+{
+ "moments": [
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He is going to play an Italian-style setup.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1ppnbpp1/p2p1n1p/4p3/P3P3/2NP1N1P/BPP2PP1/R1BQ1RK1 b - - 1 9",
+     "boardT": 1132.5,
+     "fen": "r1bq1rk1/1ppnbpp1/p2p1n1p/4p3/P1B1P3/2NP1N1P/1PP2PP1/R1BQ1RK1 w - - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1134.8
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Ba2 drops the bishop away to start attacking the opponent.",
+     "moves": [
+      "Ba2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NP1N1P/BPP2PP1/R1BQ1RK1 w - - 0 10",
+     "boardT": 1142.5,
+     "fen": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NP1N1P/BPP2PP1/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1143.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black's h6 alerts him to two promising ideas.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NP1N1P/BPP2PP1/R1BQ1RK1 w - - 0 10",
+     "boardT": 1142.5,
+     "fen": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NP1N1P/BPP2PP1/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1143.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The first idea is the simple manoeuvre Nh4.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NP1N1P/BPP2PP1/R1BQ1RK1 w - - 0 10",
+     "boardT": 1142.5,
+     "fen": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NP1N1P/BPP2PP1/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1143.8
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nf5 or Ng6 are the knight options, and Ng6 is more primitive.",
+     "moves": [
+      "Nf5",
+      "Ng6"
+     ],
+     "squares": [
+      "f5",
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10",
+     "boardT": 1157.5,
+     "fen": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1158.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bb3, then Qd2, then a sacrifice on h6.",
+     "moves": [
+      "Bb3",
+      "Qd2",
+      "h6"
+     ],
+     "squares": [
+      "b3",
+      "d2",
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10",
+     "boardT": 1157.5,
+     "fen": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1158.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The h6 sacrifice is surprisingly effective even against grandmasters.",
+     "moves": [],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10",
+     "boardT": 1157.5,
+     "fen": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1158.8
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's knight on d7 blocks the rook.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "d7",
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+     "boardT": 1167.5,
+     "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Re8",
+     "t": 1167.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black has set themselves up for failure.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+     "boardT": 1167.5,
+     "fen": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1167.3
+    }
+   ]
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's pieces are clumped together.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11",
+     "boardT": 1172.5,
+     "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1170.4
+    }
+   ]
+  },
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White will start at least making threats.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr3/1p1nbppk/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 w - - 4 12",
+     "boardT": 1172.5,
+     "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112263023011",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1172.6
+    }
+   ]
+  }
+ ]
+}

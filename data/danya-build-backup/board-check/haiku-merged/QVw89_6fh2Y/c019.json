@@ -1,0 +1,155 @@
+{
+ "moments": [
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The King's Indian pattern appears once White castles.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 882.5,
+     "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 888.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black plays Nxe4, winning a pawn, and then Bxb2.",
+     "moves": [
+      "Nxe4",
+      "Bxb2"
+     ],
+     "squares": [
+      "e4",
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 882.5,
+     "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 888.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black is up a pawn and went on to win the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 882.5,
+     "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "112261811015",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 888.6
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Strong players do not miss this type of trick.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 917.5,
+     "fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 38,
+     "t": 918.9
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Another example is a 2400-rated game against Judit Polgar's sister.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 917.5,
+     "fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 38,
+     "t": 918.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "After Bb2, Qa5 and Qd2, Nxc4 Qxc2 and Bxb2 is the trick.",
+     "moves": [
+      "Bb2",
+      "Qa5",
+      "Qd2",
+      "Nxc4",
+      "Qxc2",
+      "Bxb2"
+     ],
+     "squares": [
+      "c4",
+      "c2",
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 917.5,
+     "fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 38,
+     "t": 918.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Keep careful track of these ideas, because you never know when they will arise.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 917.5,
+     "fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 38,
+     "t": 918.9
+    }
+   ]
+  }
+ ]
+}

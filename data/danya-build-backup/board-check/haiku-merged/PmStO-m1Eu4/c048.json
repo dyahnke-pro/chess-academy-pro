@@ -1,0 +1,163 @@
+{
+ "moments": [
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the queen goes back, rook to f6 and queen to h6 is literal checkmate.",
+     "moves": [
+      "Rf6",
+      "Qh6"
+     ],
+     "squares": [
+      "f6",
+      "h6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3067.5,
+     "fen": "bnr3k1/5ppp/1p1R1b2/4pN2/PP2q3/4Q2P/2P2PP1/R5K1 w - - 0 26",
+     "boardKind": "line",
+     "boardBase": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardLine": [
+      "Bf6",
+      "Nbd6",
+      "Rxc8",
+      "Nxc8",
+      "Rxc8",
+      "Rd6",
+      "Qxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3068.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the queen takes the pawn, rook to f6 creates a fork on e7 and wins the rook on c8.",
+     "moves": [
+      "Rf6"
+     ],
+     "squares": [
+      "f6",
+      "e7",
+      "c8"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3067.5,
+     "fen": "bnr3k1/5ppp/1p1R1b2/4pN2/PP2q3/4Q2P/2P2PP1/R5K1 w - - 0 26",
+     "boardKind": "line",
+     "boardBase": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardLine": [
+      "Bf6",
+      "Nbd6",
+      "Rxc8",
+      "Nxc8",
+      "Rxc8",
+      "Rd6",
+      "Qxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3068.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White is winning here with a single move; after queen to g3, Black is already better.",
+     "moves": [
+      "Qg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3067.5,
+     "fen": "bnr3k1/5ppp/1p1R1b2/4pN2/PP2q3/4Q2P/2P2PP1/R5K1 w - - 0 26",
+     "boardKind": "line",
+     "boardBase": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 6 22",
+     "boardLine": [
+      "Bf6",
+      "Nbd6",
+      "Rxc8",
+      "Nxc8",
+      "Rxc8",
+      "Rd6",
+      "Qxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3068.1
+    }
+   ]
+  },
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Knight to d6 looks natural, but after bishop takes d6, White mates; rook takes d6 is not what White plays.",
+     "moves": [
+      "Nd6",
+      "Bxd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3102.5,
+     "fen": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w - - 0 23",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3100.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Here you play queen to g5.",
+     "moves": [
+      "Qg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
+     "boardT": 3102.5,
+     "fen": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w - - 0 23",
+     "boardKind": "game",
+     "boardGame": "82021884419",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3100.7
+    }
+   ]
+  }
+ ]
+}

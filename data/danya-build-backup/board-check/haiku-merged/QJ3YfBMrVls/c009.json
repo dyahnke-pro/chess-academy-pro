@@ -1,0 +1,77 @@
+{
+ "moments": [
+  {
+   "i": 47,
+   "ideas": []
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The mating attack is just standard attacking play, not worth a close look.",
+     "moves": [
+      "Qxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r4k2/bbp2Q2/p1np4/1p3PN1/3P4/1B5P/PP3PP1/4R1K1 b - - 0 24",
+     "boardT": 457.5,
+     "fen": "r5k1/bbp2p1n/p1np3Q/1p3P2/3P4/1B3N1P/PP3PP1/4R1K1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 453.2
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": []
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "A very instructive game for the Italian's main ideas, to be covered after.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1bqkb1r/pppp1pp1/2n2n1p/4p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 1 5",
+     "boardT": 462.5,
+     "fen": "r1bqkb1r/pppp1pp1/2n2n1p/4p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5714710183",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 464.1
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": []
+  },
+  {
+   "i": 52,
+   "ideas": []
+  }
+ ]
+}

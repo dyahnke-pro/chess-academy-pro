@@ -1,0 +1,277 @@
+{
+ "moments": [
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "There is no need to rush with d5; we start with Nf3.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp1pppp/2n5/8/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+     "boardT": 1102.5,
+     "fen": "r1bqkbnr/ppp1pppp/2n5/8/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nf3",
+     "t": 1106.2
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nf3 develops our knight and takes the e5 square away from Black's knight.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/ppp1pppp/2n5/5b2/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+     "boardT": 1112.5,
+     "fen": "r2qkbnr/ppp1pppp/2n5/5b2/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1112.4
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "d5 is much stronger now, because Black's knight has no retreat square.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/ppp1pppp/2n5/5b2/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+     "boardT": 1112.5,
+     "fen": "r2qkbnr/ppp1pppp/2n5/5b2/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1112.4
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "e5 is the retreating square for Black's knight.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/ppp1pppp/2n5/3P1b2/8/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 6",
+     "boardT": 1117.5,
+     "fen": "r2qkbnr/ppp1pppp/2n5/5b2/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1117.9
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "d5 almost crushes the knight on b4.",
+     "moves": [
+      "d5",
+      "Nb4"
+     ],
+     "squares": [
+      "d5",
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/ppp1pppp/8/3P1b2/1n6/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 7",
+     "boardT": 1117.5,
+     "fen": "r2qkbnr/ppp1pppp/2n5/5b2/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1129.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Our response to Nb4 is very important, and he saw the move coming.",
+     "moves": [
+      "Nb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/ppp1pppp/8/3P1b2/1n6/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 7",
+     "boardT": 1117.5,
+     "fen": "r2qkbnr/ppp1pppp/2n5/5b2/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1129.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When you push a pawn, the square it occupied is now available to the pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkbnr/ppp1pppp/8/3P1b2/1n6/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 7",
+     "boardT": 1127.5,
+     "fen": "r2qkbnr/ppp1pppp/8/3P1b2/1n6/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1129.7
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nd4 defends c2 and hits the bishop on f5.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4",
+      "c2",
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "r2qkbnr/ppp1pppp/8/3P1b2/1n1N4/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 7",
+     "boardT": 1142.5,
+     "fen": "r2qkbnr/ppp1pppp/8/3P1b2/1n1N4/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1143.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "This is a very common motif.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkbnr/ppp1pppp/8/3P1b2/1n1N4/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 7",
+     "boardT": 1142.5,
+     "fen": "r2qkbnr/ppp1pppp/8/3P1b2/1n1N4/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1143.9
+    }
+   ]
+  },
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "You should already be eyeing the check on b5, which ends the game.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/ppp1pppp/6b1/3P4/1n1N4/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 8",
+     "boardT": 1147.5,
+     "fen": "r2qkbnr/ppp1pppp/8/3P1b2/1n1N4/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "105395450511",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1149.2
+    }
+   ]
+  }
+ ]
+}
