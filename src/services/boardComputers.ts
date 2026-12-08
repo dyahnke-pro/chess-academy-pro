@@ -124,7 +124,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderPurposeIdea } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingInOpen } from './kingInOpen';
@@ -1551,7 +1551,7 @@ export interface BoardContexts {
    *  ("if …"), a standing pin a cheaper unit hits, and the pawn defence whose
    *  take-back drops a piece. `priorLines`: the engine's fan before the move
    *  (White's seat); `tries`: tapped tries on `fen`, where the surface has them. */
-  lineTactics: { fen: string; prior: { fenBefore: string; san: string } | null; priorLines: readonly EngineLine[] | null; lines: readonly EngineLine[]; tries: readonly EngineLine[] | null; student: Color; triesOnly?: boolean; passLines?: readonly EngineLine[] | null };
+  lineTactics: { fen: string; prior: { fenBefore: string; san: string } | null; priorLines: readonly EngineLine[] | null; lines: readonly EngineLine[]; tries: readonly EngineLine[] | null; student: Color; triesOnly?: boolean; passLines?: readonly EngineLine[] | null; pathSans?: readonly string[] | null };
   /** The raiding rook that slides along its rank to guard. */
   lateralRookDefence: { fen: string; lines: readonly EngineLine[]; student: Color };
   /** A pawn push that gives up a square for good and buries a minor. */
@@ -9261,7 +9261,9 @@ export const BOARD_COMPUTERS = {
         const s = r.strike;
         const squares = [...new Set([s.striker.square, ...s.targets.map((u) => u.square), ...(s.behind ? [s.behind.square] : [])])];
         const key = `line-tactic:${r.role}:${s.motif}:${(r.tryFirst ?? '')}${s.path[s.at] ?? ''}:${s.targets.map((u) => u.square).join('-')}`;
-        const text = renderLineTactic(r, ctx.student);
+        // A board inside a try's line is said from the board on screen:
+        // "After gxf3, if …Bd6, f4 and e5 forks…".
+        const text = ctx.pathSans?.length ? renderInsideTry(ctx.pathSans, renderLineTactic(r, ctx.student)) : renderLineTactic(r, ctx.student);
         // A try's tactic is that try's one claim (`try:<uci>`, shared with
         // `whyNotMove`): one try, one computer says it.
         out.push(fact({ key, claims: r.tryFirst ? [key, `try:${r.tryFirst}`] : [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,

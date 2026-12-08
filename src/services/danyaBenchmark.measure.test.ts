@@ -31,7 +31,7 @@ import { setOpeningPositions } from './openingPositions';
 import { setKnownSlipIndexForTests } from './knownSlips';
 import { plyOfFen } from '../utils/plyOfFen';
 import type { IntentReads } from './moveIntent';
-import { weighCandidateUcis } from './weighedMoves';
+import { weighCandidateUcis, innerBoards } from './weighedMoves';
 import { foldScore } from './humanReply';
 
 const DIR = process.env.DANYA_BENCHMARK_DIR ?? 'data/danya-build-benchmark';
@@ -134,6 +134,22 @@ const tryReads: Map<string, TryRead> = ((): Map<string, TryRead> => {
   }
   return out;
 })();
+/** The inner boards of the top tries (`innerBoards`, what Review's weighing
+ *  read searches): each board's candidates, picked by the same model, from
+ *  try-reads.jsonl. */
+function innerOf(fenBefore: string, san: string, weigh: IntentReads['weigh']): IntentReads['inner'] {
+  if (!weigh?.length) return undefined;
+  const out: NonNullable<IntentReads['inner']>[number][] = [];
+  for (const b of innerBoards(fenBefore, san, weigh)) {
+    const t = tryReads.get(key(b.fen));
+    if (!t) continue;
+    const wide = linesOf(t.wide).map((l) => ({ uci: l.moves[0], evaluation: l.evaluation, mate: l.mate }));
+    const picks = new Set(weighCandidateUcis(b.fen, null, wide, foldScore));
+    const fan = linesOf(t.fan).filter((l) => picks.has(l.moves[0]));
+    if (fan.length >= 2) out.push({ path: b.path, reads: fan.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null })) });
+  }
+  return out.length ? out : undefined;
+}
 function weighOf(fenBefore: string, san: string): IntentReads['weigh'] {
   const t = tryReads.get(key(fenBefore));
   if (!t) return undefined;
@@ -169,7 +185,8 @@ function readMove(m: BenchMove, student: 'w' | 'b', reads: Map<string, EngineRea
   const passBefore = reads.get(passKey(fenBefore)) ?? [];
   const passAfter = reads.get(passKey(m.fenAfter)) ?? [];
   const weigh = weighOf(fenBefore, m.san);
-  const ir: IntentReads | null = before.length || after.length ? { before: linesOf(before), after: linesOf(after), passBefore: linesOf(passBefore), passAfter: linesOf(passAfter), ...(weigh ? { weigh } : {}) } : null;
+  const inner = innerOf(fenBefore, m.san, weigh);
+  const ir: IntentReads | null = before.length || after.length ? { before: linesOf(before), after: linesOf(after), passBefore: linesOf(passBefore), passAfter: linesOf(passAfter), ...(weigh ? { weigh } : {}), ...(inner ? { inner } : {}) } : null;
   const costCp = before.length && after.length ? moverCost(mover, before[0], after[0]) : null;
   // the line after the move: the engine's line from the board after it
   const line = (after[0]?.pv ?? []).length ? uciLineToSan(m.fenAfter, after[0].pv).slice(0, BRIEFING_LINE_PLIES) : null;

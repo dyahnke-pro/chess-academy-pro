@@ -1103,6 +1103,18 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
             // The tactic in each try the mover weighs on the board before the
             // move (`reads.weigh`, the candidates' own lines): "if …Nd6, Bb5
             // pins it", said with "if".
+            // The shots inside the top tries' lines (`reads.inner`): a board
+            // one or two plies in, with the candidates weighed there.
+            ...(i.reads?.inner ?? []).flatMap((x) => {
+              const pathSans = markedPathSans(i.fenBefore, x.path);
+              if (!pathSans) return [];
+              const c = new Chess(i.fenBefore);
+              for (const u of x.path) c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+              const ls = x.reads.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null }));
+              const side = c.turn() === 'w' ? 1 : -1;
+              const best = [...ls].sort((a, b) => side * ((b.mate != null ? Math.sign(b.mate) * 1e5 : b.cp ?? 0) - (a.mate != null ? Math.sign(a.mate) * 1e5 : a.cp ?? 0)));
+              return readBoardAll('lineTactics', { fen: c.fen(), prior: null, priorLines: null, lines: best, tries: ls, student, triesOnly: true, pathSans }).map((f) => ({ f, idea: 'tactic' as IdeaKind, weight: 58 }));
+            }),
             ...(i.reads?.weigh?.length && i.reads.before.length ? readBoardAll('lineTactics', { fen: i.fenBefore, prior: null, priorLines: null, lines: i.reads.before.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })), tries: i.reads.weigh.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })), student, triesOnly: true }).map((f) => ({ f, idea: 'tactic' as IdeaKind, weight: 60 })) : []),
             ...readBoardAll('lateralRookDefence', { fen: after, lines, student }).map((f) => ({ f, idea: 'guard' as IdeaKind, weight: 48 })),
             ...readBoardAll('squareForPiece', { fen: after, lines, student }).map((f) => ({ f, idea: 'weakness' as IdeaKind, weight: 50 })),
@@ -1868,4 +1880,13 @@ function routineMove(f: CoachFact, idea: IdeaKind, source: ThoughtSource): boole
  *  what the composer ranks first (`thoughtComposer.touchesMove`). */
 export function moveSquaresOf(fenBefore: string, san: string): ReadonlySet<string> | null {
   try { const m = new Chess(fenBefore).move(san); return m ? new Set([m.from, m.to]) : null; } catch { return null; }
+}
+
+/** A path of UCI moves from `fen` as SAN, a Black move marked "…"; null when
+ *  a move is not legal. */
+function markedPathSans(fen: string, path: readonly string[]): string[] | null {
+  try {
+    const c = new Chess(fen);
+    return path.map((u) => { const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); return `${m.color === 'b' ? '…' : ''}${m.san}`; });
+  } catch { return null; }
 }

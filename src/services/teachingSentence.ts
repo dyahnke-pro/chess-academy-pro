@@ -4661,3 +4661,10 @@ export function renderShotStopped(x: ShotStopped, student: 'w' | 'b'): string {
     : `${x.by ? `the ${STRIKE_PIECE[x.by.piece]} on ${x.by.square}` : 'a new guard'} now guards it`;
   return closeSentence(`${mv} stops ${shot}, ${what}: ${how}`);
 }
+
+/** A read on a board inside a try's line, said from the board on screen: the
+ *  path that reaches it, then the read ("After gxf3 …exd4, if …"). */
+export function renderInsideTry(pathSans: readonly string[], text: string): string {
+  const lead = /^If /.test(text) ? `if ${text.slice(3)}` : `${text.charAt(0).toLowerCase()}${text.slice(1)}`;
+  return `After ${pathSans.join(' ')}, ${lead}`;
+}

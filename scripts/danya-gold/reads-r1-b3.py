@@ -3,6 +3,7 @@
 5-line read (reads.jsonl shape) and the try read (wide d10 + fan d12, the
 try-reads.jsonl shape), for each board missing from those files.
   python3 -I scripts/danya-gold/reads-r1-b3.py FEN [FEN ...]
+  --file PATH: the FENs one a line.
   --pass FEN: the board where the side to move passes (its null move), 5 lines."""
 import json, os, sys, chess, chess.engine
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -21,7 +22,9 @@ def read(b, depth, n):
         out.append({'uci': [m.uci() for m in i['pv'][:12]], 'cp': s.score(), 'mate': s.mate()})
     return out
 PASS = sys.argv[1:2] == ['--pass']
-for fen in sys.argv[2 if PASS else 1:]:
+FILE = sys.argv[1:2] == ['--file']
+ARGS = [l.strip() for l in open(sys.argv[2]) if l.strip()] if FILE else sys.argv[2 if PASS else 1:]
+for fen in ARGS:
     if PASS:
         p = fen.split(' '); fen = ' '.join([p[0], 'b' if p[1] == 'w' else 'w', p[2], '-', '0', '1'])
         if key(fen) not in hr:

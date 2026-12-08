@@ -65,6 +65,10 @@ export interface IntentReads {
    *  read from (WO-PICTURE-01 P6). Absent: the candidates' reads or the fan
    *  before the move stand in. */
   tries?: readonly WeighRead[] | null;
+  /** THE INNER BOARDS OF THE TOP TRIES (`StoredWeighReads.inner`): a board
+   *  inside a try's line (`path`, UCI from the board before the move) with
+   *  the candidates weighed there. Absent: not read. */
+  inner?: ReadonlyArray<{ path: readonly string[]; reads: readonly WeighRead[] }> | null;
 }
 
 export interface IntentMove { uci: string; san: string }
@@ -83,7 +87,7 @@ export interface StoredMoveRead {
   pv?: { afterPlayed: readonly string[]; afterBest: readonly string[] };
   /** The candidates' reads (`StoredWeighReads`): one line per move a player
    *  weighs here, the candidate first, White's view. */
-  weighed?: { depth?: number; reads: ReadonlyArray<{ moves: readonly string[]; evaluation: number; mate: number | null; earlier?: readonly string[] }> };
+  weighed?: { depth?: number; reads: ReadonlyArray<{ moves: readonly string[]; evaluation: number; mate: number | null; earlier?: readonly string[] }>; inner?: ReadonlyArray<{ path: readonly string[]; reads: ReadonlyArray<{ moves: readonly string[]; evaluation: number; mate: number | null }> }> };
 }
 
 /** THE STORED FAN BEFORE A RECORDED MOVE (WO-STORY-MATRIX-01 P1-9): the best
@@ -133,7 +137,7 @@ export function storedIntentReads(fenBefore: string, san: string, rec: StoredMov
     ? [{ rank: 1, evaluation: rec.evaluation, mate: storedMate(rec.evaluation), moves: [...rec.pv.afterPlayed] }]
     : [];
   if (before.length === 0 && after.length === 0) return null;
-  return { before, after, passBefore: [], passAfter: [] };
+  return { before, after, passBefore: [], passAfter: [], ...(rec.weighed?.inner?.length ? { inner: rec.weighed.inner.map((x) => ({ path: x.path, reads: x.reads.map((r) => ({ moves: r.moves, evaluation: r.evaluation, mate: r.mate })) })) } : {}) };
 }
 
 
