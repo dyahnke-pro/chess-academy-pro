@@ -163,5 +163,77 @@
   "student": "w",
   "computer": "lineTactics",
   "claim": "Rxe6+ works because the knight on g5 guards e6"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#169",
+  "idea": "...Nxe4 fails to Bxf7+ Kxf7 Nxe5+, a double check winning g4",
+  "fen": "r2qkbnr/pp1n1ppp/2p5/4p3/2BPP1b1/5N2/PPP3PP/RNBQ1RK1 b kq - 5 7",
+  "san": "",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "...Nxe4 fails to Bxf7+ Kxf7 Nxe5+, a double check winning g4",
+  "status": "excluded",
+  "why": "checker-flagged: the engine refutes his line on this board (lead ruling 2026-12-08)"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#179",
+  "idea": "After gxf3 ...Bd6 f4, whichever pawn Black takes, the other guards e5",
+  "fen": "r2qk2r/pp1nbppp/2p2n2/4p3/2BPPP2/2P5/PP5P/RNB1QRK1 b kq - 0 11",
+  "san": "",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "After gxf3 ...Bd6 f4, whichever pawn Black takes, the other guards e5",
+  "status": "excluded",
+  "why": "checker-flagged: the engine refutes his line on this board (lead ruling 2026-12-08)"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#183",
+  "idea": "Grabbing h2 is bad: e5 comes and the bishop is trapped",
+  "fen": "r2qkb1r/pp3ppp/1np2n2/4P3/3p4/1BP2R2/PP4PP/RNB1Q1K1 b kq - 0 11",
+  "san": "",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Grabbing h2 is bad: e5 comes and the bishop is trapped",
+  "status": "excluded",
+  "why": "no h2 grab is possible on its board (lead ruling 2026-12-08)"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#154",
+  "idea": "...Nxc5 was key: Qxf4 runs into ...Nd3+ discovering on the queen",
+  "fen": "r1b3k1/p1p1p1b1/1pnq2pp/2Np4/3P1r2/2PQ1N1P/PP3PP1/2KR3R w - - 0 14",
+  "san": "",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "...Nxc5 was key: Qxf4 runs into ...Nd3+ discovering on the queen",
+  "status": "board-doubt",
+  "why": "the r1 board has no \u2026Nxc5 and no Qxf4 \u2026Nd3+ in reach; the idea is about a board earlier in the game"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#215",
+  "idea": "In the Bc4 ...Nc5 Nd6+ Kd8 line, Nxb7 is a crazy resource",
+  "fen": "3k2r1/ppq1nR1p/2pNQ1p1/2n5/4P3/2PB4/PP4P1/7K w - - 9 31",
+  "san": "",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "In the Bc4 ...Nc5 Nd6+ Kd8 line, Nxb7 is a crazy resource",
+  "status": "depth-dependent",
+  "why": "his line Bc4 \u2026Nc5 Nd6+ \u2026Kd8 Nxb7 is three or more plies inside a try, past the inner boards (two tries, one or two plies in)"
+ },
+ {
+  "video": "2Mys0GRUgM4",
+  "id": "2Mys0GRUgM4#77",
+  "idea": "\u2026Rxb2 Rxb2 \u2026Qxa3+ is a paper tiger; Ra2 ends it",
+  "fen": "3r2k1/5p1p/1r4p1/p1q4P/2PpP3/P2BbP2/1PQ1N1P1/K2R3R b - - 0 25",
+  "san": "",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "\u2026Rxb2 Rxb2 \u2026Qxa3+ is a paper tiger; Ra2 ends it",
+  "status": "depth-dependent",
+  "why": "his line \u2026Rxb2 Rxb2 \u2026Qxa3+ Ra2 follows a reply the engine does not choose (it takes with the queen), so no read reaches that board"
  }
 ]
