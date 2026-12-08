@@ -43,6 +43,13 @@ computers and composer 95%. Only then does training start.
    removed; precision ~9% held out because types need CONDITIONS (stakes, about the
    move, novelty). Refit after the rerun.
 
+**Every computer fires only when its claim matters (David 2026-12-08):** real stakes on
+that board (eval swing, material, a forcing consequence), about the move just played or
+the threat in front of the mover, and not a repeat of the last few moves. Technically
+true is not enough. Each builder reports its computers' fire rate on the 3,702 bench
+boards before/after; anything above a few percent is tightened. The composer refit
+(after the rerun) adds the same three conditions to every type.
+
 **What counts / what doesn't:** meta talk is outside the bar; viewer questions must be
 ANSWERABLE the way he answers (computer 28, caption pass after the rerun); fragments are
 filled from the captions (83 done). Never quote him (6+ words); raw transcripts never in
