@@ -49,12 +49,18 @@ def units_of(bank, t_end=None):
             t1 = t_end  # the last moment's talk runs to the video's end (his review)
         if t0 is not None and (t1 is None or t1 < t0):
             t1 = t0 + 10 * len(parts)
+        if mi == 0 and t0 is not None and t0 > 0:
+            # the first moment carries every word said before it (the talk over the games the
+            # bank did not track): its units run from the video's start, not from its move
+            s0 = 0.0
+        else:
+            s0 = t0
         for n in range(len(parts)):
             if t0 is None:
                 a = b = None
             else:
-                a = t0 + (t1 - t0) * n / len(parts)
-                b = t0 + (t1 - t0) * (n + 1) / len(parts)
+                a = s0 + (t1 - s0) * n / len(parts)
+                b = s0 + (t1 - s0) * (n + 1) / len(parts)
             units.append({'mi': mi, 'fen': m['fen'], 't': t0, 'a': a, 'b': b})
     return units
 
