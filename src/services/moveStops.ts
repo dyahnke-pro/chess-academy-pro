@@ -305,7 +305,7 @@ export function activeLanding(fen: string, from: string, to: string): ActiveLand
     }
     // A knight or bishop that steps within two squares of the king.
     const d = Math.max(Math.abs(to.charCodeAt(0) - kingSq.charCodeAt(0)), Math.abs(Number(to[1]) - Number(kingSq[1])));
-    if (p.type !== 'q' && d <= 2) return { hit: 'king', king: kingSq };
+    if (d <= 2) return { hit: 'king', king: kingSq };
     // A knight one hop from a check (his "Ng4 … Nf6+").
     if (p.type === 'n') {
       const kf = kingSq.charCodeAt(0); const kr = Number(kingSq[1]);
