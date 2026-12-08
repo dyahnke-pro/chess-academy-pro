@@ -3681,6 +3681,10 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
       return `${x.alt} was just as good, and it would also have guarded ${own} ${P(x.guards.piece)} on ${x.guards.square}, which ${other} ${P(x.by.piece)} on ${x.by.square} attacks.`;
     case 'keepsGuard':
       return `${Sub} keeps ${own} ${P(x.guard.piece)} on ${x.guard.square}, where it guards ${own} ${P(x.target.piece)} on ${x.target.square} against ${other} ${andList(x.attackers.map((a) => P(a.piece)))}.`;
+    case 'backsBreak': {
+      const push = mine ? x.push : `…${x.push}`;
+      return `${Sub} prepares the ${push} break: now ${own} ${P(x.piece)} guards ${x.square}, where the pawn would hit ${other} pawn on ${x.hits.square}.`;
+    }
     case 'kickRetreat': {
       const v = P(x.victim.piece);
       return rotateStem([
