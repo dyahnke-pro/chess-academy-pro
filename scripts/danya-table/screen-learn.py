@@ -236,7 +236,7 @@ def pooled(bank_dir, frame_dir, videos, skip=None):
             continue
         X, Y, F, dropped = clean(X, Y, F)
         report[v] = (len(set(F)), len(dropped))
-        for lab in set(Y):
+        for lab in sorted(set(Y)):  # sorted: set order changes per process (hash seed)
             idx = np.where(Y == lab)[0]
             idx = rng.permutation(idx)[:PER]
             Xs.append(X[idx]); Ys += list(Y[idx]); Vs += [v] * len(idx)

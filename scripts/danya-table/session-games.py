@@ -35,11 +35,33 @@ def start_ts(g):
         return None
 
 
-def all_games():
+def all_games(months=None):
+    """Every parsed game, only from the (account, YYYY-MM) archives asked for (parsing a whole
+    account's history takes half an hour; a session needs a month or two)."""
     out = {}
     for path in sorted(glob.glob(os.path.join(rb.CACHE, '*__*-*.json'))):
+        acct, ym = os.path.basename(path)[:-5].split('__')
+        if months is not None and (acct, ym) not in months:
+            continue
         for g in pickle.load(open(rb.parse_archive(path), 'rb')):
             out.setdefault(g['gameId'], g)
+    return out
+
+
+def months_for(base, date):
+    """The (account, YYYY-MM) archives a video's session can sit in: the matched games' months
+    (and the next, a session can cross midnight UTC), or every account around the date."""
+    out = set()
+    days = []
+    for g in base.get('games') or []:
+        if g.get('date') and g.get('account'):
+            days.append((g['account'], datetime.datetime.strptime(g['date'], '%Y.%m.%d')))
+    if not days and date:
+        d = datetime.datetime.strptime(date, '%Y-%m-%d')
+        days = [(a, d) for a in rb.ACCOUNTS]
+    for acct, d in days:
+        for dd in (d - datetime.timedelta(days=1), d, d + datetime.timedelta(days=1)):
+            out.add((acct.lower(), dd.strftime('%Y-%m')))
     return out
 
 
@@ -55,10 +77,17 @@ def main(argv):
     vids = [a for a in argv[2:] if not a.startswith('--') and '=' not in a]
     dates = dict(a.split('=') for a in argv[2:] if '=' in a)
     os.makedirs(out_dir, exist_ok=True)
-    games = all_games()
+    bases = {}
     for v in vids:
         p = os.path.join(bb_dir, v + '.json')
-        base = json.load(open(p)) if os.path.exists(p) else {'videoId': v, 'games': []}
+        bases[v] = json.load(open(p)) if os.path.exists(p) else {'videoId': v, 'games': []}
+    months = set()
+    for v in vids:
+        months |= months_for(bases[v], dates.get(v))
+    games = all_games(months)
+    print(len(games), 'games from', len(months), 'archives', flush=True)
+    for v in vids:
+        base = bases[v]
         mine = [g for g in base.get('games') or [] if g.get('gameId') in games]
         if mine:
             accts = {games[g['gameId']]['account'] for g in mine}

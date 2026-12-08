@@ -27,7 +27,9 @@ sys.path.insert(0, here)
 import chess
 import common, tag
 
-SPAN_PAD = 2.5  # a frame half a step outside the span still shows what he was looking at
+SPAN_PAD = 2.5
+LAYOUT_LIVE = float(os.environ.get('LAYOUT_LIVE', '0.06'))  # a frame this close to his live-play
+# layout (screen-track pick 'layout') with an unmatched board is his own game, not a sample  # a frame half a step outside the span still shows what he was looking at
 
 
 def placement(f):
@@ -180,7 +182,10 @@ def stamp(idea, r, nboards, fen_bank, t_frame):
             idea['boardAdjacentVia'] = r['adjacentVia']
     else:
         idea['fen'] = fen_bank
-        idea['boardCheck'] = 'other-game' if r and r['kind'] == 'other-game' else 'unreadable'
+        sample = r and r['kind'] == 'other-game' and r.get('layout', 1) > LAYOUT_LIVE
+        idea['boardCheck'] = 'other-game' if sample else 'unreadable'
+        if r and r['kind'] == 'other-game' and not sample:
+            r = dict(r, kind='live game not in the archive')
         if r:
             idea['boardWhy'] = r['kind']
             if r.get('top') is not None:
@@ -245,6 +250,9 @@ def main(v, tl_path, bank_path, ideas_src, out_dir, boards_path=None):
         docs.append((os.path.join(out_dir, v + '.json'), d))
     for idea, _ in rows:  # the by-eye verdicts: a frame seen wrong or unsure is held out
         vv = eye.get('%.1f' % idea['boardT']) if idea.get('boardT') is not None else None
+        if isinstance(vv, dict):  # a verdict holds only for the pick it was made on
+            fr = next((r for r in tl if r['t'] == idea['boardT']), {})
+            vv = vv['verdict'] if placement(fr.get('fen')) == vv.get('pick') else None
         if vv:
             idea['boardEye'] = vv
             if vv != 'ok' and idea['boardCheck'] in ('ok', 'fixed'):

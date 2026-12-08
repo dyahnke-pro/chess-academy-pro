@@ -253,7 +253,8 @@ def play(base, moves):
 
 
 def pool_cached(sl, bank_dir, frame_dir, vids, v):
-    """The pooled reader (screen-learn.pooled: PER examples per label and video) plus this
+    """The pooled reader (500 examples per label and video: on 2Mys0GRUgM4, 30 read 196 game
+    boards, 120 read 223, 500 read 225 with half the close picks) plus this
     video's own cleaned examples. Each video's share is cached in <cache>/<video>.npz: the
     clean step re-reads every frame against the rest and took ~10 minutes a run."""
     import numpy as np
@@ -277,8 +278,8 @@ def pool_cached(sl, bank_dir, frame_dir, vids, v):
             Xs.append(X); Ys.append(Y); continue
         if u not in vids:
             continue
-        for lab in set(Y):
-            idx = rng.permutation(np.where(Y == lab)[0])[:sl.PER]
+        for lab in sorted(set(Y)):  # sorted: a set of str iterates in a per-process hash order, and the pool (so every read) changed run to run
+            idx = rng.permutation(np.where(Y == lab)[0])[:int(os.environ.get('POOL_PER', 500))]
             Xs.append(X[idx]); Ys.append(Y[idx])
     return np.concatenate(Xs), np.concatenate(Ys)
 
@@ -317,7 +318,14 @@ def pick(v, frame_root, bank_dir, boards_dir, train_list, out):
     cur, recent, timeline, counts = None, [], [], collections.Counter()
     lines = {}  # placement -> (fen, base placement, moves) for analysis boards picked
     flips = collections.Counter()
+    from PIL import Image
+    sigs = {}
     for t in times:
+        # the frame's layout outside the board (the stream panel with clocks and camera,
+        # a database window, a study): an unmatched board in his live layout is one of
+        # his own games the archive lacks, never a database sample
+        sigs[t] = np.asarray(Image.open(os.path.join(d, '%.1f.jpg' % t)).convert('L').crop((0, 0, 560, 720))
+                             .resize((14, 18)), np.float32).reshape(-1) / 255
         g = fast_read(sl, PX, PXn, PL, os.path.join(d, '%.1f.jpg' % t))
         flat = ''.join(g.reshape(-1))
         if flat.count('K') != 1 or flat.count('k') != 1 or sum(c != '.' for c in flat) > 32:
@@ -390,6 +398,11 @@ def pick(v, frame_root, bank_dir, boards_dir, train_list, out):
         timeline.append(row)
         if len(timeline) % 25 == 0:
             print(v, 'frame %d/%d t=%.0f %s %.0fs' % (len(timeline), len(times), t, dict(counts), time.time() - t_start), flush=True)
+    live = [sigs[r['t']] for r in timeline if r['kind'] == 'game']
+    if live:
+        ref = np.median(np.array(live), axis=0)
+        for r in timeline:
+            r['layout'] = round(float(np.abs(sigs[r['t']] - ref).mean()), 4)
     json.dump({'video': v, 'timeline': timeline, 'counts': dict(counts),
                'flipped': flips[True], 'notFlipped': flips[False]}, open(out, 'w'))
     print(v, dict(counts), 'margin<2:', sum(1 for r in timeline if r.get('kind') in ('game', 'line') and r['margin'] < 2), flush=True)
