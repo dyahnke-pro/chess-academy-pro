@@ -291,7 +291,7 @@ export interface ActiveLanding {
 
 /** WHERE A PIECE WANTS TO GO (one predicate, read by `moveStops` — a square
  *  the move takes away — and by `whyNotMove` — a square a try hands over):
- *  the knight, bishop or queen on `from` (either side; it moves as if on
+ *  the knight, bishop, rook or queen on `from` (either side; it moves as if on
  *  turn) lands on `to` safely and, there, hits a unit of the other side worth
  *  more than it or left loose, comes within two squares of the other king,
  *  or stands on an outpost in the other side's half. Null otherwise. */
@@ -299,10 +299,12 @@ export function activeLanding(fen: string, from: string, to: string): ActiveLand
   let b: Chess;
   try { b = new Chess(fen); } catch { return null; }
   const p = b.get(from as Square);
-  if (!p || !['n', 'b', 'q'].includes(p.type)) return null;
+  if (!p || !['n', 'b', 'r', 'q'].includes(p.type)) return null;
   const side = p.color; const other = them0(side);
   const rel = side === 'w' ? Number(to[1]) : 9 - Number(to[1]);
-  if (rel <= 2) return null;
+  // A rook works down a file from its own back ranks; the minors and the
+  // queen are active only past their second rank.
+  if (rel <= 2 && p.type !== 'r') return null;
   const f = sideToMoveAs(fen, side);
   if (!f) return null;
   let land: Chess;

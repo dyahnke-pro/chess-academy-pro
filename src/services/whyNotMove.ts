@@ -1031,7 +1031,10 @@ export function handsSquareReason(fen: string, m: Move): WhyNotReason | null {
   if (!before || !after || !play(after, uciOf(m)) || after.inCheck()) return null;
   const them = other(m.color);
   for (const x of after.moves({ verbose: true })) {
-    if (!['n', 'b', 'q'].includes(x.piece) || x.captured || x.san.includes('+')) continue;
+    if (!['n', 'b', 'r', 'q'].includes(x.piece) || x.captured || x.san.includes('+')) continue;
+    // A rook let onto a file is a quiet try's cost; a capture's cost is the
+    // material it hands over, read by the material refuter.
+    if (x.piece === 'r' && m.captured) continue;
     if (!before.attackers(x.to, m.color).includes(m.from) || after.attackers(x.to, m.color).includes(m.to)) continue;
     const now = activeLanding(after.fen(), x.from, x.to);
     // The hit on the try's own piece is the kick reason's, said there.
