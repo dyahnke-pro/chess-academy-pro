@@ -12,6 +12,7 @@ import { renderHabitMoment } from './teachingSentence';
 import { linesOf, type EngineRead } from '../test/replayGame';
 import { __setLocalDbForTests } from './masterPlayLookup';
 import { setOpeningPositions } from './openingPositions';
+import { defendsBoth, missedDefendsBoth } from './practicalReads';
 
 const DIR = 'data/danya-build-benchmark';
 const RUN = process.env.DANYA_NEED === '1' && existsSync(`${DIR}/items.json`);
@@ -38,8 +39,20 @@ function habitsOn(fenBefore: string, san: string, history: readonly string[], st
   try { const c = new Chess(fenBefore); c.move(san); fenAfter = c.fen(); } catch { return null; }
   const after = reads.get(key(fenAfter));
   if (!before?.length || !after) return null;
-  return habitMoments({ fenBefore, san, history, student, before: linesOf(before), after: linesOf(after) })
+  const hm = habitMoments({ fenBefore, san, history, student, before: linesOf(before), after: linesOf(after) })
     .map((m) => ({ kind: m.kind, text: renderHabitMoment(m, san, key(fenBefore)) }));
+  // the structure reads this build extended (practicalReads), on the student's move
+  const mover = fenBefore.split(' ')[1] as 'w' | 'b';
+  const sgn = mover === 'w' ? 1 : -1;
+  const ev = (r: EngineRead): number => (r.mate != null ? (r.mate > 0 ? 10000 : -10000) : (r.cp ?? 0));
+  const cpLoss = Math.max(0, sgn * ev(before[0]) - (after[0] ? sgn * ev(after[0]) : sgn * ev(before[0])));
+  if (mover === student) {
+    for (const [kind, f] of [['defends-both', defendsBoth], ['missed-defends-both', missedDefendsBoth]] as const) {
+      const r = f(fenBefore, san, student, cpLoss);
+      if (r) hm.push({ kind, text: r.text });
+    }
+  }
+  return hm;
 }
 
 it.runIf(RUN)('need-14-16: what habitMoments says on each idea\'s moves, and fire counts', { timeout: 3600_000 }, () => {
