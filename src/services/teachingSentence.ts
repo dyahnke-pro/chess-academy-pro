@@ -4324,6 +4324,18 @@ export function renderLineComesTo(v: { sans: readonly string[]; first: LineSeat;
   ], k);
 }
 
+/** A LINE THAT GOES DRY (`evalWords.lineGoesDry`). `first`: who plays the
+ *  line's first move, from the student's seat; `fenStart`: the board it
+ *  starts on. */
+export function renderLineGoesDry(v: { sans: readonly string[]; first: LineSeat; fenStart: string }): string {
+  const line = lineShape(v.sans, v.first, v.fenStart, null);
+  const k = stemKeyOf(`${v.fenStart}|${v.sans.join(' ')}|dry`);
+  return rotateStem([
+    `${line[0].toUpperCase()}${line.slice(1)} trades down to a dry, level position: the material stays even and the engine sees no edge for either side.`,
+    `After ${line}, pieces come off and nothing is left to play for: material even, the engine dead level.`,
+  ], k);
+}
+
 /** NO MATE YET (`noMateYet`). `mine`: the attacker is the student. Moves come marked. */
 export function renderNoMateYet(v: { mine: boolean; king: string; checks: readonly string[] }): string {
   const checks = andList(v.checks);

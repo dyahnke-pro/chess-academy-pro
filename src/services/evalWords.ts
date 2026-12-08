@@ -15,7 +15,7 @@
 //     the same expected score ("any of these"), read for a move already played
 //     or for the move in front of the side to move.
 // Pure: chess.js only.
-import { Chess } from 'chess.js';
+import { Chess, type Square } from 'chess.js';
 import { evalBand, type EvalBand } from './evalBand';
 import { expectedScore, seatCp } from './winChance';
 import { materialBalance } from './pieceValues';
@@ -362,6 +362,20 @@ function kindsOf(c: Chess): [number, number, number, number] {
 }
 const pointsOf = (d: readonly number[]): number => d[0] * 9 + d[1] * 5 + d[2] * 3 + d[3];
 
+const PIECE_POINTS: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+/** A capture the side to move has that wins a PIECE outright: the target is
+ *  worth more than the capturer, or nothing of its owner guards it. Pawns are
+ *  not counted — a loose pawn in a long line is not the trade still running. */
+function capturePending(c: Chess): boolean {
+  const them: Side = c.turn() === 'w' ? 'b' : 'w';
+  for (const m of c.moves({ verbose: true })) {
+    if (!m.captured || m.captured === 'p' || m.flags.includes('e')) continue;
+    if (PIECE_POINTS[m.captured] > PIECE_POINTS[m.piece]) return true;
+    if (!c.isAttacked(m.to as Square, them)) return true;
+  }
+  return false;
+}
+
 export interface LineComesTo {
   /** The line, SAN, up to its last capture (where the material settles). */
   sans: string[];
@@ -398,7 +412,7 @@ export function lineComesTo(fen: string, top: EvalLine | undefined, lastTo: stri
   const first = sideOf(fen);
   const now = kindsOf(c);
   const sans: string[] = [];
-  let last = 0; let caps = 0; let quiet = 0; let fenEnd = fen;
+  let last = 0; let caps = 0; let quiet = 0; let fenEnd = fen; let settled = false;
   for (let i = 0; i < Math.min(top.moves.length, COMES_TO_PLIES); i += 1) {
     const u = top.moves[i];
     let m;
@@ -408,9 +422,12 @@ export function lineComesTo(fen: string, top: EvalLine | undefined, lastTo: stri
     if (m.captured || m.promotion) { last = i + 1; caps += 1; quiet = 0; fenEnd = c.fen(); continue; }
     if (c.inCheck()) { quiet = 0; continue; }
     quiet += 1;
-    if (quiet >= 2 && last > 0) break;
+    // Settled: two quiet plies AND nothing left hanging — a zwischenzug
+    // ("Ne5, …Nd5, then Rxd1") keeps the trade open until the loose piece
+    // is taken (his "turned the edge into a whole extra knight").
+    if (quiet >= 2 && last > 0 && !capturePending(c)) { settled = true; break; }
   }
-  if (last < 2 || caps < 2 || quiet < 1) return null;
+  if (!settled || last < 2 || caps < 2 || quiet < 1) return null;
   const end = kindsOf(new Chess(fenEnd));
   const edgeNow = pointsOf(now);
   const edgeEnd = pointsOf(end);
@@ -423,6 +440,60 @@ export function lineComesTo(fen: string, top: EvalLine | undefined, lastTo: stri
   const cp = top.evaluation;
   if (edgeEnd === 0 ? Math.abs(cp) >= 150 : (cp > 0) !== (edgeEnd > 0) || Math.abs(cp) < 100 * Math.min(Math.abs(edgeEnd), 3) - 150) return null;
   return { sans: sans.slice(0, last), first, edgeNow, edgeEnd, fenEnd };
+}
+
+export interface LineGoesDry {
+  /** The move and the line after it, SAN, up to the last capture. */
+  sans: string[];
+  /** Who plays the first move (the side to move on `fenBefore`). */
+  first: Side;
+  fenEnd: string;
+  /** Non-pawn pieces traded off in the line (both sides together). */
+  piecesOff: number;
+}
+
+/** The engine's own number, white POV, under which a settled line is level. */
+const DRY_CP = 30;
+
+const piecesOf = (c: Chess): number => c.board().flat().filter((x) => x && x.type !== 'p' && x.type !== 'k').length;
+
+/**
+ * A LINE THAT GOES DRY (his "the main …Bxd2+ Nbxd2 …d5 line leads to a dry,
+ * colourless position"): a capture that starts a run of trades — the move
+ * itself plus the engine's best line after it — which settles (two quiet
+ * plies, no piece left to take) with the material exactly as it was, at least
+ * one pair of pieces off, and the engine at dead level. NOT `lineComesTo`'s
+ * claim: that one is said only when the line CHANGES the material story; this
+ * is the line that changes nothing but the number of pieces.
+ */
+export function lineGoesDry(fenBefore: string, san: string, after: EvalLine | undefined): LineGoesDry | null {
+  if (!after || after.mate != null || Math.abs(after.evaluation) > DRY_CP) return null;
+  let c: Chess;
+  try { c = new Chess(fenBefore); } catch { return null; }
+  const first = sideOf(fenBefore);
+  const edge0 = pointsOf(kindsOf(c));
+  const pieces0 = piecesOf(c);
+  let played;
+  try { played = c.move(san); } catch { return null; }
+  if (!played.captured) return null;
+  const sans: string[] = [played.san];
+  let last = 1; let caps = 1; let quiet = 0; let fenEnd = c.fen(); let settled = false;
+  for (let i = 0; i < Math.min(after.moves.length, COMES_TO_PLIES - 1); i += 1) {
+    const u = after.moves[i];
+    let m;
+    try { m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; }
+    sans.push(m.san);
+    if (m.captured || m.promotion) { last = sans.length; caps += 1; quiet = 0; fenEnd = c.fen(); continue; }
+    if (c.inCheck()) { quiet = 0; continue; }
+    quiet += 1;
+    if (quiet >= 2 && !capturePending(c)) { settled = true; break; }
+  }
+  if (!settled || caps < 3) return null;
+  const end = new Chess(fenEnd);
+  if (pointsOf(kindsOf(end)) !== edge0) return null;
+  const piecesOff = pieces0 - piecesOf(end);
+  if (piecesOff < 2) return null;
+  return { sans: sans.slice(0, last), first, fenEnd, piecesOff };
 }
 
 /** The pawns a centipawn gap is worth, in the words players use. */
