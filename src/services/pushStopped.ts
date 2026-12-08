@@ -13,6 +13,7 @@
 // mover guarded before, empty, that a pawn of the other side reaches with one
 // push (single, or double from home through an empty square). From move 8.
 import { Chess, type Color, type Square } from 'chess.js';
+import { legalSeeGainFor } from './positionReadingService';
 
 export interface PushStopped { mover: Color; pawn: Square; square: Square; push: string; trades: boolean }
 
@@ -55,7 +56,14 @@ export function pushStopped(fenBefore: string, san: string): PushStopped | null 
       if (p2 && p2.type === 'p' && p2.color === enemy && Number(two[1]) === enemyHome) from = two;
     }
     if (!from) continue;
-    const trades = pawnGuards(c, sq, enemy);
+    // A pawn guard is not enough to trade: the whole exchange on the square
+    // decides (lLkq 17…a5 after a3: b4 axb4 axb4 Nxb4, and the queen on d2
+    // cannot take back through the knight on c3 — b4 drops a pawn).
+    let trades = pawnGuards(c, sq, enemy);
+    if (trades) {
+      const t = new Chess(c.fen());
+      try { t.move({ from, to: sq }); if (legalSeeGainFor(t.fen(), sq, me) > 0) trades = false; } catch { /* keep the pawn read */ }
+    }
     return { mover: me, pawn: mv.to, square: sq, push: sq, trades };
   }
   return null;
