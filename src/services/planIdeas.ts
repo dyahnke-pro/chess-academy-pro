@@ -516,8 +516,11 @@ function centralSquares(c: Chess, fen: string, side: Color, lines: readonly Engi
   for (const v of c.board().flat()) if (v && v.color === side && v.type === 'n' && c.attackers(v.square, other(side)).includes(pm.to) && !pb.attackers(v.square, other(side)).includes(pm.from)) kicked.add(v.square);
   const cand0 = centralCandidates(c, fen, side, kicked);
   const was = new Set(centralCandidates(pb, prior.fenBefore, side, new Set()).map((m) => `${m.from}${m.to}`));
-  const cand = kicked.size ? cand0 : cand0.filter((m) => !was.has(`${m.from}${m.to}`));
+  // ABOUT THE MOVE'S PIECE: the knight the move just played, or one it kicked.
+  const cand = cand0.filter((m) => kicked.has(m.from) || (m.from === pm.to && pm.color === side && !was.has(`${m.from}${m.to}`)));
   if (cand.length === 0) return null;
+  // A kicked knight must move: its central squares are the answer, read or not.
+  if (cand.every((m) => kicked.has(m.from))) return { kind: 'central-squares', side, moves: cand.map((m) => m.san) };
   const ls = sortedLines(lines, c.turn());
   const top = lineScore(ls[0], c.turn());
   // The side to move: its good lines. The other side: its answer in any

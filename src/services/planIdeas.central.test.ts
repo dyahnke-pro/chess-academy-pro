@@ -7,13 +7,13 @@ import { renderPlanIdea } from './teachingSentence';
 
 const uci = (s: string): string[] => s.split(' ');
 describe('central-squares', () => {
-  it('after …b6 kicks the c5 knight: Ne4 and Ne5 are central squares no black pawn hits, and the best line plays Ne5', () => {
+  it('after …b6 kicks the c5 knight, its central square: Ne4 (no black pawn hits it)', () => {
     const fen = 'r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18';
     const lines = [{ moves: uci('c5a6 h6f4 f3e5 c6e5 e1e5 d7c6'), cp: 98, mate: null }, { moves: uci('c5d7 d8d7 a1c1 d5f4'), cp: 55, mate: null }];
     const prior = { fenBefore: 'r2r2k1/1ppb1ppp/p1n1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 7 17', san: 'b6' };
     const p = planIdeas({ fen, prior, lines }).find((x) => x.kind === 'central-squares' && x.side === 'w');
     // …b6 kicked the knight on c5: new on this board.
-    expect(p?.kind === 'central-squares' && [...p.moves].sort()).toEqual(['Ne4', 'Ne5']);
+    expect(p?.kind === 'central-squares' && p.moves).toEqual(['Ne4']);
   });
   it('after 18.Nd3, both knights can reach e5 (Black to move)', () => {
     const fen = 'r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18';
