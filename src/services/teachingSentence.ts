@@ -4733,6 +4733,7 @@ export function renderShotStopped(x: ShotStopped, student: 'w' | 'b'): string {
 /** A read on a board inside a try's line, said from the board on screen: the
  *  path that reaches it, then the read ("After gxf3 …exd4, if …"). */
 export function renderInsideTry(pathSans: readonly string[], text: string): string {
-  const lead = /^If /.test(text) ? `if ${text.slice(3)}` : `${text.charAt(0).toLowerCase()}${text.slice(1)}`;
+  // Lower-case a leading word ("If", "Two"), never a move ("Nxe5 and Ng5 …").
+  const lead = /^[A-Z][a-z]{1,}\b/.test(text) && !/^[KQRBN][a-h1-8x]/.test(text) ? `${text.charAt(0).toLowerCase()}${text.slice(1)}` : text;
   return `After ${pathSans.join(' ')}, ${lead}`;
 }

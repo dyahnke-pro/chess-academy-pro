@@ -752,6 +752,12 @@ export interface StoredWeighReads {
   depth: number;
   /** One per candidate: the line (UCI, the candidate first), White's view. */
   reads: Array<{ moves: string[]; evaluation: number; mate: number | null; earlier?: string[] }>;
+  /** THE INNER BOARDS OF THE TOP TRIES (2026-12-08): a board one or two
+   *  plies inside a try's own line (`path`, UCI from the board before the
+   *  move), with the candidates weighed there, each read to its own line —
+   *  where the shot inside a try lives ("after gxf3, if …Bd6, f4 and e5
+   *  forks"). Absent on records read before. */
+  inner?: Array<{ path: string[]; reads: Array<{ moves: string[]; evaluation: number; mate: number | null }> }>;
 }
 
 export interface MoveAnnotation {
