@@ -152,5 +152,14 @@
   "claim": "This gets the \u2026e5 break ready",
   "status": "board-doubt",
   "why": "\u2026e5 loses a pawn on this board as it stands: the legal exchange on e5 is +1 for White (d4, Nd3, Bf4, Nf3 against Qd6, Nc6, Bg7); the engine's best is \u2026Rxf4 (\u22122.97). It was true on the \u2026Qd6 board two plies earlier, where breakPrep backs-square fires."
+ },
+ {
+  "video": "6si_sctYAS0",
+  "id": "6si_sctYAS0#32",
+  "idea": "Bb7 there would be played to protect a8 so ...a6 works",
+  "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+  "san": "Bb7",
+  "computer": "purposeIdeas",
+  "claim": "guards their rook on a8, which faces your rook on a1 down the a-file"
  }
 ]

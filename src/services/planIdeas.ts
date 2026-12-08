@@ -1030,12 +1030,19 @@ function tensionGone(prior: { fenBefore: string; san: string }, fen: string): Pl
  *  decision, not the eval). */
 function kickTry(c: Chess, fen: string): PlanIdea | null {
   for (const m of c.moves({ verbose: true })) {
-    if (m.captured || m.piece !== 'n') continue;
+    // The natural kick: a knight to the rim (…Na5, …Nh5) hitting a bishop.
+    if (m.captured || m.piece !== 'n' || !'ah'.includes(m.to[0])) continue;
     const t = load(fen); if (!t) return null;
     t.move({ from: m.from, to: m.to });
     if (t.inCheck()) continue;
     const k = kickedJustNow({ fenBefore: fen, san: m.san }, t.fen());
-    if (k && k.kind === 'if-kicked' && k.piece === 'b') return { ...k, played: false };
+    if (!k || k.kind !== 'if-kicked' || k.piece !== 'b') continue;
+    // Only when the retreat GAINS the aim: the bishop does not bear on the
+    // kicker's king's squares from where it stands now.
+    const king = k.king;
+    const zone = [-1, 0, 1].flatMap((df) => [-1, 0, 1].map((dr) => sq(fileOf(king) + df, rankOf(king) + dr))).filter((y): y is Square => !!y && y !== king);
+    if (zone.some((z) => c.attackers(z, other(c.turn())).includes(k.from as Square))) continue;
+    return { ...k, played: false };
   }
   return null;
 }

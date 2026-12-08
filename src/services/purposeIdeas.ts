@@ -64,6 +64,7 @@ export type PurposeIdea =
   | { kind: 'handover'; target: { square: Square; piece: PieceSymbol }; by: { square: Square; piece: PieceSymbol }; leaver: { from: Square; to: Square; piece: PieceSymbol } }
   | { kind: 'otherRecapture'; alt: string; guards: { square: Square; piece: PieceSymbol }; by: { square: Square; piece: PieceSymbol } }
   | { kind: 'keepsGuard'; guard: { square: Square; piece: PieceSymbol }; target: { square: Square; piece: PieceSymbol }; attackers: ReadonlyArray<{ square: Square; piece: PieceSymbol }> }
+  | { kind: 'guardsRookFile'; rook: Square; enemy: { square: Square; piece: PieceSymbol }; file: string }
   | { kind: 'takesRetreat'; knight: Square; square: Square; kick: string; left: readonly Square[] }
   | { kind: 'wrongWing'; castle: string; costCp: number }
   | { kind: 'releasesTension'; kicked: { square: Square; piece: PieceSymbol }; released: Square }
@@ -443,6 +444,34 @@ function roomAim(fenBefore: string, after: Chess, m: Move): PurposeIdea | null {
 
 
 
+
+// ── guardsRookFile ────────────────────────────────────────────────────────
+/** THE ROOK GUARDED BEFORE THE FILE OPENS (his "Bb7 would protect a8 so …a6
+ *  works"): the moved piece newly guards a rook of the mover on its home
+ *  rank, and down that rook's file an enemy rook or queen faces it with only
+ *  pawns between, one of each side — a pawn trade opens the file onto it. */
+function guardsRookFile(before: Chess, after: Chess, m: Move): PurposeIdea | null {
+  if (m.piece === 'k' || m.piece === 'p' || m.captured) return null;
+  const home = m.color === 'w' ? 0 : 7;
+  for (let f = 0; f < 8; f += 1) {
+    const rs = sq(f, home); const rook = after.get(rs);
+    if (!rook || rook.type !== 'r' || rook.color !== m.color) continue;
+    if (!after.attackers(rs, m.color).includes(m.to) || before.attackers(rs, m.color).includes(m.from)) continue;
+    if (before.attackers(rs, m.color).length > 0) continue;
+    const d = m.color === 'w' ? 1 : -1;
+    let mine = 0; let theirs = 0; let enemy: { square: Square; piece: PieceSymbol } | null = null;
+    for (let r = home + d; r >= 0 && r < 8; r += d) {
+      const p = after.get(sq(f, r));
+      if (!p) continue;
+      if (p.type === 'p') { if (p.color === m.color) mine += 1; else theirs += 1; continue; }
+      if (p.color !== m.color && (p.type === 'r' || p.type === 'q')) enemy = { square: sq(f, r), piece: p.type };
+      break;
+    }
+    if (enemy && mine === 1 && theirs === 1) return { kind: 'guardsRookFile', rook: rs, enemy, file: rs[0] };
+  }
+  return null;
+}
+
 // ── takesRetreat ──────────────────────────────────────────────────────────
 const centreDist = (s: Square): number => Math.min(...['d4', 'e4', 'd5', 'e5'].map((c) => Math.max(Math.abs(fileOf(s) - fileOf(c)), Math.abs(rankOf(s) - rankOf(c)))));
 /** A knight's square is stable when no enemy pawn hits it and none can with
@@ -699,6 +728,7 @@ export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
   for (const l of i.lines) push(handover(before, after, m, l));
   push(wrongWing(i.fenBefore, after, m, i));
   push(takesRetreat(before, after, m));
+  push(guardsRookFile(before, after, m));
   push(releasesTension(before, after, m));
   push(kingOffLine(i.fenBefore, after, m, i));
   push(otherRecapture(i.fenBefore, after, m, i));
@@ -720,6 +750,7 @@ export function purposeSquares(x: PurposeIdea): string[] {
     case 'twoThreats': return [];
     case 'wrongWing': return [];
     case 'takesRetreat': return [x.knight, x.square, ...x.left];
+    case 'guardsRookFile': return [x.rook, x.enemy.square];
     case 'releasesTension': return [x.kicked.square, x.released];
     case 'kickSafe': return [x.square, ...x.kicks.flatMap((k) => [k.to, k.cover])];
     case 'handover': return [x.target.square, x.by.square, x.leaver.from, x.leaver.to];

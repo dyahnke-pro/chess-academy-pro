@@ -54,3 +54,15 @@ describe('takesRetreat (26ZXZEiudhA 9.c3?, r1 #144: "…d5 after c3 sends the kn
     expect(run(FEN, 'a3').some((x) => x.kind === 'takesRetreat')).toBe(false);
   });
 });
+
+describe('guardsRookFile (6si_sctYAS0 r1#32: "Bb7 there would be played to protect a8 so …a6 works")', () => {
+  const FEN = 'r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7';
+  it('…Bb7 guards the rook on a8 that faces Ra1 down the a-file', () => {
+    const r = run(FEN, 'Bb7').find((x) => x.kind === 'guardsRookFile');
+    expect(r).toMatchObject({ rook: 'a8', enemy: { square: 'a1', piece: 'r' }, file: 'a' });
+    expect(renderPurposeIdea(r!, '…Bb7', false, 'k')).toBe('…Bb7 guards their rook on a8, which faces your rook on a1 down the a-file: once the pawns there trade, the file opens and the rook is not left hanging.');
+  });
+  it('…Bd7 does not guard a8: nothing', () => {
+    expect(run(FEN, 'Bd7').some((x) => x.kind === 'guardsRookFile')).toBe(false);
+  });
+});

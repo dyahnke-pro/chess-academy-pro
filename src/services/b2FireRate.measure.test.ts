@@ -29,6 +29,7 @@ it.runIf(process.env.B2_FIRE === '1')('fire rates', { timeout: 3_600_000 }, () =
     let san: string; let fenAfter: string; let mv;
     try { const c = new Chess(r.fen); const u = lines[0].uci[0]; mv = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); san = mv.san; fenAfter = c.fen(); } catch { continue; }
     const only = process.env.B2_ONLY;
+    if (only === 'kicktry') { try { if (planIdeas({ fen: r.fen, prior: null, lines: el }).some((p) => p.kind === 'if-kicked' && !p.played)) hit('plan.if-kicked-try'); } catch { /* skip */ } continue; }
     if (only === 'capture') { try { if (moveStops(r.fen, san, true).some((s) => s.kind === 'capture')) hit('moveStops.capture'); } catch { /* skip */ } continue; }
     try {
       const ps = purposeIdeas({ fenBefore: r.fen, san, lines: [], before: an, after: [], passAfter: [] });
