@@ -4359,15 +4359,6 @@ export function renderMoveTradesLeave(v: { sans: readonly string[]; first: LineS
   ], stemKeyOf(`${v.fenStart}|${v.sans.join(' ')}|gifts`));
 }
 
-/** A PUSH THAT LOCKS THE CENTRE (`reviewMoveTeaching.centreLockOf`): the
- *  pawn on `pawn` meets the enemy pawn on `blocker` head-on. */
-export function renderCentreLocked(v: { pawn: string; blocker: string }): string {
-  return rotateStem([
-    `Closes the centre: the pawn on ${v.pawn} runs into the one on ${v.blocker}, nothing can take either, and the play moves to the wings.`,
-    `Locks the centre: the pawns on ${v.pawn} and ${v.blocker} block each other, so the fight goes to the flanks.`,
-  ], stemKeyOf(`${v.pawn}|${v.blocker}|lock`));
-}
-
 /** TWO PIECES ON ONE LINE (`pinPressure.findPinLines`). `mine`: the pieces
  *  on the line are the student's. Pieces come as their words ("rook"). */
 export function renderPinLine(v: { mine: boolean; front: { square: string; piece: string }; back: { square: string; piece: string }; shape: 'diagonal' | 'straight'; slider: string }): string {
