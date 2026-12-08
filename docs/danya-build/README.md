@@ -1,5 +1,7 @@
 # THE DANYA VOICE BUILD — rules and state (read this first after any context reset)
 
+> **THE FULL PLAN: `docs/danya-build/PLAN.md`** (gold boards for the first 40 → his idea types → computers + decider one game at a time → the rest of ~400). Live board checklist: `docs/danya-build/GOLD-CHECKLIST.md`.
+
 Started 2026-12-06 with David. Branch: `claude/danya-decision-test`. This file is the
 build's memory: every rule David set, where the data lives, what is merged, what is open.
 Update it in the same commit as the work. If something here disagrees with a chat
