@@ -497,7 +497,7 @@ function stormPlan(c: Chess, fen: string, side: Color, lines: readonly EngineLin
       if (blocked(p.f, p.r + d)) continue;
       const two = p.r === home && !blocked(p.f, p.r + 2 * d);
       p.r += two ? 2 * d : d;
-      pushes.push(sq(p.f, p.r));
+      pushes.push(sq(p.f, p.r) as string);
       moved = true;
       break;
     }
