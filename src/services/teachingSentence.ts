@@ -4413,6 +4413,13 @@ export function renderClockRead(r: ClockRead): string {
   }
 }
 
+/** THE RECAPTURE IS A REAL DECISION (`evalWords.recaptureChoice`). */
+export function renderRecaptureChoice(v: { mine: boolean; square: string; pawnSan: string; pieceSan: string; opensFile: string | null; doubledFile: string | null; nearKing: boolean }): string {
+  const own = v.mine ? 'your' : 'their';
+  const costs = [v.doubledFile ? `doubles ${own} ${v.doubledFile}-pawns` : null, v.opensFile ? `opens the ${v.opensFile}-file${v.nearKing ? ` in front of ${own} king` : ''}` : null].filter(Boolean) as string[];
+  return `Taking back on ${v.square} is a real decision, not automatic: ${v.pawnSan} ${andList(costs)}, while ${v.pieceSan} keeps the pawns whole. The engine rates the two about the same.`;
+}
+
 /** NO MATE YET (`noMateYet`). `mine`: the attacker is the student. Moves come marked. */
 export function renderNoMateYet(v: { mine: boolean; king: string; checks: readonly string[] }): string {
   const checks = andList(v.checks);

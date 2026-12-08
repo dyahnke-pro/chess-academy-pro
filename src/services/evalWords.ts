@@ -564,6 +564,54 @@ export function moveTradesLeave(fenBefore: string, san: string, after: EvalLine 
   return { sans: w.sans, first: sideOf(fenBefore), edgeStart: pointsOf(kindsOf(w.c0)), edgeEnd, fenEnd: w.fenEnd, gifts };
 }
 
+export interface RecaptureChoice {
+  square: string;
+  mover: Side;
+  pawnSan: string;
+  pieceSan: string;
+  /** The file the pawn leaves with no pawn of the mover's on it. */
+  opensFile: string | null;
+  /** The file where the pawn recapture leaves two pawns of the mover's. */
+  doubledFile: string | null;
+  /** The opened file runs past the mover's own king (its file or the next). */
+  nearKing: boolean;
+}
+
+/** Two recaptures within this much of each other are a choice, not a mistake. */
+const RECAPTURE_CHOICE_CP = 50;
+
+/**
+ * THE RECAPTURE IS A REAL DECISION (his "the recapture is a real decision, not
+ * automatic", 475 …Bxf3: Rxf3 or gxf3): the move played takes back on a square
+ * where the engine rates another recapture on the same square about as good,
+ * one with a pawn and one with a piece, and the pawn one changes the
+ * structure — it doubles the mover's pawns or leaves a file with no pawn of
+ * theirs. Data: which recapture does what.
+ */
+export function recaptureChoice(fenBefore: string, san: string, before: readonly EvalLine[]): RecaptureChoice | null {
+  let c: Chess; let move;
+  try { c = new Chess(fenBefore); move = c.move(san); } catch { return null; }
+  if (!move.captured) return null;
+  const mover = move.color as Side;
+  const uci = uciOfMove(move);
+  const own = before.find((l) => l.moves[0] === uci);
+  if (!own) return null;
+  const legal = new Chess(fenBefore).moves({ verbose: true });
+  const other = before.map((l) => ({ l, m: legal.find((x) => uciOfMove(x) === l.moves[0]) }))
+    .find(({ l, m }) => m && m.to === move.to && m.captured && uciOfMove(m) !== uci && (m.piece === 'p') !== (move.piece === 'p') && Math.abs(seatCp(l, mover) - seatCp(own, mover)) <= RECAPTURE_CHOICE_CP);
+  if (!other || !other.m) return null;
+  const pawnMove = move.piece === 'p' ? move : other.m;
+  const pieceMove = move.piece === 'p' ? other.m : move;
+  const b = new Chess(fenBefore); b.move(pawnMove.san);
+  const pawnsOn = (f: string): number => b.board().flat().filter((x) => x && x.type === 'p' && x.color === mover && x.square[0] === f).length;
+  const opensFile = pawnsOn(pawnMove.from[0]) === 0 ? pawnMove.from[0] : null;
+  const doubledFile = pawnsOn(pawnMove.to[0]) >= 2 ? pawnMove.to[0] : null;
+  if (!opensFile && !doubledFile) return null;
+  const king = b.board().flat().find((x) => x && x.type === 'k' && x.color === mover);
+  const nearKing = !!opensFile && !!king && Math.abs(king.square.charCodeAt(0) - opensFile.charCodeAt(0)) <= 1;
+  return { square: move.to, mover, pawnSan: pawnMove.san, pieceSan: pieceMove.san, opensFile, doubledFile, nearKing };
+}
+
 /** The pawns a centipawn gap is worth, in the words players use. */
 export function pawnsWords(cp: number): string {
   const p = Math.abs(cp) / 100;
