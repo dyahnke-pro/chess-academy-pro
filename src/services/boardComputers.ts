@@ -4843,7 +4843,8 @@ export const BOARD_COMPUTERS = {
         const text = renderPassantHold({ mine, san: mark(moveSan, ph.mover), held: ph.held, step: ph.step,
           double: ph.double, capture: mark(ph.capture, ph.mover) });
         const key = `passant-hold:${ph.pawn}:${ph.held}`;
-        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [ph.pawn, ph.held, ph.double], stakes: null,
+        // One claim with pushStopped (the single step is the same stop).
+        out.push(fact({ key, claims: [key, `push-hold:${ph.step}`], text, proof: NO_PROOF.description, squares: [ph.pawn, ph.held, ph.double], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenAfter }));
       }
       // MEET THEIR QUEEN WITH YOURS (his "Qb3 is harmless: answer …Qb6"): the
@@ -4872,7 +4873,7 @@ export const BOARD_COMPUTERS = {
         const text = renderPushStopped({ mine, san: pst.mover === 'b' ? `…${moveSan}` : moveSan,
           push: pst.mover === 'w' ? `…${pst.push}` : pst.push, trades: pst.trades });
         const key = `push-stopped:${pst.square}`;
-        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [pst.pawn, pst.square], stakes: null,
+        out.push(fact({ key, claims: [key, `push-hold:${pst.square}`], text, proof: NO_PROOF.description, squares: [pst.pawn, pst.square], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenAfter }));
       }
       // STEP THE BISHOP WHERE THE KNIGHT CANNOT TAKE IT (his "against Nh4,
