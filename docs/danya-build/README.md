@@ -266,6 +266,14 @@ Also from that video: the colour is unknown more than 10 minutes past a game's e
 5. Then the next 5 games, and repeat until ALL NEEDED COMPUTERS ARE BUILT. The next 5 games also test GENERALIZATION: do computers built on the first games fire on his ideas in new games (knowledge) or only on their own boards (memorizing)?
 6. After the next 5 games: TRAIN THE DECIDER AND COMPOSER, "a lot a lot" — "double and triple check the training of these two items, i feel like it will make or break this app" (David 2026-12-08 02:09). Held-out videos only; report precision (what it says is his) and recall (his computed ideas said), per register, with the inflated and the real number.
 
+
+## Night of 2026-12-07/08 — results (measured, hand-judged)
+- Builders on danya-build-computers3 (+computers4 merged in, compiles): moveStops landing, whyNotMove hands-square/lure/escapes/pawn-loose/ignores-threat fix, purposeIdeas aimsKing/clearsLine, lineCut guardCut, evalWords lineComesTo/developOverGrab, habitMoments x5, practicalReads defendsBoth, pushStopped exchange read, lineTactics says a shot only when new. Duplicates reverted by the builders themselves (shutsOut, moveStops push).
+- Benchmark now also reads the next game plies after each idea's board ('ahead' moves, 1,033) — the transcript board is often a move or more early.
+- First-5 gap rerun (561 no-computer ideas, hand-judged): 43 covered + 70 partial (was 15 + 11).
+- NEXT 5 GAMES (8O4UG9NtUoM, 91lZ8sfu-XU, D7sbbap9lIc, DqBi8Zt412s, Mre1JH64oWs; 860 ideas from the checked Haiku table; data/danya-build-benchmark-next): random 80 hand-judged: 8 covered, 15 partial (10% / 29%). Tonight's computers fire on the new games at the same per-move rate (generalize as chess) but match his ideas rarely (~4 clean, 3 partial): they add true facts he does not say. The lever now is the decider/composer.
+- Composer training input rebuilt on the merged computers: /tmp/c2/out/facts-merged.jsonl (7 gold games). 68% of its fact texts carry the old judge's labels; 32% (the new computers) are unlabeled. BLOCKED on David: how to label (DeepSeek judge offline / Haiku agents / by hand).
+
 ## Next
 1. When the 40 videos are tagged and checked: STOP Haiku (David: "I don't want to get
    too far ahead of our skis"). Agents move to building the missing computers.
