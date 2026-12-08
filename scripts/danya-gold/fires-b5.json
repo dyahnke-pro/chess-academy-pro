@@ -34,5 +34,28 @@
   },
   "computer": "wingWithoutPieces.deadWingAfter",
   "claim": "The queenside files are all closed with no pawn contact and nothing attacked there, though Black's king stands on c8; White's targets are d6, e5, f6 and g6"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#83",
+  "idea": "Practical goal: steer Black out of deep preparation",
+  "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+  "prior": {
+   "fenBefore": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/2P2N2/PP4PP/RNBQ1RK1 b kq - 0 8",
+   "san": "Bh5"
+  },
+  "computer": "openingTheory.offMainRoad",
+  "claim": "White's 3.f3 was a sideline (about 3% of master games at that board, against e5's main road), and here, with White to move, the masters' games fall under the book's depth (41): deep preparation runs out",
+  "needs": "masters book + explorer book loaded (the game's move list is the input)"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#276",
+  "idea": "Engine top move there was Rf4",
+  "fen": "4k3/1p1nn2p/2pQB1p1/P3r3/8/2P5/P5P1/7K b - - 1 37",
+  "computer": "squareReads",
+  "claim": "(not built)",
+  "status": "board-doubt",
+  "why": "Rf4 is not legal on the gold board (the rook stands on e5). The board he means is earlier in the analysis line from his screen base (…Qxf1+ Bxf1 Rxf7 Bc4): 4k3/1p1nnr1p/2p1Q1p1/P3P3/2B5/2P5/P5P1/7K b - - 1 35, where the stored depth-12 read's top move is f7f4 (…Rf4, hitting the c4 bishop, then …Rf1+) and …Rf5 (his idea #275) is second. A fact fired there would be on another board than the gold one, so nothing is built until the board is re-read."
  }
 ]

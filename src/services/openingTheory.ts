@@ -374,3 +374,56 @@ export function firmMainLine(fen: string, plies: number): Array<{ san: string; s
   }
   return out;
 }
+
+// ── OFF THE MAIN ROADS (Danya gold 475QvJRimkI#83, 2026-12-08) ───────────────
+// The practical frame of a sideline: a side chose a move the masters rarely
+// play (under RARE_SHARE of their games at a well-played board), and the
+// book behind it runs thin. Said ONCE A GAME, on its event: the first board
+// where the masters' games fall under DEPTH_MIN_GAMES (the book's depth),
+// with the side that chose the sideline to move — the side whose road takes
+// the opponent out of deep preparation. Pure: the masters' table in memory.
+
+export interface OffMainRoad {
+  /** The side that chose the sideline, to move now. */
+  steerer: Color;
+  /** The sideline move, its board (0-based ply), and its share there. */
+  sideline: { ply: number; san: string; pct: number; boardGames: number };
+  /** The masters' main move at that board, and how many games chose it. */
+  main: { san: string; games: number };
+  /** Master games at the board now (under DEPTH_MIN_GAMES, above none). */
+  games: number;
+}
+
+const totalGames = (moves: readonly LocalDbMove[]): number => moves.reduce((t, m) => t + m.games, 0);
+
+/** On the board after `moves` (the game so far), or null. */
+export function offMainRoad(moves: readonly string[]): OffMainRoad | null {
+  if (moves.length < 2) return null;
+  const board = new Chess();
+  const tables: Array<LocalDbMove[] | null> = [];
+  const turns: Color[] = [];
+  for (let i = 0; i <= moves.length; i += 1) {
+    tables.push(masterMovesCachedSync(board.fen()));
+    turns.push(board.turn());
+    if (i === moves.length) break;
+    try { board.move(moves[i]); } catch { return null; }
+  }
+  const now = tables[moves.length];
+  const prev = tables[moves.length - 1];
+  if (!now || now.length === 0 || !prev) return null;
+  const games = totalGames(now);
+  if (games >= DEPTH_MIN_GAMES || totalGames(prev) < DEPTH_MIN_GAMES) return null;
+  const steerer = turns[moves.length];
+  for (let i = 1; i < moves.length; i += 1) {
+    const t = tables[i];
+    if (!t || turns[i] !== steerer) continue;
+    const boardGames = totalGames(t);
+    if (boardGames < THEORY_MIN_GAMES) continue;
+    const played = t.find((m) => clean(m.san) === clean(moves[i]));
+    const pct = played ? (100 * played.games) / boardGames : 0;
+    if (pct >= RARE_SHARE) continue;
+    const top = [...t].sort((a, b) => b.games - a.games)[0];
+    return { steerer, sideline: { ply: i, san: moves[i], pct, boardGames }, main: { san: top.san, games: top.games }, games };
+  }
+  return null;
+}
