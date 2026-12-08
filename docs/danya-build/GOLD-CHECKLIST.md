@@ -28,10 +28,10 @@ was re-picked with it (`pick2`) and the by-eye verdicts hold only for the pick t
 | 6 | 1AMYr01rkHE | Haiku merged | 247 | [x] 1 game, 64/68 bank moments placed | [x] 354 frames; 91 ok, 151 fixed, 5 unreadable, 0 other-game | [x] 10/10 + all close picks seen | 100.0% (106/106; 5 held out) | 100.0% (136/136) | [x] |
 | 7 | 1rcEbI44WqE | Haiku merged | 149 | [x] 1 game, 90/90 bank moments placed | [x] 243 frames; 126 ok, 23 fixed, 0 unreadable, 0 other-game | [x] 10/10 + 1 close | 100.0% (143/143) | 100.0% (6/6) | [x] |
 | 8 | 1tbpB-Qrqds | Haiku merged | 361 | [x] 1 game, 20/20 bank moments placed | [ ] | [ ] | | | [ ] |
-| 9 | 25w0mYsx_Lk | Haiku merged | 160 | [x] 1 game, 23/23 bank moments placed | [ ] | [ ] | | | [ ] |
+| 9 | 25w0mYsx_Lk | Haiku merged | 160 | [x] 1 game, 23/23 bank moments placed | [x] 270 frames; 71 ok, 88 fixed, 1 unreadable, 0 other-game | [x] 10/10 + all close picks seen | 100.0% (122/122; 1 held out) | 100.0% (37/37) | [x] |
 | 10 | 26ZXZEiudhA | gold (5-game benchmark) | 192 | [x] 1 game, 38/41 bank moments placed | [x] 381 frames; 99 ok, 83 fixed, 7 unreadable, 3 other-game | [x] 10/10 + all close picks seen | 100% (133/133; 3 held out) | 100% (49/49; 4 held out, 3 sample excluded) | [x] |
 | 11 | 2Mys0GRUgM4 | gold (5-game benchmark) | 122 | [x] 1 game, 32/33 bank moments placed | [x] 253 frames; 94 ok, 25 fixed, 3 unreadable | [x] 10/10 + all close picks seen | 100% (108/108; 0 held out) | 100% (11/11; 3 held out) | [x] |
-| 12 | 2cZZQyrF_HU | Haiku merged | 127 | [x] 1 game, 20/20 bank moments placed | [ ] | [ ] | | | [ ] |
+| 12 | 2cZZQyrF_HU | Haiku merged | 127 | [x] 1 game, 20/20 bank moments placed | [x] 336 frames; 58 ok, 57 fixed, 9 unreadable, 3 other-game | [x] 10/10 (samples: Naroditsky–Bezgodov database game) | 100.0% (91/91) | 100.0% (24/24; 9 held out, 3 sample excluded) | [x] |
 | 13 | 358seoKegqA | Haiku merged | 357 | [x] 1 game, 26/26 bank moments placed | [ ] | [ ] | | | [ ] |
 | 14 | 3XUh57mV8a8 | Haiku merged | 221 | [x] 1 game, 40/105 bank moments placed | [ ] | [ ] | | | [ ] |
 | 15 | 3dnTa3IoD9g | Haiku merged | 279 | [x] 1 game, 23/32 bank moments placed | [ ] | [ ] | | | [ ] |
