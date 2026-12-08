@@ -3911,6 +3911,13 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         : m.band === 'respected' ? `${san} is a fully respected master line: ${m.pct}% of master games here choose it.`
         : m.games === 0 ? `${san} is a rare move here: none of the ${m.total} master games in the database tried it, so many opponents will not know it.`
         : `${san} is a rare move here: only ${m.games} of ${m.total} master games tried it, so many opponents will not know it.`;
+    case 'plain-move': {
+      const flash = m.how === 'check' ? `the check ${m.flashy}` : `the sacrifice ${m.flashy}`;
+      return rotateStem([
+        `${san} is the plain move, and it does the job: ${flash} looks more spectacular, but the engine rates it ${habitCpWords(m.gapCp)} worse. When you are winning, the simple move is enough.`,
+        `No need for fireworks: ${flash} would give up ${habitCpWords(m.gapCp)} next to ${san}. A plain move that gets the job done beats a spectacular one.`,
+      ], stemKeyOf(key));
+    }
     case 'looks-scary': {
       const who = andList(m.attackers.map(habitUnitWords));
       const verdict = m.winning ? 'the engine still has you winning' : 'the engine still has you clearly better';

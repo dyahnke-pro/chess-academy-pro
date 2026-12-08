@@ -40,3 +40,19 @@ describe('looks-scary', () => {
     expect(kinds(ms)).not.toContain('looks-scary');
   });
 });
+
+describe('plain-move', () => {
+  // 475QvJRimkI move 34: Rd1 keeps White winning; the check Nd6+ is rated a pawn lower.
+  const fenBefore = '4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/Pq4P1/5R1K w - - 3 34';
+  const before = L(['e6d6', 839], ['f1d1', 789], ['f7d6', 650]);
+  it('fires when the quiet move beats the flashy check', () => {
+    const ms = habitMoments({ fenBefore, san: 'Rd1', history: [], student: 'w', before, after: L(['e8f8', 789]) });
+    const m = ms.find((x) => x.kind === 'plain-move');
+    expect(m).toMatchObject({ flashy: 'Nd6+', how: 'check' });
+    expect(renderHabitMoment(m!, 'Rd1', fenBefore)).toMatch(/Nd6\+/);
+  });
+  it('is silent when the student is not winning', () => {
+    const ms = habitMoments({ fenBefore, san: 'Rd1', history: [], student: 'w', before: L(['e6d6', 139], ['f1d1', 89], ['f7d6', -50]), after: L(['e8f8', 89]) });
+    expect(kinds(ms)).not.toContain('plain-move');
+  });
+});

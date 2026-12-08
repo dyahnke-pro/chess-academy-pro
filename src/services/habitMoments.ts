@@ -20,6 +20,7 @@
 //   · assets — the student is newly winning: the list of assets to convert;
 //   · won-ending — a won ending: the order of the plan, then play it fast;
 //   · win-most — several moves win; the best wins the most;
+//   · plain-move — winning, the quiet move beats the flashy check or sacrifice;
 //   · looks-scary — their pieces crowd your king, the engine says you are fine;
 //   · not-the-recapture — they take; taking back is the reflex, but a bigger
 //     capture elsewhere wins more.
@@ -50,6 +51,7 @@ export type HabitMoment =
   | { kind: 'won-ending'; wing: 'queenside' | 'kingside' | null; passers: string[] }
   | { kind: 'win-most'; seat: 'student'; best: string; next: string; gapCp: number }
   // ── need 14-16 (2026-12-08) ──
+  | { kind: 'plain-move'; seat: 'student'; flashy: string; how: 'check' | 'sacrifice'; gapCp: number }
   | { kind: 'looks-scary'; mine: boolean; king: string; attackers: Unit[]; winning: boolean }
   | { kind: 'not-the-recapture'; seat: 'student'; took: string; square: string; recapture: string; best: string; wins: Unit }
   | { kind: 'ahead-trade'; seat: 'student'; lead: number; coming: boolean }
@@ -555,6 +557,23 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   const moverLines = i.before.map((l) => ({ l, cp: cpFor(l, mover), san: sanOf(i.fenBefore, l.moves[0]) }));
   const playedCp = playedLine ? cpFor(playedLine, mover) : (moverAfter != null ? moverAfter : null);
   const playedCost = moverBefore != null && playedCp != null ? Math.max(0, moverBefore - playedCp) : null;
+
+  // THE PLAIN MOVE BEATS THE SPECTACULAR ONE. The student, winning, plays a
+  // quiet move near the engine's best, while a check or a sacrifice on the
+  // board — the flashy try — is rated clearly lower by the engine.
+  if (mine && !mv.captured && !after.inCheck() && playedCp != null && playedCp >= WINNING_CP && playedCp < 10000 && playedCost != null && playedCost <= 60) {
+    for (const l of i.before) {
+      const u = l.moves[0];
+      if (!u || u === playedUci) continue;
+      const lc = cpFor(l, mover);
+      if (lc == null || playedCp - lc < 75) continue;
+      const probe = boardOf(i.fenBefore);
+      let fm; try { fm = probe!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { continue; }
+      const sac = fm.piece !== 'p' && fm.piece !== 'k' && legalSeeGainFor(probe!.fen(), fm.to as Square, other(mover)) >= MATERIAL_VALUE[fm.piece] - (fm.captured ? MATERIAL_VALUE[fm.captured] : 0) && MATERIAL_VALUE[fm.piece] > (fm.captured ? MATERIAL_VALUE[fm.captured] : 0);
+      const how = probe!.inCheck() ? 'check' : sac ? 'sacrifice' : null;
+      if (how) { out.push({ kind: 'plain-move', seat: 'student', flashy: fm.san, how, gapCp: playedCp - lc }); break; }
+    }
+  }
 
   // TWO JOBS AT ONCE. One move answers a check or saves a unit AND develops,
   // threatens or wins something.
