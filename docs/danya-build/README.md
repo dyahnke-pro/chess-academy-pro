@@ -256,6 +256,15 @@ Also from that video: the colour is unknown more than 10 minutes past a game's e
   decider/composer noise and the try-line usefulness (`danya-build-composer3`).
 - Usage: all agents stop by ~9:15–9:30 PM CT (David's weekly limit, resets tomorrow).
 
+
+## THE LOOP FROM HERE (David 2026-12-07 23:04–23:17, LOCKED)
+"no claim of done without the measurement" — every computer counted only when a rerun shows his idea covered, hand-judged on its board.
+1. Benchmark rerun of 5 games' gaps (561 no-computer ideas) on the merged computers. First 4 videos hand-judged: 8/200 covered, 13/200 with partials. lineTactics and squareReads fire on almost every board (noise, not coverage).
+2. Full list of computers still needed, grouped by claim, each with his ideas under it -> a checklist David can see, ticked as each is built AND hand-checked on a real board.
+3. Rerun the 5 games; anything still uncovered goes back on the list.
+4. Train the decider and composer AS WE GO, not at the end ("training the decider and the composer as you go").
+5. Then the next 5 games, and repeat until ALL NEEDED COMPUTERS ARE BUILT.
+
 ## Next
 1. When the 40 videos are tagged and checked: STOP Haiku (David: "I don't want to get
    too far ahead of our skis"). Agents move to building the missing computers.
