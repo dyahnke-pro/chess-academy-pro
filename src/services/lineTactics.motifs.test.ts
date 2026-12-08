@@ -1,0 +1,60 @@
+// The deep-tactic and threat reads added for the Danya gold (row 5 / row 8):
+// the x-ray answered, the double check, the trapped and hunted piece, the
+// standing x-ray, the guarded capture and the king's mating routes. Real
+// boards from his games; each case checked against chess.js.
+import { describe, it, expect } from 'vitest';
+import { Chess } from 'chess.js';
+import { strikesInLine, newXrays, guardedCapture } from './lineTactics';
+import { renderGuardedCapture, renderXray } from './teachingSentence';
+
+const uci = (fen: string, sans: string[]): string[] => { const c = new Chess(fen); return sans.map((s) => { const m = c.move(s); return `${m.from}${m.to}${m.promotion ?? ''}`; }); };
+
+describe('deep tactics in a line', () => {
+  it('reads the queen trade forced by a discovered check ready on the e-file', () => {
+    const fen = 'r1bq3r/pppp1kpp/8/8/1n1Pn3/5N2/PP3PPP/RN1QK2R w KQ - 0 10';
+    const s = strikesInLine(fen, uci(fen, ['Qb3+', 'Kf8', 'Qxb4+', 'Qe7', 'Qxe7+', 'Kxe7']));
+    const x = s.find((t) => t.motif === 'xray-answer');
+    expect(x?.seat).toBe('w');
+    expect(x?.targets[0]).toMatchObject({ piece: 'q', square: 'e7' });
+    expect(x?.uncovered?.square).toBe('e4');
+  });
+  it('reads a double check: the pawn takes and uncovers the queen on the d-file', () => {
+    const fen = '2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18';
+    const d = strikesInLine(fen, uci(fen, ['dxc6+', 'Kc7']));
+    expect(d.find((t) => t.motif === 'double-check')).toMatchObject({ at: 0, uncovered: { square: 'd1', piece: 'q' }, targets: [{ piece: 'k', square: 'd7' }] });
+  });
+  it('reads a queen hit with two safe squares left as hunted', () => {
+    const fen = 'r2rb1k1/2p1n1pp/pp2pp1q/3nN3/P2P4/1P1B1N1P/2P2PP1/R2QR1K1 w - - 0 21';
+    const h = strikesInLine(fen, uci(fen, ['Ng4'])).find((t) => t.motif === 'hunted');
+    expect(h).toMatchObject({ targets: [{ piece: 'q', square: 'h6' }] });
+    expect([...(h?.safe ?? [])].sort()).toEqual(['f4', 'h5']);
+  });
+  it('a check is a fork, never a trap', () => {
+    const fen = 'r1bq3r/pppp1kpp/8/8/1n1Pn3/5N2/PP3PPP/RN1QK2R w KQ - 0 10';
+    expect(strikesInLine(fen, uci(fen, ['Qb3+', 'Kf8', 'Qxb4+'])).some((t) => t.motif === 'trapped')).toBe(false);
+  });
+  it('mates in two whichever way the king goes', () => {
+    const fen = '1r3k2/3q4/8/3BP3/p1Pp4/Pr2b3/KPQ1N3/1R5R w - - 5 36';
+    const m = strikesInLine(fen, uci(fen, ['Rh8+', 'Kg7', 'Qh7#'])).find((t) => t.motif === 'mate');
+    expect(m?.routes?.map((r) => r.reply).sort()).toEqual(['Ke7', 'Kg7']);
+    expect(new Set(m?.routes?.map((r) => r.mate))).toEqual(new Set(['Qh7#']));
+  });
+});
+
+describe('standing reads', () => {
+  it('names the queen behind the knight aimed at a loose knight', () => {
+    const before = 'r1bq1rk1/pppp1ppp/8/8/1bBP4/2N5/PP1N1PPP/R2Q1RK1 b - - 0 10';
+    const after = 'r1bq1rk1/pppp1ppp/8/8/1bBn4/2N5/PP1N1PPP/R2Q1RK1 w - - 0 11';
+    const x = newXrays(after, before).find((r) => r.slider.square === 'd1');
+    expect(x).toMatchObject({ mask: { square: 'd2' }, target: { square: 'd4', piece: 'n' } });
+    expect(renderXray(x!, 'b')).toBe('Their queen on d1 lines up on your knight on d4 behind their knight on d2: when the knight moves, the queen hits your knight on d4.');
+  });
+  it('a capture works because a guard stops the king taking back', () => {
+    const g = guardedCapture('r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16', 'Rxe6+');
+    expect(g?.guards[0]).toMatchObject({ piece: 'n', square: 'g5' });
+    expect(renderGuardedCapture(g!, 'w')).toBe('Rxe6+ works because the knight on g5 guards e6: their king cannot take back on e6.');
+  });
+  it('an even trade or a bigger capture needs no guard to work', () => {
+    expect(guardedCapture('r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3', 'exd4')).toBeNull();
+  });
+});
