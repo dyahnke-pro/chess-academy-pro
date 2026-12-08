@@ -168,25 +168,24 @@
   "video": "475QvJRimkI",
   "id": "475QvJRimkI#169",
   "idea": "...Nxe4 fails to Bxf7+ Kxf7 Nxe5+, a double check winning g4",
-  "fen": "r2qkbnr/pp1n1ppp/2p5/4p3/2BPP1b1/5N2/PPP3PP/RNBQ1RK1 b kq - 5 7",
-  "san": "",
+  "fen": "r2qkb1r/pp1n1ppp/2p5/4p3/2BPn1b1/2P2N2/PP4PP/RNBQ1RK1 w kq - 0 9",
+  "san": "Bxf7+",
   "student": "w",
   "computer": "lineTactics",
-  "claim": "...Nxe4 fails to Bxf7+ Kxf7 Nxe5+, a double check winning g4",
-  "status": "excluded",
-  "why": "checker-flagged: the engine refutes his line on this board (lead ruling 2026-12-08)"
+  "claim": "Nxe5+ is a double check",
+  "readFen": "r2qkb1r/pp1n1ppp/2p5/4p3/2BPn1b1/2P2N2/PP4PP/RNBQ1RK1 w kq - 0 9"
  },
  {
   "video": "475QvJRimkI",
   "id": "475QvJRimkI#179",
   "idea": "After gxf3 ...Bd6 f4, whichever pawn Black takes, the other guards e5",
-  "fen": "r2qk2r/pp1nbppp/2p2n2/4p3/2BPPP2/2P5/PP5P/RNB1QRK1 b kq - 0 11",
+  "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPPP2/2P5/PP5P/RNB1QRK1 b kq - 0 11",
   "san": "",
   "student": "w",
   "computer": "lineTactics",
   "claim": "After gxf3 ...Bd6 f4, whichever pawn Black takes, the other guards e5",
   "status": "excluded",
-  "why": "checker-flagged: the engine refutes his line on this board (lead ruling 2026-12-08)"
+  "why": "on the corrected board (after f4) his claim is a pawn-structure one, \"whichever pawn they take, the other guards e5\": the pawn-guard read, owner moveStops/purposeIdeas (B2), not a tactic; the old exclusion (checker-flagged) was on the old board"
  },
  {
   "video": "475QvJRimkI",
