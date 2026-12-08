@@ -1,0 +1,947 @@
+[
+{
+"id": "1671V8LrEwk#2",
+"kind": "why-not-move",
+"idea": "For beginners Nf6 risks the Fried Liver unless theory is known",
+"board": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+"about": "try"
+},
+{
+"id": "1671V8LrEwk#28",
+"kind": "why-not-move",
+"idea": "Bb6 retreat lets the other knight reach d5 with activity",
+"board": "r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11",
+"about": "try"
+},
+{
+"id": "1671V8LrEwk#38",
+"kind": "why-not-move",
+"idea": "Bf5 looks more natural but is the worse square",
+"board": "r1bq1rk1/ppp2ppp/2n5/3p4/8/P1P5/3N1PPP/R2QRBK1 b - - 1 14",
+"about": "try"
+},
+{
+"id": "1671V8LrEwk#40",
+"kind": "move-purpose",
+"idea": "Activate the queen off its home square with Qf6",
+"board": "r2q1rk1/ppp2ppp/2n1b3/3p4/8/P1P5/3N1PPP/R2QRBK1 w - - 2 15",
+"about": "board"
+},
+{
+"id": "1671V8LrEwk#68",
+"kind": "move-purpose",
+"idea": "h5 stops Ng4 and kills all counterplay",
+"board": "6k1/p4p1p/1pp3p1/n2p4/P7/2q4P/5PPN/1Q2rBK1 w - - 2 27",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#101",
+"kind": "why-not-move",
+"idea": "Re4 would not trap the queen: it still has d6",
+"board": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1NPP/2P2P2/R2Q2K1 b - - 0 23",
+"about": "try"
+},
+{
+"id": "26ZXZEiudhA#114",
+"kind": "why-not-move",
+"idea": "Don't kick the c5 knight with ...b6; it would help him",
+"board": "rnbq2k1/ppp1prb1/6pp/3p4/3PN3/2P2N1P/PP3PP1/R1BQK2R w KQ - 0 10",
+"about": "try"
+},
+{
+"id": "26ZXZEiudhA#146",
+"kind": "why-not-move",
+"idea": "Without ...h6, Ng5-e6 forces Black to give up the light bishop",
+"board": "rnbq2k1/ppp1prbp/3p2p1/8/3PN3/5N1P/PPP2PP1/R1BQK2R b KQ - 0 8",
+"about": "try"
+},
+{
+"id": "26ZXZEiudhA#148",
+"kind": "move-purpose",
+"idea": "...d5 after c3 sends the knight to a worse square",
+"board": "rnbq1rk1/ppp1p1bp/6p1/3p2N1/3P4/5N1P/PPP1QPP1/R1B1K2R b KQ - 3 10",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#149",
+"kind": "why-not-move",
+"idea": "Not ...g5: too many kingside weaknesses",
+"board": "r1bq2k1/ppp1prb1/2n3pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R w KQ - 2 11",
+"about": "try"
+},
+{
+"id": "26ZXZEiudhA#15",
+"kind": "why-not-move",
+"idea": "Be3 is a bit more passive but also playable",
+"board": "r1b1k2r/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 b kq - 3 9",
+"about": "try"
+},
+{
+"id": "26ZXZEiudhA#151",
+"kind": "move-purpose",
+"idea": "...Qd6 controls e5 and stops Bf4, which would give two pieces for a rook",
+"board": "r1b3k1/ppp1p1b1/2nq2pp/2Np4/3P1r2/2PQ1N1P/PP3PP1/R3K2R w KQ - 2 13",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#152",
+"kind": "move-purpose",
+"idea": "...Qd6 also prepares ...e5, dissolving the weakness",
+"board": "r1bq2k1/ppp1p1b1/2n3pp/2Np4/3P1r2/2P2N1P/PP3PP1/R2QK2R w KQ - 0 12",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#161",
+"kind": "why-not-move",
+"idea": "Nxa6 is not free: the knight gets stranded with no way back",
+"board": "r2r2k1/2pbnppp/pp2p2q/3nN3/P1BP4/1P1N3P/2P2PP1/R2QR1K1 b - - 3 19",
+"about": "try"
+},
+{
+"id": "26ZXZEiudhA#165",
+"kind": "why-not-move",
+"idea": "Had ...f6 come earlier, no direct pawn win; just centralize the queen",
+"board": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
+"about": "try"
+},
+{
+"id": "26ZXZEiudhA#172",
+"kind": "why-not-move",
+"idea": "...b6 now would only help White; just develop with ...Nc6",
+"board": "rnbq2k1/ppp1prb1/6pp/3p4/3PN3/2P2N1P/PP3PP1/R1BQK2R w KQ - 0 10",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#184",
+"kind": "why-not-move",
+"idea": "In the earlier-...f6 line, Re4 would allow a knight fork on c3",
+"board": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
+"about": "try"
+},
+{
+"id": "26ZXZEiudhA#25",
+"kind": "why-not-move",
+"idea": "Grabbing ...Qxb2 would be out of the question for Black",
+"board": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/5N1P/1PP1NPP1/R2Q1RK1 b - - 2 11",
+"about": "try"
+},
+{
+"id": "26ZXZEiudhA#32",
+"kind": "move-purpose",
+"idea": "Re1 x-rays the black queen on e7",
+"board": "r1br2k1/1pp1Bppp/p1n1p3/3n4/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 13",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#34",
+"kind": "move-purpose",
+"idea": "Ng3 develops and strengthens the e-file x-ray",
+"board": "r1br2k1/1pp1Bppp/p1n1p3/3n4/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 13",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#47",
+"kind": "move-purpose",
+"idea": "Nde5 lets the bishop drop to d3 toward the king",
+"board": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#48",
+"kind": "move-purpose",
+"idea": "Bd3 aims the bishop at the black king",
+"board": "r2r2k1/2pbnppp/pp2p2q/3nN3/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 3 19",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#5",
+"kind": "why-not-move",
+"idea": "Pushing d5 is the principled try but the pawn may become hard to hold",
+"board": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
+"about": "try"
+},
+{
+"id": "26ZXZEiudhA#85",
+"kind": "why-not-move",
+"idea": "Nfe5 would leave the c4 bishop stranded against ...b5",
+"board": "r2r2k1/2pbnppp/pp2p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 w - - 2 19",
+"about": "try"
+},
+{
+"id": "2Mys0GRUgM4#102",
+"kind": "why-not-move",
+"idea": "Rf1+ is the tempting first check but lets the king run; avoid it",
+"board": "1r3k2/3q4/8/3BP3/p1Pp4/Pr2b3/KPQ1N3/1R5R w - - 5 36",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#118",
+"kind": "why-not-move",
+"idea": "...a6 and ...Be6 to escape the pin would have resisted longer",
+"board": "2rq1rk1/3b1pbp/2nQ1np1/pN2p1B1/2P1P3/P4P2/1P4PP/2KR1BNR w - - 3 15",
+"about": "try"
+},
+{
+"id": "2Mys0GRUgM4#30",
+"kind": "move-purpose",
+"idea": "After dxc6 White still wins the b5 pawn in a better version",
+"board": "rn1q1rk1/p2b1pbp/2Pp1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR b - - 0 10",
+"about": "try"
+},
+{
+"id": "2Mys0GRUgM4#33",
+"kind": "move-purpose",
+"idea": "Recapture on b5 with the knight, not the pawn",
+"board": "r2q1rk1/p2b1pbp/2np1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#6",
+"kind": "why-not-move",
+"idea": "e5 to punish early castling is bad, refuted since a famous Fischer win",
+"board": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+"about": "try"
+},
+{
+"id": "2Mys0GRUgM4#74",
+"kind": "why-not-move",
+"idea": "Ka2 is less precise because of a later \u2026Qb3+",
+"board": "1r1r2k1/5p1p/1q4p1/p7/2PpP3/P2BbP2/1PQ1N1PP/K2R3R b - - 7 23",
+"about": "try"
+},
+{
+"id": "2Mys0GRUgM4#99",
+"kind": "move-purpose",
+"idea": "Rb1 to guard b2 against the b-file pressure before going h5",
+"board": "3r2k1/5p1p/1r4p1/p1q4P/2PpP3/P2BbP2/1PQ1N1P1/K2R3R b - - 0 25",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#128",
+"kind": "why-not-move",
+"idea": "Taking the h7 pawn worried him: an h-file pin could follow",
+"board": "2k2rn1/ppqnr2p/2p2pp1/2B5/2N1P3/2PB1R1Q/PP4Pb/5R1K b - - 1 21",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#14",
+"kind": "why-not-move",
+"idea": "Nbd2 right away would block the c1 bishop",
+"board": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#150",
+"kind": "why-not-move",
+"idea": "In the Nd6+ Kd8 Rf7 line, ...Qe3 saves Black",
+"board": "4k3/pp1nnNrp/1qp1Q1p1/4P3/1P6/2PB1R2/P5P1/7K w - - 1 31",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#154",
+"kind": "move-purpose",
+"idea": "Rd1 switches to the d-file: if the knight moves, mate on d8",
+"board": "4k3/1p1nnNrp/1qp1Q1p1/P3P3/2B5/2P2R2/P5P1/7K b - - 0 32",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#173",
+"kind": "move-purpose",
+"idea": "Black took on f3 fearing Nh4-f5 and Bg5 plus Nh4 against f6",
+"board": "r2qk2r/pp1nbppp/2p2n2/4p1Bb/2BPP3/2P2N2/PP4PP/RN1Q1RK1 w kq - 3 10",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#178",
+"kind": "move-purpose",
+"idea": "Against gxf3, Black intended ...Be7",
+"board": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2P2/PP5P/RNB1QRK1 b kq - 0 10",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#180",
+"kind": "move-purpose",
+"idea": "Recapturing with the bishop on f4 avoids giving Black d5",
+"board": "r2qk2r/pp1nbppp/2p2n2/4p3/2BPP3/2P2P2/PP5P/RNB1QRK1 w kq - 1 11",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#184",
+"kind": "move-purpose",
+"idea": "Black chose ...Rde8 over ...Be7, which loosens central control",
+"board": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/3PP3/2PB1R2/PP1N2PP/R3Q1K1 b q - 4 13",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#188",
+"kind": "move-purpose",
+"idea": "...Ng8 because f7 is backward; Black's knight is tied down",
+"board": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#191",
+"kind": "move-purpose",
+"idea": "After ...Re7, ...h5 might limit losses but is ugly",
+"board": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 b - - 1 18",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#196",
+"kind": "why-not-move",
+"idea": "Qxh2 is terrible: the pin on d7 is gone and ...Nxc5 follows",
+"board": "2k2rn1/ppqnr2p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 w - - 2 19",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#206",
+"kind": "move-purpose",
+"idea": "...Rf8 was forced",
+"board": "2k2r2/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K b - - 1 23",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#213",
+"kind": "move-purpose",
+"idea": "...Rg8 prepared ...Nc5",
+"board": "4kr2/ppqnnN1p/2p1Q1p1/8/4P3/2PB1R2/PP4P1/7K b - - 4 28",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#222",
+"kind": "move-purpose",
+"idea": "Black's last chance: ...Qc2 to stop Rd1",
+"board": "4k3/1p1nn1rp/2p1Q1p1/q3P3/2B5/2P2R2/P5P1/7K w - - 0 35",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#223",
+"kind": "move-purpose",
+"idea": "...Qxf1+ might have been Black's best try",
+"board": "3k4/1N1nn1rp/2p1Q1p1/P3P3/2B5/2P5/P1q3P1/5R1K b - - 0 35",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#24",
+"kind": "why-not-move",
+"idea": "The e4 pawn looks loose but ...Nxe4 fails tactically",
+"board": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#264",
+"kind": "why-not-move",
+"idea": "Nd6+ Kd8 Rf7 looked winning but ...Qe3 holds for Black",
+"board": "4k3/pp1nnNrp/1qp1Q1p1/4P3/1P6/2PB1R2/P5P1/7K w - - 1 31",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#270",
+"kind": "why-not-move",
+"idea": "...Be7 weakens Black's grip on the centre compared with ...Rde8",
+"board": "2kr1r2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 b - - 6 14",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#277",
+"kind": "why-not-move",
+"idea": "Bc4 there allows ...Rf5 and ...Rxc5, bringing Black back",
+"board": "4k3/1p1nnr1p/2p1Q1p1/P3P3/8/2P5/P5P1/5B1K w - - 0 35",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#280",
+"kind": "why-not-move",
+"idea": "...Nd7 matters: if ...Ngf6 first, Bxf7+ and Nxe5+ recovers with interest",
+"board": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#85",
+"kind": "why-not-move",
+"idea": "Even after Qh4, ...Qb6 remains an annoying double attack",
+"board": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#9",
+"kind": "why-not-move",
+"idea": "Alternative c3 allows ...Bxf3 and ...exd4 grabbing a pawn, compensation unclear",
+"board": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#10",
+"kind": "why-not-move",
+"idea": "Bb5 here is a common beginner error",
+"board": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#101",
+"kind": "move-purpose",
+"idea": "h3 removes the sting of ...Qh4; engine gives White a small edge",
+"board": "r1bqk2r/pp3ppp/1bn1p1n1/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w kq - 14 12",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#106",
+"kind": "move-purpose",
+"idea": "Meet ...f6 with Bb5",
+"board": "r1bqkbnr/pp4pp/2n1pp2/1B1pP3/3p4/5N2/PPP2PPP/RNBQ1RK1 b kq - 1 7",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#109",
+"kind": "move-purpose",
+"idea": "Bb5 is prophylaxis against ...fxe5",
+"board": "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#115",
+"kind": "why-not-move",
+"idea": "...Bd7 (or Bb7) instead lets ...a6 hold the queenside",
+"board": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#119",
+"kind": "why-not-move",
+"idea": "a4 b4 b3: ...b4 blunts a4 and ...b3 can bury the queenside",
+"board": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#134",
+"kind": "why-not-move",
+"idea": "As Black keep a8 protected so ...a6 can support b5",
+"board": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#32",
+"kind": "move-purpose",
+"idea": "Bb7 there would be played to protect a8 so ...a6 works",
+"board": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#60",
+"kind": "why-not-move",
+"idea": "After Qe2, ...Nxd4 brings complications",
+"board": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#71",
+"kind": "why-not-move",
+"idea": "Nxc6 for a discovery is tempting but lets the king run to f7/g8",
+"board": "r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#77",
+"kind": "why-not-move",
+"idea": "dxc6+ then Qd7 fails since the f6 knight covers d7",
+"board": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#84",
+"kind": "why-not-move",
+"idea": "After cxd4, Nxd4 defeats the line's purpose",
+"board": "rnbqkbnr/pp3ppp/4p3/3pP3/3N4/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#88",
+"kind": "why-not-move",
+"idea": "Qxd4 runs into Nc6",
+"board": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#143",
+"kind": "why-not-move",
+"idea": "Bc4 is tempting but wrong: ...Qe4+ is nasty",
+"board": "rnb1kb1r/pp3ppp/4pn2/3q4/3P4/N4N2/PP3PPP/R1BQKB1R b KQkq - 0 7",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#154",
+"kind": "move-purpose",
+"idea": "If ...Qc5, cxd4 is still available",
+"board": "rnb1kb1r/pp3ppp/4pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R b KQkq - 1 7",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#16",
+"kind": "why-not-move",
+"idea": "Grabbing ...Qxg2 is risky: Bf3 follows with tempo",
+"board": "r1b1kb1r/1p1n1ppp/p3pn2/3q4/2NN4/2P5/PP2BPPP/R1BQK2R b KQkq - 0 9",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#167",
+"kind": "move-purpose",
+"idea": "Recapture d4 with the knight: the bishop is pinned",
+"board": "rnb4r/pp2kppp/3Npn2/8/2Bpq3/2P1BN2/PP3PPP/R2QK2R b KQ - 0 10",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#171",
+"kind": "move-purpose",
+"idea": "...Ke7 is the only way to stay alive, off the discovered check",
+"board": "rnb4r/pp3ppp/3kpn2/8/2BNq3/2P1B3/PP3PPP/R2QK2R b KQ - 0 11",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#181",
+"kind": "why-not-move",
+"idea": "Bf4 just drops the bishop",
+"board": "rnbr4/pp2kppp/5n2/4p3/2BNq3/2P1B3/PP3PPP/R2QR1K1 w - - 0 14",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#182",
+"kind": "move-purpose",
+"idea": "Bg5 pins the knight and drives the queen off e5's defence",
+"board": "rnbr4/pp2kppp/5n2/4p3/2BNq3/2P1B3/PP3PPP/R2QR1K1 w - - 0 14",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#184",
+"kind": "move-purpose",
+"idea": "Capturing on d6 at the right time cost Black tempi with the king",
+"board": "rnbr4/pp2kppp/5n2/4p1B1/2BNq3/2P5/PP3PPP/R2QR1K1 b - - 1 14",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#205",
+"kind": "move-purpose",
+"idea": "Be3 just develops and may be the best move",
+"board": "rnb1k2r/pp3ppp/3bpn2/1N1q4/2Bp4/2P2N2/PP3PPP/R1BQK2R b KQkq - 3 8",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#33",
+"kind": "move-purpose",
+"idea": "...Bd6 tries to guard c7 while developing",
+"board": "rnb1kb1r/pp3ppp/4pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R b KQkq - 1 7",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#34",
+"kind": "why-not-move",
+"idea": "Guarding c7 with the bishop wastes it because of Bc4",
+"board": "rnb1k2r/pp3ppp/3bpn2/1N1q4/2Bp4/2P2N2/PP3PPP/R1BQK2R b KQkq - 3 8",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#39",
+"kind": "move-purpose",
+"idea": "From a6 the knight defends the c7 square",
+"board": "rnbqkb1r/ppp2ppp/4pn2/1N1p4/3P1B2/8/PPP2PPP/R2QKBNR w KQkq - 2 6",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#49",
+"kind": "move-purpose",
+"idea": "After ...Qe4+, the block Be3 is a strong, stylish move",
+"board": "rnbk1b1r/pp3ppp/4pn2/3q4/3N4/2P2N2/PP3PPP/R1BQKB1R b KQ - 0 8",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#62",
+"kind": "move-purpose",
+"idea": "Against ...Qe4+, White blocks with Be3; this is real theory",
+"board": "rnbk1b1r/pp3ppp/4pn2/3q4/3N4/2P2N2/PP3PPP/R1BQKB1R b KQ - 0 8",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#66",
+"kind": "why-not-move",
+"idea": "Bb5+ is easily blocked by ...Nc6",
+"board": "r1b1k1nr/pp2ppbp/2n3p1/1B6/4q3/N1P1pN2/PP3PPP/R2QK2R w KQkq - 2 10",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#73",
+"kind": "move-purpose",
+"idea": "Be3 is a beautiful move because it sets up Bxf7+",
+"board": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P1BN2/PP3PPP/R2QK2R b KQkq - 3 8",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#80",
+"kind": "move-purpose",
+"idea": "A world-class defender would meet ...Rd8 Re1 with ...Qg6",
+"board": "rnb4r/pp2kppp/4pn2/8/2BNq3/2P1B3/PP3PPP/R2Q1RK1 b - - 2 12",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#83",
+"kind": "move-purpose",
+"idea": "Qb3 aims the queen at b7 and d6",
+"board": "rnbr4/pp2kppp/4pnq1/8/2BN4/2P1B3/PP3PPP/R2QR1K1 w - - 5 14",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#98",
+"kind": "why-not-move",
+"idea": "Taking at once fails: without Bc5+ the ...Rd8 defence holds via ...Ke7",
+"board": "rnb3k1/pp3ppp/4pn2/2B2N1q/8/2P5/PP2BPPP/3RR1K1 w - - 1 18",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#1",
+"kind": "move-purpose",
+"idea": "Black takes the d4 pawn, the standard reply",
+"board": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#10",
+"kind": "why-not-move",
+"idea": "Taking on c3 falls into a famous trap",
+"board": "r1bqkbnr/pppp1ppp/2n5/8/2B1P3/5N2/PPP2PPP/RNBQK2R b KQkq - 2 6",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#104",
+"kind": "why-not-move",
+"idea": "After dxc3 Qd5, Nh6 Bxh6 and Black is losing",
+"board": "r1bqk1nr/ppppbppp/2n5/3Q4/2B1P3/2p2N2/PP3PPP/RNB1K2R b KQkq - 1 7",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#110",
+"kind": "move-purpose",
+"idea": "No need to keep the queen on the bishop's diagonal",
+"board": "r1bq1knr/p1ppbBpp/1p6/n7/Q3P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 12",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#116",
+"kind": "move-purpose",
+"idea": "Intercepting with Nf6 was hard to find",
+"board": "r1bq1knr/pp2bBpp/2p5/n2p1Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R w KQ - 0 11",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#12",
+"kind": "why-not-move",
+"idea": "The only real cover, Nh6, loses a piece to Bxh6",
+"board": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#124",
+"kind": "why-not-move",
+"idea": "Kxf7 grabbing the bishop fails to fxe7+ discovered check",
+"board": "r1bq1k1r/pp1pbBpp/2p2n2/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R w KQ - 2 10",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#125",
+"kind": "why-not-move",
+"idea": "After Kxe7, Bxg5+ skewers the king and the d8 queen",
+"board": "r1bq1k1r/pp1pbBp1/2p2P2/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R b KQ - 0 12",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#133",
+"kind": "why-not-move",
+"idea": "Nxb2 is tempting but should be avoided",
+"board": "r1b2k1r/pp1pq1p1/2p2bB1/6p1/8/2PQB3/Pn3PPP/RN2K2R w KQ - 0 17",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#145",
+"kind": "why-not-move",
+"idea": "Bf5 instead of trading queens was strong, but Re1 brings risk to the king",
+"board": "r1b2k1r/pp4p1/2p2b2/3p4/5p2/2PQq3/PP1N2PP/R4RK1 w - - 2 22",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#148",
+"kind": "why-not-move",
+"idea": "With the bishop on e7 the queen cannot reach e7 to defend f7 and c5, so dxc3 Qd5 has no answer",
+"board": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 1 6",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#16",
+"kind": "move-purpose",
+"idea": "d3 keeps White from building a dominant pawn centre with cxd4",
+"board": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#179",
+"kind": "why-not-move",
+"idea": "Re1 earlier was not mate, the king had a square",
+"board": "8/1p1k2p1/1Pp5/P7/5b2/7P/5KP1/r4q2 w - - 2 49",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#22",
+"kind": "move-purpose",
+"idea": "Tempting Qd5 keeps the queen on the bishop's diagonal",
+"board": "r1bq1knr/ppppbBpp/8/n7/4P3/1QPp1N2/PP3PPP/RNB1K2R w KQ - 1 8",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#31",
+"kind": "move-purpose",
+"idea": "Nf6 blocks the queen-bishop connection",
+"board": "r1bq1knr/pp1pbBpp/2p5/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 9",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#33",
+"kind": "move-purpose",
+"idea": "d6 also works, letting the c8 bishop cover a discovered check",
+"board": "r1bq1knr/pp1pbBpp/2p5/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 9",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#34",
+"kind": "move-purpose",
+"idea": "Nf6 intercepts the queen and bishop",
+"board": "r1bq1k1r/pp1pbBpp/2p2n2/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R w KQ - 2 10",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#43",
+"kind": "why-not-move",
+"idea": "d6 instead would hand White the e6 square",
+"board": "r1bq1k1r/pp1pbBp1/2p2n2/n3PQp1/8/2Pp4/PP3PPP/RNB1K2R w KQ - 0 12",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#50",
+"kind": "move-purpose",
+"idea": "White's best is Qe4, offering a queen trade and giving up d3",
+"board": "r1b2k1r/pp1pq1p1/2p2bB1/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R w KQ - 2 14",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#58",
+"kind": "move-purpose",
+"idea": "d5 effectively forces White to grab the pawn",
+"board": "r1b2k1r/pp2q1p1/2p2bB1/3p1Qp1/2n5/2PpB3/PP3PPP/RN3RK1 w - - 0 16",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#65",
+"kind": "move-purpose",
+"idea": "Qe5 provokes a weakness, h3 or g3",
+"board": "r1b2k1r/pp4p1/2p2bn1/3pq1p1/8/2PQB3/PP3PPP/RN3RK1 w - - 1 19",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#68",
+"kind": "why-not-move",
+"idea": "Pushing the g-pawn would be counterproductive",
+"board": "r1b2k1r/pp4p1/2p2bn1/3pq1p1/8/2PQB3/PP3PPP/RN3RK1 w - - 1 19",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#70",
+"kind": "why-not-move",
+"idea": "Recapturing with the pawn looks more natural",
+"board": "r1b2k1r/pp4p1/2p2b2/3pq1p1/5n2/2PQB3/PP4PP/RN3RK1 w - - 0 20",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#84",
+"kind": "why-not-move",
+"idea": "d4 too early allows Nxf6",
+"board": "4rr2/pp1k2p1/2p2b2/3p4/6N1/2P5/PP4PP/3R2K1 w - - 7 30",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#97",
+"kind": "why-not-move",
+"idea": "Common misconception that Qd5 wins a piece here",
+"board": "r2qkb1r/pppb1ppp/2n5/1B1pP3/3Nn3/8/PPP2PPP/RNBQK2R w KQkq - 1 8",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#104",
+"kind": "move-purpose",
+"idea": "...Nd3 is also tempting here",
+"board": "5rk1/1p4p1/2pqr3/7p/p2Ppn2/P1R4P/1P1Q1PPN/5RK1 b - - 1 27",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#107",
+"kind": "move-purpose",
+"idea": "...Nd3 would cut the rook off the third rank and hit d4",
+"board": "5rk1/1p4p1/2pqr3/7p/p2Ppn2/P1R4P/1P1Q1PPN/5RK1 b - - 1 27",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#132",
+"kind": "move-purpose",
+"idea": "...Be7 order prevents Bg5",
+"board": "rnbqk1nr/ppp1bppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 6 6",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#143",
+"kind": "move-purpose",
+"idea": "Qc2 is the common reply, stopping ...Bf5",
+"board": "rnbqk1nr/pp3ppp/2pb4/3p2B1/3P4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 3 11",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#145",
+"kind": "move-purpose",
+"idea": "Bd3 cannot stop ...Bf5 since Black played it right after e3",
+"board": "r2q1rk1/pp1nn1pp/2pb1p2/3p1b2/3P3B/2N1PN2/PP1Q1PPP/R3KB1R b KQ - 4 16",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#154",
+"kind": "why-not-move",
+"idea": "...c5 gives White a favorable hanging-pawns position",
+"board": "r4rk1/pp1n1ppp/2pb1n2/3p1b2/3P4/2N1PN1P/PP2BPP1/R2Q1KR1 w - - 9 20",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#16",
+"kind": "why-not-move",
+"idea": "...Nf6 against Bg5 does not fit this setup",
+"board": "rnbqk1nr/pp3ppp/2pb4/3p4/3P1B2/2N2N2/PP2PPPP/R2QKB1R w KQkq - 2 7",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#19",
+"kind": "move-purpose",
+"idea": "...Bf5 now, before Bd3 takes the square away",
+"board": "rnb1k1nr/pp3ppp/2pq4/3p4/3P4/2N1PN2/PP3PPP/R2QKB1R b KQkq - 0 8",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#192",
+"kind": "why-not-move",
+"idea": "In that line, retreating the bishop to e7 just wastes time",
+"board": "rnbqk2r/pp3ppp/2pb1n2/3p2B1/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 4 12",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#197",
+"kind": "move-purpose",
+"idea": "With Re1 played, now is the perfect moment for ...Ne4",
+"board": "r3r1k1/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP1QBPP1/R3R1K1 b - - 4 13",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#201",
+"kind": "move-purpose",
+"idea": "...f5 without spending a move on ...h5 is even better",
+"board": "r5k1/1p4pp/2pqr3/p2n1p2/3Pp3/P3P2P/1PRQ1PPN/R5K1 w - - 0 22",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#205",
+"kind": "why-not-move",
+"idea": "...Re6-g6 fails: Ng3 arrives in time and Black's bishop gets tied to e4",
+"board": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#221",
+"kind": "move-purpose",
+"idea": "White should play Qe2: after ...h5 Nh2 the queen hits h5",
+"board": "r5k1/1p4pp/2pqrp2/p2n4/3Pp1N1/P3P2P/1PRQ1PP1/R5K1 w - - 0 21",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#222",
+"kind": "why-not-move",
+"idea": "Mindless ...g6 then takes g6 from the rook but is still okay",
+"board": "r5k1/1p4p1/2pqrp2/p2n3p/3Pp3/P3P2P/1PR1QPPN/R5K1 b - - 1 22",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#225",
+"kind": "move-purpose",
+"idea": "Against Qe2 here ...g6 is fine; it doesn't slow the f-file attack",
+"board": "5rk1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PPN/2R3K1 b - - 3 24",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#239",
+"kind": "why-not-move",
+"idea": "With the bishop on d6, ...Nf6 lets Bg5 pin; retreating to e7 wastes time",
+"board": "rnbqk2r/pp3ppp/2pb1n2/3p2B1/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 4 12",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#26",
+"kind": "move-purpose",
+"idea": "...Nd7 before ...Nf6 so White cannot play Ne5",
+"board": "r3k1nr/pp1n1ppp/2pq4/3p1b2/3P4/2N1PN2/PP2BPPP/R2QK2R w KQkq - 3 10",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#45",
+"kind": "move-purpose",
+"idea": "Bd3 is an option for White despite losing a tempo",
+"board": "r3r1k1/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP1QBPP1/R4RK1 w - - 3 13",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#47",
+"kind": "move-purpose",
+"idea": "Now ...Ne4 is ideal: after Nxe4 dxe4 the f3 knight lacks retreats",
+"board": "r3r1k1/pp1n1ppp/2pq4/3p1b2/3Pn3/2N1PN1P/PP1QBPP1/R3R1K1 w - - 5 14",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#52",
+"kind": "why-not-move",
+"idea": "...c5 is wrong: Rad1 and an open center help White",
+"board": "r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#68",
+"kind": "move-purpose",
+"idea": "White could consider b4 anyway, a hard move to find",
+"board": "r3r1k1/1p3ppp/2pq4/p2n1b2/3Pp3/P3P2P/1P1QBPPN/R1R3K1 w - - 0 18",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#69",
+"kind": "why-not-move",
+"idea": "...Qg6 is one-move thinking with only a single threat",
+"board": "r3r1k1/1p3ppp/2pq4/p2n1b2/3Pp3/P3P2P/1PRQBPPN/R5K1 b - - 1 18",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#79",
+"kind": "why-not-move",
+"idea": "...h5 first still allows Ne5",
+"board": "r5k1/1p3ppp/2pqr3/p2n4/3Pp1N1/P3P2P/1PRQ1PP1/R5K1 b - - 0 20",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#85",
+"kind": "move-purpose",
+"idea": "...f6 blocked the sixth rank, so push the f-pawn further",
+"board": "r5k1/1p4pp/2pqrp2/p2n4/3Pp1N1/P3P2P/1PRQ1PP1/R5K1 w - - 0 21",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#89",
+"kind": "move-purpose",
+"idea": "...Rf8 would drop a5, so ...a4 first to deny counterplay",
+"board": "r5k1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PP1/R4NK1 w - - 0 23",
+"about": "board"
+}
+]
