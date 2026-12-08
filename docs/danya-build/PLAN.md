@@ -12,6 +12,21 @@ videos move by move and the coach generates his narration ideas at each move. On
 does training start. Measured per video and overall: his ideas computed (same claim, on the
 right board) and spoken, at the 95% bar; boards at 99.6%.
 
+## THE LOOP'S DIVISION OF LABOR (David 2026-12-08)
+All steps run at the same time; a worker runs only when its next job is in the queue.
+- **Aligner (1):** cues the next videos AND gets their boards to 99.6% (play + analysis)
+  before a game enters the loop. Runs on David's Mac for frames/screen reads.
+- **Builders (as many as the queue needs; the bottleneck):** each builds the computers the
+  lead assigns it, on its own branch; never two on one claim.
+- **Lead (me):** assigns computers, checks every commit for duplicates, merges.
+- **Composer chain (1):** the idea-type list → the decider (his facts only) → the composer.
+- **Checker (1, never builds):** reruns the games: his ideas computed AND spoken (recall),
+  and what we say that he did not (precision). Reruns every earlier game each round.
+- **Held-out:** a few videos never used to build, checked now and then.
+Loop: 5 games → build every missing computer → rerun → repeat until a rerun shows 100%
+→ next 5. Success for the loop: one replay at 100% after the first build. "Done building"
+is said only after the rerun confirms it.
+
 ---
 
 ## PHASE 1 — The first 40 videos to the gold standard
