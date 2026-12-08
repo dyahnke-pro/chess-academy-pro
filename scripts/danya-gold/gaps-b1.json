@@ -1,0 +1,1658 @@
+[
+ {
+  "id": "1671V8LrEwk#2",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "For beginners Nf6 risks the Fried Liver unless theory is known",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "status": "missing",
+  "fact": "no fact names the Fried Liver risk of \u2026Nf6 (opening trap knowledge, row 19/25)"
+ },
+ {
+  "id": "1671V8LrEwk#9",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Retreating the bishop lets White steamroll with the big centre",
+  "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+  "status": "covered",
+  "fact": "After cxd4, they have two pawns side by side in the centre, on d4 and e4: a strong centre."
+ },
+ {
+  "id": "1671V8LrEwk#14",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Nxe4 sidesteps main theory and still equalizes",
+  "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+  "status": "covered",
+  "fact": "The game is balanced."
+ },
+ {
+  "id": "1671V8LrEwk#15",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Grabbing e4 looks risky but is sound with theory knowledge",
+  "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/5N2/PP1B1PPP/RN1QK2R w KQkq - 0 8",
+  "status": "covered",
+  "fact": "Before grabbing with Nxe4, scan for forks: after it, no knight of theirs can land on a square that hits two of your pieces, so the grab is safe."
+ },
+ {
+  "id": "1671V8LrEwk#16",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Nc3 is a poor reply that lets Black keep the pawn comfortably",
+  "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP1B1PPP/R2QK2R b KQkq - 1 8",
+  "status": "partial",
+  "fact": "evalWords 'Nc3 is a real mistake\u2026 about a pawn and a half'; not that Black keeps the pawn comfortably"
+ },
+ {
+  "id": "1671V8LrEwk#18",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Take the d2 bishop with the knight, not the c3 knight",
+  "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP1B1PPP/R2QK2R b KQkq - 1 8",
+  "status": "covered",
+  "fact": "So the quiet \u2026Nxd2 instead. On d2 the knight hits their bishop, which answers \u2026d5 with Bxd5."
+ },
+ {
+  "id": "1671V8LrEwk#20",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Before grabbing, scan for forks; nothing nasty since White is passive",
+  "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2QK2R b KQkq - 0 9",
+  "status": "covered",
+  "fact": "Before grabbing with Nxd4, scan for forks: after it, no knight of theirs can land on a square that hits two of your pieces, so the grab is safe."
+ },
+ {
+  "id": "1671V8LrEwk#27",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Bc5 retreat is slightly inaccurate: Nde4 gains a tempo on it",
+  "fen": "r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11",
+  "status": "covered",
+  "fact": "After \u2026Bc5, Nde4 hits your bishop on c5, and they gain a tempo."
+ },
+ {
+  "id": "1671V8LrEwk#28",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Bb6 retreat lets the other knight reach d5 with activity",
+  "fen": "r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11",
+  "status": "partial",
+  "fact": "tryLines '\u2026Bc5 Nde4 \u2026d6 b4 \u2026Bb6 Nd5, the knight is on d5' \u2014 on a line, not said as why \u2026Bb6 is worse"
+ },
+ {
+  "id": "1671V8LrEwk#30",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black is two pawns up",
+  "fen": "r1bq1rk1/pppp1ppp/8/8/2Bn4/P1P5/3N1PPP/R2Q1RK1 b - - 0 12",
+  "status": "covered",
+  "fact": "You are clearly better \u2014 you are two pawns up."
+ },
+ {
+  "id": "1671V8LrEwk#38",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Bf5 looks more natural but is the worse square",
+  "fen": "r1bq1rk1/ppp2ppp/2n5/3p4/8/P1P5/3N1PPP/R2QRBK1 b - - 1 14",
+  "status": "partial",
+  "fact": "whyNotMove 'After \u2026Bf5, Qf3 hits your bishop on f5, and they gain a tempo' \u2014 reason given, not compared to \u2026Be6"
+ },
+ {
+  "id": "1671V8LrEwk#39",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "On f5 the bishop would be exposed to Qf3 and aimless",
+  "fen": "r1bq1rk1/ppp2ppp/2n5/3p4/8/P1P5/3N1PPP/R2QRBK1 b - - 1 14",
+  "status": "covered",
+  "fact": "Why that square for your bishop? On f5 it would be kicked by their g-pawn."
+ },
+ {
+  "id": "1671V8LrEwk#43",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Qxc3 now allows Rxb7 and demands calculation; skip it",
+  "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+  "status": "covered",
+  "fact": "If \u2026Qxc3, Re3 answers it: their rook steps from e1 to e3, and from e3 it hits your queen on c3."
+ },
+ {
+  "id": "1671V8LrEwk#48",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Alternatives: Rab8 (ties down the rook) or Na5 then b6",
+  "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+  "status": "covered",
+  "fact": "\u2026b6 was not a big decision: \u2026Rab8 or \u2026Na5 were about as good."
+ },
+ {
+  "id": "1671V8LrEwk#49",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "After Qb3, d4 push lets Qa4/Qb5 hit the c6 knight and the d4 pawn falls",
+  "fen": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/PQP2N2/5PPP/1R2RBK1 b - - 1 17",
+  "status": "covered",
+  "fact": "The plan: break with d4 to hit their pawn on c3."
+ },
+ {
+  "id": "1671V8LrEwk#53",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Qxc3 would allow Rec1 hitting c7 and give White activity",
+  "fen": "r4rk1/p1p2ppp/1p2bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 b - - 3 18",
+  "status": "covered",
+  "fact": "After Rec1 \u2026Qxa3: your plan in the best line: after Rxc7, \u2026Qd6 hits their rook on c7, aims at their pawn on h2 in front of their king and drops back, then \u2026Rac8 puts a rook on the open c-file and offers the trade of rooks on c7."
+ },
+ {
+  "id": "1671V8LrEwk#73",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "That forced line reaches an equal endgame",
+  "fen": "r1b4r/ppppk1pp/8/8/3Pn3/5N2/PP3PPP/RN2K2R w KQ - 0 13",
+  "status": "covered",
+  "fact": "After \u2026Kxe7 O-O, the queens are off and the engine has the ending about level."
+ },
+ {
+  "id": "1671V8LrEwk#75",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "The main Bxd2+ Nbxd2 d5 line leads to a dry, colourless position",
+  "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+  "status": "missing",
+  "fact": "no line verdict: Bxd2+ Nbxd2 d5 \u2192 simplified level ('dry') position"
+ },
+ {
+  "id": "1671V8LrEwk#89",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Giving up a second pawn ended the game quickly",
+  "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+  "status": "missing",
+  "fact": "game-end verdict (second pawn given) \u2014 board is move 7, the claim is about the later game"
+ },
+ {
+  "id": "26ZXZEiudhA#5",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Pushing d5 is the principled try but the pawn may become hard to hold",
+  "fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
+  "status": "partial",
+  "fact": "tryLines 'd5 hits their knight\u2026 After d5 \u2026Nb4, the knight hits your pawn on d5' \u2014 not 'hard to hold'"
+ },
+ {
+  "id": "26ZXZEiudhA#15",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Be3 is a bit more passive but also playable",
+  "fen": "r1b1k2r/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 b kq - 3 9",
+  "status": "partial",
+  "fact": "tryLines 'Be3 is playable, a little below O-O' \u2014 'passive' not said"
+ },
+ {
+  "id": "26ZXZEiudhA#20",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...Rd8 was expected and is not a real problem",
+  "fen": "r1b2rk1/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 w - - 4 10",
+  "status": "missing",
+  "fact": "no 'their \u2026Rd8 is no real threat' read"
+ },
+ {
+  "id": "26ZXZEiudhA#24",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...Qb4 looks intimidating but is not dangerous",
+  "fen": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/5N1P/1PP1NPP1/R2Q1RK1 b - - 2 11",
+  "status": "missing",
+  "fact": "no row; no 'looks dangerous but is not' read for \u2026Qb4"
+ },
+ {
+  "id": "26ZXZEiudhA#25",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Grabbing ...Qxb2 would be out of the question for Black",
+  "fen": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/5N1P/1PP1NPP1/R2Q1RK1 b - - 2 11",
+  "status": "missing",
+  "fact": "no fact says \u2026Qxb2 loses/is impossible on this board"
+ },
+ {
+  "id": "26ZXZEiudhA#26",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "After Bb3, ...Na5 keeps harassing the bishop",
+  "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 12",
+  "status": "covered",
+  "fact": "After Bb3 \u2026Qb6 c3 \u2026Na5, the knight is on a5, where it hits your bishop on b3."
+ },
+ {
+  "id": "26ZXZEiudhA#35",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "White is slightly better",
+  "fen": "r1br2k1/1pp1qppp/p1n1p3/3n4/P1BP4/1P3N1P/2P1NPP1/R2QR1K1 b - - 1 14",
+  "status": "covered",
+  "fact": "You are slightly better."
+ },
+ {
+  "id": "26ZXZEiudhA#41",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Nxa6 grabbing the pawn is possible but not attractive",
+  "fen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
+  "status": "covered",
+  "fact": "They go b6, which offers a pawn, and you can take with Nxa6. It does not pay: it costs about half a point."
+ },
+ {
+  "id": "26ZXZEiudhA#49",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black's position is getting more passive",
+  "fen": "r2rb1k1/2p1n1pp/pp2pp1q/3nN3/P2P4/1P1B1N1P/2P2PP1/R2QR1K1 w - - 0 21",
+  "status": "covered",
+  "fact": "Their pieces keep stepping back: Nce7 and Be8. Now their knight on e7 and bishop on e8 stand on the back two ranks, so their position is getting more passive."
+ },
+ {
+  "id": "26ZXZEiudhA#57",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black must give the queen for two pieces",
+  "fen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 23",
+  "status": "missing",
+  "fact": "lineComesTo did not fire (queen for two pieces)"
+ },
+ {
+  "id": "26ZXZEiudhA#59",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...Nc3 defends but at great cost to Black's position",
+  "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+  "status": "partial",
+  "fact": "evalWords '\u2026Nc3 is a blunder: gives away about a piece' \u2014 'defends' not said"
+ },
+ {
+  "id": "26ZXZEiudhA#61",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Capturing a knight first lets him recapture and hit the other",
+  "fen": "r2rb1k1/2p1n1pp/pp2R3/4Np2/P2P1P2/1P1B1N1P/2P2P2/R2n2K1 b - - 1 25",
+  "status": "covered",
+  "fact": "You go Nge5, which threatens to win a knight and a pawn: you play Rxe7, they answer Nc3 and you play Rxc7."
+ },
+ {
+  "id": "26ZXZEiudhA#72",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "After Bb3 ...Na5 the bishop must move and then ...Qxb2 becomes a problem; b3 avoids both",
+  "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/5N1P/1PP1NPP1/R2Q1RK1 w - - 4 12",
+  "status": "covered",
+  "fact": "Had you passed, their queen would have taken your bishop on c4. Your move answered it."
+ },
+ {
+  "id": "26ZXZEiudhA#85",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Nfe5 would leave the c4 bishop stranded against ...b5",
+  "fen": "r2r2k1/2pbnppp/pp2p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 w - - 2 19",
+  "status": "refuted",
+  "fact": "checkerFlag: engine rates Nfe5 about as good as Bxd5 (tryLines) \u2014 his stranded-bishop claim does not hold"
+ },
+ {
+  "id": "26ZXZEiudhA#86",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Nxa6 strands the knight; Black just guards c7",
+  "fen": "r2r2k1/2pb1ppp/Npn1p2q/3n4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 0 18",
+  "status": "covered",
+  "fact": "Before grabbing with Nxa6, scan for forks: after it, no knight of theirs can land on a square that hits two of your pieces, so the grab is safe."
+ },
+ {
+  "id": "26ZXZEiudhA#89",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...f6 was Black's decisive mistake",
+  "fen": "r1br2k1/2p2ppp/Npn1p2q/3n4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 1 19",
+  "status": "refuted",
+  "fact": "checkerFlag: the engine does not make \u2026f6 the decisive mistake"
+ },
+ {
+  "id": "26ZXZEiudhA#98",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "A ...Nc3 queen trade there would not be bad for White",
+  "fen": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
+  "status": "missing",
+  "fact": "no verdict on the \u2026Nc3 queen-trade line"
+ },
+ {
+  "id": "26ZXZEiudhA#101",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Re4 would not trap the queen: it still has d6",
+  "fen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1NPP/2P2P2/R2Q2K1 b - - 0 23",
+  "status": "partial",
+  "fact": "tryLines '\u2026Nf5 Re4 \u2026 the best move is a retreat: \u2026Qd6' \u2014 not said as 'Re4 does not trap, d6 is free'"
+ },
+ {
+  "id": "26ZXZEiudhA#102",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "After ...Nc3, White turned the edge into a whole extra knight",
+  "fen": "r2rb1k1/2p1n1pp/pp2pp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2QR1K1 w - - 2 22",
+  "status": "missing",
+  "fact": "lineComesTo did not fire (edge \u2192 extra knight)"
+ },
+ {
+  "id": "26ZXZEiudhA#104",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Then c4 dislodges a knight; Black is still miserable",
+  "fen": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
+  "status": "covered",
+  "fact": "A pawn break: \u2026c5 attacks your pawn on d4 in the centre. If you take, it half-opens the b-file for their rooks."
+ },
+ {
+  "id": "26ZXZEiudhA#108",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Bxf7+ is popular but gives Black the f-file and the bishop pair",
+  "fen": "rnbq1rk1/ppp1pBbp/3p2p1/8/3Pn3/2N2N1P/PPP2PP1/R1BQK2R b KQ - 0 7",
+  "status": "missing",
+  "fact": "evalWords says Bxf7+ is sound/level; nothing names the f-file and the bishop pair it hands over"
+ },
+ {
+  "id": "26ZXZEiudhA#114",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Don't kick the c5 knight with ...b6; it would help him",
+  "fen": "rnbq2k1/ppp1prb1/6pp/3p4/3PN3/2P2N1P/PP3PP1/R1BQK2R w KQ - 0 10",
+  "status": "partial",
+  "fact": "whyNotMove '\u2026b6 gives up c6 for good' \u2014 not 'it kicks the knight where it wants to go'"
+ },
+ {
+  "id": "26ZXZEiudhA#146",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Without ...h6, Ng5-e6 forces Black to give up the light bishop",
+  "fen": "rnbq2k1/ppp1prbp/3p2p1/8/3PN3/5N1P/PPP2PP1/R1BQK2R b KQ - 0 8",
+  "status": "missing",
+  "fact": "no Ng5-e6 trade-the-bishop read without \u2026h6"
+ },
+ {
+  "id": "26ZXZEiudhA#149",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Not ...g5: too many kingside weaknesses",
+  "fen": "r1bq2k1/ppp1prb1/2n3pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R w KQ - 2 11",
+  "status": "partial",
+  "fact": "tryLines '\u2026g5 \u2026 Ne5 eyes g6 and d7, holes' \u2014 not said as why \u2026g5 is bad"
+ },
+ {
+  "id": "26ZXZEiudhA#161",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Nxa6 is not free: the knight gets stranded with no way back",
+  "fen": "r2r2k1/2pbnppp/pp2p2q/3nN3/P1BP4/1P1N3P/2P2PP1/R2QR1K1 b - - 3 19",
+  "status": "missing",
+  "fact": "tryLines say Nxa6 wins a pawn; nothing on the knight stranded"
+ },
+ {
+  "id": "26ZXZEiudhA#164",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Two pawns up with scattered Black pieces: White winning in that game",
+  "fen": null,
+  "status": "missing",
+  "fact": "no row"
+ },
+ {
+  "id": "26ZXZEiudhA#165",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Had ...f6 come earlier, no direct pawn win; just centralize the queen",
+  "fen": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
+  "status": "missing",
+  "fact": "no fact"
+ },
+ {
+  "id": "26ZXZEiudhA#169",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "The Bxf7+ in-between move is common but not good for White",
+  "fen": "rnbq1rk1/ppp1pBbp/3p2p1/8/3Pn3/2N2N1P/PPP2PP1/R1BQK2R b KQ - 0 7",
+  "status": "missing",
+  "fact": "evalWords calls Bxf7+ sound; no verdict naming what it gives"
+ },
+ {
+  "id": "26ZXZEiudhA#172",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "...b6 now would only help White; just develop with ...Nc6",
+  "fen": "rnbq2k1/ppp1prb1/6pp/3p4/3PN3/2P2N1P/PP3PP1/R1BQK2R w KQ - 0 10",
+  "status": "partial",
+  "fact": "whyNotMove '\u2026b6 gives up c6 for good' \u2014 not 'develop with \u2026Nc6 instead'"
+ },
+ {
+  "id": "26ZXZEiudhA#176",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "...a4 at once lets the knight settle on d4",
+  "fen": "r5k1/2p1p3/1p3bpp/p2R1b2/5r2/1NP2P1P/PP4P1/2K4R b - - 0 20",
+  "status": "covered",
+  "fact": "After \u2026a4 Nd4, the knight is on d4, where it hits their bishop on f5 and eyes e6 and c6, holes no pawn can cover."
+ },
+ {
+  "id": "26ZXZEiudhA#179",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black liquidates White's centre and is fine; that is why ...Nxe4 is good",
+  "fen": "rnbq2k1/ppp1prbp/3p2p1/8/3PN3/5N1P/PPP2PP1/R1BQK2R b KQ - 0 8",
+  "status": "covered",
+  "fact": "If Nxe4, \u2026d5 hits your knight on e4."
+ },
+ {
+  "id": "26ZXZEiudhA#184",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "In the earlier-...f6 line, Re4 would allow a knight fork on c3",
+  "fen": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
+  "status": "missing",
+  "fact": "whyNotMove has Nd3 \u2192 \u2026Nc3 fork, not Re4"
+ },
+ {
+  "id": "26ZXZEiudhA#187",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Chasing the bishop with g4 or g3 just drops White's f3 knight",
+  "fen": "r5k1/2p1p1b1/1pnq2pp/p2p1b2/3P1r2/1NP2N1P/PP1Q1PP1/2KR3R w - - 0 16",
+  "status": "covered",
+  "fact": "You go g4, which lets them play \u2026Rxf3."
+ },
+ {
+  "id": "26ZXZEiudhA#189",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...c4 may not be the most precise, but Black stays completely winning",
+  "fen": "r5k1/4p3/1p3bpp/3R1b2/1rp3P1/1NP2P1P/PK6/4R3 w - - 0 26",
+  "status": "covered",
+  "fact": "They are winning in this endgame."
+ },
+ {
+  "id": "2Mys0GRUgM4#5",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "\u2026d6 is the usual move here; castling first is also fine",
+  "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+  "status": "covered",
+  "fact": "\u2026d6 is playable, a little below \u2026d5, and you stay a little better."
+ },
+ {
+  "id": "2Mys0GRUgM4#6",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "e5 to punish early castling is bad, refuted since a famous Fischer win",
+  "fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+  "status": "missing",
+  "fact": "no fact that \u2026e5 against early castling is refuted"
+ },
+ {
+  "id": "2Mys0GRUgM4#9",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "S\u00e4misch is most dangerous for an unprepared Black; mating attacks come easily",
+  "fen": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5",
+  "status": "missing",
+  "fact": "no fact (S\u00e4misch danger, opening character)"
+ },
+ {
+  "id": "2Mys0GRUgM4#18",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "\u2026c6 is the correct reply",
+  "fen": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N1BP2/PP4PP/R2QKBNR w KQ - 0 7",
+  "status": "covered",
+  "fact": "Masters usually answer with \u2026c6."
+ },
+ {
+  "id": "2Mys0GRUgM4#22",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "\u2026Bd7 is Black's first mistake",
+  "fen": "rn1q1rk1/pp1b1pbp/2pp1np1/3Pp3/2P1P3/2N1BP2/PP1Q2PP/R3KBNR w KQ - 2 9",
+  "status": "missing",
+  "fact": "no row"
+ },
+ {
+  "id": "2Mys0GRUgM4#24",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Even in that better line White stays better",
+  "fen": "r1bq1rk1/1p1n1pbp/p2p1np1/3Pp3/4P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
+  "status": "covered",
+  "fact": "\u2026Bd7 is about as good as \u2026Na6, and you stay a little better."
+ },
+ {
+  "id": "2Mys0GRUgM4#27",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "\u2026b5 is well-meant but Black's attack will collapse quickly",
+  "fen": "rn1q1rk1/p2b1pbp/2pp1np1/1p1Pp3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 10",
+  "status": "covered",
+  "fact": "They go b5, which offers a pawn: if you play cxb5 and they answer c5, they're a piece ahead in development. It does not pay: it costs about a point."
+ },
+ {
+  "id": "2Mys0GRUgM4#32",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "The S\u00e4misch is structurally healthy; opening the centre exposes nothing",
+  "fen": "r2q1rk1/p2b1pbp/2np1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
+  "status": "covered",
+  "fact": "boardJudgements 'Nxb5 \u2026 Your pawns stay healthy, nothing isolated, doubled or backward, so opening the position leaves no weak pawn'"
+ },
+ {
+  "id": "2Mys0GRUgM4#34",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Resist recapturing with cxb5 just because it carries a threat",
+  "fen": "r2q1rk1/p2b1pbp/2np1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
+  "status": "covered",
+  "fact": "cxb5 looks tempting because it hits their knight on c6, but Nxb5 is just as good. A move is not stronger just because it makes a threat \u2014 players over-value threats."
+ },
+ {
+  "id": "2Mys0GRUgM4#35",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "cxb5 would open the c-file, which only Black benefits from",
+  "fen": "r2q1rk1/p2b1pbp/2np1np1/1N2p3/2P1P3/4BP2/PP1Q2PP/2KR1BNR b - - 0 11",
+  "status": "covered",
+  "fact": "cxb5 opens the c-file in front of your king on c1."
+ },
+ {
+  "id": "2Mys0GRUgM4#36",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "cxb5 also hands Black the \u2026Nd4 square",
+  "fen": "r2q1rk1/p2b1pbp/2np1np1/1N2p3/2P1P3/4BP2/PP1Q2PP/2KR1BNR b - - 0 11",
+  "status": "covered",
+  "fact": "After cxb5 \u2026Nd4, the knight is on d4, where it hits your pawn on b5 and eyes e2 and c2, holes no pawn can cover. Moving it also frees their bishop on d7."
+ },
+ {
+  "id": "2Mys0GRUgM4#37",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Nxb5 is clearly the best move",
+  "fen": "r2q1rk1/p2b1pbp/2np1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
+  "status": "refuted",
+  "fact": "no row; engine (evalWords) has Nxb5, Qxd6, cxb5 equal \u2014 not 'clearly the best'"
+ },
+ {
+  "id": "2Mys0GRUgM4#39",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "\u2026a5 is a hopeless attempt; Black has nothing to attack",
+  "fen": "r2q1rk1/3b1pbp/2np1np1/pN2p3/2P1P3/4BP2/PP1Q2PP/2KR1BNR w - - 0 12",
+  "status": "covered",
+  "fact": "\u2026a5 is a real mistake. It gives up about a pawn."
+ },
+ {
+  "id": "2Mys0GRUgM4#62",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Be2 guards the rook but \u2026Rfd8 still worries",
+  "fen": "2r2rk1/3Q1p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR w - - 1 17",
+  "status": "covered",
+  "fact": "Be2 is a slip: Rfd8 punishes it. A hallucination like this happens to strong players too \u2014 don't dwell on it, keep playing the position in front of you."
+ },
+ {
+  "id": "2Mys0GRUgM4#63",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Qg4 abandons the king; keep the queen close",
+  "fen": "2r2rk1/3Q1p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR w - - 1 17",
+  "status": "covered",
+  "fact": "Qg4 is a real mistake. It gives up about a pawn and a half."
+ },
+ {
+  "id": "2Mys0GRUgM4#74",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Ka2 is less precise because of a later \u2026Qb3+",
+  "fen": "1r1r2k1/5p1p/1q4p1/p7/2PpP3/P2BbP2/1PQ1N1PP/K2R3R b - - 7 23",
+  "status": "missing",
+  "fact": "no Ka2 \u2026Qb3+ read"
+ },
+ {
+  "id": "2Mys0GRUgM4#87",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black's capture only opens the g-file for White",
+  "fen": "1r4k1/7p/2q3p1/4PP2/p1Pp4/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 31",
+  "status": "missing",
+  "fact": "no 'the capture opens the g-file for you' read"
+ },
+ {
+  "id": "2Mys0GRUgM4#95",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "After e5 Black undermines the chain with \u2026d6 and \u2026c5 (Fischer game)",
+  "fen": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5",
+  "status": "covered",
+  "fact": "A good plan for them: \u2026d6 stops your pawn coming to e5, \u2026c5 strikes at your pawn on d4, then \u2026cxd4 takes your pawn on d4 and hits your knight on c3."
+ },
+ {
+  "id": "2Mys0GRUgM4#97",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "After Qxd6 Black's position is already dreadful (two pawns down, tied up)",
+  "fen": "r2q1rk1/3b1pbp/2nQ1np1/pN2p3/2P1P3/4BP2/PP4PP/2KR1BNR b",
+  "status": "partial",
+  "fact": "evalWords 'You are clearly better \u2014 you are two pawns up'; 'tied up' missing"
+ },
+ {
+  "id": "2Mys0GRUgM4#98",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black's ...Be3 is a good, active move",
+  "fen": "1r1r2k1/5p1p/1q4p1/p7/2PpP3/P2BbP2/1PQ1N1PP/1K1R3R w - - 6 23",
+  "status": "covered",
+  "fact": "Their bishop settles on e3, where no pawn of yours can kick it. On g5, f4 would have chased it."
+ },
+ {
+  "id": "2Mys0GRUgM4#102",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Rf1+ is the tempting first check but lets the king run; avoid it",
+  "fen": "1r3k2/3q4/8/3BP3/p1Pp4/Pr2b3/KPQ1N3/1R5R w - - 5 36",
+  "status": "missing",
+  "fact": "no fact on Rf1+ letting the king run"
+ },
+ {
+  "id": "2Mys0GRUgM4#108",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black's ...Rb3 is a strong move that forces White's king to a2",
+  "fen": "1r4k1/5p1p/6p1/p1q4P/2PpP3/Pr1BbP2/1PQ1N1P1/KR5R w - - 3 27",
+  "status": "covered",
+  "fact": "They go Rb3, which joins their queen against your pawn on a3."
+ },
+ {
+  "id": "2Mys0GRUgM4#110",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black's line is not the best but reputable and hard to refute",
+  "fen": null,
+  "status": "missing",
+  "fact": "no row"
+ },
+ {
+  "id": "2Mys0GRUgM4#117",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "After Nxb5 the game was already over",
+  "fen": "r2q1rk1/p2b1pbp/2np1np1/1N2p3/2P1P3/4BP2/PP1Q2PP/2KR1BNR b - - 0 11",
+  "status": "missing",
+  "fact": "evalWords: slightly better after Nxb5; 'game over' not said"
+ },
+ {
+  "id": "2Mys0GRUgM4#118",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "...a6 and ...Be6 to escape the pin would have resisted longer",
+  "fen": "2rq1rk1/3b1pbp/2nQ1np1/pN2p1B1/2P1P3/P4P2/1P4PP/2KR1BNR w - - 3 15",
+  "status": "refuted",
+  "fact": "checkerFlag: engine does not support \u2026a6/\u2026Be6 holding longer"
+ },
+ {
+  "id": "2Mys0GRUgM4#121",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...e5 is a legitimate main line, though White keeps a pull",
+  "fen": "rn1q1rk1/p2b1pbp/2Pp1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR b - - 0 10",
+  "status": "covered",
+  "fact": "e5 is the move club players (1600\u20132000) play most here (25% of their games), and it scores 46% for them, about as well as the other moves (46%), though the engine has it about half a pawn behind c5: the practical result and the engine's verdict are not the same thing."
+ },
+ {
+  "id": "475QvJRimkI#3",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Taking dxe5 fails to ...Qh4+ hitting the loose e4 pawn",
+  "fen": "rnbqkbnr/pp3ppp/2p5/4p3/3PP3/8/PPP3PP/RNBQKBNR w KQkq - 0 5",
+  "status": "covered",
+  "fact": "Their e5 threatens to win a pawn: they play Qh4+, you answer Ke2 and they play Qxe4+."
+ },
+ {
+  "id": "475QvJRimkI#9",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Alternative c3 allows ...Bxf3 and ...exd4 grabbing a pawn, compensation unclear",
+  "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+  "status": "partial",
+  "fact": "tryLines '\u2026exd4 Bc4 \u2026Bb4+ c3 \u2026dxc3' \u2014 not c3 \u2026Bxf3 \u2026exd4 with unclear compensation"
+ },
+ {
+  "id": "475QvJRimkI#11",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "d5 push fails: ...Bxf3 then Black regains the pawn",
+  "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/5N2/PPP3PP/RNBQ1RK1 w kq - 6 8",
+  "status": "covered",
+  "fact": "If \u2026Nb6 Bb3 \u2026cxd5 Qe1 \u2026Bxf3, they win your pawn on d5."
+ },
+ {
+  "id": "475QvJRimkI#14",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Nbd2 right away would block the c1 bishop",
+  "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+  "status": "partial",
+  "fact": "whyNotMove 'Nbd2 shuts in your bishop on c1' fires on the earlier board; not on this one"
+ },
+ {
+  "id": "475QvJRimkI#21",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Qb3 creates no threat since the h5 bishop guards f7",
+  "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+  "status": "covered",
+  "fact": "Qb3 lines up on their pawn on f7, but that is no threat: the bishop on h5 guards it."
+ },
+ {
+  "id": "475QvJRimkI#22",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Qb3 runs into ...b5, though the bishop could drop to b3",
+  "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+  "status": "covered",
+  "fact": "If Qb3, \u2026b5 answers it: their pawn steps from b7 to b5, and from b5 it hits your bishop on c4."
+ },
+ {
+  "id": "475QvJRimkI#24",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "The e4 pawn looks loose but ...Nxe4 fails tactically",
+  "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+  "status": "missing",
+  "fact": "no '\u2026Nxe4 fails tactically' read"
+ },
+ {
+  "id": "475QvJRimkI#33",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Bg5 does not really hit the f6 knight; it is defended",
+  "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11",
+  "status": "covered",
+  "fact": "Bg5 hits their knight on f6, but it is guarded: the pawn on g7 covers it."
+ },
+ {
+  "id": "475QvJRimkI#35",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Avoid Nd2 since it blocks the c1 bishop",
+  "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11",
+  "status": "covered",
+  "fact": "Nd2 was just as good, but it would have boxed in your dark-squared bishop. That move keeps the bishop's squares open. It can still go to e3."
+ },
+ {
+  "id": "475QvJRimkI#38",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "White is better if development is completed safely",
+  "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+  "status": "missing",
+  "fact": "no fact"
+ },
+ {
+  "id": "475QvJRimkI#41",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "In hindsight gxf3 was the better recapture",
+  "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+  "status": "covered",
+  "fact": "Both ways of taking back on f3 hold, but gxf3 was the slightly better recapture."
+ },
+ {
+  "id": "475QvJRimkI#48",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...exd4 would hand White a strong centre",
+  "fen": "r3k2r/ppqn1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 w kq - 1 12",
+  "status": "covered",
+  "fact": "After \u2026exd4 cxd4, you have two pawns side by side in the centre, on d4 and e4: a strong centre."
+ },
+ {
+  "id": "475QvJRimkI#64",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "White better but the Caro is very solid",
+  "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+  "status": "covered",
+  "fact": "\u2026Kb8 is playable, a little below \u2026h6, and you stay clearly better."
+ },
+ {
+  "id": "475QvJRimkI#68",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Raf1 is tempting but runs into ...f6",
+  "fen": "2k1rrn1/ppqn1ppp/2pb4/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 w - - 9 16",
+  "status": "covered",
+  "fact": "After Raf1, \u2026f6 hits your bishop on g5, and they gain a tempo."
+ },
+ {
+  "id": "475QvJRimkI#81",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Qh3 first was possible, maybe better",
+  "fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+  "status": "covered",
+  "fact": "Bc2 was not a big decision: four other moves were about as good, a4, b4 and Qh3 the closest."
+ },
+ {
+  "id": "475QvJRimkI#84",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Qe1 rated as a dangerous, strong move",
+  "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+  "status": "covered",
+  "fact": "Qe1 faces their king on e8 down the file, ready for when it opens: as good as the engine's Kh1."
+ },
+ {
+  "id": "475QvJRimkI#85",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Even after Qh4, ...Qb6 remains an annoying double attack",
+  "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11",
+  "status": "partial",
+  "fact": "tryLines '\u2026Qb6 Bb3 \u2026exd4 wins your pawn on d4' \u2014 the double attack not named"
+ },
+ {
+  "id": "475QvJRimkI#88",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...Rde8 is a strong move by Black",
+  "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 w - - 7 15",
+  "status": "covered",
+  "fact": "The choice hardly mattered here: \u2026Rde8 and four other moves are about equally good, \u2026h6, \u2026Rfe8 and \u2026Kb8 the closest."
+ },
+ {
+  "id": "475QvJRimkI#109",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black's position shows cracks; next job is finding how to exploit them",
+  "fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17",
+  "status": "covered",
+  "fact": "You are better, but there is no tactic to cash in yet: four quiet moves are about as good, Raf1 first. Keep piling on the pressure; the tactic grows out of it."
+ },
+ {
+  "id": "475QvJRimkI#116",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "With every White piece active, White cannot be worse",
+  "fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+  "status": "covered",
+  "fact": "You are clearly better."
+ },
+ {
+  "id": "475QvJRimkI#119",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...Re7 is a tactical slip that hands White a winning chance",
+  "fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 b - - 1 18",
+  "status": "refuted",
+  "fact": "checkerFlag; no row"
+ },
+ {
+  "id": "475QvJRimkI#125",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Answer ...Bxh2+ with Kh1; Qxh2 unpins d7 and ...Nxc5 follows",
+  "fen": "2k2rn1/ppqnr2p/2p2pp1/2B1b3/2N1P3/2PB1R1Q/PP4PP/5RK1 b - - 1 20",
+  "status": "covered",
+  "fact": "After Qxh2 \u2026Qxh2+: After Kxh2, \u2026Nxc5 wins the material back."
+ },
+ {
+  "id": "475QvJRimkI#126",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "White should be winning, but Black stays solid: technique still needed",
+  "fen": "2k2rn1/ppqnr2p/2p2pp1/2B5/2N1P3/2PB1R1Q/PP4Pb/5RK1 w - - 0 21",
+  "status": "covered",
+  "fact": "Kh1 is clearly the best move here. The next best, Kf2, gives up about two pawns."
+ },
+ {
+  "id": "475QvJRimkI#128",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Taking the h7 pawn worried him: an h-file pin could follow",
+  "fen": "2k2rn1/ppqnr2p/2p2pp1/2B5/2N1P3/2PB1R1Q/PP4Pb/5R1K b - - 1 21",
+  "status": "refuted",
+  "fact": "checkerFlag: engine says taking h7 is fine (\u2026g5 doesn't work line)"
+ },
+ {
+  "id": "475QvJRimkI#132",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...Re7 was not an obvious blunder; Black had defended well",
+  "fen": "2k2r2/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K b - - 1 23",
+  "status": "covered",
+  "fact": "\u2026Re7 is playable, a little below \u2026Kb8, and you stay clearly better."
+ },
+ {
+  "id": "475QvJRimkI#134",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Rxf6 looks crushing but is not easy; Black's replies are forced",
+  "fen": "2k1r3/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K w - - 2 24",
+  "status": "covered",
+  "fact": "Rxf6 is not the engine's first choice, but it is the simplest: the capture keeps the game won."
+ },
+ {
+  "id": "475QvJRimkI#136",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Each winning try meets a defence; Black keeps finding resources",
+  "fen": "2k1r3/ppqnn2p/2p1QRp1/4b3/2N1P3/2PB4/PP4P1/5R1K b - - 0 24",
+  "status": "missing",
+  "fact": "no 'each winning try meets a defence' read"
+ },
+ {
+  "id": "475QvJRimkI#138",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "If Black gives the rook on f7, White is an exchange up and attacking",
+  "fen": "3kr3/ppqnn2p/2pNQbp1/8/4P3/2PB4/PP4P1/5R1K w - - 2 26",
+  "status": "covered",
+  "fact": "After Nf7+ \u2026Kc8 Nd6+ \u2026Qxd6 Qxd6 \u2026Ng8: In the best line, \u2026Nh6 brings their knight on g8 back into play."
+ },
+ {
+  "id": "475QvJRimkI#142",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black is nearly stuck: only the queen can move",
+  "fen": "4kr2/ppqnnN1p/2p1Q1p1/8/4P3/2PB1R2/PP4P1/7K b - - 4 28",
+  "status": "missing",
+  "fact": "no 'only the queen can move' mobility read"
+ },
+ {
+  "id": "475QvJRimkI#150",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "In the Nd6+ Kd8 Rf7 line, ...Qe3 saves Black",
+  "fen": "4k3/pp1nnNrp/1qp1Q1p1/4P3/1P6/2PB1R2/P5P1/7K w - - 1 31",
+  "status": "missing",
+  "fact": "no \u2026Qe3 resource read on the Nd6+ Kd8 Rf7 line"
+ },
+ {
+  "id": "475QvJRimkI#153",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black's defence under pressure was phenomenal",
+  "fen": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/P5P1/1q3R1K b - - 2 33",
+  "status": "missing",
+  "fact": "opponent read (row 18)"
+ },
+ {
+  "id": "475QvJRimkI#156",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Rd7 allows ...Qc1+ checks; Qxd7 gives none and ends it",
+  "fen": "5k2/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/Pq4P1/3R3K w - - 5 35",
+  "status": "covered",
+  "fact": "Rxd7 runs into \u2026Qc1+, a check that also hits your pawn on c3, which nothing guards."
+ },
+ {
+  "id": "475QvJRimkI#162",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "For the pawn White gets big development and the f-file after short castling",
+  "fen": "rnbqk1nr/pp3ppp/2p1p3/3p4/1b1PP3/2NB1P2/PPP3PP/R1BQK1NR b KQkq - 3 5",
+  "status": "covered",
+  "fact": "\u2026e6 is the engine's own choice here, and the game stays about level."
+ },
+ {
+  "id": "475QvJRimkI#164",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...dxe4 then ...e5 is the most principled answer",
+  "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/5P2/PPP3PP/RNBQKBNR b KQkq - 0 3",
+  "status": "covered",
+  "fact": "The usual reply is \u2026e6. It clears e7, so their dark-squared bishop can come to b4 next."
+ },
+ {
+  "id": "475QvJRimkI#165",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Against c3, ...Bxf3 Qxf3 exd4 lines are dangerous for Black",
+  "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+  "status": "missing",
+  "fact": "no verdict on c3 \u2026Bxf3 Qxf3 exd4 line"
+ },
+ {
+  "id": "475QvJRimkI#170",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "After ...Bd6, Qb3 O-O Qxb7 wins a pawn but Black gets big compensation",
+  "fen": "r2q1b1r/pp1n1kpp/2p5/4N3/3Pn1b1/2P5/PP4PP/RNBQ1RK1 b - - 0 10",
+  "status": "covered",
+  "fact": "You played c3 \u2014 it threatens to win a pawn: you play Qb3 and, two moves later, you play Qxb7."
+ },
+ {
+  "id": "475QvJRimkI#172",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "White usually can't take on e5 because of ...Bxf3 and ...Qc7",
+  "fen": "r2qk2r/pp1nbppp/2p2n2/4p1Bb/2BPP3/2P2N2/PP4PP/RN1Q1RK1 w kq - 3 10",
+  "status": "covered",
+  "fact": "If \u2026Bh5 dxe5, taking back with \u2026Nxe5 drops their knight on e5 to Nxe5."
+ },
+ {
+  "id": "475QvJRimkI#175",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...Bxf3 then ...Bd6 leaves Black very solid",
+  "fen": "r2q1rk1/ppbn1ppp/2p2n2/4pNBb/2BPP3/2P5/PP4PP/RN2QRK1 b - - 8 12",
+  "status": "covered",
+  "fact": "\u2026Bxf3 is playable, a little below \u2026Bd6, and you stay a little better."
+ },
+ {
+  "id": "475QvJRimkI#181",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "He skipped gxf3 because of ...Nh5, stopping the f4 break",
+  "fen": "r2qk2r/pp1nbppp/2p2n2/8/2BPPB2/2P5/PP5P/RN2QRK1 b kq - 0 12",
+  "status": "covered",
+  "fact": "gxf3 also gets the pawn ready for f4, hitting their pawn on e5."
+ },
+ {
+  "id": "475QvJRimkI#182",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "gxf3 ...Nb6 and ...exd4 may refute it; Black gets d5",
+  "fen": "r2qkb1r/pp1n1ppp/2p5/4p2n/2BPPP2/2P5/PP5P/RNB1QRK1 b kq - 0 11",
+  "status": "covered",
+  "fact": "Their Nb6 is aimed at your bishop on c4."
+ },
+ {
+  "id": "475QvJRimkI#186",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black is stuck while White starts pushing; ...Rd8 the best try",
+  "fen": "2kr1r2/ppqnbppp/2p2n2/6B1/P1NpP3/2PB1R2/1P4PP/R3Q1K1 w - - 0 16",
+  "status": "covered",
+  "fact": "This is where the opponent has to find something \u2014 the position is sharp for them."
+ },
+ {
+  "id": "475QvJRimkI#187",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "After Qg3 Black's position is already unpleasant",
+  "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+  "status": "covered",
+  "fact": "\u2026Kb8 is playable, a little below \u2026h6, and you stay clearly better."
+ },
+ {
+  "id": "475QvJRimkI#192",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Even winning just a pawn, Black stays tied down",
+  "fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 b - - 1 18",
+  "status": "partial",
+  "fact": "evalReading 'you win two pawns in the best line, their knight on g8 and bishop on d6 have no safe square'"
+ },
+ {
+  "id": "475QvJRimkI#196",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Qxh2 is terrible: the pin on d7 is gone and ...Nxc5 follows",
+  "fen": "2k2rn1/ppqnr2p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 w - - 2 19",
+  "status": "refuted",
+  "fact": "checkerFlag"
+ },
+ {
+  "id": "475QvJRimkI#201",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Grabbing h7 allows ...Rh8 pinning down the h-file",
+  "fen": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
+  "status": "covered",
+  "fact": "Before a queen grabs a pawn like this, ask one question: can it be trapped? From h7 it has eleven squares to go to \u2014 too many to be caught at once."
+ },
+ {
+  "id": "475QvJRimkI#218",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Nd6+ Kd8 Rf7 threatens Qe8 and Qc8, but the knight covers",
+  "fen": "4k3/ppqnnNrp/2p1Q1p1/4P3/1P6/2PB1R2/P5P1/7K b - - 0 30",
+  "status": "covered",
+  "fact": "After Nd6+ \u2026Kd8 Nf7+, the knight is on f7, where it eyes h6, e5 and d6, holes no pawn can cover."
+ },
+ {
+  "id": "475QvJRimkI#220",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...a5 was a good try, but White's play puts too much strain",
+  "fen": "4k3/pp1nnNrp/1qp1Q1p1/4P3/1PB5/2P2R2/P5P1/7K b - - 2 31",
+  "status": "covered",
+  "fact": "\u2026a5 was not a big decision: five other moves were about as good, \u2026h6, \u2026Qc7 and \u2026h5 the closest."
+ },
+ {
+  "id": "475QvJRimkI#224",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "After ...Qxf1+ Bxf1, ...Rf5 hits back; not trivial",
+  "fen": "4k3/1p1nnr1p/2p1Q1p1/P3P3/8/2P5/P5P1/5B1K w - - 0 35",
+  "status": "covered",
+  "fact": "You're winning, but breaking through is another matter. Rf1 is the obvious try, but \u2026Qxf1+ is the answer. \u2026Qxf1+ comes with check, so they gain a tempo. Rf1 achieves nothing, and gives back part of your edge."
+ },
+ {
+  "id": "475QvJRimkI#225",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Once Black castled long the position was already unpleasant",
+  "fen": "5k2/1p1QnNrp/2p3p1/P3P3/2B5/2P5/Pq4P1/3R3K b - - 0 35",
+  "status": "covered",
+  "fact": "\u2026O-O-O is about as good as \u2026h6, and you stay clearly better."
+ },
+ {
+  "id": "475QvJRimkI#226",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...Bxf3 began Black's troubles: the light squares became a hidden enemy",
+  "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+  "status": "missing",
+  "fact": "no light-square read after \u2026Bxf3"
+ },
+ {
+  "id": "475QvJRimkI#228",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "After ...Bg6, a trade gives Black play against h2; White worse",
+  "fen": "r2qk2r/pp1n1ppp/2pb1nb1/4p3/2BPP2N/2P5/PP4PP/RNB1QRK1 w kq - 5 11",
+  "status": "missing",
+  "fact": "no verdict on the queen-trade line vs h2"
+ },
+ {
+  "id": "475QvJRimkI#231",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "White is slightly better in all those lines",
+  "fen": "r2q1rk1/pp1n1ppp/2pb1nb1/4p3/2BPP2N/2P5/PP1N2PP/R1B1QRK1 w - - 7 12",
+  "status": "missing",
+  "fact": "no 'slightly better in all lines' read"
+ },
+ {
+  "id": "475QvJRimkI#255",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "He never let Black off the hook; after Rf3 totally winning",
+  "fen": "3k1r2/ppqnn2p/2pNQRp1/8/4P3/2PB4/PP4P1/7K w - - 1 27",
+  "status": "covered",
+  "fact": "You go Rf3, which challenges their rook on f8, offering to trade rooks."
+ },
+ {
+  "id": "475QvJRimkI#256",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Qg3 instead of Bg5: Black simply castles; queen misplaced",
+  "fen": null,
+  "status": "refuted",
+  "fact": "checkerFlag; no row"
+ },
+ {
+  "id": "475QvJRimkI#264",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Nd6+ Kd8 Rf7 looked winning but ...Qe3 holds for Black",
+  "fen": "4k3/pp1nnNrp/1qp1Q1p1/4P3/1P6/2PB1R2/P5P1/7K w - - 1 31",
+  "status": "missing",
+  "fact": "no \u2026Qe3 resource read"
+ },
+ {
+  "id": "475QvJRimkI#268",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...Bxf3 was a wise decision by Black",
+  "fen": "r2q1rk1/ppbn1ppp/2p2n2/4pNBb/2BPP3/2P5/PP4PP/RN2QRK1 b - - 8 12",
+  "status": "covered",
+  "fact": "\u2026Bxf3 is the engine's own choice here, and the game stays about level."
+ },
+ {
+  "id": "475QvJRimkI#270",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "...Be7 weakens Black's grip on the centre compared with ...Rde8",
+  "fen": "2kr1r2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 b - - 6 14",
+  "status": "partial",
+  "fact": "tryLines '\u2026Rde8 is about as good as \u2026h6'; centre grip missing"
+ },
+ {
+  "id": "475QvJRimkI#271",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Qxh7 ...Rh8 is strong; White must answer Rh3",
+  "fen": "2kq1r2/pp1nn2Q/2p2pp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K w - - 1 24",
+  "status": "covered",
+  "fact": "Their \u2026Qd8 does two jobs: it stops your queen taking their knight on e7, and it prepares \u2026Rh8, to hit your queen on h7."
+ },
+ {
+  "id": "475QvJRimkI#277",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Bc4 there allows ...Rf5 and ...Rxc5, bringing Black back",
+  "fen": "4k3/1p1nnr1p/2p1Q1p1/P3P3/8/2P5/P5P1/5B1K w - - 0 35",
+  "status": "missing",
+  "fact": "no Bc4 \u2026Rf5 \u2026Rxc5 read"
+ },
+ {
+  "id": "475QvJRimkI#279",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "After Nh4 Bg6 Nf5, ...exd4 and ...Qb6 leave White in trouble",
+  "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p2b/2BPP2N/2P5/PP4PP/RNB1QRK1 b kq - 4 10",
+  "status": "covered",
+  "fact": "Kh1 \u2026Bg6 Nd2 \u2026exd4 Nf5 \u2026Bxf5 wins your pawn on d4 for them."
+ },
+ {
+  "id": "475QvJRimkI#280",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "...Nd7 matters: if ...Ngf6 first, Bxf7+ and Nxe5+ recovers with interest",
+  "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+  "status": "missing",
+  "fact": "no \u2026Ngf6 Bxf7+ Nxe5+ read"
+ },
+ {
+  "id": "475QvJRimkI#285",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "White's setup is loose, the usual risk of the Fantasy, but rewarding",
+  "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+  "status": "covered",
+  "fact": "Bg5 is where the game turned: you were better, and now you are losing. gxf3 kept it."
+ },
+ {
+  "id": "475QvJRimkI#286",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Raf1 cannot be a bad move: it brings the last rook into play",
+  "fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17",
+  "status": "covered",
+  "fact": "Raf1 puts the rook on the half-open f-file."
+ },
+ {
+  "id": "475QvJRimkI#290",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "After ...Bh5 he meant Bg5 but feared ...Qb6 hitting b2 and d4",
+  "fen": "r2qkb1r/p2n1ppp/2p2n2/1p2p2b/2BPP3/1QP2N2/PP4PP/RNB2RK1 w kq - 0 10",
+  "status": "covered",
+  "fact": "Bg5 is a slip: bxc4 punishes it. A hallucination like this happens to strong players too \u2014 don't dwell on it, keep playing the position in front of you."
+ },
+ {
+  "id": "475QvJRimkI#292",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Accuracy about 89 against 80: a high-level game, though not flawless",
+  "fen": null,
+  "status": "missing",
+  "fact": "accuracy read (row 23)"
+ },
+ {
+  "id": "6si_sctYAS0#1",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "His recommended anti-French line is objectively dangerous for a careless Black",
+  "fen": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+  "status": "covered",
+  "fact": "This is where the opponent has to find something \u2014 the position is sharp for them."
+ },
+ {
+  "id": "6si_sctYAS0#6",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Most players reflexively support the chain with c3, entering heavy theory",
+  "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+  "status": "covered",
+  "fact": "Their \u2026c5 is usually met by your c3, and that walks into heavy theory: most of the book's named lines from there run through it. Masters keep its main line going for 7 more moves."
+ },
+ {
+  "id": "6si_sctYAS0#10",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Bb5 here is a common beginner error",
+  "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
+  "status": "missing",
+  "fact": "no Bb5 beginner-error read"
+ },
+ {
+  "id": "6si_sctYAS0#12",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "The Bb5 pin is toothless since Black blocks with Bd7",
+  "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
+  "status": "covered",
+  "fact": "Their c4 stops Bb5, which would pin their knight on c6 against their king."
+ },
+ {
+  "id": "6si_sctYAS0#19",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "After ...c4 the pressure on d4 is gone and the chain is safe",
+  "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+  "status": "covered",
+  "fact": "c4 takes the pressure off your pawn on d4: no pawn hits the base of your d4\u2013e5 chain any more, so the chain is safe."
+ },
+ {
+  "id": "6si_sctYAS0#21",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "b5 is a reasonable move in itself",
+  "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+  "status": "covered",
+  "fact": "\u2026b5 is about as good as \u2026Nge7, and the game stays about level."
+ },
+ {
+  "id": "6si_sctYAS0#29",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "After a4 Black's queenside is under heavy fire",
+  "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+  "status": "covered",
+  "fact": "Their queenside is under fire: your pawn on a4, pawn on b3 and bishop on e2 hit their pawns on b5 and c4."
+ },
+ {
+  "id": "6si_sctYAS0#35",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Minor pieces cannot hold the chain; White has more attackers",
+  "fen": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+  "status": "covered",
+  "fact": "Their pawn on b5 is tied down now: you hit the pawn on c4 twice and it is guarded twice \u2014 the pawn is the guard that holds it. That is what pressure buys \u2014 a piece that cannot leave."
+ },
+ {
+  "id": "6si_sctYAS0#51",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...f6 opens the centre while Black is undeveloped: counterproductive",
+  "fen": "r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13",
+  "status": "covered",
+  "fact": "\u2026f6 is a real mistake. It gives up about two pawns."
+ },
+ {
+  "id": "6si_sctYAS0#53",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "The better-developed side with fewer weaknesses gains from an open centre",
+  "fen": "r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13",
+  "status": "covered",
+  "fact": "exf6 opens the centre while their king is still on e8 and you are further developed. Open lines favour the side with more pieces out."
+ },
+ {
+  "id": "6si_sctYAS0#59",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Winning e6 probably leads to mate soon",
+  "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+  "status": "covered",
+  "fact": "Re1 threatens Rxe6+, and winning the pawn on e6 is not just material: the engine's line after it leaves you over four pawns up."
+ },
+ {
+  "id": "6si_sctYAS0#60",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "After Qe2, ...Nxd4 brings complications",
+  "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+  "status": "missing",
+  "fact": "no Qe2 \u2026Nxd4 read"
+ },
+ {
+  "id": "6si_sctYAS0#63",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black's lack of development is costing them",
+  "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14",
+  "status": "covered",
+  "fact": "Their slow development is costing them. Your rook on e1 already stands on the half-open e-file, at their king on e8, with their rook on a8, bishop on f8 and rook on h8 still at home, and the engine has you over two pawns ahead."
+ },
+ {
+  "id": "6si_sctYAS0#65",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black has no time to finish development",
+  "fen": "r4b1r/p4kpp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 w - - 2 15",
+  "status": "covered",
+  "fact": "Their king has given up castling on f7, with their rook on a8, bishop on f8 and rook on h8 still at home. With the engine giving you over four pawns, they have no time to finish developing."
+ },
+ {
+  "id": "6si_sctYAS0#66",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Kf7 defends e6 but the king is a poor defender",
+  "fen": "r4b1r/p4kpp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 w - - 2 15",
+  "status": "covered",
+  "fact": "They play Kf7 \u2014 it adds one guard to their pawn on e6, which your rook on e1 attacks."
+ },
+ {
+  "id": "6si_sctYAS0#68",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Still need technique: White's queenside is undeveloped",
+  "fen": "r4b1r/p4kpp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 b - - 3 15",
+  "status": "covered",
+  "fact": "You are over three pawns ahead, but your rook on a1, knight on b1 and bishop on c1 have not moved: the queenside is still undeveloped, so there is work left to win it."
+ },
+ {
+  "id": "6si_sctYAS0#71",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Nxc6 for a discovery is tempting but lets the king run to f7/g8",
+  "fen": "r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16",
+  "status": "missing",
+  "fact": "no Nxc6 discovery lets king run read"
+ },
+ {
+  "id": "6si_sctYAS0#74",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "d5 decides; White wins without the queenside pieces",
+  "fen": "r4b1r/p3k1pp/1qn1Rn2/6N1/2pP4/8/2P2PPP/RNBQ2K1 b - - 0 16",
+  "status": "covered",
+  "fact": "d5 is the engine's own choice here, and you stay winning."
+ },
+ {
+  "id": "6si_sctYAS0#77",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "dxc6+ then Qd7 fails since the f6 knight covers d7",
+  "fen": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
+  "status": "partial",
+  "fact": "whyNotMove '\u2026Rc8 fails: dxc6+ and two moves later Qxd6#' \u2014 not the d7 cover"
+ },
+ {
+  "id": "6si_sctYAS0#81",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "This line is very strong for players up to about 2300",
+  "fen": "2r2b1r/p1k3pp/1qP1Rn2/6N1/2p2B2/8/2P2PPP/RN1Q2K1 b - - 2 19",
+  "status": "missing",
+  "fact": "practical (row 15)"
+ },
+ {
+  "id": "6si_sctYAS0#84",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "After cxd4, Nxd4 defeats the line's purpose",
+  "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3N4/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+  "status": "missing",
+  "fact": "no 'Nxd4 defeats the purpose' read"
+ },
+ {
+  "id": "6si_sctYAS0#85",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "After Nxd4 Nc6 Black is comfortable",
+  "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3N4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+  "status": "covered",
+  "fact": "Nxc6 is the engine's own choice here, and the game stays about level."
+ },
+ {
+  "id": "6si_sctYAS0#86",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "If you recapture on d4, you should have played c3",
+  "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3N4/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+  "status": "covered",
+  "fact": "You played c3 \u2014 it adds a second guard to your knight on d4, which their knight on c6 attacks."
+ },
+ {
+  "id": "6si_sctYAS0#88",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "Qxd4 runs into Nc6",
+  "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+  "status": "covered",
+  "fact": "whyNotMove 'Qxd4 runs into \u2026Ne7 and then \u2026Nbc6, which hits your queen on d4, so they gain a tempo'"
+ },
+ {
+  "id": "6si_sctYAS0#93",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "After castling Black already struggles to develop",
+  "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
+  "status": "covered",
+  "fact": "After \u2026Nc6 O-O: their knight on g8, bishop on c8 and bishop on f8 are still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing."
+ },
+ {
+  "id": "6si_sctYAS0#110",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...f6 is risky but playable for an informed Black",
+  "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+  "status": "covered",
+  "fact": "\u2026f6 is about as good as \u2026Bc5, and the game stays about level."
+ },
+ {
+  "id": "6si_sctYAS0#111",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "After ...c4 Be2 White already has a sizable advantage",
+  "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+  "status": "covered",
+  "fact": "A known mistake here: \u2026c4, and after b3 you have the better game."
+ },
+ {
+  "id": "6si_sctYAS0#112",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...b5 is a further, mild inaccuracy",
+  "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 6",
+  "status": "covered",
+  "fact": "\u2026Nge7 shuts in their bishop on f8. The engine still rates it best, a little ahead of \u2026b5."
+ },
+ {
+  "id": "6si_sctYAS0#113",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...Qb6 was Black's main mistake",
+  "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+  "status": "covered",
+  "fact": "\u2026Qb6 is a mild inaccuracy, about a pawn worse than the best."
+ },
+ {
+  "id": "6si_sctYAS0#114",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "After a4 Black's queenside collapses; nearly lost",
+  "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+  "status": "covered",
+  "fact": "After Be2 \u2026b5: Take their pawn chain apart with your own pawns. b3 hits their pawn on c4. Then a4 hits their pawn on b5. b3 comes first: after a4, their pawn on b5 steps on to b4 and a4 hits nothing."
+ },
+ {
+  "id": "6si_sctYAS0#115",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "...Bd7 (or Bb7) instead lets ...a6 hold the queenside",
+  "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+  "status": "missing",
+  "fact": "no \u2026Bd7/\u2026a6 queenside read"
+ },
+ {
+  "id": "6si_sctYAS0#119",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "a4 b4 b3: ...b4 blunts a4 and ...b3 can bury the queenside",
+  "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+  "status": "missing",
+  "fact": "no \u2026b4/\u2026b3 bury read"
+ },
+ {
+  "id": "6si_sctYAS0#126",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "exf6 is not the best but the simplest",
+  "fen": "r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13",
+  "status": "covered",
+  "fact": "exf6 is not the engine's first choice, but it is the simplest: the capture keeps the game won."
+ },
+ {
+  "id": "6si_sctYAS0#127",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Kf7 is decisive; Ke7 loses at once; Kg8 would last longer",
+  "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14",
+  "status": "covered",
+  "fact": "\u2026Ke7 is a mistake: it costs about a piece."
+ },
+ {
+  "id": "6si_sctYAS0#130",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "In the Qe2 Nxd4 line Qc6+ is hasty; Re1 hitting Be7 wins",
+  "fen": "r3k2r/p3b1pp/4Qn2/8/2pq4/8/2P2PPP/RNB2RK1 w kq - 0 17",
+  "status": "covered",
+  "fact": "Re1 threatens Qxe7 mate. The mate is the lever, not the goal: while they stop it, you pick up material, and the line wins you a pawn."
+ },
+ {
+  "id": "6si_sctYAS0#134",
+  "row": 2,
+  "kind": "why-not-move",
+  "idea": "As Black keep a8 protected so ...a6 can support b5",
+  "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+  "status": "missing",
+  "fact": "no a8-protection read"
+ },
+ {
+  "id": "6si_sctYAS0#139",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Black has several ways to equalize, but the line has real content",
+  "fen": "r1bqk2r/pp3ppp/1bn1p1B1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b kq - 0 12",
+  "status": "covered",
+  "fact": "\u2026fxg6 is the engine's own choice here, and the game stays about level."
+ },
+ {
+  "id": "6si_sctYAS0#152",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Extra pawn plus wrecked Black structure: technically winning, about +3",
+  "fen": "r2nk2r/p3b1pp/1q2pn2/8/2pP4/2P2N2/5PPP/RNBQR1K1 w kq - 1 16",
+  "status": "covered",
+  "fact": "You're clearly better \u2014 you win a pawn in the best line, their king is still in the middle."
+ },
+ {
+  "id": "6si_sctYAS0#157",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "...Qb6 has the right idea, guarding the queenside chain, but leaves a8 loose",
+  "fen": "r2qkbnr/3b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 0 10",
+  "status": "covered",
+  "fact": "Their rook on a8 is guarded only by the queen \u2014 and the king and queen are the worst defenders, because the moment you hit the guard the piece drops."
+ },
+ {
+  "id": "6si_sctYAS0#161",
+  "row": 1,
+  "kind": "evaluation",
+  "idea": "Even after the better Kg8, White is about four pawns up in effect",
+  "fen": "r4bkr/p5pp/1qn1Nn2/8/2pP4/8/2P2PPP/RNBQR1K1 b - - 0 16",
+  "status": "covered",
+  "fact": "Nxe6 cashes in: by the end of the line you are four pawns up. Turning pressure into material is worth it when it wins this much \u2014 not for a single pawn."
+ }
+]
