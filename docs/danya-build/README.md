@@ -43,6 +43,12 @@ computers and composer 95%. Only then does training start.
    removed; precision ~9% held out because types need CONDITIONS (stakes, about the
    move, novelty). Refit after the rerun.
 
+**HELD-OUT VIDEOS (David 2026-12-08: "set aside those videos now"):** `docs/danya-build/held-out.json` —
+8 videos no builder, gap judge, composer fit, test or fixture may ever read. They exist only to
+measure: does the app say his ideas on games it was never built on. For the ~400: 20% held out by
+the same hash, chosen before any build. Gate to add: a test failing on any held-out id in src/ or
+scripts/danya-gold/ outside the measure.
+
 **When a computer fires — the three rules, sharpened on his 853 gold ideas (David 2026-12-08):**
 Measured, not guessed: only 33% of his ideas name the move just played; 32% are about a
 TRY (the move in front of him, not the one played); 11% are general (principles, habits,

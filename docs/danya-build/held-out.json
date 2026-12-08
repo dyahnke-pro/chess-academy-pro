@@ -1,0 +1,16 @@
+{
+ "chosen": "2026-12-08 3:50 PM CT, before any builder touched them",
+ "heldOut": [
+  "1tbpB-Qrqds",
+  "2cZZQyrF_HU",
+  "3dnTa3IoD9g",
+  "7f2sPY2U204",
+  "CZC9BI_joNU",
+  "EfHnGTCO1s4",
+  "KPFxQ-DpG3E",
+  "Nl9vUi1_ha0"
+ ],
+ "rule": "From the 41 Haiku videos: remove games 1-10 (built / next batch), the 3 without a real game, and every video already used by a computer, test or fixture in the code (16). Of the 18 left, the 8 lowest by sha1(\"danya-heldout-2026-12-08:\"+id). For the ~400 later videos: the lowest 20% by the same hash, chosen before any build.",
+ "neverTouch": "No builder, gap judge, composer fit, fires-*.json row, test or fixture may read these videos. They are read only to MEASURE: recall, precision, decider/composer held-out.",
+ "caveat": "All 8 have older voiced notes in src/data/danya-teachings.json / voiced-*.json (the shipped corpus from before this plan). The computers and the composer types do not use them; the held-out measure must not read those corpus notes as an input."
+}
