@@ -7641,7 +7641,7 @@ export const BOARD_COMPUTERS = {
       return ps.flatMap((p: PurposeIdea) => {
         const squares = purposeSquares(p);
         const text = renderPurposeIdea(p, subject, mine, `${w.fenBefore}|${w.san}|${p.kind}`);
-        const f = moveIdeaFact(fact, w, { kind: 'point', idea: PURPOSE_IDEA[p.kind], weight: PURPOSE_WEIGHT[p.kind], text, squares, extraClaims: [`purpose:${p.kind}:${m.from}${m.to}`] });
+        const f = moveIdeaFact(fact, w, { kind: 'point', idea: PURPOSE_IDEA[p.kind], weight: PURPOSE_WEIGHT[p.kind], text, squares, extraClaims: [`purpose:${p.kind}:${m.from}${m.to}`, ...(p.kind === 'room' ? [`purpose:prepares:${p.follow.from}${p.follow.to}`] : [])] });
         return f ? [f] : [];
       });
     }),

@@ -46,7 +46,7 @@ import { findPins } from './pinGeometry';
 import type { AnalysisLine } from '../types';
 
 export type PurposeIdea =
-  | { kind: 'room'; vacated: Square; follow: { san: string; piece: PieceSymbol; to: Square }; next: boolean; point: { kind: 'guards'; square: Square; piece: PieceSymbol } | { kind: 'king'; square: Square } }
+  | { kind: 'room'; vacated: Square; follow: { san: string; piece: PieceSymbol; from: Square; to: Square }; next: boolean; point: { kind: 'guards'; square: Square; piece: PieceSymbol } | { kind: 'king'; square: Square } }
   | { kind: 'heads'; piece: PieceSymbol; to: Square; square: Square }
   | { kind: 'lineUp'; piece: PieceSymbol; target: { square: Square; piece: PieceSymbol }; between: ReadonlyArray<{ square: Square; piece: PieceSymbol; mine: boolean }> }
   | { kind: 'unpin'; piece: PieceSymbol; pinner: { square: Square; piece: PieceSymbol }; pinned: { square: Square; piece: PieceSymbol }; took?: boolean }
@@ -182,10 +182,10 @@ function roomOrHeads(fenBefore: string, m: Move, after: Chess, line: readonly st
         if (nm.piece === 'p') {
           // A pawn that then guards a unit of the mover's the other side attacks.
           const guarded = guardsNow(r.board, n.board, nm.to, m.color);
-          if (guarded) return { kind: 'room', vacated: m.from, follow: { san: nm.san, piece: nm.piece, to: nm.to }, next: k === 1, point: { kind: 'guards', ...guarded } };
+          if (guarded) return { kind: 'room', vacated: m.from, follow: { san: nm.san, piece: nm.piece, from: nm.from, to: nm.to }, next: k === 1, point: { kind: 'guards', ...guarded } };
         } else if (nm.piece !== 'k') {
           const aim = kingAim(n.board, nm.to, m.color);
-          if (aim) return { kind: 'room', vacated: m.from, follow: { san: nm.san, piece: nm.piece, to: nm.to }, next: k === 1, point: { kind: 'king', square: aim } };
+          if (aim) return { kind: 'room', vacated: m.from, follow: { san: nm.san, piece: nm.piece, from: nm.from, to: nm.to }, next: k === 1, point: { kind: 'king', square: aim } };
         }
       }
     }
@@ -434,7 +434,7 @@ function roomAim(fenBefore: string, after: Chess, m: Move): PurposeIdea | null {
     if (hitters.length && (t.attackers(x.to, m.color).length === 0 || hitters.some((h) => MATERIAL_VALUE[t.get(h)!.type] < worth))) continue;
     const aim = kingAim(t, x.to, m.color);
     if (!aim) continue;
-    return { kind: 'room', vacated: m.from, follow: { san: x.san, piece: x.piece, to: x.to }, next: false, point: { kind: 'king', square: aim } };
+    return { kind: 'room', vacated: m.from, follow: { san: x.san, piece: x.piece, from: x.from, to: x.to }, next: false, point: { kind: 'king', square: aim } };
   }
   return null;
 }
