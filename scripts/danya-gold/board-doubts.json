@@ -12,5 +12,19 @@
   "idea": "...Qd6 also prepares ...e5, dissolving the weakness",
   "fenR1": "r1b3k1/ppp1prb1/2nq2pp/3p4/3P1B2/2PN1N1P/PP3PP1/R2QK2R b KQ - 5 12",
   "why": "false on this board as it stands: \u2026e5 loses a pawn here (legal exchange +1 for White: d4, Nd3, Bf4 and Nf3 hit e5 against Qd6, Nc6, Bg7). It was true when \u2026Qd6 was played, two plies earlier (breakPrep backs-square fires on that move); White's Nd3/Bf4 since covered e5. The idea's board may belong on the \u2026Qd6 board."
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#184",
+  "idea": "Black chose ...Rde8 over ...Be7, which loosens central control",
+  "fenR1": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/3PP3/2PB1R2/PP1N2PP/R3Q1K1 b q - 6 13",
+  "why": "\u2026Rde8 is not legal on this board: Black has not castled and has no rook on d8 (the game played \u2026O-O-O first). The choice \u2026Rde8 vs \u2026Be7 belongs to the board after \u2026O-O-O Nc4 (2k1rr2/\u2026 before 15\u2026Rde8)."
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#178",
+  "idea": "Against gxf3, Black intended ...Be7",
+  "fenR1": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPPP2/2P5/PP5P/RNB1QRK1 b kq - 0 11",
+  "why": "the board has no gxf3 to answer: White's g-pawn is gone and a pawn stands on f4; \u2026Be7 is not among the engine's five lines here. The idea belongs to the board after 10\u2026Bxf3 (gxf3 vs Rxf3)."
  }
 ]
