@@ -29,5 +29,7 @@ rerun shows his ideas in its group covered (number covered / group size).
 | 16 | Principle triggers (a stated principle applied to this board) | 45 | "a rim pawn is a fair price for full central control" | [ ] |
 | — | Quiet lineTactics and squareReads to what is new on THIS board | noise | "Bxf7+ is the stock shot" said on board after board | [ ] |
 
-Some of 15 and 16 (study advice, his history) are not board teaching and may be excluded
-under the build's exclusion rule; each exclusion is named, never silent.
+Nothing here is cut as small talk (README locked rules): practical advice, habits,
+history and principles all get built as triggered reads. The only valid exclusions are
+false on the board / refuted by the engine, a board that does not exist, or not chess
+teaching at all — each reviewed by hand and named.
