@@ -72,3 +72,18 @@ describe('grab-or-simple', () => {
     expect(kinds(ms)).not.toContain('grab-or-simple');
   });
 });
+
+describe('castling-opens', () => {
+  // 475QvJRimkI move 11: …Qc7 leaves d8, and Black can castle long as well as short.
+  const fenBefore = 'r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 1 11';
+  it('fires on the move that clears the last square between king and rook', () => {
+    const ms = habitMoments({ fenBefore, san: 'Qc7', history: [], student: 'w', before: L(['d8b6', -26]), after: L(['g1h1', 40]) });
+    const m = ms.find((x) => x.kind === 'castling-opens');
+    expect(m).toMatchObject({ mine: false, wing: 'queenside', castle: 'O-O-O', both: true });
+    expect(renderHabitMoment(m!, 'Qc7', fenBefore)).toMatch(/castle queenside now with O-O-O/);
+  });
+  it('is silent when the move does not touch the castling path', () => {
+    const ms = habitMoments({ fenBefore, san: 'h6', history: [], student: 'w', before: L(['d8b6', -26]), after: L(['g5h4', 40]) });
+    expect(kinds(ms)).not.toContain('castling-opens');
+  });
+});

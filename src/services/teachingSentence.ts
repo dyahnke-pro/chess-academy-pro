@@ -3911,6 +3911,12 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         : m.band === 'respected' ? `${san} is a fully respected master line: ${m.pct}% of master games here choose it.`
         : m.games === 0 ? `${san} is a rare move here: none of the ${m.total} master games in the database tried it, so many opponents will not know it.`
         : `${san} is a rare move here: only ${m.games} of ${m.total} master games tried it, so many opponents will not know it.`;
+    case 'castling-opens':
+      return m.mine
+        ? (m.both
+          ? `${san} also clears the way for ${m.castle}: your king can now castle on either wing, so choose the side it will be safest on.`
+          : `${san} also clears the way for your king: ${m.castle} is possible now.`)
+        : `Notice what ${san} also does: it clears the way, and their king can castle ${m.wing} now with ${m.castle}${m.both ? ', so it can pick either wing' : ''}. Keep that option of theirs in mind when you plan your attack.`;
     case 'grab-or-simple': {
       const piece = PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES];
       const where = m.rim ? `on the rim on ${m.square}, under attack` : `under attack on ${m.square}`;

@@ -23,6 +23,7 @@
 //   · grab-or-simple — a pawn grab near the best leaves the piece attacked, a
 //     simpler move keeps nearly the same score;
 //   · plain-move — winning, the quiet move beats the flashy check or sacrifice;
+//   · castling-opens — the move clears the last square between king and rook;
 //   · looks-scary — their pieces crowd your king, the engine says you are fine;
 //   · not-the-recapture — they take; taking back is the reflex, but a bigger
 //     capture elsewhere wins more.
@@ -53,6 +54,7 @@ export type HabitMoment =
   | { kind: 'won-ending'; wing: 'queenside' | 'kingside' | null; passers: string[] }
   | { kind: 'win-most'; seat: 'student'; best: string; next: string; gapCp: number }
   // ── need 14-16 (2026-12-08) ──
+  | { kind: 'castling-opens'; mine: boolean; wing: 'kingside' | 'queenside'; castle: string; both: boolean }
   | { kind: 'grab-or-simple'; seat: 'student'; piece: PieceSymbol; square: string; rim: boolean; alt: string; gapCp: number; best: boolean }
   | { kind: 'plain-move'; seat: 'student'; flashy: string; how: 'check' | 'sacrifice'; gapCp: number }
   | { kind: 'looks-scary'; mine: boolean; king: string; attackers: Unit[]; winning: boolean }
@@ -352,6 +354,8 @@ function kingZoneAttackers(c: Chess, side: Color): Unit[] {
   return out;
 }
 
+const fullmoveAt = (fen: string): number => Number(fen.split(' ')[5] ?? 99);
+
 export function habitMoments(i: HabitInput): HabitMoment[] {
   const out: HabitMoment[] = [];
   const before = boardOf(i.fenBefore);
@@ -501,6 +505,20 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const mateAgainst = i.after.some((l) => l.mate != null && sign(i.student) * l.mate < 0);
     if (zoneAfter.length >= 3 && zoneBefore.length < 3 && studentAfter != null && studentAfter >= 150 && studentAfter < 10000 && !mateAgainst && !after.inCheck()) {
       out.push({ kind: 'looks-scary', mine, king: kingSquare(after, i.student) ?? '', attackers: zoneAfter, winning: studentAfter >= WINNING_CP });
+    }
+  }
+  // THE MOVE CLEARS THE WAY TO CASTLE. Past the first moves, the moved piece
+  // was the last one between the mover's king and a rook it may still castle
+  // with, and castling to that side is now legal for them: a choice of wing
+  // the other side has to see coming.
+  if (fullmoveAt(i.fenBefore) >= 8 && mv.piece !== 'k' && !mv.flags.includes('k') && !mv.flags.includes('q')) {
+    const back = mover === 'w' ? '1' : '8';
+    for (const [wing, files, flag] of [['kingside', ['f', 'g'], 'k'], ['queenside', ['b', 'c', 'd'], 'q']] as const) {
+      if (!files.includes(mv.from[0] as never) || mv.from[1] !== back) continue;
+      const probe = boardOf(asIfToMove(fenAfter, mover));
+      const kms = probe?.moves({ verbose: true }).filter((m) => m.piece === 'k' && (m.flags.includes('k') || m.flags.includes('q'))) ?? [];
+      const cm = kms.find((m) => m.flags.includes(flag));
+      if (cm) out.push({ kind: 'castling-opens', mine, wing, castle: cm.san, both: kms.length > 1 });
     }
   }
   // NOT THE REFLEX RECAPTURE — TAKE THE LINE THAT WINS THE MOST. They have
