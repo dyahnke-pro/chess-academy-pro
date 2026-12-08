@@ -3911,6 +3911,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         : m.band === 'respected' ? `${san} is a fully respected master line: ${m.pct}% of master games here choose it.`
         : m.games === 0 ? `${san} is a rare move here: none of the ${m.total} master games in the database tried it, so many opponents will not know it.`
         : `${san} is a rare move here: only ${m.games} of ${m.total} master games tried it, so many opponents will not know it.`;
+    case 'not-the-recapture':
+      return rotateStem([
+        `After ${m.took}, taking back on ${m.square} with ${m.recapture} is the reflex. Look for the line that wins the most first: ${m.best} takes their ${habitUnitWords(m.wins)}.`,
+        `${m.took} invites ${m.recapture}, but before you take back on ${m.square}, see what else is on offer: ${m.best} wins their ${habitUnitWords(m.wins)}, which is worth more.`,
+      ], stemKeyOf(key));
     case 'win-most':
       return `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} gains clearly more than ${m.next}.`;
     case 'two-jobs': {

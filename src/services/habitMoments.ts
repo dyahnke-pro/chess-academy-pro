@@ -19,7 +19,9 @@
 //   · king-walk — a king walks out with the queens on;
 //   · assets — the student is newly winning: the list of assets to convert;
 //   · won-ending — a won ending: the order of the plan, then play it fast;
-//   · win-most — several moves win; the best wins the most.
+//   · win-most — several moves win; the best wins the most;
+//   · not-the-recapture — they take; taking back is the reflex, but a bigger
+//     capture elsewhere wins more.
 //
 // PURE: chess.js and the shared board readers.
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
@@ -46,6 +48,8 @@ export type HabitMoment =
   | { kind: 'assets'; material: string; passers: string[]; bishopPair: boolean; kingHome: string | null }
   | { kind: 'won-ending'; wing: 'queenside' | 'kingside' | null; passers: string[] }
   | { kind: 'win-most'; seat: 'student'; best: string; next: string; gapCp: number }
+  // ── need 14-16 (2026-12-08) ──
+  | { kind: 'not-the-recapture'; seat: 'student'; took: string; square: string; recapture: string; best: string; wins: Unit }
   | { kind: 'ahead-trade'; seat: 'student'; lead: number; coming: boolean }
   | { kind: 'defender-back'; mine: boolean; piece: PieceSymbol; to: string; covers: string[] }
   | { kind: 'see-the-mate'; seat: 'student'; moves: number }
@@ -462,6 +466,20 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const nextSan = sanOf(i.fenBefore, i.before[1]?.moves[0]);
     if (a != null && b != null && nextSan && a >= 150 && b >= 40 && a - b >= 100 && a < 10000 && mv.captured) {
       out.push({ kind: 'win-most', seat: 'student', best: mv.san, next: nextSan, gapCp: a - b });
+    }
+  }
+  // NOT THE REFLEX RECAPTURE — TAKE THE LINE THAT WINS THE MOST. They have
+  // just captured; the student can take back on that square, but the engine's
+  // best reply captures a bigger unit elsewhere and keeps a winning score.
+  if (!mine && mv.captured) {
+    const best = i.after[0];
+    const bestCp = cpFor(best, i.student);
+    const bestUci = best?.moves[0];
+    const recaps = after.moves({ verbose: true }).filter((m) => m.to === mv.to && !!m.captured).sort((x, y) => MATERIAL_VALUE[x.piece] - MATERIAL_VALUE[y.piece]);
+    const bm = bestUci ? after.moves({ verbose: true }).find((m) => m.from === bestUci.slice(0, 2) && m.to === bestUci.slice(2, 4)) : undefined;
+    if (bm && bm.captured && bm.to !== mv.to && recaps.length > 0 && bestCp != null && bestCp >= 150
+      && MATERIAL_VALUE[bm.captured] > MATERIAL_VALUE[mv.piece]) {
+      out.push({ kind: 'not-the-recapture', seat: 'student', took: mv.san, square: mv.to, recapture: recaps[0].san, best: bm.san, wins: { square: bm.to, piece: bm.captured } });
     }
   }
   // AHEAD — TRADE. The student, ahead by two pawns or more, trades like for like.
