@@ -1964,10 +1964,10 @@ const timesWord = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' :
 /** The idea each purpose states, in the ONE vocabulary, and its weight. */
 const PURPOSE_IDEA: Record<PurposeIdea['kind'], IdeaKind> = {
   room: 'prepare', heads: 'route', lineUp: 'diagonal', unpin: 'unpin', queenOut: 'develop', pressure: 'pressure',
-  twoThreats: 'threat', kickSafe: 'prevent', handover: 'guard', kingOffLine: 'prevent', otherRecapture: 'choice', keepsGuard: 'guard', aimsKing: 'diagonal', clearsLine: 'diagonal', kickRetreat: 'route', backsBreak: 'prepare',
+  twoThreats: 'threat', kickSafe: 'prevent', handover: 'guard', kingOffLine: 'prevent', otherRecapture: 'choice', keepsGuard: 'guard', aimsKing: 'diagonal', clearsLine: 'diagonal', wrongWing: 'king-safety', takesRetreat: 'choice', releasesTension: 'tempo',
 };
 const PURPOSE_WEIGHT: Record<PurposeIdea['kind'], number> = {
-  room: 58, heads: 54, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52, aimsKing: 54, clearsLine: 52, kickRetreat: 52, backsBreak: 54,
+  room: 58, heads: 54, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52, aimsKing: 54, clearsLine: 52, wrongWing: 56, takesRetreat: 50, releasesTension: 50,
 };
 
 export const BOARD_COMPUTERS = {
@@ -2465,7 +2465,7 @@ export const BOARD_COMPUTERS = {
       if (!raw) return null;
       const mover = sideToMove(fenBefore);
       return fact({
-        key: `${shape.hitsPiece ? 'h' : '-'}|${shape.loose ?? ''}`, claims: [`influence:${san}`],
+        key: `${shape.hitsPiece ? 'h' : '-'}|${shape.loose ?? ''}`, claims: [`influence:${san}`, ...squares.filter((s) => ['d4', 'e4', 'd5', 'e5'].includes(s)).map((s) => `centre-square:${s}`)],
         text: student ? seatPieceReferences(raw, fenAfter, student) : raw, proof: NO_PROOF.description, squares,
         stakes: null, seat: !student || mover === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter,
       });
@@ -4353,8 +4353,10 @@ export const BOARD_COMPUTERS = {
       return all.map((t) => {
         const mine = t.mover === student;
         const text = renderTryLine(t, student, stemKeyOf(`${fen}|try|${t.key}`));
-        return fact({ key: t.key, claims: t.claims, text, proof: squaresProof(text, t.squares) ?? NO_PROOF.description, squares: t.squares,
+        const made = fact({ key: t.key, claims: t.claims, text, proof: squaresProof(text, t.squares) ?? NO_PROOF.description, squares: t.squares,
           stakes: costStakes(t.costCp), seat: mine ? 'student' : 'opponent', namesStudentMove: mine && t.uci !== played, thread: LOCAL_THREAD, fen });
+        // A try carries why it is weighed (the decider caps tries by it).
+        return { ...made, candidateWhy: t.candidateWhy };
       }).filter((f) => f.text.length > 0);
     }),
     computer: 'tryLines',
@@ -7700,7 +7702,7 @@ export const BOARD_COMPUTERS = {
       return ps.flatMap((p: PurposeIdea) => {
         const squares = purposeSquares(p);
         const text = renderPurposeIdea(p, subject, mine, `${w.fenBefore}|${w.san}|${p.kind}`);
-        const f = moveIdeaFact(fact, w, { kind: 'point', idea: PURPOSE_IDEA[p.kind], weight: PURPOSE_WEIGHT[p.kind], text, squares, extraClaims: [`purpose:${p.kind}:${m.from}${m.to}`] });
+        const f = moveIdeaFact(fact, w, { kind: 'point', idea: PURPOSE_IDEA[p.kind], weight: PURPOSE_WEIGHT[p.kind], text, squares, extraClaims: [`purpose:${p.kind}:${m.from}${m.to}`, ...(p.kind === 'room' ? [`purpose:prepares:${p.follow.from}${p.follow.to}`] : [])] });
         return f ? [f] : [];
       });
     }),
@@ -7724,7 +7726,7 @@ export const BOARD_COMPUTERS = {
           : m.kind === 'open-centre' ? [m.king] : m.kind === 'king-walk' ? [m.king] : m.kind === 'assets' ? m.passers : m.kind === 'won-ending' ? m.passers : m.kind === 'defender-back' ? m.covers
           : m.kind === 'same-target' ? [m.target.square, ...m.took] : m.kind === 'their-next' ? m.attacked.map((u) => u.square) : m.kind === 'rim-for-centre' ? [m.rim.square, ...m.guards.map((u) => u.square)]
           : m.kind === 'key-issue' && m.threat ? [m.threat.by.square, m.threat.target.square] : m.kind === 'centre-piece' ? m.eyes : m.kind === 'save-or-play' ? [m.pawn] : m.kind === 'two-jobs' ? m.jobs.flatMap((j) => ('unit' in j ? [j.unit.square] : [])) : [];
-        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: m.kind === 'clock' ? [`habit:clock:${m.read.kind}`] : m.kind === 'think-budget' && m.band === 'won-many' ? [`habit:${m.kind}`, 'srr:any-move-fine'] : [`habit:${m.kind}`] });
+        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: m.kind === 'clock' ? [`habit:clock:${m.read.kind}`] : m.kind === 'think-budget' && m.band === 'won-many' ? [`habit:${m.kind}`, 'srr:any-move-fine'] : [`habit:${m.kind}`, ...(m.kind === 'centre-piece' ? [`centre-square:${m.square}`] : [])] });
         // The board's decision read names the moves weighed: equal ones, or the
         // runner-up a gap below the only move.
         if (f) out.push(m.kind === 'think-budget' ? { ...f, candidateWhy: m.band === 'only' ? 'close' : 'equal' } : f);
@@ -9273,7 +9275,7 @@ export const BOARD_COMPUTERS = {
         const squares = planIdeaSquares(p);
         const key = `plan-idea:${p.kind}:${p.side}:${squares.join('-')}`;
         const text = renderPlanIdea(p, ctx.student, `${ctx.fen}|${key}`);
-        return fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+        return fact({ key, claims: [key, ...(p.kind === 'central-squares' ? squares.map((s) => `centre-square:${s}`) : [])], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
           seat: p.side === ctx.student ? 'student' : 'opponent', namesStudentMove: p.side === ctx.student, thread: LOCAL_THREAD, fen: ctx.fen });
       });
     }),

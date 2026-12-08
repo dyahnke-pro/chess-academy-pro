@@ -64,3 +64,16 @@ describe('breakDueNow', () => {
     expect(breakDueNow(H5, 'w', null)).toBeNull();
   });
 });
+
+describe('breakPrep: the break backed on the board (no line plays it)', () => {
+  // 26ZXZEiudhA 12…Qd6: "…Qd6 also prepares …e5, dissolving the weakness".
+  const FEN = 'r1bq2k1/ppp1p1b1/2n3pp/2Np4/3P1r2/2PQ1N1P/PP3PP1/R3K2R b KQ - 1 12';
+  it('…Qd6 now guards e5, the square of the …e5 break', () => {
+    const p = breakPrep(FEN, 'Qd6', []);
+    expect(p).toMatchObject({ reason: 'backs-square', brk: { san: 'e5', to: 'e5' } });
+    expect(breakPrepLine(p!, FEN, 'their')).toBe('This gets the …e5 break ready. Now their queen guards e5, the square the break needs.');
+  });
+  it('no backed break when the piece guarded the square already (…Qd7)', () => {
+    expect(breakPrep(FEN, 'Qd7', [])?.reason).not.toBe('backs-square');
+  });
+});

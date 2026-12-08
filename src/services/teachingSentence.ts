@@ -3018,8 +3018,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'pawn-target': return { ...p, hitters: p.hitters.map((h) => ({ ...h, move: own(h.move) })) };
     case 'capture-target': return { ...p, capture: own(p.capture), recapture: opp(p.recapture) };
     case 'fianchetto-attack': return { ...p, close: ownN(p.close), develop: p.develop.map(own), trade: ownN(p.trade) };
-    case 'storm-slow': return { ...p, piece: own(p.piece) };
-    case 'storm-plan': return { ...p, pushes: p.pushes.map(own) };
+    case 'storm-slow': return { ...p, piece: p.piece ? own(p.piece) : p.piece, storm: p.storm ? { ...p.storm, moves: p.storm.moves.map(own) } : null };
     case 'central-squares': return { ...p, moves: p.moves.map(own) };
     case 'majority-push': return { ...p, support: ownN(p.support), push: own(p.push) };
     case 'rooks-centre': return { ...p, open: p.open ? { ...p.open, move: own(p.open.move) } : null, behind: p.behind ? { ...p.behind, move: own(p.behind.move) } : null };
@@ -3034,6 +3033,8 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'grab-or-develop': return { ...p, grab: own(p.grab), develop: own(p.develop), played: own(p.played) };
     case 'pawn-offer': return { ...p, take: own(p.take), push: ownN(p.push), best: own(p.best) };
     case 'if-kicked': return { ...p, their: opp(p.their) };
+    case 'tension-gone': return p;
+    case 'move-order': return { ...p, first: opp(p.first), reply: own(p.reply) };
     case 'target-shift': return { ...p, move: opp(p.move) };
     case 'open-file-king': case 'greek-gift-setup': case 'target-gone': case 'develop-lag': case 'knight-starved': return p;
     case 'line-plan': return { ...p, steps: p.steps.map((st) => ({ ...st, move: own(st.move), after: st.after === null ? null : opp(st.after) })) };
@@ -3092,9 +3093,9 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     }
     case 'central-squares':
       return `${Your} knight${p.moves.length > 1 ? 's have' : ' has'} a central square to go to: ${orList(p.moves)}, where no pawn of ${mine ? 'theirs' : 'yours'} hits ${p.moves.length > 1 ? 'them' : 'it'}. Put the pieces on central squares first.`;
-    case 'storm-plan':
-      return `With the kings on opposite wings, ${mine ? 'your' : 'their'} attacking plan is a pawn storm at ${their} king on ${p.king}: ${andList(p.pushes)}.`;
     case 'storm-slow':
+      if (p.storm?.hope) return `${mine ? 'Your' : 'Their'} hope is a pawn storm at ${their} king on ${p.storm.king}: ${andList(p.storm.moves)}.`;
+      if (p.storm) return `With the kings on opposite wings, ${mine ? 'your' : 'their'} attacking plan is a pawn storm at ${their} king on ${p.storm.king}: ${andList(p.storm.moves)}.`;
       return `The kings are on opposite wings, but ${your} pawn storm is slow here: the pawn on ${p.pawn} needs ${NUM[p.pushes] ?? p.pushes} moves to reach ${p.contact} and touch the hook on ${p.hook}. ${mine ? `Attack with pieces instead: ${p.piece} is among the best moves.` : `Their attack comes with pieces instead: ${p.piece} is among their best moves.`}`;
     case 'majority-push':
       return `${Your} ${p.wing} majority, ${NUM[p.count] ?? p.count} pawns against ${NUM[p.against] ?? p.against}, is the plan. ${p.support ? `${p.support} and then ${p.push}` : p.push} ${p.support ? 'push' : 'pushes'} for a passed pawn.`;
@@ -3105,6 +3106,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       return out.join(' ');
     }
     case 'develop-next':
+      if (p.then) return `${mine ? 'Finish development' : 'They finish development'} before going after ${their} pawn on ${p.then}: ${p.moves.length === 1 ? p.moves[0] : `${p.moves[0]}, then ${andList(p.moves.slice(1))}`}${p.moves.length === 1 ? castleWords(p.moves[0]) : ''} first.`;
       return p.moves.length === 1
         ? (mine ? `Next comes development: ${p.moves[0]}${castleWords(p.moves[0])}.` : `Their plan is development: ${p.moves[0]}${castleWords(p.moves[0])}.`)
         : `${openSentence(mine ? 'the development plan' : 'their development plan')}: ${p.moves[0]} first, then ${andList(p.moves.slice(1))}.`;
@@ -3149,8 +3151,16 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       return `If ${mine ? 'they' : 'you'} castle short, ${your} bishop on ${p.bishop} is already aimed at h${p.king[1] === '8' ? '7' : '2'}. With ${your} knight on ${p.knight} one jump from g${p.king[1] === '8' ? '5' : '4'} and the queen behind it, that is the Greek gift setup.`;
     case 'outpost-trade':
       return `${p.move} offers to trade ${their} bishop on ${p.bishop}, the only piece guarding ${p.hole}. With that bishop gone, ${your} knight on ${p.knight} has a square on ${p.hole} no pawn can ever chase it from.`;
-    case 'if-kicked':
-      return `If ${mine ? 'they play' : 'you play'} ${p.their} to hit ${your} bishop, it drops back to ${p.to}, aimed at ${their} king on ${p.king}.`;
+    case 'move-order':
+      return `${openSentence(mine ? 'your' : 'their')} last move only changes the move order: after ${p.first} and ${p.reply} this is the ${p.name}, so play it as the normal line.`;
+    case 'tension-gone':
+      return `${openSentence(mine ? 'their' : 'your')} pawn on ${p.pawn} drove ${your} ${PIECE[p.piece] ?? 'piece'} back from ${p.kicked}, but it no longer presses on ${your} pawn on ${p.released}: the tension is gone, and the pawn on ${p.pawn} is fixed there.`;
+    case 'if-kicked': {
+      const where = orList([p.to, ...p.also]);
+      const piece = p.piece === 'n' ? 'knight' : 'bishop';
+      if (p.played) return `${openSentence(mine ? 'their' : 'your')} ${p.their} hits ${your} ${piece} on ${p.from}, but it can drop back to ${where}, aimed at ${their} king on ${p.king}.`;
+      return `If ${mine ? 'they play' : 'you play'} ${p.their} to hit ${your} ${piece}, it drops back to ${where}, aimed at ${their} king on ${p.king}.`;
+    }
     case 'line-plan': {
       const doesWords = (d: StepDoes): string | null => stepDoesWords(d, your, their);
       const parts = p.steps.map((st, i) => {
@@ -3737,17 +3747,17 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
       return `${x.alt} was just as good, and it would also have guarded ${own} ${P(x.guards.piece)} on ${x.guards.square}, which ${other} ${P(x.by.piece)} on ${x.by.square} attacks.`;
     case 'keepsGuard':
       return `${Sub} keeps ${own} ${P(x.guard.piece)} on ${x.guard.square}, where it guards ${own} ${P(x.target.piece)} on ${x.target.square} against ${other} ${andList(x.attackers.map((a) => P(a.piece)))}.`;
-    case 'backsBreak': {
-      const push = mine ? x.push : `…${x.push}`;
-      return `${Sub} prepares the ${push} break: now ${own} ${P(x.piece)} guards ${x.square}, where the pawn would hit ${other} pawn on ${x.hits.square}.`;
+    case 'takesRetreat': {
+      const kick = mine ? `…${x.kick}` : x.kick;
+      return `${Sub} takes ${x.square} from ${own} knight on ${x.knight}: after ${kick} kicks it, its best square is ${orList([...x.left])}, a worse one.`;
     }
-    case 'kickRetreat': {
-      const v = P(x.victim.piece);
-      return rotateStem([
-        `${Sub} hits ${other} ${v} on ${x.victim.square}, but it can drop back to ${orList(x.to)}, aimed at ${own} king on ${x.king}.`,
-        `${Sub} chases ${other} ${v} from ${x.victim.square}, and it has ${orList(x.to)} to go to, aimed at ${own} king on ${x.king}.`,
-      ], stemKeyOf(key));
+    case 'wrongWing': {
+      const castle = mine ? x.castle : `…${x.castle}`;
+      const by = x.costCp < 80 ? 'about two-thirds of a pawn' : x.costCp < 120 ? 'about a pawn' : 'more than a pawn';
+      return `${Sub} gets ready to castle long, but the king belongs on the other wing: ${castle} is better, by ${by}.`;
     }
+    case 'releasesTension':
+      return `${Sub} hits ${other} ${P(x.kicked.piece)} on ${x.kicked.square}, but it lets go of ${other} pawn on ${x.released}: the tension in the centre is gone.`;
     case 'kingOffLine':
       return `After ${x.reply}, ${own} ${P(x.pinned.piece)} on ${x.pinned.square} is pinned to ${own} king on ${x.king}. ${x.kingMove} first takes the king off that ${x.line}.`;
   }
@@ -3784,6 +3794,7 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
     case 'best': return `${t.name} is the engine's own choice here${tail}.`;
     case 'close': return `${t.name} is about as good as ${t.bestName}${tail}.`;
     case 'playable': return `${t.name} is playable, a little below ${t.bestName}${tail}.`;
+    case 'viable': return `${t.name} is a viable alternative to ${t.bestName}: a little less${tail}.`;
     case 'worse': return `${t.name} is a clear step down from ${t.bestName}${tail}.`;
     case 'bad': return `${t.name} is a real mistake: the engine prefers ${t.bestName}.`;
   }
@@ -3858,9 +3869,15 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'ending-level': return 'With the queens off, the engine has this ending about level.';
     case 'opening': return `${t.name} would be the ${c.name}.`;
     case 'recapture-loses': return `If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}.`;
-    case 'new-guard': return c.uncovered
-      ? `${t.name} clears the line, so ${tryUnit(c.guard, student)} now guards ${tryUnit(c.guarded, student)}.`
-      : `${t.name} guards ${tryUnit(c.guarded, student)}, which nothing guarded before.`;
+    case 'new-guard': {
+      const said = c.uncovered
+        ? `${t.name} clears the line, so ${tryUnit(c.guard, student)} now guards ${tryUnit(c.guarded, student)}.`
+        : `${t.name} guards ${tryUnit(c.guarded, student)}, which nothing guarded before.`;
+      return c.then?.length ? `${said.slice(0, -1)}; then ${andList(c.then)} ${c.then.length > 1 ? 'come' : 'comes'}.` : said;
+    }
+    case 'no-threat': return `If ${t.name}, it hits ${andList(c.hits.map((h) => tryUnit(h, student)))} but threatens nothing serious, so ${t.mover === student ? 'they have' : 'you have'} time for ${c.reply}.`;
+    case 'loose-holds': return `If ${t.name}, ${tryUnit(c.pawn, student)} has no pawn left to guard it, but nothing wins it at once: ${c.reply} comes instead.`;
+    case 'setup-holds': return `If ${c.side === student ? 'you play' : 'they play'} ${andList(c.moves)}, ${c.side === student ? 'you hold' : 'they hold'}: none of the best lines wins anything.`;
     case 'outpost-if-falls': return `If ${tryUnit(c.pawn, student)} falls (${t.name}), no pawn can ever kick a knight from ${c.square}: a perfect square for ${c.pawn.color === student ? 'their' : 'your'} knight.`;
   }
   void stem;
@@ -4776,4 +4793,17 @@ export function renderInsideTry(pathSans: readonly string[], text: string): stri
   // Lower-case a leading word ("If", "Two"), never a move ("Nxe5 and Ng5 …").
   const lead = /^[A-Z][a-z]{1,}\b/.test(text) && !/^[KQRBN][a-h1-8x]/.test(text) ? `${text.charAt(0).toLowerCase()}${text.slice(1)}` : text;
   return `After ${pathSans.join(' ')}, ${lead}`;
+}
+
+/** THE MOVE THE GAME TURNED ON (`gameBreakthrough`), said in review from the
+ *  breakthrough move: the file, the wing, what followed. */
+export function renderBreakthrough(b: { san: string; file: string; wing: string; side: 'w' | 'b'; then: { kind: 'mate' } | { kind: 'hunt'; checks: number } | { kind: 'material'; points: number } }, student: 'w' | 'b'): string {
+  const mine = b.side === student;
+  const move = dotted(b.san, b.side);
+  const where = b.wing === 'centre' ? `on the ${b.file}-file, in the centre` : `on the ${b.file}-file, on the ${b.wing}`;
+  const theirKing = mine ? 'their king' : 'your king';
+  const after = b.then.kind === 'mate' ? `from there the game was won, and it ended in mate`
+    : b.then.kind === 'hunt' ? `from there the checks came and ${theirKing} fell`
+      : `from there ${mine ? 'you' : 'they'} stayed ahead and won ${b.then.points >= 5 ? 'more than a rook' : b.then.points >= 3 ? 'a piece' : 'material'}`;
+  return `The breakthrough came ${where}, with ${move}: ${after}.`;
 }

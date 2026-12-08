@@ -250,6 +250,11 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
         const nb = new Chess(fa);
         if (nb.attackers(x.to as Square, me).includes(moved.to as Square)) continue;
         if (legalSeeGainFor(fenAfter, x.to as Square, them0(me)) >= 1) continue;
+        // The move did it: it now hits one of their pieces that took part in
+        // the exchange on that square (the pin of a recapturer, Bb5 on c6) —
+        // never a stop that happened by accident elsewhere on the board.
+        const pb = new Chess(fb);
+        if (!pb.attackers(x.to as Square, them0(me)).some((s2) => nb.attackers(s2, me).includes(moved.to as Square))) continue;
         seenSq.add(x.to);
         const victim = new Chess(fenBefore).get(x.to as Square);
         const would = `would win ${own} ${NAME[victim?.type ?? ''] ?? 'piece'} on ${x.to}`;
@@ -291,7 +296,7 @@ export interface ActiveLanding {
 
 /** WHERE A PIECE WANTS TO GO (one predicate, read by `moveStops` — a square
  *  the move takes away — and by `whyNotMove` — a square a try hands over):
- *  the knight, bishop or queen on `from` (either side; it moves as if on
+ *  the knight, bishop, rook or queen on `from` (either side; it moves as if on
  *  turn) lands on `to` safely and, there, hits a unit of the other side worth
  *  more than it or left loose, comes within two squares of the other king,
  *  or stands on an outpost in the other side's half. Null otherwise. */
@@ -299,10 +304,12 @@ export function activeLanding(fen: string, from: string, to: string): ActiveLand
   let b: Chess;
   try { b = new Chess(fen); } catch { return null; }
   const p = b.get(from as Square);
-  if (!p || !['n', 'b', 'q'].includes(p.type)) return null;
+  if (!p || !['n', 'b', 'r', 'q'].includes(p.type)) return null;
   const side = p.color; const other = them0(side);
   const rel = side === 'w' ? Number(to[1]) : 9 - Number(to[1]);
-  if (rel <= 2) return null;
+  // A rook works down a file from its own back ranks; the minors and the
+  // queen are active only past their second rank.
+  if (rel <= 2 && p.type !== 'r') return null;
   const f = sideToMoveAs(fen, side);
   if (!f) return null;
   let land: Chess;

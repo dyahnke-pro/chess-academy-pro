@@ -26,13 +26,12 @@
 //               of the mover can now step onto, safely, and from there it
 //               bears on the enemy king's squares, where it could not before
 //               ("Nde5 lets the bishop drop to d3, toward the king");
-//   · backsBreak — the moved piece newly guards the square a pawn of the
-//               mover can push to next, where the pawn would hit an enemy
-//               pawn: the move prepares the break ("…Qd6 prepares …e5");
-//   · kickRetreat — the move hits an enemy bishop or knight, and that piece
-//               has safe retreats toward its own side that aim at the
-//               mover's king ("if …Na5, the bishop drops to d3 aiming at
-//               the king");
+//   · wrongWing — the move clears the last square for long castling while
+//               short castling is legal now and the engine rates it better by
+//               WRONG_WING_CP or more ("long castling was the wrong plan");
+//   · releasesTension — a pawn push that kicks a piece but lets go of the
+//               enemy pawn it pressed ("provoking …c4": the c5-d4 tension is
+//               gone);
 //   · kingOffLine — the other side's best reply pins a unit to the mover's
 //               king, and a king move of the fan before, as good as the move
 //               played, takes the king off that line first.
@@ -47,7 +46,7 @@ import { findPins } from './pinGeometry';
 import type { AnalysisLine } from '../types';
 
 export type PurposeIdea =
-  | { kind: 'room'; vacated: Square; follow: { san: string; piece: PieceSymbol; to: Square }; next: boolean; point: { kind: 'guards'; square: Square; piece: PieceSymbol } | { kind: 'king'; square: Square } }
+  | { kind: 'room'; vacated: Square; follow: { san: string; piece: PieceSymbol; from: Square; to: Square }; next: boolean; point: { kind: 'guards'; square: Square; piece: PieceSymbol } | { kind: 'king'; square: Square } }
   | { kind: 'heads'; piece: PieceSymbol; to: Square; square: Square }
   | { kind: 'lineUp'; piece: PieceSymbol; target: { square: Square; piece: PieceSymbol }; between: ReadonlyArray<{ square: Square; piece: PieceSymbol; mine: boolean }> }
   | { kind: 'unpin'; piece: PieceSymbol; pinner: { square: Square; piece: PieceSymbol }; pinned: { square: Square; piece: PieceSymbol }; took?: boolean }
@@ -65,8 +64,9 @@ export type PurposeIdea =
   | { kind: 'handover'; target: { square: Square; piece: PieceSymbol }; by: { square: Square; piece: PieceSymbol }; leaver: { from: Square; to: Square; piece: PieceSymbol } }
   | { kind: 'otherRecapture'; alt: string; guards: { square: Square; piece: PieceSymbol }; by: { square: Square; piece: PieceSymbol } }
   | { kind: 'keepsGuard'; guard: { square: Square; piece: PieceSymbol }; target: { square: Square; piece: PieceSymbol }; attackers: ReadonlyArray<{ square: Square; piece: PieceSymbol }> }
-  | { kind: 'backsBreak'; piece: PieceSymbol; push: string; square: Square; hits: { square: Square; piece: PieceSymbol } }
-  | { kind: 'kickRetreat'; victim: { square: Square; piece: PieceSymbol }; to: readonly Square[]; king: Square }
+  | { kind: 'takesRetreat'; knight: Square; square: Square; kick: string; left: readonly Square[] }
+  | { kind: 'wrongWing'; castle: string; costCp: number }
+  | { kind: 'releasesTension'; kicked: { square: Square; piece: PieceSymbol }; released: Square }
   | { kind: 'kingOffLine'; reply: string; pinned: { square: Square; piece: PieceSymbol }; king: Square; kingMove: string; line: 'diagonal' | 'file' | 'rank' };
 
 export interface PurposeInput {
@@ -183,10 +183,10 @@ function roomOrHeads(fenBefore: string, m: Move, after: Chess, line: readonly st
         if (nm.piece === 'p') {
           // A pawn that then guards a unit of the mover's the other side attacks.
           const guarded = guardsNow(r.board, n.board, nm.to, m.color);
-          if (guarded) return { kind: 'room', vacated: m.from, follow: { san: nm.san, piece: nm.piece, to: nm.to }, next: k === 1, point: { kind: 'guards', ...guarded } };
+          if (guarded) return { kind: 'room', vacated: m.from, follow: { san: nm.san, piece: nm.piece, from: nm.from, to: nm.to }, next: k === 1, point: { kind: 'guards', ...guarded } };
         } else if (nm.piece !== 'k') {
           const aim = kingAim(n.board, nm.to, m.color);
-          if (aim) return { kind: 'room', vacated: m.from, follow: { san: nm.san, piece: nm.piece, to: nm.to }, next: k === 1, point: { kind: 'king', square: aim } };
+          if (aim) return { kind: 'room', vacated: m.from, follow: { san: nm.san, piece: nm.piece, from: nm.from, to: nm.to }, next: k === 1, point: { kind: 'king', square: aim } };
         }
       }
     }
@@ -435,65 +435,118 @@ function roomAim(fenBefore: string, after: Chess, m: Move): PurposeIdea | null {
     if (hitters.length && (t.attackers(x.to, m.color).length === 0 || hitters.some((h) => MATERIAL_VALUE[t.get(h)!.type] < worth))) continue;
     const aim = kingAim(t, x.to, m.color);
     if (!aim) continue;
-    return { kind: 'room', vacated: m.from, follow: { san: x.san, piece: x.piece, to: x.to }, next: false, point: { kind: 'king', square: aim } };
+    return { kind: 'room', vacated: m.from, follow: { san: x.san, piece: x.piece, from: x.from, to: x.to }, next: false, point: { kind: 'king', square: aim } };
   }
   return null;
 }
 
 
-// ── backsBreak ────────────────────────────────────────────────────────────
-/** The moved piece (not a pawn) newly guards `S`, a square a pawn of the mover
- *  can push to on its next move, and from `S` the pawn would hit an enemy
- *  pawn: the break this move prepares. */
-function backsBreak(before: Chess, after: Chess, m: Move): PurposeIdea | null {
-  if (m.piece === 'p' || m.piece === 'k' || after.inCheck()) return null;
-  const me = asMover(after.fen(), m.color);
-  if (!me) return null;
-  const them = other(m.color);
-  const d = m.color === 'w' ? 1 : -1;
+
+
+// ── takesRetreat ──────────────────────────────────────────────────────────
+const centreDist = (s: Square): number => Math.min(...['d4', 'e4', 'd5', 'e5'].map((c) => Math.max(Math.abs(fileOf(s) - fileOf(c)), Math.abs(rankOf(s) - rankOf(c)))));
+/** A knight's square is stable when no enemy pawn hits it and none can with
+ *  one push. */
+function stableSquare(b: Chess, s: Square, color: Color): boolean {
+  const them = other(color); const d = them === 'w' ? 1 : -1;
+  for (const df of [-1, 1]) for (const back of [1, 2]) {
+    const f = fileOf(s) + df; const r = rankOf(s) - d * back;
+    if (!onBoard(f, r)) continue;
+    const p = b.get(sq(f, r));
+    if (!p || p.type !== 'p' || p.color !== them) continue;
+    if (back === 1) return false;
+    const mid = sq(f, r + d);
+    if (!b.get(mid)) return false;
+  }
+  return true;
+}
+/** The knight's retreats after the kick: safe squares, best first (stable,
+ *  then nearest the centre). */
+function retreats(b: Chess, from: Square, color: Color): Square[] {
+  const me = asMover(b.fen(), color);
+  if (!me) return [];
+  const out: Square[] = [];
   for (const x of me.moves({ verbose: true })) {
-    if (x.piece !== 'p' || x.captured || x.promotion || x.from === m.to) continue;
-    if (!after.attackers(x.to, m.color).includes(m.to)) continue;
-    const was = asMover(before.fen(), m.color);
-    if (was && was.attackers(x.to, m.color).includes(m.from)) continue;
-    for (const df of [-1, 1]) {
-      const f = fileOf(x.to) + df; const r = rankOf(x.to) + d;
-      if (!onBoard(f, r)) continue;
-      const t = after.get(sq(f, r));
-      if (t && t.color === them && t.type === 'p') return { kind: 'backsBreak', piece: m.piece, push: x.san, square: x.to, hits: { square: sq(f, r), piece: 'p' } };
+    if (x.from !== from || x.captured) continue;
+    const t = new Chess(me.fen()); t.move({ from: x.from, to: x.to });
+    if (t.attackers(x.to, other(color)).length) continue;
+    out.push(x.to);
+  }
+  return out.sort((a, c) => Number(stableSquare(b, c, color)) - Number(stableSquare(b, a, color)) || centreDist(a) - centreDist(c));
+}
+/** THE RETREAT TAKEN (his "…d5 after c3 sends the knight to a worse square"):
+ *  a quiet pawn move onto the best retreat of the mover's own central knight,
+ *  when an enemy pawn push can then hit that knight — after the kick its best
+ *  square is worse (unstable, or farther from the centre). A try's read. */
+function takesRetreat(before: Chess, after: Chess, m: Move): PurposeIdea | null {
+  if (m.piece !== 'p' || m.captured) return null;
+  const them = other(m.color);
+  for (const n of after.board().flat()) {
+    if (!n || n.type !== 'n' || n.color !== m.color || centreDist(n.square) > 0) continue;
+    const t0 = asMover(after.fen(), them);
+    if (!t0) return null;
+    for (const k of t0.moves({ verbose: true })) {
+      if (k.piece !== 'p' || k.captured) continue;
+      const ka = new Chess(t0.fen()); ka.move({ from: k.from, to: k.to });
+      if (!ka.attackers(n.square, them).includes(k.to)) continue;
+      // The same kick without the pawn move: where the knight would go.
+      const kb0 = asMover(before.fen(), them);
+      if (!kb0) continue;
+      let kb: Chess;
+      try { kb = new Chess(kb0.fen()); kb.move({ from: k.from, to: k.to }); } catch { continue; }
+      const was = retreats(kb, n.square, m.color);
+      const now = retreats(ka, n.square, m.color);
+      if (was[0] !== m.to || now.length === 0) continue;
+      const q = (b: Chess, s: Square): [number, number] => [stableSquare(b, s, m.color) ? 0 : 1, centreDist(s)];
+      const [a1, a2] = q(kb, m.to); const [b1, b2] = q(ka, now[0]);
+      if (b1 < a1 || (b1 === a1 && b2 <= a2)) continue;
+      const best = now.filter((s) => q(ka, s)[0] === b1 && q(ka, s)[1] === b2);
+      return { kind: 'takesRetreat', knight: n.square, square: m.to, kick: k.san, left: best };
     }
   }
   return null;
 }
 
-// ── kickRetreat ───────────────────────────────────────────────────────────
-/** The move newly attacks an enemy bishop or knight with a cheaper unit (or a
- *  knight on a bishop), and the victim has quiet retreats toward its own side
- *  that are safe and bear on a square beside the mover's king. */
-function kickRetreat(before: Chess, after: Chess, m: Move): PurposeIdea | null {
-  if (after.inCheck()) return null;
-  const them = other(m.color);
-  const king = kingSquare(after, m.color);
-  if (!king) return null;
-  const back = them === 'w' ? -1 : 1;
-  for (const row of after.board()) for (const v of row) {
-    if (!v || v.color !== them || (v.type !== 'b' && v.type !== 'n')) continue;
-    if (!after.attackers(v.square, m.color).includes(m.to) || before.attackers(v.square, m.color).includes(m.from)) continue;
-    if (MATERIAL_VALUE[m.piece] > MATERIAL_VALUE[v.type] || (m.piece === v.type)) continue;
-    const mover = asMover(after.fen(), them);
-    if (!mover) return null;
-    const to: Square[] = [];
-    for (const x of mover.moves({ verbose: true })) {
-      if (x.from !== v.square || x.captured) continue;
-      if (Math.sign(rankOf(x.to) - rankOf(x.from)) !== Math.sign(back)) continue;
-      const t = new Chess(mover.fen()); t.move({ from: x.from, to: x.to });
-      if (t.attackers(x.to, m.color).length) continue;
-      if (!kingAim(t, x.to, them)) continue;
-      to.push(x.to);
-    }
-    if (to.length) return { kind: 'kickRetreat', victim: { square: v.square, piece: v.type }, to, king };
+// ── wrongWing ─────────────────────────────────────────────────────────────
+const WRONG_WING_CP = 50;
+/** The move makes long castling legal next (it was not before) while short
+ *  castling is legal now, and the fan before rates short castling at least
+ *  WRONG_WING_CP above the move played (its own line, or the read after it). */
+function wrongWing(fenBefore: string, after: Chess, m: Move, reads: { before: readonly AnalysisLine[]; after: readonly AnalysisLine[] }): PurposeIdea | null {
+  if (m.piece === 'k' || m.san.startsWith('O-O')) return null;
+  const was = asMover(fenBefore, m.color); const now = asMover(after.fen(), m.color);
+  if (!was || !now) return null;
+  const long = (b: Chess): boolean => b.moves({ verbose: true }).some((x) => x.isQueensideCastle());
+  const short = was.moves({ verbose: true }).find((x) => x.isKingsideCastle());
+  if (!short || long(was) || !long(now)) return null;
+  const sl = reads.before.find((l) => l.moves[0]?.slice(0, 4) === `${short.from}${short.to}`);
+  const played = reads.before.find((l) => l.moves[0]?.slice(0, 4) === `${m.from}${m.to}`) ?? reads.after[0];
+  if (!sl || !played) return null;
+  const cost = valueFor(sl, m.color) - valueFor(played, m.color);
+  if (cost < WRONG_WING_CP) return null;
+  return { kind: 'wrongWing', castle: short.san, costCp: cost };
+}
+
+// ── releasesTension ───────────────────────────────────────────────────────
+function pawnHitsAt(b: Chess, at: Square, color: Color, want: (t: PieceSymbol) => boolean): Square | null {
+  const d = color === 'w' ? 1 : -1;
+  for (const df of [-1, 1]) {
+    const f = fileOf(at) + df; const r = rankOf(at) + d;
+    if (!onBoard(f, r)) continue;
+    const t = b.get(sq(f, r));
+    if (t && t.color !== color && want(t.type)) return sq(f, r);
   }
   return null;
+}
+/** A quiet pawn push that hits an enemy piece, where the pawn on its old
+ *  square pressed an enemy pawn and on its new square presses none. */
+function releasesTension(before: Chess, after: Chess, m: Move): PurposeIdea | null {
+  if (m.piece !== 'p' || m.captured || m.promotion) return null;
+  const released = pawnHitsAt(before, m.from, m.color, (t) => t === 'p');
+  if (!released || pawnHitsAt(after, m.to, m.color, (t) => t === 'p')) return null;
+  const k = pawnHitsAt(after, m.to, m.color, (t) => t !== 'p' && t !== 'k');
+  if (!k) return null;
+  return { kind: 'releasesTension', kicked: { square: k, piece: after.get(k)!.type }, released };
 }
 
 // ── handover ──────────────────────────────────────────────────────────────
@@ -644,8 +697,9 @@ export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
   push(twoThreats(after, m.color, i));
   push(kickSafe(after, m));
   for (const l of i.lines) push(handover(before, after, m, l));
-  push(kickRetreat(before, after, m));
-  push(backsBreak(before, after, m));
+  push(wrongWing(i.fenBefore, after, m, i));
+  push(takesRetreat(before, after, m));
+  push(releasesTension(before, after, m));
   push(kingOffLine(i.fenBefore, after, m, i));
   push(otherRecapture(i.fenBefore, after, m, i));
   push(keepsGuard(i.fenBefore, after, m, i));
@@ -664,8 +718,9 @@ export function purposeSquares(x: PurposeIdea): string[] {
     case 'clearsLine': return [x.slider.square, x.target.square, ...x.between.map((b) => b.square)];
     case 'pressure': return [x.target.square];
     case 'twoThreats': return [];
-    case 'kickRetreat': return [x.victim.square, ...x.to, x.king];
-    case 'backsBreak': return [x.square, x.hits.square];
+    case 'wrongWing': return [];
+    case 'takesRetreat': return [x.knight, x.square, ...x.left];
+    case 'releasesTension': return [x.kicked.square, x.released];
     case 'kickSafe': return [x.square, ...x.kicks.flatMap((k) => [k.to, k.cover])];
     case 'handover': return [x.target.square, x.by.square, x.leaver.from, x.leaver.to];
     case 'kingOffLine': return [x.pinned.square, x.king];

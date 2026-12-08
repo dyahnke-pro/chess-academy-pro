@@ -1,0 +1,58 @@
+[
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#143",
+  "idea": "After ...Qb6 there is time to activate the bishop or play b4",
+  "fen": "4kr2/ppqnnN1p/2p1Q1p1/8/4P3/2PB1R2/PP4P1/7K b - - 4 28",
+  "san": "Rg8",
+  "role": "into",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "threatens nothing serious, so you have time for b4"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#197",
+  "idea": "If Black tucks the king away and plays ...Nc5, he is solid",
+  "fen": "2k2r2/pp1nn2p/2p2pp1/4q3/4P3/2PB1R1Q/PP4P1/5R1K w - - 0 24",
+  "san": "Bc2",
+  "role": "into",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "if they play …kc7 and …nc5, they hold"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#203",
+  "idea": "Qxh7 was a viable alternative to Qe6",
+  "fen": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
+  "san": "Qe6",
+  "role": "into",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "qxh7 is a viable alternative to qe6"
+ },
+ {
+  "video": "6si_sctYAS0",
+  "id": "6si_sctYAS0#130",
+  "idea": "Black might try Nd8 to hold e6; then c3 and Nbd2",
+  "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14",
+  "san": "Kf7",
+  "role": "into",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…nd8 guards their pawn on e6, which nothing guarded before; then c3"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#93",
+  "idea": "Had ...f6 come earlier, e6 couldn't be won at once; centralise instead",
+  "fen": "r2r2k1/2pb2pp/ppn1pp1q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 w - - 0 19",
+  "readFen": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
+  "san": "f6",
+  "role": "recall",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "nothing wins it at once: qe2 comes instead"
+ }
+]
