@@ -282,8 +282,28 @@ export function weighCandidateUcis(fen: string, playedSan: string | null, wide: 
   if (scored.length < 2) return [];
   const set = new Set<string>();
   for (const r of WEIGH_RATINGS) for (const c of candidateMoves(fen, r, { played: playedSan, scored })) set.add(c.uci);
+  for (const u of squareChoiceSiblings(fen, scored)) set.add(u);
   return [...set];
 }
+/** WHERE TO PUT THE PIECE (his "…Bd7 is slightly better than …Bb7"): in the
+ *  opening, a minor leaving home among the top three moves is weighed on its
+ *  other squares too, each within SQUARE_CHOICE_CP of the best. `scored`:
+ *  the mover's view (higher is better). */
+export function squareChoiceSiblings(fen: string, scored: ReadonlyArray<{ uci: string; cp: number }>): string[] {
+  const out: string[] = [];
+  if (Number(fen.split(' ')[5] ?? 99) > 15 || scored.length === 0) return out;
+  const ranked = [...scored].sort((a, b) => b.cp - a.cp);
+  const home = fen.split(' ')[1] === 'w' ? '1' : '8';
+  const b = ((): Chess | null => { try { return new Chess(fen); } catch { return null; } })();
+  for (const top of ranked.slice(0, 3)) {
+    const p = b?.get(top.uci.slice(0, 2) as Square);
+    if (!p || (p.type !== 'n' && p.type !== 'b') || top.uci[1] !== home) continue;
+    for (const o of ranked) if (o.uci.slice(0, 2) === top.uci.slice(0, 2) && ranked[0].cp - o.cp <= SQUARE_CHOICE_CP && !out.includes(o.uci)) out.push(o.uci);
+  }
+  return out;
+}
+/** The piece's other squares weighed within this of the best (`weighCandidateUcis`). */
+const SQUARE_CHOICE_CP = 100;
 
 /** The read scores a forced mate AGAINST `mover` (the side whose candidate
  *  it is). */

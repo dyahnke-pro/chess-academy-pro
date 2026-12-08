@@ -6,8 +6,9 @@
   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
   "san": "Bc5",
   "role": "next",
-  "computer": "openingTheory",
-  "claim": "theory:book-alternatives:Bc5,Nf6,Ng5"
+  "computer": "openingTheoryFacts",
+  "claim": "fewer tricky lines",
+  "student": "b"
  },
  {
   "video": "2Mys0GRUgM4",
@@ -17,7 +18,8 @@
   "san": "d6",
   "role": "next",
   "computer": "evalWords",
-  "claim": "srr:any-move-fine"
+  "claim": "within half a pawn",
+  "student": "w"
  },
  {
   "video": "475QvJRimkI",
@@ -26,8 +28,9 @@
   "fen": "rnbqkbnr/pp3ppp/2p5/4p3/3PP3/8/PPP3PP/RNBQKBNR w KQkq - 0 5",
   "san": "Nf3",
   "role": "next",
-  "computer": "openingTheory",
-  "claim": "theory:book-reply:Bc4,c3"
+  "computer": "openingTheoryFacts",
+  "claim": "first real decision comes",
+  "student": "w"
  },
  {
   "video": "26ZXZEiudhA",
@@ -37,7 +40,8 @@
   "san": "Qh6",
   "role": "next",
   "computer": "whyNotMove",
-  "claim": "tempting:e4c5"
+  "claim": "no need to rush it",
+  "student": "w"
  },
  {
   "video": "6si_sctYAS0",
@@ -47,7 +51,8 @@
   "san": "Qb6",
   "role": "next",
   "computer": "whyNotMove",
-  "claim": "tempting:c8b7"
+  "claim": "more central",
+  "student": "w"
  },
  {
   "video": "6si_sctYAS0",
@@ -57,7 +62,8 @@
   "san": "e5",
   "role": "next",
   "computer": "habitMoments",
-  "claim": "habit:centre-locked"
+  "claim": "school for closed positions",
+  "student": "w"
  },
  {
   "video": "475QvJRimkI",
@@ -67,7 +73,8 @@
   "san": "Be3",
   "role": "next",
   "computer": "habitMoments",
-  "claim": "habit:think-budget"
+  "claim": "worth a long think",
+  "student": "w"
  },
  {
   "video": "1671V8LrEwk",
@@ -77,7 +84,8 @@
   "san": "O-O",
   "role": "next",
   "computer": "evalWords",
-  "claim": "srr:any-move-fine"
+  "claim": "about equally good",
+  "student": "b"
  },
  {
   "video": "1671V8LrEwk",
@@ -87,7 +95,8 @@
   "san": "Nc6",
   "role": "next",
   "computer": "evalWords",
-  "claim": "srr:any-move-fine"
+  "claim": "about equally good",
+  "student": "b"
  },
  {
   "video": "1671V8LrEwk",
@@ -97,7 +106,8 @@
   "san": "Rfe8",
   "role": "ahead",
   "computer": "evalWords",
-  "claim": "srr:any-move-fine"
+  "claim": "about equally good",
+  "student": "b"
  },
  {
   "video": "26ZXZEiudhA",
@@ -107,7 +117,8 @@
   "san": "Bxd5",
   "role": "next",
   "computer": "evalWords",
-  "claim": "srr:any-move-fine"
+  "claim": "about equally good",
+  "student": "w"
  },
  {
   "video": "26ZXZEiudhA",
@@ -117,7 +128,8 @@
   "san": "Bf6",
   "role": "next",
   "computer": "evalWords",
-  "claim": "srr:any-move-fine"
+  "claim": "about equally good",
+  "student": "w"
  },
  {
   "video": "2Mys0GRUgM4",
@@ -127,7 +139,8 @@
   "san": "Qxd6",
   "role": "into",
   "computer": "evalWords",
-  "claim": "srr:any-move-fine"
+  "claim": "about equally good",
+  "student": "w"
  },
  {
   "video": "2Mys0GRUgM4",
@@ -137,7 +150,8 @@
   "san": "h6",
   "role": "best",
   "computer": "evalWords",
-  "claim": "srr:any-move-fine"
+  "claim": "about equally good",
+  "student": "w"
  },
  {
   "video": "6si_sctYAS0",
@@ -147,7 +161,8 @@
   "san": "Re1",
   "role": "past",
   "computer": "evalWords",
-  "claim": "srr:any-move-fine"
+  "claim": "about equally good",
+  "student": "w"
  },
  {
   "video": "KNwKz9Ssi8c",
@@ -157,7 +172,8 @@
   "san": "Bd3",
   "role": "into",
   "computer": "evalWords",
-  "claim": "srr:any-move-fine"
+  "claim": "about equally good",
+  "student": "w"
  },
  {
   "video": "lLkqjBOGgek",
@@ -167,7 +183,8 @@
   "san": "Ke6",
   "role": "next",
   "computer": "evalWords",
-  "claim": "srr:any-move-fine"
+  "claim": "about equally good",
+  "student": "b"
  },
  {
   "video": "lLkqjBOGgek",
@@ -177,7 +194,8 @@
   "san": "h4",
   "role": "next",
   "computer": "evalWords",
-  "claim": "srr:any-move-fine"
+  "claim": "about equally good",
+  "student": "b"
  },
  {
   "video": "lLkqjBOGgek",
@@ -187,6 +205,68 @@
   "san": "a4",
   "role": "into",
   "computer": "evalWords",
-  "claim": "srr:any-move-fine"
+  "claim": "about equally good",
+  "student": "b"
+ },
+ {
+  "video": "1671V8LrEwk",
+  "id": "1671V8LrEwk#80",
+  "idea": "At this level, stick to traditional, solid openings",
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "san": "Bc4",
+  "role": "next",
+  "student": "b",
+  "computer": "habitMoments",
+  "claim": "fully respected master line"
+ },
+ {
+  "video": "1671V8LrEwk",
+  "id": "1671V8LrEwk#92",
+  "idea": "Speedrun premise: play traditional, old-school openings",
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "san": "Nf3",
+  "role": "next",
+  "student": "b",
+  "computer": "habitMoments",
+  "claim": "solid, well-trodden"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#204",
+  "idea": "Qxh7 was a viable alternative to Qe6",
+  "fen": "2kq1r2/pp1nn2p/2p2pp1/4b3/2N1P3/2P2R1Q/PP2B1P1/5R1K w - - 2 24",
+  "san": "Qe6",
+  "role": "recall",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "Qxh7",
+  "status": "excluded",
+  "why": "Engine refutes it: on that board (move 24) Qxh7 is -2.9 at depth 16 (24.Qxh7 Rh8 25.Rh3 Rxh7, the queen is trapped) against Qe6 +3.6 and Nxe5 +5.9. Calling it viable would be false; the coach already says Qxh7 is a slip that Rh8 punishes."
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#261",
+  "idea": "Rxf6 line almost works but one line only reaches a draw",
+  "fen": "2k2r2/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K b - - 1 23",
+  "san": "Re8",
+  "role": "next",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "only reaches a level position",
+  "status": "excluded",
+  "why": "No line of ours ends level: Rxf6 at move 23 loses (-4.0, depth 12: Rxf6 Rxf6 Rxf6 Bxf6 Qe6 Kb8), and after ...Re8 it wins (+2.8: Rxf6 Bxf6 Nd6+). The onlyDraws story (futures.lineStory) is built and fires where a forcing try does end level; on this board the engine shows no draw."
+ },
+ {
+  "video": "2Mys0GRUgM4",
+  "id": "2Mys0GRUgM4#113",
+  "idea": "The Samisch is most dangerous against players not well versed in KID theory",
+  "fen": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5",
+  "san": "f3",
+  "role": "next",
+  "student": "w",
+  "computer": "openingTheoryFacts",
+  "claim": "dangerous",
+  "status": "board-doubt",
+  "why": "The board does not show the danger: the master tree here has no results (W/D/L missing), and the book runs 6 plies after f3 against 13 after Nf3, so no depth or score says the Samisch is the dangerous line. Saying it would be his opinion, not a board fact. The Samisch is named (\"f3 sets up the Samisch Variation\")."
  }
 ]

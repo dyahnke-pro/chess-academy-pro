@@ -16,7 +16,7 @@
 // answer ("If …h6, Bh4: …"). Data only: `teachingSentence.renderWhyNot`
 // writes the sentence.
 import { Chess, type Color, type Move, type Square } from 'chess.js';
-import { eyeRead, CANDIDATE_BAR, refutationOf, candidateMoves, temptingRefuted, temptingOnBoard, type WeighRead } from './weighedMoves';
+import { eyeRead, CANDIDATE_BAR, refutationOf, candidateMoves, temptingRefuted, temptingOnBoard, squareChoiceSiblings, type WeighRead } from './weighedMoves';
 import { seatCp } from './winChance';
 import { legalSeeGainFor, asIfToMove } from './positionReadingService';
 import { MATERIAL_VALUE } from './pieceValues';
@@ -1360,6 +1360,10 @@ export function weighedPickSources(fen: string, rating: number, played: string |
   // Every capture and every check is weighed: a strong player looks at each
   // (`tryCandidates.reasonTries` weighs them the same way).
   for (const [u, m] of legal) if (m.captured || m.san.includes('+')) add(u, 'forcing');
+  // …and the other squares of a minor the best moves bring out (where to put
+  // the piece), the one rule `weighCandidateUcis` reads with.
+  const mover = b.turn();
+  for (const u of squareChoiceSiblings(fen, ranked.map((r) => ({ uci: r.moves[0], cp: seatCp(r, mover) })))) add(u, 'candidate');
   return picks;
 }
 
