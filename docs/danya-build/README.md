@@ -97,6 +97,13 @@ one family is a rule fix. Both directions are reported each round: his boards fi
 Technically true is not enough. Each builder reports fire rates on the 3,702 bench boards
 before/after; the composer refit (after the rerun) uses the same three per family.
 
+**Start every batch with these, so the next pass needs no rework (learned on games 1-5, 2026-12-08):**
+the firing rules per family and each computer's FIRING row, the build-time check on his own board
+(fires-<builder>.json, status rows with a why, never deleted), his rates as targets
+(his-rates.json, both directions), cite ideas by danya-gold-r1 index, a fact fires on the board he
+speaks in the right relation (no ±1-ply window), a pass the rerun's reads can't reproduce doesn't
+count, one shared read per job (namedMovePrice), held-out videos never touched, commit at every step.
+
 **What counts / what doesn't:** meta talk is outside the bar; viewer questions must be
 ANSWERABLE the way he answers (computer 28, caption pass after the rerun); fragments are
 filled from the captions (83 done). Never quote him (6+ words); raw transcripts never in
