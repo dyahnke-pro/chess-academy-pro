@@ -224,3 +224,34 @@ describe('one check, many tries (reviewer, 2026-12-06)', () => {
     }
   });
 });
+
+describe('the lure: a check-capture the king takes, then a check that wins (Naroditsky, 475QvJRimkI)', () => {
+  // Stockfish depth-12 reads (the Danya benchmark's reads.jsonl): the board's
+  // two best lines and the try's own line from the board after it.
+  const NXE4 = 'r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/2P2N2/PP4PP/RNBQ1RK1 b kq - 0 8';
+  const NXE4_READS: WeighRead[] = [
+    { evaluation: 6, mate: null, moves: ['f8d6', 'c1g5', 'h7h6', 'g5h4', 'g7g5', 'h4e1', 'd8e7', 'b1d2', 'e8c8', 'b2b4', 'e5d4', 'c3d4', 'f6e4', 'd2e4', 'e7e4'] },
+    { evaluation: 18, mate: null, moves: ['f8e7', 'g1h1', 'e8g8', 'd1e1', 'd8c7', 'c1g5', 'b7b5', 'c4b3', 'g4f3', 'f1f3', 'c6c5', 'b1a3', 'a7a6'] },
+    { evaluation: 311, mate: null, moves: ['f6e4', 'c4f7', 'e8f7', 'f3e5', 'f7e8', 'e5g4', 'f8e7', 'f1e1', 'h7h5', 'e1e4', 'h5g4', 'd1g4', 'd7f6', 'g4g7', 'e8d7', 'e4e1', 'h8h7'] },
+  ];
+  const NF6 = 'rn1qkbnr/pp3ppp/2p5/4p3/2BPP1b1/5N2/PPP3PP/RNBQK2R b KQkq - 3 6';
+  const NF6_READS: WeighRead[] = [
+    { evaluation: 34, mate: null, moves: ['b8d7', 'c2c3', 'f8d6', 'd1b3', 'g4h5', 'f3g5', 'g8h6', 'e1g1', 'e8g8', 'b3b7', 'd7b6', 'c4b3', 'a7a5', 'a2a4'] },
+    { evaluation: 71, mate: null, moves: ['g4h5', 'g2g4', 'h5g6', 'h2h4', 'e5d4', 'b1d2', 'd8c7', 'e4e5'] },
+    { evaluation: 212, mate: null, moves: ['g8f6', 'c4f7', 'e8f7', 'f3e5', 'f7e8', 'e5g4', 'f6g4', 'd1g4', 'd8d4', 'c1g5', 'd4d7', 'g4h5', 'g7g6', 'h5h4', 'd7e6', 'g5f6', 'h8g8'] },
+  ];
+  it('…Nxe4 runs into Bxf7+ Kxf7 Nxe5+, a double check, and the bishop on g4 falls', () => {
+    const w = whyNotMove({ fen: NXE4, student: 'w', rating: 1500, reads: NXE4_READS, played: 'Nxe4', priorMove: null }).find((x) => x.reason.kind === 'lure');
+    expect(w?.reason).toMatchObject({ lure: 'Bxf7+', take: '…Kxf7', reply: 'Nxe5+', motif: 'double', wins: { piece: 'bishop', square: 'g4' }, up: 1 });
+    const b = new Chess(NXE4); for (const s of ['Nxe4', 'Bxf7+', 'Kxf7', 'Nxe5+']) b.move(s);
+    expect(b.attackers('f7' as Square, 'w').sort()).toEqual(['e5', 'f1']);
+  });
+  it('…Ngf6 first (king uncastled): Nxe5+ is a check that also hits the bishop on g4, a pawn up at the quiet end', () => {
+    const w = whyNotMove({ fen: NF6, student: 'w', rating: 1500, reads: NF6_READS, played: 'Nf6', priorMove: null }).find((x) => x.reason.kind === 'lure');
+    expect(w?.reason).toMatchObject({ lure: 'Bxf7+', reply: 'Nxe5+', motif: 'hits', wins: { piece: 'bishop', square: 'g4' }, up: 1 });
+  });
+  it('with another move played, the same lure is said of the try …Nf6, and of no other move', () => {
+    const lures = whyNotMove({ fen: NF6, student: 'w', rating: 1500, reads: NF6_READS, played: 'Bh5', priorMove: null }).filter((x) => x.reason.kind === 'lure');
+    expect(lures.map((x) => x.san)).toEqual(['Nf6']);
+  });
+});

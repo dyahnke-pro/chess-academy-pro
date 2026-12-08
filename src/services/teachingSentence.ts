@@ -3445,6 +3445,12 @@ export function renderWhyNot(d: WhyNotData): string {
     case 'discovered':
       first = `${d.name} runs into ${r.reply}${r.took ? `, which takes ${own} ${r.took}` : ''}: a discovered check from ${opp} ${r.checker} on ${r.checkerSq}`;
       break;
+    case 'lure': {
+      const what = r.motif === 'double' ? 'a double check' : r.motif === 'discovered' ? 'a discovered check' : r.motif === 'hits' ? `a check that also hits ${own} ${r.wins?.piece ?? 'piece'} on ${r.wins?.square ?? ''}` : r.wins ? `a check that forks ${own} king and ${own} ${r.wins.piece} on ${r.wins.square}` : 'a forking check';
+      const up = r.up >= 3 ? 'a piece' : r.up >= 2 ? 'two pawns' : 'a pawn';
+      first = `${d.name} runs into ${r.lure}: after ${r.take}, ${r.reply}${r.took ? ` takes ${own} ${r.took} with` : ' is'} ${what}${r.wins && (r.motif === 'discovered' || r.motif === 'double') ? `, and ${own} ${r.wins.piece} on ${r.wins.square} falls` : ''}${r.sac ? `. The sacrifice comes back with ${up} to spare` : `, and the line nets ${d.mine ? 'them' : 'you'} ${up}`}`;
+      break;
+    }
     case 'grab-trapped':
       first = r.stranded ? `${d.name} grabs the ${r.took}, but ${own} ${r.piece} on ${r.square} is stranded there: every square it can go to loses it`
         : r.reply

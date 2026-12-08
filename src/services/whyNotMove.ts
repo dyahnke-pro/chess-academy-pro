@@ -118,6 +118,12 @@ export type WhyNotReason =
   | { kind: 'opens-line'; moves: string[]; taker: string; piece: string; square: string }
   /** The reply is a discovered check: another piece of theirs gives it. */
   | { kind: 'discovered'; reply: string; checker: string; checkerSq: string; took: string | null }
+  /** THE LURE: their first reply takes with check, the king takes back, and
+   *  the next check is a tactic (a fork, a discovered or a double check) that
+   *  leaves them `up` (pawns) at the line's quiet end. */
+  | { kind: 'lure'; lure: string; take: string; reply: string; motif: 'fork' | 'discovered' | 'double' | 'hits'; took: string | null; wins: { piece: string; square: string } | null; up: number;
+    /** The check-capture gives more than it takes (a sacrifice), or trades. */
+    sac: boolean }
   /** The line wins material or mates: the one cost walker's refutation
    *  (`weighedMoves.refutationOf`), said in its own words after the try. */
   | { kind: 'loses'; because: string };
@@ -681,21 +687,97 @@ function pinReason(fen: string, m: Move, line: readonly string[]): WhyNotReason 
  *  their pieces gives the check, so the mover must answer the king and the
  *  piece that moved is free. Said only where the line goes on to win. */
 function discoveredReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
-  if (!line[1]) return null;
+  const d = discoveredAt(fen, m, line, 1);
+  if (!d) return null;
+  return { kind: 'discovered', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', checker: d.checker, checkerSq: d.checkerSq, took: d.took };
+}
+
+/** THE LURE (his "…Ngf6 first, and Bxf7+ and Nxe5+ recovers with interest",
+ *  "…Nxe4 fails to Bxf7+ Kxf7 Nxe5+"): their first reply takes with check
+ *  and the king has to take back, and that walks the king into a check that
+ *  is also a tactic — a fork, a discovered or a double check, as the one
+ *  classifier (`detectTacticType`) names it — and the line ends with them
+ *  ahead of where they stood before the try. */
+function lureReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
+  if (!lureFirst(fen, line) || !line[3]) return null;
+  const pre = boardAfter(fen, line.slice(0, 3));
+  const post = boardAfter(fen, line.slice(0, 4));
+  if (!pre || !post || !post.inCheck()) return null;
+  const named = detectTacticType(pre.fen(), line[3], line.slice(3));
+  const rm = play(new Chess(pre.fen()), line[3]);
+  if (!rm) return null;
+  // Not named a tactic by the classifier: still the check that also hits
+  // the piece the line takes next (a board fact, no motif named).
+  const motif = named === 'fork' ? 'fork' : named === 'discovered_check' || named === 'discovered_attack' ? 'discovered' : named === 'double_check' ? 'double' : 'hits';
+  const king = post.board().flat().find((p) => p && p.type === 'k' && p.color === m.color);
+  const double = !!king && post.attackers(king.square, rm.color).length >= 2;
+  // What the check hits besides the king (the fork's other target): the
+  // piece the line takes next.
+  const nextU: string = line[5] ?? '';
+  const before5 = nextU ? boardAfter(fen, line.slice(0, 5)) : null;
+  const victim = before5 ? before5.get(nextU.slice(2, 4) as Square) : null;
+  const taker = before5 ? before5.get(nextU.slice(0, 2) as Square) : null;
+  const winSq = nextU.slice(2, 4) as Square;
+  const wins = victim && taker && victim.color === m.color && taker.color !== m.color && victim.type !== 'p' && victim.type !== 'k'
+    ? { piece: name(victim.type), square: winSq } : null;
+  if (motif === 'hits' && !(wins && nextU.slice(0, 2) === rm.to && attacks(post, rm.to).includes(winSq))) return null;
+  // With interest: at the line's quiet end the other side is up on the
+  // board before the try.
+  const quiet = quietBalance(fen, line, 6, other(m.color));
+  if (quiet === null || quiet < 1) return null;
+  const sans = sansOf(fen, line.slice(0, 4));
   const tryBoard = boardAfter(fen, line.slice(0, 1));
-  if (!tryBoard) return null;
-  const rm = ((): Move | null => { const c = new Chess(tryBoard.fen()); return play(c, line[1]); })();
-  const post = boardAfter(fen, line.slice(0, 2));
-  if (!rm || !post || !post.inCheck()) return null;
+  const r1 = tryBoard ? play(new Chess(tryBoard.fen()), line[1]) : null;
+  const sac = !!r1 && value(r1.piece) > value(r1.captured ?? 'p');
+  return { kind: 'lure', sac, lure: sans[1] ?? '', take: sans[2] ?? '', reply: sans[3] ?? '', motif: double ? 'double' : motif, took: rm.captured ? name(rm.captured) : null, wins, up: quiet };
+}
+
+/** Material of `side` minus the other's at the first quiet point of the line
+ *  from ply `from` on (no capture next), against the board before the line;
+ *  null when the line ends mid-exchange. */
+function quietBalance(fen: string, line: readonly string[], from: number, side: Color): number | null {
+  const bal = (b: Chess): number => b.board().flat().reduce((t, p) => t + (p && p.type !== 'k' ? (p.color === side ? 1 : -1) * value(p.type) : 0), 0);
+  const start = boardOf(fen);
+  if (!start) return null;
+  for (let j = from; j <= Math.min(line.length, from + 4); j += 1) {
+    const b = boardAfter(fen, line.slice(0, j));
+    if (!b) return null;
+    const nx = line[j];
+    if (!nx) return j === line.length ? null : null;
+    if (!b.get(nx.slice(2, 4) as Square)) return bal(b) - bal(start);
+  }
+  return null;
+}
+
+/** The line's move at `k` (theirs) uncovers a check on the mover's king, as
+ *  the one classifier (`detectTacticType`) names it. */
+function discoveredAt(fen: string, m: Move, line: readonly string[], k: number): { checker: string; checkerSq: Square; took: string | null } | null {
+  if (!line[k]) return null;
+  const pre = boardAfter(fen, line.slice(0, k));
+  if (!pre) return null;
+  const rm = ((): Move | null => { const c = new Chess(pre.fen()); return play(c, line[k]); })();
+  const post = boardAfter(fen, line.slice(0, k + 1));
+  if (!rm || !post || !post.inCheck() || rm.color === m.color) return null;
   const king = post.board().flat().find((p) => p && p.type === 'k' && p.color === m.color);
   if (!king) return null;
   const checkers = post.attackers(king.square, rm.color);
-  if (checkers.includes(rm.to as Square) || checkers.length === 0) return null;
-  const checkerSq = checkers[0];
-  // the ONE classifier names the motif (missedTacticService.detectTacticType)
-  const named = detectTacticType(tryBoard.fen(), line[1], line.slice(1));
+  if (checkers.includes(rm.to) && checkers.length === 1) return null;
+  if (checkers.length === 0) return null;
+  const checkerSq = checkers.find((c) => c !== rm.to) ?? checkers[0];
+  const named = detectTacticType(pre.fen(), line[k], line.slice(k));
   if (named !== 'discovered_check' && named !== 'double_check' && named !== 'discovered_attack') return null;
-  return { kind: 'discovered', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', checker: name(post.get(checkerSq)!.type), checkerSq, took: rm.captured ? name(rm.captured) : null };
+  const cp = post.get(checkerSq);
+  return cp ? { checker: name(cp.type), checkerSq, took: rm.captured ? name(rm.captured) : null } : null;
+}
+
+/** Their first reply takes with check and the king takes back (the lure). */
+function lureFirst(fen: string, line: readonly string[]): boolean {
+  if (!line[1] || !line[2] || line[2].slice(2, 4) !== line[1].slice(2, 4)) return false;
+  const pre = boardAfter(fen, line.slice(0, 1));
+  const r1 = pre ? play(new Chess(pre.fen()), line[1]) : null;
+  if (!r1 || !r1.captured || !/\+/.test(r1.san)) return false;
+  const mid = boardAfter(fen, line.slice(0, 2));
+  return mid?.get(line[2].slice(0, 2) as Square)?.type === 'k';
 }
 
 /** THE GRAB THAT TRAPS THE GRABBER (his "grabbing h2 is bad: e5 comes and
@@ -1046,7 +1128,7 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     const cost0 = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
     const reasons: WhyNotReason[] = isBest
       ? [m.piece === 'q' && Number(args.fen.split(' ')[5] ?? '99') <= 12 ? kickReason(args.fen, m, line) : null, opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null), holeReason(args.fen, m) ?? handsSquareReason(args.fen, m), pawnLooseReason(args.fen, m)].filter((x): x is WhyNotReason => !!x)
-      : [grabTrappedReason(args.fen, m, line) ?? ignoresThreatReason(args.fen, m, line) ?? (cost0 >= WHY_NOT_PLAYED_COST ? discoveredReason(args.fen, m, line) ?? skewerReason(args.fen, m, line) ?? trappedByReplyReason(args.fen, m, line) ?? pinReason(args.fen, m, line) ?? opensLineReason(args.fen, m, line) ?? leavesKingReason(args.fen, m, line) : null) ?? (owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? blockDevelopsReason(args.fen, m, line) ?? metReason(args.fen, m, line)
+      : [grabTrappedReason(args.fen, m, line) ?? ignoresThreatReason(args.fen, m, line) ?? (cost0 >= WHY_NOT_PLAYED_COST ? lureReason(args.fen, m, line) ?? discoveredReason(args.fen, m, line) ?? skewerReason(args.fen, m, line) ?? trappedByReplyReason(args.fen, m, line) ?? pinReason(args.fen, m, line) ?? opensLineReason(args.fen, m, line) ?? leavesKingReason(args.fen, m, line) : null) ?? (owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? blockDevelopsReason(args.fen, m, line) ?? metReason(args.fen, m, line)
         ?? checkKingReason(args.fen, m, line) ?? (cost0 >= WHY_NOT_PLAYED_COST ? kingRunsReason(args.fen, m, line) : null) ?? kickReason(args.fen, m, line) ?? replyLines(args.reads ?? [], uci, mover).slice(1).map((l) => kickReason(args.fen, m, l)).find((x) => !!x)
         ?? replyLines(args.reads ?? [], uci, mover).map((l) => doubleReason(args.fen, m, l)).find((x) => !!x) ?? leverReason(args.fen, m, line) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m) ?? doublesReason(args.fen, m) ?? castlesIntoHookReason(args.fen, m) ?? makesHookReason(args.fen, m) ?? retreatTempoReason(args.fen, m)
         ?? outpostReason(args.fen, m, line, best.moves) ?? holeReason(args.fen, m) ?? handsSquareReason(args.fen, m) ?? pawnLooseReason(args.fen, m) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)].filter((x): x is WhyNotReason => !!x);
@@ -1091,7 +1173,7 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     let said = false;
     if (read && cost !== null && cost >= WHY_NOT_PLAYED_COST) {
       const line = read.moves;
-      const r = grabTrappedReason(args.fen, playedMove, line) ?? ignoresThreatReason(args.fen, playedMove, line) ?? discoveredReason(args.fen, playedMove, line) ?? skewerReason(args.fen, playedMove, line) ?? trappedByReplyReason(args.fen, playedMove, line) ?? pinReason(args.fen, playedMove, line) ?? opensLineReason(args.fen, playedMove, line) ?? leavesKingReason(args.fen, playedMove, line) ?? (owned === temptingKey(playedUci as string) ? null : lossReason(args.fen, playedUci as string, args.student, uniq, true)) ?? hangsReason(args.fen, playedMove, line) ?? checkHitReason(args.fen, playedMove, line) ?? kingStepsReason(args.fen, playedMove, line)
+      const r = grabTrappedReason(args.fen, playedMove, line) ?? ignoresThreatReason(args.fen, playedMove, line) ?? lureReason(args.fen, playedMove, line) ?? discoveredReason(args.fen, playedMove, line) ?? skewerReason(args.fen, playedMove, line) ?? trappedByReplyReason(args.fen, playedMove, line) ?? pinReason(args.fen, playedMove, line) ?? opensLineReason(args.fen, playedMove, line) ?? leavesKingReason(args.fen, playedMove, line) ?? (owned === temptingKey(playedUci as string) ? null : lossReason(args.fen, playedUci as string, args.student, uniq, true)) ?? hangsReason(args.fen, playedMove, line) ?? checkHitReason(args.fen, playedMove, line) ?? kingStepsReason(args.fen, playedMove, line)
         ?? blockGuardReason(args.fen, playedMove, line) ?? blockDevelopsReason(args.fen, playedMove, line) ?? metReason(args.fen, playedMove, line) ?? checkKingReason(args.fen, playedMove, line) ?? kingRunsReason(args.fen, playedMove, line) ?? kickReason(args.fen, playedMove, line)
         ?? doubleReason(args.fen, playedMove, line) ?? leverReason(args.fen, playedMove, line) ?? shutsInReason(args.fen, playedMove) ?? opensKingFileReason(args.fen, playedMove) ?? doublesReason(args.fen, playedMove) ?? castlesIntoHookReason(args.fen, playedMove) ?? makesHookReason(args.fen, playedMove) ?? retreatTempoReason(args.fen, playedMove)
         ?? outpostReason(args.fen, playedMove, line, best.moves) ?? handsSquareReason(args.fen, playedMove) ?? guardedReason(args.fen, playedMove) ?? exposedReason(args.fen, playedMove);
@@ -1158,6 +1240,7 @@ function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | n
     case 'king-runs': sq.add(reason.to); break;
     case 'grab-trapped': sq.add(reason.square); break;
     case 'discovered': sq.add(reason.checkerSq); break;
+    case 'lure': if (reason.wins) sq.add(reason.wins.square); break;
     case 'walks-into-pin': sq.add(reason.square); sq.add(reason.behindSq); break;
     case 'opens-line': sq.add(reason.square); break;
     case 'leaves-king': break;
