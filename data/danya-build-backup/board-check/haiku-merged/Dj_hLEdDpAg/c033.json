@@ -1,0 +1,180 @@
+{
+ "moments": [
+  {
+   "i": 158,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Pushing the e-pawn to e5 is strong because it lets the bishop come out.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1922.5,
+     "fen": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1rQ2P1K/1r6 w - - 1 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1907.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Move order matters a great deal, and paying attention to it is the first habit to build.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1922.5,
+     "fen": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1rQ2P1K/1r6 w - - 1 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1907.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qc7 stops Bxc6, which would double the pawns, so it is the right queen move.",
+     "moves": [
+      "Qc7",
+      "Bxc6"
+     ],
+     "squares": [
+      "c7",
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1922.5,
+     "fen": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1rQ2P1K/1r6 w - - 1 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1907.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Calls Ne7 a little sloppy; Nh6 might be better, since it keeps the bishop connected to the pawn and still reaches f5.",
+     "moves": [
+      "g6",
+      "Nh6",
+      "Nf5"
+     ],
+     "squares": [
+      "h6",
+      "f5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1922.5,
+     "fen": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1rQ2P1K/1r6 w - - 1 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1907.9
+    }
+   ]
+  },
+  {
+   "i": 159,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Doubled pawns are not a problem here, because they open a file that helps Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1942.5,
+     "fen": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1942.2
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Giving up the dark-squared bishop leaves d4 weak and gives White nowhere to castle.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1942.5,
+     "fen": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1942.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rushing to take on e3 is not the accurate choice; calculating that g4 is harmless and then closing the queenside at the right moment is better.",
+     "moves": [
+      "Bxe3",
+      "g4"
+     ],
+     "squares": [
+      "e3",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1942.5,
+     "fen": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1942.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,311 @@
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Moving the queen to f6 keeps the bishop and unpins the bishop.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r3r1k1/ppp2p1p/5qp1/8/2Bb4/4BP1P/P3KP2/1R1R4 w - - 2 19",
+     "boardT": 287.5,
+     "fen": "r3r1k1/ppp2p1p/5qp1/8/2Bb4/4BP1P/P3KP2/1R1R4 w - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 35,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Qf6",
+     "t": 285.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He counts six squares the queen could move to.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r3r1k1/ppp2p1p/5qp1/8/2Bb4/4BP1P/P3KP2/1R1R4 w - - 2 19",
+     "boardT": 287.5,
+     "fen": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 35,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 285.2
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black needs to defend the bishop, and then Black is ready.",
+     "moves": [
+      "Rxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r3r1k1/ppp2p1p/5qp1/8/2BR4/4BP1P/P3KP2/1R6 b - - 0 19",
+     "boardT": 292.5,
+     "fen": "r3r1k1/ppp2p1p/5qp1/8/2BR4/4BP1P/P3KP2/1R6 b - - 0 19",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 291.9
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black's queen recaptures on d4 and trades off the white piece.",
+     "moves": [
+      "Qxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/1R6 w - - 0 20",
+     "boardT": 292.5,
+     "fen": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/1R6 w - - 0 20",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 294.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When ahead, keep trading pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/1R6 w - - 0 20",
+     "boardT": 292.5,
+     "fen": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/1R6 w - - 0 20",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 294.4
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is now up a queen and a rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 b - - 1 20",
+     "boardT": 307.5,
+     "fen": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 b - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 301.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "White cannot take the queen because of the pin.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 b - - 1 20",
+     "boardT": 307.5,
+     "fen": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 b - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 301.1
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black will attack a pawn with the queen as the way to mate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 b - - 1 20",
+     "boardT": 307.5,
+     "fen": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 b - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 301.1
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "In such positions, involve all your pieces and ask which ones are idle.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3rr1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 w - - 2 21",
+     "boardT": 312.5,
+     "fen": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 311.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The idle rook should be brought into the game.",
+     "moves": [
+      "Rad8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "3rr1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 w - - 2 21",
+     "boardT": 312.5,
+     "fen": "3rr1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 w - - 2 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rad8",
+     "t": 311.8
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black does not need to move the queen now, but it matters if White moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "3rr1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P4P2/2R2K2 b - - 3 21",
+     "boardT": 317.5,
+     "fen": "3rr1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 318.6,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

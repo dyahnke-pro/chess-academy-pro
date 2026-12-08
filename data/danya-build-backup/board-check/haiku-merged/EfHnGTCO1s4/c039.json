@@ -1,0 +1,151 @@
+{
+ "moments": [
+  {
+   "i": 213,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An endgame is not only the absence of queens; a queenless middlegame still has pieces on the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardT": 1707.5,
+     "fen": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 1705.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Trading queens and two pairs of rooks is already an endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardT": 1707.5,
+     "fen": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 1705.9
+    }
+   ]
+  },
+  {
+   "i": 214,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is probably better, since his passed pawn is protected and Black's is not.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qr1k1/pb1nbppp/1pp1pn2/8/2PPp3/1PN3P1/PB1N1PBP/R2Q1RK1 w - - 0 12",
+     "boardT": 1732.5,
+     "fen": "6k1/5R2/1p1r2Pp/p2p3P/6K1/1P6/P7/8 b - - 0 50",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "6k1/5R2/1p1r2Pp/p2p2rP/5Rb1/1P4K1/P7/8 w - - 0 49",
+     "boardLine": [
+      "Rxg4",
+      "Rxg4+",
+      "Kxg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1731.8
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Taking with the rook on g4 was the drawing defence Black needed.",
+     "moves": [
+      "Rxg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qr1k1/pb1nbppp/1pp1pn2/8/2PPp3/1PN3P1/PB1N1PBP/R2Q1RK1 w - - 0 12",
+     "boardT": 1732.5,
+     "fen": "6k1/5R2/1p1r2Pp/p2p3P/6K1/1P6/P7/8 b - - 0 50",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "6k1/5R2/1p1r2Pp/p2p2rP/5Rb1/1P4K1/P7/8 w - - 0 49",
+     "boardLine": [
+      "Rxg4",
+      "Rxg4+",
+      "Kxg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1731.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's drawing idea is to tie his rook to the h5 pawn.",
+     "moves": [],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2qr1k1/pb1nbppp/1pp1pn2/8/2PPp3/1PN3P1/PB1N1PBP/R2Q1RK1 w - - 0 12",
+     "boardT": 1732.5,
+     "fen": "6k1/5R2/1p1r2Pp/p2p3P/6K1/1P6/P7/8 b - - 0 50",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "6k1/5R2/1p1r2Pp/p2p2rP/5Rb1/1P4K1/P7/8 w - - 0 49",
+     "boardLine": [
+      "Rxg4",
+      "Rxg4+",
+      "Kxg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1731.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White can bring the rook to d2 and the king over to win Black's pawn.",
+     "moves": [],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2qr1k1/pb1nbppp/1pp1pn2/8/2PPp3/1PN3P1/PB1N1PBP/R2Q1RK1 w - - 0 12",
+     "boardT": 1732.5,
+     "fen": "6k1/5R2/1p1r2Pp/p2p3P/6K1/1P6/P7/8 b - - 0 50",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "6k1/5R2/1p1r2Pp/p2p2rP/5Rb1/1P4K1/P7/8 w - - 0 49",
+     "boardLine": [
+      "Rxg4",
+      "Rxg4+",
+      "Kxg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1731.8
+    }
+   ]
+  }
+ ]
+}

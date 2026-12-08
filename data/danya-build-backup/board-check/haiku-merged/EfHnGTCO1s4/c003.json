@@ -1,0 +1,272 @@
+{
+ "moments": [
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "White's bishop on b2 is blocked by the pawn on d5, so it is biting on granite.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b2",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r1bqr1k1/p2nbppp/1pp1pn2/3p4/2PP4/1PN2NP1/PB2PPBP/R2Q1RK1 w - - 0 10",
+     "boardT": 157.5,
+     "fen": "r1bqr1k1/pp1nbppp/2p1pn2/3p4/2PP4/1PN2NP1/P3PPBP/R1BQ1RK1 w - - 1 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 168.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The plan is to remove the d5 pawn so the bishop on b2 comes alive.",
+     "moves": [],
+     "squares": [
+      "d5",
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p2nbppp/1pp1pn2/3p4/2PP4/1PN2NP1/PB2PPBP/R2Q1RK1 w - - 0 10",
+     "boardT": 167.5,
+     "fen": "r1bqr1k1/p2nbppp/1pp1pn2/3p4/2PP4/1PN2NP1/PB2PPBP/R2Q1RK1 w - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 168.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "e4 right now loses a pawn, so it has to wait.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p2nbppp/1pp1pn2/3p4/2PP4/1PN2NP1/PB2PPBP/R2Q1RK1 w - - 0 10",
+     "boardT": 167.5,
+     "fen": "r1bqr1k1/p2nbppp/1pp1pn2/3p4/2PP4/1PN2NP1/PB2PPBP/R2Q1RK1 w - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 168.8
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nd2 prepares e4 and opens the other bishops.",
+     "moves": [
+      "Nd2",
+      "e4"
+     ],
+     "squares": [
+      "d2",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "r1bqr1k1/p2nbppp/1pp1pn2/3p4/2PP4/1PN3P1/PB1NPPBP/R2Q1RK1 b - - 1 10",
+     "boardT": 187.5,
+     "fen": "r1bqr1k1/p2nbppp/1pp1pn2/3p4/2PP4/1PN3P1/PB1NPPBP/R2Q1RK1 b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Nd2",
+     "t": 187.5
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Next comes e4, which challenges the d5 pawn.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qr1k1/pb1nbppp/1pp1pn2/3p4/2PP4/1PN3P1/PB1NPPBP/R2Q1RK1 w - - 2 11",
+     "boardT": 197.5,
+     "fen": "r1bqr1k1/p2nbppp/1pp1pn2/3p4/2PP4/1PN3P1/PB1NPPBP/R2Q1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 195.2
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "After e4 we threaten e5, which hits his knight on f6.",
+     "moves": [
+      "e4",
+      "e5"
+     ],
+     "squares": [
+      "e5",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qr1k1/pb1nbppp/1pp1pn2/3p4/2PPP3/1PN3P1/PB1N1PBP/R2Q1RK1 b - - 0 11",
+     "boardT": 197.5,
+     "fen": "r1bqr1k1/p2nbppp/1pp1pn2/3p4/2PP4/1PN3P1/PB1NPPBP/R2Q1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 200.4
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The d5 pawn is hard to hold, because so many pieces attack it.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qr1k1/pb1nbppp/1pp1pn2/3p4/2PPP3/1PN3P1/PB1N1PBP/R2Q1RK1 b - - 0 11",
+     "boardT": 202.5,
+     "fen": "r2qr1k1/pb1nbppp/1pp1pn2/3p4/2PPP3/1PN3P1/PB1N1PBP/R2Q1RK1 b - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 200.4
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "After dxe4 he says a Black piece is kind of trapped.",
+     "moves": [
+      "dxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2qr1k1/pb1nbppp/1pp1pn2/8/2PPp3/1PN3P1/PB1N1PBP/R2Q1RK1 w - - 0 12",
+     "boardT": 207.5,
+     "fen": "r2qr1k1/pb1nbppp/1pp1pn2/8/2PPp3/1PN3P1/PB1N1PBP/R2Q1RK1 w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "dxe4",
+     "t": 205.2
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "After the recapture on e4, a later d5 push frees the bishop on b2.",
+     "moves": [
+      "Ndxe4",
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "r2qr1k1/pb1nbppp/1pp1pn2/8/2PPN3/1PN3P1/PB3PBP/R2Q1RK1 b - - 0 12",
+     "boardT": 207.5,
+     "fen": "r2qr1k1/pb1nbppp/1pp1pn2/3p4/2PPP3/1PN3P1/PB1N1PBP/R2Q1RK1 b - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 208.9
+    }
+   ]
+  }
+ ]
+}

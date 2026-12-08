@@ -1,0 +1,59 @@
+{
+ "moments": [
+  {
+   "i": 51,
+   "ideas": []
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "In this endgame it matters to play fast and push the pawns up.",
+     "moves": [
+      "Rf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "b2r2k1/p6p/1p1r2p1/3p4/5R2/1P4P1/P2R1PBP/6K1 b - - 1 26",
+     "boardT": 552.5,
+     "fen": "4r3/7p/1pbr1kp1/p2p4/3R1PPP/1P4K1/P2R2B1/8 w - - 3 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 554.8
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": []
+  },
+  {
+   "i": 54,
+   "ideas": []
+  },
+  {
+   "i": 55,
+   "ideas": []
+  },
+  {
+   "i": 56,
+   "ideas": []
+  }
+ ]
+}

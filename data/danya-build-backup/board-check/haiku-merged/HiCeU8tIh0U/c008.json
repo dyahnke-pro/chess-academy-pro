@@ -1,0 +1,240 @@
+{
+ "moments": [
+  {
+   "i": 45,
+   "ideas": []
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When up this much, you do not need to hunt for the win.",
+     "moves": [
+      "Re2"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/ppp2p1p/6p1/8/2B5/5q1P/P2rR3/6K1 b - - 3 25",
+     "boardT": 357.5,
+     "fen": "3r2k1/ppp2p1p/6p1/8/2B5/5q1P/P7/4R1K1 b - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 356.1
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's rook to d1 goes straight for mate on the back rank.",
+     "moves": [
+      "Rd1+"
+     ],
+     "squares": [
+      "d1",
+      "h1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "6k1/ppp2p1p/6p1/8/2B5/5q1P/P3R3/3r2K1 w - - 4 26",
+     "boardT": 362.5,
+     "fen": "6k1/ppp2p1p/6p1/8/2B5/5q1P/P2r4/4R1K1 w - - 2 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 48,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 363.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "With a pawn on g7 the rook to the eighth rank would be mate.",
+     "moves": [
+      "Rd8"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "6k1/ppp2p1p/6p1/8/2B5/5q1P/P3R3/3r2K1 w - - 4 26",
+     "boardT": 362.5,
+     "fen": "6k1/ppp2p1p/6p1/8/2B5/5q1P/P2r4/4R1K1 w - - 2 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 48,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 363.4
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He plans a check on d1 and then mate on h1.",
+     "moves": [
+      "Rd1+"
+     ],
+     "squares": [
+      "d1",
+      "h1"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "6k1/ppp2p1p/6p1/8/2B5/5q1P/P3R2K/3r4 b - - 5 26",
+     "boardT": 367.5,
+     "fen": "6k1/ppp2p1p/6p1/8/2B5/5q1P/P2rR3/6K1 b - - 3 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 49,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 378.9,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking the rook and bishop and promoting the c-pawn also works but is slower.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/ppp2p1p/6p1/8/2B5/5q1P/P3R2K/3r4 b - - 5 26",
+     "boardT": 367.5,
+     "fen": "6k1/ppp2p1p/6p1/8/2B5/5q1P/P2rR3/6K1 b - - 3 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 49,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 378.9,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He recalls an earlier game where a queen check won the rook on b1.",
+     "moves": [
+      "Qb2"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "6k1/ppp2p1p/6p1/8/2B5/5q1P/P3R2K/3r4 b - - 5 26",
+     "boardT": 367.5,
+     "fen": "6k1/ppp2p1p/6p1/8/2B5/5q1P/P2rR3/6K1 b - - 3 25",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 49,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 378.9,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "When completely winning, there are many ways to finish the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/ppp2p1p/6p1/8/2B5/5q1P/P3R2K/3r4 b - - 5 26",
+     "boardT": 367.5,
+     "fen": "6k1/ppp2p1p/6p1/8/2B5/5q1P/P2rR3/6K1 b - - 3 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 49,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 378.9,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White's bishop to c4 was played here.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+     "boardT": 397.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 398.5
+    }
+   ]
+  }
+ ]
+}

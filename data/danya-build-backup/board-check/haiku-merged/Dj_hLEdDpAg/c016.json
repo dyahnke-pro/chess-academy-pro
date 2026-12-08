@@ -1,0 +1,192 @@
+{
+ "moments": [
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Qc2 there is a cute move, not simply Nxf3 check.",
+     "moves": [
+      "Qc2",
+      "Nxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/2b1BPNP/R3RP1K/1r1Q4 w - - 7 25",
+     "boardT": 892.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/2b1BPNP/R3RP1K/1r1Q4 w - - 7 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 895.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Play Bxd4 first; if Bxd4 then Nxf3 and take on d4 with another fork.",
+     "moves": [
+      "Bxd4",
+      "Nxf3"
+     ],
+     "squares": [
+      "d4",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/2b1BPNP/R3RP1K/1r1Q4 w - - 7 25",
+     "boardT": 897.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/2b1BPNP/R1Q1RP1K/1r6 b - - 8 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 895.8
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White cannot defend the f3 square.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/2b1BPNP/R3RP1K/1r1Q4 w - - 7 25",
+     "boardT": 912.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 911.4
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the game is basically over; White literally cannot defend the square.",
+     "moves": [
+      "Rb3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BP1P/R3RP2/3Q1NK1 w - - 1 22",
+     "boardT": 927.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 927.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Sees a gorgeous mate, but it needs White to push the f-pawn.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BP1P/R3RP2/3Q1NK1 w - - 1 22",
+     "boardT": 927.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 927.7
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Hopes White does not resign, since the mate needs White to play f4.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BP1P/R3RP2/3Q1NK1 w - - 1 22",
+     "boardT": 927.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 927.7
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says these mating patterns mean nothing special.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BP1P/R3RP2/3Q1NK1 w - - 1 22",
+     "boardT": 942.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 944.5
+    }
+   ]
+  }
+ ]
+}

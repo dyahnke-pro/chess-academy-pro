@@ -1,0 +1,264 @@
+{
+ "moments": [
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Expects White's next move to be h3.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "r3kbnr/pp3ppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R b KQkq - 1 8",
+     "boardT": 332.5,
+     "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 19,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 333.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "After h3, Bh5 walks into g4.",
+     "moves": [
+      "h3",
+      "Bh5",
+      "g4"
+     ],
+     "squares": [
+      "g4",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp3ppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R b KQkq - 1 8",
+     "boardT": 332.5,
+     "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 19,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 333.8
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Checks whether h3, Bh5, g4 wins a piece; says no, because the bishop can be taken.",
+     "moves": [
+      "h3",
+      "Bh5",
+      "g4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp3ppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R b KQkq - 1 8",
+     "boardT": 332.5,
+     "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 19,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 333.8
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The bishop can drop back to g6 after Ne7.",
+     "moves": [
+      "Bg6",
+      "Ne7"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+     "boardT": 352.5,
+     "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 19,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 350.1
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After that, White ends up tremendously weakened.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+     "boardT": 352.5,
+     "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 19,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 350.1
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "No need to act against h3 yet.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 b kq - 3 9",
+     "boardT": 357.5,
+     "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 356.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Worst case, the bishop can take the knight, but he wants to keep the bishop.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 b kq - 3 9",
+     "boardT": 357.5,
+     "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 356.4
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says he wants to keep the light-squared bishops.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 w kq - 6 11",
+     "boardT": 362.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 w kq - 6 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 360.3
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Anticipates White's h3 and says the bishop move should follow.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 w kq - 4 10",
+     "boardT": 362.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 w kq - 6 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 363.6
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Hopes the opponent will think he has already won.",
+     "moves": [
+      "Bh5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/R2Q1RK1 w kq - 1 12",
+     "boardT": 367.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/R2Q1RK1 w kq - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 368.6
+    }
+   ]
+  }
+ ]
+}

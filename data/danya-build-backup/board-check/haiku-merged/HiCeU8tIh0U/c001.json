@@ -1,0 +1,242 @@
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "White cannot take the knight on f6 because it is defended.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/3P1Q2/PPP2PPP/RNB1K1NR b KQkq - 0 5",
+     "boardT": 52.5,
+     "fen": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 59.9
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He wants to chase White's queen away from f3.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/3P1Q2/PPP2PPP/RNB1K1NR b KQkq - 0 5",
+     "boardT": 52.5,
+     "fen": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 59.9
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Knight to d4 centralises the knight.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2BnP3/3P1Q2/PPP2PPP/RNB1K1NR w KQkq - 1 6",
+     "boardT": 77.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2BnP3/3P1Q2/PPP2PPP/RNB1K1NR w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 79.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The rule against moving one piece twice in the opening has many exceptions.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2BnP3/3P1Q2/PPP2PPP/RNB1K1NR w KQkq - 1 6",
+     "boardT": 77.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2BnP3/3P1Q2/PPP2PPP/RNB1K1NR w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 79.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White has already moved the queen twice, so Black can spend a tempo.",
+     "moves": [
+      "Qh5",
+      "Qf3"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2BnP3/3P1Q2/PPP2PPP/RNB1K1NR w KQkq - 1 6",
+     "boardT": 77.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2BnP3/3P1Q2/PPP2PPP/RNB1K1NR w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 79.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He accepts a one-move delay to remove the annoying queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2BnP3/3P1Q2/PPP2PPP/RNB1K1NR w KQkq - 1 6",
+     "boardT": 77.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2BnP3/3P1Q2/PPP2PPP/RNB1K1NR w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 79.4
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He would normally play bishop to g7 but is illustrating a different idea.",
+     "moves": [
+      "Bg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2BnP3/3PQ3/PPP2PPP/RNB1K1NR b KQkq - 2 6",
+     "boardT": 97.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2BnP3/3PQ3/PPP2PPP/RNB1K1NR b KQkq - 2 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 95.6
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "He notes that White's queen went to e3.",
+     "moves": [
+      "Qe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2BnP3/3PQ3/PPP2PPP/RNB1K1NR b KQkq - 2 6",
+     "boardT": 97.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2BnP3/3PQ3/PPP2PPP/RNB1K1NR b KQkq - 2 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 95.6
+    }
+   ]
+  }
+ ]
+}

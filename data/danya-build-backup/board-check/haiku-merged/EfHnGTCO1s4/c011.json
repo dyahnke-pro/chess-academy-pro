@@ -1,0 +1,81 @@
+{
+ "moments": [
+  {
+   "i": 63,
+   "ideas": []
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In an endgame the king needs to be activated.",
+     "moves": [
+      "Kg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g3"
+      }
+     ],
+     "fenBank": "3r4/7p/1pbr1kp1/p2p4/3R1PPP/1P4K1/P2R2B1/8 b - - 2 32",
+     "boardT": 572.5,
+     "fen": "4r3/6kp/1pbr4/p2p2P1/3R3P/1P3BK1/P2R4/8 b - - 6 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 79,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 569.5
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": []
+  },
+  {
+   "i": 66,
+   "ideas": []
+  },
+  {
+   "i": 67,
+   "ideas": []
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says Black is playing really well here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3r4/7p/1pbr1kp1/p2p2P1/3R1P1P/1P6/P2R1KB1/8 b - - 0 34",
+     "boardT": 577.5,
+     "fen": "4r3/6kp/1pbr4/p2p2PP/3R1K2/1P3B2/P2R4/8 b - - 0 42",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 83,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 576.8
+    }
+   ]
+  }
+ ]
+}

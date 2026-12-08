@@ -1,0 +1,213 @@
+{
+ "moments": [
+  {
+   "i": 165,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Both queens are hanging: Nxc7 and Nxd2 attack them.",
+     "moves": [
+      "Nxc7",
+      "Nxd2"
+     ],
+     "squares": [
+      "c7",
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b5"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqnbp1p/1p4p1/1N1p4/4n3/1P4P1/PB1Q1PBP/3RR1K1 w - - 0 19",
+     "boardT": 1207.5,
+     "fen": "2rr2k1/pbqnbp1p/1p4p1/1N1p4/3Qn3/1P4P1/PB3PBP/3RR1K1 b - - 5 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardLine": [
+      "Nxe4",
+      "Qh6",
+      "Bf8",
+      "Qd2",
+      "Be7",
+      "Qd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1204.0
+    }
+   ]
+  },
+  {
+   "i": 166,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Bf6 attacks the queen on d4 and defends against the mate.",
+     "moves": [
+      "Bf6"
+     ],
+     "squares": [
+      "f6",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f6"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqn1p1p/1p3bp1/1N1p4/3Qn3/1P4P1/PB3PBP/3RR1K1 w - - 2 20",
+     "boardT": 1207.5,
+     "fen": "2rr2k1/pbqn1p1p/1p3bp1/1N1p4/3Qn3/1P4P1/PB3PBP/3RR1K1 w - - 2 20",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardLine": [
+      "Nxe4",
+      "Qh6",
+      "Bf8",
+      "Qd2",
+      "Be7",
+      "Qd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bf6",
+     "t": 1212.2
+    }
+   ]
+  },
+  {
+   "i": 167,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Rxe4 eliminates the knight and attacks the bishop.",
+     "moves": [
+      "Rxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqnbp1p/1p4p1/1N1p4/4n3/1P4P1/PB1Q1PBP/3RR1K1 w - - 4 21",
+     "boardT": 1222.5,
+     "fen": "2rr2k1/pbqnbp1p/1p4p1/1N1p4/4n3/1P4P1/PB1Q1PBP/3RR1K1 w - - 4 21",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardLine": [
+      "Nxe4",
+      "Rxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Rxe4",
+     "t": 1218.5
+    }
+   ]
+  },
+  {
+   "i": 168,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's queen has to move.",
+     "moves": [
+      "Qc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "2rr2k1/pb1nbp1p/1p4p1/1Nqp4/4R3/1P4P1/PB1Q1PBP/3R2K1 w - - 1 22",
+     "boardT": 1222.5,
+     "fen": "2rr2k1/pb1nbp1p/1p4p1/1Nqp4/4R3/1P4P1/PB1Q1PBP/3R2K1 w - - 1 22",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardLine": [
+      "Nxe4",
+      "Rxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Qc5",
+     "t": 1221.2
+    }
+   ]
+  },
+  {
+   "i": 169,
+   "ideas": []
+  },
+  {
+   "i": 170,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The position remains very complicated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rr2k1/pb1nbp1p/1p4p1/1Nqp4/4R3/1P4P1/PB1Q1PBP/3R2K1 w - - 1 22",
+     "boardT": 1227.5,
+     "fen": "2rr2k1/pb1nbp1p/1p4p1/1Nqp4/4R3/1P4P1/PB1Q1PBP/3R2K1 w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardLine": [
+      "Nxe4",
+      "Rxe4",
+      "Qc5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1228.5
+    }
+   ]
+  }
+ ]
+}

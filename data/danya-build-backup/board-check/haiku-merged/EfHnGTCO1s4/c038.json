@@ -1,0 +1,97 @@
+{
+ "moments": [
+  {
+   "i": 211,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A protected passed pawn cannot be attacked by any pawn, so it is the ideal passer.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardT": 1647.5,
+     "fen": "5r2/6k1/1pbr2Pp/p2p3P/3R4/1P3BK1/P2R4/8 b - - 0 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1649.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The protected passer is what makes the checkmate work.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardT": 1647.5,
+     "fen": "5r2/6k1/1pbr2Pp/p2p3P/3R4/1P3BK1/P2R4/8 b - - 0 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1649.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's rook has landed on a vulnerable square, so White makes its rooks as active as possible.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardT": 1647.5,
+     "fen": "5r2/6k1/1pbr2Pp/p2p3P/3R4/1P3BK1/P2R4/8 b - - 0 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1649.6
+    }
+   ]
+  },
+  {
+   "i": 212,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black cannot capture on g6, which decided the game.",
+     "moves": [],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardT": 1677.5,
+     "fen": "5R2/5Rk1/1p1r2Pp/p2p2rP/6b1/1P4K1/P7/8 b - - 3 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1677.8
+    }
+   ]
+  }
+ ]
+}

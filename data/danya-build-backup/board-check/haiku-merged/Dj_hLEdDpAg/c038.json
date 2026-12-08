@@ -1,0 +1,111 @@
+{
+ "moments": [
+  {
+   "i": 168,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "In this pawn structure the queenside pawns get attacked, and he has lost many games this way.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 2232.5,
+     "fen": "r2qkbnr/pp1bpppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2251.2,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A bishop reaching e3 can hit the pawn there, and then the knight can travel over to b3.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3",
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 2232.5,
+     "fen": "r2qkbnr/pp1bpppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2251.2,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He does not really like this exact pawn structure.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 2232.5,
+     "fen": "r2qkbnr/pp1bpppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2251.2,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 169,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "He tried a Grand Prix-style plan with the bishop going to g7 and the pawn push to e6, and his opponent took on c6 when he hoped it would slip by.",
+     "moves": [
+      "Bg7",
+      "e6"
+     ],
+     "squares": [
+      "g7",
+      "e6",
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 2297.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 34,
+     "t": 2285.5
+    }
+   ]
+  }
+ ]
+}

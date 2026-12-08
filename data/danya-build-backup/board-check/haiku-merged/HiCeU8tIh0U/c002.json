@@ -1,0 +1,294 @@
+{
+ "moments": [
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The knight landing on c2 with check forks the king and the queen.",
+     "moves": [
+      "Nxc2"
+     ],
+     "squares": [
+      "c2",
+      "e1",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn2PPP/RNB1K1NR w KQkq - 0 7",
+     "boardT": 97.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn2PPP/RNB1K1NR w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nxc2",
+     "t": 113.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking the rook on a1 is not the right move.",
+     "moves": [
+      "Nxa1"
+     ],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn2PPP/RNB1K1NR w KQkq - 0 7",
+     "boardT": 112.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn2PPP/RNB1K1NR w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 12,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 113.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Taking the queen on e3 is the better choice.",
+     "moves": [
+      "Nxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn2PPP/RNB1K1NR w KQkq - 0 7",
+     "boardT": 112.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn2PPP/RNB1K1NR w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 12,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 113.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Winning the queen leaves Black a queen up with White's king exposed.",
+     "moves": [
+      "Nxe3"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn2PPP/RNB1K1NR w KQkq - 0 7",
+     "boardT": 112.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn2PPP/RNB1K1NR w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 12,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 113.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the game is already over for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn2PPP/RNB1K1NR w KQkq - 0 7",
+     "boardT": 112.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn2PPP/RNB1K1NR w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 12,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 113.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He will then talk about converting advantages if White does not resign.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn2PPP/RNB1K1NR w KQkq - 0 7",
+     "boardT": 112.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn2PPP/RNB1K1NR w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 12,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 113.2
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Converting an advantage is discussed through trades.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn1KPPP/RNB3NR b kq - 1 7",
+     "boardT": 127.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn2PPP/RNB1K1NR w KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 129.8
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": []
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black has just captured the queen on e3 with the knight.",
+     "moves": [
+      "Nxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PB3/PP2KPPP/RN4NR b kq - 0 8",
+     "boardT": 132.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PQ3/PPn1KPPP/RNB3NR b kq - 1 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 144.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Up a queen with the enemy king exposed, you must open the centre to convert.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PB3/PP2KPPP/RN4NR b kq - 0 8",
+     "boardT": 142.5,
+     "fen": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PB3/PP2KPPP/RN4NR b kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 144.7
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Pawn to d5 is how Black opens the centre.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp2p1p/5np1/3pp3/2B1P3/3PB3/PP2KPPP/RN4NR w kq - 0 9",
+     "boardT": 157.5,
+     "fen": "r1bqkb1r/ppp2p1p/5np1/3pp3/2B1P3/3PB3/PP2KPPP/RN4NR w kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 15,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d5",
+     "t": 159.2
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": []
+  }
+ ]
+}

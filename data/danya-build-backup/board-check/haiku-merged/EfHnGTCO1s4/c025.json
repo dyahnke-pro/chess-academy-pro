@@ -1,0 +1,182 @@
+{
+ "moments": [
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "e4 is the next push, forcing the issue.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p2nbppp/1pp1pn2/3p4/2PP4/1PN3P1/PB1NPPBP/R2Q1RK1 b - - 1 10",
+     "boardT": 1042.5,
+     "fen": "r1bqr1k1/p2nbppp/1pp1pn2/3p4/2PP4/1PN3P1/PB1NPPBP/R2Q1RK1 b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1042.5
+    }
+   ]
+  },
+  {
+   "i": 143,
+   "ideas": []
+  },
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The d5 breakthrough is prepared by improving every piece before pushing.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/R4RK1 b - - 1 13",
+     "boardT": 1052.5,
+     "fen": "r2qr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/R4RK1 b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1051.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not rush the breakthrough; prepare slowly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/R4RK1 b - - 1 13",
+     "boardT": 1052.5,
+     "fen": "r2qr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/R4RK1 b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1051.5
+    }
+   ]
+  },
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Prepare slowly, then attack fast.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3R1RK1 b - - 3 14",
+     "boardT": 1057.5,
+     "fen": "2r1r1k1/pbqnbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 5 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1056.5
+    }
+   ]
+  },
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The rooks on d1 and e1 have gone to the best squares for the break.",
+     "moves": [
+      "Rfe1"
+     ],
+     "squares": [
+      "d1",
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      },
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "2r1r1k1/pbqnbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 5 15",
+     "boardT": 1057.5,
+     "fen": "2r1r1k1/pbqnbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 5 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1058.0
+    }
+   ]
+  },
+  {
+   "i": 147,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "d5 is coming next.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "2rr2k1/pbqnbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 6 16",
+     "boardT": 1057.5,
+     "fen": "2r1r1k1/pbqnbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 5 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1059.5
+    }
+   ]
+  }
+ ]
+}

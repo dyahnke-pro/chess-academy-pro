@@ -1,0 +1,303 @@
+{
+ "moments": [
+  {
+   "i": 160,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Giving up the queen for the d5 pawn is a big cost, so be careful.",
+     "moves": [
+      "Rxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "2rr2k1/p1qnbp1p/1p4p1/3R4/4N3/1P4P1/PB3PBP/4R1K1 b - - 0 20",
+     "boardT": 1127.5,
+     "fen": "2rr2k1/p1qnbp1p/1p4p1/3R4/4N3/1P4P1/PB3PBP/4R1K1 b - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardLine": [
+      "Nxd5",
+      "Nxd5",
+      "Qxd5",
+      "Bxd5",
+      "Rxd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1129.8
+    }
+   ]
+  },
+  {
+   "i": 161,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Nb5 is the next move.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "2rr2k1/pbqnbp1p/1p2pnp1/3P4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 0 17",
+     "boardT": 1132.5,
+     "fen": "2rr2k1/pbqnbp1p/1p3np1/3N4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardLine": [
+      "Nxd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1134.2
+    }
+   ]
+  },
+  {
+   "i": 162,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nb5 attacks the queen on c7 and opens the diagonal for the b2 bishop.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5",
+      "c7",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b5"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c7"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardT": 1137.5,
+     "fen": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1142.0
+    }
+   ]
+  },
+  {
+   "i": 163,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's ...Nxe4 counterattacks the queen on d2.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4",
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqnbp1p/1p4p1/1N1p4/4n3/1P4P1/PB1Q1PBP/3RR1K1 w - - 0 19",
+     "boardT": 1157.5,
+     "fen": "2rr2k1/pbqnbp1p/1p4p1/1N1p4/4n3/1P4P1/PB1Q1PBP/3RR1K1 w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardLine": [
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1158.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The simplest answer is Rxe4, taking the knight back.",
+     "moves": [
+      "Rxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqnbp1p/1p4p1/1N1p4/4n3/1P4P1/PB1Q1PBP/3RR1K1 w - - 0 19",
+     "boardT": 1157.5,
+     "fen": "2rr2k1/pbqnbp1p/1p4p1/1N1p4/4n3/1P4P1/PB1Q1PBP/3RR1K1 w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardLine": [
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1158.2
+    }
+   ]
+  },
+  {
+   "i": 164,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rxe4 keeps attacking the queen and the bishop.",
+     "moves": [
+      "Rxe4"
+     ],
+     "squares": [
+      "e4",
+      "c7",
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e4"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqnbp1p/1p4p1/1N1p4/4R3/1P4P1/PB1Q1PBP/3R2K1 b - - 0 19",
+     "boardT": 1187.5,
+     "fen": "2rr2k1/pbqnbp1p/1p4pQ/1N1p4/4n3/1P4P1/PB3PBP/3RR1K1 b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardLine": [
+      "Nxe4",
+      "Qh6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1183.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Qh6 would threaten checkmate.",
+     "moves": [
+      "Qh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "2rr2k1/pbqnbp1p/1p4p1/1N1p4/4R3/1P4P1/PB1Q1PBP/3R2K1 b - - 0 19",
+     "boardT": 1177.5,
+     "fen": "2rr2k1/pbqnbp1p/1p4p1/1N1p4/4R3/1P4P1/PB1Q1PBP/3R2K1 b - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardLine": [
+      "Nxe4",
+      "Rxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1183.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black's ...Bf8 would attack the queen and defend against the mate.",
+     "moves": [
+      "Bf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqnbp1p/1p4p1/1N1p4/4R3/1P4P1/PB1Q1PBP/3R2K1 b - - 0 19",
+     "boardT": 1187.5,
+     "fen": "2rr2k1/pbqnbp1p/1p4pQ/1N1p4/4n3/1P4P1/PB3PBP/3RR1K1 b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardLine": [
+      "Nxe4",
+      "Qh6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1183.8
+    }
+   ]
+  }
+ ]
+}

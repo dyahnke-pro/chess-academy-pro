@@ -1,0 +1,121 @@
+{
+ "moments": [
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "With the queens on, a check leads to a quick mate for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 872.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 872.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the king moves away, the rook on the a-file pins the queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 872.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 872.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White wins much faster if the queens stay on the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 872.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 872.1
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "With many pieces on the board, it can be better to attack than to trade.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 892.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 902.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When you have more pieces than your opponent, an attack can break through quickly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 892.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 902.4
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "While trading pieces, it is easy to ignore tactical threats such as back-rank mates.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 892.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 902.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "moments": [
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White getting mated on f2 is fine.",
+     "moves": [
+      "Kg2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RPK1/3Q4 b - - 4 23",
+     "boardT": 1032.5,
+     "fen": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1rQ2P1K/1r6 w - - 1 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1031.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "There will be more chances for nice wins, though the opponent does not always cooperate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RPK1/3Q4 b - - 4 23",
+     "boardT": 1032.5,
+     "fen": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1rQ2P1K/1r6 w - - 1 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1031.0
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Recalls a game where he had probably his nicest combination ever, but the GM played the lamest possible move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RPK1/3Q4 b - - 4 23",
+     "boardT": 1032.5,
+     "fen": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1rQ2P1K/1r6 w - - 1 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1031.0
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "That old game held his greatest combination ever, with many sacrificed pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/1rb1BPNP/R3RPK1/3Q4 w - - 5 24",
+     "boardT": 1047.5,
+     "fen": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1r3P1K/8 w - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1047.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Doubts the same pattern can still be reached here.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/1rb1BPNP/R3RPK1/3Q4 w - - 5 24",
+     "boardT": 1047.5,
+     "fen": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1r3P1K/8 w - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1047.9
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": []
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black is now just up a queen.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/2b1BPNP/R3RP1K/1r1Q4 w - - 7 25",
+     "boardT": 1062.5,
+     "fen": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1r3P2/6K1 b - - 1 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 61,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1061.0
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A check forces White back to h2, then the pawn is pushed up to d4.",
+     "moves": [
+      "Qc2"
+     ],
+     "squares": [
+      "h2",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/2b1BPNP/R1Q1RP1K/1r6 b - - 8 25",
+     "boardT": 1077.5,
+     "fen": "6k1/p4ppp/2q1p3/4P3/P1ppR2n/R5NP/5P1K/1r6 b - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1076.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says there are many ways to win; he prefers the business-like material approach.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/2b1BPNP/R1Q1RP1K/1r6 b - - 8 25",
+     "boardT": 1077.5,
+     "fen": "6k1/p4ppp/2q1p3/4P3/P1ppR2n/R5NP/5P1K/1r6 b - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1076.6
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "g5 gives the king luft and protects the knight, so no back-rank mate.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardT": 1092.5,
+     "fen": "6k1/p4ppp/2q1p3/4P3/P1ppR2n/R5NP/5P1K/1r6 b - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1101.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the rook takes on d4, there is checkmate on g2.",
+     "moves": [
+      "Rxd4"
+     ],
+     "squares": [
+      "d4",
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardT": 1102.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P1ppR2n/R5NP/5P1K/1r6 w - - 0 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1101.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Calls this the business approach, not messing around.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardT": 1102.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P1ppR2n/R5NP/5P1K/1r6 w - - 0 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1101.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls the position so resignable.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardT": 1102.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P1ppR2n/R5NP/5P1K/1r6 w - - 0 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1101.0
+    }
+   ]
+  }
+ ]
+}

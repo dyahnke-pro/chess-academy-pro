@@ -1,0 +1,302 @@
+{
+ "moments": [
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White recaptures on d5 with the bishop.",
+     "moves": [
+      "Bxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/3qp1p1/1p1BN3/3PnPQ1/4B3/PP2N1P1/R4RK1 b - - 0 22",
+     "boardT": 652.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p1BN3/3PnPQ1/4B3/PP2N1P1/R4RK1 b - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 653.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black should retake with the queen to prepare a battery.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d6"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/3qp1p1/1p1BN3/3PnPQ1/4B3/PP2N1P1/R4RK1 b - - 0 22",
+     "boardT": 652.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p1BN3/3PnPQ1/4B3/PP2N1P1/R4RK1 b - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 653.8
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Qxd5 builds a battery for the future.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d5"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B3/PP2N1P1/R4RK1 w - - 0 23",
+     "boardT": 657.5,
+     "fen": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B3/PP2N1P1/R4RK1 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qxd5",
+     "t": 666.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Chess means playing the short-term game and the long-term game at once.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B3/PP2N1P1/R4RK1 w - - 0 23",
+     "boardT": 667.5,
+     "fen": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B3/PP2N1P1/R4RK1 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 666.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White's queen leaves g4, for example to h4, the circumstances change.",
+     "moves": [
+      "Qh4"
+     ],
+     "squares": [
+      "g4",
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B3/PP2N1P1/R4RK1 w - - 0 23",
+     "boardT": 667.5,
+     "fen": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B3/PP2N1P1/R4RK1 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 666.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "There is no downside to taking with the queen.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B3/PP2N1P1/R4RK1 w - - 0 23",
+     "boardT": 657.5,
+     "fen": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B3/PP2N1P1/R4RK1 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qxd5",
+     "t": 666.1
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He might also play Nf6.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B3/PP2N1P1/R4RK1 w - - 0 23",
+     "boardT": 682.5,
+     "fen": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B3/PP2N1P1/R4RK1 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 680.4
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White's rook goes to f3.",
+     "moves": [
+      "Rf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4BR2/PP2N1P1/R5K1 b - - 1 23",
+     "boardT": 697.5,
+     "fen": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4BR2/PP2N1P1/R5K1 b - - 1 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 697.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nf6 is possible, but he sees no point, since it does not attack the rook.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4BR2/PP2N1P1/R5K1 b - - 1 23",
+     "boardT": 697.5,
+     "fen": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4BR2/PP2N1P1/R5K1 b - - 1 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 697.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look around for which pieces can be improved and activated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4BR2/PP2N1P1/R5K1 b - - 1 23",
+     "boardT": 697.5,
+     "fen": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4BR2/PP2N1P1/R5K1 b - - 1 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 697.2
+    }
+   ]
+  }
+ ]
+}

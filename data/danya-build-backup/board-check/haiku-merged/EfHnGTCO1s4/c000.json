@@ -1,0 +1,180 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Keep activating your pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+     "boardT": 47.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 47.1
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He recommends playing d4 here as the set-up he wants.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+     "boardT": 47.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 48.9
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "He has mostly been playing e4 lately, so this d4 setup is a change for him.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+     "boardT": 47.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 50.0
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This is the Queen's Gambit, and Black's reply is a declining defence.",
+     "moves": [
+      "c4",
+      "c6"
+     ],
+     "squares": [
+      "c4",
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardT": 57.5,
+     "fen": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 4,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 57.5
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "After e6 this is the Queen's Gambit Declined, while c6 is a different way of declining.",
+     "moves": [
+      "e6",
+      "c6"
+     ],
+     "squares": [
+      "e6",
+      "c6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardT": 57.5,
+     "fen": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 4,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 57.5
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The c6 and d5 setup with Nc3 is called the Slav.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+     "boardT": 62.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 66.2
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "ideas": []
+  }
+ ]
+}

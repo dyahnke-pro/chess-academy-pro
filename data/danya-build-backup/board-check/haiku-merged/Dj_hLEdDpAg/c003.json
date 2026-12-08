@@ -1,0 +1,409 @@
+{
+ "moments": [
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says Bxc6 is technically not a real threat.",
+     "moves": [
+      "Bxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r2qkbnr/pp2pppp/2n5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+     "boardT": 147.5,
+     "fen": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 147.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Avoid damaging your queenside pawn structure when you have a choice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkbnr/pp2pppp/2n5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+     "boardT": 147.5,
+     "fen": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 147.2
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "A simple reinforcing move takes the sting out of Bxc6.",
+     "moves": [
+      "Bxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/pp2pppp/2n5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+     "boardT": 147.5,
+     "fen": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 147.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Not in a hurry to play e6, so he can afford this kind of move.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkbnr/pp2pppp/2n5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+     "boardT": 147.5,
+     "fen": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 147.2
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Qb6 is an option, but he prefers Qc7.",
+     "moves": [
+      "Qb6",
+      "Qc7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+     "boardT": 162.5,
+     "fen": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 164.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The queen on c7 is a little less vulnerable.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+     "boardT": 162.5,
+     "fen": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 164.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Qc7 puts more pressure on White's e5 pawn.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+     "boardT": 162.5,
+     "fen": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 164.2
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Next move is e6, then work on the kingside.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/ppq1pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 3 6",
+     "boardT": 177.5,
+     "fen": "r3kbnr/ppq1pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 176.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Keep an eye on the e5 pawn.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r3kbnr/ppq1pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 3 6",
+     "boardT": 177.5,
+     "fen": "r3kbnr/ppq1pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 176.0
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The whole reason for Qc7 was to recapture on c6 with the queen.",
+     "moves": [
+      "Qc7",
+      "Bxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "r3kbnr/ppq1pppp/2B5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 6",
+     "boardT": 187.5,
+     "fen": "r3kbnr/pp2pppp/2q5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 183.2
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The point of the setup is recapturing on c6 with the queen.",
+     "moves": [
+      "Qxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r3kbnr/pp2pppp/2q5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 7",
+     "boardT": 182.5,
+     "fen": "r3kbnr/pp2pppp/2q5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qxc6",
+     "t": 187.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black has a great position now.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp2pppp/2q5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 7",
+     "boardT": 187.5,
+     "fen": "r3kbnr/pp2pppp/2q5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 187.8
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Notes the opponent is playing very fast with d4.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp2pppp/2q5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 7",
+     "boardT": 187.5,
+     "fen": "r3kbnr/pp2pppp/2q5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 187.8
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Says Black has basically reached a French on steroids.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+     "boardT": 197.5,
+     "fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 196.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black has a choice here and could play very tactically.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+     "boardT": 197.5,
+     "fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 196.5
+    }
+   ]
+  }
+ ]
+}

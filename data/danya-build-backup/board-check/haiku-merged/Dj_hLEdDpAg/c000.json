@@ -1,0 +1,128 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Announces he will now play the Sicilian Defense.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardT": 17.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 15.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Notes the opponent is rated 1824 and the game is 15+10.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardT": 17.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 15.6
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": []
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Asks how the Accelerated Dragon holds up against this knight move.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+     "boardT": 17.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nf3",
+     "t": 19.9
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": []
+  },
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Calls Nc6 his usual, sort-of-official move in this line.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+     "boardT": 22.5,
+     "fen": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 4,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 23.1
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "ideas": []
+  }
+ ]
+}

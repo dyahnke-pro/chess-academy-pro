@@ -1,0 +1,105 @@
+{
+ "moments": [
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Giving up a rook for a bishop or knight is called an exchange.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 1172.5,
+     "fen": "r3r1k1/ppp2p1p/6p1/8/2B5/4BP1P/Pq3P2/2R2K2 b - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 b - - 1 20",
+     "boardLine": [
+      "Qb2+",
+      "Kf1"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1174.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He sacrificed the exchange in this game and then checkmated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 1172.5,
+     "fen": "r3r1k1/ppp2p1p/6p1/8/2B5/4BP1P/Pq3P2/2R2K2 b - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 b - - 1 20",
+     "boardLine": [
+      "Qb2+",
+      "Kf1"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1174.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "In this position there are several ways to win: trade, promote the pawn, or checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 1172.5,
+     "fen": "r3r1k1/ppp2p1p/6p1/8/2B5/4BP1P/Pq3P2/2R2K2 b - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 b - - 1 20",
+     "boardLine": [
+      "Qb2+",
+      "Kf1"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1174.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not get fixated on material; that is the final lesson of the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 1172.5,
+     "fen": "r3r1k1/ppp2p1p/6p1/8/2B5/4BP1P/Pq3P2/2R2K2 b - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 b - - 1 20",
+     "boardLine": [
+      "Qb2+",
+      "Kf1"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1174.6
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": []
+  }
+ ]
+}

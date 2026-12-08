@@ -1,0 +1,158 @@
+{
+ "moments": [
+  {
+   "i": 148,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The exchange given up on b1 leaves White insufficient compensation.",
+     "moves": [],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1562.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 1564.6
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He won this game convincingly against a strong player.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1562.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 1564.6
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When b3 is played, look for this kind of concept.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1562.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 1564.6
+    }
+   ]
+  },
+  {
+   "i": 149,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Ba3 is a candidate worth considering, possibly winning a rook or the exchange.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1597.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1598.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "e4 would be messy, so he chose the more positional path.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1597.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1598.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Most players would automatically play a6 here.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1597.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1598.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the bishop-a3 idea can also start by taking the bishop first, then playing Bg6, with very similar effect.",
+     "moves": [
+      "Bg6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1597.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1598.9
+    }
+   ]
+  }
+ ]
+}

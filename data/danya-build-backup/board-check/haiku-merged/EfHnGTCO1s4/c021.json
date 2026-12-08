@@ -1,0 +1,267 @@
+{
+ "moments": [
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can play ...b5 to support the c4 pawn with its neighbour.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1nbppp/2p1pn2/8/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w - - 1 9",
+     "boardT": 827.5,
+     "fen": "r1bq1rk1/pp1nbppp/2p1pn2/8/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 5 8",
+     "boardLine": [
+      "e4",
+      "dxc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 828.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "a4 stops ...b5, a typical move the streamer has played before.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1nbppp/2p1pn2/8/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w - - 1 9",
+     "boardT": 827.5,
+     "fen": "r1bq1rk1/pp1nbppp/2p1pn2/8/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 5 8",
+     "boardLine": [
+      "e4",
+      "dxc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 828.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can win the c4 pawn back with Qe2 or Nd2.",
+     "moves": [
+      "Qe2",
+      "Nd2"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1nbppp/2p1pn2/8/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w - - 1 9",
+     "boardT": 827.5,
+     "fen": "r1bq1rk1/pp1nbppp/2p1pn2/8/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 5 8",
+     "boardLine": [
+      "e4",
+      "dxc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 828.5
+    }
+   ]
+  },
+  {
+   "i": 122,
+   "ideas": []
+  },
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black's natural reply is ...b5 to hold c4.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/2p1pn2/8/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 b kq - 0 8",
+     "boardT": 852.5,
+     "fen": "r1bqk2r/pp1nbppp/2p1pn2/8/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 853.0
+    }
+   ]
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "When the opponent spends time on the flank, strike in the centre, because their centre is weak.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2nbppp/2p1pn2/1p6/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w kq - 0 9",
+     "boardT": 867.5,
+     "fen": "r1bqk2r/p2nbppp/2p1pn2/1p6/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4",
+      "b5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 866.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "e5 is not the best move here.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2nbppp/2p1pn2/1p6/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w kq - 0 9",
+     "boardT": 867.5,
+     "fen": "r1bqk2r/p2nbppp/2p1pn2/1p6/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4",
+      "b5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 866.5
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "e5 would help Black's knight get to d5.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2nbppp/2p1pn2/1p2P3/2pP4/2N2NP1/PP3PBP/R1BQ1RK1 b kq - 0 9",
+     "boardT": 877.5,
+     "fen": "r1bqk2r/p2nbppp/2p1pn2/1p2P3/2pP4/2N2NP1/PP3PBP/R1BQ1RK1 b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4",
+      "b5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e5",
+     "t": 880.8
+    }
+   ]
+  },
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "d5 is a nice outpost for Black's knight.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2nbppp/2p1p3/1p1nP3/2pP4/2N2NP1/PP3PBP/R1BQ1RK1 w kq - 1 10",
+     "boardT": 882.5,
+     "fen": "r1bqk2r/p2nbppp/2p1p3/1p1nP3/2pP4/2N2NP1/PP3PBP/R1BQ1RK1 w kq - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4",
+      "b5",
+      "e5",
+      "Nd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 883.5
+    }
+   ]
+  }
+ ]
+}

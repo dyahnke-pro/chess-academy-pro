@@ -1,0 +1,97 @@
+{
+ "moments": [
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "The opponent starts thinking, a little too late.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/R3B1NP/2Q1RP1K/1r6 b - - 3 28",
+     "boardT": 1192.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p3NP/R4P1K/1r6 w - - 0 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1194.0
+    }
+   ]
+  },
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "A quick analysis gives a figure over 1800, which he calls good stuff.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1p4n/R3b1NP/2Q1RP1K/1r6 w - - 0 29",
+     "boardT": 1202.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 70,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1202.3
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": []
+  },
+  {
+   "i": 113,
+   "ideas": []
+  },
+  {
+   "i": 114,
+   "ideas": []
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White takes on d5, the line he wanted to show is d4.",
+     "moves": [
+      "exd5",
+      "d4"
+     ],
+     "squares": [
+      "d5",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp2pppp/2n5/2pp4/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 4",
+     "boardT": 1212.5,
+     "fen": "r1bqkbnr/pp2pppp/2n5/2pp4/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1215.2
+    }
+   ]
+  }
+ ]
+}

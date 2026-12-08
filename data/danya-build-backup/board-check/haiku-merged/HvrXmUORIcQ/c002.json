@@ -1,0 +1,202 @@
+{
+ "moments": [
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He will simply bring the king back to e8.",
+     "moves": [
+      "Ke8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "rnbq1b1r/ppp1kp1p/4pnp1/3pN3/2PP4/2N1P3/PP3PPP/R1BQKB1R b KQ - 1 6",
+     "boardT": 152.5,
+     "fen": "rnbq1b1r/ppp1kp1p/4pnp1/3pN3/2PP4/2N1P3/PP3PPP/R1BQKB1R b KQ - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 152.2
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "After Bg7 the manual castle is only two steps away.",
+     "moves": [
+      "Bg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "fenBank": "rnbq3r/ppp1kpbp/4pnp1/3pN3/2PP4/2N1P3/PP3PPP/R1BQKB1R w KQ - 2 7",
+     "boardT": 152.5,
+     "fen": "rnbq3r/ppp1kpbp/4pnp1/3pN3/2PP4/2N1P3/PP3PPP/R1BQKB1R w KQ - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bg7",
+     "t": 155.8
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rook to f8 is ruled out, since it would block the king's route to f8.",
+     "moves": [
+      "Rf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq3r/ppp1kpbp/4pnp1/3pN3/2PP1P2/2N1P3/PP4PP/R1BQKB1R b KQ - 0 7",
+     "boardT": 162.5,
+     "fen": "rnbq3r/ppp1kpbp/4pnp1/3pN3/2PP1P2/2N1P3/PP4PP/R1BQKB1R b KQ - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 162.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The rook should go to e8 instead.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq3r/ppp1kpbp/4pnp1/3pN3/2PP1P2/2N1P3/PP4PP/R1BQKB1R b KQ - 0 7",
+     "boardT": 162.5,
+     "fen": "rnbq3r/ppp1kpbp/4pnp1/3pN3/2PP1P2/2N1P3/PP4PP/R1BQKB1R b KQ - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 162.5
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Re8 completes the first step of the manual castle.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "rnbqr3/ppp1kpbp/4pnp1/3pN3/2PP1P2/2N1P3/PP4PP/R1BQKB1R w KQ - 1 8",
+     "boardT": 167.5,
+     "fen": "rnbqr3/ppp1kpbp/4pnp1/3pN3/2PP1P2/2N1P3/PP4PP/R1BQKB1R w KQ - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 169.2
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The king reaches f8 for safety.",
+     "moves": [
+      "Kf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "fenBank": "rnbqrk2/ppp2pbp/4pnp1/3pN3/2PP1P2/2N1P3/PP2B1PP/R1BQK2R w KQ - 3 9",
+     "boardT": 172.5,
+     "fen": "rnbqrk2/ppp2pbp/4pnp1/3pN3/2PP1P2/2N1P3/PP2B1PP/R1BQK2R w KQ - 3 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 172.5
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": []
+  }
+ ]
+}

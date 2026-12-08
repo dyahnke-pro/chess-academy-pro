@@ -1,0 +1,206 @@
+{
+ "moments": [
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "Describes the usual route for this knight: first Ne7, then on to g6 or f5.",
+     "moves": [
+      "Ne7",
+      "Ng6",
+      "Nf5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp3ppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R b KQkq - 1 8",
+     "boardT": 287.5,
+     "fen": "r3kbnr/pp3ppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R b KQkq - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 287.0
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The knight's usual final square is f5 here, with g6 as the other option.",
+     "moves": [
+      "Ne7",
+      "Nf5",
+      "Ng6"
+     ],
+     "squares": [
+      "f5",
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+     "boardT": 297.5,
+     "fen": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 15,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Ne7",
+     "t": 303.0
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "In this case Black should play the knight to f5.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 b kq - 3 9",
+     "boardT": 307.5,
+     "fen": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 b kq - 3 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 307.5
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Nf5 puts pressure on White's d4 pawn.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f5"
+      },
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 w kq - 4 10",
+     "boardT": 307.5,
+     "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 w kq - 4 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Nf5",
+     "t": 309.2
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is maybe slightly better here, and with best play White can equalize; not winning.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp3ppp/2q1p3/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 8",
+     "boardT": 312.5,
+     "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 w kq - 4 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 314.2
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls Nbd2 a good move of that kind.",
+     "moves": [
+      "Nbd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+     "boardT": 317.5,
+     "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nbd2",
+     "t": 319.4
+    }
+   ]
+  }
+ ]
+}

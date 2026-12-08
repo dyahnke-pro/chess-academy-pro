@@ -1,0 +1,217 @@
+{
+ "moments": [
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nxg6 looks like desperation.",
+     "moves": [
+      "Nxg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "4r1k1/pb3pb1/4p1N1/1p1q4/3PnPQ1/4B2R/PPr1N1P1/R5K1 b - - 0 25",
+     "boardT": 797.5,
+     "fen": "4r1k1/pb3pb1/4p1N1/1p1q4/3PnPQ1/4B2R/PPr1N1P1/R5K1 b - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 800.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking the knight on g6 is a mistake, because White recaptures with the queen on g6.",
+     "moves": [
+      "fxg6",
+      "Qxg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4p1N1/1p1q4/3PnPQ1/4B2R/PPr1N1P1/R5K1 b - - 0 25",
+     "boardT": 797.5,
+     "fen": "4r1k1/pb3pb1/4p1N1/1p1q4/3PnPQ1/4B2R/PPr1N1P1/R5K1 b - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 800.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Nf6 is a much better move than taking on g6.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4p1N1/1p1q4/3PnPQ1/4B2R/PPr1N1P1/R5K1 b - - 0 25",
+     "boardT": 797.5,
+     "fen": "4r1k1/pb3pb1/4p1N1/1p1q4/3PnPQ1/4B2R/PPr1N1P1/R5K1 b - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 800.0
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nf6 is a paper tiger: it looks dangerous but produces nothing.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardT": 812.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nf6",
+     "t": 826.3
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "The knight on f6 carries no threat of its own.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardT": 812.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nf6",
+     "t": 826.3
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Once Black takes the knight on e2, the threat on g2 is devastating.",
+     "moves": [],
+     "squares": [
+      "e2",
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardT": 827.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 826.3
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "A rook idea on h8 with a check looks dangerous, but Kf8 answers it, so it fails.",
+     "moves": [],
+     "squares": [
+      "h8",
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardT": 827.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 826.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A rook on f8 would make the check deadly, which is a common pattern.",
+     "moves": [],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardT": 827.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 826.3
+    }
+   ]
+  }
+ ]
+}

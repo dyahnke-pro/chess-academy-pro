@@ -1,0 +1,234 @@
+{
+ "moments": [
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The move to play here is d5.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2nbppp/2p1pn2/1p6/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w kq - 0 9",
+     "boardT": 887.5,
+     "fen": "r1bqk2r/p2nbppp/2p1pn2/1p6/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4",
+      "b5",
+      "d5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d5",
+     "t": 885.5
+    }
+   ]
+  },
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "After d5, Black cannot avoid the centre opening up.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2nbppp/2p1pn2/1p1P4/2p1P3/2N2NP1/PP3PBP/R1BQ1RK1 b kq - 0 9",
+     "boardT": 887.5,
+     "fen": "r1bqk2r/p2nbppp/2p1pn2/1p1P4/2p1P3/2N2NP1/PP3PBP/R1BQ1RK1 b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4",
+      "b5",
+      "d5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 889.2
+    }
+   ]
+  },
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The g2 bishop becomes very strong once the centre opens.",
+     "moves": [
+      "exd5"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2nbppp/4pn2/1p1P4/2p5/2N2NP1/PP3PBP/R1BQ1RK1 b kq - 0 10",
+     "boardT": 897.5,
+     "fen": "r1bqk2r/p2nbppp/4pn2/1p1P4/2p5/2N2NP1/PP3PBP/R1BQ1RK1 b kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4",
+      "b5",
+      "d5",
+      "cxd5",
+      "exd5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 897.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's position starts collapsing here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2nbppp/4pn2/1p1P4/2p5/2N2NP1/PP3PBP/R1BQ1RK1 b kq - 0 10",
+     "boardT": 897.5,
+     "fen": "r1bqk2r/p2nbppp/4pn2/1p1P4/2p5/2N2NP1/PP3PBP/R1BQ1RK1 b kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4",
+      "b5",
+      "d5",
+      "cxd5",
+      "exd5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 897.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Be aware of a hanging pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2nbppp/4pn2/1p1P4/2p5/2N2NP1/PP3PBP/R1BQ1RK1 b kq - 0 10",
+     "boardT": 897.5,
+     "fen": "r1bqk2r/p2nbppp/4pn2/1p1P4/2p5/2N2NP1/PP3PBP/R1BQ1RK1 b kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4",
+      "b5",
+      "d5",
+      "cxd5",
+      "exd5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 897.8
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Striking in the centre when the opponent plays on the flank is a guideline, not a law.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2nbppp/2p1pn2/1p6/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w kq - 0 9",
+     "boardT": 912.5,
+     "fen": "r1bqkb1r/pp1n1ppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PP1P/R1BQKB1R w KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 911.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bg2 puts the bishop on the longest diagonal.",
+     "moves": [
+      "Bg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "r1bqk2r/p2nbppp/2p1pn2/1p6/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w kq - 0 9",
+     "boardT": 912.5,
+     "fen": "r1bqkb1r/pp1n1ppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PP1P/R1BQKB1R w KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 911.8
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "moments": [
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "As in a war, you have to deploy your pieces to good squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5",
+     "boardT": 717.5,
+     "fen": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 718.8
+    }
+   ]
+  },
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Both sides are trying to get their pieces onto active squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5",
+     "boardT": 742.5,
+     "fen": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 740.2
+    }
+   ]
+  },
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "g3 is a fianchetto, bringing the bishop to g2.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "g3"
+      }
+     ],
+     "fenBank": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PP1P/R1BQKB1R b KQkq - 0 5",
+     "boardT": 752.5,
+     "fen": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PP1P/R1BQKB1R b KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 753.0
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The bishop on g2 goes onto the long diagonal.",
+     "moves": [
+      "Bg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pp1n1ppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQK2R b KQkq - 2 6",
+     "boardT": 752.5,
+     "fen": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PP1P/R1BQKB1R b KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 756.0
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Castling is the developing move the streamer points to here.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g1"
+      }
+     ],
+     "fenBank": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardT": 757.5,
+     "fen": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 4,
+     "boardRunMargin": 4,
+     "boardsInSpan": 1,
+     "t": 757.5
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The c1 bishop is still on its starting square and must be developed, which he links to b3.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r1bq1rk1/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 5 8",
+     "boardT": 762.5,
+     "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 5 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 763.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "There are two options for the c1 bishop, and he is weighing them.",
+     "moves": [],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 5 8",
+     "boardT": 762.5,
+     "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 5 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 763.0
+    }
+   ]
+  }
+ ]
+}

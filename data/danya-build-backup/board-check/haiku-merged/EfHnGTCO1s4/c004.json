@@ -1,0 +1,279 @@
+{
+ "moments": [
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "g6 is a very weakening move for Black.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB3PBP/R2Q1RK1 w - - 0 13",
+     "boardT": 217.5,
+     "fen": "r2qr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB3PBP/R2Q1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "g6",
+     "t": 222.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Make a couple of general improving moves before playing the pawn break.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB3PBP/R2Q1RK1 w - - 0 13",
+     "boardT": 222.5,
+     "fen": "r2qr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB3PBP/R2Q1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 222.3
+    },
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "The bishop on b2 stores potential energy that turns into kinetic energy later.",
+     "moves": [],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r2qr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB3PBP/R2Q1RK1 w - - 0 13",
+     "boardT": 222.5,
+     "fen": "r2qr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB3PBP/R2Q1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 222.3
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qd2 is a standard connecting move, and he likes it in positions like this.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "r2qr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/R4RK1 b - - 1 13",
+     "boardT": 237.5,
+     "fen": "r2qr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/R4RK1 b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qd2",
+     "t": 236.6
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black puts the rook on c8 to get it behind the queen.",
+     "moves": [
+      "Rc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "2rqr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/R4RK1 w - - 2 14",
+     "boardT": 242.5,
+     "fen": "2rqr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/R4RK1 w - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Rc8",
+     "t": 241.2
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Rd1 prepares the d5 pawn break, and the other rook can go to e1.",
+     "moves": [
+      "Rad1",
+      "d5"
+     ],
+     "squares": [
+      "d1",
+      "d5",
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "2rqr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3R1RK1 b - - 3 14",
+     "boardT": 242.5,
+     "fen": "r2qr1k1/pb1nbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/R4RK1 b - - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 245.4
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qh6 is interesting, but Bf8 chases the queen away, so he does not like it.",
+     "moves": [
+      "Qh6",
+      "Bf8"
+     ],
+     "squares": [
+      "h6",
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "2r1r1k1/pbqnbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3R1RK1 w - - 4 15",
+     "boardT": 257.5,
+     "fen": "2r1r1k1/pbqnbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3R1RK1 w - - 4 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 256.1
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "d5 has to be considered seriously, because the bishop's diagonal is what matters now.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "2r1r1k1/pbqnbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3R1RK1 w - - 4 15",
+     "boardT": 257.5,
+     "fen": "2r1r1k1/pbqnbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3R1RK1 w - - 4 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 256.1
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Be patient: prepare slowly, then attack fast.",
+     "moves": [
+      "Rfe1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "2r1r1k1/pbqnbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 5 15",
+     "boardT": 267.5,
+     "fen": "2r1r1k1/pbqnbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 5 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rfe1",
+     "t": 268.8
+    }
+   ]
+  }
+ ]
+}

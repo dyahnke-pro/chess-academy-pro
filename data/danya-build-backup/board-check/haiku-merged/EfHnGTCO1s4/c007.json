@@ -1,0 +1,187 @@
+{
+ "moments": [
+  {
+   "i": 41,
+   "ideas": []
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Holding the initiative is a skill that matters more the higher you rate.",
+     "moves": [
+      "Rc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "3r2k1/pbrn1p1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/4R1K1 w - - 1 22",
+     "boardT": 402.5,
+     "fen": "2rr2k1/pb1nbp1p/1p1N1np1/1N1p4/8/1P4P1/PB1R1PBP/4R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 405.1
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "His pieces are all kind of loose, and our bishops are great.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r2k1/pbrn1p1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/4R1K1 w - - 1 22",
+     "boardT": 407.5,
+     "fen": "3r2k1/pbrn1p1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/4R1K1 w - - 1 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 405.1
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "We keep the initiative by continuing to activate our pieces.",
+     "moves": [
+      "Re7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "3r2k1/pbrnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 2 22",
+     "boardT": 417.5,
+     "fen": "3r2k1/pbrnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 2 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Re7",
+     "t": 428.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says Re7 is the correct move here.",
+     "moves": [
+      "Re7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e7"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "3r2k1/pbrnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 2 22",
+     "boardT": 417.5,
+     "fen": "3r2k1/pbrnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 2 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Re7",
+     "t": 428.6
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Our pieces are incredibly well placed, but we have to be careful and separate what is really going on.",
+     "moves": [
+      "Re7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "3r2k1/pbrnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 2 22",
+     "boardT": 462.5,
+     "fen": "3r2k1/pbrnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 2 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 461.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He judges that White is about to finish crushing the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3r2k1/pbrnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 2 22",
+     "boardT": 462.5,
+     "fen": "3r2k1/pbrnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 2 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 461.3
+    }
+   ]
+  }
+ ]
+}

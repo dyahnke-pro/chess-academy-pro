@@ -1,0 +1,299 @@
+{
+ "moments": [
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Dislikes h3 followed by Bh5; there is no need to stack there.",
+     "moves": [
+      "h3",
+      "Bh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+     "boardT": 377.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/R2Q1RK1 w kq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 375.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "It may work, but he does not see the point.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+     "boardT": 377.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/R2Q1RK1 w kq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 375.4
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Rc1 does not accomplish much.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardT": 377.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rc1",
+     "t": 390.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Could play ...c4 to close the queenside and make the rook look bad.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardT": 392.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 390.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The drawback of c4 is giving up the pressure on d4.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardT": 392.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 390.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Argues d4 is very well protected, so there is no need to keep pressing it.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "boardCheck": "ok",
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardT": 392.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 390.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Other good moves are available, such as Rc8.",
+     "moves": [
+      "Rc8"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardT": 392.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 390.1
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Castling kingside is also fine.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardT": 412.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 410.4
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "Likes c4 because it is psychologically hard for the opponent to handle.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardT": 412.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 410.4
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Expects the opponent to get frustrated, since the rook on c1 does nothing.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/2P1BN1P/PP1N1PP1/2RQ1RK1 w kq - 0 13",
+     "boardT": 422.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/2P1BN1P/PP1N1PP1/2RQ1RK1 w kq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 422.8
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says Black's typical plan in this structure is well known to viewers.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 w kq - 6 11",
+     "boardT": 427.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/2P1BN1P/PP1N1PP1/2RQ1RK1 w kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 428.0
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": []
+  }
+ ]
+}

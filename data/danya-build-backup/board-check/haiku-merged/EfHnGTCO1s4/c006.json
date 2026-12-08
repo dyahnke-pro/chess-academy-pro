@@ -1,0 +1,232 @@
+{
+ "moments": [
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Nb5 goes after the king and opens the bishop on b2.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardT": 342.5,
+     "fen": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nb5",
+     "t": 350.9
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black can also answer with Nxe4, taking the knight on e4.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardT": 352.5,
+     "fen": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 350.9
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black's Qc2 looks nasty, but White has a prepared answer to it.",
+     "moves": [
+      "Qc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "2rr2k1/pb1nbp1p/1p3np1/1N1p4/4N3/1P4P1/PBqQ1PBP/3RR1K1 w - - 2 19",
+     "boardT": 367.5,
+     "fen": "2rr2k1/pb1nbp1p/1p3np1/1N1p4/4N3/1P4P1/PBqQ1PBP/3RR1K1 w - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qc2",
+     "t": 368.9
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nd6 is simple, and Black's queen move does not threaten anything against our queen.",
+     "moves": [
+      "Nd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d6"
+      }
+     ],
+     "fenBank": "2rr2k1/pb1nbp1p/1p1N1np1/1N1p4/8/1P4P1/PBqQ1PBP/3RR1K1 b - - 3 19",
+     "boardT": 382.5,
+     "fen": "2rr2k1/pb1nbp1p/1p1N1np1/1N1p4/8/1P4P1/PBqQ1PBP/3RR1K1 b - - 3 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 381.9
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Trading queens may look good for Black on the surface.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rr2k1/pb1nbp1p/1p1N1np1/1N1p4/8/1P4P1/PBqQ1PBP/3RR1K1 b - - 3 19",
+     "boardT": 382.5,
+     "fen": "2rr2k1/pb1nbp1p/1p1N1np1/1N1p4/8/1P4P1/PBqQ1PBP/3RR1K1 b - - 3 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 381.9
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "The queen trade on d2 is good for Black.",
+     "moves": [
+      "Qxd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "2rr2k1/pb1nbp1p/1p1N1np1/1N1p4/8/1P4P1/PB1q1PBP/3RR1K1 w - - 0 20",
+     "boardT": 387.5,
+     "fen": "2rr2k1/pb1nbp1p/1p1N1np1/1N1p4/8/1P4P1/PB1q1PBP/3RR1K1 w - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Qxd2",
+     "t": 389.9
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Even without the queens, our pieces are strong enough to keep the pressure on.",
+     "moves": [
+      "Rxd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "2rr2k1/pb1nbp1p/1p1N1np1/1N1p4/8/1P4P1/PB1R1PBP/4R1K1 b - - 0 20",
+     "boardT": 392.5,
+     "fen": "2rr2k1/pb1nbp1p/1p1N1np1/1N1p4/8/1P4P1/PBqQ1PBP/3RR1K1 b - - 3 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 393.5
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": []
+  }
+ ]
+}

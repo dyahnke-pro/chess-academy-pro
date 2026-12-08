@@ -1,0 +1,226 @@
+{
+ "moments": [
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should take on c4.",
+     "moves": [
+      "dxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp3pbp/4pnp1/3pN2P/2PP1P2/2N5/PP2B1P1/R1BQ1RK1 b - - 0 12",
+     "boardT": 252.5,
+     "fen": "rnbqr1k1/pp3pbp/4pnp1/3pN2P/2PP1P2/2N5/PP2B1P1/R1BQ1RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 251.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Viewers usually say no to such questions, but taking on c4 is the right answer.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pbp/4pnp1/3pN2P/2PP1P2/2N5/PP2B1P1/R1BQ1RK1 b - - 0 12",
+     "boardT": 252.5,
+     "fen": "rnbqr1k1/pp3pbp/4pnp1/3pN2P/2PP1P2/2N5/PP2B1P1/R1BQ1RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 251.2
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Opening the centre here is a good idea.",
+     "moves": [],
+     "squares": [
+      "d4",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pbp/4pnp1/3pN2P/2PP1P2/2N5/PP2B1P1/R1BQ1RK1 b - - 0 12",
+     "boardT": 267.5,
+     "fen": "rnbqr1k1/pp3pbp/4pnp1/3pN2P/2PP1P2/2N5/PP2B1P1/R1BQ1RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 265.8
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White is left with an isolated queen pawn on d4.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp3pbp/4pnp1/4N2P/2pP1P2/2N5/PP2B1P1/R1BQ1RK1 w - - 0 13",
+     "boardT": 282.5,
+     "fen": "rnbqr1k1/pp3pbp/4pnp1/4N2P/2pP1P2/2N5/PP2B1P1/R1BQ1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 281.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The queen pressures the d4 pawn, which he calls the best of all options.",
+     "moves": [],
+     "squares": [
+      "d4",
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp3pbp/4pnp1/4N2P/2pP1P2/2N5/PP2B1P1/R1BQ1RK1 w - - 0 13",
+     "boardT": 282.5,
+     "fen": "rnbqr1k1/pp3pbp/4pnp1/4N2P/2pP1P2/2N5/PP2B1P1/R1BQ1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 281.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Taking on c4 has no downside, since it takes away an option from White.",
+     "moves": [
+      "dxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pbp/4pnp1/4N2P/2pP1P2/2N5/PP2B1P1/R1BQ1RK1 w - - 0 13",
+     "boardT": 287.5,
+     "fen": "rnbqr1k1/pp3pbp/4pnp1/2ppN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 w - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 281.0
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black played c5 in order to open up the centre.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pbp/4pnp1/4N2P/2pP1P2/2N5/PP2B1P1/R1BQ1RK1 w - - 0 13",
+     "boardT": 282.5,
+     "fen": "rnbqr1k1/pp3pbp/4pnp1/4N2P/2pP1P2/2N5/PP2B1P1/R1BQ1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 281.0
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": []
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Opening the centre makes it harder for White to focus his attention on the kingside.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pb1/4pnp1/4N3/2pP1P2/2N5/PP2B1P1/R1BQ1RK1 w - - 0 14",
+     "boardT": 292.5,
+     "fen": "rnbqr1k1/pp3pb1/4pnp1/4N3/2pP1P2/2N5/PP2B1P1/R1BQ1RK1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 295.0
+    }
+   ]
+  }
+ ]
+}

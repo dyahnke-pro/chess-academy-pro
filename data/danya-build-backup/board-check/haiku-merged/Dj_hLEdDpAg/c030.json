@@ -1,0 +1,166 @@
+{
+ "moments": [
+  {
+   "i": 152,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black wins a pawn, wrecks White's kingside structure, and then doubles rooks deep in White's camp.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1702.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/b1P1BN1P/5PP1/2RQRNK1 w - - 5 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1701.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Taking on d4 with the bishop is his candidate, though he had hoped for f4 instead.",
+     "moves": [
+      "Bxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1702.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/b1P1BN1P/5PP1/2RQRNK1 w - - 5 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1701.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's kingside is ruined, so whatever the rook does, White loses material.",
+     "moves": [],
+     "squares": [
+      "h3",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1702.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/b1P1BN1P/5PP1/2RQRNK1 w - - 5 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1701.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White's rook goes to b1, Black takes there, and then Bxf3 wins another pawn.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1702.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/b1P1BN1P/5PP1/2RQRNK1 w - - 5 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1701.9
+    }
+   ]
+  },
+  {
+   "i": 153,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He sees a mating idea: the queen is blocked by its own d-pawn, and a knight check on f3 can decide the game.",
+     "moves": [
+      "Nf3+"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h4"
+      }
+     ],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1737.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb1P1n/4B1NP/R1Q1RP1K/1r6 b - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardLine": [
+      "f4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1736.3
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He has seen this exact kind of mate in real games.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1737.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb1P1n/4B1NP/R1Q1RP1K/1r6 b - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardLine": [
+      "f4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1736.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "moments": [
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If White takes on f5, Black must recapture because of a fork threat on e7.",
+     "moves": [
+      "Nxf5"
+     ],
+     "squares": [
+      "f5",
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 w - - 3 23",
+     "boardT": 847.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 w - - 3 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 849.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The threat of Rb1 afterwards is utterly devastating.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 w - - 3 23",
+     "boardT": 847.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 w - - 3 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 849.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the knight has done its job.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 w - - 3 23",
+     "boardT": 847.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 w - - 3 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 849.8
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says the knight has done its job and can delegate the rest.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1Bb1P/R3RPP1/3Q1NK1 w - - 0 21",
+     "boardT": 857.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 w - - 3 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 859.0
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": []
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's Kg2 loses immediately; the opponent does not even take the knight.",
+     "moves": [
+      "Kg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RPK1/3Q4 b - - 4 23",
+     "boardT": 867.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RPK1/3Q4 b - - 4 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 868.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight h4 check looks like the fastest win.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RPK1/3Q4 b - - 4 23",
+     "boardT": 867.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RPK1/3Q4 b - - 4 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 868.5
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Could take the pawn on f3 instead.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/1rb1BPNP/R3RPK1/3Q4 w - - 5 24",
+     "boardT": 882.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/1rb1BPNP/R3RPK1/3Q4 w - - 5 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 881.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Prefers Rb1 first, calling it maximally flexible.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/1rb1BPNP/R3RPK1/3Q4 w - - 5 24",
+     "boardT": 882.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/1rb1BPNP/R3RPK1/3Q4 w - - 5 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 881.2
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "moments": [
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He did not spend much time in recovery: he castled by hand straightforwardly and got a little lucky.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardT": 962.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PP4r1/R5K1 w - - 0 27",
+     "boardLine": [
+      "Kf1",
+      "Qc4+",
+      "Qe2",
+      "Rxe2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 977.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White's b3 would be very nasty, because the bishop comes to a3.",
+     "moves": [
+      "b3",
+      "Ba3"
+     ],
+     "squares": [
+      "b3",
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardT": 962.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PP4r1/R5K1 w - - 0 27",
+     "boardLine": [
+      "Kf1",
+      "Qc4+",
+      "Qe2",
+      "Rxe2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 977.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Re8 would lose the queen to the bishop from a3.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardT": 962.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PP4r1/R5K1 w - - 0 27",
+     "boardLine": [
+      "Kf1",
+      "Qc4+",
+      "Qe2",
+      "Rxe2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 977.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Here he would probably have played Nbd7 and then walked the king out.",
+     "moves": [
+      "Nbd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardT": 962.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PP4r1/R5K1 w - - 0 27",
+     "boardLine": [
+      "Kf1",
+      "Qc4+",
+      "Qe2",
+      "Rxe2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 977.8
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black plays c5 immediately to contest the centre, then trades everything and plays Nc6 to pound the centre.",
+     "moves": [
+      "c5",
+      "Nc6"
+     ],
+     "squares": [
+      "c5",
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardT": 1012.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 1010.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is down a bunch of tempi, but it is still fine.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardT": 1012.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 1010.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls a bishop move on e3 passive, and Qd3 a very nice move for White.",
+     "moves": [
+      "Qd3"
+     ],
+     "squares": [
+      "e3",
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardT": 1012.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 1010.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "At this point he thinks White is worse.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardT": 1012.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 1010.2
+    }
+   ]
+  }
+ ]
+}

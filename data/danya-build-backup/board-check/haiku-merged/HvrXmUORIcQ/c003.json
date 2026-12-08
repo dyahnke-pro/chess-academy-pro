@@ -1,0 +1,359 @@
+{
+ "moments": [
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The king goes all the way to g8.",
+     "moves": [
+      "Kg8"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g8"
+      }
+     ],
+     "fenBank": "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P2/2N1P3/PP2B1PP/R1BQ1RK1 w - - 5 10",
+     "boardT": 177.5,
+     "fen": "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P2/2N1P3/PP2B1PP/R1BQ1RK1 w - - 5 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 178.2
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Step two: Black has spent tempi and now must act in the centre and finish development.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 10",
+     "boardT": 197.5,
+     "fen": "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 197.8
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's pawn construction looks pretty but is flimsy and must be broken up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 10",
+     "boardT": 197.5,
+     "fen": "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 197.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "If Black does nothing, White gets total positional domination.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 10",
+     "boardT": 197.5,
+     "fen": "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 197.8
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He played this same c5 break in his last speedrun.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 10",
+     "boardT": 197.5,
+     "fen": "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 197.8
+    },
+    {
+     "kind": "pawn-break",
+     "about": "try",
+     "text": "The c5 pawn break is the answer he chooses.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 10",
+     "boardT": 197.5,
+     "fen": "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 197.8
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should break up White's centre as quickly as possible, starting with c5.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp3pbp/4pnp1/2ppN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 w - - 0 11",
+     "boardT": 212.5,
+     "fen": "rnbqr1k1/pp3pbp/4pnp1/2ppN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "c5",
+     "t": 223.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is making progress on the kingside, so Black has no time to waste.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pbp/4pnp1/2ppN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 w - - 0 11",
+     "boardT": 222.5,
+     "fen": "rnbqr1k1/pp3pbp/4pnp1/2ppN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 223.0
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "White's h5 is not dangerous.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pbp/4pnp1/2ppN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 w - - 0 11",
+     "boardT": 222.5,
+     "fen": "rnbqr1k1/pp3pbp/4pnp1/2ppN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 223.0
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "White's h5 is not a real threat, and the structure is very solid.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5",
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp3pbp/4pnp1/2ppN2P/2PP1P2/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 11",
+     "boardT": 237.5,
+     "fen": "rnbqr1k1/pp3pbp/4pnp1/2ppN2P/2PP1P2/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 236.2
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If White captures hxg6, Black just recaptures with the h-pawn.",
+     "moves": [
+      "hxg6",
+      "hxg6"
+     ],
+     "squares": [
+      "g6",
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pbp/4pnp1/2ppN2P/2PP1P2/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 11",
+     "boardT": 237.5,
+     "fen": "rnbqr1k1/pp3pbp/4pnp1/2ppN2P/2PP1P2/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 236.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black should begin by capturing on d4.",
+     "moves": [
+      "cxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pbp/4pnp1/2ppN2P/2PP1P2/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 11",
+     "boardT": 237.5,
+     "fen": "rnbqr1k1/pp3pbp/4pnp1/2ppN2P/2PP1P2/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 236.2
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black takes on d4 with the c-pawn.",
+     "moves": [
+      "cxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp3pbp/4pnp1/3pN2P/2Pp1P2/2N1P3/PP2B1P1/R1BQ1RK1 w - - 0 12",
+     "boardT": 242.5,
+     "fen": "rnbqr1k1/pp3pbp/4pnp1/3pN2P/2Pp1P2/2N1P3/PP2B1P1/R1BQ1RK1 w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 242.5
+    }
+   ]
+  }
+ ]
+}

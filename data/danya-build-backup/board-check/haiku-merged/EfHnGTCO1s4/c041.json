@@ -1,0 +1,89 @@
+{
+ "moments": [
+  {
+   "i": 217,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Judgement decides whether a pin is dangerous; a pawn protecting the pinned piece is the first thing to check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardT": 1802.5,
+     "fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/5N1P/PP2PPP1/RNBQKB1R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "Nf3",
+      "Nf6",
+      "h3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1804.6
+    }
+   ]
+  },
+  {
+   "i": 218,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A pin on a piece with no pawn behind it is far more dangerous, because pressure on that piece is hard to meet.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardT": 1832.5,
+     "fen": "rn1qkb1r/pp2pppp/2p2n2/3p4/2PP2b1/4PN2/PP3PPP/RNBQKB1R w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "Nf3",
+      "Nf6",
+      "e3",
+      "Bg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1832.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When a pawn protects the pinned piece, you should not be too scared of the pin.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardT": 1832.5,
+     "fen": "rn1qkb1r/pp2pppp/2p2n2/3p4/2PP2b1/4PN2/PP3PPP/RNBQKB1R w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "Nf3",
+      "Nf6",
+      "e3",
+      "Bg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1832.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "moments": [
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "Says White has to know the idea of Nc3.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1b1kbnr/pp3ppp/2n5/3qp3/3P4/5N2/PP3PPP/RNBQKB1R w KQkq - 0 7",
+     "boardT": 1257.5,
+     "fen": "r1b1kbnr/pp3ppp/2n5/3qp3/3P4/5N2/PP3PPP/RNBQKB1R w KQkq - 0 7",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1258.2
+    }
+   ]
+  },
+  {
+   "i": 123,
+   "ideas": []
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The typical sequence is Bb4, then Bd2.",
+     "moves": [
+      "Bb4",
+      "Bd2"
+     ],
+     "squares": [
+      "b4",
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp3ppp/2n5/3qp3/1b1P4/2N2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
+     "boardT": 1262.5,
+     "fen": "r1b1k1nr/pp3ppp/2n5/3qp3/1b1P4/2N2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 1261.5
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Expects trades to follow.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp3ppp/2n5/3qp3/1b1P4/2N2N2/PP1B1PPP/R2QKB1R b KQkq - 3 8",
+     "boardT": 1262.5,
+     "fen": "r1b1k1nr/pp3ppp/2n5/3qp3/1b1P4/2N2N2/PP1B1PPP/R2QKB1R b KQkq - 3 8",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 1263.8
+    }
+   ]
+  },
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Next comes e4.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp3ppp/2n5/3qp3/3P4/2B2N2/PP3PPP/R2QKB1R b KQkq - 0 9",
+     "boardT": 1267.5,
+     "fen": "r1b1k1nr/pp3ppp/2n5/3qp3/3P4/2B2N2/PP3PPP/R2QKB1R b KQkq - 0 9",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 58,
+     "t": 1265.8
+    }
+   ]
+  },
+  {
+   "i": 127,
+   "ideas": []
+  }
+ ]
+}

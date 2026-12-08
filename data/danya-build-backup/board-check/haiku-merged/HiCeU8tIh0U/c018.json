@@ -1,0 +1,102 @@
+{
+ "moments": [
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Force yourself to attack in the areas you struggle with, because avoiding them stops improvement.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 992.5,
+     "fen": "r2qr1k1/ppp2pbp/6p1/8/2BP4/4BK1P/P4PP1/R2R4 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qr1k1/ppp2pbp/6p1/8/2BP4/4Bb1P/P3KPP1/R2R4 w - - 0 17",
+     "boardLine": [
+      "Kxf3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 993.1
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Beginners should not develop big complexes or weaknesses in their play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 992.5,
+     "fen": "r2qr1k1/ppp2pbp/6p1/8/2BP4/4BK1P/P4PP1/R2R4 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qr1k1/ppp2pbp/6p1/8/2BP4/4Bb1P/P3KPP1/R2R4 w - - 0 17",
+     "boardLine": [
+      "Kxf3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 993.1
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Long-term weaknesses from avoiding an area are very hard to fix later.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 1017.5,
+     "fen": "r2qr1k1/ppp2pbp/6p1/8/2BP4/4BK1P/P4PP1/R2R4 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qr1k1/ppp2pbp/6p1/8/2BP4/4Bb1P/P3KPP1/R2R4 w - - 0 17",
+     "boardLine": [
+      "Kxf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1023.4
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Face your fears in the areas you avoid, on the board and off it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 1017.5,
+     "fen": "r2qr1k1/ppp2pbp/6p1/8/2BP4/4BK1P/P4PP1/R2R4 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qr1k1/ppp2pbp/6p1/8/2BP4/4Bb1P/P3KPP1/R2R4 w - - 0 17",
+     "boardLine": [
+      "Kxf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1023.4
+    }
+   ]
+  }
+ ]
+}

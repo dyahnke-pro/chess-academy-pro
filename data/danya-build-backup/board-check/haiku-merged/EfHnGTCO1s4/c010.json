@@ -1,0 +1,81 @@
+{
+ "moments": [
+  {
+   "i": 57,
+   "ideas": []
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "f4 starts the pawn push on the kingside.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1pbr2p1/3p4/3R1P1P/1P4P1/P2R2B1/6K1 b - - 0 29",
+     "boardT": 562.5,
+     "fen": "3r4/p4k1p/1pbr2p1/3p4/3R1P1P/1P4P1/P2R2B1/6K1 b - - 0 29",
+     "boardCheck": "unreadable",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 73,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 562.6,
+     "boardEye": "unsure",
+     "boardWhy": "by eye: unsure"
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": []
+  },
+  {
+   "i": 60,
+   "ideas": []
+  },
+  {
+   "i": 61,
+   "ideas": []
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "g4 extends the kingside pawns.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "3r4/7p/1pbrk1p1/p2p4/3R1PPP/1P6/P2R1KB1/8 b - - 0 31",
+     "boardT": 567.5,
+     "fen": "4r3/6kp/1pbr4/p2p1BP1/3R3P/1P4K1/P2R4/8 b - - 2 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 75,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 565.6,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

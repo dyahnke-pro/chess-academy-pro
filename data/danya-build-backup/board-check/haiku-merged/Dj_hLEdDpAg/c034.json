@@ -1,0 +1,107 @@
+{
+ "moments": [
+  {
+   "i": 160,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "After c4, White has wasted a move, so capturing on a4 is preferred over the automatic a6.",
+     "moves": [
+      "c4",
+      "bxa4"
+     ],
+     "squares": [
+      "c4",
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1987.5,
+     "fen": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 b kq - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1976.6
+    }
+   ]
+  },
+  {
+   "i": 161,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Taking on a4 opens the b-file, and then the rook can come to that file.",
+     "moves": [
+      "bxa4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 2012.5,
+     "fen": "r3k2r/p3bppp/2q1p3/3pPn1b/p1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 w kq - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2010.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "At this level you will often find yourself violating textbook principles, so judge each case on its position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 2012.5,
+     "fen": "r3k2r/p3bppp/2q1p3/3pPn1b/p1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 w kq - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2010.9
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The rook is very cramped while the queen stands on d1.",
+     "moves": [],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 2012.5,
+     "fen": "r3k2r/p3bppp/2q1p3/3pPn1b/p1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 w kq - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2010.9
+    }
+   ]
+  }
+ ]
+}

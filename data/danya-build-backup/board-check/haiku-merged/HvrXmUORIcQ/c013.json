@@ -1,0 +1,199 @@
+{
+ "moments": [
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A line starts with a rook sacrifice on h8: if the knight moves anywhere but e7, Black takes the queen, and after the check the king goes to f8.",
+     "moves": [
+      "Rh8"
+     ],
+     "squares": [
+      "h8",
+      "f8",
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardT": 852.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 851.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White then takes Black's queen, Black's knight takes White's queen back.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardT": 852.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 851.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Try to visualise the lines in your mind; work through each move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardT": 852.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 851.9
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Don't be afraid to visualise lines; trying helps.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardT": 877.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 50,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 877.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is already up a piece, and will be up a piece after the next move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardT": 877.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 50,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 877.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The rook check gives up a rook, so the pawns at the end of the line do not matter.",
+     "moves": [],
+     "squares": [
+      "h8"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardT": 877.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 50,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 877.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White's position is lost.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardT": 877.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 50,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 877.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He notes the opponent might run out of time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardT": 877.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 50,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 877.6
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "moments": [
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The ideal plan is pushing the queenside pawns, b5, a5, b4, for a very dangerous attack.",
+     "moves": [
+      "b5",
+      "a5",
+      "b4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/R2Q1RK1 w kq - 1 12",
+     "boardT": 437.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/2P1BN1P/PP1N1PP1/2RQ1RK1 w kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 436.2
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White's b3 basically helps Black's queenside attack.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardT": 447.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 445.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Thinks there may be a way to win the exchange, perhaps material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardT": 447.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 445.3
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "b5 is the typical choice; winning material is possible but he doubts it is worth it.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardT": 462.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 461.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop to a3 is a common idea when White plays b3 in these positions.",
+     "moves": [
+      "Ba3",
+      "b3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardT": 462.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 461.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If the rook goes to c2, the other bishop can drop back to g6.",
+     "moves": [
+      "Rc2",
+      "Bg6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardT": 462.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 461.5
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The rook is essentially trapped, so it is hard for White to stop Black winning the exchange.",
+     "moves": [],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardT": 482.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 484.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Calls the idea a bit gimmicky.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardT": 482.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 484.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says some tactical details may not favour Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardT": 482.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 484.4
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": []
+  }
+ ]
+}

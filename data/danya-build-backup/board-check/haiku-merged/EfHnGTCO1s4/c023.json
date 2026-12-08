@@ -1,0 +1,196 @@
+{
+ "moments": [
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Rather than move the attacked knight, the streamer considers capturing on e6 to counterattack.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1nbppp/2p1pn2/8/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w - - 1 9",
+     "boardT": 942.5,
+     "fen": "r1bqk2r/p2nbppp/2p1Pn2/8/1pp1P3/2N2NP1/PP3PBP/R1BQ1RK1 b kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4",
+      "b5",
+      "d5",
+      "b4",
+      "dxe6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 942.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Leaving the knight on c3 and playing Nd4 looks like giving the knight away, which he rejects.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "c3",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/pp1nbppp/2p1pn2/8/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w - - 1 9",
+     "boardT": 942.5,
+     "fen": "r1bqk2r/p2nbppp/2p1Pn2/8/1pp1P3/2N2NP1/PP3PBP/R1BQ1RK1 b kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4",
+      "b5",
+      "d5",
+      "b4",
+      "dxe6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 942.3
+    }
+   ]
+  },
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Nxc6 takes a pawn and attacks the queen, a sacrifice for an attack.",
+     "moves": [
+      "Nxc6"
+     ],
+     "squares": [
+      "c6",
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1nbppp/2p1pn2/8/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w - - 1 9",
+     "boardT": 962.5,
+     "fen": "r1bqk2r/p2nb1pp/2p1pn2/8/2pNP3/2p3P1/PP3PBP/R1BQ1RK1 w kq - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4",
+      "b5",
+      "d5",
+      "b4",
+      "dxe6",
+      "fxe6",
+      "Nd4",
+      "bxc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 964.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Compensation is what you get back for a sacrificed piece, such as an attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1nbppp/2p1pn2/8/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w - - 1 9",
+     "boardT": 962.5,
+     "fen": "r1bqk2r/p2nb1pp/2p1pn2/8/2pNP3/2p3P1/PP3PBP/R1BQ1RK1 w kq - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4",
+      "b5",
+      "d5",
+      "b4",
+      "dxe6",
+      "fxe6",
+      "Nd4",
+      "bxc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 964.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Knight takes e6 would be very strong.",
+     "moves": [
+      "Nxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/pp1nbppp/2p1pn2/8/2pPP3/2N2NP1/PP3PBP/R1BQ1RK1 w - - 1 9",
+     "boardT": 962.5,
+     "fen": "r1bqk2r/p2nb1pp/2p1pn2/8/2pNP3/2p3P1/PP3PBP/R1BQ1RK1 w kq - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 4 7",
+     "boardLine": [
+      "dxc4",
+      "e4",
+      "b5",
+      "d5",
+      "b4",
+      "dxe6",
+      "fxe6",
+      "Nd4",
+      "bxc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 964.0
+    }
+   ]
+  },
+  {
+   "i": 134,
+   "ideas": []
+  },
+  {
+   "i": 135,
+   "ideas": []
+  }
+ ]
+}

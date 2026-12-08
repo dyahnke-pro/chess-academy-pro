@@ -1,0 +1,230 @@
+{
+ "moments": [
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He points out White's knight on f3.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r1bq1rk1/ppp2pbp/6p1/4p3/2B5/2PPBN2/P3KPPP/R6R w - - 1 13",
+     "boardT": 192.5,
+     "fen": "r1bqk2r/ppp2pbp/6p1/3np3/2B5/2NPBN2/PP2KPPP/R6R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 192.8
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He suggests taking the knight next.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r1bq1rk1/ppp2pbp/6p1/4p3/2BP4/2P1BN2/P3KPPP/R6R b - - 0 13",
+     "boardT": 197.5,
+     "fen": "r1bq1rk1/ppp2pbp/6p1/4p3/2B5/2PPBN2/P3KPPP/R6R w - - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 199.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Even when up material, you still need to develop your pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2pbp/6p1/4p3/2BP4/2P1BN2/P3KPPP/R6R b - - 0 13",
+     "boardT": 197.5,
+     "fen": "r1bq1rk1/ppp2pbp/6p1/4p3/2B5/2PPBN2/P3KPPP/R6R w - - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 199.9
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Forgetting to develop is a mistake even after winning a queen.",
+     "moves": [
+      "exd4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2pbp/6p1/8/2Bp4/2P1BN2/P3KPPP/R6R w - - 0 14",
+     "boardT": 207.5,
+     "fen": "r1bq1rk1/ppp2pbp/6p1/8/2Bp4/2P1BN2/P3KPPP/R6R w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "exd4",
+     "t": 208.2
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says White would still get checkmated here.",
+     "moves": [
+      "cxd4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2pbp/6p1/8/2BP4/4BN2/P3KPPP/R6R b - - 0 14",
+     "boardT": 217.5,
+     "fen": "r1bq1rk1/ppp2pbp/6p1/8/2BP4/4BN2/P3KPPP/R6R b - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 217.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "After a capture, check which files have opened up as a result.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2pbp/6p1/8/2BP4/4BN2/P3KPPP/R6R b - - 0 14",
+     "boardT": 217.5,
+     "fen": "r1bq1rk1/ppp2pbp/6p1/8/2BP4/4BN2/P3KPPP/R6R b - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 217.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When White captures, that capture opens lines that help Black.",
+     "moves": [
+      "cxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/ppp2pbp/6p1/8/2BP4/4BN2/P3KPPP/R6R b - - 0 14",
+     "boardT": 217.5,
+     "fen": "r1bq1rk1/ppp2pbp/6p1/8/2BP4/4BN2/P3KPPP/R6R b - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 217.2
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks whether Black can occupy the open files with a rook.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "r1bqr1k1/ppp2pbp/6p1/8/2BP4/4BN2/P3KPPP/R6R w - - 1 15",
+     "boardT": 227.5,
+     "fen": "r1bqr1k1/ppp2pbp/6p1/8/2BP4/4BN2/P3KPPP/R6R w - - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Re8",
+     "t": 226.1
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": []
+  }
+ ]
+}

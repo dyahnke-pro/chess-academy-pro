@@ -1,0 +1,145 @@
+{
+ "moments": [
+  {
+   "i": 156,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A sacrifice that looks like a dead end still leads to a forced mate; once the rook takes on g8 it is the Arabian mate pattern.",
+     "moves": [
+      "Rxg8"
+     ],
+     "squares": [
+      "g8",
+      "h8"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1847.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 36,
+     "t": 1839.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Says the difference from the knight f6 version is that Black has the h8 square.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "h8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1847.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 36,
+     "t": 1839.2
+    }
+   ]
+  },
+  {
+   "i": 157,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Knowing mating patterns really helps in games like this.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1872.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 29,
+     "t": 1873.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rook to a3 is impossible here, because the other rook must keep guarding f3.",
+     "moves": [
+      "Ra3"
+     ],
+     "squares": [
+      "a3",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1872.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 29,
+     "t": 1873.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Rook to b2 wins the queen, and if the queen moves, the rook takes f2 as mate.",
+     "moves": [
+      "Rb2",
+      "Rxf2#"
+     ],
+     "squares": [
+      "b2",
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1872.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 29,
+     "t": 1873.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Once the queen is won, the rest of the game is simple.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1872.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 29,
+     "t": 1873.6
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "In this mating pattern the rook covers the h1 square.",
+     "moves": [],
+     "squares": [
+      "h1"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1872.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 29,
+     "t": 1873.6
+    }
+   ]
+  }
+ ]
+}

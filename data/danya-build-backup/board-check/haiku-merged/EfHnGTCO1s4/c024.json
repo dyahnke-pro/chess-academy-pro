@@ -1,0 +1,116 @@
+{
+ "moments": [
+  {
+   "i": 136,
+   "ideas": []
+  },
+  {
+   "i": 137,
+   "ideas": []
+  },
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "In the actual game the bishop went to b2.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1nbppp/2p1pn2/3p4/2PP4/1PN2NP1/P3PPBP/R1BQ1RK1 b - - 0 8",
+     "boardT": 1002.5,
+     "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p4/2PP4/1PN2NP1/P3PPBP/R1BQ1RK1 b - - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1004.2
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The plan is e4 to remove Black's d5 pawn, then d5 to open the b2 bishop.",
+     "moves": [
+      "e4",
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      },
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r1bqr1k1/pp1nbppp/2p1pn2/3p4/2PP4/1PN2NP1/PB2PPBP/R2Q1RK1 b - - 2 9",
+     "boardT": 1012.5,
+     "fen": "r1bqr1k1/pp1nbppp/2p1pn2/3p4/2PP4/1PN2NP1/PB2PPBP/R2Q1RK1 b - - 2 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1014.0
+    }
+   ]
+  },
+  {
+   "i": 140,
+   "ideas": []
+  },
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Nd2 is the next move, to prepare e4.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p2nbppp/1pp1pn2/3p4/2PP4/1PN2NP1/PB2PPBP/R2Q1RK1 w - - 0 10",
+     "boardT": 1037.5,
+     "fen": "r1bqr1k1/pp1nbppp/2p1pn2/3p4/2PP4/1PN2NP1/PB2PPBP/R2Q1RK1 b - - 2 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1040.0
+    }
+   ]
+  }
+ ]
+}

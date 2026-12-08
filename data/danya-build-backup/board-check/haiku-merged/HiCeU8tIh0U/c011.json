@@ -1,0 +1,132 @@
+{
+ "moments": [
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Completing your development is totally fine.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 567.5,
+     "fen": "r1bqkb1r/pp1p1p1p/2p2np1/4p3/2B1P3/3PB3/PP2KPPP/RN4NR w kq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PB3/PP2KPPP/RN4NR b kq - 0 8",
+     "boardLine": [
+      "c6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 569.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Preparing d5 with a pawn is sensible, though not necessary.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 567.5,
+     "fen": "r1bqkb1r/pp1p1p1p/2p2np1/4p3/2B1P3/3PB3/PP2KPPP/RN4NR w kq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PB3/PP2KPPP/RN4NR b kq - 0 8",
+     "boardLine": [
+      "c6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 569.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Knight to f3, fianchettoing the bishop and knight to c3 are all development moves.",
+     "moves": [
+      "Nf3",
+      "g6",
+      "Nc3"
+     ],
+     "squares": [
+      "f3",
+      "g7",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 567.5,
+     "fen": "r1bqkb1r/pp1p1p1p/2p2np1/4p3/2B1P3/3PB3/PP2KPPP/RN4NR w kq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/pppp1p1p/5np1/4p3/2B1P3/3PB3/PP2KPPP/RN4NR b kq - 0 8",
+     "boardLine": [
+      "c6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 569.6
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Whether to trade when up material depends on the position; it is about 50-50.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 597.5,
+     "fen": "r1bqk2r/ppp2pbp/6p1/3np3/2B5/2NPBN2/PP2KPPP/R6R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 599.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "There are cases where you want to trade and cases where you do not.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 597.5,
+     "fen": "r1bqk2r/ppp2pbp/6p1/3np3/2B5/2NPBN2/PP2KPPP/R6R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 599.9
+    }
+   ]
+  }
+ ]
+}

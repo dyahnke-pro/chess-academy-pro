@@ -1,0 +1,179 @@
+{
+ "moments": [
+  {
+   "i": 203,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's d5 pawn is isolated, which is a weakness.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "b2r2k1/p6p/1p1r2p1/3p4/5R2/1P4P1/P2R1PBP/6K1 b - - 1 26",
+     "boardT": 1512.5,
+     "fen": "b2r2k1/p6p/1p1r2p1/3p4/5R2/1P4P1/P2R1PBP/6K1 b - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1514.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "With an isolated pawn, whoever controls the square in front of it is in charge.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "b2r2k1/p6p/1p1r2p1/3p4/5R2/1P4P1/P2R1PBP/6K1 b - - 1 26",
+     "boardT": 1512.5,
+     "fen": "b2r2k1/p6p/1p1r2p1/3p4/5R2/1P4P1/P2R1PBP/6K1 b - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1514.2
+    }
+   ]
+  },
+  {
+   "i": 204,
+   "ideas": []
+  },
+  {
+   "i": 205,
+   "ideas": []
+  },
+  {
+   "i": 206,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White takes the bishop on a8.",
+     "moves": [
+      "Bxa8"
+     ],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [],
+     "fenBank": "B2r2k1/p6p/1p1r2p1/8/3p1R2/1P4P1/P2R1P1P/6K1 b - - 0 27",
+     "boardT": 1547.5,
+     "fen": "B2r2k1/p6p/1p1r2p1/8/3p1R2/1P4P1/P2R1P1P/6K1 b - - 0 27",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "b2r2k1/p6p/1p1r2p1/3p4/5R2/1P4P1/P2R1PBP/6K1 b - - 1 26",
+     "boardLine": [
+      "d4",
+      "Bxa8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1548.8
+    }
+   ]
+  },
+  {
+   "i": 207,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black has to recapture, otherwise he loses.",
+     "moves": [
+      "Rxa8"
+     ],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3p1R2/1P4P1/P2R1P1P/6K1 w - - 0 28",
+     "boardT": 1547.5,
+     "fen": "r5k1/p6p/1p1r2p1/8/3p1R2/1P4P1/P2R1P1P/6K1 w - - 0 28",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "b2r2k1/p6p/1p1r2p1/3p4/5R2/1P4P1/P2R1PBP/6K1 b - - 1 26",
+     "boardLine": [
+      "d4",
+      "Bxa8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rxa8",
+     "t": 1550.5
+    }
+   ]
+  },
+  {
+   "i": 208,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Blockading the weak pawn with a rook ties Black's pieces to its defence.",
+     "moves": [
+      "Rfxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardT": 1567.5,
+     "fen": "3r4/7p/1pbrk1p1/p2p4/3R1P1P/1P4P1/P2R1KB1/8 w - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1565.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In the endgame, one pawn gains a lot of value.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardT": 1567.5,
+     "fen": "3r4/7p/1pbrk1p1/p2p4/3R1P1P/1P4P1/P2R1KB1/8 w - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1565.1
+    }
+   ]
+  }
+ ]
+}

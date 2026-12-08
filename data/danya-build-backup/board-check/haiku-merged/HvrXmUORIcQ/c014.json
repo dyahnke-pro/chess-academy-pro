@@ -1,0 +1,275 @@
+{
+ "moments": [
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nc3 is a collapse for White.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PPr3P1/R5K1 b - - 2 26",
+     "boardT": 927.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PPr3P1/R5K1 b - - 2 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 925.5
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "In a position like this, break it down into its component pieces instead of getting overwhelmed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PPr3P1/R5K1 b - - 2 26",
+     "boardT": 927.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PPr3P1/R5K1 b - - 2 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 925.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking the queen wins a piece, but there is a much better move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PPr3P1/R5K1 b - - 2 26",
+     "boardT": 927.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PPr3P1/R5K1 b - - 2 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 925.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The better move is the rook taking on g2.",
+     "moves": [
+      "Rxg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PPr3P1/R5K1 b - - 2 26",
+     "boardT": 927.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PPr3P1/R5K1 b - - 2 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 925.5
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Rxg2 is check, and it was the idea: if White's queen takes on g2, it is mate.",
+     "moves": [
+      "Rxg2+",
+      "Qxg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PP4r1/R5K1 w - - 0 27",
+     "boardT": 932.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PP4r1/R5K1 w - - 0 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rxg2",
+     "t": 938.2
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He refers to Kf1 as the alternative White did not choose.",
+     "moves": [
+      "Kf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p6/3P1P2/2N1B2R/PP4q1/R5K1 w - - 0 28",
+     "boardT": 942.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p6/3P1P2/2N1B2R/PP4q1/R5K1 w - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 942.8
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": []
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "With two queens hanging, first look whether your queen can move away with check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PP4r1/R4K2 b - - 1 27",
+     "boardT": 952.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PP4r1/R4K2 b - - 1 27",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PP4r1/R5K1 w - - 0 27",
+     "boardLine": [
+      "Kf1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 951.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The queen can move to c4 with check.",
+     "moves": [
+      "Qc4+"
+     ],
+     "squares": [
+      "c4",
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PP4r1/R4K2 b - - 1 27",
+     "boardT": 952.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PP4r1/R4K2 b - - 1 27",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PP4r1/R5K1 w - - 0 27",
+     "boardLine": [
+      "Kf1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 951.0
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Qc4 check wins the queen: after Qe2, Black takes on e2 with the rook.",
+     "moves": [
+      "Qc4+",
+      "Qe2",
+      "Rxe2"
+     ],
+     "squares": [
+      "c4",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p6/2qP1PQ1/2N1B2R/PP4r1/R4K2 w - - 2 28",
+     "boardT": 957.5,
+     "fen": "4r1k1/pb3pb1/4pnN1/1p6/2qP1PQ1/2N1B2R/PP4r1/R4K2 w - - 2 28",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/2N1B2R/PP4r1/R5K1 w - - 0 27",
+     "boardLine": [
+      "Kf1",
+      "Qc4+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 959.2
+    }
+   ]
+  }
+ ]
+}

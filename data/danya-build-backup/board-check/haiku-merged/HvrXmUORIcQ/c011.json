@@ -1,0 +1,278 @@
+{
+ "moments": [
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Rbc8 lets the rook try to infiltrate on c2.",
+     "moves": [
+      "Rbc8",
+      "Rc2"
+     ],
+     "squares": [
+      "c8",
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "2r1r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4BR2/PP2N1P1/R5K1 w - - 2 24",
+     "boardT": 722.5,
+     "fen": "2r1r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4BR2/PP2N1P1/R5K1 w - - 2 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 722.5
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "A rook lift to h3 is not a worry for Black.",
+     "moves": [
+      "Rh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "2r1r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4BR2/PP2N1P1/R5K1 w - - 2 24",
+     "boardT": 722.5,
+     "fen": "2r1r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4BR2/PP2N1P1/R5K1 w - - 2 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 722.5
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Best and worst-case test: if the opponent has a scary idea, ask what happens if you let them fully carry it out.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4BR2/PP2N1P1/R5K1 w - - 2 24",
+     "boardT": 722.5,
+     "fen": "2r1r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4BR2/PP2N1P1/R5K1 w - - 2 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 722.5
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White's rook lifts to h3.",
+     "moves": [
+      "Rh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "2r1r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B2R/PP2N1P1/R5K1 b - - 3 24",
+     "boardT": 737.5,
+     "fen": "2r1r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B2R/PP2N1P1/R5K1 b - - 3 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rh3",
+     "t": 743.8
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Queen h4 followed by Qh7 with check is not scary; Black simply answers Kf8.",
+     "moves": [
+      "Qh4",
+      "Qh7",
+      "Kf8"
+     ],
+     "squares": [
+      "h4",
+      "h7",
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "2r1r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B2R/PP2N1P1/R5K1 b - - 3 24",
+     "boardT": 742.5,
+     "fen": "2r1r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B2R/PP2N1P1/R5K1 b - - 3 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 743.8
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rc2 keeps activating the rook.",
+     "moves": [
+      "Rc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "4r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B2R/PPr1N1P1/R5K1 w - - 4 25",
+     "boardT": 747.5,
+     "fen": "4r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B2R/PPr1N1P1/R5K1 w - - 4 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Rc2",
+     "t": 768.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's queen on g4 is overloaded: it guards g2 and also the knight on e2.",
+     "moves": [],
+     "squares": [
+      "g4",
+      "g2",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "4r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B2R/PPr1N1P1/R5K1 w - - 4 25",
+     "boardT": 767.5,
+     "fen": "4r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B2R/PPr1N1P1/R5K1 w - - 4 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 768.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Nf6 is the threat.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "4r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B2R/PPr1N1P1/R5K1 w - - 4 25",
+     "boardT": 767.5,
+     "fen": "4r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B2R/PPr1N1P1/R5K1 w - - 4 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 768.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nf6 and Qf3, Black takes the queen, and then the knight on e2 hangs.",
+     "moves": [
+      "Nf6",
+      "Qf3"
+     ],
+     "squares": [
+      "f6",
+      "f3",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "fenBank": "4r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B2R/PPr1N1P1/R5K1 w - - 4 25",
+     "boardT": 767.5,
+     "fen": "4r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B2R/PPr1N1P1/R5K1 w - - 4 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 768.0
+    }
+   ]
+  }
+ ]
+}

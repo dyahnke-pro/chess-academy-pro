@@ -1,0 +1,33 @@
+{
+ "moments": [
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In some positions, trading or not trading can be equally good.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 632.5,
+     "fen": "r1bqk2r/ppp2pbp/6p1/3np3/2B5/2NPBN2/PP2KPPP/R6R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 630.1
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": []
+  }
+ ]
+}

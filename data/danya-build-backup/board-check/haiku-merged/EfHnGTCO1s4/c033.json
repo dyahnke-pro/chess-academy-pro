@@ -1,0 +1,280 @@
+{
+ "moments": [
+  {
+   "i": 189,
+   "ideas": []
+  },
+  {
+   "i": 190,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black can take the bishop, since his rook is no longer hanging.",
+     "moves": [
+      "Nxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "b2r2k1/p3Rp1p/1p1N1np1/3p4/8/1P4P1/P2R1P1P/2r2BK1 w - - 0 25",
+     "boardT": 1357.5,
+     "fen": "b2r2k1/p3Rp1p/1p1N1np1/3p4/8/1P4P1/P2R1P1P/2r2BK1 w - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "b2r2k1/p1rnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 w - - 3 23",
+     "boardLine": [
+      "Bxf6",
+      "Rc1+",
+      "Bf1",
+      "Nxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1359.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black now attacks White's knight as well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "b2r2k1/p3Rp1p/1p1N1np1/3p4/8/1P4P1/P2R1P1P/2r2BK1 w - - 0 25",
+     "boardT": 1357.5,
+     "fen": "b2r2k1/p3Rp1p/1p1N1np1/3p4/8/1P4P1/P2R1P1P/2r2BK1 w - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "b2r2k1/p1rnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 w - - 3 23",
+     "boardLine": [
+      "Bxf6",
+      "Rc1+",
+      "Bf1",
+      "Nxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1359.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is not impressive for White at all.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "b2r2k1/p3Rp1p/1p1N1np1/3p4/8/1P4P1/P2R1P1P/2r2BK1 w - - 0 25",
+     "boardT": 1357.5,
+     "fen": "b2r2k1/p3Rp1p/1p1N1np1/3p4/8/1P4P1/P2R1P1P/2r2BK1 w - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "b2r2k1/p1rnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 w - - 3 23",
+     "boardLine": [
+      "Bxf6",
+      "Rc1+",
+      "Bf1",
+      "Nxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1359.0
+    }
+   ]
+  },
+  {
+   "i": 191,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Instead, he decided to take the pawn on f7.",
+     "moves": [
+      "Rxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "b2r2k1/p1rnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 w - - 3 23",
+     "boardT": 1362.5,
+     "fen": "b2r2k1/p3Rp1p/1p1N1np1/3p4/8/1P4P1/P2R1P1P/2r2BK1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "b2r2k1/p1rnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 w - - 3 23",
+     "boardLine": [
+      "Bxf6",
+      "Rc1+",
+      "Bf1",
+      "Nxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1366.0
+    }
+   ]
+  },
+  {
+   "i": 192,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Rxf7 takes the pawn on f7.",
+     "moves": [
+      "Rxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "b2r2k1/p1rn1R1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 0 23",
+     "boardT": 1372.5,
+     "fen": "b2r2k1/p1rn1R1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1373.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White now attacks the knight with two pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "b2r2k1/p1rn1R1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 0 23",
+     "boardT": 1372.5,
+     "fen": "b2r2k1/p1rn1R1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1373.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He had expected Black's position to collapse.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "b2r2k1/p1rn1R1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 0 23",
+     "boardT": 1372.5,
+     "fen": "b2r2k1/p1rn1R1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1373.0
+    }
+   ]
+  },
+  {
+   "i": 193,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Rc6 is an incredibly annoying move for White.",
+     "moves": [
+      "Rc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "b2r2k1/p2n1R1p/1prN1np1/3p4/8/1P4P1/PB1R1PBP/6K1 w - - 1 24",
+     "boardT": 1377.5,
+     "fen": "b2r2k1/p2n1R1p/1prN1np1/3p4/8/1P4P1/PB1R1PBP/6K1 w - - 1 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rc6",
+     "t": 1381.5
+    }
+   ]
+  },
+  {
+   "i": 194,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A type one undefended piece is defended by no other piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "b2r2k1/p1rn1R1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 0 23",
+     "boardT": 1397.5,
+     "fen": "b2r2k1/p1rn1R1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1398.6
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The only type one undefended piece in Black's position is the rook on c7, which is pinned.",
+     "moves": [],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "b2r2k1/p1rn1R1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 0 23",
+     "boardT": 1397.5,
+     "fen": "b2r2k1/p1rn1R1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 b - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1398.6
+    }
+   ]
+  }
+ ]
+}

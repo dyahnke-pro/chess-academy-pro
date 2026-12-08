@@ -1,0 +1,53 @@
+{
+ "moments": [
+  {
+   "i": 172,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Pawn structures are not the most important thing in a position, but cataloguing typical structures and their plans improves opening knowledge.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 2387.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2388.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "This game shows how to apply pressure on the queenside given this structure.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 2387.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2388.5
+    }
+   ]
+  },
+  {
+   "i": 173,
+   "ideas": []
+  }
+ ]
+}

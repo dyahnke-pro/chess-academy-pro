@@ -1,0 +1,130 @@
+{
+ "moments": [
+  {
+   "i": 99,
+   "ideas": []
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A gambit gives up a pawn to gain something, most often control of the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/5Rk1/1p1r2Pp/p2p2rP/6b1/1P4K1/P7/8 b - - 3 50",
+     "boardT": 617.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+     "boardLine": [
+      "dxc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 618.5
+    }
+   ]
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Controlling the centre is one of the most basic goals in chess, and a pawn sacrifice can buy it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/5Rk1/1p1r2Pp/p2p2rP/6b1/1P4K1/P7/8 b - - 3 50",
+     "boardT": 632.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/2pPP3/8/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+     "boardLine": [
+      "dxc4",
+      "e4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 638.1
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The King's Gambit does the same thing on the other side of the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/5Rk1/1p1r2Pp/p2p2rP/6b1/1P4K1/P7/8 b - - 3 50",
+     "boardT": 632.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/2pPP3/8/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+     "boardLine": [
+      "dxc4",
+      "e4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 638.1
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": []
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "This is the Queen's Gambit Accepted, a legitimate variation.",
+     "moves": [
+      "dxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardT": 647.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "dxc4",
+     "t": 652.2
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": []
+  }
+ ]
+}

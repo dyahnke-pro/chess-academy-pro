@@ -1,0 +1,148 @@
+{
+ "moments": [
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Fixating on trading pieces can make you ignore tactical threats like the back rank.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 932.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 43,
+     "t": 932.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Whether to trade depends on the position and your own decision process.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 932.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 43,
+     "t": 932.6
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "With an extra queen and an open enemy king, trading many pieces makes no sense.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 967.5,
+     "fen": "r1bq1rk1/ppp2pbp/6p1/4p3/2BP4/2P1BN2/P3KPPP/R6R b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 962.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bishop to g4 is developing and aims to get rid of White's knight.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 967.5,
+     "fen": "r1bq1rk1/ppp2pbp/6p1/4p3/2BP4/2P1BN2/P3KPPP/R6R b - - 0 13",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 962.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The knight defends the pawn, so White must ruin the pawn structure or bring the king closer to the queen's check.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 967.5,
+     "fen": "r1bq1rk1/ppp2pbp/6p1/4p3/2BP4/2P1BN2/P3KPPP/R6R b - - 0 13",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 962.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Being weak at calculating attacks does not mean you should always trade.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 967.5,
+     "fen": "r1bq1rk1/ppp2pbp/6p1/4p3/2BP4/2P1BN2/P3KPPP/R6R b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 962.9
+    }
+   ]
+  }
+ ]
+}

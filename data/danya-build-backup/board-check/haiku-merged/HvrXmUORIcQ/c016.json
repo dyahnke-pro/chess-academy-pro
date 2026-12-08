@@ -1,0 +1,256 @@
+{
+ "moments": [
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The move f5 can be considered for White, and it gives White some sort of attack.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardT": 1047.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p2NP2/1n1Pn3/1B2B2Q/PP2N1P1/R4RK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardLine": [
+      "f5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1042.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on f5 would give up f7.",
+     "moves": [
+      "exf5"
+     ],
+     "squares": [
+      "f5",
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardT": 1047.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p2NP2/1n1Pn3/1B2B2Q/PP2N1P1/R4RK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardLine": [
+      "f5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1042.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "b3 is how White would stop manual castling in this specific position.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+     "boardT": 1052.5,
+     "fen": "1r2r1k1/pb3Bb1/3q2p1/1p2Np2/1n1Pn3/4B2Q/PP2N1P1/R4RK1 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardLine": [
+      "f5",
+      "exf5",
+      "Bxf7+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1042.8
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He asks whether the position is really even.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R w KQ - 3 5",
+     "boardT": 1062.5,
+     "fen": "rnbq3r/ppp1kpbp/4pnp1/3p4/2PP4/1PN1PN2/P4PPP/R1BQKB1R w KQ - 1 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbq1b1r/ppp1kp1p/4pnp1/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 0 6",
+     "boardLine": [
+      "b3",
+      "Bg7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1059.8
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White is about to play b3 here.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbq1b1r/ppp1kp1p/4pnp1/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 0 6",
+     "boardT": 1062.5,
+     "fen": "rnbq3r/ppp1kpbp/4pnp1/3p4/2PP4/1PN1PN2/P4PPP/R1BQKB1R w KQ - 1 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbq1b1r/ppp1kp1p/4pnp1/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 0 6",
+     "boardLine": [
+      "b3",
+      "Bg7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1061.0
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": []
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black then develops the bishop to g7.",
+     "moves": [
+      "Bg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "fenBank": "rnbq3r/ppp1kpbp/4pnp1/3p4/2PP4/1PN1PN2/P4PPP/R1BQKB1R w KQ - 1 7",
+     "boardT": 1062.5,
+     "fen": "rnbq3r/ppp1kpbp/4pnp1/3p4/2PP4/1PN1PN2/P4PPP/R1BQKB1R w KQ - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbq1b1r/ppp1kp1p/4pnp1/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 0 6",
+     "boardLine": [
+      "b3",
+      "Bg7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1063.2
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Ba3 prevents the king from walking over to f8 and g8.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3",
+      "f8",
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "a3"
+      }
+     ],
+     "fenBank": "rnbq3r/ppp1kpbp/4pnp1/3p4/2PP4/BPN1PN2/P4PPP/R2QKB1R b KQ - 2 7",
+     "boardT": 1072.5,
+     "fen": "rnbq1b1r/ppp1kp1p/4pnp1/3p4/2PP4/1PN1PN2/P4PPP/R1BQKB1R b KQ - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbq1b1r/ppp1kp1p/4pnp1/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 0 6",
+     "boardLine": [
+      "b3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1068.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Every position has its own way to deal with a plan like this.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq3r/ppp1kpbp/4pnp1/3p4/2PP4/BPN1PN2/P4PPP/R2QKB1R b KQ - 2 7",
+     "boardT": 1067.5,
+     "fen": "rnbq3r/ppp1kpbp/4pnp1/3p4/2PP4/BPN1PN2/P4PPP/R2QKB1R b KQ - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbq1b1r/ppp1kp1p/4pnp1/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 0 6",
+     "boardLine": [
+      "b3",
+      "Bg7",
+      "Ba3+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1068.0
+    }
+   ]
+  }
+ ]
+}

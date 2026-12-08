@@ -1,0 +1,199 @@
+{
+ "moments": [
+  {
+   "i": 183,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He admits he erred, after Black moved the bishop to a8.",
+     "moves": [
+      "Ba8"
+     ],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "b2r2k1/p1rnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 w - - 3 23",
+     "boardT": 1317.5,
+     "fen": "b2r2k1/p1rnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 w - - 3 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Ba8",
+     "t": 1322.5
+    }
+   ]
+  },
+  {
+   "i": 184,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He thought Bxf6 would win, but it is a pin if Black takes.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "b2r2k1/p1rnRp1p/1p1N1Bp1/3p4/8/1P4P1/P2R1PBP/6K1 b - - 0 23",
+     "boardT": 1327.5,
+     "fen": "b2r2k1/p1rnRp1p/1p1N1Bp1/3p4/8/1P4P1/P2R1PBP/6K1 b - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "b2r2k1/p1rnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 w - - 3 23",
+     "boardLine": [
+      "Bxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1329.5,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 185,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nxf6 takes White's bishop.",
+     "moves": [
+      "Nxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "b2r2k1/p1r1Rp1p/1p1N1np1/3p4/8/1P4P1/P2R1PBP/6K1 w - - 0 24",
+     "boardT": 1332.5,
+     "fen": "b2r2k1/p1r1Rp1p/1p1N1np1/3p4/8/1P4P1/P2R1PBP/6K1 w - - 0 24",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "b2r2k1/p1rnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 w - - 3 23",
+     "boardLine": [
+      "Bxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Nxf6",
+     "t": 1333.8,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 186,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Rxc7 wins the rook, but he asks what Black has in reply.",
+     "moves": [
+      "Rxc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "b2r2k1/p1R2p1p/1p1N1np1/3p4/8/1P4P1/P2R1PBP/6K1 b - - 0 24",
+     "boardT": 1337.5,
+     "fen": "b2r2k1/p1rnRp1p/1p1N1Bp1/3p4/8/1P4P1/P2R1PBP/6K1 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "b2r2k1/p1rnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 w - - 3 23",
+     "boardLine": [
+      "Bxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1335.8,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 187,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He admits he missed a check on c1, which Black then plays.",
+     "moves": [
+      "Rc1+"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [],
+     "fenBank": "b2r2k1/p1rnRp1p/1p1N1Bp1/3p4/8/1P4P1/P2R1PBP/6K1 b - - 0 23",
+     "boardT": 1342.5,
+     "fen": "b2r2k1/p1rnRp1p/1p1N1Bp1/3p4/8/1P4P1/P2R1PBP/6K1 b - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "b2r2k1/p1rnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 w - - 3 23",
+     "boardLine": [
+      "Bxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 1341.8,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 188,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's check on c1 must be dealt with.",
+     "moves": [
+      "Rc1+"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [],
+     "fenBank": "b2r2k1/p2nRp1p/1p1N1Bp1/3p4/8/1P4P1/P2R1PBP/2r3K1 w - - 1 24",
+     "boardT": 1352.5,
+     "fen": "b2r2k1/p3Rp1p/1p1N1np1/3p4/8/1P4P1/P2R1P1P/2r2BK1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "b2r2k1/p1rnRp1p/1p1N1np1/3p4/8/1P4P1/PB1R1PBP/6K1 w - - 3 23",
+     "boardLine": [
+      "Bxf6",
+      "Rc1+",
+      "Bf1",
+      "Nxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1348.2
+    }
+   ]
+  }
+ ]
+}

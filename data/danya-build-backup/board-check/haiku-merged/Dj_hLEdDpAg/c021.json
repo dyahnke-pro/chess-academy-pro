@@ -1,0 +1,250 @@
+{
+ "moments": [
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Listen carefully: after cxd4, Black plays ...e5.",
+     "moves": [
+      "cxd4",
+      "e5"
+     ],
+     "squares": [
+      "d4",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2n5/2pq4/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 0 5",
+     "boardT": 1222.5,
+     "fen": "r1b1kbnr/pp2pppp/2n5/2pq4/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp2pppp/2n5/2pp4/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 4",
+     "boardLine": [
+      "exd5",
+      "Qxd5",
+      "d4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1223.0
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Calls this a line you can play against the elephant.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp3ppp/2n5/3qp3/3P4/5N2/PP3PPP/RNBQKB1R w KQkq - 0 7",
+     "boardT": 1227.5,
+     "fen": "r1b1kbnr/pp3ppp/2n5/3qp3/3P4/5N2/PP3PPP/RNBQKB1R w KQkq - 0 7",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1230.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "With ideal play, White is slightly better.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp3ppp/2n5/3qp3/3P4/5N2/PP3PPP/RNBQKB1R w KQkq - 0 7",
+     "boardT": 1227.5,
+     "fen": "r1b1kbnr/pp3ppp/2n5/3qp3/3P4/5N2/PP3PPP/RNBQKB1R w KQkq - 0 7",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1230.0
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Many people who play this casually do not know this line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1rQ2P1K/1r6 w - - 1 30",
+     "boardT": 1237.5,
+     "fen": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1rQ2P1K/1r6 w - - 1 30",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1236.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The point is what happens if White plays d5.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1rQ2P1K/1r6 w - - 1 30",
+     "boardT": 1237.5,
+     "fen": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1rQ2P1K/1r6 w - - 1 30",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1236.0
+    }
+   ]
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Says you trade queens.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp3ppp/2n5/3qP3/8/5N2/PP3PPP/RNBQKB1R b KQkq - 0 7",
+     "boardT": 1237.5,
+     "fen": "r1b1kbnr/pp3ppp/2n5/3qP3/8/5N2/PP3PPP/RNBQKB1R b KQkq - 0 7",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1239.8
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "The queens are traded on d1.",
+     "moves": [
+      "Qxd1+",
+      "Kxd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp3ppp/2n5/4P3/8/5N2/PP3PPP/RNBK1B1R b kq - 0 8",
+     "boardT": 1242.5,
+     "fen": "r1b1kbnr/pp3ppp/2n5/4P3/8/5N2/PP3PPP/RNBK1B1R b kq - 0 8",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 1242.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Next, play Bg4.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp3ppp/2n5/4P3/8/5N2/PP3PPP/RNBK1B1R b kq - 0 8",
+     "boardT": 1242.5,
+     "fen": "r1b1kbnr/pp3ppp/2n5/4P3/8/5N2/PP3PPP/RNBK1B1R b kq - 0 8",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 1242.2
+    }
+   ]
+  },
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "In return for the pawn, Black gets very obvious and very strong compensation.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp3ppp/2n5/4P3/6b1/5N2/PP3PPP/RNBK1B1R w kq - 1 9",
+     "boardT": 1252.5,
+     "fen": "r3kbnr/pp3ppp/2n5/4P3/6b1/5N2/PP3PPP/RNBK1B1R w kq - 1 9",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 57,
+     "t": 1250.8
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "White's king is weak, and Black is about to castle queenside.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp3ppp/2n5/4P3/6b1/5N2/PP3PPP/RNBK1B1R w kq - 1 9",
+     "boardT": 1252.5,
+     "fen": "r3kbnr/pp3ppp/2n5/4P3/6b1/5N2/PP3PPP/RNBK1B1R w kq - 1 9",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 57,
+     "t": 1250.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black threatens to win back the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp3ppp/2n5/4P3/6b1/5N2/PP3PPP/RNBK1B1R w kq - 1 9",
+     "boardT": 1252.5,
+     "fen": "r3kbnr/pp3ppp/2n5/4P3/6b1/5N2/PP3PPP/RNBK1B1R w kq - 1 9",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 57,
+     "t": 1250.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the line can be analysed on your own and that it is good.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/pp3ppp/2n5/4P3/6b1/5N2/PP3PPP/RNBK1B1R w kq - 1 9",
+     "boardT": 1252.5,
+     "fen": "r3kbnr/pp3ppp/2n5/4P3/6b1/5N2/PP3PPP/RNBK1B1R w kq - 1 9",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 57,
+     "t": 1250.8
+    }
+   ]
+  }
+ ]
+}

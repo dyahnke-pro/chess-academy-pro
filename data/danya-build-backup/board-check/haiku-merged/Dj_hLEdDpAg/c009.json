@@ -1,0 +1,351 @@
+{
+ "moments": [
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Plans to look at Ba3 after the game.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r3k2r/p3bppp/2q1p3/1p1pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 w kq - 0 14",
+     "boardT": 502.5,
+     "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 505.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Wants to play classic, solid chess here, not two overly adventurous ideas.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/p3bppp/2q1p3/1p1pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 w kq - 0 14",
+     "boardT": 502.5,
+     "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 505.0
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black should just play a6.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+     "boardT": 512.5,
+     "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 513.8
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop a3 is still an option to consider.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardT": 532.5,
+     "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 531.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The move he has in mind is bxa4.",
+     "moves": [
+      "bxa4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardT": 532.5,
+     "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 531.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "bxa4 is unconventional and not usually played in these positions.",
+     "moves": [
+      "bxa4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardT": 532.5,
+     "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 531.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Generally it is not a great idea to open up the queenside like this.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardT": 532.5,
+     "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 531.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Thinks opening the queenside is justified in this particular instance.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardT": 532.5,
+     "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 531.2
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The b-file is in Black's favour.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/p3bppp/2q1p3/3pPn1b/p1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 w kq - 0 15",
+     "boardT": 547.5,
+     "fen": "r3k2r/p3bppp/2q1p3/3pPn1b/p1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 w kq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 550.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White captures on c4 with the b-pawn, Black recaptures with the d-pawn and ends up a pawn up.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r3k2r/p3bppp/2q1p3/3pPn1b/p1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 w kq - 0 15",
+     "boardT": 547.5,
+     "fen": "r3k2r/p3bppp/2q1p3/3pPn1b/p1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 w kq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 550.0
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Plans to establish the bishop on a3.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r3k2r/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQ1RK1 b kq - 0 15",
+     "boardT": 557.5,
+     "fen": "r3k2r/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQ1RK1 b kq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 558.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The pawn on a4 is now extremely weak.",
+     "moves": [],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a4"
+      }
+     ],
+     "fenBank": "r3k2r/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQ1RK1 b kq - 0 15",
+     "boardT": 557.5,
+     "fen": "r3k2r/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQ1RK1 b kq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 558.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Next, complete development by castling.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQ1RK1 b kq - 0 15",
+     "boardT": 557.5,
+     "fen": "r3k2r/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQ1RK1 b kq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 558.0
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "a5 is not a real worry; many people feel the instinct to play it, but it is not needed.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQ1RK1 w - - 1 16",
+     "boardT": 567.5,
+     "fen": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQ1RK1 w - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 567.5
+    }
+   ]
+  }
+ ]
+}

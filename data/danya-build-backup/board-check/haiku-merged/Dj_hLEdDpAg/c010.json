@@ -1,0 +1,409 @@
+{
+ "moments": [
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says White's a5 is not really scary; the answer is no.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16",
+     "boardT": 577.5,
+     "fen": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 579.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Re1 does not seem to do much.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16",
+     "boardT": 577.5,
+     "fen": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 579.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black can continue with the general plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16",
+     "boardT": 577.5,
+     "fen": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 579.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "No need to play h6, which does nothing.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16",
+     "boardT": 577.5,
+     "fen": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 579.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Thinks now would be a good time to take the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16",
+     "boardT": 577.5,
+     "fen": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 579.0
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Taking the bishop is possible but not required; the tension can be kept.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/p3bppp/2q1p3/1p1pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 w kq - 0 14",
+     "boardT": 587.5,
+     "fen": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 589.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Next move: Rab8.",
+     "moves": [
+      "Rab8"
+     ],
+     "squares": [
+      "b8"
+     ],
+     "pieces": [],
+     "fenBank": "r3k2r/p3bppp/2q1p3/1p1pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 w kq - 0 14",
+     "boardT": 587.5,
+     "fen": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 589.2
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Wants to delay taking the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 w - - 3 17",
+     "boardT": 597.5,
+     "fen": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 w - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 596.9
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Bf4 is possible for White but not so dangerous.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 w - - 3 17",
+     "boardT": 597.5,
+     "fen": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 w - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 596.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight h4 could follow.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 w - - 3 17",
+     "boardT": 597.5,
+     "fen": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 w - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 596.9
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": []
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is stretched very thin here.",
+     "moves": [
+      "Nf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/5PP1/2RQRNK1 b - - 4 17",
+     "boardT": 612.5,
+     "fen": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/5PP1/2RQRNK1 b - - 4 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 613.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can infiltrate in a variety of different ways.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/5PP1/2RQRNK1 b - - 4 17",
+     "boardT": 612.5,
+     "fen": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/5PP1/2RQRNK1 b - - 4 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 613.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook to b3 or b2 are options.",
+     "moves": [
+      "Rb3",
+      "Rb2"
+     ],
+     "squares": [
+      "b3",
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/5PP1/2RQRNK1 b - - 4 17",
+     "boardT": 612.5,
+     "fen": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/5PP1/2RQRNK1 b - - 4 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 613.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Prefers to revert to the old idea and play Ba3.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/5PP1/2RQRNK1 b - - 4 17",
+     "boardT": 612.5,
+     "fen": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/5PP1/2RQRNK1 b - - 4 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 613.5
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Ba3 does many different things at the same time.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/b1P1BN1P/5PP1/2RQRNK1 w - - 5 18",
+     "boardT": 622.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/b1P1BN1P/5PP1/2RQRNK1 w - - 5 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Ba3",
+     "t": 628.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White plays Ra1, Bb2 comes with a fork.",
+     "moves": [
+      "Ra1",
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/b1P1BN1P/5PP1/2RQRNK1 w - - 5 18",
+     "boardT": 627.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/b1P1BN1P/5PP1/2RQRNK1 w - - 5 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 628.0
+    }
+   ]
+  }
+ ]
+}

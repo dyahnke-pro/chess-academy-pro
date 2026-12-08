@@ -1,0 +1,300 @@
+{
+ "moments": [
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's bishop on c4 is tied down to defending the d4 pawn.",
+     "moves": [
+      "Bxc4"
+     ],
+     "squares": [
+      "c4",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp3pb1/4pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 b - - 0 14",
+     "boardT": 297.5,
+     "fen": "rnbqr1k1/pp3pb1/4pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 b - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Bxc4",
+     "t": 313.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black now needs to develop the knight on b8.",
+     "moves": [],
+     "squares": [
+      "b8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b8"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp3pb1/4pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 b - - 0 14",
+     "boardT": 312.5,
+     "fen": "rnbqr1k1/pp3pb1/4pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 b - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 313.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "One route is the knight via b6 to d5, blockading the d-pawn.",
+     "moves": [
+      "Nb6",
+      "Nd5"
+     ],
+     "squares": [
+      "b6",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pb1/4pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 b - - 0 14",
+     "boardT": 312.5,
+     "fen": "rnbqr1k1/pp3pb1/4pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 b - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 313.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "He prefers a more direct approach: get rid of this knight as quickly as possible.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pb1/4pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 b - - 0 14",
+     "boardT": 312.5,
+     "fen": "rnbqr1k1/pp3pb1/4pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 b - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 313.2
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nc6 develops the knight.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r1bqr1k1/pp3pb1/2n1pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 w - - 1 15",
+     "boardT": 327.5,
+     "fen": "r1bqr1k1/pp3pb1/2n1pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 w - - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 328.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He calls b6 a bad move.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/pp3pb1/2n1pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 w - - 1 15",
+     "boardT": 327.5,
+     "fen": "r1bqr1k1/pp3pb1/2n1pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 w - - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 328.8
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He mentions Qf3 as a possible move.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pb1/4pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 b - - 0 14",
+     "boardT": 332.5,
+     "fen": "r1bqr1k1/pp3pb1/2n1pnp1/4N3/2BP1P2/8/PP2N1P1/R1BQ1RK1 b - - 2 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 331.5
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The plan is to fianchetto the bishop with b6 and then Bb7.",
+     "moves": [
+      "b6",
+      "Bb7"
+     ],
+     "squares": [
+      "b6",
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "r1bqr1k1/pp3pb1/2n1pnp1/4N3/2BP1P2/8/PP2N1P1/R1BQ1RK1 b - - 2 15",
+     "boardT": 342.5,
+     "fen": "r1bqr1k1/pp3pb1/2n1pnp1/4N3/2BP1P2/8/PP2N1P1/R1BQ1RK1 b - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 345.0
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After b6, the knight on c6 is going to hang.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r1bqr1k1/pp3pb1/2n1pnp1/4N3/2BP1P2/8/PP2N1P1/R1BQ1RK1 b - - 2 15",
+     "boardT": 342.5,
+     "fen": "r1bqr1k1/pp3pb1/2n1pnp1/4N3/2BP1P2/8/PP2N1P1/R1BQ1RK1 b - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 345.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "To prepare b6, the knight on c6 needs a defender.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r1bqr1k1/pp3pb1/2n1pnp1/4N3/2BP1P2/8/PP2N1P1/R1BQ1RK1 b - - 2 15",
+     "boardT": 342.5,
+     "fen": "r1bqr1k1/pp3pb1/2n1pnp1/4N3/2BP1P2/8/PP2N1P1/R1BQ1RK1 b - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 345.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,335 @@
+{
+ "moments": [
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Ne4 is a good way to improve Black's position.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardT": 577.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 576.1
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Do not overthink positions like this.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardT": 577.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 576.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "a5-a4 is another excellent idea, to chase the bishop off b3.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardT": 577.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 576.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He prefers Rbc8 to Rc8.",
+     "moves": [
+      "Rbc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "b8"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardT": 577.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 576.1
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "The rook on e8 is valuable: it protects e6 and discourages the Nxf7 idea.",
+     "moves": [
+      "Nxf7"
+     ],
+     "squares": [
+      "e8",
+      "e6",
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardT": 577.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 576.1
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Play reasonably; there is no algorithm for finding the best move, so just look around the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardT": 577.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 576.1
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look at your pieces and improve their position; that is all there is to it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardT": 597.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 597.4
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White's position is good, and he has played very well so far.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnPQ1/1B2B3/PP2N1P1/R4RK1 b - - 5 21",
+     "boardT": 622.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnPQ1/1B2B3/PP2N1P1/R4RK1 b - - 5 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 620.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Next the time has come to move the knight on b4.",
+     "moves": [],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnPQ1/1B2B3/PP2N1P1/R4RK1 b - - 5 21",
+     "boardT": 622.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnPQ1/1B2B3/PP2N1P1/R4RK1 b - - 5 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 620.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White's Qg4 makes one move more tempting than before.",
+     "moves": [
+      "Qg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnPQ1/1B2B3/PP2N1P1/R4RK1 b - - 5 21",
+     "boardT": 607.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnPQ1/1B2B3/PP2N1P1/R4RK1 b - - 5 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qg4",
+     "t": 620.2
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nd5 hits the bishop on e3.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/3qp1p1/1p1nN3/3PnPQ1/1B2B3/PP2N1P1/R4RK1 w - - 6 22",
+     "boardT": 642.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p1nN3/3PnPQ1/1B2B3/PP2N1P1/R4RK1 w - - 6 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 640.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "He is worried that Rf3 would be a very good move for White.",
+     "moves": [
+      "Rf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "1r2r1k1/pb3pb1/3qp1p1/1p1nN3/3PnPQ1/1B2B3/PP2N1P1/R4RK1 w - - 6 22",
+     "boardT": 642.5,
+     "fen": "1r2r1k1/pb3pb1/3qp1p1/1p1nN3/3PnPQ1/1B2B3/PP2N1P1/R4RK1 w - - 6 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 640.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "moments": [
+  {
+   "i": 128,
+   "ideas": []
+  },
+  {
+   "i": 129,
+   "ideas": []
+  },
+  {
+   "i": 130,
+   "ideas": []
+  },
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "In this position White can get a very small advantage with perfect play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k2r/pp2nppp/8/3qP3/4p3/2B5/PP3PPP/R2QKB1R w KQkq - 1 12",
+     "boardT": 1277.5,
+     "fen": "r1b1k2r/pp2nppp/8/3qP3/4p3/2B5/PP3PPP/R2QKB1R w KQkq - 1 12",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 1276.2
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A good line to study for about an hour, as an alternative to your main line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1r3P2/6K1 b - - 1 31",
+     "boardT": 1282.5,
+     "fen": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/1r3P2/6K1 b - - 1 31",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 1284.9
+    }
+   ]
+  },
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Suggests noting this line down.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/5P2/1r4K1 w - - 2 32",
+     "boardT": 1292.5,
+     "fen": "6k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/5P2/1r4K1 w - - 2 32",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 1292.0
+    }
+   ]
+  }
+ ]
+}

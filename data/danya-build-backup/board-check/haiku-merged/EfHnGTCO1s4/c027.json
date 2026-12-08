@@ -1,0 +1,138 @@
+{
+ "moments": [
+  {
+   "i": 154,
+   "ideas": []
+  },
+  {
+   "i": 155,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not just count attackers and defenders.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rr2k1/pbqnbp1p/1p2pnp1/3P4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 0 17",
+     "boardT": 1107.5,
+     "fen": "2rr2k1/pbqnbp1p/1p2pnp1/3P4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1108.2
+    }
+   ]
+  },
+  {
+   "i": 156,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Counting attackers and defenders depends on exactly what attacks the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardT": 1112.5,
+     "fen": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1111.8
+    }
+   ]
+  },
+  {
+   "i": 157,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "On d5 White has more attackers than Black has defenders.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqnbp1p/1p3np1/3N4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 0 18",
+     "boardT": 1117.5,
+     "fen": "2rr2k1/pbqnbp1p/1p3np1/3N4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardLine": [
+      "Nxd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1116.2
+    }
+   ]
+  },
+  {
+   "i": 158,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Capturing on d5 with the queen gives up the queen.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5",
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqnbp1p/1p4p1/3n4/4N3/1P4P1/PB1Q1PBP/3RR1K1 w - - 0 19",
+     "boardT": 1122.5,
+     "fen": "2rr2k1/pbqnbp1p/1p4p1/3n4/4N3/1P4P1/PB1Q1PBP/3RR1K1 w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardLine": [
+      "Nxd5",
+      "Nxd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1121.5
+    }
+   ]
+  },
+  {
+   "i": 159,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,335 @@
+{
+ "moments": [
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He answers yes: Black can occupy those files.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "r2qr1k1/ppp2pbp/6p1/8/2BP2b1/4BN2/P3KPPP/R2R4 w - - 3 16",
+     "boardT": 227.5,
+     "fen": "r1bq1rk1/ppp2pbp/6p1/8/2BP4/4BN2/P3KPPP/R6R b - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 230.0
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The bishop on g4 x-rays the king through the knight on f3.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "f3",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "r2qr1k1/ppp2pbp/6p1/8/2BP2b1/4BN1P/P3KPP1/R2R4 b - - 0 16",
+     "boardT": 232.5,
+     "fen": "r1bqr1k1/ppp2pbp/6p1/8/2BP4/4BN2/P3KPPP/R6R w - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 231.7,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He asks the viewer to notice something about the bishop trade on f3.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f3"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "r2qr1k1/ppp2pbp/6p1/8/2BP4/4Bb1P/P3KPP1/R2R4 w - - 0 17",
+     "boardT": 232.5,
+     "fen": "r1bqr1k1/ppp2pbp/6p1/8/2BP4/4BN2/P3KPPP/R6R w - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 232.8,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is up a queen, opening the centre and developing actively.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qr1k1/ppp2pbp/6p1/8/2BP4/4BP1P/P3KP2/R2R4 b - - 0 17",
+     "boardT": 242.5,
+     "fen": "r2qr1k1/ppp2pbp/6p1/8/2BP4/4BP1P/P3KP2/R2R4 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 242.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He points out a pin that leaves one bishop immobile.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qr1k1/ppp2pbp/6p1/8/2BP4/4BP1P/P3KP2/R2R4 b - - 0 17",
+     "boardT": 242.5,
+     "fen": "r2qr1k1/ppp2pbp/6p1/8/2BP4/4BP1P/P3KP2/R2R4 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 242.3
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black can take on d4 because the bishop is effectively a ghost.",
+     "moves": [
+      "Bxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/R2R4 w - - 0 18",
+     "boardT": 257.5,
+     "fen": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/R2R4 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Bxd4",
+     "t": 255.1
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Many people think Black is blundering a bishop, but Black is not.",
+     "moves": [
+      "Bxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardT": 257.5,
+     "fen": "r2qr1k1/ppp2pbp/6p1/8/2BP4/4BP1P/P3KP2/R2R4 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 269.1
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Count the attackers and defenders before any capture.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardT": 267.5,
+     "fen": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 269.1
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The immobile bishop on e3 is not a real defender, so only the rook defends the pawn.",
+     "moves": [],
+     "squares": [
+      "e3",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardT": 267.5,
+     "fen": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 269.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Taking on e3 is not possible here.",
+     "moves": [
+      "Bxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardT": 267.5,
+     "fen": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 269.1
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks where the queen can move to unpin the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardT": 267.5,
+     "fen": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 269.1
+    }
+   ]
+  }
+ ]
+}

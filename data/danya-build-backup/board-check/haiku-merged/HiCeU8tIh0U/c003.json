@@ -1,0 +1,213 @@
+{
+ "moments": [
+  {
+   "i": 15,
+   "ideas": []
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White's knight to f3 attacks Black's e5 pawn.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp2p1p/6p1/3np3/2B5/3PBN2/PP2KPPP/RN5R b kq - 1 10",
+     "boardT": 167.5,
+     "fen": "r1bqkb1r/ppp2p1p/6p1/3np3/2B5/3PBN2/PP2KPPP/RN5R b kq - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nf3",
+     "t": 170.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He says Black can safely go ahead with the knight taking on d5.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp2p1p/6p1/3np3/2B5/3PBN2/PP2KPPP/RN5R b kq - 1 10",
+     "boardT": 167.5,
+     "fen": "r1bqkb1r/ppp2p1p/6p1/3np3/2B5/3PB3/PP2KPPP/RN4NR w kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 170.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks whether a developing move can also defend the e5 pawn.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp2p1p/6p1/3np3/2B5/3PBN2/PP2KPPP/RN5R b kq - 1 10",
+     "boardT": 167.5,
+     "fen": "r1bqkb1r/ppp2p1p/6p1/3np3/2B5/3PB3/PP2KPPP/RN4NR w kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 170.0
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bishop to g7 develops and also defends the e5 pawn.",
+     "moves": [
+      "Bg7"
+     ],
+     "squares": [
+      "g7",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "fenBank": "r1bqk2r/ppp2pbp/6p1/3np3/2B5/3PBN2/PP2KPPP/RN5R w kq - 2 11",
+     "boardT": 177.5,
+     "fen": "r1bqk2r/ppp2pbp/6p1/3np3/2B5/3PBN2/PP2KPPP/RN5R w kq - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bg7",
+     "t": 178.1
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Developing the bishop to g7 is called a fianchetto, an Italian word.",
+     "moves": [
+      "Bg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "fenBank": "r1bqk2r/ppp2pbp/6p1/3np3/2B5/2NPBN2/PP2KPPP/R6R b kq - 3 11",
+     "boardT": 187.5,
+     "fen": "r1bqk2r/ppp2pbp/6p1/3np3/2B5/2NPBN2/PP2KPPP/R6R b kq - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 185.2
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": []
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He links White's recapture on c3 to the long diagonal.",
+     "moves": [
+      "bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "fenBank": "r1bqk2r/ppp2pbp/6p1/4p3/2B5/2PPBN2/P3KPPP/R6R b kq - 0 12",
+     "boardT": 192.5,
+     "fen": "r1bqk2r/ppp2pbp/6p1/3np3/2B5/2NPBN2/PP2KPPP/R6R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 191.2
+    }
+   ]
+  }
+ ]
+}

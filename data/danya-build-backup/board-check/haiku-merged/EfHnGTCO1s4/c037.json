@@ -1,0 +1,148 @@
+{
+ "moments": [
+  {
+   "i": 209,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The king-side majority can be used to make a passed pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardT": 1592.5,
+     "fen": "3r4/7p/1pbr1kp1/p2p4/3R1PPP/1P4K1/P2R2B1/8 b - - 2 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1593.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A passed pawn can run to promotion, and only pieces can stop it, not pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardT": 1592.5,
+     "fen": "3r4/7p/1pbr1kp1/p2p4/3R1PPP/1P4K1/P2R2B1/8 b - - 2 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1593.2
+    }
+   ]
+  },
+  {
+   "i": 210,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays king f5, that is checkmate.",
+     "moves": [
+      "Kf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardT": 1617.5,
+     "fen": "3r4/7p/1pbr1kp1/p2p4/3R1PPP/1P6/P2R1KB1/8 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1621.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The bishop returns to f3 and attacks the pawn, pushing Black's pieces back.",
+     "moves": [
+      "Bf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardT": 1617.5,
+     "fen": "3r4/7p/1pbr1kp1/p2p4/3R1PPP/1P6/P2R1KB1/8 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1621.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "King f2 stops Black's rook from getting anywhere.",
+     "moves": [
+      "Kf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardT": 1627.5,
+     "fen": "4r3/6kp/1pbr4/p2p2P1/3R3P/1P3BK1/P2R4/8 b - - 6 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 79,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1621.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White trades pawns and brings the king up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/p6p/1p1r2p1/8/3R4/1P4P1/P2R1P1P/6K1 b - - 0 28",
+     "boardT": 1617.5,
+     "fen": "3r4/7p/1pbr1kp1/p2p4/3R1PPP/1P6/P2R1KB1/8 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1621.4
+    }
+   ]
+  }
+ ]
+}

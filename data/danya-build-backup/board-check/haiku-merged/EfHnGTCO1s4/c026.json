@@ -1,0 +1,163 @@
+{
+ "moments": [
+  {
+   "i": 148,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "d5 is ready because every white piece now sits on an ideal square.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqnbp1p/1pp1pnp1/3P4/2P1N3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 0 16",
+     "boardT": 1057.5,
+     "fen": "2r1r1k1/pbqnbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 5 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1070.5
+    }
+   ]
+  },
+  {
+   "i": 149,
+   "ideas": []
+  },
+  {
+   "i": 150,
+   "ideas": []
+  },
+  {
+   "i": 151,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black can simply retake on d5 with the knight.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "2rr2k1/pbqnbp1p/1p3np1/3N4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 0 18",
+     "boardT": 1087.5,
+     "fen": "2rr2k1/pbqnbp1p/1p3np1/3N4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardLine": [
+      "Nxd5",
+      "Nxd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Nxd5",
+     "t": 1086.0
+    }
+   ]
+  },
+  {
+   "i": 152,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Rd1 was played on autopilot, and Black's ...Qc7 answered it.",
+     "moves": [
+      "Rad1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqnbp1p/1p4p1/3n4/4N3/1P4P1/PB1Q1PBP/3RR1K1 w - - 0 19",
+     "boardT": 1092.5,
+     "fen": "2rr2k1/pbqnbp1p/1p4p1/3n4/4N3/1P4P1/PB1Q1PBP/3RR1K1 w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardLine": [
+      "Nxd5",
+      "Nxd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1093.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Rac1 might have been more accurate than Rad1.",
+     "moves": [
+      "Rac1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "2rr2k1/pbqnbp1p/1p4p1/3n4/4N3/1P4P1/PB1Q1PBP/3RR1K1 w - - 0 19",
+     "boardT": 1092.5,
+     "fen": "2rr2k1/pbqnbp1p/1p4p1/3n4/4N3/1P4P1/PB1Q1PBP/3RR1K1 w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardLine": [
+      "Nxd5",
+      "Nxd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1093.8
+    }
+   ]
+  },
+  {
+   "i": 153,
+   "ideas": []
+  }
+ ]
+}

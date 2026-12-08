@@ -1,0 +1,224 @@
+{
+ "moments": [
+  {
+   "i": 134,
+   "ideas": []
+  },
+  {
+   "i": 135,
+   "ideas": []
+  },
+  {
+   "i": 136,
+   "ideas": []
+  },
+  {
+   "i": 137,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Bg4 gets the bishop outside the pawn chain.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pp2pppp/2n5/2pP4/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+     "boardT": 1297.5,
+     "fen": "r1bqkbnr/pp2pppp/2n5/2pp4/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1300.0
+    }
+   ]
+  },
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says it should be Qc7, following a couple of games in the opening explorer with Bxc6 and Qxc6.",
+     "moves": [
+      "Qc7",
+      "Bxc6",
+      "Qxc6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "6k1/p4ppp/2q1p3/4P3/P1ppR2n/R5NP/5P1K/1r6 b - - 1 33",
+     "boardT": 1312.5,
+     "fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1311.7
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The explorer shows 12 games where everybody played g6 here.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4ppp/2q1p3/4P3/P1ppR2n/R5NP/5P1K/1r6 b - - 1 33",
+     "boardT": 1312.5,
+     "fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1311.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls g6 a weird move.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4ppp/2q1p3/4P3/P1ppR2n/R5NP/5P1K/1r6 b - - 1 33",
+     "boardT": 1312.5,
+     "fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1311.7
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "e6 feels more natural than the alternatives.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P1ppR2n/R5NP/5P1K/1r6 w - - 0 34",
+     "boardT": 1322.5,
+     "fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1336.9
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Bishop e3 and knight e7 are the natural follow-ups.",
+     "moves": [
+      "Be3",
+      "Ne7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P1ppR2n/R5NP/5P1K/1r6 w - - 0 34",
+     "boardT": 1322.5,
+     "fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1336.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "dxc5 is almost never scary in these positions, though Black should not have allowed it.",
+     "moves": [
+      "dxc5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P1ppR2n/R5NP/5P1K/1r6 w - - 0 34",
+     "boardT": 1327.5,
+     "fen": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1336.9
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The complicated pawn structure that results arises in a known variation, with either colour.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P1ppR2n/R5NP/5P1K/1r6 w - - 0 34",
+     "boardT": 1332.5,
+     "fen": "r3kb1r/pp2nppp/2q1p3/2PpP3/6b1/2P1BN2/PP3PPP/RN1QK2R b KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+     "boardLine": [
+      "dxc5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1336.9
+    }
+   ]
+  }
+ ]
+}

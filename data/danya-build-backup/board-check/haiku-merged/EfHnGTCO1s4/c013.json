@@ -1,0 +1,66 @@
+{
+ "moments": [
+  {
+   "i": 75,
+   "ideas": []
+  },
+  {
+   "i": 76,
+   "ideas": []
+  },
+  {
+   "i": 77,
+   "ideas": []
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "general",
+     "text": "The streamer says White is about to give checks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5r2/6kp/1pbr4/p2p2P1/3R2BP/1P4K1/P2R4/8 b - - 4 39",
+     "boardT": 587.5,
+     "fen": "6k1/3b1R2/1p1r2Pp/p2p2rP/3R2B1/1P4K1/P7/8 w - - 7 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 94,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 590.3
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "general",
+     "text": "White is going to deliver checkmate on this line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "4r3/6kp/1pbr4/p2p2P1/3R2BP/1P4K1/P2R4/8 w - - 5 40",
+     "boardT": 592.5,
+     "fen": "4r3/6kp/1pbr4/p2p2P1/3R2BP/1P4K1/P2R4/8 w - - 5 40",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 52,
+     "t": 591.2
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "moments": [
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says this structure arises in a known variation, with either colour.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P1ppR2n/R5NP/5P1K/1r6 w - - 0 34",
+     "boardT": 1382.5,
+     "fen": "r3kb1r/pp3ppp/2q1p3/2PpPn2/1P4b1/2P1BN2/P4PPP/RN1QK2R b KQkq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+     "boardLine": [
+      "dxc5",
+      "Nf5",
+      "b4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1367.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Knight to c6 and bishop to g4 lead to a main line of this structure.",
+     "moves": [
+      "Nc6",
+      "Bg4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P1ppR2n/R5NP/5P1K/1r6 w - - 0 34",
+     "boardT": 1382.5,
+     "fen": "r3kb1r/pp3ppp/2q1p3/2PpPn2/1P4b1/2P1BN2/P4PPP/RN1QK2R b KQkq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+     "boardLine": [
+      "dxc5",
+      "Nf5",
+      "b4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1367.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is a pawn up, but Black has very active pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P1ppR2n/R5NP/5P1K/1r6 w - - 0 34",
+     "boardT": 1382.5,
+     "fen": "r3kb1r/pp3ppp/2q1p3/2PpPn2/1P4b1/2P1BN2/P4PPP/RN1QK2R b KQkq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+     "boardLine": [
+      "dxc5",
+      "Nf5",
+      "b4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1367.8
+    }
+   ]
+  },
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls the position quite double-edged and will not go deep.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P1ppR2n/6NP/R4P1K/1r6 b - - 1 34",
+     "boardT": 1387.5,
+     "fen": "r3kb1r/pp3ppp/2q1p3/2PpPn2/1P4b1/2P1BN2/P4PPP/RN1QK2R b KQkq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+     "boardLine": [
+      "dxc5",
+      "Nf5",
+      "b4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1388.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says dxc5 is often not that scary in these positions.",
+     "moves": [
+      "dxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P1ppR2n/6NP/R4P1K/1r6 b - - 1 34",
+     "boardT": 1392.5,
+     "fen": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1388.3
+    }
+   ]
+  },
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to g6 is an option to restore the material balance.",
+     "moves": [
+      "Ng6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p3NP/R4P1K/1r6 w - - 0 35",
+     "boardT": 1402.5,
+     "fen": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1406.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "g4 does not win the bishop, because after the exchange Black plays Bg6.",
+     "moves": [
+      "g4",
+      "Bg6"
+     ],
+     "squares": [
+      "g4",
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p3NP/R4P1K/1r6 w - - 0 35",
+     "boardT": 1407.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 w kq - 6 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1406.8
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The typical idea is ...h5 as a hook against the white king.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p3NP/R4P1K/1r6 w - - 0 35",
+     "boardT": 1407.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 w kq - 6 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1406.8
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Black could castle queenside here.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p3NP/R4P1K/1r6 w - - 0 35",
+     "boardT": 1407.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 w kq - 6 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1406.8
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Says the opponent did not restore the material, which gave Black a small break.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p3NP/R4P1K/1r6 w - - 0 35",
+     "boardT": 1407.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 w kq - 6 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1406.8
+    }
+   ]
+  }
+ ]
+}

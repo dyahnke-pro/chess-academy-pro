@@ -1,0 +1,136 @@
+{
+ "moments": [
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Queen to f6 creates an important pin.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 1062.5,
+     "fen": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 35,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1053.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Most beginners would automatically play Rb8 here, which is the wrong reflex.",
+     "moves": [
+      "Rb8"
+     ],
+     "squares": [
+      "b8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a8"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 1062.5,
+     "fen": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 35,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1053.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When up a queen, do not get sidetracked by meaningless material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 1062.5,
+     "fen": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 35,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1053.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not make your rook passive just to defend a pawn when you are up a queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 1062.5,
+     "fen": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 35,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1053.6
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When far ahead, stop defending every small pawn and get down to business.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 1082.5,
+     "fen": "1r1qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 w - - 2 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qr1k1/ppp2p1p/6p1/8/2Bb4/4BP1P/P3KP2/1R1R4 b - - 1 18",
+     "boardLine": [
+      "Rb8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1083.9
+    }
+   ]
+  }
+ ]
+}

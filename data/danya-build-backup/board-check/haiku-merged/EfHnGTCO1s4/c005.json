@@ -1,0 +1,270 @@
+{
+ "moments": [
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Rushing is a mistake; improve every piece first so the break lands with more effect.",
+     "moves": [
+      "Red8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "2rr2k1/pbqnbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 6 16",
+     "boardT": 277.5,
+     "fen": "2rr2k1/pbqnbp1p/1pp1pnp1/8/2PPN3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 6 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Red8",
+     "t": 281.1
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Bishops on the long diagonals, connected with each other, make the d5 break work even without calculating a single line.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2rr2k1/pbqnbp1p/1pp1pnp1/3P4/2P1N3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 0 16",
+     "boardT": 292.5,
+     "fen": "2rr2k1/pbqnbp1p/1pp1pnp1/3P4/2P1N3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d5",
+     "t": 292.5
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Our pieces have more potential energy than his, so the break works.",
+     "moves": [
+      "cxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "2rr2k1/pbqnbp1p/1p2pnp1/3p4/2P1N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 17",
+     "boardT": 297.5,
+     "fen": "2rr2k1/pbqnbp1p/1p2pnp1/3p4/2P1N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "cxd5",
+     "t": 299.4
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "pawn-break",
+     "about": "board",
+     "text": "White sacrifices the pawn here because White's position is ideal.",
+     "moves": [
+      "cxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "lead",
+     "fenBank": "2rr2k1/pbqnbp1p/1p2pnp1/3P4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 0 17",
+     "boardT": 307.5,
+     "fen": "2rr2k1/pbqnbp1p/1p2pnp1/3P4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "cxd5",
+     "t": 306.1
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "His pieces are all clustered on the back ranks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rr2k1/pbqnbp1p/1p2pnp1/3P4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 b - - 0 17",
+     "boardT": 307.5,
+     "fen": "2rr2k1/pbqnbp1p/1p2pnp1/3p4/2P1N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 306.1
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The point is to rip apart his diagonal for our bishop, and g6 costs him for it.",
+     "moves": [
+      "exd5"
+     ],
+     "squares": [
+      "g6",
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardT": 312.5,
+     "fen": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "exd5",
+     "t": 317.3
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The knight on c3 stops the bishop on b2 from working at full strength.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardT": 317.5,
+     "fen": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 317.3
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "In a position like this, do not get casual; respond precisely.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardT": 317.5,
+     "fen": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 317.3
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Moving the knight off c3 unblocks the bishop's diagonal.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "c3",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardT": 332.5,
+     "fen": "2rr2k1/pbqnbp1p/1p3np1/3p4/4N3/1PN3P1/PB1Q1PBP/3RR1K1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 331.2
+    }
+   ]
+  }
+ ]
+}

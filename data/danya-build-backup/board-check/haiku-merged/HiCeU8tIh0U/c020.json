@@ -1,0 +1,93 @@
+{
+ "moments": [
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Queen to b2 with check would not win the rook, because after Kf1 the king unpins itself.",
+     "moves": [
+      "Qb2+",
+      "Kf1"
+     ],
+     "squares": [
+      "b2",
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 1112.5,
+     "fen": "r3r1k1/ppp2p1p/5qp1/8/2Bb4/4BP1P/P3KP2/1R1R4 w - - 2 19",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 36,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1114.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black can win material by removing the defender with Rxc3.",
+     "moves": [
+      "Rxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 1112.5,
+     "fen": "r3r1k1/ppp2p1p/5qp1/8/2Bb4/4BP1P/P3KP2/1R1R4 w - - 2 19",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 36,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1114.1
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A piece defended by only one other piece is basically undefended, because that defender can be removed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 7 5",
+     "boardT": 1142.5,
+     "fen": "r3r1k1/ppp2p1p/6p1/8/2B5/4BP1P/Pq3P2/2R2K2 b - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 b - - 1 20",
+     "boardLine": [
+      "Qb2+",
+      "Kf1"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1144.4
+    }
+   ]
+  }
+ ]
+}

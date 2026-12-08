@@ -1,0 +1,268 @@
+{
+ "moments": [
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Calls this a really nice positional game and is happy with its quality.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 b - - 2 22",
+     "boardT": 957.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 965.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook to a3 might work.",
+     "moves": [
+      "Ra3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 b - - 2 22",
+     "boardT": 957.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 965.1
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says he is breaking a speedrun golden rule to try to manufacture the mate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 b - - 2 22",
+     "boardT": 957.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 965.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Step one is taking on f3, then coming back to h4.",
+     "moves": [],
+     "squares": [
+      "f3",
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 b - - 2 22",
+     "boardT": 957.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 965.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The best move now is Rb2, winning material.",
+     "moves": [
+      "Rb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 b - - 2 22",
+     "boardT": 957.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 965.1
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "For speedrun purposes he would take the bishop and push the pawn to d4, but that does not work.",
+     "moves": [
+      "Bxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 b - - 2 22",
+     "boardT": 957.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 965.1
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says the rook-to-a3 idea is not really going to work.",
+     "moves": [
+      "Ra3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 b - - 2 22",
+     "boardT": 987.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1p4n/R3b1NP/2Q1RP1K/1r6 w - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 989.4
+    }
+   ]
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says to win normally, not with the rook on a3.",
+     "moves": [
+      "Ra3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 w - - 3 23",
+     "boardT": 1012.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/2Q2P1K/1r6 b - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1011.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Does not want to play around too much, for fear of messing it up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 w - - 3 23",
+     "boardT": 1012.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/2Q2P1K/1r6 b - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1011.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Suggests going Rb2.",
+     "moves": [
+      "Rb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 w - - 3 23",
+     "boardT": 1012.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/2Q2P1K/1r6 b - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1011.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the queen moves, taking on f2 is check and literally checkmate.",
+     "moves": [],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 w - - 3 23",
+     "boardT": 1012.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/2Q2P1K/1r6 b - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1011.0
+    }
+   ]
+  }
+ ]
+}

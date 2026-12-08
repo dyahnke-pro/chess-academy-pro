@@ -1,0 +1,214 @@
+{
+ "moments": [
+  {
+   "i": 171,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "b4 attacks his queen and separates it from the bishop.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "2rr2k1/pb1nbp1p/1p4p1/1Nqp4/1P2R3/6P1/PB1Q1PBP/3R2K1 b - - 0 22",
+     "boardT": 1237.5,
+     "fen": "2rr2k1/pb1nbp1p/1p4p1/1Nqp4/1P2R3/6P1/PB1Q1PBP/3R2K1 b - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardLine": [
+      "Nxe4",
+      "Rxe4",
+      "Qc5",
+      "b4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1235.5
+    }
+   ]
+  },
+  {
+   "i": 172,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "After Qxb5, White gives up the knight but takes Black's bishop on e7 with the rook.",
+     "moves": [
+      "Qxb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2rr2k1/pb1nbp1p/1p4p1/1q1p4/1P2R3/6P1/PB1Q1PBP/3R2K1 w - - 0 23",
+     "boardT": 1237.5,
+     "fen": "2rr2k1/pb1nbp1p/1p4p1/1q1p4/1P2R3/6P1/PB1Q1PBP/3R2K1 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardLine": [
+      "Nxe4",
+      "Rxe4",
+      "Qc5",
+      "b4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qxb5",
+     "t": 1240.0
+    }
+   ]
+  },
+  {
+   "i": 173,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is a very good position for White.",
+     "moves": [
+      "Rxe7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "2rr2k1/pb1nRp1p/1p4p1/1q1p4/1P6/6P1/PB1Q1PBP/3R2K1 b - - 0 23",
+     "boardT": 1247.5,
+     "fen": "2rr2k1/pb1nRp1p/1p4p1/1q1p4/1P6/6P1/PB1Q1PBP/3R2K1 b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardLine": [
+      "Nxe4",
+      "Rxe4",
+      "Qc5",
+      "b4",
+      "Qxb5",
+      "Rxe7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1246.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Queen to d4 threatens checkmate, now that White is ready.",
+     "moves": [
+      "Qd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "2rr2k1/pb1nRp1p/1p4p1/1q1p4/1P6/6P1/PB1Q1PBP/3R2K1 b - - 0 23",
+     "boardT": 1247.5,
+     "fen": "2rr2k1/pb1nRp1p/1p4p1/1q1p4/1P6/6P1/PB1Q1PBP/3R2K1 b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "2rr2k1/pbqnbp1p/1p3np1/1N1p4/4N3/1P4P1/PB1Q1PBP/3RR1K1 b - - 1 18",
+     "boardLine": [
+      "Nxe4",
+      "Rxe4",
+      "Qc5",
+      "b4",
+      "Qxb5",
+      "Rxe7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1246.5
+    }
+   ]
+  },
+  {
+   "i": 174,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is in charge here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rr2k1/pb1nbp1p/1p4p1/1Nqp4/4R3/1P4P1/PB1Q1PBP/3R2K1 w - - 1 22",
+     "boardT": 1252.5,
+     "fen": "2rr2k1/pb1nbp1p/1p4p1/1Nqp4/4R3/1P4P1/PB1Q1PBP/3R2K1 w - - 1 22",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1253.2
+    }
+   ]
+  },
+  {
+   "i": 175,
+   "ideas": []
+  },
+  {
+   "i": 176,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black plays Qc2, and the details are complicated.",
+     "moves": [
+      "Qc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "2rr2k1/pb1nbp1p/1p3np1/1N1p4/4N3/1P4P1/PBqQ1PBP/3RR1K1 w - - 2 19",
+     "boardT": 1262.5,
+     "fen": "2rr2k1/pb1nbp1p/1p3np1/1N1p4/4N3/1P4P1/PBqQ1PBP/3RR1K1 w - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1260.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is clearly on his last legs.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rr2k1/pb1nbp1p/1p3np1/1N1p4/4N3/1P4P1/PBqQ1PBP/3RR1K1 w - - 2 19",
+     "boardT": 1262.5,
+     "fen": "2rr2k1/pb1nbp1p/1p3np1/1N1p4/4N3/1P4P1/PBqQ1PBP/3RR1K1 w - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1260.2
+    }
+   ]
+  }
+ ]
+}

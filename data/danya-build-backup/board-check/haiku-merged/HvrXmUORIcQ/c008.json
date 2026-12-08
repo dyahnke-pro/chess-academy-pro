@@ -1,0 +1,241 @@
+{
+ "moments": [
+  {
+   "i": 41,
+   "ideas": []
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bb7 gets all of Black's pieces out.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b7"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2BQ2/PP2N1P1/R4RK1 w - - 2 20",
+     "boardT": 517.5,
+     "fen": "1rb1r1k1/p4pb1/3qpnp1/1p2N3/1nBP1P2/4BQ2/PP2N1P1/R4RK1 w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 531.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's knight on e5 is a pesky piece, but not the end of the world.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2BQ2/PP2N1P1/R4RK1 w - - 2 20",
+     "boardT": 532.5,
+     "fen": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2BQ2/PP2N1P1/R4RK1 w - - 2 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 531.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White plays a3, the knight drops back to d5.",
+     "moves": [
+      "a3",
+      "Nd5"
+     ],
+     "squares": [
+      "a3",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2BQ2/PP2N1P1/R4RK1 w - - 2 20",
+     "boardT": 532.5,
+     "fen": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2BQ2/PP2N1P1/R4RK1 w - - 2 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 531.5
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The d4 pawn is an isolated queen pawn.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2BQ2/PP2N1P1/R4RK1 w - - 2 20",
+     "boardT": 532.5,
+     "fen": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2BQ2/PP2N1P1/R4RK1 w - - 2 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 531.5
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "d5 is an excellent blockading square in front of the isolated queen pawn.",
+     "moves": [],
+     "squares": [
+      "d5",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2BQ2/PP2N1P1/R4RK1 w - - 2 20",
+     "boardT": 532.5,
+     "fen": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2BQ2/PP2N1P1/R4RK1 w - - 2 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 531.5
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's queen on h3 is an ideal square.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2B2Q/PP2N1P1/R4RK1 b - - 3 20",
+     "boardT": 542.5,
+     "fen": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2B2Q/PP2N1P1/R4RK1 b - - 3 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qh3",
+     "t": 554.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In this type of position you keep making active moves, looking at your pieces for what can be improved.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2B2Q/PP2N1P1/R4RK1 b - - 3 20",
+     "boardT": 552.5,
+     "fen": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2B2Q/PP2N1P1/R4RK1 b - - 3 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 554.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The knight on f6 can jump to e4, which looks like an active move.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "f6",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2B2Q/PP2N1P1/R4RK1 b - - 3 20",
+     "boardT": 552.5,
+     "fen": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2B2Q/PP2N1P1/R4RK1 b - - 3 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 554.5
+    }
+   ]
+  }
+ ]
+}

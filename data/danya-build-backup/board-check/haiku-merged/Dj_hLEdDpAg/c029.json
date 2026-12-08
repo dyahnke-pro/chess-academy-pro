@@ -1,0 +1,252 @@
+{
+ "moments": [
+  {
+   "i": 150,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is still better here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1632.5,
+     "fen": "r3k2r/pp3ppp/2q1p3/3pPn1b/2pP4/bPP1BN1P/P2N1PP1/1R1Q1RK1 b kq - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardLine": [
+      "Ba3",
+      "Rb1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1633.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Play bxa4, so the a-pawn can run to a3.",
+     "moves": [
+      "bxa4"
+     ],
+     "squares": [
+      "a4",
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1637.5,
+     "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1633.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A non-standard move is fine when the position demands it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1632.5,
+     "fen": "r3k2r/pp3ppp/2q1p3/3pPn1b/2pP4/bPP1BN1P/P2N1PP1/1R1Q1RK1 b kq - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardLine": [
+      "Ba3",
+      "Rb1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1633.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "a6 would not have been bad, he says.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1632.5,
+     "fen": "r3k2r/pp3ppp/2q1p3/3pPn1b/2pP4/bPP1BN1P/P2N1PP1/1R1Q1RK1 b kq - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardLine": [
+      "Ba3",
+      "Rb1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1633.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White takes on c, the recapture with the d-pawn opens the queen's file.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1632.5,
+     "fen": "r3k2r/pp3ppp/2q1p3/3pPn1b/2pP4/bPP1BN1P/P2N1PP1/1R1Q1RK1 b kq - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardLine": [
+      "Ba3",
+      "Rb1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1633.3
+    }
+   ]
+  },
+  {
+   "i": 151,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Rab8 puts the rook on an open file.",
+     "moves": [
+      "Rab8"
+     ],
+     "squares": [
+      "b8"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1667.5,
+     "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1667.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Ba3 is the next move he saw in this line.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1667.5,
+     "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1667.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White moves the rook, Rc2 gives up the a-pawn.",
+     "moves": [
+      "Rc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1667.5,
+     "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1667.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "f6 is another way, but Black does not need to open the kingside.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1667.5,
+     "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1667.6
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black already dominates the queenside, so there is no need for more.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+     "boardT": 1667.5,
+     "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1667.6
+    }
+   ]
+  }
+ ]
+}

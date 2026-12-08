@@ -1,0 +1,76 @@
+{
+ "moments": [
+  {
+   "i": 69,
+   "ideas": []
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The streamer expects to win comfortably here and plans to smash Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/5k1p/1pbr2p1/p2p2P1/3R1P1P/1P5B/P2R1K2/8 b - - 2 35",
+     "boardT": 582.5,
+     "fen": "5r2/6k1/1pbr2Pp/p2p3P/3R4/1P3BK1/P2R4/8 b - - 0 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 580.6
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": []
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "try",
+     "text": "The g-pawn can advance to g6 as a protected passed pawn.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6",
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "4r3/5k1p/1pbr2p1/p2p1PP1/3R3P/1P5B/P2R1K2/8 b - - 0 36",
+     "boardT": 582.5,
+     "fen": "5r2/6k1/1pbr2Pp/p2p3P/3R4/1P3BK1/P2R4/8 b - - 0 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5986841186",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 584.0
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": []
+  },
+  {
+   "i": 74,
+   "ideas": []
+  }
+ ]
+}

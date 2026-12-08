@@ -1,0 +1,271 @@
+{
+ "moments": [
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bxf3 wrecks White's pawn structure.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1Bb1P/R3RPP1/3Q1NK1 w - - 0 21",
+     "boardT": 722.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 720.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Seeing a move visually is not enough; consider everything it accomplishes.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1Bb1P/R3RPP1/3Q1NK1 w - - 0 21",
+     "boardT": 722.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 720.2
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "gxf3 removes the defender of d4, so the pawn now has two attackers.",
+     "moves": [
+      "gxf3"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+     "boardT": 727.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 728.9
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "If Black attacks d4 once more, White probably cannot sustain that pawn.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/b1P1BN1P/5PP1/2RQRNK1 w - - 5 18",
+     "boardT": 747.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 740.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is passive to begin with.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/b1P1BN1P/5PP1/2RQRNK1 w - - 5 18",
+     "boardT": 747.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 740.3
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight h4 is possible, and White can answer with Nh2.",
+     "moves": [
+      "Nh4",
+      "Nh2"
+     ],
+     "squares": [
+      "h4",
+      "h2"
+     ],
+     "pieces": [],
+     "fenBank": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/b1P1BN1P/5PP1/R2QRNK1 b - - 6 18",
+     "boardT": 747.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 747.1
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Tells viewers they are going after the wrong pawn.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/1b3PP1/R2QRNK1 w - - 7 19",
+     "boardT": 762.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 761.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Likes queen b6, but doubling on the b-file is an alternative.",
+     "moves": [
+      "Qb6",
+      "Rb3",
+      "Rb8"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/1b3PP1/R2QRNK1 w - - 7 19",
+     "boardT": 762.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 761.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rooks on b3 and b8 can infiltrate down the b-file.",
+     "moves": [
+      "Rb3",
+      "Rb8"
+     ],
+     "squares": [
+      "b3",
+      "b8"
+     ],
+     "pieces": [],
+     "fenBank": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/1b3PP1/R2QRNK1 w - - 7 19",
+     "boardT": 762.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 761.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "No need to rush with Qb6; the classy move is Rb3, which removes all doubt.",
+     "moves": [
+      "Rb3",
+      "Qb6"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/1b3PP1/R2QRNK1 w - - 7 19",
+     "boardT": 762.5,
+     "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 761.2
+    }
+   ]
+  }
+ ]
+}

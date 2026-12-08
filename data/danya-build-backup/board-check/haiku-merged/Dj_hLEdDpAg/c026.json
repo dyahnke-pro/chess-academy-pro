@@ -1,0 +1,156 @@
+{
+ "moments": [
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "White's king is very vulnerable, and the pawn structure is weak.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p3NP/R4P1K/1r6 w - - 0 35",
+     "boardT": 1442.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1433.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black closes the queenside with c4.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p3NP/R4P1K/1r6 w - - 0 35",
+     "boardT": 1442.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1433.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "After b3, the Ba3 idea is common in many openings.",
+     "moves": [
+      "b3",
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p3NP/R4P1K/1r6 w - - 0 35",
+     "boardT": 1442.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1433.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White is in big trouble here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p3NP/R4P1K/1r6 w - - 0 35",
+     "boardT": 1442.5,
+     "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1433.6
+    }
+   ]
+  },
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The rook on a1 has very few squares, even once the minors are out.",
+     "moves": [],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p3NP/R4P1K/1r6 w - - 0 35",
+     "boardT": 1457.5,
+     "fen": "r3k2r/pp3ppp/2q1p3/3pPn1b/2pP4/bPP1BN1P/P2N1PP1/2RQ1RK1 w kq - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+     "boardLine": [
+      "Ba3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1460.4
+    }
+   ]
+  },
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If a dark-squared bishop attacks it, the rook has few escape squares.",
+     "moves": [],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p2PNP/R6K/1r6 b - - 0 35",
+     "boardT": 1477.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p2PNP/R6K/1r6 b - - 0 35",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1476.3
+    }
+   ]
+  }
+ ]
+}

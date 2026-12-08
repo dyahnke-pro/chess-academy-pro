@@ -1,0 +1,226 @@
+{
+ "moments": [
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He notes that White's king has moved away.",
+     "moves": [
+      "Kf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "3r2k1/ppp2p1p/6p1/8/2Bq4/4rP1P/P4P2/2R2K2 w - - 0 22",
+     "boardT": 322.5,
+     "fen": "3rr1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 320.4,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": []
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "A Black piece is untouchable because of a pin, and the king moved away from it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "3r2k1/ppp2p1p/6p1/8/2B5/4qP1P/P7/2R2K2 w - - 0 23",
+     "boardT": 322.5,
+     "fen": "3rr1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 326.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "In such a pin situation, the side with the pin must be very careful.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r2k1/ppp2p1p/6p1/8/2B5/4qP1P/P7/2R2K2 w - - 0 23",
+     "boardT": 322.5,
+     "fen": "3rr1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 326.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black sacrifices the rook.",
+     "moves": [
+      "Qxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e3"
+      }
+     ],
+     "checked": "lead",
+     "fenBank": "3r2k1/ppp2p1p/6p1/8/2B5/4qP1P/P7/2R2K2 w - - 0 23",
+     "boardT": 322.5,
+     "fen": "3rr1k1/ppp2p1p/6p1/8/2Bq4/4BP1P/P3KP2/2R5 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 326.4,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Giving up material for the bishop is fine because Black is ahead.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "3r2k1/ppp2p1p/6p1/8/2B5/4qP1P/P7/4RK2 b - - 1 23",
+     "boardT": 332.5,
+     "fen": "3r2k1/ppp2p1p/6p1/8/2B5/4qP1P/P7/4RK2 b - - 1 23",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 332.1
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will talk about that capture after the game.",
+     "moves": [
+      "Qxf3+"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f3"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "3r2k1/ppp2p1p/6p1/8/2B5/5q1P/P7/4RK2 w - - 0 24",
+     "boardT": 332.5,
+     "fen": "3r2k1/ppp2p1p/6p1/8/2B5/5q1P/P7/4RK2 w - - 0 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 334.9
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Queen on f3 keeps taking White's pieces, calling it vacuuming up.",
+     "moves": [
+      "Qxf3+"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "3r2k1/ppp2p1p/6p1/8/2B5/5q1P/P7/4R1K1 b - - 1 24",
+     "boardT": 342.5,
+     "fen": "3r2k1/ppp2p1p/6p1/8/2B5/4qP1P/P7/4RK2 b - - 1 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5640642915",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 343.1
+    }
+   ]
+  }
+ ]
+}

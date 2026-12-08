@@ -1,0 +1,384 @@
+{
+ "moments": [
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says this version of the bongcloud is not really that bad.",
+     "moves": [
+      "Ke7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "rnbq1bnr/ppp1kppp/4p3/3p4/2PP4/4P3/PP3PPP/RNBQKBNR w KQ - 1 4",
+     "boardT": 82.5,
+     "fen": "rnbq1bnr/ppp1kppp/4p3/3p4/2PP4/4P3/PP3PPP/RNBQKBNR w KQ - 1 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 83.5
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The queen's gambit is not the most aggressive opening, he notes.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1bnr/ppp1kppp/4p3/3p4/2PP4/4P3/PP3PPP/RNBQKBNR w KQ - 1 4",
+     "boardT": 82.5,
+     "fen": "rnbq1bnr/ppp1kppp/4p3/3p4/2PP4/4P3/PP3PPP/RNBQKBNR w KQ - 1 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 83.5
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "After the king move on e7, castling is no longer possible.",
+     "moves": [
+      "Ke7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "rnbq1bnr/ppp1kppp/4p3/3p4/2PP4/4P3/PP3PPP/RNBQKBNR w KQ - 1 4",
+     "boardT": 82.5,
+     "fen": "rnbq1bnr/ppp1kppp/4p3/3p4/2PP4/4P3/PP3PPP/RNBQKBNR w KQ - 1 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 83.5
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "The king on e7 has to return to e8 eventually, though not immediately.",
+     "moves": [],
+     "squares": [
+      "e7",
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "rnbq1bnr/ppp1kppp/4p3/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R b KQ - 2 4",
+     "boardT": 102.5,
+     "fen": "rnbq1bnr/ppp1kppp/4p3/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R b KQ - 2 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 100.8
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "The ideal recovery is to castle by hand rather than by the normal move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1bnr/ppp1kppp/4p3/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R b KQ - 2 4",
+     "boardT": 102.5,
+     "fen": "rnbq1bnr/ppp1kppp/4p3/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R b KQ - 2 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 100.8
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nf6 completes his development.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R w KQ - 3 5",
+     "boardT": 112.5,
+     "fen": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R w KQ - 3 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 112.0
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "One option is to drop the king back to e8.",
+     "moves": [
+      "Ke8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQ - 4 5",
+     "boardT": 122.5,
+     "fen": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQ - 4 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 9,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 121.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Fianchetto the bishop, then castle by hand with the rook going to e8.",
+     "moves": [
+      "Bg7",
+      "Rf8"
+     ],
+     "squares": [
+      "g7",
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQ - 4 5",
+     "boardT": 122.5,
+     "fen": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQ - 4 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 9,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 121.8
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After the fianchetto, White's b3 followed by Ba3 would stop the king running back to f8.",
+     "moves": [
+      "b3",
+      "Ba3"
+     ],
+     "squares": [
+      "a3",
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQ - 4 5",
+     "boardT": 122.5,
+     "fen": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQ - 4 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 9,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 121.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He expects the opponent to miss the b3 and Ba3 idea, so he will probably fianchetto.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQ - 4 5",
+     "boardT": 122.5,
+     "fen": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQ - 4 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 9,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 121.8
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White goes the other way, he plans to play g6.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQ - 4 5",
+     "boardT": 137.5,
+     "fen": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQ - 4 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 9,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 138.2
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After b3, his plan is Bg7.",
+     "moves": [
+      "b3",
+      "Bg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "fenBank": "rnbq1b1r/ppp1kp1p/4pnp1/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 0 6",
+     "boardT": 147.5,
+     "fen": "rnbq1b1r/ppp1kp1p/4pnp1/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 148.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He expects White's Ba3 as the answer, and then his bishop goes to g7.",
+     "moves": [
+      "Ba3",
+      "Bg7"
+     ],
+     "squares": [
+      "a3",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1b1r/ppp1kp1p/4pnp1/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 0 6",
+     "boardT": 147.5,
+     "fen": "rnbq1b1r/ppp1kp1p/4pnp1/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37525803175",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 148.8
+    }
+   ]
+  }
+ ]
+}

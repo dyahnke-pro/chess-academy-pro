@@ -1,0 +1,80 @@
+{
+ "moments": [
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Advises a beginner not confident in winning such a position to play it out against the computer from a study.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardT": 1127.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 1129.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Recommends this as a training tool that very few people actually use, but that is very effective for learning to win positions.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardT": 1127.5,
+     "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 1129.8
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says doing it this way is right if you do it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+     "boardT": 1157.5,
+     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p3NP/R4P1K/1r6 w - - 0 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "43655970613",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1158.7
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": []
+  },
+  {
+   "i": 107,
+   "ideas": []
+  },
+  {
+   "i": 108,
+   "ideas": []
+  },
+  {
+   "i": 109,
+   "ideas": []
+  }
+ ]
+}
