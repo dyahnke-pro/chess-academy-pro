@@ -5,48 +5,48 @@ Phase 1 of `PLAN.md`. Accuracy = boards correct / boards checked, play and revie
 
 | # | video | source | ideas | real game found | board check run | spot-check (10) | play acc | review acc | gold |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | -B2wrOqn5sQ | Haiku merged | 476 | [ ] | [ ] | [ ] | | | [ ] |
-| 2 | -FRuDd_oXz4 | Haiku merged | 373 | [ ] | [ ] | [ ] | | | [ ] |
-| 3 | -Y5bZoD6TM0 | Haiku merged | 381 | [ ] | [ ] | [ ] | | | [ ] |
-| 4 | 0ipLPOAN_m8 | Haiku merged | 455 | [ ] | [ ] | [ ] | | | [ ] |
-| 5 | 1671V8LrEwk | gold (5-game benchmark) | — | [ ] | [ ] | [ ] | | | [ ] |
-| 6 | 1AMYr01rkHE | Haiku merged | 247 | [ ] | [ ] | [ ] | | | [ ] |
-| 7 | 1rcEbI44WqE | Haiku merged | 149 | [ ] | [ ] | [ ] | | | [ ] |
-| 8 | 1tbpB-Qrqds | Haiku merged | 361 | [ ] | [ ] | [ ] | | | [ ] |
-| 9 | 25w0mYsx_Lk | Haiku merged | 160 | [ ] | [ ] | [ ] | | | [ ] |
-| 10 | 26ZXZEiudhA | gold (5-game benchmark) | — | [ ] | [ ] | [ ] | | | [ ] |
-| 11 | 2Mys0GRUgM4 | gold (5-game benchmark) | — | [ ] | [ ] | [ ] | | | [ ] |
-| 12 | 2cZZQyrF_HU | Haiku merged | 127 | [ ] | [ ] | [ ] | | | [ ] |
-| 13 | 358seoKegqA | Haiku merged | 357 | [ ] | [ ] | [ ] | | | [ ] |
-| 14 | 3XUh57mV8a8 | Haiku merged | 221 | [ ] | [ ] | [ ] | | | [ ] |
-| 15 | 3dnTa3IoD9g | Haiku merged | 279 | [ ] | [ ] | [ ] | | | [ ] |
-| 16 | 3nyxVHwDCTY | Haiku merged | 488 | [ ] | [ ] | [ ] | | | [ ] |
-| 17 | 475QvJRimkI | gold (5-game benchmark) | — | [ ] | [ ] | [ ] | | | [ ] |
-| 18 | 6si_sctYAS0 | gold (5-game benchmark) | 248 | [ ] | [ ] | [ ] | | | [ ] |
-| 19 | 7f2sPY2U204 | Haiku merged | 315 | [ ] | [ ] | [ ] | | | [ ] |
-| 20 | 8O4UG9NtUoM | Haiku merged | 157 | [ ] | [ ] | [ ] | | | [ ] |
-| 21 | 91lZ8sfu-XU | Haiku merged | 167 | [ ] | [ ] | [ ] | | | [ ] |
-| 22 | AtNlFBWBWPw | Haiku merged | 282 | [ ] | [ ] | [ ] | | | [ ] |
-| 23 | CZC9BI_joNU | Haiku merged | 264 | [ ] | [ ] | [ ] | | | [ ] |
-| 195 | D7sbbap9lIc | Haiku merged | 24 | [ ] | [ ] | [ ] | | | [ ] |
-| 25 | Dj_hLEdDpAg | Haiku merged | 325 | [ ] | [ ] | [ ] | | | [ ] |
-| 26 | DqBi8Zt412s | Haiku merged | 213 | [ ] | [ ] | [ ] | | | [ ] |
-| 27 | EfHnGTCO1s4 | Haiku merged | 222 | [ ] | [ ] | [ ] | | | [ ] |
-| 28 | HiCeU8tIh0U | Haiku merged | 148 | [ ] | [ ] | [ ] | | | [ ] |
-| 29 | HvrXmUORIcQ | Haiku merged | 172 | [ ] | [ ] | [ ] | | | [ ] |
-| 30 | INCkZzSMk98 | Haiku merged | 314 | [ ] | [ ] | [ ] | | | [ ] |
-| 31 | J4WzTSR3hmo | Haiku merged | 172 | [ ] | [ ] | [ ] | | | [ ] |
-| 32 | JzGMXud3GWE | Haiku merged | 283 | [ ] | [ ] | [ ] | | | [ ] |
-| 33 | KAH-POAsnyE | Haiku merged | 186 | [ ] | [ ] | [ ] | | | [ ] |
-| 34 | KPFxQ-DpG3E | Haiku merged | 208 | [ ] | [ ] | [ ] | | | [ ] |
-| 35 | KwbAHRLJ1RY | Haiku merged | 246 | [ ] | [ ] | [ ] | | | [ ] |
-| 36 | Lkxw7bVvnHs | Haiku merged | 185 | [ ] | [ ] | [ ] | | | [ ] |
-| 37 | MMELgpZ4CeQ | Haiku merged | 287 | [ ] | [ ] | [ ] | | | [ ] |
-| 38 | Mre1JH64oWs | Haiku merged | 128 | [ ] | [ ] | [ ] | | | [ ] |
-| 39 | Nd2NeAbF3k8 | Haiku merged | 252 | [ ] | [ ] | [ ] | | | [ ] |
-| 40 | Nl9vUi1_ha0 | Haiku merged | 314 | [ ] | [ ] | [ ] | | | [ ] |
-| 41 | OE2pJpVVzYw | Haiku merged | 189 | [ ] | [ ] | [ ] | | | [ ] |
-| 42 | OMpuTbOzyoc | Haiku merged | 335 | [ ] | [ ] | [ ] | | | [ ] |
-| 43 | PmStO-m1Eu4 | Haiku merged | 391 | [ ] | [ ] | [ ] | | | [ ] |
-| 44 | QJ3YfBMrVls | Haiku merged | 213 | [ ] | [ ] | [ ] | | | [ ] |
-| 45 | QVw89_6fh2Y | Haiku merged | 266 | [ ] | [ ] | [ ] | | | [ ] |
+| 1 | -B2wrOqn5sQ | Haiku merged | 476 | [ ] unmatched | [ ] | [ ] | | | [ ] |
+| 2 | -FRuDd_oXz4 | Haiku merged | 373 | [x] 1 game, 38/38 bank moments placed | [ ] | [ ] | | | [ ] |
+| 3 | -Y5bZoD6TM0 | Haiku merged | 381 | [x] 1 game, 55/55 bank moments placed | [ ] | [ ] | | | [ ] |
+| 4 | 0ipLPOAN_m8 | Haiku merged | 455 | [x] 1 game, 74/74 bank moments placed | [ ] | [ ] | | | [ ] |
+| 5 | 1671V8LrEwk | gold (5-game benchmark) | — | [x] 1 game, 39/45 bank moments placed | [ ] | [ ] | | | [ ] |
+| 6 | 1AMYr01rkHE | Haiku merged | 247 | [x] 1 game, 64/68 bank moments placed | [ ] | [ ] | | | [ ] |
+| 7 | 1rcEbI44WqE | Haiku merged | 149 | [x] 1 game, 90/90 bank moments placed | [ ] | [ ] | | | [ ] |
+| 8 | 1tbpB-Qrqds | Haiku merged | 361 | [x] 1 game, 20/20 bank moments placed | [ ] | [ ] | | | [ ] |
+| 9 | 25w0mYsx_Lk | Haiku merged | 160 | [x] 1 game, 23/23 bank moments placed | [ ] | [ ] | | | [ ] |
+| 10 | 26ZXZEiudhA | gold (5-game benchmark) | — | [x] 1 game, 38/41 bank moments placed | [ ] | [ ] | | | [ ] |
+| 11 | 2Mys0GRUgM4 | gold (5-game benchmark) | — | [x] 1 game, 32/33 bank moments placed | [ ] | [ ] | | | [ ] |
+| 12 | 2cZZQyrF_HU | Haiku merged | 127 | [x] 1 game, 20/20 bank moments placed | [ ] | [ ] | | | [ ] |
+| 13 | 358seoKegqA | Haiku merged | 357 | [x] 1 game, 26/26 bank moments placed | [ ] | [ ] | | | [ ] |
+| 14 | 3XUh57mV8a8 | Haiku merged | 221 | [x] 1 game, 40/105 bank moments placed | [ ] | [ ] | | | [ ] |
+| 15 | 3dnTa3IoD9g | Haiku merged | 279 | [x] 1 game, 23/32 bank moments placed | [ ] | [ ] | | | [ ] |
+| 16 | 3nyxVHwDCTY | Haiku merged | 488 | [x] 1 game, 64/64 bank moments placed | [ ] | [ ] | | | [ ] |
+| 17 | 475QvJRimkI | gold (5-game benchmark) | — | [x] 1 game, 39/39 bank moments placed | [ ] | [ ] | | | [ ] |
+| 18 | 6si_sctYAS0 | gold (5-game benchmark) | 248 | [x] 1 game, 48/82 bank moments placed | [ ] | [ ] | | | [ ] |
+| 19 | 7f2sPY2U204 | Haiku merged | 315 | [x] 1 game, 61/61 bank moments placed | [ ] | [ ] | | | [ ] |
+| 20 | 8O4UG9NtUoM | Haiku merged | 157 | [x] 1 game, 26/31 bank moments placed | [ ] | [ ] | | | [ ] |
+| 21 | 91lZ8sfu-XU | Haiku merged | 167 | [x] 1 game, 15/15 bank moments placed | [ ] | [ ] | | | [ ] |
+| 22 | AtNlFBWBWPw | Haiku merged | 282 | [x] 1 game, 43/47 bank moments placed | [ ] | [ ] | | | [ ] |
+| 23 | CZC9BI_joNU | Haiku merged | 264 | [x] 2 games, 19/32 bank moments placed | [ ] | [ ] | | | [ ] |
+| 195 | D7sbbap9lIc | Haiku merged | 24 | [x] 1 game, 23/23 bank moments placed | [ ] | [ ] | | | [ ] |
+| 25 | Dj_hLEdDpAg | Haiku merged | 325 | [x] 1 game, 49/65 bank moments placed | [ ] | [ ] | | | [ ] |
+| 26 | DqBi8Zt412s | Haiku merged | 213 | [x] 1 game, 30/46 bank moments placed | [ ] | [ ] | | | [ ] |
+| 27 | EfHnGTCO1s4 | Haiku merged | 222 | [x] 1 game, 50/99 bank moments placed | [ ] | [ ] | | | [ ] |
+| 28 | HiCeU8tIh0U | Haiku merged | 148 | [ ] noGame | [ ] | [ ] | | | [ ] |
+| 29 | HvrXmUORIcQ | Haiku merged | 172 | [x] 1 game, 55/62 bank moments placed | [ ] | [ ] | | | [ ] |
+| 30 | INCkZzSMk98 | Haiku merged | 314 | [x] 1 game, 36/42 bank moments placed | [ ] | [ ] | | | [ ] |
+| 31 | J4WzTSR3hmo | Haiku merged | 172 | [x] 1 game, 23/23 bank moments placed | [ ] | [ ] | | | [ ] |
+| 32 | JzGMXud3GWE | Haiku merged | 283 | [x] 1 game, 16/16 bank moments placed | [ ] | [ ] | | | [ ] |
+| 33 | KAH-POAsnyE | Haiku merged | 186 | [x] 1 game, 58/59 bank moments placed | [ ] | [ ] | | | [ ] |
+| 34 | KPFxQ-DpG3E | Haiku merged | 208 | [x] 1 game, 26/26 bank moments placed | [ ] | [ ] | | | [ ] |
+| 35 | KwbAHRLJ1RY | Haiku merged | 246 | [x] 1 game, 31/31 bank moments placed | [ ] | [ ] | | | [ ] |
+| 36 | Lkxw7bVvnHs | Haiku merged | 185 | [x] 1 game, 35/36 bank moments placed | [ ] | [ ] | | | [ ] |
+| 37 | MMELgpZ4CeQ | Haiku merged | 287 | [x] 1 game, 31/56 bank moments placed | [ ] | [ ] | | | [ ] |
+| 38 | Mre1JH64oWs | Haiku merged | 128 | [x] 1 game, 20/23 bank moments placed | [ ] | [ ] | | | [ ] |
+| 39 | Nd2NeAbF3k8 | Haiku merged | 252 | [x] 1 game, 62/85 bank moments placed | [ ] | [ ] | | | [ ] |
+| 40 | Nl9vUi1_ha0 | Haiku merged | 314 | [x] 1 game, 38/79 bank moments placed | [ ] | [ ] | | | [ ] |
+| 41 | OE2pJpVVzYw | Haiku merged | 189 | [x] 1 game, 29/29 bank moments placed | [ ] | [ ] | | | [ ] |
+| 42 | OMpuTbOzyoc | Haiku merged | 335 | [x] 1 game, 18/31 bank moments placed | [ ] | [ ] | | | [ ] |
+| 43 | PmStO-m1Eu4 | Haiku merged | 391 | [ ] unmatched | [ ] | [ ] | | | [ ] |
+| 44 | QJ3YfBMrVls | Haiku merged | 213 | [x] 1 game, 42/42 bank moments placed | [ ] | [ ] | | | [ ] |
+| 45 | QVw89_6fh2Y | Haiku merged | 266 | [x] 1 game, 66/73 bank moments placed | [ ] | [ ] | | | [ ] |

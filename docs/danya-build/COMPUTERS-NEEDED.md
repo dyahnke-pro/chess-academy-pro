@@ -27,9 +27,30 @@ rerun shows his ideas in its group covered (number covered / group size).
 | 14 | Opening identity / transposition / history (games database) | 28 | "…g6 points to the King's Indian or the Grünfeld" | [ ] |
 | 15 | Practical and habit (clock, practical difficulty, study advice) — only where a board trigger exists | 76 | "low on the clock: simplify and play fast" | [ ] |
 | 16 | Principle triggers (a stated principle applied to this board) | 45 | "a rim pawn is a fair price for full central control" | [ ] |
+| 17 | Prediction: their likely reply (engine top + most-played at the rating), "he hopes for X" = a tempting losing reply | 41 (40 videos) | "expects Black to take on g5"; "hopes Black misses and plays f6" | [ ] |
+| 18 | Opponent read: strength from rating / accuracy / time used, "the opponent is starting to crumble" from the eval trend | 45 | "the opponent found many good defensive resources" | [ ] |
+| 19 | Theory and popularity: main move, second most popular, how theoretical, out of book (games database) | 53 | "Bc5 is the second most popular move"; "a6 is more popular per the database" | [ ] |
+| 20 | Self-assessment: his own move cost (inaccuracy, missed win, sloppy opening) from the engine | 38 | "admits he erred after …Ba8"; "calls his opening play sloppy" | [ ] |
+| 21 | Game summary: the game's stages and turning points (locked → maneuvering → d-file → rook trap) | 10 | "the game passed through several stages" | [ ] |
+| 22 | Clock: time used / left, speed-up advice from the clocks | 7 | "has to speed up, time is short" | [ ] |
+| 23 | Engine-match / accuracy read (top-move match rate, accuracy score) | 20 | "c4 is the engine's top move and hard to find" | [ ] |
+| 24 | Question to the student: a computed fact said as a question first (the composer's form) | 27 | "what drawback does c4 carry?" | [ ] |
+| 25 | Story / famous game: a famous game in the database with this structure or pattern | 43 | "a rook-sacrifice theme like Pillsbury's game" | [ ] |
+| 26 | Taste / style: his own repertoire record (how often he plays a line, his score in it) | 14 | "these positions suit his aggressive style" | [ ] |
+| 27 | Analogy: a fixed phrase bank keyed to an idea (knight on a3 = passenger in transit) | 10 | "the king is the captain of the Titanic" | [ ] |
+| — | Not computable as written — David's call whether it counts: meta (stream, format, viewers, 87), fragments (cut-off sentences, 21) | 108 | "refers to the speedrun format" | ? |
 | — | Quiet lineTactics and squareReads to what is new on THIS board | noise | "Bxf7+ is the stock shot" said on board after board | [ ] |
 
 Nothing here is cut as small talk (README locked rules): practical advice, habits,
 history and principles all get built as triggered reads. The only valid exclusions are
 false on the board / refuted by the engine, a board that does not exist, or not chess
 teaching at all — each reviewed by hand and named.
+
+## Tagging check (2026-12-08)
+All 10,751 ideas in the 41 merged videos carry a kind (none untagged). The 595 in
+`other`/`unknown`/`try` were read by hand: 179 were chess ideas with the wrong kind and are
+re-kinded (`sub: re-kinded`, old kind kept in `kindWas`; 27 of them are `move-only` = only
+names a move). The remaining 416 stay `other` with a `sub` tag: meta 87, theory-popularity
+53, opponent-read 45, story-history 43, prediction 41, self-assessment 38,
+question-to-viewers 27, fragment 21, cheat-analysis 20, taste-style 14, analogy-joke 10,
+game-summary 10, clock 7. Rows 17–27 above are built from these.

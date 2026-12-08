@@ -7,6 +7,11 @@ Bars: **boards 99.6%** (his play and his review analysis), **computers and compo
 Excluded everywhere: sample games he pulls up from the database (famous players in similar
 positions) — not checked, not tagged for training, not trained on.
 
+**SUCCESS, THEN TRAINING (David 2026-12-08):** the build succeeds when we can play out all 40
+videos move by move and the coach generates his narration ideas at each move. Only then
+does training start. Measured per video and overall: his ideas computed (same claim, on the
+right board) and spoken, at the 95% bar; boards at 99.6%.
+
 ---
 
 ## PHASE 1 — The first 40 videos to the gold standard
