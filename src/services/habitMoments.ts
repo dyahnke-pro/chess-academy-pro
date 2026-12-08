@@ -20,6 +20,7 @@
 //   · assets — the student is newly winning: the list of assets to convert;
 //   · won-ending — a won ending: the order of the plan, then play it fast;
 //   · win-most — several moves win; the best wins the most;
+//   · looks-scary — their pieces crowd your king, the engine says you are fine;
 //   · not-the-recapture — they take; taking back is the reflex, but a bigger
 //     capture elsewhere wins more.
 //
@@ -49,6 +50,7 @@ export type HabitMoment =
   | { kind: 'won-ending'; wing: 'queenside' | 'kingside' | null; passers: string[] }
   | { kind: 'win-most'; seat: 'student'; best: string; next: string; gapCp: number }
   // ── need 14-16 (2026-12-08) ──
+  | { kind: 'looks-scary'; mine: boolean; king: string; attackers: Unit[]; winning: boolean }
   | { kind: 'not-the-recapture'; seat: 'student'; took: string; square: string; recapture: string; best: string; wins: Unit }
   | { kind: 'ahead-trade'; seat: 'student'; lead: number; coming: boolean }
   | { kind: 'defender-back'; mine: boolean; piece: PieceSymbol; to: string; covers: string[] }
@@ -329,6 +331,22 @@ const CENTRE_SQUARES = ['d4', 'd5', 'e4', 'e5'];
  *  results and its most played moves with theirs (`build-club-practice.py`). */
 const CLUB = CLUB_PRACTICE as unknown as Record<string, { t: [number, number, number]; m: Array<[string, number, number, number]> }>;
 
+/** Their pieces (not pawns, not the king) that attack a square next to or on `side`'s king. */
+function kingZoneAttackers(c: Chess, side: Color): Unit[] {
+  const k = kingSquare(c, side);
+  if (!k) return [];
+  const out: Unit[] = [];
+  for (let df = -1; df <= 1; df++) for (let dr = -1; dr <= 1; dr++) {
+    const s = `${String.fromCharCode(k.charCodeAt(0) + df)}${Number(k[1]) + dr}`;
+    if (!/^[a-h][1-8]$/.test(s)) continue;
+    for (const a of c.attackers(s as Square, other(side))) {
+      const p = c.get(a);
+      if (p && p.type !== 'p' && p.type !== 'k' && !out.some((u) => u.square === a)) out.push({ square: a, piece: p.type });
+    }
+  }
+  return out;
+}
+
 export function habitMoments(i: HabitInput): HabitMoment[] {
   const out: HabitMoment[] = [];
   const before = boardOf(i.fenBefore);
@@ -466,6 +484,18 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const nextSan = sanOf(i.fenBefore, i.before[1]?.moves[0]);
     if (a != null && b != null && nextSan && a >= 150 && b >= 40 && a - b >= 100 && a < 10000 && mv.captured) {
       out.push({ kind: 'win-most', seat: 'student', best: mv.san, next: nextSan, gapCp: a - b });
+    }
+  }
+  // IT LOOKS SCARY — JUDGE IT CONCRETELY. After the move, three or more of
+  // their pieces bear on the squares around the student's king (two or fewer
+  // before), yet the engine still has the student clearly better and no mate
+  // in its lines: count the real threats, not the pieces.
+  {
+    const zoneBefore = kingZoneAttackers(before, i.student);
+    const zoneAfter = kingZoneAttackers(after, i.student);
+    const mateAgainst = i.after.some((l) => l.mate != null && sign(i.student) * l.mate < 0);
+    if (zoneAfter.length >= 3 && zoneBefore.length < 3 && studentAfter != null && studentAfter >= 150 && studentAfter < 10000 && !mateAgainst && !after.inCheck()) {
+      out.push({ kind: 'looks-scary', mine, king: kingSquare(after, i.student) ?? '', attackers: zoneAfter, winning: studentAfter >= WINNING_CP });
     }
   }
   // NOT THE REFLEX RECAPTURE — TAKE THE LINE THAT WINS THE MOST. They have

@@ -25,3 +25,18 @@ describe('not-the-recapture', () => {
     expect(kinds(ms)).not.toContain('not-the-recapture');
   });
 });
+
+describe('looks-scary', () => {
+  // 2Mys0GRUgM4 move 27: Ka2, and their queen and both rooks bear on the king's squares; White is winning.
+  const fenBefore = '1r4k1/5p1p/6p1/p1q4P/2PpP3/Pr1BbP2/1PQ1N1P1/KR5R w - - 3 27';
+  it('fires when three of their pieces crowd the king and the engine says you are fine', () => {
+    const ms = habitMoments({ fenBefore, san: 'Ka2', history: [], student: 'w', before: L(['a1a2', 380]), after: L(['h7g6', 367], ['b3d3', 370]) });
+    const m = ms.find((x) => x.kind === 'looks-scary');
+    expect(m).toMatchObject({ king: 'a2', winning: true });
+    expect(renderHabitMoment(m!, 'Ka2', fenBefore)).toMatch(/queen on c5.*rook on b3.*rook on b8/);
+  });
+  it('is silent when the engine says the danger is real', () => {
+    const ms = habitMoments({ fenBefore, san: 'Ka2', history: [], student: 'w', before: L(['a1a2', 380]), after: L(['c5c4', -50]) });
+    expect(kinds(ms)).not.toContain('looks-scary');
+  });
+});

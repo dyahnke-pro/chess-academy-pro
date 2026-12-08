@@ -3911,6 +3911,14 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         : m.band === 'respected' ? `${san} is a fully respected master line: ${m.pct}% of master games here choose it.`
         : m.games === 0 ? `${san} is a rare move here: none of the ${m.total} master games in the database tried it, so many opponents will not know it.`
         : `${san} is a rare move here: only ${m.games} of ${m.total} master games tried it, so many opponents will not know it.`;
+    case 'looks-scary': {
+      const who = andList(m.attackers.map(habitUnitWords));
+      const verdict = m.winning ? 'the engine still has you winning' : 'the engine still has you clearly better';
+      return rotateStem([
+        `Your king on ${m.king} looks under fire: their ${who} all bear on the squares around it. Judge the danger by the concrete threats, not by how it looks — ${verdict}.`,
+        `Their ${who} gather around your king on ${m.king}, and it looks scary. Count the real threats before you panic: ${verdict}.`,
+      ], stemKeyOf(key));
+    }
     case 'not-the-recapture':
       return rotateStem([
         `After ${m.took}, taking back on ${m.square} with ${m.recapture} is the reflex. Look for the line that wins the most first: ${m.best} takes their ${habitUnitWords(m.wins)}.`,
