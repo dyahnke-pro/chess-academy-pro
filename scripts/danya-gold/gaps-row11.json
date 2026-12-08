@@ -1,0 +1,479 @@
+[
+ {
+  "id": "1671V8LrEwk#12",
+  "idea": "Alternatively the tempo allows the central strike d5",
+  "kind": "pawn-break",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "…d5 would hit their units on c4 and e4 at once.",
+   "move": "into Bb4+",
+   "factId": "tryLines:try:d7d5:double-hit:c4,e4"
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#45",
+  "idea": "Drawback of b6: the c6 knight loses its pawn guard",
+  "kind": "weakness",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After Rb1 …b6 Qa4, the queen is on a4, where it hits your knight on c6. Moving it also frees their rook on e1.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "the line shows Qa4 hitting the c6 knight; needs the drawback named: b6 removes the knight's pawn guard (b7)"
+ },
+ {
+  "id": "1671V8LrEwk#46",
+  "idea": "With the king on e8 that loose knight would be a real danger",
+  "kind": "weakness",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "loose knight on c6 with the king on e8: Qa4/Bb5 pins it to the king — a real danger (loose piece + king on the same diagonal)"
+ },
+ {
+  "id": "1671V8LrEwk#67",
+  "idea": "g6 weakens dark squares, irrelevant without an enemy dark bishop",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "kingSiege",
+   "text": "The dark squares f6 and h6 are weaker after …g6, and it does not matter yet: they have no dark-squared bishop.",
+   "move": "into g6",
+   "factId": "kingSiege:complex-moot:b:dark"
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#76",
+  "idea": "b6 weakens Black's light squares (c6 in particular)",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "inaccessibleHole",
+   "text": "Your pawn move leaves a weak square on c6 in your camp, but no knight or bishop of theirs can reach it yet, so it does not matter.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#14",
+  "idea": "Black has the ...e5 break available",
+  "kind": "pawn-break",
+  "verdict": "covered",
+  "fact": {
+   "computer": "pictureCounterplay",
+   "text": "Their one resource is the pawn break …e5, hitting your pawn on d4. But your Bg3 stops it.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#33",
+  "idea": "Re1 discourages the ...e5 break",
+  "kind": "pawn-break",
+  "verdict": "partial",
+  "fact": {
+   "computer": "breakStopped",
+   "text": "Ng3 stops their …e5 break before it comes. The pawn would just be lost there now.",
+   "move": "ahead Ng3",
+   "factId": "breakStopped:break-stop:e6e5"
+  },
+  "needs": "a break-stop read exists (Ng3); needs it on Re1: the rook on the e-file makes …e5 cost them (after dxe5 the file opens onto e7)"
+ },
+ {
+  "id": "26ZXZEiudhA#44",
+  "idea": "...b6 created queenside weaknesses to exploit later",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "b6 leaves their pawn on a6 with no pawn to guard it, a lasting weakness.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#51",
+  "idea": "After ...f6 the e6 pawn is very weak",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "Their …f6 changes the plan: their pawn on e6 has no pawn left that can guard it, so it is a new target.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#113",
+  "idea": "...d5 weakens e5, but the knights cover it and ...e5 can follow",
+  "kind": "weakness",
+  "verdict": "partial",
+  "fact": {
+   "computer": "theirMoveCost",
+   "text": "Their …d5 costs them e5: no pawn of theirs can ever guard it again. Your knight on f3 can jump straight in.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says d5 gives up e5; needs the other half: their knights still cover e5 and …e5 can follow, so it is not serious"
+ },
+ {
+  "id": "26ZXZEiudhA#120",
+  "idea": "White's b3 knight is a sitting duck for the a-pawn",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "A good plan for them: …a4 hits your knight on b3, then after Ne5, …Nxe5 takes your knight on e5.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#121",
+  "idea": "If White plays a4 himself, he weakens his queenside for us",
+  "kind": "weakness",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "a4 by White weakens his own queenside (b4/b3 holes, a-pawn target) — said as the cost of a4, not 'grabs space'"
+ },
+ {
+  "id": "26ZXZEiudhA#132",
+  "idea": "If White plays b3 he concedes c3 and his position collapses",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …a3 b3: your b3 changes the plan: your pawn on c3 has no pawn left that can guard it, so it is a new target. It is also the pawn in front of your king on c1.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#163",
+  "idea": "In that game ...f6 weakened e6 even though a bishop seemed to defend it",
+  "kind": "weakness",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#17",
+  "idea": "d5 closes the centre, the first step of the plan",
+  "kind": "pawn-break",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "d5 closes the centre (locks the chain), the first step of the plan; our facts say it 'opens lines', the opposite"
+ },
+ {
+  "id": "2Mys0GRUgM4#26",
+  "idea": "…b5 starts a queenside attack on the white king",
+  "kind": "pawn-break",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "…b5 as a pawn storm against the king castled long (queenside attack), not only White's g7 attack"
+ },
+ {
+  "id": "2Mys0GRUgM4#29",
+  "idea": "dxc6 leaves the d6 pawn exposed and weak",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "pictureLedger",
+   "text": "Your weak spot they can reach is the hole on d4. Four of their weak spots are in your reach. The worst is the backward pawn on d6.",
+   "move": "next Nxc6",
+   "factId": "pictureLedger:ledger:--@d4,--@d5,--@h6,-bP@b5,-bP@d6"
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#38",
+  "idea": "The d6 pawn is hit three times: rook, queen and knight",
+  "kind": "weakness",
+  "verdict": "partial",
+  "fact": {
+   "computer": "boardPlanFacts",
+   "text": "The plan from here is to win their weak pawn on d6. Here's how: plant your knight on d5, in front of it, so it can never advance. Then stack your rooks and queen on its file. Count it: you hit it once and nothing of theirs guards it.",
+   "move": "into Nxc6",
+   "factId": "boardPlans:The plan from here is to win their weak pawn on d6. Here's how: plant your knight on d5, in front of it, so it can never advance. Then stack your rooks and queen on its file. Count it: you hit it once and nothing of theirs guards it."
+  },
+  "needs": "says d6 is the target; needs the count: rook, queen and knight hit d6 (three attackers)"
+ },
+ {
+  "id": "2Mys0GRUgM4#50",
+  "idea": "The d7 bishop is guarded only by queen and knight",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "newTiedDefender",
+   "text": "Their knight on f6 is tied down now: you hit the bishop on d7 once and it is guarded twice — the knight is the guard that holds it. That is what pressure buys — a piece that cannot leave.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#76",
+  "idea": "h5 to rip open the h-file",
+  "kind": "pawn-break",
+  "verdict": "covered",
+  "fact": {
+   "computer": "kingSiege",
+   "text": "With your rook on h1 behind it, the pawn on h5 aims at g6: the point is to rip open the h-file in front of their king.",
+   "move": "ahead h5",
+   "factId": "kingSiege:file-opener:h:g8"
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#84",
+  "idea": "f5 also possible; pawns as battering rams against g6",
+  "kind": "pawn-break",
+  "verdict": "covered",
+  "fact": {
+   "computer": "pawnBreak",
+   "text": "A pawn break: f5 attacks their pawn on g6. If they take, it opens the f-file for your rooks, toward their king.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#31",
+  "idea": "gxf3 prepares f4 to break up e5",
+  "kind": "pawn-break",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "gxf3 also gets the pawn ready for f4, hitting their pawn on e5.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#39",
+  "idea": "Black counterplay: undermine and collapse the d4 centre",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "pictureCounterplay",
+   "text": "Their one resource is the pawn break …exd4, taking your pawn on d4. Then it hits your pawn on c3. It is coming: the best line plays it.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#40",
+  "idea": "If d4 falls a black knight lands on e5, decisive",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "If your pawn on d4 falls (…exd4), no pawn can ever kick a knight from e5: a perfect square for their knight.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#72",
+  "idea": "...g6 is a lasting weakness to exploit",
+  "kind": "weakness",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "…g6 as a lasting weakness (dark squares f6/h6 for good); the fact only says …g6 is playable"
+ },
+ {
+  "id": "475QvJRimkI#91",
+  "idea": "Raf1 first aimed to provoke ...f6 as an extra weakness",
+  "kind": "weakness",
+  "verdict": "partial",
+  "fact": {
+   "computer": "squareReads",
+   "text": "f6 makes a new weakness: no pawn can ever guard their pawn on f6, and your rook on f3 already bears on it down the f-file.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says f6 is a weakness; needs the intent: Raf1 first, to provoke …f6"
+ },
+ {
+  "id": "475QvJRimkI#198",
+  "idea": "White's e4 is isolated; Black could add a knight to d6 against it",
+  "kind": "weakness",
+  "verdict": "partial",
+  "fact": {
+   "computer": "pictureLedger",
+   "text": "They can get at two of your weak spots. The worst is the isolated pawn on e4. You can get at three of their weak spots. The worst is the pawn on h7.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says e4 is isolated; needs their plan against it: a knight to d6 adds an attacker"
+ },
+ {
+  "id": "475QvJRimkI#242",
+  "idea": "Black's kingside pawns are weaker than they look; f7 and g7 suffer",
+  "kind": "weakness",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After Bxf7+ …Kxf7: the f-file is already open toward their king on f7, with your rook on f1: no pawn storm is needed to get at it.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "shows the f-file after Bxf7+; needs the read: their kingside pawns (f7, g7) are weaker than they look"
+ },
+ {
+  "id": "6si_sctYAS0#22",
+  "idea": "Black's queenside pawns are advancing without piece support and are overextended",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "b5 runs their pawn forward to b5 with no piece or pawn guarding it, so it is overextended: a4 hits it at once.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#36",
+  "idea": "Take the base of the chain first: axb5",
+  "kind": "pawn-break",
+  "verdict": "covered",
+  "fact": {
+   "computer": "pawnBreak",
+   "text": "axb5 is a pawn break at the base of their pawn chain, and it half-opens the a-file for your rook already on it.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#37",
+  "idea": "b5 is the linchpin of Black's chain",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "pawnBreak",
+   "text": "axb5 is a pawn break at the base of their pawn chain, and it half-opens the a-file for your rook already on it.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#40",
+  "idea": "The trades will leave Black a big weakness on c4",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After bxc4 …Bxc4 Bxc4 …dxc4 c3: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it, and Qa4, Qe2 or Ra4 adds another attacker.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#41",
+  "idea": "White has created a permanent weakness: the isolated c4 pawn",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "theirMoveCost",
+   "text": "Their …dxc4: their pawn structure splinters — a new isolated pawn on c4.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#55",
+  "idea": "Opening the e-file exposes the weak e6 pawn",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "pressureOf",
+   "text": "Your rook joins the pressure on their pawn on e6, down the e-file. It is isolated, so no pawn can ever guard it — pieces have to. After Qe2, the rooks are doubled on it. That makes two attackers against no guards.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#56",
+  "idea": "Black now has two weaknesses: e6 and c4",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "Qe2 would hit their units on e6 and c4 at once.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#62",
+  "idea": "e6 is a big weakness that is very hard to defend",
+  "kind": "weakness",
+  "verdict": "covered",
+  "fact": {
+   "computer": "boardPlanFacts",
+   "text": "The plan from here is to win their weak pawn on e6. Here's how: plant your knight on e5, in front of it, so it can never advance. Then stack your rooks and queen on its file. Count it: you hit it once and nothing of theirs guards it.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#102",
+  "idea": "Retake d4, support the knight with c3, leaving Black a bad c8 bishop",
+  "kind": "weakness",
+  "verdict": "partial",
+  "fact": {
+   "computer": "boardPlanFacts",
+   "text": "The plan from here: break with c3 to hit their pawn on d4.",
+   "move": "best Bd7",
+   "factId": "boardPlans:The plan from here: break with c3 to hit their pawn on d4."
+  },
+  "needs": "has the c3 plan; needs the outcome: the knight on d4 backed by c3, and their c8 bishop left bad behind e6/d5"
+ },
+ {
+  "id": "6si_sctYAS0#105",
+  "idea": "...f6 is Black's main weapon against e5",
+  "kind": "pawn-break",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "…f6 hits your pawn on e5: a pawn break against the chain.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#133",
+  "idea": "What counts is how well a chain is defended, not the space it takes",
+  "kind": "weakness",
+  "verdict": "partial",
+  "fact": {
+   "computer": "squareReads",
+   "text": "c4 takes the pressure off your pawn on d4: no pawn hits the base of your d4–e5 chain any more, so the chain is safe.",
+   "move": "ahead c4",
+   "factId": "squareReads:does~weakness~48~0~d4,e5~"
+  },
+  "needs": "a chain-safety read exists; needs the principle on b5: a chain counts by how well it is defended, not the space it takes"
+ }
+]
