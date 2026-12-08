@@ -1843,7 +1843,7 @@
    "fen": "r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16",
    "noteId": null,
    "san": "Ke7",
-   "idea": "Nxc6 for a discovery is tempting but lets the king run to f7/g8",
+   "idea": "Nxe6 for a discovery is tempting but lets the king run to f7/g8",
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
@@ -1861,7 +1861,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 1,
+   "ideaWas": "Nxc6 for a discovery is tempting but lets the king run to f7/g8",
+   "captionFix": "the captions read \"knight takes C6\"; no knight can take on c6 here, Nxe6 (g5xe6) sets up the discovery on the e-file"
   },
   {
    "t": 791.6,
