@@ -140,17 +140,24 @@ export function deadWing(fen: string): DeadWing | null {
   return null;
 }
 
-/** The dead wing on the board after `san`, only when the move changed the
- *  structure (a pawn move or a capture) or the wing was not dead before. */
+/** The dead wing on the board after `san`, only on a CHANGE: the wing was
+ *  not dead before the move, or the move was a pawn move or capture that gave
+ *  the side to move a new target off the dead wing (the play there just
+ *  sharpened, …f6 putting the f-pawn under the rook). A quiet move with the
+ *  same wing dead and the same targets is not new. */
 export function deadWingAfter(fenBefore: string, san: string): DeadWing | null {
   let c: Chess;
   let changed: boolean;
   try { c = new Chess(fenBefore); const m = c.move(san); if (!m) return null; changed = m.piece === 'p' || !!m.captured; } catch { return null; }
   const now = deadWing(c.fen());
   if (!now) return null;
-  if (changed) return now;
-  // The same wing dead before the move, read from the mover's seat then.
+  const side = now.side;
+  const flipped = fenBefore.split(' ');
+  flipped[1] = side; flipped[3] = '-';
   let before: DeadWing | null = null;
-  try { before = deadWing(fenBefore); } catch { before = null; }
-  return before && before.wing === now.wing ? null : now;
+  try { before = deadWing(flipped.join(' ')); } catch { before = null; }
+  if (!before || before.wing !== now.wing) return now;
+  if (!changed) return null;
+  const old = new Set(before.action);
+  return now.action.some((s) => !old.has(s)) ? now : null;
 }

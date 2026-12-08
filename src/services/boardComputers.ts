@@ -231,6 +231,10 @@ import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, ro
 import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
+import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad } from './teachingSentence';
+import { pinStrain, pinComingAfter } from './pinPressure';
+import { deadWingAfter } from './wingWithoutPieces';
+import { offMainRoad } from './openingTheory';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -1484,6 +1488,15 @@ export interface BoardContexts {
   inaccessibleHole: { fenBefore: string; san: string; student: Color };
   /** A wing pawn lever with none of the pusher's pieces near it. */
   wingWithoutPieces: { fenBefore: string; san: string; student: Color };
+  /** Builder 5 (Danya gold): the pin `san` created and the jobs it strains. */
+  pinStrain: { fenBefore: string; san: string; student: Color };
+  /** The pin that comes once the piece `san` kicked moves. `namesMoves`: the
+   *  holder's next move may be named. */
+  pinComing: { fenBefore: string; san: string; student: Color; namesMoves: boolean };
+  /** The dead wing after `san`, and where the play is. */
+  deadWing: { fenBefore: string; san: string; student: Color };
+  /** The sideline's practical frame (`history`: the game to the board). */
+  offMainRoad: { history: readonly string[]; student: Color };
   /** THE DANYA HAVE-CHECK COMPUTERS, BATCH 2 (2026-11-19). `lines`: the
    *  engine's top lines on `fen` (White's view, UCI), best first or not. The
    *  strike that has to come now, before their reply closes it. */
@@ -8736,6 +8749,113 @@ export const BOARD_COMPUTERS = {
       learn: LEARN_VIA_THOUGHT,
       tactics: TACTICS_READ,
       weaknesses: { wired: 'services/capabilityEvidence.ts' },
+    },
+  },
+  // Builder 5 (Danya gold 475QvJRimkI#79): the pin the move made, and the
+  // jobs the pinned piece can no longer do. Both seats.
+  pinStrain: {
+    read: ({ fenBefore, san, student }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      for (const p of pinStrain(fenBefore, san)) {
+        const after = boardAfter(fenBefore, san) ?? fenBefore;
+        const pinnerPiece = new Chess(after).get(p.pinner as Square)?.type ?? 'q';
+        const mine = p.holder === student;
+        const strained = p.strained.map((x) => x.square);
+        const text = renderPinStrain({ mine, pinner: p.pinner, pinnerPiece, pinned: p.pinned, pinnedPiece: p.pinnedPiece, behind: p.behind, behindPiece: p.behindPiece, strained });
+        const squares = [p.pinner, p.pinned, p.behind, ...strained];
+        const key = `pin-strain:${p.pinner}${p.pinned}`;
+        out.push(fact({ key, claims: [key, `pin:${p.pinned}`], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after }));
+      }
+      return out.length ? out : null;
+    }),
+    computer: 'pinStrain',
+    kind: 'tactic',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: REVIEW, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: TACTICS_READ,
+      weaknesses: { not: 'a pin\'s strain is a reading of the board, not a find the record keeps' },
+    },
+  },
+  // Builder 5 (Danya gold 2Mys0GRUgM4#49): once the kicked piece moves, the
+  // pin comes. Both seats; the holder's move is named only when allowed.
+  pinComing: {
+    read: ({ fenBefore, san, student, namesMoves }, fact) => safe(() => {
+      const r = pinComingAfter(fenBefore, san);
+      if (!r) return null;
+      const after = boardAfter(fenBefore, san) ?? fenBefore;
+      const mine = r.holder === student;
+      const names = !mine || namesMoves;
+      const movingPiece = new Chess(after).get(r.from as Square)?.type ?? 'b';
+      const d = r.duties;
+      const text = renderPinComing({ mine, names, kicked: r.kicked, kickedPiece: r.kickedPiece, san: r.san, movingPiece, to: r.to, pinned: d.pinned, pinnedPiece: d.pinnedPiece, behind: d.behind, behindPiece: d.behindPiece, strained: d.strained });
+      const squares = [r.kicked, r.to, d.pinned, d.behind, ...d.strained.map((x) => x.square)];
+      const key = `pin-coming:${r.san}:${d.pinned}`;
+      return fact({ key, claims: [key, `pin:${d.pinned}`], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+        seat: mine ? 'student' : 'opponent', namesStudentMove: mine && names, thread: LOCAL_THREAD, fen: after });
+    }),
+    computer: 'pinComing',
+    kind: 'tactic',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: REVIEW, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: TACTICS_READ,
+      weaknesses: { not: 'a pin to come is a reading of the board, not a find the record keeps' },
+    },
+  },
+  // Builder 5 (Danya gold 475QvJRimkI#117): which wing the play belongs on.
+  deadWing: {
+    read: ({ fenBefore, san, student }, fact) => safe(() => {
+      const d = deadWingAfter(fenBefore, san);
+      if (!d) return null;
+      const after = boardAfter(fenBefore, san) ?? fenBefore;
+      const board = new Chess(after);
+      const kings = d.kings.map((k) => ({ square: k, mine: board.get(k)?.color === student }));
+      const text = renderDeadWing({ mine: d.side === student, wing: d.wing, kings, action: d.action });
+      const squares = [...d.kings, ...d.action];
+      const key = `dead-wing:${d.wing}`;
+      return fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+        seat: d.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after });
+    }),
+    computer: 'deadWing',
+    kind: 'structure',
+    phase: NOT_ENDING,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: REVIEW, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: TACTICS_READ,
+      weaknesses: { not: 'where the play is, a judgement of the board, not a find the record keeps' },
+    },
+  },
+  // Builder 5 (Danya gold 475QvJRimkI#83): the sideline's practical frame,
+  // once a game, where the book thins with the side that chose it to move.
+  offMainRoad: {
+    read: ({ history, student }, fact) => safe(() => {
+      const r = offMainRoad(history);
+      if (!r) return null;
+      const spokenOn = new Chess();
+      for (const m of history) spokenOn.move(m);
+      const mine = r.steerer === student;
+      const text = renderOffMainRoad({ mine, san: r.sideline.san, moveNo: Math.floor(r.sideline.ply / 2) + 1, pct: r.sideline.pct, mainSan: r.main.san, games: r.games });
+      const key = `off-main-road:${r.sideline.ply}:${r.sideline.san}`;
+      return fact({ key, claims: [key], text, proof: NO_PROOF.name, squares: [], stakes: null,
+        seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: spokenOn.fen(), role: 'teach' });
+    }),
+    computer: 'offMainRoad',
+    kind: 'opening',
+    phase: NOT_ENDING,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' },
+      learn: LEARN,
+      review: { wired: 'services/moveThoughtFacts.ts' },
+      play: PLAY_READ,
+      chat: { wired: 'services/moveThoughtFacts.ts' },
+      tactics: TACTICS_NO_HISTORY,
+      weaknesses: { not: 'theory is knowledge, not a find the record keeps' },
+      think: THINK_BOOK,
     },
   },
   urgentStrike: {

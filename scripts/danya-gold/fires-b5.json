@@ -4,58 +4,68 @@
   "id": "475QvJRimkI#79",
   "idea": "Pinning pressure on Nd7 strains e5 and f6",
   "fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 b - - 1 18",
-  "prior": {
-   "fenBefore": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
-   "san": "Qh3"
-  },
-  "computer": "pinPressure.pinStrain",
-  "claim": "Qh3 pins the d7 knight to the king; its guard of e5 and f6, both under attack, is gone"
+  "computer": "pinStrain",
+  "claim": "pins their knight on d7 to their king on c8: it can't guard e5 and f6",
+  "readFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+  "san": "Qh3"
  },
  {
   "video": "2Mys0GRUgM4",
   "id": "2Mys0GRUgM4#49",
   "idea": "Once the knight moves, Bg5 is coming",
   "fen": "r2q1rk1/3b1pbp/3Q1np1/pN2p3/1nP1P3/P3BP2/1P4PP/2KR1BNR b - - 0 13",
-  "prior": {
-   "fenBefore": "r2q1rk1/3b1pbp/3Q1np1/pN2p3/1nP1P3/4BP2/PP4PP/2KR1BNR w - - 1 13",
-   "san": "a3"
-  },
-  "computer": "pinPressure.pinComingAfter",
-  "claim": "Whichever way the b4 knight steps back, Bg5 comes: it pins the f6 knight to the queen and the d7 bishop loses its guard"
+  "computer": "pinComing",
+  "claim": "Once their knight on b4 moves, Bg5 is coming: it pins their knight on f6 to the queen on d8",
+  "readFen": "r2q1rk1/3b1pbp/3Q1np1/pN2p3/1nP1P3/4BP2/PP4PP/2KR1BNR w - - 1 13",
+  "san": "a3"
  },
  {
   "video": "475QvJRimkI",
   "id": "475QvJRimkI#117",
   "idea": "Action is in the centre and kingside; the queenside is a dead zone",
   "fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
-  "prior": {
-   "fenBefore": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 b - - 1 17",
-   "san": "f6"
-  },
-  "computer": "wingWithoutPieces.deadWingAfter",
-  "claim": "The queenside files are all closed with no pawn contact and nothing attacked there, though Black's king stands on c8; White's targets are d6, e5, f6 and g6"
+  "computer": "deadWing",
+  "claim": "The queenside is closed and quiet",
+  "readFen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 b - - 1 17",
+  "san": "f6"
  },
  {
   "video": "475QvJRimkI",
   "id": "475QvJRimkI#83",
   "idea": "Practical goal: steer Black out of deep preparation",
   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
-  "prior": {
-   "fenBefore": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/2P2N2/PP4PP/RNBQ1RK1 b kq - 0 8",
-   "san": "Bh5"
-  },
-  "computer": "openingTheory.offMainRoad",
-  "claim": "White's 3.f3 was a sideline (about 3% of master games at that board, against e5's main road), and here, with White to move, the masters' games fall under the book's depth (41): deep preparation runs out",
-  "needs": "masters book + explorer book loaded (the game's move list is the input)"
+  "computer": "offMainRoad",
+  "claim": "f3 on move 3 took the game off the main roads",
+  "needs": "the game history (row.history: the gate's factsOn passes history [] and must pass row.history) and the masters book + explorer book in memory",
+  "readFen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/2P2N2/PP4PP/RNBQ1RK1 b kq - 0 8",
+  "san": "Bh5",
+  "history": [
+   "e4",
+   "c6",
+   "d4",
+   "d5",
+   "f3",
+   "dxe4",
+   "fxe4",
+   "e5",
+   "Nf3",
+   "Bg4",
+   "Bc4",
+   "Nd7",
+   "O-O",
+   "Ngf6",
+   "c3"
+  ]
  },
  {
   "video": "475QvJRimkI",
   "id": "475QvJRimkI#276",
   "idea": "Engine top move there was Rf4",
   "fen": "4k3/1p1nn2p/2pQB1p1/P3r3/8/2P5/P5P1/7K b - - 1 37",
-  "computer": "squareReads",
+  "computer": "lineTactics",
   "claim": "(not built)",
   "status": "board-doubt",
-  "why": "Rf4 is not legal on the gold board (the rook stands on e5). The board he means is earlier in the analysis line from his screen base (…Qxf1+ Bxf1 Rxf7 Bc4): 4k3/1p1nnr1p/2p1Q1p1/P3P3/2B5/2P5/P5P1/7K b - - 1 35, where the stored depth-12 read's top move is f7f4 (…Rf4, hitting the c4 bishop, then …Rf1+) and …Rf5 (his idea #275) is second. A fact fired there would be on another board than the gold one, so nothing is built until the board is re-read."
+  "why": "Rf4 is not legal on the gold board (the rook stands on e5). The board he means is earlier in the analysis line from his screen base (…Qxf1+ Bxf1 Rxf7 Bc4): 4k3/1p1nnr1p/2p1Q1p1/P3P3/2B5/2P5/P5P1/7K b - - 1 35, where the stored depth-12 read's top move is f7f4 (…Rf4, hitting the c4 bishop, then …Rf1+) and …Rf5 (his idea #275) is second. A fact fired there would be on another board than the gold one, so nothing is built until the board is re-read.",
+  "san": "Rf5"
  }
 ]
