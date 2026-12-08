@@ -278,6 +278,72 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
   return { ...base, grade: 'good', nature };
 }
 
+// ───────────────────────── develop before grabbing ─────────────────────────
+
+/** The opening's choice is read this far. */
+const DEVELOP_LAST_MOVE = 20;
+
+export interface DevelopOverGrab {
+  /** The move played is the developing move, or the grab. */
+  played: 'develop' | 'grab';
+  /** The developing move (minor off its home square, or castling) and the
+   *  pawn capture, SAN. */
+  developSan: string;
+  grabSan: string;
+  /** What the grab gives up against the developing move, cp (mover POV). */
+  costCp: number;
+  mover: Side;
+}
+
+const isDeveloping = (m: { piece: string; from: string; captured?: string; flags: string; color: Side }): boolean =>
+  /[kq]/.test(m.flags) || (!m.captured && (m.piece === 'n' || m.piece === 'b') && MINOR_HOME[m.color].includes(m.from));
+
+/**
+ * DEVELOPMENT BEFORE THE PAWN (his "prioritize development over grabbing
+ * pawns", "White gives up d4 and keeps developing", "simply d5, developing,
+ * is more important"): in the opening, with a minor still at home or the king
+ * still to castle, the engine's read of the board puts a developing move a
+ * clear inaccuracy ahead of a pawn capture on offer. Read for the move played:
+ * the developing move, within the same choice as the best, with the grab left
+ * on the board; or the grab, an inaccuracy or worse, where the best move
+ * develops.
+ */
+export function developOverGrab(fenBefore: string, san: string, before: readonly EvalLine[]): DevelopOverGrab | null {
+  if (before.length < 2 || before[0].mate != null) return null;
+  if (Number(fenBefore.split(' ')[5] ?? 1) > DEVELOP_LAST_MOVE) return null;
+  let c: Chess;
+  try { c = new Chess(fenBefore); } catch { return null; }
+  const mover = c.turn() as Side;
+  const home = c.board().flat().some((x) => !!x && x.color === mover && (x.type === 'n' || x.type === 'b') && MINOR_HOME[mover].includes(x.square));
+  if (!home && !c.getCastlingRights(mover).k && !c.getCastlingRights(mover).q) return null;
+  let played: ReturnType<Chess['move']>;
+  try { played = new Chess(fenBefore).move(san); } catch { return null; }
+  const es = (l: EvalLine): number => expectedScore(seatCp(l, mover));
+  const moveOf = (l: EvalLine): ReturnType<Chess['move']> | null => {
+    try { return new Chess(fenBefore).move({ from: l.moves[0].slice(0, 2), to: l.moves[0].slice(2, 4), promotion: l.moves[0][4] }); } catch { return null; }
+  };
+  const best = es(before[0]);
+  const own = before.find((l) => l.moves[0] === uciOfMove(played));
+  if (!own) return null;
+  const isGrab = (m: ReturnType<Chess['move']>): boolean => m.captured === 'p';
+  if (isDeveloping(played as never) && best - es(own) < SAME_CHOICE_ES) {
+    for (const l of before) {
+      const m = moveOf(l);
+      // The grab is an inaccuracy against the board's best, and clearly
+      // worse than the developing move played.
+      if (!m || !isGrab(m) || best - es(l) < INACCURACY_ES || seatCp(own, mover) - seatCp(l, mover) < 25) continue;
+      return { played: 'develop', developSan: played.san, grabSan: m.san, costCp: Math.round(seatCp(own, mover) - seatCp(l, mover)), mover };
+    }
+    return null;
+  }
+  if (isGrab(played) && best - es(own) >= INACCURACY_ES) {
+    const m = moveOf(before[0]);
+    if (!m || !isDeveloping(m as never)) return null;
+    return { played: 'grab', developSan: m.san, grabSan: played.san, costCp: Math.round(seatCp(before[0], mover) - seatCp(own, mover)), mover };
+  }
+  return null;
+}
+
 // ───────────────────────── what the line comes to ─────────────────────────
 
 /** A line is read this far for its material end. */

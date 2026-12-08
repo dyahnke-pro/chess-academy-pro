@@ -4249,6 +4249,23 @@ export function renderSimplifyAhead(v: { mine: boolean; lead: number; trades: re
     : `They are ${up} up and can trade pieces with ${t}: every even trade brings their won ending closer.`;
 }
 
+/** DEVELOPMENT BEFORE THE PAWN (`evalWords.developOverGrab`). `subject`
+ *  names the move played; `develop` / `grab` come marked; `costWords` what
+ *  the grab gives up. */
+export function renderDevelopOverGrab(v: { played: 'develop' | 'grab'; subject: string; develop: string; grab: string; costWords: string; mine: boolean }): string {
+  const k = stemKeyOf(`${v.develop}|${v.grab}`);
+  if (v.played === 'develop') {
+    return rotateStem([
+      `${v.subject} gets on with development and leaves the pawn: ${v.grab} would grab it but costs ${v.costWords}.`,
+      `${v.subject} develops first. Taking the pawn with ${v.grab} is worse by ${v.costWords}: the pieces come before the pawn.`,
+    ], k);
+  }
+  return rotateStem([
+    `${v.subject} grabs a pawn when ${v.develop}, developing, was better by ${v.costWords}: development comes first.`,
+    `${v.subject} spends a move on a pawn. ${v.develop} brings a piece out instead and is ${v.costWords} better.`,
+  ], k);
+}
+
 /** WHAT THE LINE COMES TO (`evalWords.lineComesTo`). `first`: who plays the
  *  line's first move, from the student's seat; `favoursStudent`: whom the
  *  material favours where the line settles (null: level). `fenStart`: the
