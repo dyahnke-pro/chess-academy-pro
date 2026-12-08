@@ -4282,3 +4282,13 @@ export function renderQueenMeetsQueen(v: { mine: boolean; raid: string; unit: st
   }
   return `Your ${v.raid} hits their ${v.unit}, but they have ${v.answer}: it guards it and offers the queen trade.`;
 }
+
+/** TIED BOTH WAYS (`mutualTie`). `mine`: the student's pawn and rook. */
+export function renderMutualTie(v: { mine: boolean; pawn: string; rook: string; queen: string }): string {
+  return v.mine
+    ? rotateStem([
+      `Your rook on ${v.rook} is tied to the pawn on ${v.pawn}, but their queen on ${v.queen} is just as tied to attacking it: the moment it leaves, your rook is free.`,
+      `The pawn on ${v.pawn} ties your rook on ${v.rook} down, and it ties their queen on ${v.queen} down too — neither can leave without letting the other go.`,
+    ], stemKeyOf(`${v.pawn}|${v.queen}`))
+    : `Their rook on ${v.rook} is tied to the pawn on ${v.pawn}, but your queen on ${v.queen} is just as tied to attacking it: the moment it leaves, their rook is free.`;
+}
