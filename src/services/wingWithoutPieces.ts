@@ -91,3 +91,66 @@ export function wingWithoutPieces(fen: string, san: string,
     : `Their ${file}-pawn push starts play on the ${wing}, but ${officerPhrase(officers, 'their')} are ${where}. A file opened there with none of their pieces near it is opened for you.`;
   return { wing, push: { from: m.from, to: m.to }, officers, text, squares: [m.from, m.to, ...officers.map((o) => o.square)] };
 }
+
+// ── THE DEAD WING (Danya gold 475QvJRimkI#117, 2026-12-08) ───────────────────
+// Which wing the play belongs on, read off the board: a wing is DEAD when
+// every one of its files is closed by a pawn of each side, no pawn there is in
+// contact with an enemy pawn, and nothing on its files is attacked — even with
+// a king standing there, nothing can happen on it soon. The play is where the
+// side to move does attack something: the centre and the other wing.
+// FIRES WHEN NEW (positional): on the board after a pawn move or a capture
+// (the structure changed), or when the wing was not dead before the move.
+
+export interface DeadWing {
+  wing: 'queenside' | 'kingside';
+  /** The kings standing on the dead wing. */
+  kings: Square[];
+  /** The side to move, and the enemy units it attacks off the dead wing — where the play is. */
+  side: Color;
+  action: Square[];
+}
+
+const WING_OF: Record<DeadWing['wing'], string> = { queenside: QUEENSIDE, kingside: KINGSIDE };
+
+/** The dead wing on `fen`, read for the side to move, or null. */
+export function deadWing(fen: string): DeadWing | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const me = c.turn();
+  const them: Color = me === 'w' ? 'b' : 'w';
+  const units = c.board().flat().filter((p): p is NonNullable<typeof p> => !!p);
+  const action = units
+    .filter((u) => u.color === them && u.type !== 'k' && c.attackers(u.square, me).length > 0)
+    .map((u) => u.square);
+  for (const wing of ['queenside', 'kingside'] as const) {
+    const files = WING_OF[wing];
+    const on = units.filter((u) => files.includes(u.square[0]));
+    const kings = on.filter((u) => u.type === 'k').map((u) => u.square);
+    if (kings.length === 0) continue;
+    const closed = [...files].every((f) => (['w', 'b'] as const).every((col) => on.some((u) => u.type === 'p' && u.color === col && u.square[0] === f)));
+    if (!closed) continue;
+    const contact = on.some((u) => u.type === 'p' && c.attackers(u.square, u.color === 'w' ? 'b' : 'w').some((a) => c.get(a)?.type === 'p'));
+    if (contact) continue;
+    const hit = on.some((u) => u.type !== 'k' && c.attackers(u.square, u.color === 'w' ? 'b' : 'w').length > 0);
+    if (hit) continue;
+    const elsewhere = action.filter((s) => !files.includes(s[0]));
+    if (elsewhere.length === 0) continue;
+    return { wing, kings, side: me, action: elsewhere.sort() };
+  }
+  return null;
+}
+
+/** The dead wing on the board after `san`, only when the move changed the
+ *  structure (a pawn move or a capture) or the wing was not dead before. */
+export function deadWingAfter(fenBefore: string, san: string): DeadWing | null {
+  let c: Chess;
+  let changed: boolean;
+  try { c = new Chess(fenBefore); const m = c.move(san); if (!m) return null; changed = m.piece === 'p' || !!m.captured; } catch { return null; }
+  const now = deadWing(c.fen());
+  if (!now) return null;
+  if (changed) return now;
+  // The same wing dead before the move, read from the mover's seat then.
+  let before: DeadWing | null = null;
+  try { before = deadWing(fenBefore); } catch { before = null; }
+  return before && before.wing === now.wing ? null : now;
+}
