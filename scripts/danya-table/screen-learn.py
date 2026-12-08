@@ -288,10 +288,64 @@ def evalown(bank_dir, frame_dir, videos):
     print('ALL: %.2f%% (%d/%d); boards read 63+/64: %d/%d' % (100 * tot[0] / max(tot[1], 1), tot[0], tot[1], boards[0], boards[1]))
 
 
+def evalid(bank_dir, frame_dir, videos):
+    """What the rebuild needs: at each known board, does the read pick the RIGHT
+    position among the candidates the chain would try (the board before, every
+    position one or two legal moves from it, every board already seen), clear of
+    the runner-up by two squares or more?  Each frame read with itself left out."""
+    import chess as ch
+    only = os.environ.get('EVAL_ONLY', '').split()
+    rng = np.random.default_rng(1)
+    tot = collections.Counter()
+    key = lambda f: ' '.join(f.split()[:4])
+    for v in (only or videos):
+        X, Y, F = examples(bank_dir, frame_dir, v)
+        if len(X) == 0:
+            continue
+        X, Y, F, dropped = clean(X, Y, F)
+        PX, PY, _ = pooled(bank_dir, frame_dir, videos, skip=v)
+        tm = tracked(bank_dir, v)
+        seen = [ch.STARTING_FEN]
+        c = collections.Counter()
+        for f in sorted(set(F)):
+            tr = np.where(F != f)[0]
+            own = []
+            for lab in set(Y[tr]):
+                idx = tr[Y[tr] == lab]
+                own += list(rng.permutation(idx)[:PER])
+            QX = np.concatenate([PX, X[own]]); QY = np.concatenate([PY, Y[own]])
+            fr = frame_name(frame_dir, v, tm[f]['t'] + DT)
+            g = read(QX, QY, fr)
+            label = tm[f]['fen']
+            prev = tm[f - 1]['fen'] if f > 0 else ch.STARTING_FEN
+            cands = {key(x): x for x in seen}
+            b = ch.Board(prev); cands[key(prev)] = prev
+            for m1 in list(b.legal_moves):
+                b.push(m1); cands[key(b.fen())] = b.fen()
+                for m2 in list(b.legal_moves):
+                    b.push(m2); cands[key(b.fen())] = b.fen(); b.pop()
+                b.pop()
+            sc = lambda fen: max(sum(g[i][j] == s[i][j] for i in range(8) for j in range(8)) for s in (labels(fen, False), labels(fen, True)))
+            ranked = sorted(((sc(x), k) for k, x in cands.items()), reverse=True)
+            top, tk = ranked[0]; second = ranked[1][0] if len(ranked) > 1 else 0
+            right = tk == key(label)
+            c['frames'] += 1
+            if right and top - second >= 2: c['right-clear'] += 1
+            elif right: c['right-close'] += 1
+            elif key(label) not in cands: c['label-not-candidate'] += 1
+            else: c['wrong'] += 1
+            seen.append(label)
+        tot.update(c)
+        print(v, dict(c), 'label-noise frames dropped:', len(dropped), flush=True)
+    print('ALL', dict(tot), 'right-clear %.2f%%' % (100 * tot['right-clear'] / max(1, tot['frames'])))
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'times':
         times(sys.argv[2], sys.argv[3], sys.argv[4:])
+    elif cmd == 'evalid':
+        evalid(sys.argv[2], sys.argv[3], open(sys.argv[4]).read().split())
     elif cmd == 'evalown':
         evalown(sys.argv[2], sys.argv[3], open(sys.argv[4]).read().split())
     elif cmd == 'evalpool':
