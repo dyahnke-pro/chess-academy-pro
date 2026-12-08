@@ -1,0 +1,251 @@
+{
+ "moments": [
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says Bd7 and Nc6 are playable lines for players who have learned them.",
+     "moves": [
+      "Bd7",
+      "Nc6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 742.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 740.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Recommends Nd7 as the most principled move.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 727.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 740.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says Nd7 is the most exciting line, and one people dislike facing.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 727.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 740.2
+    },
+    {
+     "kind": "principle",
+     "about": "try",
+     "text": "Says Nd7 avoids playing into White's hands by offering a bishop exchange.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 727.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 740.2
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says a6 aims to grab the bishop pair by compelling White to take on d7.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 772.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "d4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 773.5
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says castling kingside is the most popular move in the database.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 772.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "d4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 773.5
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says d4 was most popular until a couple of years ago, but top players now castle instead.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 777.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 773.5
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Says c3 is also very popular, an idea that controls the centre.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 772.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "d4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 773.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says a6 may look a little awkward right now.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 772.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "d4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 773.5
+    },
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "Says the c3 idea is very Alapin-like, aiming to control the centre.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 772.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "d4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 773.5
+    }
+   ]
+  }
+ ]
+}

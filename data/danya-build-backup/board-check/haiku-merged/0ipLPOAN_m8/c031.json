@@ -1,0 +1,308 @@
+{
+ "moments": [
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The pawn storm will run into an impregnable blockade, so there is no real threat.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/4p1bp/2p2np1/pp1p4/3P4/2N1BP2/PPPQ2PP/1K1R1BNR w kq - 0 11",
+     "boardT": 1762.5,
+     "fen": "rnbqk2r/4p1bp/2p2np1/pp1p4/3P4/2N1BP2/PPPQ2PP/1K1R1BNR w kq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1760.6
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White can proceed with the aims in the centre and on the kingside.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/4p1bp/2p2np1/pp1p4/3P4/2N1BP2/PPPQ2PP/1K1R1BNR w kq - 0 11",
+     "boardT": 1762.5,
+     "fen": "rnbqk2r/4p1bp/2p2np1/pp1p4/3P4/2N1BP2/PPPQ2PP/1K1R1BNR w kq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1760.6
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The point of the earlier setup was to play Bh6.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/4p1bp/2p2npB/pp1p4/3P4/2N2P2/PPPQ2PP/1K1R1BNR b kq - 1 11",
+     "boardT": 1772.5,
+     "fen": "rnbqk2r/4p1bp/2p2npB/pp1p4/3P4/2N2P2/PPPQ2PP/1K1R1BNR b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 1772.5
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After Black castles, White has many ways to play and assert a big advantage.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/4p1bp/2p2npB/pp1p4/3P4/2N2P2/PPPQ2PP/1K1R1BNR w - - 2 12",
+     "boardT": 1787.5,
+     "fen": "rnbq1rk1/4p1bp/2p2npB/pp1p4/3P4/2N2P2/PPPQ2PP/1K1R1BNR w - - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1788.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on g7 is the wrong standard approach, because it frees the h7 pawn to counter the attack.",
+     "moves": [
+      "Bxg7"
+     ],
+     "squares": [
+      "g7",
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/4p1bp/2p2npB/pp1p4/3P4/2N2P2/PPPQ2PP/1K1R1BNR w - - 2 12",
+     "boardT": 1787.5,
+     "fen": "rnbq1rk1/4p1bp/2p2npB/pp1p4/3P4/2N2P2/PPPQ2PP/1K1R1BNR w - - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1788.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bh6 offers to trade off Black's very important bishop on g7.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "rnbq1rk1/4p1bp/2p2npB/pp1p4/3P4/2N2P2/PPPQ2PP/1K1R1BNR w - - 2 12",
+     "boardT": 1787.5,
+     "fen": "rnbq1rk1/4p1bp/2p2npB/pp1p4/3P4/2N2P2/PPPQ2PP/1K1R1BNR w - - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1788.7
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Attackers should know the standard way to play such a position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbq1rk1/4p1bp/2p2npB/pp1p4/3P4/2N2P2/PPPQ2PP/1K1R1BNR w - - 2 12",
+     "boardT": 1787.5,
+     "fen": "rnbq1rk1/4p1bp/2p2npB/pp1p4/3P4/2N2P2/PPPQ2PP/1K1R1BNR w - - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1788.7
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Moving up to h5 starts with h4, keeping this bishop.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/4p1bp/2p2npB/pp1p4/3P3P/2N2P2/PPPQ2P1/1K1R1BNR b - - 0 12",
+     "boardT": 1807.5,
+     "fen": "rnbq1rk1/4p1bp/2p2npB/pp1p4/3P3P/2N2P2/PPPQ2P1/1K1R1BNR b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1806.0
+    }
+   ]
+  },
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The attack lays the wood on the h7 pawn.",
+     "moves": [],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/4p1bp/2p2npB/p2p4/1p1P3P/2N2P2/PPPQ2P1/1K1R1BNR w - - 0 13",
+     "boardT": 1807.5,
+     "fen": "rnbq1rk1/4p1bp/2p2npB/pp1p4/3P3P/2N2P2/PPPQ2P1/1K1R1BNR b - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1811.0
+    }
+   ]
+  },
+  {
+   "i": 134,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black plays b4, and White simply puts the knight on a4.",
+     "moves": [
+      "b4",
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/4p1bp/2p2npB/p2p4/Np1P3P/5P2/PPPQ2P1/1K1R1BNR b - - 1 13",
+     "boardT": 1817.5,
+     "fen": "rnbq1rk1/4p1bp/2p2npB/p2p4/Np1P3P/5P2/PPPQ2P1/1K1R1BNR b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1818.8
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "a4 is a beautiful blockading square for the knight.",
+     "moves": [],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/4p1bp/2p2npB/p2p4/Np1P3P/5P2/PPPQ2P1/1K1R1BNR b - - 1 13",
+     "boardT": 1817.5,
+     "fen": "rnbq1rk1/4p1bp/2p2npB/p2p4/Np1P3P/5P2/PPPQ2P1/1K1R1BNR b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1818.8
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He compares a4 to a busy transit hub for the knight.",
+     "moves": [],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/4p1bp/2p2npB/p2p4/Np1P3P/5P2/PPPQ2P1/1K1R1BNR b - - 1 13",
+     "boardT": 1817.5,
+     "fen": "rnbq1rk1/4p1bp/2p2npB/p2p4/Np1P3P/5P2/PPPQ2P1/1K1R1BNR b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1818.8
+    }
+   ]
+  }
+ ]
+}

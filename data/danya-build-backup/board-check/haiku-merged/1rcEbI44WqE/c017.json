@@ -1,0 +1,196 @@
+{
+ "moments": [
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says taking on d4 gets Black no more than that pawn.",
+     "moves": [
+      "Bxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "4k3/1pR4R/4p1r1/2P5/3b3p/6pP/P5P1/5K2 b - - 0 52",
+     "boardT": 1107.5,
+     "fen": "4k3/1pp2R1R/4p1r1/2P5/3P3p/4b1pP/P5P1/5K2 b - - 9 51",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 101,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1112.0,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says in endgames you want the king as close to the centre as possible, away from mating nets.",
+     "moves": [
+      "Rf6+"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "4k3/1pR4R/4pr2/2P5/3b3p/6pP/P5P1/5K2 w - - 1 53",
+     "boardT": 1112.5,
+     "fen": "4k3/1pR4R/4pr2/2P5/3b3p/6pP/P5P1/5K2 w - - 1 53",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 103,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Rf6",
+     "t": 1119.8
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "Says Ke2 is better than Ke1, because it centralises the king and avoids random mating nets.",
+     "moves": [
+      "Ke2"
+     ],
+     "squares": [
+      "e2",
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "fenBank": "4k3/1pR4R/4pr2/2P5/3b3p/6pP/P3K1P1/8 b - - 2 53",
+     "boardT": 1122.5,
+     "fen": "4k3/1pR4R/4pr2/2P5/3b3p/6pP/P3K1P1/8 b - - 2 53",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 104,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Ke2",
+     "t": 1129.0
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says rook to c8 is mate, and calls it a tough game.",
+     "moves": [
+      "Rc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "2R1k3/1p5R/4pr2/2P1b3/7p/6pP/P3K1P1/8 b - - 4 54",
+     "boardT": 1132.5,
+     "fen": "2R1k3/1p5R/4pr2/2P1b3/7p/6pP/P3K1P1/8 b - - 4 54",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 106,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Rc8",
+     "t": 1139.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says the game had many mistakes, and he does not pretend he played well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary",
+     "fenBank": "2R1k3/1p5R/4pr2/2P1b3/7p/6pP/P3K1P1/8 b - - 4 54",
+     "boardT": 1137.5,
+     "fen": "2R1k3/1p5R/4pr2/2P1b3/7p/6pP/P3K1P1/8 b - - 4 54",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 107,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1139.8
+    }
+   ]
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "Says he missed an earlier chance to finish the game, around the queen moves, and cannot say why.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP1P2/8/PP4PP/RNBQKBNR b KQkq - 0 5",
+     "boardT": 1157.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/Q2Pq3/4BN1P/PP2BKP1/R6R w - - 3 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1157.9
+    }
+   ]
+  }
+ ]
+}

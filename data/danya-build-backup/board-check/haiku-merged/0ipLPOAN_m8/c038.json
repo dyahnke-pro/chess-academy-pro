@@ -1,0 +1,192 @@
+{
+ "moments": [
+  {
+   "i": 162,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In a lesser-rated game White has a rook on e6 and the idea of taking on d6, with no follow-up.",
+     "moves": [],
+     "squares": [
+      "e6",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2237.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 43,
+     "t": 2236.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look for a move that sets up a follow-up, because a single threat is not enough.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2237.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 43,
+     "t": 2236.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "G4 is the genius follow-up move that Black does not see.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2237.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 43,
+     "t": 2236.2
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "Black misreads G4 as an attack on the pawns and plays Rf8.",
+     "moves": [
+      "g4",
+      "Rf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2237.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 43,
+     "t": 2236.2
+    }
+   ]
+  },
+  {
+   "i": 163,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In another game the rook lands on d6, the queen drops back and the king is mated.",
+     "moves": [
+      "Rd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2272.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 45,
+     "t": 2271.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Seeing enough games lets these patterns come to mind without effort.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2272.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 45,
+     "t": 2271.2
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Black's f5 idea does not work here.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2272.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 45,
+     "t": 2271.2
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "That game is very similar to the one just shown.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2272.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 45,
+     "t": 2271.2
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He corrects the White player's name to Martin Lupo, calling the first name a typo.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2272.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 45,
+     "t": 2271.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Do not be discouraged if these patterns do not come intuitively early on.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2272.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 45,
+     "t": 2271.2
+    }
+   ]
+  }
+ ]
+}

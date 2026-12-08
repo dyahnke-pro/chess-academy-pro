@@ -1,0 +1,203 @@
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says a6 now makes f1 unavailable to the white bishop.",
+     "moves": [
+      "a6",
+      "Bf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1522.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1537.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Be2 does not work, since Nf6 hits e4 and Re1 loses its effect.",
+     "moves": [
+      "Be2",
+      "Nf6",
+      "Re1"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1547.5,
+     "fen": "r1bqkbnr/1p1npppp/p2p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1537.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says the Bf1 idea is still a little unpleasant for Black, though there is no need to allow it.",
+     "moves": [
+      "Bf1"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1537.5,
+     "fen": "r1bqkb1r/1p1npppp/p2p1n2/2p5/4P3/5N2/PPPPBPPP/RNBQ1RK1 w kq - 2 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Be2",
+      "Ngf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1537.6
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says Ba4 loses a bishop to b5 and c4, a theme in this game.",
+     "moves": [
+      "Ba4",
+      "b5",
+      "c4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1557.5,
+     "fen": "r1bqkbnr/1p1Bpppp/p2p4/2p5/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Bxd7+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1570.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says controlling the centre hits differently when you hold the bishop pair.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1557.5,
+     "fen": "r1bqkbnr/1p1Bpppp/p2p4/2p5/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Bxd7+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1570.8
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says White's d4 push is not as scary for Black here.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1557.5,
+     "fen": "r1bqkbnr/1p1Bpppp/p2p4/2p5/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Bxd7+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1570.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says after Nf6 and Re1, Black can safely play e6.",
+     "moves": [
+      "Nf6",
+      "Re1",
+      "e6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1557.5,
+     "fen": "r1bqkbnr/1p1Bpppp/p2p4/2p5/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Bxd7+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1570.8
+    }
+   ]
+  }
+ ]
+}

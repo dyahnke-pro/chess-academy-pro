@@ -1,0 +1,314 @@
+{
+ "moments": [
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the bishop move to f2 adds pressure, and as a follow-up White could double rooks on the e-file.",
+     "moves": [
+      "Bf2"
+     ],
+     "squares": [
+      "f2",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f2"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "2kr1r2/1pp1b1pp/2n1p3/2P5/3P4/5NKP/P4BP1/1R2R3 b - - 2 29",
+     "boardT": 787.5,
+     "fen": "2kr1r2/1pp1b1pp/2n1p3/2P5/3P4/5NKP/P4BP1/1R2R3 b - - 2 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 57,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 788.8
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the position is probably equal, with at most a tiny advantage, and it will be a grind.",
+     "moves": [
+      "Rf6",
+      "Re4"
+     ],
+     "squares": [
+      "f6",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f6"
+      },
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "2kr4/1pp1b1pp/2n1pr2/2P5/3PR3/5NKP/P4BP1/1R6 b - - 4 30",
+     "boardT": 792.5,
+     "fen": "2kr1r2/1pp1b1pp/2n1p3/2P5/3P4/5NKP/P4BP1/1R2R3 b - - 2 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 57,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 801.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he thinks he has not lost a game so far in this ten-minute speed run.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "2kr4/1pp1b1pp/2n1pr2/2P5/3PR3/5NKP/P4BP1/1R6 b - - 4 30",
+     "boardT": 802.5,
+     "fen": "2kr4/1pp1b1pp/2n1pr2/2P5/3PR3/5NKP/P4BP1/1R6 b - - 4 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 801.8
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the rooks will double on the e-file, and the king on g3 is a little in the way.",
+     "moves": [
+      "Rbe1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g3"
+      }
+     ],
+     "fenBank": "2k5/1pp1b1pp/2n1pr2/2Pr4/3PR3/5NKP/P4BP1/4R3 b - - 6 31",
+     "boardT": 807.5,
+     "fen": "2kr4/1pp1b1pp/2n1pr2/2P5/3PR3/5NKP/P4BP1/1R6 b - - 4 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 812.8
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says moving the king to h2 lets the bishop on f2 travel along the diagonal.",
+     "moves": [
+      "Kh2",
+      "Bg3"
+     ],
+     "squares": [
+      "h2",
+      "f2",
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f2"
+      }
+     ],
+     "fenBank": "8/1ppkb1pp/2n1pr2/2Pr4/3PR3/5N1P/P4BPK/4R3 b - - 8 32",
+     "boardT": 827.5,
+     "fen": "8/1ppkb1pp/2n1pr2/2Pr4/3PR3/5N1P/P4BPK/4R3 b - - 8 32",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 829.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says the d4 pawn is not hanging, since it has two defenders.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "8/1ppkb1pp/2n1pr2/2Pr4/3PR3/5N1P/P4BPK/4R3 b - - 8 32",
+     "boardT": 827.5,
+     "fen": "8/1ppkb1pp/2n1pr2/2Pr4/3PR3/5N1P/P4BPK/4R3 b - - 8 32",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 829.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says the bishop on f2 is not really doing anything.",
+     "moves": [
+      "Bf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f2"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "8/1ppkb1pp/2n1pr2/2Pr4/3PR3/5N1P/P4BPK/4R3 b - - 8 32",
+     "boardT": 827.5,
+     "fen": "8/1ppkb1pp/2n1pr2/2Pr4/3PR3/5N1P/P4BPK/4R3 b - - 8 32",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 829.5
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the bishop on g3 will probably go on to g5 next.",
+     "moves": [
+      "Bg3",
+      "Bg5"
+     ],
+     "squares": [
+      "g3",
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g3"
+      }
+     ],
+     "fenBank": "8/1ppkb1p1/2n1pr1p/2Pr4/3PR3/5NBP/P5PK/4R3 b - - 1 33",
+     "boardT": 842.5,
+     "fen": "8/1ppkb1p1/2n1pr1p/2Pr4/3PR3/5NBP/P5PK/4R3 b - - 1 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Bg3",
+     "t": 848.5
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the bishop goes to e5, offering a trade, to try to chase the rook off f6.",
+     "moves": [
+      "Be5"
+     ],
+     "squares": [
+      "e5",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "8/1ppkb3/2n1pr1p/2PrB1p1/3PR3/5N1P/P5PK/4R3 b - - 1 34",
+     "boardT": 852.5,
+     "fen": "8/1ppkb3/2n1pr1p/2PrB1p1/3PR3/5N1P/P5PK/4R3 b - - 1 34",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Be5",
+     "t": 857.8
+    }
+   ]
+  }
+ ]
+}

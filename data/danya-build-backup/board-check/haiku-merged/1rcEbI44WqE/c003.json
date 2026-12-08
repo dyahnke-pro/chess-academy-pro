@@ -1,0 +1,406 @@
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Hedges that his memory of the pawn-sacrifice idea against Bg4 may be wrong.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "r3kb1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP4PP/R2QKB1R w KQkq - 7 10",
+     "boardT": 177.5,
+     "fen": "r3kb1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP4PP/R2QKB1R w KQkq - 7 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 179.0
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Be2 is White's answer to Bg4, planning to recapture on f3 with the bishop.",
+     "moves": [
+      "Be2",
+      "Bxf3"
+     ],
+     "squares": [
+      "e2",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r3kb1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R b KQkq - 8 10",
+     "boardT": 192.5,
+     "fen": "r3kb1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R b KQkq - 8 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 192.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says this way of playing is his classic style.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "taste-style",
+     "fenBank": "r3kb1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R b KQkq - 8 10",
+     "boardT": 192.5,
+     "fen": "r3kb1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R b KQkq - 8 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 192.8
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says if White castles, Black can win the d4 pawn by taking on f3 twice and then capturing on d4.",
+     "moves": [
+      "O-O",
+      "Bxf3",
+      "Nxd4"
+     ],
+     "squares": [
+      "f3",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 9 11",
+     "boardT": 207.5,
+     "fen": "2kr1b1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 9 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 207.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says the d4 pawn must be kept, since the centre collapses if it goes.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "2kr1b1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 9 11",
+     "boardT": 207.5,
+     "fen": "2kr1b1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 9 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 207.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says pushing d5 comes to mind, but then Black's bishop takes and retaking loses the e-pawn.",
+     "moves": [
+      "d5",
+      "Bxf3"
+     ],
+     "squares": [
+      "d5",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 9 11",
+     "boardT": 207.5,
+     "fen": "2kr1b1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 9 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 207.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Black's queenside castling changes the position, and Black does not take the bishop.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [
+      "c8",
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 9 11",
+     "boardT": 192.5,
+     "fen": "2kr1b1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 9 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "O-O-O",
+     "t": 207.2
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the old idea c5 gives up the d5 square, but after Black castles queenside c5 starts a queenside attack.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 9 11",
+     "boardT": 232.5,
+     "fen": "2kr1b1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 9 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 231.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says giving up d5 used to be judged not worth it.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2kr1b1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 9 11",
+     "boardT": 232.5,
+     "fen": "2kr1b1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 9 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 231.8
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Says an older game of his suggested c5 here.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2kr1b1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 9 11",
+     "boardT": 232.5,
+     "fen": "2kr1b1r/pppqpppp/1nn5/4P3/2PP2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 9 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 231.8
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says c5 is a theoretical move; giving up d5 is worth it because the pawn clamps down on Black's queenside.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "2kr1b1r/pppqpppp/1nn5/2P1P3/3P2b1/2N1BN2/PP2B1PP/R2QK2R b KQ - 0 11",
+     "boardT": 242.5,
+     "fen": "2kr1b1r/pppqpppp/1nn5/2P1P3/3P2b1/2N1BN2/PP2B1PP/R2QK2R b KQ - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "c5",
+     "t": 249.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says White's queen can later come out to a4.",
+     "moves": [
+      "Qa4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/pppqpppp/1nn5/2P1P3/3P2b1/2N1BN2/PP2B1PP/R2QK2R b KQ - 0 11",
+     "boardT": 247.5,
+     "fen": "2kr1b1r/pppqpppp/1nn5/2P1P3/3P2b1/2N1BN2/PP2B1PP/R2QK2R b KQ - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 249.0
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black's knight jump to d5 starts the attack, and he thinks this line is correct.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "2kr1b1r/pppqpppp/2n5/2PnP3/3P2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 1 12",
+     "boardT": 257.5,
+     "fen": "2kr1b1r/pppqpppp/2n5/2PnP3/3P2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 259.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says the knight on d5 should be taken.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/pppqpppp/2n5/2PnP3/3P2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 1 12",
+     "boardT": 257.5,
+     "fen": "2kr1b1r/pppqpppp/2n5/2PnP3/3P2b1/2N1BN2/PP2B1PP/R2QK2R w KQ - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 259.0
+    }
+   ]
+  }
+ ]
+}

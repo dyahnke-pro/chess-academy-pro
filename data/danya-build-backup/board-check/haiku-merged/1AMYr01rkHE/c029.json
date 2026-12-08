@@ -1,0 +1,158 @@
+{
+ "moments": [
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says both sides agree on a quiet stretch, so each must improve its pieces before fighting resumes.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1297.5,
+     "fen": "3r2k1/p2rn1bp/2p1qpp1/Pb2p3/2pPP3/1pP1BN1P/1P3PP1/R1Q1RNK1 b - - 5 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1295.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says he drops his knight back to f7 so that it covers g5.",
+     "moves": [
+      "Nf7"
+     ],
+     "squares": [
+      "f7",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1292.5,
+     "fen": "3r1bk1/3r3p/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P2RPPK/R1Q5 w - - 2 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1295.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says the knight capture on e5 is tempting, but it would give the opponent a strong outpost.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1297.5,
+     "fen": "3r2k1/p2rn1bp/2p1qpp1/Pb2p3/2pPP3/1pP1BN1P/1P3PP1/R1Q1RNK1 b - - 5 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1295.7
+    }
+   ]
+  },
+  {
+   "i": 134,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says White's Bb6 was a mistake, since it gave up control of the d-file.",
+     "moves": [
+      "Bb6"
+     ],
+     "squares": [
+      "b6",
+      "d-file"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1332.5,
+     "fen": "3r1bk1/3r1n1p/p1p1qpp1/Pb2P3/2p1P3/1pP1BNNP/1P1R1PPK/R1Q5 b - - 0 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1326.3
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says a bishop trade on h6 would be fine for him, since he could drop his knight back to f7 with tempo.",
+     "moves": [
+      "Bh6",
+      "Nf7"
+     ],
+     "squares": [
+      "h6",
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1327.5,
+     "fen": "3r1bk1/3r1n1p/p1p1qpp1/Pb2p3/2pPP3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 4 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1326.3
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says his rook on d3 is strong, and he now starts improving his other pieces.",
+     "moves": [
+      "Rd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1327.5,
+     "fen": "3r1bk1/3r1n1p/p1p1qpp1/Pb2p3/2pPP3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 4 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1326.3
+    }
+   ]
+  }
+ ]
+}

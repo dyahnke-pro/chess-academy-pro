@@ -1,0 +1,203 @@
+{
+ "moments": [
+  {
+   "i": 280,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the game is a simple, easy win for Black, and White has resigned.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3227.5,
+     "fen": "rnbq1rk1/pp1pppbp/2p2np1/8/2P5/2NP2P1/PP2PPBP/R1BQK1NR w KQ - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3225.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Asks the viewer to notice Black's c6, since it prepares the ...d5 break.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3212.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2P5/2NP2P1/PP2PPBP/R1BQK1NR b KQ - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3225.5
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Says White's usual move here is e4, which he calls the bananic setup.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3227.5,
+     "fen": "rnbq1rk1/pp1pppbp/2p2np1/8/2P5/2NP2P1/PP2PPBP/R1BQK1NR w KQ - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3225.5
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Says the game can return to a King's Indian structure if they want.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3227.5,
+     "fen": "rnbq1rk1/pp1pppbp/2p2np1/8/2P5/2NP2P1/PP2PPBP/R1BQK1NR w KQ - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3225.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If White allows ...d5, White can no longer contest an advantage at all.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3227.5,
+     "fen": "rnbq1rk1/pp1pppbp/2p2np1/8/2P5/2NP2P1/PP2PPBP/R1BQK1NR w KQ - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3225.5
+    }
+   ]
+  },
+  {
+   "i": 281,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "In a fianchetto King's Indian, Black can play c6 and then d5 to reach this structure.",
+     "moves": [
+      "c6",
+      "d5"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3257.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 3260.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Repeats that this structure tends to come up with the colours swapped.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3257.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 3260.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Compares White playing e3 then e4 to a Ruy Lopez with colours reversed.",
+     "moves": [
+      "e3",
+      "e4"
+     ],
+     "squares": [
+      "e3",
+      "e4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3257.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 3260.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Notes that theory is hard to remember when the colours are reversed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3257.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 3260.0
+    }
+   ]
+  }
+ ]
+}

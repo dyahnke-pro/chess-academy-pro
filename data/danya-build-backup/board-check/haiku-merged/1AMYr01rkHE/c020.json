@@ -1,0 +1,124 @@
+{
+ "moments": [
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Says he has a complete grip on d4, which makes it hard for White to free the centre.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 742.5,
+     "fen": "r1bqkbnr/pp2pp1p/2p3p1/2p5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 745.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Says the recapture he discusses is good for the pawn structure.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 742.5,
+     "fen": "r1bqkbnr/pp2pp1p/2p3p1/2p5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 745.0
+    }
+   ]
+  },
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "pawn-break",
+     "about": "try",
+     "text": "Says White can answer with d4 and open his position, likening it to a 'marotzi'.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 777.5,
+     "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 775.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Notes many viewers think e5 blocks Black's own bishop.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 767.5,
+     "fen": "r1bqkbnr/pp2pp1p/2p3p1/2p5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 775.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says at this level you must accept some cost, like breaking eggs to make an omelette.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 777.5,
+     "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 775.6
+    }
+   ]
+  }
+ ]
+}

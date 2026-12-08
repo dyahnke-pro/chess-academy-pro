@@ -1,0 +1,149 @@
+{
+ "moments": [
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on b7 is not needed at this moment.",
+     "moves": [
+      "Rxb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "rook",
+       "color": "white",
+       "square": "f7"
+      }
+     ],
+     "fenBank": "1kqr3r/pp2Rp2/3p4/6Q1/2p3p1/2N3P1/PPP3B1/5RK1 w - - 5 24",
+     "boardT": 2717.5,
+     "fen": "1kqr3r/pp2Rp2/3p4/6Q1/2p3p1/2N3P1/PPP3B1/5RK1 w - - 5 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2719.0
+    }
+   ]
+  },
+  {
+   "i": 142,
+   "ideas": []
+  },
+  {
+   "i": 143,
+   "ideas": []
+  },
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Rxb7+ wins the queen, and the rest of Black's pieces are left hanging.",
+     "moves": [
+      "Rxb7+"
+     ],
+     "squares": [
+      "b7",
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "rook",
+       "color": "white",
+       "square": "f7"
+      }
+     ],
+     "fenBank": "1kqr3r/pR3R2/8/3p2Q1/2p3p1/2N3P1/PPP3B1/6K1 b - - 0 25",
+     "boardT": 2727.5,
+     "fen": "1kqr3r/pR3R2/8/3p2Q1/2p3p1/2N3P1/PPP3B1/6K1 b - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Rxb7",
+     "t": 2733.5
+    }
+   ]
+  },
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bxd5+ wins a hanging pawn with check.",
+     "moves": [
+      "Bxd5+"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "bishop",
+       "color": "white",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "3r3r/pk6/8/3B2Q1/2p3p1/2N3P1/PPP5/6K1 b - - 0 27",
+     "boardT": 2737.5,
+     "fen": "3r3r/pk6/8/3B2Q1/2p3p1/2N3P1/PPP5/6K1 b - - 0 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2739.2
+    }
+   ]
+  },
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White now goes after Black's king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r3r/p7/1k6/3B2Q1/2p3p1/2N3P1/PPP5/6K1 w - - 1 28",
+     "boardT": 2742.5,
+     "fen": "3r3r/p7/1k6/3B2Q1/2p3p1/2N3P1/PPP5/6K1 w - - 1 28",
+     "boardCheck": "unreadable",
+     "boardKind": "line",
+     "boardBase": "3r3r/pk6/8/3B2Q1/2p3p1/2N3P1/PPP5/6K1 b - - 0 27",
+     "boardLine": [
+      "Kb6",
+      "Qxg4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2742.0,
+     "boardEye": "wrong",
+     "boardWhy": "by eye: wrong"
+    }
+   ]
+  }
+ ]
+}

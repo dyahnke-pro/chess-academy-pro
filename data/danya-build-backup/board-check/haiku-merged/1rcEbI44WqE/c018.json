@@ -1,0 +1,85 @@
+{
+ "moments": [
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "Says he saw the knight move to g5 but did not calculate far enough, and that after g3 Black is busted.",
+     "moves": [
+      "Ng5",
+      "g3"
+     ],
+     "squares": [
+      "g5",
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP1P2/8/PP4PP/RNBQKBNR b KQkq - 0 5",
+     "boardT": 1177.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/Q2Pq3/4BN1P/PP2BKP1/R6R w - - 3 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1180.8
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says after Black's queen moves, White wins the pawn and gains a lot of material, and the attack becomes unstoppable.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP1P2/8/PP4PP/RNBQKBNR b KQkq - 0 5",
+     "boardT": 1177.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/Q2Pq3/4BN1P/PP2BKP1/R6R w - - 3 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1180.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says White could take on f7, but a bishop move followed by pawn to b4 is even better.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "f7",
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP1P2/8/PP4PP/RNBQKBNR b KQkq - 0 5",
+     "boardT": 1177.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/Q2Pq3/4BN1P/PP2BKP1/R6R w - - 3 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1180.8
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": []
+  }
+ ]
+}

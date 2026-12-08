@@ -1,0 +1,140 @@
+{
+ "moments": [
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says giving up the dark-squared bishop, even for a rook, makes your king weak, and White's threats against it become very real.",
+     "moves": [
+      "Bxc3"
+     ],
+     "squares": [],
+     "pieces": [
+      "bishop"
+     ],
+     "checked": "fixed",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1417.5,
+     "fen": "r4rk1/4pp2/3p2pp/qb1P3P/1p2PNP1/2b1Q3/P4PB1/R3R1K1 b - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/4ppb1/3p2pp/qb1P3P/1p2PNP1/2P5/P2Q1PB1/R3R1K1 b - - 0 24",
+     "boardLine": [
+      "Bxc3",
+      "Qe3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1429.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says after g5 White can play e5, creating serious threats against the king.",
+     "moves": [
+      "g5",
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      "pawn"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1417.5,
+     "fen": "r4rk1/4pp2/3p2pp/qb1P3P/1p2PNP1/2b1Q3/P4PB1/R3R1K1 b - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/4ppb1/3p2pp/qb1P3P/1p2PNP1/2P5/P2Q1PB1/R3R1K1 b - - 0 24",
+     "boardLine": [
+      "Bxc3",
+      "Qe3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1429.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says even a full rook up, the bishop is stronger than both White rooks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      "bishop",
+      "rook"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1417.5,
+     "fen": "r4rk1/4pp2/3p2pp/qb1P3P/1p2PNP1/2b1Q3/P4PB1/R3R1K1 b - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/4ppb1/3p2pp/qb1P3P/1p2PNP1/2P5/P2Q1PB1/R3R1K1 b - - 0 24",
+     "boardLine": [
+      "Bxc3",
+      "Qe3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1429.5
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says a queen trade is a legitimate weapon, like a sacrifice or a pawn storm, and not only a copout or bailout.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      "queen"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1467.5,
+     "fen": "r4rk1/4ppb1/3p3p/1b1P2pP/q3P1P1/2pN4/P1Q2PB1/R3R1K1 w - - 2 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 52,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1462.5
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says he has an example from a 1972 game where the queen trade is the only path forward.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1467.5,
+     "fen": "r4rk1/4ppb1/3p3p/1b1P2pP/q3P1P1/2pN4/P1Q2PB1/R3R1K1 w - - 2 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 52,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1462.5
+    }
+   ]
+  }
+ ]
+}

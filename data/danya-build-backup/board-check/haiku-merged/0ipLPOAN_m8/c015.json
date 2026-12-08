@@ -1,0 +1,93 @@
+{
+ "moments": [
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says White won all of the early games in this line, so it could have been called the Alekhine variation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 767.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 769.1
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Says the line is called the fianchetto, because chess players are not known for originality.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 767.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 769.1
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says Cheron is famous for his endgame findings, not for his play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 767.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 769.1
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Says Cheron discovered a theme that became one of the key concepts in knight endgames.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      "knight"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 802.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 802.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Says his example of the Cheron theme is not great, because Black can get around it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 802.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 802.1
+    }
+   ]
+  }
+ ]
+}

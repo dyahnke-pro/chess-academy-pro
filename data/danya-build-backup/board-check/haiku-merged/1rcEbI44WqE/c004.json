@@ -1,0 +1,289 @@
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": []
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Admits he should have looked this theory up, since he is now in a line he does not know well.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "2kr1b1r/ppp1pppp/2n5/2PqP3/3P2b1/4BN2/PP2B1PP/R2QK2R w KQ - 0 13",
+     "boardT": 277.5,
+     "fen": "2kr1b1r/ppp1pppp/2n5/2PqP3/3P2b1/4BN2/PP2B1PP/R2QK2R w KQ - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 279.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Lists options: queen to c2, or the Artemiev-style king move to f2 to protect the bishop and prepare queen to a4.",
+     "moves": [
+      "Qc2",
+      "Kf2",
+      "Qa4"
+     ],
+     "squares": [
+      "c2",
+      "f2",
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/ppp1pppp/2n5/2PqP3/3P2b1/4BN2/PP2B1PP/R2QK2R w KQ - 0 13",
+     "boardT": 277.5,
+     "fen": "2kr1b1r/ppp1pppp/2n5/2PqP3/3P2b1/4BN2/PP2B1PP/R2QK2R w KQ - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 279.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says he quite likes Kf2, because it keeps the bishop nicely protected.",
+     "moves": [
+      "Kf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2kr1b1r/ppp1pppp/2n5/2PqP3/3P2b1/4BN2/PP2B1PP/R2QK2R w KQ - 0 13",
+     "boardT": 277.5,
+     "fen": "2kr1b1r/ppp1pppp/2n5/2PqP3/3P2b1/4BN2/PP2B1PP/R2QK2R w KQ - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 279.1
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says after the king move the rooks connect, and then the queen can perhaps move depending on Black's reply.",
+     "moves": [
+      "Kf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/ppp1pppp/2n5/2PqP3/3P2b1/4BN2/PP2B1PP/R2QK2R w KQ - 0 13",
+     "boardT": 302.5,
+     "fen": "2kr1b1r/ppp1pppp/2n5/2PqP3/3P2b1/4BN2/PP2B1PP/R2QK2R w KQ - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 302.4
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Kf2 steps in to protect the bishop and prepare the queen, and it is his preferred move.",
+     "moves": [
+      "Kf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "f2"
+      }
+     ],
+     "fenBank": "2kr1b1r/ppp1pppp/2n5/2PqP3/3P2b1/4BN2/PP2BKPP/R2Q3R b - - 1 13",
+     "boardT": 312.5,
+     "fen": "2kr1b1r/ppp1pppp/2n5/2PqP3/3P2b1/4BN2/PP2BKPP/R2Q3R b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Kf2",
+     "t": 318.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Mentions another idea: rook to c1 followed by bishop to c4, and a pawn push on the flank to create an attack.",
+     "moves": [
+      "Rc1",
+      "Bc4"
+     ],
+     "squares": [
+      "c1",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/ppp1pppp/2n5/2PqP3/3P2b1/4BN2/PP2BKPP/R2Q3R b - - 1 13",
+     "boardT": 317.5,
+     "fen": "2kr1b1r/ppp1pppp/2n5/2PqP3/3P2b1/4BN2/PP2BKPP/R2Q3R b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 318.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Kf2 may also take the opponent out of his theory.",
+     "moves": [
+      "Kf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2kr1b1r/ppp1pppp/2n5/2PqP3/3P2b1/4BN2/PP2BKPP/R2Q3R b - - 1 13",
+     "boardT": 312.5,
+     "fen": "2kr1b1r/ppp1pppp/2n5/2PqP3/3P2b1/4BN2/PP2BKPP/R2Q3R b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Kf2",
+     "t": 318.8
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says queen to a4 is very tempting for White, but Black may answer with a queen move to a4 as well.",
+     "moves": [
+      "Qa4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/ppp2ppp/2n1p3/2PqP3/3P2b1/4BN2/PP2BKPP/R2Q3R w - - 0 14",
+     "boardT": 337.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2PqP3/3P2b1/4BN2/PP2BKPP/R2Q3R w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 335.5
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Calls the opponent strong and says he will start with a small probing move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "2kr1b1r/ppp2ppp/2n1p3/2PqP3/3P2b1/4BN2/PP2BKPP/R2Q3R w - - 0 14",
+     "boardT": 337.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2PqP3/3P2b1/4BN2/PP2BKPP/R2Q3R w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 335.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says White has many possibilities in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "2kr1b1r/ppp2ppp/2n1p3/2PqP3/3P2b1/4BN2/PP2BKPP/R2Q3R w - - 0 14",
+     "boardT": 337.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2PqP3/3P2b1/4BN2/PP2BKPP/R2Q3R w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 335.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "moments": [
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Qd8 or Qc7 aiming at a defended square would let White see the idea and escape.",
+     "moves": [
+      "Qd8",
+      "Qc7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2qppp/1n2p3/1Bp5/4N1Q1/3P4/PPP2PPP/R3K2R b KQ - 3 12",
+     "boardT": 532.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1Bp5/4N1Q1/3P4/PPP2PPP/R3K2R b KQ - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 532.3
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says to look at the other side of the board for a tactical front that makes the idea work.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2qppp/1n2p3/1Bp5/4N1Q1/3P4/PPP2PPP/R3K2R b KQ - 3 12",
+     "boardT": 532.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1Bp5/4N1Q1/3P4/PPP2PPP/R3K2R b KQ - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 532.3
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says he is hinting at c4, a very advanced move that many viewers may notice without seeing its point.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2qppp/1n2p3/1Bp5/4N1Q1/3P4/PPP2PPP/R3K2R b KQ - 3 12",
+     "boardT": 552.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1Bp5/4N1Q1/3P4/PPP2PPP/R3K2R b KQ - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 559.0
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says c4 makes the check on b4 an unpleasant idea, since White's king is stuck in the centre.",
+     "moves": [
+      "c4",
+      "Qb4+"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardT": 582.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 584.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says the check opens an escape route for the queen, so it can avoid Qg5 with check.",
+     "moves": [
+      "Qb4+",
+      "Qg5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardT": 582.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 584.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says the check on b4 also forks the bishop and the king.",
+     "moves": [
+      "Qb4+"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardT": 582.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 584.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says this line leads directly to material gain.",
+     "moves": [
+      "Qxb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardT": 597.5,
+     "fen": "r1b2rk1/pp3ppp/1n2p3/1B6/1qp1N3/3P1Q2/PPP2PPP/R3K2R w KQ - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 584.8
+    }
+   ]
+  }
+ ]
+}

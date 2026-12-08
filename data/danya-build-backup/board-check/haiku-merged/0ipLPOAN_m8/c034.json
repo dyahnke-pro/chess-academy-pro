@@ -1,0 +1,230 @@
+{
+ "moments": [
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After g5, Qxh7 is the follow-up and the game is over.",
+     "moves": [
+      "g5",
+      "Qxh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "queen",
+       "color": "white",
+       "square": "h6"
+      }
+     ],
+     "fenBank": "r1bq1r2/3npk1p/2p2npQ/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR b - - 0 18",
+     "boardT": 1967.5,
+     "fen": "r1bq1r2/3npk1p/2p2npQ/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR b - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "g5",
+     "t": 1966.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Nh3 and a knight coming to g5 are alternative ways to finish the attack.",
+     "moves": [
+      "Nh3"
+     ],
+     "squares": [
+      "h3",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/3npk1p/2p2npQ/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR b - - 0 18",
+     "boardT": 1967.5,
+     "fen": "r1bq1r2/3npk1p/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR w - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1966.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A knight move there would threaten to trap the queen in a very beautiful way.",
+     "moves": [],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "queen",
+       "color": "black",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "r1bq1r2/3npk1p/2p2npQ/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR b - - 0 18",
+     "boardT": 1967.5,
+     "fen": "r1bq1r2/3npk1p/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR w - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1966.2
+    }
+   ]
+  },
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "G5 is much more straightforward than the knight maneuver.",
+     "moves": [],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bq1rn1/3npk1p/2p3pQ/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 19",
+     "boardT": 1977.5,
+     "fen": "r1bq1r2/3npk1p/2p2npQ/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 35,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1978.2
+    }
+   ]
+  },
+  {
+   "i": 147,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The queen on h7 needs no other pieces, so the attack is a one-man show.",
+     "moves": [
+      "Qxh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "queen",
+       "color": "white",
+       "square": "h7"
+      }
+     ],
+     "fenBank": "r1bq1rn1/3npk1Q/2p3p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR b - - 0 19",
+     "boardT": 1977.5,
+     "fen": "r1bq1r2/3npk1p/2p2npQ/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 35,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1982.2
+    }
+   ]
+  },
+  {
+   "i": 148,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bh3 looks natural but it helps the king escape to the other side of the board.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 20",
+     "boardT": 1997.5,
+     "fen": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1999.2,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Identify the king's evacuation routes and make sure you do not help the king reach them.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 20",
+     "boardT": 1997.5,
+     "fen": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1999.2,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Before giving checks, make sure they do not drive the king toward its escape squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 20",
+     "boardT": 1997.5,
+     "fen": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1999.2,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

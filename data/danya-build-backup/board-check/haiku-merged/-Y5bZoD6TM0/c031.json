@@ -1,0 +1,150 @@
+{
+ "moments": [
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White takes on b4, Black can start with a bishop move to b5 hitting the knight on f1.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b4",
+      "b5",
+      "f1"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2067.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 36,
+     "t": 2069.1
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "If the bishop blocks, Black simply trades.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2067.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 36,
+     "t": 2069.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nf3 check is even more effective, or maybe Ng4.",
+     "moves": [
+      "Nf3",
+      "Ng4"
+     ],
+     "squares": [
+      "f3",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2067.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 36,
+     "t": 2069.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Once White moves the knight, Nf3 check works like a charm.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2067.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 36,
+     "t": 2069.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the trade the knight leaves the first rank, and the rook mates in two.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2067.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 36,
+     "t": 2069.1
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The two wings of the board link up in hidden ways, so treat the board as one unit.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2102.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 38,
+     "t": 2102.3
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Keep awareness of the whole board, not just the wing where the action is.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2102.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 38,
+     "t": 2102.3
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He calls this one of his proudest uses of board awareness, from an old game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2102.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 38,
+     "t": 2102.3
+    }
+   ]
+  }
+ ]
+}

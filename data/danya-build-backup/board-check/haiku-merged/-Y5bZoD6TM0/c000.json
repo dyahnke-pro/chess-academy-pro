@@ -1,0 +1,116 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says he is near 1300 rating, moving into intermediate level, and will play a 10-minute game to keep his standard rating moving.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardT": 42.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 38.0
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": []
+  },
+  {
+   "i": 2,
+   "ideas": []
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Calls the position a Sicilian after White's Nf3 and Black's d6.",
+     "moves": [
+      "Nf3",
+      "d6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+     "boardT": 42.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 46.0
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Says Bb5+ is the Moscow variation, which chess.com labels the Canal Attack.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardT": 47.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 4,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bb5",
+     "t": 59.4
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Says the Rossolimo is a different opening, with Bb5 played after Nc6.",
+     "moves": [
+      "Nc6",
+      "Bb5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardT": 57.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 59.4
+    }
+   ]
+  }
+ ]
+}

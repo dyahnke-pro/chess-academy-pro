@@ -1,0 +1,196 @@
+{
+ "moments": [
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Nc3 is a very non-threatening move.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1657.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1670.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Black responded with Nf6.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1662.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 3 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1670.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says White should probably play d4 now, returning to theoretical lines.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1662.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 3 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1670.4
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Says after taking on d4 and a6, the lines transpose.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1672.5,
+     "fen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/3PP3/2N2N2/PPP2PPP/R1BQK2R b KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 3 4",
+     "boardLine": [
+      "Nf6",
+      "d4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1670.4
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Says the game transposes back into the main line with Bg5 and e6.",
+     "moves": [
+      "Bg5",
+      "e6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1692.5,
+     "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1703.7
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says after d3, the reply is e6, and Black is not hurrying a6.",
+     "moves": [
+      "d3",
+      "e6",
+      "a6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1702.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1Bp1P1B1/8/2NP1N2/PPP2PPP/R2QK2R b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1703.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black's position is totally fine, and White's is a little worse because of Black's better control of the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1702.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1Bp1P1B1/8/2NP1N2/PPP2PPP/R2QK2R b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1703.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Nxd7 was answered by the creative knight recapture, Nxd7.",
+     "moves": [
+      "Nxd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1707.5,
+     "fen": "r1bq1rk1/pp1nbppp/4pn2/1Bp1N1B1/8/2NP4/PPP2PPP/R2QK2R w KQ - 1 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1703.7
+    }
+   ]
+  }
+ ]
+}

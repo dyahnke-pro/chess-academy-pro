@@ -1,0 +1,148 @@
+{
+ "moments": [
+  {
+   "i": 274,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Points at the rook's route to b2 and calls that access a nice idea.",
+     "moves": [],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "b2"
+      }
+     ],
+     "fenBank": "8/R6p/4k1p1/3p2P1/1p1PP2P/1r1K4/p7/8 w - - 1 50",
+     "boardT": 3192.5,
+     "fen": "8/R6p/4k1p1/3p2P1/1p1PP2P/1r1K4/p7/8 w - - 1 50",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 3192.6
+    }
+   ]
+  },
+  {
+   "i": 275,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Calls this a small theme that keeps coming up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "8/R6p/4k1p1/3p2P1/1p1PP2P/1r6/p1K5/8 b - - 2 50",
+     "boardT": 3192.5,
+     "fen": "8/R6p/4k1p1/3p2P1/1p1PP2P/1r6/p1K5/8 b - - 2 50",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 3194.2
+    }
+   ]
+  },
+  {
+   "i": 276,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black could also play the b-pawn to b3 here instead of the rook move.",
+     "moves": [
+      "Rb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "b3"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "8/R6p/4k1p1/3p2P1/1p1PP2P/r7/p1K5/8 w - - 3 51",
+     "boardT": 3197.5,
+     "fen": "8/R6p/6p1/3k2P1/1p1P3P/r7/p1K5/8 w - - 0 52",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 102,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 3199.1,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says this kind of rook method has won many games and is sometimes the only winning way.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/R6p/4k1p1/3p2P1/1p1PP2P/r7/p1K5/8 w - - 3 51",
+     "boardT": 3197.5,
+     "fen": "8/R6p/6p1/3k2P1/1p1P3P/r7/p1K5/8 w - - 0 52",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 102,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 3199.1,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 277,
+   "ideas": []
+  },
+  {
+   "i": 278,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In a less one-sided version of this position, a concept he thinks is worth knowing applies.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "8/R6p/6p1/3k2P1/1p1P3P/r7/p1K5/8 w - - 0 52",
+     "boardT": 3207.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 104,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 3206.0,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 279,
+   "ideas": []
+  }
+ ]
+}

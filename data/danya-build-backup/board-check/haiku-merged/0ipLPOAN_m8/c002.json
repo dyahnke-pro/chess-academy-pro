@@ -1,0 +1,248 @@
+{
+ "moments": [
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says he has tried almost every system against the fianchetto over his career.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 132.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 130.1
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says Black will play the classical system, the oldest of the options.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 132.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 130.1
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says Black has many lines available against the fianchetto.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 132.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 130.1
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the classical system is not objectively best, but is a very practical way to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 152.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 153.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the system is easy to learn and easy to understand.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 152.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 153.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says this is what he plays in his serious blitz games.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardT": 152.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 153.4
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Nbd7 is the first move of the system.",
+     "moves": [
+      "Nbd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 4 7",
+     "boardT": 162.5,
+     "fen": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 4 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nbd7",
+     "t": 166.0
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "ideas": []
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says Nbd7 is just as common as, if not more common than, Nc6.",
+     "moves": [
+      "Nbd7",
+      "Nc6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 7 8",
+     "boardT": 177.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 7 8",
+     "boardCheck": "unreadable",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 11,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 178.0,
+     "boardEye": "unsure",
+     "boardWhy": "by eye: unsure"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Says Nc6 is also a main line, called the Panno system.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 7 8",
+     "boardT": 177.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 7 8",
+     "boardCheck": "unreadable",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 11,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 178.0,
+     "boardEye": "unsure",
+     "boardWhy": "by eye: unsure"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Nc6 invites the move d5.",
+     "moves": [
+      "Nc6",
+      "d5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 7 8",
+     "boardT": 177.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 7 8",
+     "boardCheck": "unreadable",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 11,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 178.0,
+     "boardEye": "unsure",
+     "boardWhy": "by eye: unsure"
+    }
+   ]
+  }
+ ]
+}

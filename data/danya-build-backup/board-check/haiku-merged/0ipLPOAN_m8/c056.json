@@ -1,0 +1,103 @@
+{
+ "moments": [
+  {
+   "i": 250,
+   "ideas": []
+  },
+  {
+   "i": 251,
+   "ideas": []
+  },
+  {
+   "i": 252,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black's passed pawns advance faster than White can bring a rook behind them.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p6p/1p2p1p1/3p4/3P2P1/3KP3/1r5P/5R2 b - - 1 39",
+     "boardT": 3082.5,
+     "fen": "6k1/p6p/1p2p1p1/3p4/3P2P1/3KP3/1r5P/5R2 b - - 1 39",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 77,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3087.3
+    }
+   ]
+  },
+  {
+   "i": 253,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The a-pawn push arrives too late for White to stop it.",
+     "moves": [],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/7p/1p2p1p1/p2p4/3P2P1/3KP3/1r5P/5R2 w - - 0 40",
+     "boardT": 3092.5,
+     "fen": "6k1/7p/1p2R1p1/3p4/p2P2P1/3KP3/1r5P/8 b - - 0 41",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 81,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3092.8
+    }
+   ]
+  },
+  {
+   "i": 254,
+   "ideas": []
+  },
+  {
+   "i": 255,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's a-pawn pushes to a3 next.",
+     "moves": [],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      {
+       "piece": "rook",
+       "color": "black",
+       "square": "b2"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "6k1/7p/1p2pRp1/3p4/p2P2P1/3KP3/1r5P/8 w - - 0 41",
+     "boardT": 3097.5,
+     "fen": "4R3/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 w - - 2 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 84,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 3096.1,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

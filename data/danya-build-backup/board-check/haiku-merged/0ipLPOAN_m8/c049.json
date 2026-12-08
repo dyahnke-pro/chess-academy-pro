@@ -1,0 +1,226 @@
+{
+ "moments": [
+  {
+   "i": 208,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen moves like Qa4 or Qb5 may come in useful later.",
+     "moves": [
+      "Qa4",
+      "Qb5"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "2r2rk1/p2qppbp/1p4p1/n2p1b2/3P4/2P1PNP1/P4PBP/2RQBRK1 w - - 4 18",
+     "boardT": 2807.5,
+     "fen": "2r2rk1/p2qppbp/1p4p1/n2p1b2/3P4/2P1PNP1/P4PBP/2RQBRK1 w - - 4 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2808.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White will get impatient and try to generate activity, which makes White's position even worse.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r2rk1/p2qppbp/1p4p1/n2p1b2/3P4/2P1PNP1/P4PBP/2RQBRK1 w - - 4 18",
+     "boardT": 2807.5,
+     "fen": "2r2rk1/p2qppbp/1p4p1/n2p1b2/3P4/2P1PNP1/P4PBP/2RQBRK1 w - - 4 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2808.4
+    }
+   ]
+  },
+  {
+   "i": 209,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bh3 aims to eliminate White's only active piece, the fianchetto bishop.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3",
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "2r2rk1/p2qppbp/1p4p1/n2p1b2/3P3N/2P1P1P1/P4PBP/2RQBRK1 b - - 5 18",
+     "boardT": 2817.5,
+     "fen": "2r2rk1/p2qppbp/1p4p1/n2p1b2/3P3N/2P1P1P1/P4PBP/2RQBRK1 b - - 5 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Bh3",
+     "t": 2817.5
+    }
+   ]
+  },
+  {
+   "i": 210,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Once the fianchetto bishop is traded, White is left with a poor piece.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "2r2rk1/p2qppbp/1p4p1/n2p4/3P3N/2P1P1Pb/P4PBP/2RQBRK1 w - - 6 19",
+     "boardT": 2822.5,
+     "fen": "2r2rk1/p2qppbp/1p4p1/n2p4/3P3N/2P1P1Pb/P4PBP/2RQBRK1 w - - 6 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2825.3
+    }
+   ]
+  },
+  {
+   "i": 211,
+   "ideas": []
+  },
+  {
+   "i": 212,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Knight to f4 is the idea to watch.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/n2p4/3P3N/2P1P1Pq/P4P1P/2RQBRK1 w - - 0 20",
+     "boardT": 2832.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/n2p4/3P4/2P1P1Pq/P4PNP/2RQBRK1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2832.5
+    }
+   ]
+  },
+  {
+   "i": 213,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Knight to f4 is an idea, not yet a threat.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/n2p4/3P4/2P1P1Pq/P4PNP/2RQBRK1 b - - 1 20",
+     "boardT": 2842.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/n2p4/3P4/2P1P1Pq/P4PNP/2RQBRK1 b - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2842.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "g5 would stop Nf4 but is quite weakening.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/n2p4/3P4/2P1P1Pq/P4PNP/2RQBRK1 b - - 1 20",
+     "boardT": 2842.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/n2p4/3P4/2P1P1Pq/P4PNP/2RQBRK1 b - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2842.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black decides to ignore the idea Nf4 altogether.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/n2p4/3P4/2P1P1Pq/P4PNP/2RQBRK1 b - - 1 20",
+     "boardT": 2842.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/n2p4/3P4/2P1P1Pq/P4PNP/2RQBRK1 b - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2842.4
+    }
+   ]
+  }
+ ]
+}

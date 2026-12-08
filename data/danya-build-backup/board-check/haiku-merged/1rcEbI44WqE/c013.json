@@ -1,0 +1,279 @@
+{
+ "moments": [
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Black's rook on f6 is something White does not want to allow, so the knight drops back.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "f6",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "3k4/1pp1b3/4p1r1/2Pr2pp/3PR1N1/7P/P5PK/5R2 w - - 0 38",
+     "boardT": 917.5,
+     "fen": "3k4/1pp1b3/4p1r1/2Pr2pp/3PR1N1/7P/P5PK/5R2 w - - 0 38",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 73,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "h5",
+     "t": 921.2
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the knight goes back to e3 with tempo.",
+     "moves": [
+      "Ne3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "3k4/1pp1b3/4p1r1/2Pr2pp/3PR3/4N2P/P5PK/5R2 b - - 1 38",
+     "boardT": 922.5,
+     "fen": "3k4/1pp1b3/4p1r1/2Pr2pp/3PR3/4N2P/P5PK/5R2 b - - 1 38",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 74,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Ne3",
+     "t": 927.8
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Says after the rook to d7, the rook move to f7 fails to a bishop check from d6.",
+     "moves": [
+      "Rd7",
+      "Rf7",
+      "Bd6"
+     ],
+     "squares": [
+      "d7",
+      "f7",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "3k4/1pp1b3/4p1r1/2Pr2pp/3PR3/4N2P/P5PK/5R2 b - - 1 38",
+     "boardT": 927.5,
+     "fen": "3k4/1pp1b3/4p1r1/2Pr2pp/3PR3/4N2P/P5PK/5R2 b - - 1 38",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 75,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 927.8
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the next idea is to bring the rook back to b1.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [],
+     "fenBank": "3k4/1pprb3/4p1r1/2P3pp/3PR3/4N2P/P5PK/5R2 w - - 2 39",
+     "boardT": 932.5,
+     "fen": "3k4/1pprb3/4p1r1/2P3pp/3PR3/4N2P/P5PK/5R2 w - - 2 39",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 76,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 933.5
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the rook on b1 revives the old plan of attacking the b7 pawn, and he hopes to overextend Black.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1",
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b7"
+      }
+     ],
+     "fenBank": "3k4/1pprb3/4p1r1/2P3pp/3PR3/4N2P/P5PK/1R6 b - - 3 39",
+     "boardT": 932.5,
+     "fen": "3k4/1pprb3/4p1r1/2P3pp/3PR3/4N2P/P5PK/1R6 b - - 3 39",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 76,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Rb1",
+     "t": 937.5
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the knight to c4 makes sense, and it can go there next.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "2k5/1pprb3/4p1r1/2P3pp/3PR3/4N2P/P5PK/1R6 w - - 4 40",
+     "boardT": 942.5,
+     "fen": "2k5/1pprb3/4p1r1/2P3pp/3PR3/4N2P/P5PK/1R6 w - - 4 40",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 946.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says if the bishop goes to f6, White can take on e5 and then probably on e6.",
+     "moves": [
+      "Bf6"
+     ],
+     "squares": [
+      "f6",
+      "e5",
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "lead",
+     "fenBank": "2k5/1pprb3/4p1r1/2P3pp/3PR3/4N2P/P5PK/1R6 w - - 4 40",
+     "boardT": 942.5,
+     "fen": "2k5/1pprb3/4p1r1/2P3pp/3PR3/4N2P/P5PK/1R6 w - - 4 40",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 946.2
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says this is finally a blunder by the opponent.",
+     "moves": [
+      "Nc4",
+      "g4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "2k5/1pprb3/4p1r1/2P4p/2NPR1p1/7P/P5PK/1R6 w - - 0 41",
+     "boardT": 957.5,
+     "fen": "2k5/1pprb3/4p1r1/2P4p/2NPR1p1/7P/P5PK/1R6 w - - 0 41",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 81,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nc4",
+     "t": 954.0
+    }
+   ]
+  }
+ ]
+}

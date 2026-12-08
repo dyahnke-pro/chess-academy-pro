@@ -1,0 +1,244 @@
+{
+ "moments": [
+  {
+   "i": 100,
+   "ideas": []
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This setup is modest and passive, not inherently wrong, and it lets White do anything it wants.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp1bppp/2np1n2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R w KQkq - 0 6",
+     "boardT": 2372.5,
+     "fen": "r1bqk2r/ppp1bppp/2np1n2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2374.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he has already laid the theoretical groundwork against this setup.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1bqk2r/ppp1bppp/2np1n2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R w KQkq - 0 6",
+     "boardT": 2372.5,
+     "fen": "r1bqk2r/ppp1bppp/2np1n2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2374.2
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Bc5, Bb4 and d5 are the three main Black lines in this system, and Bc5 was the topical one White faced.",
+     "moves": [
+      "Bc5",
+      "Bb4",
+      "d5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2NP1/PPPP1P1P/R1BQKB1R b KQkq - 0 4",
+     "boardT": 2387.5,
+     "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2NP1/PPPP1P1P/R1BQKB1R b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2386.2
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": []
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "In this system the typical first move is castling.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp1bppp/2np1n2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 b kq - 1 6",
+     "boardT": 2397.5,
+     "fen": "r1bqk2r/ppp1bppp/2np1n2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 b kq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2396.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Throwing in h3 at some point is not a major idea.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp1bppp/2np1n2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 b kq - 1 6",
+     "boardT": 2397.5,
+     "fen": "r1bqk2r/ppp1bppp/2np1n2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 b kq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2396.0
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Whether the plan works depends on where Black puts the light-squared bishop.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 2 7",
+     "boardT": 2397.5,
+     "fen": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Be6",
+     "t": 2413.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Be6 invites the tempting reply d4.",
+     "moves": [
+      "Be6",
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 2 7",
+     "boardT": 2397.5,
+     "fen": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Be6",
+     "t": 2413.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Pushing d4 needs care, though Black trading on d4 would suit White.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 2 7",
+     "boardT": 2412.5,
+     "fen": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2413.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bg4 is a nasty reply to d4, even at the cost of a tempo, to force White to close the centre with d5.",
+     "moves": [
+      "Bg4",
+      "d5"
+     ],
+     "squares": [
+      "g4",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 2 7",
+     "boardT": 2412.5,
+     "fen": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2413.0
+    }
+   ]
+  }
+ ]
+}

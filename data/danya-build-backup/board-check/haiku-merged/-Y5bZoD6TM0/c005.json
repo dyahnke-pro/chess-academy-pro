@@ -1,0 +1,179 @@
+{
+ "moments": [
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Nxd7 might be a little inferior objectively, but he wants to try it.",
+     "moves": [
+      "Nxd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1nbppp/4p3/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R w KQ - 0 10",
+     "boardT": 342.5,
+     "fen": "r1bq1rk1/pp1nbppp/4p3/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R w KQ - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nxd7",
+     "t": 353.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says he wants to show how a visually unappealing move can work out in the long run.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1nbppp/4p3/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R w KQ - 0 10",
+     "boardT": 352.5,
+     "fen": "r1bq1rk1/pp1nbppp/4p3/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R w KQ - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 353.9
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": []
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls the game so far a pretty boring one.",
+     "moves": [
+      "Qxe7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1nqppp/4p3/1Bp5/8/2NP4/PPP2PPP/R2QK2R w KQ - 0 11",
+     "boardT": 367.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/8/2NP4/PPP2PPP/R2QK2R w KQ - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 368.9
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says being able to outplay opponents in calm positions matters for reaching intermediate level.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardT": 387.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 386.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Says Ne4 is a big step in the wrong direction.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardT": 372.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ne4",
+     "t": 386.4
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says White's bishop on b5 is confined, and he is focused on it.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardT": 387.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 386.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says after a6, White would probably be best to take on d7.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardT": 387.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 386.4
+    }
+   ]
+  }
+ ]
+}

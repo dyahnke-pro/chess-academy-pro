@@ -1,0 +1,279 @@
+{
+ "moments": [
+  {
+   "i": 256,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's rook reaching e6 behind the pawn comes a little late.",
+     "moves": [
+      "Rxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "rook",
+       "color": "white",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "6k1/7p/1p2R1p1/3p4/p2P2P1/3KP3/1r5P/8 b - - 0 41",
+     "boardT": 3102.5,
+     "fen": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3099.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black can push the a-pawn on toward a2, starting with a3.",
+     "moves": [
+      "a2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "6k1/7p/1p2R1p1/3p4/p2P2P1/3KP3/1r5P/8 b - - 0 41",
+     "boardT": 3102.5,
+     "fen": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3099.9
+    }
+   ]
+  },
+  {
+   "i": 257,
+   "ideas": []
+  },
+  {
+   "i": 258,
+   "ideas": []
+  },
+  {
+   "i": 259,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The a-pawn push to a2 is the key idea White must react to.",
+     "moves": [
+      "a2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "fenBank": "4R3/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 w - - 2 43",
+     "boardT": 3107.5,
+     "fen": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3105.1
+    }
+   ]
+  },
+  {
+   "i": 260,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Put the rook beside the passed pawn, not in front of it.",
+     "moves": [],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "fenBank": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardT": 3112.5,
+     "fen": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3113.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black keeps the pawns moving and holds White's king at a distance.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardT": 3112.5,
+     "fen": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3113.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's e3 pawn gives Black a major advantage, since the king is held back.",
+     "moves": [],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "pawn",
+       "color": "white",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardT": 3112.5,
+     "fen": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3113.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black could maybe bring the king over to b3 to support the pawns.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "king",
+       "color": "black",
+       "square": "f7"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardT": 3112.5,
+     "fen": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3113.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The b5 push would hang the pawn.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardT": 3112.5,
+     "fen": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3113.5
+    }
+   ]
+  },
+  {
+   "i": 261,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black's rook cannot go to c2 here.",
+     "moves": [
+      "Rc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardT": 3127.5,
+     "fen": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3129.1
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black now pushes the pawns forward.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardT": 3127.5,
+     "fen": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3129.1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "moments": [
+  {
+   "i": 45,
+   "ideas": []
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the knight on d2 should travel round to c4 and a5.",
+     "moves": [
+      "Nd2",
+      "Nc4",
+      "Na5"
+     ],
+     "squares": [
+      "d2",
+      "c4",
+      "a5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "1nkr3r/1pp1bppp/4p3/2P1P3/b2P4/4B2P/P2NBKP1/1R2R3 b - - 1 23",
+     "boardT": 672.5,
+     "fen": "1nkr3r/1pp1bppp/4p3/2P1P3/b2P4/4B2P/P2NBKP1/1R2R3 b - - 1 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nd2",
+     "t": 683.2
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Says the pawn on b7 is a long-term weakness, and the b-file is open.",
+     "moves": [],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b7"
+      }
+     ],
+     "fenBank": "1nkr3r/1pp1bppp/4p3/2P1P3/b2P4/4B2P/P2NBKP1/1R2R3 b - - 1 23",
+     "boardT": 682.5,
+     "fen": "1nkr3r/1pp1bppp/4p3/2P1P3/b2P4/4B2P/P2NBKP1/1R2R3 b - - 1 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 683.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says he would rather have White in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "1nkr3r/1pp1bppp/4p3/2P1P3/b2P4/4B2P/P2NBKP1/1R2R3 b - - 1 23",
+     "boardT": 682.5,
+     "fen": "1nkr3r/1pp1bppp/4p3/2P1P3/b2P4/4B2P/P2NBKP1/1R2R3 b - - 1 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 683.2
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": []
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Nc4 prepares to swing the knight to a5 while also defending the e5 pawn.",
+     "moves": [
+      "Nc4",
+      "Na5"
+     ],
+     "squares": [
+      "c4",
+      "a5",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "1nkr3r/1pp1b1pp/4pp2/2P1P3/b1NP4/4B2P/P3BKP1/1R2R3 b - - 1 24",
+     "boardT": 692.5,
+     "fen": "1nkr3r/1pp1b1pp/4pp2/2P1P3/b1NP4/4B2P/P3BKP1/1R2R3 b - - 1 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nc4",
+     "t": 705.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Admits he did not play this right, and thinks he saw the winning move only after a different move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "1nkr3r/1pp1b1pp/4pp2/2P1P3/b1NP4/4B2P/P3BKP1/1R2R3 b - - 1 24",
+     "boardT": 712.5,
+     "fen": "1nkr3r/1pp1b1pp/4pp2/2P1P3/b1NP4/4B2P/P3BKP1/1R2R3 b - - 1 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 705.2
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says the knight to a5 is no longer effective, since it gives up the e5 pawn and the centre would collapse.",
+     "moves": [
+      "Na5"
+     ],
+     "squares": [
+      "a5",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "1nkr3r/1pp1b1pp/2b1pp2/2P1P3/2NP4/4B2P/P3BKP1/1R2R3 w - - 2 25",
+     "boardT": 722.5,
+     "fen": "1nkr3r/1pp1b1pp/2b1pp2/2P1P3/2NP4/4B2P/P3BKP1/1R2R3 w - - 2 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 724.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says a plan is to target Black's bishop on c6 and offer a bishop trade.",
+     "moves": [
+      "Bc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "1nkr3r/1pp1b1pp/2b1pp2/2P1P3/2NP4/4B2P/P3BKP1/1R2R3 w - - 2 25",
+     "boardT": 732.5,
+     "fen": "1nkr3r/1pp1b1pp/2b1pp2/2P1P3/2NP4/4BB1P/P4KP1/1R2R3 b - - 3 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 724.2
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says offering a bishop trade is good, because the pawn on b7 is then left without a defender.",
+     "moves": [
+      "Bf3"
+     ],
+     "squares": [
+      "f3",
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "1nkr3r/1pp1b1pp/2b1pp2/2P1P3/2NP4/4BB1P/P4KP1/1R2R3 b - - 3 25",
+     "boardT": 737.5,
+     "fen": "1nkr3r/1pp1b1pp/2b1pp2/2P1P3/2NP4/4BB1P/P4KP1/1R2R3 b - - 3 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 736.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "moments": [
+  {
+   "i": 112,
+   "ideas": []
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Says this setup is called the Guggani system, and they have faced it before.",
+     "moves": [
+      "Bg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      "bishop"
+     ],
+     "fenBank": "rnbqk1nr/pp1pppbp/2p3p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 1622.5,
+     "fen": "rnbqk1nr/pp1pppbp/2p3p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bg7",
+     "t": 1623.7
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": []
+  },
+  {
+   "i": 115,
+   "ideas": []
+  },
+  {
+   "i": 116,
+   "ideas": []
+  },
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says this setup with f3 is a fantasy-style approach.",
+     "moves": [
+      "f3",
+      "Nf6"
+     ],
+     "squares": [
+      "f3",
+      "f6"
+     ],
+     "pieces": [
+      "pawn",
+      "knight"
+     ],
+     "checked": "fixed",
+     "fenBank": "rnbqk2r/pp2ppbp/2p2np1/3p4/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 1 6",
+     "boardT": 1632.5,
+     "fen": "rnbqk2r/pp2ppbp/2p2np1/3p4/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1633.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Black does not have to play g5 just yet, and that Black can play c3.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r4rk1/4ppb1/3p2pp/qb1P3P/1p2PNP1/2p5/PP1Q1PB1/R3R1K1 w - - 0 26",
+     "boardT": 467.5,
+     "fen": "r4rk1/4ppb1/3p2pp/qb1P3P/1p2PNP1/2p5/PP1Q1PB1/R3R1K1 w - - 0 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "c3",
+     "t": 469.2
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says newer viewers would grab with Bxe3 to win rooks, but he chooses a King's Indian move instead.",
+     "moves": [
+      "bxc3",
+      "Bxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/4ppb1/3p2pp/qb1P3P/1p2PNP1/2P5/P2Q1PB1/R3R1K1 b - - 0 26",
+     "boardT": 477.5,
+     "fen": "r4rk1/4ppb1/3p2pp/qb1P3P/1p2PNP1/2P5/P2Q1PB1/R3R1K1 b - - 0 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 479.2
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Notes the pawn recapture bxc3 on c3.",
+     "moves": [
+      "bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r4rk1/4ppb1/3p2pp/qb1P3P/4PNP1/2p5/P2Q1PB1/R3R1K1 w - - 0 27",
+     "boardT": 487.5,
+     "fen": "r4rk1/4ppb1/3p2pp/qb1P3P/4PNP1/2p5/P2Q1PB1/R3R1K1 w - - 0 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "bxc3",
+     "t": 489.2
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says he will explain after the game why Bxc3 is not played.",
+     "moves": [
+      "Bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/4ppb1/3p2pp/qb1P3P/4PNP1/2p5/P1Q2PB1/R3R1K1 b - - 1 27",
+     "boardT": 487.5,
+     "fen": "r4rk1/4ppb1/3p2pp/qb1P3P/1p2PNP1/2P5/P2Q1PB1/R3R1K1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 493.0
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says g5 means Black does not have to worry about the kingside opening up.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/4ppb1/3p3p/qb1P2pP/4PNP1/2p5/P1Q2PB1/R3R1K1 w - - 0 28",
+     "boardT": 497.5,
+     "fen": "r4rk1/4ppb1/3p3p/qb1P2pP/4PNP1/2p5/P1Q2PB1/R3R1K1 w - - 0 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 499.8
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the final queenside stage has two approaches, and the first is bishop to a4.",
+     "moves": [
+      "Ba4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/4ppb1/3p3p/qb1P2pP/4P1P1/2pN4/P1Q2PB1/R3R1K1 b - - 1 28",
+     "boardT": 512.5,
+     "fen": "r4rk1/4ppb1/3p3p/qb1P2pP/4P1P1/2pN4/P1Q2PB1/R3R1K1 b - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 515.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says there is also a second, more Russian way to carry out the queenside operation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r4rk1/4ppb1/3p3p/qb1P2pP/4P1P1/2pN4/P1Q2PB1/R3R1K1 b - - 1 28",
+     "boardT": 512.5,
+     "fen": "r4rk1/4ppb1/3p3p/qb1P2pP/4P1P1/2pN4/P1Q2PB1/R3R1K1 b - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 515.0
+    }
+   ]
+  }
+ ]
+}

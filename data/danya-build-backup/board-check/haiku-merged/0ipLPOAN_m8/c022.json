@@ -1,0 +1,133 @@
+{
+ "moments": [
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White gave up the bishop pair for no reason, and Black is clearly better once the bishop pair is secured.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [],
+     "pieces": [
+      "bishop"
+     ],
+     "fieldCheck": "board mismatch: his bishop-pair point is about a side line; the screen board has no bishop pair, and Bxf6 in the moves field is not in his words",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1212.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1231.4
+    },
+    {
+     "kind": "plan-change",
+     "about": "board",
+     "text": "Says Black flexibly changed the plan from e5 to c5.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "e5",
+      "c5"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1212.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1231.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Bf5 prepares Ne4, a very standard idea that provokes e4, and then the bishop drops back to d7.",
+     "moves": [
+      "Bf5",
+      "Ne4",
+      "Bd7"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      "bishop",
+      "knight"
+     ],
+     "boardCheck": "unreadable",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1212.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1231.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says White should have prevented b5 with a4, but the opponent was oblivious.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      "pawn"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1212.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1231.4
+    }
+   ]
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Asks the viewer why Black did not play g5 here, and calls it a test of your sense of danger.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [],
+     "pieces": [
+      "pawn"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1262.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 1264.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says White has a specific idea that creates problems for the king side, which he finds quite unpleasant.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1262.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 1264.4
+    }
+   ]
+  }
+ ]
+}

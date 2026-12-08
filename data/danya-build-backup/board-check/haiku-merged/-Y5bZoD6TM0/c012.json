@@ -1,0 +1,228 @@
+{
+ "moments": [
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says strong players have recently tried a4, which has become very fashionable.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 797.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 806.7
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says Ba4 has been tried by some players, though it looks mysterious.",
+     "moves": [
+      "Ba4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 797.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 806.7
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the line is too theoretical to cover fully, so he will show only a few variations.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 807.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/2p5/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "Ba4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 806.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the a4 line is very positional.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 797.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 806.7
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "Says d4 is the traditional main line, answered by taking on d4.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 842.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 4,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 839.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says the point of the Moscow variation is to recapture on d4 with the queen.",
+     "moves": [
+      "Qxd4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 837.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1B6/3pP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "d4",
+      "cxd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 839.9
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says Qxd4 is a much less common sideline than Nxd4.",
+     "moves": [
+      "Qxd4",
+      "Nxd4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 837.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1B6/3pP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "d4",
+      "cxd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 839.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says with Nf6 and Nc3 included, White taking on d4 makes little sense.",
+     "moves": [
+      "Nf6",
+      "Nc3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 837.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1B6/3pP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "d4",
+      "cxd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 839.9
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Says that in the open Sicilian White usually recaptures on d4 with a knight.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 837.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1B6/3pP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "d4",
+      "cxd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 839.9
+    }
+   ]
+  }
+ ]
+}

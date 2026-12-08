@@ -1,0 +1,166 @@
+{
+ "moments": [
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Tactical concepts are often overrated; in real play they lead only to perpetual check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2202.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2202.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Capturing on e5 wins nothing: no queen win and no checkmate.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2202.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2202.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Returning to f7 keeps going, but the material is already extracted.",
+     "moves": [],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2202.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2202.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Applying the theme here yields a really cool winning move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2202.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2202.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has many different ways to win in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2202.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2202.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Even the prosaic move on c5 also wins.",
+     "moves": [],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2202.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2202.0
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Rook e3 to b3 is a little rook sacrifice that Black essentially has to accept.",
+     "moves": [
+      "Rb3"
+     ],
+     "squares": [
+      "e3",
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2237.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2235.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black does not take, the knight on b2 simply drops.",
+     "moves": [],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2237.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2235.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The idea he found makes the check Qe6 work perfectly by activating a piece nobody expected.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2237.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2235.2
+    }
+   ]
+  }
+ ]
+}

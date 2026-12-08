@@ -1,0 +1,141 @@
+{
+ "moments": [
+  {
+   "i": 155,
+   "ideas": []
+  },
+  {
+   "i": 156,
+   "ideas": []
+  },
+  {
+   "i": 157,
+   "ideas": []
+  },
+  {
+   "i": 158,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nc5 is the checkmating move, with the knight that waited delivering the blow.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5",
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "knight",
+       "color": "white",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2077.5,
+     "fen": "r1bq1rn1/8/2pk2p1/p2pQ1P1/Np1P4/5P2/PPP5/1K3BNR b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2096.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Ideas like this are not new, and players have carried them out many times before.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2087.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 47,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2096.3
+    }
+   ]
+  },
+  {
+   "i": 159,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Pattern recognition at a high level is what this kind of game is about.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2122.5,
+     "fen": "r1bq1rn1/3np2Q/2pk2p1/p2p2P1/Np1P4/5P2/PPP5/1K2RBNR w - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2131.3,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He points to a game between two strong players that he gave as an exercise.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2122.5,
+     "fen": "r1bq1rn1/3np2Q/2pk2p1/p2p2P1/Np1P4/5P2/PPP5/1K2RBNR w - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2131.3,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "The White player in that game is the father of a top female player.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2122.5,
+     "fen": "r1bq1rn1/3np2Q/2pk2p1/p2p2P1/Np1P4/5P2/PPP5/1K2RBNR w - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2131.3,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

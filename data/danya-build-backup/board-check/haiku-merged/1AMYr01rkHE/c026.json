@@ -1,0 +1,152 @@
+{
+ "moments": [
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says the game revolves around control of the d4 square.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1107.5,
+     "fen": "r5k1/p3n1bp/b1p1qpp1/P1B1p3/1p2P3/2Pr1N1P/1PN2PP1/R2QR1K1 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/2PPBN1P/1PN2PP1/R2QR1K1 w - - 2 17",
+     "boardLine": [
+      "Bxc5",
+      "Rxd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1112.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says Black is good if he wins the pawn or builds enough pressure on it.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1107.5,
+     "fen": "r5k1/p3n1bp/b1p1qpp1/P1B1p3/1p2P3/2Pr1N1P/1PN2PP1/R2QR1K1 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/2PPBN1P/1PN2PP1/R2QR1K1 w - - 2 17",
+     "boardLine": [
+      "Bxc5",
+      "Rxd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1112.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says White's plan is to reach Black's weak queenside pawns while keeping the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1107.5,
+     "fen": "r5k1/p3n1bp/b1p1qpp1/P1B1p3/1p2P3/2Pr1N1P/1PN2PP1/R2QR1K1 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/2PPBN1P/1PN2PP1/R2QR1K1 w - - 2 17",
+     "boardLine": [
+      "Bxc5",
+      "Rxd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1112.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Says doubling rooks increases the pressure on the d4 pawn.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1107.5,
+     "fen": "r5k1/p3n1bp/b1p1qpp1/P1B1p3/1p2P3/2Pr1N1P/1PN2PP1/R2QR1K1 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/2PPBN1P/1PN2PP1/R2QR1K1 w - - 2 17",
+     "boardLine": [
+      "Bxc5",
+      "Rxd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1112.2
+    }
+   ]
+  },
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says deciding the move is visually obvious once you see what attacks and defends each square.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1142.5,
+     "fen": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1142.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says he would recommend around ten minutes per move at this level.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1142.5,
+     "fen": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1142.8
+    }
+   ]
+  }
+ ]
+}

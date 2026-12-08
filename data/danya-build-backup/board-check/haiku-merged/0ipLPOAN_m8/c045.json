@@ -1,0 +1,173 @@
+{
+ "moments": [
+  {
+   "i": 184,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Black's c6 gives a heavily improved Gr\u00fcnfeld.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/pp1pppbp/2p2np1/8/2P5/2NP2P1/PP2PPBP/R1BQK1NR w KQ - 0 6",
+     "boardT": 2687.5,
+     "fen": "rnbq1rk1/pp2ppbp/5np1/3p4/3P4/2N2NP1/PP2PPBP/R1BQK2R b KQ - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2685.2
+    }
+   ]
+  },
+  {
+   "i": 185,
+   "ideas": []
+  },
+  {
+   "i": 186,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After d5, the next move for White is d4.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/pp2ppbp/2p2np1/3p4/2P5/2NP1NP1/PP2PPBP/R1BQK2R w KQ - 0 7",
+     "boardT": 2687.5,
+     "fen": "rnbq1rk1/pp2ppbp/5np1/3p4/3P4/2N2NP1/PP2PPBP/R1BQK2R b KQ - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2688.2
+    }
+   ]
+  },
+  {
+   "i": 187,
+   "ideas": []
+  },
+  {
+   "i": 188,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The line has transposed into a known structure.",
+     "moves": [
+      "cxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/pp2ppbp/5np1/3p4/8/2NP1NP1/PP2PPBP/R1BQK2R w KQ - 0 8",
+     "boardT": 2687.5,
+     "fen": "rnbq1rk1/pp2ppbp/5np1/3p4/3P4/2N2NP1/PP2PPBP/R1BQK2R b KQ - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2690.0
+    }
+   ]
+  },
+  {
+   "i": 189,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "After d4 it becomes a Gr\u00fcnfeld with the colours reversed.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/pp2ppbp/5np1/3p4/3P4/2N2NP1/PP2PPBP/R1BQK2R b KQ - 0 8",
+     "boardT": 2702.5,
+     "fen": "rnbq1rk1/pp2ppbp/5np1/3p4/3P4/2N2NP1/PP2PPBP/R1BQK2R b KQ - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2700.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Black is essentially playing with the White pieces in this structure, so the move order is no real complaint.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/pp2ppbp/5np1/3p4/3P4/2N2NP1/PP2PPBP/R1BQK2R b KQ - 0 8",
+     "boardT": 2702.5,
+     "fen": "rnbq1rk1/pp2ppbp/5np1/3p4/3P4/2N2NP1/PP2PPBP/R1BQK2R b KQ - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2700.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A downside is being move-ordered into a d4 opening that you may not play.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbq1rk1/pp2ppbp/5np1/3p4/3P4/2N2NP1/PP2PPBP/R1BQK2R b KQ - 0 8",
+     "boardT": 2702.5,
+     "fen": "rnbq1rk1/pp2ppbp/5np1/3p4/3P4/2N2NP1/PP2PPBP/R1BQK2R b KQ - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2700.6
+    }
+   ]
+  }
+ ]
+}

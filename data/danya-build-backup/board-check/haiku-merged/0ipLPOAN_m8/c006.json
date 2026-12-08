@@ -1,0 +1,245 @@
+{
+ "moments": [
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Says the knight trade on e5 happens and the bishop there becomes Black's main asset.",
+     "moves": [
+      "Nxe5",
+      "Bxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p1bpp2/p2p2pp/2pPb3/2P1P3/2N3PP/PP3PB1/R2Q1RK1 w - - 0 18",
+     "boardT": 332.5,
+     "fen": "r2q1rk1/1p1bpp2/p2p2pp/2pPb3/2P1P3/2N3PP/PP3PB1/R2Q1RK1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 334.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Expects White to answer with f4.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p1bpp2/p2p2pp/2pPb3/2P1P3/2N3PP/PP3PB1/R2Q1RK1 w - - 0 18",
+     "boardT": 332.5,
+     "fen": "r2q1rk1/1p1bpp2/p2p2pp/2pPb3/2P1P3/2N3PP/PP3PB1/R2Q1RK1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 334.0
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says White's g4 does nothing against Black's main idea, which is b5.",
+     "moves": [
+      "g4",
+      "b5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p1bpp2/p2p2pp/2pPb3/2P1P1P1/2N4P/PP3PB1/R2Q1RK1 b - - 0 18",
+     "boardT": 347.5,
+     "fen": "r2q1rk1/1p1bpp2/p2p2pp/2pPb3/2P1P1P1/2N4P/PP3PB1/R2Q1RK1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 349.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says g5 is a serious mistake for Black, and he will explain why after the game.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p1bpp2/p2p2pp/2pPb3/2P1P1P1/2N4P/PP3PB1/R2Q1RK1 b - - 0 18",
+     "boardT": 347.5,
+     "fen": "r2q1rk1/1p1bpp2/p2p2pp/2pPb3/2P1P1P1/2N4P/PP3PB1/R2Q1RK1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 349.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says intermediate players may be tempted by g5 to keep control of the dark squares and stop f4 kicking the bishop.",
+     "moves": [
+      "g5",
+      "f4"
+     ],
+     "squares": [
+      "e5",
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2q1rk1/1p1bpp2/p2p2pp/2pPb3/2P1P1P1/2N4P/PP3PB1/R2Q1RK1 b - - 0 18",
+     "boardT": 347.5,
+     "fen": "r2q1rk1/1p1bpp2/p2p2pp/2pPb3/2P1P1P1/2N4P/PP3PB1/R2Q1RK1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 349.8
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": []
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "pawn-break",
+     "about": "board",
+     "text": "Says the b5 push is the plan after the exchange on b5.",
+     "moves": [
+      "cxb5",
+      "axb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/3bpp2/3p2pp/1ppPb3/4P1P1/2N4P/PP3PB1/R2Q1RK1 w - - 0 20",
+     "boardT": 367.5,
+     "fen": "r2q1rk1/3bpp2/3p2pp/1ppPb3/4P1P1/2N4P/PP1Q1PB1/R4RK1 b - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 366.8
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says queen on d2 hits the h6 pawn.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/3bpp2/3p2pp/1ppPb3/4P1P1/2N4P/PP1Q1PB1/R4RK1 b - - 1 20",
+     "boardT": 372.5,
+     "fen": "r2q1rk1/3bpp2/3p2pp/1ppPb3/4P1P1/2N4P/PP1Q1PB1/R4RK1 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 375.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says he would refrain from g5 and continue with the queenside plan instead.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/3bpp2/3p2pp/1ppPb3/4P1P1/2N4P/PP1Q1PB1/R4RK1 b - - 1 20",
+     "boardT": 372.5,
+     "fen": "r2q1rk1/3bpp2/3p2pp/1ppPb3/4P1P1/2N4P/PP1Q1PB1/R4RK1 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 375.0
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says b4 develops Black's pressure on the queenside.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/3bpp2/3p2pp/2pPb3/1p2P1P1/2N4P/PP1Q1PB1/R4RK1 w - - 0 21",
+     "boardT": 382.5,
+     "fen": "r2q1rk1/3bpp2/3p2pp/2pPb3/1p2P1P1/2N4P/PP1Q1PB1/R4RK1 w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 383.5
+    }
+   ]
+  }
+ ]
+}

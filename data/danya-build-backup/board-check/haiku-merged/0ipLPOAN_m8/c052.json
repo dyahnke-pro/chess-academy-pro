@@ -1,0 +1,139 @@
+{
+ "moments": [
+  {
+   "i": 226,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black attacks the backward pawn, which White cannot defend.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r3k1/p1r1ppbp/1p1n2p1/3p4/3P4/2PNP1P1/P3KP1P/2R1BR2 b - - 6 26",
+     "boardT": 2967.5,
+     "fen": "2r3k1/p1r1ppbp/1p4p1/3p4/3Pn3/2PNPPP1/P3K2P/2R1BR2 b - - 0 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 53,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2968.7
+    }
+   ]
+  },
+  {
+   "i": 227,
+   "ideas": []
+  },
+  {
+   "i": 228,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is set to win an extra pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "lead",
+     "fenBank": "2r3k1/p1r1ppbp/1p4p1/3p4/3Pn3/2PNPPP1/P3K2P/2R1BR2 b - - 0 27",
+     "boardT": 2972.5,
+     "fen": "2r3k1/p3ppbp/1p4p1/3p4/3P4/2rNPPP1/P3K2P/2R2R2 w - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 56,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2974.1,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 229,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The game is heading into an endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r3k1/p1r1ppbp/1p4p1/3p4/3P4/2nNPPP1/P3K2P/2R1BR2 w - - 0 28",
+     "boardT": 2977.5,
+     "fen": "2r3k1/p3ppbp/1p4p1/3p4/3P4/2rNPPP1/P3K2P/2R2R2 w - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 56,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2975.3,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 230,
+   "ideas": []
+  },
+  {
+   "i": 231,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The position is decisive, and the win becomes simple technique.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r3k1/p3ppbp/1p4p1/3p4/3P4/2rNPPP1/P3K2P/2R2R2 w - - 0 29",
+     "boardT": 2982.5,
+     "fen": "2r3k1/p3ppbp/1p4p1/3p4/3P4/2RNPPP1/P3K2P/5R2 b - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 57,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2982.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can trade all the rooks or let Black's rook reach a3, and White picks the second.",
+     "moves": [],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "2r3k1/p3ppbp/1p4p1/3p4/3P4/2rNPPP1/P3K2P/2R2R2 w - - 0 29",
+     "boardT": 2982.5,
+     "fen": "2r3k1/p3ppbp/1p4p1/3p4/3P4/2RNPPP1/P3K2P/5R2 b - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 57,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2982.9
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "moments": [
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says in this situation Black can play Rb8 to reinforce the threat of b5.",
+     "moves": [
+      "Rb8",
+      "a5",
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      "rook"
+     ],
+     "checked": "fixed",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1362.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 1363.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says a5 does not help White, because Black plays b5 anyway.",
+     "moves": [
+      "a5",
+      "b5"
+     ],
+     "squares": [],
+     "pieces": [
+      "pawn"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1362.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 1363.4
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the point of b5 is to open the queenside, not only to start a pawn storm, and the pieces can attack as well.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1362.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 1363.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says if White takes en passant on b5, Black takes back with the queen.",
+     "moves": [],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      "pawn",
+      "queen"
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1362.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 1363.4
+    }
+   ]
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says if White plays some random move, Black can play b5.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [],
+     "pieces": [
+      "pawn"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1407.5,
+     "fen": "r4rk1/4pp2/3p2pp/qb1P3P/1p2PNP1/2b5/P2Q1PB1/R3R1K1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/4ppb1/3p2pp/qb1P3P/1p2PNP1/2P5/P2Q1PB1/R3R1K1 b - - 0 24",
+     "boardLine": [
+      "Bxc3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1396.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says after a mass trade the b2 pawn falls, and the bishop reigns supreme.",
+     "moves": [
+      "b2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      "bishop"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1407.5,
+     "fen": "r4rk1/4pp2/3p2pp/qb1P3P/1p2PNP1/2b5/P2Q1PB1/R3R1K1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/4ppb1/3p2pp/qb1P3P/1p2PNP1/2P5/P2Q1PB1/R3R1K1 b - - 0 24",
+     "boardLine": [
+      "Bxc3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1396.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Bxc3 is also winning, but in the King's Indian you must be careful giving up the dark-squared bishop.",
+     "moves": [
+      "Bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      "bishop"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1407.5,
+     "fen": "r4rk1/4pp2/3p2pp/qb1P3P/1p2PNP1/2b5/P2Q1PB1/R3R1K1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/4ppb1/3p2pp/qb1P3P/1p2PNP1/2P5/P2Q1PB1/R3R1K1 b - - 0 24",
+     "boardLine": [
+      "Bxc3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1396.5
+    }
+   ]
+  }
+ ]
+}

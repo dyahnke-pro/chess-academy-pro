@@ -1,0 +1,235 @@
+{
+ "moments": [
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the other rook can go to c8, though a more effective idea exists.",
+     "moves": [
+      "Rc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/4pp2/3p3p/1b1P2pP/r3P1P1/1N6/P1p2PB1/R5K1 b - - 0 32",
+     "boardT": 552.5,
+     "fen": "5rk1/4pp2/3p3p/1b1P2pP/r3P1P1/1N6/P1p2PB1/R5K1 b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 552.5
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Rfa8 forces White's knight back to c1, and asks what that opens up.",
+     "moves": [
+      "Rfa8"
+     ],
+     "squares": [
+      "a8",
+      "c1"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/4pp2/3p3p/1b1P2pP/r3P1P1/1N6/P1p2PB1/R5K1 w - - 1 33",
+     "boardT": 567.5,
+     "fen": "r5k1/4pp2/3p3p/1b1P2pP/r3P1P1/1N6/P1p2PB1/R5K1 w - - 1 31",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 567.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Bc4 is not the answer, and Rd4 is not either.",
+     "moves": [
+      "Bc4",
+      "Rd4"
+     ],
+     "squares": [
+      "c4",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/4pp2/3p3p/1b1P2pP/r3P1P1/1N6/P1p2PB1/R5K1 w - - 1 33",
+     "boardT": 567.5,
+     "fen": "r5k1/4pp2/3p3p/1b1P2pP/r3P1P1/1N6/P1p2PB1/R5K1 w - - 1 31",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 567.5
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says that if the knight returns to c1, Rb4 is the most effective way to win, followed by Rb1.",
+     "moves": [
+      "Rb4",
+      "Rb1"
+     ],
+     "squares": [
+      "b4",
+      "b1"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/4pp2/3p3p/1b1P2pP/r3P1P1/1N6/P1p2PB1/R5K1 w - - 1 33",
+     "boardT": 587.5,
+     "fen": "r5k1/4pp2/3p3p/1b1P2pP/r3P1P1/1N6/P1p2PB1/R5K1 w - - 1 31",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 589.5
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says White simply gives up the a2 pawn, and the opponent is relying on something.",
+     "moves": [
+      "Rxa2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r5k1/4pp2/3p3p/1b1P2pP/4P1P1/1N6/r1p2PB1/2R3K1 w - - 0 34",
+     "boardT": 602.5,
+     "fen": "r5k1/4pp2/3p3p/1b1P2pP/4P1P1/1N6/r1p2PBK/2R5 b - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 601.5
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says the opponent is relying on Nd4, but that is not a particularly threatening move.",
+     "moves": [
+      "Kh2",
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/4pp2/3p3p/1b1P2pP/4P1P1/1N6/r1p2PBK/2R5 b - - 1 34",
+     "boardT": 607.5,
+     "fen": "r5k1/4pp2/3p3p/1b1P2pP/4P1P1/1N6/r1p2PBK/2R5 b - - 1 32",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 606.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black has many ways to win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/4pp2/3p3p/1b1P2pP/4P1P1/1N6/r1p2PBK/2R5 b - - 1 34",
+     "boardT": 607.5,
+     "fen": "r5k1/4pp2/3p3p/1b1P2pP/4P1P1/1N6/r1p2PBK/2R5 b - - 1 32",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 606.5
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the other rook goes to a3, and he is making sure of the next step.",
+     "moves": [
+      "Ra3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      "rook"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/1b1P2pP/4P1P1/rN6/r1p2PBK/2R5 w - - 2 35",
+     "boardT": 612.5,
+     "fen": "6k1/4pp2/3p3p/1b1P2pP/4P1P1/rN6/r1p2PBK/2R5 w - - 2 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 612.2,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

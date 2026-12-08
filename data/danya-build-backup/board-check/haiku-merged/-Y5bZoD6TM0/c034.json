@@ -1,0 +1,166 @@
+{
+ "moments": [
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls the position totally winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2267.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2268.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The queen sacrifice on e6 is the trick, and with the rook from c2 it leads to mate.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6",
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2267.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2268.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The correct move is the knight move to d6, which slices off the black queen.",
+     "moves": [
+      "Nd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2267.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2268.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Starting with a check lets Black prolong the game by blocking with the queen, so the order matters.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2267.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2268.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "The rook then delivers the final blow.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2267.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2268.4
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "The finish is not a smothered mate but a regular back-rank mate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2302.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 36,
+     "t": 2301.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Small factors on one wing can decide the game, because both wings are linked.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2302.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 36,
+     "t": 2301.7
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "The knight on b2 is very vulnerable, yet it was an integral part of the combination.",
+     "moves": [],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2302.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 36,
+     "t": 2301.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "The game ended with Rb3 and then Qe6.",
+     "moves": [
+      "Rb3",
+      "Qe6"
+     ],
+     "squares": [
+      "b3",
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2302.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 36,
+     "t": 2301.7
+    }
+   ]
+  }
+ ]
+}

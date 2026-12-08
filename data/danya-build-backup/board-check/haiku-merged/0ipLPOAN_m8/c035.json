@@ -1,0 +1,253 @@
+{
+ "moments": [
+  {
+   "i": 149,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Kd6 walks into a retreating check on h2, which is a beautiful move for White.",
+     "moves": [
+      "Kd6",
+      "Qh2"
+     ],
+     "squares": [
+      "d6",
+      "h2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 20",
+     "boardT": 2027.5,
+     "fen": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2026.0,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The goal is to cut off the king's route to c7.",
+     "moves": [],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 20",
+     "boardT": 2027.5,
+     "fen": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2026.0,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 150,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Re1 check is a far more effective attack than taking on g6.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K2RBNR b - - 2 20",
+     "boardT": 2042.5,
+     "fen": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K2RBNR b - - 2 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2043.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Re1 check is a very advanced attacking move.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K2RBNR b - - 2 20",
+     "boardT": 2042.5,
+     "fen": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K2RBNR b - - 2 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2043.2
+    }
+   ]
+  },
+  {
+   "i": 151,
+   "ideas": []
+  },
+  {
+   "i": 152,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Qh2 is a follow-up check on h2.",
+     "moves": [
+      "Qh2"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bq1rn1/3np3/2pk2p1/p2p2P1/Np1P4/5P2/PPP4Q/1K2RBNR b - - 4 21",
+     "boardT": 2052.5,
+     "fen": "r1bq1rn1/3np3/2pk2p1/p2p2P1/Np1P4/5P2/PPP4Q/1K2RBNR b - - 4 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2051.9
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black's answer is e5, which is not the end of the story.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3np3/2pk2p1/p2p2P1/Np1P4/5P2/PPP4Q/1K2RBNR b - - 4 21",
+     "boardT": 2052.5,
+     "fen": "r1bq1rn1/3np3/2pk2p1/p2p2P1/Np1P4/5P2/PPP4Q/1K2RBNR b - - 4 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2051.9
+    }
+   ]
+  },
+  {
+   "i": 153,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "dxe5 would be inaccurate because it closes the e-file and Black keeps living.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5",
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3n4/2pk2p1/p2pp1P1/Np1P4/5P2/PPP4Q/1K2RBNR w - - 0 22",
+     "boardT": 2062.5,
+     "fen": "r1bq1rn1/3n4/2pk2p1/p2pp1P1/Np1P4/5P2/PPP4Q/1K2RBNR w - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 42,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2062.3,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 154,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Rxe5 is the shot that comes next and it ends the game.",
+     "moves": [
+      "Rxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3n4/2pk2p1/p2pR1P1/Np1P4/5P2/PPP4Q/1K3BNR b - - 0 22",
+     "boardT": 2072.5,
+     "fen": "r1bq1rn1/3n4/2pk2p1/p2pR1P1/Np1P4/5P2/PPP4Q/1K3BNR b - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2071.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The knight on a4 will get its moment soon.",
+     "moves": [],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3n4/2pk2p1/p2pR1P1/Np1P4/5P2/PPP4Q/1K3BNR b - - 0 22",
+     "boardT": 2072.5,
+     "fen": "r1bq1rn1/3n4/2pk2p1/p2pR1P1/Np1P4/5P2/PPP4Q/1K3BNR b - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2071.6
+    }
+   ]
+  }
+ ]
+}

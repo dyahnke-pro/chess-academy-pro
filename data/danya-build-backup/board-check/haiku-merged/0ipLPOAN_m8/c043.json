@@ -1,0 +1,279 @@
+{
+ "moments": [
+  {
+   "i": 172,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In an English game White wins with Qe2 and then a check on e5.",
+     "moves": [
+      "Qe2"
+     ],
+     "squares": [
+      "e2",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2587.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 2585.9
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "After Kd7, the knight takes on e6 and has two directions to go.",
+     "moves": [
+      "Nxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2587.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 2585.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "He prefers knight takes e6 to queen takes e6.",
+     "moves": [
+      "Nxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2587.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 2585.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White is already completely winning in that English game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2587.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 2585.9
+    }
+   ]
+  },
+  {
+   "i": 173,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The bishop is untouchable, so Black has no answer.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2632.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2620.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "After Ne8, the knight drops back to c5 and the forced mating sequence ends the game.",
+     "moves": [
+      "Ne8",
+      "Nc5"
+     ],
+     "squares": [
+      "e8",
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2632.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2620.9
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The final blitz game has the streamer as Black against a 2100 opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2632.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2620.9
+    }
+   ]
+  },
+  {
+   "i": 174,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He names the King's Indian as the setup this c4 move can lead to.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+     "boardT": 2637.5,
+     "fen": "rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 1 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2639.3
+    }
+   ]
+  },
+  {
+   "i": 175,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The King's Indian can be played essentially against any White setup.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 1 2",
+     "boardT": 2642.5,
+     "fen": "rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 1 2",
+     "boardCheck": "unreadable",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 7,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2641.1,
+     "boardEye": "unsure",
+     "boardWhy": "by eye: unsure"
+    }
+   ]
+  },
+  {
+   "i": 176,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Nc3 is a standard White setup.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 2 2",
+     "boardT": 2642.5,
+     "fen": "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 2 2",
+     "boardCheck": "unreadable",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 7,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2642.5,
+     "boardEye": "unsure",
+     "boardWhy": "by eye: unsure"
+    }
+   ]
+  },
+  {
+   "i": 177,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Black's g6 is another fianchetto setup.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pppppp1p/5np1/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3",
+     "boardT": 2642.5,
+     "fen": "rnbqkb1r/pppppp1p/5np1/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3",
+     "boardCheck": "unreadable",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 7,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 2643.5,
+     "boardEye": "unsure",
+     "boardWhy": "by eye: unsure"
+    }
+   ]
+  }
+ ]
+}

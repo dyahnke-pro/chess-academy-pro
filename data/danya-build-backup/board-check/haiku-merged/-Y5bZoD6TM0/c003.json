@@ -1,0 +1,283 @@
+{
+ "moments": [
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Says he personally likes playing e6.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+     "boardT": 217.5,
+     "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e6",
+     "t": 221.8
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Calls Bg5 the Shenan setup and says he is partial to it.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp3B1/4P3/2NP1N2/PPP2PPP/R2QK2R b KQkq - 1 6",
+     "boardT": 227.5,
+     "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp3B1/4P3/2NP1N2/PPP2PPP/R2QK2R b KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 225.8
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Be7 ends the pin on the other knight.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/3ppn2/1Bp3B1/4P3/2NP1N2/PPP2PPP/R2QK2R w KQkq - 2 7",
+     "boardT": 227.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1Bp3B1/4P3/2NP1N2/PPP2PPP/R2QK2R w KQkq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Be7",
+     "t": 233.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black is now prepared to castle kingside.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/3ppn2/1Bp3B1/4P3/2NP1N2/PPP2PPP/R2QK2R w KQkq - 2 7",
+     "boardT": 232.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1Bp3B1/4P3/2NP1N2/PPP2PPP/R2QK2R w KQkq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 233.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says a Dragon-minded player can fianchetto the bishop with nothing wrong.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/3ppn2/1Bp3B1/4P3/2NP1N2/PPP2PPP/R2QK2R w KQkq - 2 7",
+     "boardT": 232.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1Bp3B1/4P3/2NP1N2/PPP2PPP/R2QK2R w KQkq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 233.4
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White's development is natural but not particularly dangerous.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/3ppn2/1Bp1P1B1/8/2NP1N2/PPP2PPP/R2QK2R b KQkq - 0 7",
+     "boardT": 237.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1Bp1P1B1/8/2NP1N2/PPP2PPP/R2QK2R b KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e5",
+     "t": 249.4
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says e5 is nothing to fear, since Black's minor pieces protect each other.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/3ppn2/1Bp1P1B1/8/2NP1N2/PPP2PPP/R2QK2R b KQkq - 0 7",
+     "boardT": 237.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1Bp1P1B1/8/2NP1N2/PPP2PPP/R2QK2R b KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e5",
+     "t": 249.4
+    },
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Says e5 leads to a series of minor-piece trades.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/3ppn2/1Bp1P1B1/8/2NP1N2/PPP2PPP/R2QK2R b KQkq - 0 7",
+     "boardT": 237.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1Bp1P1B1/8/2NP1N2/PPP2PPP/R2QK2R b KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e5",
+     "t": 249.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says the c5 pawn gives Black better central control after the trades.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/3ppn2/1Bp1P1B1/8/2NP1N2/PPP2PPP/R2QK2R b KQkq - 0 7",
+     "boardT": 247.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1Bp1P1B1/8/2NP1N2/PPP2PPP/R2QK2R b KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 249.4
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black gets a clamp on d4, giving long-term positional pressure.",
+     "moves": [
+      "c5",
+      "d3"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/3ppn2/1Bp1P1B1/8/2NP1N2/PPP2PPP/R2QK2R b KQkq - 0 7",
+     "boardT": 272.5,
+     "fen": "r1bqk2r/pp1nbppp/3ppn2/1Bp1P1B1/8/2NP1N2/PPP2PPP/R2QK2R b KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 270.5
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White has a very modest advantage, which is the point under discussion.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/4pn2/1Bp1p1B1/8/2NP1N2/PPP2PPP/R2QK2R w KQkq - 0 8",
+     "boardT": 282.5,
+     "fen": "r1bqk2r/pp1nbppp/4pn2/1Bp1p1B1/8/2NP1N2/PPP2PPP/R2QK2R w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "dxe5",
+     "t": 283.3
+    }
+   ]
+  }
+ ]
+}

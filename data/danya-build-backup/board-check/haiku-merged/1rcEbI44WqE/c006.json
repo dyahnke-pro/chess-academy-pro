@@ -1,0 +1,170 @@
+{
+ "moments": [
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says if White plays b4, Black can answer by taking on d4 with the knight, sacrificing for the attack.",
+     "moves": [
+      "b4",
+      "Nxd4"
+     ],
+     "squares": [
+      "b4",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/Q2Pq3/4BN1P/PP2BKP1/R6R w - - 3 16",
+     "boardT": 412.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/Q2Pq3/4BN1P/PP2BKP1/R6R w - - 3 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 416.6
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says White's plan is still to play b4 and b5, to dislodge the knight.",
+     "moves": [
+      "b4",
+      "b5"
+     ],
+     "squares": [
+      "b4",
+      "b5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/Q2Pq3/4BN1P/PP2BKP1/R6R w - - 3 16",
+     "boardT": 412.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/Q2Pq3/4BN1P/PP2BKP1/R6R w - - 3 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 416.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Says he missed a stronger move that would have won a lot of material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/Q2Pq3/4BN1P/PP2BKP1/R6R w - - 3 16",
+     "boardT": 417.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/QP1Pq3/4BN1P/P3BKP1/R6R b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 416.6
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says Black's queen on e4 has few squares, so it is in big trouble.",
+     "moves": [
+      "Qe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/Q2Pq3/4BN1P/PP2BKP1/R6R w - - 3 16",
+     "boardT": 447.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/QP1P4/4BN1P/P1q1BKP1/R6R w - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 439.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says trading queens and playing b5 would probably be fine, but he prefers to keep queens on for maximum pressure.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/Q2Pq3/4BN1P/PP2BKP1/R6R w - - 3 16",
+     "boardT": 437.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/QP1Pq3/4BN1P/P3BKP1/R6R b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 439.8
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says queen to a3 is how the queens can stay on the board.",
+     "moves": [
+      "Qa3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/Q2Pq3/4BN1P/PP2BKP1/R6R w - - 3 16",
+     "boardT": 457.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/QP1P4/4BN1P/P1q1BKP1/R6R w - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 32,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 462.9
+    }
+   ]
+  }
+ ]
+}

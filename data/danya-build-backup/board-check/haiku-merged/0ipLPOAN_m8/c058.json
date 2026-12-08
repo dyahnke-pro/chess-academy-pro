@@ -1,0 +1,171 @@
+{
+ "moments": [
+  {
+   "i": 262,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The b-pawn advances to b5 and then b4, while the rook returns to b2.",
+     "moves": [
+      "b5",
+      "b4",
+      "Rb2"
+     ],
+     "squares": [
+      "b5",
+      "b4",
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "R7/5k1p/1p4p1/3p4/3P2P1/pr1KP3/7P/8 w - - 4 44",
+     "boardT": 3142.5,
+     "fen": "R7/5k1p/6p1/1p1p4/3P2P1/pr2P3/4K2P/8 w - - 0 45",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 88,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 3140.1,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 263,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black advances the pawns in a snake-like chain up the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "R7/5k1p/1p4p1/3p4/3P2P1/pr2P3/4K2P/8 b - - 5 44",
+     "boardT": 3142.5,
+     "fen": "R7/5k1p/6p1/1p1p4/3P2P1/pr2P3/4K2P/8 w - - 0 45",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 88,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 3143.9,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 264,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White has no way to generate activity, so Black can take all the time needed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "R7/5k1p/6p1/1p1p4/3P2P1/pr2P3/4K2P/8 w - - 0 45",
+     "boardT": 3157.5,
+     "fen": "R7/5k1p/6p1/3p2P1/1p1P3P/pr2P3/4K3/8 b - - 0 46",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 91,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3151.6
+    }
+   ]
+  },
+  {
+   "i": 265,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White's position is too much to handle.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "R7/5k1p/6p1/1p1p4/3P2PP/pr2P3/4K3/8 b - - 0 45",
+     "boardT": 3157.5,
+     "fen": "R7/5k1p/6p1/3p2P1/1p1P3P/pr2P3/4K3/8 b - - 0 46",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 91,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3159.7
+    }
+   ]
+  },
+  {
+   "i": 266,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The a-pawn push to a2 is the faster way to win, faster than the b-pawn plan.",
+     "moves": [
+      "a2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "R7/5k1p/6p1/3p4/1p1P2PP/pr2P3/4K3/8 w - - 0 46",
+     "boardT": 3162.5,
+     "fen": "R7/5k1p/6p1/3p2P1/1p1P3P/3KP3/pr6/8 w - - 0 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 94,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3162.5
+    }
+   ]
+  },
+  {
+   "i": 267,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "There is an even faster route to win the game from b3.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "R7/5k1p/6p1/3p2P1/1p1P3P/pr2P3/4K3/8 b - - 0 46",
+     "boardT": 3167.5,
+     "fen": "R7/5k1p/6p1/3p2P1/1p1P3P/3KP3/pr6/8 w - - 0 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 94,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3165.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "moments": [
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says the skewer idea with Bb6 wins for White, since Bb7 does not help Black and Kd6 or Nb6 are very bad for Black.",
+     "moves": [
+      "Bb6",
+      "Kd6",
+      "Nb6"
+     ],
+     "squares": [
+      "b6",
+      "d6"
+     ],
+     "pieces": [
+      "bishop",
+      "king",
+      "knight"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1577.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 38,
+     "t": 1561.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Calls this the weaponized queen trade, and says the queen trade can achieve your aims in many positions.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      "queen"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1577.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 38,
+     "t": 1561.6
+    }
+   ]
+  },
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "try",
+     "text": "Says once the queen is removed, the c pawn advances and the rook on a1 is trapped, and Nc1, Rb4, Rb1 is the simplest way to win.",
+     "moves": [
+      "Nc1",
+      "Rb4",
+      "Rb1"
+     ],
+     "squares": [
+      "a1",
+      "b4",
+      "b1"
+     ],
+     "pieces": [
+      "knight",
+      "rook"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1592.5,
+     "fen": "5rk1/4ppb1/3p3p/1b1P2pP/r3P1P1/8/P1p2PB1/R1N1R1K1 w - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 56,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1594.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Rb1 is the simplest way to win, because Black can then take on b3.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1",
+      "b3"
+     ],
+     "pieces": [
+      "rook"
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1592.5,
+     "fen": "5rk1/4ppb1/3p3p/1b1P2pP/r3P1P1/8/P1p2PB1/R1N1R1K1 w - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 56,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1594.6
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": []
+  },
+  {
+   "i": 109,
+   "ideas": []
+  },
+  {
+   "i": 110,
+   "ideas": []
+  },
+  {
+   "i": 111,
+   "ideas": []
+  }
+ ]
+}

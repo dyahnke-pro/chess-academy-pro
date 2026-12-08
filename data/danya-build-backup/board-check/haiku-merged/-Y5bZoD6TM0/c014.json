@@ -1,0 +1,142 @@
+{
+ "moments": [
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says Bxd7 is virtually forced, with Black fine afterwards.",
+     "moves": [
+      "Bxd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 937.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 939.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says b5 and Bb7 open a nice fianchetto square for Black's bishop.",
+     "moves": [
+      "b5",
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 937.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 939.6
+    },
+    {
+     "kind": "history",
+     "about": "try",
+     "text": "Says Be2 has been tried by some GMs, but intermediate players are unlikely to face it.",
+     "moves": [
+      "Be2"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 937.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 939.6
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Says after Bxd7 Bxd7 the position is unique and branches into many lines.",
+     "moves": [
+      "Bxd7",
+      "Bxd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 937.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 939.6
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says the old main line is now essentially discredited.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 972.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 972.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says White's c4 sets up a Maroczy-style bind, clamping down on the light squares.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 972.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 972.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black must act decisively, starting by developing the knight to f6.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 972.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 972.8
+    }
+   ]
+  }
+ ]
+}

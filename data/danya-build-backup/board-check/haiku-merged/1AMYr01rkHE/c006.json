@@ -1,0 +1,219 @@
+{
+ "moments": [
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says White's knight is reaching a better square.",
+     "moves": [
+      "Nf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/p2rn1bp/2p1qpp1/Pb2p3/2pPP3/1pP1BN1P/1P3PP1/R1Q1RNK1 b - - 5 22",
+     "boardT": 332.5,
+     "fen": "3r2k1/p2r2bp/2pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P3PP1/R1Q1R1K1 w - - 8 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 326.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Black will do the same and reroute his own knight to d6.",
+     "moves": [
+      "Nd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/p2rn1bp/2p1qpp1/Pb2p3/2pPP3/1pP1BN1P/1P3PP1/R1Q1RNK1 b - - 5 22",
+     "boardT": 327.5,
+     "fen": "3r2k1/p2rn1bp/2p1qpp1/Pb2p3/2pPP3/1pP1BN1P/1P3PP1/R1Q1RNK1 b - - 5 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 326.0
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says both sides are manoeuvring pieces to better squares.",
+     "moves": [
+      "Nd6",
+      "Ng3"
+     ],
+     "squares": [
+      "d6",
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/p2r2bp/2pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P3PP1/R1Q1R1K1 w - - 8 24",
+     "boardT": 337.5,
+     "fen": "3r2k1/p2r2bp/2pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P3PP1/R1Q1R1K1 w - - 8 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 335.2
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": []
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says ...a6 cements the bishop on b5.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/3r2bp/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P3PPK/R1Q1R3 w - - 0 25",
+     "boardT": 347.5,
+     "fen": "3r2k1/3r2bp/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P3PPK/R1Q1R3 w - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 48,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 345.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says a pawn on a dark square is something he does not want to worry about.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r2k1/3r2bp/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P3PPK/R1Q1R3 w - - 0 25",
+     "boardT": 347.5,
+     "fen": "3r2k1/3r2bp/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P3PPK/R1Q1R3 w - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 48,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 345.2
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the opponent is extremely underrated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r2k1/3r2bp/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P2RPPK/R1Q5 b - - 1 25",
+     "boardT": 352.5,
+     "fen": "3r2k1/3r2bp/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P2RPPK/R1Q5 b - - 1 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 352.2
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the bishop is heading to a better diagonal.",
+     "moves": [
+      "Bf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "3r1bk1/3r3p/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P2RPPK/R1Q5 w - - 2 26",
+     "boardT": 352.5,
+     "fen": "3r1bk1/3r3p/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P2RPPK/R1Q5 w - - 2 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Bf8",
+     "t": 360.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the eventual plan is to pile up on White's d-pawn.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1bk1/3r3p/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P2RPPK/R1Q5 w - - 2 26",
+     "boardT": 362.5,
+     "fen": "3r1bk1/3r3p/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P2RPPK/R1Q5 w - - 2 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 360.5
+    }
+   ]
+  }
+ ]
+}

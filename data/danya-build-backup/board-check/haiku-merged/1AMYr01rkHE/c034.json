@@ -1,0 +1,233 @@
+{
+ "moments": [
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls the pawn on d3 Black's biggest asset.",
+     "moves": [],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1602.5,
+     "fen": "8/1R6/p4q1k/Pb2p1pp/3nP3/1p1pQP2/1P1N2P1/7K b - - 1 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1601.7
+    },
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black decided to trade queens because White threatens a strong rook move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1602.5,
+     "fen": "8/1R6/p4q1k/Pb2p1pp/3nP3/1p1pQP2/1P1N2P1/7K b - - 1 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1601.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Most players would not trade queens while down the exchange in an endgame, but he argues it is not simple.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1602.5,
+     "fen": "8/1R6/p4q1k/Pb2p1pp/3nP3/1p1pQP2/1P1N2P1/7K b - - 1 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1601.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Winning is not simple, because the d3 pawn ties White down so White could just hold a draw.",
+     "moves": [],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1602.5,
+     "fen": "8/1R6/p4q1k/Pb2p1pp/3nP3/1p1pQP2/1P1N2P1/7K b - - 1 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1601.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's h4 was not played for no reason.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1602.5,
+     "fen": "8/1R6/p4q1k/Pb2p1pp/3nP3/1p1pQP2/1P1N2P1/7K b - - 1 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1601.7
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Time pressure made the opponent panic, which matters in practical play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1602.5,
+     "fen": "8/1R6/p4q1k/Pb2p1pp/3nP3/1p1pQP2/1P1N2P1/7K b - - 1 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1601.7
+    }
+   ]
+  },
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black expected to win the pawn on g2 later, so Black pushed a passed pawn ahead in advance.",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1632.5,
+     "fen": "8/1R6/p7/Pb2p1k1/3nPp1p/1p1p1P2/1P1N1KP1/8 w - - 0 54",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 106,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1632.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "White's Rxb5 was a panicky choice; he should have brought the king around and won the pawn slowly.",
+     "moves": [
+      "Rxb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1632.5,
+     "fen": "8/1R6/p7/Pb2p1k1/3nPp1p/1p1p1P2/1P1N1KP1/8 w - - 0 54",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 106,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1632.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Under time pressure White gave back the exchange, and the position remains very unclear.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1632.5,
+     "fen": "8/1R6/p7/Pb2p1k1/3nPp1p/1p1p1P2/1P1N1KP1/8 w - - 0 54",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 106,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1632.3
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's knight reached g2, which paves the way for the next plan.",
+     "moves": [
+      "Nxg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1632.5,
+     "fen": "8/1R6/p7/Pb2p1k1/3nPp1p/1p1p1P2/1P1N1KP1/8 w - - 0 54",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 106,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1632.3
+    }
+   ]
+  }
+ ]
+}

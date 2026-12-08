@@ -1,0 +1,189 @@
+{
+ "moments": [
+  {
+   "i": 135,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says White brings a rook into the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "1k1r3r/pp3p2/3pq3/6Q1/2p3p1/2N3P1/PPP3B1/R4RK1 w - - 1 22",
+     "boardT": 2687.5,
+     "fen": "1k1r3r/pp3p2/3pq3/6Q1/2p3p1/2N3P1/PPP3B1/R4RK1 w - - 1 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2687.8
+    }
+   ]
+  },
+  {
+   "i": 136,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The rook on e1 heads for the seventh rank, and the f7 pawn is under pressure.",
+     "moves": [
+      "Re7",
+      "Rxf7"
+     ],
+     "squares": [
+      "e7",
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "rook",
+       "color": "white",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "1k1r3r/pp3p2/3pq3/6Q1/2p3p1/2N3P1/PPP3B1/4RRK1 b - - 2 22",
+     "boardT": 2697.5,
+     "fen": "1k1r3r/pp3p2/3pq3/6Q1/2p3p1/2N3P1/PPP3B1/4RRK1 b - - 2 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2696.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the game is over.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "1k1r3r/pp3p2/3pq3/6Q1/2p3p1/2N3P1/PPP3B1/4RRK1 b - - 2 22",
+     "boardT": 2697.5,
+     "fen": "1k1r3r/pp3p2/3pq3/6Q1/2p3p1/2N3P1/PPP3B1/4RRK1 b - - 2 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2696.2
+    }
+   ]
+  },
+  {
+   "i": 137,
+   "ideas": []
+  },
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says he hopes the opponent resigns here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "1k1r3r/pp1qRp2/3p4/6Q1/2p3p1/2N3P1/PPP3B1/5RK1 b - - 4 23",
+     "boardT": 2707.5,
+     "fen": "1k1r3r/pp1qRp2/3p4/6Q1/2p3p1/2N3P1/PPP3B1/5RK1 b - - 4 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2707.5
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Qc8 defends b7, a simpler way to hold than allowing Rxb7.",
+     "moves": [
+      "Qc8"
+     ],
+     "squares": [
+      "c8",
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "queen",
+       "color": "black",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "1kqr3r/pp2Rp2/3p4/6Q1/2p3p1/2N3P1/PPP3B1/5RK1 w - - 5 24",
+     "boardT": 2712.5,
+     "fen": "1kqr3r/pp2Rp2/3p4/6Q1/2p3p1/2N3P1/PPP3B1/5RK1 w - - 5 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2712.0
+    }
+   ]
+  },
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Rxf7 is the capture the speaker recommends for most players.",
+     "moves": [
+      "Rxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "rook",
+       "color": "white",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "1kqr3r/pp2RR2/3p4/6Q1/2p3p1/2N3P1/PPP3B1/6K1 b - - 0 24",
+     "boardT": 2717.5,
+     "fen": "1kqr3r/pp2Rp2/3p4/6Q1/2p3p1/2N3P1/PPP3B1/5RK1 w - - 5 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2715.5
+    }
+   ]
+  }
+ ]
+}

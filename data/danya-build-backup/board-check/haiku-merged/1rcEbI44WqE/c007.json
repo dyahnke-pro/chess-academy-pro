@@ -1,0 +1,259 @@
+{
+ "moments": [
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says Black's bishop on f5 is pinned, and it can still take the queen.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/1P1P4/Q3BN1P/P1q1BKP1/R6R b - - 0 17",
+     "boardT": 487.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/1P1P4/Q3BN1P/P1q1BKP1/R6R b - - 2 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 487.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Rc1 would force the queen back to e4, but he may hold off and first control the e4 square.",
+     "moves": [
+      "Rc1",
+      "Qe4"
+     ],
+     "squares": [
+      "c1",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/1P1P4/Q3BN1P/P1q1BKP1/R6R b - - 0 17",
+     "boardT": 487.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/1P1P4/Q3BN1P/P1q1BKP1/R6R b - - 2 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 487.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says a knight move to g5 could help control e4 in some cases, which might trap the queen.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/1P1P4/Q3BN1P/P1q1BKP1/R6R b - - 0 17",
+     "boardT": 487.5,
+     "fen": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/1P1P4/Q3BN1P/P1q1BKP1/R6R b - - 2 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 487.5
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says he is unsure how b5 deals with the bishop, and works through the knight replies.",
+     "moves": [
+      "b5",
+      "Nxe4"
+     ],
+     "squares": [
+      "b5",
+      "e4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "2kr1b1r/ppp2ppp/2n1p3/2P1Pb2/1P1P4/Q3BN1P/P1q1BKP1/R6R b - - 0 17",
+     "boardT": 512.5,
+     "fen": "2kr3r/ppp1bppp/2n1p3/2P1Pb2/1P1P4/Q3BN1P/P1q1BKP1/R6R w - - 3 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 513.5
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says White's b5 is the move, though he does not fully understand it.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "2kr3r/ppp1bppp/2n1p3/1PP1Pb2/3P4/Q3BN1P/P1q1BKP1/R6R b - - 0 18",
+     "boardT": 547.5,
+     "fen": "2kr3r/ppp1bppp/2n1p3/1PP1Pb2/3P4/Q3BN1P/P1q1BKP1/R6R b - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 548.5
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "Says Black missed this move, and that it is a mistake by the opponent.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "2kr3r/ppp1bppp/2n1p3/1PP1Pb2/3P4/Q3BN1P/P1q1BKP1/R6R b - - 0 18",
+     "boardT": 547.5,
+     "fen": "2kr3r/ppp1bppp/2n1p3/1PP1Pb2/3P4/Q3BN1P/P1q1BKP1/R6R b - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 548.5
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says if the knight retreats to b8, White can probably grab the pawn on a7.",
+     "moves": [
+      "Nb8",
+      "Qxa7"
+     ],
+     "squares": [
+      "b8",
+      "a7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "1nkr3r/ppp1bppp/4p3/1PP1Pb2/3P4/Q3BN1P/P1q1BKP1/R6R w - - 1 19",
+     "boardT": 582.5,
+     "fen": "1nkr3r/ppp1bppp/4p3/1PP1Pb2/3P4/Q3BN1P/P1q1BKP1/R6R w - - 1 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 580.2
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Qxa7 wins the pawn on a7.",
+     "moves": [
+      "Qxa7"
+     ],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "a7"
+      }
+     ],
+     "fenBank": "1nkr3r/Qpp1bppp/4p3/1PP1Pb2/3P4/4BN1P/P1q1BKP1/R6R b - - 0 19",
+     "boardT": 587.5,
+     "fen": "1nkr3r/Qpp1bppp/4p3/1PP1Pb2/3P4/4BN1P/P1q1BKP1/R6R b - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qxa7",
+     "t": 591.5
+    }
+   ]
+  }
+ ]
+}

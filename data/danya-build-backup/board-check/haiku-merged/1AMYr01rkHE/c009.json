@@ -1,0 +1,151 @@
+{
+ "moments": [
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Says White's bishop on b6 stays stranded there.",
+     "moves": [
+      "Bb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "5bk1/5n2/pB2q1p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R1Q2N2 w - - 0 36",
+     "boardT": 432.5,
+     "fen": "5bk1/5n2/pB2q1p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R1Q2N2 w - - 0 34",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 433.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Asks viewers to bear with the complexity, since a lot is going on.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5bk1/5n2/pB2q1p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R1Q2N2 w - - 0 36",
+     "boardT": 432.5,
+     "fen": "5bk1/5n2/pB2q1p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R1Q2N2 w - - 0 34",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 433.2
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the position will be instructive, with many concepts to unpack.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5bk1/5n2/pB2q1p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R3QN2 b - - 1 36",
+     "boardT": 442.5,
+     "fen": "5bk1/5n2/pB1q2p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R3QN2 w - - 2 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 440.5
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": []
+  },
+  {
+   "i": 57,
+   "ideas": []
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says he will activate the bishop, slowly pushing White off the board.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/5n2/pB1q2pb/Pbp1p2p/2p1P3/1pPr1P1P/1P4PK/R3QN1N w - - 4 38",
+     "boardT": 452.5,
+     "fen": "6k1/5n2/pB1q2pb/Pbp1p2p/2p1P3/1pPr1P1P/1P3NPK/R3QN2 b - - 5 36",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 71,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 450.0
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says White's Nf2 has trapped his rook on d3.",
+     "moves": [
+      "Nf2"
+     ],
+     "squares": [
+      "f2",
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d3"
+      }
+     ],
+     "fenBank": "6k1/5n2/pB1q2pb/Pbp1p2p/2p1P3/1pPr1P1P/1P3NPK/R3QN2 b - - 5 38",
+     "boardT": 452.5,
+     "fen": "6k1/5n2/pB1q2pb/Pbp1p2p/2p1P3/1pPr1P1P/1P3NPK/R3QN2 b - - 5 36",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 71,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 453.2
+    }
+   ]
+  }
+ ]
+}

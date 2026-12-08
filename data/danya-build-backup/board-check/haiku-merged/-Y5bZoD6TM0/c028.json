@@ -1,0 +1,194 @@
+{
+ "moments": [
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says f5 is incorrect even in this position, which he now realises.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1867.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/8/2B1N1Q1/3P4/PPP2PPP/R3K2R b KQ - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardLine": [
+      "Bxc4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1869.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says taking on c4 and then playing f5 after Qg5 is also incorrect.",
+     "moves": [
+      "Bxc4",
+      "f5",
+      "Qg5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1867.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/8/2B1N1Q1/3P4/PPP2PPP/R3K2R b KQ - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardLine": [
+      "Bxc4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1869.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Admits he presented f5 during the game as though it worked.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1867.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/8/2B1N1Q1/3P4/PPP2PPP/R3K2R b KQ - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardLine": [
+      "Bxc4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1869.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the proper punishment is fairly boring and poses a question to viewers.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1867.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/8/2B1N1Q1/3P4/PPP2PPP/R3K2R b KQ - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardLine": [
+      "Bxc4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1869.8
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Says he missed that White can block the Qb4 check with a knight and escape.",
+     "moves": [
+      "Qb4+"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1907.5,
+     "fen": "r1b2rk1/pp2qppp/4p3/8/2P1N1Q1/8/PPP2PPP/R3K2R b KQ - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardLine": [
+      "Bxc4",
+      "Nxc4",
+      "dxc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1903.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says Black is still probably better after Qxb2.",
+     "moves": [
+      "Qxb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1912.5,
+     "fen": "r1b2rk1/pp3ppp/4p3/8/1qP1N1Q1/8/PPP2PPP/R3K2R w KQ - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardLine": [
+      "Bxc4",
+      "Nxc4",
+      "dxc4",
+      "Qb4+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1903.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says checking on b4 directly is much better than playing f5.",
+     "moves": [
+      "f5",
+      "Qb4+"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1907.5,
+     "fen": "r1b2rk1/pp2qppp/4p3/8/2P1N1Q1/8/PPP2PPP/R3K2R b KQ - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardLine": [
+      "Bxc4",
+      "Nxc4",
+      "dxc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1903.0
+    }
+   ]
+  }
+ ]
+}

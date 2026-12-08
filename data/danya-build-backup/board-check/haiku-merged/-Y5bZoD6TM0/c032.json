@@ -1,0 +1,108 @@
+{
+ "moments": [
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "His own old game, a crazy position he will not dwell on; he had White there.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2137.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2135.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White's kingside attack in that game should have been completely crushing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2137.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2135.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Counting how many pieces take part in an attack shows how crushing it should be.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2137.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 35,
+     "t": 2135.6
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "A typical kingside tactical pattern often leads to mate or decisive material gain.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2167.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 36,
+     "t": 2168.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The move he is after is a queen sacrifice on e6, which makes it more exciting.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2167.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 36,
+     "t": 2168.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He calculated the line and got excited, but it only became a windmill and won nothing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 2167.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 36,
+     "t": 2168.8
+    }
+   ]
+  }
+ ]
+}

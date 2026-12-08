@@ -1,0 +1,296 @@
+{
+ "moments": [
+  {
+   "i": 166,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Bh6 is the computer move, aiming for a bishop trade and a quick kingside attack.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2382.5,
+     "fen": "rnbqk2r/pp1nppbp/6p1/2ppP3/3P4/2N1BP2/PPPQ2PP/R3KBNR w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPPQ2PP/R3KBNR b KQkq - 2 7",
+     "boardLine": [
+      "c5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2376.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "After f6, e6 looks tempting but just loses the pawn.",
+     "moves": [
+      "f6",
+      "e6"
+     ],
+     "squares": [
+      "f6",
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2382.5,
+     "fen": "rnbqk2r/pp1nppbp/6p1/2ppP3/3P4/2N1BP2/PPPQ2PP/R3KBNR w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPPQ2PP/R3KBNR b KQkq - 2 7",
+     "boardLine": [
+      "c5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2376.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's position is already really bad, and he says the engine gives White about plus two.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2382.5,
+     "fen": "rnbqk2r/pp1nppbp/6p1/2ppP3/3P4/2N1BP2/PPPQ2PP/R3KBNR w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPPQ2PP/R3KBNR b KQkq - 2 7",
+     "boardLine": [
+      "c5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2376.1
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "The c5 push is not scary for White.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2387.5,
+     "fen": "rnbqkn1r/pp2p1bp/2p1Ppp1/3p4/3P4/2N1BP2/PPPQ2PP/R3KBNR w KQkq - 1 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqk2r/pp1np1bp/2p2pp1/3pP3/3P4/2N1BP2/PPPQ2PP/R3KBNR w KQkq - 0 8",
+     "boardLine": [
+      "e6",
+      "Nf8"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2376.1
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "With Bh6, White does not need to touch the d5 pawn.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2382.5,
+     "fen": "rnbqk2r/pp1nppbp/6p1/2ppP3/3P4/2N1BP2/PPPQ2PP/R3KBNR w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPPQ2PP/R3KBNR b KQkq - 2 7",
+     "boardLine": [
+      "c5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2376.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Black should have recaptured with the pawn, not the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2382.5,
+     "fen": "rnbqk2r/pp1nppbp/6p1/2ppP3/3P4/2N1BP2/PPPQ2PP/R3KBNR w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPPQ2PP/R3KBNR b KQkq - 2 7",
+     "boardLine": [
+      "c5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2376.1
+    }
+   ]
+  },
+  {
+   "i": 167,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's pawn storm does not amount to anything tangible.",
+     "moves": [],
+     "squares": [
+      "b4",
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2417.5,
+     "fen": "rnbqk2r/p3p1bp/2p2np1/1p1p4/3P4/2N1BP2/PPPQ2PP/1K1R1BNR b kq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 19,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2411.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black plays a4, White can answer with a3 and build the attack along the dark squares.",
+     "moves": [
+      "a4",
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2417.5,
+     "fen": "rnbqk2r/p3p1bp/2p2np1/1p1p4/3P4/2N1BP2/PPPQ2PP/1K1R1BNR b kq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 19,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2411.1
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The knight on a4 lies in wait for its moment.",
+     "moves": [],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "knight",
+       "color": "white",
+       "square": "a4"
+      }
+     ],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2417.5,
+     "fen": "rnbqk2r/p3p1bp/2p2np1/1p1p4/3P4/2N1BP2/PPPQ2PP/1K1R1BNR b kq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 19,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2411.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Kb1 is a simple, calm move that does not fear B4.",
+     "moves": [
+      "Kb1",
+      "b4"
+     ],
+     "squares": [
+      "b1",
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2402.5,
+     "fen": "rnbqk2r/pp2p1bp/2p2np1/3p4/3P4/2N1BP2/PPPQ2PP/2KR1BNR b kq - 1 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 17,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2411.1
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The attack that follows is very straightforward, starting with h4.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2417.5,
+     "fen": "rnbqk2r/p3p1bp/2p2np1/1p1p4/3P4/2N1BP2/PPPQ2PP/1K1R1BNR b kq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 19,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2411.1
+    }
+   ]
+  }
+ ]
+}

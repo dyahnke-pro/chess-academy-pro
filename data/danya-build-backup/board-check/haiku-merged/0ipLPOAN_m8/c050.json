@@ -1,0 +1,314 @@
+{
+ "moments": [
+  {
+   "i": 214,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black will simply laugh off White's idea and ignore it.",
+     "moves": [
+      "Nf4",
+      "g5"
+     ],
+     "squares": [
+      "f4",
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/n2p4/3P4/2P1P1Pq/P4PNP/2RQBRK1 b - - 1 20",
+     "boardT": 2862.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/n2p4/3P4/2P1P1Pq/P4PNP/2RQBRK1 b - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2860.8
+    }
+   ]
+  },
+  {
+   "i": 215,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Black can calmly ignore White's idea and let it come to nothing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/3p4/2nP4/2P1P1Pq/P4PNP/2RQBRK1 w - - 2 21",
+     "boardT": 2867.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/3p4/2nP4/2P1P1Pq/P4PNP/2RQBRK1 w - - 2 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2872.2
+    }
+   ]
+  },
+  {
+   "i": 216,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A stronger player stops preventing every idea as their level rises.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/3p4/2nP1N2/2P1P1Pq/P4P1P/2RQBRK1 b - - 3 21",
+     "boardT": 2887.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2P1P1P1/P4P1P/2RQBRK1 w - - 4 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2881.6
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Before preventing an idea, evaluate whether it is actually dangerous.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/3p4/2nP1N2/2P1P1Pq/P4P1P/2RQBRK1 b - - 3 21",
+     "boardT": 2887.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2P1P1P1/P4P1P/2RQBRK1 w - - 4 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2881.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Prophylaxis should not be overused.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/3p4/2nP1N2/2P1P1Pq/P4P1P/2RQBRK1 b - - 3 21",
+     "boardT": 2887.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2P1P1P1/P4P1P/2RQBRK1 w - - 4 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2881.6
+    }
+   ]
+  },
+  {
+   "i": 217,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's knight has reached f4, yet it is not a serious problem.",
+     "moves": [],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "knight",
+       "color": "white",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2P1P1P1/P4P1P/2RQBRK1 w - - 4 22",
+     "boardT": 2897.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2PQP1P1/P4P1P/2R1BRK1 b - - 5 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2895.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The knight on f4 threatens two pieces at once.",
+     "moves": [],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "knight",
+       "color": "white",
+       "square": "f4"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2P1P1P1/P4P1P/2RQBRK1 w - - 4 22",
+     "boardT": 2897.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2PQP1P1/P4P1P/2R1BRK1 b - - 5 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2895.5
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black brings the queen back to defend the d-pawn.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2P1P1P1/P4P1P/2RQBRK1 w - - 4 22",
+     "boardT": 2897.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2PQP1P1/P4P1P/2R1BRK1 b - - 5 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2895.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can later chase the knight away with g5.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2P1P1P1/P4P1P/2RQBRK1 w - - 4 22",
+     "boardT": 2897.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2PQP1P1/P4P1P/2R1BRK1 b - - 5 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2895.5
+    }
+   ]
+  },
+  {
+   "i": 218,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Allowing an idea is often more effective than preventing it at the cost of your advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2PQP1P1/P4P1P/2R1BRK1 b - - 5 22",
+     "boardT": 2912.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2PQP1P1/P4P1P/2R1BRK1 b - - 5 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2910.4
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black continues operating on the queenside.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2PQP1P1/P4P1P/2R1BRK1 b - - 5 22",
+     "boardT": 2912.5,
+     "fen": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2PQP1P1/P4P1P/2R1BRK1 b - - 5 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2910.4
+    }
+   ]
+  },
+  {
+   "i": 219,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black wants to double rooks on the c-file.",
+     "moves": [],
+     "squares": [
+      "c7",
+      "c8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/3p4/2nP1N2/2PqP1P1/P4P1P/2R1BRK1 w - - 0 23",
+     "boardT": 2917.5,
+     "fen": "5rk1/p1r1ppbp/1p4p1/3p4/2nP4/2PNP1P1/P4P1P/2R1BRK1 w - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2919.7
+    }
+   ]
+  }
+ ]
+}

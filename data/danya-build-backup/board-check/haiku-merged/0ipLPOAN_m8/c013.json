@@ -1,0 +1,162 @@
+{
+ "moments": [
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the opponent's mastery would not help down two rooks.",
+     "moves": [
+      "Rxc2",
+      "Bxc2"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4P1P1/r4PK1/2b3B1/r7 w - - 0 40",
+     "boardT": 637.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4P1P1/r2b1PK1/2p3B1/r1R5 w - - 3 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 640.8
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": []
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black is up two rooks, and he will not comment further.",
+     "moves": [
+      "Ra2"
+     ],
+     "squares": [],
+     "pieces": [
+      "rook"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4P1P1/r4P2/r1b2KB1/8 w - - 2 41",
+     "boardT": 647.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/r4PK1/r5B1/8 w - - 0 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 645.8
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says the position is an insult to people's intelligence.",
+     "moves": [
+      "Bxe4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "analogy-joke",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/r4PK1/r5B1/8 w - - 0 42",
+     "boardT": 647.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/r4PK1/r5B1/8 w - - 0 40",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 648.8
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black is just picking up pawns and then delivering checkmate, a classic pattern.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/r4PKB/r7/8 b - - 1 42",
+     "boardT": 652.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/r4PKB/r7/8 b - - 1 42",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 52,
+     "t": 652.0
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Recommends the Avrukh 1.d4 books to anyone trying to learn 1.d4, even if some editions are newer.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 672.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 1,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 670.0
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Says this is a King's Indian game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 672.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 1,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 670.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "moments": [
+  {
+   "i": 108,
+   "ideas": []
+  },
+  {
+   "i": 109,
+   "ideas": []
+  },
+  {
+   "i": 110,
+   "ideas": []
+  },
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says his passed pawn on h3 is the winning idea and will promote.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 612.5,
+     "fen": "8/8/p7/P1N1p1k1/4Pp1p/1P3P2/3K2n1/8 w - - 0 60",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 118,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 622.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Thinks he is winning at this point, though White had a chance to fight back.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 622.5,
+     "fen": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 122,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 622.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the opponent played at roughly grandmaster strength.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 622.5,
+     "fen": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 122,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 622.6
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the game crossed 2100 and he will make it understandable.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 652.5,
+     "fen": "8/8/p7/P3p1k1/4Pp2/1P1NnP2/5K1p/8 w - - 0 63",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardLine": [
+      "Nd3",
+      "h2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 653.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Calls the opponent incredible and says Russian players are built differently.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 652.5,
+     "fen": "8/8/p7/P3p1k1/4Pp2/1P1NnP2/5K1p/8 w - - 0 63",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardLine": [
+      "Nd3",
+      "h2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 653.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says analysis will pay off, though viewers may want to keep playing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 652.5,
+     "fen": "8/8/p7/P3p1k1/4Pp2/1P1NnP2/5K1p/8 w - - 0 63",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardLine": [
+      "Nd3",
+      "h2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 653.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says accuracy was low because of time pressure, so it should not be trusted much.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 652.5,
+     "fen": "8/8/p7/P3p1k1/4Pp2/1P1NnP2/5K1p/8 w - - 0 63",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardLine": [
+      "Nd3",
+      "h2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 653.2
+    }
+   ]
+  }
+ ]
+}

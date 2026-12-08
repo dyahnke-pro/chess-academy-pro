@@ -1,0 +1,237 @@
+{
+ "moments": [
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says the benefit of Nbd7 is that White's d5 comes without tempo.",
+     "moves": [
+      "Nbd7",
+      "d5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 8 9",
+     "boardT": 187.5,
+     "fen": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 4 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 189.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the main point of Nbd7 is to prepare e5.",
+     "moves": [
+      "Nbd7",
+      "e5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 8 9",
+     "boardT": 187.5,
+     "fen": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 4 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 189.5
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says Bg5 is a very common move at lower levels.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppnppbp/3p1np1/6B1/2PP4/5NP1/PP2PPBP/RN1Q1RK1 b - - 9 9",
+     "boardT": 192.5,
+     "fen": "r1bq1rk1/pppnppbp/3p1np1/6B1/2PP4/5NP1/PP2PPBP/RN1Q1RK1 b - - 9 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bg5",
+     "t": 199.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says Bg5 is not very good, since White is not threatening to take on f6.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppnppbp/3p1np1/6B1/2PP4/5NP1/PP2PPBP/RN1Q1RK1 b - - 9 9",
+     "boardT": 192.5,
+     "fen": "r1bq1rk1/pppnppbp/3p1np1/6B1/2PP4/5NP1/PP2PPBP/RN1Q1RK1 b - - 9 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bg5",
+     "t": 199.0
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Describes h6 as a polite question to the bishop.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppnppb1/3p1npp/6B1/2PP4/5NP1/PP2PPBP/RN1Q1RK1 w - - 0 10",
+     "boardT": 202.5,
+     "fen": "r1bq1rk1/pppnppb1/3p1npp/6B1/2PP4/5NP1/PP2PPBP/RN1Q1RK1 w - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "h6",
+     "t": 204.5
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Calls h6 a not so polite question.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppnppb1/3p1Bpp/8/2PP4/5NP1/PP2PPBP/RN1Q1RK1 b - - 0 10",
+     "boardT": 207.5,
+     "fen": "r1bq1rk1/ppp1ppb1/3p1npp/8/2PP4/2N2NP1/PP2PPBP/R2Q1RK1 b - - 1 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 206.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White's Bxf6 gives Black the bishop pair.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppnppb1/3p1Bpp/8/2PP4/5NP1/PP2PPBP/RN1Q1RK1 b - - 0 10",
+     "boardT": 207.5,
+     "fen": "r1bq1rk1/ppp1ppb1/3p1npp/8/2PP4/2N2NP1/PP2PPBP/R2Q1RK1 b - - 1 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 206.8
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says recapturing with the knight shows flexibility.",
+     "moves": [
+      "Nxf6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp1ppb1/3p1npp/8/2PP4/2N2NP1/PP2PPBP/R2Q1RK1 b - - 1 11",
+     "boardT": 217.5,
+     "fen": "r1bq1rk1/pppnppb1/3p1Bpp/8/2PP4/5NP1/PP2PPBP/RN1Q1RK1 b - - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 212.5
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Expects a viewer to ask why he did not recapture with the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppnppb1/3p1Bpp/8/2PP4/5NP1/PP2PPBP/RN1Q1RK1 b - - 0 10",
+     "boardT": 217.5,
+     "fen": "r1bq1rk1/pppnppb1/3p1Bpp/8/2PP4/5NP1/PP2PPBP/RN1Q1RK1 b - - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 219.5
+    }
+   ]
+  }
+ ]
+}

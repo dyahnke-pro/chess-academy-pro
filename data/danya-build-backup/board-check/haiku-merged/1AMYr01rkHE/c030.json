@@ -1,0 +1,273 @@
+{
+ "moments": [
+  {
+   "i": 135,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's c5 is meant to shut White's bishop out of b5, leaving it trapped.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1357.5,
+     "fen": "3r1bk1/3r1n1p/p1p1qpp1/Pb2p3/2pPP3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 4 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1356.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's h5 was meant to chase White's knight off g3 and push it back.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5",
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1357.5,
+     "fen": "3r1bk1/3r1n1p/p1p1qpp1/Pb2p3/2pPP3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 4 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1356.9
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Black forgot White could drop its bishop back, so the moves repeated.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1357.5,
+     "fen": "3r1bk1/3r1n1p/p1p1qpp1/Pb2p3/2pPP3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 4 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1356.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He judges Black to be much better in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1357.5,
+     "fen": "3r1bk1/3r1n1p/p1p1qpp1/Pb2p3/2pPP3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 4 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1356.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He calls Black's queen move to d6 a big mistake that let White find a brilliant idea.",
+     "moves": [
+      "Qd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1357.5,
+     "fen": "3r1bk1/3r1n1p/p1p1qpp1/Pb2p3/2pPP3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 4 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1356.9
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He asks why Black's queen went to d6 and what White's idea is there.",
+     "moves": [
+      "Qd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1357.5,
+     "fen": "3r1bk1/3r1n1p/p1p1qpp1/Pb2p3/2pPP3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 4 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1356.9
+    }
+   ]
+  },
+  {
+   "i": 136,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He questions why White's queen move was needed at that moment.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1392.5,
+     "fen": "5bk1/5n2/pB1q2p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R3QN2 w - - 2 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1387.5
+    },
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "White wants a rook trade, which Black refuses; Black keeps his rook on d3.",
+     "moves": [],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1392.5,
+     "fen": "5bk1/5n2/pB1q2p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R3QN2 w - - 2 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1387.5
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black's rook on d3 is strong and bothers White, so Black will not give it up.",
+     "moves": [
+      "Rd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1392.5,
+     "fen": "5bk1/5n2/pB1q2p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R3QN2 w - - 2 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1387.5
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Before choosing a move, ask what the opponent wants with it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1392.5,
+     "fen": "5bk1/5n2/pB1q2p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R3QN2 w - - 2 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1387.5
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Black missed that White's knight to f2 was the opponent's idea.",
+     "moves": [
+      "Nf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1392.5,
+     "fen": "5bk1/5n2/pB1q2p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R3QN2 w - - 2 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1387.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "moments": [
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Describes White's knight heading to the queenside and his own knight heading to the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1232.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/NpP1BN1P/1P3PP1/R1Q1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1234.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Kh2 improves White's king by moving it away from danger.",
+     "moves": [
+      "Kh2"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1232.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/NpP1BN1P/1P3PP1/R1Q1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1234.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says a6 reinforces his bishop, while the pawn on a7 is a worry for him.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6",
+      "a7"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1232.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/NpP1BN1P/1P3PP1/R1Q1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1234.5
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Compares White's knight manoeuvre to a Ruy Lopez-style plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1232.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/NpP1BN1P/1P3PP1/R1Q1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1234.5
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says if his rook ever leaves, White could take the pawn on a7.",
+     "moves": [],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1267.5,
+     "fen": "3r2k1/p2r2bp/2pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P3PPK/R1Q1R3 b - - 9 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1265.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says White's Rd2 could have been Rt1, and his own Bf8 was a waiting move.",
+     "moves": [
+      "Rd2",
+      "Bf8"
+     ],
+     "squares": [
+      "d2",
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1267.5,
+     "fen": "3r2k1/p2r2bp/2pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P3PPK/R1Q1R3 b - - 9 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1265.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says after c4 the battle moved away from the d4 pawn into a maneuvering phase.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1267.5,
+     "fen": "3r2k1/p2r2bp/2pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P3PPK/R1Q1R3 b - - 9 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1265.1
+    }
+   ]
+  }
+ ]
+}

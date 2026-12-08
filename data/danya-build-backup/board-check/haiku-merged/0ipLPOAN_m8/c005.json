@@ -1,0 +1,245 @@
+{
+ "moments": [
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says the Nd2 knight will have no clear destination and just sits there awkwardly.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp2ppb1/3p1npp/2pP1b2/2P5/2N3P1/PP1NPPBP/R2Q1RK1 b - - 2 13",
+     "boardT": 292.5,
+     "fen": "r2q1rk1/pp2ppb1/3p1npp/2pP1b2/2P5/2N3P1/PP1NPPBP/R2Q1RK1 b - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 294.6
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says White's g2 bishop gets buried behind its own pawn wall.",
+     "moves": [
+      "Bg2"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp2ppb1/3p1npp/2pP1b2/2P5/2N3P1/PP1NPPBP/R2Q1RK1 b - - 2 13",
+     "boardT": 292.5,
+     "fen": "r2q1rk1/pp2ppb1/3p1npp/2pP1b2/2P5/2N3P1/PP1NPPBP/R2Q1RK1 b - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 294.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black's Bf5 will calmly drop back to d7.",
+     "moves": [
+      "Bd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp2ppb1/3p1npp/2pP1b2/2P5/2N3P1/PP1NPPBP/R2Q1RK1 b - - 2 13",
+     "boardT": 292.5,
+     "fen": "r2q1rk1/pp2ppb1/3p1npp/2pP1b2/2P5/2N3P1/PP1NPPBP/R2Q1RK1 b - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 294.6
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says a6 is preparing the next queenside move.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p2ppb1/p2p1npp/2pP1b2/2P5/2N3P1/PP1NPPBP/R2Q1RK1 w - - 0 14",
+     "boardT": 307.5,
+     "fen": "r2q1rk1/1p2ppb1/p2p1npp/2pP1b2/2P5/2N3P1/PP1NPPBP/R2Q1RK1 w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 308.0
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the classic Benoni idea follows, with Black's b5 push after Bd7, to develop massive queenside play.",
+     "moves": [
+      "Bd7",
+      "b5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p1bppb1/p2p1npp/2pP4/2P1P3/2N3P1/PP1N1PBP/R2Q1RK1 w - - 1 15",
+     "boardT": 307.5,
+     "fen": "r2q1rk1/1p2ppb1/p2p1npp/2pP1b2/2P5/2N3P1/PP1NPPBP/R2Q1RK1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 313.2
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says White's Nf3 prepares a central counterstrike with e5.",
+     "moves": [
+      "Nf3",
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p1bppb1/p2p1npp/2pP4/2P1P3/2N2NP1/PP3PBP/R2Q1RK1 b - - 2 15",
+     "boardT": 322.5,
+     "fen": "r2q1rk1/1p1bppb1/p2p1npp/2pP4/2P1P3/2N2NP1/PP3PBP/R2Q1RK1 b - - 2 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 321.2
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the knight goes to g4 and then manoeuvres toward e5.",
+     "moves": [
+      "Ng4",
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p1bppb1/p2p2pp/2pP4/2P1P1n1/2N2NP1/PP3PBP/R2Q1RK1 w - - 3 16",
+     "boardT": 327.5,
+     "fen": "r2q1rk1/1p1bppb1/p2p2pp/2pP4/2P1P1n1/2N2NP1/PP3PBP/R2Q1RK1 w - - 3 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Ng4",
+     "t": 326.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Ng4 followed by Ne5 is a very standard way of stopping White's e5 push.",
+     "moves": [
+      "Ng4",
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2q1rk1/1p1bppb1/p2p2pp/2pP4/2P1P1n1/2N2NP1/PP3PBP/R2Q1RK1 w - - 3 16",
+     "boardT": 327.5,
+     "fen": "r2q1rk1/1p1bppb1/p2p2pp/2pP4/2P1P1n1/2N2NP1/PP3PBP/R2Q1RK1 w - - 3 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Ng4",
+     "t": 326.8
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Says Black is aiming for a trade of knights.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p1bppb1/p2p2pp/2pPn3/2P1P3/2N2NPP/PP3PB1/R2Q1RK1 w - - 1 17",
+     "boardT": 327.5,
+     "fen": "r2q1rk1/1p1bppb1/p2p1npp/2pP4/2P1P3/2N2NP1/PP3PBP/R2Q1RK1 b - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 330.2
+    }
+   ]
+  }
+ ]
+}

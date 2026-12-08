@@ -1,0 +1,379 @@
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Qe6 is his queen move, which he will explain after the game.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p3n1bp/b1p1qpp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 w - - 2 15",
+     "boardT": 212.5,
+     "fen": "r4rk1/p3n1bp/b1p1qpp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 w - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qe6",
+     "t": 217.8
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says the queen move mainly defends against White's queen going to b3.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p3n1bp/b1p1qpp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 w - - 2 15",
+     "boardT": 217.5,
+     "fen": "r4rk1/p3n1bp/b1p1qpp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 w - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 217.8
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says he wants to prepare ...b4.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/N1PPBN1P/1P3PP1/R2QR1K1 w - - 0 16",
+     "boardT": 222.5,
+     "fen": "r4rk1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/N1PPBN1P/1P3PP1/R2QR1K1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 224.5
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says ...b4 would have been bad earlier, because White had a nasty check on b3.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/N1PPBN1P/1P3PP1/R2QR1K1 w - - 0 16",
+     "boardT": 222.5,
+     "fen": "r4rk1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/N1PPBN1P/1P3PP1/R2QR1K1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 224.5
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says ...b4 can be combined with another idea, which he does not finish.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/2PPBN1P/1PN2PP1/R2QR1K1 b - - 1 16",
+     "boardT": 227.5,
+     "fen": "r4rk1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/N1PPBN1P/1P3PP1/R2QR1K1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 231.0
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Explains the choice of ...Rfd8, so that a rook on the 8th rank can watch a7.",
+     "moves": [
+      "Rfd8"
+     ],
+     "squares": [
+      "d8",
+      "a7"
+     ],
+     "pieces": [],
+     "fenBank": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/2PPBN1P/1PN2PP1/R2QR1K1 w - - 2 17",
+     "boardT": 242.5,
+     "fen": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 238.2
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Says the a7 pawn might hang later.",
+     "moves": [],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [],
+     "fenBank": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/2PPBN1P/1PN2PP1/R2QR1K1 w - - 2 17",
+     "boardT": 242.5,
+     "fen": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 238.2
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the battle now revolves around White's d4 pawn.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 b - - 0 17",
+     "boardT": 252.5,
+     "fen": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 253.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Asks how to put maximum pressure on d4, and says there are many ways.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 b - - 0 17",
+     "boardT": 252.5,
+     "fen": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 253.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says doubling rooks is one valid way to pressure d4.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 b - - 0 17",
+     "boardT": 252.5,
+     "fen": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 253.5
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says ...Rd7 is the doubling he meant, and that he is going ahead with it.",
+     "moves": [
+      "Rd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 w - - 1 18",
+     "boardT": 262.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Rd7",
+     "t": 269.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says ...b3 could also have been played, chasing the knight away.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 w - - 1 18",
+     "boardT": 267.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 269.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the position is very complicated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 w - - 1 18",
+     "boardT": 267.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 269.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says he is short on clock time and must play a little fast.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 w - - 1 18",
+     "boardT": 267.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 269.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Warns viewers that there will be positions where quick moves are needed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 w - - 1 18",
+     "boardT": 267.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 269.8
+    }
+   ]
+  }
+ ]
+}

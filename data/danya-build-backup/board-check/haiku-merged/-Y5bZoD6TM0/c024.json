@@ -1,0 +1,320 @@
+{
+ "moments": [
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says White's control of the centre is not scary at all.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1612.5,
+     "fen": "r1bqkbnr/1p1npppp/p2p4/2p5/4P3/3B1N2/PPPP1PPP/RNBQ1RK1 w kq - 4 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Be2",
+      "Ngf6",
+      "Bd3",
+      "Ng8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1604.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Black can keep developing with Bb7.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1612.5,
+     "fen": "r1bqkbnr/1p1npppp/p2p4/2p5/4P3/3B1N2/PPPP1PPP/RNBQ1RK1 w kq - 4 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Be2",
+      "Ngf6",
+      "Bd3",
+      "Ng8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1604.0
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says White's e5 push is no worry, since without a light bishop on d3 there is no battery against h7.",
+     "moves": [
+      "e5",
+      "Bd3"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1612.5,
+     "fen": "r1bqkbnr/1p1npppp/p2p4/2p5/4P3/3B1N2/PPPP1PPP/RNBQ1RK1 w kq - 4 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Be2",
+      "Ngf6",
+      "Bd3",
+      "Ng8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1604.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Says White plays the awkward-looking Bd3 for that reason.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1612.5,
+     "fen": "r1bqkbnr/1p1npppp/p2p4/2p5/4P3/3B1N2/PPPP1PPP/RNBQ1RK1 w kq - 4 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Be2",
+      "Ngf6",
+      "Bd3",
+      "Ng8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1604.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says Black controls the light squares, which makes him very happy.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1612.5,
+     "fen": "r1bqkbnr/1p1npppp/p2p4/2p5/4P3/3B1N2/PPPP1PPP/RNBQ1RK1 w kq - 4 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Be2",
+      "Ngf6",
+      "Bd3",
+      "Ng8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1604.0
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "Says this is the modern main line, with very complicated theory.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1627.5,
+     "fen": "r1bqkb1r/1p1npppp/p2p1n2/2p5/4P3/3B1N2/PPPP1PPP/RNBQR1K1 w kq - 6 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Be2",
+      "Ngf6",
+      "Bd3",
+      "Ng8",
+      "Re1",
+      "Ngf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1637.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Black is supposed to play Nf6.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1627.5,
+     "fen": "r1bqkb1r/1p1npppp/p2p1n2/2p5/4P3/3B1N2/PPPP1PPP/RNBQR1K1 w kq - 6 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Be2",
+      "Ngf6",
+      "Bd3",
+      "Ng8",
+      "Re1",
+      "Ngf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1637.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says White's Re1 and Bf1 plan wastes a tempo, and White most often plays it.",
+     "moves": [
+      "Re1",
+      "Bf1"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1627.5,
+     "fen": "r1bqkb1r/1p1npppp/p2p1n2/2p5/4P3/3B1N2/PPPP1PPP/RNBQR1K1 w kq - 6 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Be2",
+      "Ngf6",
+      "Bd3",
+      "Ng8",
+      "Re1",
+      "Ngf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1637.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says e6 and b5 beat White to the punch, so if c3 comes the bishop fianchettoes in time.",
+     "moves": [
+      "e6",
+      "b5",
+      "c3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1627.5,
+     "fen": "r1bqkb1r/1p1npppp/p2p1n2/2p5/4P3/3B1N2/PPPP1PPP/RNBQR1K1 w kq - 6 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Be2",
+      "Ngf6",
+      "Bd3",
+      "Ng8",
+      "Re1",
+      "Ngf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1637.2
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says after the fianchetto in time, White is unable to play d4.",
+     "moves": [
+      "c3",
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1627.5,
+     "fen": "r1bqkb1r/1p1npppp/p2p1n2/2p5/4P3/3B1N2/PPPP1PPP/RNBQR1K1 w kq - 6 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardLine": [
+      "O-O",
+      "a6",
+      "Be2",
+      "Ngf6",
+      "Bd3",
+      "Ng8",
+      "Re1",
+      "Ngf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1637.2
+    }
+   ]
+  }
+ ]
+}

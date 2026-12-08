@@ -1,0 +1,97 @@
+{
+ "moments": [
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Says the winning idea is to eliminate the b pawn, so the a pawn can dominate the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      "pawn",
+      "knight"
+     ],
+     "boardCheck": "unreadable",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 902.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardWhy": "no-board",
+     "boardTop": 33,
+     "t": 901.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Bb5 and Bc6 are too slow, since the knight reaches d6.",
+     "moves": [
+      "Bb5",
+      "Bc6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      "bishop"
+     ],
+     "boardCheck": "unreadable",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 902.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardWhy": "no-board",
+     "boardTop": 33,
+     "t": 901.2
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says d6 is the solution, sacrificing a pawn to clear the square so the bishop can take on b7.",
+     "moves": [
+      "d6",
+      "Bxb7"
+     ],
+     "squares": [
+      "d6",
+      "b7"
+     ],
+     "pieces": [
+      "pawn",
+      "bishop"
+     ],
+     "boardCheck": "unreadable",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 932.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardWhy": "no-board",
+     "boardTop": 33,
+     "t": 934.2
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "try",
+     "text": "Says Black's Nb5 loses, because the knight gets tied down and the pawn is unstoppable.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [],
+     "pieces": [
+      "knight"
+     ],
+     "boardCheck": "unreadable",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 932.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardWhy": "no-board",
+     "boardTop": 33,
+     "t": 934.2
+    }
+   ]
+  }
+ ]
+}

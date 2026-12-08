@@ -1,0 +1,161 @@
+{
+ "moments": [
+  {
+   "i": 232,
+   "ideas": []
+  },
+  {
+   "i": 233,
+   "ideas": []
+  },
+  {
+   "i": 234,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black keeps an eye on White's e3 pawn.",
+     "moves": [],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/p3ppbp/1p4p1/3p4/3P4/2rNPPP1/P2K3P/5R2 b - - 1 30",
+     "boardT": 2992.5,
+     "fen": "6k1/p3ppbp/1p4p1/3p4/3P4/r3PPP1/P2K3P/2N2R2 b - - 3 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 61,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2991.9
+    }
+   ]
+  },
+  {
+   "i": 235,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bh6 is not needed; there is no reason to play it.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "bishop",
+       "color": "black",
+       "square": "g7"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "6k1/p3ppbp/1p4p1/3p4/3P4/r2NPPP1/P2K3P/5R2 w - - 2 31",
+     "boardT": 2992.5,
+     "fen": "6k1/p3ppbp/1p4p1/3p4/3P4/r3PPP1/P2K3P/2N2R2 b - - 3 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 61,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2994.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bh6 is not needed; he sees no reason for it because of f4.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6",
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/p3ppbp/1p4p1/3p4/3P4/r2NPPP1/P2K3P/5R2 w - - 2 31",
+     "boardT": 2992.5,
+     "fen": "6k1/p3ppbp/1p4p1/3p4/3P4/r3PPP1/P2K3P/2N2R2 b - - 3 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 61,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2994.4
+    }
+   ]
+  },
+  {
+   "i": 236,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black likes e6 first, since it protects d5 and frees the bishop.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p3ppbp/1p4p1/3p4/3P4/r3PPP1/P2K3P/2N2R2 b - - 3 31",
+     "boardT": 2997.5,
+     "fen": "6k1/p3ppbp/1p4p1/3p4/3P4/r3PPP1/P2K3P/2N2R2 b - - 3 31",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 61,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3002.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After e6, the bishop is brought into play via f8.",
+     "moves": [
+      "Bf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/p3ppbp/1p4p1/3p4/3P4/r3PPP1/P2K3P/2N2R2 b - - 3 31",
+     "boardT": 3002.5,
+     "fen": "6k1/p4pbp/1p2p1p1/3p4/3P4/r3PPP1/P2K3P/2N2R2 w - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3002.3
+    }
+   ]
+  },
+  {
+   "i": 237,
+   "ideas": []
+  }
+ ]
+}

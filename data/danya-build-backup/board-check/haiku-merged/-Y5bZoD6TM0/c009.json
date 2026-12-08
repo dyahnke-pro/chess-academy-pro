@@ -1,0 +1,303 @@
+{
+ "moments": [
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says the fork on b2 does not win a minor piece right away.",
+     "moves": [
+      "Qxb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N3/3P1Q2/PPP2PPP/R3K2R b KQ - 1 13",
+     "boardT": 607.5,
+     "fen": "r1b2rk1/pp3ppp/1n2p3/1B6/1qp1N3/3P1Q2/PPP2PPP/R3K2R w KQ - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 602.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says the knight has to cover, so Qxb2 forks again and wins material.",
+     "moves": [
+      "Qxb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N3/3P1Q2/PPP2PPP/R3K2R b KQ - 1 13",
+     "boardT": 607.5,
+     "fen": "r1b2rk1/pp3ppp/1n2p3/1B6/1qp1N3/3P1Q2/PPP2PPP/R3K2R w KQ - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 602.7
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says if White must play Kd2, White's position is nearly lost.",
+     "moves": [
+      "Kd2"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp3ppp/1n2p3/1B6/1qp1N3/3P1Q2/PPP2PPP/R3K2R w KQ - 2 14",
+     "boardT": 622.5,
+     "fen": "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R3K2R w KQ - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 621.0
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Says the winning idea was c4, which he will explain after the game.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp3ppp/1n2p3/1B6/1qp1N3/3P1Q2/PPP2PPP/R3K2R w KQ - 2 14",
+     "boardT": 622.5,
+     "fen": "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R3K2R w KQ - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 621.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says taking on b2 forks the knight and the rook.",
+     "moves": [
+      "Qxb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp3ppp/1n2p3/1B6/1qp1N3/3P1Q2/PPP2PPP/R3K2R w KQ - 2 14",
+     "boardT": 617.5,
+     "fen": "r1b2rk1/pp3ppp/1n2p3/1B6/1qp1N3/3P1Q2/PPP2PPP/R3K2R w KQ - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 621.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black still has work to do, because the queen is not entirely safe.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp3ppp/1n2p3/1B6/1qp1N3/3P1Q2/PPP2PPP/R3K2R w KQ - 2 14",
+     "boardT": 622.5,
+     "fen": "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R3K2R w KQ - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 621.0
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black is only a pawn up.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp3ppp/1n2p3/1B6/1qp5/2NP1Q2/PPP2PPP/R3K2R b KQ - 3 14",
+     "boardT": 632.5,
+     "fen": "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R3K2R w KQ - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 634.6
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the king will not be checkmated in the centre by itself.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R3K2R w KQ - 0 15",
+     "boardT": 647.5,
+     "fen": "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R3K2R w KQ - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 643.0
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "Says Kd2 is a difficult move for a 1200 player to find.",
+     "moves": [
+      "Kd2"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R3K2R w KQ - 0 15",
+     "boardT": 647.5,
+     "fen": "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R3K2R w KQ - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 643.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says converting a position like this should be comfortable at 1300, even with two minutes on the clock.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R3K2R w KQ - 0 15",
+     "boardT": 647.5,
+     "fen": "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R3K2R w KQ - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 643.0
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Says he does not know whether the opponent will find Kd2, and he might resign.",
+     "moves": [
+      "Kd2"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R3K2R w KQ - 0 15",
+     "boardT": 647.5,
+     "fen": "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R3K2R w KQ - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 643.0
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": []
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says White's bishop on b5 is still sitting there and is still attackable.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R4RK1 b - - 1 15",
+     "boardT": 667.5,
+     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 666.8
+    }
+   ]
+  }
+ ]
+}

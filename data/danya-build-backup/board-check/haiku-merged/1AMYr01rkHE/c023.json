@@ -1,0 +1,184 @@
+{
+ "moments": [
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Warns that attacking a weakness with a pawn may help the opponent get rid of it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 927.5,
+     "fen": "r2q1rk1/p3npbp/bpp3p1/2p1p3/2N1P3/2PP1N1P/PP3PP1/R1BQR1K1 b - - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 928.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says he played f6 to defend the e5 pawn.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 927.5,
+     "fen": "r2q1rk1/p3npbp/bpp3p1/2p1p3/2N1P3/2PP1N1P/PP3PP1/R1BQR1K1 b - - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 928.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says the f6 move weakened his kingside more than he had expected.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 927.5,
+     "fen": "r2q1rk1/p3npbp/bpp3p1/2p1p3/2N1P3/2PP1N1P/PP3PP1/R1BQR1K1 b - - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 928.6
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Asks viewers to name the secondary weakness that f6 creates.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 927.5,
+     "fen": "r2q1rk1/p3npbp/bpp3p1/2p1p3/2N1P3/2PP1N1P/PP3PP1/R1BQR1K1 b - - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 928.6
+    }
+   ]
+  },
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the weakened e6 square makes d4 easier for White, since the bishop no longer guards it.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "e6",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 957.5,
+     "fen": "r2q1rk1/p3n1bp/bpp2pp1/2p1p3/2N1P3/2PP1N1P/PP3PP1/R1BQR1K1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 959.2
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Says f6 also weakens a diagonal, which he had underestimated.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 942.5,
+     "fen": "r1bq1rk1/pp2npbp/2p3p1/2p1p3/4P3/2PP1N1P/PP3PP1/RNBQR1K1 b - - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 959.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says White's a5 push gives White two ideas, the first arriving after b5.",
+     "moves": [
+      "a5",
+      "b5"
+     ],
+     "squares": [
+      "a5",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a5"
+      }
+     ],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 942.5,
+     "fen": "r1bq1rk1/pp2npbp/2p3p1/2p1p3/4P3/2PP1N1P/PP3PP1/RNBQR1K1 b - - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 959.2
+    }
+   ]
+  }
+ ]
+}

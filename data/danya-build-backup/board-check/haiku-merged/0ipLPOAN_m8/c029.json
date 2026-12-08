@@ -1,0 +1,245 @@
+{
+ "moments": [
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls Black's coming knight move a serious inaccuracy, because it walks right into e5.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      "pawn"
+     ],
+     "checked": "fixed",
+     "fenBank": "rnbqk2r/pp2ppbp/2p2np1/3pP3/3P4/2N1BP2/PPP3PP/R2QKBNR b KQkq - 0 6",
+     "boardT": 1637.5,
+     "fen": "rnbqk2r/pp2ppbp/2p2np1/3pP3/3P4/2N1BP2/PPP3PP/R2QKBNR b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "e5",
+     "t": 1637.9
+    }
+   ]
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Says the knight move walks right into e5, and Black loses a lot of tempo, which lets White drive a wedge into the centre.",
+     "moves": [
+      "Nfd7",
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      "knight"
+     ],
+     "fenBank": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPP3PP/R2QKBNR w KQkq - 1 7",
+     "boardT": 1637.5,
+     "fen": "rnbqk2r/pp2ppbp/2p2np1/3p4/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1647.8
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says f4 would be the obvious move for many viewers, but he has a more aggressive way to play.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [],
+     "pieces": [
+      "pawn"
+     ],
+     "fenBank": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPP3PP/R2QKBNR w KQkq - 1 7",
+     "boardT": 1647.5,
+     "fen": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPP3PP/R2QKBNR w KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1647.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says f4 has a drawback: it leaves the bishop on e3 with little to do, so there is no need to rush f4.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      "bishop"
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPP3PP/R2QKBNR w KQkq - 1 7",
+     "boardT": 1647.5,
+     "fen": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPP3PP/R2QKBNR w KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1647.8
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Says the Be3 bishop is usually used to go to h6 and remove the bishop on g7.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6",
+      "g7"
+     ],
+     "pieces": [
+      "bishop"
+     ],
+     "fenBank": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPP3PP/R2QKBNR w KQkq - 1 7",
+     "boardT": 1667.5,
+     "fen": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPP3PP/R2QKBNR w KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1665.9
+    }
+   ]
+  },
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Qd2 is a more flexible approach that tests Black's setup, and it creates the prospect of Bh6.",
+     "moves": [
+      "Qd2",
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      "queen",
+      "bishop"
+     ],
+     "fenBank": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPPQ2PP/R3KBNR b KQkq - 2 7",
+     "boardT": 1692.5,
+     "fen": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPPQ2PP/R3KBNR b KQkq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qd2",
+     "t": 1684.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says f4 is not ruled out for later.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [],
+     "pieces": [
+      "pawn"
+     ],
+     "fenBank": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPPQ2PP/R3KBNR b KQkq - 2 7",
+     "boardT": 1682.5,
+     "fen": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPPQ2PP/R3KBNR b KQkq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1684.1
+    }
+   ]
+  },
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says f6 is a fairly standard idea, but Black has no need for it.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      "pawn"
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "rnbqk2r/pp1np1bp/2p2pp1/3pP3/3P4/2N1BP2/PPPQ2PP/R3KBNR w KQkq - 0 8",
+     "boardT": 1692.5,
+     "fen": "rnbqk2r/pp1nppbp/2p3p1/3pP3/3P4/2N1BP2/PPP3PP/R2QKBNR w KQkq - 1 7",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1696.0
+    }
+   ]
+  },
+  {
+   "i": 123,
+   "ideas": []
+  }
+ ]
+}

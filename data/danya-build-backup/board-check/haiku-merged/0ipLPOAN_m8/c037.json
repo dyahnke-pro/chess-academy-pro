@@ -1,0 +1,148 @@
+{
+ "moments": [
+  {
+   "i": 160,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In a game between two other players, the attack demolishes Black's king.",
+     "moves": [
+      "Re6",
+      "Qh1"
+     ],
+     "squares": [
+      "e6",
+      "h1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2167.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 43,
+     "t": 2166.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Watch the queen's route to h1 while the rook fights for the h-file.",
+     "moves": [],
+     "squares": [
+      "h1"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2167.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 43,
+     "t": 2166.2
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Black's king tries to run from e7 through d6 and c7.",
+     "moves": [],
+     "squares": [
+      "e7",
+      "d6",
+      "c7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2167.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 43,
+     "t": 2166.2
+    }
+   ]
+  },
+  {
+   "i": 161,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Qh2 forces the king back and finishes the game in that other game.",
+     "moves": [
+      "Qh2"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2202.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 43,
+     "t": 2201.2
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "The black player resigned because the mate was simply checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2202.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 43,
+     "t": 2201.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The move on h5 threatens Qf7 and provokes the king into running.",
+     "moves": [
+      "Qf7"
+     ],
+     "squares": [
+      "h5",
+      "f7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2202.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 43,
+     "t": 2201.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Queen checks on h2 stop the king from escaping, and this pattern recurs often.",
+     "moves": [
+      "Qh2"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardT": 2202.5,
+     "fen": "r1bq1rn1/3k4/2p3p1/p1NpQ1P1/1p1P4/5P2/PPP5/1K3BNR b - - 2 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 43,
+     "t": 2201.2
+    }
+   ]
+  }
+ ]
+}

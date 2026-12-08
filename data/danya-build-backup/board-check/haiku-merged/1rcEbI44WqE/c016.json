@@ -1,0 +1,281 @@
+{
+ "moments": [
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the rook to f4 is the move, while the other rook gets a job on the seventh rank.",
+     "moves": [
+      "Rf4"
+     ],
+     "squares": [
+      "f4",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "4k3/1pp1b2R/4p1r1/2P5/3P1R1p/6pP/P5P1/6K1 b - - 1 47",
+     "boardT": 1087.5,
+     "fen": "4k3/1pp4R/4p1r1/2P3b1/3P3p/5RpP/P5P1/6K1 b - - 3 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 95,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1073.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says rooks on the seventh rank are the ideal placement in an endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4k3/1pp1b2R/4p1r1/2P5/3P1R1p/6pP/P5P1/6K1 b - - 1 47",
+     "boardT": 1072.5,
+     "fen": "4k3/1pp1b2R/4p1r1/2P5/3P1R1p/6pP/P5P1/6K1 b - - 1 47",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 93,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1073.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says Black could take on d4, and White can afford to give up that pawn because of the rooks on the seventh.",
+     "moves": [
+      "Bxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "4k3/1pp1b2R/4p1r1/2P5/3P1R1p/6pP/P5P1/6K1 b - - 1 47",
+     "boardT": 1072.5,
+     "fen": "4k3/1pp1b2R/4p1r1/2P5/3P1R1p/6pP/P5P1/6K1 b - - 1 47",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 93,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1073.8
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the rook to f3 is meant to remove Black's counterplay.",
+     "moves": [
+      "Rf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "4k3/1pp4R/4p1r1/2P3b1/3P3p/5RpP/P5P1/6K1 b - - 3 48",
+     "boardT": 1092.5,
+     "fen": "4k3/1pp4R/4p1r1/2P3b1/3P3p/5RpP/P5P1/6K1 b - - 3 48",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 95,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1090.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says if Black plays the bishop to f6, White may have to give up the pawn and go for it.",
+     "moves": [
+      "Bf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "4k3/1pp4R/4p1r1/2P3b1/3P3p/5RpP/P5P1/6K1 b - - 3 48",
+     "boardT": 1092.5,
+     "fen": "4k3/1pp4R/4p1r1/2P3b1/3P3p/5RpP/P5P1/6K1 b - - 3 48",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 95,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1090.5
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": []
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the plan is to sacrifice the pawn and play the rook to f7, which he calls totally winning.",
+     "moves": [
+      "Rf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "4k3/1pp4R/4pbr1/2P5/3P1R1p/6pP/P5P1/6K1 b - - 5 49",
+     "boardT": 1102.5,
+     "fen": "4k3/1pp2R1R/4p1r1/2P3b1/3P3p/6pP/P5P1/6K1 b - - 7 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1099.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says this line is totally winning for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4k3/1pp4R/4pbr1/2P5/3P1R1p/6pP/P5P1/6K1 b - - 5 49",
+     "boardT": 1102.5,
+     "fen": "4k3/1pp2R1R/4p1r1/2P3b1/3P3p/6pP/P5P1/6K1 b - - 7 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1099.0
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says it is only one pawn, and White takes on c7.",
+     "moves": [
+      "Rxc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "4k3/1pp2R1R/4p1r1/2P3b1/3P3p/6pP/P5P1/6K1 b - - 7 50",
+     "boardT": 1102.5,
+     "fen": "4k3/1pp2R1R/4p1r1/2P3b1/3P3p/6pP/P5P1/6K1 b - - 7 50",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1104.2
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says taking on c7 threatens mate on c8, and Black has only a couple of checks.",
+     "moves": [
+      "Rxc7",
+      "Rc8"
+     ],
+     "squares": [
+      "c7",
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f7"
+      }
+     ],
+     "fenBank": "4k3/1pp2R1R/4p1r1/2P5/3P3p/4b1pP/P5P1/5K2 b - - 9 51",
+     "boardT": 1107.5,
+     "fen": "4k3/1pp2R1R/4p1r1/2P5/3P3p/4b1pP/P5P1/5K2 b - - 9 51",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 101,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1107.8,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

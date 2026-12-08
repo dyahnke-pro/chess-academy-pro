@@ -1,0 +1,268 @@
+{
+ "moments": [
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Ng3 is not scary, because the rook simply moves up to h3.",
+     "moves": [
+      "Ng3",
+      "Rh3"
+     ],
+     "squares": [
+      "g3",
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/3np1bp/2p2npB/p2p4/Np1P2P1/5P2/PPPQ4/1K1R1BNR w - - 1 16",
+     "boardT": 1897.5,
+     "fen": "r1bq1rk1/3np1bp/2p3pB/p2p3n/Np1P2P1/5P2/PPPQ4/1K1R1BNR b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1895.3
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Black can trade on f1, but the light-squared bishop is not a crucial attacker.",
+     "moves": [],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/3np1bp/2p2npB/p2p4/Np1P2P1/5P2/PPPQ4/1K1R1BNR w - - 1 16",
+     "boardT": 1897.5,
+     "fen": "r1bq1rk1/3np1bp/2p3pB/p2p3n/Np1P2P1/5P2/PPPQ4/1K1R1BNR b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1895.3
+    }
+   ]
+  },
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "After Bxg7 the plan is to replace the bishop with a queen.",
+     "moves": [
+      "Bxg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/3np1Bp/2p2np1/p2p4/Np1P2P1/5P2/PPPQ4/1K1R1BNR b - - 0 16",
+     "boardT": 1902.5,
+     "fen": "r1bq1rk1/3np1bp/2p3pB/p2p3n/Np1P2P1/5P2/PPPQ4/1K1R1BNR b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1904.7
+    }
+   ]
+  },
+  {
+   "i": 142,
+   "ideas": []
+  },
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qh6 with check establishes the queen on h6 immediately after taking on g7.",
+     "moves": [
+      "Qh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/3np1kp/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR b - - 1 17",
+     "boardT": 1917.5,
+     "fen": "r1bq1r2/3np1kp/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR b - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1916.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Though not strictly needed, the bishop is a valuable attacker if it stays on the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r2/3np1kp/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR b - - 1 17",
+     "boardT": 1917.5,
+     "fen": "r1bq1r2/3np1kp/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR b - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1916.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Take on g7 only when ready to put the queen on h6 immediately.",
+     "moves": [],
+     "squares": [
+      "g7",
+      "h6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1r2/3np1kp/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR b - - 1 17",
+     "boardT": 1917.5,
+     "fen": "r1bq1r2/3np1kp/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR b - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1916.1
+    }
+   ]
+  },
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Pushing g5 too early is a mistake many make, because it gives the knight a blockading square on h5.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/3npk1p/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR w - - 2 18",
+     "boardT": 1942.5,
+     "fen": "r1bq1r2/3np1kp/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1938.9
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The pawn on g4 restricts the knight on f6 and keeps the h-file open.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/3npk1p/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR w - - 2 18",
+     "boardT": 1942.5,
+     "fen": "r1bq1r2/3np1kp/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1938.9
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "After Kf7 the h7 pawn is left without any defence.",
+     "moves": [
+      "Kf7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/3npk1p/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR w - - 2 18",
+     "boardT": 1942.5,
+     "fen": "r1bq1r2/3npk1p/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR w - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Kf7",
+     "t": 1938.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Black's b4 push was the same kind of premature pawn advance on the queenside.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1r2/3npk1p/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR w - - 2 18",
+     "boardT": 1942.5,
+     "fen": "r1bq1r2/3np1kp/2p2npQ/p2p4/Np1P2P1/5P2/PPP5/1K1R1BNR b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138012697932",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1938.9
+    }
+   ]
+  }
+ ]
+}

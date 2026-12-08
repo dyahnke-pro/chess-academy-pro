@@ -1,0 +1,287 @@
+{
+ "moments": [
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says Black takes the knight on e5, and he expects that capture.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e5"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "8/1ppkb3/4pr1p/2Prn1p1/3PR3/5N1P/P5PK/4R3 w - - 0 35",
+     "boardT": 862.5,
+     "fen": "8/1ppkb3/4pr1p/2Prn1p1/3PR3/5N1P/P5PK/4R3 w - - 0 35",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 862.8
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the knight on e5 is a very nice piece to have there.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "8/1ppkb3/4pr1p/2PrN1p1/3PR3/7P/P5PK/4R3 b - - 0 35",
+     "boardT": 862.5,
+     "fen": "8/1ppkb3/4pr1p/2PrN1p1/3PR3/7P/P5PK/4R3 b - - 0 35",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nxe5",
+     "t": 869.2
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says the king has to leave d7, which makes the e6 pawn much weaker, and asks how to exploit it.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "8/1ppkb3/4pr1p/2PrN1p1/3PR3/7P/P5PK/4R3 b - - 0 35",
+     "boardT": 867.5,
+     "fen": "8/1ppkb3/4pr1p/2PrN1p1/3PR3/7P/P5PK/4R3 b - - 0 35",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 869.2
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Asks how to press the weak e6 pawn, and mentions moving the knight back.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "3k4/1pp1b3/4pr1p/2PrN1p1/3PR3/7P/P5PK/4R3 w - - 1 36",
+     "boardT": 877.5,
+     "fen": "3k4/1pp1b3/4pr1p/2PrN1p1/3PR3/7P/P5PK/4R3 w - - 1 36",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 70,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 878.0
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the knight to g4 attacks the rook and prepares to take on e6.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4",
+      "f6",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "3k4/1pp1b3/4pr1p/2Pr2p1/3PR1N1/7P/P5PK/4R3 b - - 2 36",
+     "boardT": 887.5,
+     "fen": "3k4/1pp1b3/4pr1p/2Pr2p1/3PR1N1/7P/P5PK/4R3 b - - 2 36",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 71,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 888.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says if the rook goes to g6, taking on e6 becomes complicated.",
+     "moves": [
+      "Rg6"
+     ],
+     "squares": [
+      "e6",
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "3k4/1pp1b3/4pr1p/2Pr2p1/3PR1N1/7P/P5PK/4R3 b - - 2 36",
+     "boardT": 887.5,
+     "fen": "3k4/1pp1b3/4pr1p/2Pr2p1/3PR1N1/7P/P5PK/4R3 b - - 2 36",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 71,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 888.8
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says Black can take on d4, and he is not convinced that position is so clear.",
+     "moves": [
+      "Rxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "3k4/1pp1b3/4p1rp/2Pr2p1/3PR1N1/7P/P5PK/4R3 w - - 3 37",
+     "boardT": 902.5,
+     "fen": "3k4/1pp1b3/4p1rp/2Pr2p1/3PR1N1/7P/P5PK/4R3 w - - 3 37",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 902.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says he prefers to play more patiently rather than rush.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3k4/1pp1b3/4p1rp/2Pr2p1/3PR1N1/7P/P5PK/4R3 w - - 3 37",
+     "boardT": 902.5,
+     "fen": "3k4/1pp1b3/4p1rp/2Pr2p1/3PR1N1/7P/P5PK/4R3 w - - 3 37",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 902.0
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the rook on f1 takes the open file that Black's rook has left, and it can later reach f7.",
+     "moves": [
+      "Rf1",
+      "Rf7"
+     ],
+     "squares": [
+      "f1",
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "3k4/1pp1b3/4p1rp/2Pr2p1/3PR1N1/7P/P5PK/5R2 b - - 4 37",
+     "boardT": 912.5,
+     "fen": "3k4/1pp1b3/4p1rp/2Pr2p1/3PR1N1/7P/P5PK/5R2 b - - 4 37",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 73,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 913.2
+    }
+   ]
+  }
+ ]
+}

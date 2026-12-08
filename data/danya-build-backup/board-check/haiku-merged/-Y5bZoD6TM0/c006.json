@@ -1,0 +1,176 @@
+{
+ "moments": [
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Black can push b5 and chase the bishop back to b3.",
+     "moves": [
+      "b5",
+      "Bb3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardT": 412.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 412.9
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "Says c4 would then be left hanging in the air for White.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardT": 412.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 412.9
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says Black would then threaten to win a piece on c4.",
+     "moves": [
+      "Bxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardT": 412.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 412.9
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says moving the knight away from d7 maximises pressure, removing White's escape ramp.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardT": 412.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 412.9
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says a6 becomes a big problem for White once the knight moves.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardT": 412.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 412.9
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Names Ne5 and Nf6 as good squares for the knight.",
+     "moves": [
+      "Ne5",
+      "Nf6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardT": 437.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 439.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls Nf6 the usual position move, though he has a different move in mind.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardT": 437.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 439.4
+    }
+   ]
+  }
+ ]
+}

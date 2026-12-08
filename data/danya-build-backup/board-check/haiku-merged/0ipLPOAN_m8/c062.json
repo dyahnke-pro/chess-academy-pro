@@ -1,0 +1,252 @@
+{
+ "moments": [
+  {
+   "i": 282,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says positions with reversed colours are often hard to remember, but this one is not.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3292.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 42,
+     "t": 3294.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says White must understand a lot to keep equality.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3292.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 42,
+     "t": 3294.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says the correct move for White is Bf4, which he is double-checking.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3292.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 42,
+     "t": 3294.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Gives the continuation: Black takes on c3 with the knight, White recaptures with the b-pawn, then Black plays Bf5.",
+     "moves": [
+      "Nxc3",
+      "bxc3",
+      "Bf5"
+     ],
+     "squares": [
+      "c3",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3292.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 42,
+     "t": 3294.4
+    },
+    {
+     "kind": "move-only",
+     "about": "general",
+     "text": "Notes that the game went the same way, with White playing e3.",
+     "moves": [
+      "e3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3292.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 42,
+     "t": 3294.4
+    }
+   ]
+  },
+  {
+   "i": 283,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Judges that move as poor, since it leaves a bishop stranded for the remainder of play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3327.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 3328.9
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "Black controls the light squares, and the bishop returns to e6.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3327.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 3328.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Calls this idea very important.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3327.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 3328.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Says the same move overprotects the d-pawn and stops c4.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3327.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 3328.9
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "Says this also makes e4 less attractive, since that bishop could shift onto d5.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3327.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 3328.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Calls this a big takeaway.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3327.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 3328.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says they played simple moves and let the opponent's ideas happen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3327.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 3328.9
+    },
+    {
+     "kind": "trade",
+     "about": "general",
+     "text": "Says the queen exchange served as an attacking tool.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3327.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 3328.9
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the plan turned from restraining a pawn to collecting it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3327.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 3328.9
+    }
+   ]
+  }
+ ]
+}

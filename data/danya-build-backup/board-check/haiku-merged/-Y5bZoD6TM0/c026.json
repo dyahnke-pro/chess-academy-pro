@@ -1,0 +1,193 @@
+{
+ "moments": [
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Bxd7 was probably a little better than the knight recapture.",
+     "moves": [
+      "Bxd7",
+      "Nxd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1737.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/8/2NP4/PPP2PPP/R2QK2R w KQ - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1736.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says after Bxd7, White gets a comfortable position with a great clamp on d4.",
+     "moves": [
+      "Bxd7"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1737.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/8/2NP4/PPP2PPP/R2QK2R w KQ - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1736.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the beginning of the end comes at move 11, and White loses in the next few moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1737.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/8/2NP4/PPP2PPP/R2QK2R w KQ - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1736.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the correct move for White was simply to castle, and then Black pushes a6, a trade happens, and Black plants the bishop.",
+     "moves": [
+      "O-O",
+      "a6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1737.5,
+     "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/8/2NP4/PPP2PPP/R2QK2R w KQ - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1736.9
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Ne4, Nb6 and Qg4 were not the decisive mistake.",
+     "moves": [
+      "Ne4",
+      "Nb6",
+      "Qg4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1772.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1770.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White is looking for adventures without castling and with no target in Black's camp.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1772.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1770.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says after c4, White is still very much okay with an accurate reply.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1767.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1Bp5/4N1Q1/3P4/PPP2PPP/R3K2R b KQ - 3 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1770.1
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "Says White's correct reply is extremely hard to find, and the engine shows c4 is not the best move.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1767.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1Bp5/4N1Q1/3P4/PPP2PPP/R3K2R b KQ - 3 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1770.1
+    }
+   ]
+  }
+ ]
+}

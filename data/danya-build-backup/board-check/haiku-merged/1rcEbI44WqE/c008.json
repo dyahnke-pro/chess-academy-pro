@@ -1,0 +1,272 @@
+{
+ "moments": [
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Black's bishop on d3 is not as big a problem as it looks, since White can simply defend it.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d3"
+      }
+     ],
+     "fenBank": "1nkr3r/Qpp1bppp/4p3/1PP1P3/3P4/3bBN1P/P1q1BKP1/R6R w - - 1 20",
+     "boardT": 597.5,
+     "fen": "1nkr3r/Qpp1bppp/4p3/1PP1P3/3P4/3bBN1P/P1q1BKP1/R6R w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 597.5
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Describes the rook move to e1 as the way to defend the bishop on d3.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1",
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "1nkr3r/Qpp1bppp/4p3/1PP1P3/3P4/3bBN1P/P1q1BKP1/R3R3 b - - 2 20",
+     "boardT": 602.5,
+     "fen": "1nkr3r/Qpp1bppp/4p3/1PP1P3/3P4/3bBN1P/P1q1BKP1/R3R3 b - - 2 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 603.8
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says this is tremendously complex, and at this level the game just happens; you make the most of the chaos.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1nkr3r/Qpp1bppp/4p3/1bP1P3/3P4/4BN1P/P1q1BKP1/R3R3 w - - 0 21",
+     "boardT": 612.5,
+     "fen": "1nkr3r/Qpp1bppp/4p3/1bP1P3/3P4/4BN1P/P1q1BKP1/R3R3 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 614.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says a rook move to c1 is met by queen to a4, which defends the bishop and offers a queen trade.",
+     "moves": [
+      "Rc1",
+      "Qa4"
+     ],
+     "squares": [
+      "c1",
+      "a4",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "1nkr3r/Qpp1bppp/4p3/1bP1P3/3P4/4BN1P/P1q1BKP1/R3R3 w - - 0 21",
+     "boardT": 612.5,
+     "fen": "1nkr3r/Qpp1bppp/4p3/1bP1P3/3P4/4BN1P/P1q1BKP1/R3R3 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 614.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "Says Black found a strong resource here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "1nkr3r/Qpp1bppp/4p3/1bP1P3/3P4/4BN1P/P1q1BKP1/R3R3 w - - 0 21",
+     "boardT": 612.5,
+     "fen": "1nkr3r/Qpp1bppp/4p3/1bP1P3/3P4/4BN1P/P1q1BKP1/R3R3 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 614.9
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says a rook move there lets Black take, and then White takes back.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1nkr3r/Qpp1bppp/4p3/1bP1P3/3P4/4BN1P/P1q1BKP1/R3R3 w - - 0 21",
+     "boardT": 632.5,
+     "fen": "1nkr3r/Qpp1bppp/4p3/1bP1P3/3P4/4BN1P/P1q1BKP1/R3R3 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 633.6
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Rb1 is probably the better idea, and then Rec1 tries to get rid of the queen after Bc6.",
+     "moves": [
+      "Rb1",
+      "Bc6",
+      "Rec1"
+     ],
+     "squares": [
+      "b1",
+      "c6",
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "b1"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "1nkr3r/Qpp1bppp/4p3/1bP1P3/3P4/4BN1P/P1q1BKP1/1R2R3 b - - 1 21",
+     "boardT": 652.5,
+     "fen": "1nkr3r/Qpp1bppp/4p3/1bP1P3/3P4/4BN1P/P1q1BKP1/1R2R3 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 651.0
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Says queen to a4 was a brilliant move he missed, and White has to take on a4.",
+     "moves": [
+      "Qa4",
+      "Qxa4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "a4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "1nkr3r/Qpp1bppp/4p3/1bP1P3/q2P4/4BN1P/P3BKP1/1R2R3 w - - 2 22",
+     "boardT": 667.5,
+     "fen": "1nkr3r/Qpp1bppp/4p3/1bP1P3/q2P4/4BN1P/P3BKP1/1R2R3 w - - 2 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 665.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the ending is not worse for White, but now they have to enter an endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1nkr3r/Qpp1bppp/4p3/1bP1P3/q2P4/4BN1P/P3BKP1/1R2R3 w - - 2 22",
+     "boardT": 667.5,
+     "fen": "1nkr3r/Qpp1bppp/4p3/1bP1P3/q2P4/4BN1P/P3BKP1/1R2R3 w - - 2 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 665.5
+    }
+   ]
+  }
+ ]
+}

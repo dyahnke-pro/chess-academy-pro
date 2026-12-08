@@ -1,0 +1,160 @@
+{
+ "moments": [
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Says the white position collapses once the queens are traded.",
+     "moves": [
+      "Qa4"
+     ],
+     "squares": [],
+     "pieces": [
+      "queen"
+     ],
+     "fenBank": "r4rk1/4ppb1/3p3p/1b1P2pP/q3P1P1/2pN4/P1Q2PB1/R3R1K1 w - - 2 29",
+     "boardT": 527.5,
+     "fen": "r4rk1/4ppb1/3p3p/1b1P2pP/q3P1P1/2pN4/P1Q2PB1/R3R1K1 w - - 2 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 529.5
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says a queen trade can itself be a weapon, which people forget.",
+     "moves": [
+      "Qxa4",
+      "Rxa4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/4ppb1/3p3p/1b1P2pP/r3P1P1/2pN4/P4PB1/R3R1K1 w - - 0 30",
+     "boardT": 537.5,
+     "fen": "5rk1/4ppb1/3p3p/1b1P2pP/r3P1P1/2pN4/P4PB1/R3R1K1 w - - 0 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 536.2
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the queen trade is a weapon used to topple the opponent's position, and c2 comes next.",
+     "moves": [
+      "Nc1",
+      "c2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "5rk1/4ppb1/3p3p/1b1P2pP/r3P1P1/2p5/P4PB1/R1N1R1K1 b - - 1 30",
+     "boardT": 537.5,
+     "fen": "5rk1/4ppb1/3p3p/1b1P2pP/r3P1P1/2p5/P4PB1/R1N1R1K1 b - - 1 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nc1",
+     "t": 542.0
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says the rook on a4 is actually trapped.",
+     "moves": [
+      "c2"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      "rook"
+     ],
+     "fenBank": "5rk1/4ppb1/3p3p/1b1P2pP/r3P1P1/8/P1p2PB1/R1N1R1K1 w - - 0 31",
+     "boardT": 542.5,
+     "fen": "5rk1/4ppb1/3p3p/1b1P2pP/r3P1P1/8/P1p2PB1/R1N1R1K1 w - - 0 31",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "c2",
+     "t": 544.8
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": []
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says Black takes the rook on a1 with the bishop.",
+     "moves": [
+      "Bxa1"
+     ],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [
+      "bishop"
+     ],
+     "fenBank": "5rk1/4pp2/3p3p/1b1P2pP/r3P1P1/1N6/P1p2PB1/b3R1K1 w - - 0 32",
+     "boardT": 547.5,
+     "fen": "5rk1/4pp2/3p3p/1b1P2pP/r3P1P1/1N6/P1p2PB1/b3R1K1 w - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 547.8
+    }
+   ]
+  }
+ ]
+}

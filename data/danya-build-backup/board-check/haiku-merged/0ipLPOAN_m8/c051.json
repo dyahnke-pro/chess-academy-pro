@@ -1,0 +1,204 @@
+{
+ "moments": [
+  {
+   "i": 220,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black is obviously going to play e6, at the right time.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r2rk1/p3ppbp/1p4p1/3p4/2nP4/2PNP1P1/P4P1P/2R1BRK1 b - - 0 23",
+     "boardT": 2922.5,
+     "fen": "5rk1/p1r1ppbp/1p4p1/3p4/2nP4/2PNP1P1/P4P1P/2R1BRK1 w - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2921.2
+    }
+   ]
+  },
+  {
+   "i": 221,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black will play e6 later, once the moment is right.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "5rk1/p1r1ppbp/1p4p1/3p4/2nP4/2PNP1P1/P4P1P/2R1BRK1 w - - 1 24",
+     "boardT": 2922.5,
+     "fen": "5rk1/p1r1ppbp/1p4p1/3p4/2nP4/2PNP1P1/P4P1P/2R1BRK1 w - - 1 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2930.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White's knights may go to b4 and f4, and then e6 solidifies Black's grip.",
+     "moves": [],
+     "squares": [
+      "b4",
+      "f4",
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "5rk1/p1r1ppbp/1p4p1/3p4/2nP4/2PNP1P1/P4P1P/2R1BRK1 w - - 1 24",
+     "boardT": 2922.5,
+     "fen": "5rk1/p1r1ppbp/1p4p1/3p4/2nP4/2PNP1P1/P4P1P/2R1BRK1 w - - 1 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2930.6
+    }
+   ]
+  },
+  {
+   "i": 222,
+   "ideas": []
+  },
+  {
+   "i": 223,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rfc8 starts the next stage of the positional assault.",
+     "moves": [
+      "Rfc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r3k1/p1r1ppbp/1p4p1/3p4/2nP4/2PNP1P1/P4PKP/2R1BR2 w - - 3 25",
+     "boardT": 2942.5,
+     "fen": "2r3k1/p1r1ppbp/1p4p1/3p4/2nP4/2PNPKP1/P4P1P/2R1BR2 b - - 4 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2943.9
+    }
+   ]
+  },
+  {
+   "i": 224,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "It is a good idea to prevent e4 and bring the knight back from c4.",
+     "moves": [],
+     "squares": [
+      "e4",
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r3k1/p1r1ppbp/1p4p1/3p4/2nP4/2PNPKP1/P4P1P/2R1BR2 b - - 4 25",
+     "boardT": 2947.5,
+     "fen": "2r3k1/p1r1ppbp/1p4p1/3p4/2nP4/2PNPKP1/P4P1P/2R1BR2 b - - 4 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2951.6
+    }
+   ]
+  },
+  {
+   "i": 225,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Winning a backward pawn needs more than blockading it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r3k1/p1r1ppbp/1p1n2p1/3p4/3P4/2PNPKP1/P4P1P/2R1BR2 w - - 5 26",
+     "boardT": 2962.5,
+     "fen": "2r3k1/p1r1ppbp/1p1n2p1/3p4/3P4/2PNP1P1/P3KP1P/2R1BR2 b - - 6 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2961.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The knight from c4 to e4 brings three attackers onto the pawn.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "c4",
+      "e4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r3k1/p1r1ppbp/1p1n2p1/3p4/3P4/2PNPKP1/P4P1P/2R1BR2 w - - 5 26",
+     "boardT": 2962.5,
+     "fen": "2r3k1/p1r1ppbp/1p1n2p1/3p4/3P4/2PNP1P1/P3KP1P/2R1BR2 b - - 6 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2961.7
+    }
+   ]
+  }
+ ]
+}

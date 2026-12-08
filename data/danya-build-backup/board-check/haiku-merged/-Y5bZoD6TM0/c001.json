@@ -1,0 +1,269 @@
+{
+ "moments": [
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "Says the Bb5+ idea has become very popular in recent years.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardT": 82.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 82.0
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Says he plays Bb5+ himself with White at a high level, so Black should know the answer.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardT": 82.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 82.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says this position has more teeth than the plain check, and one he has never faced before.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardT": 82.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 82.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Black has four legal replies and sets aside Qd7, leaving three real choices.",
+     "moves": [
+      "Qd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardT": 77.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 82.0
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Says he will give his recommendation against Bb5+ for Black.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardT": 82.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 82.0
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Names Nd7 and Bd7 among Black's options.",
+     "moves": [
+      "Nd7",
+      "Bd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardT": 102.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 104.6
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls the remaining Black continuations all completely viable.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardT": 117.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Nd7",
+     "t": 117.6
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Nd7 is the most challenging and most theoretically sound way for Black to fight for an advantage.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 3 4",
+     "boardT": 117.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 133.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Defers a full explanation of Nd7 until after the game.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 3 4",
+     "boardT": 117.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 133.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Nc3 is not a mistake but is not White's most testing reply.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 3 4",
+     "boardT": 147.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 3 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nc3",
+     "t": 133.4
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says reacting to the opponent's reply is not the right approach.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 3 4",
+     "boardT": 132.5,
+     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 3 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 133.4
+    }
+   ]
+  }
+ ]
+}

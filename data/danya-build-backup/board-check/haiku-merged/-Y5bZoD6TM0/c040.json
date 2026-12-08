@@ -1,0 +1,256 @@
+{
+ "moments": [
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black's c4 push does nothing concrete, so a simpler queen move is better.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "pawn",
+       "color": "black",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r3k2r/pp1qbp2/3pbn2/5P1p/2p5/2NQ2PP/PPP3BK/R1B2R2 w kq - 0 16",
+     "boardT": 2577.5,
+     "fen": "r3k2r/pp1qbp2/3pbn2/5P1p/2p5/2NQ2PP/PPP3BK/R1B2R2 w kq - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "c4",
+     "t": 2581.8
+    }
+   ]
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White's fxe6 is an easy capture that also hits the queen on d7.",
+     "moves": [
+      "fxe6"
+     ],
+     "squares": [
+      "e6",
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "pawn",
+       "color": "white",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "r3k2r/pp1qbp2/3pPn2/7p/2p5/2NQ2PP/PPP3BK/R1B2R2 b kq - 0 16",
+     "boardT": 2587.5,
+     "fen": "r3k2r/pp1qbp2/3pPn2/7p/2p5/2NQ2PP/PPP3BK/R1B2R2 b kq - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2589.0
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After Qxe6, the queen should be repositioned, with f3 as the target.",
+     "moves": [
+      "Qxe6",
+      "Qf3"
+     ],
+     "squares": [
+      "e6",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r3k2r/pp2bp2/3pqn2/7p/2p5/2NQ2PP/PPP3BK/R1B2R2 w kq - 0 17",
+     "boardT": 2592.5,
+     "fen": "r3k2r/pp2bp2/3pqn2/7p/2p5/2NQ2PP/PPP3BK/R1B2R2 w kq - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qxe6",
+     "t": 2601.9
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A Ng4 check against White's king on h2 can arrive suddenly.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4",
+      "h2"
+     ],
+     "pieces": [
+      {
+       "piece": "knight",
+       "color": "black",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r3k2r/pp2bp2/3pqn2/7p/2p5/2NQ2PP/PPP3BK/R1B2R2 w kq - 0 17",
+     "boardT": 2602.5,
+     "fen": "r3k2r/pp2bp2/3pqn2/7p/2p5/2NQ2PP/PPP3BK/R1B2R2 w kq - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2601.9
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says the Ng4 check is not a danger here, because the king can slide to g1.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4",
+      "g1"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r3k2r/pp2bp2/3pqn2/7p/2p5/2NQ2PP/PPP3BK/R1B2R2 w kq - 0 17",
+     "boardT": 2602.5,
+     "fen": "r3k2r/pp2bp2/3pqn2/7p/2p5/2NQ2PP/PPP3BK/R1B2R2 w kq - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2601.9
+    }
+   ]
+  },
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says White should not expose its own king to this kind of tactic.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r3k2r/pp2bp2/3pqn2/7p/2p5/2NQ2PP/PPP3BK/R1B2R2 w kq - 0 17",
+     "boardT": 2627.5,
+     "fen": "r3k2r/pp2bp2/3pqn2/5Q1p/2p5/2N3PP/PPP3BK/R1B2R2 b kq - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2618.6
+    }
+   ]
+  },
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "White's Qf5 is the direct, simple move, and the queen trade is hard to avoid.",
+     "moves": [
+      "Qf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "queen",
+       "color": "white",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "r3k2r/pp2bp2/3pqn2/5Q1p/2p5/2N3PP/PPP3BK/R1B2R2 b kq - 1 17",
+     "boardT": 2632.5,
+     "fen": "r3k2r/pp2bp2/3pqn2/5Q1p/2p5/2N3PP/PPP3BK/R1B2R2 b kq - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2631.8
+    }
+   ]
+  },
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says White has no reason to take on e6, because that would repair Black's pawn structure and help Black build a central pawn chain.",
+     "moves": [
+      "Qxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2kr3r/pp2bp2/3pqn2/5Q1p/2p5/2N3PP/PPP3BK/R1B2R2 w - - 2 18",
+     "boardT": 2642.5,
+     "fen": "2kr3r/pp2bp2/3pqn2/5Q1p/2p5/2N3PP/PPP3BK/R1B2R2 w - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2642.8
+    }
+   ]
+  }
+ ]
+}

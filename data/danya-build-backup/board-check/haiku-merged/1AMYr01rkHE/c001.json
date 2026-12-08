@@ -1,0 +1,174 @@
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Black will recapture with the d-pawn, and promises to explain why after the game.",
+     "moves": [
+      "dxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp2pp1p/2p3p1/2p5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+     "boardT": 52.5,
+     "fen": "r1bqkbnr/pp2pp1p/2p3p1/2p5/4P3/5N1P/PPPP1PP1/RNBQK2R b KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 49.8
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "Says it is a good idea to open up Black's bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp2pp1p/2p3p1/2p5/4P3/5N1P/PPPP1PP1/RNBQK2R b KQkq - 0 5",
+     "boardT": 52.5,
+     "fen": "r1bqkbnr/pp2pp1p/2p3p1/2p5/4P3/5N1P/PPPP1PP1/RNBQK2R b KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 53.2
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Calls the bishop move to g7 a good idea too, since it opens the bishop up.",
+     "moves": [
+      "Bg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "fenBank": "r1bqk1nr/pp2ppbp/2p3p1/2p5/4P3/5N1P/PPPP1PP1/RNBQK2R w KQkq - 1 6",
+     "boardT": 52.5,
+     "fen": "r1bqk1nr/pp2ppbp/2p3p1/2p5/4P3/5N1P/PPPP1PP1/RNBQK2R w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bg7",
+     "t": 56.5
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": []
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says the idea of ...e5 is to clamp down on the position.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 7",
+     "boardT": 62.5,
+     "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 62.8
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Says a knight is blocking his bishop and asks where that knight should go.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQR1K1 b kq - 1 7",
+     "boardT": 72.5,
+     "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQR1K1 b kq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 71.5
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Promises to explain the opening in depth.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQR1K1 b kq - 1 7",
+     "boardT": 72.5,
+     "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQR1K1 b kq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 71.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "moments": [
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says if White blocks with a pawn, Black takes on b2.",
+     "moves": [
+      "Qxb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1927.5,
+     "fen": "r1b2rk1/pp3ppp/4p3/8/1qP1N1Q1/2P5/PP3PPP/R3K2R b KQ - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardLine": [
+      "Bxc4",
+      "Nxc4",
+      "dxc4",
+      "Qb4+",
+      "c3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1936.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says after O-O, f5 leaves the queen no way to get out while challenging Black's queen.",
+     "moves": [
+      "O-O",
+      "f5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1927.5,
+     "fen": "r1b2rk1/pp3ppp/4p3/8/1qP1N1Q1/2P5/PP3PPP/R3K2R b KQ - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardLine": [
+      "Bxc4",
+      "Nxc4",
+      "dxc4",
+      "Qb4+",
+      "c3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1936.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says a move that almost works but fails to a tactical defence needs a distraction on the other side of the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1937.5,
+     "fen": "r1b2rk1/pp4pp/4p3/5p2/2P1N1Q1/2P5/Pq3PPP/R4RK1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardLine": [
+      "Bxc4",
+      "Nxc4",
+      "dxc4",
+      "Qb4+",
+      "c3",
+      "Qxb2",
+      "O-O",
+      "f5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1936.2
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says creating preconditions for a tactic on the other side, like activating a piece or opening a check, can make the idea work.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1967.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1969.4
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Introduces an example from an old game he names as Pilnick versus Caris.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1967.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1969.4
+    }
+   ]
+  }
+ ]
+}

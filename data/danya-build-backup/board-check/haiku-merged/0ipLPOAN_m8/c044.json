@@ -1,0 +1,126 @@
+{
+ "moments": [
+  {
+   "i": 178,
+   "ideas": []
+  },
+  {
+   "i": 179,
+   "ideas": []
+  },
+  {
+   "i": 180,
+   "ideas": []
+  },
+  {
+   "i": 181,
+   "ideas": []
+  },
+  {
+   "i": 182,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This is an English setup rather than a fianchetto variation, because White's pawn is on d3, not d4.",
+     "moves": [
+      "d3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2P5/2NP2P1/PP2PPBP/R1BQK1NR b KQ - 2 5",
+     "boardT": 2657.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2P5/2NP2P1/PP2PPBP/R1BQK1NR b KQ - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2656.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The King's Indian setup should not be treated as dogma, so d6 and e5 are playable here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2P5/2NP2P1/PP2PPBP/R1BQK1NR b KQ - 2 5",
+     "boardT": 2657.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2P5/2NP2P1/PP2PPBP/R1BQK1NR b KQ - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2656.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Playing c6 and d5 is a very effective way to neutralise this English line, which English players dislike facing.",
+     "moves": [
+      "c6",
+      "d5"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2P5/2NP2P1/PP2PPBP/R1BQK1NR b KQ - 2 5",
+     "boardT": 2657.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2P5/2NP2P1/PP2PPBP/R1BQK1NR b KQ - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2656.8
+    }
+   ]
+  },
+  {
+   "i": 183,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "c6 and d5 gives Black an improved structure.",
+     "moves": [
+      "c6",
+      "d5"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2P5/2NP2P1/PP2PPBP/R1BQK1NR b KQ - 2 5",
+     "boardT": 2677.5,
+     "fen": "rnbq1rk1/ppppppbp/5np1/8/2P5/2NP2P1/PP2PPBP/R1BQK1NR b KQ - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2675.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "moments": [
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the rook on f1 offers a rook trade to force Black's rook off the f-file, then the rook infiltrates to f7 or f3.",
+     "moves": [
+      "Rf1",
+      "Rf7",
+      "Rf3"
+     ],
+     "squares": [
+      "f1",
+      "f7",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "8/1ppkb3/4pr2/2P4p/3PR3/6pP/P5P1/5RK1 b - - 1 44",
+     "boardT": 1032.5,
+     "fen": "8/1ppkb3/4pr2/2P4p/3PR3/6pP/P5P1/5RK1 b - - 1 44",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1034.2
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": []
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the rook on f7 uses the seventh rank, and it could drop to h7 to go after the h-pawn.",
+     "moves": [
+      "Rf7",
+      "Rh7"
+     ],
+     "squares": [
+      "f7",
+      "h7",
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f7"
+      }
+     ],
+     "fenBank": "8/1ppkbR2/4p1r1/2P4p/3PR3/6pP/P5P1/6K1 b - - 3 45",
+     "boardT": 1042.5,
+     "fen": "8/1ppkbR2/4p1r1/2P4p/3PR3/6pP/P5P1/6K1 b - - 3 45",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 89,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1043.8
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": []
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says the opponent is not going down without a fight.",
+     "moves": [
+      "Rh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "4k3/1pp1b2R/4p1r1/2P4p/3PR3/6pP/P5P1/6K1 b - - 5 46",
+     "boardT": 1047.5,
+     "fen": "4k3/1pp1b2R/4p1r1/2P4p/3PR3/6pP/P5P1/6K1 b - - 5 46",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 90,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rh7",
+     "t": 1050.2
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says he wants to prevent Black's rook reaching f6 and then f2, which he calls a scenario to avoid.",
+     "moves": [
+      "Rf6",
+      "Rf2"
+     ],
+     "squares": [
+      "f6",
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "4k3/1pp1b2R/4p1r1/2P5/3PR2p/6pP/P5P1/6K1 w - - 0 47",
+     "boardT": 1057.5,
+     "fen": "4k3/1pp1b2R/4p1r1/2P5/3PR2p/6pP/P5P1/6K1 w - - 0 47",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 92,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1056.5
+    }
+   ]
+  }
+ ]
+}

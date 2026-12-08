@@ -1,0 +1,298 @@
+{
+ "moments": [
+  {
+   "i": 238,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black's bishop check from b4 is the next move Black has in mind.",
+     "moves": [
+      "Bb4+"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "bishop",
+       "color": "black",
+       "square": "f8"
+      }
+     ],
+     "fenBank": "6k1/p4pbp/1p2p1p1/3p4/3P1P2/r3P1P1/P2K3P/2N2R2 b - - 0 32",
+     "boardT": 3012.5,
+     "fen": "5bk1/p4p1p/1p2p1p1/3p4/3P1P2/r3P1P1/P2K3P/2N2R2 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3012.0
+    }
+   ]
+  },
+  {
+   "i": 239,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's e3 pawn is weak, so the king can be pushed back.",
+     "moves": [],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "pawn",
+       "color": "white",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "5bk1/p4p1p/1p2p1p1/3p4/3P1P2/r3P1P1/P2K3P/2N2R2 w - - 1 33",
+     "boardT": 3017.5,
+     "fen": "6k1/p4p1p/1p2p1p1/3p4/1b1P1PP1/r3P3/P2K3P/2N2R2 w - - 1 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3017.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Ke2 Black has a winning idea that follows from this weakness.",
+     "moves": [
+      "Ke2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "5bk1/p4p1p/1p2p1p1/3p4/3P1P2/r3P1P1/P2K3P/2N2R2 w - - 1 33",
+     "boardT": 3017.5,
+     "fen": "6k1/p4p1p/1p2p1p1/3p4/1b1P1PP1/r3P3/P2K3P/2N2R2 w - - 1 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3017.8
+    }
+   ]
+  },
+  {
+   "i": 240,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black wants to get rid of White's knight on c1.",
+     "moves": [],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "knight",
+       "color": "white",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "5bk1/p4p1p/1p2p1p1/3p4/3P1PP1/r3P3/P2K3P/2N2R2 b - - 0 33",
+     "boardT": 3022.5,
+     "fen": "6k1/p4p1p/1p2p1p1/3p4/1b1P1PP1/r3P3/P3K2P/2N2R2 b - - 2 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3023.2
+    }
+   ]
+  },
+  {
+   "i": 241,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's bishop goes to b2 as the way to carry out that plan.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/1p2p1p1/3p4/1b1P1PP1/r3P3/P2K3P/2N2R2 w - - 1 34",
+     "boardT": 3022.5,
+     "fen": "6k1/p4p1p/1p2p1p1/3p4/1b1P1PP1/r3P3/P3K2P/2N2R2 b - - 2 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3026.0
+    }
+   ]
+  },
+  {
+   "i": 242,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White has no defence against this idea at all.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/1p2p1p1/3p4/1b1P1PP1/r3P3/P3K2P/2N2R2 b - - 2 34",
+     "boardT": 3032.5,
+     "fen": "6k1/p4p1p/1p2p1p1/3p4/1b1P1PP1/r3P3/P3K2P/2N2R2 b - - 2 34",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3030.1
+    }
+   ]
+  },
+  {
+   "i": 243,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Pushing the pawns forward to make a passer is another viable plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/1p2p1p1/3p4/3P1PP1/r1b1P3/P3K2P/2N2R2 w - - 3 35",
+     "boardT": 3037.5,
+     "fen": "6k1/p4pbp/1p2p1p1/3p4/3P1P2/r3P1P1/P2K3P/2N2R2 b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3045.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Attacking the a2 pawn directly is the fastest route.",
+     "moves": [],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/1p2p1p1/3p4/3P1PP1/r1b1P3/P3K2P/2N2R2 w - - 3 35",
+     "boardT": 3037.5,
+     "fen": "6k1/p4pbp/1p2p1p1/3p4/3P1P2/r3P1P1/P2K3P/2N2R2 b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3045.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has no real threat against any Black pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p4p1p/1p2p1p1/3p4/3P1PP1/r1b1P3/P3K2P/2N2R2 w - - 3 35",
+     "boardT": 3037.5,
+     "fen": "6k1/p4pbp/1p2p1p1/3p4/3P1P2/r3P1P1/P2K3P/2N2R2 b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3045.0
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black can also bring the king into the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "king",
+       "color": "black",
+       "square": "g8"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/p4p1p/1p2p1p1/3p4/3P1PP1/r1b1P3/P3K2P/2N2R2 w - - 3 35",
+     "boardT": 3037.5,
+     "fen": "6k1/p4pbp/1p2p1p1/3p4/3P1P2/r3P1P1/P2K3P/2N2R2 b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3045.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White is so tied down that there is no single winning idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/p4p1p/1p2p1p1/3p4/3P1PP1/r1b1P3/P3K2P/2N2R2 w - - 3 35",
+     "boardT": 3037.5,
+     "fen": "6k1/p4pbp/1p2p1p1/3p4/3P1P2/r3P1P1/P2K3P/2N2R2 b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3045.0
+    }
+   ]
+  }
+ ]
+}

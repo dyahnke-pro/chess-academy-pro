@@ -1,0 +1,163 @@
+{
+ "moments": [
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says he played queen e6 to cover the diagonal once and for all, so the rook could move to d8.",
+     "moves": [
+      "Qe6",
+      "Rd8"
+     ],
+     "squares": [
+      "e6",
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1052.5,
+     "fen": "r4rk1/p2qn1bp/b1p2pp1/P3p3/1p2P3/N2P1N1P/1P3PP1/R1BQR1K1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/p2qn1bp/b1p2pp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 b - - 1 14",
+     "boardLine": [
+      "b4",
+      "cxb4",
+      "cxb4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1051.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Says he did not want to give up the d3 pawn in exchange, since he was supposed to win it.",
+     "moves": [],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1052.5,
+     "fen": "r4rk1/p2qn1bp/b1p2pp1/P3p3/1p2P3/N2P1N1P/1P3PP1/R1BQR1K1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/p2qn1bp/b1p2pp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 b - - 1 14",
+     "boardLine": [
+      "b4",
+      "cxb4",
+      "cxb4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1051.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says his resources were getting stretched after White's bishop move, so he played b4 and doubled his rooks.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1042.5,
+     "fen": "r4rk1/p2qn1bp/b1p2pp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1051.0
+    }
+   ]
+  },
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says the position is more closed, so a fork on d3 with a rook move is good for Black.",
+     "moves": [
+      "Rxd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1097.5,
+     "fen": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/2PPBN1P/1PN2PP1/R2QR1K1 w - - 2 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1081.6
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the d4 push by White highlights the secondary problem with the move f6.",
+     "moves": [
+      "d4",
+      "f6"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1082.5,
+     "fen": "r4rk1/p3n1bp/b1p1qpp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 w - - 2 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1081.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says he starts with the broad picture of what the game revolves around, before the details.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1082.5,
+     "fen": "r4rk1/p3n1bp/b1p1qpp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 w - - 2 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1081.6
+    }
+   ]
+  }
+ ]
+}

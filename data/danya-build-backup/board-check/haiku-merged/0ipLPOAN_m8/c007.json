@@ -1,0 +1,266 @@
+{
+ "moments": [
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Asks viewers which move is now available that indirectly defends h6: one that makes Qxh6 ineffective, not a direct guard like Kg7 or Bg7.",
+     "moves": [
+      "Ne2",
+      "Qxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r2q1rk1/3bpp2/3p2pp/2pPb3/1p2P1P1/7P/PP1QNPB1/R4RK1 b - - 1 21",
+     "boardT": 382.5,
+     "fen": "r2q1rk1/3bpp2/3p2pp/2pPb3/1p2P1P1/7P/PP1QNPB1/R4RK1 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ne2",
+     "t": 394.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Asks viewers which move b4 makes available.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/3bpp2/3p2pp/2pPb3/1p2P1P1/7P/PP1QNPB1/R4RK1 b - - 1 21",
+     "boardT": 392.5,
+     "fen": "r2q1rk1/3bpp2/3p2pp/2pPb3/1p2P1P1/7P/PP1QNPB1/R4RK1 b - - 1 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 394.0
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says a pawn push always clears a square for a piece.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/4pp2/3p2pp/1bpPb3/1p2P1P1/7P/PP1QNPB1/R4RK1 w - - 2 22",
+     "boardT": 407.5,
+     "fen": "r2q1rk1/4pp2/3p2pp/1bpPb3/1p2P1P1/7P/PP1QNPB1/R4RK1 w - - 2 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 405.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Praises Bb5 as the right move.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/4pp2/3p2pp/1bpPb3/1p2P1P1/7P/PP1QNPB1/R4RK1 w - - 2 22",
+     "boardT": 402.5,
+     "fen": "r2q1rk1/4pp2/3p2pp/1bpPb3/1p2P1P1/7P/PP1QNPB1/R4RK1 w - - 2 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 37,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bb5",
+     "t": 405.8
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says Re1 reinforces White's threat.",
+     "moves": [
+      "Rfe1"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/4pp2/3p2pp/1bpPb3/1p2P1P1/7P/PP1QNPB1/R3R1K1 b - - 3 22",
+     "boardT": 407.5,
+     "fen": "r2q1rk1/4pp2/3p2pp/1bpPb3/1p2P1P1/7P/PP1QNPB1/R3R1K1 b - - 3 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rfe1",
+     "t": 410.5
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says Bg7 keeps f4 from arriving with tempo.",
+     "moves": [
+      "Bg7",
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/4ppb1/3p2pp/1bpP4/1p2P1P1/7P/PP1QNPB1/R3R1K1 w - - 4 23",
+     "boardT": 417.5,
+     "fen": "r2q1rk1/4ppb1/3p2pp/1bpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 b - - 5 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 414.5
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says Nf4 does not come with tempo, so attention turns back to the queenside.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r2q1rk1/4ppb1/3p2pp/1bpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 b - - 5 23",
+     "boardT": 422.5,
+     "fen": "r2q1rk1/4ppb1/3p2pp/1bpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 b - - 5 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 424.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says c4 is not possible yet, because it drops the b4 pawn.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/4ppb1/3p2pp/1bpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 b - - 5 23",
+     "boardT": 422.5,
+     "fen": "r2q1rk1/4ppb1/3p2pp/1bpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 b - - 5 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 424.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the next queenside step should prepare c4 while improving presence on the queenside.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2q1rk1/4ppb1/3p2pp/1bpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 b - - 5 23",
+     "boardT": 422.5,
+     "fen": "r2q1rk1/4ppb1/3p2pp/1bpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 b - - 5 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 424.8
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the obvious next queenside move is the queen; the sentence is cut off.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/4ppb1/3p2pp/1bpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 b - - 5 23",
+     "boardT": 442.5,
+     "fen": "r2q1rk1/4ppb1/3p2pp/1bpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 b - - 5 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 442.2
+    }
+   ]
+  }
+ ]
+}

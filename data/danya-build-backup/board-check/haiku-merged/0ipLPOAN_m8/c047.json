@@ -1,0 +1,207 @@
+{
+ "moments": [
+  {
+   "i": 196,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Nh4, the bishop can drop back to e6 and keep the c-pawn at bay.",
+     "moves": [
+      "Nh4",
+      "Be6"
+     ],
+     "squares": [
+      "h4",
+      "e6",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp2ppbp/2n3p1/3p1b2/3P4/2P1PNP1/P4PBP/R1BQ1RK1 w - - 1 12",
+     "boardT": 2752.5,
+     "fen": "r2q1rk1/pp2ppbp/2n3p1/3p1b2/3P4/2P1PNP1/P4PBP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2754.3
+    }
+   ]
+  },
+  {
+   "i": 197,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "E6 is a very instructive square for the bishop to keep.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r2q1rk1/pp2ppbp/2n3p1/3p1b2/3P3N/2P1P1P1/P4PBP/R1BQ1RK1 b - - 2 12",
+     "boardT": 2762.5,
+     "fen": "r2q1rk1/pp2ppbp/2n1b1p1/3p4/3P4/2P1PNP1/P4PBP/R1BQ1RK1 b - - 4 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2758.9
+    }
+   ]
+  },
+  {
+   "i": 198,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black's bishop will stay on e6 and keep doing its job there.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp2ppbp/2n1b1p1/3p4/3P3N/2P1P1P1/P4PBP/R1BQ1RK1 w - - 3 13",
+     "boardT": 2762.5,
+     "fen": "r2q1rk1/pp2ppbp/2n1b1p1/3p4/3P4/2P1PNP1/P4PBP/R1BQ1RK1 b - - 4 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2761.8
+    }
+   ]
+  },
+  {
+   "i": 199,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Be6 is there to discourage White from playing c4.",
+     "moves": [
+      "Be6",
+      "c4"
+     ],
+     "squares": [
+      "e6",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp2ppbp/2n1b1p1/3p4/3P4/2P1PNP1/P4PBP/R1BQ1RK1 b - - 4 13",
+     "boardT": 2767.5,
+     "fen": "2rq1rk1/pp2ppbp/2n1b1p1/3p4/3P4/2P1PNP1/P4PBP/R1BQ1RK1 w - - 5 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2767.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black will pile up on the c-pawn with a classic manoeuvre.",
+     "moves": [],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp2ppbp/2n1b1p1/3p4/3P4/2P1PNP1/P4PBP/R1BQ1RK1 b - - 4 13",
+     "boardT": 2767.5,
+     "fen": "2rq1rk1/pp2ppbp/2n1b1p1/3p4/3P4/2P1PNP1/P4PBP/R1BQ1RK1 w - - 5 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2767.2
+    }
+   ]
+  },
+  {
+   "i": 200,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to a5 is the next idea, with a route to follow.",
+     "moves": [
+      "Na5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "2rq1rk1/pp2ppbp/2n1b1p1/3p4/3P4/2P1PNP1/P4PBP/R1BQ1RK1 w - - 5 14",
+     "boardT": 2772.5,
+     "fen": "2rq1rk1/pp2ppbp/4b1p1/n2p4/3P4/2P1PNP1/P2B1PBP/R2Q1RK1 w - - 7 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2772.3
+    }
+   ]
+  },
+  {
+   "i": 201,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The knight can later go to c4.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2rq1rk1/pp2ppbp/2n1b1p1/3p4/3P4/2P1PNP1/P2B1PBP/R2Q1RK1 b - - 6 14",
+     "boardT": 2772.5,
+     "fen": "2rq1rk1/pp2ppbp/4b1p1/n2p4/3P4/2P1PNP1/P2B1PBP/R2Q1RK1 w - - 7 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2774.1
+    }
+   ]
+  }
+ ]
+}

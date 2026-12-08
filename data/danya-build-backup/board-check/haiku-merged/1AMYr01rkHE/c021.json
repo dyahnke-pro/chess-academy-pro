@@ -1,0 +1,122 @@
+{
+ "moments": [
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says reaching a goal sometimes means making one of your own pieces less active.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 812.5,
+     "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 806.2
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Attributes to Mihai Shuba the idea that a seemingly poor bishop can still protect a strong pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 812.5,
+     "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 806.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "Says the e5 pawn is very strong, and the bishop guarding it is doing a job.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 812.5,
+     "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 806.2
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says a bishop and the pawn it guards should be judged together as one working unit.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 837.5,
+     "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 836.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says a piece can look passive because it controls few squares, yet still have a useful role.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 837.5,
+     "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 836.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "moments": [
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says b3 weakens the long diagonal, and c5 is the reason it is bad, leaving the knight with no good squares.",
+     "moves": [
+      "b3",
+      "c5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      "knight"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1167.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1165.3
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the usual White setup is Nf3 and then Bf5, a standard King's Indian pressure idea.",
+     "moves": [
+      "Nf3",
+      "Bf5"
+     ],
+     "squares": [],
+     "pieces": [
+      "knight",
+      "bishop"
+     ],
+     "boardCheck": "unreadable",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1167.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1165.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says if White blocks with e4, Nxe4 and then Bxa1 leaves Black up the exchange.",
+     "moves": [
+      "e4",
+      "Nxe4",
+      "Bxa1"
+     ],
+     "squares": [
+      "e4",
+      "a1"
+     ],
+     "pieces": [
+      "knight",
+      "bishop"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1167.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1165.3
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Says modern theory calls for Rd1, which not many players know, and Black is supposed to take the pawn.",
+     "moves": [
+      "Rd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [
+      "rook"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1197.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 53,
+     "t": 1198.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says dxc5 is a fairly non-threatening line for White.",
+     "moves": [
+      "dxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      "pawn"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1197.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 53,
+     "t": 1198.3
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says after Rd1 Black is supposed to take the pawn, and White then tries to win it back.",
+     "moves": [
+      "Rd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [
+      "rook"
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1197.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 53,
+     "t": 1198.3
+    }
+   ]
+  }
+ ]
+}

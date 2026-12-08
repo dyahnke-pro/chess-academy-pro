@@ -1,0 +1,111 @@
+{
+ "moments": [
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says Alekhine played this position in 1922, and the main game continued with Qc2, still one of White's most popular moves.",
+     "moves": [
+      "Qc2"
+     ],
+     "squares": [],
+     "pieces": [
+      "queen"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1087.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 53,
+     "t": 1099.3
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says a 1922 player's top recommendation is exd4, Nxd4 and then Nb6, a knight move that is very rare in the King's Indian.",
+     "moves": [
+      "exd4",
+      "Nxd4",
+      "Nb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      "knight"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1087.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 53,
+     "t": 1099.3
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says Alekhine saw the danger and played Qd3, but most players go with b3, which he calls a serious mistake.",
+     "moves": [
+      "Qd3",
+      "b3"
+     ],
+     "squares": [],
+     "pieces": [
+      "queen"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1137.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 1132.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Asks the viewer to find why b3 is a serious mistake, noting that several strong players have played it.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [],
+     "pieces": [
+      "pawn"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1137.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 1132.3
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says the top game in the database for this line is Nakamura against the streamer in bullet.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1137.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 1132.3
+    }
+   ]
+  }
+ ]
+}

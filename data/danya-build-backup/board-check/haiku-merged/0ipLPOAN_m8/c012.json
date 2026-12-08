@@ -1,0 +1,148 @@
+{
+ "moments": [
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says Bd3 means the c2 pawn is protected.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/3NP1P1/r2b4/r1p2PBK/2R5 w - - 4 36",
+     "boardT": 617.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/3NP1P1/r2b4/r1p2PBK/2R5 w - - 4 34",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 619.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Ra1 is a seriously inaccurate move, so it will not be played.",
+     "moves": [
+      "Ra1"
+     ],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/3NP1P1/r2b4/r1p2PBK/2R5 w - - 4 36",
+     "boardT": 617.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/3NP1P1/r2b4/r1p2PBK/2R5 w - - 4 34",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 619.0
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": []
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says the knight on b5 was simply blundered, so the question is moot.",
+     "moves": [
+      "Bxb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p3p/1b1P2pP/4P1P1/r7/r1p2PBK/2R5 w - - 0 37",
+     "boardT": 622.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/3NP1P1/r2b4/r1p2PBK/2R5 w - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 627.0
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says he expects White to resign the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/4pp2/3p3p/1b1P2pP/4P1P1/r4P2/r1p3BK/2R5 b - - 0 37",
+     "boardT": 632.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4P1P1/r2b1P2/r1p3BK/2R5 w - - 1 36",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 70,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 630.2
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Starts a sentence about the opponent not taking, which is cut off.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "ok",
+     "kindWas": "other",
+     "sub": "fragment",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4P1P1/r2b1P2/r1p3BK/2R5 w - - 1 38",
+     "boardT": 632.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4P1P1/r2b1P2/r1p3BK/2R5 w - - 1 36",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 70,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 633.0
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": []
+  }
+ ]
+}

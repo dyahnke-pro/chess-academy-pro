@@ -1,0 +1,141 @@
+{
+ "moments": [
+  {
+   "i": 78,
+   "ideas": []
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says he is trying to checkmate White on h4.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/2R5/p4qp1/Pb2p2p/4P3/1p1p1P2/1P1Nn1P1/4Q2K w - - 4 46",
+     "boardT": 527.5,
+     "fen": "6k1/8/p3q1p1/Pb2p2p/4P3/1p1p1P2/1P1Nn1P1/2R1Q2K w - - 2 45",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 88,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 531.2
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Says his knight on e2 is restricting White's queen.",
+     "moves": [
+      "Ne2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e2"
+      }
+     ],
+     "fenBank": "6k1/2R5/p4qp1/Pb2p2p/4P3/1p1p1P2/1P1NnQP1/7K b - - 5 46",
+     "boardT": 542.5,
+     "fen": "6k1/2R5/p4qp1/Pb2p2p/4P3/1p1p1P2/1P1NnQP1/7K b - - 5 46",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 91,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 540.1
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says the mating idea White seems to have is not actually a threat.",
+     "moves": [
+      "Qf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/2R5/p4qp1/Pb2p2p/4P3/1p1p1P2/1P1NnQP1/7K b - - 5 46",
+     "boardT": 532.5,
+     "fen": "6k1/2R5/p4qp1/Pb2p2p/4P3/1p1p1P2/1P1NnQP1/7K b - - 5 46",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 90,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qf2",
+     "t": 540.1
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Nd4 brings his knight into play.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "6k1/2R5/p4qp1/Pb2p2p/3nP3/1p1p1P2/1P1N1QP1/7K w - - 6 47",
+     "boardT": 547.5,
+     "fen": "6k1/2R5/p4qp1/Pb2p2p/3nP3/1p1p1P2/1P1N1QP1/7K w - - 6 47",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 91,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nd4",
+     "t": 549.0
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": []
+  },
+  {
+   "i": 83,
+   "ideas": []
+  }
+ ]
+}

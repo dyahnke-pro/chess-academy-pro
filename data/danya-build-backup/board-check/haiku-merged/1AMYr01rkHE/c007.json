@@ -1,0 +1,197 @@
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says he first wants his pieces properly placed before the d-pawn plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1bk1/3r3p/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P1R1PPK/R1Q5 b - - 3 26",
+     "boardT": 367.5,
+     "fen": "3r1bk1/3r3p/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P1R1PPK/R1Q5 b - - 3 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 368.0
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says ...Nf7 opens up the rook so the rooks can add pressure.",
+     "moves": [
+      "Nf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "3r1bk1/3r1n1p/p1p1qpp1/Pb2p3/2pPP3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 4 27",
+     "boardT": 367.5,
+     "fen": "3r1bk1/3r1n1p/p1p1qpp1/Pb2p3/2pPP3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 4 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nf7",
+     "t": 372.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "Says the pieces now stand on better squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1bk1/3r1n1p/p1p1qpp1/Pb2p3/2pPP3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 4 27",
+     "boardT": 372.5,
+     "fen": "3r1bk1/3r1n1p/p1p1qpp1/Pb2p3/2pPP3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 4 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 372.2
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says White opens the centre with dxe5, and asks which recapture to make.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1bk1/3r1n1p/p1p1qpp1/Pb2P3/2p1P3/1pP1BNNP/1P1R1PPK/R1Q5 b - - 0 27",
+     "boardT": 372.5,
+     "fen": "3r1bk1/3r1n1p/p1p1qpp1/Pb2P3/2p1P3/1pP1BNNP/1P1R1PPK/R1Q5 b - - 0 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "dxe5",
+     "t": 381.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Black should recapture with the pawn rather than the knight, which is very important.",
+     "moves": [
+      "fxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1bk1/3r1n1p/p1p1qpp1/Pb2P3/2p1P3/1pP1BNNP/1P1R1PPK/R1Q5 b - - 0 27",
+     "boardT": 382.5,
+     "fen": "3r1bk1/3r1n1p/p1p1qpp1/Pb2P3/2p1P3/1pP1BNNP/1P1R1PPK/R1Q5 b - - 0 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 381.0
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says a knight recapture on e5 would have weakened Black, though he does not finish the point.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "3r1bk1/3r1n1p/p1p1q1p1/Pb2p3/2p1P3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 0 28",
+     "boardT": 387.5,
+     "fen": "3r1bk1/3r1n1p/p1p1q1p1/Pb2p3/2p1P3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 0 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 389.5,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the d4 square is now the key, and that Black takes the rook.",
+     "moves": [
+      "Rxd2"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1bk1/3r1n1p/pBp1q1p1/Pb2p3/2p1P3/1pP2NNP/1P1R1PPK/R1Q5 b - - 1 28",
+     "boardT": 392.5,
+     "fen": "3r1bk1/3r1n1p/pBp1q1p1/Pb2p3/2p1P3/1pP2NNP/1P1R1PPK/R1Q5 b - - 1 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Rxd2",
+     "t": 392.8
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": []
+  }
+ ]
+}

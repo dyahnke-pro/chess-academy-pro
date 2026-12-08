@@ -1,0 +1,168 @@
+{
+ "moments": [
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says steady pressure is how blunders come, and that White got lucky this time.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "2k5/1pprb3/4p1r1/2P1N2p/3PR1p1/7P/P5PK/1R6 b - - 1 41",
+     "boardT": 962.5,
+     "fen": "2k5/1pprb3/4p1r1/2P1N2p/3PR1p1/7P/P5PK/1R6 b - - 1 41",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 81,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 963.5
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": []
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Says the opponent missed a fork, probably because they expected the knight to go to a5.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "2k5/1pprb3/4p1r1/2P1N2p/3PR3/6pP/P5P1/1R4K1 b - - 1 42",
+     "boardT": 992.5,
+     "fen": "2k5/1pprb3/4p1r1/2P1N2p/3PR3/6pP/P5P1/1R4K1 b - - 1 42",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 83,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 994.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says a common source of blunders is that the last move looked obvious to the player who made it, but not to the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2k5/1pprb3/4p1r1/2P1N2p/3PR3/6pP/P5P1/1R4K1 b - - 1 42",
+     "boardT": 992.5,
+     "fen": "2k5/1pprb3/4p1r1/2P1N2p/3PR3/6pP/P5P1/1R4K1 b - - 1 42",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 83,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 994.8
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": []
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says the opponent may have thought the knight was heading to a5, and so did not see the knight on d7.",
+     "moves": [
+      "Nxd7"
+     ],
+     "squares": [
+      "d7",
+      "a5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d7"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "2k5/1ppNb3/4pr2/2P4p/3PR3/6pP/P5P1/1R4K1 b - - 0 43",
+     "boardT": 1017.5,
+     "fen": "2k5/1ppNb3/4pr2/2P4p/3PR3/6pP/P5P1/1R4K1 b - - 0 43",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 84,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nxd7",
+     "t": 1020.0
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says another pawn could be grabbed, but he does not want to let the rook become active.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/1ppkb3/4pr2/2P4p/3PR3/6pP/P5P1/1R4K1 w - - 0 44",
+     "boardT": 1022.5,
+     "fen": "8/1ppkb3/4pr2/2P4p/3PR3/6pP/P5P1/1R4K1 w - - 0 44",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 86,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1024.8
+    }
+   ]
+  }
+ ]
+}

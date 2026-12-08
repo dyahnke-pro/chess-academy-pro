@@ -1,0 +1,258 @@
+{
+ "moments": [
+  {
+   "i": 147,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Qf6+ is a check that drives the Black king toward the edge.",
+     "moves": [
+      "Qf6+"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "queen",
+       "color": "white",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "3r3r/p7/1k3Q2/3B4/2p3p1/2N3P1/PPP5/6K1 b - - 2 28",
+     "boardT": 2747.5,
+     "fen": "3r3r/p7/5Q2/2kB4/2p3p1/2N3P1/PPP5/6K1 w - - 3 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2745.0
+    }
+   ]
+  },
+  {
+   "i": 148,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When hunting a king, aim for the fastest mate and do not get bogged down.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r3r/p7/5Q2/2kB4/2p3p1/2N3P1/PPP5/6K1 w - - 3 29",
+     "boardT": 2757.5,
+     "fen": "3r3r/p7/5Q2/2kB4/2p3p1/2N3P1/PPP5/6K1 w - - 3 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2756.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Qc6 is the next check in the hunt.",
+     "moves": [
+      "Qc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "3r3r/p7/5Q2/2kB4/2p3p1/2N3P1/PPP5/6K1 w - - 3 29",
+     "boardT": 2757.5,
+     "fen": "3r3r/p7/5Q2/2kB4/2p3p1/2N3P1/PPP5/6K1 w - - 3 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2756.5
+    }
+   ]
+  },
+  {
+   "i": 149,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White keeps checking until the mate arrives.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r3r/p7/2Q5/2kB4/2p3p1/2N3P1/PPP5/6K1 b - - 4 29",
+     "boardT": 2767.5,
+     "fen": "3r3r/p7/2Q5/2kB4/2p3p1/2N3P1/PPP5/6K1 b - - 4 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2767.5
+    }
+   ]
+  },
+  {
+   "i": 150,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Nb5+ is the first check that comes to mind, and Black's king walks into the net.",
+     "moves": [
+      "Nb5+"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "knight",
+       "color": "white",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "3r3r/p7/2Q5/1N1B4/2pk2p1/6P1/PPP5/6K1 b - - 6 30",
+     "boardT": 2767.5,
+     "fen": "3r3r/p7/2Q5/2kB4/2p3p1/2N3P1/PPP5/6K1 b - - 4 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2772.0
+    }
+   ]
+  },
+  {
+   "i": 151,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Qe6 is checkmate against the king on e5.",
+     "moves": [
+      "Qe6#"
+     ],
+     "squares": [
+      "e6",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "queen",
+       "color": "white",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "3r3r/p7/4Q3/1N1Bk3/2p3p1/6P1/PPP5/6K1 b - - 8 31",
+     "boardT": 2792.5,
+     "fen": "3r3r/p7/8/1N1B4/2p3p1/4Q1P1/PkP5/6K1 w - - 0 34",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r3r/p7/2Q5/1N1B4/2pk2p1/6P1/PPP5/6K1 b - - 6 30",
+     "boardLine": [
+      "Ke3",
+      "Qc5+",
+      "Kd2",
+      "Qd4+",
+      "Kc1",
+      "Qe3+",
+      "Kxb2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2789.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qc1 with Nc3 would also be a pretty mate.",
+     "moves": [
+      "Qc1"
+     ],
+     "squares": [
+      "c1",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "3r3r/p7/4Q3/1N1Bk3/2p3p1/6P1/PPP5/6K1 b - - 8 31",
+     "boardT": 2792.5,
+     "fen": "3r3r/p7/8/1N1B4/2p3p1/4Q1P1/PkP5/6K1 w - - 0 34",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r3r/p7/2Q5/1N1B4/2pk2p1/6P1/PPP5/6K1 b - - 6 30",
+     "boardLine": [
+      "Ke3",
+      "Qc5+",
+      "Kd2",
+      "Qd4+",
+      "Kc1",
+      "Qe3+",
+      "Kxb2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2789.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says he had planned a check sequence, Qc5 and then Qd4, before the mate came.",
+     "moves": [
+      "Qc5+",
+      "Qd4+"
+     ],
+     "squares": [
+      "c5",
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3r3r/p7/4Q3/1N1Bk3/2p3p1/6P1/PPP5/6K1 b - - 8 31",
+     "boardT": 2787.5,
+     "fen": "3r3r/p7/8/1N1B4/2pQ2p1/6P1/PPP5/2k3K1 w - - 11 33",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r3r/p7/2Q5/1N1B4/2pk2p1/6P1/PPP5/6K1 b - - 6 30",
+     "boardLine": [
+      "Ke3",
+      "Qc5+",
+      "Kd2",
+      "Qd4+",
+      "Kc1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2789.1
+    }
+   ]
+  }
+ ]
+}

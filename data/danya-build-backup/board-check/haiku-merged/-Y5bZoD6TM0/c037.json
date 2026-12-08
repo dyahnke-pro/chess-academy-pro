@@ -1,0 +1,203 @@
+{
+ "moments": [
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After Bg4 the d4 pawn suddenly hangs, which is why the bishop move is nasty.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 2 7",
+     "boardT": 2437.5,
+     "fen": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2440.0
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Taking on e5 would be a boring move that leads to mass exchanges.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 2 7",
+     "boardT": 2437.5,
+     "fen": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2440.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Instead of d4, White has options: push d3, or keep options open with another move.",
+     "moves": [
+      "d3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 2 7",
+     "boardT": 2437.5,
+     "fen": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NP1/PPPP1PBP/R1BQ1RK1 w kq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2440.0
+    }
+   ]
+  },
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White's h3 is played to prepare the next move.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 b kq - 0 7",
+     "boardT": 2452.5,
+     "fen": "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 b kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "h3",
+     "t": 2455.5
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He notes Black's h6 and is about to move on.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/ppp1bpp1/2npbn1p/4p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 w kq - 0 8",
+     "boardT": 2457.5,
+     "fen": "r2qk2r/ppp1bpp1/2npbn1p/4p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 w kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2458.5
+    }
+   ]
+  },
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "d4 should work well because it threatens a fork.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/ppp1bpp1/2npbn1p/4p3/3PP3/2N2NPP/PPP2PB1/R1BQ1RK1 b kq - 0 8",
+     "boardT": 2457.5,
+     "fen": "r2qk2r/ppp1bpp1/2npbn1p/4p3/3PP3/2N2NPP/PPP2PB1/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d4",
+     "t": 2461.5
+    }
+   ]
+  },
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "He says the recapture on d4 essentially compels a response.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/ppp1bpp1/2npbn1p/8/3NP3/2N3PP/PPP2PB1/R1BQ1RK1 b kq - 0 9",
+     "boardT": 2462.5,
+     "fen": "r2qk2r/ppp1bpp1/2npbn1p/8/3NP3/2N3PP/PPP2PB1/R1BQ1RK1 b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nxd4",
+     "t": 2464.5
+    }
+   ]
+  },
+  {
+   "i": 111,
+   "ideas": []
+  }
+ ]
+}

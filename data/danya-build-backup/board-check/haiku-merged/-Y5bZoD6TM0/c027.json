@@ -1,0 +1,215 @@
+{
+ "moments": [
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says White can keep dynamic equality with the correct move, though it is far from easy.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1802.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1803.3
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says long castling takes the king out of the checking zone of Black's queen.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1802.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1803.3
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says after f5, White still has Qg5 and is totally fine.",
+     "moves": [
+      "f5",
+      "Qg5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1802.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1803.3
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says after Qb4, White can stabilise with Nc3.",
+     "moves": [
+      "Qb4",
+      "Nc3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1802.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1803.3
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says a6 will not trap the bishop, since it can capture on c4.",
+     "moves": [
+      "a6",
+      "Bxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1847.5,
+     "fen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N3/3P1Q2/PPP2PPP/R3K2R b KQ - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1836.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says the position is extremely complicated and unclear.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1827.5,
+     "fen": "r1b2rk1/1p4pp/pn2p3/1B3pQ1/1qp5/2NP4/PPP2PPP/2KR3R w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardLine": [
+      "O-O-O",
+      "f5",
+      "Qg5",
+      "Qb4",
+      "Nc3",
+      "a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1836.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Black can capture on d3 and then push e5 to open the light-squared bishop.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1827.5,
+     "fen": "r1b2rk1/1p4pp/pn2p3/1B3pQ1/1qp5/2NP4/PPP2PPP/2KR3R w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardLine": [
+      "O-O-O",
+      "f5",
+      "Qg5",
+      "Qb4",
+      "Nc3",
+      "a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1836.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White collapses with Qf3 in the game, allowing immediate devastation after Qb4 check.",
+     "moves": [
+      "Qf3",
+      "Qb4+"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+     "boardT": 1827.5,
+     "fen": "r1b2rk1/1p4pp/pn2p3/1B3pQ1/1qp5/2NP4/PPP2PPP/2KR3R w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+     "boardLine": [
+      "O-O-O",
+      "f5",
+      "Qg5",
+      "Qb4",
+      "Nc3",
+      "a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1836.6
+    }
+   ]
+  }
+ ]
+}

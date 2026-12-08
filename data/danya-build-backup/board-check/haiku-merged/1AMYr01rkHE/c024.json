@@ -1,0 +1,184 @@
+{
+ "moments": [
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says the Black c5 pawn is weak, and White can pick it off with the bishop to e3.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3",
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 987.5,
+     "fen": "r2q1rk1/p3n1bp/bpp2pp1/2p1p3/2N1P3/2PP1N1P/PP3PP1/R1BQR1K1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 989.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says a rook move to f8 would let White counterattack the c5 pawn with Be3, which is hard to meet.",
+     "moves": [
+      "Rf8",
+      "Be3"
+     ],
+     "squares": [
+      "f8",
+      "e3",
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 987.5,
+     "fen": "r2q1rk1/p3n1bp/bpp2pp1/2p1p3/2N1P3/2PP1N1P/PP3PP1/R1BQR1K1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 989.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says he underestimated these ideas and the position became very complicated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 987.5,
+     "fen": "r2q1rk1/p3n1bp/bpp2pp1/2p1p3/2N1P3/2PP1N1P/PP3PP1/R1BQR1K1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 989.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says after a5 White can answer with queen b3, creating new possibilities.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 987.5,
+     "fen": "r2q1rk1/p3n1bp/bpp2pp1/2p1p3/2N1P3/2PP1N1P/PP3PP1/R1BQR1K1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 989.8
+    }
+   ]
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black's b4 would be met by cxb4, so he chose queen e6 instead.",
+     "moves": [
+      "b4",
+      "Qe6"
+     ],
+     "squares": [
+      "b4",
+      "b3",
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1017.5,
+     "fen": "r4rk1/p2qn1bp/b1p2pp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1020.4
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says White then has the simple queen b3 check.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1017.5,
+     "fen": "r4rk1/p2qn1bp/b1p2pp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1020.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says some viewers may think a trade here is acceptable.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1017.5,
+     "fen": "r4rk1/p2qn1bp/b1p2pp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1020.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "moments": [
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Expects White to recapture with the knight, Nxe5.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/4pn2/1Bp1N1B1/8/2NP4/PPP2PPP/R2QK2R b KQkq - 0 8",
+     "boardT": 287.5,
+     "fen": "r1bqk2r/pp1nbppp/4pn2/1Bp1N1B1/8/2NP4/PPP2PPP/R2QK2R b KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nxe5",
+     "t": 292.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Says a6 to chase the bishop is tempting, but a more elegant option exists.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/4pn2/1Bp1N1B1/8/2NP4/PPP2PPP/R2QK2R b KQkq - 0 8",
+     "boardT": 292.5,
+     "fen": "r1bqk2r/pp1nbppp/4pn2/1Bp1N1B1/8/2NP4/PPP2PPP/R2QK2R b KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 292.6
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says castling kingside ends the pin and does a second useful job.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1nbppp/4pn2/1Bp1N1B1/8/2NP4/PPP2PPP/R2QK2R w KQ - 1 9",
+     "boardT": 307.5,
+     "fen": "r1bq1rk1/pp1nbppp/4pn2/1Bp1N1B1/8/2NP4/PPP2PPP/R2QK2R w KQ - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 303.1
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says Black now threatens to take the knight on e5.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1Nbppp/4pn2/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R b KQ - 0 9",
+     "boardT": 317.5,
+     "fen": "r1bq1rk1/pp1Nbppp/4pn2/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R b KQ - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 315.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Black can recapture with the bishop or the knight and both are fine.",
+     "moves": [
+      "Bxd7",
+      "Nxd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1Nbppp/4pn2/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R b KQ - 0 9",
+     "boardT": 317.5,
+     "fen": "r1bq1rk1/pp1Nbppp/4pn2/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R b KQ - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 315.9
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says recapturing with the knight could be ingenious, keeping the bishop as a later target.",
+     "moves": [
+      "Nxd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1Nbppp/4pn2/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R b KQ - 0 9",
+     "boardT": 317.5,
+     "fen": "r1bq1rk1/pp1Nbppp/4pn2/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R b KQ - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 315.9
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Says a good bishop versus bad knight scenario may arise if White takes on d7.",
+     "moves": [],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1Nbppp/4pn2/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R b KQ - 0 9",
+     "boardT": 317.5,
+     "fen": "r1bq1rk1/pp1Nbppp/4pn2/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R b KQ - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 315.9
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says White's Nxd7 was forced by Black's threat to take the knight on e5.",
+     "moves": [
+      "Nxd7",
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/pp1Nbppp/4pn2/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R b KQ - 0 9",
+     "boardT": 317.5,
+     "fen": "r1bq1rk1/pp1Nbppp/4pn2/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R b KQ - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 315.9
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Bxd7 and Nxd7 are both viable, but his instinct favours Nxd7.",
+     "moves": [
+      "Bxd7",
+      "Nxd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1Nbppp/4pn2/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R b KQ - 0 9",
+     "boardT": 332.5,
+     "fen": "r1bq1rk1/pp1Nbppp/4pn2/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R b KQ - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117872337411",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 334.7
+    }
+   ]
+  }
+ ]
+}

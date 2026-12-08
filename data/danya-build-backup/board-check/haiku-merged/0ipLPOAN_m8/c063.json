@@ -1,0 +1,104 @@
+{
+ "moments": [
+  {
+   "i": 284,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says the win came from tying down the opponent's defenders.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3357.5,
+     "fen": "6k1/p4p1p/1p2p1p1/3p4/1b1P1PP1/r3P3/P3K2P/2N2R2 b - - 2 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 67,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3363.3
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "Says Black activated the last piece that was still undeveloped.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3357.5,
+     "fen": "6k1/p4p1p/1p2p1p1/3p4/1b1P1PP1/r3P3/P3K2P/2N2R2 b - - 2 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 67,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3363.3
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Says simple logical thinking eliminates the final defender.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3357.5,
+     "fen": "6k1/p4p1p/1p2p1p1/3p4/1b1P1PP1/r3P3/P3K2P/2N2R2 b - - 2 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 67,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3363.3
+    }
+   ]
+  },
+  {
+   "i": 285,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Mentions the Lupo cheating scandal.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3397.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 3397.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says the real goal is self-directed improvement at chess.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardT": 3397.5,
+     "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 3397.8
+    }
+   ]
+  }
+ ]
+}

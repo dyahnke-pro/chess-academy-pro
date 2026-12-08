@@ -1,0 +1,78 @@
+{
+ "moments": [
+  {
+   "i": 84,
+   "ideas": []
+  },
+  {
+   "i": 85,
+   "ideas": []
+  },
+  {
+   "i": 86,
+   "ideas": []
+  },
+  {
+   "i": 87,
+   "ideas": []
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Rb7 is another really good move by White.",
+     "moves": [
+      "Rb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "8/1R6/p4q1k/Pb2p1pp/3nP3/1p1pQP2/1P1N2P1/7K b - - 1 50",
+     "boardT": 562.5,
+     "fen": "8/1R6/p4q1k/Pb2p1pp/3nP3/1p1pQP2/1P1N2P1/7K b - - 1 50",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 98,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rb7",
+     "t": 566.7
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the opponent might be beating him here.",
+     "moves": [
+      "Qf4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/1R6/p6k/Pb2p1pp/3nPq2/1p1pQP2/1P1N2P1/7K w - - 2 51",
+     "boardT": 572.5,
+     "fen": "8/1R6/p6k/Pb2p1pp/3nPq2/1p1pQP2/1P1N2P1/7K w - - 2 51",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 99,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Qf4",
+     "t": 571.0
+    }
+   ]
+  }
+ ]
+}

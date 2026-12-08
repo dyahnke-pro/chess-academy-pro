@@ -1,0 +1,212 @@
+{
+ "moments": [
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says he cannot fully explain the position, given the level he wants to play at.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R1Q1R1K1 b - - 2 18",
+     "boardT": 277.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R1Q1R1K1 b - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 277.2
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says ...b3 chases White's knight away.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/3PP3/1pP1BN1P/1PN2PP1/R1Q1R1K1 w - - 0 19",
+     "boardT": 277.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/3PP3/1pP1BN1P/1PN2PP1/R1Q1R1K1 w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "b3",
+     "t": 282.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the next step is to dig a small hole for the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/3PP3/1pP1BN1P/1PN2PP1/R1Q1R1K1 w - - 0 19",
+     "boardT": 282.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/3PP3/1pP1BN1P/1PN2PP1/R1Q1R1K1 w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 282.5
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": []
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says ...c4 buries White's knight on a3, which is the reason for the move.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4",
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/NpP1BN1P/1P3PP1/R1Q1R1K1 w - - 0 20",
+     "boardT": 297.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/NpP1BN1P/1P3PP1/R1Q1R1K1 w - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 295.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the opponent is really good, so he has to speed up a little.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/NpP1BN1P/1P3PP1/R1Q1R1K1 w - - 0 20",
+     "boardT": 297.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/NpP1BN1P/1P3PP1/R1Q1R1K1 w - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 295.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the bottom line is that Black still wants to play on the d-file.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/NpP1BN1P/1P3PP1/R1Q1R1K1 w - - 0 20",
+     "boardT": 297.5,
+     "fen": "r5k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/NpP1BN1P/1P3PP1/R1Q1R1K1 w - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 295.2
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Nb1 is a very good move to unbury the knight, but Black will be fine.",
+     "moves": [
+      "Nb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/1pP1BN1P/1P3PP1/RNQ1R1K1 w - - 2 21",
+     "boardT": 307.5,
+     "fen": "3r2k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/1pP1BN1P/1P3PP1/RNQ1R1K1 w - - 2 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 308.5
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says ...Bb5 improves the bishop onto a square a pawn defends.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5",
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/p2rn1bp/2p1qpp1/Pb2p3/2pPP3/1pP1BN1P/1P1N1PP1/R1Q1R1K1 w - - 4 22",
+     "boardT": 312.5,
+     "fen": "3r2k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/1pP1BN1P/1P3PP1/RNQ1R1K1 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 317.5
+    }
+   ]
+  }
+ ]
+}

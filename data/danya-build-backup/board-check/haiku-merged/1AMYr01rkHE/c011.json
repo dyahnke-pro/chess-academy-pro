@@ -1,0 +1,114 @@
+{
+ "moments": [
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says he is getting nervous himself.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/8/pB2q1p1/Pbp1p1np/2P1Pb2/1p1p1P1P/1P1N2P1/R3Q2K b - - 0 42",
+     "boardT": 497.5,
+     "fen": "6k1/8/pB2q1p1/Pbp1p1np/2P1Pb2/1p1p1P1P/1P1N2P1/R3Q2K b - - 0 42",
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
+     "boardTop": 63,
+     "t": 496.4
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": []
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black is going to sacrifice on h3.",
+     "moves": [],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/8/pB4p1/P1p1p1np/2q1Pb2/1p1p1P1P/1P1N2P1/R3Q2K b - - 1 44",
+     "boardT": 502.5,
+     "fen": "6k1/8/pB4p1/P1p1p1np/2q1Pb2/1p1p1P1P/1P1N2P1/R3Q2K b - - 1 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
+     "boardTop": 63,
+     "t": 500.5
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Mentions the Russian players, without further explanation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment",
+     "fenBank": "6k1/8/p3q1p1/P1B1p1np/2b1Pb2/1p1p1P1P/1P1N2P1/R3Q2K b - - 0 41",
+     "boardT": 502.5,
+     "fen": "6k1/8/p3q1p1/P1B1p1np/2b1Pb2/1p1p1P1P/1P1N2P1/R3Q2K b - - 0 41",
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
+     "boardTop": 63,
+     "t": 503.8
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says those players are extremely good.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/8/p3q1p1/P1B1p1np/2p1Pb2/1p1p1P1P/1P1N2P1/R3Q2K b - - 1 46",
+     "boardT": 502.5,
+     "fen": "6k1/8/p3q1p1/P1B1p1np/2p1Pb2/1p1p1P1P/1P1N2P1/R3Q2K b - - 1 46",
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
+     "boardTop": 63,
+     "t": 504.8
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Returns to the Russian players and repeats that they are very strong.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment",
+     "fenBank": "6k1/8/p3q1p1/PbB1p1np/4Pb2/1p1p1P1P/1P1N2P1/R3Q2K w - - 1 42",
+     "boardT": 507.5,
+     "fen": "6k1/8/p3q1p1/PbB1p1np/4Pb2/1p1p1P1P/1P1N2P1/R3Q2K w - - 1 42",
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
+     "boardTop": 63,
+     "t": 507.6
+    }
+   ]
+  }
+ ]
+}

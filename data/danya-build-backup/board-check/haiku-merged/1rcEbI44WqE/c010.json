@@ -1,0 +1,211 @@
+{
+ "moments": [
+  {
+   "i": 51,
+   "ideas": []
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says taking with the knight may have been a mistake, because the e6 pawn is now a target.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "1nkr3r/1pp1b1pp/2b1p3/2P1N3/3P4/4BB1P/P4KP1/1R2R3 b - - 0 26",
+     "boardT": 747.5,
+     "fen": "1nkr3r/1pp1b1pp/2b1p3/2P1N3/3P4/4BB1P/P4KP1/1R2R3 b - - 0 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 747.5
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Notes Black's rook move to f8, and says he wants to get out of this pin.",
+     "moves": [
+      "Rhf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "1nkr1r2/1pp1b1pp/2b1p3/2P1N3/3P4/4BB1P/P4KP1/1R2R3 w - - 1 27",
+     "boardT": 757.5,
+     "fen": "1nkr1r2/1pp1b1pp/2b1p3/2P1N3/3P4/4BB1P/P4KP1/1R2R3 w - - 1 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 757.5
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he has to speed up, because the opponent is a very strong player and time is short.",
+     "moves": [
+      "Kg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g3"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "clock",
+     "fenBank": "1nkr1r2/1pp1b1pp/2b1p3/2P1N3/3P4/4BBKP/P5P1/1R2R3 b - - 2 27",
+     "boardT": 767.5,
+     "fen": "1nkr1r2/1pp1b1pp/2b1p3/2P1N3/3P4/4BBKP/P5P1/1R2R3 b - - 2 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 765.8
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "Says recapturing with the knight keeps the pawn structure intact and avoids isolated pawns.",
+     "moves": [
+      "Bxf3",
+      "Nxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "1nkr1r2/1pp1b1pp/4p3/2P5/3P4/4BNKP/P5P1/1R2R3 b - - 0 28",
+     "boardT": 767.5,
+     "fen": "1nkr1r2/1pp1b1pp/2b1p3/2P1N3/3P4/4BBKP/P5P1/1R2R3 b - - 2 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 774.0
+    },
+    {
+     "kind": "trade",
+     "about": "general",
+     "text": "Says giving up the knight's outpost is acceptable because of the structure it saves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1nkr1r2/1pp1b1pp/4p3/2P5/3P4/4BNKP/P5P1/1R2R3 b - - 0 28",
+     "boardT": 772.5,
+     "fen": "1nkr1r2/1pp1b1pp/4p3/2P5/3P4/4BNKP/P5P1/1R2R3 b - - 0 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 774.0
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black's rook is mastering the e6 pawn, so White should drop its bishop back and try.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "2kr1r2/1pp1b1pp/2n1p3/2P5/3P4/4BNKP/P5P1/1R2R3 w - - 1 29",
+     "boardT": 777.5,
+     "fen": "2kr1r2/1pp1b1pp/2n1p3/2P5/3P4/4BNKP/P5P1/1R2R3 w - - 1 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "22017609559",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nc6",
+     "t": 781.2
+    }
+   ]
+  }
+ ]
+}

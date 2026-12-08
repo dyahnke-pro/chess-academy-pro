@@ -1,0 +1,100 @@
+{
+ "moments": [
+  {
+   "i": 147,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The higher the rating, the more complicated this gets; you must engage fully with the position against strong players.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1722.5,
+     "fen": "6k1/8/p3q1p1/Pb2p2p/4Pn2/1p1p1P2/1P1N2P1/2R1Q2K b - - 1 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1724.1
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's b5 created a weakness he did not realize would cost him.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1722.5,
+     "fen": "6k1/8/p3q1p1/Pb2p2p/4Pn2/1p1p1P2/1P1N2P1/2R1Q2K b - - 1 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1724.1
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He makes mistakes too, though his are more subtle.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1722.5,
+     "fen": "6k1/8/p3q1p1/Pb2p2p/4Pn2/1p1p1P2/1P1N2P1/2R1Q2K b - - 1 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1724.1
+    }
+   ]
+  },
+  {
+   "i": 148,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He makes the same kinds of misjudgments as the viewers, so nobody should be put on a pedestal.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+     "boardT": 1752.5,
+     "fen": "r4rk1/p2qn1bp/b1p2pp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5987341761",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1754.7
+    }
+   ]
+  }
+ ]
+}

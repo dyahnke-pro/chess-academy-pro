@@ -1,0 +1,113 @@
+{
+ "moments": [
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Ra1 is a decent move that changes little, since Black will be fine in the endgame.",
+     "moves": [
+      "Ra1"
+     ],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [
+      "rook"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1487.5,
+     "fen": "r4rk1/4ppb1/3p3p/qb1P2pP/4P1P1/2pN4/P1Q2PB1/R3R1K1 b - - 1 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1495.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Qd4 looks logical with a development lead, but Black can castle and White is a pawn down, so the initiative fizzles.",
+     "moves": [
+      "Qd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      "queen"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1482.5,
+     "fen": "r4rk1/4ppb1/3p3p/1b1P2pP/q3P1P1/2pN4/P1Q2PB1/R3R1K1 w - - 2 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 52,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1495.5
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says after Qxe7 Kxe7, Nd5 check comes out of nowhere, exploiting Black's lack of development.",
+     "moves": [
+      "Qxe7",
+      "Kxe7"
+     ],
+     "squares": [
+      "e7",
+      "d5"
+     ],
+     "pieces": [
+      "queen",
+      "king"
+     ],
+     "checked": "fixed",
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1527.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 45,
+     "t": 1528.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says after the check on d5, Black's a8 rook cannot be protected, so Black cannot get two pieces for the rook, and Rxf7 picks it up if it moves.",
+     "moves": [
+      "Rxf7"
+     ],
+     "squares": [
+      "a8",
+      "f7"
+     ],
+     "pieces": [
+      "rook"
+     ],
+     "fenBank": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardT": 1527.5,
+     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 45,
+     "t": 1528.5
+    }
+   ]
+  }
+ ]
+}

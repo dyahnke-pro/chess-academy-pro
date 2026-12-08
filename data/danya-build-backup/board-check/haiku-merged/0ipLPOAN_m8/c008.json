@@ -1,0 +1,144 @@
+{
+ "moments": [
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Qa5 is one option, and there are other ways to play.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/4ppb1/3p2pp/qbpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 w - - 6 24",
+     "boardT": 452.5,
+     "fen": "r4rk1/4ppb1/3p2pp/qbpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 w - - 6 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 452.0
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Ra4 was another interesting option that could have been played as well.",
+     "moves": [
+      "Ra4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/4ppb1/3p2pp/1bpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 b - - 5 23",
+     "boardT": 452.5,
+     "fen": "r4rk1/4ppb1/3p2pp/qbpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 w - - 6 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 454.5
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Qa5 is a simple move that creates an idea in some situations.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/4ppb1/3p2pp/qbpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 w - - 6 24",
+     "boardT": 457.5,
+     "fen": "r4rk1/4ppb1/3p2pp/qbpP4/1p2PNP1/7P/PP1Q1PB1/R3R1K1 w - - 6 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 458.0
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": []
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black now steps on the gas with c4.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/4ppb1/3p2pp/qb1P4/1pp1PNPP/8/PP1Q1PB1/R3R1K1 w - - 0 25",
+     "boardT": 462.5,
+     "fen": "r4rk1/4ppb1/3p2pp/qb1P4/1pp1PNPP/8/PP1Q1PB1/R3R1K1 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 463.2
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Black could close up the kingside with g5, but it is not needed just yet.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r4rk1/4ppb1/3p2pp/qb1P3P/1pp1PNP1/8/PP1Q1PB1/R3R1K1 b - - 0 25",
+     "boardT": 467.5,
+     "fen": "r4rk1/4ppb1/3p2pp/qb1P3P/1pp1PNP1/8/PP1Q1PB1/R3R1K1 b - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138011978276",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 466.5
+    }
+   ]
+  }
+ ]
+}

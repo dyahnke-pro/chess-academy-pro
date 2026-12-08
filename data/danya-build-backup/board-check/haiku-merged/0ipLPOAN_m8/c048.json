@@ -1,0 +1,156 @@
+{
+ "moments": [
+  {
+   "i": 202,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black now has complete control of the game and wants to play b6.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "2rq1rk1/pp2ppbp/4b1p1/n2p4/3P4/2P1PNP1/P2B1PBP/R2Q1RK1 w - - 7 15",
+     "boardT": 2772.5,
+     "fen": "2rq1rk1/pp2ppbp/4b1p1/n2p4/3P4/2P1PNP1/P2B1PBP/R2Q1RK1 w - - 7 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2777.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "b6 is played so that the rook does not bother Black.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2rq1rk1/pp2ppbp/4b1p1/n2p4/3P4/2P1PNP1/P2B1PBP/R2Q1RK1 w - - 7 15",
+     "boardT": 2772.5,
+     "fen": "2rq1rk1/pp2ppbp/4b1p1/n2p4/3P4/2P1PNP1/P2B1PBP/R2Q1RK1 w - - 7 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2777.2
+    }
+   ]
+  },
+  {
+   "i": 203,
+   "ideas": []
+  },
+  {
+   "i": 204,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bf5 was also possible and probably more precise, and that move is not going anywhere.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "2rq1rk1/p3ppbp/1p2b1p1/n2p4/3P4/2P1PNP1/P2B1PBP/1R1Q1RK1 w - - 0 16",
+     "boardT": 2782.5,
+     "fen": "2rq1rk1/p3ppbp/1p2b1p1/n2p4/3P4/2P1PNP1/P2B1PBP/1R1Q1RK1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2785.8
+    }
+   ]
+  },
+  {
+   "i": 205,
+   "ideas": []
+  },
+  {
+   "i": 206,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The bishop on e6 has done its job, so it is time to optimise its placement.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "e6",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "2rq1rk1/p3ppbp/1p4p1/n2p1b2/3P4/2P1PNP1/P4PBP/1R1QBRK1 w - - 2 17",
+     "boardT": 2792.5,
+     "fen": "2rq1rk1/p3ppbp/1p4p1/n2p1b2/3P4/2P1PNP1/P4PBP/1R1QBRK1 w - - 2 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bf5",
+     "t": 2794.2
+    }
+   ]
+  },
+  {
+   "i": 207,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Coordinating the rooks with Qd7 is a good idea.",
+     "moves": [
+      "Qd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "2rq1rk1/p3ppbp/1p4p1/n2p1b2/3P4/2P1PNP1/P4PBP/2RQBRK1 b - - 3 17",
+     "boardT": 2797.5,
+     "fen": "2rq1rk1/p3ppbp/1p4p1/n2p1b2/3P4/2P1PNP1/P4PBP/2RQBRK1 b - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Qd7",
+     "t": 2799.2
+    }
+   ]
+  }
+ ]
+}

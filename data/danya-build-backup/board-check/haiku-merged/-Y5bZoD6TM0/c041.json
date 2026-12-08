@@ -1,0 +1,215 @@
+{
+ "moments": [
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Bg5 attacks the knight on f6, and trades on f5 likely follow.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "bishop",
+       "color": "white",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "2kr3r/pp2bp2/3pqn2/5QBp/2p5/2N3PP/PPP3BK/R4R2 b - - 3 18",
+     "boardT": 2647.5,
+     "fen": "2kr3r/pp2bp2/3pqn2/5QBp/2p5/2N3PP/PPP3BK/R4R2 b - - 3 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Bg5",
+     "t": 2654.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says Bg5 likely leads to a further gain of material.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5",
+      "f6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2kr3r/pp2bp2/3pqn2/5QBp/2p5/2N3PP/PPP3BK/R4R2 b - - 3 18",
+     "boardT": 2647.5,
+     "fen": "2kr3r/pp2bp2/3pqn2/5QBp/2p5/2N3PP/PPP3BK/R4R2 b - - 3 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Bg5",
+     "t": 2654.5
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says the opponent still tries the Ng4 check, but White can answer it simply.",
+     "moves": [
+      "Ng4+"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "knight",
+       "color": "black",
+       "square": "f6"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "2kr3r/pp2bp2/3pq3/5QBp/2p3n1/2N3PP/PPP3BK/R4R2 w - - 4 19",
+     "boardT": 2657.5,
+     "fen": "2kr3r/pp2bp2/3pq3/5QBp/2p3n1/2N3PP/PPP3BK/R4R2 w - - 4 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Ng4",
+     "t": 2662.5
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says White can take on g4 as long as g1 is not controlled.",
+     "moves": [
+      "hxg4"
+     ],
+     "squares": [
+      "g4",
+      "g1"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2kr3r/pp2bp2/3pq3/5QBp/2p3P1/2N3P1/PPP3BK/R4R2 b - - 0 19",
+     "boardT": 2667.5,
+     "fen": "2kr3r/pp2bp2/3pq3/5QBp/2p3P1/2N3P1/PPP3BK/R4R2 b - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2667.5
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": []
+  },
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says White does not need to take the queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2kr3r/pp3p2/3pq3/5Qb1/2p3p1/2N3P1/PPP3B1/R4RK1 w - - 0 21",
+     "boardT": 2672.5,
+     "fen": "2kr3r/pp3p2/3pq3/5Qb1/2p3p1/2N3P1/PPP3B1/R4RK1 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2673.5
+    }
+   ]
+  },
+  {
+   "i": 134,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says White is simply up a minor piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2kr3r/pp3p2/3pq3/6Q1/2p3p1/2N3P1/PPP3B1/R4RK1 b - - 0 21",
+     "boardT": 2682.5,
+     "fen": "2kr3r/pp3p2/3pq3/6Q1/2p3p1/2N3P1/PPP3B1/R4RK1 b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2681.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Keep an eye on the a7-g1 diagonal and avoid checks on it to keep the king safe.",
+     "moves": [],
+     "squares": [
+      "a7",
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "2kr3r/pp3p2/3pq3/6Q1/2p3p1/2N3P1/PPP3B1/R4RK1 b - - 0 21",
+     "boardT": 2682.5,
+     "fen": "2kr3r/pp3p2/3pq3/6Q1/2p3p1/2N3P1/PPP3B1/R4RK1 b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "117874742453",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2681.0
+    }
+   ]
+  }
+ ]
+}

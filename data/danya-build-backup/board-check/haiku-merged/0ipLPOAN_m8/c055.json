@@ -1,0 +1,164 @@
+{
+ "moments": [
+  {
+   "i": 244,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "White's rook cannot go to f6 yet.",
+     "moves": [
+      "Rf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "rook",
+       "color": "white",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "6k1/p4p1p/1p2p1p1/3p1P2/3P2P1/r1b1P3/P3K2P/2N2R2 b - - 0 35",
+     "boardT": 3057.5,
+     "fen": "6k1/p4p1p/1p2p1p1/3p1P2/3P2P1/r1b1P3/P3K2P/2N2R2 b - - 0 35",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 3058.8
+    }
+   ]
+  },
+  {
+   "i": 245,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black's rook takes the a2 pawn, which is the important next step.",
+     "moves": [
+      "Rxa2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [
+      {
+       "piece": "rook",
+       "color": "black",
+       "square": "a3"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "6k1/p4p1p/1p2p1p1/3p1P2/3P2P1/r3P3/Pb2K2P/2N2R2 w - - 1 36",
+     "boardT": 3062.5,
+     "fen": "6k1/p4p1p/1p2p1p1/3p1P2/3P2P1/r3P3/Pb2K2P/2N2R2 w - - 1 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 3062.0
+    }
+   ]
+  },
+  {
+   "i": 246,
+   "ideas": []
+  },
+  {
+   "i": 247,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rf6 still fails because of a discovered attack that follows it.",
+     "moves": [
+      "Rf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p6p/1p2p1p1/3p4/3P2P1/r3P3/Pb2K2P/2N2R2 w - - 0 37",
+     "boardT": 3067.5,
+     "fen": "6k1/p6p/1p2p1p1/3p4/3P2P1/3NP3/rb2K2P/5R2 w - - 0 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 74,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 3067.5,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 248,
+   "ideas": []
+  },
+  {
+   "i": 249,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White's knight to b4 would aim at the b2 bishop, and Black calls the capture cooperative.",
+     "moves": [
+      "Nb4",
+      "Nxb2"
+     ],
+     "squares": [
+      "b4",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "knight",
+       "color": "white",
+       "square": "d3"
+      }
+     ],
+     "fenBank": "6k1/p6p/1p2p1p1/3p4/3P2P1/3NP3/rb2K2P/5R2 w - - 0 38",
+     "boardT": 3077.5,
+     "fen": "6k1/p6p/1p2p1p1/3p4/3P2P1/3KP3/1r5P/5R2 b - - 1 39",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 77,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3075.8
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White wants Rf6 next, though that idea is not playable yet.",
+     "moves": [
+      "Rf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p6p/1p2p1p1/3p4/3P2P1/3NP3/rb2K2P/5R2 w - - 0 38",
+     "boardT": 3077.5,
+     "fen": "6k1/p6p/1p2p1p1/3p4/3P2P1/3KP3/1r5P/5R2 b - - 1 39",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "138013103544",
+     "boardPly": 77,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3075.8
+    }
+   ]
+  }
+ ]
+}
