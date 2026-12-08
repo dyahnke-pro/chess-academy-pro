@@ -3091,6 +3091,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     case 'central-squares':
       return `${Your} knight${p.moves.length > 1 ? 's have' : ' has'} a central square to go to: ${orList(p.moves)}, where no pawn of ${mine ? 'theirs' : 'yours'} hits ${p.moves.length > 1 ? 'them' : 'it'}. Put the pieces on central squares first.`;
     case 'storm-slow':
+      if (p.storm?.hope) return `${mine ? 'Your' : 'Their'} hope is a pawn storm at ${their} king on ${p.storm.king}: ${andList(p.storm.moves)}.`;
       if (p.storm) return `With the kings on opposite wings, ${mine ? 'your' : 'their'} attacking plan is a pawn storm at ${their} king on ${p.storm.king}: ${andList(p.storm.moves)}.`;
       return `The kings are on opposite wings, but ${your} pawn storm is slow here: the pawn on ${p.pawn} needs ${NUM[p.pushes] ?? p.pushes} moves to reach ${p.contact} and touch the hook on ${p.hook}. ${mine ? `Attack with pieces instead: ${p.piece} is among the best moves.` : `Their attack comes with pieces instead: ${p.piece} is among their best moves.`}`;
     case 'majority-push':

@@ -56,7 +56,7 @@ export type PlanIdea =
   | { kind: 'capture-target'; side: Color; capture: string; recapture: string; pawn: string }
   | { kind: 'fianchetto-attack'; side: Color; king: string; bishop: string; close: string | null; develop: string[]; castleLong: boolean; trade: string | null; hPawn: { from: string; to: string; hits: string } | null; gPawn: { support: string; kicks: string | null } | null }
   | { kind: 'central-squares'; side: Color; moves: readonly string[] }
-  | { kind: 'storm-slow'; side: Color; pawn: string; contact: string; hook: string; pushes: number; piece: string; storm: { king: string; moves: readonly string[] } | null }
+  | { kind: 'storm-slow'; side: Color; pawn: string; contact: string; hook: string; pushes: number; piece: string; storm: { king: string; moves: readonly string[]; hope?: boolean } | null }
   | { kind: 'majority-push'; side: Color; wing: 'queenside' | 'kingside'; count: number; against: number; pawn: string; support: string | null; push: string }
   | { kind: 'rooks-centre'; side: Color; open: { file: string; move: string } | null; behind: { pawn: string; move: string } | null }
   | { kind: 'develop-next'; side: Color; moves: string[]; then?: string }
@@ -459,6 +459,19 @@ function stormSlow(c: Chess, fen: string, side: Color, lines: readonly EngineLin
  *  first moves do push a storm pawn (`stormNotWanted` false): the storm, as
  *  moves (`stormMoves`). Silent with no read. */
 function stormSupported(c: Chess, fen: string, side: Color, lines: readonly EngineLine[], prior: { fenBefore: string; san: string } | null): PlanIdea | null {
+  const lsAll = sortedLines(lines, side);
+  if (lsAll.length === 0) return null;
+  const score = lineScore(lsAll[0], side);
+  // THE LOSING SIDE'S HOPE (his "Black's dream: …g5, …h5, …h4"), a TRY for
+  // the side behind, not to move: its storm is said as what it hopes for,
+  // never as a good plan, and a lopsided eval does not cut it (decided games
+  // past six pawns are not hoping any more).
+  if (score < -100) {
+    if (c.turn() === side || score < -600) return null;
+    const st = stormMoves(c, side);
+    if (!st) return null;
+    return { kind: 'storm-slow', side, pawn: st.moves[0], contact: st.moves[0], hook: st.king, pushes: st.moves.length, piece: '', storm: { ...st, hope: true } };
+  }
   // NEW ON THIS BOARD: the move that reached it castled or moved a king (the
   // wings just became opposite), or pushed a pawn on the storm's files.
   if (!prior) return null;
