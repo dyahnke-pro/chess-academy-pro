@@ -9,7 +9,9 @@
    "san": "Nc5"
   },
   "computer": "planIdeas",
-  "claim": "central square to go to"
+  "claim": "central square to go to",
+  "readFen": "r2r2k1/1ppb1ppp/p1n1p2q/3n4/P1BPN3/1P3N1P/2P2PP1/R2QR1K1 w - - 6 17",
+  "san": "Nc5"
  },
  {
   "video": "26ZXZEiudhA",
@@ -21,7 +23,9 @@
    "san": "Nd3"
   },
   "computer": "planIdeas",
-  "claim": "central square to go to: Nde5"
+  "claim": "central square to go to: Nde5",
+  "readFen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
+  "san": "Nd3"
  },
  {
   "video": "6si_sctYAS0",
@@ -102,7 +106,9 @@
   },
   "computer": "planIdeas",
   "claim": "drove your bishop back from d3, but it no longer presses on your pawn on d4",
-  "id": "6si_sctYAS0#17"
+  "id": "6si_sctYAS0#17",
+  "readFen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+  "san": "Be2"
  },
  {
   "video": "475QvJRimkI",
@@ -141,7 +147,9 @@
   },
   "needs": "opening-positions loaded",
   "computer": "planIdeas",
-  "claim": "only changes the move order"
+  "claim": "only changes the move order",
+  "readFen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+  "san": "O-O"
  },
  {
   "video": "26ZXZEiudhA",
@@ -152,5 +160,68 @@
   "claim": "This gets the \u2026e5 break ready",
   "status": "board-doubt",
   "why": "\u2026e5 loses a pawn on this board as it stands: the legal exchange on e5 is +1 for White (d4, Nd3, Bf4, Nf3 against Qd6, Nc6, Bg7); the engine's best is \u2026Rxf4 (\u22122.97). It was true on the \u2026Qd6 board two plies earlier, where breakPrep backs-square fires."
+ },
+ {
+  "video": "6si_sctYAS0",
+  "id": "6si_sctYAS0#32",
+  "idea": "Bb7 there would be played to protect a8 so ...a6 works",
+  "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+  "san": "Bb7",
+  "computer": "purposeIdeas",
+  "claim": "guards their rook on a8, which faces your rook on a1 down the a-file"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#173",
+  "idea": "Black took on f3 fearing Nh4-f5 and Bg5 plus Nh4 against f6",
+  "fen": "r2qk2r/pp1nbppp/2p2n2/4p1Bb/2BPP3/2P2N2/PP4PP/RN1Q1RK1 w kq - 3 10",
+  "readFen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+  "san": "Bxf3",
+  "student": "b",
+  "computer": "purposeIdeas",
+  "claim": "removes your knight before it can come h4 and f5"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#191",
+  "idea": "After ...Re7, ...h5 might limit losses but is ugly",
+  "fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 b - - 1 18",
+  "san": "h5",
+  "student": "w",
+  "computer": "purposeIdeas",
+  "claim": "leaves their pawn on g6 with no pawn to guard it"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#178",
+  "idea": "Against gxf3, Black intended ...Be7",
+  "fen": "r2qk2r/pp1nbppp/2p2n2/4p3/2BPP3/2P2P2/PP5P/RNB1QRK1 w kq - 1 11",
+  "readFen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2P2/PP5P/RNB1QRK1 b kq - 0 10",
+  "san": "Be7",
+  "student": "w",
+  "computer": "moveStops",
+  "claim": "stops Bg5, which would pin their knight on f6 against their queen"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#184",
+  "idea": "Black chose ...Rde8 over ...Be7, which loosens central control",
+  "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 w - - 9 15",
+  "san": "Rde8",
+  "computer": "purposeIdeas",
+  "claim": "",
+  "status": "depth-dependent",
+  "why": "\u2026Be7 is not in the five engine lines on the board before \u2026Rde8 (h6 145, Rfe8 148, Rde8 160, Kb8 174, Rh8 184), so it has no price. On the board, \u2026Be7 leaves e5 with the same number of guards (Bd6 leaves, and Qc7 guards e5 through d6). No computer can say 'loosens central control' truthfully from this board. It needs a deeper multipv read that includes \u2026Be7."
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#248",
+  "idea": "The Rxf6 and Nd6+ idea essentially won the game",
+  "fen": "2k1r3/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K w - - 2 24",
+  "san": "Re8",
+  "computer": "",
+  "claim": "",
+  "status": "excluded",
+  "why": "In the corrected r1 data (2af95b8d) this index is the tactic-found recap 'Rxf6 and Nd6+ won the game', not the pawn-defence move-purpose I was assigned. It is a tactic-family idea, outside B2's move-purpose and plan scope."
  }
 ]

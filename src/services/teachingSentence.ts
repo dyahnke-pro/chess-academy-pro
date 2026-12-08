@@ -3747,6 +3747,14 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
       return `${x.alt} was just as good, and it would also have guarded ${own} ${P(x.guards.piece)} on ${x.guards.square}, which ${other} ${P(x.by.piece)} on ${x.by.square} attacks.`;
     case 'keepsGuard':
       return `${Sub} keeps ${own} ${P(x.guard.piece)} on ${x.guard.square}, where it guards ${own} ${P(x.target.piece)} on ${x.target.square} against ${other} ${andList(x.attackers.map((a) => P(a.piece)))}.`;
+    case 'closeButWeakens': {
+      const best = mine ? x.best : `…${x.best}`;
+      return `${Sub} is ${x.costCp < 10 ? 'about as good as' : 'close to'} ${best}, but it leaves ${own} pawn on ${x.loose} with no pawn to guard it.`;
+    }
+    case 'tradesRouter':
+      return `${Sub} removes ${other} knight before it can come ${x.route[0]} and ${x.route[1]}, next to ${own} king on ${x.king}.`;
+    case 'guardsRookFile':
+      return `${Sub} guards ${own} rook on ${x.rook}, which faces ${other} ${P(x.enemy.piece)} on ${x.enemy.square} down the ${x.file}-file: once the pawns there trade, the file opens and the rook is not left hanging.`;
     case 'takesRetreat': {
       const kick = mine ? `…${x.kick}` : x.kick;
       return `${Sub} takes ${x.square} from ${own} knight on ${x.knight}: after ${kick} kicks it, its best square is ${orList([...x.left])}, a worse one.`;

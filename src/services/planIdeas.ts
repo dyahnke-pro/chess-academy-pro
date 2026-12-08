@@ -1030,12 +1030,19 @@ function tensionGone(prior: { fenBefore: string; san: string }, fen: string): Pl
  *  decision, not the eval). */
 function kickTry(c: Chess, fen: string): PlanIdea | null {
   for (const m of c.moves({ verbose: true })) {
-    if (m.captured || m.piece !== 'n') continue;
+    // The natural kick: a knight to the rim (…Na5, …Nh5) hitting a bishop.
+    if (m.captured || m.piece !== 'n' || !'ah'.includes(m.to[0])) continue;
     const t = load(fen); if (!t) return null;
     t.move({ from: m.from, to: m.to });
     if (t.inCheck()) continue;
     const k = kickedJustNow({ fenBefore: fen, san: m.san }, t.fen());
-    if (k && k.kind === 'if-kicked' && k.piece === 'b') return { ...k, played: false };
+    if (!k || k.kind !== 'if-kicked' || k.piece !== 'b') continue;
+    // Only when the retreat GAINS the aim: the bishop does not bear on the
+    // kicker's king's squares from where it stands now.
+    const king = k.king;
+    const zone = [-1, 0, 1].flatMap((df) => [-1, 0, 1].map((dr) => sq(fileOf(king) + df, rankOf(king) + dr))).filter((y): y is Square => !!y && y !== king);
+    if (zone.some((z) => c.attackers(z, other(c.turn())).includes(k.from as Square))) continue;
+    return { ...k, played: false };
   }
   return null;
 }
@@ -1164,6 +1171,8 @@ function lineRegain(fen: string, lines: readonly EngineLine[]): PlanIdea | null 
   for (const i of [1, 3]) {
     const m = moves[i];
     if (!m || !m.captured) continue;
+    // Taking straight back on the same square is a recapture, not a plan.
+    if (i === 1 && m.to === moves[0].to) continue;
     if (mat(boards[i + 1]) >= 0 && mat(boards[i + 1]) > down) return { kind: 'line-regain', side, after: moves[0].san, regain: m.san, pawns: mat(boards[i + 1]) - down };
   }
   return null;
@@ -1968,8 +1977,60 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   if (input.prior) {
     for (const p of [guard(() => targetGone(input.prior!, input.fen), null), castleSignal(input.prior, input.fen), pawnFreed(input.prior, input.fen), targetShift(input.prior, input.fen)]) if (p) out.push(p);
   }
-  return out;
+  if (!input.prior) return out;
+  // What stood before the move: the plans on the board before it, read off its
+  // own engine lines (the surface's priorLines). A standing plan that was
+  // already there is not new, whichever squares it touches.
+  const was = input.priorLines && input.priorLines.length > 0
+    ? planIdeas({ fen: input.prior.fenBefore, prior: null, lines: input.priorLines }).filter((p) => !EVENT_KINDS.has(p.kind))
+    : [];
+  return out.filter((p) => EVENT_KINDS.has(p.kind) || (planIsNew(p, input.prior!, input.fen) && !was.some((w) => samePlan(w, p))));
 }
+
+/** Kinds read off the move that reached the board, or gated as new already:
+ *  each is new by construction. */
+const EVENT_KINDS: ReadonlySet<PlanIdea['kind']> = new Set<PlanIdea['kind']>([
+  'if-kicked', 'tension-gone', 'move-order', 'pawn-freed', 'castle-signal', 'target-gone', 'target-shift', 'material-open',
+  'grab-or-develop', 'practical-move', 'central-squares', 'storm-slow', 'line-regain', 'regain-later', 'base-choice', 'recapture-choice',
+]);
+
+/** THE POSITIONAL FIRING RULE (David 2026-12-08): a standing plan is said
+ *  only when it is NEW on the board — the move that reached it created,
+ *  changed or exposed it. Read off the squares: the plan touches the move's
+ *  own squares, or a square the moved piece hits now or hit before (what the
+ *  move opened, blocked, attacked or gave up). */
+function planIsNew(p: PlanIdea, prior: { fenBefore: string; san: string }, fen: string): boolean {
+  const b = load(prior.fenBefore); const a = load(fen);
+  if (!b || !a) return true;
+  let m: Move;
+  try { m = new Chess(prior.fenBefore).move(prior.san); } catch { return true; }
+  const touched = new Set<string>([m.from, m.to]);
+  for (const s of SQUARES) {
+    if (a.attackers(s, m.color).includes(m.to as Square)) touched.add(s);
+    if (b.attackers(s, m.color).includes(m.from as Square)) touched.add(s);
+  }
+  if (m.isKingsideCastle() || m.isQueensideCastle()) return true;
+  // A line plan is new when its FIRST step answers the move: it moves the
+  // piece the move hit or freed, or lands where the move changed things.
+  const sqs = p.kind === 'line-plan' ? (p.steps[0] ? [p.steps[0].move] : []).flatMap((san) => (san.match(/[a-h][1-8]/g) ?? [])) : planIdeaSquares(p);
+  return sqs.some((s) => touched.has(s));
+}
+/** Two readings of one standing plan: same kind and side, and — for a line
+ *  plan — a step in common (engine lines reorder the same moves; check and
+ *  capture marks aside), otherwise the same squares. */
+function samePlan(a: PlanIdea, b: PlanIdea): boolean {
+  if (a.kind !== b.kind) return false;
+  const sideOf = (p: PlanIdea): unknown => ('side' in p ? p.side : null);
+  if (sideOf(a) !== sideOf(b)) return false;
+  if (a.kind === 'line-plan' && b.kind === 'line-plan') {
+    const norm = (m: string): string => m.replace(/[+#x]/g, '');
+    const had = new Set(a.steps.map((st) => norm(st.move)));
+    return b.steps.some((st) => had.has(norm(st.move)));
+  }
+  const k = (p: PlanIdea): string => [...new Set(planIdeaSquares(p))].sort().join(',');
+  return k(a) === k(b);
+}
+const SQUARES: readonly Square[] = Array.from({ length: 64 }, (_, i) => `${'abcdefgh'[i % 8]}${Math.floor(i / 8) + 1}` as Square);
 
 /** The squares a plan idea is about (lit while it is said). */
 export function planIdeaSquares(p: PlanIdea): string[] {
@@ -1987,7 +2048,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'central-squares': return p.moves.map((m) => m.replace(/[^a-h1-8]/g, '').slice(-2));
     case 'majority-push': return [p.pawn, ...sqOf(p.push), ...(p.support ? sqOf(p.support) : [])];
     case 'rooks-centre': return [...(p.open ? sqOf(p.open.move) : []), ...(p.behind ? [p.behind.pawn] : [])];
-    case 'develop-next': return p.moves.flatMap(sqOf);
+    case 'develop-next': return [...p.moves.flatMap(sqOf), ...(p.then ? [p.then] : [])];
     case 'swing': return [...sqOf(p.move), p.king];
     case 'castle-signal': return [p.king];
     case 'pawn-freed': return [p.pawn, p.hits];
