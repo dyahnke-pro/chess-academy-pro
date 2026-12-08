@@ -228,7 +228,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
@@ -367,7 +367,7 @@ import type { FollowLines } from './exchangeLedger';
 import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
-import { evalWords, pawnsWords, lineComesTo, developOverGrab } from './evalWords';
+import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab } from './evalWords';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
@@ -7507,6 +7507,27 @@ export const BOARD_COMPUTERS = {
         const claim = `comes-to:${lc.edgeEnd === 0 ? 'level' : `${endSide}:${Math.abs(lc.edgeEnd)}`}`;
         out.push(placedAs(fact({ key: `comes-to~eval~44~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
           seat: favoursStudent === false ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
+      }
+      // A LINE THAT GOES DRY (his "the main …Bxd2+ line leads to a dry,
+      // colourless position"): the capture and the trades after it change
+      // nothing but the number of pieces, and the engine is dead level.
+      const ld = lineGoesDry(w.fenBefore, w.san, after[0]);
+      if (ld) {
+        const text = renderLineGoesDry({ sans: ld.sans, first: ld.first === student ? 'you' : 'they', fenStart: w.fenBefore });
+        const claim = `goes-dry:${w.san}`;
+        out.push(placedAs(fact({ key: `goes-dry~eval~40~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: w.fenBefore }), 'eval', null));
+      }
+      // WHAT THE TRADES HAND OVER (his "Bxf7+ gives Black the f-file and the
+      // bishop pair"): what the material count does not show.
+      const tl = moveTradesLeave(w.fenBefore, w.san, after[0]);
+      if (tl) {
+        const sign = student === 'w' ? 1 : -1;
+        const text = renderMoveTradesLeave({ sans: tl.sans, first: tl.first === student ? 'you' : 'they', fenStart: w.fenBefore, edgeEnd: tl.edgeEnd * sign,
+          gifts: tl.gifts.map((g) => ({ kind: g.kind, mine: g.side === student, ...(g.kind === 'half-open-file' ? { file: g.file, rook: g.rook } : {}) })) });
+        const claim = `trades-leave:${tl.gifts.map((g) => `${g.kind}:${g.side}`).join(',')}`;
+        out.push(placedAs(fact({ key: `trades-leave~eval~46~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: w.fenBefore }), 'eval', null));
       }
       return out;
     }),

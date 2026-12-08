@@ -267,6 +267,24 @@ export function candidateMoves(fen: string, rating: number, opts: { played: stri
   return out.sort((x, y) => y.eye - x.eye);
 }
 
+/** The ratings the weighing read picks candidates at — a club player's eye,
+ *  a stronger one's and a beginner's — so the record serves any rating. */
+export const WEIGH_RATINGS = [1000, 1500, 2000] as const;
+
+/** THE MOVES THE WEIGHING READ READS (`gameAnalysisService.weighedReads`):
+ *  from one wide read of every legal move (`wide`, White-view scores, each
+ *  line's first move), the moves a player weighs at any of `WEIGH_RATINGS`,
+ *  the move played among them. One function for the app and the benchmark,
+ *  so a fixture can never read a move the app would not. */
+export function weighCandidateUcis(fen: string, playedSan: string | null, wide: ReadonlyArray<{ uci: string; evaluation: number; mate: number | null }>, fold: (cp: number, mate: number | null) => number): string[] {
+  const sign = fen.split(' ')[1] === 'w' ? 1 : -1;
+  const scored = wide.filter((l) => !!l.uci).map((l) => ({ uci: l.uci, cp: fold(sign * l.evaluation, l.mate === null ? null : sign * l.mate) }));
+  if (scored.length < 2) return [];
+  const set = new Set<string>();
+  for (const r of WEIGH_RATINGS) for (const c of candidateMoves(fen, r, { played: playedSan, scored })) set.add(c.uci);
+  return [...set];
+}
+
 /** The read scores a forced mate AGAINST `mover` (the side whose candidate
  *  it is). */
 function matesMover(read: WeighRead, mover: Color): boolean {

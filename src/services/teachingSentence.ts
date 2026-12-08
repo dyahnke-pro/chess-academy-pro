@@ -3990,6 +3990,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'rim-for-centre':
       return `${san} leaves your ${habitUnitWords(m.rim)} for them to take, but it backs your ${andList(m.guards.map(habitUnitWords))}. A pawn on the rim is a fair price for holding the centre.`;
     case 'think-budget':
+      if (m.band === 'complex') return `${andList(m.moves)} all score about the same, but ${countWord(m.captures ?? 0)} captures are on the board for the two sides: a complicated position, worth a long think before you commit.`;
       return m.band === 'quick'
         ? `${andList(m.moves)} all keep about the same score here, so this board does not need a long think: once the idea is clear, check it once and commit.`
         : `This board deserves your time: only ${m.moves[0]} keeps the score, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
@@ -4339,6 +4340,43 @@ export function renderLineComesTo(v: { sans: readonly string[]; first: LineSeat;
     `The best line, ${line}, leaves ${what.replace(/^you are/, 'you').replace(/^they are/, 'them').replace(/^(you|they) have/, (m) => (m.startsWith('you') ? 'you with' : 'them with'))}.`,
     `After the best line, ${line}, ${what}.`,
   ], k);
+}
+
+/** A LINE THAT GOES DRY (`evalWords.lineGoesDry`). `first`: who plays the
+ *  line's first move, from the student's seat; `fenStart`: the board it
+ *  starts on. */
+export function renderLineGoesDry(v: { sans: readonly string[]; first: LineSeat; fenStart: string }): string {
+  const line = lineShape(v.sans, v.first, v.fenStart, null);
+  const k = stemKeyOf(`${v.fenStart}|${v.sans.join(' ')}|dry`);
+  return rotateStem([
+    `After ${line}, the trades leave a dry, level position: the material is even and the engine sees no edge for either side.`,
+    `Once ${line}, pieces are off, the material is even and the engine calls it dead level: a dry position.`,
+  ], k);
+}
+
+/** WHAT A CAPTURE'S TRADES HAND OVER (`evalWords.moveTradesLeave`). Each
+ *  gift comes with whether it goes to the student; `edgeEnd`, from the
+ *  student's side, in points (within a pawn of level). */
+export function renderMoveTradesLeave(v: { sans: readonly string[]; first: LineSeat; fenStart: string; edgeEnd: number; gifts: ReadonlyArray<{ kind: 'bishop-pair' | 'half-open-file'; mine: boolean; file?: string; rook?: string }> }): string {
+  const line = lineShape(v.sans, v.first, v.fenStart, null);
+  const material = v.edgeEnd === 0 ? 'the material is level' : v.edgeEnd > 0 ? 'you are a pawn up' : 'they are a pawn up';
+  const say = (g: (typeof v.gifts)[number]): string => g.kind === 'bishop-pair'
+    ? `${g.mine ? 'you get' : 'they get'} the bishop pair`
+    : `${g.mine ? 'your' : 'their'} rook on ${g.rook} gets the half-open ${g.file}-file`;
+  const gifts = andList(v.gifts.map(say));
+  return rotateStem([
+    `After ${line}, ${material}, but ${gifts}.`,
+    `${line[0].toUpperCase()}${line.slice(1)}: ${material}, and the trades leave more than the count shows: ${gifts}.`,
+  ], stemKeyOf(`${v.fenStart}|${v.sans.join(' ')}|gifts`));
+}
+
+/** A PUSH THAT LOCKS THE CENTRE (`reviewMoveTeaching.centreLockOf`): the
+ *  pawn on `pawn` meets the enemy pawn on `blocker` head-on. */
+export function renderCentreLocked(v: { pawn: string; blocker: string }): string {
+  return rotateStem([
+    `Closes the centre: the pawn on ${v.pawn} runs into the one on ${v.blocker}, nothing can take either, and the play moves to the wings.`,
+    `Locks the centre: the pawns on ${v.pawn} and ${v.blocker} block each other, so the fight goes to the flanks.`,
+  ], stemKeyOf(`${v.pawn}|${v.blocker}|lock`));
 }
 
 /** NO MATE YET (`noMateYet`). `mine`: the attacker is the student. Moves come marked. */

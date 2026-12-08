@@ -15,7 +15,7 @@
 //     the same expected score ("any of these"), read for a move already played
 //     or for the move in front of the side to move.
 // Pure: chess.js only.
-import { Chess } from 'chess.js';
+import { Chess, type Square } from 'chess.js';
 import { evalBand, type EvalBand } from './evalBand';
 import { expectedScore, seatCp } from './winChance';
 import { materialBalance } from './pieceValues';
@@ -362,6 +362,19 @@ function kindsOf(c: Chess): [number, number, number, number] {
 }
 const pointsOf = (d: readonly number[]): number => d[0] * 9 + d[1] * 5 + d[2] * 3 + d[3];
 
+/** The engine's line takes a PIECE (not a pawn) in its next moves: the trade
+ *  is still running through a zwischenzug ("Nge5, …Nd5, then Rxd1"), so two
+ *  quiet plies do not settle it. `c` is left as it was. */
+function pieceTakenNext(c: Chess, next: readonly string[]): boolean {
+  const probe = new Chess(c.fen());
+  for (const u of next) {
+    let m;
+    try { m = probe.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return false; }
+    if (m.captured && m.captured !== 'p') return true;
+  }
+  return false;
+}
+
 export interface LineComesTo {
   /** The line, SAN, up to its last capture (where the material settles). */
   sans: string[];
@@ -408,7 +421,10 @@ export function lineComesTo(fen: string, top: EvalLine | undefined, lastTo: stri
     if (m.captured || m.promotion) { last = i + 1; caps += 1; quiet = 0; fenEnd = c.fen(); continue; }
     if (c.inCheck()) { quiet = 0; continue; }
     quiet += 1;
-    if (quiet >= 2 && last > 0) break;
+    // Settled: two quiet plies AND nothing left hanging — a zwischenzug
+    // ("Ne5, …Nd5, then Rxd1") keeps the trade open until the loose piece
+    // is taken (his "turned the edge into a whole extra knight").
+    if (quiet >= 2 && last > 0 && !pieceTakenNext(c, top.moves.slice(i + 1, i + 3))) break;
   }
   if (last < 2 || caps < 2 || quiet < 1) return null;
   const end = kindsOf(new Chess(fenEnd));
@@ -423,6 +439,129 @@ export function lineComesTo(fen: string, top: EvalLine | undefined, lastTo: stri
   const cp = top.evaluation;
   if (edgeEnd === 0 ? Math.abs(cp) >= 150 : (cp > 0) !== (edgeEnd > 0) || Math.abs(cp) < 100 * Math.min(Math.abs(edgeEnd), 3) - 150) return null;
   return { sans: sans.slice(0, last), first, edgeNow, edgeEnd, fenEnd };
+}
+
+export interface LineGoesDry {
+  /** The move and the line after it, SAN, up to the last capture. */
+  sans: string[];
+  /** Who plays the first move (the side to move on `fenBefore`). */
+  first: Side;
+  fenEnd: string;
+  /** Non-pawn pieces traded off in the line (both sides together). */
+  piecesOff: number;
+}
+
+/** The engine's own number, white POV, under which a settled line is level. */
+const DRY_CP = 30;
+
+const piecesOf = (c: Chess): number => c.board().flat().filter((x) => x && x.type !== 'p' && x.type !== 'k').length;
+
+/**
+ * A LINE THAT GOES DRY (his "the main …Bxd2+ Nbxd2 …d5 line leads to a dry,
+ * colourless position"): a capture that starts a run of trades — the move
+ * itself plus the engine's best line after it — which settles (two quiet
+ * plies, no piece left to take) with the material exactly as it was, at least
+ * one pair of pieces off, and the engine at dead level. NOT `lineComesTo`'s
+ * claim: that one is said only when the line CHANGES the material story; this
+ * is the line that changes nothing but the number of pieces.
+ */
+/** The move and the engine's line after it, walked to where its trades
+ *  settle (two quiet plies, the line's next two moves taking no piece). */
+function walkTrades(fenBefore: string, san: string, after: EvalLine): { c0: Chess; sans: string[]; caps: number; fenEnd: string } | null {
+  let c: Chess;
+  try { c = new Chess(fenBefore); } catch { return null; }
+  const c0 = new Chess(fenBefore);
+  let played;
+  try { played = c.move(san); } catch { return null; }
+  if (!played.captured) return null;
+  const sans: string[] = [played.san];
+  let last = 1; let caps = 1; let quiet = 0; let fenEnd = c.fen(); let settled = false;
+  for (let i = 0; i < Math.min(after.moves.length, COMES_TO_PLIES - 1); i += 1) {
+    const u = after.moves[i];
+    let m;
+    try { m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; }
+    sans.push(m.san);
+    if (m.captured || m.promotion) { last = sans.length; caps += 1; quiet = 0; fenEnd = c.fen(); continue; }
+    if (c.inCheck()) { quiet = 0; continue; }
+    quiet += 1;
+    if (quiet >= 2 && !pieceTakenNext(c, after.moves.slice(i + 1, i + 3))) { settled = true; break; }
+  }
+  if (!settled) return null;
+  return { c0, sans: sans.slice(0, last), caps, fenEnd };
+}
+
+export function lineGoesDry(fenBefore: string, san: string, after: EvalLine | undefined): LineGoesDry | null {
+  if (!after || after.mate != null || Math.abs(after.evaluation) > DRY_CP) return null;
+  const w = walkTrades(fenBefore, san, after);
+  if (!w || w.caps < 3) return null;
+  const end = new Chess(w.fenEnd);
+  if (pointsOf(kindsOf(end)) !== pointsOf(kindsOf(w.c0))) return null;
+  const piecesOff = piecesOf(w.c0) - piecesOf(end);
+  if (piecesOff < 2) return null;
+  // A line that hands one side the bishop pair or a file is not dry.
+  if (tradeGifts(fenBefore, w.fenEnd).length > 0) return null;
+  return { sans: w.sans, first: sideOf(fenBefore), fenEnd: w.fenEnd, piecesOff };
+}
+
+export type TradeGift =
+  | { kind: 'bishop-pair'; side: Side }
+  | { kind: 'half-open-file'; side: Side; file: string; rook: string };
+
+/** WHAT A RUN OF TRADES HANDS OVER, read on the board before it and where it
+ *  settles: the bishop pair (one side keeps two bishops on opposite colours
+ *  while the other, which had two, is down to one or none), and a half-open
+ *  file (a side's rook stands on a file its own pawn left in the trades,
+ *  with an enemy pawn still on it). */
+export function tradeGifts(fenStart: string, fenEnd: string): TradeGift[] {
+  let a: Chess; let b: Chess;
+  try { a = new Chess(fenStart); b = new Chess(fenEnd); } catch { return []; }
+  const out: TradeGift[] = [];
+  const bishops = (c: Chess, side: Side): Square[] => c.board().flat().filter((x) => x && x.type === 'b' && x.color === side).map((x) => x!.square);
+  const pair = (c: Chess, side: Side): boolean => {
+    const sq = bishops(c, side);
+    const col = (s: string): number => (s.charCodeAt(0) - 97 + Number(s[1])) % 2;
+    return sq.length >= 2 && new Set(sq.map(col)).size === 2;
+  };
+  for (const side of ['w', 'b'] as const) {
+    const them: Side = side === 'w' ? 'b' : 'w';
+    if (pair(b, side) && !pair(b, them) && pair(a, them)) out.push({ kind: 'bishop-pair', side });
+  }
+  const pawnOn = (c: Chess, side: Side, file: string): boolean => c.board().flat().some((x) => x && x.type === 'p' && x.color === side && x.square[0] === file);
+  for (const x of b.board().flat()) {
+    if (!x || x.type !== 'r') continue;
+    const f = x.square[0];
+    const them: Side = x.color === 'w' ? 'b' : 'w';
+    if (!pawnOn(b, x.color, f) && pawnOn(b, them, f) && pawnOn(a, x.color, f)) out.push({ kind: 'half-open-file', side: x.color, file: f, rook: x.square });
+  }
+  return out;
+}
+
+export interface MoveTradesLeave {
+  sans: string[];
+  first: Side;
+  edgeStart: number;
+  edgeEnd: number;
+  fenEnd: string;
+  gifts: TradeGift[];
+}
+
+/**
+ * WHAT A CAPTURE'S TRADES HAND OVER (his "Bxf7+ is popular but gives Black the
+ * f-file and the bishop pair"): the move and the engine's line after it,
+ * settled; material ends within a pawn of level, and the trades hand one side
+ * the bishop pair or a half-open file for its rook. NOT `lineComesTo`'s claim
+ * (the material where the line settles): this is what the material count does
+ * not show.
+ */
+export function moveTradesLeave(fenBefore: string, san: string, after: EvalLine | undefined): MoveTradesLeave | null {
+  if (!after || after.mate != null) return null;
+  const w = walkTrades(fenBefore, san, after);
+  if (!w || w.caps < 2) return null;
+  const edgeEnd = pointsOf(kindsOf(new Chess(w.fenEnd)));
+  if (Math.abs(edgeEnd) > 1) return null;
+  const gifts = tradeGifts(fenBefore, w.fenEnd);
+  if (gifts.length === 0) return null;
+  return { sans: w.sans, first: sideOf(fenBefore), edgeStart: pointsOf(kindsOf(w.c0)), edgeEnd, fenEnd: w.fenEnd, gifts };
 }
 
 /** The pawns a centipawn gap is worth, in the words players use. */

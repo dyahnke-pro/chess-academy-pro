@@ -17,7 +17,8 @@
 import type { IdeaKind } from './ideaKind';
 import { centreDistance, centreOffsets } from '../utils/centreDistance';
 import { hasRook } from '../utils/hasRook';
-import { Chess } from 'chess.js';
+import { Chess, type Square } from 'chess.js';
+import { renderCentreLocked } from './teachingSentence';
 import { pawnHit } from './trappedPiece';
 import { CENTRAL_SQUARES, CORE_CENTER, keyTargetSquares, kingZoneAmong, kingZoneClause } from './keySquares';
 import type { Move } from 'chess.js';
@@ -757,6 +758,11 @@ export function buildReviewMoveTeachingFact(
     if (!mv.captured && CENTER.has(mv.to) && hasPieces(chess)) {
       const brk = centralBreak(chess, mv, moverIsStudent);
       if (brk) return out('center', brk.text, brk.squares);
+      // A push that runs into an enemy pawn head-on, with no pawn left to
+      // take or be taken, CLOSES the centre — never "opens lines" (his 2Mys
+      // 7.d5: "d5 closes the centre, the first step of the plan").
+      const lock = centreLockOf(chess, mv);
+      if (lock) return out('center', renderCentreLocked({ pawn: mv.to, blocker: lock }), [mv.to, lock]);
       return out('center', sayIdea(phrases, 'pawn-center', ['Stakes a claim in the center and opens lines for the pieces.', 'Takes its share of the center.', 'Adds another pawn to the center.']));
     }
     if (!mv.captured && BROAD_CENTER.has(mv.to) && (toRank === 4 || toRank === 5) && hasPieces(chess)) {
@@ -1108,4 +1114,28 @@ export function buildReviewConversionTeaching(
     }
   }
   return null;
+}
+
+/** The pushed pawn's square ahead holds an enemy pawn, and no pawn of either
+ *  side can take on the pushed pawn's file pair any more (a locked ram):
+ *  the square of the blocking pawn, else null. */
+function centreLockOf(after: Chess, mv: Move): string | null {
+  if (mv.piece !== 'p' || mv.captured) return null;
+  const dir = mv.color === 'w' ? 1 : -1;
+  const file = mv.to.charCodeAt(0);
+  const rank = Number(mv.to[1]);
+  const ahead = `${mv.to[0]}${rank + dir}` as Square;
+  const blocker = after.get(ahead);
+  if (!blocker || blocker.type !== 'p' || blocker.color === mv.color) return null;
+  const pawnAt = (f: number, r: number, color: 'w' | 'b'): boolean => {
+    if (f < 97 || f > 104 || r < 1 || r > 8) return false;
+    const x = after.get(`${String.fromCharCode(f)}${r}` as Square);
+    return !!x && x.type === 'p' && x.color === color;
+  };
+  const them = mv.color === 'w' ? 'b' : 'w';
+  // the pushed pawn can take a pawn, or a pawn of theirs can take it
+  for (const df of [-1, 1]) if (pawnAt(file + df, rank + dir, them)) return null;
+  // a pawn of ours beside it, which the blocker could take (and which could take the blocker)
+  for (const df of [-1, 1]) if (pawnAt(file + df, rank, mv.color)) return null;
+  return ahead;
 }
