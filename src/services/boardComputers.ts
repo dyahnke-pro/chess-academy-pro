@@ -91,7 +91,7 @@ import { compensation } from './compensation';
 import { openingTheoryFacts, lineTrendFact, heavyTheoryFacts } from './openingTheory';
 import { moveStops } from './moveStops';
 import { pieceOutFirst } from './pieceOutFirst';
-import { lineCut } from './lineCut';
+import { lineCut, guardCut } from './lineCut';
 import { harmlessPin, harmlessPinLine } from './harmlessPin';
 import { queenNet, queenNetLine, queenCornered } from './queenNet';
 import { bothSaved, bothSavedLine, type ReplyLine } from './bothSaved';
@@ -1962,10 +1962,10 @@ const timesWord = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' :
 /** The idea each purpose states, in the ONE vocabulary, and its weight. */
 const PURPOSE_IDEA: Record<PurposeIdea['kind'], IdeaKind> = {
   room: 'prepare', heads: 'route', lineUp: 'diagonal', unpin: 'unpin', queenOut: 'develop', pressure: 'pressure',
-  twoThreats: 'threat', kickSafe: 'prevent', handover: 'guard', kingOffLine: 'prevent', otherRecapture: 'choice', keepsGuard: 'guard',
+  twoThreats: 'threat', kickSafe: 'prevent', handover: 'guard', kingOffLine: 'prevent', otherRecapture: 'choice', keepsGuard: 'guard', aimsKing: 'diagonal', clearsLine: 'diagonal',
 };
 const PURPOSE_WEIGHT: Record<PurposeIdea['kind'], number> = {
-  room: 58, heads: 54, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52,
+  room: 58, heads: 54, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52, aimsKing: 54, clearsLine: 52,
 };
 
 export const BOARD_COMPUTERS = {
@@ -7318,8 +7318,13 @@ export const BOARD_COMPUTERS = {
     // WHAT THE MOVE CUTS (gap B3): "Bd3 cuts the queen off from d4".
     read: ({ words: w }, fact) => safe(() => {
       const cut = lineCut(w.fenBefore, w.san, w.moverIsStudent !== false);
-      if (!cut) return null;
-      return moveIdeaFact(fact, w, { kind: 'aspect-own-weakness', idea: 'weakness', weight: 46, text: moveLead(w, `cuts ${cut.piece} off from ${cut.lost}`), alsoText: `It also cuts ${cut.piece} off from ${cut.lost}`, squares: cut.squares, extraClaims: [`cut:${cut.squares.join('')}`] });
+      const own = cut ? moveIdeaFact(fact, w, { kind: 'aspect-own-weakness', idea: 'weakness', weight: 46, text: moveLead(w, `cuts ${cut.piece} off from ${cut.lost}`), alsoText: `It also cuts ${cut.piece} off from ${cut.lost}`, squares: cut.squares, extraClaims: [`cut:${cut.squares.join('')}`] }) : null;
+      // …and the guard of THEIRS it cuts (`guardCut`): "cuts their queen on
+      // f5 off from their bishop on f7, which can now be won".
+      const g = guardCut(w.fenBefore, w.san, w.moverIsStudent !== false);
+      const theirs = g ? moveIdeaFact(fact, w, { kind: 'aspect-their-weakness', idea: 'weakness', weight: 64, text: moveLead(w, `cuts ${g.guard} off from ${g.unit}, which can now be won`), alsoText: `It also cuts ${g.guard} off from ${g.unit}, which can now be won`, squares: g.squares, extraClaims: [`guard-cut:${g.squares.join('')}`] }) : null;
+      const out = [own, theirs].filter((x): x is NonNullable<typeof x> => !!x);
+      return out.length > 0 ? out : null;
     }),
     computer: 'lineCut',
     kind: 'point',

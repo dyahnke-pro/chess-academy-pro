@@ -5,6 +5,7 @@
 // (an attack) before the move, and no longer does because the moved piece
 // now stands on the line between. Pure (chess.js). Both seats.
 import { Chess, type Color, type Square } from 'chess.js';
+import { legalSeeGainFor } from './positionReadingService';
 
 const NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 const CENTER = new Set(['d4', 'e4', 'd5', 'e5']);
@@ -58,6 +59,31 @@ export function lineCut(fenBefore: string, san: string, mine: boolean): LineCut 
     }
     candidates.sort((a, b) => b.weight - a.weight);
     if (candidates[0]) return { piece: `${own} ${NAME[cell.type]}`, lost: candidates[0].lost, squares: [from, to, candidates[0].sq] };
+  }
+  return null;
+}
+
+/** THE GUARD CUT (Danya gold, move-purpose: "Nf6 intercepts the queen and
+ *  bishop"): the moved unit steps onto the line between a queen, rook or
+ *  bishop of theirs and a piece of theirs it guarded, and that piece, its
+ *  guard gone, can now be won (the SEE reader). The sibling of `lineCut`,
+ *  which reads the mover's own lines. */
+export interface GuardCut { guard: string; unit: string; squares: string[] }
+
+export function guardCut(fenBefore: string, san: string, mine: boolean): GuardCut | null {
+  let before: Chess; let after: Chess; let to: string; let mover: Color;
+  try { before = new Chess(fenBefore); mover = before.turn(); after = new Chess(fenBefore); const mv = after.move(san); if (mv.captured) return null; to = mv.to; } catch { return null; }
+  const them: Color = mover === 'w' ? 'b' : 'w';
+  const other = mine ? 'their' : 'your';
+  for (const row of before.board()) for (const g of row) {
+    if (!g || g.color !== them || !'bqr'.includes(g.type)) continue;
+    for (const row2 of before.board()) for (const u of row2) {
+      if (!u || u.color !== them || u.type === 'k' || u.type === 'p' || u.square === g.square) continue;
+      if (!onLineBetween(g.square, u.square, to)) continue;
+      if (!before.attackers(u.square, them).includes(g.square) || after.attackers(u.square, them).includes(g.square)) continue;
+      if (after.attackers(u.square, mover).length === 0 || legalSeeGainFor(after.fen(), u.square, mover) <= 0) continue;
+      return { guard: `${other} ${NAME[g.type]} on ${g.square}`, unit: `${other} ${NAME[u.type]} on ${u.square}`, squares: [g.square, to, u.square] };
+    }
   }
   return null;
 }
