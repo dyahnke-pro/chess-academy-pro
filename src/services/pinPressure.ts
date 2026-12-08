@@ -24,6 +24,7 @@ import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { detectTactics } from './tacticsDetector';
 import { capturesWinMaterial } from './positionReadingService';
 import { findPinBreaks } from './pinBreak';
+import { pinBites } from './pinGeometry';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { withMover } from '../utils/sideToMove';
 
@@ -216,23 +217,25 @@ export function findPinLines(fen: string): PinLine[] {
         if (blockedBySlider || pin.length === 0) continue;
         // a slider of theirs can land on a pin square in one move
         const asEnemy = withMover(fen, enemy);
-        // The front piece moves along this line itself (a queen; a rook on a
-        // file or rank): it simply takes the pinner unless the pinner is
-        // cheaper and guarded where it lands.
+        // A slider of theirs lands on a pin square now, and the pin BITES there
+        // — the one pin test (`pinGeometry.pinBites`, read on the board with
+        // the slider moved in): the king or a dearer or loose piece behind.
+        // A front piece that just takes the pinner (a queen; a rook on its own
+        // line) is not pinned unless the pinner is cheaper and guarded.
         const frontRuns = x.type === 'q' || (x.type === 'r' && shape === 'straight');
-        let cheapest = Infinity;
+        let bites = false;
         try {
           if (!asEnemy) throw new Error('no board');
           const e = new Chess(asEnemy);
           for (const m of e.moves({ verbose: true })) {
             if (!pin.includes(m.to as Square) || !sliders.some((y) => y!.square === m.from)) continue;
-            if (frontRuns && (LINE_VALUE[m.piece] >= LINE_VALUE[x.type] || e.attackers(m.to as Square, enemy).filter((a) => a !== m.from).length === 0)) continue;
-            cheapest = Math.min(cheapest, LINE_VALUE[m.piece]);
+            const h = new Chess(asEnemy);
+            h.move(m.san);
+            if (frontRuns && (LINE_VALUE[m.piece] >= LINE_VALUE[x.type] || h.attackers(m.to as Square, enemy).length === 0)) continue;
+            if (pinBites(h, m.to as Square, x.square, back)) { bites = true; break; }
           }
-        } catch { cheapest = Infinity; }
-        if (cheapest === Infinity) continue;
-        // the pin wins something: a cheaper slider, or a dearer piece (or the king) behind
-        if (!(cheapest < LINE_VALUE[x.type] || bp.type === 'k' || LINE_VALUE[bp.type] > LINE_VALUE[x.type])) continue;
+        } catch { bites = false; }
+        if (!bites) continue;
         out.push({ side: x.color, front: { square: x.square, piece: x.type }, back: { square: back, piece: bp.type }, shape, pinSquares: pin });
       }
     }
