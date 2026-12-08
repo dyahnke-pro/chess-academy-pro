@@ -71,6 +71,16 @@ practical). So the rules are per family, never one blanket rule:
      says the top one, a second only when it is close in value; the count per board is fitted
      on his data in the refit.
 3. NEW — not the same claim said in the last few moves (all families).
+**The rules are checked AT BUILD TIME, on his own board (David 2026-12-08):** every computer
+built or tightened for an idea of his must FIRE, under the firing rules, on that idea's own
+gold board, saying his idea. A row per idea in `scripts/danya-gold/fires-<builder>.json`
+({video, idea #, fen, computer, claim}) is read by one test, `danyaGoldFires.test.ts`, which
+fails on any row that does not fire. If it does not fire, decide WHICH is wrong before
+changing anything: the computer (it misses a true fact) or the rule (the rule is too tight
+for a kind of idea he says). A rule change must hold for the whole family, never a special
+case for one board; one failing board is a computer fix, the same miss on several boards of
+one family is a rule fix. Both directions are reported each round: his boards fired (must be
+100%) and the bench fire rate (noise).
 Technically true is not enough. Each builder reports fire rates on the 3,702 bench boards
 before/after; the composer refit (after the rerun) uses the same three per family.
 
