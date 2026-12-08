@@ -647,6 +647,9 @@ export const COMPUTER_CATALOG = {
 export type ComputerName = keyof typeof COMPUTER_CATALOG;
 
 /** ONE FACT, every door's and every composer's input. */
+/** Why a try is a real candidate (`lineTactics.CandidateWhy`): set on every
+ *  fact about a try; the decider caps tries by it. */
+export type CandidateWhy = 'tempting' | 'close' | 'natural' | 'played-before' | 'equal';
 export interface CoachFact {
   /** WHICH FACT IT IS — REQUIRED, unique among the facts handed to one
    *  decision (WO-STORY-MATRIX-01 P1-5). A door knows a fact by this and never
@@ -697,6 +700,8 @@ export interface CoachFact {
   thread: ThreadKey | typeof LOCAL_THREAD;
   /** The board the claim was computed on; the package grades it there. */
   fen: string;
+  /** A try's fact: why the try is a real candidate. Absent: not a try. */
+  candidateWhy?: CandidateWhy;
   /** A second board it may describe (the one before the move). */
   altFen?: string;
   /** The lines it says, played on the board. */

@@ -1054,7 +1054,7 @@ export function handsSquareReason(fen: string, m: Move): WhyNotReason | null {
 
 /** THE PAWN LEFT WITHOUT A PAWN GUARD (his "…b6 weakens c6"): a quiet pawn
  *  move that took away the only pawn guarding another pawn of the mover's. */
-function pawnLooseReason(fen: string, m: Move, line: readonly string[] = []): WhyNotReason | null {
+export function pawnLooseReason(fen: string, m: Move, line: readonly string[] = []): WhyNotReason | null {
   if (m.piece !== 'p' || m.captured) return null;
   const before = boardOf(fen);
   const after = boardOf(fen);

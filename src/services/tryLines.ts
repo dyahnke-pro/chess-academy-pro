@@ -20,7 +20,9 @@
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { seatCp } from './winChance';
 import { legalSeeGainFor } from './positionReadingService';
-import { weighedPicks } from './whyNotMove';
+import { weighedPicks, pawnLooseReason } from './whyNotMove';
+import { namedMovePrice } from './namedMovePrice';
+import type { CandidateWhy } from './coachFact';
 import type { WeighRead } from './weighedMoves';
 import { planIdeas, planIdeaSquares, type PlanIdea } from './planIdeas';
 import { openingAtPosition } from './openingPositions';
@@ -76,7 +78,7 @@ export type TryClaim =
   | { kind: 'outpost-if-falls'; pawn: TryUnit; square: Square }
   /** The engine's word on the try beside its best, and who stands better
    *  after it (White's seat, cp). */
-  | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'worse' | 'bad'; cp: number | null; mate: number | null }
+  | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'worse' | 'bad'; cp: number | null; mate: number | null }
   /** The reply pins the piece the try moved (to their king or queen). */
   | { kind: 'reply-pins'; reply: string; pinned: TryUnit; behind: TryUnit }
   /** A pawn try hits a piece, and the line's reply steps it to `to`. */
@@ -95,7 +97,11 @@ export type TryClaim =
   | { kind: 'recapture-loses'; reply: string; recapture: string; punish: string; lost: TryUnit }
   /** The try gives an unguarded unit of the mover's a guard: the moved piece
    *  itself, or a piece whose line the try clears (`uncovered`). */
-  | { kind: 'new-guard'; guard: TryUnit; guarded: TryUnit; uncovered: boolean }
+  | { kind: 'new-guard'; guard: TryUnit; guarded: TryUnit; uncovered: boolean;
+    /** The other side's next quiet moves in the try's line (a pawn guarded
+     *  against their hit is said with what they do instead: his "Nd8 to hold
+     *  e6; then c3 and Nbd2"). */
+    then?: string[] }
   /** The try reaches a named opening (a Lichess DB position) the board on
    *  screen is not. */
   | { kind: 'opening'; name: string }
@@ -106,7 +112,20 @@ export type TryClaim =
   | { kind: 'ending-level' }
   /** A pawn capture in the line leaves its square, and pieces of its side
    *  can now use it. */
-  | { kind: 'frees-square'; square: Square; pieces: TryUnit[] };
+  | { kind: 'frees-square'; square: Square; pieces: TryUnit[] }
+  /** The try newly hits units of theirs, yet nothing it threatens wins a
+   *  piece or mates: their line's reply is a quiet move of their own choice
+   *  (his "after …Qb6 there is time for b4"). */
+  | { kind: 'no-threat'; hits: TryUnit[]; reply: string }
+  /** The other side's quiet moves in the engine's best line — a king step and
+   *  a piece out — each played in another of the top lines too, and none of
+   *  the top lines wins material for the side to move: their setup holds (his
+   *  "if Black tucks the king away and plays …Nc5, he is solid"). */
+  | { kind: 'setup-holds'; side: Color; moves: string[] }
+  /** A pawn try leaves another pawn of the mover's with no pawn to guard it
+   *  (`whyNotMove`'s pawn-loose read), but the line does not win it: the reply
+   *  is a quiet move (his "had …f6 come earlier, e6 couldn't be won at once"). */
+  | { kind: 'loose-holds'; pawn: TryUnit; reply: string };
 
 export interface TryLine {
   /** The try as a player names it ("…exd4"). */
@@ -127,6 +146,8 @@ export interface TryLine {
   squares: string[];
   key: string;
   claims: string[];
+  /** Why the try is a real candidate (the decider caps tries by it). */
+  candidateWhy: CandidateWhy;
 }
 
 /** How far into a try's line its boards are read (his tries run 2–5 moves; the material count needs the line to settle). */
@@ -819,22 +840,112 @@ function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null
   return null;
 }
 
-/** The try gives an unguarded unit of the mover's (a piece, not the king) a
- *  guard: the moved piece itself, or one whose line it clears. */
-function newGuardRead(fen: string, m: Move): TryClaim[] {
+/** The try gives an unguarded unit of the mover's a guard: the moved piece
+ *  itself, or one whose line it clears. A piece, or a pawn their side hits
+ *  (the pawn they are going after). With the line in hand, their next quiet
+ *  moves in it are carried: what they do instead. */
+function newGuardRead(fen: string, m: Move, w: LineWalk | null = null): TryClaim[] {
   const b = boardOf(fen); const after = boardOf(fen);
   const out: TryClaim[] = [];
   if (!b || !after || !play(after, uciOf(m))) return out;
+  const them = other(m.color);
   for (const u of units(after, m.color)) {
-    if (u.piece === 'k' || u.piece === 'p' || u.square === m.to) continue;
+    if (u.piece === 'k' || u.square === m.to) continue;
+    if (u.piece === 'p' && after.attackers(u.square, them).length === 0) continue;
     if (b.attackers(u.square, m.color).length > 0) continue;
     const guards = after.attackers(u.square, m.color);
     if (!guards.length) continue;
     const g = guards.includes(m.to) ? m.to : guards[0];
     const gp = after.get(g)!;
-    out.push({ kind: 'new-guard', guard: { piece: gp.type, square: g, color: gp.color }, guarded: u, uncovered: g !== m.to });
+    const then = u.piece === 'p' && w ? theirQuietMoves(w, them, 2) : [];
+    out.push({ kind: 'new-guard', guard: { piece: gp.type, square: g, color: gp.color }, guarded: u, uncovered: g !== m.to, ...(then.length ? { then } : {}) });
   }
   return out;
+}
+
+/** The first `n` moves of `side` in the line, as long as each is quiet (no
+ *  capture, no check); stops at the first that is not. */
+function theirQuietMoves(w: LineWalk, side: Color, n: number): string[] {
+  const out: string[] = [];
+  for (const x of w.moves.slice(1)) {
+    if (x.color !== side) continue;
+    if (x.captured || /[+#]/.test(x.san)) break;
+    out.push(dotted(x.san, x.color));
+    if (out.length >= n) break;
+  }
+  return out;
+}
+
+/** A capture of the mover's on the try's board (them to pass) that wins a
+ *  piece's worth, or a mate in one: a threat that has to be met. */
+function seriousThreat(b: Chess, mover: Color): boolean {
+  const asMe = asTurn(b, mover);
+  if (!asMe) return true;
+  for (const x of asMe.moves({ verbose: true })) {
+    if (x.san.includes('#')) return true;
+    if (x.captured && legalSeeGainFor(asMe.fen(), x.to, mover) >= 2) return true;
+  }
+  return false;
+}
+
+/** NO THREAT AFTER ALL, SO THEY HAVE TIME: a quiet try whose piece newly hits
+ *  units of theirs, yet nothing it threatens wins a piece or mates, and the
+ *  line's reply is a quiet move — a free move for them. */
+function noThreatRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const m = w.moves[0]; const r = w.moves[1];
+  if (!r || m.captured || /[+#]/.test(m.san) || r.captured || /[+#]/.test(r.san)) return null;
+  const before = w.boards[0]; const after = w.boards[1];
+  const old = new Set(hitsFrom(before, m.from).map((u) => u.square));
+  const hits = hitsFrom(after, m.to).filter((u) => u.piece !== 'k' && !old.has(u.square));
+  if (hits.length === 0 || seriousThreat(after, m.color)) return null;
+  return { claim: { kind: 'no-threat', hits, reply: dotted(r.san, r.color) }, at: 1 };
+}
+
+/** A PAWN LEFT LOOSE THAT DOES NOT FALL: the pawn try takes the last pawn
+ *  guard off another pawn of the mover's (`whyNotMove.pawnLooseReason`), and
+ *  in the line nothing takes it; the reply is quiet. */
+function looseHoldsRead(fen: string, w: LineWalk): { claim: TryClaim; at: number } | null {
+  const m = w.moves[0]; const r = w.moves[1];
+  if (!r || r.captured || /[+#]/.test(r.san)) return null;
+  const loose = pawnLooseReason(fen, m, w.moves.map(uciOf));
+  if (!loose || loose.kind !== 'pawn-loose') return null;
+  const q = quietIndex(w);
+  const upTo = q < 0 ? w.moves.length - 1 : q;
+  if (w.moves.slice(1, upTo + 1).some((x) => x.to === loose.square && !!x.captured)) return null;
+  return { claim: { kind: 'loose-holds', pawn: { piece: 'p', square: loose.square as Square, color: m.color }, reply: dotted(r.san, r.color) }, at: 1 };
+}
+
+/** THEIR SETUP HOLDS: the other side's quiet moves in the best line's first
+ *  three moves of theirs, each also played in another of the top reads, a
+ *  king step among them and two at least; and no top read wins material for
+ *  the side to move. */
+function setupHolds(fen: string, ranked: readonly WeighRead[], mover: Color): { moves: string[]; ucis: string[] } | null {
+  const top = ranked.filter((r) => r.mate === null).slice(0, 4);
+  if (top.length < 3) return null;
+  const walks = top.map((r) => walk(fen, r.moves, TRY_PLIES));
+  if (walks.some((x) => !x)) return null;
+  for (const x of walks) { const won = winsRead(x!, mover); if (won && won.claim.kind === 'wins' && won.claim.gainer === mover && !won.claim.back) return null; }
+  const them = other(mover);
+  const theirs = (x: LineWalk): Move[] => x.moves.filter((y) => y.color === them).slice(0, 3);
+  const others = walks.slice(1).map((x) => new Set(theirs(x!).map(uciOf)));
+  const kept: Move[] = [];
+  for (const y of theirs(walks[0]!)) {
+    if (y.captured || /[+#]/.test(y.san)) break;
+    if (others.some((o) => o.has(uciOf(y)))) kept.push(y);
+  }
+  if (kept.length < 2 || !kept.some((y) => y.piece === 'k')) return null;
+  return { moves: kept.map((y) => dotted(y.san, y.color)), ucis: kept.map(uciOf) };
+}
+
+/** The standing a line leaves the side `seat` in (the renderer's words read
+ *  this one table). */
+export type TryStanding = 'mate-for' | 'mate-against' | 'level' | 'little' | 'clearly' | 'winning';
+export function tryStandingOf(cp: number | null, mate: number | null, seat: Color): { band: TryStanding; ahead: boolean } | null {
+  if (mate !== null) return { band: (mate > 0) === (seat === 'w') ? 'mate-for' : 'mate-against', ahead: (mate > 0) === (seat === 'w') };
+  if (cp === null) return null;
+  const mine = seat === 'w' ? cp : -cp;
+  const a = Math.abs(mine);
+  return { band: a < 40 ? 'level' : a < 120 ? 'little' : a < 300 ? 'clearly' : 'winning', ahead: mine > 0 };
 }
 
 /** A pawn takes in the line (a recapture, often) and leaves a central square
@@ -856,12 +967,26 @@ function freesSquareRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   return null;
 }
 
-function verdictBand(cost: number, isBest: boolean): 'best' | 'close' | 'playable' | 'worse' | 'bad' {
+/** `sameStanding`: the try leaves the mover ahead in the same standing as
+ *  the best does (both clearly better, both winning): then a try below the
+ *  playable bar is still viable (his "Qxh7 was a viable alternative"). */
+function verdictBand(cost: number, isBest: boolean, sameStanding = false): 'best' | 'close' | 'playable' | 'viable' | 'worse' | 'bad' {
   if (isBest) return 'best';
   if (cost < CLOSE_CP) return 'close';
   if (cost < PLAYABLE_CP) return 'playable';
-  if (cost < WORSE_CP) return 'worse';
+  if (cost < WORSE_CP) return sameStanding ? 'viable' : 'worse';
   return 'bad';
+}
+
+/** Why a try is weighed: as good as the best, a capture or a check, one of
+ *  the engine's next best, or a move the eye picks. The same rule as
+ *  `whyNotMove.candidateWhyOf` (one rule for every try fact). */
+const TRY_EQUAL_CP = 20;
+function tryWhy(m: Pick<Move, 'captured' | 'san'>, cost: number, engineRank: number): CandidateWhy {
+  if (cost <= TRY_EQUAL_CP) return 'equal';
+  if (m.captured || /[+#]/.test(m.san)) return 'tempting';
+  if (engineRank >= 0 && engineRank <= 3) return 'close';
+  return 'natural';
 }
 
 function squaresOf(c: TryClaim): string[] {
@@ -890,6 +1015,8 @@ function squaresOf(c: TryClaim): string[] {
     case 'new-guard': return [c.guard.square, c.guarded.square];
     case 'pair-now': return [c.bishop.square, c.retreat];
     case 'frees-square': return [c.square, ...c.pieces.map((p) => p.square)];
+    case 'no-threat': return c.hits.map((h) => h.square);
+    case 'loose-holds': return [c.pawn.square];
     default: return [];
   }
 }
@@ -953,7 +1080,8 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     const sqs = [m.from, m.to, ...squaresOf(claim)];
     const key = `try:${uciOf(m)}:${claim.kind}:${squaresOf(claim).join(',')}`;
     if (out.some((x) => x.key === key)) return;
-    out.push({ name: dotted(m.san, m.color), uci: uciOf(m), piece: m.piece, mover, path, pathUci, claim, costCp: cost, bestName: isBest ? null : dotted(bestMove.san, mover), squares: [...new Set(sqs)], key, claims: [key, `try:${claim.kind}:${squaresOf(claim).join(',')}`] });
+    const rank = ranked.findIndex((r) => r.moves[0] === uciOf(m));
+    out.push({ name: dotted(m.san, m.color), uci: uciOf(m), piece: m.piece, mover, path, pathUci, claim, costCp: cost, bestName: isBest ? null : dotted(bestMove.san, mover), squares: [...new Set(sqs)], key, claims: [key, `try:${claim.kind}:${squaresOf(claim).join(',')}`], candidateWhy: tryWhy(m, cost, rank) });
   };
   for (const uci of picks) {
     const m = legal.get(uci);
@@ -963,7 +1091,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read)].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);
     const rl = lineFacts.find((f) => f.claim.kind === 'recapture-loses');
@@ -982,13 +1110,21 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (wins && wins.claim.kind === 'wins' && wins.claim.gainer !== mover && !wins.claim.back) {
       lossTries.push({ name: dotted(m.san, m.color), uci, lost: wins.claim.unit, line: read.moves.slice(0, wins.at + 1) });
     }
-    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m)].filter((x): x is TryClaim => !!x);
+    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
     const named = openingAtPosition(w.boards[1].fen());
     if (named && named.name !== rootOpening) push(m, { kind: 'opening', name: named.name }, null, 0, read);
     // The engine's word, said with the try's own facts; a try with none of
     // its own is still weighed when the engine rates it close to its best.
-    if (own.length || lineFacts.length || cost < PLAYABLE_CP) push(m, { kind: 'verdict', band: verdictBand(cost, isBest), cp: read.mate === null ? read.evaluation : null, mate: read.mate }, null, 0, read);
+    // Viable: the try keeps the mover ahead in the same standing as the best,
+    // the two priced from one pool (`namedMovePrice`, the one price of a
+    // named move).
+    const tryPrice = namedMovePrice(args.fen, m.san, [uniq]);
+    const bestPrice = namedMovePrice(args.fen, bestMove.san, [uniq]);
+    const st = (pp: typeof tryPrice): ReturnType<typeof tryStandingOf> => (pp ? tryStandingOf(pp.mate === null ? pp.moverCp * (mover === 'w' ? 1 : -1) : null, pp.mate, mover) : null);
+    const ts = st(tryPrice); const bs = st(bestPrice);
+    const sameStanding = !!ts && !!bs && ts.ahead && bs.ahead && ts.band === bs.band && ts.band !== 'level';
+    if (own.length || lineFacts.length || cost < PLAYABLE_CP) push(m, { kind: 'verdict', band: verdictBand(cost, isBest, sameStanding), cp: read.mate === null ? read.evaluation : null, mate: read.mate }, null, 0, read);
   }
   // A guard that turns their losing try into one that holds: for the side to
   // move, their own tries that lose a unit, and the guards among the picks.
@@ -1009,8 +1145,12 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
   }
   if (replies.size >= 2) {
     const moves = [...replies.keys()].slice(0, 3).map((x) => dotted(x, other(mover)));
-    out.push({ name: moves[0], uci: '', piece: 'p', mover, path: moves, pathUci: [], claim: { kind: 'threats', moves }, costCp: 0, bestName: null, squares: [], key: `try:threats:${moves.join(',')}`, claims: [`try:threats:${moves.join(',')}`] });
+    out.push({ name: moves[0], uci: '', piece: 'p', mover, path: moves, pathUci: [], claim: { kind: 'threats', moves }, costCp: 0, bestName: null, squares: [], key: `try:threats:${moves.join(',')}`, claims: [`try:threats:${moves.join(',')}`], candidateWhy: 'tempting' });
   }
+  // Their setup holds: the same quiet moves of theirs in the top lines, a
+  // king step among them, and none of the lines wins material.
+  const hold = setupHolds(args.fen, ranked, mover);
+  if (hold) push(bestMove, { kind: 'setup-holds', side: other(mover), moves: hold.moves }, null, 0, best);
   // The best line's bad bishop.
   const bw = walk(args.fen, best.moves, TRY_PLIES);
   if (bw) {

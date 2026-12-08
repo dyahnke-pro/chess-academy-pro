@@ -3741,6 +3741,7 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
     case 'best': return `${t.name} is the engine's own choice here${tail}.`;
     case 'close': return `${t.name} is about as good as ${t.bestName}${tail}.`;
     case 'playable': return `${t.name} is playable, a little below ${t.bestName}${tail}.`;
+    case 'viable': return `${t.name} is a viable alternative to ${t.bestName}: a little less${tail}.`;
     case 'worse': return `${t.name} is a clear step down from ${t.bestName}${tail}.`;
     case 'bad': return `${t.name} is a real mistake: the engine prefers ${t.bestName}.`;
   }
@@ -3815,9 +3816,15 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'ending-level': return 'With the queens off, the engine has this ending about level.';
     case 'opening': return `${t.name} would be the ${c.name}.`;
     case 'recapture-loses': return `If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}.`;
-    case 'new-guard': return c.uncovered
-      ? `${t.name} clears the line, so ${tryUnit(c.guard, student)} now guards ${tryUnit(c.guarded, student)}.`
-      : `${t.name} guards ${tryUnit(c.guarded, student)}, which nothing guarded before.`;
+    case 'new-guard': {
+      const said = c.uncovered
+        ? `${t.name} clears the line, so ${tryUnit(c.guard, student)} now guards ${tryUnit(c.guarded, student)}.`
+        : `${t.name} guards ${tryUnit(c.guarded, student)}, which nothing guarded before.`;
+      return c.then?.length ? `${said.slice(0, -1)}; then ${andList(c.then)} ${c.then.length > 1 ? 'come' : 'comes'}.` : said;
+    }
+    case 'no-threat': return `If ${t.name}, it hits ${andList(c.hits.map((h) => tryUnit(h, student)))} but threatens nothing serious, so ${t.mover === student ? 'they have' : 'you have'} time for ${c.reply}.`;
+    case 'loose-holds': return `If ${t.name}, ${tryUnit(c.pawn, student)} has no pawn left to guard it, but nothing wins it at once: ${c.reply} comes instead.`;
+    case 'setup-holds': return `If ${c.side === student ? 'you play' : 'they play'} ${andList(c.moves)}, ${c.side === student ? 'you hold' : 'they hold'}: none of the best lines wins anything.`;
     case 'outpost-if-falls': return `If ${tryUnit(c.pawn, student)} falls (${t.name}), no pawn can ever kick a knight from ${c.square}: a perfect square for ${c.pawn.color === student ? 'their' : 'your'} knight.`;
   }
   void stem;
