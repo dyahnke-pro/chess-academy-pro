@@ -1,0 +1,260 @@
+[
+ {
+  "id": "1671V8LrEwk#21",
+  "idea": "Castling tucks the king away and avoids needless calculation",
+  "kind": "king-safety",
+  "verdict": "covered",
+  "fact": {
+   "computer": "computeMoveFundamentals",
+   "text": "You castle kingside — it tucks your king into safety and swings the rook toward the center.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#65",
+  "idea": "Last safety step: make luft for the king",
+  "kind": "king-safety",
+  "verdict": "covered",
+  "fact": {
+   "computer": "computeMoveFundamentals",
+   "text": "You play g6 — it gives your king luft, a flight square off the back rank.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#66",
+  "idea": "Luft with g6 can beat h6 when their bishop covers the h-luft square",
+  "kind": "king-safety",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "Your king has no flight square off the back rank, so the last safety step is luft. Make it with g6, not h6: h6 would leave your king h7, a square their bishop on f1 can cover. g6 weakens the dark squares, and that does not matter: they have no dark-squared bishop.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#11",
+  "idea": "White simply castles next",
+  "kind": "king-safety",
+  "verdict": "partial",
+  "fact": {
+   "computer": "moveJob",
+   "text": "They play Be7 — it brings their bishop out and clears the way to castle next move.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "said for their …Be7; needs the same read for White's move here: Bc4 clears the way, White simply castles next"
+ },
+ {
+  "id": "26ZXZEiudhA#63",
+  "idea": "Ng5 heads for mate even in an endgame; many pieces near his king",
+  "kind": "king-safety",
+  "verdict": "partial",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "A good option: Ng5 swings your knight to the kingside, toward their king.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says Ng5 goes toward the king; needs the mating idea: even in an endgame, many pieces near his king make mate a real threat"
+ },
+ {
+  "id": "26ZXZEiudhA#109",
+  "idea": "Bxf7+ does weaken Black's kingside a little",
+  "kind": "king-safety",
+  "verdict": "covered",
+  "fact": {
+   "computer": "kingAttack",
+   "text": "With Bxf7+, one of the pawns in front of their king is gone — the cover is coming apart.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#25",
+  "idea": "Castle long, completing the second stage of the plan",
+  "kind": "king-safety",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …c6 Qd2: Next comes development: O-O-O, the king to safety and a rook toward the centre.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#48",
+  "idea": "The king is safe on c1; Black can't use it",
+  "kind": "king-safety",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "your king on c1 is safe: no open line or piece of theirs can get at it (a castled-king safety read for the student's own king)"
+ },
+ {
+  "id": "2Mys0GRUgM4#58",
+  "idea": "Kingside still undeveloped: next few moves need care before cashing in",
+  "kind": "king-safety",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After Kb1 …Be6: your knight on g1 and bishop on f1 are still at home and your rooks are not connected: development is the priority.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#66",
+  "idea": "Qc2 keeps the queen beside the king",
+  "kind": "king-safety",
+  "verdict": "partial",
+  "fact": {
+   "computer": "computeMoveFundamentals",
+   "text": "You play Qc2 — it saves the queen from their rook on d8.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says Qc2 escapes the rook; needs the square choice: c2 keeps the queen beside the king as a defender"
+ },
+ {
+  "id": "2Mys0GRUgM4#70",
+  "idea": "Kb1 after the check was a move wanted anyway",
+  "kind": "king-safety",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "Kb1 after the check is a move you wanted anyway (the forced move improves the king), not a concession"
+ },
+ {
+  "id": "2Mys0GRUgM4#73",
+  "idea": "Ka1 is prophylaxis so a rook can defend from b1",
+  "kind": "king-safety",
+  "verdict": "covered",
+  "fact": {
+   "computer": "buildReviewMoveTeachingFact",
+   "text": "You go Ka1, which steps off b1 so the rook can come to b1.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#78",
+  "idea": "Bring the king to a2 now that it is needed",
+  "kind": "king-safety",
+  "verdict": "covered",
+  "fact": {
+   "computer": "moveJob",
+   "text": "You play Ka2 — it adds a second guard to your pawn on a3, which their queen attacks.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#92",
+  "idea": "King's escape path is e8-d8-c7; cut it off",
+  "kind": "king-safety",
+  "verdict": "partial",
+  "fact": {
+   "computer": "matingNet",
+   "text": "Their king on e7 is imprisoned. Your rook covers d8, e8 and f8. Your bishop covers e6 and f7. Your pawn covers d6 and f6. Mate is one move away. Look for it.",
+   "move": "ahead Ke7",
+   "factId": "matingNet:mating-net:e7"
+  },
+  "needs": "a mating-net read exists one move later; needs the escape path named now: e8-d8-c7, and the move that cuts it"
+ },
+ {
+  "id": "2Mys0GRUgM4#119",
+  "idea": "Ka2 stays available later if the a3 pawn needs a defender",
+  "kind": "king-safety",
+  "verdict": "covered",
+  "fact": {
+   "computer": "moveJob",
+   "text": "You play Ka2 — it adds a second guard to your pawn on a3, which their queen attacks.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#115",
+  "idea": "A Black pawn storm is no real worry; White's king is safe",
+  "kind": "king-safety",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After Qh3 …f5: your minor pieces are out and your king is safe, so the rooks go to the centre. Re1 backs your pawn on e4.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says the king is safe; needs it against their storm: the …f5/…g5 pawn storm is no real worry"
+ },
+ {
+  "id": "475QvJRimkI#194",
+  "idea": "...Kb8 was needed at some point after castling long",
+  "kind": "king-safety",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "after castling long, …Kb8 (king off the c-file/a7 diagonal) was needed at some point"
+ },
+ {
+  "id": "475QvJRimkI#234",
+  "idea": "Black feared Nd2, Qg3, Raf1 piling on the kingside",
+  "kind": "king-safety",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …Bg4 Nd2 …Qc7 Qg3, the queen is on g3, where it hits their bishop on g4. Moving it also frees your rook on f1.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "shows Nd2/Qg3 toward their king; needs it as their fear: Nd2, Qg3, Raf1 pile up on the kingside"
+ },
+ {
+  "id": "475QvJRimkI#243",
+  "idea": "King safe on the queenside, but the kingside goes up in flames",
+  "kind": "king-safety",
+  "verdict": "partial",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "Notice what Qc7 also does: it clears the way, and their king can castle queenside now with O-O-O, so it can pick either wing. Keep that option of theirs in mind when you plan your attack.",
+   "move": "into Qc7",
+   "factId": "habitMoments:method~plan~30~0~~"
+  },
+  "needs": "says the king can go long; needs the trade-off: the king is safe on the queenside but their kingside pawns go up in flames"
+ },
+ {
+  "id": "6si_sctYAS0#46",
+  "idea": "Castle first to avoid annoying checks on b4",
+  "kind": "king-safety",
+  "verdict": "covered",
+  "fact": {
+   "computer": "detectCentralKingDanger",
+   "text": "Castle first: as long as your king stands in the middle, …Bb4+ and …Qb4+ are checks they can give you, and castling short takes them away.",
+   "move": "into dxc4",
+   "factId": "centralKingDanger:castle-first:w"
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#136",
+  "idea": "In the Qe2 Nxd4 line, keeping the queen on that diagonal stops Black castling",
+  "kind": "king-safety",
+  "verdict": "covered",
+  "fact": {
+   "computer": "depthClauses",
+   "text": "The queen takes c4 — and it sees g8, so they can't castle short.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ }
+]

@@ -1,0 +1,314 @@
+[
+ {
+  "id": "1671V8LrEwk#88",
+  "idea": "Endgame lesson: find moves that do two jobs at once",
+  "kind": "principle",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "Bd2 does two jobs at once: it blocks the check and develops their bishop. Look for moves like this — a move that does two things is worth more than one that does one.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#76",
+  "idea": "Good moves follow consistent logic; none should look mysterious",
+  "kind": "principle",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "g3 follows from Rxe6: Rxe6 took d6 away from their queen on f4, and g3 now hits it with no safe square left. Good moves follow one logic — none of them should look like a mystery.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#88",
+  "idea": "In the middlegame a single pawn is not worth much",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#96",
+  "idea": "Be very careful about weakening your central pawns",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#99",
+  "idea": "Queens can be trapped even in the centre in the middlegame",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#105",
+  "idea": "Modern: give White the centre, then snipe at it with pieces and pawns",
+  "kind": "principle",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "opening principle of the hypermodern setup: let White take the centre, then snipe at it with pieces and pawn breaks"
+ },
+ {
+  "id": "26ZXZEiudhA#106",
+  "idea": "Hypermodern play still requires completing development",
+  "kind": "principle",
+  "verdict": "covered",
+  "fact": {
+   "computer": "boardPlanFacts",
+   "text": "The plan from here: bring both bishops into the game, since development comes first.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#118",
+  "idea": "Even a piece up, finish developing before anything else",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#128",
+  "idea": "Even with queens off, keep attacking",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#130",
+  "idea": "Prophylactic moves are the oil that runs the machine",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#131",
+  "idea": "Take away the opponent's retreat squares in advance when you can afford it",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#139",
+  "idea": "In such endgames the ultimate goal is a passed pawn",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#153",
+  "idea": "At this level tempo and concreteness decide: right concept, wrong execution",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#155",
+  "idea": "Point counts (6 vs 5) miss that two pieces beat a rook in the middlegame",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#156",
+  "idea": "With nothing else left, a rook often beats two minors: it vacuums pawns",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#158",
+  "idea": "To judge a trade, weigh whether your piece beats his",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#167",
+  "idea": "Hypermodern: let White take the centre, then attack it from a distance",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#170",
+  "idea": "Stopping the knight reaching g5 matters more than a slight kingside weakening",
+  "kind": "principle",
+  "verdict": "partial",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "…h6 takes g5 from your knight: a fair plan. The engine prefers …d5, a little better.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says h6 stops Ng5; needs the weighing: stopping Ng5 matters more than the slight kingside weakening"
+ },
+ {
+  "id": "26ZXZEiudhA#173",
+  "idea": "Even a piece up, play precisely and complete development",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#96",
+  "idea": "Play an opening in its spirit: the Fantasy is a tactical attacking weapon",
+  "kind": "principle",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "opening-character line on this board (seen at f3 elsewhere): the Fantasy is a tactical attacking weapon, play it in that spirit"
+ },
+ {
+  "id": "475QvJRimkI#100",
+  "idea": "A rim pawn is a fair price for full central control",
+  "kind": "principle",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "principle applied: a rim pawn (a-/h-pawn) is a fair price for full central control"
+ },
+ {
+  "id": "475QvJRimkI#102",
+  "idea": "Opposite castling: pawn pushes just provoke weaknesses, you still must mount the attack",
+  "kind": "principle",
+  "verdict": "covered",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "The kings are on opposite wings, but your pawn storm is slow here: the pawn on b2 needs two moves to reach b5 and touch the hook on c6. Attack with pieces instead: Nc4 is among the best moves.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#103",
+  "idea": "Caveman pawn storms have their time and place, not every position",
+  "kind": "principle",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "a pawn storm is not the plan in this position (same-side kings / no hook): pawn storms have their place, not here"
+ },
+ {
+  "id": "475QvJRimkI#105",
+  "idea": "Dynamic position defined: things change every move, old truths expire",
+  "kind": "principle",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "dynamic-position read on this board (many captures/threats change each move), as habitMoments says elsewhere"
+ },
+ {
+  "id": "475QvJRimkI#108",
+  "idea": "Defensive pieces are underrated",
+  "kind": "principle",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "defensive piece valued: …Ng8 retreats to hold f6/h6/the king — a defender worth as much as an attacker"
+ },
+ {
+  "id": "475QvJRimkI#195",
+  "idea": "Lesson: play with initiative, never give the opponent time to consolidate",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#236",
+  "idea": "The Fantasy is concrete: you cannot play it by intuition",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#246",
+  "idea": "On an open board two knights usually suffer against two bishops",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#251",
+  "idea": "Provoke weaknesses on the side away from the king; you can win there",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#282",
+  "idea": "A safe king does not help if that side's pawns are on fire",
+  "kind": "principle",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#147",
+  "idea": "Closed positions turn on nuances: who places pieces better wins",
+  "kind": "principle",
+  "verdict": "covered",
+  "fact": {
+   "computer": "planOfTheBoard",
+   "text": "Their plan: no break is ready, so regroup the pieces to better squares before opening lines.",
+   "move": "into cxd4",
+   "factId": "planOfTheBoard:plan:b:regroup:e6"
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#148",
+  "idea": "g4 kicking a knight from f5 is a common French resource",
+  "kind": "principle",
+  "verdict": "partial",
+  "fact": {
+   "computer": "computeMoveFundamentals",
+   "text": "You go g4, which grabs space on the kingside, taking f5 and h5 away from their pieces.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says g4 takes f5; needs the named resource: g4 kicks a knight off f5, a common French idea"
+ },
+ {
+  "id": "6si_sctYAS0#150",
+  "idea": "An attack with only the queen involved is not yet convincing",
+  "kind": "principle",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "attack-strength read: only the queen is attacking, no other piece joins yet, so the attack is not convincing"
+ },
+ {
+  "id": "6si_sctYAS0#153",
+  "idea": "Attack a pawn chain with pawns to leave the opponent a jumble of weaknesses",
+  "kind": "principle",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …c5 c3: they aim to take your pawn chain apart with their own pawns. …f6 hits your pawn on e5.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ }
+]
