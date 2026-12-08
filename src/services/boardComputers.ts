@@ -4321,8 +4321,10 @@ export const BOARD_COMPUTERS = {
         const playedSan = played ? ((): string | null => { try { return new Chess(fen).move(played).san; } catch { return null; } })() : null;
         const best = w.best && w.best !== playedSan ? `${fen.split(' ')[1] === 'b' ? '…' : ''}${w.best}` : null;
         const text = renderWhyNot({ name: whyNotName(w), alsoNames: w.alsoTries, mine, played: w.played, reason: w.reason, best: w.best, bestName: best, costCp: w.costCp, engineBest: w.engineBest, stem: stemKeyOf(`${fen}|whynot|${w.uci}`) });
-        return fact({ key: w.key, claims: w.claims, text, proof: squaresProof(text, w.squares) ?? NO_PROOF.description, squares: w.squares,
+        const made = fact({ key: w.key, claims: w.claims, text, proof: squaresProof(text, w.squares) ?? NO_PROOF.description, squares: w.squares,
           stakes: costStakes(w.costCp ?? 0), seat: mine ? 'student' : 'opponent', namesStudentMove: mine && !w.played, thread: LOCAL_THREAD, fen });
+        // A try carries why it is weighed (the decider caps tries by it).
+        return w.candidateWhy ? { ...made, candidateWhy: w.candidateWhy } : made;
       });
     }),
     computer: 'whyNotMove',
@@ -7502,14 +7504,14 @@ export const BOARD_COMPUTERS = {
       if (weight) {
         const text = renderDecisionWeight({ moves: weight.moves, played: weight.played, mine, mover }, w.fenBefore);
         const f = moveIdeaFact(fact, w, { kind: 'contrast', idea: 'choice', weight: 44, text, squares: [], extraClaims: ['srr:any-move-fine'] });
-        if (f) out.push(f);
+        if (f) out.push({ ...f, candidateWhy: 'equal' });
       } else {
         // In book, the same claim from the masters' side: several of their
         // moves here are sound by the engine (`openingTheory`, one claim).
         const roads = soundMasterRoads(w.fenBefore, before);
         if (roads) {
           const f = moveIdeaFact(fact, w, { kind: 'contrast', idea: 'choice', weight: 42, text: soundRoadsText(roads, mine, w.fenBefore), squares: [], extraClaims: ['srr:any-move-fine'] });
-          if (f) out.push(f);
+          if (f) out.push({ ...f, candidateWhy: 'equal' });
         }
       }
       if (st) {
@@ -7723,7 +7725,9 @@ export const BOARD_COMPUTERS = {
           : m.kind === 'same-target' ? [m.target.square, ...m.took] : m.kind === 'their-next' ? m.attacked.map((u) => u.square) : m.kind === 'rim-for-centre' ? [m.rim.square, ...m.guards.map((u) => u.square)]
           : m.kind === 'key-issue' && m.threat ? [m.threat.by.square, m.threat.target.square] : m.kind === 'centre-piece' ? m.eyes : m.kind === 'save-or-play' ? [m.pawn] : m.kind === 'two-jobs' ? m.jobs.flatMap((j) => ('unit' in j ? [j.unit.square] : [])) : [];
         const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: [m.kind === 'clock' ? `habit:clock:${m.read.kind}` : `habit:${m.kind}`] });
-        if (f) out.push(f);
+        // The board's decision read names the moves weighed: equal ones, or the
+        // runner-up a gap below the only move.
+        if (f) out.push(m.kind === 'think-budget' ? { ...f, candidateWhy: m.band === 'only' ? 'close' : 'equal' } : f);
       }
       return out;
     }),

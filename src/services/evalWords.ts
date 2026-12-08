@@ -442,10 +442,10 @@ export function lineComesTo(fen: string, top: EvalLine | undefined, lastTo: stri
   if (Math.abs(edgeNow) >= 5) return null;
   const cls = (e: number): number => Math.sign(e) * (e === 0 ? 0 : Math.abs(e) <= 2 ? 1 : 2);
   if (cls(edgeNow) === cls(edgeEnd)) return null;
-  // Real stakes: the line moves the count by a piece's worth (three points)
-  // or more — a pawn traded off the count is the standing's to say (284 of
-  // 3,702 bench boards at any class change; 79 here).
-  if (Math.abs(edgeEnd - edgeNow) < 3) return null;
+  // Real stakes: the line moves the count by a piece's worth (three points),
+  // or ends a piece's worth apart — a pawn traded on or off the count is the
+  // standing's to say (284 of 3,702 bench boards at any class change).
+  if (Math.abs(edgeEnd - edgeNow) < 3 && Math.abs(cls(edgeEnd)) < 2) return null;
   // The engine agrees the count is the story.
   const cp = top.evaluation;
   if (edgeEnd === 0 ? Math.abs(cp) >= 150 : (cp > 0) !== (edgeEnd > 0) || Math.abs(cp) < 100 * Math.min(Math.abs(edgeEnd), 3) - 150) return null;

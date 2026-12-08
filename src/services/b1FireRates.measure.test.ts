@@ -43,7 +43,7 @@ it.runIf(RUN)('b1 fire rates', () => {
         const king = c.board().flat().find((x) => x && x.type === 'k' && x.color === mover);
         if (!pawnOn(mover) && king && Math.abs(king.square.charCodeAt(0) - f.charCodeAt(0)) <= 1 && Number(king.square[1]) === (mover === 'w' ? 1 : 8)) {
           const them = mover === 'w' ? 'b' : 'w';
-          if (!pawnOn(them) && c.board().flat().some((x) => x && x.color === them && (x.type === 'r' || x.type === 'q'))) hit('recapture-king-file');
+          if (c.board().flat().some((x) => x && x.color === them && (x.type === 'r' || x.type === 'q'))) hit('recapture-king-file');
         } } } catch { /* */ }
     }
     for (const m of habitMoments({ fenBefore: fen, san, history: [], student: mover, before: lines, after })) {
