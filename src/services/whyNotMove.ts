@@ -966,7 +966,9 @@ function hangsReason(fen: string, m: Move, line: readonly string[]): WhyNotReaso
   const after = boardOf(fen);
   if (!after || !play(after, line[0])) return null;
   const them = other(m.color);
-  if (legalSeeGainFor(after.fen(), m.to, them) <= 0) return null;
+  // A capture taken back is a trade, not a piece left to be taken: what they
+  // win on the square must beat what the move itself took (1671 …Nxc3 bxc3).
+  if (legalSeeGainFor(after.fen(), m.to, them) <= value(m.captured ?? '')) return null;
   const reply = boardOf(after.fen());
   const r = reply ? play(reply, line[1]) : null;
   if (!r) return null;
