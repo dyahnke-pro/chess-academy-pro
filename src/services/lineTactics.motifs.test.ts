@@ -4,8 +4,8 @@
 // boards from his games; each case checked against chess.js.
 import { describe, it, expect } from 'vitest';
 import { Chess } from 'chess.js';
-import { strikesInLine, newXrays, guardedCapture } from './lineTactics';
-import { renderGuardedCapture, renderXray } from './teachingSentence';
+import { strikesInLine, newXrays, guardedCapture, dropsShifted } from './lineTactics';
+import { renderGuardedCapture, renderXray, renderDropShift } from './teachingSentence';
 
 const uci = (fen: string, sans: string[]): string[] => { const c = new Chess(fen); return sans.map((s) => { const m = c.move(s); return `${m.from}${m.to}${m.promotion ?? ''}`; }); };
 
@@ -56,5 +56,17 @@ describe('standing reads', () => {
   });
   it('an even trade or a bigger capture needs no guard to work', () => {
     expect(guardedCapture('r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3', 'exd4')).toBeNull();
+  });
+});
+
+describe('what a move does to the take-back trick', () => {
+  const fen = 'r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7';
+  it('…Bd7 lets the queen guard the a8 rook, so a4 no longer wins it', () => {
+    const x = dropsShifted(fen, 'Bd7');
+    expect(x?.closed[0]).toMatchObject({ lever: 'a4', drop: 'Rxa8', guard: { piece: 'q', square: 'd8' } });
+    expect(renderDropShift(x!, 'b')[0]).toBe('After …Bd7, your queen on d8 guards your rook on a8, so a4 no longer wins it: after …a6 axb5 …axb5, Rxa8 is taken back.');
+  });
+  it('…Qb6 leaves the trick as it was: nothing new to say', () => {
+    expect(dropsShifted(fen, 'Qb6')).toBeNull();
   });
 });

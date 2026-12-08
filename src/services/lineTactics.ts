@@ -795,3 +795,42 @@ export function guardedCapture(fenBefore: string, san: string): GuardedCaptureRe
   if (!hitters.every((h) => h.piece === 'k' || STRIKE_VALUE[h.piece] >= STRIKE_VALUE[m.piece])) return null;
   return { san: m.san, mover: m.color, capturer: { piece: m.piece, square: m.to, color: m.color }, taken: { piece: m.captured, square: m.to, color: other(m.color) }, guards, deterred: hitters };
 }
+
+/** WHAT A MOVE DOES TO THE TAKE-BACK TRICK (`takeBackDrops` seen from the
+ *  other side): the move leaves a piece of the mover loose so that a pawn
+ *  lever of theirs wins it through the take-back (`made`: …Qb6 and a4, …a6
+ *  axb5 …axb5 Rxa8), or it guards a piece that trick used to win (`closed`:
+ *  …Bd7 lets the queen guard the rook on a8). `guard`: the mover's unit that
+ *  now guards the piece, for a closed trick. */
+export type LeverDrop = DropRead & { lever: string };
+export interface DropShift { san: string; mover: Color; made: LeverDrop[]; closed: Array<LeverDrop & { guard: StrikeUnit | null }> }
+function leverDrops(b: Chess, by: Color): LeverDrop[] {
+  const t = withTurn(b, by);
+  if (!t) return [];
+  const out: LeverDrop[] = [];
+  for (const m of t.moves({ verbose: true })) {
+    if (m.piece !== 'p' || m.captured) continue;
+    for (const d of takeBackDrops(t.fen(), m.san)) out.push({ ...d, lever: m.san });
+  }
+  return out;
+}
+export function dropsShifted(fenBefore: string, san: string): DropShift | null {
+  let b: Chess;
+  let m: Move;
+  try { b = new Chess(fenBefore); m = b.move(san); } catch { return null; }
+  if (b.inCheck()) return null;
+  const them = other(m.color);
+  const sig = (d: DropRead): string => `${d.lost.square}${d.lost.piece}`;
+  const before = leverDrops(new Chess(fenBefore), them);
+  const after = leverDrops(b, them);
+  const was = new Set(before.map(sig));
+  const now = new Set(after.map(sig));
+  const made = after.filter((d) => !was.has(sig(d)) && d.lost.square !== m.to);
+  const closed = before.filter((d) => !now.has(sig(d)) && b.get(d.lost.square)?.type === d.lost.piece && b.get(d.lost.square)?.color === m.color)
+    .map((d) => {
+      const g = b.attackers(d.lost.square, m.color).find((sq) => !new Chess(fenBefore).attackers(d.lost.square, m.color).includes(sq));
+      return { ...d, guard: g ? unitAt(b, g) : null };
+    });
+  const one = <T extends DropRead>(xs: T[]): T[] => { const s = new Set<string>(); return xs.filter((d) => (s.has(sig(d)) ? false : (s.add(sig(d)), true))); };
+  return made.length || closed.length ? { san: m.san, mover: m.color, made: one(made), closed: one(closed) } : null;
+}

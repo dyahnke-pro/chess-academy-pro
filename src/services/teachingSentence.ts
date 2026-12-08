@@ -39,7 +39,7 @@ import { openingInWords } from './openingAnnouncement';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { PlanIdea, StepDoes } from './planIdeas';
-import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead, XrayRead, GuardedCaptureRead } from './lineTactics';
+import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead, XrayRead, GuardedCaptureRead, DropShift } from './lineTactics';
 import type { PurposeIdea } from './purposeIdeas';
 import type { TryLine, TryUnit } from './tryLines';
 
@@ -4583,4 +4583,22 @@ export function renderGuardedCapture(g: GuardedCaptureRead, student: 'w' | 'b'):
       ? `taking back with the ${STRIKE_PIECE[g.deterred[0].piece]} only trades, and the ${STRIKE_PIECE[g.taken.piece]} stays won`
       : `taking back with the ${STRIKE_PIECE[g.deterred.find((u) => u.piece !== g.capturer.piece)!.piece]} would lose it`;
   return closeSentence(`${mv} works because the ${STRIKE_PIECE[guard.piece]} on ${guard.square} guards ${g.taken.square}: ${why}`);
+}
+
+/** What a move does to the take-back trick (`dropsShifted`). */
+export function renderDropShift(x: DropShift, student: 'w' | 'b'): string[] {
+  const mv = `${x.mover === 'b' ? '…' : ''}${x.san}`;
+  const out: string[] = [];
+  for (const d of x.made) {
+    const own = d.mover === 'w' ? '' : '…';
+    const oth = d.mover === 'w' ? '…' : '';
+    out.push(closeSentence(`${mv} leaves ${unitWords(d.lost, student)} without a guard, so ${own}${d.lever} wins it: if ${oth}${d.defence}, ${own}${d.capture}, and taking back with ${oth}${d.takeBack} leaves it to ${own}${d.drop}`));
+  }
+  for (const d of x.closed) {
+    const own = d.mover === 'w' ? '' : '…';
+    const oth = d.mover === 'w' ? '…' : '';
+    const by = d.guard ? `${d.guard.color === student ? 'your' : 'their'} ${STRIKE_PIECE[d.guard.piece]} on ${d.guard.square} guards ${unitWords(d.lost, student)}` : `${unitWords(d.lost, student)} is guarded`;
+    out.push(closeSentence(`After ${mv}, ${by}, so ${own}${d.lever} no longer wins it: after ${oth}${d.defence} ${own}${d.capture} ${oth}${d.takeBack}, ${own}${d.drop} is taken back`));
+  }
+  return out;
 }
