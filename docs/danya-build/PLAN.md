@@ -27,6 +27,18 @@ Loop: 5 games → build every missing computer → rerun → repeat until a reru
 → next 5. Success for the loop: one replay at 100% after the first build. "Done building"
 is said only after the rerun confirms it.
 
+## WHAT COUNTS (David 2026-12-08)
+- **Meta** (stream, format, viewers, "I'll show it after the game"; 87 tagged) is NOT
+  needed: kept tagged, outside the bar, never spoken.
+- **Viewer questions ARE needed — answered, not spoken.** Where he answers a question from
+  his chat, the coach must answer the same question on the same board the way he does
+  (in the app's chat / question box). Benchmark: his question + board + the idea of his
+  answer; the coach is asked it and judged on the idea, 95% bar. Only 4 such questions
+  survived tagging (the taggers kept his answer as an idea, not the question), so a
+  separate pass over the captions extracts them: {video, t, board, question (our words),
+  his answer's idea}.
+- Fragments (cut-off sentences, 21): no claim to compute; kept tagged, outside the bar.
+
 ---
 
 ## PHASE 1 — The first 40 videos to the gold standard

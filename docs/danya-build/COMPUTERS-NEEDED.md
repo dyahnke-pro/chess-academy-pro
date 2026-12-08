@@ -38,7 +38,8 @@ rerun shows his ideas in its group covered (number covered / group size).
 | 25 | Story / famous game: a famous game in the database with this structure or pattern | 43 | "a rook-sacrifice theme like Pillsbury's game" | [ ] |
 | 26 | Taste / style: his own repertoire record (how often he plays a line, his score in it) | 14 | "these positions suit his aggressive style" | [ ] |
 | 27 | Analogy: a fixed phrase bank keyed to an idea (knight on a3 = passenger in transit) | 10 | "the king is the captain of the Titanic" | [ ] |
-| — | Not computable as written — David's call whether it counts: meta (stream, format, viewers, 87), fragments (cut-off sentences, 21) | 108 | "refers to the speedrun format" | ? |
+| 28 | Viewer questions answered (chat/question box): his chat questions on their board, answered with his idea — needs the caption extraction pass first | ? | "what if White answers the b5 plan with a4?" | [ ] |
+| — | Outside the bar (David 2026-12-08): meta (87) never spoken; fragments (21) no claim | 108 | "refers to the speedrun format" | n/a |
 | — | Quiet lineTactics and squareReads to what is new on THIS board | noise | "Bxf7+ is the stock shot" said on board after board | [ ] |
 
 Nothing here is cut as small talk (README locked rules): practical advice, habits,
