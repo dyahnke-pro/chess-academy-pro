@@ -3112,7 +3112,7 @@ export const BOARD_COMPUTERS = {
       }
       // A PIECE SHORT OF SQUARES (his "the bishop hangs and has few
       // squares"): hit by something cheaper, one or two safe squares left.
-      for (const q of pieceCornered(fen)) {
+      for (const q of pieceCornered(fen).filter((x) => x.piece !== 'q')) {
         const mine = q.side === student;
         const text = renderPieceCornered({ mine, square: q.square, piece: PIECE_NAMES[q.piece] ?? 'piece', hitter: q.hitter, hitterPiece: PIECE_NAMES[q.hitterPiece] ?? 'piece', safe: q.safe });
         const key = `piece-cornered:${q.square}`;
