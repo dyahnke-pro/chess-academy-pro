@@ -31,16 +31,17 @@ for (const b of boards) {
   try { const c = new Chess(b.fen); san = c.move({ from: L[0].uci[0].slice(0, 2), to: L[0].uci[0].slice(2, 4), promotion: L[0].uci[0][4] }).san; after = c.fen(); } catch { continue; }
   n++;
   const fired = new Set<string>();
+  const ONLY = process.env.ONLY;
   const aL = (reads.get(key(after)) ?? [{ uci: L[0].uci.slice(1), cp: L[0].cp, mate: L[0].mate }]).filter((x) => x.uci.length).map(EL);
-  try { for (const r of lineTactics({ fen: after, prior: { fenBefore: b.fen, san }, priorLines: L.map(EL), lines: aL, tries: null })) bump(`lineTactics:${r.role}:${r.strike.motif}`, fired); } catch { /* */ }
+  if (!ONLY) try { for (const r of lineTactics({ fen: after, prior: { fenBefore: b.fen, san }, priorLines: L.map(EL), lines: aL, tries: null })) bump(`lineTactics:${r.role}:${r.strike.motif}`, fired); } catch { /* */ }
   const t = tries.get(key(b.fen));
   // The app's candidate pick, as Review's weighing read makes it.
   const picks = t ? new Set(weighCandidateUcis(b.fen, san, linesOf(t.wide.filter((x) => x.uci.length).map((x) => ({ uci: x.uci[0], cp: x.cp, mate: x.mate, pv: x.uci }))).map((l) => ({ uci: l.moves[0], evaluation: l.evaluation, mate: l.mate })), foldScore)) : null;
-  if (t && picks) { try { let k = 0; for (const r of lineTactics({ fen: b.fen, prior: null, priorLines: null, lines: L.map(EL), tries: t.fan.filter((x) => x.uci.length && picks.has(x.uci[0])).map(EL) })) if (r.role === 'try' || r.role === 'standing') { bump(`tries:${r.role}:${r.strike.motif}`, fired); k++; const w = (r as { candidateWhy?: string | null }).candidateWhy ?? 'standing'; whyCount.set(w, (whyCount.get(w) ?? 0) + 1); } perBoard.push(k); } catch { /* */ } }
-  if ((newXrays as (...a: unknown[]) => unknown[])(after, b.fen, aL).length) bump('newXrays', fired);
-  if (guardedCapture(b.fen, san)) bump('guardedCapture', fired);
-  if (dropsShifted(b.fen, san)) bump('dropsShifted', fired);
-  if (forkAnswered(b.fen, san)) bump('forkAnswered', fired);
+  if (!ONLY && t && picks) { try { let k = 0; for (const r of lineTactics({ fen: b.fen, prior: null, priorLines: null, lines: L.map(EL), tries: t.fan.filter((x) => x.uci.length && picks.has(x.uci[0])).map(EL) })) if (r.role === 'try' || r.role === 'standing') { bump(`tries:${r.role}:${r.strike.motif}`, fired); k++; const w = (r as { candidateWhy?: string | null }).candidateWhy ?? 'standing'; whyCount.set(w, (whyCount.get(w) ?? 0) + 1); } perBoard.push(k); } catch { /* */ } }
+  if (!ONLY && (newXrays as (...a: unknown[]) => unknown[])(after, b.fen, aL).length) bump('newXrays', fired);
+  if (!ONLY && guardedCapture(b.fen, san)) bump('guardedCapture', fired);
+  if (!ONLY && dropsShifted(b.fen, san)) bump('dropsShifted', fired);
+  if (!ONLY && forkAnswered(b.fen, san)) bump('forkAnswered', fired);
   const pass = reads.get(pk(b.fen));
   if (pass && (shotsStopped as (...a: unknown[]) => unknown[])(b.fen, san, pass.map(EL), L.map(EL)).length) bump('shotsStopped', fired);
   if (fired.size) bump('ANY', fired);

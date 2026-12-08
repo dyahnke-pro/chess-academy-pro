@@ -968,7 +968,18 @@ export function shotsStopped(fenBefore: string, san: string, passLines: readonly
     let y: Move;
     try { y = new Chess(pass.fen()).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { continue; }
     const shot = shotOf(pass, y);
-    if (!shot || (shot.kind === 'takes' && STRIKE_VALUE[shot.targets[0].piece] < 3)) continue;
+    // A plain capture the move guards against is the guard's own read
+    // (`moveIntent`): only a pin or a fork stopped is this one.
+    if (!shot || shot.kind === 'takes') continue;
+    // REAL STAKES: a pin to the king or the queen is its own stake (the
+    // pinned piece is tied down); a fork, their line from the pass board has
+    // to win two points or mate.
+    if (shot.kind === 'pin' && !(shot.behind && (shot.behind.piece === 'k' || shot.behind.piece === 'q'))) continue;
+    if (shot.kind === 'fork') {
+      const wl = walk(pass.fen(), l.moves);
+      const gainThem = wl ? balance(wl.boards[Math.min(wl.boards.length - 1, 5)], them) - balance(wl.boards[0], them) : 0;
+      if (!(l.mate !== null && l.mate !== undefined && (l.mate > 0) === (them === 'w')) && gainThem < 2) continue;
+    }
     // The same move on the board after the mover's move.
     let y2: Move | null = null;
     try { y2 = new Chess(b.fen()).move({ from: y.from, to: y.to, promotion: y.promotion }); } catch { y2 = null; }
