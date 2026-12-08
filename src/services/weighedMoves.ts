@@ -1694,3 +1694,26 @@ export function squareChoice(args: {
     squares: [...new Set([played.to, ...faults.flatMap((f) => [f.square, ...f.squares])])],
     key: `square:${uciOf(played)}` };
 }
+
+/** THE INNER BOARDS OF THE TOP TRIES (2026-12-08): the boards one or two
+ *  plies inside the best tries' own lines, where the shot inside a try lives
+ *  ("after gxf3, if …Bd6, f4 and e5 forks"). Pure: the weighing read
+ *  (`gameAnalysisService.weighedReads`) reads each with the same candidate
+ *  pick, and the benchmark feeds the same boards. */
+export const INNER_TRIES = 2;
+export const INNER_PLIES: readonly number[] = [1, 2];
+export function innerBoards(fen: string, playedSan: string, reads: ReadonlyArray<{ moves: readonly string[]; evaluation: number; mate: number | null }>): Array<{ path: string[]; fen: string }> {
+  let played: string | null = null;
+  try { const m = new Chess(fen).move(playedSan); played = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { /* */ }
+  const out: Array<{ path: string[]; fen: string }> = [];
+  for (const r of reads.filter((x) => x.moves[0] && x.moves[0] !== played).slice(0, INNER_TRIES)) {
+    for (const n of INNER_PLIES) {
+      if (r.moves.length < n + 1) continue;
+      const c = new Chess(fen);
+      try { for (const u of r.moves.slice(0, n)) c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { continue; }
+      if (c.isGameOver() || c.moves().length < 2) continue;
+      out.push({ path: r.moves.slice(0, n), fen: c.fen() });
+    }
+  }
+  return out;
+}

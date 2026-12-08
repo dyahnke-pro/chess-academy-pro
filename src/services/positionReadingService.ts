@@ -1190,7 +1190,7 @@ export function pieceScope(chess: Chess, sq: Square): number {
   return n;
 }
 
-interface XrayNote {
+export interface XrayNote {
   /** Your long-range piece doing the x-raying. */
   slider: Square;
   sliderPiece: PieceSymbol;
@@ -1212,12 +1212,13 @@ const KNIGHT_STEPS: readonly [number, number][] = [[1, 2], [2, 1], [2, -1], [1, 
  *  gets the wheels turning). Gated hard to stay intent-true: the target must be
  *  worth winning (≥ the slider), never a bare pawn, so we don't narrate every
  *  geometric line. Pure ray geometry (G3). */
-export function findXrays(fen: string, color: Color, opts?: { latent?: boolean }): XrayNote[] {
+export function findXrays(fen: string, color: Color, opts?: { latent?: boolean; ready?: boolean }): XrayNote[] {
   // LATENT (2026-12-07, the lead's dedupe): the line itself, not yet a threat —
   // a slider lined up on their QUEEN or KING through one or two pieces of
   // either colour (his "Re1 x-rays the queen on e7"). The move-fundamentals'
   // x-ray reads this; the default (a discovery that wins) is unchanged.
   if (opts?.latent) return latentXrays(fen, color);
+  if (opts?.ready) return readyXrays(fen, color);
   let chess: Chess;
   try { chess = new Chess(fen); } catch { return []; }
   const enemy: Color = color === 'w' ? 'b' : 'w';
@@ -1280,6 +1281,46 @@ export function findXrays(fen: string, color: Color, opts?: { latent?: boolean }
         } catch { exploitable = false; }
         if (!exploitable) continue;
         out.push({ slider: cell.square, sliderPiece: cell.type, target: found[1].sq, targetPiece: found[1].piece, blocker: found[0].sq });
+      }
+    }
+  }
+  return out;
+}
+
+/** READY (2026-12-08, the lead's dedupe): the discovery that stands ready —
+ *  a slider of `color` whose first unit on a ray is a piece of `color` (not a
+ *  pawn, not the king) and whose next unit is the other side's king, a piece
+ *  worth more than the slider, or a piece of three or more they do not
+ *  guard. Moving the front piece uncovers it ("the queen x-rays the d4
+ *  knight through the d2 knight"; "…Qe7 behind the e4 knight, aimed at e1").
+ *  The diff against the board before is `lineTactics.newXrays`. */
+function readyXrays(fen: string, color: Color): XrayNote[] {
+  let chess: Chess;
+  try { chess = new Chess(fen); } catch { return []; }
+  const out: XrayNote[] = [];
+  for (const row of chess.board()) for (const cell of row) {
+    if (!cell || cell.color !== color || (cell.type !== 'r' && cell.type !== 'b' && cell.type !== 'q')) continue;
+    const dirs: [number, number][] = [];
+    if (cell.type !== 'b') dirs.push([1, 0], [-1, 0], [0, 1], [0, -1]);
+    if (cell.type !== 'r') dirs.push([1, 1], [1, -1], [-1, 1], [-1, -1]);
+    const f0 = cell.square.charCodeAt(0) - 97; const r0 = Number(cell.square[1]);
+    for (const [df, dr] of dirs) {
+      let mask: Square | null = null;
+      for (let k = 1; k < 8; k += 1) {
+        const f = f0 + df * k; const r = r0 + dr * k;
+        if (f < 0 || f > 7 || r < 1 || r > 8) break;
+        const s = `${String.fromCharCode(97 + f)}${r}` as Square;
+        const p = chess.get(s);
+        if (!p) continue;
+        if (!mask) {
+          if (p.color !== color || p.type === 'p' || p.type === 'k') break;
+          mask = s;
+          continue;
+        }
+        if (p.color !== color && (p.type === 'k' || PIECE_VALUE[p.type] > PIECE_VALUE[cell.type] || (PIECE_VALUE[p.type] >= 3 && chess.attackers(s, p.color).length === 0))) {
+          out.push({ slider: cell.square, sliderPiece: cell.type, target: s, targetPiece: p.type, blocker: mask });
+        }
+        break;
       }
     }
   }

@@ -40,7 +40,7 @@ import { openingInWords } from './openingAnnouncement';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { PlanIdea, StepDoes } from './planIdeas';
-import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead, XrayRead, GuardedCaptureRead, DropShift, ForkAnswered } from './lineTactics';
+import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead, XrayRead, GuardedCaptureRead, DropShift, ForkAnswered, ShotStopped } from './lineTactics';
 import type { PurposeIdea } from './purposeIdeas';
 import type { TryLine, TryUnit } from './tryLines';
 
@@ -3262,6 +3262,13 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       const taken = s.wins ? `, and the ${STRIKE_PIECE[s.wins.piece]} on ${s.wins.square} falls` : '';
       return `is a double check: the ${STRIKE_PIECE[s.striker.piece]}${by} both hit ${t[0]}, so the king has to move${taken}`;
     }
+    case 'tempo': {
+      return `hits ${t[0]} with tempo: the ${STRIKE_PIECE[s.targets[0].piece]} has to move (${markedSans(s.seat === 'w' ? 'x b' : 'x w', [s.sans[1] ?? ''])[0]}), and ${s.seat === student ? 'you gain' : 'they gain'} a move`;
+    }
+    case 'self-pin':
+      return `walks into a pin: ${unitWords(s.striker, student)} pins ${t[0]} to ${s.behind ? unitWords(s.behind, student) : 'what stands behind it'}`;
+    case 'two-for-rook':
+      return `gives up the rook, and the trades that follow win ${andList(s.targets.map((u) => `the ${STRIKE_PIECE[u.piece]}`))} for it: two pieces for a rook`;
     case 'trapped':
       return `traps ${t[0]}: it is hit where it stands and has no safe square to go to`;
     case 'hunted': {
@@ -3293,7 +3300,7 @@ export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
       const whose = (r.fen.split(' ')[1] === 'b' ? 'b' : 'w') === student ? 'your' : 'their';
       return closeSentence(`${openSentence(countWord(r.count ?? 2))} of ${whose} moves here run into ${line}, mate in ${n}`);
     }
-    const lead = r.role === 'try' ? `If ${pre.join(' ')}, ` : r.role === 'walks-into' ? '' : pre.length > 0 ? `After ${pre.join(' ')}, ` : '';
+    const lead = r.role === 'try' && pre.length > 0 ? `If ${pre.join(' ')}, ` : r.role === 'walks-into' || r.role === 'try' ? '' : pre.length > 0 ? `After ${pre.join(' ')}, ` : '';
     // A check that mates next move whichever way the king goes.
     if (s.routes && s.routes.length >= 2) {
       const black0 = r.fen.split(' ')[1] === 'b';
@@ -3325,9 +3332,13 @@ export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
     case 'line': return closeSentence(pre.length > 0 ? `After ${pre.join(' ')}, ${move} ${rest}` : `${move} ${rest}`);
     case 'standing': {
       const whose = (r.fen.split(' ')[1] === 'b' ? 'b' : 'w') === student ? 'your' : 'their';
+      // Two or three tries are named ("Bf4 and Nf4 both run into …").
+      const names = (r.tries ?? []).map((u) => { try { const c = new Chess(r.fen); const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); return `${m.color === 'b' ? '…' : ''}${m.san}`; } catch { return null; } });
+      if (names.length >= 2 && names.length <= 3 && names.every((x) => x)) return closeSentence(`${andList(names as string[])} ${names.length === 2 ? 'both' : 'all'} run into ${move}, which ${rest}`);
       return closeSentence(`${openSentence(countWord(r.count ?? 2))} of ${whose} moves here run into ${move}, which ${rest}`);
     }
     case 'try': {
+      if (pre.length === 0) return closeSentence(`${move} ${rest}`);
       const [first, ...mid] = pre;
       return closeSentence(`If ${first}, ${mid.length > 0 ? `${mid.join(' ')} and ` : ''}${move} ${rest}`);
     }
@@ -4742,4 +4753,27 @@ export function renderForkAnswered(f: ForkAnswered, student: 'w' | 'b'): string 
   const ck = `${f.mover === 'b' ? '' : '…'}${f.check}`;
   const rp = `${f.mover === 'b' ? '…' : ''}${f.reply}`;
   return closeSentence(`${mv} does not hang ${unitWords(f.piece, student)}: ${ck} hits it with check, but ${rp} answers the check and keeps the ${STRIKE_PIECE[f.piece.piece]} safe`);
+}
+
+/** The shot a move stops (`shotsStopped`). */
+export function renderShotStopped(x: ShotStopped, student: 'w' | 'b'): string {
+  const mv = `${x.mover === 'b' ? '…' : ''}${x.san}`;
+  const shot = `${x.mover === 'b' ? '' : '…'}${x.shot}`;
+  const t = x.targets.map((u) => unitWords(u, student));
+  const what = x.kind === 'pin' ? `which would pin ${t[0]} to ${x.behind ? unitWords(x.behind, student) : 'what stands behind it'}`
+    : x.kind === 'fork' ? `which would fork ${andList(t)}`
+    : `which would take ${t[0]}`;
+  const how = x.how === 'gone' ? `${shot} is no longer possible`
+    : x.how === 'moved' ? `the ${STRIKE_PIECE[x.targets.find((u) => u.piece !== 'k')!.piece]} has stepped away`
+    : x.how === 'covered' ? `${x.by ? `the ${STRIKE_PIECE[x.by.piece]} on ${x.by.square}` : 'a guard'} would take the piece that lands there`
+    : `${x.by ? `the ${STRIKE_PIECE[x.by.piece]} on ${x.by.square}` : 'a new guard'} now guards it`;
+  return closeSentence(`${mv} stops ${shot}, ${what}: ${how}`);
+}
+
+/** A read on a board inside a try's line, said from the board on screen: the
+ *  path that reaches it, then the read ("After gxf3 …exd4, if …"). */
+export function renderInsideTry(pathSans: readonly string[], text: string): string {
+  // Lower-case a leading word ("If", "Two"), never a move ("Nxe5 and Ng5 …").
+  const lead = /^[A-Z][a-z]{1,}\b/.test(text) && !/^[KQRBN][a-h1-8x]/.test(text) ? `${text.charAt(0).toLowerCase()}${text.slice(1)}` : text;
+  return `After ${pathSans.join(' ')}, ${lead}`;
 }

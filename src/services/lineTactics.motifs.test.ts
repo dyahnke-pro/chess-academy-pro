@@ -82,3 +82,52 @@ describe('a check that only looks like a fork', () => {
     expect(forkAnswered(fen, 'Bd3')).toBeNull();
   });
 });
+
+describe('two pieces for a rook in a try', () => {
+  it('Bf4 runs into …Rxf4 Nxf4 …Qxf4', () => {
+    const fen = 'r1b3k1/ppp1prb1/2nq2pp/3p4/3P4/2PN1N1P/PP3PP1/R1BQK2R w KQ - 4 12';
+    const s = strikesInLine(fen, ['c1f4', 'f7f4', 'd3f4', 'd6f4', 'e1g1']);
+    expect(s[0]).toMatchObject({ motif: 'two-for-rook', at: 1, seat: 'b' });
+    expect(s[0].targets.map((u) => u.piece).sort()).toEqual(['b', 'n']);
+  });
+});
+
+describe('a try that walks into a pin', () => {
+  it('Nd6 lands where the rook on d8 pins it to the queen on d2', async () => {
+    const { lineTactics } = await import('./lineTactics');
+    const { renderLineTactic } = await import('./teachingSentence');
+    const fen = '2rr2k1/5p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1P1Q2PP/2KR1BNR w - - 3 18';
+    const s = strikesInLine(fen, ['b5d6', 'c6d4']);
+    expect(s[0]).toMatchObject({ motif: 'self-pin', at: 0, seat: 'b', striker: { square: 'd8' }, behind: { square: 'd2', piece: 'q' } });
+    const r = lineTactics({ fen, prior: null, priorLines: null, lines: [{ moves: ['f1e2', 'c6d4'], cp: 300, mate: null }], tries: [{ moves: ['b5d6', 'c6d4'], cp: -6, mate: null }] })
+      .find((x) => x.role === 'try' && x.strike.motif === 'self-pin');
+    expect(renderLineTactic(r!, 'w')).toBe('Nd6 walks into a pin: their rook on d8 pins your knight on d6 to your queen on d2.');
+  });
+});
+
+describe('the shot a move stops', () => {
+  it('h3 stops …Bg4, which would pin the knight on f3 to the queen', async () => {
+    const { shotsStopped } = await import('./lineTactics');
+    const { renderShotStopped } = await import('./teachingSentence');
+    const fen = 'r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6';
+    // The engine's first move for Black where White passes.
+    const pass = [{ moves: ['c8g4', 'f1e2'], cp: 0, mate: null }, { moves: ['g7g6', 'f1e2'], cp: 0, mate: null }];
+    const x = shotsStopped(fen, 'h3', pass);
+    expect(x).toHaveLength(1);
+    expect(x[0]).toMatchObject({ shot: 'Bg4', kind: 'pin', how: 'covered', by: { piece: 'p', square: 'h3' } });
+    expect(renderShotStopped(x[0], 'w')).toBe('h3 stops …Bg4, which would pin your knight on f3 to your queen on d1: the pawn on h3 would take the piece that lands there.');
+    expect(shotsStopped(fen, 'a3', pass)).toEqual([]);
+  });
+});
+
+describe('a try with tempo', () => {
+  it('b4 hits the bishop on c5, which has to move', async () => {
+    const { lineTactics } = await import('./lineTactics');
+    const { renderLineTactic } = await import('./teachingSentence');
+    const fen = 'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5';
+    const r = lineTactics({ fen, prior: null, priorLines: null, lines: [{ moves: ['d2d4', 'e5d4'], cp: 40, mate: null }], tries: [{ moves: ['b2b4', 'c5e7', 'a2a4'], cp: 20, mate: null }] })
+      .find((x) => x.strike.motif === 'tempo');
+    expect(r?.tryFirst).toBe('b2b4');
+    expect(renderLineTactic(r!, 'b')).toBe('b4 hits your bishop on c5 with tempo: the bishop has to move (…Be7), and they gain a move.');
+  });
+});

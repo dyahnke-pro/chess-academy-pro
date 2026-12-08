@@ -15,12 +15,12 @@ import json, os, chess, chess.engine
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 OUT = os.path.join(ROOT, 'data/danya-build-benchmark/try-reads.jsonl')
 key = lambda f: ' '.join(f.split()[:4])
-gaps = {x['id']: x for x in json.load(open(os.path.join(ROOT, 'scripts/danya-gold/gaps-b1.json')))}
+gaps = {x['id']: x for x in json.load(open(os.path.join(ROOT, os.environ.get('TRY_GAPS', 'scripts/danya-gold/gaps-b1.json'))))}
 items = json.load(open(os.path.join(ROOT, 'data/danya-build-benchmark/items.json')))
 fens = {}
 for it in items:
     x = gaps.get(it['id'])
-    if not x or x['status'] in ('covered', 'refuted', 'reassigned'):
+    if not x or x['status'] in ('covered', 'refuted', 'reassigned', 'no-board'):
         continue
     for m in it['moves']:
         fens.setdefault(key(m['fenBefore']), m['fenBefore'])

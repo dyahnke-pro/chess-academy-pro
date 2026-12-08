@@ -126,7 +126,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderPurposeIdea } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingInOpen } from './kingInOpen';
@@ -173,7 +173,7 @@ import { trickSidestepped } from './forkTrick';
 import { habitsOf, opponentHabits } from './thinkAloud';
 import { knownAttack } from './attackLibrary';
 import { planIdeas, planIdeaSquares, chainLeversOf } from './planIdeas';
-import { lineTactics, newHitPins, takeBackDrops, newXrays, guardedCapture, dropsShifted, forkAnswered } from './lineTactics';
+import { lineTactics, newHitPins, takeBackDrops, newXrays, guardedCapture, dropsShifted, forkAnswered, shotsStopped } from './lineTactics';
 import { purposeIdeas, purposeSquares, type PurposeIdea } from './purposeIdeas';
 import { readTiming, timingClause } from './moveTiming';
 import { detectBluff, bluffClause } from './bluffDetector';
@@ -1553,7 +1553,7 @@ export interface BoardContexts {
    *  ("if …"), a standing pin a cheaper unit hits, and the pawn defence whose
    *  take-back drops a piece. `priorLines`: the engine's fan before the move
    *  (White's seat); `tries`: tapped tries on `fen`, where the surface has them. */
-  lineTactics: { fen: string; prior: { fenBefore: string; san: string } | null; priorLines: readonly EngineLine[] | null; lines: readonly EngineLine[]; tries: readonly EngineLine[] | null; student: Color };
+  lineTactics: { fen: string; prior: { fenBefore: string; san: string } | null; priorLines: readonly EngineLine[] | null; lines: readonly EngineLine[]; tries: readonly EngineLine[] | null; student: Color; triesOnly?: boolean; passLines?: readonly EngineLine[] | null; pathSans?: readonly string[] | null };
   /** The raiding rook that slides along its rank to guard. */
   lateralRookDefence: { fen: string; lines: readonly EngineLine[]; student: Color };
   /** A pawn push that gives up a square for good and buries a minor. */
@@ -9295,15 +9295,22 @@ export const BOARD_COMPUTERS = {
     read: (ctx, fact) => safe(() => {
       const out: CoachFact[] = [];
       for (const r of lineTactics(ctx)) {
+        // The candidates' board (the tries a player weighs there): only the
+        // tries' tactics, the rest is read on the board after the move.
+        if (ctx.triesOnly && r.role !== 'try' && r.role !== 'standing') continue;
         const s = r.strike;
         const squares = [...new Set([s.striker.square, ...s.targets.map((u) => u.square), ...(s.behind ? [s.behind.square] : [])])];
         const key = `line-tactic:${r.role}:${s.motif}:${(r.tryFirst ?? '')}${s.path[s.at] ?? ''}:${s.targets.map((u) => u.square).join('-')}`;
-        const text = renderLineTactic(r, ctx.student);
+        // A board inside a try's line is said from the board on screen:
+        // "After gxf3, if …Bd6, f4 and e5 forks…".
+        const text = ctx.pathSans?.length ? renderInsideTry(ctx.pathSans, renderLineTactic(r, ctx.student)) : renderLineTactic(r, ctx.student);
         // A try's tactic is that try's one claim (`try:<uci>`, shared with
         // `whyNotMove`): one try, one computer says it.
-        out.push(fact({ key, claims: r.tryFirst ? [key, `try:${r.tryFirst}`] : [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
-          seat: s.seat === ctx.student ? 'student' : 'opponent', namesStudentMove: s.seat === ctx.student && r.role !== 'played', thread: LOCAL_THREAD, fen: ctx.fen }));
+        const made = fact({ key, claims: r.tryFirst ? [key, `try:${r.tryFirst}`] : [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+          seat: s.seat === ctx.student ? 'student' : 'opponent', namesStudentMove: s.seat === ctx.student && r.role !== 'played', thread: LOCAL_THREAD, fen: ctx.fen });
+        out.push(r.candidateWhy ? { ...made, candidateWhy: r.candidateWhy } : made);
       }
+      if (ctx.triesOnly) return out.length > 0 ? out : null;
       for (const p of newHitPins(ctx.fen, ctx.prior?.fenBefore ?? null)) {
         const key = `hit-pin:${p.pinned.square}-${p.behind.square}`;
         const squares = [p.pinner.square, p.pinned.square, p.behind.square, p.hitBy.square];
@@ -9322,7 +9329,7 @@ export const BOARD_COMPUTERS = {
       }
       // A slider behind its own piece, newly aimed at a king or a piece:
       // the discovery that stands ready (both seats).
-      for (const x of newXrays(ctx.fen, ctx.prior?.fenBefore ?? null)) {
+      for (const x of newXrays(ctx.fen, ctx.prior?.fenBefore ?? null, ctx.lines)) {
         const key = `xray:${x.slider.square}-${x.mask.square}-${x.target.square}`;
         const squares = [x.slider.square, x.mask.square, x.target.square];
         const text = renderXray(x, ctx.student);
@@ -9337,6 +9344,15 @@ export const BOARD_COMPUTERS = {
           const text = renderGuardedCapture(g, ctx.student);
           out.push(fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
             seat: g.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: g.mover === ctx.student, thread: LOCAL_THREAD, fen: ctx.fen }));
+        }
+        // The shot of theirs the move stops (read on the board where the
+        // mover passes): …Bg4's pin that h3 forbids.
+        for (const x of shotsStopped(ctx.prior.fenBefore, ctx.prior.san, ctx.passLines ?? [], ctx.priorLines ?? [])) {
+          const key = `shot-stopped:${x.shot}`;
+          const squares = x.targets.map((u) => u.square);
+          const text = renderShotStopped(x, ctx.student);
+          out.push(fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+            seat: x.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: x.mover === ctx.student, thread: LOCAL_THREAD, fen: ctx.fen }));
         }
         // The check that only looks like a fork: the reply answers it and
         // keeps the piece.

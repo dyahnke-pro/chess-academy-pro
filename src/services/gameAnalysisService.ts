@@ -24,7 +24,7 @@ import { recordCapabilityEvidence } from './capabilityEvidence';
 import { getHomeOpenings } from './homeOpeningService';
 import { orderGamesForAnalysis } from './homeOpening';
 import type { GameRecord, HeardVerdict, MoveAnnotation, MoveClassification, StockfishAnalysis, StoredWeighReads, UserProfile } from '../types';
-import { weighCandidateUcis } from './weighedMoves';
+import { weighCandidateUcis, innerBoards } from './weighedMoves';
 import { foldScore } from './humanReply';
 
 // ─── Types ──────────────────────────────────────────────────────────────────
@@ -1932,11 +1932,37 @@ export async function weighedReads(
         const fan = await w.analyzeFan(fen, ucis.length, REVIEW_DEEP_DEPTH, budgetMs, ucis);
         const reads = fan.filter((l) => l.moves.length > 0 && l.bound === null).map((l) => ({ moves: l.moves, evaluation: l.evaluation, mate: l.mate }));
         const depth = Math.min(...fan.map((l) => l.depth ?? 0));
-        if (reads.length >= 2 && depth > 0) out = { depth, reads };
+        if (reads.length >= 2 && depth > 0) {
+          const inner = await innerTryReads(w, fen, playedSan, reads, budgetMs);
+          out = { depth, reads, ...(inner.length ? { inner } : {}) };
+        }
       }
     }
   } catch { out = null; }
   _weighCache.set(key, out);
+  return out;
+}
+
+/** THE INNER BOARDS OF THE TOP TRIES (2026-12-08): the shot inside a try is
+ *  often one or two plies into its line ("after gxf3, if …Bd6, f4 and e5
+ *  forks"), on a board the weighing read never searched. Bounded: the
+ *  `INNER_TRIES` best tries other than the move played, the boards
+ *  `INNER_PLIES` plies into each line, the candidates there picked by the
+ *  same human model (`weighCandidateUcis`) and each read once — the engine
+ *  through the same worker. */
+async function innerTryReads(w: DedicatedWorker, fen: string, playedSan: string, reads: ReadonlyArray<{ moves: readonly string[]; evaluation: number; mate: number | null }>, budgetMs: number): Promise<NonNullable<StoredWeighReads['inner']>> {
+  const out: NonNullable<StoredWeighReads['inner']> = [];
+  for (const b of innerBoards(fen, playedSan, reads)) {
+    try {
+      const legal = new Chess(b.fen).moves().length;
+      const wide = await w.analyzeFan(b.fen, legal, WEIGH_WIDE_DEPTH, budgetMs, null);
+      const ucis = weighCandidateUcis(b.fen, null, wide.filter((l) => !!l.moves[0]).map((l) => ({ uci: l.moves[0], evaluation: l.evaluation, mate: l.mate })), foldScore);
+      if (ucis.length < 2) continue;
+      const fan = await w.analyzeFan(b.fen, ucis.length, REVIEW_DEEP_DEPTH, budgetMs, ucis);
+      const rs = fan.filter((l) => l.moves.length > 0 && l.bound === null).map((l) => ({ moves: [...l.moves], evaluation: l.evaluation, mate: l.mate }));
+      if (rs.length >= 2) out.push({ path: b.path, reads: rs });
+    } catch { /* a board the worker could not read stays unread */ }
+  }
   return out;
 }
 

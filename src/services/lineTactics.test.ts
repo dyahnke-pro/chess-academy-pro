@@ -101,7 +101,7 @@ describe('a shot that punishes many tries is said once (reviewer, 2026-12-06)', 
     expect(fork).toHaveLength(1);
     expect(fork[0]).toMatchObject({ role: 'standing', count: 3 });
     const t = renderLineTactic(fork[0], 'b');
-    expect(t).toMatch(/^Three of your moves here run into Nxe6, which forks your rook on f8 and your pawn on c7/);
+    expect(t).toMatch(/^…Rb8, …h5 and …Kh8 all run into Nxe6, which forks your rook on f8 and your pawn on c7/);
     const b = new Chess(fen); b.move('Rb8'); b.move('Nxe6');
     expect(b.attackers('f8', 'w')).toContain('e6');
     expect(b.attackers('c7', 'w')).toContain('e6');
