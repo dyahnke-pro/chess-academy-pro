@@ -74,7 +74,7 @@ export type HabitMoment =
   | { kind: 'toothless'; mine: false; best: string; costCp: number }
   | { kind: 'sideline-met'; mine: false; yours: string; yourPct: number; engineBest: boolean; bookPct: number | null }
   | { kind: 'rim-for-centre'; seat: 'student'; rim: Unit; guards: Unit[] }
-  | { kind: 'think-budget'; mine: boolean; band: 'quick' | 'only' | 'complex'; moves: string[]; gapCp: number; played: boolean; captures?: number }
+  | { kind: 'think-budget'; mine: boolean; band: 'quick' | 'only' | 'complex' | 'won-many'; moves: string[]; gapCp: number; played: boolean; captures?: number }
   | { kind: 'clock'; read: ClockRead }
   | { kind: 'won-not-simple'; mine: boolean; only: string; next: string; bestCp: number; nextCp: number }
   | { kind: 'dynamic'; mine: boolean; contacts: Array<{ from: string; to: string }> }
@@ -733,7 +733,12 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     // 475 16.Be3: "a very complicated position, worth a long think").
     const caps = contactsOf(i.fenBefore, mover);
     const loaded = caps.length >= COMPLEX_CAPTURES && caps.filter((x) => x.mine).length >= 2 && caps.some((x) => !x.mine);
+    // WELL AHEAD, MANY MOVES KEEP IT (his "when well ahead, prefer sound moves
+    // over calculation", "many wins exist: pick the simplest"): winning, and
+    // four moves or more stay winning and within a pawn of the best.
+    const keeps = moverLines.filter((x) => x.san && (x.cp as number) >= Math.max(WON_CP, best - 100));
     if (close.length >= 3 && played && loaded) out.push({ kind: 'think-budget', mine, band: 'complex', moves: close.map((x) => x.san as string), gapCp: 0, played: true, captures: caps.length });
+    else if (best >= WON_CP && best < 5000 && keeps.length >= 4 && played) out.push({ kind: 'think-budget', mine, band: 'won-many', moves: keeps.map((x) => x.san as string), gapCp: 0, played: true });
     else if (close.length >= 3 && played) out.push({ kind: 'think-budget', mine, band: 'quick', moves: close.map((x) => x.san as string), gapCp: 0, played: true });
     else if (best - (moverLines[1].cp as number) >= 60 && moverLines[0].san && Math.abs(best) < 600) {
       out.push({ kind: 'think-budget', mine, band: 'only', moves: [moverLines[0].san, moverLines[1].san ?? ''].filter(Boolean), gapCp: best - (moverLines[1].cp as number), played: playedLine === i.before[0] });
