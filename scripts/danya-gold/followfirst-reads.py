@@ -43,6 +43,15 @@ with open(RP, 'a') as out:
             c.push(m)
         except Exception: continue
         if key(c.fen()) not in have: read(c.fen(), out); added += 1
+        # the board ahead: best move X, then the mover's follow-up Y (pv[2]) first
+        pv = a['lines'][0]['uci']
+        if len(pv) >= 3:
+            try:
+                d = chess.Board(b.fen()); m2 = chess.Move.from_uci(pv[2])
+                if m2 in d.legal_moves:
+                    d.push(m2)
+                    if key(d.fen()) not in have: read(d.fen(), out); added += 1
+            except Exception: pass
         if n % 100 == 0: print('pairs', n, 'added', added, flush=True)
 e.quit()
 print('done, added', added)

@@ -178,5 +178,23 @@ export async function readEngineComputers(b: BoardBundle, engine: BundleEngine, 
     const ffLine = swapped ? (await linesAt(swapped))[0] : undefined;
     if (ffLine) out.push(...read('followUpFirst', { words, followFirst: { uci: follow, line: ffLine }, line: after[0] }));
   }
+  // THE ORDER ON THE BOARD AHEAD (work-b29): the side to move's best move
+  // before its follow-up in the same line — the follow-up played first is
+  // read on demand here (the bench adds it with followfirst-reads.py).
+  const ahead = after[0]?.moves ?? [];
+  if (ahead.length >= 3) {
+    let swapped: string | null = null; let bestSan: string | null = null;
+    try {
+      bestSan = new Chess(fen).move({ from: ahead[0].slice(0, 2), to: ahead[0].slice(2, 4), promotion: ahead[0][4] }).san;
+      const c = new Chess(fen);
+      c.move({ from: ahead[2].slice(0, 2), to: ahead[2].slice(2, 4), promotion: ahead[2][4] });
+      swapped = c.fen();
+    } catch { swapped = null; }
+    const nLine = swapped ? (await linesAt(swapped))[0] : undefined;
+    if (nLine && bestSan && after[0]) {
+      const nextWords: MoveWords = { fenBefore: fen, san: bestSan, moverIsStudent: toMove(fen) === student, tense: 'past', namesPlayedMove: true };
+      out.push(...read('followUpFirst', { words: nextWords, followFirst: { uci: ahead[2], line: nLine }, line: { ...after[0], moves: ahead.slice(1) }, ahead: true }));
+    }
+  }
   return out;
 }

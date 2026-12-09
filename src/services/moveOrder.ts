@@ -96,6 +96,9 @@ export function moveOrder(
    *  before knight to c4"); Review and chat name it. The opponent's own
    *  order is theirs, and is always named. */
   namesStudentMoves: boolean,
+  /** The move is not played yet: the order on the board ahead (the side to
+   *  move's best move X before its follow-up Y), said in the present. */
+  ahead: boolean = false,
 ): MoveOrderPoint | null {
   let mover: 'w' | 'b';
   let x; let y; let yFen: string;
@@ -214,8 +217,11 @@ export function moveOrder(
       ? `${X} first: it removes their ${NAME[r.piece] ?? 'piece'} on ${r.from}, the piece that would meet ${Y} with ${R}.`
       : `Their ${X} comes first: it removes your ${NAME[r.piece] ?? 'piece'} on ${r.from}, which would meet ${Y} with ${R}.`)
     : text;
+  const tensed = ahead
+    ? said.replace(/would have been/g, 'would be').replace(/would simply have dropped/g, 'would simply drop').replace(/would have /g, 'would ').replace(/^Their (\S+) comes first for a reason/, 'For them, $1 comes first')
+    : said;
   return {
-    text: said,
+    text: tensed,
     squares: held ? [x.to, y.from] : [...new Set([x.to, y.from, y.to, r.from, r.to])],
     followUp: { san: y.san, uci: followUpUci },
     answer: { san: r.san, uci: rUci },

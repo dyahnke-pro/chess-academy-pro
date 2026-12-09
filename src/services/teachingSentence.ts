@@ -6180,6 +6180,12 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const delay = l.delays.length ? ` ${orList(l.delays.map((x) => dot(foe, x.move)))} only ${l.delays.length > 1 ? 'delay' : 'delays'} it: ${dot(l.owner, l.delays[0].answer)} and the threat is back.` : '';
       return l.via ? `After ${dot(l.owner, l.via)}, ${core}${delay}` : `${core[0].toUpperCase()}${core.slice(1)}${delay}`;
     }
+    case 'decoy': {
+      // work-b29 (OMpu #132/#310/#312): the unit is a decoy — taking it pulls a guard off the king's squares.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const unit = l.unit.piece === 'p' ? 'pawn' : PIECE_WORD[l.unit.piece];
+      return `The ${unit} on ${l.unit.square} is a decoy: if ${foe === 'b' ? '…' : ''}${l.take}, ${poss(foe)} ${PIECE_WORD[l.guard.piece]} leaves ${l.guard.square}, where it guarded ${l.square}, and then ${named(l.owner, l.attackers)} bear on ${l.square}, next to ${poss(foe)} king.`;
+    }
     case 'prepare-sac': {
       // work-b29 (QJ3Y #32/#34): a sacrifice on the king's cover works once a piece is ready to take back.
       const foe = l.owner === 'w' ? 'b' : 'w';

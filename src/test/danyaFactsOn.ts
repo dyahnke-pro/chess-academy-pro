@@ -162,10 +162,22 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
       return r && r.length ? { uci: follow, line: linesOf(r)[0] } : null;
     } catch { return null; }
   })();
+  // The same read on the board ahead (`nextFollowFirst`): best move X, then
+  // the mover's follow-up Y (after[0].pv[2]) played first on fenAfter.
+  const nextFollowFirst = ((): { uci: string; line: ReturnType<typeof linesOf>[number] } | null => {
+    const pv = after[0]?.pv ?? []; const y = pv[2];
+    if (!y) return null;
+    try {
+      const c = new Chess(fenAfter);
+      if (!c.move({ from: y.slice(0, 2), to: y.slice(2, 4), promotion: y[4] })) return null;
+      const r = READS!.get(key(c.fen()));
+      return r && r.length ? { uci: y, line: linesOf(r)[0] } : null;
+    } catch { return null; }
+  })();
   const reads: IntentReads | null = before.length || after.length ? {
     before: linesOf(before), after: linesOf(after),
     passBefore: linesOf(READS!.get(passKey(fen)) ?? []), passAfter: linesOf(READS!.get(passKey(fenAfter)) ?? []),
-    ...(weigh ? { weigh } : {}), ...(inner.length ? { inner } : {}), ...(followFirst ? { followFirst } : {}),
+    ...(weigh ? { weigh } : {}), ...(inner.length ? { inner } : {}), ...(followFirst ? { followFirst } : {}), ...(nextFollowFirst ? { nextFollowFirst } : {}),
   } : null;
   const costCp = before.length && after.length ? moverCost(mover, before[0], after[0]) : null;
   const line = (after[0]?.pv ?? []).length ? ((): string[] => { const c = new Chess(fenAfter); const o: string[] = []; for (const u of after[0].pv) { try { o.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } } return o; })().slice(0, BRIEFING_LINE_PLIES) : null;

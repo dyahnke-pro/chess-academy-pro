@@ -1302,7 +1302,7 @@ export interface BoardContexts {
   moveCage: { words: MoveWords };
   moveStopsBreak: { words: MoveWords; history: readonly string[] };
   moveRoute: { words: MoveWords; line: readonly string[] | null; skipFrom: string | null };
-  followUpFirst: { words: MoveWords; followFirst: { uci: string; line: AnalysisLine }; line: AnalysisLine };
+  followUpFirst: { words: MoveWords; followFirst: { uci: string; line: AnalysisLine }; line: AnalysisLine; ahead?: boolean };
   takesAway: { words: MoveWords };
   gambitOffer: { words: MoveWords; after: readonly AnalysisLine[]; student: Color; costCp: number | null };
   standingRead: { words: MoveWords; student: Color; before: AnalysisLine; after: AnalysisLine; lines: readonly AnalysisLine[] | null };
@@ -7531,14 +7531,14 @@ export const BOARD_COMPUTERS = {
     // first would have run into an answer that costs material or mates — read
     // off the engine's line after this move and its line where the follow-up
     // came first. Both seats; the lesson shows its line, so the moves are named.
-    read: ({ words: w, followFirst, line }, fact) => safe(() => {
+    read: ({ words: w, followFirst, line, ahead }, fact) => safe(() => {
       const seat = moveSeat(w);
-      const mo = moveOrder(w.fenBefore, w.san, followFirst.uci, line, followFirst.line, seat, true);
+      const mo = moveOrder(w.fenBefore, w.san, followFirst.uci, line, followFirst.line, seat, true, ahead === true);
       if (!mo) return null;
       const m = new Chess(w.fenBefore).move(w.san);
       const fenAfter = boardAfter(w.fenBefore, w.san) ?? w.fenBefore;
       const said = closeSentence(mo.text);
-      const key = `order:${m.from}${m.to}>${mo.followUp.uci}`;
+      const key = `order:${ahead ? 'ahead:' : ''}${m.from}${m.to}>${mo.followUp.uci}`;
       return fact({ key, claims: [key], text: said, squares: mo.squares.filter((s) => s !== m.from && s !== m.to).filter((s, k, a) => a.indexOf(s) === k),
         stakes: costStakes(mo.costCp), proof: squaresProof(said, mo.squares) ?? NO_PROOF.description, seat, namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter, altFen: w.fenBefore });
     }),

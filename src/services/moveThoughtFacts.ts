@@ -619,6 +619,20 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   if (ff && xLine && i.moverIsStudent !== undefined) {
     for (const f of readBoardAll('followUpFirst', { words, followFirst: ff, line: xLine })) facts.push({ ...f, source: 'moveOrder', idea: 'order', weight: 70 });
   }
+  // THE ORDER ON THE BOARD AHEAD (work-b29, David 2026-12-09: "X before Y, and
+  // why the other order fails"): the side to move's best move before its
+  // follow-up in the same line, the follow-up played first read by the engine.
+  const nff = i.reads?.nextFollowFirst;
+  const next = i.reads?.after[0];
+  if (nff && next && next.moves.length >= 3 && i.moverIsStudent !== undefined) {
+    let bestSan: string | null = null;
+    try { bestSan = new Chess(fenAfter).move({ from: next.moves[0].slice(0, 2), to: next.moves[0].slice(2, 4), promotion: next.moves[0][4] }).san; } catch { bestSan = null; }
+    if (bestSan) {
+      const nextWords: MoveWords = { fenBefore: fenAfter, san: bestSan, moverIsStudent: !i.moverIsStudent, tense: i.tense, namesPlayedMove: true };
+      const xNext = { ...next, moves: next.moves.slice(1) };
+      for (const f of readBoardAll('followUpFirst', { words: nextWords, followFirst: nff, line: xNext, ahead: true })) facts.push({ ...f, namesStudentMove: false, source: 'moveOrder', idea: 'order', weight: 64 });
+    }
+  }
 
   // THE STOP: the other side's wanted pin, kick or fork, and this is the move
   // that stops it ("h3 takes away g4"). BOTH SEATS (the Danya bench).

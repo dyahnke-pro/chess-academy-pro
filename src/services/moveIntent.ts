@@ -50,6 +50,12 @@ export interface IntentReads {
    *  opponent to move — read by a surface that makes the extra search (a
    *  lesson, when the follow-up is legal before the move). Absent: not read. */
   followFirst?: { uci: string; line: AnalysisLine } | null;
+  /** THE ORDER ON THE BOARD AHEAD (work-b29): on the board after the move, the
+   *  side to move's best line's second own move (`after[0].moves[2]`), played
+   *  FIRST instead of the best move, read by the engine — so the coach says
+   *  "X before Y" for the move in front of the mover, not only for the move
+   *  played. Read where an engine is at hand. Absent: not read. */
+  nextFollowFirst?: { uci: string; line: AnalysisLine } | null;
   /** EVERY LEGAL REPLY on the board after the move, scored by one read (the
    *  reply tree's input, `ifTheyPlay`), with the rating the replies are read
    *  at — read by a surface that makes the read (a lesson). Absent: not read. */
