@@ -98,7 +98,7 @@ export type TryClaim =
   | { kind: 'plan'; idea: PlanIdea }
   /** The reply captures, and taking back the natural way (`recapture`)
    *  leaves `lost` to `punish`. */
-  | { kind: 'recapture-loses'; reply: string; recapture: string; punish: string; lost: TryUnit }
+  | { kind: 'recapture-loses'; reply: string; recapture: string; punish: string; lost: TryUnit; discovered?: boolean }
   /** The try gives an unguarded unit of the mover's a guard: the moved piece
    *  itself, or a piece whose line the try clears (`uncovered`). */
   | { kind: 'new-guard'; guard: TryUnit; guarded: TryUnit; uncovered: boolean;
@@ -829,30 +829,63 @@ function linePlans(w: LineWalk, read: WeighRead, root: ReadonlySet<string>): Arr
   return out;
 }
 
-/** The reply captures; the mover's natural recapture on that square (when it
- *  is not the line's own move) leaves a unit of theirs that a capture then
- *  wins outright (static exchange). */
+/** The reply captures — the line's first reply, or their capture one exchange
+ *  later (…Bxf3 Bxf3 …Nxd4) — and the mover's natural recapture on that
+ *  square (when it is not the line's own move) leaves a unit of theirs that a
+ *  capture then wins outright (static exchange), or that a DISCOVERED CHECK
+ *  uncovers a line piece onto (…Bxh2+ with the queen behind on the d-file:
+ *  whatever the king does, the recapturer falls). */
 function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null {
-  const r = w.moves[1];
-  if (!r || !r.captured) return null;
   const mover = w.moves[0].color;
-  const b = w.boards[2];
-  for (const x of b.moves({ verbose: true })) {
-    if (x.to !== r.to || !x.captured) continue;
-    if (w.moves[2] && uciOf(w.moves[2]) === uciOf(x)) continue;
-    const c = new Chess(b.fen()); c.move(x.san);
-    let best: { san: string; gain: number; unit: TryUnit } | null = null;
-    for (const y of c.moves({ verbose: true })) {
-      if (!y.captured || y.captured === 'p' || y.captured === 'k') continue;
-      const gain = legalSeeGainFor(c.fen(), y.to, other(mover));
-      if (gain >= 2 && (!best || gain > best.gain)) best = { san: y.san, gain, unit: { piece: y.captured as PieceSymbol, square: y.to, color: mover } };
-    }
-    // Only a unit the board before the try did not already leave hanging.
-    if (best && legalSeeGainFor(w.boards[0].fen(), best.unit.square, other(mover)) < 2) {
-      return { claim: { kind: 'recapture-loses', reply: dotted(r.san, r.color), recapture: dotted(x.san, x.color), punish: dotted(best.san, other(mover)), lost: best.unit }, at: 1 };
+  for (const i of [1, 3]) {
+    const r = w.moves[i];
+    if (!r || !r.captured || r.color === mover) continue;
+    const b = w.boards[i + 1];
+    for (const x of b.moves({ verbose: true })) {
+      if (x.to !== r.to || !x.captured) continue;
+      if (w.moves[i + 1] && uciOf(w.moves[i + 1]) === uciOf(x)) continue;
+      const c = new Chess(b.fen()); c.move(x.san);
+      let best: { san: string; gain: number; unit: TryUnit; discovered: boolean } | null = null;
+      for (const y of c.moves({ verbose: true })) {
+        if (!y.captured || y.captured === 'p' || y.captured === 'k') continue;
+        const gain = legalSeeGainFor(c.fen(), y.to, other(mover));
+        if (gain >= 2 && (!best || gain > best.gain)) best = { san: y.san, gain, unit: { piece: y.captured as PieceSymbol, square: y.to, color: mover }, discovered: false };
+      }
+      if (!best) best = discoveryPunish(c, x.to, other(mover));
+      // Only a unit the board before the try did not already leave hanging.
+      if (best && legalSeeGainFor(w.boards[0].fen(), best.unit.square, other(mover)) < 2) {
+        const reply = w.moves.slice(1, i + 1).map((m) => dotted(m.san, m.color)).join(' ');
+        return { claim: { kind: 'recapture-loses', reply, recapture: dotted(x.san, x.color), punish: dotted(best.san, other(mover)), lost: best.unit, discovered: best.discovered }, at: i };
+      }
     }
   }
   return null;
+}
+
+/** A check that uncovers a line piece of `by` onto `square` (the unit the
+ *  other side just recaptured with): every answer to the check still loses
+ *  that unit (net, after the checking piece's own fate) for at least two
+ *  points. The discovered check of the trick: …Bxh2+ and …Qxd4. */
+function discoveryPunish(c: Chess, square: Square, by: Color): { san: string; gain: number; unit: TryUnit; discovered: boolean } | null {
+  const target = c.get(square);
+  if (!target || target.color === by || target.type === 'k') return null;
+  const before = new Set(c.attackers(square, by));
+  let best: { san: string; gain: number; unit: TryUnit; discovered: boolean } | null = null;
+  for (const y of c.moves({ verbose: true })) {
+    if (!y.san.includes('+')) continue;
+    const d = new Chess(c.fen()); d.move(y.san);
+    if (!d.attackers(square, by).some((s) => s !== y.to && !before.has(s))) continue;
+    let worst = Infinity;
+    for (const z of d.moves({ verbose: true })) {
+      const e = new Chess(d.fen()); e.move(z.san);
+      if (e.get(square)?.color !== target.color) { worst = -Infinity; break; }
+      const lost = z.captured && z.to === y.to ? V[y.piece] : 0;
+      worst = Math.min(worst, legalSeeGainFor(e.fen(), square, by) - lost);
+    }
+    const gain = worst + (y.captured ? V[y.captured] : 0);
+    if (Number.isFinite(gain) && gain >= 2 && (!best || gain > best.gain)) best = { san: y.san, gain, unit: { piece: target.type, square, color: target.color }, discovered: true };
+  }
+  return best;
 }
 
 /** The try gives an unguarded unit of the mover's a guard: the moved piece
@@ -1113,8 +1146,8 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (rl && rl.claim.kind === 'recapture-loses') {
       const c = boardOf(args.fen);
       if (c) {
-        const seq: string[] = [uci, read.moves[1]];
-        const at2 = new Chess(w.boards[2].fen());
+        const seq: string[] = read.moves.slice(0, rl.at + 1);
+        const at2 = new Chess(w.boards[rl.at + 1].fen());
         const rec = at2.move(rl.claim.recapture.replace(/^…/, ''));
         const pun = rec ? at2.move(rl.claim.punish.replace(/^…/, '')) : null;
         if (rec && pun) lossTries.push({ name: dotted(m.san, m.color), uci, lost: rl.claim.lost, line: [...seq, uciOf(rec), uciOf(pun)] });

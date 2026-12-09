@@ -3554,6 +3554,9 @@ export function renderWhyNot(d: WhyNotData): string {
     case 'loses':
       first = rotateStem([`${d.name} fails: ${r.because}`, `${d.name} doesn't work: ${r.because}`], d.stem);
       break;
+    case 'check-taken':
+      first = rotateStem([`${d.name} looks dangerous, but ${r.taker} just takes the ${r.piece}`, `${d.name} is a check at the king, yet ${r.taker} simply removes the ${r.piece}`], d.stem);
+      break;
     case 'king-steps':
       first = `${d.name} uncovers a check, but ${r.reply} steps the king out${r.hits ? `, and the king hits ${own} ${r.hits.piece} on ${r.hits.square}` : ''}`;
       break;
@@ -3915,7 +3918,9 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'pair-now': return `${t.name} takes the bishop pair now. Given a move, ${tryUnit(c.bishop, student)} steps back to ${c.retreat}, out of the knight's reach.`;
     case 'ending-level': return 'With the queens off, the engine has this ending about level.';
     case 'opening': return `${t.name} would be the ${c.name}.`;
-    case 'recapture-loses': return `If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}.`;
+    case 'recapture-loses': return c.discovered
+      ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} walks into ${c.punish}: the check uncovers an attack on ${tryUnit(c.lost, student)}.`], stem)
+      : `If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}.`;
     case 'new-guard': {
       const said = c.uncovered
         ? `${t.name} clears the line, so ${tryUnit(c.guard, student)} now guards ${tryUnit(c.guarded, student)}.`
@@ -5662,4 +5667,18 @@ export function renderTradeAheadRookJoins(subject: string, you: boolean, why: st
     `${subject} trades pieces while ${you ? "you're" : "they're"} ahead, which helps, but ${why}, so the attack is not over.`,
     `${subject} trades pieces while ${you ? "you're" : "they're"} ahead. The catch: ${why}.`,
   ], stemKeyOf(`${subject}|${why}`));
+}
+
+// ───────────── THE HOLES A PAWN LEFT (`findPawnLeftHoles`, read by the
+// colour-complex computer): his "…b6 weakened the light squares, where the
+// light bishop presses".
+export function renderPawnLeftHoles(h: { side: 'w' | 'b'; file: string; home: string; complex: 'light' | 'dark'; squares: readonly string[]; bishop: string }, student: 'w' | 'b', stem: number): string {
+  const owner = h.side === student ? 'your' : 'their';
+  const Owner = h.side === student ? 'Your' : 'Their';
+  const bOwner = h.side === student ? 'their' : 'your';
+  const [a, b] = h.squares;
+  return rotateStem([
+    `${Owner} ${h.file}-pawn has left ${h.home}: ${a} and ${b} are ${h.complex}-square holes no pawn of ${owner === 'your' ? 'yours' : 'theirs'} can cover, and ${bOwner} bishop on ${h.bishop} bears on them.`,
+    `With ${owner} ${h.file}-pawn off ${h.home}, ${a} and ${b} are ${h.complex}-square holes, and ${bOwner} bishop on ${h.bishop} presses on them.`,
+  ], stem);
 }

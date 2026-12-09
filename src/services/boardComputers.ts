@@ -83,7 +83,7 @@ import { costStakes } from './factStakes';
 import { whyNotMove, whyNotName } from './whyNotMove';
 import { tryLines } from './tryLines';
 import { dotted } from '../utils/sanMark';
-import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing, renderLoadedGuard, renderCastleByHandStanding } from './teachingSentence';
+import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing, renderLoadedGuard, renderCastleByHandStanding, renderPawnLeftHoles } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
@@ -164,7 +164,7 @@ import { nameEndgamePhase } from './reviewMoveTeaching';
 import { passedPawnPush, findTrappedPiece } from './reviewTeachingPoints';
 import { passThreat, passThreatSentence } from './passThreat';
 import { enemyKingStuckInCenter, sacrificeCompensation, describeSacBreaksKingShield } from './reviewSacrifice';
-import { findMinorityAttack, findColorComplexWeakness, findXrays, findKnightReroute, findRookLift, findFianchetto, findBlockades } from './positionReadingService';
+import { findMinorityAttack, findColorComplexWeakness, findPawnLeftHoles, findXrays, findKnightReroute, findRookLift, findFianchetto, findBlockades } from './positionReadingService';
 import { planRaceClause, planRaceProof, pawnSquareTaken, pawnSquareRaceProof } from './planRace';
 import { pieceWish } from './pieceWish';
 import { theirMoveCost } from './theirMoveCost';
@@ -6845,6 +6845,15 @@ export const BOARD_COMPUTERS = {
           : `Your ${mine.complex} squares are weak: with no bishop of that colour, ${countWord(mine.squares.length)} of them have no pawn or bishop of yours to cover them.`;
         out.push(fact({ key: `complex:${student}:${mine.complex}`, claims: [`complex:${student}:${mine.complex}`], text, proof: squaresProof(text, mine.squares) ?? NO_PROOF.description, squares: [...mine.squares], stakes: null,
           seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      // The holes a pawn left, with the bishop of that colour on them
+      // (`findPawnLeftHoles`): the complex weakened while its own bishop is
+      // still there — the same claim of that side's complex.
+      for (const h of findPawnLeftHoles(fen)) {
+        if (all.some((cc) => cc.side === h.side && cc.complex === h.complex)) continue;
+        const text = renderPawnLeftHoles(h, student, stemKeyOf(`${fen}|pawn-holes|${h.file}`));
+        out.push(fact({ key: `complex:${h.side}:${h.complex}`, claims: [`complex:${h.side}:${h.complex}`], text, proof: squaresProof(text, h.squares) ?? NO_PROOF.description, squares: [...h.squares, h.bishop], stakes: null,
+          seat: h.side === student ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
       return out.length ? out : null;
     }),

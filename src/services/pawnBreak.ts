@@ -262,11 +262,49 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
     && Math.abs(Number(theirKingNow[1]) - Number(struck[1])) <= 2
     && (them === 'w' ? Number(struck[1]) <= 3 : Number(struck[1]) >= 6);
   const cover = coverPawn ? ` ${rotateStem([`The pawn on ${struck} is part of the cover in front of ${theirs} king on ${theirKingNow}.`, `The pawn on ${struck} shields ${theirs} king on ${theirKingNow}: break it and that king has one guard fewer.`], stemKeyOf(`${fenBefore}|cover`))}` : '';
+  // THE ANSWER TO THE CAPTURE (Builder C, r5, his "if hxg6, just take back
+  // with the h-pawn"): the break pawn can take the pawn it strikes next, and a
+  // pawn of the struck side takes back. With two pawns to take back with, the
+  // one named is the one that leaves no pawn of that side without the pawn
+  // guarding it, and the other's cost is said.
+  const answer = ((): string => {
+    if (!attacks || mv.captured) return '';
+    const parts = after.fen().split(' ');
+    parts[1] = me; parts[3] = '-';
+    let pass: Chess;
+    try { pass = new Chess(parts.join(' ')); } catch { return ''; }
+    const x = pass.moves({ verbose: true }).find((m) => m.from === mv.to && m.to === struck);
+    if (!x) return '';
+    const took = new Chess(pass.fen()); took.move(x.san);
+    const guardedPawns = (b: Chess): Set<string> => {
+      const out = new Set<string>();
+      for (const row of b.board()) for (const c of row) if (c && c.type === 'p' && c.color === them && b.attackers(c.square, them).some((g) => b.get(g)?.type === 'p')) out.add(c.square);
+      return out;
+    };
+    const was = guardedPawns(took);
+    const recaps = took.moves({ verbose: true }).filter((m) => m.piece === 'p' && m.to === struck).map((m) => {
+      const b = new Chess(took.fen()); b.move(m.san);
+      const now = guardedPawns(b);
+      const loose = [...was].filter((sq) => sq !== m.from && sq !== struck && b.get(sq as Square)?.type === 'p' && !now.has(sq));
+      return { m, loose };
+    });
+    const good = recaps.filter((r) => r.loose.length === 0);
+    if (good.length !== 1) return '';
+    const pick = good[0];
+    const bad = recaps.find((r) => r !== pick);
+    const takes = whose === 'your' ? 'they take' : 'you take';
+    const back = whose === 'your' ? 'they take back' : 'you take back';
+    const owner = whose === 'your' ? 'their' : 'your';
+    const dot = them === 'b' ? '…' : '';
+    const pawnWord = `${pick.m.from[0]}-pawn`;
+    const why = bad ? ` ${dot}${bad.m.san} would leave ${owner} pawn on ${bad.loose[0]} with no pawn guarding it.` : '';
+    return ` ${rotateStem([`If ${me === 'b' ? '…' : ''}${x.san}, ${back} with the ${pawnWord}.${why}`, `Should ${takes === 'they take' ? 'you' : 'they'} take on ${struck}, ${owner === 'your' ? 'you' : 'they'} take back with the ${pawnWord}.${why}`], stemKeyOf(`${fenBefore}|answer`))}`;
+  })();
   const text = `${line.length === 2
     ? `${strike}${what ? ` If ${whose === 'your' ? 'they take' : 'you take'}, it ${what}.` : ''}`
     : mv.captured === 'p'
       ? `${lead} is a pawn break${took}${what ? `, and it ${what}` : ''}.`
-      : `${strike}${what ? ` It also ${what}.` : ''}`}${cover}`;
+      : `${strike}${what ? ` It also ${what}.` : ''}`}${cover}${answer}`;
   return {
     text: openSentence(text),
     squares: [...new Set([mv.from, mv.to, struck, ...opens.flatMap((o) => o.squares)])],

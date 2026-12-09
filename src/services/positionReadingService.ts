@@ -1054,6 +1054,43 @@ export function findColorComplexWeakness(fen: string): ColorComplexWeakness[] {
   return out;
 }
 
+/** THE HOLES A PAWN LEFT BEHIND (Builder C, r5, his "the light squares …b6
+ *  weakened, where the light bishop presses"): a side's pawn has left its home
+ *  square, and the two squares it guarded from there are both holes (no pawn
+ *  of that side can ever cover them, `findWeakSquares`), one colour by
+ *  construction — and the other side's bishop of that colour already bears on
+ *  one of them. Read with that side's own bishop still on the board (the
+ *  colour complex, `findColorComplexWeakness`, owns the case where it is gone). */
+export interface PawnLeftHoles { side: Color; file: string; home: Square; complex: 'light' | 'dark'; squares: Square[]; bishop: Square }
+export function findPawnLeftHoles(fen: string): PawnLeftHoles[] {
+  let chess: Chess;
+  try { chess = new Chess(fen); } catch { return []; }
+  const holes = findWeakSquares(fen);
+  const out: PawnLeftHoles[] = [];
+  for (const side of ['w', 'b'] as Color[]) {
+    const enemy: Color = side === 'w' ? 'b' : 'w';
+    const homeRank = side === 'w' ? 2 : 7;
+    const coverRank = side === 'w' ? 3 : 6;
+    const sideHoles = new Set(side === 'w' ? holes.white : holes.black);
+    for (const f of 'bcdefg') {
+      const home = `${f}${homeRank}` as Square;
+      const atHome = chess.get(home);
+      if (atHome && atHome.type === 'p' && atHome.color === side) continue;
+      // The pawn left by moving up its file (it still stands on it).
+      let advanced = false;
+      for (let r = 1; r <= 8; r += 1) { const c = chess.get(`${f}${r}` as Square); if (c && c.type === 'p' && c.color === side) advanced = true; }
+      if (!advanced) continue;
+      const sqs = [-1, 1].map((d) => `${String.fromCharCode(f.charCodeAt(0) + d)}${coverRank}` as Square);
+      if (!sqs.every((x) => sideHoles.has(x))) continue;
+      const complex = squareColor(sqs[0]);
+      const bishop = chess.board().flat().find((c) => c && c.color === enemy && c.type === 'b' && squareColor(c.square) === complex && sqs.some((x) => chess.attackers(x, enemy).includes(c.square)));
+      if (!bishop) continue;
+      out.push({ side, file: f, home, complex, squares: sqs, bishop: bishop.square });
+    }
+  }
+  return out;
+}
+
 interface MinorityAttack {
   /** The flank the minority runs on. */
   flank: 'queenside' | 'kingside';

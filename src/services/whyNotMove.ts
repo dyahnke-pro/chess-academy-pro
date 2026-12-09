@@ -85,6 +85,10 @@ export type WhyNotReason =
   /** The move played puts its piece where their first reply in the line
    *  simply takes it and wins material (the move played only). */
   | { kind: 'hangs'; piece: string; square: string; taker: string }
+  /** A check next to their king that looks dangerous, but the checking
+   *  piece is simply taken and the exchange loses (`taker`: the capture). Read
+   *  on the board alone, so a check the engine never lists is still weighed. */
+  | { kind: 'check-taken'; piece: string; square: string; taker: string }
   /** A pawn move gives up a square in the mover's camp for good: no pawn of
    *  the mover's can ever cover it again, and a minor of theirs can reach it
    *  (`by`: the piece, and its square). */
@@ -1017,6 +1021,26 @@ function hangsReason(fen: string, m: Move, line: readonly string[]): WhyNotReaso
   return { kind: 'hangs', piece: name(m.piece), square: m.to, taker: dotted(r.san, them) };
 }
 
+/** THE CHECK THAT IS SIMPLY TAKEN (his "Rh8+ looks dangerous, but …Bxh8"):
+ *  a rook or queen checks from a square beside or two from their king, and
+ *  their cheapest capture of it wins the exchange (static, two points or
+ *  more). The sacrifice a player weighs because it is a check at the king. */
+function checkTakenReason(fen: string, m: Move): WhyNotReason | null {
+  if (!m.san.includes('+') || (m.piece !== 'r' && m.piece !== 'q')) return null;
+  const after = boardOf(fen);
+  if (!after || !play(after, uciOf(m))) return null;
+  const them = other(m.color);
+  const king = after.board().flat().find((p) => p && p.type === 'k' && p.color === them);
+  if (!king) return null;
+  const dist = Math.max(Math.abs(king.square.charCodeAt(0) - m.to.charCodeAt(0)), Math.abs(Number(king.square[1]) - Number(m.to[1])));
+  if (dist > 2) return null;
+  if (legalSeeGainFor(after.fen(), m.to, them) - value(m.captured ?? '') < 2) return null;
+  const takes = after.moves({ verbose: true }).filter((x) => x.to === m.to && x.captured).sort((x, y) => value(x.piece) - value(y.piece) || (x.piece === 'k' ? 1 : 0) - (y.piece === 'k' ? 1 : 0));
+  const t = takes.find((x) => x.piece !== 'k') ?? takes[0];
+  if (!t) return null;
+  return { kind: 'check-taken', piece: name(m.piece), square: m.to, taker: dotted(t.san, them) };
+}
+
 /** THE HOLE (his "…d6 hands White the e6 square"): a pawn move that leaves a
  *  square in the mover's own half, one the pawn covered from where it stood,
  *  with no pawn of the mover's that can ever cover it again — and a knight or
@@ -1223,6 +1247,13 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     if (uci === playedUci) continue;
     const m = legal.get(uci);
     const read = uniq.find((r) => r.moves[0] === uci);
+    if (m && !read) {
+      // A check the engine does not list is still weighed (every check is):
+      // the board alone says when it is simply taken.
+      const ct = checkTakenReason(args.fen, m);
+      if (ct) out.push({ ...build(args.fen, m, ct, { best: bestSan, cost: null, engineBest: false, played: false, line: [] }), candidateWhy: 'tempting' });
+      continue;
+    }
     if (!m || !read) continue;
     const isBest = read === best;
     const line = read.moves;
@@ -1236,7 +1267,7 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     const cost0 = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
     const reasons: WhyNotReason[] = isBest
       ? [m.piece === 'q' && Number(args.fen.split(' ')[5] ?? '99') <= 12 ? kickReason(args.fen, m, line, [read.earlier]) : null, opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null), holeReason(args.fen, m) ?? handsSquareReason(args.fen, m), pawnLooseReason(args.fen, m, line)].filter((x): x is WhyNotReason => !!x)
-      : [grabTrappedReason(args.fen, m, line) ?? ignoresThreatReason(args.fen, m, line, best?.moves ?? null) ?? (cost0 >= WHY_NOT_PLAYED_COST ? lureReason(args.fen, m, line) ?? discoveredReason(args.fen, m, line) ?? skewerReason(args.fen, m, line) ?? trappedByReplyReason(args.fen, m, line) ?? pinReason(args.fen, m, line) ?? opensLineReason(args.fen, m, line) ?? leavesKingReason(args.fen, m, line) : null) ?? (owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? blockDevelopsReason(args.fen, m, line) ?? escapesReason(args.fen, m, line) ?? metReason(args.fen, m, line) ?? canWaitReason(args.fen, m, line, cost0)
+      : [grabTrappedReason(args.fen, m, line) ?? ignoresThreatReason(args.fen, m, line, best?.moves ?? null) ?? (cost0 >= WHY_NOT_PLAYED_COST ? lureReason(args.fen, m, line) ?? discoveredReason(args.fen, m, line) ?? skewerReason(args.fen, m, line) ?? trappedByReplyReason(args.fen, m, line) ?? pinReason(args.fen, m, line) ?? opensLineReason(args.fen, m, line) ?? leavesKingReason(args.fen, m, line) : null) ?? (owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkTakenReason(args.fen, m) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? blockDevelopsReason(args.fen, m, line) ?? escapesReason(args.fen, m, line) ?? metReason(args.fen, m, line) ?? canWaitReason(args.fen, m, line, cost0)
         ?? checkKingReason(args.fen, m, line) ?? (cost0 >= WHY_NOT_PLAYED_COST ? kingRunsReason(args.fen, m, line) : null) ?? kickReason(args.fen, m, line, [read.earlier]) ?? replyLines(args.reads ?? [], uci, mover).slice(1).map((l) => kickReason(args.fen, m, l, [])).find((x) => !!x)
         ?? replyLines(args.reads ?? [], uci, mover).map((l) => doubleReason(args.fen, m, l)).find((x) => !!x) ?? leverReason(args.fen, m, line) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m) ?? doublesReason(args.fen, m) ?? castlesIntoHookReason(args.fen, m) ?? makesHookReason(args.fen, m) ?? retreatTempoReason(args.fen, m)
         ?? outpostReason(args.fen, m, line, best.moves) ?? holeReason(args.fen, m) ?? handsSquareReason(args.fen, m) ?? pawnLooseReason(args.fen, m, line) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)
@@ -1408,7 +1439,7 @@ function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | n
     case 'check-king': sq.add(reason.king); break;
     case 'lever': sq.add(reason.square); break;
     case 'double': for (const t of reason.targets) sq.add(t.square); break;
-    case 'exposed': case 'hangs': case 'hole': case 'pawn-loose': sq.add(reason.square); break;
+    case 'exposed': case 'hangs': case 'check-taken': case 'hole': case 'pawn-loose': sq.add(reason.square); break;
     case 'hands-square': sq.add(reason.square); sq.add(reason.from); if (typeof reason.landing.hit === 'object') sq.add(reason.landing.hit.square); break;
     case 'king-runs': sq.add(reason.to); break;
     case 'grab-trapped': sq.add(reason.square); break;
