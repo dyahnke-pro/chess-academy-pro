@@ -1,0 +1,68 @@
+[
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#35",
+  "idea": "Says White missed that Black can move the knight and answer the check at once.",
+  "fen": "r1bk1b1r/ppp1pppp/5n2/1n6/4pB2/5P2/PPP3PP/2KR1BNR b - - 1 8",
+  "san": "O-O-O+",
+  "readFen": "r1bk1b1r/ppp1pppp/5n2/1n6/4pB2/5P2/PPP3PP/R3KBNR w KQ - 0 8",
+  "student": "b",
+  "computer": "kingSiege",
+  "claim": "…Nd6 answers O-O-O+ and rescues your knight from b5 in the same move: the block is also the escape."
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#59",
+  "idea": "Says this is the right technique for converting this kind of position.",
+  "fen": "3r3r/pppkbpp1/3npn1p/8/4NB2/5P2/PPP1R2P/2KR4 b - - 5 16",
+  "san": "Ne4",
+  "readFen": "3r3r/pppkbpp1/3npn1p/8/5B2/5P2/PPP1RN1P/2KR4 w - - 4 16",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "You are a piece and two pawns up: convert by trading pieces or by attack. Every trade of their rook on e2, rook on d1, knight on e4 and bishop on f4 brings the win closer and takes the risk out."
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#62",
+  "idea": "Says being a piece up means the king need not go to the centre, so standard endgame rules matter less.",
+  "fen": "2kr3r/ppp1bpp1/3np2p/8/4RB2/5P2/PPP4P/2KR4 w - - 1 18",
+  "san": "Kc8",
+  "readFen": "3r3r/pppkbpp1/3np2p/8/4RB2/5P2/PPP4P/2KR4 b - - 0 17",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "A piece up, your king need not march to the centre: your extra knight and the pawns do that work, so the usual endgame rule matters less here."
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#72",
+  "idea": "Says Black does not need the king, and the bishop and pawn are not quite enough to tackle the king.",
+  "fen": "2k5/ppp2pp1/4p3/8/1PP2b2/5P1p/P4K2/8 b - - 3 27",
+  "san": "Kf2",
+  "readFen": "2k5/ppp2pp1/4p3/8/1PP2b2/5P1p/P7/5K2 w - - 2 27",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "A piece up, your king need not march to the centre: your extra bishop and the pawns do that work, so the usual endgame rule matters less here."
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#76",
+  "idea": "Says the pawns together with the bishop are enough material to force it through.",
+  "fen": "2k5/ppp5/4p1p1/5p2/PPP2b2/5P1p/5K2/8 w - - 0 29",
+  "san": "a5",
+  "readFen": "2k5/ppp5/4p1p1/5p2/PPP2b2/5P1p/5K2/8 w - - 0 29",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "A piece up, your king need not march to the centre: your extra bishop and the pawns do that work, so the usual endgame rule matters less here."
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#77",
+  "idea": "Says the pawns can promote without the king needing to be used at all.",
+  "fen": "2k5/ppp5/4p3/2P2p2/PP3bp1/5P1p/5K2/8 w - - 0 30",
+  "san": "g4",
+  "readFen": "2k5/ppp5/4p3/2P2pp1/PP3b2/5P1p/5K2/8 b - - 0 29",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "A piece up, your king need not march to the centre: your extra bishop and the pawns do that work, so the usual endgame rule matters less here."
+ }
+]

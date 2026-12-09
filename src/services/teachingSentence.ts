@@ -3188,6 +3188,14 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       const out: string[] = [];
       if (p.king) out.push(`${p.king} brings ${your} king toward the centre`);
       if (p.rooks.length) out.push(`${andList(p.rooks.map((r) => r.move))} put${p.rooks.length > 1 ? '' : 's'} ${p.rooks.length > 1 ? `${your} rooks` : `a rook`} on the ${andList([...new Set(p.rooks.map((r) => `${r.open ? 'open' : 'half-open'} ${r.file}-file`))])}`);
+      if (p.pieceUp) {
+        const what = ({ b: 'bishop', n: 'knight', r: 'rook', piece: 'piece' } as const)[p.pieceUp];
+        const lead = rotateStem([
+          `A piece up, ${your} king need not march to the centre: ${your} extra ${what} and the pawns do that work, so the usual endgame rule matters less here`,
+          `With a whole ${what} more, the king can stay put: centralising it is the rule when material is level, and ${your} extra ${what} with the pawns can force the win without it`,
+        ], stemKeyOf(`ending-piece-up|${your}|${out.join(',')}`));
+        return out.length ? `${lead}. ${openSentence(andList(out))} instead.` : `${lead}.`;
+      }
       return `With the queens off, the plan is activity: ${andList(out)}.`;
     }
     case 'clear-queening':
@@ -4603,9 +4611,23 @@ export function renderCastleFirst(v: { mine: boolean; castle: string; checks: re
 
 /** THE HARMLESS CHECK (`harmlessCheck`). `mine`: the side in check is the
  *  student's. Moves come marked (Black's with the ellipsis). */
-export function renderHarmlessCheck(v: { mine: boolean; checkSan: string; blocks: readonly string[]; developing: readonly string[] }): string {
+export function renderHarmlessCheck(v: { mine: boolean; checkSan: string; blocks: readonly string[]; developing: readonly string[]; rescues?: ReadonlyArray<{ san: string; from: string; piece: string }> }): string {
   const blocks = orList(v.blocks);
   const dev = v.developing.length > 0 ? `, and ${orList(v.developing)} even develops a piece` : '';
+  // A block by the piece that was hanging answers the check and saves it in
+  // one move (his "the knight moves and answers the check at once").
+  const r = v.rescues?.[0];
+  if (r) {
+    return v.mine
+      ? rotateStem([
+        `Their ${v.checkSan} misses that ${r.san} blocks the check and pulls your ${r.piece} off ${r.from}, where it was hanging — one move answers both.`,
+        `${r.san} answers ${v.checkSan} and rescues your ${r.piece} from ${r.from} in the same move: the block is also the escape.`,
+      ], stemKeyOf(`${v.checkSan}|${r.san}`))
+      : rotateStem([
+        `Your ${v.checkSan} lets them block with ${r.san}, and that same move takes their ${r.piece} off ${r.from}, where it was hanging.`,
+        `${v.checkSan} gives them ${r.san}: the block answers the check and saves their ${r.piece} from ${r.from} at once.`,
+      ], stemKeyOf(`${v.checkSan}|${r.san}`));
+  }
   return v.mine
     ? rotateStem([
       `Their ${v.checkSan} looks scary but is a paper tiger: ${blocks} blocks it safely${dev}.`,

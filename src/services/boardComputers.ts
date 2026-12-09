@@ -5009,7 +5009,7 @@ export const BOARD_COMPUTERS = {
       }
       // THE HARMLESS CHECK: the move checks, and a knight or bishop blocks it
       // safely with nothing left loose (his "…Qe4+ is a paper tiger").
-      const hc = harmlessCheck(fenAfter);
+      const hc = harmlessCheck(fenAfter, fenBefore);
       if (hc) {
         const mine = hc.defender === student;
         let checkSan = san;
@@ -5017,7 +5017,8 @@ export const BOARD_COMPUTERS = {
         // Black's moves read with the ellipsis: the checker's, or the blocks.
         const blackMark = (x: string): string => `…${x}`;
         const text = renderHarmlessCheck({ mine, checkSan: hc.defender === 'w' ? blackMark(checkSan) : checkSan,
-          blocks: hc.defender === 'b' ? hc.blocks.map(blackMark) : hc.blocks, developing: hc.defender === 'b' ? hc.developing.map(blackMark) : hc.developing });
+          blocks: hc.defender === 'b' ? hc.blocks.map(blackMark) : hc.blocks, developing: hc.defender === 'b' ? hc.developing.map(blackMark) : hc.developing,
+          rescues: hc.rescues.map((x) => ({ san: hc.defender === 'b' ? blackMark(x.san) : x.san, from: x.from, piece: x.san.startsWith('N') ? 'knight' : 'bishop' })) });
         const key = `harmless-check:${hc.checker}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [hc.checker], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: !mine, thread: LOCAL_THREAD, fen: fenAfter }));

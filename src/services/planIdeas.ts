@@ -85,7 +85,7 @@ export type PlanIdea =
   | { kind: 'cannot-stop'; side: Color; move: string; lines: number }
   | { kind: 'target-gone'; side: Color; move: string; pawn: string; king: string }
   | { kind: 'develop-lag'; side: Color; home: string[]; rooksApart: boolean; kingHome: boolean; lead: number }
-  | { kind: 'ending-plan'; side: Color; king: string | null; rooks: Array<{ move: string; file: string; open: boolean }> }
+  | { kind: 'ending-plan'; side: Color; king: string | null; rooks: Array<{ move: string; file: string; open: boolean }>; pieceUp?: 'n' | 'b' | 'r' | 'piece' }
   | { kind: 'regain-later'; side: Color; pawn: string; capture: string; hit: number; guarded: number; prep: string[] }
   | { kind: 'practical-move'; side: Color; move: string; does: StepDoes[]; then: PlanStep | null; best: string; costCp: number }
   | { kind: 'best-retreat'; side: Color; move: string; piece: string; from: string; next: string | null; nextCost: number | null }
@@ -1714,6 +1714,16 @@ function endingPlan(fen: string, side: Color, lines: readonly EngineLine[]): Pla
       .sort((x, y) => Number(y.open) - Number(x.open) || Number(inLines.has(y.m.san)) - Number(inLines.has(x.m.san)) || Math.abs(fileOf(x.m.to) - 3.5) - Math.abs(fileOf(y.m.to) - 3.5));
     const pick = cands[0];
     if (pick && rankOf(pick.m.to) === rankOf(r)) { used.add(pick.m.to[0]); rooks.push({ move: pick.m.san, file: pick.m.to[0], open: pick.open }); }
+  }
+  // A piece or more up (his "a piece up, the king need not go to the centre;
+  // the usual endgame rules matter less"): the extra piece does the work, so
+  // the king's march is not the plan.
+  const pts = (col: Color): number => c.board().flat().reduce((a, x) => a + (x && x.color === col && x.type !== 'k' ? VALUE[x.type] : 0), 0);
+  const minors = (col: Color): number => c.board().flat().filter((x) => x && x.color === col && x.type !== 'p' && x.type !== 'k').length;
+  const count = (col: Color, t: string): number => c.board().flat().filter((x) => x && x.color === col && x.type === t).length;
+  if (pts(side) - pts(them) >= 3 && minors(side) > minors(them) && king) {
+    const extra = (['b', 'n', 'r'] as const).filter((t) => count(side, t) > count(them, t));
+    return { kind: 'ending-plan', side, king: null, rooks, pieceUp: extra.length === 1 ? extra[0] : 'piece' };
   }
   if (!king && rooks.length === 0) return null;
   if (!king && !c.findPiece({ type: 'r', color: side }).length) return null;
