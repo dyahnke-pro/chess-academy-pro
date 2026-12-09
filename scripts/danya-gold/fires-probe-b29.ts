@@ -7,8 +7,9 @@ const pairs = JSON.parse(readFileSync(pairsFile, 'utf8')) as Array<{ id: string;
 const seats: Record<string, 'w' | 'b'> = JSON.parse(readFileSync('data/danya-build-benchmark-r7/seats.json', 'utf8'));
 const want = idList && idList !== '-' ? new Set(idList.split(',')) : null;
 for (const p of pairs) {
+  const vid = p.id.split('~')[0];
   if (want && !want.has(p.id)) continue;
-  const v = p.id.split('#')[0];
+  const v = vid.split('#')[0];
   const fs = factsOn(p.readFen ?? p.fen, p.san, seats[v], { history: null, video: v }).filter((f) => !comp || f.computer === comp);
   appendFileSync(outFile, JSON.stringify({ id: p.id, facts: fs.map((f) => [f.computer, f.text]) }) + '\n');
   console.log(p.id, fs.length);

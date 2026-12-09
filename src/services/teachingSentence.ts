@@ -4007,6 +4007,17 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'bad-bishop': return `${lead}, ${tryUnit(c.bishop, student)} is a bad bishop: ${c.bishop.color === student ? 'your' : 'their'} own pawns on ${andList(c.pawns)} stand on its colour and block it.`;
     case 'plan': {
       const said = renderPlanIdea(c.idea, student, `${t.key}|plan`);
+      // THE PLAN ON THIS BOARD (work-b29, the top partial gap of games 26–34):
+      // the engine's own line from here carries the plan, so it is said as the
+      // plan on the board, not as something that lives inside a try.
+      if (t.bestName === null) {
+        const m = /^(your|their) (?:plan in the best line|development plan|plan): (.*)$/is.exec(said);
+        const whose = m ? m[1].toLowerCase() : null;
+        const rest = m ? m[2] : said;
+        return whose
+          ? `${whose === 'your' ? 'Your' : 'Their'} plan on this board, starting with ${line}: ${rest}`
+          : `The plan on this board, starting with ${line}: ${/^(Your|Their|The|A|An|You|They)\b/.test(rest) ? rest.charAt(0).toLowerCase() + rest.slice(1) : rest}`;
+      }
       return `${lead}: ${/^(Your|Their|The|A|An|You|They)\b/.test(said) ? said.charAt(0).toLowerCase() + said.slice(1) : said}`;
     }
     case 'frees-square': return `${lead}, the pawn has left ${c.square}, so ${andList(c.pieces.map((x) => tryUnit(x, student)))} can use that square.`;
