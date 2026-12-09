@@ -48,6 +48,6 @@ for (const j of jobs) {
       const a = READS.get(key(c.fen()));
       if (a && a.length >= 2) say(c.fen(), linesOf(a.map(toRead)).map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null })), null, st, 'after');
     } catch { /* */ }
-    if (w) for (const b of innerBoards(fen, san, w)) say(b.fen, candidates(b.fen, null), null, st, `inner ${b.path.join(' ')}`);
+    if (w && process.env.INNER) for (const b of innerBoards(fen, san, w)) say(b.fen, candidates(b.fen, null), null, st, `inner ${b.path.join(' ')}`);
   }
 }

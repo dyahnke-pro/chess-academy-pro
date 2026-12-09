@@ -82,6 +82,9 @@ export type BoardIdeaLesson =
    *  hypothetical board), a move of that piece would be check, the queen would have to block, and taking it
    *  wins the queen back — with the piece where it is, none of that works. */
   | { id: 'home-piece-blocks'; event: 'counterfactual'; owner: Color; blocker: IdeaPiece; home: Square; check: string; block: string; take: string }
+  /** The move takes a piece off the only guard of a square by its own king that an enemy knight can now jump
+   *  to, no pawn able to hit it there (QJ3Y #31). */
+  | { id: 'gives-up-square'; event: 'played'; owner: Color; piece: IdeaPiece; square: Square; knight: Square; king: Square; shield: number }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
   | { id: 'stop-push'; event: 'played'; owner: Color; pawn: Square; stops: string; enemy: Square; target: Square; threatened: IdeaPiece };
@@ -720,6 +723,26 @@ function homePieceBlocksLesson(c: Chess): BoardIdeaLesson | null {
   return null;
 }
 
+function givesUpSquareLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
+  const before = new Chess(fenBefore);
+  const m = before.move(san);
+  if (!m || m.piece === 'p' || m.piece === 'k') return null;
+  const owner = m.color; const foe = other(owner);
+  const king = kingAt(c, owner);
+  if (!king) return null;
+  const was = new Chess(fenBefore);
+  for (const n of pieces(c, foe).filter((p) => p.piece === 'n')) {
+    for (const s of knightFrom(n.square)) {
+      if (c.get(s) || dist(s, king) > 3) continue;
+      if (!was.attackers(s, owner).includes(m.from as Square) || c.attackers(s, owner).length) continue;
+      if (c.attackers(s, owner).some((q) => c.get(q)?.type === 'p')) continue;
+      const shield = [-1, 0, 1].map((df) => sqAt(fileOf(king) + df, rankOf(king) + fwd(owner))).filter((q): q is Square => !!q && c.get(q)?.type === 'p' && c.get(q)?.color === owner).length;
+      return { id: 'gives-up-square', event: 'played', owner, piece: { square: m.to as Square, piece: m.piece }, square: s, knight: n.square, king, shield };
+    }
+  }
+  return null;
+}
+
 function knightRoadLesson(c: Chess): BoardIdeaLesson | null {
   if (fullMove(c.fen()) < 6) return null;
   return knightRoadFor(c, c.turn());
@@ -830,6 +853,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, histo
   add(guard(() => knightOutpostLesson(fenBefore)));
   add(guard(() => castledTrickLesson(c)));
   add(guard(() => homePieceBlocksLesson(new Chess(fenBefore))));
+  add(guard(() => givesUpSquareLesson(fenBefore, san, c)));
   if (fullMove(c.fen()) >= 10) add(guard(() => homeKnightRoadsFor(c, c.turn()) ?? homeKnightRoadsFor(c, other(c.turn()))));
   const boards = guard(() => historyBoards(history, fenBefore));
   if (boards) {
@@ -855,6 +879,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'knight-outpost': return [l.knight];
     case 'castled-trick': return [l.home];
     case 'home-piece-blocks': return [l.blocker.square, l.home];
+    case 'gives-up-square': return [l.piece.square, l.square, l.knight, l.king];
     case 'home-knight-roads': return [l.knight, ...l.two, ...l.three];
     case 'knight-road': return [l.knight, ...l.via, l.to, ...l.hits.map((p) => p.square), ...l.covered.map((p) => p.square)];
     case 'allows-mate': return [l.checkFrom, l.mateOn];

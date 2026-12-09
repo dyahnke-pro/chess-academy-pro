@@ -6293,6 +6293,15 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `With ${mv(l.owner, l.move)}, ${poss(l.owner)} bishop on ${l.bishop} has its diagonal open, all the way to ${l.reach}.`,
       ], k);
     }
+    case 'gives-up-square': {
+      // QJ3Y #31: the guard of a square by the king walks away, and their knight can jump in.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const weak = l.shield <= 2 ? ` ${Poss(l.owner)} king on ${l.king} is left very weak.` : '';
+      return rotateStem([
+        `With the ${PIECE_WORD[l.piece.piece]} gone to ${l.piece.square}, ${l.owner === student ? 'you give' : 'they give'} up control of ${l.square}: ${poss(foe)} knight on ${l.knight} can jump there now, next to the king.${weak}`,
+        `${Poss(l.owner)} ${PIECE_WORD[l.piece.piece]} no longer guards ${l.square}, so ${poss(foe)} knight on ${l.knight} gets in there, close to the king on ${l.king}.${weak}`,
+      ], k);
+    }
     case 'home-piece-blocks': {
       // OE2p #160–#162: the same trick with the blocking piece still at home.
       const foe = l.owner === 'w' ? 'b' : 'w';
