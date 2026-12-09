@@ -110,6 +110,18 @@
   "student": "b"
  },
  {
+  "video": "Mre1JH64oWs",
+  "id": "Mre1JH64oWs#33",
+  "idea": "The knights should not stay where they are, and the bishop is blocked.",
+  "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/8/PP1PP2P/1BPNQPB1/R3K1NR w KQ - 1 12",
+  "san": "h4",
+  "role": "next",
+  "computer": "boardJudgements",
+  "claim": "your bishop on c8 is blocked",
+  "student": "b",
+  "covers": "the bishop half of the idea (the knights on c7/d7 wanting new squares is not built)"
+ },
+ {
   "video": "8O4UG9NtUoM",
   "id": "8O4UG9NtUoM#25",
   "idea": "That pawn will control a central square.",

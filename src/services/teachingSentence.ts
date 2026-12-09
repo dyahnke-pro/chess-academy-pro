@@ -3997,6 +3997,12 @@ export function renderTensionOpensFile(d: { mine: boolean; capture: string; reca
   return `The pawn trade on ${d.square} (${d.capture}, then ${d.recapture}) is there for ${d.mine ? 'you' : 'them'} to take, and it would open the ${d.file}-file.`;
 }
 
+/** A bishop blocked in by its own men (Mre1JH64oWs#33). `mine`: the
+ *  bishop is the student's. */
+export function renderBishopBoxed(d: { mine: boolean; bishop: string; blockers: readonly string[]; blockerTypes: readonly string[] }): string {
+  return `${sqOwnerCap(d.mine)} bishop on ${d.bishop} is blocked: ${sqOwner(d.mine)} own ${pieceAt(d.blockers, d.blockerTypes)} stand on its diagonals, so it has no square to go to.`;
+}
+
 /** A fianchetto prepared against a guarded pawn on the long diagonal
  *  (Mre1JH64oWs#13). `mine`: the bishop is the student's. */
 export function renderFianchettoBlunted(d: { mine: boolean; square: string; blocker: string; guards: readonly string[]; guardTypes: readonly string[] }, subject: string): string {

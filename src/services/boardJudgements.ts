@@ -544,6 +544,33 @@ export function fianchettoBlunted(fenBefore: string, san: string): FianchettoBlu
   return null;
 }
 
+// ─────────────────────────────── bishopBoxed ─────────────────────────────────
+// (Danya gold Mre1JH64oWs#33) From move 10 on, a bishop whose every diagonal
+// step is taken by its own men (or the board's edge): it has no square, its
+// own pawns and pieces block it in. Read on the board after the move, both
+// sides, the student's first.
+export interface BishopBoxedRead { side: Color; bishop: Square; blockers: Square[] }
+
+export function bishopBoxed(fenBefore: string, san: string, student: Color): BishopBoxedRead | null {
+  const p = played(fenBefore, san);
+  if (!p || Number(p.after.fen().split(' ')[5]) < 10) return null;
+  for (const side of [student, other(student)]) {
+    for (const c of cells(p.after)) {
+      if (c.color !== side || c.type !== 'b') continue;
+      const blockers: Square[] = [];
+      let free = false;
+      for (const [df, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
+        const s = sq(fileOf(c.square) + df, rankOf(c.square) + dr);
+        if (!s) continue;
+        const x = p.after.get(s);
+        if (x && x.color === side) blockers.push(s); else free = true;
+      }
+      if (!free && blockers.length > 0) return { side, bishop: c.square, blockers: blockers.sort() };
+    }
+  }
+  return null;
+}
+
 export interface BoardJudgements {
   lag: DevelopmentLagRead | null;
   wingHome: WingAtHomeRead | null;
@@ -559,9 +586,10 @@ export interface BoardJudgements {
   castlesToo: CastlesTooRead | null;
   opensFile: TensionOpensFileRead | null;
   blunted: FianchettoBluntedRead | null;
+  boxed: BishopBoxedRead | null;
 }
 
-export function boardJudgements(fenBefore: string, san: string, history: readonly string[], after: readonly AnalysisLine[] | null, passAfter: readonly AnalysisLine[] | null): BoardJudgements {
+export function boardJudgements(fenBefore: string, san: string, history: readonly string[], after: readonly AnalysisLine[] | null, passAfter: readonly AnalysisLine[] | null, student?: Color): BoardJudgements {
   const a = after ?? [];
   const lag = developmentLag(fenBefore, san, a[0]);
   return {
@@ -580,5 +608,6 @@ export function boardJudgements(fenBefore: string, san: string, history: readonl
     castlesToo: castlesToo(fenBefore, san),
     opensFile: tensionOpensFile(fenBefore, san),
     blunted: fianchettoBlunted(fenBefore, san),
+    boxed: student ? bishopBoxed(fenBefore, san, student) : null,
   };
 }

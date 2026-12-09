@@ -233,7 +233,7 @@ import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, ro
 import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
-import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted } from './teachingSentence';
+import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderBishopBoxed } from './teachingSentence';
 import { pinStrain, pinComingAfter, frozenPins } from './pinPressure';
 import { deadWingAfter } from './wingWithoutPieces';
 import { offMainRoad } from './openingTheory';
@@ -7661,7 +7661,7 @@ export const BOARD_COMPUTERS = {
       const typeAt = (s: string): string => board.get(s as Square)?.type ?? 'p';
       const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : w.san.replace(/[!?+#]+$/, '');
       const key = `${w.fenBefore}|${w.san}`;
-      const j = boardJudgements(w.fenBefore, w.san, history, after, passAfter);
+      const j = boardJudgements(w.fenBefore, w.san, history, after, passAfter, student);
       const moveFact = (kind: CoachFactKind, idea: IdeaKind, weight: number, text: string, squares: readonly string[], tag: string): void => {
         const f = moveIdeaFact(fact, w, { kind, idea, weight, text, squares: [...squares], extraClaims: [`judge:${tag}`] });
         if (f) out.push(f);
@@ -7717,6 +7717,10 @@ export const BOARD_COMPUTERS = {
         boardFact('judgement', 'file', 46, renderTensionOpensFile({ mine, capture: j.opensFile.capture, recapture: j.opensFile.recapture, square: j.opensFile.square, file: j.opensFile.file }), [j.opensFile.square], `opens-file:${j.opensFile.file}`, mine);
       }
       if (j.blunted) moveFact('does', 'diagonal', 46, renderFianchettoBlunted({ mine: j.blunted.side === student, square: j.blunted.square, blocker: j.blunted.blocker, guards: j.blunted.guards, guardTypes: j.blunted.guards.map(typeAt) }, subject), [j.blunted.square, j.blunted.blocker, ...j.blunted.guards], `fianchetto-blunted:${j.blunted.square}`);
+      if (j.boxed) {
+        const mine = j.boxed.side === student;
+        boardFact('judgement', 'weakness', 46, renderBishopBoxed({ mine, bishop: j.boxed.bishop, blockers: j.boxed.blockers, blockerTypes: j.boxed.blockers.map(typeAt) }), [j.boxed.bishop, ...j.boxed.blockers], `bishop-boxed:${j.boxed.bishop}`, mine);
+      }
       return out;
     }),
     computer: 'boardJudgements',
