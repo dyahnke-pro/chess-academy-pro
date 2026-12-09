@@ -6253,7 +6253,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       // work-b29 (OMpu #167): the square the piece has to reach for the mate to become unstoppable.
       const foe = l.owner === 'w' ? 'b' : 'w';
       const dt = (x: string): string => `${l.owner === 'b' ? '…' : ''}${x.replace(/[+#]$/, '')}`;
-      const end = l.kind === 'unstoppable' ? `${Subj(foe).toLowerCase()} cannot stop the mate${l.mate ? ` (${dt(l.mate)})` : ''}, and the game is over` : `the mate${l.mate ? ` (${dt(l.mate)})` : ''} can only be stopped by giving up the queen`;
+      const end = l.kind === 'unstoppable' ? `${Subj(foe).toLowerCase()} cannot stop the mate${l.mate ? ` (${dt(l.mate)})` : ''}, and the game is over` : l.mate ? `the mate (${dt(l.mate)}) can only be stopped by giving up the queen` : `the only answer is to give up the queen, and the game is over`;
       return `Once ${poss(l.owner)} ${PIECE_WORD[l.piece.piece]} from ${l.piece.square} reaches ${l.to} (${dt(l.move)}), ${end}.`;
     }
     case 'decoy': {

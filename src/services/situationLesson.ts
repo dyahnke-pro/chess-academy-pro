@@ -1986,18 +1986,21 @@ function mateSquareLesson(c: Chess): SituationLesson | null {
  *  the answers that stop every mate in one, and whether there are none
  *  (unstoppable) or every one gives up the queen (only-queen). A check given
  *  back counts as an answer (it is never called unstoppable on a guess). */
-function mateDefenceRead(fen: string, depth = 1): { mate: string; mateOn: Square; stops: string[]; delays: Array<{ move: string; answer: string }>; kind: 'unstoppable' | 'only-queen' } | null {
+function mateDefenceRead(fen: string, depth = 1, inCheckToo = false): { mate: string; mateOn: Square; stops: string[]; delays: Array<{ move: string; answer: string }>; kind: 'unstoppable' | 'only-queen' } | null {
   const c = new Chess(fen);
-  if (c.inCheck() || c.isGameOver()) return null;
+  if ((c.inCheck() && !inCheckToo) || c.isGameOver()) return null;
   const defender = c.turn();
-  const t = mateThreatsAgainst(fen, defender);
-  if (!t.moves.length) return null;
+  // in check (the mate route's check): the mate is whatever follows a reply
+  const t = c.inCheck() ? { moves: [] as Array<{ san: string; to: string }> } : mateThreatsAgainst(fen, defender);
+  if (!c.inCheck() && !t.moves.length) return null;
   const replies = c.moves({ verbose: true });
   if (!replies.length) return null;
   const stops: string[] = []; const delays: Array<{ move: string; answer: string }> = []; let queenless = true;
   for (const r of replies) {
     c.move(r.san);
-    const mates = c.moves({ verbose: true }).some((x) => x.san.endsWith('#'));
+    const mm = c.moves({ verbose: true }).find((x) => x.san.endsWith('#'));
+    if (mm && !t.moves.length) t.moves.push({ san: mm.san, to: mm.to });
+    const mates = !!mm;
     if (!mates) {
       // the queen is given up: after the answer the attacker takes it, with a
       // lesser piece or where nothing of the defender's takes back
@@ -2021,7 +2024,10 @@ function mateDefenceRead(fen: string, depth = 1): { mate: string; mateOn: Square
     }
     c.undo();
   }
-  const mate = t.moves[0];
+  // in check with no mate after any answer: the check's own toll (only the
+  // queen meets it) is the read, with no mate named
+  const mate = t.moves[0] ?? (c.inCheck() ? { san: '', to: c.board().flat().find((u) => u?.type === 'k' && u.color === defender)!.square } : null);
+  if (!mate || (!t.moves.length && stops.length === 0)) return null;
   if (stops.length === 0) return { mate: mate.san, mateOn: mate.to as Square, stops, delays, kind: 'unstoppable' };
   if (queenless && stops.length <= 3 && pieces(c, defender).some((p) => p.piece === 'q')) return { mate: mate.san, mateOn: mate.to as Square, stops, delays, kind: 'only-queen' };
   return null;
@@ -2356,18 +2362,9 @@ function mateRouteLesson(c: Chess, mover: Color): SituationLesson | null {
     if (m.piece === 'p' || m.piece === 'k' || m.captured) continue;
     const d = new Chess(pass.fen()); d.move(m.san);
     if (d.isCheckmate()) continue;
-    if (d.inCheck()) {
-      // every answer to the check allows a mate in one
-      const rs = d.moves({ verbose: true });
-      if (!rs.length) continue;
-      let all = true; let mate: string | null = null;
-      for (const r of rs) { const e = new Chess(d.fen()); e.move(r.san); const mm = e.moves({ verbose: true }).find((x) => x.san.endsWith('#')); if (!mm) { all = false; break; } mate = mate ?? mm.san; }
-      if (all) return { id: 'mate-route', event: 'once', owner: mover, piece: { square: m.from as Square, piece: m.piece }, to: m.to as Square, move: m.san, kind: 'unstoppable', mate };
-      continue;
-    }
-    if (!mateThreatsAgainst(d.fen(), d.turn()).moves.length) continue;
-    const r = mateDefenceRead(d.fen());
-    if (r) return { id: 'mate-route', event: 'once', owner: mover, piece: { square: m.from as Square, piece: m.piece }, to: m.to as Square, move: m.san, kind: r.kind, mate: r.mate };
+    if (!d.inCheck() && !mateThreatsAgainst(d.fen(), d.turn()).moves.length) continue;
+    const r = mateDefenceRead(d.fen(), 1, true);
+    if (r) return { id: 'mate-route', event: 'once', owner: mover, piece: { square: m.from as Square, piece: m.piece }, to: m.to as Square, move: m.san, kind: r.kind, mate: r.mate || null };
   }
   return null;
 }
