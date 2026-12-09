@@ -607,5 +607,27 @@
   "computer": "pictureCounterplay",
   "claim": "Their queen can come to a5 and hit your pawn on e4. But your Bd3 stops it",
   "note": "Board-none queue (move-purpose): read on its pair rnbqkb1r/1p2pppp/p2p1n2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 3 6 / b5."
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#46",
+  "idea": "White can still prepare e5 and support the e4 pawn.",
+  "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+  "san": "e5",
+  "student": "w",
+  "computer": "lineCompare",
+  "claim": "you give up a knight and a pawn for a bishop. Re1 keeps it",
+  "note": "Board-none queue (plan): read on its pair r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9 / e5."
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#57",
+  "idea": "White has the luxury to do that because White has the center.",
+  "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+  "san": "e6",
+  "student": "w",
+  "computer": "pawnCentre",
+  "claim": "Your d- and e-pawns hold the centre",
+  "note": "Board-none queue (evaluation): read on its pair r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9 / e6."
  }
 ]

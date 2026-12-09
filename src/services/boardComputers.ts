@@ -144,6 +144,7 @@ import { wonEnding } from './wonEnding';
 import { leverPasser } from './leverPasser';
 import { coordinationGap } from './coordinationGap';
 import { endgameVerdict } from './endgameVerdict';
+import { rawFiring } from './firingSwitch';
 import { defenderInTime } from './defenderInTime';
 import { tactify } from './tactify';
 import { seventhRankMate } from './seventhRankMate';
@@ -9633,7 +9634,12 @@ export const BOARD_COMPUTERS = {
         const attacker = defender === 'w' ? 'b' : 'w';
         const atkCp = studentCp === null ? null : attacker === student ? studentCp : -studentCp;
         const s = kingSiege(fen, defender);
-        if (!s || !siegeSpeaks(fen, s, atkCp)) continue;
+        // WHEN (danyaFiring): the massed attack the engine agrees with, or a
+        // broken cover outnumbered. Under the raw switch the fact is read on
+        // every board where the attacking force outnumbers the defence (r7
+        // OMpu #76, "White's attacking capabilities are far greater").
+        const raw = rawFiring();
+        if (!s || !(raw ? s.attackers.length >= 1 && s.attackers.length + s.coming.length > s.defenders.length : siegeSpeaks(fen, s, atkCp))) continue;
         const text = siegeLine(s, student, fen);
         const squares = siegeSquares(s);
         out.push(fact({ key: s.key, claims: [s.key, `king-attack:${s.king}`], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
