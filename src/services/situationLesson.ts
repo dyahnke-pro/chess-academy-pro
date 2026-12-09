@@ -253,7 +253,7 @@ export type SituationLesson =
   /** COUNT BEFORE YOU TAKE, said as the PURPOSE of a capture (work-b29 purpose, AtNl #141/#256): the move
    *  captures on a square its side hits more times than the other side guards it (batteries counted), and the
    *  legal exchange there nets material: the count is why the capture works. */
-  | { id: 'count-take'; event: 'works'; owner: Color; square: Square; move: string; attackers: PieceAt[]; defenders: PieceAt[] }
+  | { id: 'count-take'; event: 'works'; owner: Color; square: Square; move: string; by: PieceAt; attackers: PieceAt[]; defenders: PieceAt[] }
   /** A GUARD TAKEN FIRST (AtNl #148/#153): the side to move can capture a piece that guards a target of its
    *  own; once that guard is gone (and their recapture made), the target is hit more times than it is guarded,
    *  and the next capture there wins it. */
@@ -2406,8 +2406,11 @@ function countTakeLesson(fenBefore: string, san: string): SituationLesson | null
   const att = layeredAttackers(pre, sq, mover).filter((u) => u.piece !== 'k');
   const def = layeredAttackers(pre, sq, foe);
   if (att.length <= def.length || def.length === 0) return null;
-  if (legalSeeGainFor(fenBefore, sq, mover) <= 0) return null;
-  return { id: 'count-take', event: 'works', owner: mover, square: sq, move: m.san, attackers: att, defenders: def };
+  // the capture itself must come out ahead: what it took, less what their best
+  // recapture sequence there nets them (a queen that takes a guarded pawn loses)
+  const after = new Chess(fenBefore); after.move(san);
+  if ((MATERIAL_VALUE[m.captured] ?? 0) - Math.max(0, legalSeeGainFor(after.fen(), sq, foe)) <= 0) return null;
+  return { id: 'count-take', event: 'works', owner: mover, square: sq, move: m.san, by: { square: m.from as Square, piece: m.piece }, attackers: att.filter((u) => u.square !== m.from), defenders: def };
 }
 
 function guardOffLesson(fenBefore: string, san: string): SituationLesson | null {
@@ -2618,7 +2621,7 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'double-pawn-hit': return [l.piece.square, ...l.pawns];
     case 'threat-check-answer': return [l.unit, l.hits.square];
     case 'mate-route': return [l.piece.square, l.to];
-    case 'count-take': return [l.square, ...l.attackers.map((a) => a.square), ...l.defenders.map((d) => d.square)];
+    case 'count-take': return [l.square, l.by.square, ...l.attackers.map((a) => a.square), ...l.defenders.map((d) => d.square)];
     case 'guard-off': return [l.guard.square, l.target.square];
     case 'decoy': return [l.unit.square, l.guard.square, l.square, ...l.attackers.map((a) => a.square)];
     default: return boardIdeaSquares(l);

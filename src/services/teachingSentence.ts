@@ -6330,10 +6330,14 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
     }
     case 'count-take': {
       // work-b29 purpose (AtNl #141/#256): the count is why the capture works.
+      // Said on the board after the capture: the capturer by its move, the
+      // others where they still stand.
       const foe = l.owner === 'w' ? 'b' : 'w';
-      const times = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' : `${countWord(n)} times`);
+      const word = (n: number): string => (n === 1 ? 'one' : n === 2 ? 'two' : countWord(n));
       const by = (us: ReadonlyArray<{ square: string; piece: string }>, side: 'w' | 'b'): string => andList(us.map((u) => `${poss(side)} ${u.piece === 'p' ? 'pawn' : PIECE_WORD[u.piece]} on ${u.square}`));
-      return `${l.owner === 'b' ? '…' : ''}${l.move} works by the count: ${l.square} is hit ${times(l.attackers.length)}, by ${by(l.attackers, l.owner)}, and guarded only ${times(l.defenders.length)}, by ${by(l.defenders, foe)}. More attackers than defenders, so the last capture on ${l.square} is ${l.owner === student ? 'yours' : 'theirs'}.`;
+      const unit = l.by.piece === 'p' ? 'pawn' : PIECE_WORD[l.by.piece];
+      const more = l.attackers.length ? ` with ${word(l.attackers.length)} more behind it, ${by(l.attackers, l.owner)},` : '';
+      return `${l.owner === 'b' ? '…' : ''}${l.move} works by the count: ${poss(l.owner)} ${unit} took on ${l.square}${more} against ${word(l.defenders.length)} ${l.defenders.length === 1 ? 'guard' : 'guards'}, ${by(l.defenders, foe)}. More attackers than defenders, so the last capture on ${l.square} is ${l.owner === student ? 'yours' : 'theirs'}.`;
     }
     case 'guard-off': {
       // work-b29 purpose (AtNl #148/#153): take the guard first, then the target it held.
