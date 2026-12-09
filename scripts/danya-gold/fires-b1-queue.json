@@ -320,5 +320,16 @@
   "claim": "(not built)",
   "status": "excluded",
   "why": "refuted by the engine on its board (r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b, Black to move), depth 18: ...Ke7 is +4.56 for White (pv 12.e5 a4 13.a3 Qa5), not the best try: ...Ne7 +2.58, ...a4 +3.01 and ...e5 +3.14 are all better"
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#5",
+  "idea": "He questions whether e5 is really the right move.",
+  "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+  "san": "e5",
+  "student": "w",
+  "computer": "squareReads",
+  "claim": "so it is overextended: d6 hits it at once",
+  "note": "Board-none queue (decision-weight): read on its pair rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2 / e5."
  }
 ]
