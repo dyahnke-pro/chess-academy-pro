@@ -790,5 +790,15 @@
   "student": "w",
   "computer": "openingTheoryFacts",
   "claim": "The usual reply is …Nf6"
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#296",
+  "idea": "White has excellent attacking chances, but is nowhere near delivering checkmate.",
+  "fen": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
+  "san": "exd6",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "gives you excellent chances, yet checkmate is nowhere near"
  }
 ]

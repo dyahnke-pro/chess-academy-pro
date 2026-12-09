@@ -24,7 +24,10 @@ import { legalSeeGainFor } from './positionReadingService';
 export type EngineJudgement =
   | { kind: 'sacrifice'; verdict: 'dubious' | 'sound'; side: Color; down: number; cp: number }
   | { kind: 'under-control'; side: Color; mate: boolean }
-  | { kind: 'king-problem'; side: Color; king: Square; shield: Square[] };
+  | { kind: 'king-problem'; side: Color; king: Square; shield: Square[] }
+  /** Two or more pieces (the queen among them) bear on the other king's squares, yet the engine finds no mate
+   *  and does not have the attacker clearly better: attacking chances, mate nowhere near (OMpu #296). */
+  | { kind: 'attack-no-mate'; side: Color; attackers: Square[]; king: Square };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const FILES = 'abcdefgh';
@@ -74,6 +77,20 @@ export function engineJudgements(fenBefore: string, san: string, after: LineScor
         const pawns = shield.filter((s) => { const p = c.get(s); return !!p && p.type === 'p' && p.color === side; });
         if (pawns.length <= 1) out.push({ kind: 'king-problem', side, king: king.square, shield: pawns });
       }
+    }
+  }
+  // attack-no-mate
+  if (!mate) {
+    for (const side of ['w', 'b'] as Color[]) {
+      const foe = other(side);
+      const k = c.board().flat().find((x) => x && x.color === foe && x.type === 'k');
+      if (!k) continue;
+      const ring: Square[] = [];
+      const f0 = FILES.indexOf(k.square[0]); const r0 = Number(k.square[1]);
+      for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) { const f = f0 + df; const r = r0 + dr; if ((df || dr) && f >= 0 && f <= 7 && r >= 1 && r <= 8) ring.push(`${FILES[f]}${r}` as Square); }
+      const attackers = [...new Set(ring.flatMap((sq) => c.attackers(sq, side)).filter((a) => { const p = c.get(a); return !!p && p.type !== 'p' && p.type !== 'k'; }))];
+      const hasQueen = attackers.some((a) => c.get(a)?.type === 'q');
+      if (attackers.length >= 2 && hasQueen && seatCp(after, side) <= 200) out.push({ kind: 'attack-no-mate', side, attackers, king: k.square });
     }
   }
   return out;

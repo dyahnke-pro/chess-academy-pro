@@ -7658,7 +7658,7 @@ export const BOARD_COMPUTERS = {
       for (const j of engineJudgements(w.fenBefore, w.san, after[0])) {
         const text = renderEngineJudgement(j, student, fenAfter.split(' ').slice(0, 4).join(' '));
         const claim = `judge:${j.kind}:${'verdict' in j ? j.verdict : ''}:${j.side}`;
-        out.push(placedAs(fact({ key: `judgement~eval~44~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: j.kind === 'king-problem' ? [j.king, ...j.shield] : [], stakes: null,
+        out.push(placedAs(fact({ key: `judgement~eval~44~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: j.kind === 'king-problem' ? [j.king, ...j.shield] : j.kind === 'attack-no-mate' ? [j.king, ...j.attackers] : [], stakes: null,
           seat: j.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
       }
       // DEVELOPMENT BEFORE THE PAWN (his "prioritize development over

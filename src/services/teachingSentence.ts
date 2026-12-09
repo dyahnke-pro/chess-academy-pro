@@ -6532,6 +6532,12 @@ export function renderEngineJudgement(j: import('./engineJudgements').EngineJudg
       `${Who(j.side)} have things under control: ${j.mate ? 'there is a forced mate' : 'the position is winning'}, and with no queen left ${j.side === student ? 'they have' : 'you have'} nothing to strike back with.`,
       `Everything is under control for ${who(j.side)}: ${j.mate ? 'a forced mate is on the board' : 'it is winning'}, and no queen is left on the other side to cause trouble.`,
     ], k);
+    case 'attack-no-mate': {
+      return rotateStem([
+        `${Who(j.side)} have excellent attacking chances against the king on ${j.king}, but ${who(j.side)} are nowhere near delivering checkmate: the engine finds no mate.`,
+        `The attack on the king on ${j.king} gives ${j.side === student ? 'you' : 'them'} excellent chances, yet checkmate is nowhere near: the engine finds no mate.`,
+      ], k);
+    }
     case 'king-problem': {
       const pawns = j.shield.length ? `only the pawn on ${j.shield[0]}` : 'no pawn';
       return rotateStem([
