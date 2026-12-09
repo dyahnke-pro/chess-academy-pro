@@ -15,7 +15,7 @@ export interface ReplyTransposes { mover: Color; reply: string; into: string }
 export function replyTransposes(fenBefore: string, san: string, replies: readonly (readonly string[])[], gameOpening: string | null = null): ReplyTransposes | null {
   let c: Chess; let m;
   try { c = new Chess(fenBefore); m = c.move(san); } catch { return null; }
-  const now = openingAtPosition(c.fen());
+  const now = openingAtPosition(c.fen()) ?? openingAtPosition(fenBefore);
   for (const r of replies) {
     const u = r[0];
     if (!u) continue;
