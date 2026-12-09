@@ -953,7 +953,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       }
       // Checks that come back to the same board (a perpetual) and the
       // discovered-check see-saw (a windmill), both seats.
-      for (const f of readBoardAll('perpetualCheck', { fenBefore: i.fenBefore, san: i.san, student, replies })) {
+      for (const f of readBoardAll('perpetualCheck', { fenBefore: i.fenBefore, san: i.san, student, replies, tries: (i.reads?.before ?? []).map((l) => ({ cp: l.evaluation, mate: l.mate ?? null, moves: l.moves })) })) {
         facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'tactic', weight: 66 });
       }
       for (const f of readBoardAll('windmill', { fenBefore: i.fenBefore, san: i.san, student })) {

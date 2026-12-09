@@ -5292,3 +5292,25 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
     }
   }
 }
+
+/** A PERPETUAL INSIDE A LINE (`repeatingChecks.perpetualInLine`): the line's
+ *  moves before the checks (`path`, already dotted, the first one the try
+ *  when `isTry`), who checks, from where, and whether the checks-only search
+ *  proved it (`forced`) or the engine's line shows the checks coming back. */
+export function renderLinePerpetual(t: { mine: boolean; isTry: boolean; path: readonly string[]; piece: string | null; squares: readonly string[]; king: string; forced: boolean; boardKey: string }): string {
+  const own = t.mine ? 'your' : 'their';
+  const other = t.mine ? 'their' : 'your';
+  const who = t.piece ? `${own} ${t.piece}` : `${own} pieces`;
+  const from = andList([...t.squares]);
+  const lead = t.isTry ? `If ${t.path.join(' ')}` : `After ${t.path.join(' ')}`;
+  const tail = t.forced
+    ? rotateStem([
+      `${who} checks from ${from} and ${other} king on ${t.king} cannot get away: a perpetual.`,
+      `${other} king on ${t.king} has no shelter from ${who}, which checks from ${from} again and again. That is a perpetual check.`,
+    ], stemKeyOf(t.boardKey))
+    : rotateStem([
+      `${who} keeps checking from ${from}, and the engine's line ends in a draw by repeated checks.`,
+      `${who} goes back and forth checking from ${from}, and the engine scores the line as a draw: a perpetual check.`,
+    ], stemKeyOf(t.boardKey));
+  return `${lead}, ${tail}`;
+}

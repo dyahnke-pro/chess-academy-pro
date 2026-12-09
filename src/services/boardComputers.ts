@@ -83,7 +83,7 @@ import { costStakes } from './factStakes';
 import { whyNotMove, whyNotName } from './whyNotMove';
 import { tryLines } from './tryLines';
 import { dotted } from '../utils/sanMark';
-import { renderWhyNot, renderTryLine } from './teachingSentence';
+import { renderWhyNot, renderTryLine, renderLinePerpetual } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
@@ -97,7 +97,7 @@ import { lineCut, guardCut } from './lineCut';
 import { harmlessPin, harmlessPinLine } from './harmlessPin';
 import { queenNet, queenNetLine, queenCornered, pieceCornered } from './queenNet';
 import { bothSaved, bothSavedLine, type ReplyLine } from './bothSaved';
-import { perpetualCheck, perpetualStartedBy, perpetualLine, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
+import { perpetualCheck, perpetualStartedBy, perpetualLine, perpetualInLine, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
 import { minorMatchup } from './minorMatchup';
 import { kingSiege, siegeSpeaks, siegeLine, siegeSquares, thinAttack, backRankWeakness, backRankLine, backRankSquares, loadedDiscovery, discoverySpeaks, discoveryLine, discoverySquares, kingSacrifice, kingSacrificeLine, kingSacrificeSquares } from './kingSiege';
 import { stalemateTrick, stalemateTraps, stalemateTrapLine, stalemateTrickLine } from './stalemateWatch';
@@ -927,7 +927,7 @@ export interface BoardContexts {
    *  (either seat) starts one, or leaves the side to move one it can force.
    *  `replies`: the engine's lines from the board after the move (White-POV
    *  cp), to stay quiet where the side with the checks is winning anyway. */
-  perpetualCheck: { fenBefore: string; san: string; student: Color; replies: readonly ReplyLine[] };
+  perpetualCheck: { fenBefore: string; san: string; student: Color; replies: readonly ReplyLine[]; tries?: readonly ReplyLine[] };
   /** A WINDMILL (`repeatingChecks`): the move `san` on `fenBefore` (either
    *  seat) turns one, or leaves the side to move one. */
   windmill: { fenBefore: string; san: string; student: Color };
@@ -4747,13 +4747,14 @@ export const BOARD_COMPUTERS = {
     // His "list the checking squares and check whether the king can run"
     // (8QxDmN): checks that come back to the same board, the king with no way
     // out, both seats. The move that starts it, or the one that allows it.
-    read: ({ fenBefore, san, student, replies }, fact) => safe(() => {
+    read: ({ fenBefore, san, student, replies, tries }, fact) => safe(() => {
       const fenAfter = boardAfter(fenBefore, san);
       if (!fenAfter) return null;
       const mover = new Chess(fenBefore).turn();
       const started = perpetualStartedBy(fenBefore, san);
       const p = started ?? perpetualCheck(fenAfter);
-      if (!p || winningAnyway(replies, p.side)) return null;
+      if (!p) return perpetualInLines(fenBefore, san, fenAfter, student, replies, tries ?? [], fact);
+      if (winningAnyway(replies, p.side)) return null;
       const mine = p.side === student;
       const text = perpetualLine(p, mine, !!started, fenAfter);
       const from = started ? fenBefore : fenAfter;
@@ -10185,6 +10186,41 @@ type KindOf<K extends ComputerId> = K extends 'openingStory' ? (typeof STORY_KIN
 export type BoardFact<K extends ComputerId> = CoachFact & { kind: KindOf<K> };
 
 /** Every fact, in speaking order. */
+/** THE PERPETUAL IN THE ENGINE'S LINES (games 11–15, -FRuD #258/#266: the
+ *  checks …Qg5+/…Qh4+ repeat in the engine's lines while no checks-only
+ *  search finds them on the board itself — they come after a quiet move or
+ *  two). The lines after the move (relation `line`) and the lines of the
+ *  other moves on the board before it (relation `try`), each line on its own
+ *  board; one fact per checking side and squares. */
+function perpetualInLines(fenBefore: string, san: string, fenAfter: string, student: Color, replies: readonly ReplyLine[], tries: readonly ReplyLine[], fact: MakeFact): CoachFact[] | null {
+  const played = (() => { try { const m = new Chess(fenBefore).move(san); return `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; } })();
+  const out: CoachFact[] = [];
+  const seen = new Set<string>();
+  const read = (from: string, l: ReplyLine, isTry: boolean): void => {
+    if (l.moves.length < 3) return;
+    const r = perpetualInLine(from, l.moves, l.cp, l.mate);
+    if (!r) return;
+    const k = `${r.p.side}:${r.p.from.map((f) => f.square).sort().join('')}:${isTry ? l.moves[0] : 'line'}`;
+    if (seen.has(k)) return;
+    seen.add(k);
+    const c = new Chess(from);
+    const path: string[] = [];
+    for (const u of r.prefixUci) { const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); path.push(dotted(m.san, m.color)); }
+    const pieces = new Set(r.p.from.map((f) => f.piece));
+    const mine = r.p.side === student;
+    const text = renderLinePerpetual({ mine, isTry, path, piece: pieces.size === 1 ? PIECE_NAMES[r.p.from[0].piece] : null,
+      squares: r.p.from.map((f) => f.square), king: r.p.king, forced: r.forced, boardKey: `${from}|${l.moves.join('')}` });
+    const proof = legalLineProof(r.fen, r.p.line, lineSeatAt(r.fen, student), true) ?? NO_PROOF.description;
+    const key = `perpetual-line:${k}`;
+    out.push(fact({ key, claims: [key, `perpetual:${r.p.side}`], text, proof, squares: [...r.p.from.map((f) => f.square), r.p.king], stakes: null,
+      seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: r.fen, altFen: isTry ? fenBefore : fenAfter,
+      ...(isProof(proof) && proof.line ? { lines: [proof.line] } : {}) }));
+  };
+  for (const l of replies) read(fenAfter, l, false);
+  for (const l of tries) if (l.moves[0] !== played) read(fenBefore, l, true);
+  return out.length ? out : null;
+}
+
 export function readBoardAll<K extends ComputerId>(id: K, ctx: BoardContexts[K]): BoardFact<K>[] {
   const spec: ComputerSpec<BoardContexts[K]> = SPECS[id];
   if (outOfPhase(spec.phase, ctx)) return [];

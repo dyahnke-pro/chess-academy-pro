@@ -190,6 +190,72 @@ export function perpetualStartedBy(fenBefore: string, san: string): Perpetual | 
   return perpetualOf(c, side, pv, pv.map(uci));
 }
 
+/** A perpetual inside an engine line: the moves before it, the board where
+ *  the checks start, and the perpetual. `forced`: the checks-only search
+ *  proves the defender cannot get away; otherwise the line itself shows the
+ *  checks coming back (a repeated board, or the checking piece back on the
+ *  square it started from) with the line's score level. */
+export interface LinePerpetual {
+  prefix: string[];
+  /** The prefix, UCI (the path from the board read to `fen`). */
+  prefixUci: string[];
+  fen: string;
+  p: Perpetual;
+  forced: boolean;
+}
+
+/** The furthest into a line the checks may start (plies). */
+const LINE_START_PLIES = 8;
+/** A line's score this close to level (cp) when the repeat is read off the
+ *  line itself rather than proved. */
+const LEVEL_CP = 60;
+
+/** The engine line `lineUci` from `fen` (score `cp` / `mate`, the side to move
+ *  on `fen`) runs into a perpetual, or null. A line that already starts with
+ *  the checks is the board's own perpetual, not this. */
+export function perpetualInLine(fen: string, lineUci: readonly string[], cp: number | null, mate: number | null): LinePerpetual | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const moves: Move[] = [];
+  const boards: string[] = [c.fen()];
+  for (const u of lineUci) {
+    try { moves.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })); } catch { break; }
+    boards.push(c.fen());
+  }
+  const level = mate == null && cp != null && Math.abs(cp) <= LEVEL_CP;
+  const proved = (i: number): LinePerpetual | null => {
+    const prefix = moves.slice(0, i);
+    const forced = perpetualCheck(boards[i]);
+    return forced && forced.side === moves[i].color ? { prefix: prefix.map((m) => m.san), prefixUci: prefix.map(uci), fen: boards[i], p: forced, forced: true } : null;
+  };
+  const shown = (i: number): LinePerpetual | null => {
+    const prefix = moves.slice(0, i);
+    if (!level) return null;
+    // The rest of the line: the side's moves all checks, two or more.
+    const side = moves[i].color;
+    const own = moves.slice(i).filter((m) => m.color === side);
+    if (own.length < 2 || !own.every(isCheck)) return null;
+    const keys = boards.slice(i).map((f) => f.split(' ').slice(0, 4).join(' '));
+    const repeats = new Set(keys).size < keys.length;
+    const piece = own[0];
+    const back = own.slice(1).some((m) => m.piece === piece.piece && m.to === piece.from);
+    if (!repeats && !back) return null;
+    const b = new Chess(boards[i]);
+    const p = perpetualOf(b, side, moves.slice(i), moves.slice(i).map(uci));
+    return p ? { prefix: prefix.map((m) => m.san), prefixUci: prefix.map(uci), fen: boards[i], p, forced: false } : null;
+  };
+  // A proof first (the earliest board the checks are forced from), then the
+  // line's own repeat.
+  for (const read of [proved, shown]) {
+    for (let i = 1; i < Math.min(moves.length, LINE_START_PLIES + 1); i += 1) {
+      if (!isCheck(moves[i])) continue;
+      const r = read(i);
+      if (r) return r;
+    }
+  }
+  return null;
+}
+
 /** The engine's score of a board, the given seat. */
 function scoreFor(replies: readonly ReplyLine[], seat: Color): number | null {
   const l = replies[0];
