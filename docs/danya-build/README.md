@@ -536,3 +536,40 @@ When a builder reports done, the coordinator (not the builder, not a new agent) 
 Then merge. No checks between builders beyond this read; one compile and the rerun after the last merge.
 
 **Builders: three at most (David 2026-12-08 18:04: "Throttle back down. Three only again as builders").** The five-builder round on 2026-12-08 was a one-off; every round from here uses three.
+
+## STATE — 2026-12-08 20:10 CT (restart from here)
+Branch `danya-build-r1` (head after ff38e57f merge) holds all five builders + the fixer; it compiles.
+
+**THE TEST IS THE FREE GRADER, NO MODEL (David 2026-12-08: "We have exact fens and know what he says. We can reconstruct and grade computers").**
+The LLM judge (bench-judge.py, DeepSeek) is retired: DeepSeek is out of balance AND it was the wrong test — the
+old benchmark read the engine's/game's move, not the move his idea is about. The grader:
+1. `scripts/danya-gold/grade-jobs.py <gold-dir> <jobs.json>` — per idea the (board, move) pairs: the exact board
+   with every move his idea names that is legal there, plus the move that MADE the board read on the board
+   before it (game bank /tmp/bank-boards). Ideas naming no move get the engine's best move (their board facts).
+2. `DANYA_GRADE=1 DANYA_FACTS_DIR=<bench dir> DANYA_GRADE_JOBS=<jobs> DANYA_GRADE_SEATS='<json>'
+   DANYA_GRADE_SHARD=i/2 DANYA_GRADE_OUT=… npx vitest run src/services/danyaGrade.measure.test.ts` — one read per
+   UNIQUE board+move, appended per read (a restart keeps what is done). Missing engine reads are read first
+   with Stockfish d12 MultiPV 5 into the bench dir's reads.jsonl (white-relative cp, like bench-prep).
+3. `python3 -I scripts/danya-gold/grade.py <facts.jsonl …>` — exact (a builder's fires row), match (same
+   move/square + the idea's kind of claim), partial, missing.
+
+**THE RULES ARE THE ROOT CAUSE (David: "It's gotta be the rules when the computers fire").** Proven on the
+standing: `evalReading` says the standing WITH its reason, but fired only when the band changed or the eval
+swung 40cp; he says it on stable boards. Next step (David: "remove the rules and figure out the proper way after
+we see what fires naturally"): `DANYA_RAW_FIRING=1` (src/services/firingSwitch.ts, off by default — app
+unchanged) bypasses 12 WHEN-rules (table in the fixer's commit 1cdd527a/cc5c923d). Grade with the rules OFF,
+compare what fires against how often he says each kind (his-rates.json), then write each rule from that data.
+
+**Clock:** no computer was missing — `timeTroubleDetector.clockReads` via habitMoments; the facts reader now
+passes clocks from `<bench dir>/clocks.json`. Games 6–10's bench dir (danya-build-benchmark-r2) has NO
+clocks.json yet: clock ideas there cannot fire until it is built.
+
+**Games 6–10:** gold `data/danya-gold-r2` (860 ideas, name-checked: 36 off-board); bench `data/danya-build-benchmark-r2`
+(seats in danya-build-benchmark-next/seats.json). Graded rules-off in parallel with 1–5. Their misses → builders.
+
+**Manager rules learned tonight (all David, 2026-12-08):** builders ONLY build, max 3; the coordinator checks
+and fixes each builder's work when it reports (ids, boards, disagreements by engine); everything merged at
+once, one compile, then the grade; no timers — the coordinator watches directly; every long run saves per item
+and survives a machine restart; before relaunching a run, kill EVERY worker of the old one
+(`pkill -f vitest`, check `ps aux | grep "conditions node"`) — orphan workers doubled the grading on 12-08 and
+cost an hour; facts not guesses in every claim.
