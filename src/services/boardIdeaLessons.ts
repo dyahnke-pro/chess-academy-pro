@@ -685,6 +685,8 @@ function castledTrickLesson(c: Chess): BoardIdeaLesson | null {
 }
 
 const MINOR_HOMES: Record<Color, Record<'n' | 'b', Square[]>> = { w: { n: ['b1', 'g1'], b: ['c1', 'f1'] }, b: { n: ['b8', 'g8'], b: ['c8', 'f8'] } };
+/** A knight's natural first square from each home (the move that put it in the way). */
+const KNIGHT_FIRST: Record<string, Square> = { b1: 'c3', g1: 'f3', b8: 'c6', g8: 'f6' };
 
 function homePieceBlocksLesson(c: Chess): BoardIdeaLesson | null {
   if (c.inCheck()) return null;
@@ -704,6 +706,8 @@ function homePieceBlocksLesson(c: Chess): BoardIdeaLesson | null {
     if (bp.color !== foe || (bp.type !== 'n' && bp.type !== 'b')) continue;
     for (const home of MINOR_HOMES[foe][bp.type as 'n' | 'b']) {
       if (c.get(home)) continue;
+      // only the knight that came out to its natural square from that home (OE2p #160: the c3 knight), never a bishop or a knight elsewhere
+      if (bp.type !== 'n' || KNIGHT_FIRST[home] !== units[0]) continue;
       // the hypothetical board: the blocker back home
       const h = new Chess(c.fen());
       h.remove(units[0]); h.put({ type: bp.type, color: foe }, home);
