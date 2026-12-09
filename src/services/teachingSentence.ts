@@ -3047,6 +3047,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'recapture-choice': return { ...p, pawn: own(p.pawn), piece: own(p.piece) };
     case 'keep-pressure': return { ...p, first: own(p.first) };
     case 'develop-race': return { ...p, strike: own(p.strike) };
+    case 'split-majorities': return p;
     case 'regain-later': return { ...p, capture: own(p.capture), prep: p.prep.map(own) };
   }
 }
@@ -3188,6 +3189,14 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       const out: string[] = [];
       if (p.king) out.push(`${p.king} brings ${your} king toward the centre`);
       if (p.rooks.length) out.push(`${andList(p.rooks.map((r) => r.move))} put${p.rooks.length > 1 ? '' : 's'} ${p.rooks.length > 1 ? `${your} rooks` : `a rook`} on the ${andList([...new Set(p.rooks.map((r) => `${r.open ? 'open' : 'half-open'} ${r.file}-file`))])}`);
+      if (p.pieceUp) {
+        const what = ({ b: 'bishop', n: 'knight', r: 'rook', piece: 'piece' } as const)[p.pieceUp];
+        const lead = rotateStem([
+          `A piece up, ${your} king need not march to the centre: ${your} extra ${what} and the pawns do that work, so the usual endgame rule matters less here`,
+          `With a whole ${what} more, the king can stay put: centralising it is the rule when material is level, and ${your} extra ${what} with the pawns can force the win without it`,
+        ], stemKeyOf(`ending-piece-up|${your}|${out.join(',')}`));
+        return out.length ? `${lead}. ${openSentence(andList(out))} instead.` : `${lead}.`;
+      }
       return `With the queens off, the plan is activity: ${andList(out)}.`;
     }
     case 'clear-queening':
@@ -3210,6 +3219,13 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     }
     case 'best-retreat':
       return `The best move is a retreat: ${p.move} drops ${your} ${PIECE[p.piece] ?? 'piece'} back from ${p.from}.${p.next && p.nextCost !== null ? ` ${p.next}, the next choice, is ${p.nextCost < 25 ? 'close behind' : p.nextCost < 60 ? 'about half a pawn worse' : 'clearly worse'}.` : ''}`;
+    case 'split-majorities': {
+      const n = (x: number): string => NUM[x] ?? String(x);
+      return rotateStem([
+        `The pawns are balanced: ${your} majority is on the queenside, ${n(p.count)} against ${n(p.against)}, and ${their} is in the centre, ${n(p.theirCount)} against ${n(p.theirAgainst)}. Each side's plan grows from its own majority.`,
+        `A balanced structure: ${mine ? 'you have' : 'they have'} the queenside majority (${n(p.count)} against ${n(p.against)}), ${mine ? 'they have' : 'you have'} the central one (${n(p.theirCount)} against ${n(p.theirAgainst)}).`,
+      ], stemKeyOf(`split-maj|${p.side}|${p.count}|${p.theirCount}`));
+    }
     case 'develop-race': {
       const w = p.does.map((d) => stepDoesWords(d, your, their)).filter((x): x is string => !!x);
       const n = (k: number): string => (k === 0 ? 'no moves' : k === 1 ? 'one move' : 'two moves');
@@ -4645,9 +4661,23 @@ export function renderCastleFirst(v: { mine: boolean; castle: string; checks: re
 
 /** THE HARMLESS CHECK (`harmlessCheck`). `mine`: the side in check is the
  *  student's. Moves come marked (Black's with the ellipsis). */
-export function renderHarmlessCheck(v: { mine: boolean; checkSan: string; blocks: readonly string[]; developing: readonly string[] }): string {
+export function renderHarmlessCheck(v: { mine: boolean; checkSan: string; blocks: readonly string[]; developing: readonly string[]; rescues?: ReadonlyArray<{ san: string; from: string; piece: string }> }): string {
   const blocks = orList(v.blocks);
   const dev = v.developing.length > 0 ? `, and ${orList(v.developing)} even develops a piece` : '';
+  // A block by the piece that was hanging answers the check and saves it in
+  // one move (his "the knight moves and answers the check at once").
+  const r = v.rescues?.[0];
+  if (r) {
+    return v.mine
+      ? rotateStem([
+        `Their ${v.checkSan} misses that ${r.san} blocks the check and pulls your ${r.piece} off ${r.from}, where it was hanging — one move answers both.`,
+        `${r.san} answers ${v.checkSan} and rescues your ${r.piece} from ${r.from} in the same move: the block is also the escape.`,
+      ], stemKeyOf(`${v.checkSan}|${r.san}`))
+      : rotateStem([
+        `Your ${v.checkSan} lets them block with ${r.san}, and that same move takes their ${r.piece} off ${r.from}, where it was hanging.`,
+        `${v.checkSan} gives them ${r.san}: the block answers the check and saves their ${r.piece} from ${r.from} at once.`,
+      ], stemKeyOf(`${v.checkSan}|${r.san}`));
+  }
   return v.mine
     ? rotateStem([
       `Their ${v.checkSan} looks scary but is a paper tiger: ${blocks} blocks it safely${dev}.`,
@@ -5062,6 +5092,50 @@ export function renderPushStopped(v: { mine: boolean; san: string; push: string;
       `${v.san} takes ${v.push} away from them: ${tail}.`,
     ], stemKeyOf(`${v.san}|${v.push}`))
     : `Their ${v.san} stops your ${v.push}: ${tail}.`;
+}
+
+/** THE SACRIFICE AND THE QUEEN TRADE (`compensation`, his "trading queens
+ *  would be bad for White, who has sacrificed material"): the side down
+ *  material, paid by the attack, wants the queens on. `who`: the side with the
+ *  compensation, from the student's seat. */
+export function renderCompQueens(v: { who: 'you' | 'they' }): string {
+  return v.who === 'you'
+    ? rotateStem([
+      'Keep the queens on: trading them would end the attack, and then only your missing material counts.',
+      'A queen trade would be bad for you here: the attack is what pays for the material, and it needs the queens.',
+    ], stemKeyOf('comp-queens|you'))
+    : rotateStem([
+      'A queen trade would be bad for them: their attack is what pays for the material, and without queens your extra material starts to count.',
+      'Trading queens suits you: it takes the sting out of their attack, and then the material they gave up is simply gone.',
+    ], stemKeyOf('comp-queens|they'));
+}
+
+/** THE KING TAKES BACK THE QUEEN (`keepQueens.kingTakesBack`). `mine`: the
+ *  king is the student's. `line`: the moves to the recapture, marked. */
+export function renderKingTakesBack(v: { mine: boolean; square: string; line: string }): string {
+  return v.mine
+    ? rotateStem([
+      `After ${v.line}, your king takes back on ${v.square} and can no longer castle, but with the queens off a king in the middle is no target: there is no mate to fear.`,
+      `${openSentence(v.line)} pulls your king to ${v.square} and costs you castling. That is fine: with both queens gone, nothing can mate it there.`,
+    ], stemKeyOf(`king-takes-back|${v.square}|${v.line}`))
+    : rotateStem([
+      `After ${v.line}, their king takes back on ${v.square} and loses castling, but with the queens off it is in no danger there.`,
+      `${openSentence(v.line)} drags their king to ${v.square}, yet with both queens gone that costs them little: no mate is coming.`,
+    ], stemKeyOf(`king-takes-back|${v.square}|${v.line}|theirs`));
+}
+
+/** THE GUARD OF AN ENTRY SQUARE (`entryGuard`). `mine`: the rook or queen
+ *  waiting to come in is the student's. Pieces as words, the move marked. */
+export function renderEntryGuard(v: { mine: boolean; guard: string; guardSq: string; piece: string; to: string; san: string; target: string; targetSq: string }): string {
+  return v.mine
+    ? rotateStem([
+      `Their ${v.guard} on ${v.guardSq} is all that keeps your ${v.piece} off ${v.to}: once it moves, ${v.san} hits their ${v.target} on ${v.targetSq}.`,
+      `Watch their ${v.guard} on ${v.guardSq}: it alone guards ${v.to}. The moment it leaves, ${v.san} comes in against their ${v.target} on ${v.targetSq}.`,
+    ], stemKeyOf(`entry-guard|${v.guardSq}|${v.to}`))
+    : rotateStem([
+      `Your ${v.guard} on ${v.guardSq} is all that keeps their ${v.piece} off ${v.to}: if it moves, ${v.san} hits your ${v.target} on ${v.targetSq}.`,
+      `Keep your ${v.guard} on ${v.guardSq} where it is: it alone guards ${v.to}, and once it leaves, ${v.san} comes in against your ${v.target} on ${v.targetSq}.`,
+    ], stemKeyOf(`entry-guard|${v.guardSq}|${v.to}|theirs`));
 }
 
 /** THE QUEEN TRADE AND THE EXPOSED KING (`keepQueens`). `mine`: the exposed

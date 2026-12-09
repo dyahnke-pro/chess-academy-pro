@@ -219,7 +219,8 @@ import { passantHold } from './passantHold';
 import { queenMeetsQueen } from './queenMeetsQueen';
 import { mutualTie } from './mutualTie';
 import { pushStopped } from './pushStopped';
-import { keepQueens } from './keepQueens';
+import { keepQueens, kingTakesBack } from './keepQueens';
+import { entryGuard } from './entryGuard';
 import { keepTheBishop } from './keepTheBishop';
 import { knightVsKnight } from './knightVsKnight';
 import { complexMoot } from './complexMoot';
@@ -230,7 +231,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
@@ -3974,6 +3975,21 @@ export const BOARD_COMPUTERS = {
             seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
         }
       }
+      // The guard of an entry square (his "if the knight moves away, Rg4
+      // becomes possible"): both seats, the side to move first.
+      const toMove = fen.split(' ')[1] as Color;
+      for (const side of [toMove, toMove === 'w' ? 'b' : 'w'] as Color[]) {
+        const eg = entryGuard(fen, side);
+        if (!eg) continue;
+        const mine = side === student;
+        const san = side === 'b' ? `…${eg.san}` : eg.san;
+        const text = renderEntryGuard({ mine, guard: PIECE_NAMES[eg.guard.piece], guardSq: eg.guard.square, piece: PIECE_NAMES[eg.piece], to: eg.to, san,
+          target: PIECE_NAMES[eg.target.piece], targetSq: eg.target.square });
+        const key = `entry-guard:${eg.guard.square}:${eg.to}`;
+        out.push(fact({ key, claims: [key, `one-guard:${eg.to}`], text, proof: squaresProof(text, [eg.guard.square, eg.to, eg.target.square]) ?? NO_PROOF.description,
+          squares: [eg.guard.square, eg.from, eg.to, eg.target.square], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
+      }
       return out.length ? out : null;
     }),
     computer: 'guardRemovalConcept',
@@ -5007,9 +5023,21 @@ export const BOARD_COMPUTERS = {
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [kb.knight, kb.bishop, ...kb.keep], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }));
       }
+      // THE KING TAKES BACK THE QUEEN: the engine's line trades queens with
+      // check and the king recaptures, losing castling — harmless with the
+      // queens gone (his "a king on the d-file does not mean mate").
+      const ktb = top ? kingTakesBack(fenAfter, top.moves) : null;
+      if (ktb) {
+        const mine = ktb.king === student;
+        const black0 = fenAfter.split(' ')[1] === 'b';
+        const line = ktb.line.map((x, i) => ((i % 2 === 0) === black0 ? `…${x}` : x)).join(' ');
+        const key = `king-takes-back:${ktb.square}`;
+        out.push(fact({ key, claims: [key], text: renderKingTakesBack({ mine, square: ktb.square, line }), proof: NO_PROOF.description, squares: [ktb.square], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: true, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
       // THE HARMLESS CHECK: the move checks, and a knight or bishop blocks it
       // safely with nothing left loose (his "…Qe4+ is a paper tiger").
-      const hc = harmlessCheck(fenAfter);
+      const hc = harmlessCheck(fenAfter, fenBefore);
       if (hc) {
         const mine = hc.defender === student;
         let checkSan = san;
@@ -5017,7 +5045,8 @@ export const BOARD_COMPUTERS = {
         // Black's moves read with the ellipsis: the checker's, or the blocks.
         const blackMark = (x: string): string => `…${x}`;
         const text = renderHarmlessCheck({ mine, checkSan: hc.defender === 'w' ? blackMark(checkSan) : checkSan,
-          blocks: hc.defender === 'b' ? hc.blocks.map(blackMark) : hc.blocks, developing: hc.defender === 'b' ? hc.developing.map(blackMark) : hc.developing });
+          blocks: hc.defender === 'b' ? hc.blocks.map(blackMark) : hc.blocks, developing: hc.defender === 'b' ? hc.developing.map(blackMark) : hc.developing,
+          rescues: hc.rescues.map((x) => ({ san: hc.defender === 'b' ? blackMark(x.san) : x.san, from: x.from, piece: x.san.startsWith('N') ? 'knight' : 'bishop' })) });
         const key = `harmless-check:${hc.checker}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [hc.checker], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: !mine, thread: LOCAL_THREAD, fen: fenAfter }));
