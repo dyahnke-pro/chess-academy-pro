@@ -1131,7 +1131,9 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // (QJ3YfBMrVls#45: Nf5 next to the queen on h6 threatens Qg7#, +12 at depth
   // 20) or when the board was already decided before it (a mate on the board):
   // "gained nothing" is then read against a won board, not against nothing.
-  if (!mv.captured && !after.inCheck() && moverBefore != null && moverAfter != null && moverAfter - moverBefore <= 30 && moverBefore < DECIDED_CP && !threatensMate(fenAfter, mover)) {
+  // Nor a move that drops material (QVw89_6fh2Y#26 …Ne4, a knight lost to
+  // Nxe4): its lesson is the slip, not a calm one-move threat.
+  if (!mv.captured && !after.inCheck() && moverBefore != null && moverAfter != null && moverAfter - moverBefore <= 30 && moverBefore - moverAfter < 100 && moverBefore < DECIDED_CP && !threatensMate(fenAfter, mover)) {
     const them2 = other(mover);
     const king = kingSquare(after, them2);
     if (king) {
