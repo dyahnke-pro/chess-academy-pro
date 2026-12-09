@@ -33,7 +33,7 @@
 //   wingPressure     the move adds an attacker on the other side's pawns on one
 //                    wing: three or more units hit two or more of them
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
-import { findWeakPawns, findPieceQuality } from './positionReadingService';
+import { findWeakPawns, findPieceQuality, legalSeeGainFor } from './positionReadingService';
 import type { AnalysisLine } from '../types';
 import { castleCover } from './kingAttackReads';
 
@@ -569,6 +569,48 @@ export function fianchettoBlunted(fenBefore: string, san: string): FianchettoBlu
   return null;
 }
 
+// ─────────────────────────── fianchettoNoVeto ──────────────────────────────
+// (bc8, QVw89_6fh2Y#121, his "just because they fianchetto doesn't mean you
+// can't play …e5"): a centre pawn (d/e file) steps onto the long diagonal of
+// the other side's fianchettoed bishop (b2/g2, b7/g7), it cannot be won there
+// (the exchange on it gains them nothing), and the engine's read after the
+// move has the mover no worse than level (−50 or better). On the gold's own
+// board, where …e5 simply drops the pawn (+2.4 for White at depth 18), it is
+// not said. `blockers`: units between the bishop and the pawn.
+export interface FianchettoNoVetoRead { side: Color; pawn: Square; bishop: Square; guards: Square[]; blockers: Square[] }
+
+const FIANCHETTO: Record<Color, Square[]> = { w: ['b2', 'g2'], b: ['b7', 'g7'] };
+
+export function fianchettoNoVeto(fenBefore: string, san: string, line: AnalysisLine | undefined): FianchettoNoVetoRead | null {
+  const p = played(fenBefore, san);
+  if (!p || p.m.piece !== 'p' || p.m.captured || !'de'.includes(p.m.to[0])) return null;
+  const mover = p.m.color;
+  const them = other(mover);
+  const to = p.m.to as Square;
+  const cp = scoreFor(line, mover);
+  if (cp === null || cp < -50 || cp >= 5000) return null;
+  if (legalSeeGainFor(p.after.fen(), to, them) > 0) return null;
+  for (const bishop of FIANCHETTO[them]) {
+    const b = p.after.get(bishop);
+    if (!b || b.type !== 'b' || b.color !== them) continue;
+    const df = Math.sign(fileOf(to) - fileOf(bishop)); const dr = Math.sign(rankOf(to) - rankOf(bishop));
+    if (Math.abs(fileOf(to) - fileOf(bishop)) !== Math.abs(rankOf(to) - rankOf(bishop)) || df === 0) continue;
+    // the LONG diagonal: b2/g7 on a1–h8, g2/b7 on h1–a8
+    const long = (bishop === 'b2' || bishop === 'g7') ? fileOf(to) - rankOf(to) === -1 : fileOf(to) + rankOf(to) === 8;
+    if (!long) continue;
+    const blockers: Square[] = [];
+    for (let f = fileOf(bishop) + df, r = rankOf(bishop) + dr; f !== fileOf(to); f += df, r += dr) {
+      const s = sq(f, r);
+      if (s && p.after.get(s)) blockers.push(s);
+    }
+    const guards = p.after.attackers(to, mover).sort();
+    // said as "their own" pieces in the way: only when every blocker is theirs
+    const own = blockers.every((x) => p.after.get(x)?.color === them);
+    return { side: mover, pawn: to, bishop, guards, blockers: own ? blockers : [] };
+  }
+  return null;
+}
+
 // ─────────────────────────────── bishopBoxed ─────────────────────────────────
 // (Danya gold Mre1JH64oWs#33) From move 10 on, a bishop whose every diagonal
 // step is taken by its own men (or the board's edge): it has no square, its
@@ -621,6 +663,7 @@ export interface BoardJudgements {
   castlesToo: CastlesTooRead | null;
   opensFile: TensionOpensFileRead | null;
   blunted: FianchettoBluntedRead | null;
+  noVeto: FianchettoNoVetoRead | null;
   boxed: BishopBoxedRead | null;
   ruined: RuinedStructureRead | null;
 }
@@ -644,6 +687,7 @@ export function boardJudgements(fenBefore: string, san: string, history: readonl
     castlesToo: castlesToo(fenBefore, san),
     opensFile: tensionOpensFile(fenBefore, san),
     blunted: fianchettoBlunted(fenBefore, san),
+    noVeto: fianchettoNoVeto(fenBefore, san, a[0]),
     boxed: student ? bishopBoxed(fenBefore, san, student) : null,
     ruined: ruinedStructure(fenBefore, san),
   };

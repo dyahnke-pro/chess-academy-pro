@@ -20,6 +20,7 @@ import { evalBand, type EvalBand } from './evalBand';
 import { expectedScore, seatCp } from './winChance';
 import { materialBalance } from './pieceValues';
 import { tradeGifts, type TradeGift } from './tradeQuality';
+import { respectedMasterMove } from './masterPlayLookup';
 
 export interface EvalLine { evaluation: number; mate: number | null; moves: readonly string[] }
 type Side = 'w' | 'b';
@@ -349,7 +350,9 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
   // the band is an inaccuracy.
   const sameBand = signedBandOf(bestCp) === signedBandOf(playedCp);
   if (drop >= INACCURACY_ES && !sameBand) return { ...base, grade: 'inaccuracy', nature: null, turning: turned };
-  if (!isBest && bestSan && sameBand && drop >= SAME_CHOICE_ES && cost >= PRACTICAL_FLOOR_CP) return { ...base, grade: 'practical', nature: null };
+  // A master move here is the masters' choice, not a practical one the engine
+  // beats (bc8: 1.c4 "half a pawn" worse than 1.e4 off a shallow read).
+  if (!isBest && bestSan && sameBand && drop >= SAME_CHOICE_ES && cost >= PRACTICAL_FLOOR_CP && !(cost < 100 && respectedMasterMove(fenBefore, move.san))) return { ...base, grade: 'practical', nature: null };
 
   // A capture that holds, beside the other capture on the same square that
   // was a touch better (his "in hindsight the other recapture").

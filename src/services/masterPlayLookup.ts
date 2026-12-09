@@ -230,6 +230,19 @@ export function mastersMovesSync(fen: string): LocalDbMove[] | null {
   return hit && hit.moves.length > 0 ? hit.moves : continuationMovesSync(fen);
 }
 
+/** A MOVE THE MASTERS PLAY HERE: one in twenty or more of 200+ master games
+ *  on this board choose `san` (1.c4 is 7% of the opening move). Such a move is never graded down over a shallow
+ *  read's few centipawns (bc8, QVw89_6fh2Y#240: 1.c4 was called "toothless",
+ *  "autopilot" and "half a pawn" worse than 1.e4 off a depth-12 read; at
+ *  depth 20 the gap is a fifth of a pawn). From what is in memory only. */
+export function respectedMasterMove(fen: string, san: string): boolean {
+  const book = mastersMovesSync(fen);
+  if (!book || book.length === 0) return false;
+  const total = book.reduce((n, m) => n + m.games, 0);
+  const hit = book.find((m) => m.san === san);
+  return total >= 200 && !!hit && hit.games * 20 >= total;
+}
+
 /** In book here, from what is ALREADY IN MEMORY: true / false, or null when
  *  nothing is loaded yet to say. A caller that stays quiet out of book must
  *  treat null as "don't know" — the replay of 2026-10-19 heard "commit the

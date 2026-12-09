@@ -1,0 +1,24 @@
+[
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#46",
+  "idea": "Black lost a developed piece in the exchange, so keeping the centre closed matters.",
+  "fen": "r1bqkbnr/1pp3pp/p1p2p2/4p3/3PP3/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+  "san": "d4",
+  "readFen": "r1bqkbnr/1pp3pp/p1p2p2/4p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6",
+  "student": "b",
+  "computer": "openCentre",
+  "claim": "Leave their d4 pawn and play …Bg4"
+ },
+ {
+  "video": "Lkxw7bVvnHs",
+  "id": "Lkxw7bVvnHs#64",
+  "idea": "Queens being off the board does not remove attacking chances.",
+  "fen": "rn1qkb1r/pp3ppp/4pn2/4p3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 0 9",
+  "san": "Qa4+",
+  "student": "b",
+  "computer": "compensation",
+  "status": "depth-dependent",
+  "why": "He is right, and our clause was false. Stockfish d20: 9.Qa4+ +1.50 (Nc6 10.Nxe5 Qa5 11.Qxa5 Nxa5 12.Bb5+ Ke7) — the queens come off in the engine's own line and White stays +1.53 with Black's king in the middle; 9.Qxd8+ (trading at once) is +0.08–0.32. compensation said 'a queen trade would be bad for them … without queens your extra material starts to count' with no read behind it. Fixed: the queen clause is said only from the engine's MultiPV lines — 'bad for them' only when a queen-trade line scores a pawn or more worse while the best keeps queens on; 'the attack goes on without the queens' when the best line (or one within 30cp) trades them and the gambiteer stays +50 or better. The bench's depth-12 reads after Qa4+ hold no queen-trade line (Nbd7/Nc6/Nfd7/Ke7/Qd7 to 8 plies), so on this board the clause is now silent and his idea needs the deeper read to fire."
+ }
+]

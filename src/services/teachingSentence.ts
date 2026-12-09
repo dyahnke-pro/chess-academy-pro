@@ -2848,6 +2848,23 @@ export function renderOpenCentre(d: { pawn: string; mine: number; theirs: number
   return `Their ${d.pawn} pawn offers to open the centre. You have ${countWord(d.mine)} pieces in play to their ${countWord(d.theirs)}${king}. The side that is better developed wants the centre open.${honest}`;
 }
 
+/** THE CENTRE KEPT SHUT (`openCentre` keep-closed mirror, bc8): the student
+ *  behind in development keeps their pawn's offer unanswered. `engineTakesCp`:
+ *  the engine's own first choice is the capture, by this much. */
+export function renderKeepClosed(d: { pawn: string; mine: number; theirs: number; king: string; quiet: string; capture: string | null; engineTakesCp: number | null }, key: string): string {
+  const honest = d.engineTakesCp !== null && d.capture
+    ? rotateStem([
+      ` The engine itself takes, ${d.capture}, but only by ${habitCpWordsShort(d.engineTakesCp)}.`,
+      ` Strictly, the engine prefers ${d.capture}, though only by ${habitCpWordsShort(d.engineTakesCp)}.`,
+    ], stemKeyOf(`keep-closed-honest|${key}`))
+    : '';
+  return rotateStem([
+    `Their ${d.pawn} pawn offers to open the centre, but you have ${countWord(d.mine)} pieces in play to their ${countWord(d.theirs)} and your king is still on ${d.king}. The side behind in development wants the centre closed: ${d.quiet} keeps it shut.${honest}`,
+    `Don't rush to open the centre when you are the one behind: ${countWord(d.mine)} pieces in play to their ${countWord(d.theirs)}, king on ${d.king}. Leave their ${d.pawn} pawn and play ${d.quiet}.${honest}`,
+  ], stemKeyOf(`keep-closed|${key}|${d.pawn}`));
+}
+const habitCpWordsShort = (cp: number): string => (cp < 40 ? 'a little' : cp < 75 ? 'about half a pawn' : 'about a pawn');
+
 /** THE CENTRE LOCKED, A KICK COSTS LITTLE (`closedCentreKick`, David
  *  2026-12-06: "with the centre relatively closed you can afford to move the
  *  same piece twice"). */
@@ -3463,7 +3480,9 @@ export function renderWhyNot(d: WhyNotData): string {
       first = rotateStem([`${d.name} shuts in ${own} ${r.piece} on ${r.square}`, `${d.name} blocks ${own} ${r.piece} on ${r.square}, which then has no square to go to`], d.stem);
       break;
     case 'opens-king-file':
-      first = `${d.name} opens the ${r.file}-file in front of ${own} king on ${r.king}`;
+      first = r.use
+        ? rotateStem([`${d.name} opens the ${r.file}-file in front of ${own} king on ${r.king}, and ${r.use} comes straight down it`, `${d.name} clears the ${r.file}-file onto ${own} king on ${r.king}: ${r.use} uses it at once`], d.stem)
+        : `${d.name} opens the ${r.file}-file in front of ${own} king on ${r.king}`;
       break;
     case 'outpost':
       first = `${d.name} lets ${r.reply} in, and no pawn of ${d.mine ? 'yours' : 'theirs'} can ever kick the ${r.piece} from ${r.square}`;
@@ -3980,6 +3999,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'loose-holds': return `If ${t.name}, ${tryUnit(c.pawn, student)} has no pawn left to guard it, but nothing wins it at once: ${c.reply} comes instead.`;
     case 'setup-holds': return `If ${c.side === student ? 'you play' : 'they play'} ${andList(c.moves)}, ${c.side === student ? 'you hold' : 'they hold'}: none of the best lines wins anything.`;
     case 'outpost-if-falls': return `If ${tryUnit(c.pawn, student)} falls (${t.name}), no pawn can ever kick a knight from ${c.square}: a perfect square for ${c.pawn.color === student ? 'their' : 'your'} knight.`;
+    case 'harmless-hole': return rotateStem([
+      `${t.name} gives up ${c.hole} for good, and ${tryUnit(c.by, student)} can land there, but that does not matter here: the engine plays it anyway, and ${tryWho(t.mover, student)} stay winning.`,
+      `Strictly, ${t.name} leaves a hole on ${c.hole} for ${tryUnit(c.by, student)}. In this position it is a detail: the engine still picks ${t.name}, and ${tryWho(t.mover, student)} stay winning.`,
+    ], stem);
   }
   void stem;
   return '';
@@ -4133,6 +4156,19 @@ export function renderBishopBoxed(d: { mine: boolean; bishop: string; blockers: 
  *  (Mre1JH64oWs#13). `mine`: the bishop is the student's. */
 export function renderFianchettoBlunted(d: { mine: boolean; square: string; blocker: string; guards: readonly string[]; guardTypes: readonly string[] }, subject: string): string {
   return `${subject} makes room for ${sqOwner(d.mine)} bishop on ${d.square}, but from there its long diagonal runs into ${sqOwner(!d.mine)} pawn on ${d.blocker}, guarded by ${sqOwner(!d.mine)} ${pieceAt(d.guards, d.guardTypes)}: the bishop would bite on it.`;
+}
+
+/** THE FIANCHETTO DOES NOT VETO THE PAWN (`boardJudgements.fianchettoNoVeto`,
+ *  bc8): their long-diagonal bishop eyes the square, the pawn goes there anyway
+ *  and holds. */
+export function renderFianchettoNoVeto(d: { mine: boolean; pawn: string; bishop: string; guards: readonly string[]; guardTypes: readonly string[]; blockers: readonly string[]; blockerTypes: readonly string[] }, subject: string, key: string): string {
+  const own = sqOwner(d.mine); const opp = sqOwner(!d.mine);
+  const guard = d.guards.length ? `, guarded by ${own} ${pieceAt(d.guards, d.guardTypes)}` : '';
+  const block = d.blockers.length ? ` The bishop's view of ${d.pawn} is cut anyway, by ${opp} own ${pieceAt(d.blockers, d.blockerTypes)}.` : '';
+  return rotateStem([
+    `${opp[0].toUpperCase()}${opp.slice(1)} fianchettoed bishop on ${d.bishop} looks down the long diagonal at ${d.pawn}, but that does not rule out ${subject}: the pawn holds there${guard}.${block}`,
+    `${subject} goes onto the long diagonal of ${opp} bishop on ${d.bishop} anyway, and that is fine: a fianchetto is no veto, and the pawn on ${d.pawn} cannot be won${guard}.${block}`,
+  ], stemKeyOf(`fianchetto-no-veto|${key}|${d.pawn}`));
 }
 
 // ───────────── HABIT MOMENTS (`habitMoments`): his rules of thumb, said on
@@ -4546,9 +4582,19 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     }
     case 'careful-reply': {
       const who = m.replierMine ? 'your' : 'their';
+      // HIT BACK, DON'T RUN (bc8): the hit unit stays, the best answer hits
+      // a piece of theirs, and running with it costs a pawn and a half or more.
+      const piece = PIECE_NAMES[m.target.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+      const cost = m.run ? `${m.run.exact ? '' : 'at least '}${habitCpWords(m.run.gapCp)}` : '';
+      const run = m.run
+        ? rotateStem([
+          ` Moving the ${piece} away is not the answer: it costs ${cost}. Hitting back is.`,
+          ` Don't run with the ${piece}: that gives up ${cost}, so answer the attack by attacking.`,
+        ], stemKeyOf(`${key}|run`))
+        : '';
       return rotateStem([
-        `${san} hits ${who} ${habitUnitWords(m.target)}, so the next move needs care: ${andList(m.hold)} ${m.hold.length === 1 ? 'holds' : 'hold'}, while ${m.bad} gives up ${habitCpWords(m.gapCp)}.`,
-        `After ${san} the next move needs care, since ${who} ${habitUnitWords(m.target)} is under attack: ${m.bad} would cost ${habitCpWords(m.gapCp)}, ${andList(m.hold)} ${m.hold.length === 1 ? 'does' : 'do'} not.`,
+        `${san} hits ${who} ${habitUnitWords(m.target)}, so the next move needs care: ${andList(m.hold)} ${m.hold.length === 1 ? 'holds' : 'hold'}, while ${m.bad} gives up ${habitCpWords(m.gapCp)}.${run}`,
+        `After ${san} the next move needs care, since ${who} ${habitUnitWords(m.target)} is under attack: ${m.bad} would cost ${habitCpWords(m.gapCp)}, ${andList(m.hold)} ${m.hold.length === 1 ? 'does' : 'do'} not.${run}`,
       ], stemKeyOf(key));
     }
     case 'castle-pick': {
@@ -5182,7 +5228,21 @@ export function renderPushStopped(v: { mine: boolean; san: string; push: string;
  *  would be bad for White, who has sacrificed material"): the side down
  *  material, paid by the attack, wants the queens on. `who`: the side with the
  *  compensation, from the student's seat. */
-export function renderCompQueens(v: { who: 'you' | 'they' }): string {
+export function renderCompQueens(v: { who: 'you' | 'they'; kept: { trade: readonly string[]; comp: number } | null }): string {
+  if (v.kept) {
+    // THE ATTACK OUTLIVES THE QUEENS (bc8, Lkxw7bVvnHs#64): the engine's own
+    // line trades them and the compensated side stays better.
+    const line = lineShape(v.kept.trade);
+    return v.who === 'you'
+      ? rotateStem([
+        `Even with the queens off (${line} in the engine's line) your play goes on: the missing material still does not count yet.`,
+        `Don't rule out a queen trade: after ${line} the engine still has you better, so the queens are not what your attack lives on.`,
+      ], stemKeyOf(`comp-queens-kept|you|${line}`))
+      : rotateStem([
+        `Even with the queens off (${line} in the engine's line) their play goes on: your extra material still does not count yet.`,
+        `A queen trade does not end their attack here: after ${line} the engine still has them better.`,
+      ], stemKeyOf(`comp-queens-kept|they|${line}`));
+  }
   return v.who === 'you'
     ? rotateStem([
       'Keep the queens on: trading them would end the attack, and then only your missing material counts.',

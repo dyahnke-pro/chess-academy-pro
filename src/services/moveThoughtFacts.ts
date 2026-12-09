@@ -32,6 +32,7 @@ import { playedUci } from './planSteps';
 import { counterThreatTeaching, planChoiceTeaching, studentMoveTeaching, NAMES_NO_MOVE } from './learnBoardTeaching';
 import type { LearnLane } from './learnTurnDoor';
 import { readBoard, readBoardAll, readKey, type BoardFact } from './boardComputers';
+import { openCentreCapture } from './openCentre';
 import { writerFor } from './writerRegister';
 import { closeSentence as close, deepTag, thoughtKey, STOCK_PHRASE, type MoveWords } from './thoughtReads';
 import { pvLineFromUci } from './pvPlayback';
@@ -1285,7 +1286,8 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       }
     }
     if (!standingSaid && after0 && after0.mate == null) {
-      for (const f of readBoardAll('compensation', { fenAfter, student, studentCp: after0.evaluation * (student === 'w' ? 1 : -1), line: after0.moves })) {
+      const compLines = (i.reads?.after ?? []).filter((l) => l.mate == null && l.moves.length).map((l) => ({ moves: l.moves, studentCp: l.evaluation * (student === 'w' ? 1 : -1) }));
+      for (const f of readBoardAll('compensation', { fenAfter, student, studentCp: after0.evaluation * (student === 'w' ? 1 : -1), line: after0.moves, lines: compLines })) {
         facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'eval', weight: 48 });
         standingSaid = true;
       }
@@ -1565,6 +1567,17 @@ const LESSON_MOVE_READS: ReadonlyArray<{ idea: IdeaKind; seat: 'opponent' | 'stu
     return pins.flatMap((pinned) => readBoardAll('pinBreakTheirs', { fen, student, pinned }));
   } },
   { idea: 'tactic', seat: 'opponent', standing: true, read: (fen) => readBoardAll('queenGrabTrap', { fen }) },
+  // Their pawn offers to open the centre: the better-developed student opens
+  // it, the student behind keeps it shut (bc8, KwbAHRLJ1RY#46) — read on the
+  // student's board with the engine's read of it, as Learn reads it.
+  { idea: 'center', seat: 'opponent', standing: false, read: (fen, i, student) => {
+    let tm: { from: string; to: string; piece: string } | null = null;
+    try { const m = new Chess(i.fenBefore).move(i.san.replace(/[!?]+$/, '')); tm = { from: m.from, to: m.to, piece: m.piece }; } catch { tm = null; }
+    const scored = (i.reads?.after ?? []).filter((l) => l.moves[0] && l.mate == null).map((l) => ({ uci: l.moves[0], studentCp: seatCp(l, student), line: l.moves }));
+    const uci = tm ? openCentreCapture(fen, student, tm) : null;
+    if (!uci || !scored.length) return [];
+    return readBoardAll('openCentre', { fen, student, theirMove: tm, best: scored[0], capture: scored.find((x) => x.uci === uci) ?? null, others: scored.slice(1) });
+  } },
   // After their move, the student's turn: the move a player is drawn to that
   // fails (WO-DANYA-READS-01 group 4), read off the fan after the move — each
   // line a read of its first move. The same claim the move ruled out after the

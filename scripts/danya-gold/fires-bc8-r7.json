@@ -1,0 +1,66 @@
+[
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#54",
+  "idea": "Taking is generally right here because it opens up the position.",
+  "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+  "san": "d5",
+  "readFen": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+  "student": "w",
+  "computer": "habitMoments",
+  "claim": "Don't run with the bishop: that gives up about three pawns, so answer the attack by attacking"
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#149",
+  "idea": "After Nc3, White develops the pieces.",
+  "fen": "r1b1k1nr/pppp1ppp/2N2q2/2b5/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+  "san": "Nc3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After Qe2 …dxc6: your plan in the best line: Nc3 develops"
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#333",
+  "idea": "Pins are powerful, and this one is hard for Black to defend against.",
+  "fen": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+  "san": "exd5",
+  "student": "w",
+  "computer": "situationLesson",
+  "status": "excluded",
+  "why": "Refuted by the engine. On the gold board (a screen-read analysis board, White's king read on e1 with a rook on g1) the knight sac on d5 loses: Stockfish d18 has 11...exd5 at -4.87 for White, and after it 12.Bg5 -6.78, 12.Qa4 -6.95, 12.e5 -5.00; with the castled reading (Re1, Kg1) 11...exd5 is -2.31 and 12.exd5+ Be7 (the pin on the e-file) -3.11 — Black breaks it by castling (13.Qe2 Nxd5 14.Nh4 O-O). No pin here is hard to meet; his own next idea (#334) concedes Black has a defence. Our 'pins can often be broken' lesson (situation:pin-breakable) stands with the engine."
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#69",
+  "idea": "The b5 point is pedantic and will not matter here.",
+  "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1P1BPN2/3K1PPP/3R4 b - - 0 16",
+  "san": "b5",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…a5 leaves a hole on b5 for their bishop on d3"
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#121",
+  "idea": "Just because the opponent fianchettoes does not mean you cannot play e5.",
+  "fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+  "san": "e5",
+  "readFen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1PN1P3/PB3PPP/R2QKBNR b KQ - 1 6",
+  "student": "b",
+  "computer": "boardJudgements",
+  "claim": "looks down the long diagonal at e5, but that does not rule out e5"
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#240",
+  "idea": "c4 controls the centre.",
+  "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+  "san": "c4",
+  "readFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "student": "b",
+  "computer": "buildReviewMoveTeachingFact",
+  "claim": "fights for the center from the flank: d5"
+ }
+]

@@ -234,7 +234,7 @@ import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, ro
 import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
-import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
+import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
 import { pinStrain, pinComingAfter, frozenPins } from './pinPressure';
 import { situationLessons, lessonSquares } from './situationLesson';
 import { deadWingAfter } from './wingWithoutPieces';
@@ -562,7 +562,7 @@ export interface BoardContexts {
   chainLever: { fen: string; student: Color; engineFirstMoves: readonly string[] };
   kingDefender: { fenBefore: string; fen: string; student: Color; engineFirstMoves: readonly string[] };
   closedCentreKick: { fen: string; student: Color; theirMove: { from: string; to: string; piece: string } | null; engineFirstMoves: readonly string[] };
-  openCentre: { fen: string; student: Color; theirMove: { from: string; to: string; piece: string } | null; best: ScoredFirst | null; capture: ScoredFirst | null };
+  openCentre: { fen: string; student: Color; theirMove: { from: string; to: string; piece: string } | null; best: ScoredFirst | null; capture: ScoredFirst | null; others: ScoredFirst[] };
   /** Their move is the pin or kick a quiet move of the student's would have
    *  stopped: `prevFen` the board before the student's last move, `studentSan`
    *  that move, `fenBefore`/`san` their move now. */
@@ -905,7 +905,7 @@ export interface BoardContexts {
    *  and still level or better by the engine (`studentCp`, the student's
    *  seat), with the board reason that pays for it. `line`: the engine's line
    *  from `fenAfter` (UCI) — a capture or check next is a trade still going. */
-  compensation: { fenAfter: string; student: Color; studentCp: number; line: readonly string[] };
+  compensation: { fenAfter: string; student: Color; studentCp: number; line: readonly string[]; lines?: Array<{ moves: readonly string[]; studentCp: number }> };
   /** RATE A PIN (`harmlessPin`, Danya 1Rejj 7.Bb5): the move `san` on
    *  `fenBefore` (either seat) pins a piece that a pawn guards, and the
    *  engine's line `line` from the board after it (UCI, their reply first)
@@ -2070,8 +2070,8 @@ export const BOARD_COMPUTERS = {
     // Their pawn offers to open the centre and the student is better
     // developed (David 2026-12-06, 6si_sctYAS0 12…f6): the facts that lead to
     // the capture, within a pawn of the engine's best; never the capture.
-    read: ({ fen, student, theirMove, best, capture }, fact) => safe(() => {
-      const r = openCentre(fen, student, theirMove, best, capture);
+    read: ({ fen, student, theirMove, best, capture, others }, fact) => safe(() => {
+      const r = openCentre(fen, student, theirMove, best, capture, others);
       if (!r) return null;
       return fact({ key: r.key, claims: [r.key], text: r.text, proof: r.proof ?? NO_PROOF.description, squares: r.squares, stakes: null,
         seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen, ...(r.bestLine && r.bestLine.length ? { lines: [{ fen, sans: r.bestLine, onAsk: true }] } : {}) });
@@ -2081,7 +2081,7 @@ export const BOARD_COMPUTERS = {
     phase: ANY,
     surfaces: {
       learn: LEARN,
-      lesson: { not: 'a lesson names the break as it is played (pawnBreak)' },
+      lesson: LESSON_BOARD,
       review: { not: 'the review register is the next build of WO-DANYA-SHAPE' },
       play: { not: 'Play volunteers nothing' },
       chat: { not: 'chat answers a break through pawnBreak' },
@@ -4682,8 +4682,8 @@ export const BOARD_COMPUTERS = {
   compensation: {
     // The writers' "a pawn down, but slightly better" (2026-11-12): said only
     // when material and the engine disagree, with the board reason for it.
-    read: ({ fenAfter, student, studentCp, line }, fact) => safe(() => {
-      const a = compensation(fenAfter, student, studentCp, line);
+    read: ({ fenAfter, student, studentCp, line, lines }, fact) => safe(() => {
+      const a = compensation(fenAfter, student, studentCp, line, lines ?? []);
       if (!a) return null;
       const key = `compensation:${a.who}:${a.down}`;
       return fact({ key, claims: [key], text: a.text, proof: squaresProof(a.text, a.squares) ?? NO_PROOF.description, squares: a.squares, stakes: null,
@@ -7833,6 +7833,7 @@ export const BOARD_COMPUTERS = {
         boardFact('judgement', 'file', 46, renderTensionOpensFile({ mine, capture: j.opensFile.capture, recapture: j.opensFile.recapture, square: j.opensFile.square, file: j.opensFile.file }), [j.opensFile.square], `opens-file:${j.opensFile.file}`, mine);
       }
       if (j.blunted) moveFact('does', 'diagonal', 46, renderFianchettoBlunted({ mine: j.blunted.side === student, square: j.blunted.square, blocker: j.blunted.blocker, guards: j.blunted.guards, guardTypes: j.blunted.guards.map(typeAt) }, subject), [j.blunted.square, j.blunted.blocker, ...j.blunted.guards], `fianchetto-blunted:${j.blunted.square}`);
+      if (j.noVeto) moveFact('does', 'diagonal', 46, renderFianchettoNoVeto({ mine: j.noVeto.side === student, pawn: j.noVeto.pawn, bishop: j.noVeto.bishop, guards: j.noVeto.guards, guardTypes: j.noVeto.guards.map(typeAt), blockers: j.noVeto.blockers, blockerTypes: j.noVeto.blockers.map(typeAt) }, subject, key), [j.noVeto.bishop, j.noVeto.pawn, ...j.noVeto.guards], `fianchetto-no-veto:${j.noVeto.pawn}`);
       if (j.boxed) {
         const mine = j.boxed.side === student;
         boardFact('judgement', 'weakness', 46, renderBishopBoxed({ mine, bishop: j.boxed.bishop, blockers: j.boxed.blockers, blockerTypes: j.boxed.blockers.map(typeAt), queen: j.boxed.queen }, key), [j.boxed.bishop, ...j.boxed.blockers], `bishop-boxed:${j.boxed.bishop}`, mine);

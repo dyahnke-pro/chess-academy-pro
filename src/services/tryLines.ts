@@ -27,6 +27,7 @@ import type { WeighRead } from './weighedMoves';
 import { planIdeas, planIdeaSquares, type PlanIdea } from './planIdeas';
 import { openingAtPosition } from './openingPositions';
 import { recaptureDamage } from './tradeQuality';
+import { noPawnCanChallenge } from './outpost';
 
 export interface TryUnit { piece: PieceSymbol; square: Square; color: Color }
 
@@ -80,6 +81,11 @@ export type TryClaim =
   /** If the pawn on `pawn` falls, `square` is a square no pawn of its side
    *  can ever challenge, and a knight of theirs can reach it. */
   | { kind: 'outpost-if-falls'; pawn: TryUnit; square: Square }
+  /** A pawn try (the engine's best or close to it, the mover winning) leaves
+   *  a square behind that no pawn of the mover's can ever cover again, a minor
+   *  of theirs can step onto it at once — and it does not matter (bc8,
+   *  QVw89_6fh2Y#68–69: …a5 hands b5 to the bishop on d3, "pedantic"). */
+  | { kind: 'harmless-hole'; hole: Square; by: TryUnit }
   /** The engine's word on the try beside its best, and who stands better
    *  after it (White's seat, cp). */
   | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'worse' | 'bad'; cp: number | null; mate: number | null }
@@ -1083,6 +1089,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'break-reply': return [c.target.square];
     case 'safe-grab': return [c.unit.square];
     case 'outpost-if-falls': return [c.pawn.square, c.square];
+    case 'harmless-hole': return [c.hole, c.by.square];
     case 'reply-pins': return [c.pinned.square, c.behind.square];
     case 'kicked': return [c.target.square, c.to];
     case 'reply-hits': return [c.target.square];
@@ -1208,6 +1215,13 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     const ts = st(tryPrice); const bs = st(bestPrice);
     const sameStanding = !!ts && !!bs && ts.ahead && bs.ahead && ts.band === bs.band && ts.band !== 'level';
     if (own.length || lineFacts.length || cost < PLAYABLE_CP) push(m, { kind: 'verdict', band: verdictBand(cost, isBest, sameStanding), cp: read.mate === null ? read.evaluation : null, mate: read.mate }, null, 0, read);
+    // THE HOLE THAT DOES NOT MATTER: the engine's own pawn try (or one a
+    // fifth of a pawn off it), the mover winning, gives up a square for good
+    // that a minor of theirs can take at once.
+    if (m.piece === 'p' && !m.captured && (isBest || cost <= 20) && ts?.ahead && ts.band === 'winning') {
+      const hh = harmlessHole(args.fen, m);
+      if (hh) push(m, hh, null, 0, read);
+    }
   }
   // A guard that turns their losing try into one that holds: for the side to
   // move, their own tries that lose a unit, and the guards among the picks.
@@ -1263,4 +1277,32 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (read) push(o.capture, o.claim, null, 0, read);
   }
   return out;
+}
+
+/** The square a pawn try leaves for good (`harmless-hole`): on a file beside
+ *  the pawn, a rank it passed, coverable by a pawn of the mover's before the
+ *  try and by none after, empty, and a knight or bishop of theirs can step
+ *  onto it now. The nearest such square to the pawn's new square. */
+function harmlessHole(fen: string, m: Move): TryClaim | null {
+  const before = boardOf(fen);
+  const after = boardOf(fen);
+  if (!before || !after) return null;
+  try { after.move({ from: m.from, to: m.to, promotion: m.promotion }); } catch { return null; }
+  const me = m.color; const them = other(me);
+  const dir = me === 'w' ? 1 : -1;
+  const f0 = m.from.charCodeAt(0); const r0 = Number(m.from[1]); const r1 = Number(m.to[1]);
+  const probe = boardOf(after.fen().replace(/ [wb] /, ` ${them} `).replace(/ [a-h][36] /, ' - '));
+  if (!probe) return null;
+  for (let r = r1; r !== r0; r -= dir) {
+    for (const df of [-1, 1]) {
+      const f = f0 + df;
+      if (f < 97 || f > 104) continue;
+      const s = `${String.fromCharCode(f)}${r}` as Square;
+      if (after.get(s)) continue;
+      if (noPawnCanChallenge(before, s, them) || !noPawnCanChallenge(after, s, them)) continue;
+      const mv = probe.moves({ verbose: true }).find((x) => x.to === s && (x.piece === 'n' || x.piece === 'b'));
+      if (mv) return { kind: 'harmless-hole', hole: s, by: { piece: mv.piece, square: mv.from, color: them } };
+    }
+  }
+  return null;
 }
