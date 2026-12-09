@@ -511,5 +511,17 @@
   "computer": "tryLines",
   "claim": "e5 hits their pawn on d6: a pawn break against the chain.",
   "note": "said on Review (spokenOn kept, review surface); board = the packet fen, black to move, g4 legal (board before)"
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#70",
+  "idea": "A3 is not the idea, because Black can take the pawn.",
+  "fen": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+  "readFen": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+  "san": "a3",
+  "student": "w",
+  "computer": "habitMoments",
+  "claim": "Your a3 looks natural, but d5 was stronger by about half a pawn. Look for the strongest move every time, not the first one that comes to mind — unless the clock is short.",
+  "note": "kept on Learn and Review; board = packet fen, white to move, a3 legal. Says a3 is not the move; his reason (a pawn taken) is not said"
  }
 ]
