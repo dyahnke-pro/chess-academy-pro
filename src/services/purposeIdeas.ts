@@ -73,6 +73,9 @@ export type PurposeIdea =
   | { kind: 'releasesTension'; kicked: { square: Square; piece: PieceSymbol }; released: Square }
   | { kind: 'kingOffLine'; reply: string; pinned: { square: Square; piece: PieceSymbol }; king: Square; kingMove: string; line: 'diagonal' | 'file' | 'rank' };
 
+/** One weighed candidate: the fan's own read of a move (a WeighRead or an AnalysisLine). */
+export interface WeighLine { evaluation: number; mate?: number | null; moves: readonly string[] }
+
 export interface PurposeInput {
   fenBefore: string;
   san: string;
@@ -86,7 +89,7 @@ export interface PurposeInput {
   passAfter: readonly AnalysisLine[];
   /** The candidates weighed on the board before the move, ONE search (the
    *  fan): where two moves are compared, both read here are like with like. */
-  weigh?: ReadonlyArray<Pick<AnalysisLine, 'evaluation' | 'mate' | 'moves'>>;
+  weigh?: ReadonlyArray<WeighLine>;
 }
 
 const SLIDE: Partial<Record<PieceSymbol, ReadonlyArray<readonly [number, number]>>> = {
@@ -611,7 +614,7 @@ function wrongWing(fenBefore: string, after: Chess, m: Move, reads: { before: re
   // centipawns, enough to cross the bar either way (475QvJRimkI#240, …Qc7:
   // 49 or 53 off the two reads after it, 97 in the fan). Else the fan before
   // and the read after the move.
-  const at = (ls: ReadonlyArray<Pick<AnalysisLine, 'evaluation' | 'mate' | 'moves'>>, from: string, to: string) => ls.find((l) => l.moves[0]?.slice(0, 4) === `${from}${to}`);
+  const at = (ls: ReadonlyArray<WeighLine>, from: string, to: string) => ls.find((l) => l.moves[0]?.slice(0, 4) === `${from}${to}`);
   const fanShort = reads.weigh ? at(reads.weigh, short.from, short.to) : undefined;
   const fanPlayed = reads.weigh ? at(reads.weigh, m.from, m.to) : undefined;
   const sl = fanShort && fanPlayed ? fanShort : at(reads.before, short.from, short.to);
