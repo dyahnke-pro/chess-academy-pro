@@ -107,5 +107,29 @@
     "san": "g6",
     "computer": "tryLines",
     "claim": "-"
+  },
+  {
+    "video": "OMpuTbOzyoc",
+    "id": "OMpuTbOzyoc#6",
+    "idea": "Black's d6 is a bad move.",
+    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "student": "w",
+    "readFen": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+    "san": "d6",
+    "computer": "knownSlip",
+    "claim": "Club players go wrong with …d6 here — a known mistake: after cxd4 you win two pawns",
+    "note": "Re-boarded (danya-work-reboarded): 3...d6 (ply 6): Stockfish d16 -0.92 for Black vs 3...dxc3 +0.22, 3...Nf6 -0.21 - a bad move"
+  },
+  {
+    "video": "OMpuTbOzyoc",
+    "id": "OMpuTbOzyoc#7",
+    "idea": "After d6, his choice of the Smith is immediately justified.",
+    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "student": "w",
+    "readFen": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+    "san": "d6",
+    "computer": "knownSlip",
+    "claim": "Club players go wrong with …d6 here — a known mistake: after cxd4 you win two pawns",
+    "note": "Re-boarded (danya-work-reboarded): after 3...d6 White gets the centre with 4.cxd4 for free: Stockfish d16 3...d6 -0.92 vs 3...dxc3 +0.22"
   }
 ]
