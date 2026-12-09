@@ -5873,6 +5873,120 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `${Poss(l.owner)} ${PIECE_WORD[l.piece.piece]} settles on ${l.piece.square}, the square ${poss(foe)} pawn left behind when it went to ${l.pawn}: every central pawn push leaves a square behind it, and no pawn of ${poss(foe)}s can chase the piece away now.`,
       ], k);
     }
+    // ── games 26–30 (lessons-none-r6, Builder b2) ──
+    case 'ocb-attack': {
+      // Lkxw #128: opposite-coloured bishops favour the attacking side while the queens are on.
+      const lead = l.event === 'begins' ? `One bishop each is left, on ${andList([...l.bishops])}, on opposite colours, with the queens still on.` : `${l.capture} would leave one bishop each, on ${andList([...l.bishops])}, on opposite colours, with the queens still on.`;
+      const who = l.favoured ? ` Here ${poss(l.favoured)} pieces bear down on the king, so that favours ${l.favoured === student ? 'you' : 'them'}.` : '';
+      return rotateStem([
+        `${lead} In a middlegame such bishops help the attacker: the defending bishop can never guard a square of the other colour.${who}`,
+        `${lead} Opposite-coloured bishops are no drawing sign with queens on; they favour whoever attacks, since each bishop hits squares the other cannot cover.${who}`,
+      ], k);
+    }
+    case 'isolani-avoid': {
+      // KwbA #110: avoid an isolated pawn when a recapture can keep the pawns together.
+      const iso = `${l.isolated.length === 1 ? 'the pawn' : 'the pawns'} on ${andList([...l.isolated])}`;
+      if (l.event === 'made') return rotateStem([
+        `${l.isolating} leaves ${poss(l.owner)} ${iso} isolated, where ${l.clean} would have kept the pawns together. Avoid isolated pawns when you can: no pawn can ever guard them.`,
+        `Taking back with ${l.isolating} costs structure: ${poss(l.owner)} ${iso} ${l.isolated.length === 1 ? 'is' : 'are'} now isolated, and ${l.clean} kept ${l.isolated.length === 1 ? 'it' : 'them'} connected. An isolated pawn is a lasting target.`,
+      ], k);
+      return rotateStem([
+        `Two ways to take back on ${l.square}: ${l.clean} keeps ${poss(l.owner)} pawns together, while ${l.isolating} leaves ${iso} isolated. Avoid isolated pawns when you can.`,
+        `On ${l.square} ${l.clean} is the structural recapture: ${l.isolating} would leave ${poss(l.owner)} ${iso} with no pawn beside ${l.isolated.length === 1 ? 'it' : 'them'}, a weakness for the rest of the game.`,
+      ], k);
+    }
+    case 'rim-knight-theme': {
+      // MMEL #17/#110: the knight jump to a4 (a5) while their a-pawn is still home.
+      const hit = andList(l.hits.map((p) => `the ${PIECE_WORD[p.piece]} on ${p.square}`));
+      const jump = `N${l.to}`;
+      const kick = l.owner === 'w' ? '…a6 and …b5' : 'a3 and b4';
+      if (l.event === 'played') return rotateStem([
+        `${Poss(l.owner)} knight jumps to ${l.to} and hits ${hit}: a common theme while ${poss(l.owner === 'w' ? 'b' : 'w')} a-pawn still stands on ${l.aPawn}, since ${kick} is how that square gets taken away.`,
+        `${jump} is a theme worth knowing: from ${l.to} the knight hits ${hit}, and it stays available as long as the a-pawn on ${l.aPawn} has not moved.`,
+      ], k);
+      return rotateStem([
+        `Keep ${jump} in mind: the knight on ${l.knight} can jump to ${l.to} and hit ${hit}, a recurring idea while the a-pawn on ${l.aPawn} has not moved.`,
+        `${Poss(l.owner)} knight on ${l.knight} has the ${l.to} jump, hitting ${hit}. It is a common theme, and it stays on the radar until the pawn on ${l.aPawn} moves.`,
+      ], k);
+    }
+    case 'h-pawn-fianchetto': {
+      // MMEL #133: against a fianchetto, the h-pawn push is the instinctive plan.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const verb = l.event === 'played' ? `${Poss(l.owner)} h-pawn goes to ${l.push}` : `${l.push} is available to ${poss(l.owner)} h-pawn`;
+      return rotateStem([
+        `${verb} against ${poss(foe)} fianchetto on ${l.bishop}: with ${poss(l.owner)} own king not castled on that wing, the h-pawn push is the natural plan, aiming to hit the pawn on ${l.gPawn} and open the h-file.`,
+        `Against a fianchettoed bishop like the one on ${l.bishop}, think of the h-pawn first: ${verb}, and its next step hits the pawn on ${l.gPawn} to pry the h-file open.`,
+      ], k);
+    }
+    case 'knight-pin-wait': {
+      // Nd2N #209/#210/#42: Nf3 invites the pin on g4; hold the knight back until the bishop commits.
+      const kn = PIECE_WORD.n;
+      if (l.event === 'pin') return rotateStem([
+        `${Poss(l.owner === 'w' ? 'b' : 'w')} bishop goes to ${l.bishop} and pins the ${kn} on ${l.knight} to the queen on ${l.queen}.${l.secondMove ? ' The bishop had already moved once, so the pin costs a tempo, yet it is strong enough to be worth one.' : ''}`,
+        `The pin lands: the bishop on ${l.bishop} holds the ${kn} on ${l.knight} against the queen on ${l.queen}.${l.secondMove ? ' It is the bishop\'s second move, a tempo spent to get the pin in.' : ''}`,
+      ], k);
+      const nm = `N${l.knight}`;
+      if (l.event === 'allows') return rotateStem([
+        `${nm} lets the bishop on ${l.bishop} come to ${l.pinSquare} and pin the ${kn} to the queen on ${l.queen}. When you can, develop the other pieces first and play the knight there only after that bishop has committed.`,
+        `With ${nm}, the pin on ${l.pinSquare} is on: the bishop from ${l.bishop} can tie the ${kn} to the queen on ${l.queen}. Holding the knight back until the bishop has chosen its square avoids that.`,
+      ], k);
+      return rotateStem([
+        `${nm} can wait: played now, it lets the bishop on ${l.bishop} pin it on ${l.pinSquare} against the queen on ${l.queen}. Develop the other pieces first; if the bishop spends a move on its own, ${poss(l.owner)} knight comes out after.`,
+        `No hurry with ${nm}: the bishop on ${l.bishop} is waiting to pin it to the queen on ${l.queen} from ${l.pinSquare}. Bring out the rest first and let the bishop commit before the knight goes there.`,
+      ], k);
+    }
+    case 'bishop-before-pawn': {
+      // Nd2N #205: the bishop must come out before the e-pawn step shuts it in.
+      return rotateStem([
+        `${Poss(l.owner)} bishop on ${l.bishop} cannot wait much longer: the other bishop needs the e-pawn to move, and the pawn on ${l.pawn} going to ${l.shut} would lock this one in. It has to come out first.`,
+        `The bishop on ${l.bishop} should come out before the pawn on ${l.pawn} steps to ${l.shut}: that pawn move is needed to free the other bishop, and once it is made this bishop is shut behind it.`,
+      ], k);
+    }
+    case 'queen-trade-defence': {
+      // KwbA #47, Lkxw #70: a queen trade defends — no queen, far less mating danger.
+      const why = l.reason === 'king'
+        ? `${poss(l.owner === 'w' ? 'b' : 'w')} ${andList(l.attackers.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`))} bear on ${poss(l.owner)} king, and without a queen a mate becomes far less likely`
+        : `even ${l.down === 1 ? 'a point' : `${l.down} points`} down, a queen trade is worth keeping on the table: it takes the sting out of their attacking chances`;
+      return rotateStem([
+        l.event === 'done' ? `The queens come off on ${l.square}, a trade as a defence: ${why}.` : `${Poss(l.owner)} queen on ${l.square} offers the trade, as a defence: ${why}.`,
+        l.event === 'done' ? `Trading queens on ${l.square} is a defensive move as much as anything: ${why}.` : `The queen trade offered on ${l.square} defends: ${why}.`,
+      ], k);
+    }
+    case 'mirror-opening': {
+      // KwbA #2: the symmetrical start is the most basic kind of opening.
+      return rotateStem([
+        `…${l.move} mirrors White's move, and the board stays symmetrical: copying each other's pawn moves is the most basic way an opening starts.`,
+        `With …${l.move} Black copies White, so the position is a mirror image. Symmetrical openings like this are the classical, basic starting point.`,
+      ], k);
+    }
+    case 'f-pawn-early': {
+      // KwbA #37: an early …f6 breaks the development rules.
+      const diag = l.diagonal ? ` It also opens the diagonal toward the king on ${l.king}.` : '';
+      const mv = l.owner === 'b' ? `…${l.pawn}` : l.pawn;
+      return rotateStem([
+        `${mv} breaks the basic rules of development: it brings no piece out and takes ${l.pawn}, the best square of the knight on ${l.knight}.${diag}`,
+        `${mv} develops nothing, and it takes ${l.pawn} away from the knight on ${l.knight}: an early f-pawn step goes against the rules of the opening.${diag}`,
+      ], k);
+    }
+    case 'discovered-checks': {
+      // KAH #164: before a discovered check, list every one of them.
+      const pc = `${poss(l.owner)} ${PIECE_WORD[l.mask.piece]} on ${l.mask.square}`;
+      const list = andList([...l.moves]);
+      return rotateStem([
+        `${pc[0].toUpperCase()}${pc.slice(1)} can uncover check from the ${PIECE_WORD[l.checker.piece]} on ${l.checker.square} in ${countWord(l.moves.length)} ways: ${list}. Before playing a discovered check, look at every one of them.`,
+        `There are ${countWord(l.moves.length)} discovered checks here (${list}), each moving ${pc} out of the line of the ${PIECE_WORD[l.checker.piece]} on ${l.checker.square}. List them all before choosing one.`,
+      ], k);
+    }
+    case 'mate-square': {
+      // Lkxw #157: the pawn guarded only by the king is the target; the queen squares that threaten mate on it.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const sqs = orList([...l.squares]);
+      const safe = l.safe.length ? ` Of those, ${andList([...l.safe])} ${l.safe.length === 1 ? 'is' : 'are'} safe for the queen right now.` : ` Each of those squares is covered for now, so the queen needs one prepared.`;
+      return rotateStem([
+        `${Poss(foe)} pawn on ${l.target} is the target: ${poss(l.owner)} ${PIECE_WORD[l.line.piece]} on ${l.line.square} hits it and only the king on ${l.king} guards it, so a queen on ${sqs} would threaten mate by taking it.${safe}`,
+        `Look at ${l.target}: hit by ${poss(l.owner)} ${PIECE_WORD[l.line.piece]} on ${l.line.square}, guarded by the king alone. A queen landing on ${sqs} would threaten to take there with mate.${safe}`,
+      ], k);
+    }
   }
 }
 

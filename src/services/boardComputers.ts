@@ -9036,7 +9036,7 @@ export const BOARD_COMPUTERS = {
         const squares = lessonSquares(l);
         const key = `situation:${l.id}:${squares.join('')}`;
         const seat = 'leader' in l ? l.leader : 'owner' in l ? l.owner : 'attacker' in l ? l.attacker : 'pinnerSide' in l ? (l.pinnerSide === 'w' ? 'b' : 'w') : student;
-        out.push(fact({ key, claims: [key, `situation:${l.id}`], text, proof: squaresProof(text, squares) ?? NO_PROOF.method, squares: [...squares], stakes: null,
+        out.push(fact({ key, claims: [key, `situation:${l.id}`, ...('event' in l ? [`situation:${l.id}:${l.event}`] : [])], text, proof: squaresProof(text, squares) ?? NO_PROOF.method, squares: [...squares], stakes: null,
           seat: seat === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after }));
       }
       return out.length ? out : null;
