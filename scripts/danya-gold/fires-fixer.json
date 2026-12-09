@@ -1,0 +1,35 @@
+[
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#107",
+  "idea": "Both players spending lots of time; may end in a time scramble",
+  "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 w - - 9 15",
+  "san": "Qg3",
+  "role": "next",
+  "computer": "habitMoments",
+  "claim": "spending lots of time",
+  "student": "w"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#118",
+  "idea": "Making the opponent burn clock is good; both clocks low by move 18",
+  "fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 b - - 1 17",
+  "san": "f6",
+  "role": "next",
+  "computer": "habitMoments",
+  "claim": "spending lots of time",
+  "student": "w"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#110",
+  "idea": "Speed up: opponent is a fast player, don't fall behind on clock",
+  "fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17",
+  "san": "Raf1",
+  "role": "next",
+  "computer": "habitMoments",
+  "claim": "they play fast",
+  "student": "w"
+ }
+]

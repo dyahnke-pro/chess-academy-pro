@@ -15,6 +15,7 @@ import { plyOfFen } from '../utils/plyOfFen';
 import type { IntentReads } from '../services/moveIntent';
 import { weighCandidateUcis, innerBoards } from '../services/weighedMoves';
 import { foldScore } from '../services/humanReply';
+import type { GameClock } from '../services/timeTroubleDetector';
 
 const DIR = process.env.DANYA_FACTS_DIR ?? 'data/danya-build-benchmark';
 const key = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
@@ -38,6 +39,35 @@ function load(): void {
       try { const r = JSON.parse(l) as { fen: string; wide: Raw[]; fan: Raw[] }; TRIES.set(key(r.fen), { wide: r.wide.filter((x) => x.uci.length).map(toRead), fan: r.fan.filter((x) => x.uci.length).map(toRead) }); } catch { /* */ }
     }
   }
+}
+
+// THE GAME'S CLOCKS (`clocks.json` in the bench dir, per video: the game
+// record's per-ply clocks): the board before a move, keyed, to its game and
+// the move's ply index — so the clock reads (`timeTroubleDetector.clockReads`
+// through `habitMoments`) fire on the bench as they do on a real game.
+type ClockGame = { timeControl: string | null; whiteElo: number | null; blackElo: number | null; moves: Array<{ ply: number; fen: string; san: string | null; clock: number | null }> };
+let CLOCKS: Map<string, GameClock> | null = null;
+function clockOf(fen: string, san: string): GameClock | null {
+  if (!CLOCKS) {
+    CLOCKS = new Map();
+    const f = `${DIR}/clocks.json`;
+    if (existsSync(f)) {
+      try {
+        const byVideo = JSON.parse(readFileSync(f, 'utf8')) as Record<string, ClockGame[]>;
+        for (const games of Object.values(byVideo)) {
+          for (const g of games) {
+            const ms = g.moves.slice(1).map((m) => (m.clock == null ? null : Math.round(m.clock * 1000))) as unknown as number[];
+            for (let k = 0; k + 1 < g.moves.length; k += 1) {
+              const next = g.moves[k + 1];
+              if (!next.san) continue;
+              CLOCKS.set(`${key(g.moves[k].fen)}|${next.san}`, { clockRemainingMs: ms, timeControl: g.timeControl, whiteElo: g.whiteElo, blackElo: g.blackElo, ply: k });
+            }
+          }
+        }
+      } catch { /* no clocks */ }
+    }
+  }
+  return CLOCKS.get(`${key(fen)}|${san}`) ?? null;
 }
 
 function candidates(fen: string, san: string | null): IntentReads['weigh'] {
@@ -69,7 +99,7 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b'): ThoughtFa
   for (const reg of ['live', 'review'] as const) {
     const w = writerFor(reg === 'live' ? 'lesson' : 'review');
     const shown = { register: reg, namesPlayedMove: true, poolDepth: true, theory: true, story: true, namesOpening: true,
-      fenBefore: fen, san, prev: NO_PREV_CAPTURE, moverIsStudent: mover === student, line, history: [], theirLast: null, reads, costCp } as const;
+      fenBefore: fen, san, clock: clockOf(fen, san), prev: NO_PREV_CAPTURE, moverIsStudent: mover === student, line, history: [], theirLast: null, reads, costCp } as const;
     const input = { ...shown, tense: (reg === 'live' ? 'now' : w.tense), plainThreatsSeen: false, moveReads: w.moveReads, soundPlies: null, unpricedCredit: w.unpricedCredit } as const;
     const voice = newLessonVoice();
     voice.story.reach(plyOfFen(fen));

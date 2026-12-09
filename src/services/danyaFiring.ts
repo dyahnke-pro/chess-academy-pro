@@ -236,7 +236,7 @@ export const FIRING: Record<ComputerName, Firing> = {
   oppositeBishops: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   planOfTheBoard: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   planSteps: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
-  evalReading: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
+  evalReading: { family: 'positional', constraint: 'The standing when the move changed it: the band changed or the score moved 40cp or more, and the board gives a reason. Under DANYA_RAW_FIRING (firingSwitch) the change rule is off: every board with a reason.' },
   boardJudgements: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   squareReads: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   purposeIdeas: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
