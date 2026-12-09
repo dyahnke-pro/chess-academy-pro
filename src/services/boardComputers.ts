@@ -7744,7 +7744,7 @@ export const BOARD_COMPUTERS = {
     // WHAT A MOVE IS FOR (transcript gold, move-purpose and threat-made,
     // 2026-12-06): the jobs read off the board and the line after it.
     read: ({ words: w, student, lines, reads }, fact) => safe(() => {
-      const ps = purposeIdeas({ fenBefore: w.fenBefore, san: w.san, lines, before: reads?.before ?? [], after: reads?.after ?? [], passAfter: reads?.passAfter ?? [] });
+      const ps = purposeIdeas({ fenBefore: w.fenBefore, san: w.san, lines, before: reads?.before ?? [], after: reads?.after ?? [], passAfter: reads?.passAfter ?? [], ...(reads?.weigh?.length ? { weigh: reads.weigh } : {}) });
       if (ps.length === 0) return null;
       const mover = sideToMove(w.fenBefore);
       const mine = mover === student;

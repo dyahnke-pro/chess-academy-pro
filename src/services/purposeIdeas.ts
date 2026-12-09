@@ -84,6 +84,9 @@ export interface PurposeInput {
   before: readonly AnalysisLine[];
   after: readonly AnalysisLine[];
   passAfter: readonly AnalysisLine[];
+  /** The candidates weighed on the board before the move, ONE search (the
+   *  fan): where two moves are compared, both read here are like with like. */
+  weigh?: ReadonlyArray<Pick<AnalysisLine, 'evaluation' | 'mate' | 'moves'>>;
 }
 
 const SLIDE: Partial<Record<PieceSymbol, ReadonlyArray<readonly [number, number]>>> = {
@@ -596,17 +599,25 @@ const WRONG_WING_CP = 50;
 /** The move makes long castling legal next (it was not before) while short
  *  castling is legal now, and the fan before rates short castling at least
  *  WRONG_WING_CP above the move played (its own line, or the read after it). */
-function wrongWing(fenBefore: string, after: Chess, m: Move, reads: { before: readonly AnalysisLine[]; after: readonly AnalysisLine[] }): PurposeIdea | null {
+function wrongWing(fenBefore: string, after: Chess, m: Move, reads: { before: readonly AnalysisLine[]; after: readonly AnalysisLine[]; weigh?: PurposeInput['weigh'] }): PurposeIdea | null {
   if (m.piece === 'k' || m.san.startsWith('O-O')) return null;
   const was = asMover(fenBefore, m.color); const now = asMover(after.fen(), m.color);
   if (!was || !now) return null;
   const long = (b: Chess): boolean => b.moves({ verbose: true }).some((x) => x.isQueensideCastle());
   const short = was.moves({ verbose: true }).find((x) => x.isKingsideCastle());
   if (!short || long(was) || !long(now)) return null;
-  const sl = reads.before.find((l) => l.moves[0]?.slice(0, 4) === `${short.from}${short.to}`);
-  const played = reads.before.find((l) => l.moves[0]?.slice(0, 4) === `${m.from}${m.to}`) ?? reads.after[0];
+  // Both moves in ONE search when the fan holds them (castling and the move
+  // read side by side): two separate reads of a board differ by a few
+  // centipawns, enough to cross the bar either way (475QvJRimkI#240, …Qc7:
+  // 49 or 53 off the two reads after it, 97 in the fan). Else the fan before
+  // and the read after the move.
+  const at = (ls: ReadonlyArray<Pick<AnalysisLine, 'evaluation' | 'mate' | 'moves'>>, from: string, to: string) => ls.find((l) => l.moves[0]?.slice(0, 4) === `${from}${to}`);
+  const fanShort = reads.weigh ? at(reads.weigh, short.from, short.to) : undefined;
+  const fanPlayed = reads.weigh ? at(reads.weigh, m.from, m.to) : undefined;
+  const sl = fanShort && fanPlayed ? fanShort : at(reads.before, short.from, short.to);
+  const played = fanShort && fanPlayed ? fanPlayed : (at(reads.before, m.from, m.to) ?? reads.after[0]);
   if (!sl || !played) return null;
-  const cost = valueFor(sl, m.color) - valueFor(played, m.color);
+  const cost = valueFor(sl as AnalysisLine, m.color) - valueFor(played as AnalysisLine, m.color);
   if (cost < WRONG_WING_CP) return null;
   return { kind: 'wrongWing', castle: short.san, costCp: cost };
 }
