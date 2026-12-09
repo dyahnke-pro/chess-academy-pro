@@ -243,6 +243,18 @@ export function lastSaidOpening(history: readonly string[]): string | null {
   return null;
 }
 
+// THE IDEA A BOARD LESSON IS ABOUT (reboard, 8O4#30): a lesson is a plan by
+// default, but one about a single piece or tactic is that idea — said beside
+// the move's plan, never held as the same idea as it.
+const SITUATION_IDEA: Readonly<Record<string, IdeaKind>> = {
+  'dislodge-guard': 'tactic', 'removes-defender': 'tactic',
+  'discovered-checks': 'tactic', 'underpromote-mate': 'promote',
+};
+function situationIdea(claims: readonly string[]): IdeaKind {
+  for (const c of claims) { const id = c.split(':')[1]; if (c.startsWith('situation:') && id && SITUATION_IDEA[id]) return SITUATION_IDEA[id]; }
+  return 'plan';
+}
+
 export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   let fenAfter: string;
   let from: string;
@@ -1081,7 +1093,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
           ...readBoardAll('pinComing', { fenBefore: i.fenBefore, san: i.san, student, namesMoves: i.namesPlayedMove }).map((f) => ({ f, idea: 'threat' as IdeaKind, weight: 56 })),
           ...readBoardAll('deadWing', { fenBefore: i.fenBefore, san: i.san, student }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 50 })),
           // Builder A (Danya gold, games 6–10): the lesson the board's state teaches.
-          ...readBoardAll('situationLesson', { fenBefore: i.fenBefore, san: i.san, student, history: i.history }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 54 })),
+          ...readBoardAll('situationLesson', { fenBefore: i.fenBefore, san: i.san, student, history: i.history }).map((f) => ({ f, idea: situationIdea(f.claims), weight: 54 })),
         );
         {
           const lines = (i.reads?.before ?? []).map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null }));

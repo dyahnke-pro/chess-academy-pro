@@ -138,12 +138,12 @@
     "id": "8O4UG9NtUoM#30",
     "idea": "Bb2 is a little more passive.",
     "fen": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/3B1N2/PPP2PPP/R1BQK2R b KQkq - 3 8",
-    "san": "O-O",
+    "san": "b3",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "Bb2 is not playable on its board: White's b-pawn still stands on b2 and the bishop on c1"
+    "computer": "planIdeas",
+    "claim": "though the bishop is a little passive there",
+    "readFen": "r1b2rk1/pppn1pp1/3b1q1p/8/3P4/3B1N2/PPP2PPP/R1BQ1RK1 w - - 0 10",
+    "note": "Re-boarded (danya-work-reboarded): board after 9...h6 (game played 10.c3): the b3/Bb2 setup - Stockfish d16 10.b3 +1.48 vs 10.c3 +1.33, and after 10...c5 11.Bb2 +1.56 vs 11.Be3 +1.18 (passive in style, not worse by the engine)"
   },
   {
     "video": "8O4UG9NtUoM",
