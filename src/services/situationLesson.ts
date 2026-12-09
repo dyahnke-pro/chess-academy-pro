@@ -228,7 +228,11 @@ export type SituationLesson =
   /** The side to move's queen hits a square beside the enemy king that only the king guards; a second slider of
    *  its own aims at the same square through exactly one of its own pieces. Once that blocker leaves, the queen
    *  takes there with mate (OE2p #114/#115/#116). */
-  | { id: 'blocked-battery'; event: 'available'; owner: Color; queen: Square; target: Square; king: Square; line: PieceAt; blocker: PieceAt; mate: string; leaves: string[] };
+  | { id: 'blocked-battery'; event: 'available'; owner: Color; queen: Square; target: Square; king: Square; line: PieceAt; blocker: PieceAt; mate: string; leaves: string[] }
+  /** A king with at most one own pawn on the six squares in front has exactly one of its own pieces on the
+   *  squares next to it, and the move just played newly attacks that piece: it goes after the last defender
+   *  around the king (QJ3Y #115). */
+  | { id: 'last-defender'; event: 'hit'; owner: Color; king: Square; defender: PieceAt; by: PieceAt };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
@@ -2059,6 +2063,27 @@ function blockedBatteryLesson(c: Chess): SituationLesson | null {
   return null;
 }
 
+/** The last piece next to an exposed king, newly attacked by the move. */
+function lastDefenderLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m || m.piece === 'k') return null;
+  const owner = m.color; const foe = other(owner);
+  // exposed: off its first two ranks (no cover in front at all), or at most
+  // one own pawn on the six squares in front
+  const kp = pieces(c, foe).find((p) => p.piece === 'k');
+  if (!kp) return null;
+  const shield = kingShield(c, foe);
+  if (shield && shield.pawns > 1) return null;
+  const k = kp.square;
+  const near = pieces(c, foe).filter((p) => p.piece !== 'p' && p.piece !== 'k' && Math.max(Math.abs(fileOf(p.square) - fileOf(k)), Math.abs(rankOf(p.square) - rankOf(k))) === 1);
+  if (near.length !== 1) return null;
+  const d = near[0];
+  if (!c.attackers(d.square, owner).includes(m.to as Square)) return null;
+  const before = new Chess(fenBefore);
+  if (before.get(d.square)?.type === d.piece && before.attackers(d.square, owner).includes(m.from as Square)) return null;
+  return { id: 'last-defender', event: 'hit', owner, king: k, defender: d, by: { square: m.to as Square, piece: m.piece } };
+}
+
 /** Every lesson the board after `san` teaches, in table order. */
 export function situationLessons(fenBefore: string, san: string): SituationLesson[] {
   let c: Chess;
@@ -2134,6 +2159,7 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => mateSquareLesson(c)));
   add(guard(() => mateDefenceLesson(c, mover)));
   add(guard(() => blockedBatteryLesson(c)));
+  add(guard(() => lastDefenderLesson(fenBefore, san, c)));
   return out;
 }
 
@@ -2210,5 +2236,6 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'mate-square': return [l.target, l.king, l.line.square, ...l.squares];
     case 'mate-defence': return [l.mateOn];
     case 'blocked-battery': return [l.queen, l.line.square, l.blocker.square, l.target, l.king];
+    case 'last-defender': return [l.by.square, l.defender.square, l.king];
   }
 }

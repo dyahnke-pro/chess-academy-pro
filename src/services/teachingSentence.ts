@@ -6173,6 +6173,11 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const delay = l.delays.length ? ` ${orList(l.delays.map((x) => dot(foe, x.move)))} only ${l.delays.length > 1 ? 'delay' : 'delays'} it: ${dot(l.owner, l.delays[0].answer)} and the threat is back.` : '';
       return l.via ? `After ${dot(l.owner, l.via)}, ${core}${delay}` : `${core[0].toUpperCase()}${core.slice(1)}${delay}`;
     }
+    case 'last-defender': {
+      // work-b29 (QJ3Y #115): the one piece left next to an exposed king is the target.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      return `${Poss(l.owner)} ${PIECE_WORD[l.by.piece]} on ${l.by.square} goes after ${poss(foe)} ${PIECE_WORD[l.defender.piece]} on ${l.defender.square}, the last defender around ${poss(foe)} king on ${l.king}: with it gone, no piece stands next to the king.`;
+    }
     case 'blocked-battery': {
       // work-b29 (OE2p #114/#115/#116): the second attacker on the mate square is blocked by an own piece.
       const foe = l.owner === 'w' ? 'b' : 'w';
