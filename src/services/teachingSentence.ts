@@ -2906,6 +2906,28 @@ export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean
   return `${who} ${words}${ending}${count}.`;
 }
 
+/** THE STANDING IN HIS WORDS (`evalWords.standingColourOf`, work-b29): the
+ *  finer grade, the attack and the calm, from the student's seat. */
+export function renderStandingColour(d: { tier: 'crushing' | 'driver' | 'pleasant' | 'edge' | 'level'; favoursStudent: boolean | null; attack: boolean; calm: boolean; over: boolean }, key: string): string {
+  const k = stemKeyOf(key);
+  if (d.tier === 'level' || d.favoursStudent === null) {
+    return rotateStem([
+      'Both sides are solid here: nothing is under fire, so there is time to regroup the pieces.',
+      'Neither side is under any immediate duress: both positions are solid, and there is time to reroute the pieces.',
+    ], k);
+  }
+  const S = d.favoursStudent ? 'You' : 'They'; const poss = d.favoursStudent ? 'your' : 'their';
+  switch (d.tier) {
+    case 'crushing': {
+      const lead = d.attack ? `The attack is crushing: ${S.toLowerCase()} are winning, and there is really not much to discuss.` : `${S} are totally crushing here.`;
+      return d.over ? `${lead} The game is as good as over.` : lead;
+    }
+    case 'driver': return `${S} are firmly in the driver's seat${d.attack ? ', with the attack still coming' : ''}.`;
+    case 'pleasant': return d.calm ? `${S} have a very pleasant position, and nothing of ${poss} is under fire.` : `${S} have a very pleasant position.`;
+    case 'edge': return `${S} have a solid position, a little better, and under no immediate duress: there is time to reroute ${poss} pieces.`;
+  }
+}
+
 /** The move's grade. `subject` names the move ("Nc6", "Your move"), `owner`
  *  says whose pieces ("your" / "their"). */
 export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder' | 'practical' | 'hastens'; nature: 'retreat' | 'again' | 'develop' | 'grab' | 'castle' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null; main: boolean; turning?: { before: 'level' | 'better'; now: 'level' | 'slightly' | 'clearly' | 'decisive' } | null }, subject: string, owner: 'your' | 'their', key: string): string {
