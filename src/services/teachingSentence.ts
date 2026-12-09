@@ -5387,6 +5387,36 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `A minor piece on ${poss(side)} side of the board is a target for ${poss(side)} pawns: the ${pc} stands there with no guard, and ${l.push} hits it.`,
       ], k);
     }
+    case 'gambit': {
+      // gaps-r6 (KAH #12, Lkxw #10/#14/#25/#19): a pawn paid for time, and how long that lasts.
+      const leader = l.gambiteer === 'w' ? 'b' : 'w';
+      const pawn = l.pawns === 1 ? 'a pawn' : 'two pawns';
+      const homeList = named(leader, l.leaderHome);
+      const home = l.leaderHome.length ? ` ${homeList[0].toUpperCase()}${homeList.slice(1)} ${l.leaderHome.length === 1 ? 'is' : 'are'} still at home.` : '';
+      const lasts = l.devLead > 0 ? 'lasts only while you trail in development, so catch up' : 'lasts only as long as the time it buys, so develop fast';
+      const kings = l.gambiteerCastled && l.leaderKingCentre
+        ? (l.gambiteer === student
+          ? ' With your king tucked away and theirs still in the centre, every move can go into the attack.'
+          : ' Their king is already safe and yours is still in the centre: that is where the danger lies.')
+        : '';
+      if (l.gambiteer === student) {
+        return rotateStem([
+          `You are ${pawn} down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp. The compensation has a shelf life, so use it before they catch up.${home}${kings}`,
+          `${pawn[0].toUpperCase()}${pawn.slice(1)} is gone in exchange for development. That lead only lasts until they finish developing, so keep bringing pieces out with tempo and aim for sharp play.${home}${kings}`,
+        ], k);
+      }
+      return rotateStem([
+        `They gave ${pawn} for time: a gambit. Its compensation ${lasts}; giving material back in the centre to get your pieces out is the classic way to take the sting out of it.${home}${kings}`,
+        `A gambit trades ${pawn} for development, and that has a shelf life: once your pieces are out, the extra material simply counts. Handing a pawn back in the centre to finish developing disarms it.${home}${kings}`,
+      ], k);
+    }
+    case 'queens-off-early': {
+      // gaps-r6 (KAH #94/#95): an early queen trade takes the sharp play out of the game.
+      return rotateStem([
+        `The queens are off by move ${l.move}, and with them most of the sharp, tactical play. A side that wanted an attack, a gambit player above all, is left in a quiet position it did not want.`,
+        `With the queens gone this early, the game turns quiet: good for a player who wanted calm, uncomfortable for one who chose the opening to attack.`,
+      ], k);
+    }
     case 'queen-vs-pawn': {
       const pawnWords = `${l.fileWord === 'centre' ? 'a centre' : `a ${l.fileWord}`} pawn`;
       if (!l.alone) {

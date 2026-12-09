@@ -119,7 +119,14 @@ export type SituationLesson =
   /** The moved unit stands attacked twice (or more) and guarded once, and the exchange there wins it (J4Wz #62). */
   | { id: 'outnumbered'; owner: Color; unit: PieceAt; attackers: PieceAt[]; defender: PieceAt }
   /** A minor of the mover's on the other side's fourth rank with no guard, and a safe pawn push that hits it (J4Wz #45). */
-  | { id: 'minor-kick'; owner: Color; minor: PieceAt; push: string; pawn: Square };
+  | { id: 'minor-kick'; owner: Color; minor: PieceAt; push: string; pawn: Square }
+  // ── games 26–30 (gaps-r6-lessons, Builder A, 2026-12-09) ──
+  /** In the opening (move ≤ 12, queens on) one side a pawn or two down with nothing else unequal and not behind in
+   *  development: a gambit — the pawn bought time, and that compensation lasts only until the other side catches up
+   *  (KAH #12, Lkxw #10/#14/#25/#19). */
+  | { id: 'gambit'; gambiteer: Color; pawns: number; devLead: number; leaderHome: PieceAt[]; gambiteerCastled: boolean; leaderKingCentre: boolean }
+  /** The queens are off by move 14 with most minors still on: the sharp, tactical play has left the game (KAH #94/#95). */
+  | { id: 'queens-off-early'; move: number; minors: number };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
@@ -1090,6 +1097,43 @@ function minorKickLesson(c: Chess): SituationLesson | null {
   return null;
 }
 
+/** A gambit on the board: in the opening, queens on, one side a pawn or two
+ *  down with every piece even (the settled count, as pawn-up-simple reads it),
+ *  and that side not behind in development (its minors at home no more than
+ *  the other side's). The pawn was paid for time. */
+function gambitLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const move = Number(c.fen().split(' ')[5] ?? 99);
+  if (move > 12) return null;
+  if (!pieces(c, 'w').some((p) => p.piece === 'q') || !pieces(c, 'b').some((p) => p.piece === 'q')) return null;
+  const bal = settledBalance(fenBefore, san, c.fen());
+  const pts = Math.abs(bal);
+  if (pts < 1 || pts > 2) return null;
+  const leader: Color = bal > 0 ? 'w' : 'b'; const g = other(leader);
+  const a = count(c, leader); const b = count(c, g);
+  if (!(a.q === b.q && a.r === b.r && a.n + a.b === b.n + b.b && a.p > b.p)) return null;
+  const home = (col: Color): PieceAt[] => pieces(c, col).filter((p) => (p.piece === 'n' || p.piece === 'b') && MINOR_HOME[col].includes(p.square));
+  const leaderHome = home(leader); const gHome = home(g);
+  if (gHome.length > leaderHome.length) return null;
+  const king = (col: Color): Square | undefined => pieces(c, col).find((p) => p.piece === 'k')?.square;
+  const gk = king(g); const lk = king(leader);
+  return {
+    id: 'gambit', gambiteer: g, pawns: pts, devLead: leaderHome.length - gHome.length, leaderHome,
+    gambiteerCastled: !!gk && (gk[0] === 'g' || gk[0] === 'c' || gk[0] === 'b') && rankOf(gk) === backRank(g),
+    leaderKingCentre: !!lk && (lk[0] === 'e' || lk[0] === 'd') && rankOf(lk) === backRank(leader),
+  };
+}
+
+/** The queens are gone early (by move 14) with at least five minors still on
+ *  the board: the game has lost most of its sharp play. */
+function queensOffEarlyLesson(c: Chess): SituationLesson | null {
+  if (!queensOff(c)) return null;
+  const move = Number(c.fen().split(' ')[5] ?? 99);
+  if (move > 14) return null;
+  const minors = [...pieces(c, 'w'), ...pieces(c, 'b')].filter((p) => p.piece === 'n' || p.piece === 'b').length;
+  if (minors < 5) return null;
+  return { id: 'queens-off-early', move, minors };
+}
+
 /** Every lesson the board after `san` teaches, in table order. */
 export function situationLessons(fenBefore: string, san: string): SituationLesson[] {
   let c: Chess;
@@ -1134,6 +1178,8 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => knightShortLesson(fenBefore)));
   add(guard(() => outnumberedLesson(fenBefore, san, c)));
   add(guard(() => minorKickLesson(c)));
+  add(guard(() => gambitLesson(fenBefore, san, c)));
+  add(guard(() => queensOffEarlyLesson(c)));
   return out;
 }
 
@@ -1179,5 +1225,7 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'knight-short-of-squares': return [l.knight, ...l.squares];
     case 'outnumbered': return [l.unit.square, ...l.attackers.map((p) => p.square), l.defender.square];
     case 'minor-kick': return [l.minor.square, l.pawn];
+    case 'gambit': return l.leaderHome.map((p) => p.square);
+    case 'queens-off-early': return [];
   }
 }
