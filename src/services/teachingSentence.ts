@@ -6293,6 +6293,15 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `With ${mv(l.owner, l.move)}, ${poss(l.owner)} bishop on ${l.bishop} has its diagonal open, all the way to ${l.reach}.`,
       ], k);
     }
+    case 'castled-trick': {
+      // QVw8 #147: the trick that needs a check, and the castled king that takes the check away.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const seq = l.line.map((m, i) => mv(i % 2 === 0 ? l.owner : foe, m)).join(' ');
+      return rotateStem([
+        `With ${poss(foe)} king castled, the trick ${seq} no longer comes with check (with the king on ${l.home}, ${andList(l.checks.map((m) => mv(l.owner, m)))} would be check), so ${mv(foe, l.wins)} wins a piece.`,
+        `Castling took the sting out of ${seq}: the moves are no longer check (they would be with the king on ${l.home}), and ${mv(foe, l.wins)} wins a piece at the end.`,
+      ], k);
+    }
     case 'knight-outpost': {
       // OMpu #215/#216: the knight on an outpost is fine there, and the pawn step that cements it.
       const foe = l.owner === 'w' ? 'b' : 'w';

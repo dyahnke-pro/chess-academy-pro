@@ -643,10 +643,9 @@
   "fen": "r4rk1/pp2ppbp/2np1np1/q1p5/2PP2b1/1PNBPN2/PB3PPP/R2Q1RK1 w - - 6 10",
   "san": "d5",
   "student": "b",
-  "computer": "moveOrder",
-  "claim": "-",
-  "status": "depth-dependent",
-  "why": "Open. After d5 the trick …Nxd5 cxd5 …Bxc3 Bxc3 …Qxc3 dxc6 loses a piece for Black; in the game (White's king on e1) …Bxc3+ came with check. Saying \"because the knight move is no longer check\" needs a comparison with the hypothetical uncastled board (the king put back on e1): a counterfactual-board computer, not built."
+  "computer": "situationLesson",
+  "claim": "no longer comes with check (with the king on e1, …Bxc3+ and …Qxc3+ would be check), so dxc6 wins a piece",
+  "note": "Read on the hypothetical board too: the same position with White's castled king and rook put back on e1 and h1 (castledTrickLesson)."
  },
  {
   "video": "QVw89_6fh2Y",

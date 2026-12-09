@@ -72,6 +72,11 @@ export type BoardIdeaLesson =
    *  pawn of the mover's can ever chase, not yet guarded by a pawn, and its own pawn push that would cement it
    *  (OMpu #215/#216). */
   | { id: 'knight-outpost'; event: 'fine'; owner: Color; knight: Square; cement: string[] }
+  /** THE SAME TRICK WITH THE KING UNCASTLED (QVw8 #147): the side to move's capture run (capture, take back,
+   *  capture, take back, take back) would come with check if the other king still stood on e1 (e8) — read on
+   *  that hypothetical board — but with it castled there is no check, and at the run's end the other side wins
+   *  a piece back. */
+  | { id: 'castled-trick'; event: 'fails'; owner: Color; line: string[]; checks: string[]; wins: string; home: Square }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
   | { id: 'stop-push'; event: 'played'; owner: Color; pawn: Square; stops: string; enemy: Square; target: Square; threatened: IdeaPiece };
@@ -621,6 +626,56 @@ function knightOutpostLesson(fenBefore: string): BoardIdeaLesson | null {
   return null;
 }
 
+/** `fen` with `col`'s castled king (and its rook) put back on their home squares, castling rights given back. */
+function uncastled(fen: string, col: Color): { fen: string; home: Square } | null {
+  const c = new Chess(fen);
+  const r = col === 'w' ? '1' : '8';
+  const k = c.get(`g${r}` as Square); const rk = c.get(`f${r}` as Square);
+  if (!k || k.type !== 'k' || k.color !== col || !rk || rk.type !== 'r' || rk.color !== col) return null;
+  if (c.get(`e${r}` as Square) || c.get(`h${r}` as Square)) return null;
+  c.remove(`g${r}` as Square); c.remove(`f${r}` as Square);
+  c.put({ type: 'k', color: col }, `e${r}` as Square); c.put({ type: 'r', color: col }, `h${r}` as Square);
+  const parts = c.fen().split(' ');
+  const rights = (parts[2] === '-' ? '' : parts[2]) + (col === 'w' ? 'K' : 'k');
+  parts[2] = rights.split('').sort((a, b) => 'KQkq'.indexOf(a) - 'KQkq'.indexOf(b)).join('');
+  parts[3] = '-';
+  try { const f = parts.join(' '); new Chess(f); return { fen: f, home: `e${r}` as Square }; } catch { return null; }
+}
+
+function castledTrickLesson(c: Chess): BoardIdeaLesson | null {
+  if (c.inCheck()) return null;
+  const owner = c.turn(); const foe = other(owner);
+  const h = uncastled(c.fen(), foe);
+  if (!h) return null;
+  const caps = (b: Chess): ReturnType<Chess['moves']> => b.moves({ verbose: true }).filter((m) => !!m.captured) as never;
+  for (const x1 of caps(c) as unknown as Array<{ san: string; to: string }>) {
+    const b1 = new Chess(c.fen()); b1.move(x1.san);
+    for (const r1 of (caps(b1) as unknown as Array<{ san: string; to: string }>).filter((m) => m.to === x1.to)) {
+      const b2 = new Chess(b1.fen()); b2.move(r1.san);
+      for (const x2 of caps(b2) as unknown as Array<{ san: string; to: string; from: string }>) {
+        const b3 = new Chess(b2.fen()); b3.move(x2.san);
+        for (const r2 of (caps(b3) as unknown as Array<{ san: string; to: string }>).filter((m) => m.to === x2.to)) {
+          const b4 = new Chess(b3.fen()); b4.move(r2.san);
+          const x3 = (caps(b4) as unknown as Array<{ san: string; to: string }>).find((m) => m.to === x2.to);
+          if (!x3) continue;
+          const line = [x1.san, r1.san, x2.san, r2.san, x3.san];
+          if (line.some((m) => m.includes('+'))) continue;
+          // the same run on the board with their king back home
+          const hb = new Chess(h.fen); const checks: string[] = []; let ok = true;
+          for (const m of line) { const mm = hb.moves({ verbose: true }).find((q) => q.san.replace(/[+#]/, '') === m.replace(/[+#]/, '')); if (!mm) { ok = false; break; } hb.move(mm.san); if (hb.inCheck()) checks.push(mm.san); }
+          if (!ok || !checks.length) continue;
+          // castled, they win a piece back at the end
+          const b5 = new Chess(b4.fen()); b5.move(x3.san);
+          const win = b5.moves({ verbose: true }).find((m) => m.captured && 'nbrq'.includes(m.captured) && legalSeeGainFor(b5.fen(), m.to as Square, foe) >= 2);
+          if (!win) continue;
+          return { id: 'castled-trick', event: 'fails', owner, line, checks, wins: win.san, home: h.home };
+        }
+      }
+    }
+  }
+  return null;
+}
+
 function knightRoadLesson(c: Chess): BoardIdeaLesson | null {
   if (fullMove(c.fen()) < 6) return null;
   return knightRoadFor(c, c.turn());
@@ -729,6 +784,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, histo
   add(guard(() => allowsMateLesson(c)));
   add(guard(() => knightRoadLesson(c)));
   add(guard(() => knightOutpostLesson(fenBefore)));
+  add(guard(() => castledTrickLesson(c)));
   if (fullMove(c.fen()) >= 10) add(guard(() => homeKnightRoadsFor(c, c.turn()) ?? homeKnightRoadsFor(c, other(c.turn()))));
   const boards = guard(() => historyBoards(history, fenBefore));
   if (boards) {
@@ -752,6 +808,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'pin-purpose': return [l.bishop, l.pinned.square, l.behind.square];
     case 'diagonal-opened': return [l.bishop, l.reach];
     case 'knight-outpost': return [l.knight];
+    case 'castled-trick': return [l.home];
     case 'home-knight-roads': return [l.knight, ...l.two, ...l.three];
     case 'knight-road': return [l.knight, ...l.via, l.to, ...l.hits.map((p) => p.square), ...l.covered.map((p) => p.square)];
     case 'allows-mate': return [l.checkFrom, l.mateOn];
