@@ -139,7 +139,14 @@ export type TryClaim =
   /** A capture try whose line runs on as captures only (three or more), and when
    *  the run stops the material is back where it was: the trades leave it level
    *  (OE2p #68: "Bxf6 leads to equal material after Black recaptures twice"). */
-  | { kind: 'trades-level'; captures: number; squares: Square[] };
+  | { kind: 'trades-level'; captures: number; squares: Square[] }
+  /** THE COMPARISON (two candidate moves on one board, both read): `mate` —
+   *  the move (the try) runs into a forced mate (`mateLine`) while `better`
+   *  goes on; `giveUp` when the better line gives up the mover's queen (OE2p
+   *  #120: "give up the queen instead"). `equal` — two or more moves of
+   *  different pieces the engine has within a fifth of a pawn (OE2p #147). */
+  | { kind: 'compare'; mode: 'mate'; better: string; mateIn: number; mateLine: string[]; giveUp: TryUnit | null; giveLine: string[] }
+  | { kind: 'compare'; mode: 'equal'; moves: string[]; spread: number };
 
 export interface TryLine {
   /** The try as a player names it ("…exd4"). */
@@ -1129,6 +1136,63 @@ function squaresOf(c: TryClaim): string[] {
 /** WHAT EACH TRY LEADS TO on `fen`: the candidates a player weighs (with
  *  their reads), each walked along the engine's line; facts that say why the
  *  try is good or bad or what it leads to, relation `try`, with their path. */
+/** Material a side has on the board (pawn = 1). */
+function materialOf(b: Chess, side: Color): number {
+  return units(b, side).reduce((n, x) => n + V[x.piece], 0);
+}
+/** THE COMPARISON COMPUTER: two candidate moves on one board, both read by the
+ *  engine, the better named and the concrete reason from the two lines. */
+export function compareReads(fen: string, played: string | null, ranked: readonly WeighRead[], legal: Map<string, Move>, mover: Color): Array<{ move: Move; claim: TryClaim; read: WeighRead }> {
+  const out: Array<{ move: Move; claim: TryClaim; read: WeighRead }> = [];
+  const mated = (r: WeighRead): boolean => r.mate !== null && seatCp(r, mover) < 0;
+  // 1. the move played runs into a forced mate; a move that goes on was there.
+  if (played) {
+    let pu: string | null = null;
+    try { const pm = new Chess(fen).move(played); pu = uciOf(pm); } catch { pu = null; }
+    const pr = pu ? ranked.find((r) => r.moves[0] === pu) : undefined;
+    const pm = pu ? legal.get(pu) : undefined;
+    if (pr && pm && mated(pr) && Math.abs(pr.mate!) <= 4) {
+      const alive = ranked.filter((r) => !mated(r) && r.moves[0] !== pu);
+      if (alive.length) {
+        const top = alive[0];
+        // a line that gives up the mover's queen yet stays within a pawn of the best of them
+        let giveUp: TryUnit | null = null; let pick = top; let giveLine: string[] = [];
+        for (const r of alive) {
+          if (seatCp(top, mover) - seatCp(r, mover) > 100) break;
+          const w = walk(fen, r.moves, TRY_PLIES);
+          if (!w) continue;
+          const q = units(w.boards[0], mover).find((x) => x.piece === 'q');
+          const end = w.boards[w.boards.length - 1];
+          const net = (x: Chess): number => materialOf(x, mover) - materialOf(x, other(mover));
+          if (q && !units(end, mover).some((x) => x.piece === 'q') && net(w.boards[0]) - net(end) >= 5) {
+            giveUp = { piece: 'q', square: q.square, color: mover }; pick = r;
+            // the line up to the queen's last move (the move that gives it up)
+            let last = 0;
+            for (let i = 0; i < w.moves.length; i += 1) if (w.moves[i].color === mover && w.moves[i].piece === 'q') last = i;
+            giveLine = w.moves.slice(0, last + 1).map((mm) => dotted(mm.san, mm.color));
+            break;
+          }
+        }
+        const bm = legal.get(pick.moves[0]);
+        const w = walk(fen, pr.moves, Math.abs(pr.mate!) * 2);
+        if (bm && w) out.push({ move: pm, read: pr, claim: { kind: 'compare', mode: 'mate', better: dotted(bm.san, mover), mateIn: Math.abs(pr.mate!), mateLine: w.moves.slice(1).map((m) => dotted(m.san, m.color)), giveUp, giveLine } });
+      }
+    }
+  }
+  // 2. the moves the engine cannot tell apart: two or more pieces' moves within 20cp of the best, none mated, in the opening.
+  const b = boardOf(fen);
+  if (b && b.moveNumber() <= 12 && ranked.length >= 2 && !mated(ranked[0])) {
+    const best = seatCp(ranked[0], mover);
+    const near = ranked.filter((r) => !mated(r) && best - seatCp(r, mover) <= 20).map((r) => ({ r, m: legal.get(r.moves[0]) })).filter((x): x is { r: WeighRead; m: Move } => !!x.m && !x.m.captured);
+    const kinds = new Set(near.map((x) => x.m.piece));
+    if (near.length >= 2 && near.length <= 4 && kinds.size >= 2 && near.every((x) => x.m.piece !== 'p' && x.m.piece !== 'k')) {
+      const spread = Math.round(best - seatCp(near[near.length - 1].r, mover));
+      out.push({ move: near[0].m, read: near[0].r, claim: { kind: 'compare', mode: 'equal', moves: near.map((x) => dotted(x.m.san, mover)), spread } });
+    }
+  }
+  return out;
+}
+
 export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null; rating: number; played: string | null }): TryLine[] {
   const b = boardOf(args.fen);
   if (!b || !args.reads || args.reads.length < 2) return [];
@@ -1265,6 +1329,9 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     const moves = [...replies.keys()].slice(0, 3).map((x) => dotted(x, other(mover)));
     out.push({ name: moves[0], uci: '', piece: 'p', mover, path: moves, pathUci: [], claim: { kind: 'threats', moves }, costCp: 0, bestName: null, squares: [], key: `try:threats:${moves.join(',')}`, claims: [`try:threats:${moves.join(',')}`], candidateWhy: 'tempting' });
   }
+  // THE COMPARISON: the move played against the moves that go on, or the
+  // moves the engine cannot tell apart.
+  for (const cmp of compareReads(args.fen, args.played, ranked, legal, mover)) push(cmp.move, cmp.claim, null, 0, cmp.read);
   // Their setup holds: the same quiet moves of theirs in the top lines, a
   // king step among them, and none of the lines wins material.
   const hold = setupHolds(args.fen, ranked, mover);

@@ -81,7 +81,7 @@ export type BoardIdeaLesson =
    *  stands between one of the side to move's pieces and the enemy king; put back home (read on that
    *  hypothetical board), a move of that piece would be check, the queen would have to block, and taking it
    *  wins the queen back — with the piece where it is, none of that works. */
-  | { id: 'home-piece-blocks'; event: 'counterfactual'; owner: Color; blocker: IdeaPiece; home: Square; check: string; block: string; take: string }
+  | { id: 'home-piece-blocks'; event: 'counterfactual'; owner: Color; blocker: IdeaPiece; home: Square; check: string; block: string; take: string; still: string | null }
   /** The move takes a piece off the only guard of a square by its own king that an enemy knight can now jump
    *  to, no pawn able to hit it there (QJ3Y #31). */
   | { id: 'gives-up-square'; event: 'played'; owner: Color; piece: IdeaPiece; square: Square; knight: Square; king: Square; shield: number }
@@ -716,7 +716,7 @@ function homePieceBlocksLesson(c: Chess): BoardIdeaLesson | null {
         const e = new Chess(g.fen()); e.move(r.san);
         const take = e.moves({ verbose: true }).find((m) => m.to === r.to && m.captured === 'q');
         if (!take || legalSeeGainFor(e.fen(), r.to as Square, owner) < 5) continue;
-        return { id: 'home-piece-blocks', event: 'counterfactual', owner, blocker: { square: units[0], piece: bp.type }, home, check: hx.san, block: r.san, take: take.san };
+        return { id: 'home-piece-blocks', event: 'counterfactual', owner, blocker: { square: units[0], piece: bp.type }, home, check: hx.san, block: r.san, take: take.san, still: x.san };
       }
     }
   }

@@ -3997,6 +3997,24 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     }
     case 'no-threat': return `If ${t.name}, it hits ${andList(c.hits.map((h) => tryUnit(h, student)))} but threatens nothing serious, so ${t.mover === student ? 'they have' : 'you have'} time for ${c.reply}.`;
     case 'loose-holds': return `If ${t.name}, ${tryUnit(c.pawn, student)} has no pawn left to guard it, but nothing wins it at once: ${c.reply} comes instead.`;
+    case 'compare': {
+      if (c.mode === 'equal') return rotateStem([
+        `${andList(c.moves)} are about equal in strength: the engine has them within ${c.spread <= 10 ? 'a tenth' : 'a fifth'} of a pawn of each other.`,
+        `In theory ${andList(c.moves)} come to the same: the engine cannot tell them apart.`,
+      ], stem);
+      const who = tryWho(t.mover, student, true);
+      const moves = c.mateLine.length ? ` (${c.mateLine.join(' ')})` : '';
+      const mate = `${t.name} runs into mate in ${c.mateIn === 1 ? 'one' : c.mateIn === 2 ? 'two' : c.mateIn === 3 ? 'three' : 'four'}${moves}`;
+      return c.giveUp
+        ? rotateStem([
+          `${who} could give up the queen instead (${c.giveLine.join(' ')}), and the game goes on: ${mate}.`,
+          `${mate}. ${who} could give up the queen instead (${c.giveLine.join(' ')}) and still play on.`,
+        ], stem)
+        : rotateStem([
+          `${mate}. ${c.better} goes on.`,
+          `${c.better} was the way to go on: ${mate}.`,
+        ], stem);
+    }
     case 'trades-level': return rotateStem([
       `${t.name} leads to equal material: after ${line}, every capture has been answered and nobody is ahead.`,
       `If ${line}, the material is equal again: the trades leave nobody ahead.`,
@@ -6309,7 +6327,7 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
       return rotateStem([
         `This is not the same as the earlier moment. With ${poss(foe)} ${p} on ${l.home} instead of ${l.blocker.square}, ${mv(l.owner, l.check)} would come with check and win the queen back: blocking with ${mv(foe, l.block)} drops it to ${mv(l.owner, l.take)}. With the ${p} on ${l.blocker.square}, none of that works.`,
         `With the ${p} on ${l.blocker.square}, none of that works: it blocks the line. Were it still on ${l.home}, ${mv(l.owner, l.check)} would come with check, and blocking with ${mv(foe, l.block)} would drop the queen to ${mv(l.owner, l.take)}.`,
-      ], k);
+      ], k) + (l.still ? ` ${mv(l.owner, l.still)} can still be played, but without the check it loses all its effectiveness.` : '');
     }
     case 'castled-trick': {
       // QVw8 #147: the trick that needs a check, and the castled king that takes the check away.
