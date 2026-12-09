@@ -92,9 +92,7 @@
   "san": "Bxf6",
   "student": "w",
   "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Material counted after a capture sequence with two recaptures (Bxf6 …Bxf6 exf6 …dxc4 …): needs an exchange ledger over a line of mixed captures (not one square); tryLines gives the line but never sums it to \"equal material\"."
+  "claim": "Bxf6 leads to equal material: after Bxf6 …Bxf6 exf6 …dxc4 Qxd8+ …Kxd8"
  },
  {
   "video": "OE2pJpVVzYw",
@@ -220,9 +218,7 @@
   "san": "Nxd4",
   "student": "w",
   "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "d4 two plies earlier opened the c1 bishop's diagonal: a fact about a past move on a later board (after …exd4); needs the game history inside the lesson reads, which situationLesson does not get."
+  "claim": "d4 opened the diagonal of your bishop on c1: it now sees as far as h6"
  },
  {
   "video": "OE2pJpVVzYw",
@@ -589,9 +585,7 @@
   "san": "e5",
   "student": "w",
   "computer": "evalWords",
-  "claim": "-",
-  "status": "depth-dependent",
-  "why": "\"This sacrifice is dubious\": the engine at the bench depth calls the position close after the sacrifice; the verdict needs a deeper read."
+  "claim": "This sacrifice is dubious: you are a piece for a pawn down, and the engine still has them better"
  },
  {
   "video": "OMpuTbOzyoc",
@@ -613,9 +607,7 @@
   "san": "e5",
   "student": "w",
   "computer": "evalWords",
-  "claim": "-",
-  "status": "depth-dependent",
-  "why": "Same as #95: grading the sacrifice dubious depends on depth (our read says it is close)."
+  "claim": "This sacrifice is dubious: you are a piece for a pawn down"
  },
  {
   "video": "OMpuTbOzyoc",
@@ -769,9 +761,7 @@
   "san": "Qd8+",
   "student": "w",
   "computer": "evalWords",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"White has things under control\": a practical verdict; not built."
+  "claim": "You have things under control"
  },
  {
   "video": "OMpuTbOzyoc",
@@ -934,10 +924,8 @@
   "fen": "2rqr1k1/3n1p2/p3pb1p/1p6/8/P1NB1P1P/1P1Q1P2/2R1R1K1 b - - 0 19",
   "san": "Ne5",
   "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Material equal, but White's king is the problem\": a king-safety verdict joined to material; not built."
+  "computer": "evalWords",
+  "claim": "your king on g1 is the problem"
  },
  {
   "video": "OMpuTbOzyoc",
@@ -1043,9 +1031,7 @@
   "san": "Ng4",
   "student": "w",
   "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "f5 as a strong square for the knight, not reachable at once: a two-move knight outpost computer is not built."
+  "claim": "Your knight on f1 has a road to f5 through g3 or e3"
  },
  {
   "video": "QJ3YfBMrVls",
@@ -1055,9 +1041,7 @@
   "san": "Ng4",
   "student": "w",
   "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Nf5 covered by the c8 bishop: a route-square-covered computer is not built."
+  "claim": "For now the bishop on c8 covers f5, so it is not there yet"
  },
  {
   "video": "QJ3YfBMrVls",
@@ -1125,9 +1109,18 @@
   "san": "Qxf3",
   "student": "w",
   "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "The purpose of …Bg4 (pin the f3 knight) said on a later board where the bishop has already taken on f3; needs history; not built."
+  "claim": "The idea of …Bg4 was to pin your knight on f3 to the queen on d1",
+  "note": "Analysis line from the start as history (the line played so far): e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3.",
+  "history": [
+   "e4",
+   "e5",
+   "Nf3",
+   "d6",
+   "d4",
+   "Bg4",
+   "dxe5",
+   "Bxf3"
+  ]
  },
  {
   "video": "QJ3YfBMrVls",
@@ -1137,21 +1130,42 @@
   "san": "Nc6",
   "student": "w",
   "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "The f3 knight as the obstacle to Black's idea, said after it is gone; needs history; not built."
+  "claim": "Your knight on f3 was the problem for …dxe5: it guarded e5",
+  "note": "Analysis line from the start as history (the line played so far, through Qxf3).",
+  "history": [
+   "e4",
+   "e5",
+   "Nf3",
+   "d6",
+   "d4",
+   "Bg4",
+   "dxe5",
+   "Bxf3",
+   "Qxf3"
+  ]
  },
  {
   "video": "QJ3YfBMrVls",
   "id": "QJ3YfBMrVls#66",
   "idea": "Black had to take the knight to be able to recapture the pawn.",
   "fen": "rn1qkbnr/ppp2ppp/8/4p3/4P3/5Q2/PPP2PPP/RNB1KB1R w KQkq - 0 6",
-  "san": "Bxf3",
+  "san": "Qb3",
   "student": "w",
   "computer": "situationLesson",
-  "claim": "…Bxf3 first takes your knight on f3, the piece that guards e5. …dxe5 at once would run into Nxe5, which wins a pawn",
-  "readFen": "rn1qkbnr/ppp2ppp/3p4/4P3/4P1b1/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
-  "note": "Read three plies before the gold board (after 4.dxe5, before …Bxf3): the gold board (after …dxe5) holds the result of the order; the lesson reads the order where it is chosen. Accept or reject as a relation."
+  "claim": "Your knight on f3 was the problem for …dxe5: it guarded e5. That is why …Bxf3 came first, to be able to recapture on e5",
+  "note": "Now fires on its own gold board, with the analysis line played so far as history (…dxe5 just played).",
+  "history": [
+   "e4",
+   "e5",
+   "Nf3",
+   "d6",
+   "d4",
+   "Bg4",
+   "dxe5",
+   "Bxf3",
+   "Qxf3",
+   "dxe5"
+  ]
  },
  {
   "video": "QJ3YfBMrVls",
