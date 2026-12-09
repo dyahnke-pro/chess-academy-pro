@@ -99,6 +99,7 @@ export type HabitMoment =
   | { kind: 'club-practice'; mine: boolean; band: 'most-played' | 'dubious-scores' | 'scores-well'; pct: number; score: number; others: number; games: number; best: string | null; costCp: number | null; motif: 'greek-gift' | null }
   // ── round 4 (games 6–10 habits, 2026-12-08) ──
   | { kind: 'attacked-not-threat'; seat: 'student'; hits: Array<{ unit: Unit; by: Unit[] }>; gaveUp: boolean }
+  | { kind: 'king-xray-flight'; mine: boolean; king: string; flight: string; slider: Unit; again: Unit | null }
   | { kind: 'undefended'; mine: boolean; target: Unit; how: 'hit' | 'xray'; move: string | null; check: boolean; homeBishop: string | null; via: Unit | null; slider: Unit | null }
   | { kind: 'threat-ignored'; mine: boolean; unit: Unit; by: Unit; best: string; played: boolean; moved: boolean; counter: Unit | null; exposedKing?: string | null }
   | { kind: 'pawn-storm-calm'; seat: 'student'; pawn: string; king: string; cp: number }
@@ -1131,6 +1132,59 @@ function roundFour(x: R4): HabitMoment[] {
       hits.push({ unit: { square: p.square, piece: p.type }, by });
     }
     if (hits.length > 0) out.push({ kind: 'attacked-not-threat', seat: 'student', hits: hits.sort((a, b) => MATERIAL_VALUE[b.unit.piece] - MATERIAL_VALUE[a.unit.piece]), gaveUp });
+  }
+
+  // THE KING'S FLIGHT SQUARE ON AN X-RAY (Danya r6, MMEL #277: "if the king
+  // steps onto the f-file it is x-rayed again"). The king of the side to move
+  // on a board, already standing on a line of an enemy queen, rook or bishop
+  // with one or two pieces between (one of them the slider's own — the
+  // discovery that can open it); one of its legal king moves lands on another
+  // such line. Read on the board before the move for the mover's king, and on
+  // the board after it for the other king (the move just made it when the
+  // move's piece is on the line; under the raw switch, whenever it stands).
+  {
+    const xrayLine = (b: Chess, at: string, foe: Color): { slider: Unit } | null => {
+      for (const [df, dr] of [...DIAG, ...ORTHO]) {
+        const between: Array<{ color: Color }> = [];
+        for (let k = 1; k < 8; k++) {
+          const s = `${String.fromCharCode(at.charCodeAt(0) + df * k)}${Number(at[1]) + dr * k}`;
+          if (!/^[a-h][1-8]$/.test(s)) break;
+          const q = b.get(s as Square);
+          if (!q) continue;
+          const diag = df !== 0 && dr !== 0;
+          if (q.color === foe && (q.type === 'q' || (diag ? q.type === 'b' : q.type === 'r'))) {
+            if (between.length >= 1 && between.length <= 2 && between.some((x) => x.color === foe)) return { slider: { square: s, piece: q.type } };
+            break;
+          }
+          if (q.type === 'k') break;
+          between.push({ color: q.color });
+          if (between.length > 2) break;
+        }
+      }
+      return null;
+    };
+    const read = (b: Chess, touched: ReadonlySet<string> | null): HabitMoment | null => {
+      if (b.inCheck() || b.isGameOver()) return null;
+      const side = b.turn(); const foe = other(side);
+      const king = kingSquare(b, side);
+      if (!king) return null;
+      const now = xrayLine(b, king, foe);
+      if (!now) return null;
+      for (const m of b.moves({ verbose: true })) {
+        if (m.piece !== 'k' || m.captured || m.san.startsWith('O-O')) continue;
+        const b2 = boardOf(b.fen()); if (!b2) continue;
+        try { b2.move(m.san); } catch { continue; }
+        const x = xrayLine(b2, m.to, foe);
+        if (!x || x.slider.square === now.slider.square) continue;
+        if (touched && !touched.has(x.slider.square) && !touched.has(now.slider.square)) continue;
+        return { kind: 'king-xray-flight', mine: side === i.student, king, flight: m.to, slider: x.slider, again: now.slider };
+      }
+      return null;
+    };
+    const raw = rawFiring();
+    if (raw) { const r = read(before, null); if (r) out.push(r); }
+    const r2 = read(after, raw ? null : new Set([mv.from, mv.to]));
+    if (r2) out.push(r2);
   }
 
   // THE UNDEFENDED PIECES (his "look for the undefended pieces to find the

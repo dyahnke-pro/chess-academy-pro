@@ -49,7 +49,7 @@ const sq = (f: number, r: number): Square | null => (f < 0 || f > 7 || r < 1 || 
 const fileOf = (s: string): number => s.charCodeAt(0) - 97;
 const rankOf = (s: string): number => Number(s[1]);
 const dirOf = (c: Color): number => (c === 'w' ? 1 : -1);
-const isDark = (s: string): boolean => (fileOf(s) + rankOf(s)) % 2 === 0;
+const isDark = (s: string): boolean => (fileOf(s) + rankOf(s)) % 2 === 1; // a1 (0 + 1) is dark
 
 export type PlanIdea =
   | { kind: 'chain-lever'; side: Color; levers: Array<{ move: string; hits: string; prep: string | null }>; order: { first: string; later: string; link: string; step: string } | null }
@@ -57,6 +57,7 @@ export type PlanIdea =
   | { kind: 'pawn-target'; side: Color; pawn: string; hitters: Array<{ move: string; piece: string }> }
   | { kind: 'capture-target'; side: Color; capture: string; recapture: string; pawn: string }
   | { kind: 'fianchetto-attack'; side: Color; king: string; bishop: string; close: string | null; develop: string[]; castleLong: boolean; trade: string | null; hPawn: { from: string; to: string; hits: string } | null; gPawn: { support: string; kicks: string | null } | null }
+  | { kind: 'fianchetto-trade'; side: Color; king: string; bishop: string; trade: string; tradeBy: Color; squares: string[] }
   | { kind: 'central-squares'; side: Color; moves: readonly string[] }
   | { kind: 'storm-slow'; side: Color; pawn: string; contact: string; hook: string; pushes: number; piece: string; storm: { king: string; moves: readonly string[]; hope?: boolean } | null }
   | { kind: 'majority-push'; side: Color; wing: 'queenside' | 'kingside'; count: number; against: number; pawn: string; support: string | null; push: string }
@@ -340,8 +341,15 @@ function captureTarget(c: Chess, fen: string, side: Color): PlanIdea | null {
 }
 
 // ── fianchetto-attack ──────────────────────────────────────────────────────
-function fianchettoAttack(c: Chess, fen: string, side: Color, sideCp: number | null): PlanIdea | null {
+const ATTACK_VETO_CP = 50;
+function fianchettoAttack(c: Chess, fen: string, side: Color, sideCp: number | null, lines: readonly EngineLine[] = []): PlanIdea | null {
   if (sideCp !== null && sideCp < -100) return null;
+  // THE ENGINE'S VETO (Danya r6, MMEL #95: after …O-O-O in the Glek, Black's
+  // structure gives no kingside attack — Stockfish d16 has White +0.5 to +0.9
+  // whatever Black tries). A direct attack is not the plan for a side the
+  // engine has half a pawn worse, nor when it needs castling long and the
+  // engine's line that castles leaves the side half a pawn worse.
+  if (lines.length && sideCp !== null && sideCp < -ATTACK_VETO_CP) return null;
   const them = other(side);
   const back = them === 'b' ? 8 : 1;
   const king = kingOf(c, them);
@@ -375,6 +383,11 @@ function fianchettoAttack(c: Chess, fen: string, side: Color, sideCp: number | n
   if (bishopOnDiag !== e3 && bishopOnDiag !== h6 && !c.get(e3 as Square) && moves.some((m) => m.from === bishopOnDiag && m.to === e3)) develop.unshift(`B${e3}`);
   const rights = fen.split(' ')[2] ?? '-';
   const castleLong = mine === (side === 'w' ? 'e1' : 'e8') && rights.includes(side === 'w' ? 'Q' : 'q');
+  if (castleLong && lines.length && c.turn() === side) {
+    const long = side === 'w' ? 'e1c1' : 'e8c8';
+    const l = lines.find((x) => x.moves[0] === long);
+    if (l && lineScore(l, side) < -ATTACK_VETO_CP) return null;
+  }
   // The trade: a clear diagonal from the bishop to h6 (h6 empty).
   let trade: string | null = null;
   if (!c.get(h6 as Square)) {
@@ -404,6 +417,49 @@ function fianchettoAttack(c: Chess, fen: string, side: Color, sideCp: number | n
   }
   if (!trade && !hPawn) return null;
   return { kind: 'fianchetto-attack', side, king, bishop: gb, close, develop, castleLong, trade, hPawn, gPawn };
+}
+
+// ── fianchetto-trade ───────────────────────────────────────────────────────
+// Danya r6 (Lkxw #115): "once the bishop is gone, White's king is a little
+// weak". Their king castled short behind a fianchetto (g-pawn on g3/g6, the
+// bishop of that colour still theirs, `fianchetto-attack` asks the kings be on
+// opposite wings — this does not), and a good line of `side`'s (within
+// GOOD_CP of its best) trades that bishop off in its first eight plies, with
+// no bishop of that colour left to them. The squares round the king of the
+// bishop's colour are the weakness the trade leaves.
+function fianchettoTrade(fen: string, side: Color, lines: readonly EngineLine[]): PlanIdea | null {
+  const c = load(fen);
+  if (!c) return null;
+  const them = other(side);
+  const back = them === 'w' ? 1 : 8;
+  const king = kingOf(c, them);
+  if (!king || rankOf(king) !== back || !'gh'.includes(king[0])) return null;
+  const g3 = them === 'w' ? 'g3' : 'g6'; const g2 = them === 'w' ? 'g2' : 'g7';
+  const gp = c.get(g3 as Square);
+  if (!gp || gp.type !== 'p' || gp.color !== them) return null;
+  const colour = isDark(g2);
+  const theirs = c.findPiece({ type: 'b', color: them }).filter((b) => isDark(b) === colour);
+  if (theirs.length !== 1) return null;
+  if (c.findPiece({ type: 'b', color: side }).filter((b) => isDark(b) === colour).length === 0) return null;
+  const ls = sortedLines(lines, c.turn());
+  if (!ls.length) return null;
+  const top = lineScore(ls[0], side);
+  for (const l of ls) {
+    if (top - lineScore(l, side) > GOOD_CP) continue;
+    const { moves } = playLine(fen, l.moves, 8);
+    const b = load(fen)!;
+    let bishopAt = theirs[0];
+    for (const m of moves) {
+      try { b.move(m.san); } catch { break; }
+      if (m.from === bishopAt && m.color === them) bishopAt = m.to;
+      if (m.to === bishopAt && m.color === side && m.captured === 'b') {
+        const squares = [...new Set([king, g2, them === 'w' ? 'f3' : 'f6', them === 'w' ? 'h3' : 'h6', them === 'w' ? 'f1' : 'f8', them === 'w' ? 'h1' : 'h8'])]
+          .filter((x) => isDark(x) === colour && Math.abs(fileOf(x) - fileOf(king)) <= 1 && Math.abs(rankOf(x) - rankOf(king)) <= 2 && x !== king);
+        return { kind: 'fianchetto-trade', side, king, bishop: theirs[0], trade: m.san, tradeBy: side, squares };
+      }
+    }
+  }
+  return null;
 }
 
 // ── storm-slow ─────────────────────────────────────────────────────────────
@@ -464,14 +520,18 @@ function stormSlow(c: Chess, fen: string, side: Color, lines: readonly EngineLin
  *  first moves do push a storm pawn (`stormNotWanted` false): the storm, as
  *  moves (`stormMoves`). Silent with no read. */
 function stormSupported(c: Chess, fen: string, side: Color, lines: readonly EngineLine[], prior: { fenBefore: string; san: string } | null): PlanIdea | null {
-  const lsAll = sortedLines(lines, side);
+  // The standing is the line the side TO MOVE picks: a side not to move gets
+  // the other side's best, never its own favourite line.
+  const lsAll = sortedLines(lines, c.turn());
   if (lsAll.length === 0) return null;
   const score = lineScore(lsAll[0], side);
   // THE LOSING SIDE'S HOPE (his "Black's dream: …g5, …h5, …h4"), a TRY for
   // the side behind, not to move: its storm is said as what it hopes for,
   // never as a good plan, and a lopsided eval does not cut it (decided games
-  // past six pawns are not hoping any more).
-  if (score < -100) {
+  // past six pawns are not hoping any more). Half a pawn worse is already a
+  // hope, not a plan (Danya r6, MMEL #95: after …O-O-O the engine has Black
+  // half a pawn worse and its storm wins nothing).
+  if (score < -ATTACK_VETO_CP) {
     if (c.turn() === side || score < -600) return null;
     const st = stormMoves(c, side);
     if (!st) return null;
@@ -488,8 +548,7 @@ function stormSupported(c: Chess, fen: string, side: Color, lines: readonly Engi
     const stormFile = pm.piece === 'p' && pm.color === side && Math.abs(fileOf(pm.from) - fileOf(tk)) <= 1;
     if (pm.piece !== 'k' && !stormFile) return null;
   }
-  const ls = sortedLines(lines, side);
-  if (ls.length === 0 || lineScore(ls[0], side) < -100) return null;
+  if (score < -ATTACK_VETO_CP) return null;
   if (c.turn() === side && stormNotWanted(fen, lines, side) !== false) return null;
   const st = stormMoves(c, side);
   if (!st) return null;
@@ -1998,7 +2057,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     push(splitMajorities(c, side));
     push(pawnTarget(c, input.fen, side));
     push(captureTarget(c, input.fen, side));
-    push(fianchettoAttack(c, input.fen, side, cpFor(side)));
+    push(fianchettoAttack(c, input.fen, side, cpFor(side), input.lines));
     push(rooksCentre(c, input.fen, side));
     push(greekGiftSetup(c, side));
     push(minorityAttack(c, input.fen, side));
@@ -2017,6 +2076,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
       push(guard(() => endingPlan(input.fen, side, input.lines), null));
       push(guard(() => clearQueening(c, input.fen, side, input.lines), null));
       if (side === toMove) push(stormSlow(c, input.fen, side, input.lines));
+      push(guard(() => fianchettoTrade(input.fen, side, input.lines), null));
       push(developNext(input.fen, side, input.lines));
       push(swing(input.fen, side, input.lines));
     } else if (rawFiring()) {
@@ -2119,6 +2179,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'pawn-target': return [p.pawn, ...p.hitters.flatMap((h) => sqOf(h.move))];
     case 'capture-target': return [p.pawn];
     case 'fianchetto-attack': return [p.king, p.bishop, ...(p.hPawn ? [p.hPawn.hits] : [])];
+    case 'fianchetto-trade': return [p.king, p.bishop, ...p.squares];
     case 'storm-slow': return p.storm ? [...p.storm.moves, p.storm.king] : [p.pawn, p.contact, p.hook];
     case 'central-squares': return p.moves.map((m) => m.replace(/[^a-h1-8]/g, '').slice(-2));
     case 'majority-push': return [p.pawn, ...sqOf(p.push), ...(p.support ? sqOf(p.support) : [])];
@@ -2164,7 +2225,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
  *  off a fact's claim key (`plan-idea:<kind>:…`). */
 const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'chain-lever': 'structure', 'pawn-guard': 'guard', 'pawn-target': 'weakness', 'capture-target': 'weakness',
-  'fianchetto-attack': 'attack-king', 'storm-slow': 'attack-king', 'central-squares': 'center', 'majority-push': 'passed-pawn', 'rooks-centre': 'file',
+  'fianchetto-attack': 'attack-king', 'fianchetto-trade': 'king-safety', 'storm-slow': 'attack-king', 'central-squares': 'center', 'majority-push': 'passed-pawn', 'rooks-centre': 'file',
   'develop-next': 'develop', swing: 'attack-king', 'castle-signal': 'king-safety', 'pawn-freed': 'prepare', 'target-shift': 'weakness',
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
   route: 'route', 'pawn-offer': 'choice', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
