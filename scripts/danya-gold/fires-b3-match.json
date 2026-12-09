@@ -992,5 +992,44 @@
   "computer": "engineJudgements",
   "claim": "Straightforward: Rxa3 is the clear win here; every other move lets it slip.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#58",
+  "round": "r4",
+  "idea": "Taking on d5 is not a good idea, because it opens the centre.",
+  "fen": "rnbq1rk1/pp3pbp/2p2np1/3p4/P2NP3/2N1BP2/1PPQ2PP/R3KB1R w KQ - 0 10",
+  "readFen": "rnbq1rk1/pp3pbp/2pp1np1/8/P2NP3/2N1BP2/1PPQ2PP/R3KB1R b KQ - 0 9",
+  "san": "d5",
+  "student": "w",
+  "computer": "temptingOnBoard",
+  "claim": "exd5 looks natural, but …Nxd5 meets it. It wins nothing: the trades leave the material level, and it leaves you slightly worse.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#167",
+  "round": "r4",
+  "idea": "Qxd5 attacks both Black rooks, so Black has to trade queens.",
+  "fen": "rn1q2k1/p5bp/1p2r1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 19",
+  "readFen": "rn1q2k1/p5bp/1p2r1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 19",
+  "san": "Qxd5",
+  "student": "w",
+  "computer": "threatPurpose",
+  "claim": "Your Qxd5 looks aimed at their pawn on d5, but its real point is trading queens into an ending you win.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#202",
+  "round": "r4",
+  "idea": "The rook on h1 could have come into play, with h4 a little slow but workable.",
+  "fen": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R w - - 1 22",
+  "readFen": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R w - - 1 22",
+  "san": "h4",
+  "student": "w",
+  "computer": "kingSiege",
+  "claim": "The pawn on h4 heads for the pawn on g6, to pry open the h-file toward their king on g8 — with your rook on h1 already behind it.",
+  "note": "said (spokenOn) on its own board"
  }
 ]
