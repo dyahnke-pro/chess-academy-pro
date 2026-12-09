@@ -995,5 +995,27 @@
   "computer": "whyNotMove",
   "claim": "Rd2 fails: they play Rxd2 — they win a rook",
   "video": "358seoKegqA"
+ },
+ {
+  "id": "358seoKegqA#226",
+  "round": "r4",
+  "idea": "Kd6 is his next try to save the game, and he thinks it may be drawable.",
+  "fen": "4k3/1p4p1/7p/2P1K3/pP1R2P1/6r1/8/8 w - - 0 51",
+  "san": "Kd6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Kd6 is about as good as b5, and the game stays about level",
+  "video": "358seoKegqA"
+ },
+ {
+  "id": "358seoKegqA#327",
+  "round": "r4",
+  "idea": "Rb2 is an inaccuracy, and Rc3 was the intuitive move.",
+  "fen": "4k3/1p4p1/3R3p/p1P5/5KP1/1P6/7r/8 b - - 1 45",
+  "san": "Rb2",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Rb2 is a clear step down from …Rf2+",
+  "video": "358seoKegqA"
  }
 ]
