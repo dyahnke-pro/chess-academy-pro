@@ -918,5 +918,82 @@
   "computer": "picturePlan",
   "claim": "So first Bg3",
   "video": "358seoKegqA"
+ },
+ {
+  "id": "358seoKegqA#116",
+  "round": "r4",
+  "idea": "He expects Black's bishop to go to e8.",
+  "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R2QRBK1 b - - 4 17",
+  "san": "Be8",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Be8 is the engine's own choice here",
+  "video": "358seoKegqA"
+ },
+ {
+  "id": "358seoKegqA#118",
+  "round": "r4",
+  "idea": "Qc1 is White's choice instead.",
+  "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+  "san": "Qc1",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Qc1 is about as good as Qc2",
+  "video": "358seoKegqA"
+ },
+ {
+  "id": "358seoKegqA#148",
+  "round": "r4",
+  "idea": "Black may go for Bxe4, Rxe4 and Rxf2, a line he is curious about, probably a sacrifice.",
+  "fen": "3r1rk1/pp2q1p1/4p2p/8/2Ppb1n1/6P1/PP1Q1PBP/R3R1K1 w - - 0 23",
+  "san": "Bxe4",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Rxf2 is a safe grab",
+  "video": "358seoKegqA"
+ },
+ {
+  "id": "358seoKegqA#155",
+  "round": "r4",
+  "idea": "They have to bail out with Rxc3 and then Qxe3, his line.",
+  "fen": "3r2k1/pp2q1p1/4p2p/8/2P5/4p1P1/PP4KP/R3Q3 w - - 0 27",
+  "san": "Qxe3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Qxe3 is the engine's own choice here",
+  "video": "358seoKegqA"
+ },
+ {
+  "id": "358seoKegqA#163",
+  "round": "r4",
+  "idea": "e5 is another very good move.",
+  "fen": "3r2k1/pp4p1/4pq1p/8/2P5/6P1/PP2Q1KP/R7 b - - 2 28",
+  "san": "e5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…e5 is the engine's own choice here",
+  "video": "358seoKegqA"
+ },
+ {
+  "id": "358seoKegqA#187",
+  "round": "r4",
+  "idea": "Qf4 looks like a good defensive move from the queen on g4.",
+  "fen": "3r2k1/pp4p1/7p/4qR2/2P1p1Q1/1P4PK/P6P/8 b - - 4 33",
+  "san": "Qf4",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "…Qf4 doesn't work: you play Rxf4 — you win a queen",
+  "video": "358seoKegqA"
+ },
+ {
+  "id": "358seoKegqA#222",
+  "round": "r4",
+  "idea": "Rd2 and Rb2 look bad, while Rd3 lets the rook step back and clear a square.",
+  "fen": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/1r6/8 w - - 6 48",
+  "san": "Rd2",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "Rd2 fails: they play Rxd2 — they win a rook",
+  "video": "358seoKegqA"
  }
 ]
