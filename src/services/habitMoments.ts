@@ -116,6 +116,10 @@ export type HabitMoment =
   /** A minor kicked by a pawn can trade itself off or step back, and stepping back is as good (KwbA #66/#71). */
   /** A knight leaves home toward the centre though its usual square is taken and the rim square was open (KwbA #61). */
   | { kind: 'knight-not-rim'; mine: boolean; from: string; to: string; rim: string; usual: string }
+  /** gaps-r7 (QVw8 #51): their move answers a check, and a unit of the
+   *  student's that was already hit before the check is still hit — the
+   *  engine's best saves it. */
+  | { kind: 'threat-after-check'; answer: string; unit: Unit; by: Unit }
   | { kind: 'retreat-or-trade'; mine: boolean; stage: 'kick' | 'retreat'; piece: PieceSymbol; from: string; retreat: string; trade: string; pawn: string }
 
 export type CheckAnswer = 'king' | 'block' | 'capture';
@@ -1284,6 +1288,29 @@ function roundFour(x: R4): HabitMoment[] {
     if (u && u.color === mover && rimOpen && mv.to !== usual) out.push({ kind: 'knight-not-rim', mine, from: mv.from, to: mv.to, rim, usual });
   }
 
+  // THE OLD THREAT AFTER THE CHECKS (his "the knight is hanging, and that
+  // must not be forgotten", QVw8 #51): the student checked, they answer it, and
+  // a piece of the student's that stood attacked before the check still stands
+  // attacked by the same unit — winnable — while the engine's best saves it
+  // (moves it or takes the attacker).
+  if (!mine && before.inCheck() && !after.inCheck()) {
+    const best = i.after[0]?.moves[0];
+    if (best) {
+      let found: { unit: Unit; by: Unit } | null = null;
+      for (const row of after.board()) for (const p of row) {
+        if (found || !p || p.color !== i.student || p.type === 'p' || p.type === 'k') continue;
+        if (legalSeeGainFor(fenAfter, p.square, mover) <= 0) continue;
+        const was = before.get(p.square as Square);
+        if (!was || was.color !== i.student || was.type !== p.type) continue;
+        const by = attackersOf(after, p.square, mover)[0];
+        if (!by || !before.attackers(p.square as Square, mover).includes(by.square as Square)) continue;
+        if (best.slice(0, 2) !== p.square && best.slice(2, 4) !== by.square) continue;
+        found = { unit: { square: p.square, piece: p.type }, by };
+      }
+      if (found) out.push({ kind: 'threat-after-check', answer: mv.san, unit: found.unit, by: found.by });
+    }
+  }
+
   // A RETREAT IS NOT BAD BY ITSELF (his "retreating moves are not bad in
   // themselves", "beginners trade whenever they can"; KwbA #66/#71): a minor
   // hit by a pawn can trade itself off on an equal or bigger piece or step
@@ -1499,6 +1526,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'escape-squares': return [m.to, ...m.bad];
     case 'retreat-or-trade': return [m.from, m.pawn];
     case 'knight-not-rim': return [m.to, m.rim, m.usual];
+    case 'threat-after-check': return [m.unit.square, m.by.square];
     case 'queen-hunted': return [m.queen, m.by.square, ...m.safe];
     case 'push-drawback': return [...m.holes, ...m.eyed.map((e) => e.by.square)];
     case 'tempo-not-best': return m.target ? [m.target.square] : [];

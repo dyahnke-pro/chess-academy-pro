@@ -7825,7 +7825,7 @@ export const BOARD_COMPUTERS = {
       if (j.blunted) moveFact('does', 'diagonal', 46, renderFianchettoBlunted({ mine: j.blunted.side === student, square: j.blunted.square, blocker: j.blunted.blocker, guards: j.blunted.guards, guardTypes: j.blunted.guards.map(typeAt) }, subject), [j.blunted.square, j.blunted.blocker, ...j.blunted.guards], `fianchetto-blunted:${j.blunted.square}`);
       if (j.boxed) {
         const mine = j.boxed.side === student;
-        boardFact('judgement', 'weakness', 46, renderBishopBoxed({ mine, bishop: j.boxed.bishop, blockers: j.boxed.blockers, blockerTypes: j.boxed.blockers.map(typeAt) }), [j.boxed.bishop, ...j.boxed.blockers], `bishop-boxed:${j.boxed.bishop}`, mine);
+        boardFact('judgement', 'weakness', 46, renderBishopBoxed({ mine, bishop: j.boxed.bishop, blockers: j.boxed.blockers, blockerTypes: j.boxed.blockers.map(typeAt), queen: j.boxed.queen }, key), [j.boxed.bishop, ...j.boxed.blockers], `bishop-boxed:${j.boxed.bishop}`, mine);
       }
       return out;
     }),

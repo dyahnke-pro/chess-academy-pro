@@ -574,14 +574,19 @@ export function fianchettoBlunted(fenBefore: string, san: string): FianchettoBlu
 // step is taken by its own men (or the board's edge): it has no square, its
 // own pawns and pieces block it in. Read on the board after the move, both
 // sides, the student's first.
-export interface BishopBoxedRead { side: Color; bishop: Square; blockers: Square[] }
+// Before move 10 only the bishop still at home that its own QUEEN shuts in
+// (gaps-r7, QJ3Y #76: "the queen on e7 blocks the bishop's development"): an
+// early queen move in front of a home bishop costs that bishop its game.
+export interface BishopBoxedRead { side: Color; bishop: Square; blockers: Square[]; queen: Square | null }
 
 export function bishopBoxed(fenBefore: string, san: string, student: Color): BishopBoxedRead | null {
   const p = played(fenBefore, san);
-  if (!p || Number(p.after.fen().split(' ')[5]) < 10) return null;
+  if (!p) return null;
+  const early = Number(p.after.fen().split(' ')[5]) < 10;
   for (const side of [student, other(student)]) {
     for (const c of cells(p.after)) {
       if (c.color !== side || c.type !== 'b') continue;
+      if (early && c.square !== (side === 'w' ? 'c1' : 'c8') && c.square !== (side === 'w' ? 'f1' : 'f8')) continue;
       const blockers: Square[] = [];
       let free = false;
       for (const [df, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
@@ -593,7 +598,9 @@ export function bishopBoxed(fenBefore: string, san: string, student: Color): Bis
       // The pawn-hemmed bad bishop is the shared finder's claim
       // (findPieceQuality 'bad-bishop', 2026-12-08 dedupe): this read keeps only
       // the case it misses, a bishop with no square at all.
-      if (!free && blockers.length > 0 && !findPieceQuality(p.after.fen()).some((q) => q.square === c.square && q.kind === 'bad-bishop')) return { side, bishop: c.square, blockers: blockers.sort() };
+      const queen = blockers.find((b) => p.after.get(b)?.type === 'q') ?? null;
+      if (early && !queen) continue;
+      if (!free && blockers.length > 0 && !findPieceQuality(p.after.fen()).some((q) => q.square === c.square && q.kind === 'bad-bishop')) return { side, bishop: c.square, blockers: blockers.sort(), queen };
     }
   }
   return null;
