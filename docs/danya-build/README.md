@@ -534,3 +534,5 @@ When a builder reports done, the coordinator (not the builder, not a new agent) 
 - every status row's reason is checked on its board;
 - the code change is read for noise it could add.
 Then merge. No checks between builders beyond this read; one compile and the rerun after the last merge.
+
+**Builders: three at most (David 2026-12-08 18:04: "Throttle back down. Three only again as builders").** The five-builder round on 2026-12-08 was a one-off; every round from here uses three.
