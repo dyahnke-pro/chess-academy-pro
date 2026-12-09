@@ -394,5 +394,70 @@
   "computer": "boardJudgements",
   "claim": "Their queenside is under fire: your pawn on a4, pawn on b3 and bishop on e2 hit their pawns on b5 and c4.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#8",
+  "round": "r5",
+  "idea": "Will show a practical, less-known line that starts with ...d5 instead.",
+  "fen": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 3",
+  "readFen": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 3",
+  "san": "d5",
+  "student": "b",
+  "computer": "habitMoments",
+  "claim": "d5 is a fully respected master line: 35% of master games here choose it.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#11",
+  "round": "r5",
+  "idea": "Calls White's e5 a weird move.",
+  "fen": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+  "readFen": "r1bqkbnr/pp2pppp/2n5/2pp4/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 4",
+  "san": "e5",
+  "student": "b",
+  "computer": "habitMoments",
+  "claim": "exd5 is the usual move here (97% of master games); e5 is played in 1%, acceptable but less common.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#59",
+  "round": "r5",
+  "idea": "Calls Nbd2 a good move of that kind.",
+  "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+  "readFen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 w kq - 4 10",
+  "san": "Nbd2",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "Nbd2 develops: as good as the engine's h3.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#68",
+  "round": "r5",
+  "idea": "Anticipates White's h3 and says the bishop move should follow.",
+  "fen": "r3k2r/pp2bppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 w kq - 6 11",
+  "readFen": "r3k2r/pp2bppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 w kq - 6 11",
+  "san": "h3",
+  "student": "b",
+  "computer": "computeMoveFundamentals",
+  "claim": "They play h3 — it kicks your bishop off g4, gaining time. If it keeps the pin from h5, g4 breaks it.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#93",
+  "round": "r5",
+  "idea": "Bishop a3 is still an option to consider.",
+  "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+  "readFen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 w kq - 0 14",
+  "san": "a3",
+  "student": "b",
+  "computer": "whyNotMove",
+  "claim": "a3 doesn't work: you play Bxa3 — you win a pawn.",
+  "note": "said (spokenOn) on its own board"
  }
 ]
