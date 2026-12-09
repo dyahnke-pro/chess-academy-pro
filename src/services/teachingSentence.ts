@@ -3166,7 +3166,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     case 'develop-next':
       if (p.then) return `${mine ? 'Finish development' : 'They finish development'} before going after ${their} pawn on ${p.then}: ${p.moves.length === 1 ? p.moves[0] : `${p.moves[0]}, then ${andList(p.moves.slice(1))}`}${p.moves.length === 1 ? castleWords(p.moves[0]) : ''} first.`;
       return p.moves.length === 1
-        ? (mine ? `Next comes development: ${p.moves[0]}${castleWords(p.moves[0])}.` : `Their plan is development: ${p.moves[0]}${castleWords(p.moves[0])}.`)
+        ? (mine ? `Next comes development: ${p.moves[0]}${castleWords(p.moves[0])}${p.blocked ? `, though the bishop is a little passive there: ${your} own pawn on ${p.blocked} blocks its long diagonal` : ''}.` : `Their plan is development: ${p.moves[0]}${castleWords(p.moves[0])}${p.blocked ? `, though the bishop is a little passive there: ${your} own pawn on ${p.blocked} blocks its long diagonal` : ''}.`)
         : `${openSentence(mine ? 'the development plan' : 'their development plan')}: ${p.moves[0]} first, then ${andList(p.moves.slice(1))}.`;
     case 'swing':
       return `${p.first ? '' : p.best ? 'In the best line, ' : 'A good option: '}${p.move} swings ${your} ${PIECE[p.piece] ?? 'piece'} to the kingside, toward ${their} king.`;
@@ -5076,11 +5076,12 @@ export function renderLineGoesDry(v: { sans: readonly string[]; first: LineSeat;
 /** WHAT A CAPTURE'S TRADES HAND OVER (`evalWords.moveTradesLeave`). Each
  *  gift comes with whether it goes to the student; `edgeEnd`, from the
  *  student's side, in points (within a pawn of level). */
-export function renderMoveTradesLeave(v: { sans: readonly string[]; first: LineSeat; fenStart: string; edgeEnd: number; gifts: ReadonlyArray<{ kind: 'bishop-pair' | 'half-open-file'; mine: boolean; file?: string; rook?: string }> }): string {
+export function renderMoveTradesLeave(v: { sans: readonly string[]; first: LineSeat; fenStart: string; edgeEnd: number; gifts: ReadonlyArray<{ kind: 'bishop-pair' | 'half-open-file' | 'doubled-isolated'; mine: boolean; file?: string; rook?: string }> }): string {
   const line = lineShape(v.sans, v.first, v.fenStart, null);
   const material = v.edgeEnd === 0 ? 'the material is level' : v.edgeEnd > 0 ? 'you are a pawn up' : 'they are a pawn up';
   const say = (g: (typeof v.gifts)[number]): string => g.kind === 'bishop-pair'
     ? `${g.mine ? 'you get' : 'they get'} the bishop pair`
+    : g.kind === 'doubled-isolated' ? `${g.mine ? 'your' : 'their'} ${g.file}-pawns are doubled and isolated, a damaged pawn structure`
     : `${g.mine ? 'your' : 'their'} rook on ${g.rook} gets the half-open ${g.file}-file`;
   const gifts = andList(v.gifts.map(say));
   return rotateStem([

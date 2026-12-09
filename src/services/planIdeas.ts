@@ -62,7 +62,7 @@ export type PlanIdea =
   | { kind: 'storm-slow'; side: Color; pawn: string; contact: string; hook: string; pushes: number; piece: string; storm: { king: string; moves: readonly string[]; hope?: boolean } | null }
   | { kind: 'majority-push'; side: Color; wing: 'queenside' | 'kingside'; count: number; against: number; pawn: string; support: string | null; push: string }
   | { kind: 'rooks-centre'; side: Color; open: { file: string; move: string } | null; behind: { pawn: string; move: string } | null }
-  | { kind: 'develop-next'; side: Color; moves: string[]; then?: string }
+  | { kind: 'develop-next'; side: Color; moves: string[]; then?: string; blocked?: string }
   | { kind: 'swing'; side: Color; move: string; piece: string; king: string; gain: number; first: boolean; best: boolean }
   | { kind: 'castle-signal'; side: Color; move: string; king: string }
   | { kind: 'pawn-freed'; side: Color; move: string; pawn: string; pushes: string[]; hits: string }
@@ -816,9 +816,31 @@ function developNext(fen: string, side: Color, lines: readonly EngineLine[]): Pl
       if (home && i > start && !legalAfterOwn(fen, side, out, m.san)) break;
       if (home) out.push(m.san);
     }
-    if (out.length) return { kind: 'develop-next', side, moves: out };
+    if (out.length) {
+      const blocked = fianchettoBlocker(boards[start], moves[start]);
+      return { kind: 'develop-next', side, moves: out, ...(blocked ? { blocked } : {}) };
+    }
   }
   return rawFiring() ? developHome(fen, side) : null;
+}
+
+/** A FIANCHETTO INTO ITS OWN PAWN (8O4#30, "Bb2 is a little more
+ *  passive"): the bishop goes to b2/g2 (b7/g7) and the first unit on its long
+ *  diagonal, within two squares, is a pawn of its own — the square that pawn
+ *  stands on. `board` is the board the move is played from. */
+const LONG_DIAG: Readonly<Record<string, readonly string[]>> = {
+  b2: ['c3', 'd4'], g2: ['f3', 'e4'], b7: ['c6', 'd5'], g7: ['f6', 'e5'],
+};
+function fianchettoBlocker(board: string | undefined, m: { piece: string; to: string; color: string } | undefined): string | undefined {
+  if (!board || !m || m.piece !== 'b' || !LONG_DIAG[m.to]) return undefined;
+  const c = load(board);
+  if (!c) return undefined;
+  for (const sq of LONG_DIAG[m.to]) {
+    const x = c.get(sq as Square);
+    if (!x) continue;
+    return x.type === 'p' && x.color === m.color ? sq : undefined;
+  }
+  return undefined;
 }
 
 /** RAW FIRING (`firingSwitch`): the develop plan without the engine-line
@@ -2184,7 +2206,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'central-squares': return p.moves.map((m) => m.replace(/[^a-h1-8]/g, '').slice(-2));
     case 'majority-push': return [p.pawn, ...sqOf(p.push), ...(p.support ? sqOf(p.support) : [])];
     case 'rooks-centre': return [...(p.open ? sqOf(p.open.move) : []), ...(p.behind ? [p.behind.pawn] : [])];
-    case 'develop-next': return [...p.moves.flatMap(sqOf), ...(p.then ? [p.then] : [])];
+    case 'develop-next': return [...p.moves.flatMap(sqOf), ...(p.then ? [p.then] : []), ...(p.blocked ? [p.blocked] : [])];
     case 'swing': return [...sqOf(p.move), p.king];
     case 'castle-signal': return [p.king];
     case 'pawn-freed': return [p.pawn, p.hits];

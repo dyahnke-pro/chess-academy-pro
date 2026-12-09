@@ -229,7 +229,7 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
     // SAID ON ITS OWN BOARD (David 2026-12-09: "In the position the computer was
     // made from, it needs to be 100% said"): what the surface's composer keeps.
     if (opts.spoken) {
-      try { const t = composeThought(reg_, reg === 'live' ? 'lesson' : 'review', voice, NOT_LED, null, moveSquaresOf(fen, san)); opts.spoken[reg].push(...t.kept); opts.held?.[reg].push(...t.held); } catch { /* nothing kept */ }
+      try { const t = composeThought(reg_, reg === 'live' ? 'lesson' : 'review', voice, NOT_LED, null, moveSquaresOf(fen, san)); opts.spoken[reg].push(...t.kept); opts.held?.[reg].push(...t.held); if (process.env.DANYA_HELD) for (const h of t.held) console.log('HELD', reg, h.why, h.fact.computer, '|', h.fact.text.slice(0, 90)); } catch { /* nothing kept */ }
     }
   }
   if (opts.video) out.push(...arcFacts(opts.video, fen, san, student));

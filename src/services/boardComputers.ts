@@ -3659,7 +3659,10 @@ export const BOARD_COMPUTERS = {
         const seat = studentToMove ? 'student' as const : 'opponent' as const;
         const text = renderPracticalRead({ ...pr, seat });
         const key = `practical:${pr.shape}:${pr.bestSan}`;
-        return fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [], stakes: pr.naturalCostCp !== null ? costStakes(pr.naturalCostCp) : null,
+        // The square of the one move it names (Qd5, DqBi#207): a claim about THAT
+        // move, never every choice on the board.
+        const at = (() => { try { return [moveTo(fen, pr.bestSan)].filter((x): x is string => !!x); } catch { return []; } })();
+        return fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: at, stakes: pr.naturalCostCp !== null ? costStakes(pr.naturalCostCp) : null,
           seat, namesStudentMove: false, thread: LOCAL_THREAD, fen });
       })() : null;
       const count = ((): CoachFact | null => {
@@ -7987,7 +7990,7 @@ export const BOARD_COMPUTERS = {
       if (tl) {
         const sign = student === 'w' ? 1 : -1;
         const text = renderMoveTradesLeave({ sans: tl.sans, first: tl.first === student ? 'you' : 'they', fenStart: w.fenBefore, edgeEnd: tl.edgeEnd * sign,
-          gifts: tl.gifts.map((g) => ({ kind: g.kind, mine: g.side === student, ...(g.kind === 'half-open-file' ? { file: g.file, rook: g.rook } : {}) })) });
+          gifts: tl.gifts.map((g) => ({ kind: g.kind, mine: g.side === student, ...(g.kind === 'half-open-file' ? { file: g.file, rook: g.rook } : g.kind === 'doubled-isolated' ? { file: g.file } : {}) })) });
         const claim = `trades-leave:${tl.gifts.map((g) => `${g.kind}:${g.side}`).join(',')}`;
         out.push(placedAs(fact({ key: `trades-leave~eval~46~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: w.fenBefore }), 'eval', null));

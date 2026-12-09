@@ -138,24 +138,24 @@
     "id": "8O4UG9NtUoM#30",
     "idea": "Bb2 is a little more passive.",
     "fen": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/3B1N2/PPP2PPP/R1BQK2R b KQkq - 3 8",
-    "san": "O-O",
+    "san": "b3",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "Bb2 is not playable on its board: White's b-pawn still stands on b2 and the bishop on c1"
+    "computer": "planIdeas",
+    "claim": "though the bishop is a little passive there",
+    "readFen": "r1b2rk1/pppn1pp1/3b1q1p/8/3P4/3B1N2/PPP2PPP/R1BQ1RK1 w - - 0 10",
+    "note": "Re-boarded (danya-work-reboarded): board after 9...h6 (game played 10.c3): the b3/Bb2 setup - Stockfish d16 10.b3 +1.48 vs 10.c3 +1.33, and after 10...c5 11.Bb2 +1.56 vs 11.Be3 +1.18 (passive in style, not worse by the engine)"
   },
   {
     "video": "8O4UG9NtUoM",
     "id": "8O4UG9NtUoM#116",
     "idea": "He says dxe4 would be a good option for Black.",
     "fen": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
-    "san": "Nxe4",
+    "san": "dxe4",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "off-board: its board already has ...dxe4 played (pair Nxe4 from the same board); the idea is about the board before ...dxe4, which is not in its pairs"
+    "computer": "openingTheoryFacts",
+    "claim": "It's a known alternative",
+    "readFen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+    "note": "Re-boarded (danya-work-reboarded): board after 3.e4 (game played 3...Nd7): Stockfish d16 3...dxe4 -0.56 for Black, a good option vs 3...Nd7 -1.42 (best 3...Nf6 -0.34)"
   },
   {
     "video": "8O4UG9NtUoM",
@@ -174,12 +174,12 @@
     "id": "8O4UG9NtUoM#147",
     "idea": "Qxa8 is a desperado sacrifice: if Black takes, White takes the queen.",
     "fen": "Q1b2rk1/p4pp1/1n1b3p/8/2pP4/2P2N2/P1q2PPP/R1B2RK1 w - - 0 17",
-    "san": "Qxa7",
+    "san": "Qxa8",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "its board already has the queen on a8 (the desperado Qxa8 was played; the pair is Qxa7): the \"if Black takes\" moment belongs to the board before Qxa8, not in its pairs"
+    "computer": "boardJudgements",
+    "claim": "Qxa8 threatens Bxg6, and winning the queen on g6 is not just material",
+    "readFen": "r1b2rk1/p4pp1/1n1b2qp/8/2pPQ3/2P2N2/P1B2PPP/R1B2RK1 w - - 4 16",
+    "note": "Re-boarded (danya-work-reboarded): board after 15...Qg6: 16.Qxa8 (ply 31) - if ...Nxa8 then Bxg6 takes the queen; Stockfish d16 +2.24, best"
   },
   {
     "video": "91lZ8sfu-XU",
@@ -210,12 +210,12 @@
     "id": "D7sbbap9lIc#20",
     "idea": "The recapture Bxd4 gives the streamer the two bishops.",
     "fen": "r1bqk2r/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R b KQkq - 0 7",
-    "san": "O-O",
+    "san": "Bxd4",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "its board is after Bxd4 (White already holds both bishops); the recapture Bxd4 is not in its pairs (pair ...O-O), so the move that won the pair cannot be read here"
+    "computer": "situationLesson",
+    "claim": "An open board suits the two bishops",
+    "readFen": "r1bqk2r/pppp1ppp/2n2n2/8/3bP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+    "note": "Re-boarded (danya-work-reboarded): 7.Bxd4 (ply 13) recaptures after 6...Bxd4 and leaves White the two bishops against bishop and knight"
   },
   {
     "video": "D7sbbap9lIc",
@@ -224,10 +224,10 @@
     "fen": "3Q2nk/6p1/3P4/p5N1/8/2K5/PP6/7r w - - 0 42",
     "san": "d7",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "off-board: d8 is occupied by White's own queen, so the pawn on d7 cannot promote on this board or in the engine lines"
+    "computer": "boardJudgements",
+    "claim": "d7 threatens Qxg8+",
+    "readFen": "3Q2nk/6p1/3P4/p5N1/8/2K5/PP6/7r w - - 0 42",
+    "note": "Re-boarded (danya-work-reboarded): 42.d7 (ply 83) heads for a second queen while the queen on d8 is already there; Stockfish d14 +7.31"
   },
   {
     "video": "D7sbbap9lIc",
@@ -246,12 +246,12 @@
     "id": "D7sbbap9lIc#158",
     "idea": "He kept to the overall plan of the position rather than play the sharper Bd3.",
     "fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2NBB3/PPPQ1PPP/R3K2R b KQ - 3 10",
-    "san": "Ng4",
+    "san": "O-O-O",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "off-board: White's bishop already stands on d3 on its board, so Bd3 cannot be weighed as the sharper alternative here"
+    "computer": "planIdeas",
+    "claim": "O-O-O puts your king in safety: a fair plan",
+    "readFen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+    "note": "Re-boarded (danya-work-reboarded): board after 9...Kh7: he played 10.O-O-O (Stockfish d14 +2.11) instead of the sharper 10.Bd3 (+1.78)"
   },
   {
     "video": "D7sbbap9lIc",
@@ -366,24 +366,24 @@
     "id": "DqBi8Zt412s#136",
     "idea": "bxc3 damages White's pawn structure.",
     "fen": "r1bqk1nr/pppp1ppp/8/4n3/4P3/2P2N2/P1P2PPP/R1BQKB1R b KQkq - 0 6",
-    "san": "d6",
+    "san": "bxc3",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "off-board: its board already shows bxc3 played (doubled c-pawns); the capture is not in its pairs (pair ...d6)"
+    "computer": "evalWords",
+    "claim": "your c-pawns are doubled and isolated, a damaged pawn structure",
+    "readFen": "r1bqk1nr/pppp1ppp/8/4n3/4P3/2b2N2/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+    "note": "Re-boarded (danya-work-reboarded): his line (game went 5.Qd4): after 5...Bxc3+ 6.bxc3 White has doubled, isolated c-pawns (Stockfish d14 +0.59)"
   },
   {
     "video": "DqBi8Zt412s",
     "id": "DqBi8Zt412s#144",
     "idea": "Black plays Qe7.",
     "fen": "r1b1k1nr/ppppqppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 4 6",
-    "san": "f4",
+    "san": "Qe7",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "Black's queen already stands on e7 on its board (...Qe7 was played before f4)"
+    "computer": "purposeIdeas",
+    "claim": "…Qe7 lines up with your king on e1",
+    "readFen": "r1bqk1nr/pppp1ppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 3 5",
+    "note": "Re-boarded (danya-work-reboarded): 5...Qe7 (ply 10) is the game move on the board after 5.Qd4"
   },
   {
     "video": "DqBi8Zt412s",
@@ -414,24 +414,24 @@
     "id": "DqBi8Zt412s#176",
     "idea": "He asks why not Qa3, and then considers Qh3 instead.",
     "fen": "r1b1k1nr/ppppqpQp/6n1/8/1b2PP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 7",
-    "san": "Qxe4+",
+    "san": "Qa3",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "neither queen reaches a3 or h3 on its board (White Qg7, Black Qe4)"
+    "computer": "evalWords",
+    "claim": "Qa3 is a blunder",
+    "readFen": "r1b1k1nr/pp1p1p1p/2p3n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 0 10",
+    "note": "Re-boarded (danya-work-reboarded): board after 9...c6 (game 10.Nf3): Stockfish d14 10.Qa3 +0.08 and 10.Qh3 0.00, both far worse than 10.Nf3 +2.73"
   },
   {
     "video": "DqBi8Zt412s",
     "id": "DqBi8Zt412s#187",
     "idea": "Ne7 would have prepared quick castling, which was the better move.",
     "fen": "r1b1k2r/ppppnp1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 1 10",
-    "san": "Qxc7",
+    "san": "N8e7",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "off-board: Black's knight already stands on e7 on its board"
+    "computer": "moveIntent",
+    "claim": "clears the way to castle",
+    "readFen": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+    "note": "Re-boarded (danya-work-reboarded): board after 9.Qxc3 (game 9...c6): 9...Ne7 (g8 knight) prepares castling, Stockfish d14 -0.56 for Black vs 9...c6 -2.55 - the better move"
   },
   {
     "video": "DqBi8Zt412s",
@@ -450,12 +450,12 @@
     "id": "DqBi8Zt412s#207",
     "idea": "Qd5 and Re1 check may be Black's most resilient option.",
     "fen": "r3k1nr/pp2qp1p/2p1b1n1/8/3Q1P2/3B1N2/PPP3PP/R1BKR3 b kq - 0 14",
-    "san": "Nh6",
+    "san": "Qd5",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "off-board: White's rook already stands on e1 and Black's queen on e7 has no ...Qd5 with Re1+ to come as described"
+    "computer": "readCriticalMoment",
+    "claim": "only Qd5 holds",
+    "readFen": "r1b1k1nr/pp3p1p/2p3n1/2Q5/3pqP2/3B1N2/PPP3PP/R1BK3R b kq - 1 12",
+    "note": "Re-boarded (danya-work-reboarded): board after 12.Qc5: 12...Qd5 13.Re1+ is what happened; Stockfish d14 12...Qd5 -3.65 is Black's best (12...Qe7 -4.37)"
   },
   {
     "video": "Mre1JH64oWs",
@@ -474,12 +474,12 @@
     "id": "Mre1JH64oWs#105",
     "idea": "Nxb3 is too early.",
     "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
-    "san": "Nb3",
+    "san": "Nxb3",
     "student": "b",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "nothing stands on b3, so Nxb3 is not a move on its board (Nb3 is the quiet knight move)"
+    "computer": "evalWords",
+    "claim": "…Nxb3 is where the game turned",
+    "readFen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/3P3P/PP2P3/1BPNQPB1/R3K1NR b KQ - 0 13",
+    "note": "Re-boarded (danya-work-reboarded): first board where ...Nxb3 exists (after 13.d4, knight on c5): Stockfish d14 13...Nxb3 -1.60 for Black vs 13...exd4 +2.51 - too early"
   },
   {
     "video": "91lZ8sfu-XU",
