@@ -1,0 +1,14 @@
+[
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#114",
+  "idea": "The bishop and the queen are both aimed at the h7 pawn.",
+  "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+  "readFen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+  "san": "Qxh7+",
+  "student": "w",
+  "computer": "shieldAim",
+  "claim": "queen on h5 and bishop on d3 are both aimed at the pawn on h7",
+  "note": "read on his analysis line (audit-reports/danya-analysis-boards-r7.json, unbridged)"
+ }
+]

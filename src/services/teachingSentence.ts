@@ -6371,3 +6371,11 @@ export function renderRookBlocksPasser(x: import('./rookBlocksPasser').RookBlock
   const Own = own === 'your' ? 'Your' : 'Their';
   return `${Own} rook on ${x.rook} stands in front of ${own} passed pawn on ${x.pawn}, in its path: the rook has to get off the ${x.pawn[0]}-file before the pawn can run.`;
 }
+
+/** TWO PIECES AIMED AT THE KING'S PAWN (`shieldAim`), from the student's seat. */
+export function renderShieldAim(x: import('./shieldAim').ShieldAim, student: 'w' | 'b'): string {
+  const own = x.attacker === student ? 'your' : 'their';
+  const other = x.attacker === student ? 'their' : 'your';
+  const n = (p: string): string => PIECE_NAMES[p as keyof typeof PIECE_NAMES] ?? 'piece';
+  return `${own === 'your' ? 'Your' : 'Their'} ${n(x.direct.piece)} on ${x.direct.square} and ${n(x.behind.piece)} on ${x.behind.square} are both aimed at the pawn on ${x.pawn} in front of ${other} king: the ${n(x.behind.piece)} through ${own} piece on ${x.behind.through}, so once that piece moves the pawn is hit twice.`;
+}

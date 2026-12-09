@@ -35,6 +35,7 @@ export const FIRING: Record<ComputerName, Firing> = {
   guardThinned: { family: 'positional', constraint: 'new on the board: the pawn move itself takes the guard off, leaving one guard or none' },
   nextInEveryLine: { family: 'positional', constraint: "the same follow-up after at least two (and half) of the other side's top engine answers, within the mover's next two moves; never a recapture" },
   rookBlocksPasser: { family: 'positional', constraint: "the move put the rook in front of its own passer, or the passer's side is to move" },
+  shieldAim: { family: 'tactical', constraint: "the side to move hits a pawn next to the other king once directly and once through its own piece" },
   stopsBreak: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   preparesBreakClause: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   onlyMove: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
