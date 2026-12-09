@@ -21,6 +21,7 @@ import { trendCountsSync } from './mastersContinuation';
 import { renderHeavyTheory, renderLineTrend, renderKnownAlternative, renderBookLine, renderSoundRoads, renderFewerTrickyLines, renderNextDecision } from './teachingSentence';
 import { clubMovesAt } from './habitMoments';
 import { bookLinesThrough } from './openingDetectionService';
+import { openingAtPosition, openingPositionsLoaded } from './openingPositions';
 
 /** Fewer master games than this and the board has no theory to state. */
 export const THEORY_MIN_GAMES = 40;
@@ -247,7 +248,47 @@ export function openingTheoryFacts(fenBefore: string, san: string, mine: boolean
   if (line.length >= BOOK_LINE_PLIES) {
     out.push({ kind: 'book-reply', clause: `starts the main line: ${line.map((m) => m.said).join(', ')}`, sentence: renderBookLine(line.map((m) => m.said)), squares: line.map((m) => m.to), names: line.map((m) => m.san) });
   }
+  // THE GATEWAY (work-b29, QVw8 #107: "d6 is the entry point to many King's
+  // Indian variations"): the named lines the masters' moves reach from the
+  // board after the move, a few plies on (their top three moves each step),
+  // by position — so a game reached by another move order still counts.
+  {
+    const names = namedLinesAhead(fenAfter, 4);
+    const fam = (n: string): string => n.split(':')[0].trim();
+    const own = openingAtPosition(fenAfter);
+    const family = own ? fam(own.name) : null;
+    const same = family ? names.filter((n) => fam(n) === family) : names;
+    if (same.length >= 3) {
+      const list = andList(same.slice(0, 4).map((n) => (n.includes(':') ? n.split(':').slice(1).join(':').trim() : n)));
+      const what = family ? `${same.length} named lines of the ${family}` : `${same.length} named lines`;
+      out.push({ kind: 'book-alternatives', clause: `is the gateway to many variations: from here the masters' moves lead into ${what}`, sentence: `${dotted(san, mover)} is the gateway to many variations: from here the masters' moves lead into ${what}, among them ${list}.`, squares: [to], names: [san] });
+    }
+  }
   return out;
+}
+
+/** The opening names (by position) the masters' top three moves reach from
+ *  a board within `plies` (the board's own name excluded). */
+export function namedLinesAhead(fen: string, plies: number): string[] {
+  if (!openingPositionsLoaded()) return [];
+  const own = openingAtPosition(fen)?.name ?? null;
+  const seen = new Set<string>(); const names = new Set<string>();
+  const walk = (f: string, left: number): void => {
+    if (left === 0) return;
+    const ms = (masterMovesCachedSync(f) ?? []).slice(0, 3);
+    for (const m of ms) {
+      let next: string;
+      try { const c = new Chess(f); c.move(m.san); next = c.fen(); } catch { continue; }
+      const k = next.split(' ').slice(0, 4).join(' ');
+      if (seen.has(k)) continue;
+      seen.add(k);
+      const n = openingAtPosition(next)?.name;
+      if (n && n !== own) names.add(n);
+      walk(next, left - 1);
+    }
+  };
+  walk(fen, plies);
+  return [...names];
 }
 
 const PIECE_WORD: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
