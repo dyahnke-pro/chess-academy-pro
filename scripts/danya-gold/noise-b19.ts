@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { situationLessons } from '../../src/services/situationLesson';
 const jobs = JSON.parse(readFileSync(process.argv[2], 'utf8')) as Array<{ pairs: [string, string][] }>;
-const S = /^(king-decoy|bishop-squares|f-lever|h-pawn-sac|stop-push|guard-first|unmask-bishop|kick-route|passive-side|allows-mate)$/;
+const S = /^(king-decoy|bishop-squares|f-lever|h-pawn-sac|stop-push|guard-first|unmask-bishop|kick-route|passive-side|allows-mate|knight-road|past-guard|pin-purpose|diagonal-opened|home-knight-roads)$/;
 const pairs = new Set<string>();
 for (const j of jobs) for (const [fen, san] of j.pairs) pairs.add(`${fen}|${san}`);
 const count = new Map<string, number>();

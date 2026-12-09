@@ -64,6 +64,9 @@ export type BoardIdeaLesson =
   | { id: 'pin-purpose'; event: 'cashed' | 'standing'; owner: Color; arrival: string; bishop: Square; pinned: IdeaPiece; behind: IdeaPiece; take: string | null }
   /** Read from the moves before: the side's last pawn move cleared its home bishop's diagonal (OE2p #136). */
   | { id: 'diagonal-opened'; event: 'opened'; owner: Color; move: string; bishop: Square; reach: Square }
+  /** A knight still on its home square past the opening: the squares it can reach in two moves (and the
+   *  farther ones in three) that no enemy pawn hits — its roads back into the game (OMpu #238). */
+  | { id: 'home-knight-roads'; event: 'home'; owner: Color; knight: Square; two: Square[]; three: Square[] }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
   | { id: 'stop-push'; event: 'played'; owner: Color; pawn: Square; stops: string; enemy: Square; target: Square; threatened: IdeaPiece };
@@ -569,6 +572,24 @@ function knightRoadFor(c: Chess, owner: Color): BoardIdeaLesson | null {
   return best;
 }
 
+function homeKnightRoadsFor(c: Chess, owner: Color): BoardIdeaLesson | null {
+  const foe = other(owner);
+  const homes: Square[] = owner === 'w' ? ['b1', 'g1'] : ['b8', 'g8'];
+  const pawnHit = (s: Square): boolean => c.attackers(s, foe).some((q) => c.get(q)?.type === 'p');
+  const open = (s: Square): boolean => { const p = c.get(s); return (!p || p.color === foe) && !pawnHit(s); };
+  for (const h of homes) {
+    const n = c.get(h);
+    if (!n || n.type !== 'n' || n.color !== owner) continue;
+    const one = knightFrom(h).filter((s) => !c.get(s) && !pawnHit(s));
+    const twoSet = new Set<Square>();
+    for (const i of one) for (const t of knightFrom(i)) if (t !== h && !one.includes(t) && open(t) && relRank(owner, t) >= 2 && relRank(owner, t) <= 4) twoSet.add(t);
+    const three = new Set<Square>();
+    for (const t of twoSet) for (const u of knightFrom(t)) if (!twoSet.has(u) && u !== h && !one.includes(u) && open(u) && relRank(owner, u) === 4) three.add(u);
+    if (twoSet.size >= 2) return { id: 'home-knight-roads', event: 'home', owner, knight: h, two: [...twoSet], three: [...three] };
+  }
+  return null;
+}
+
 function knightRoadLesson(c: Chess): BoardIdeaLesson | null {
   if (fullMove(c.fen()) < 6) return null;
   return knightRoadFor(c, c.turn()) ?? knightRoadFor(c, other(c.turn()));
@@ -676,6 +697,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, histo
   add(guard(() => passiveSideLesson(c)));
   add(guard(() => allowsMateLesson(c)));
   add(guard(() => knightRoadLesson(c)));
+  if (fullMove(c.fen()) >= 10) add(guard(() => homeKnightRoadsFor(c, c.turn()) ?? homeKnightRoadsFor(c, other(c.turn()))));
   const boards = guard(() => historyBoards(history, fenBefore));
   if (boards) {
     add(guard(() => pastGuardLesson(boards)));
@@ -697,6 +719,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'past-guard': return [l.guard.square, l.square];
     case 'pin-purpose': return [l.bishop, l.pinned.square, l.behind.square];
     case 'diagonal-opened': return [l.bishop, l.reach];
+    case 'home-knight-roads': return [l.knight, ...l.two, ...l.three];
     case 'knight-road': return [l.knight, ...l.via, l.to, ...l.hits.map((p) => p.square), ...l.covered.map((p) => p.square)];
     case 'allows-mate': return [l.checkFrom, l.mateOn];
     case 'passive-side': return l.stuck.map((p) => p.square);

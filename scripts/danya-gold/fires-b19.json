@@ -842,9 +842,7 @@
   "san": "b3",
   "student": "w",
   "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "The b1 knight's two-move routes (c4, b3, a5): a knight-route computer is not built."
+  "claim": "b3 or c4 in two moves, or even a5"
  },
  {
   "video": "OMpuTbOzyoc",

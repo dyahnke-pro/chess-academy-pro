@@ -6293,6 +6293,14 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `With ${mv(l.owner, l.move)}, ${poss(l.owner)} bishop on ${l.bishop} has its diagonal open, all the way to ${l.reach}.`,
       ], k);
     }
+    case 'home-knight-roads': {
+      // OMpu #238: the home knight's roads back into the game.
+      const far = l.three.length ? `, or even ${orList([...l.three])}` : '';
+      return rotateStem([
+        `${Poss(l.owner)} knight on ${l.knight} is still at home, but it can reach ${orList([...l.two])}${far}.`,
+        `The knight on ${l.knight} has roads back into the game: ${orList([...l.two])} in two moves${far}.`,
+      ], k);
+    }
     case 'knight-road': {
       // QJ3Y #15/#16: a strong square for the knight, two moves away, and what covers it for now.
       const foe = l.owner === 'w' ? 'b' : 'w';
