@@ -12,7 +12,7 @@ import { FIRING } from './danyaFiring';
 import type { ComputerName } from './coachFact';
 
 type FireStatus = 'excluded' | 'board-doubt' | 'depth-dependent';
-interface FireRow { video: string; idea: string; fen: string; computer: ComputerName; claim: string; san: string; student?: 'w' | 'b'; readFen?: string; id?: string;
+interface FireRow { video: string; idea: string; fen: string; computer: ComputerName; claim: string; san: string; student?: 'w' | 'b'; readFen?: string; id?: string; history?: string[]; game?: string;
   /** A row that is not expected to fire, with the REQUIRED reason. Rows are
    *  never deleted to pass. */
   status?: FireStatus; why?: string }
@@ -38,7 +38,7 @@ describe.runIf(RUN)('his ideas fire on their own boards', () => {
     it(`${r.status} · ${r.computer} · ${r.id ?? r.video} · ${r.idea}`, () => { COUNTS[r.status!] += 1; expect((r.why ?? '').length).toBeGreaterThan(0); });
   }
   it.each(ROWS.filter((r) => !r.status).map((r) => [`${r.computer} · ${r.id ?? r.video} · ${r.idea}`, r] as const))('%s', (_name, r) => {
-    const facts = factsOn(r.readFen ?? r.fen, r.san, r.student ?? 'w').filter((f) => f.computer === r.computer);
+    const facts = factsOn(r.readFen ?? r.fen, r.san, r.student ?? 'w', { history: r.history ?? null, video: r.game ?? r.video }).filter((f) => f.computer === r.computer);
     const said = facts.some((f) => norm(f.text).includes(norm(r.claim)));
     if (said) COUNTS.fired += 1;
     expect(said, `${r.file}: ${r.computer} did not say "${r.claim}" on ${r.readFen ?? r.fen} (${r.san}).\nIts firing rule: ${FIRING[r.computer]?.constraint ?? 'none'}\nIt said: ${facts.map((f) => f.text).join(' | ') || 'nothing'}`).toBe(true);
