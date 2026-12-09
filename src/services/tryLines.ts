@@ -1054,8 +1054,9 @@ function freesSquareRead(w: LineWalk): { claim: TryClaim; at: number } | null {
  *  the best does (both clearly better, both winning): then a try below the
  *  playable bar is still viable (his "Qxh7 was a viable alternative"). */
 /** The expected-score gap (`winChance.wcGap`) under which two winning moves
- *  are one standing: +12 against a mate is ~0.01, +3.5 against +20 is ~0.2. */
-const DECIDED_GAP = 0.03;
+ *  are one standing: +7.4 against a mate (a bench read of QJ3YfBMrVls#45's
+ *  Nf5) is ~0.06, +3.5 against +20 ~0.2, +5 against a mate ~0.14. */
+const DECIDED_GAP = 0.07;
 /** Both moves leave the mover winning by the standing ladder's own bar. */
 const DECIDED_FLOOR_CP = 300;
 function verdictBand(cost: number, isBest: boolean, sameStanding = false, decided = false): 'best' | 'close' | 'playable' | 'viable' | 'worse' | 'bad' {
