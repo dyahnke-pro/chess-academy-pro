@@ -566,11 +566,13 @@ export function standingHitPins(fen: string): HitPin[] {
  *  is worth at least as much and the square is guarded. */
 function hasSafeStep(b: Chess, sq: Square, mover: Color): boolean {
   const unit = b.get(sq);
-  // A pawn's step is a structural choice the trick's line already weighs
-  // (6si_sctYAS0#116: a4 against b5, his own line), so only a piece escapes.
-  if (!unit || unit.color === mover || unit.type === 'p') return false;
+  if (!unit || unit.color === mover) return false;
   for (const x of b.moves({ verbose: true })) {
     if (x.from !== sq) continue;
+    // A pawn's push is a structural choice the trick's line already weighs
+    // (6si_sctYAS0#116: a4 against b5, his own line); a pawn escapes only by
+    // taking a piece (OMpuTbOzyoc#229: …b4 and a3 is met by …bxc3).
+    if (unit.type === 'p') { if (x.captured && x.captured !== 'p') return true; continue; }
     const b1 = new Chess(b.fen());
     b1.move(x);
     const hitters = b1.attackers(x.to, mover).map((s) => (b1.get(s) as { type: PieceSymbol }).type);

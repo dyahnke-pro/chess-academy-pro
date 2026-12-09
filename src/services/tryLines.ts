@@ -1056,6 +1056,8 @@ function freesSquareRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 /** The expected-score gap (`winChance.wcGap`) under which two winning moves
  *  are one standing: +12 against a mate is ~0.01, +3.5 against +20 is ~0.2. */
 const DECIDED_GAP = 0.03;
+/** Both moves leave the mover winning by the standing ladder's own bar. */
+const DECIDED_FLOOR_CP = 300;
 function verdictBand(cost: number, isBest: boolean, sameStanding = false, decided = false): 'best' | 'close' | 'playable' | 'viable' | 'worse' | 'bad' {
   if (isBest) return 'best';
   if (decided && cost >= PLAYABLE_CP) return 'viable';
@@ -1221,9 +1223,11 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     // the gap weighs almost nothing in expected score (QJ3YfBMrVls#45: Nf5 at
     // +12 next to Nh5's mate, depth 20) — a winning try is no "real mistake"
     // because the best mates sooner.
-    const decided = !!ts && !!bs && ts.ahead && bs.ahead && !!tryPrice && !!bestPrice
-      && (ts.band === 'winning' || ts.band === 'mate-for') && (bs.band === 'winning' || bs.band === 'mate-for')
-      && wcGap(bestPrice.moverCp, tryPrice.moverCp) < DECIDED_GAP;
+    // Read off the try's own line and the best's (a mate is ±MATE_CP), so a
+    // try the price pool does not hold is weighed too.
+    const tryCp = seatCp(read, mover);
+    const bestCp = seatCp(best, mover);
+    const decided = tryCp >= DECIDED_FLOOR_CP && bestCp >= DECIDED_FLOOR_CP && wcGap(bestCp, tryCp) < DECIDED_GAP;
     const sameStanding = decided || (!!ts && !!bs && ts.ahead && bs.ahead && ts.band === bs.band && ts.band !== 'level');
     if (own.length || lineFacts.length || cost < PLAYABLE_CP) push(m, { kind: 'verdict', band: verdictBand(cost, isBest, sameStanding, decided), cp: read.mate === null ? read.evaluation : null, mate: read.mate }, null, 0, read);
     // THE HOLE THAT DOES NOT MATTER: the engine's own pawn try (or one a

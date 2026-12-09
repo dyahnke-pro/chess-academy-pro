@@ -1263,7 +1263,12 @@ function exposedReason(fen: string, m: Move): WhyNotReason | null {
     // (OMpuTbOzyoc#229: …Nc6 and d5 — …Ne5, …Nc6 level with …Nbd7 and d5
     // half a pawn worse than O-O at depth 20): only a double attack, or a
     // piece with no safe square, makes the loose piece a reason.
-    if (hits <= 1 && steps(c, m.to, them)) continue;
+    // The other units it hits count only when they are loose or worth more
+    // than the hitter (QVw89_6fh2Y#24: Qf3 against …Ne4 also hits f7, which
+    // the rook and king guard).
+    const real = attacks(c, r.to).filter((t) => t !== m.to && c.get(t)?.color === m.color && c.get(t)?.type !== 'k' && !attacks(after, r.from).includes(t)
+      && (c.attackers(t, m.color).length === 0 || value(c.get(t)!.type) > value(r.piece))).length;
+    if (real === 0 && steps(c, m.to, them)) continue;
     const v = value(r.piece) - hits * 100;
     if (!best || v < best.v) best = { san: dotted(r.san, them), v };
   }
