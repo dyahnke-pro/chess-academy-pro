@@ -36,5 +36,65 @@
   "claim": "-",
   "status": "not-built",
   "why": "Tried: alsoGood already says Qe2 keeps the a-file shut where axb5 opens it; \"keeps White alert\" is a mood word with no board fact behind it."
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#32",
+  "idea": "The bishop on c4 controls a lot of squares.",
+  "fen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+  "readFen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+  "san": "Bc4",
+  "student": "w",
+  "computer": "computeMoveFundamentals",
+  "claim": "fighting for the center on d5, holding back the d-pawn, aiming at e6 — f7 sits right beside their king",
+  "note": "read on his analysis line (verified)"
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#246",
+  "idea": "Black can play e6 and give up the pawn, or a5 first to defend it, though that is iffy.",
+  "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+  "readFen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/1QNB1N2/PP3PPP/R1B1R1K1 b kq - 1 10",
+  "san": "a5",
+  "student": "w",
+  "computer": "moveJob",
+  "claim": "They play a5 — it adds one guard to their pawn on b4, which your queen attacks.",
+  "note": "read on his analysis line (verified)"
+ },
+ {
+  "video": "QJ3YfBMrVls",
+  "id": "QJ3YfBMrVls#105",
+  "idea": "h6 would stop the bishop reaching g5, but he says the bishop's development matters more.",
+  "fen": "r2q1rk1/pp2bppp/2n2n2/2pp3b/8/P1NP1N1P/BPP2PP1/R1BQ1RK1 w - - 1 11",
+  "readFen": "r2q1rk1/pp2bppp/2n2n2/2pp3b/8/P1NP1N1P/BPP2PP1/R1BQ1RK1 w - - 1 11",
+  "san": "Bg5",
+  "student": "w",
+  "computer": "computeMoveFundamentals",
+  "claim": "You play Bg5: it completes your development",
+  "note": "read on his analysis line (verified)"
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#224",
+  "idea": "Re8 is acceptable, but Black should have followed it with Nf8.",
+  "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+  "readFen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11",
+  "san": "Nf8",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Nf8 is the engine's own choice here, and the game stays about level.",
+  "note": "read on his analysis line (verified)"
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#208",
+  "idea": "Ne3 places the knights nicely.",
+  "fen": "3r1r2/4b1pk/p1p1qn1p/1Pp5/2N1P3/2NP3P/1PP1QPP1/R4RK1 b - - 0 19",
+  "readFen": "3r1r2/4b1pk/p3qn1p/1pp5/2N1P3/2NP3P/1PP1QPP1/R4RK1 w - - 0 20",
+  "san": "Ne3",
+  "student": "b",
+  "computer": "computeMoveFundamentals",
+  "claim": "They play Ne3 — it eyes d5, a square no pawn of yours can cover.",
+  "note": "read on his analysis line (verified)"
  }
 ]
