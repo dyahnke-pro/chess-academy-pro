@@ -283,8 +283,10 @@
     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
     "san": "e5",
     "student": "w",
-    "computer": "evalWords",
-    "claim": "This sacrifice is dubious: you are a piece for a pawn down, and the engine still has them better"
+    "computer": "engineJudgements",
+    "claim": "This sacrifice is dubious: you are a piece for a pawn down, and the engine still has them better",
+    "readFen": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+    "note": "The gold fen is the board after e5 (game ply 31); read from the board before it."
   },
   {
     "video": "OMpuTbOzyoc",
@@ -293,8 +295,10 @@
     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
     "san": "e5",
     "student": "w",
-    "computer": "evalWords",
-    "claim": "This sacrifice is dubious: you are a piece for a pawn down"
+    "computer": "engineJudgements",
+    "claim": "This sacrifice is dubious: you are a piece for a pawn down",
+    "readFen": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+    "note": "The gold fen is the board after e5 (game ply 31); read from the board before it."
   },
   {
     "video": "OMpuTbOzyoc",
@@ -303,8 +307,10 @@
     "fen": "3Q2k1/2r2p2/p3p3/1p6/3P4/P7/1P3PP1/4R1K1 b - - 1 29",
     "san": "Qd8+",
     "student": "w",
-    "computer": "evalWords",
-    "claim": "You have things under control"
+    "computer": "engineJudgements",
+    "claim": "You have things under control",
+    "readFen": "6k1/2r2p2/p3pQ2/1p6/3P4/P7/1P3PP1/4R1K1 w - - 0 29",
+    "note": "The gold fen is the board after Qd8+ (game ply 57); read from the board before it."
   },
   {
     "video": "OMpuTbOzyoc",
@@ -357,7 +363,7 @@
     "fen": "2rqr1k1/3n1p2/p3pb1p/1p6/8/P1NB1P1P/1P1Q1P2/2R1R1K1 b - - 0 19",
     "san": "Ne5",
     "student": "w",
-    "computer": "evalWords",
+    "computer": "engineJudgements",
     "claim": "your king on g1 is the problem"
   },
   {
@@ -797,7 +803,7 @@
     "fen": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
     "san": "exd6",
     "student": "w",
-    "computer": "evalWords",
+    "computer": "engineJudgements",
     "claim": "gives you excellent chances, yet checkmate is nowhere near"
   },
   {
@@ -885,7 +891,7 @@
     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
     "san": "Nxg5",
     "student": "w",
-    "computer": "evalWords",
+    "computer": "engineJudgements",
     "claim": "many good moves",
     "readFen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
     "note": "The gold fen is the board after …Nxg5 (game ply 38); read from the board before it, so the board after is the gold board (the choice judgement on the side to move)."
@@ -897,7 +903,7 @@
     "fen": "r1bqrnk1/1p3p1n/p1pp1b1Q/4p3/P3P3/3P1N1P/BPP1NPP1/R4RK1 w - - 3 15",
     "san": "Qh5",
     "student": "b",
-    "computer": "evalWords",
+    "computer": "engineJudgements",
     "claim": "wide choice of defensive options"
   },
   {
@@ -907,7 +913,7 @@
     "fen": "rnbq1rk1/ppp1bppp/3p1n2/4p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQ - 1 6",
     "san": "O-O",
     "student": "b",
-    "computer": "evalWords",
+    "computer": "engineJudgements",
     "claim": "does not really matter now"
   },
   {

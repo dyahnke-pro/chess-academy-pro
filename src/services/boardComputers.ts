@@ -376,7 +376,7 @@ import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
 import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab } from './evalWords';
-import { engineJudgements, choiceJudgement } from './engineJudgements';
+import { engineJudgements, choiceJudgement, type EngineJudgement } from './engineJudgements';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
@@ -1312,6 +1312,14 @@ export interface BoardContexts {
    *  it leaves, and whether the choice mattered at all — off the board's own
    *  MultiPV read (`before`, best first) and the read after the move. */
   evalWords: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[]; /** REQUIRED: the mover's earlier costs in this game (cp), null where unknown — the main mistake so far is relative. */ priorCostsCp: readonly number[] | null };
+  /** ENGINE JUDGEMENTS (`engineJudgements`, Builder b19): his plain judgement
+   *  words read off the engine's numbers — a sacrifice dubious or sound, a win
+   *  under control, the king that is the problem with material level, an attack
+   *  with no mate in it — and how much the choice matters on the board before
+   *  the move (the mover's) and after it (theirs): many good moves, a wide choice
+   *  of defensive options, which move does not matter, a dicey spot, the
+   *  straightforward win, a losing side that will not go quietly. */
+  engineJudgements: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[] };
   /** SQUARE READS (`squareReads`): what the move's square does for its piece
    *  (guards, a square taken from an own knight, a square cleared for the next
    *  piece, a rim square, the knight's next hop), what a pawn move leaves (a
@@ -7620,17 +7628,6 @@ export const BOARD_COMPUTERS = {
       const mover = sideToMove(w.fenBefore);
       const mine = mover === student;
       const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : dotted(w.san.replace(/[!?]+$/, ''), mover);
-      // HOW MUCH THE CHOICE MATTERS (Builder b19 r5), on the board before the
-      // move (the mover's choice) and after it (theirs): read first, off the
-      // MultiPV alone, so a board whose other reads are missing still says it.
-      for (const j of [choiceJudgement(w.fenBefore, before), choiceJudgement(fenAfter, after)]) {
-        if (!j || j.kind !== 'choice') continue;
-        const claim = `judge:${j.kind}:${j.verdict}:${j.side}`;
-        const on = j.side === mover ? w.fenBefore : fenAfter;
-        const text = renderEngineJudgement(j, student, on.split(' ').slice(0, 4).join(' '));
-        out.push(placedAs(fact({ key: `judgement~eval~44~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
-          seat: j.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: on }), 'eval', null));
-      }
       const { verdict: v, weight, standing: st } = evalWords(w.fenBefore, w.san, fenAfter, before, after, after[0] ? seatCp(after[0], mover) : null, priorCostsCp);
       if (v) {
         const piece = (() => { try { return new Chess(w.fenBefore).move(w.san).piece; } catch { return 'p'; } })();
@@ -7661,16 +7658,6 @@ export const BOARD_COMPUTERS = {
         const claim = `standing:${signedBand(studentCp)}`;
         out.push(placedAs(fact({ key: `standing~eval~42~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
-      }
-      // HIS PLAIN JUDGEMENTS (Builder b19 r3): the engine's score against the
-      // material count — a dubious or sound sacrifice, a win under control, a
-      // king that is the problem with material level. Read off the line after
-      // the move (the read every surface already makes).
-      for (const j of engineJudgements(w.fenBefore, w.san, after[0])) {
-        const text = renderEngineJudgement(j, student, fenAfter.split(' ').slice(0, 4).join(' '));
-        const claim = `judge:${j.kind}:${'verdict' in j ? j.verdict : ''}:${j.side}`;
-        out.push(placedAs(fact({ key: `judgement~eval~44~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: j.kind === 'king-problem' ? [j.king, ...j.shield] : j.kind === 'attack-no-mate' ? [j.king, ...j.attackers] : [], stakes: null,
-          seat: j.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
       }
       // DEVELOPMENT BEFORE THE PAWN (his "prioritize development over
       // grabbing pawns", "keeps developing as if no pressure exists").
@@ -7717,6 +7704,31 @@ export const BOARD_COMPUTERS = {
       return out;
     }),
     computer: 'evalWords',
+    kind: 'quality',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  engineJudgements: {
+    // HIS PLAIN JUDGEMENTS (Builder b19 r3–r6): the engine's score against the
+    // material count, and the spread of its lines before and after the move.
+    read: ({ words: w, student, before, after }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const fenAfter = boardAfter(w.fenBefore, w.san);
+      if (!fenAfter) return out;
+      const mover = sideToMove(w.fenBefore);
+      const key4 = (f: string): string => f.split(' ').slice(0, 4).join(' ');
+      const said: Array<{ j: EngineJudgement; on: string }> = [];
+      for (const j of [choiceJudgement(w.fenBefore, before), choiceJudgement(fenAfter, after)]) if (j) said.push({ j, on: j.side === mover ? w.fenBefore : fenAfter });
+      for (const j of engineJudgements(w.fenBefore, w.san, after[0])) said.push({ j, on: fenAfter });
+      for (const { j, on } of said) {
+        const claim = `judge:${j.kind}:${'verdict' in j ? j.verdict : ''}:${j.side}`;
+        const text = renderEngineJudgement(j, student, key4(on));
+        out.push(placedAs(fact({ key: `judgement~eval~44~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: j.kind === 'king-problem' ? [j.king, ...j.shield] : j.kind === 'attack-no-mate' ? [j.king, ...j.attackers] : [], stakes: null,
+          seat: j.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: on }), 'eval', null));
+      }
+      return out;
+    }),
+    computer: 'engineJudgements',
     kind: 'quality',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
