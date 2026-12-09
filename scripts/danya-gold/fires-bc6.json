@@ -119,48 +119,5 @@
   "student": "w",
   "computer": "whyNotMove",
   "claim": "on e3 …Ng4 hits it at once and f4 is covered by their bishop on d6"
- },
- {
-  "video": "25w0mYsx_Lk",
-  "id": "25w0mYsx_Lk#121",
-  "idea": "That is a weakening move, but at least White is not susceptible to f4.",
-  "fen": "r1b2rk1/ppp1qpb1/5n1p/4p1p1/2N1P3/2PB2B1/PP3PPP/R2Q1RK1 b - - 1 13",
-  "san": "Rd8",
-  "student": "w",
-  "computer": "breakNotReady",
-  "claim": "their pawns on e5 and g5 both cover"
- },
- {
-  "video": "358seoKegqA",
-  "id": "358seoKegqA#108",
-  "idea": "The fianchetto would solve the problem of some of White's king side weaknesses.",
-  "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
-  "san": "Nf6",
-  "readFen": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2QR1K1 b - - 2 16",
-  "student": "w",
-  "computer": "findColorComplexWeakness",
-  "claim": "a fianchetto covers them"
- },
- {
-  "video": "358seoKegqA",
-  "id": "358seoKegqA#27",
-  "idea": "That bishop also stops the knight from reaching a square and is not on a good square.",
-  "fen": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
-  "san": "c5",
-  "readFen": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
-  "student": "w",
-  "computer": "squareReads",
-  "claim": "their knight on b8 cannot use d7, where their own bishop stands"
- },
- {
-  "video": "AtNlFBWBWPw",
-  "id": "AtNlFBWBWPw#275",
-  "idea": "The Pirc is the sister opening of the Modern, built on the same d6 idea.",
-  "fen": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-  "san": "d6",
-  "readFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
-  "student": "w",
-  "computer": "openingAnnouncementForGame",
-  "claim": "Pirc Defense"
  }
 ]
