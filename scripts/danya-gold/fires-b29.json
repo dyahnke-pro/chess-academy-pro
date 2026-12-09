@@ -169,6 +169,16 @@
  },
  {
   "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#137",
+  "idea": "The knight is already lost, so it can ruin White's structure.",
+  "fen": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 b - - 0 21",
+  "san": "Nf3+",
+  "student": "w",
+  "computer": "desperadoAt",
+  "claim": "Taking it back with gxf3 doubles your pawns"
+ },
+ {
+  "video": "OMpuTbOzyoc",
   "id": "OMpuTbOzyoc#153",
   "idea": "He likes Be4, and thinks Bb4 might be the strongest.",
   "fen": "2rqrnk1/1b3p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 b - - 0 22",
@@ -200,6 +210,17 @@
   "readFen": "3qr1k1/2r2p2/p3pn1Q/1p4P1/3P4/P7/1P3PP1/2R1R1K1 w - - 0 26",
   "computer": "situationLesson",
   "claim": "Qg7 mate is threatened, and the only way to stop it is to give up the queen (…Qxf6)"
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#167",
+  "idea": "Once the knight reaches f6, Black cannot stop the lobster idea and the game is over.",
+  "fen": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+  "san": "Nxe4",
+  "student": "w",
+  "readFen": "3qrnk1/2r2p2/p3p2Q/1p4P1/3Pb3/P1N5/1P3PP1/2R1R1K1 w - - 0 24",
+  "computer": "situationLesson",
+  "claim": "Once your knight from e4 reaches f6 (Nf6), the only answer is to give up the queen, and the game is over"
  },
  {
   "video": "OMpuTbOzyoc",
@@ -333,6 +354,28 @@
  },
  {
   "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#76",
+  "idea": "Black should play b5 and then push a4.",
+  "fen": "r4rk1/3bpp1p/3p2p1/pppP4/8/1P2PN2/2BK1PPP/R7 w - - 0 19",
+  "san": "b5",
+  "student": "b",
+  "readFen": "r4rk1/1p1bpp1p/3p2p1/p1pP4/8/1P2PN2/2BK1PPP/R7 b - - 1 18",
+  "computer": "moveOrder",
+  "claim": "…b5 has to come first: it makes a4 safe for your pawn. …a4 straight away would lose it to bxa4"
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#81",
+  "idea": "Bb5 trades off White's knight, which lets Black's pawn inch forward.",
+  "fen": "rr4k1/4pp1p/3p2p1/1bpP4/p1N5/4P3/2B1KPPP/R7 w - - 4 23",
+  "san": "Bb5",
+  "student": "b",
+  "readFen": "rr4k1/3bpp1p/3p2p1/2pP4/p1N5/4P3/2B1KPPP/R7 b - - 3 22",
+  "computer": "moveOrder",
+  "claim": "…Bb5 has to come first: it makes a3 safe for your pawn. …a3 straight away would lose it to Nxa3"
+ },
+ {
+  "video": "QVw89_6fh2Y",
   "id": "QVw89_6fh2Y#88",
   "idea": "If the bishop moves again, the pawn goes to a2.",
   "fen": "r5k1/4pp1p/3p2p1/2pP4/1r6/p3PK2/B4PPP/R7 b - - 3 26",
@@ -391,6 +434,16 @@
   "claim": "-",
   "status": "not-built",
   "why": "Book theory absent from our DB: he speaks of the main-line King's Indian, but this board (a b3/e3 setup) has no master game in our table, so \"e5 very common, c5 dubious\" cannot be computed here. book-compare says such shares wherever the table has the board."
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#154",
+  "idea": "Desperado the queen first, then take White's queen: a classic trick.",
+  "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n1R1KPPP/3Q3R b - - 1 14",
+  "san": "Qxb3",
+  "student": "b",
+  "computer": "desperadoAt",
+  "claim": "instead of simply retreating it takes a pawn first: Qxb3. Then Nc3+ hits the king and the queen"
  },
  {
   "video": "QVw89_6fh2Y",

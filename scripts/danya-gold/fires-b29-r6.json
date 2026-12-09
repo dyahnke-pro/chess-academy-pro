@@ -19,5 +19,25 @@
   "student": "w",
   "computer": "moveOrder",
   "claim": "The order matters: Rc1 before Nd4. Nd4 at once would have met …Bg6"
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#77",
+  "idea": "Think about the correct approach after Nb4, before playing Bxb6.",
+  "fen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+  "san": "Nb4",
+  "student": "w",
+  "computer": "moveOrder",
+  "claim": "a3 first — Bxb6 straight away would run into …cxb6"
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#169",
+  "idea": "Something else has to come first before the knight can reach c6.",
+  "fen": "r7/3rn1pp/3pk3/1p2p3/1B2P3/1P5P/5PP1/2RR2K1 w - - 4 27",
+  "san": "f3",
+  "student": "b",
+  "computer": "moveOrder",
+  "claim": "…Ra6 has to come first: it makes c6 safe for your knight. …Nc6 straight away would lose it to Rxc6"
  }
 ]
