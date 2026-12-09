@@ -126,7 +126,10 @@ export type SituationLesson =
    *  (KAH #12, Lkxw #10/#14/#25/#19). */
   | { id: 'gambit'; gambiteer: Color; pawns: number; devLead: number; leaderHome: PieceAt[]; gambiteerCastled: boolean; leaderKingCentre: boolean }
   /** The queens are off by move 14 with most minors still on: the sharp, tactical play has left the game (KAH #94/#95). */
-  | { id: 'queens-off-early'; move: number; minors: number };
+  | { id: 'queens-off-early'; move: number; minors: number }
+  /** Moves 4–12, queens on, no pawn can take anything: one side holds two centre pawns on its fourth rank and the
+   *  other has kept every pawn on its second or third rank — a slow setup; development is not a race (MMEL #121/#125). */
+  | { id: 'slow-setup'; owner: Color; centre: Square[]; idle: PieceAt[] };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
@@ -1134,6 +1137,28 @@ function queensOffEarlyLesson(c: Chess): SituationLesson | null {
   return { id: 'queens-off-early', move, minors };
 }
 
+/** A slow setup against a big centre: moves 4–12, queens on, no pawn
+ *  capture on the board for either side; the owner has two pawns on the
+ *  d/e/c/f files on its fourth rank and the other side has every pawn still
+ *  on its own second or third rank. */
+function slowSetupLesson(c: Chess): SituationLesson | null {
+  const move = Number(c.fen().split(' ')[5] ?? 99);
+  if (move < 4 || move > 12 || queensOff(c)) return null;
+  const pawnCaptures = (col: Color): boolean => new Chess(sideToMoveAs(c.fen(), col) ?? c.fen()).moves({ verbose: true }).some((m) => m.piece === 'p' && !!m.captured);
+  if (pawnCaptures('w') || pawnCaptures('b')) return null;
+  for (const owner of ['w', 'b'] as const) {
+    const foe = other(owner);
+    const rel = (col: Color, sq: string): number => (col === 'w' ? rankOf(sq) : 7 - rankOf(sq));
+    const centre = pieces(c, owner).filter((p) => p.piece === 'p' && 'cdef'.includes(p.square[0]) && rel(owner, p.square) === 3).map((p) => p.square);
+    if (centre.length < 2) continue;
+    const theirs = pieces(c, foe).filter((p) => p.piece === 'p');
+    if (!theirs.length || theirs.some((p) => rel(foe, p.square) > 2)) continue;
+    const idle = pieces(c, owner).filter((p) => (p.piece === 'n' || p.piece === 'b') && MINOR_HOME[owner].includes(p.square));
+    return { id: 'slow-setup', owner, centre, idle };
+  }
+  return null;
+}
+
 /** Every lesson the board after `san` teaches, in table order. */
 export function situationLessons(fenBefore: string, san: string): SituationLesson[] {
   let c: Chess;
@@ -1180,6 +1205,7 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => minorKickLesson(c)));
   add(guard(() => gambitLesson(fenBefore, san, c)));
   add(guard(() => queensOffEarlyLesson(c)));
+  add(guard(() => slowSetupLesson(c)));
   return out;
 }
 
@@ -1227,5 +1253,6 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'minor-kick': return [l.minor.square, l.pawn];
     case 'gambit': return l.leaderHome.map((p) => p.square);
     case 'queens-off-early': return [];
+    case 'slow-setup': return [...l.centre, ...l.idle.map((p) => p.square)];
   }
 }

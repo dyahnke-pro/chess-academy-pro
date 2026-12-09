@@ -5447,6 +5447,15 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `With the queens gone this early, the game turns quiet: good for a player who wanted calm, uncomfortable for one who chose the opening to attack.`,
       ], k);
     }
+    case 'slow-setup': {
+      // gaps-r6 (MMEL #121/#125): against a slow setup development is not a race.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const idle = l.idle.length ? ` ${Poss(l.owner)} ${andList(l.idle.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`))} still ${l.idle.length === 1 ? 'needs' : 'need'} a square.` : '';
+      return rotateStem([
+        `${Poss(foe)} pawns have not crossed their third rank and nothing is in contact, so development is not a race here: no quick win is on offer, and patience pays. Bring the pieces out to good squares behind ${poss(l.owner)} pawns on ${andList([...l.centre])}.${idle}`,
+        `Nothing is in contact yet: ${poss(foe)} setup sits back while ${poss(l.owner)} pawns hold ${andList([...l.centre])}. With no pawn able to take anything, there is no hurry; develop calmly rather than look for a win in a few moves.${idle}`,
+      ], k);
+    }
     case 'queen-vs-pawn': {
       const pawnWords = `${l.fileWord === 'centre' ? 'a centre' : `a ${l.fileWord}`} pawn`;
       if (!l.alone) {
