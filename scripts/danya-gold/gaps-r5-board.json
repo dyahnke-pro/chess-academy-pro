@@ -1,0 +1,1520 @@
+[
+ {
+  "id": "Dj_hLEdDpAg#5",
+  "kind": "evaluation",
+  "idea": "Says he likes the Nc6 reply.",
+  "fen": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 3",
+  "pairs": [
+   [
+    "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "c3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#39",
+  "kind": "piece-square",
+  "idea": "Calls the link between Black's queen and White's bishop an x-ray, though not a true one.",
+  "fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+  "pairs": [
+   [
+    "r3kbnr/pp2pppp/2q5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 7",
+    "d4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#46",
+  "kind": "king-safety",
+  "idea": "Black's kingside is undeveloped while White has already castled.",
+  "fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+  "pairs": [
+   [
+    "r3kbnr/pp2pppp/2q5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 7",
+    "d4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#47",
+  "kind": "weakness",
+  "idea": "If White quickly gets a rook to the c-file, Black loses time moving the queen again.",
+  "fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+  "pairs": [
+   [
+    "r3kbnr/pp2pppp/2q5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 7",
+    "d4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#64",
+  "kind": "weakness",
+  "idea": "After that, White ends up tremendously weakened.",
+  "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+  "pairs": [
+   [
+    "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 w kq - 4 10",
+    "Nbd2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#77",
+  "kind": "king-safety",
+  "idea": "Castling kingside is also fine.",
+  "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+  "pairs": [
+   [
+    "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+    "O-O"
+   ],
+   [
+    "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/R2Q1RK1 w kq - 1 12",
+    "Rc1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#136",
+  "kind": "move-purpose",
+  "idea": "Bxf3 wrecks White's pawn structure.",
+  "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+  "pairs": [
+   [
+    "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1Bb1P/R3RPP1/3Q1NK1 w - - 0 21",
+    "gxf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#153",
+  "kind": "move-only",
+  "idea": "Notes the knight has moved away from f1.",
+  "fen": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 b - - 2 22",
+  "pairs": [
+   [
+    "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 b - - 2 22",
+    "Nxg3"
+   ],
+   [
+    "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BP1P/R3RP2/3Q1NK1 w - - 1 22",
+    "Ng3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#154",
+  "kind": "king-safety",
+  "idea": "Notes that the king and queen are now aligned on the first rank.",
+  "fen": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 b - - 2 22",
+  "pairs": [
+   [
+    "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BP1P/R3RP2/3Q1NK1 w - - 1 22",
+    "Ng3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#205",
+  "kind": "trade",
+  "idea": "Says you trade queens.",
+  "fen": "r1b1kbnr/pp3ppp/2n5/3qP3/8/5N2/PP3PPP/RNBQKB1R b KQkq - 0 7",
+  "pairs": [
+   [
+    "r1b1kbnr/pp3ppp/2n5/3qP3/8/5N2/PP3PPP/RNBQKB1R b KQkq - 0 7",
+    "Qxd1+"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#209",
+  "kind": "king-safety",
+  "idea": "White's king is weak, and Black is about to castle queenside.",
+  "fen": "r3kbnr/pp3ppp/2n5/4P3/6b1/5N2/PP3PPP/RNBK1B1R w kq - 1 9",
+  "pairs": [
+   [
+    "r3kbnr/pp3ppp/2n5/4P3/6b1/5N2/PP3PPP/RNBK1B1R w kq - 1 9",
+    "Nd2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#214",
+  "kind": "trade",
+  "idea": "Expects trades to follow.",
+  "fen": "r1b1k1nr/pp3ppp/2n5/3qp3/1b1P4/2N2N2/PP1B1PPP/R2QKB1R b KQkq - 3 8",
+  "pairs": [
+   [
+    "r1b1k1nr/pp3ppp/2n5/3qp3/1b1P4/2N2N2/PP1B1PPP/R2QKB1R b KQkq - 3 8",
+    "Bxc3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#235",
+  "kind": "king-safety",
+  "idea": "Black could castle queenside here.",
+  "fen": "r3k2r/pp2bppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 w kq - 6 11",
+  "pairs": [
+   [
+    "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+    "Be7"
+   ],
+   [
+    "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+    "O-O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#237",
+  "kind": "king-safety",
+  "idea": "White's king is very vulnerable, and the pawn structure is weak.",
+  "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+  "pairs": [
+   [
+    "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/R2Q1RK1 w kq - 1 12",
+    "Rc1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#241",
+  "kind": "piece-square",
+  "idea": "The rook on a1 has very few squares, even once the minors are out.",
+  "fen": "r3k2r/pp3ppp/2q1p3/3pPn1b/2pP4/bPP1BN1P/P2N1PP1/2RQ1RK1 w kq - 1 14",
+  "pairs": [
+   [
+    "r3k2r/pp3ppp/2q1p3/3pPn1b/2pP4/bPP1BN1P/P2N1PP1/2RQ1RK1 w kq - 1 14",
+    "Rc2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#245",
+  "kind": "opening-name",
+  "idea": "He names a variation with Bb4, though the transcript garbles the name.",
+  "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+  "pairs": [
+   [
+    "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p2PNP/R6K/1r6 b - - 0 35",
+    "c2"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#262",
+  "kind": "plan",
+  "idea": "Rab8 puts the rook on an open file.",
+  "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+  "pairs": [
+   [
+    "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+    "Rb8"
+   ],
+   [
+    "r3k2r/p3bppp/2q1p3/1p1pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 w kq - 0 14",
+    "a4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#301",
+  "kind": "king-safety",
+  "idea": "Black could simply castle here.",
+  "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/2P1BN1P/PP1N1PP1/2RQ1RK1 w kq - 0 13",
+  "pairs": [
+   [
+    "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+    "c4"
+   ],
+   [
+    "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+    "O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#304",
+  "kind": "why-not-move",
+  "idea": "Rc2 followed by Rb3 gets to the same place, so that route is no better.",
+  "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+  "pairs": [
+   [
+    "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/R2Q1RK1 w kq - 1 12",
+    "Rc1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#307",
+  "kind": "why-not-move",
+  "idea": "cxb3 allows axb5 and an opportunity to trade queens, which he did not want to allow.",
+  "fen": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BP1P/R3RP2/3Q1NK1 w - - 1 22",
+  "pairs": [
+   [
+    "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+    "Rb3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#313",
+  "kind": "weakness",
+  "idea": "In this pawn structure the queenside pawns get attacked, and he has lost many games this way.",
+  "fen": "r2qkbnr/pp1bpppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+  "pairs": [
+   [
+    "r2qkbnr/pp1bpppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+    "h3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#317",
+  "kind": "why-not-move",
+  "idea": "Taking on c4 was a mistake; the better answer was Be3 followed by Bc5, which would paralyse Black.",
+  "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+  "pairs": [
+   [
+    "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p2PNP/R6K/1r6 b - - 0 35",
+    "c2"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "Dj_hLEdDpAg#319",
+  "kind": "why-not-move",
+  "idea": "His own c4 was meant to get rid of the weak pawns, but it is not good.",
+  "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+  "pairs": [
+   [
+    "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p2PNP/R6K/1r6 b - - 0 35",
+    "c2"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "HvrXmUORIcQ#11",
+  "kind": "king-safety",
+  "idea": "The ideal recovery is to castle by hand rather than by the normal move.",
+  "fen": "rnbq1bnr/ppp1kppp/4p3/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R b KQ - 2 4",
+  "pairs": [
+   [
+    "rnbq1bnr/ppp1kppp/4p3/3p4/2PP4/4P3/PP3PPP/RNBQKBNR w KQ - 1 4",
+    "Nf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "HvrXmUORIcQ#28",
+  "kind": "weakness",
+  "idea": "Black's pawn construction looks pretty but is flimsy and must be broken up.",
+  "fen": "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 10",
+  "pairs": [
+   [
+    "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P2/2N1P3/PP2B1PP/R1BQ1RK1 w - - 5 10",
+    "h4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "HvrXmUORIcQ#36",
+  "kind": "threat-answered",
+  "idea": "If White captures hxg6, Black just recaptures with the h-pawn.",
+  "fen": "rnbqr1k1/pp3pbp/4pnp1/2ppN2P/2PP1P2/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 11",
+  "pairs": [
+   [
+    "rnbqr1k1/pp3pbp/4pnp1/2ppN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 w - - 0 11",
+    "h5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "HvrXmUORIcQ#60",
+  "kind": "move-purpose",
+  "idea": "Qd6 is the answer by elimination.",
+  "fen": "r1b1r1k1/pp3pb1/2nqpnp1/4N3/2BP1P2/3Q4/PP2N1P1/R1B2RK1 b - - 4 16",
+  "pairs": [
+   [
+    "r1b1r1k1/pp3pb1/2nqpnp1/4N3/2BP1P2/8/PP2N1P1/R1BQ1RK1 w - - 3 16",
+    "Qd3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "HvrXmUORIcQ#61",
+  "kind": "why-not-move",
+  "idea": "Qb6 is ruled out, since it blocks the b-pawn.",
+  "fen": "r1b1r1k1/pp3pb1/2nqpnp1/4N3/2BP1P2/3Q4/PP2N1P1/R1B2RK1 b - - 4 16",
+  "pairs": [
+   [
+    "r1b1r1k1/pp3pb1/2nqpnp1/4N3/2BP1P2/8/PP2N1P1/R1BQ1RK1 w - - 3 16",
+    "Qd3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "HvrXmUORIcQ#68",
+  "kind": "move-purpose",
+  "idea": "He says Qd3 is a good move for White.",
+  "fen": "r1b1r1k1/pp3pb1/3qpnp1/4N3/1nBP1P2/3Q4/PP2N1P1/R1B2RK1 w - - 5 17",
+  "pairs": [
+   [
+    "r1b1r1k1/pp3pb1/2nqpnp1/4N3/2BP1P2/3Q4/PP2N1P1/R1B2RK1 b - - 4 16",
+    "Nb4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "HvrXmUORIcQ#131",
+  "kind": "tactic-missed",
+  "idea": "A rook idea on h8 with a check looks dangerous, but Kf8 answers it, so it fails.",
+  "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+  "pairs": [
+   [
+    "4r1k1/pb3pb1/4p1N1/1p1q4/3PnPQ1/4B2R/PPr1N1P1/R5K1 b - - 0 25",
+    "Nf6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "HvrXmUORIcQ#146",
+  "kind": "why-not-move",
+  "idea": "He refers to Kf1 as the alternative White did not choose.",
+  "fen": "4r1k1/pb3pb1/4pnN1/1p6/3P1P2/2N1B2R/PP4q1/R5K1 w - - 0 28",
+  "pairs": [
+   [
+    "4r1k1/pb3pb1/4pnN1/1p1q4/3P1P2/2N1B2R/PP4Q1/R5K1 b - - 0 27",
+    "Qxg2#"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "HvrXmUORIcQ#153",
+  "kind": "plan",
+  "idea": "Here he would probably have played Nbd7 and then walked the king out.",
+  "fen": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+  "pairs": [
+   [
+    "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+    "Nxe2"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "HvrXmUORIcQ#154",
+  "kind": "plan",
+  "idea": "Black plays c5 immediately to contest the centre, then trades everything and plays Nc6 to pound the centre.",
+  "fen": "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+  "pairs": [
+   [
+    "4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29",
+    "Nxe2"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "HvrXmUORIcQ#160",
+  "kind": "threat-made",
+  "idea": "b3 is how White would stop manual castling in this specific position.",
+  "fen": "1r2r1k1/pb3Bb1/3q2p1/1p2Np2/1n1Pn3/4B2Q/PP2N1P1/R4RK1 b - - 0 22",
+  "pairs": [
+   [
+    "1r2r1k1/pb3Bb1/3q2p1/1p2Np2/1n1Pn3/4B2Q/PP2N1P1/R4RK1 b - - 0 22",
+    "Kf8"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "HvrXmUORIcQ#162",
+  "kind": "plan",
+  "idea": "White is about to play b3 here.",
+  "fen": "rnbq3r/ppp1kpbp/4pnp1/3p4/2PP4/1PN1PN2/P4PPP/R1BQKB1R w KQ - 1 7",
+  "pairs": [
+   [
+    "rnbq3r/ppp1kpbp/4pnp1/3p4/2PP4/1PN1PN2/P4PPP/R1BQKB1R w KQ - 1 7",
+    "Bd3"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "HvrXmUORIcQ#163",
+  "kind": "plan",
+  "idea": "Black then develops the bishop to g7.",
+  "fen": "rnbq3r/ppp1kpbp/4pnp1/3p4/2PP4/1PN1PN2/P4PPP/R1BQKB1R w KQ - 1 7",
+  "pairs": [
+   [
+    "rnbq3r/ppp1kpbp/4pnp1/3p4/2PP4/1PN1PN2/P4PPP/R1BQKB1R w KQ - 1 7",
+    "Bd3"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "HvrXmUORIcQ#168",
+  "kind": "king-safety",
+  "idea": "The real battle revolves around whether each side can castle by hand.",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "pairs": [
+   [
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "e4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#86",
+  "kind": "threat-made",
+  "idea": "Nd6 is a threat he says the opponent has to watch.",
+  "fen": "5rk1/ppp1nppp/3b1r2/8/3PN2q/2P5/PP2QPB1/R3R1K1 b - - 5 22",
+  "pairs": [
+   [
+    "5rk1/ppp1nppp/3b1r2/8/3P3q/2P5/PP1NQPB1/R3R1K1 w - - 4 22",
+    "Ne4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#102",
+  "kind": "evaluation",
+  "idea": "Black's last move, Re6, is a terrible move.",
+  "fen": "5rk1/ppp2ppp/4r3/3n4/3PN2q/2P2Q2/PP3PB1/R3R1K1 b - - 4 25",
+  "pairs": [
+   [
+    "5rk1/ppp2ppp/4r3/3n4/3PN2q/2P5/PP2QPB1/R3R1K1 w - - 3 25",
+    "Qf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#145",
+  "kind": "endgame-technique",
+  "idea": "The rook behind the pawn, as in an endgame, is the setup; then push.",
+  "fen": "5rk1/p4pp1/7p/2P5/8/2Q5/1q3PB1/2R3K1 b - - 2 38",
+  "pairs": [
+   [
+    "5rk1/p4pp1/7p/2P5/8/6Q1/1q3PB1/2R3K1 w - - 1 38",
+    "Qc3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#175",
+  "kind": "move-purpose",
+  "idea": "Bd3 is a forcing move.",
+  "fen": "2R5/p5pk/7p/5r2/8/3Q4/5P2/6K1 b - - 2 46",
+  "pairs": [
+   [
+    "2R5/p5pk/7p/5r2/8/6Q1/5P2/6K1 w - - 1 46",
+    "Qd3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#180",
+  "kind": "move-only",
+  "idea": "He notes that Black takes the new queen.",
+  "fen": "5R2/p5p1/6k1/5r1p/8/3Q4/5P2/6K1 w - - 0 48",
+  "pairs": [
+   [
+    "5R2/p5p1/6kp/5r2/8/3Q4/5P2/6K1 b - - 4 47",
+    "h5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#223",
+  "kind": "tactic-found",
+  "idea": "Nxd4, and if Qxd4, a discovered check wins the queen, a common trick.",
+  "fen": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+  "pairs": [
+   [
+    "rn1q1rk1/ppp2ppp/3bbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 b - - 4 8",
+    "Nc6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#225",
+  "kind": "decision-weight",
+  "idea": "Taking on b7 is possible, but the centre is gone and the knight is strong.",
+  "fen": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+  "pairs": [
+   [
+    "rn1q1rk1/ppp2ppp/3bbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 b - - 4 8",
+    "Nc6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#229",
+  "kind": "move-purpose",
+  "idea": "Bg4 threatens captures and necessitates c3.",
+  "fen": "r2q1rk1/ppp2pp1/2nbbn1p/8/3P4/2P2N2/PP2BPPP/RNBQ1RK1 w - - 0 10",
+  "pairs": [
+   [
+    "r2q1rk1/ppp2pp1/2nbbn1p/8/3P4/2P2N2/PP2BPPP/RNBQ1RK1 w - - 0 10",
+    "Nbd2"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#231",
+  "kind": "piece-square",
+  "idea": "F4 is covered and D2 is a terrible square for the bishop, so E3 is passive and risks Ng4.",
+  "fen": "r2q1rk1/ppp2pp1/2nbbn1p/8/3P4/2P2N2/PP2BPPP/RNBQ1RK1 w - - 0 10",
+  "pairs": [
+   [
+    "r2q1rk1/ppp2pp1/2nbbn1p/8/3P4/2P2N2/PP2BPPP/RNBQ1RK1 w - - 0 10",
+    "Nbd2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#234",
+  "kind": "piece-square",
+  "idea": "Giving away the dark-squared bishop gives Black uncontested control of the dark squares.",
+  "fen": "r4rk1/pppq1p1p/2nb1p2/8/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 0 12",
+  "pairs": [
+   [
+    "r4rk1/pppq1p1p/2nb1p2/8/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 0 12",
+    "Re1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#236",
+  "kind": "move-purpose",
+  "idea": "Nh4 is an interesting move he missed, and he calls it very instructive.",
+  "fen": "r4rk1/pppq1p1p/2nb1p2/8/3P2bN/2P5/PP2BPPP/RN1Q1RK1 b - - 1 12",
+  "pairs": [
+   [
+    "r4rk1/pppq1p1p/2nb1p2/8/3P2bN/2P5/PP2BPPP/RN1Q1RK1 b - - 1 12",
+    "f5"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#237",
+  "kind": "decision-weight",
+  "idea": "Nh4 offers a bishop trade in a particular way, and he asks why that helps White.",
+  "fen": "r4rk1/pppq1p1p/2nb1p2/8/3P2bN/2P5/PP2BPPP/RN1Q1RK1 b - - 1 12",
+  "pairs": [
+   [
+    "r4rk1/pppq1p1p/2nb1p2/8/3P2bN/2P5/PP2BPPP/RN1Q1RK1 b - - 1 12",
+    "f5"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#240",
+  "kind": "piece-square",
+  "idea": "Getting rid of Black's light-squared bishop reduces the attack down the g-file.",
+  "fen": "r4r1k/pppq1p1p/2nb1p2/8/3P3N/2P2Q2/PP3PPP/RN3RK1 b - - 2 14",
+  "pairs": [
+   [
+    "r4r1k/pppq1p1p/2nb1p2/8/3P3N/2P2Q2/PP3PPP/RN3RK1 b - - 2 14",
+    "f5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#245",
+  "kind": "tactic-found",
+  "idea": "Bf6 looks dumb because Qxf6 answers it.",
+  "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+  "pairs": [
+   [
+    "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+    "c6"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#246",
+  "kind": "tactic-found",
+  "idea": "Bf6 forces gxf6, which is not the end of the world for Black.",
+  "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+  "pairs": [
+   [
+    "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+    "c6"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#248",
+  "kind": "plan",
+  "idea": "Now it is time for Nh4, and Black declines the trade.",
+  "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+  "pairs": [
+   [
+    "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+    "c6"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#249",
+  "kind": "tactic-found",
+  "idea": "Nf5 becomes a huge problem for Black, though he is not sure this is good.",
+  "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+  "pairs": [
+   [
+    "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+    "c6"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#251",
+  "kind": "tactic-found",
+  "idea": "Bh7+ and Qc2+ win the pawn back.",
+  "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+  "pairs": [
+   [
+    "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+    "c6"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#253",
+  "kind": "evaluation",
+  "idea": "He says Black blunders again with the rook move to h8.",
+  "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+  "pairs": [
+   [
+    "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+    "c6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#255",
+  "kind": "tactic-found",
+  "idea": "Nf5 check does not work, and Bxf5 is the answer.",
+  "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+  "pairs": [
+   [
+    "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+    "Bf5"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#260",
+  "kind": "move-purpose",
+  "idea": "If Be2, we recapture, and the rook defends the pawn.",
+  "fen": "5rk1/pppq1ppp/2n2r2/4b3/3P2B1/2P5/PP1N1PPP/R2QR1K1 b - - 0 15",
+  "pairs": [
+   [
+    "5rk1/pppq1ppp/2n2r2/4b3/3P2B1/2P5/PP1N1PPP/R2QR1K1 b - - 0 15",
+    "Bxh2+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#265",
+  "kind": "piece-square",
+  "idea": "He points out the standoff between the queens.",
+  "fen": "5rk1/pppq1ppp/3b1r2/4P3/8/2P5/PP1NRPPP/R2Q2K1 b - - 0 16",
+  "pairs": [
+   [
+    "5rk1/pppq1ppp/3b1r2/4P3/8/2P5/PP1NRPPP/R2Q2K1 b - - 0 16",
+    "Bxe5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#282",
+  "kind": "move-purpose",
+  "idea": "Ng5 to force a rook trade, but Nh5 attacks the queen.",
+  "fen": "5rk1/ppp1nppp/4r3/8/3PN2q/2P5/PP2QPB1/R3R1K1 b - - 2 24",
+  "pairs": [
+   [
+    "5rk1/ppp1nppp/3Nr3/8/3P3q/2P5/PP2QPB1/R3R1K1 w - - 1 24",
+    "Ne4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#302",
+  "kind": "plan",
+  "idea": "Qg3 is the move that makes the magic happen, because Black is helpless.",
+  "fen": "5rk1/p4pp1/7p/2P5/8/2Q5/1q3PB1/2R3K1 b - - 2 38",
+  "pairs": [
+   [
+    "5rk1/p4pp1/7p/2P5/8/6Q1/1q3PB1/2R3K1 w - - 1 38",
+    "Qc3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "INCkZzSMk98#312",
+  "kind": "plan",
+  "idea": "Nh4 is a very instructive move, and interesting ideas come with it.",
+  "fen": "5rk1/pppq1ppp/2nbrn2/6Bb/2NP4/2P2N1P/PP2BPP1/R2QR1K1 b - - 2 14",
+  "pairs": [
+   [
+    "5rk1/pppq1ppp/2nbrn2/6Bb/2NP4/2P2N1P/PP2BPP1/R2QR1K1 b - - 2 14",
+    "Rfe8"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "J4WzTSR3hmo#35",
+  "kind": "king-safety",
+  "idea": "A king kept in the centre is hard to hit, so if it escapes to the kingside the attack becomes much harder to set up.",
+  "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+  "pairs": [
+   [
+    "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+    "Nb4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "J4WzTSR3hmo#40",
+  "kind": "weakness",
+  "idea": "The light squares weakened by b6 are where his light-squared bishop pressures.",
+  "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 2 9",
+  "pairs": [
+   [
+    "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "Bb5+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "J4WzTSR3hmo#41",
+  "kind": "weakness",
+  "idea": "Black's b6 creates holes all over the queenside, so the light bishop is worth keeping.",
+  "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+  "pairs": [
+   [
+    "r1bqkb1r/p1p2pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 2 9",
+    "Bd7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#13",
+  "kind": "move-purpose",
+  "idea": "If he takes here, he expects the reply Bd4, so he must be careful.",
+  "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+  "pairs": [
+   [
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "d4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#14",
+  "kind": "threat-made",
+  "idea": "He expects the opponent's next moves to be Nc4 and then Qb3.",
+  "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+  "pairs": [
+   [
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "d4"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#19",
+  "kind": "why-not-move",
+  "idea": "He asks why he did not play Qd2, and now regrets not playing it.",
+  "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+  "pairs": [
+   [
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "d4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#27",
+  "kind": "weakness",
+  "idea": "He says his queen is tied down and the problem is that it is stuck.",
+  "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+  "pairs": [
+   [
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "d4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#43",
+  "kind": "tactic-missed",
+  "idea": "He says this is where he could have broken out.",
+  "fen": "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R b KQkq - 2 5",
+  "pairs": [
+   [
+    "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/2N1P3/PPP2PPP/R2QKBNR w KQkq - 1 5",
+    "Nf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#50",
+  "kind": "tactic-missed",
+  "idea": "He says he missed a move he calls 'tricky1', and mentions Knight C7.",
+  "fen": "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R b KQkq - 2 5",
+  "pairs": [
+   [
+    "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/2N1P3/PPP2PPP/R2QKBNR w KQkq - 1 5",
+    "Nf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#51",
+  "kind": "piece-square",
+  "idea": "He says at least his knight got centralized.",
+  "fen": "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R b KQkq - 2 5",
+  "pairs": [
+   [
+    "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/2N1P3/PPP2PPP/R2QKBNR w KQkq - 1 5",
+    "Nf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#55",
+  "kind": "endgame-technique",
+  "idea": "He notes stalemate is a concern in this minor-piece ending.",
+  "fen": "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R b KQkq - 2 5",
+  "pairs": [
+   [
+    "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/2N1P3/PPP2PPP/R2QKBNR w KQkq - 1 5",
+    "Nf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#56",
+  "kind": "move-purpose",
+  "idea": "He explains that putting the knight on f5 was his idea.",
+  "fen": "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R b KQkq - 2 5",
+  "pairs": [
+   [
+    "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/2N1P3/PPP2PPP/R2QKBNR w KQkq - 1 5",
+    "Nf3"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#57",
+  "kind": "tactic-missed",
+  "idea": "He says he managed to blunder.",
+  "fen": "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R b KQkq - 2 5",
+  "pairs": [
+   [
+    "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/2N1P3/PPP2PPP/R2QKBNR w KQkq - 1 5",
+    "Nf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#76",
+  "kind": "threat-made",
+  "idea": "He notices Black's bishop on b7 after first thinking otherwise.",
+  "fen": "6R1/p1k5/4p2p/4P3/1P5P/2rp2P1/5PK1/8 b - - 1 41",
+  "pairs": [
+   [
+    "6R1/p1k5/4p2p/4P3/1P5P/2rp2P1/5PK1/8 b - - 1 41",
+    "Rc5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#86",
+  "kind": "move-purpose",
+  "idea": "The opponent plays a5 here, and he reacts to it.",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "pairs": [
+   [
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "e4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#95",
+  "kind": "tactic-missed",
+  "idea": "He admits he is completely winning, but then blunders a piece.",
+  "fen": "r3r1k1/1pp2pp1/7p/3B4/p2b4/3p2P1/PP1B1P1P/R3R1K1 w - - 0 22",
+  "pairs": [
+   [
+    "r3r1k1/1pp2pp1/7p/3B4/p2b4/3p2P1/PP1B1P1P/R3R1K1 w - - 0 22",
+    "Rad1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#106",
+  "kind": "tactic-missed",
+  "idea": "He forgot about Bishop takes f3, a capture he had available.",
+  "fen": "r1bq1rk1/p3bppp/1pn1pn2/6B1/3P3P/P1NB1N2/1P3PP1/R2QK2R w KQ - 0 14",
+  "pairs": [
+   [
+    "r1bq1rk1/p3bppp/1pn1pn2/6B1/3P3P/P1NB1N2/1P3PP1/R2QK2R w KQ - 0 14",
+    "Qe2"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#110",
+  "kind": "weakness",
+  "idea": "He says converting advantages was his one Achilles heel today, and he is playing badly.",
+  "fen": "8/p4pk1/4p3/n7/PR2N3/4KP2/6P1/8 w - - 1 44",
+  "pairs": [
+   [
+    "8/p4pk1/4p3/n7/PR2N3/4KP2/6P1/8 w - - 1 44",
+    "Rb5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#116",
+  "kind": "tactic-missed",
+  "idea": "He says he blundered, though he had wanted that move.",
+  "fen": "rnbqkbnr/ppp1pppp/3p4/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+  "pairs": [
+   [
+    "rnbqkbnr/ppp1pppp/3p4/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+    "Nf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#118",
+  "kind": "tactic-missed",
+  "idea": "He blundered with Qf3, which he says should not have been allowed.",
+  "fen": "5rk1/p5p1/6p1/4P1Pp/8/1q6/PPB5/2KR4 w - - 0 36",
+  "pairs": [
+   [
+    "5rk1/p5p1/6p1/4P1Pp/8/1q6/PPB5/2KR4 w - - 0 36",
+    "Bxb3+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#129",
+  "kind": "tactic-missed",
+  "idea": "In the Bb5 line he blundered, and says the opponent had a winning tactic there.",
+  "fen": "rnbqkb1r/pp2pp1p/2p2np1/3p4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R b KQkq - 1 5",
+  "pairs": [
+   [
+    "rnbqkb1r/pp2pp1p/2p2np1/3p4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R b KQkq - 1 5",
+    "Nh5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#132",
+  "kind": "tactic-missed",
+  "idea": "He blundered when he was completely winning, and calls it pathetic.",
+  "fen": "2r3k1/B3ppbp/3p1np1/8/1r6/2N4P/2P2PP1/3R1RK1 w - - 1 21",
+  "pairs": [
+   [
+    "2r3k1/B3ppbp/3p1np1/8/1r6/2N4P/2P2PP1/3R1RK1 w - - 1 21",
+    "Rd3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#138",
+  "kind": "tactic-missed",
+  "idea": "He says he keeps missing the only move that wins, several times over.",
+  "fen": "7k/6p1/1p2n2p/p2pP3/1q1P4/3PQ2P/r1r1NRPK/3R4 b - - 2 29",
+  "pairs": [
+   [
+    "7k/6p1/1p2n2p/p2pP3/1q1P4/3PQ2P/r1r1NRPK/3R4 b - - 2 29",
+    "a4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#142",
+  "kind": "threat-made",
+  "idea": "He says Nxd5 is a threat here, and the opponent finds the right move.",
+  "fen": "r3qrk1/1p1n2p1/2pPp1p1/3p1nPp/p2P1N1P/P2B4/1PP2PQ1/1K1RR3 b - - 4 23",
+  "pairs": [
+   [
+    "r3qrk1/1p1n2p1/2pPp1p1/3p1nPp/p2P1N1P/P2B4/1PP2PQ1/1K1RR3 b - - 4 23",
+    "Nxh4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#148",
+  "kind": "trade",
+  "idea": "He considers a knight move, but prefers to keep the pieces on the board.",
+  "fen": "rqb2rk1/pp2bppp/1n2p3/1N6/4N3/1B2Q3/PPP2PPP/3R1RK1 b - - 4 16",
+  "pairs": [
+   [
+    "rqb2rk1/pp2bppp/1n2p3/1N6/4N3/1B2Q3/PPP2PPP/3R1RK1 b - - 4 16",
+    "Bd7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#155",
+  "kind": "weakness",
+  "idea": "He says he gives up another pawn, which is what the opponent wants.",
+  "fen": "5r2/3N2R1/4p3/P6p/3kb3/4p2P/4B1n1/3K4 w - - 3 55",
+  "pairs": [
+   [
+    "5r2/3N2R1/4p3/P6p/3kb3/4p2P/4B1n1/3K4 w - - 3 55",
+    "Nxf8"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#157",
+  "kind": "tactic-missed",
+  "idea": "That was another terrible move, and he is now at risk of losing the game.",
+  "fen": "5rk1/q3r1p1/p4n1p/3p3B/N3p3/1P6/P3QPPP/5RK1 w - - 2 27",
+  "pairs": [
+   [
+    "5rk1/q3r1p1/p4n1p/3p3B/N3p3/1P6/P3QPPP/5RK1 w - - 2 27",
+    "Bg6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#163",
+  "kind": "tactic-missed",
+  "idea": "He says he hung pieces every move there, one of the stupidest things he has done.",
+  "fen": "1rbq1rk1/6bp/6p1/p1nP2P1/1pppP3/6N1/PPP3B1/R1BQK2R w KQ - 0 20",
+  "pairs": [
+   [
+    "1rbq1rk1/6bp/6p1/p1nP2P1/1pppP3/6N1/PPP3B1/R1BQK2R w KQ - 0 20",
+    "Nh5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#175",
+  "kind": "weakness",
+  "idea": "He says the opponent has weaknesses everywhere, which he can create.",
+  "fen": "r3r3/1ppb1pkp/p2p1Qp1/8/PPP1PPn1/6P1/3N2BP/1R3RK1 b - - 0 20",
+  "pairs": [
+   [
+    "r3r3/1ppb1pkp/p2p1Qp1/8/PPP1PPn1/6P1/3N2BP/1R3RK1 b - - 0 20",
+    "Kxf6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#179",
+  "kind": "tactic-missed",
+  "idea": "He says he has blundered like this against this opponent before.",
+  "fen": "r1bq1rk1/ppp2pbp/5np1/4p3/2B1P3/2N4P/PPP2PP1/R1BQ1RK1 b - - 1 10",
+  "pairs": [
+   [
+    "r1bq1rk1/ppp2pbp/5np1/4p3/2B1P3/2N4P/PPP2PP1/R1BQ1RK1 b - - 1 10",
+    "Qe7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#193",
+  "kind": "trade",
+  "idea": "He thinks the opponent wants the queens traded off.",
+  "fen": "r1b4k/1p3Rbp/1qp3p1/p3r1B1/P1B1R1n1/2N5/1PPQ2PP/7K w - - 1 21",
+  "pairs": [
+   [
+    "r1b4k/1p3Rbp/1qp3p1/p3r1B1/P1B1R1n1/2N5/1PPQ2PP/7K w - - 1 21",
+    "h3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#195",
+  "kind": "tactic-missed",
+  "idea": "He blundered there and calls himself stupid for it.",
+  "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR b KQkq - 1 2",
+  "pairs": [
+   [
+    "rnbqkbnr/ppp1pppp/8/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR b KQkq - 1 2",
+    "Nf6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#204",
+  "kind": "tactic-missed",
+  "idea": "He missed a move the opponent just played, but says he still wins.",
+  "fen": "8/3b3k/p3p2p/1p1pPp2/1P5K/5q2/P5RR/8 w - - 8 53",
+  "pairs": [
+   [
+    "8/3b3k/p3p2p/1p1pPp2/1P5K/5q2/P5RR/8 w - - 8 53",
+    "Rg3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#221",
+  "kind": "king-safety",
+  "idea": "He wants to castle quickly to get his king safe.",
+  "fen": "7R/8/8/K7/3k3P/7r/8/8 w - - 2 52",
+  "pairs": [
+   [
+    "7R/8/8/K7/3k3P/7r/8/8 w - - 2 52",
+    "h5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#222",
+  "kind": "trade",
+  "idea": "He wants to trade some pieces to simplify the game.",
+  "fen": "7R/8/8/K7/3k3P/7r/8/8 w - - 2 52",
+  "pairs": [
+   [
+    "7R/8/8/K7/3k3P/7r/8/8 w - - 2 52",
+    "h5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#223",
+  "kind": "tactic-missed",
+  "idea": "He admits he missed a fork of his own, though he says it is fine.",
+  "fen": "7R/8/8/K7/3k3P/7r/8/8 w - - 2 52",
+  "pairs": [
+   [
+    "7R/8/8/K7/3k3P/7r/8/8 w - - 2 52",
+    "h5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#228",
+  "kind": "trade",
+  "idea": "He suggests trading queens at the end.",
+  "fen": "r1b3r1/pp1kp1BQ/2p1p3/q2p4/3P4/2NB4/PPP2PP1/R3K3 b Q - 0 16",
+  "pairs": [
+   [
+    "r1b3r1/pp1kp1BQ/2p1p3/q2p4/3P4/2NB4/PPP2PP1/R3K3 b Q - 0 16",
+    "Rxg7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#233",
+  "kind": "endgame-technique",
+  "idea": "He says he should avoid taking the pawn for as long as possible.",
+  "fen": "r2b1k1r/1b1P1p2/p3p3/1p2P2p/n4Bp1/4N3/qPBQ1PPP/3RR1K1 b - - 2 23",
+  "pairs": [
+   [
+    "r2b1k1r/1b1P1p2/p3p3/1p2P2p/n4Bp1/4N3/qPBQ1PPP/3RR1K1 b - - 2 23",
+    "a5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#238",
+  "kind": "tactic-missed",
+  "idea": "He says the earlier position was already bad for him.",
+  "fen": "r1br2k1/2bnqpp1/p3pn1p/1p6/1P2N2B/PB3N2/2P1QPPP/R2R2K1 w - - 2 18",
+  "pairs": [
+   [
+    "r1br2k1/2bnqpp1/p3pn1p/1p6/1P2N2B/PB3N2/2P1QPPP/R2R2K1 w - - 2 18",
+    "Nd4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#242",
+  "kind": "tactic-missed",
+  "idea": "He says he could go back, but his planned idea does not work.",
+  "fen": "8/7b/8/2k3P1/5K2/5P2/8/4q3 b - - 0 54",
+  "pairs": [
+   [
+    "8/7b/8/2k3P1/5K2/5P2/8/4q3 b - - 0 54",
+    "Qg1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#244",
+  "kind": "tactic-missed",
+  "idea": "He admits he got nervous while winning and then blundered.",
+  "fen": "r1bq1rk1/p2nppbp/1p3np1/2pp4/3P1B2/2PB1N1P/PP1N1PP1/R2QR1K1 w - - 0 11",
+  "pairs": [
+   [
+    "r1bq1rk1/p2nppbp/1p3np1/2pp4/3P1B2/2PB1N1P/PP1N1PP1/R2QR1K1 w - - 0 11",
+    "a4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#245",
+  "kind": "trade",
+  "idea": "He says he does not want to trade queens against this opponent.",
+  "fen": "r1bq1rk1/p2nppbp/1p3np1/2pp4/3P1B2/2PB1N1P/PP1N1PP1/R2QR1K1 w - - 0 11",
+  "pairs": [
+   [
+    "r1bq1rk1/p2nppbp/1p3np1/2pp4/3P1B2/2PB1N1P/PP1N1PP1/R2QR1K1 w - - 0 11",
+    "a4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#261",
+  "kind": "endgame-technique",
+  "idea": "Says the opponent was winning for sure, but such positions are hard to convert, so the streamer held.",
+  "fen": "r1b2rk1/ppq2ppp/2nbp3/6B1/2B3Q1/2P2N2/PP3PPP/R4RK1 b - - 7 13",
+  "pairs": [
+   [
+    "r1b2rk1/ppq2ppp/2nbp3/6B1/2B3Q1/2P2N2/PP3PPP/R4RK1 b - - 7 13",
+    "Ne7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#263",
+  "kind": "plan",
+  "idea": "Considers Nb5 to create some tactics and try to win.",
+  "fen": "rn1qkb1r/pp2pppp/2p2n2/3p4/3P1Bb1/2N1PP2/PPP3PP/R2QKBNR b KQkq - 0 5",
+  "pairs": [
+   [
+    "rn1qkb1r/pp2pppp/2p2n2/3p4/3P1Bb1/2N1PP2/PPP3PP/R2QKBNR b KQkq - 0 5",
+    "Bh5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "JzGMXud3GWE#279",
+  "kind": "trade",
+  "idea": "Says trading pieces is fine for him here.",
+  "fen": "r2q1rk1/ppp1bppp/1n2p3/n4b2/3P1B2/1BN2N2/PPP2PPP/R2QR1K1 w - - 6 11",
+  "pairs": [
+   [
+    "r2q1rk1/ppp1bppp/1n2p3/n4b2/3P1B2/1BN2N2/PPP2PPP/R2QR1K1 w - - 6 11",
+    "Ne4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ }
+]
