@@ -1105,5 +1105,27 @@
   "computer": "tryLines",
   "claim": "Qxc2 is the engine's own choice here",
   "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#225",
+  "round": "r4",
+  "idea": "Bh6 appeals to some players because it stops Black castling, but Black can answer ...Ng4, and the bishop can only go to g7 and get trapped.",
+  "fen": "rnbqk2r/p2pbp1p/1p2pnp1/2p5/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 4 7",
+  "san": "Bh6",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "If Bh6, …Ng4 hits their units on h6 and f2 at once",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#358",
+  "round": "r4",
+  "idea": "The c2 square looks very juicy for Black.",
+  "fen": "r1r3k1/1p3p1p/1q1p2pb/1b1Pp3/1P2P3/4RNP1/PQ1N1PBP/6K1 w - - 1 24",
+  "san": "Re1",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Qc2 hits their units on e4 and b2 at once",
+  "video": "3nyxVHwDCTY"
  }
 ]
