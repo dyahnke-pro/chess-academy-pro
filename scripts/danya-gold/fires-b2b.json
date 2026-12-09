@@ -1127,5 +1127,27 @@
   "computer": "tryLines",
   "claim": "…Qc2 hits their units on e4 and b2 at once",
   "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "AtNlFBWBWPw#67",
+  "round": "r4",
+  "idea": "White does not actually need to defend the e5 pawn.",
+  "fen": "rnbq1rk1/pp3pbp/2p2np1/3pP3/P2N4/2N1BP2/1PPQ2PP/R3KB1R b KQ - 0 10",
+  "san": "Nfd7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If …Nfd7, it hits your pawn on e5 but threatens nothing serious, so you have time for e6.",
+  "video": "AtNlFBWBWPw"
+ },
+ {
+  "id": "AtNlFBWBWPw#81",
+  "round": "r4",
+  "idea": "Black's Ne5 is another very good move.",
+  "fen": "rnbq1rk1/pp1n1pbp/2p1P1p1/3p4/P2N4/2N1BP2/1PPQ2PP/R3KB1R b KQ - 0 11",
+  "san": "Ne5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Ne5 is the engine's own choice here",
+  "video": "AtNlFBWBWPw"
  }
 ]
