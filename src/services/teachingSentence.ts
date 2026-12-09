@@ -5174,9 +5174,11 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const you = student === 'w' ? l.whiteBreaks : l.blackBreaks; const them = student === 'w' ? l.blackBreaks : l.whiteBreaks;
       const brk = [you.length ? `${andList([...you])} for you` : '', them.length ? `${andList([...them])} for them` : ''].filter(Boolean);
       const tail = brk.length ? ` The play comes from a pawn break: ${andList(brk)}.` : '';
+      // gaps-r3 (-FRuDd_oXz4#23/#25/#361): in a closed centre one move counts for less.
+      const order = ' Each move counts for less in a closed centre, so many move orders work: the general plan matters more than each single move.';
       return rotateStem([
-        `The centre is locked, ${l.pair[0]} against ${l.pair[1]}, so nothing opens soon and development need not be rushed.${tail}`,
-        `With ${l.pair[0]} against ${l.pair[1]} the centre is locked: the position stays closed, and there is time to bring the pieces out.${tail}`,
+        `The centre is locked, ${l.pair[0]} against ${l.pair[1]}, so nothing opens soon and development need not be rushed.${order}${tail}`,
+        `With ${l.pair[0]} against ${l.pair[1]} the centre is locked: the position stays closed, and there is time to bring the pieces out.${order}${tail}`,
       ], k);
     }
     case 'c-pawn-blocked': {
@@ -5193,6 +5195,88 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       return rotateStem([
         `${Poss(l.owner)} queen goes to ${l.queen} with the ${home} still at home, breaking the develop-first rule for a reason: it ${act}.`,
         `Breaking the develop-first rule is right here: ${poss(l.owner)} queen on ${l.queen} ${act}, a flaw that will not wait while the ${home} come out.`,
+      ], k);
+    }
+    // ── games 11–15 (gaps-r3-lessons) ──
+    case 'rook-seventh': {
+      const bits = [l.pawns.length ? `the ${l.pawns.length === 1 ? 'pawn' : 'pawns'} on ${andList([...l.pawns])} ${l.pawns.length === 1 ? 'sits' : 'sit'} on its rank` : '', l.king ? `the king on ${l.king} is cut off on its back rank` : ''].filter(Boolean);
+      return rotateStem([
+        `${Poss(l.owner)} rook on ${l.rook} sits on the seventh rank, the ideal place for a rook in an endgame: ${andList(bits)}.`,
+        `The ideal endgame post for a rook is the seventh rank, and ${poss(l.owner)} rook on ${l.rook} is there: ${andList(bits)}.`,
+      ], k);
+    }
+    case 'endgame-king': {
+      const chk = l.checker ? `, in check from the ${PIECE_WORD[l.checker.piece]} on ${l.checker.square}` : '';
+      return rotateStem([
+        `In an endgame the king belongs as close to the centre as possible: ${poss(l.owner)} king on ${l.king} stands on its back rank${chk}, where mating nets are woven, and ${l.toward} is the way in.`,
+        `${Poss(l.owner)} king on ${l.king} is on its back rank${chk}. With the queens off, the king wants to be as close to the centre as possible, away from mating nets: ${l.toward} is the first step.`,
+      ], k);
+    }
+    case 'rook-beside-passer': return rotateStem([
+      `${Poss(l.owner)} rook on ${l.rook} stands beside the passed pawn on ${l.pawn}, not in front of it: on ${l.front} it would block the pawn${l.front === l.queening ? ' on its queening square' : `'s road to ${l.queening}`}. That is the technique for promoting a passed pawn.`,
+      `Beside the passed pawn, not in front of it: ${poss(l.owner)} rook on ${l.rook} backs the pawn on ${l.pawn} toward ${l.queening} without standing on ${l.front}. It is the technique for promoting a passed pawn.`,
+    ], k);
+    case 'queen-trade': {
+      const core = l.passers.length
+        ? `${poss(l.owner)} passed ${l.passers.length === 1 ? 'pawn' : 'pawns'} on ${andList([...l.passers])} ${l.passers.length === 1 ? 'is' : 'are'} far harder to stop`
+        : `${subjAre(l.owner).toLowerCase()} ${l.lead} ${l.lead === 1 ? 'point' : 'points'} up, and a lead counts for more with the queens gone`;
+      const serve = l.how === 'done' ? core : `with no queens, ${core}`;
+      if (l.how === 'done') return rotateStem([
+        `The queens come off on ${l.square}, and the queen trade can be a weapon: ${serve}.`,
+        `A queen trade can be a weapon, not a bailout: the queens are gone from ${l.square}, and ${serve}.`,
+      ], k);
+      return rotateStem([
+        `${Poss(l.owner)} queen on ${l.square} offers the trade, and it is defended: a queen trade can be a weapon, because ${serve}.`,
+        `Offering the queens on ${l.square} is no bailout: a queen trade can be a weapon here, since ${serve}.`,
+      ], k);
+    }
+    case 'f-pawn-gone': {
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const h = andList(l.hFile.map((p, i) => `${i === 0 ? `${poss(foe)} ` : ''}${PIECE_WORD[p.piece]} on ${p.square}`));
+      return rotateStem([
+        `${Poss(l.owner)} king on ${l.king} is missing its f-pawn, so it can run through ${l.escape}: a sacrifice on the h-file rarely works against it, even with ${h} there.`,
+        `Sacrifices against a king missing its f-pawn rarely work: ${poss(l.owner)} king on ${l.king} has ${l.escape} to run to, whatever ${h} on the h-file can do.`,
+      ], k);
+    }
+    case 'check-escape': {
+      const left = l.escapes.length ? `only ${andList([...l.escapes])}` : 'no square at all';
+      const opens = andList([...l.other.escapes]);
+      return rotateStem([
+        `Before giving a check, find the king's escape routes: ${l.other.san} would let the king on ${l.king} run to ${opens}, while ${poss(l.owner)} ${PIECE_WORD[l.checker.piece]} check from ${l.checker.square} leaves it ${left}. A check that drives the king toward its escape squares helps it.`,
+        `Know the king's escape routes before checking: ${opens} ${l.other.escapes.length === 1 ? 'is' : 'are'} where the king on ${l.king} wants to run, and ${l.other.san} would let it. ${Poss(l.owner)} ${PIECE_WORD[l.checker.piece]} check from ${l.checker.square} leaves it ${left}: a check that drives the king toward its escape squares only helps it out.`,
+      ], k);
+    }
+    case 'castle-kingside': {
+      if (l.stage === 'ready') return rotateStem([
+        `${Poss(l.owner)} king on ${l.king} can castle kingside now: the squares between it and the rook are clear.`,
+        `Nothing stands between ${poss(l.owner)} king on ${l.king} and the rook any more: castle kingside.`,
+      ], k);
+      const home = andList(l.home.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`));
+      const one = l.home.length === 1;
+      return rotateStem([
+        `${Poss(l.owner)} ${home} ${one ? 'is' : 'are'} still at home: develop the kingside so the king on ${l.king} can castle.`,
+        `Develop the kingside first: ${poss(l.owner)} ${home} still ${one ? 'sits' : 'sit'} on the back rank, and the king on ${l.king} castles once ${one ? 'it is' : 'they are'} out.`,
+      ], k);
+    }
+    case 'recapture-structure': {
+      const dmg = l.damage === 'doubled' ? 'doubled pawns' : 'isolated pawns';
+      const pc = `${PIECE_WORD[l.piece.piece]}`;
+      if (l.done) return rotateStem([
+        `Taking back on ${l.square} with the ${pc} keeps the pawn structure intact: the pawn from ${l.pawn} would have left ${poss(l.owner)} ${dmg}.`,
+        `The ${pc} takes back on ${l.square} and keeps the pawn structure intact, where the pawn from ${l.pawn} would have left ${dmg}.`,
+      ], k);
+      return rotateStem([
+        `${Poss(l.owner)} recapture on ${l.square}: the ${pc} on ${l.piece.square} keeps the pawn structure intact, while the pawn from ${l.pawn} would leave ${dmg}.`,
+        `Take back on ${l.square} with the ${pc} on ${l.piece.square}: that keeps the pawn structure intact, and the pawn from ${l.pawn} would leave ${poss(l.owner)} ${dmg}.`,
+      ], k);
+    }
+    case 'backward-blockade': {
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const att = `${countWord(l.attackers.length)} ${l.attackers.length === 1 ? 'attacker' : 'attackers'}`;
+      const def = l.defenders.length ? `${countWord(l.defenders.length)} ${l.defenders.length === 1 ? 'defender' : 'defenders'} (${andList(l.defenders.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`))})` : 'no defender';
+      return rotateStem([
+        `${Poss(l.owner)} ${PIECE_WORD[l.blocker.piece]} on ${l.blocker.square} blockades ${poss(foe)} backward pawn on ${l.pawn}, but winning it takes more than a blockade: ${att} against ${def}.`,
+        `Blockading the backward pawn on ${l.pawn} with ${poss(l.owner)} ${PIECE_WORD[l.blocker.piece]} on ${l.blocker.square} is a start: winning it takes more than a blockade, and today it is ${att} against ${def}.`,
       ], k);
     }
   }
