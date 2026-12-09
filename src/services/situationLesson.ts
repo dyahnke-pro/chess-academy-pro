@@ -26,6 +26,7 @@ import { kingOnlyGuards } from './guardThinned';
 import { safeSquaresOf } from './trappedPiece';
 import { guardCaptureOn } from './guardRemoval';
 import { decoyToKingZone } from './deflection';
+import { loadedDiscoveries } from './kingSiege';
 import { queenVsSeventh } from './queenVsPawn';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
@@ -1906,20 +1907,11 @@ function fPawnEarlyLesson(fenBefore: string, san: string, c: Chess): SituationLe
 }
 
 /** The side to move's discovered checks, grouped by the masking piece. */
+/** The side to move's discovered checks, two or more moves each: the one
+ *  reader, `kingSiege.loadedDiscoveries`. */
 function discoveredChecks(x: Chess): Array<{ mask: PieceAt; checker: PieceAt; moves: string[] }> {
-  const groups = new Map<string, { mask: PieceAt; checker: PieceAt; moves: string[] }>();
-  for (const m of x.moves({ verbose: true })) {
-    const d = new Chess(x.fen()); d.move(m.san);
-    if (!d.inCheck()) continue;
-    const king = pieces(d, d.turn()).find((p) => p.piece === 'k')!.square;
-    const by = d.attackers(king, m.color).filter((s) => s !== m.to);
-    if (!by.length) continue;
-    const ck = d.get(by[0])!;
-    const g = groups.get(m.from) ?? { mask: { square: m.from as Square, piece: m.piece }, checker: { square: by[0], piece: ck.type }, moves: [] };
-    g.moves.push(m.san);
-    groups.set(m.from, g);
-  }
-  return [...groups.values()].filter((g) => g.moves.length >= 2);
+  return loadedDiscoveries(x.fen(), x.turn()).filter((d) => d.checks.length >= 2)
+    .map((d) => ({ mask: { square: d.blocker.square as Square, piece: d.blocker.piece }, checker: { square: d.slider.square as Square, piece: d.slider.piece }, moves: d.checks }));
 }
 
 /** The other side's queen, when none of these discovering moves takes a piece or lands hitting it. */
