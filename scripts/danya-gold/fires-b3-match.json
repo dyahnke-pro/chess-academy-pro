@@ -1107,5 +1107,18 @@
   "status": "excluded",
   "why": "Stockfish depth 18 on the board (mover's pov): Rb2 -9.42; best f4 -5.64, Bxd4 -5.77, a5 -6.09. Rb2 is not the best move and wins nothing; it walks into …Nxf3+, as we say.",
   "student": "b"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#63",
+  "round": "r1",
+  "idea": "If ...Nh5, queen retreats to h3 eyeing d7",
+  "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 10 15",
+  "readFen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 10 15",
+  "san": "Nh5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After Qf2 …Nhf6 Qg3 …Be7 Qh3, the queen is on h3, where it hits their knight on d7.",
+  "note": "said (spokenOn) on its own board"
  }
 ]

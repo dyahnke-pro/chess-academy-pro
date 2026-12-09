@@ -28,7 +28,7 @@
 // read; the order and the choice are this file's.
 import { Chess } from 'chess.js';
 import { rawFiring } from './firingSwitch';
-import { composerSelect, reviewSelect, danyaPick, lastMoveOf, rememberMove, type SelectSurface } from './danyaSelect';
+import { composerSelect, danyaPick, lastMoveOf, rememberMove, type SelectSurface } from './danyaSelect';
 import { shortenLevel } from './recordShortening';
 import { fadeText, type FadeLevels } from './fadeText';
 import { stripThink } from '../utils/thinkPause';
@@ -694,10 +694,15 @@ export function composeThought(
   // stays one flag away (`COMPOSER_SELECT`).
   // Review has its own table and its own flag (`REVIEW_SELECT`), fitted on his
   // review talk only.
+  // THE BAR IS LEARN'S ALONE (David 2026-12-09: "an idea built from a board
+  // must be said on that board"; Review is the deep dive): Review holds no
+  // fact as not-his-idea — neither the fitted selector nor the kind bar runs
+  // there. Only a noise computer's line stays out (his voice, as on every
+  // surface but chat).
   const handed = surface === 'lesson' && composerSelect() === 'danya'
     ? selectedByDanya(given2, memory, moveSquares, 'lesson')
-    : surface === 'review' && reviewSelect() === 'danya'
-    ? selectedByDanya(given2, memory, moveSquares, 'review')
+    : surface === 'review'
+    ? handedToVoice(given2, Number.NEGATIVE_INFINITY, true)
     : handedToVoice(given2, GATE.bar, surface !== 'chat');
   // ONE REASON A MOVE was the old door's proxy for "what he would say": with
   // the selector picking, the move's facts it kept are his, and only the
