@@ -23,6 +23,7 @@ import { Chess } from 'chess.js';
 import type { AnalysisLine } from '../types';
 import { proofCut } from './exchangeLedger';
 import { MATERIAL_VALUE } from './pieceValues';
+import { sideToMoveAs } from './threatOut';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 
 /** Y-first must cost at least this much, in centipawns, against X. */
@@ -112,13 +113,13 @@ export function moveOrder(
     if (!y) {
       // Y IS NOT POSSIBLE YET (work-b29, Nd2N #81: "d5 before trading on b6"
       // — Bxb6 needs d4 cleared): the move played is what makes it possible.
+      // X itself must make it possible: Y plays on the board after X with
+      // the other side passing, and Y is not the same piece moving on (a
+      // route, not an order).
+      if (followUpUci.slice(0, 2) === x.to) return null;
       const c = new Chess(fenBefore); c.move(playedSan);
-      let later; try { later = c.move(moveOf(followUpUci)); } catch { later = null; }
-      if (!later) {
-        // the reply comes first in the line: try Y after X and the reply
-        const pvx = xLine.moves ?? [];
-        try { const c2 = new Chess(fenBefore); c2.move(playedSan); if (pvx[0]) c2.move(moveOf(pvx[0])); later = c2.move(moveOf(followUpUci)); } catch { later = null; }
-      }
+      const pass = sideToMoveAs(c.fen(), x.color);
+      let later; try { later = pass ? new Chess(pass).move(moveOf(followUpUci)) : null; } catch { later = null; }
       if (!later) return null;
       const dotx = (san: string, side: 'w' | 'b'): string => (side === 'b' ? `…${san}` : san);
       const X = dotx(x.san, x.color); const Y = dotx(later.san, later.color);
