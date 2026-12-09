@@ -6494,6 +6494,15 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `With ${mv(l.owner, l.move)}, ${poss(l.owner)} bishop on ${l.bishop} has its diagonal open, all the way to ${l.reach}.`,
       ], k);
     }
+    case 'opens-king-diagonal': {
+      // 25w #139: the pawn left the diagonal in front of its own king.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const ch = orList(l.checks.map((x) => mv(foe, x)));
+      return rotateStem([
+        `${mv(l.owner, l.move)} creates a weakness on the diagonal to ${poss(l.owner)} king on ${l.king}: with the pawn gone from ${l.opened}, ${ch} now comes with check.`,
+        `With ${mv(l.owner, l.move)}, the pawn leaves ${l.opened}, and the diagonal to ${poss(l.owner)} king on ${l.king} is a weakness: ${ch} gives check.`,
+      ], k);
+    }
     case 'underpromote-mate': {
       const p = PIECE_WORD[l.piece];
       const also = l.queenToo ? ` A queen would mate too, but a queen is not always needed.` : ` Here a queen would not even mate: the ${p} is the only promotion that does.`;

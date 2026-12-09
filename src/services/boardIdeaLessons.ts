@@ -92,6 +92,7 @@ export type BoardIdeaLesson =
    *  guarded only by the king; Nd7+ drives the king off). */
   /** A promotion to a rook, bishop or knight that mates (D7sb #139: "do not be afraid to promote to a rook when
    *  it is mate"): `queenToo` when a queen would have mated as well. */
+  | { id: 'opens-king-diagonal'; event: 'played'; owner: Color; move: string; king: Square; opened: Square; checks: string[] }
   | { id: 'underpromote-mate'; event: 'played'; owner: Color; piece: PieceSymbol; square: Square; queenToo: boolean }
   | { id: 'dislodge-guard'; event: 'played'; owner: Color; guard: IdeaPiece; target: IdeaPiece; take: string }
   | { id: 'removes-defender'; event: 'played'; owner: Color; guard: IdeaPiece; target: IdeaPiece; recapture: string | null }
@@ -739,6 +740,26 @@ function homePieceBlocksLesson(c: Chess): BoardIdeaLesson | null {
   return null;
 }
 
+// 25w#139 ("Playing f4 created a weakness along this diagonal"): a pawn move
+// off the diagonal in front of its own king lets an enemy queen or bishop give
+// check along it — through the square the pawn left — where it could not before.
+function opensKingDiagonalLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
+  const b0 = new Chess(fenBefore);
+  const m = b0.move(san);
+  if (!m || m.piece !== 'p' || c.inCheck() || c.isGameOver()) return null;
+  const king = kingAt(c, m.color);
+  if (!king || !isDiagonal(m.from, king)) return null;
+  const checks: string[] = [];
+  for (const r of c.moves({ verbose: true })) {
+    if ((r.piece !== 'q' && r.piece !== 'b') || !r.san.includes('+') || !isDiagonal(r.to, king)) continue;
+    const line = between(r.to, king);
+    if (!line || !line.includes(m.from as Square)) continue;
+    checks.push(r.san);
+  }
+  if (!checks.length) return null;
+  return { id: 'opens-king-diagonal', event: 'played', owner: m.color, move: m.san, king, opened: m.from as Square, checks };
+}
+
 function underpromoteMateLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
   const b = new Chess(fenBefore);
   const m = b.move(san);
@@ -936,6 +957,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, histo
   add(guard(() => removesDefenderLesson(fenBefore, san)));
   add(guard(() => dislodgeGuardLesson(fenBefore, san, c)));
   add(guard(() => underpromoteMateLesson(fenBefore, san, c)));
+  add(guard(() => opensKingDiagonalLesson(fenBefore, san, c)));
   if (fullMove(c.fen()) >= 10) add(guard(() => homeKnightRoadsFor(c, c.turn()) ?? homeKnightRoadsFor(c, other(c.turn()))));
   const boards = guard(() => historyBoards(history, fenBefore));
   if (boards) {
@@ -965,6 +987,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'removes-defender': return [l.guard.square, l.target.square];
     case 'dislodge-guard': return [l.guard.square, l.target.square];
     case 'underpromote-mate': return [l.square];
+    case 'opens-king-diagonal': return [l.king, ...l.checks.map((x) => x.replace(/[+#]/g, '').slice(-2))];
     case 'home-knight-roads': return [l.knight, ...l.two, ...l.three];
     case 'knight-road': return [l.knight, ...l.via, l.to, ...l.hits.map((p) => p.square), ...l.covered.map((p) => p.square)];
     case 'allows-mate': return [l.checkFrom, l.mateOn];
