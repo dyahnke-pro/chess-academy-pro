@@ -2916,14 +2916,14 @@ export function renderStandingColour(d: { tier: 'crushing' | 'driver' | 'pleasan
       'Neither side is under any immediate duress: both positions are solid, and there is time to reroute the pieces.',
     ], k);
   }
-  const S = d.favoursStudent ? 'You' : 'They'; const poss = d.favoursStudent ? 'your' : 'their';
+  const S = d.favoursStudent ? 'You' : 'They'; const poss = d.favoursStudent ? 'your' : 'their'; const owns = d.favoursStudent ? 'yours' : 'theirs';
   switch (d.tier) {
     case 'crushing': {
       const lead = d.attack ? `The attack is crushing: ${S.toLowerCase()} are winning, and there is really not much to discuss.` : `${S} are totally crushing here.`;
       return d.over ? `${lead} The game is as good as over.` : lead;
     }
     case 'driver': return `${S} are firmly in the driver's seat${d.attack ? ', with the attack still coming' : ''}.`;
-    case 'pleasant': return d.calm ? `${S} have a very pleasant position, and nothing of ${poss} is under fire.` : `${S} have a very pleasant position.`;
+    case 'pleasant': return d.calm ? `${S} have a very pleasant position, and nothing of ${owns} is under fire.` : `${S} have a very pleasant position.`;
     case 'edge': return `${S} have a solid position, a little better, and under no immediate duress: there is time to reroute ${poss} pieces.`;
   }
 }

@@ -133,13 +133,20 @@ export function standingColourOf(fenAfter: string, st: Standing): StandingColour
   let attack = false;
   if (king) {
     const ring: string[] = [];
-    for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) {
-      const fl = king.charCodeAt(0) - 97 + df; const rk = Number(king[1]) - 1 + dr;
+    // the ring around the king and the two ranks in front of it (its cover)
+    const fwd = foe === 'w' ? 1 : -1;
+    for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 2; dr += 1) {
+      const fl = king.charCodeAt(0) - 97 + df; const rk = Number(king[1]) - 1 + dr * fwd;
       if (fl >= 0 && fl < 8 && rk >= 0 && rk < 8) ring.push(`${String.fromCharCode(97 + fl)}${rk + 1}`);
     }
     const hitters = new Set<string>();
     let queen = false;
-    for (const sq of ring) for (const a of c.attackers(sq as Parameters<Chess['attackers']>[0], f)) { const u = c.get(a); if (u && u.type !== 'p' && u.type !== 'k') { hitters.add(a); if (u.type === 'q') queen = true; } }
+    // pieces, and pawns already in the other half, count as attackers
+    for (const sq of ring) for (const a of c.attackers(sq as Parameters<Chess['attackers']>[0], f)) {
+      const u = c.get(a); if (!u || u.type === 'k') continue;
+      if (u.type === 'p' && (f === 'w' ? Number(a[1]) < 5 : Number(a[1]) > 4)) continue;
+      hitters.add(a); if (u.type === 'q') queen = true;
+    }
     attack = queen && hitters.size >= 2;
   }
   const calm = !underFire(fenAfter, f);
