@@ -7499,15 +7499,17 @@ export const BOARD_COMPUTERS = {
       const e = eq ? moveIdeaFact(fact, w, { kind: 'equivalence', idea: 'theory', weight: 42, text: eq.text, alsoText: eq.text, squares: eq.squares, extraClaims: [eq.claim] }) : null;
       if (e) out.push(e);
       // THE OPENING ONE REPLY AWAY and THE SETUP BY ITS NAME (danya b3r6).
-      const rt = replyTransposes(w.fenBefore, w.san, (replies ?? []).map((l) => l.moves));
+      const rt = replyTransposes(w.fenBefore, w.san, (replies ?? []).map((l) => l.moves), detectOpeningByOrder([...history])?.name ?? null);
       if (rt && !into) {
         const text = renderReplyTransposes(rt, mine ? 'your' : 'their');
         const f = moveIdeaFact(fact, w, { kind: 'equivalence', idea: 'theory', weight: 42, text, alsoText: text, squares: [to], extraClaims: [`transposes-on:${rt.reply}:${rt.into}`] });
         if (f) out.push(f);
       }
-      const sn = setupNamed(w.fenBefore, w.san);
+      const prevFen = (() => { if (history.length === 0) return null; try { const g = new Chess(); for (const h of history.slice(0, -1)) g.move(h); return g.fen(); } catch { return null; } })();
+      const sn = setupNamed(w.fenBefore, w.san, prevFen);
       if (sn) {
-        const text = renderSetupNamed(sn, mine ? 'your' : 'their');
+        const moverSide = sideToMove(w.fenBefore);
+        const text = renderSetupNamed(sn, (sn.mover === moverSide) === mine ? 'your' : 'their');
         const f = moveIdeaFact(fact, w, { kind: 'equivalence', idea: 'theory', weight: 42, text, alsoText: text, squares: sn.squares, extraClaims: [`setup:${sn.system}`] });
         if (f) out.push(f);
       }

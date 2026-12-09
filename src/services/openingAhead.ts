@@ -12,7 +12,7 @@ import { openingAtPosition } from './openingPositions';
 const family = (name: string): string => name.split(':')[0].trim();
 
 export interface ReplyTransposes { mover: Color; reply: string; into: string }
-export function replyTransposes(fenBefore: string, san: string, replies: readonly (readonly string[])[]): ReplyTransposes | null {
+export function replyTransposes(fenBefore: string, san: string, replies: readonly (readonly string[])[], gameOpening: string | null = null): ReplyTransposes | null {
   let c: Chess; let m;
   try { c = new Chess(fenBefore); m = c.move(san); } catch { return null; }
   const now = openingAtPosition(c.fen());
@@ -25,6 +25,7 @@ export function replyTransposes(fenBefore: string, san: string, replies: readonl
     const at = openingAtPosition(b.fen());
     if (!at) continue;
     if (now && family(now.name) === family(at.name)) continue;
+    if (gameOpening && family(gameOpening) === family(at.name)) continue;
     return { mover: m.color, reply: mv.san, into: family(at.name) };
   }
   return null;
@@ -41,9 +42,19 @@ const mirror = (sq: string): string => `${sq[0]}${9 - Number(sq[1])}`;
 
 export interface SetupNamed { mover: Color; system: string; reversed: boolean; squares: string[] }
 /** The mover's move completes a named setup (it was not complete before). */
-export function setupNamed(fenBefore: string, san: string): SetupNamed | null {
+export function setupNamed(fenBefore: string, san: string, prevFen: string | null = null): SetupNamed | null {
   let before: Chess; let after: Chess; let m;
   try { before = new Chess(fenBefore); after = new Chess(fenBefore); m = after.move(san); } catch { return null; }
+  // The other side's setup completed by their last move (`prevFen`: the board before it).
+  if (prevFen) {
+    let prev: Chess | null = null;
+    try { prev = new Chess(prevFen); } catch { prev = null; }
+    const them: Color = m.color === 'w' ? 'b' : 'w';
+    if (prev) for (const s of SYSTEMS) {
+      const fitsThem = (b: Chess): boolean => Object.entries(s.has).every(([sq, t]) => { const p = b.get((them === 'w' ? sq : mirror(sq)) as never) as { type: string; color: Color } | undefined; return !!p && p.type === t && p.color === them; });
+      if (fitsThem(before) && !fitsThem(prev)) return { mover: them, system: s.name, reversed: them === 'b', squares: Object.keys(s.has).map((q) => (them === 'w' ? q : mirror(q))) };
+    }
+  }
   const fits = (b: Chess, s: { has: Record<string, string> }, col: Color): boolean =>
     Object.entries(s.has).every(([sq, t]) => { const p = b.get((col === 'w' ? sq : mirror(sq)) as never) as { type: string; color: Color } | undefined; return !!p && p.type === t && p.color === col; });
   for (const s of SYSTEMS) {

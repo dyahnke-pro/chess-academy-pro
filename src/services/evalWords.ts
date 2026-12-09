@@ -717,8 +717,10 @@ export function verdictWords(fenBefore: string, san: string, before: readonly Ev
     const a = Math.abs(st.cp);
     if ((a >= GAME_DECIDED_CP && st.materialEdge >= 2) || (st.endgame && a >= ENDING_DECIDED_CP && st.materialEdge >= 2)) {
       // Easy: the winning side, when on move, keeps it with several moves.
-      const toMove = sideToMove(fenAfter);
-      const keep = toMove === st.favours ? after.filter((l) => seatCp(l, st.favours as Side) >= Math.max(ENDING_DECIDED_CP, a - 150)).length : 0;
+      // Read on the mover's own choice (the board's read before the move) when
+      // the mover is the side ahead, else on the board after.
+      const pool = mover === st.favours ? before : sideToMove(fenAfter) === st.favours ? after : [];
+      const keep = pool.filter((l) => seatCp(l, st.favours as Side) >= Math.max(ENDING_DECIDED_CP, a - 150)).length;
       out.push({ kind: 'decided', favours: st.favours, edge: st.materialEdge, endgame: st.endgame, easy: keep >= 3 });
     }
   }
@@ -749,7 +751,10 @@ export function verdictWords(fenBefore: string, san: string, before: readonly Ev
   // next, but their best answer leaves the score where the board had it.
   {
     const probe = new Chess([fenAfter.split(' ')[0], mover, fenAfter.split(' ')[2], '-', '0', '1'].join(' '));
-    const hit = probe.moves({ verbose: true }).find((x) => x.from === m.to && x.captured && x.captured !== 'k'
+    // A piece hit (not a pawn), by a mover's piece that is not itself en prise
+    // to it — an offered trade is no threat.
+    const offered = c.attackers(m.to as Square, mover === 'w' ? 'b' : 'w').length > 0;
+    const hit = offered ? undefined : probe.moves({ verbose: true }).find((x) => x.from === m.to && x.captured && x.captured !== 'k' && x.captured !== 'p'
       && (probe.attackers(x.to as Square, x.color === 'w' ? 'b' : 'w').length === 0 || (UNIT_VALUE[x.captured] ?? 0) > (UNIT_VALUE[x.piece] ?? 0)));
     const best = before[0]; const ans = after[0];
     if (hit && best && ans && !c.inCheck()) {
