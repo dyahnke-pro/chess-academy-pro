@@ -315,7 +315,7 @@ export const COMPUTER_CATALOG = {
   onlyMove: { file: 'services/thoughtReads.ts', says: "the move played is the only one that holds: the engine's next best gives up at least the only-move gap" },
   moveStops: { file: 'services/moveStops.ts', says: "the opponent's useful moves (a pin, a kick, a fork, a safe check) a move takes away" },
   openingTheoryFacts: { file: 'services/openingTheory.ts', says: "opening theory, calculated from the masters' games: the main move, the other tries and their aims, the reply, the score" },
-  inBetweenMove: { file: 'services/inBetweenMove.ts', says: 'not yet, first this: a forcing move before the capture that is still there after' },
+  inBetweenMove: { file: 'services/inBetweenMove.ts', says: 'not yet, first this: a forcing move before the capture that is still there after; and the attacked piece (not lost) that takes or checks first instead of retreating' },
   findProphylaxis: { file: 'services/prophylaxis.ts', says: 'the other side\'s wanted pin, kick or fork, and the move that stops it' },
   // The weighing as a choices fact — handed to the composer by the Danya
   // bench's `thought` variant today; the lesson reads it in P1-9.

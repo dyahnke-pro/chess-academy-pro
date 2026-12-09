@@ -770,9 +770,9 @@
   "readFen": "r3kb1r/1bqn1ppp/p4n2/4p3/Ppp1p3/3P1NB1/BPP1NPPP/R2QK2R w KQkq - 0 15",
   "san": "Nxe5",
   "student": "b",
-  "computer": "desperadoAt",
+  "computer": "inBetweenMove",
   "claim": "Their knight on f3 is attacked, but instead of simply retreating it takes a pawn first: Nxe5. A piece that has to go spends itself on the way, and the engine rates that about a pawn above any retreat.",
-  "note": "said (spokenOn) on its own board"
+  "note": "said (spokenOn) on its own board; takes-first split out of desperadoAt into inBetweenMove.takesFirst (dedupe 2026-12-09)"
  },
  {
   "video": "3nyxVHwDCTY",

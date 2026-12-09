@@ -11,6 +11,10 @@ import { Chess } from 'chess.js';
 import { CAPTURE_VALUE } from './pieceValues';
 import { captureNet } from './material';
 import { seatCp } from './winChance';
+import type { PieceSymbol, Square } from 'chess.js';
+import { legalSeeGainFor } from './positionReadingService';
+import { withArticle } from '../utils/andList';
+
 
 interface InBetween {
   /** The capture that waits, as SAN on the board it is played from now. */
@@ -108,4 +112,92 @@ export function inBetweenMove(fen: string, pv: readonly string[], firstIsBest: F
     return { capture: later.san, captureSquare: later.to, first: first.san, check: first.san.includes('+'), line: sans.slice(0, i + 1) };
   }
   return null;
+}
+
+// ── TAKES OR CHECKS FIRST (split out of desperadoAt, 2026-12-09: work-b29,
+// QVw8 #154, OMpu #137): the attacked piece is NOT lost — it has a retreat —
+// but the engine's best is its capture or check, ahead of its best retreat
+// (cp, the mover's seat; a lower bound when no retreat is among the lines).
+// An in-between move: the forcing move before the retreat that waits.
+
+const FIRST_NAME: Record<PieceSymbol, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+
+export interface TakesFirst {
+  san: string; from: Square; to: Square; piece: PieceSymbol; captured: PieceSymbol;
+  /** The move played was it. */
+  found: boolean;
+  gapCp: number; check: boolean; doubled: string | null;
+  then?: { san: string; hits: readonly string[] } | null;
+}
+
+const lineCp = (l: { evaluation: number; mate?: number | null }, me: 'w' | 'b'): number => {
+  const v = l.mate !== null && l.mate !== undefined ? (l.mate > 0 ? 100_000 : -100_000) : l.evaluation;
+  return me === 'w' ? v : -v;
+};
+
+/** The attacked piece takes or checks first instead of retreating. */
+export function takesFirst(fenBefore: string, san: string, bestUci: string | null, lines: ReadonlyArray<{ evaluation: number; mate?: number | null; moves: readonly string[] }>): TakesFirst | null {
+  if (!bestUci) return null;
+  if (lines.length < 2) return null;
+  let c: Chess;
+  try { c = new Chess(fenBefore); } catch { return null; }
+  const me = c.turn(); const them = me === 'w' ? 'b' : 'w';
+  let best;
+  try { best = new Chess(fenBefore).move({ from: bestUci.slice(0, 2), to: bestUci.slice(2, 4), promotion: bestUci[4] }); } catch { return null; }
+  if (best.piece === 'p' || best.piece === 'k') return null;
+  // the piece stands attacked and would be lost staying put
+  if (legalSeeGainFor(fenBefore.replace(/ [wb] /, ` ${them} `).replace(/ [a-h][36] /, ' - '), best.from, them) <= 0) return null;
+  const check = /[+#]$/.test(best.san);
+  if (!best.captured && !check) return null;
+  // its best retreat (a quiet move of the same piece) in the lines, or none
+  const retreats = lines.slice(1).filter((l) => { const u = l.moves[0]; if (!u || u.slice(0, 2) !== best.from) return false; try { const m = new Chess(fenBefore).move({ from: u.slice(0, 2), to: u.slice(2, 4) }); return !m.captured && !/[+#]$/.test(m.san); } catch { return false; } });
+  const top = lineCp(lines[0], me);
+  const floor = retreats.length ? lineCp(retreats[0], me) : lineCp(lines[lines.length - 1], me);
+  const gapCp = top - floor;
+  if (gapCp < 30) return null;
+  // the reply in the best line doubles their pawns (gxf3)
+  let doubled: string | null = null;
+  try {
+    const d = new Chess(fenBefore); d.move(best);
+    const ru = lines[0].moves[1];
+    if (ru) { const r = d.move({ from: ru.slice(0, 2), to: ru.slice(2, 4), promotion: ru[4] }); if (r && r.piece === 'p' && r.captured && r.to === best.to) { const file = r.to[0]; const n = d.board().flat().filter((u) => u && u.type === 'p' && u.color === them && u.square[0] === file).length; if (n >= 2) doubled = r.san; } }
+  } catch { doubled = null; }
+  // what the spent piece's move prepares: the mover's next move in the best
+  // line, when it checks or captures, and what it then hits (QVw8 #154:
+  // …Qxb3 first, then …Nc3+ hits the king and the queen).
+  let then: { san: string; hits: string[] } | null = null;
+  try {
+    const d = new Chess(fenBefore); d.move(best);
+    const [ru, mu] = [lines[0].moves[1], lines[0].moves[2]];
+    if (ru && mu) {
+      d.move({ from: ru.slice(0, 2), to: ru.slice(2, 4), promotion: ru[4] });
+      const m = d.move({ from: mu.slice(0, 2), to: mu.slice(2, 4), promotion: mu[4] });
+      if (m && (m.captured || /[+#]$/.test(m.san))) {
+        const hits: string[] = [];
+        for (const sq of d.board().flat()) {
+          if (!sq || sq.color !== them || !['k', 'q', 'r'].includes(sq.type)) continue;
+          if (d.attackers(sq.square as Square, me).includes(m.to as Square)) hits.push(FIRST_NAME[sq.type]);
+        }
+        hits.sort((a, b) => ['king', 'queen', 'rook'].indexOf(a) - ['king', 'queen', 'rook'].indexOf(b));
+        then = { san: m.san, hits };
+      }
+    }
+  } catch { then = null; }
+  let played;
+  try { played = new Chess(fenBefore).move(san); } catch { return null; }
+  return { san: best.san, from: best.from, to: best.to, piece: best.piece, captured: (best.captured ?? 'p') as PieceSymbol,
+    found: played.from === best.from && played.to === best.to, gapCp, check, doubled, then };
+}
+
+
+/** Said from the mover's seat (`own`: your / their). */
+export function takesFirstLine(d: TakesFirst, own: 'your' | 'their'): string {
+  const p = FIRST_NAME[d.piece];
+  const Own = own === 'your' ? 'Your' : 'Their';
+  const pawns = d.gapCp >= 150 ? `about ${Math.round(d.gapCp / 100)} pawns` : d.gapCp >= 80 ? 'about a pawn' : 'a little';
+  const how = d.check ? 'gives check first' : `takes ${withArticle(FIRST_NAME[d.captured])} first`;
+  const dbl = d.doubled ? ` Taking it back with ${d.doubled} doubles ${own === 'your' ? 'their' : 'your'} pawns.` : '';
+  const t = d.then;
+  const thenS = t ? ` Then ${t.san}${t.hits.length >= 2 ? ` hits the ${t.hits.join(' and the ')}` : t.hits.length === 1 ? ` hits the ${t.hits[0]}` : ''}.` : '';
+  return `${Own} ${p} on ${d.from} is attacked, but instead of simply retreating it ${how}: ${d.san}.${thenS} A piece that has to go spends itself on the way, and the engine rates that ${pawns} above any retreat.${dbl}`;
 }

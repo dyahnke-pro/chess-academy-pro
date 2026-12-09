@@ -28,7 +28,7 @@ import { LOCAL_THREAD, placeFact, stakesOf, type CoachFact, type CoachFactKind, 
 import { threadKey, PLAN_GOAL, type PictureConclusionId } from './gameStory';
 import { findPinBreaks, pinBreakLine, pinBreakProof } from './pinBreak';
 import { findProphylaxis, prophylaxisKey, prophylaxisLine, prophylaxisIdea, prophylaxisProof, prophylaxisThreatProof, theirWantedMoves } from './prophylaxis';
-import { inBetweenMove } from './inBetweenMove';
+import { inBetweenMove, takesFirst, takesFirstLine } from './inBetweenMove';
 import { hookCreated } from './moveInsight';
 import { criticalityThresholds } from './criticalityScan';
 import { sayMoveClause } from './spokenMove';
@@ -1324,6 +1324,8 @@ export interface BoardContexts {
   /** THE PLAN IN EVERY LINE (`nextInEveryLine`): `after`, the engine's lines on the board after the move (MultiPV, the other side to move). */
   planEveryLine: { words: MoveWords; after: readonly AnalysisLine[] };
   desperadoMove: { words: MoveWords; bestUci: string | null; lines?: readonly AnalysisLine[] };
+  /** THE ATTACKED PIECE THAT TAKES OR CHECKS FIRST (`inBetweenMove.takesFirst`). */
+  takesFirstMove: { words: MoveWords; bestUci: string | null; lines?: readonly AnalysisLine[] };
   emptyCheckMove: { words: MoveWords; costCp: number | null; replyUci: string | null };
   transposition: { words: MoveWords; history: readonly string[]; /** The engine's lines on the board after the move (their replies), or none. */ after?: readonly AnalysisLine[] };
   mastersBreak: { words: MoveWords; history: readonly string[] };
@@ -7592,6 +7594,19 @@ export const BOARD_COMPUTERS = {
       return moveIdeaFact(fact, w, { kind: 'defence-idea', idea: 'rescue', weight: 66, text: desperadoLine(d, w.moverIsStudent !== false ? 'your' : 'their', w.fenBefore), squares: [d.from, d.to, ...(d.other ? [d.other.square] : [])], extraClaims: [`desperado:${d.from}${d.to}`] });
     }),
     computer: 'desperadoAt',
+    kind: 'defence-idea',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  takesFirstMove: {
+    // THE ATTACKED PIECE THAT TAKES OR CHECKS FIRST (split out of desperadoAt,
+    // 2026-12-09): an in-between move — the forcing move before the retreat.
+    read: ({ words: w, bestUci, lines }, fact) => safe(() => {
+      const d = takesFirst(w.fenBefore, w.san, bestUci, lines ?? []);
+      if (!d) return null;
+      return moveIdeaFact(fact, w, { kind: 'defence-idea', idea: 'rescue', weight: 66, text: takesFirstLine(d, w.moverIsStudent !== false ? 'your' : 'their'), squares: [d.from, d.to], extraClaims: [`desperado:${d.from}${d.to}`] });
+    }),
+    computer: 'inBetweenMove',
     kind: 'defence-idea',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
