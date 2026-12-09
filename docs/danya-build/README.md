@@ -652,3 +652,18 @@ When a builder reports done, the coordinator merges it and runs, before anything
 3. An engine checker (depth 18) on the status sample. If the sample holds, the rest stand; if any is wrong, all of that builder's status rows are re-checked.
 4. The compile.
 Then the ledger. A builder's "done" is a claim until these four pass.
+
+## The ledger's rules (all of them; update this list whenever one changes — David 2026-12-09)
+
+`scripts/danya-gold/ledger.py` counts every idea of every round. An idea is CLOSED only by:
+- **built** — a fire row that the fires check saw fire (proof recorded) AND a labeller marked the said text `full`;
+- **a status row that holds** — excluded / depth-dependent, with a why, not rejected by the engine check (`danya-status-*checked.json`);
+- **a wrong board resolved as not his board** — the re-boarding (`danya-reboard-*.json`) proved his claim false on every candidate board, or found no board (a general remark);
+- **a labelled said / remark / not-chess** — a labeller (never the word grader) marked it.
+
+Everything else is OPEN, including: a fire row never seen firing, or said only in part / something else; a "not built" row; a wrong board not yet resolved, or re-boarded (then a build target); an excluded / depth-dependent row the engine check found wrong or unclear; a word-grader "match" or "exact" not yet labelled (the grader is right about 1 in 5); a round with no grade file (every idea in it).
+
+Checks that keep it honest:
+- **The builder-done stop** (above) on every finished builder.
+- **Status-row sampling:** a random fifth (at least 5) of a builder's excluded / depth-dependent rows go to the engine at depth 18; one wrong or unclear row and ALL of them are re-checked. (2026-12-09: 2 wrong + 2 unclear in 40, both wrong ones depth-dependent → all 216 re-checked.)
+- **Every rule change is written here in the same commit.**
