@@ -2294,7 +2294,20 @@ function doublePawnHitLesson(fenBefore: string, san: string, c: Chess): Situatio
   if (!m || m.piece === 'p' || m.piece === 'k') return null;
   const owner = m.color; const foe = other(owner); const b0 = new Chess(fenBefore);
   const king = pieces(c, foe).find((p) => p.piece === 'k')?.square;
-  const pawns = pieces(c, foe).filter((p) => p.piece === 'p' && c.attackers(p.square, owner).includes(m.to as Square) && !b0.attackers(p.square, owner).includes(m.from as Square))
+  // a queen also hits through its own bishop or rook in front of it (a battery)
+  const xray = new Set<string>();
+  if (m.piece === 'q') {
+    for (const [df, dr] of [...DIAGS, [1, 0], [-1, 0], [0, 1], [0, -1]] as Array<[number, number]>) {
+      const diag = df !== 0 && dr !== 0; let through = false;
+      for (let f = fileOf(m.to) + df, r = rankOf(m.to) + dr, sq = squareOf(f, r); sq; f += df, r += dr, sq = squareOf(f, r)) {
+        const u = c.get(sq); if (!u) continue;
+        if (u.color === owner && !through && (diag ? u.type === 'b' : u.type === 'r')) { through = true; continue; }
+        if (u.color === foe && u.type === 'p' && through) xray.add(sq);
+        break;
+      }
+    }
+  }
+  const pawns = pieces(c, foe).filter((p) => p.piece === 'p' && ((c.attackers(p.square, owner).includes(m.to as Square) && !b0.attackers(p.square, owner).includes(m.from as Square)) || xray.has(p.square)))
     .filter((p) => { const g = c.attackers(p.square, foe); return g.length === 0 || (g.length === 1 && g[0] === king) || c.attackers(p.square, owner).length >= g.length; }).map((p) => p.square);
   return pawns.length >= 2 ? { id: 'double-pawn-hit', event: 'made', owner, piece: { square: m.to as Square, piece: m.piece }, pawns } : null;
 }
