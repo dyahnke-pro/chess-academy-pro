@@ -99,6 +99,45 @@ function mateScan(fen: string, target: 'w' | 'b', first: boolean): { fen: string
   } catch { return { fen, moves: [] }; }
 }
 
+
+/** THE MATE IN TWO BY A CHECK (games 11–15, -FRuD #145: Qe6 sets up Qc8+ …Ke7
+ *  Re6#). What `attacker` could do on `fen` if it were their move: a check
+ *  after which every reply allows a mate in one. The null-move probe, exact,
+ *  read only where no mate in one is threatened. `reply`/`mate`: the first
+ *  reply and its mate (the line shown). */
+export function checkThenMateAgainst(fen: string, target: 'w' | 'b'): { fen: string; check: { san: string; from: string; to: string }; reply: string; mate: { san: string; to: string }; line: string[] } | null {
+  const attacker = target === 'w' ? 'b' : 'w';
+  let probeFen = fen;
+  try {
+    let c = new Chess(fen);
+    if (c.turn() === target) {
+      const flipped = flipSideToMove(fen);
+      if (!flipped) return null;
+      probeFen = flipped;
+      c = new Chess(probeFen);
+    }
+    if (c.turn() !== attacker || c.inCheck()) return null;
+    if (mateScan(probeFen, target, true).moves.length) return null;
+    for (const m of c.moves({ verbose: true })) {
+      if (!/\+$/.test(m.san)) continue;
+      c.move(m);
+      const replies = c.moves({ verbose: true });
+      let first: { reply: string; mate: { san: string; to: string }; uci: string[] } | null = null;
+      let all = replies.length > 0;
+      for (const r of replies) {
+        c.move(r);
+        const mate = c.moves({ verbose: true }).find((x) => x.san.endsWith('#'));
+        c.undo();
+        if (!mate) { all = false; break; }
+        if (!first) first = { reply: r.san, mate: { san: mate.san, to: mate.to }, uci: [`${r.from}${r.to}${r.promotion ?? ''}`, `${mate.from}${mate.to}${mate.promotion ?? ''}`] };
+      }
+      c.undo();
+      if (all && first) return { fen: probeFen, check: { san: m.san, from: m.from, to: m.to }, reply: first.reply, mate: first.mate, line: [`${m.from}${m.to}${m.promotion ?? ''}`, ...first.uci] };
+    }
+  } catch { return null; }
+  return null;
+}
+
 /**
  * The immediate must-defend for `subjectColor` at `fen`: what the OTHER side
  * wins on its next move. Turn-aware, so it is correct whoever is to move — the

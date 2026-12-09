@@ -5125,6 +5125,13 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `Mate on ${on} is threatened by ${poss(l.attacker)} ${PIECE_WORD[l.piece.piece]} on ${l.piece.square}${back}. A mate threat has to be answered first, so everything else waits a move.`,
       ], k);
     }
+    case 'mate-in-two-threat': {
+      const chk = `${poss(l.attacker)} ${PIECE_WORD[l.checker.piece]} on ${l.checker.square}`;
+      return rotateStem([
+        `${Poss(l.attacker)} pieces threaten mate in two: ${chk} checks on ${l.checkOn}, and every answer allows mate next move. After ${dotted(l.reply, l.attacker === 'w' ? 'b' : 'w')}, the ${PIECE_WORD[l.mater.piece]} on ${l.mater.square} mates on ${l.mateOn}. It is a pattern worth knowing: a check that drives the king into the mating net.`,
+        `A mating pattern: ${chk} can check on ${l.checkOn}, and every answer runs into mate next move: after ${dotted(l.reply, l.attacker === 'w' ? 'b' : 'w')}, the ${PIECE_WORD[l.mater.piece]} mates on ${l.mateOn}. A mate threat comes first, so it has to be answered now.`,
+      ], k);
+    }
     case 'battery-order': {
       const b = `${poss(l.owner)} bishop on ${l.bishop}`; const q = `${poss(l.owner)} queen on ${l.queen}`;
       if (l.order === 'queen-front') return rotateStem([
