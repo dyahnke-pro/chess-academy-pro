@@ -7,6 +7,7 @@
 // The Danya bench (2026-10-30) found the lesson picking the wrong one of these
 // (1…h3: "it makes luft" where his note and two other computers said "it keeps
 // their bishop off g4") and stacking two that said one thing.
+import { linkFacts } from './factLinks';
 import type { GameClock } from './timeTroubleDetector';
 import { plyOfFen } from '../utils/plyOfFen';
 import { type IntroTense } from '../utils/moveIntro';
@@ -1411,7 +1412,9 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     pushPicture(readBoardAll('pictureCounterplay', { fen: fenAfter, student, lines, facts: picture }), 'threat', 54);
     pushPicture(readBoardAll('pictureTarget', { fen: fenAfter, student, lines, facts: picture }), 'plan', 54);
   }
-  return withDecisionGap(planOwnsItsClaims(facts, (i.reads?.after ?? []).map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null }))), i, from, to, seat);
+  // LINKED FACTS (`factLinks.ts`): two halves of one idea, made by two
+  // computers, joined into one fact before the decider sees them.
+  return linkFacts(withDecisionGap(planOwnsItsClaims(facts, (i.reads?.after ?? []).map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null }))), i, from, to, seat));
 }
 
 /** ONE OWNER PER CLAIM (review round 2, 2026-12-06): `planIdeas` owns the

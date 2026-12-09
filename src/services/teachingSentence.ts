@@ -5270,6 +5270,15 @@ export function renderPushStopped(v: { mine: boolean; san: string; push: string;
     : `Their ${v.san} stops your ${v.push}: ${tail}.`;
 }
 
+/** LINKED FACTS (`factLinks.ts`): the lead fact, then its support, each its
+ *  own sentence (one idea a sentence), said together as one idea. */
+export function renderLinked(lead: string, support: string): string {
+  const a = lead.trim(); const b = support.trim();
+  if (!b) return a;
+  if (!a) return b;
+  return `${/[.!?]$/.test(a) ? a : `${a}.`} ${b}`;
+}
+
 /** THE SACRIFICE AND THE QUEEN TRADE (`compensation`, his "trading queens
  *  would be bad for White, who has sacrificed material"): the side down
  *  material, paid by the attack, wants the queens on. `who`: the side with the
