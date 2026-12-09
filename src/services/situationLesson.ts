@@ -245,6 +245,10 @@ export type SituationLesson =
   /** DECOY: the moved unit can be taken by an enemy piece that now guards a square next to its own king; taking
    *  pulls that guard away, and the mover then has more attackers on the square than it has defenders
    *  (OMpu #132/#299/#310/#312, OE2p #47). */
+  /** THE MATE ROUTE (OMpu #167): a piece of the side that just moved, given one more move (the other side
+   *  passing), lands on a square from where the mate cannot be stopped (every answer allows a mate in one), or
+   *  only by giving up the queen. */
+  | { id: 'mate-route'; event: 'once'; owner: Color; piece: PieceAt; to: Square; move: string; kind: 'unstoppable' | 'only-queen'; mate: string | null }
   | { id: 'decoy'; event: 'offer'; owner: Color; unit: PieceAt; guard: PieceAt; take: string; square: Square; attackers: PieceAt[]; king: Square }
   /** The move captured, and the capturing unit now hits a piece worth more than itself (or a loose one): the other
    *  side must take back, and these are its ways (OMpu #109). */
@@ -2343,6 +2347,31 @@ function threatCheckAnswerLesson(fenBefore: string, san: string, c: Chess): Situ
   return null;
 }
 
+/** Once a piece of the mover reaches a square, the mate cannot be stopped. */
+function mateRouteLesson(c: Chess, mover: Color): SituationLesson | null {
+  if (c.inCheck() || c.isGameOver()) return null;
+  const pass = boardFor(c.fen(), mover);
+  if (!pass || pass.inCheck()) return null;
+  for (const m of pass.moves({ verbose: true })) {
+    if (m.piece === 'p' || m.piece === 'k' || m.captured) continue;
+    const d = new Chess(pass.fen()); d.move(m.san);
+    if (d.isCheckmate()) continue;
+    if (d.inCheck()) {
+      // every answer to the check allows a mate in one
+      const rs = d.moves({ verbose: true });
+      if (!rs.length) continue;
+      let all = true; let mate: string | null = null;
+      for (const r of rs) { const e = new Chess(d.fen()); e.move(r.san); const mm = e.moves({ verbose: true }).find((x) => x.san.endsWith('#')); if (!mm) { all = false; break; } mate = mate ?? mm.san; }
+      if (all) return { id: 'mate-route', event: 'once', owner: mover, piece: { square: m.from as Square, piece: m.piece }, to: m.to as Square, move: m.san, kind: 'unstoppable', mate };
+      continue;
+    }
+    if (!mateThreatsAgainst(d.fen(), d.turn()).moves.length) continue;
+    const r = mateDefenceRead(d.fen());
+    if (r) return { id: 'mate-route', event: 'once', owner: mover, piece: { square: m.from as Square, piece: m.piece }, to: m.to as Square, move: m.san, kind: r.kind, mate: r.mate };
+  }
+  return null;
+}
+
 /** Every lesson the board after `san` teaches, in table order. */
 export function situationLessons(fenBefore: string, san: string): SituationLesson[] {
   let c: Chess;
@@ -2429,6 +2458,7 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => checkGoneLesson(fenBefore, san, c)));
   add(guard(() => doublePawnHitLesson(fenBefore, san, c)));
   add(guard(() => threatCheckAnswerLesson(fenBefore, san, c)));
+  add(guard(() => mateRouteLesson(c, mover)));
   return out;
 }
 
@@ -2515,6 +2545,7 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'check-gone': return [l.block];
     case 'double-pawn-hit': return [l.piece.square, ...l.pawns];
     case 'threat-check-answer': return [l.unit, l.hits.square];
+    case 'mate-route': return [l.piece.square, l.to];
     case 'decoy': return [l.unit.square, l.guard.square, l.square, ...l.attackers.map((a) => a.square)];
   }
 }

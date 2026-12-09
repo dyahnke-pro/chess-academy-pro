@@ -6249,6 +6249,13 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const dt = (c: 'w' | 'b', x: string): string => `${c === 'b' ? '…' : ''}${x}`;
       return `${dt(foe, l.threat)} would hit ${poss(l.owner)} ${PIECE_WORD[l.hits.piece]} on ${l.hits.square}, but it is no real threat, for a specific reason: ${dt(l.owner, l.answer)} answers it, a check that also hits the unit on ${l.unit} and wins it.`;
     }
+    case 'mate-route': {
+      // work-b29 (OMpu #167): the square the piece has to reach for the mate to become unstoppable.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dt = (x: string): string => `${l.owner === 'b' ? '…' : ''}${x.replace(/[+#]$/, '')}`;
+      const end = l.kind === 'unstoppable' ? `${Subj(foe).toLowerCase()} cannot stop the mate${l.mate ? ` (${dt(l.mate)})` : ''}, and the game is over` : `the mate${l.mate ? ` (${dt(l.mate)})` : ''} can only be stopped by giving up the queen`;
+      return `Once ${poss(l.owner)} ${PIECE_WORD[l.piece.piece]} from ${l.piece.square} reaches ${l.to} (${dt(l.move)}), ${end}.`;
+    }
     case 'decoy': {
       // work-b29 (OMpu #132/#310/#312): the unit is a decoy — taking it pulls a guard off the king's squares.
       const foe = l.owner === 'w' ? 'b' : 'w';
