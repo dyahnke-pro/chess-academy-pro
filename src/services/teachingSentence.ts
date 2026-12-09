@@ -6625,6 +6625,18 @@ export function renderEngineJudgement(j: import('./engineJudgements').EngineJudg
         `There are many good moves in this position: ${list} all keep ${who(j.side)} clearly ahead.`,
         `${Who(j.side)} have many good moves here: ${list} all keep ${who(j.side) === 'you' ? 'you' : 'them'} clearly better.`,
       ], k);
+      if (j.verdict === 'dicey') return rotateStem([
+        `${Who(j.side)} are in a dicey spot, though it is still only something for ${j.side === student ? 'them' : 'you'}: only ${j.moves[0]} keeps it close.`,
+        `It is dicey for ${who(j.side)}: ${j.moves[0]} is the one move that keeps it close, though it is still only something for ${j.side === student ? 'them' : 'you'}.`,
+      ], k);
+      if (j.verdict === 'straightforward') return rotateStem([
+        `The way is straightforward: ${j.moves[0]} wins clearly, and nothing else does.`,
+        `Straightforward: ${j.moves[0]} is the clear win here; every other move lets it slip.`,
+      ], k);
+      if (j.verdict === 'not-quietly') return rotateStem([
+        `${Who(j.side)} are not going to go quietly: ${list} all strike back.`,
+        `Losing as it is, ${who(j.side)} will not go quietly: the best tries, ${list}, all hit something.`,
+      ], k);
       if (j.verdict === 'defend') return rotateStem([
         `${Who(j.side)} have a wide choice of defensive options here: ${list} all hold.`,
         `With the queen next to ${poss(j.side)} king, ${who(j.side)} still have a wide choice of defensive options: ${list} all hold.`,

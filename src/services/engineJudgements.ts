@@ -33,7 +33,7 @@ export type EngineJudgement =
    *  `defend` — their queen within three squares of `side`'s king, and four or more moves within 0.4 of the
    *  best, none losing (QVw8 #231); `any-move` — move ≤ 15, the board level within a pawn, five or more
    *  moves within 0.12 (QVw8 #165). `moves`: the moves, best first. */
-  | { kind: 'choice'; verdict: 'many-good' | 'defend' | 'any-move'; side: Color; moves: string[] };
+  | { kind: 'choice'; verdict: 'many-good' | 'defend' | 'any-move' | 'dicey' | 'straightforward' | 'not-quietly'; side: Color; moves: string[] };
 
 interface ChoiceLine { evaluation: number; mate?: number | null; moves: readonly string[] }
 /** The choice judgement for the side to move on `fen`, off its MultiPV `lines` (best first). */
@@ -57,6 +57,15 @@ export function choiceJudgement(fen: string, lines: readonly ChoiceLine[]): Engi
   if (cps.length >= 5 && cps.every((x) => x >= 150) && best - cps[cps.length - 1] <= 250 && best < 500) {
     const n = cps.length;
     return { kind: 'choice', verdict: 'many-good', side, moves: sans(n) };
+  }
+  // dicey: only one move keeps it close to level (the side a little worse or level, every other move a pawn worse)
+  if (best <= 20 && best >= -120 && cps[1] <= best - 100) return { kind: 'choice', verdict: 'dicey', side, moves: sans(1) };
+  // straightforward: the best move wins clearly and the rest do not
+  if (best >= 250 && cps[1] <= best - 200 && cps[1] < 150) return { kind: 'choice', verdict: 'straightforward', side, moves: sans(1) };
+  // not going quietly: the losing side's best three moves all strike (a check or a capture)
+  if (best <= -300) {
+    const top = sans(3);
+    if (top.length === 3 && top.every((x) => /[+x]/.test(x))) return { kind: 'choice', verdict: 'not-quietly', side, moves: top };
   }
   if (c.moveNumber() <= 15 && Math.abs(best) < 100 && cps.filter((x) => best - x <= 12).length >= 5) return { kind: 'choice', verdict: 'any-move', side, moves: sans(cps.filter((x) => best - x <= 12).length) };
   return null;
