@@ -5358,17 +5358,26 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       // gaps-r4 (25w0mYsx_Lk#104): three or more pawns up, the ending itself is won.
       const won = l.pawns >= 3 ? ` ${pawns[0].toUpperCase()}${pawns.slice(1)} up, every ending is won, so there is no need to complicate it.` : '';
       const home = l.undeveloped.length ? ` Finish development first: ${named(l.leader, l.undeveloped)} still ${l.undeveloped.length === 1 ? 'sits' : 'sit'} at home.` : l.pawns >= 3 ? won : ' Trade toward the ending, where the extra pawn counts most.';
+      // gaps-r7 (QVw8 #49/#186): winning a pawn is no reason to stop checking.
+      const relax = ' A pawn won is no time to relax: keep checking each move before playing it.';
       return rotateStem([
-        `${subjAre(l.leader)} ${pawns} up, ${tally}, so there is no need for anything fancy.${home}`,
-        `With ${pawns} more (${tally}), ${poss(l.leader)} job is simple play: there is no need for anything fancy.${home}`,
+        `${subjAre(l.leader)} ${pawns} up, ${tally}, so there is no need for anything fancy.${home}${relax}`,
+        `With ${pawns} more (${tally}), ${poss(l.leader)} job is simple play: there is no need for anything fancy.${home}${relax}`,
       ], k);
     }
     case 'far-ahead-convert': {
       const pieces = named(l.leader === 'w' ? 'b' : 'w', l.theirPieces);
+      // gaps-r7 (OE2p #81–#92): with a whole extra piece, trading is one method, not the only one.
+      const extra = l.extraPiece
+        ? rotateStem([
+          ' Trading is not the only way, though: the extra piece can also join the attack on their king. And traded down to that piece and pawns, it has the pawns for target practice.',
+          ' Trading is not the only way, though: an extra piece is one more attacker against their king. Traded down to that piece and pawns, it has the pawns for target practice.',
+        ], k)
+        : '';
       return rotateStem([
-        `${subjAre(l.leader)} ${l.lead} up: convert by trading pieces or by attack. Every trade of ${pieces} brings the win closer and takes the risk out.`,
-        `${l.lead[0].toUpperCase()}${l.lead.slice(1)} ahead, ${poss(l.leader)} way to win is to convert by trading pieces or by attack, not by grabbing more: ${pieces} are the pieces to trade off.`,
-        `With ${l.lead} more, convert by trading pieces or by attack. Trading ${pieces} is easier than taking new risks.`,
+        `${subjAre(l.leader)} ${l.lead} up: convert by trading pieces or by attack. Every trade of ${pieces} brings the win closer and takes the risk out.${extra}`,
+        `${l.lead[0].toUpperCase()}${l.lead.slice(1)} ahead, ${poss(l.leader)} way to win is to convert by trading pieces or by attack, not by grabbing more: ${pieces} are the pieces to trade off.${extra}`,
+        `With ${l.lead} more, convert by trading pieces or by attack. Trading ${pieces} is easier than taking new risks.${extra}`,
       ], k);
     }
     case 'far-ahead-give-back': {
@@ -5376,7 +5385,13 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       return rotateStem([
         `${subjAre(l.leader)} ${l.lead} up, so a pawn given back is fine: winning material back is ${l.leader === student ? 'their' : 'your'} goal, not ${l.leader === student ? 'yours' : 'theirs'}.${pawns}`,
         `This far ahead (${l.lead}), there is no need to hold every pawn: a pawn given back is fine when it buys activity or safety.${pawns}`,
-      ], k);
+      ], k) + (l.extraPiece
+        // gaps-r7 (OMpu #269/#287/#288): the extra piece itself is a bargaining chip.
+        ? rotateStem([
+          ` Even the extra piece can be given back when the return is good: there is no duty to hold on to it just because ${l.leader === student ? 'they' : 'you'} sacrificed it.`,
+          ` The extra piece is a bargaining chip too: give it back when it buys something big, rather than clinging to it because ${l.leader === student ? 'they' : 'you'} sacrificed it.`,
+        ], k)
+        : '');
     }
     case 'mate-threat-first': {
       const back = l.backer ? `, with the ${PIECE_WORD[l.backer.piece]} on ${l.backer.square} behind it in a battery` : '';
@@ -5772,6 +5787,45 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       return rotateStem([
         `${Poss(l.owner)} bishop on ${l.bishop} has far more squares than ${poss(foe)} bishop on ${l.other}${blk}: in an ending, bishop mobility weighs a lot, more than it looks.`,
         `Bishop mobility weighs a lot in an ending, and it is easy to miss: ${poss(l.owner)} bishop on ${l.bishop} roams, while ${poss(foe)} bishop on ${l.other} has few squares${blk}.`,
+      ], k);
+    }
+    case 'open-centre': {
+      // gaps-r7 (OE2p #7/#9/#10/#11/#12/#64): an open centre is the school of development.
+      const core = 'every piece has to come out to an active square, the clear lines make a piece less easy to blunder, and a slip is punished at once.';
+      const behind = l.behind && l.behindHome.length
+        ? ` ${named(l.behind, l.behindHome)[0].toUpperCase()}${named(l.behind, l.behindHome).slice(1)} ${l.behindHome.length === 1 ? 'is' : 'are'} still at home: when the centre is open, the side behind in development is the one in danger.`
+        : '';
+      return rotateStem([
+        `The centre is open: ${core} A locked centre lets slow play go unpunished; an open one does not.${behind}`,
+        `With the centre open this early, ${core} A locked centre hides that lesson; an open one teaches it.${behind}`,
+      ], k);
+    }
+    case 'standoff': {
+      // gaps-r7 (OE2p #37/#38/#39, QVw8 #210): two pieces facing each other through two units.
+      const pc = (p: { square: string; piece: string; color: 'w' | 'b' }): string => `${poss(p.color)} ${PIECE_WORD[p.piece]} on ${p.square}`;
+      const mid = andList(l.between.map((p) => `the ${PIECE_WORD[p.piece]} on ${p.square}`));
+      const rk = Number(l.a.square[1]);
+      const line = l.line === 'file' ? `${l.a.square[0]}-file` : l.line === 'rank' ? `${rk}${rk === 1 ? 'st' : rk === 2 ? 'nd' : rk === 3 ? 'rd' : 'th'} rank` : 'diagonal';
+      return rotateStem([
+        `${pc(l.a)[0].toUpperCase()}${pc(l.a).slice(1)} and ${pc(l.b)} face each other on the ${line}, with ${mid} in between: a standoff. With only one unit between, and that one the attacker's own, it would be an x-ray. Keep it in view: once the line opens, a standoff can turn tactical.`,
+        `A standoff: ${pc(l.a)} and ${pc(l.b)} look at each other down the ${line}, ${mid} standing between them. One unit between, and the attacker's own, would make it an x-ray. As the position opens, a line like this can turn tactical.`,
+      ], k);
+    }
+    case 'join-attack': {
+      // gaps-r7 (QJ3Y #122): an attack is all the pieces, not the queen alone.
+      const pc = `${poss(l.owner)} ${PIECE_WORD[l.piece.piece]} on ${l.piece.square}`;
+      const how = l.check ? 'with check' : `toward ${poss(l.owner === 'w' ? 'b' : 'w')} king on ${l.king}`;
+      return rotateStem([
+        `${pc[0].toUpperCase()}${pc.slice(1)} joins the attack ${how}, next to ${poss(l.owner)} queen on ${l.queen}: a queen alone rarely mates, so bring the other attackers in, not only the queen.`,
+        `${Poss(l.owner)} queen on ${l.queen} gets help: ${pc} comes in ${how}. That is the rule of attack: bring the other attackers in, not only the queen.`,
+      ], k);
+    }
+    case 'square-behind-push': {
+      // gaps-r7 (OMpu #214): every central pawn push leaves a square behind it.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      return rotateStem([
+        `${Poss(foe)} pawn on ${l.pawn} has gone past ${l.piece.square}, and no pawn of ${poss(foe)}s can ever guard that square again: every central pawn push leaves a square behind it, and ${poss(l.owner)} ${PIECE_WORD[l.piece.piece]} takes it.`,
+        `${Poss(l.owner)} ${PIECE_WORD[l.piece.piece]} settles on ${l.piece.square}, the square ${poss(foe)} pawn left behind when it went to ${l.pawn}: every central pawn push leaves a square behind it, and no pawn of ${poss(foe)}s can chase the piece away now.`,
       ], k);
     }
   }
