@@ -4858,3 +4858,131 @@ export function renderOffMainRoad(t: { mine: boolean; san: string; moveNo: numbe
   const prep = t.mine ? 'their deep preparation runs out about here' : 'your deep preparation runs out about here, and so does theirs';
   return `${who} ${t.san} on move ${t.moveNo} took the game off the main roads (${share} of master games there, where ${t.mainSan} is the main move). By now only ${t.games} master games reach this board: ${prep}.`;
 }
+
+// ── THE LESSON A STATE OF THE BOARD TEACHES (Builder A, gaps-r2-lessons) ──────
+// `situationLesson` returns the state and its pieces; this writes the lesson.
+// Each lesson keeps ONE core phrase in every rotation (the idea itself), and
+// rotates the frame around it, keyed on the board.
+export function renderSituationLesson(l: import('./situationLesson').SituationLesson, student: 'w' | 'b', boardKey: string): string {
+  const k = stemKeyOf(`${boardKey}|${l.id}`);
+  const poss = (c: 'w' | 'b'): string => (c === student ? 'your' : 'their');
+  const Poss = (c: 'w' | 'b'): string => (c === student ? 'Your' : 'Their');
+  const Subj = (c: 'w' | 'b'): string => (c === student ? 'You' : 'They');
+  const subjAre = (c: 'w' | 'b'): string => (c === student ? 'You are' : 'They are');
+  const named = (c: 'w' | 'b', ps: ReadonlyArray<{ square: string; piece: string }>): string => andList(ps.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`).map((x, i) => (i === 0 ? `${poss(c)} ${x}` : x)));
+  switch (l.id) {
+    case 'pawn-up-simple': {
+      const pawns = l.pawns === 1 ? 'a pawn' : 'two pawns';
+      const tally = `${countWord(l.ownPawns)} pawns against ${countWord(l.theirPawns)}`;
+      const home = l.undeveloped.length ? ` Finish development first: ${named(l.leader, l.undeveloped)} still ${l.undeveloped.length === 1 ? 'sits' : 'sit'} at home.` : ' Trade toward the ending, where the extra pawn counts most.';
+      return rotateStem([
+        `${subjAre(l.leader)} ${pawns} up, ${tally}, so there is no need for anything fancy.${home}`,
+        `With ${pawns} more (${tally}), ${poss(l.leader)} job is simple play: there is no need for anything fancy.${home}`,
+      ], k);
+    }
+    case 'far-ahead-convert': {
+      const pieces = named(l.leader === 'w' ? 'b' : 'w', l.theirPieces);
+      return rotateStem([
+        `${subjAre(l.leader)} ${l.lead} up: convert by trading pieces or by attack. Every trade of ${pieces} brings the win closer and takes the risk out.`,
+        `${l.lead[0].toUpperCase()}${l.lead.slice(1)} ahead, ${poss(l.leader)} way to win is to convert by trading pieces or by attack, not by grabbing more: ${pieces} are the pieces to trade off.`,
+        `With ${l.lead} more, convert by trading pieces or by attack. Trading ${pieces} is easier than taking new risks.`,
+      ], k);
+    }
+    case 'far-ahead-give-back': {
+      const pawns = l.pawnsAttacked.length ? ` ${Poss(l.leader)} ${l.pawnsAttacked.length === 1 ? 'pawn' : 'pawns'} on ${andList([...l.pawnsAttacked])} can go if that buys something important.` : '';
+      return rotateStem([
+        `${subjAre(l.leader)} ${l.lead} up, so a pawn given back is fine: winning material back is ${l.leader === student ? 'their' : 'your'} goal, not ${l.leader === student ? 'yours' : 'theirs'}.${pawns}`,
+        `This far ahead (${l.lead}), there is no need to hold every pawn: a pawn given back is fine when it buys activity or safety.${pawns}`,
+      ], k);
+    }
+    case 'mate-threat-first': {
+      const back = l.backer ? `, with the ${PIECE_WORD[l.backer.piece]} on ${l.backer.square} behind it in a battery` : '';
+      const on = andList([...l.mateOn]);
+      return rotateStem([
+        `${Poss(l.attacker)} ${PIECE_WORD[l.piece.piece]} on ${l.piece.square} threatens mate on ${on}${back}. A mate threat has to be answered first; other threats can wait for judgment.`,
+        `Mate on ${on} is threatened by ${poss(l.attacker)} ${PIECE_WORD[l.piece.piece]} on ${l.piece.square}${back}. A mate threat has to be answered first, so everything else waits a move.`,
+      ], k);
+    }
+    case 'battery-order': {
+      const b = `${poss(l.owner)} bishop on ${l.bishop}`; const q = `${poss(l.owner)} queen on ${l.queen}`;
+      if (l.order === 'queen-front') return rotateStem([
+        `${Poss(l.owner)} queen on ${l.queen} leads and ${b} backs it toward ${l.aim}: the queen in front of the bishop is the strong order, because the queen is the piece that lands with mate.`,
+        `The queen in front of the bishop: ${q} points at ${l.aim} with ${b} behind it, so the queen can land there backed by the bishop.`,
+      ], k);
+      if (l.order === 'bishop-front') return rotateStem([
+        `${Poss(l.owner)} bishop on ${l.bishop} stands in front of the queen on ${l.queen} toward ${l.aim}, so only the bishop reaches it: the queen in front of the bishop is the stronger battery.`,
+        `With ${b} in front of ${q}, the battery aimed at ${l.aim} is weaker: the queen in front of the bishop is the order that threatens mate.`,
+      ], k);
+      return rotateStem([
+        `${Poss(l.owner)} bishop on ${l.bishop} aims at ${l.aim}. A queen tucked behind it on ${l.queen} makes the weaker battery: the queen in front of the bishop is the order that threatens mate.`,
+        `${b[0].toUpperCase()}${b.slice(1)} eyes ${l.aim}, but the queen joining behind it on ${l.queen} only backs the bishop up: the queen in front of the bishop is what makes the battery bite.`,
+      ], k);
+    }
+    case 'loose-pieces': {
+      const byColor = (c: 'w' | 'b'): string[] => l.loose.filter((p) => p.color === c).map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`);
+      const parts = (['w', 'b'] as const).filter((c) => byColor(c).length).map((c) => `${poss(c)} ${andList(byColor(c))}`);
+      const one = l.loose.length === 1;
+      return rotateStem([
+        `Loose pieces drop off: ${andList(parts)} ${one ? 'has' : 'have'} no defender and ${one ? 'is' : 'are'} attacked.`,
+        `${andList(parts).replace(/^./, (x) => x.toUpperCase())} ${one ? 'stands' : 'stand'} attacked with no guard, and loose pieces drop off.`,
+        `Nothing guards ${andList(parts)}, and ${one ? 'it is' : 'they are'} attacked: loose pieces drop off.`,
+      ], k);
+    }
+    case 'pin-breakable': {
+      const owner = l.pinnerSide === 'w' ? 'b' : 'w';
+      const pinner = `${poss(l.pinnerSide)} ${PIECE_WORD[l.pinner.piece]} on ${l.pinner.square}`;
+      const pinned = `${poss(owner)} ${PIECE_WORD[l.pinned.piece]} on ${l.pinned.square}`;
+      const behind = `the ${PIECE_WORD[l.behind.piece]} on ${l.behind.square}`;
+      const how = l.how === 'castle' ? 'castling breaks it' : l.how === 'step-off' ? `${behind} can step off the line` : `a piece can come in between${l.via ? ` on ${l.via}` : ''}`;
+      const verb = l.threat ? 'could pin' : 'pins';
+      return rotateStem([
+        `${pinner[0].toUpperCase()}${pinner.slice(1)} ${verb} ${pinned} to ${behind}, but ${how}, and the pin costs only a tempo: pins are often less than they look.`,
+        `A pin can often be broken: ${pinner} ${verb} ${pinned} to ${behind}, yet ${how} for the price of one tempo.`,
+      ], k);
+    }
+    case 'king-walk': {
+      const lineBit = l.lineName && l.blocks.length ? ` A piece put in between on ${andList([...l.blocks])} would stay pinned on the ${l.lineName}.` : '';
+      if (l.to) return rotateStem([
+        `${Poss(l.owner)} king steps from ${l.king} to ${l.to} and gives up castling for good: in the opening a king move is played with a heavy heart, only for a concrete reason.${lineBit}`,
+        `The king on ${l.king} walks to ${l.to}, so castling is gone: in the opening a king move is played with a heavy heart, and here the board demands it.${lineBit}`,
+      ], k);
+      const ch = l.checker ? `${poss(l.owner === 'w' ? 'b' : 'w')} ${PIECE_WORD[l.checker.piece]} on ${l.checker.square}` : 'the check';
+      return rotateStem([
+        `${ch[0].toUpperCase()}${ch.slice(1)} checks ${poss(l.owner)} king on ${l.king} while it can still castle: a king move gives castling up, and in the opening a king move is played with a heavy heart.${lineBit}`,
+        `With ${poss(l.owner)} king on ${l.king} in check from ${ch}, moving it gives castling up: in the opening a king move is played with a heavy heart, only for a concrete reason.${lineBit}`,
+      ], k);
+    }
+    case 'bishops-open-board': {
+      const files = l.openFiles.length ? `the ${andList([...l.openFiles])} ${l.openFiles.length === 1 ? 'is' : 'are'} open` : 'the centre has few pawns left';
+      return rotateStem([
+        `${Subj(l.owner)} have the two bishops, on ${andList([...l.bishops])}, and ${files}: an open board suits the two bishops.`,
+        `An open board suits the two bishops: ${files}, and ${poss(l.owner)} bishops on ${andList([...l.bishops])} have the long lines.`,
+      ], k);
+    }
+    case 'locked-centre': {
+      const you = student === 'w' ? l.whiteBreaks : l.blackBreaks; const them = student === 'w' ? l.blackBreaks : l.whiteBreaks;
+      const brk = [you.length ? `${andList([...you])} for you` : '', them.length ? `${andList([...them])} for them` : ''].filter(Boolean);
+      const tail = brk.length ? ` The play comes from a pawn break: ${andList(brk)}.` : '';
+      return rotateStem([
+        `The centre is locked, ${l.pair[0]} against ${l.pair[1]}, so nothing opens soon and development need not be rushed.${tail}`,
+        `With ${l.pair[0]} against ${l.pair[1]} the centre is locked: the position stays closed, and there is time to bring the pieces out.${tail}`,
+      ], k);
+    }
+    case 'c-pawn-blocked': {
+      const o = poss(l.owner);
+      return rotateStem([
+        `In this queen's pawn structure, keep the c-pawn free: ${o} knight on ${l.knight} going to ${l.blockSquare} would block the pawn on ${l.cPawn}, which wants to reach ${l.breakSquare}.`,
+        `Keep the c-pawn free: the pawn on ${l.cPawn} wants ${l.breakSquare} against the centre, and ${o} knight on ${l.knight} would block it from ${l.blockSquare}.`,
+      ], k);
+    }
+    case 'early-queen-tactic': {
+      const home = andList(l.home.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`));
+      const tg = andList(l.targets.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`));
+      const act = l.motif === 'fork' ? `forks the ${tg}` : `pins the ${tg}`;
+      return rotateStem([
+        `${Poss(l.owner)} queen goes to ${l.queen} with the ${home} still at home, breaking the develop-first rule for a reason: it ${act}.`,
+        `Breaking the develop-first rule is right here: ${poss(l.owner)} queen on ${l.queen} ${act}, a flaw that will not wait while the ${home} come out.`,
+      ], k);
+    }
+  }
+}

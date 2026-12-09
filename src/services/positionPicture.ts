@@ -354,6 +354,7 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   wingWithoutPieces: 'move',
   pinStrain: 'threat',
   pinComing: 'threat',
+  situationLesson: 'standing',
   deadWing: 'plan',
   offMainRoad: 'theory',
   tensionKept: 'move',

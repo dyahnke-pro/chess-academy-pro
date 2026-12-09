@@ -233,8 +233,9 @@ import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, ro
 import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
-import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad } from './teachingSentence';
+import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderSituationLesson } from './teachingSentence';
 import { pinStrain, pinComingAfter } from './pinPressure';
+import { situationLessons, lessonSquares } from './situationLesson';
 import { deadWingAfter } from './wingWithoutPieces';
 import { offMainRoad } from './openingTheory';
 import { blockade, blockadeLine } from './blockade';
@@ -1495,6 +1496,11 @@ export interface BoardContexts {
   /** The pin that comes once the piece `san` kicked moves. `namesMoves`: the
    *  holder's next move may be named. */
   pinComing: { fenBefore: string; san: string; student: Color; namesMoves: boolean };
+  /** Builder A (Danya gold, games 6–10): the lessons the board after `san`
+   *  teaches by its state (a lead, a mate threat, a battery's order, a
+   *  breakable pin, loose pieces, a king walk, the bishop pair, a locked
+   *  centre, a blocked c-pawn, an early queen that wins something). */
+  situationLesson: { fenBefore: string; san: string; student: Color };
   /** The dead wing after `san`, and where the play is. */
   deadWing: { fenBefore: string; san: string; student: Color };
   /** The sideline's practical frame (`history`: the game to the board). */
@@ -8840,6 +8846,33 @@ export const BOARD_COMPUTERS = {
       learn: LEARN_VIA_THOUGHT,
       tactics: TACTICS_READ,
       weaknesses: { not: 'a pin\'s strain is a reading of the board, not a find the record keeps' },
+    },
+  },
+  // Builder A (Danya gold, games 6–10, gaps-r2-lessons): the lesson a state of
+  // the board teaches, both seats, each naming this board's pieces.
+  situationLesson: {
+    read: ({ fenBefore, san, student }, fact) => safe(() => {
+      const after = boardAfter(fenBefore, san);
+      if (!after) return null;
+      const out: CoachFact[] = [];
+      for (const l of situationLessons(fenBefore, san)) {
+        const text = renderSituationLesson(l, student, after.split(' ').slice(0, 4).join(' '));
+        const squares = lessonSquares(l);
+        const key = `situation:${l.id}:${squares.join('')}`;
+        const seat = 'leader' in l ? l.leader : 'owner' in l ? l.owner : 'attacker' in l ? l.attacker : 'pinnerSide' in l ? (l.pinnerSide === 'w' ? 'b' : 'w') : student;
+        out.push(fact({ key, claims: [key, `situation:${l.id}`], text, proof: squaresProof(text, squares) ?? NO_PROOF.method, squares: [...squares], stakes: null,
+          seat: seat === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after }));
+      }
+      return out.length ? out : null;
+    }),
+    computer: 'situationLesson',
+    kind: 'principle',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: { wired: 'services/moveThoughtFacts.ts' }, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: TACTICS_READ,
+      weaknesses: { not: 'a lesson the board\'s state teaches is a reading, not a find the record keeps' },
     },
   },
   // Builder 5 (Danya gold 2Mys0GRUgM4#49): once the kicked piece moves, the

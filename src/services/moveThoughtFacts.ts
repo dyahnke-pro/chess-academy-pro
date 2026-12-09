@@ -1028,6 +1028,8 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
           ...readBoardAll('pinStrain', { fenBefore: i.fenBefore, san: i.san, student }).map((f) => ({ f, idea: 'pressure' as IdeaKind, weight: 58 })),
           ...readBoardAll('pinComing', { fenBefore: i.fenBefore, san: i.san, student, namesMoves: i.namesPlayedMove }).map((f) => ({ f, idea: 'threat' as IdeaKind, weight: 56 })),
           ...readBoardAll('deadWing', { fenBefore: i.fenBefore, san: i.san, student }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 50 })),
+          // Builder A (Danya gold, games 6–10): the lesson the board's state teaches.
+          ...readBoardAll('situationLesson', { fenBefore: i.fenBefore, san: i.san, student }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 54 })),
         );
         {
           const lines = (i.reads?.before ?? []).map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null }));

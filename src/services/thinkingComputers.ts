@@ -298,6 +298,7 @@ export const THINK_STEP: Record<ComputerName, ThinkAnswer> = {
   wingWithoutPieces: 'assess',
   pinStrain: 'assess',
   pinComing: 'assess',
+  situationLesson: 'assess',
   deadWing: 'assess',
   offMainRoad: BOOK,
   tensionKept: 'is-my-move-safe',
