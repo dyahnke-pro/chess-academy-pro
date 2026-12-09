@@ -118,6 +118,9 @@ export function moveOrder(
       // the other side passing, and Y is not the same piece moving on (a
       // route, not an order).
       if (followUpUci.slice(0, 2) === x.to) return null;
+      // Out of check, every move is impossible until the check is answered:
+      // that is the check, not an order.
+      if (new Chess(fenBefore).inCheck()) return null;
       const c = new Chess(fenBefore); c.move(playedSan);
       const pass = sideToMoveAs(c.fen(), x.color);
       let later; try { later = pass ? new Chess(pass).move(moveOf(followUpUci)) : null; } catch { later = null; }
