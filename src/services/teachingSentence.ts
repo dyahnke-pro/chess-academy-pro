@@ -873,6 +873,8 @@ export interface LedgerEntryWords {
   square: string;
   traits: readonly string[];
   tiedTo: ReadonlyArray<{ piece: string; square: string }> | null;
+  /** The other side's pieces (not pawns) already hitting this weak unit (work-b29, OMpu #64). */
+  hitBy?: ReadonlyArray<{ piece: string; square: string }>;
 }
 
 function assetWords(e: LedgerEntryWords): string {
@@ -914,7 +916,12 @@ export function renderLedger(l: { fen: string; key: number; sides: ReadonlyArray
         : rotateStem([`On their side: ${list}.`, `What is working for them: ${list}.`], l.key));
     }
     if (sd.weak) {
-      const worst = weakWords(sd.weak.worst);
+      // work-b29 (OMpu #64): the piece already bothering the worst weak spot is named with it.
+      const by = sd.weak.worst.hitBy ?? [];
+      const hit = by.length && sd.weak.worst.piece !== 'king' && sd.weak.worst.piece !== null
+        ? `, already hit by ${sd.mine ? 'their' : 'your'} ${andList(by.map((x) => `${x.piece} on ${x.square}`))}`
+        : '';
+      const worst = `${weakWords(sd.weak.worst)}${hit}`;
       if (sd.weak.count === 1) {
         out.push(sd.mine
           ? rotateStem([`They can get at your weak spot: ${worst}.`, `Your weak spot they can reach is ${worst}.`], l.key)
