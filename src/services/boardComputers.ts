@@ -126,7 +126,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingsInOpen } from './kingInOpen';
@@ -406,6 +406,7 @@ import { outsideChain, roomMade } from './preparedOrder';
 import { guardThinned } from './guardThinned';
 import { nextInEveryLine } from './nextInEveryLine';
 import { replyTransposes, setupNamed } from './openingAhead';
+import { rookBlocksPasser } from './rookBlocksPasser';
 import { gambitIdea } from './gambitIdea';
 import { BLUNDER_CP } from './engineConstants';
 import { STORY_KEY } from './gameStory';
@@ -1303,6 +1304,8 @@ export interface BoardContexts {
   orderPrepared: { words: MoveWords; history: readonly string[] };
   /** A GUARD TAKEN AWAY (`guardThinned`): the pawn move leaves one of its own pieces with one guard or none. */
   guardThin: { words: MoveWords };
+  /** THE ROOK IN ITS OWN PASSER'S PATH (`rookBlocksPasser`). */
+  rookPasserPath: { words: MoveWords; student: Color };
   /** THE PLAN IN EVERY LINE (`nextInEveryLine`): `after`, the engine's lines on the board after the move (MultiPV, the other side to move). */
   planEveryLine: { words: MoveWords; after: readonly AnalysisLine[] };
   desperadoMove: { words: MoveWords; bestUci: string | null };
@@ -7452,6 +7455,20 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'nextInEveryLine',
     kind: 'plan-line',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  rookPasserPath: {
+    // THE ROOK IN ITS OWN PASSER'S PATH (danya b3r6): said when the move put
+    // it there, or when the passer's side is to move.
+    read: ({ words: w, student }, fact) => safe(() => {
+      const x = rookBlocksPasser(w.fenBefore, w.san);
+      if (!x) return null;
+      const text = renderRookBlocksPasser(x, student);
+      return moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'passed-pawn', weight: 52, text, alsoText: text, squares: [x.rook, x.pawn], extraClaims: [`rook-passer-path:${x.rook}${x.pawn}`] });
+    }),
+    computer: 'rookBlocksPasser',
+    kind: 'structure-plan',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },

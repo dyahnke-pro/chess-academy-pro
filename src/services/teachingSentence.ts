@@ -6352,3 +6352,10 @@ export function renderReplyTransposes(x: import('./openingAhead').ReplyTranspose
 export function renderSetupNamed(x: import('./openingAhead').SetupNamed, own: 'your' | 'their'): string {
   return `${own === 'your' ? 'Your' : 'Their'} setup is the ${x.system}${x.reversed ? ' with the colours reversed' : ''}.`;
 }
+
+/** THE ROOK IN ITS OWN PASSER'S PATH (`rookBlocksPasser`), from the student's seat. */
+export function renderRookBlocksPasser(x: import('./rookBlocksPasser').RookBlocksPasser, student: 'w' | 'b'): string {
+  const own = x.side === student ? 'your' : 'their';
+  const Own = own === 'your' ? 'Your' : 'Their';
+  return `${Own} rook on ${x.rook} stands in front of ${own} passed pawn on ${x.pawn}, in its path: the rook has to get off the ${x.pawn[0]}-file before the pawn can run.`;
+}

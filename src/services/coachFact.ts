@@ -306,6 +306,7 @@ export const COMPUTER_CATALOG = {
   preparedOrder: { file: 'services/preparedOrder.ts', says: 'the order that prepared the move: the bishop came out before the pawn chain closed, or the square the piece drops back to was made by an own pawn earlier in the game' },
   guardThinned: { file: 'services/guardThinned.ts', says: 'a pawn move takes its guard off one of its own pieces, leaving it with one guard or none' },
   nextInEveryLine: { file: 'services/nextInEveryLine.ts', says: "the same move of the mover follows each of the other side's top answers in the engine's lines: the plan on the board, whatever they answer" },
+  rookBlocksPasser: { file: 'services/rookBlocksPasser.ts', says: "a rook stands on its own passed pawn's file in front of it, in the pawn's path" },
   stopsBreak: { file: 'services/moveStops.ts', says: "the move makes the pawn break the other side plays in master games from here lose material, or takes it away" },
   preparesBreakClause: { file: 'services/mastersPlanRead.ts', says: "the move covers the square of its side's masters' break: it prepares the break, with how often masters push it from here" },
   onlyMove: { file: 'services/thoughtReads.ts', says: "the move played is the only one that holds: the engine's next best gives up at least the only-move gap" },

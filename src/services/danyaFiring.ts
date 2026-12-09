@@ -34,6 +34,7 @@ export const FIRING: Record<ComputerName, Firing> = {
   preparedOrder: { family: 'positional', constraint: 'new on the board: the pawn joining the chain with its bishop already in front, or a retreat onto a square an own pawn left within 16 plies and nothing stood on since' },
   guardThinned: { family: 'positional', constraint: 'new on the board: the pawn move itself takes the guard off, leaving one guard or none' },
   nextInEveryLine: { family: 'positional', constraint: "the same follow-up after at least two (and half) of the other side's top engine answers, within the mover's next two moves; never a recapture" },
+  rookBlocksPasser: { family: 'positional', constraint: "the move put the rook in front of its own passer, or the passer's side is to move" },
   stopsBreak: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   preparesBreakClause: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   onlyMove: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
