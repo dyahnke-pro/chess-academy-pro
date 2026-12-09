@@ -4514,7 +4514,10 @@ export const BOARD_COMPUTERS = {
       return all.map((t) => {
         const mine = t.mover === student;
         const text = renderTryLine(t, student, stemKeyOf(`${fen}|try|${t.key}`));
-        const made = fact({ key: t.key, claims: t.claims, text, proof: squaresProof(text, t.squares) ?? NO_PROOF.description, squares: t.squares,
+        // A mate inside the try carries its line from this board, so the mate is
+        // PROVEN by the moves (`mateProven`), never read off the wording.
+        const mateLine = t.claim.kind === 'recapture-loses' && t.claim.mate && t.claim.mateUci ? legalLineProof(fen, t.claim.mateUci, lineSeatAt(fen, student), true) : null;
+        const made = fact({ key: t.key, claims: t.claims, text, proof: mateLine ?? squaresProof(text, t.squares) ?? NO_PROOF.description, squares: t.squares,
           stakes: costStakes(t.costCp), seat: mine ? 'student' : 'opponent', namesStudentMove: mine && t.uci !== played, thread: LOCAL_THREAD, fen });
         // A try carries why it is weighed (the decider caps tries by it).
         return { ...made, candidateWhy: t.candidateWhy };

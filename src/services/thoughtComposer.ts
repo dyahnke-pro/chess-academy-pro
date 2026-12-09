@@ -26,6 +26,7 @@
 //      interface talk).
 // Surfaces differ only in which steps they ask for and whose record they
 // read; the order and the choice are this file's.
+import { Chess } from 'chess.js';
 import { rawFiring } from './firingSwitch';
 import { composerSelect, reviewSelect, danyaPick, lastMoveOf, rememberMove, type SelectSurface } from './danyaSelect';
 import { shortenLevel } from './recordShortening';
@@ -512,6 +513,22 @@ export function hisIdea(f: ThoughtFact, topStake = 0, bar: number = GATE.bar): b
  *  RE-ADMIT facts held as `same-idea` and `by-product` when the fact they were
  *  held for never spoke — and a barred fact must not come back through that
  *  door. */
+/** A FORCED MATE PROVEN BY ITS LINE (David 2026-12-09: "an idea built from a
+ *  board must be said on that board" — a forced mate inside a try is the
+ *  biggest thing on the board): the fact's proof carries a line that, played
+ *  from its own board, ends in checkmate. Read off the moves, never the words.
+ *  Such a fact is never held as not-his-idea. */
+export function mateProven(f: ThoughtFact): boolean {
+  const p = f.proof as { line?: { fen: string; sans: readonly string[] } } | null;
+  const line = p && typeof p === 'object' && 'line' in p ? p.line : undefined;
+  if (!line || line.sans.length === 0) return false;
+  try {
+    const c = new Chess(line.fen);
+    for (const s of line.sans) c.move(s);
+    return c.isCheckmate();
+  } catch { return false; }
+}
+
 export function handedToVoice(
   facts: readonly ThoughtFact[],
   bar: number = GATE.bar,
@@ -520,7 +537,7 @@ export function handedToVoice(
   const topStake = facts.reduce((m, f) => Math.max(m, stakeValue(f.stakes) ?? 0), 0);
   const held: ComposedThought['held'] = [];
   const kept = facts.filter((f) => {
-    if (!f.text.trim() || (hisIdea(f, topStake, bar) && (!voice || hisVoiceOf(f)))) return true;
+    if (!f.text.trim() || mateProven(f) || (hisIdea(f, topStake, bar) && (!voice || hisVoiceOf(f)))) return true;
     held.push({ fact: f, why: 'not-his-idea' });
     return false;
   });
@@ -543,7 +560,7 @@ export function selectedByDanya(
   // fact, the opening's name and the danger step are said whatever they score.
   // The selector chooses among the rest.
   const topStake = live.reduce((m, f) => Math.max(m, stakeValue(f.stakes) ?? 0), 0);
-  const exempt = new Set(live.filter((f) => BAR_EXEMPT_STEPS.has(f.step) || ((stakeValue(f.stakes) ?? 0) >= GATE.stakeClearsCp && (stakeValue(f.stakes) ?? 0) >= topStake)));
+  const exempt = new Set(live.filter((f) => BAR_EXEMPT_STEPS.has(f.step) || mateProven(f) || ((stakeValue(f.stakes) ?? 0) >= GATE.stakeClearsCp && (stakeValue(f.stakes) ?? 0) >= topStake)));
   const { kept } = danyaPick(live.filter((f) => !exempt.has(f)), moveSquares, lastMoveOf(memory), surface);
   const chosen = new Set<ThoughtFact>([...exempt, ...kept]);
   rememberMove(memory, live);

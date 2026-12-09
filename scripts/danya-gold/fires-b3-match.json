@@ -576,5 +576,18 @@
   "computer": "paperGuard",
   "claim": "Their …a6 guards b5 only on paper: after axb5, taking back with …axb5 drops their rook on a8 to Rxa8.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#135",
+  "round": "r1",
+  "idea": "After Rxf6, Nd6+ and Rxf6, taking with ...Nxf6 allows mate",
+  "fen": "2k1r3/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K w - - 2 24",
+  "readFen": "2k1r3/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K w - - 2 24",
+  "san": "Rxf6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If …Bxf6 Nd6+ …Kd8 Rxf6, taking back with …Nxf6 walks into Nf7, mate.",
+  "note": "said (spokenOn) on its own board"
  }
 ]

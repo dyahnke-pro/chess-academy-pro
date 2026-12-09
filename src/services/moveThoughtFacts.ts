@@ -20,7 +20,7 @@ import { knownSlipIndexNow, knownSlipsAt, type KnownSlipIndex } from './knownSli
 import { lineSeatAt } from '../utils/andList';
 import { newLessonVoice } from './reviewMoveBriefing';
 import { depthClaim, type IdeaKind } from './ideaKind';
-import { composeThought, NOT_LED, type ComposedThought, type ThoughtFact, type ThoughtSource } from './thoughtComposer';
+import { composeThought, mateProven, NOT_LED, type ComposedThought, type ThoughtFact, type ThoughtSource } from './thoughtComposer';
 import { placeFact, stakesOf, LOCAL_THREAD, type CoachFact, type CoachFactKind, type FactSeat, type FactGroup } from './coachFact';
 import { depthClauses, type DepthClause } from './thinkAloud';
 import type { LessonVoice } from './reviewMoveBriefing';
@@ -764,6 +764,19 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
         ...readBoardAll('tryLines', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null }),
       ]) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 48 });
+      }
+    } else if (i.reads) {
+      // A FORCED MATE INSIDE A TRY IS SAID ON EVERY SURFACE (David 2026-12-09:
+      // "an idea built from a board must be said on that board"): a surface
+      // that does not walk the tries (Review) still takes the try whose line
+      // ends in a mate its proof plays out (`mateProven`), and nothing else.
+      const afterReads: readonly WeighRead[] | null = i.reads.after.length >= 2 ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null })) : null;
+      for (const f of [
+        ...readBoardAll('tryLines', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san }),
+        ...readBoardAll('tryLines', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null }),
+      ]) {
+        const tf = { ...f, namesStudentMove: false, source: 'weighed' as const, idea: 'choice' as IdeaKind, weight: 48 };
+        if (mateProven(tf)) facts.push(tf);
       }
     }
     // THE TEACHING MOVES' NEW COMPUTERS (2026-11-05), through the one
