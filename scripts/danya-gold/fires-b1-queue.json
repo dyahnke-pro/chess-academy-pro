@@ -197,5 +197,38 @@
   "computer": "evalWords",
   "claim": "The endgame is level",
   "note": "Board-none queue (evaluation): read on its pair 8/3r2pp/3pk3/1R2p3/1pr1P3/5PKP/6P1/1R6 b - - 1 35 / Ra7."
+ },
+ {
+  "video": "Lkxw7bVvnHs",
+  "id": "Lkxw7bVvnHs#21",
+  "idea": "He feels Black should not be able to get the bishop to g4 this way.",
+  "fen": "rn1qkbnr/pp3ppp/3pp3/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 7",
+  "san": "Nc6",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "the bishop on g4 stands there with no guard, and h3 hits it",
+  "note": "Board-none queue (why-not-move): read on its pair rn1qkbnr/pp3ppp/3pp3/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 7 / Nc6."
+ },
+ {
+  "video": "Lkxw7bVvnHs",
+  "id": "Lkxw7bVvnHs#37",
+  "idea": "h3 is very strong.",
+  "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N1P/PP3PP1/R1BQ1RK1 b kq - 0 9",
+  "san": "Bf5",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "run into hxg4, which traps your knight on h5",
+  "note": "Board-none queue (evaluation): read on its pair rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N1P/PP3PP1/R1BQ1RK1 b kq - 0 9 / Bf5."
+ },
+ {
+  "video": "Lkxw7bVvnHs",
+  "id": "Lkxw7bVvnHs#129",
+  "idea": "Doubled pawns are a small price for getting opposite-coloured bishops.",
+  "fen": "rn1q1rk1/ppp2ppb/4p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 b - - 0 12",
+  "san": "Nc6",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "Bxc6 would leave one bishop each, on c1 and h7, on opposite colours",
+  "note": "Board-none queue (decision-weight): read on its pair rn1q1rk1/ppp2ppb/4p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 b - - 0 12 / Nc6."
  }
 ]
