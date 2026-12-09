@@ -1,0 +1,734 @@
+[
+ {
+  "id": "OE2pJpVVzYw#2",
+  "label": "remark",
+  "fact": "",
+  "why": "about suiting viewers with his opening choice"
+ },
+ {
+  "id": "OE2pJpVVzYw#3",
+  "label": "remark",
+  "fact": "",
+  "why": "his personal taste for variety of openings"
+ },
+ {
+  "id": "OE2pJpVVzYw#6",
+  "label": "remark",
+  "fact": "",
+  "why": "opening recommendation by level, not board teaching"
+ },
+ {
+  "id": "OE2pJpVVzYw#30",
+  "label": "none",
+  "fact": "",
+  "why": "chess is gradual, one move does not decide; not computed"
+ },
+ {
+  "id": "OE2pJpVVzYw#35",
+  "label": "habit:question-automatic",
+  "fact": "Nxc6 is the move that comes first to mind, yet Bg5 gains about half a pawn more. Question each move instead of playing it automatically.",
+  "why": "both say Bg5 is the strong idea here"
+ },
+ {
+  "id": "OE2pJpVVzYw#36",
+  "label": "remark",
+  "fact": "",
+  "why": "about how he presents the video"
+ },
+ {
+  "id": "OE2pJpVVzYw#54",
+  "label": "none",
+  "fact": "",
+  "why": "he says taking opens it up and is right; our facts prefer Bg5 over exf6"
+ },
+ {
+  "id": "OE2pJpVVzYw#62",
+  "label": "none",
+  "fact": "",
+  "why": "take the knight when they are behind in development; not said"
+ },
+ {
+  "id": "OE2pJpVVzYw#65",
+  "label": "none",
+  "fact": "",
+  "why": "using the opened e-file to check an exposed king; our e-file fact is about our own king"
+ },
+ {
+  "id": "OE2pJpVVzYw#122",
+  "label": "remark",
+  "fact": "",
+  "why": "praise of the opponent"
+ },
+ {
+  "id": "OE2pJpVVzYw#138",
+  "label": "remark",
+  "fact": "",
+  "why": "his own opening history"
+ },
+ {
+  "id": "OE2pJpVVzYw#141",
+  "label": "remark",
+  "fact": "",
+  "why": "meta comment about the opening's reputation"
+ },
+ {
+  "id": "OE2pJpVVzYw#146",
+  "label": "none",
+  "fact": "",
+  "why": "knights before bishops as the classical order; not computed"
+ },
+ {
+  "id": "OE2pJpVVzYw#149",
+  "label": "none",
+  "fact": "",
+  "why": "Nc3 develops; our facts call Nc3 a slip here"
+ },
+ {
+  "id": "OE2pJpVVzYw#151",
+  "label": "none",
+  "fact": "",
+  "why": "two tempi on one bishop is too slow; not said on this board"
+ },
+ {
+  "id": "OE2pJpVVzYw#167",
+  "label": "none",
+  "fact": "",
+  "why": "general maxim about small details; no board fact"
+ },
+ {
+  "id": "OE2pJpVVzYw#168",
+  "label": "none",
+  "fact": "",
+  "why": "study advice to compare positions; no board fact"
+ },
+ {
+  "id": "OMpuTbOzyoc#2",
+  "label": "remark",
+  "fact": "",
+  "why": "tired of the Alapin"
+ },
+ {
+  "id": "OMpuTbOzyoc#5",
+  "label": "remark",
+  "fact": "",
+  "why": "his familiarity with the Smith-Morra"
+ },
+ {
+  "id": "OMpuTbOzyoc#31",
+  "label": "pf:key-moment",
+  "fact": "This is where the opponent has to find something — the position is sharp for them.",
+  "why": "both: Black must be careful here"
+ },
+ {
+  "id": "OMpuTbOzyoc#52",
+  "label": "none",
+  "fact": "",
+  "why": "the gambiteer must play for long-term compensation; not said here"
+ },
+ {
+  "id": "OMpuTbOzyoc#66",
+  "label": "none",
+  "fact": "",
+  "why": "improving moves activate pieces; no fact makes this general point here"
+ },
+ {
+  "id": "OMpuTbOzyoc#70",
+  "label": "srr:waiting",
+  "fact": "Nothing has to happen yet — h3 is a useful waiting move: it costs nothing, gives your king air, and makes them commit first.",
+  "why": "both: h3 is a move for when nothing urgent is on"
+ },
+ {
+  "id": "OMpuTbOzyoc#79",
+  "label": "none",
+  "fact": "",
+  "why": "a bishop aimed at a pawn as a tactical alarm; not computed here"
+ },
+ {
+  "id": "OMpuTbOzyoc#96",
+  "label": "remark",
+  "fact": "",
+  "why": "about whom he would play the sacrifice against"
+ },
+ {
+  "id": "OMpuTbOzyoc#98",
+  "label": "remark",
+  "fact": "",
+  "why": "his general playing style"
+ },
+ {
+  "id": "OMpuTbOzyoc#99",
+  "label": "remark",
+  "fact": "",
+  "why": "about bending rules for the video"
+ },
+ {
+  "id": "OMpuTbOzyoc#105",
+  "label": "none",
+  "fact": "",
+  "why": "identify where the danger and threats come from first; not said"
+ },
+ {
+  "id": "OMpuTbOzyoc#120",
+  "label": "none",
+  "fact": "",
+  "why": "think about a plan before choosing a move; generic, not computed"
+ },
+ {
+  "id": "OMpuTbOzyoc#147",
+  "label": "none",
+  "fact": "",
+  "why": "scan the opponent's position for ideas at once; not computed"
+ },
+ {
+  "id": "OMpuTbOzyoc#175",
+  "label": "remark",
+  "fact": "",
+  "why": "repertoire recommendation"
+ },
+ {
+  "id": "OMpuTbOzyoc#176",
+  "label": "remark",
+  "fact": "",
+  "why": "repertoire recommendation by style"
+ },
+ {
+  "id": "OMpuTbOzyoc#194",
+  "label": "remark",
+  "fact": "",
+  "why": "study advice about learning the gambit"
+ },
+ {
+  "id": "OMpuTbOzyoc#211",
+  "label": "habit:their-next",
+  "fact": "Bb7 goes after your pawn on e4. Ask what they want next and how the rest of their pieces will develop. The engine's line has them follow with dxe5. Their knight on b8 and bishop on f8 still have to come out, so ask where they go too.",
+  "why": "both: ask questions of the position every move"
+ },
+ {
+  "id": "OMpuTbOzyoc#220",
+  "label": "remark",
+  "fact": "",
+  "why": "tells viewers to study it themselves"
+ },
+ {
+  "id": "OMpuTbOzyoc#224",
+  "label": "habit:threat-ignored",
+  "fact": "Their pawn on b4 hits your knight on c3. The first question is whether to react at all: the engine's best, d5, leaves it there, and it makes a threat of its own on their knight on c6. Nd5 runs with the knight instead.",
+  "why": "both: the attacked knight need not move just because it is attacked"
+ },
+ {
+  "id": "OMpuTbOzyoc#231",
+  "label": "remark",
+  "fact": "",
+  "why": "about understanding the opening as White"
+ },
+ {
+  "id": "OMpuTbOzyoc#239",
+  "label": "none",
+  "fact": "",
+  "why": "queenside pawn moves backfire without good reason; not said here"
+ },
+ {
+  "id": "OMpuTbOzyoc#249",
+  "label": "none",
+  "fact": "",
+  "why": "passive development demands more care; not computed"
+ },
+ {
+  "id": "OMpuTbOzyoc#252",
+  "label": "counterplay:e6e5",
+  "fact": "Their one resource is the pawn break …e5, hitting your pawn on d4. It is coming: the best line plays it.",
+  "why": "both point at the pawn break to keep in mind"
+ },
+ {
+  "id": "OMpuTbOzyoc#261",
+  "label": "none",
+  "fact": "",
+  "why": "weigh candidate moves without obsessing; generic, not computed"
+ },
+ {
+  "id": "OMpuTbOzyoc#268",
+  "label": "remark",
+  "fact": "",
+  "why": "refers to an idea seen in GM games without stating it"
+ },
+ {
+  "id": "OMpuTbOzyoc#297",
+  "label": "remark",
+  "fact": "",
+  "why": "study advice to analyse with a computer"
+ },
+ {
+  "id": "OMpuTbOzyoc#320",
+  "label": "royal:2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1",
+  "fact": "Their knight on g5 is guarded only by the queen — and the king and queen are the worst defenders, because the moment you hit the guard the piece drops.",
+  "why": "both flag a piece with a single defender as vulnerable"
+ },
+ {
+  "id": "OMpuTbOzyoc#321",
+  "label": "none",
+  "fact": "",
+  "why": "a pawn guard counts as a real defence; not stated here"
+ },
+ {
+  "id": "OMpuTbOzyoc#323",
+  "label": "none",
+  "fact": "",
+  "why": "the queen is a poor defender, easily distracted; not said on this board"
+ },
+ {
+  "id": "OMpuTbOzyoc#333",
+  "label": "none",
+  "fact": "",
+  "why": "the pin is strong and hard to meet; our fact says pins can be broken"
+ },
+ {
+  "id": "QJ3YfBMrVls#3",
+  "label": "remark",
+  "fact": "",
+  "why": "about his teaching approach"
+ },
+ {
+  "id": "QJ3YfBMrVls#26",
+  "label": "none",
+  "fact": "",
+  "why": "develop without blocking your own pawns or squares; not computed"
+ },
+ {
+  "id": "QJ3YfBMrVls#38",
+  "label": "none",
+  "fact": "",
+  "why": "save the queen for big tasks; not computed"
+ },
+ {
+  "id": "QJ3YfBMrVls#47",
+  "label": "none",
+  "fact": "",
+  "why": "prepare slowly then attack fast; not computed"
+ },
+ {
+  "id": "QJ3YfBMrVls#77",
+  "label": "none",
+  "fact": "",
+  "why": "development order is flexible; not said as a principle"
+ },
+ {
+  "id": "QJ3YfBMrVls#85",
+  "label": "none",
+  "fact": "",
+  "why": "queen best in a supporting role; not computed"
+ },
+ {
+  "id": "QJ3YfBMrVls#87",
+  "label": "none",
+  "fact": "",
+  "why": "queen works best from afar; not computed"
+ },
+ {
+  "id": "QJ3YfBMrVls#102",
+  "label": "pf:structure-plan",
+  "fact": "Here's the plan: bring your dark-squared bishop into the game, since development comes first.",
+  "why": "both: just develop normally here"
+ },
+ {
+  "id": "QJ3YfBMrVls#108",
+  "label": "none",
+  "fact": "",
+  "why": "attack in an orderly way, not piece by piece at random; not said"
+ },
+ {
+  "id": "QJ3YfBMrVls#152",
+  "label": "none",
+  "fact": "",
+  "why": "know the theory to play the opening safely; not computed"
+ },
+ {
+  "id": "QJ3YfBMrVls#163",
+  "label": "remark",
+  "fact": "",
+  "why": "about using a database program"
+ },
+ {
+  "id": "QJ3YfBMrVls#164",
+  "label": "remark",
+  "fact": "",
+  "why": "about a software feature"
+ },
+ {
+  "id": "QJ3YfBMrVls#167",
+  "label": "remark",
+  "fact": "",
+  "why": "about database filters"
+ },
+ {
+  "id": "QJ3YfBMrVls#174",
+  "label": "remark",
+  "fact": "",
+  "why": "study method for finding rare lines in a database"
+ },
+ {
+  "id": "QJ3YfBMrVls#175",
+  "label": "remark",
+  "fact": "",
+  "why": "about a database filter"
+ },
+ {
+  "id": "QJ3YfBMrVls#176",
+  "label": "remark",
+  "fact": "",
+  "why": "about running an engine"
+ },
+ {
+  "id": "QJ3YfBMrVls#177",
+  "label": "remark",
+  "fact": "",
+  "why": "explains engine depth, a tool not the board"
+ },
+ {
+  "id": "QJ3YfBMrVls#178",
+  "label": "remark",
+  "fact": "",
+  "why": "his engine-depth habit"
+ },
+ {
+  "id": "QJ3YfBMrVls#181",
+  "label": "remark",
+  "fact": "",
+  "why": "preparation workflow"
+ },
+ {
+  "id": "QJ3YfBMrVls#182",
+  "label": "remark",
+  "fact": "",
+  "why": "preparation workflow"
+ },
+ {
+  "id": "QJ3YfBMrVls#183",
+  "label": "remark",
+  "fact": "",
+  "why": "preparation workflow with software"
+ },
+ {
+  "id": "QJ3YfBMrVls#184",
+  "label": "remark",
+  "fact": "",
+  "why": "preparation workflow"
+ },
+ {
+  "id": "QJ3YfBMrVls#191",
+  "label": "remark",
+  "fact": "",
+  "why": "about memorising prep files"
+ },
+ {
+  "id": "QJ3YfBMrVls#192",
+  "label": "remark",
+  "fact": "",
+  "why": "about how grandmasters prepare"
+ },
+ {
+  "id": "QJ3YfBMrVls#193",
+  "label": "remark",
+  "fact": "",
+  "why": "announces showing his prep file"
+ },
+ {
+  "id": "QJ3YfBMrVls#196",
+  "label": "remark",
+  "fact": "",
+  "why": "about his prep file format"
+ },
+ {
+  "id": "QJ3YfBMrVls#197",
+  "label": "remark",
+  "fact": "",
+  "why": "about his note-taking"
+ },
+ {
+  "id": "QJ3YfBMrVls#198",
+  "label": "remark",
+  "fact": "",
+  "why": "about his note-taking"
+ },
+ {
+  "id": "QJ3YfBMrVls#200",
+  "label": "remark",
+  "fact": "",
+  "why": "about writing prep files"
+ },
+ {
+  "id": "QJ3YfBMrVls#203",
+  "label": "remark",
+  "fact": "",
+  "why": "about engines improving over time"
+ },
+ {
+  "id": "QJ3YfBMrVls#206",
+  "label": "remark",
+  "fact": "",
+  "why": "his own opening specialism"
+ },
+ {
+  "id": "QJ3YfBMrVls#207",
+  "label": "remark",
+  "fact": "",
+  "why": "about what he will show on stream"
+ },
+ {
+  "id": "QJ3YfBMrVls#208",
+  "label": "remark",
+  "fact": "",
+  "why": "about memorisation"
+ },
+ {
+  "id": "QJ3YfBMrVls#209",
+  "label": "remark",
+  "fact": "",
+  "why": "chess as a full-time job"
+ },
+ {
+  "id": "QJ3YfBMrVls#211",
+  "label": "remark",
+  "fact": "",
+  "why": "preparation is boring work"
+ },
+ {
+  "id": "QJ3YfBMrVls#212",
+  "label": "remark",
+  "fact": "",
+  "why": "study advice about engine work"
+ },
+ {
+  "id": "QVw89_6fh2Y#1",
+  "label": "remark",
+  "fact": "",
+  "why": "what opponents at a rating level play"
+ },
+ {
+  "id": "QVw89_6fh2Y#2",
+  "label": "none",
+  "fact": "",
+  "why": "understand ideas to handle surprises; general study principle, not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#3",
+  "label": "remark",
+  "fact": "",
+  "why": "about preparing for every White setup"
+ },
+ {
+  "id": "QVw89_6fh2Y#4",
+  "label": "remark",
+  "fact": "",
+  "why": "about the number of White setups"
+ },
+ {
+  "id": "QVw89_6fh2Y#5",
+  "label": "none",
+  "fact": "",
+  "why": "know your setup and how to react to theirs; not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#10",
+  "label": "habit:autopilot",
+  "fact": "Your e5 looks natural, but c5 was stronger by about a pawn. Look for the strongest move every time, not the first one that comes to mind — unless the clock is short.",
+  "why": "both: c5 beats the reflex e5 against this setup"
+ },
+ {
+  "id": "QVw89_6fh2Y#11",
+  "label": "habit:autopilot",
+  "fact": "Your e5 looks natural, but c5 was stronger by about a pawn. Look for the strongest move every time, not the first one that comes to mind — unless the clock is short.",
+  "why": "both: don't reflexively play e5 here"
+ },
+ {
+  "id": "QVw89_6fh2Y#13",
+  "label": "none",
+  "fact": "",
+  "why": "stay flexible about which break to play; not said"
+ },
+ {
+  "id": "QVw89_6fh2Y#16",
+  "label": "remark",
+  "fact": "",
+  "why": "about what he wants to show"
+ },
+ {
+  "id": "QVw89_6fh2Y#20",
+  "label": "pawn-break:e7e5",
+  "fact": "…e5 is a pawn break: it attacks their pawn on d4 in the centre. If they take, it opens the d-file for your rooks. If …exd4, they take back with the e-pawn.",
+  "why": "both point to e5 as the King's Indian break"
+ },
+ {
+  "id": "QVw89_6fh2Y#46",
+  "label": "habit:autopilot",
+  "fact": "Qd2 is the autopilot move: Kf1 was about four pawns better. Unless time is short, always look for the strongest move.",
+  "why": "both: the reflex Qd2 instead of moving the king is the error"
+ },
+ {
+  "id": "QVw89_6fh2Y#69",
+  "label": "none",
+  "fact": "",
+  "why": "he calls b5 harmless here; our facts say b5 drops a pawn"
+ },
+ {
+  "id": "QVw89_6fh2Y#71",
+  "label": "remark",
+  "fact": "",
+  "why": "prediction about the opponent's level"
+ },
+ {
+  "id": "QVw89_6fh2Y#72",
+  "label": "remark",
+  "fact": "",
+  "why": "about the purpose of the series"
+ },
+ {
+  "id": "QVw89_6fh2Y#73",
+  "label": "remark",
+  "fact": "",
+  "why": "general remark about building habits early"
+ },
+ {
+  "id": "QVw89_6fh2Y#96",
+  "label": "remark",
+  "fact": "",
+  "why": "about advanced players finding it boring"
+ },
+ {
+  "id": "QVw89_6fh2Y#115",
+  "label": "remark",
+  "fact": "",
+  "why": "how often a setup arises for the viewer"
+ },
+ {
+  "id": "QVw89_6fh2Y#121",
+  "label": "none",
+  "fact": "",
+  "why": "e5 still playable against a fianchetto; our facts call e5 a slip here"
+ },
+ {
+  "id": "QVw89_6fh2Y#123",
+  "label": "none",
+  "fact": "",
+  "why": "switch setups depending on theirs; not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#128",
+  "label": "none",
+  "fact": "",
+  "why": "open the queenside against a king stuck in the centre; not linked here"
+ },
+ {
+  "id": "QVw89_6fh2Y#129",
+  "label": "remark",
+  "fact": "",
+  "why": "study advice not to memorise"
+ },
+ {
+  "id": "QVw89_6fh2Y#134",
+  "label": "none",
+  "fact": "",
+  "why": "tactics can yield positional, not only material, gains; not said"
+ },
+ {
+  "id": "QVw89_6fh2Y#139",
+  "label": "remark",
+  "fact": "",
+  "why": "about what strong players notice"
+ },
+ {
+  "id": "QVw89_6fh2Y#142",
+  "label": "remark",
+  "fact": "",
+  "why": "general advice to keep track of ideas"
+ },
+ {
+  "id": "QVw89_6fh2Y#155",
+  "label": "none",
+  "fact": "",
+  "why": "Bf5 as the best reply to Kd3; we name the queen grab instead and only show Bf5 inside a line"
+ },
+ {
+  "id": "QVw89_6fh2Y#161",
+  "label": "remark",
+  "fact": "",
+  "why": "his opening taste for avoiding theory"
+ },
+ {
+  "id": "QVw89_6fh2Y#164",
+  "label": "remark",
+  "fact": "",
+  "why": "practical claim about the opponent's comfort"
+ },
+ {
+  "id": "QVw89_6fh2Y#166",
+  "label": "none",
+  "fact": "",
+  "why": "any setup is fine as long as they keep developing; not said"
+ },
+ {
+  "id": "QVw89_6fh2Y#170",
+  "label": "remark",
+  "fact": "",
+  "why": "says an idea is worth knowing without stating it"
+ },
+ {
+  "id": "QVw89_6fh2Y#171",
+  "label": "none",
+  "fact": "",
+  "why": "prophylactic h6 is good now; no fact on this board says it"
+ },
+ {
+  "id": "QVw89_6fh2Y#178",
+  "label": "remark",
+  "fact": "",
+  "why": "how the sacrifice fares against grandmasters"
+ },
+ {
+  "id": "QVw89_6fh2Y#221",
+  "label": "none",
+  "fact": "",
+  "why": "the d3 setup's merit against the Philidor; not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#234",
+  "label": "none",
+  "fact": "",
+  "why": "don't fear a sacrifice everywhere; not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#238",
+  "label": "none",
+  "fact": "",
+  "why": "d3 does not rule out d4 later; our fact says d4 is unlikely soon"
+ },
+ {
+  "id": "QVw89_6fh2Y#239",
+  "label": "remark",
+  "fact": "",
+  "why": "about what London players tend to do"
+ },
+ {
+  "id": "QVw89_6fh2Y#240",
+  "label": "none",
+  "fact": "",
+  "why": "c4 controls the centre; our facts call c4 toothless here"
+ },
+ {
+  "id": "QVw89_6fh2Y#249",
+  "label": "none",
+  "fact": "",
+  "why": "stay flexible about setups; not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#250",
+  "label": "none",
+  "fact": "",
+  "why": "play according to the opponent's choices; not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#257",
+  "label": "none",
+  "fact": "",
+  "why": "don't fear one-move threats; not said on this board"
+ }
+]
