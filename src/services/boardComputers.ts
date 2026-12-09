@@ -83,7 +83,7 @@ import { costStakes } from './factStakes';
 import { whyNotMove, whyNotName } from './whyNotMove';
 import { tryLines } from './tryLines';
 import { dotted } from '../utils/sanMark';
-import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork } from './teachingSentence';
+import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
@@ -119,7 +119,7 @@ import { selfBlock } from './selfBlock';
 import { mateThreatLever } from './mateThreatLever';
 import { queenlessMate } from './queenlessMate';
 import { inaccessibleHole } from './inaccessibleHole';
-import { harmlessWeakPawns } from './harmlessWeakPawns';
+import { harmlessWeakPawns, crippledWing } from './harmlessWeakPawns';
 import { wingWithoutPieces } from './wingWithoutPieces';
 import type { EngineLine } from './engineLineRead';
 import { urgentStrike } from './urgentStrike';
@@ -8720,12 +8720,25 @@ export const BOARD_COMPUTERS = {
     // "Piece placement trumps pawn structure": doubled pawns guarded by a
     // piece and out of reach, both seats.
     read: ({ fen, student, best }, fact) => safe(() => {
+      const out: CoachFact[] = [];
       const h = harmlessWeakPawns(fen, student, best);
-      if (!h) return null;
-      const side = h.side;
-      const key = `harmless-weak:${side}:${h.pawns.map((x) => x.square).sort().join(',')}`;
-      return fact({ key, claims: [key], text: h.text, proof: squaresProof(h.text, h.squares) ?? NO_PROOF.description, squares: [...h.squares], stakes: null,
-        seat: side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+      if (h) {
+        const side = h.side;
+        const key = `harmless-weak:${side}:${h.pawns.map((x) => x.square).sort().join(',')}`;
+        out.push(fact({ key, claims: [key], text: h.text, proof: squaresProof(h.text, h.squares) ?? NO_PROOF.description, squares: [...h.squares], stakes: null,
+          seat: side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      // The converse: a wing the doubled pair cripples (no passed pawn can
+      // come from it), both seats.
+      const w = crippledWing(fen, student, best);
+      if (w) {
+        const mine = w.side === student;
+        const text = renderCrippledWing({ mine, wing: w.wing, pawns: w.pawns, doubled: w.doubled, theirs: w.theirs.length, files: w.files, boardKey: fen });
+        const key = `crippled-wing:${w.side}:${w.wing}`;
+        out.push(fact({ key, claims: [key, `weak-pawns:${w.side}:${w.doubled}`], text, proof: squaresProof(text, w.pawns) ?? NO_PROOF.description, squares: [...w.pawns], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      return out.length ? out : null;
     }),
     computer: 'harmlessWeakPawns',
     kind: 'structure',

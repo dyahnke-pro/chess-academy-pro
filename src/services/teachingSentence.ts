@@ -5329,3 +5329,18 @@ export function renderStandingFork(t: { mine: boolean; square: string; targets: 
       `Their knight on ${t.square} hits ${t.targets} at once, and you can move only one of them.`,
     ], stemKeyOf(t.boardKey));
 }
+
+/** A WING CRIPPLED BY A DOUBLED PAIR (`harmlessWeakPawns.crippledWing`): as
+ *  many pawns as the other side there, on fewer files, so no passed pawn can
+ *  come from that wing. */
+export function renderCrippledWing(t: { mine: boolean; wing: string; pawns: readonly string[]; doubled: string; theirs: number; files: number; boardKey: string }): string {
+  const own = t.mine ? 'Your' : 'Their';
+  const other = t.mine ? 'their' : 'your';
+  const n = countWord(t.pawns.length);
+  const f = countWord(t.files);
+  const m = countWord(t.theirs);
+  return rotateStem([
+    `${own} ${t.wing} pawns on ${andList([...t.pawns])} are crippled: the ${t.doubled}-pawns are doubled, so ${n} pawns do the work of ${f} against ${other} ${m}, and pushing alone they cannot make a passed pawn there.`,
+    `${own} ${n} pawns on the ${t.wing}, ${andList([...t.pawns])}, stand on only ${f} files because of the doubled ${t.doubled}-pawns. Against ${other} ${m} there, pushing them cannot make a passed pawn, so that wing gives ${t.mine ? 'you' : 'them'} no pawn play.`,
+  ], stemKeyOf(t.boardKey));
+}
