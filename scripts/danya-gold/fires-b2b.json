@@ -200,5 +200,116 @@
   "computer": "computeMoveFundamentals",
   "claim": "doubles your rooks on the half-open f-file",
   "video": "475QvJRimkI"
+ },
+ {
+  "id": "25w0mYsx_Lk#17",
+  "round": "r4",
+  "idea": "So the knight goes to a3.",
+  "fen": "r1bq1rk1/ppp2pb1/5npp/4p3/4P2B/2PB4/PP3PPP/RN1Q1RK1 w - - 0 11",
+  "san": "Na3",
+  "student": "w",
+  "computer": "purposeIdeas",
+  "claim": "Na3 is on its way to c4: from there your knight hits their pawn on e5",
+  "note": "route read on the engine line …c6 Nc4 (their reply 18cp off their best); his next idea (#21) is the knight going to c4.",
+  "video": "25w0mYsx_Lk"
+ },
+ {
+  "id": "25w0mYsx_Lk#21",
+  "round": "r4",
+  "idea": "The knight is going to c4 next.",
+  "fen": "r1b2rk1/ppp1qpb1/5npp/4p3/4P2B/N1PB4/PP3PPP/R2Q1RK1 w - - 2 12",
+  "san": "Nc4",
+  "student": "w",
+  "computer": "planIdeas",
+  "claim": "Nc4 gets more active and centralises on c4",
+  "video": "25w0mYsx_Lk"
+ },
+ {
+  "id": "25w0mYsx_Lk#110",
+  "round": "r4",
+  "idea": "Complete the rook lift to g3.",
+  "fen": "7k/p4q2/1p3P1b/4BQ1P/8/2P2R2/r5P1/6K1 w - - 4 34",
+  "san": "Rg3",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "your queen on f5 and rook on g3 both bear on the squares around their king on h8",
+  "video": "25w0mYsx_Lk"
+ },
+ {
+  "id": "3XUh57mV8a8#106",
+  "round": "r4",
+  "idea": "Now Black goes with the c5 plan.",
+  "fen": "8/p1p2p2/2pp1k1p/8/8/2P2KP1/PP3P2/8 b - - 2 27",
+  "san": "c5",
+  "student": "b",
+  "computer": "planSteps",
+  "claim": "Your plan from here: Ke6, c6 and then the d5 break",
+  "video": "3XUh57mV8a8"
+ },
+ {
+  "id": "3XUh57mV8a8#122",
+  "round": "r4",
+  "idea": "Both pawns are unstoppable, and f5 is clinical now.",
+  "fen": "8/p1p2pK1/8/8/3pkP2/6P1/PP6/8 b - - 1 33",
+  "san": "f5",
+  "student": "b",
+  "computer": "depthClauses",
+  "claim": "The pawn to f5 works whatever they answer",
+  "video": "3XUh57mV8a8"
+ },
+ {
+  "id": "3XUh57mV8a8#142",
+  "round": "r4",
+  "idea": "Bg5 is again one of many possible moves.",
+  "fen": "r1bqk2r/p1pp1ppp/2p2n2/2b5/4P3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+  "san": "Bg5",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "Bg5 develops, then Bh4 drops back: as good as the engine's Bf4",
+  "video": "3XUh57mV8a8"
+ },
+ {
+  "id": "3XUh57mV8a8#153",
+  "round": "r4",
+  "idea": "Black throws in h6.",
+  "fen": "r1bqk2r/p1pp1ppp/2p2n2/2b3B1/4P3/2N5/PPP2PPP/R2QKB1R b KQkq - 1 7",
+  "san": "h6",
+  "student": "b",
+  "computer": "moveOrder",
+  "claim": "The order matters: …h6 before …O-O",
+  "video": "3XUh57mV8a8"
+ },
+ {
+  "id": "3nyxVHwDCTY#19",
+  "round": "r4",
+  "idea": "Knight to c6, knight to d7 and bishop to d7 are all acceptable.",
+  "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR b KQkq - 1 3",
+  "san": "Nc6",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…Bd7, …Nd7 and …Nc6 are all sound here",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#42",
+  "round": "r4",
+  "idea": "Qc7 is the more mature decision, because the queen is well placed there.",
+  "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/P1NP1N2/1PP2PPP/R1BQK2R b KQkq - 0 6",
+  "san": "Qc7",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "Your queen settles on c7: a queen is often best in a supporting role",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#46",
+  "round": "r4",
+  "idea": "a6 is the move he picks here, to make White decide what to do with the bishop.",
+  "fen": "r1b1kb1r/ppqn1ppp/3ppn2/1Bp5/4P3/P1NP1N2/1PPB1PPP/R2QK2R b KQkq - 2 7",
+  "san": "a6",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "Your …a6 hits their bishop on b5, but it can drop back to a4",
+  "video": "3nyxVHwDCTY"
  }
 ]
