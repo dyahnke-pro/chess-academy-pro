@@ -126,7 +126,8 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst, renderBoxedPiece } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard } from './teachingSentence';
+import { kingAloneGuard } from './kingAloneGuard';
 import { boxedPiece } from './boxedPiece';
 import { checkFirst } from './checkFirst';
 import { misplacedQueen } from './misplacedQueen';
@@ -1313,6 +1314,8 @@ export interface BoardContexts {
   rookPasserPath: { words: MoveWords; student: Color };
   /** THE MOVE THAT TAKES AWAY CASTLING (`castleDenied`). */
   castleDeniedRead: { words: MoveWords; student: Color };
+  /** THE GUARD THE MOVE TAKES AWAY, LEAVING ONLY THE KING (`kingAloneGuard`). */
+  kingAloneGuardRead: { words: MoveWords; student: Color };
   /** THE PIECE A PAWN BOXES IN (`boxedPiece`). */
   boxedPieceRead: { words: MoveWords; student: Color };
   /** THE CHECK THROWN IN FIRST (`checkFirst`). */
@@ -7533,6 +7536,20 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'boxedPiece',
     kind: 'plan-line',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  kingAloneGuardRead: {
+    // THE GUARD THE MOVE TAKES AWAY (danya b3r6): an attacked unit the moved
+    // piece guarded is left with only the king to guard it.
+    read: ({ words: w, student }, fact) => safe(() => {
+      const x = kingAloneGuard(w.fenBefore, w.san);
+      if (!x) return null;
+      const text = renderKingAloneGuard(x, student);
+      return moveIdeaFact(fact, w, { kind: 'aspect-own-weakness', idea: 'weakness', weight: 55, text, alsoText: text, squares: [x.square, x.attacker], extraClaims: [`king-alone-guard:${x.square}`] });
+    }),
+    computer: 'kingAloneGuard',
+    kind: 'aspect-own-weakness',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },

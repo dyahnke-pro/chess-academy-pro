@@ -6737,6 +6737,14 @@ export function renderShieldAim(x: import('./shieldAim').ShieldAim, student: 'w'
   return `${own === 'your' ? 'Your' : 'Their'} ${n(x.direct.piece)} on ${x.direct.square} and ${n(x.behind.piece)} on ${x.behind.square} are both aimed at the pawn on ${x.pawn} in front of ${other} king: the ${n(x.behind.piece)} through ${own} piece on ${x.behind.through}, so once that piece moves the pawn is hit twice.`;
 }
 
+/** THE GUARD THE MOVE TAKES AWAY (`kingAloneGuard`), from the student's seat. */
+export function renderKingAloneGuard(x: import('./kingAloneGuard').KingAloneGuard, student: 'w' | 'b'): string {
+  const mine = x.mover === student;
+  const N: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+  const own = mine ? 'your' : 'their'; const other = mine ? 'their' : 'your';
+  return `${mine ? 'Your' : 'Their'} ${N[x.piece]} leaves ${x.from}, where it guarded ${own} ${N[x.unit]} on ${x.square}: ${other} ${N[x.attackerPiece]} on ${x.attacker} attacks it, and now only ${own} king guards it.`;
+}
+
 /** THE PIECE A PAWN BOXES IN (`boxedPiece`), from the student's seat. */
 export function renderBoxedPiece(x: import('./boxedPiece').BoxedPiece, student: 'w' | 'b'): string {
   const mine = x.mover === student;

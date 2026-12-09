@@ -547,6 +547,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   push(readBoardAll('shieldAimRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   if (i.reads) push(readBoardAll('checkFirstRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', after: i.reads.after }), 'studentMove');
   push(readBoardAll('boxedPieceRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
+  push(readBoardAll('kingAloneGuardRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   push(readBoardAll('castleDeniedRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
 
   // THE OPENING'S STORY in the lesson (infrastructure item 2, 2026-11-12):
