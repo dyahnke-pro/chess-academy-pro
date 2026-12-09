@@ -2848,6 +2848,23 @@ export function renderOpenCentre(d: { pawn: string; mine: number; theirs: number
   return `Their ${d.pawn} pawn offers to open the centre. You have ${countWord(d.mine)} pieces in play to their ${countWord(d.theirs)}${king}. The side that is better developed wants the centre open.${honest}`;
 }
 
+/** THE CENTRE KEPT SHUT (`openCentre` keep-closed mirror, bc8): the student
+ *  behind in development keeps their pawn's offer unanswered. `engineTakesCp`:
+ *  the engine's own first choice is the capture, by this much. */
+export function renderKeepClosed(d: { pawn: string; mine: number; theirs: number; king: string; quiet: string; capture: string | null; engineTakesCp: number | null }, key: string): string {
+  const honest = d.engineTakesCp !== null && d.capture
+    ? rotateStem([
+      ` The engine itself takes, ${d.capture}, but only by ${habitCpWordsShort(d.engineTakesCp)}.`,
+      ` Strictly, the engine prefers ${d.capture}, though only by ${habitCpWordsShort(d.engineTakesCp)}.`,
+    ], stemKeyOf(`keep-closed-honest|${key}`))
+    : '';
+  return rotateStem([
+    `Their ${d.pawn} pawn offers to open the centre, but you have ${countWord(d.mine)} pieces in play to their ${countWord(d.theirs)} and your king is still on ${d.king}. The side behind in development wants the centre closed: ${d.quiet} keeps it shut.${honest}`,
+    `Don't rush to open the centre when you are the one behind: ${countWord(d.mine)} pieces in play to their ${countWord(d.theirs)}, king on ${d.king}. Leave their ${d.pawn} pawn and play ${d.quiet}.${honest}`,
+  ], stemKeyOf(`keep-closed|${key}|${d.pawn}`));
+}
+const habitCpWordsShort = (cp: number): string => (cp < 40 ? 'a little' : cp < 75 ? 'about half a pawn' : 'about a pawn');
+
 /** THE CENTRE LOCKED, A KICK COSTS LITTLE (`closedCentreKick`, David
  *  2026-12-06: "with the centre relatively closed you can afford to move the
  *  same piece twice"). */

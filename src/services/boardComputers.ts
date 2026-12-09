@@ -562,7 +562,7 @@ export interface BoardContexts {
   chainLever: { fen: string; student: Color; engineFirstMoves: readonly string[] };
   kingDefender: { fenBefore: string; fen: string; student: Color; engineFirstMoves: readonly string[] };
   closedCentreKick: { fen: string; student: Color; theirMove: { from: string; to: string; piece: string } | null; engineFirstMoves: readonly string[] };
-  openCentre: { fen: string; student: Color; theirMove: { from: string; to: string; piece: string } | null; best: ScoredFirst | null; capture: ScoredFirst | null };
+  openCentre: { fen: string; student: Color; theirMove: { from: string; to: string; piece: string } | null; best: ScoredFirst | null; capture: ScoredFirst | null; others: ScoredFirst[] };
   /** Their move is the pin or kick a quiet move of the student's would have
    *  stopped: `prevFen` the board before the student's last move, `studentSan`
    *  that move, `fenBefore`/`san` their move now. */
@@ -2070,8 +2070,8 @@ export const BOARD_COMPUTERS = {
     // Their pawn offers to open the centre and the student is better
     // developed (David 2026-12-06, 6si_sctYAS0 12…f6): the facts that lead to
     // the capture, within a pawn of the engine's best; never the capture.
-    read: ({ fen, student, theirMove, best, capture }, fact) => safe(() => {
-      const r = openCentre(fen, student, theirMove, best, capture);
+    read: ({ fen, student, theirMove, best, capture, others }, fact) => safe(() => {
+      const r = openCentre(fen, student, theirMove, best, capture, others);
       if (!r) return null;
       return fact({ key: r.key, claims: [r.key], text: r.text, proof: r.proof ?? NO_PROOF.description, squares: r.squares, stakes: null,
         seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen, ...(r.bestLine && r.bestLine.length ? { lines: [{ fen, sans: r.bestLine, onAsk: true }] } : {}) });
@@ -2081,7 +2081,7 @@ export const BOARD_COMPUTERS = {
     phase: ANY,
     surfaces: {
       learn: LEARN,
-      lesson: { not: 'a lesson names the break as it is played (pawnBreak)' },
+      lesson: LESSON_BOARD,
       review: { not: 'the review register is the next build of WO-DANYA-SHAPE' },
       play: { not: 'Play volunteers nothing' },
       chat: { not: 'chat answers a break through pawnBreak' },
