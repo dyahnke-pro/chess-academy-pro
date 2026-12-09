@@ -31,7 +31,7 @@ import { detectTactics } from './tacticsDetector';
 import { findLoosePieces } from './loosePieces';
 import { unpin } from './purposeIdeas';
 import { isPassedPawnAt, pawnsOf } from './boardStructure';
-import { findWeakPawns, legalSeeGainFor } from './positionReadingService';
+import { findWeakPawns, legalSeeGainFor, rookStandsBehindPasser } from './positionReadingService';
 import { boardIdeaLessons, boardIdeaSquares, type BoardIdeaLesson } from './boardIdeaLessons';
 
 export interface PieceAt { square: Square; piece: PieceSymbol }
@@ -734,31 +734,11 @@ function rookBesidePasserLesson(c: Chess): SituationLesson | null {
 // endgame technique's own (endgameTechnique.detectRookBehindPasser), so a
 // board of kings, rooks and pawns only is left to it.
 function rookBehindPasserLesson(c: Chess): SituationLesson | null {
-  const fen = c.fen();
-  const all = [...pieces(c, 'w').map((p) => ({ ...p, color: 'w' as Color })), ...pieces(c, 'b').map((p) => ({ ...p, color: 'b' as Color }))];
+  const all = [...pieces(c, 'w'), ...pieces(c, 'b')];
   if (all.every((p) => p.piece === 'k' || p.piece === 'r' || p.piece === 'p')) return null;
   for (const owner of ['w', 'b'] as const) {
-    const fwd = owner === 'w' ? 1 : -1;
-    for (const pawn of pieces(c, owner).filter((p) => p.piece === 'p')) {
-      const rel = owner === 'w' ? rankOf(pawn.square) : 7 - rankOf(pawn.square);
-      if (rel < 4 || !isPassedPawnAt(fen, pawn.square, owner)) continue;
-      const f = fileOf(pawn.square);
-      const stacked: Square[] = [];
-      for (let r = rankOf(pawn.square) - fwd; r >= 0 && r <= 7; r -= fwd) {
-        const s = squareOf(f, r);
-        if (!s) break;
-        const u = all.find((p) => p.square === s);
-        if (!u) continue;
-        if (u.color !== owner) break;
-        if (u.piece === 'r') {
-          const queening = squareOf(f, owner === 'w' ? 7 : 0);
-          if (!queening) break;
-          return { id: 'rook-behind-passer', owner, rook: u.square, pawn: pawn.square, queening, stacked };
-        }
-        if (u.piece === 'q') { stacked.push(u.square); continue; }
-        break;
-      }
-    }
+    const r = rookStandsBehindPasser(c.fen(), owner);
+    if (r) return { id: 'rook-behind-passer', owner, rook: r.rook, pawn: r.pawn, queening: r.queening, stacked: r.stacked };
   }
   return null;
 }

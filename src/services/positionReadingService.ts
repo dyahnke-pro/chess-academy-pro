@@ -1951,6 +1951,32 @@ function blocksHomeBishop(chess: Chess, to: Square, color: Color): boolean {
   return false;
 }
 
+/** THE ROOK THAT STANDS BEHIND ITS OWN PASSER (the standing half of the
+ *  rook-and-passer read; `rookBehindPasser` below is the rook one move from
+ *  getting there): a passed pawn of `owner` on its fifth rank or further with
+ *  its own rook behind it on its file, nothing between them but its own queen
+ *  (a battery behind the pawn). Read by situationLesson's rook-behind-passer. */
+export function rookStandsBehindPasser(fen: string, owner: Color): { rook: Square; pawn: Square; queening: Square; stacked: Square[] } | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const fwd = owner === 'w' ? 1 : -1;
+  for (const pawn of findPassedPawns(fen, owner)) {
+    const rel = owner === 'w' ? Number(pawn[1]) : 9 - Number(pawn[1]);
+    if (rel < 5) continue;
+    const stacked: Square[] = [];
+    for (let r = Number(pawn[1]) - fwd; r >= 1 && r <= 8; r -= fwd) {
+      const s = `${pawn[0]}${r}` as Square;
+      const u = c.get(s);
+      if (!u) continue;
+      if (u.color !== owner) break;
+      if (u.type === 'r') return { rook: s, pawn, queening: `${pawn[0]}${owner === 'w' ? 8 : 1}` as Square, stacked };
+      if (u.type === 'q') { stacked.push(s); continue; }
+      break;
+    }
+  }
+  return null;
+}
+
 /** ROOK BEHIND THE PASSED PAWN — the Tarrasch rule (David 2026-08-23). Fires
  *  when there is a passed pawn (yours or theirs) and the student has a rook that
  *  can get onto its file BEHIND it (the rear = lower ranks for a white pawn,
