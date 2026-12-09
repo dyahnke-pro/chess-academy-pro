@@ -1,0 +1,36 @@
+[
+  {
+    "video": "MMELgpZ4CeQ",
+    "id": "MMELgpZ4CeQ#39",
+    "idea": "After Bxh3 Qxh3 and Ng5, the queen is nearly trapped with only h6 open.",
+    "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+    "san": "Bxh3",
+    "student": "w",
+    "computer": "tryLines",
+    "claim": "their queen on h3 is almost trapped, with only h6 left to go to"
+  },
+  {
+    "video": "Nd2NeAbF3k8",
+    "id": "Nd2NeAbF3k8#64",
+    "idea": "Black cannot take on d5 with the knight, because the pawn is defended twice.",
+    "fen": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+    "san": "Nxd5",
+    "student": "w",
+    "computer": "tryLines",
+    "claim": "…Nxd5 does not win your pawn on d5",
+    "readFen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+    "note": "His point is Black's knight capture on d5 right after d5; read as Black's …Nxd5 on the board after d5."
+  },
+  {
+    "video": "Nd2NeAbF3k8",
+    "id": "Nd2NeAbF3k8#63",
+    "idea": "After d5, exd5 and cxd5, the d5 pawn is defended twice and attacked twice.",
+    "fen": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+    "san": "exd5",
+    "student": "w",
+    "computer": "tryLines",
+    "claim": "After …exd5 cxd5, your pawn on d5 is attacked twice and defended twice",
+    "readFen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+    "note": "Read as Black's …exd5 on the board after d5, the exchange he counts."
+  }
+]
