@@ -26,6 +26,7 @@ import { kingOnlyGuards } from './guardThinned';
 import { safeSquaresOf } from './trappedPiece';
 import { guardCaptureOn } from './guardRemoval';
 import { decoyToKingZone } from './deflection';
+import { noPawnCanChallenge } from './outpost';
 import { loadedDiscoveries } from './kingSiege';
 import { queenVsSeventh } from './queenVsPawn';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
@@ -1365,9 +1366,9 @@ function squareBehindPushLesson(fenBefore: string, san: string, c: Chess): Situa
   if (!'cdef'.includes(to[0])) return null;
   const foe = other(m.color);
   const fwd = (col: Color, sq: string): number => (col === 'w' ? rankOf(sq) : 7 - rankOf(sq));
+  // No enemy pawn can ever attack the square: the one test (`outpost.noPawnCanChallenge`).
+  if (!noPawnCanChallenge(c, to, m.color)) return null;
   const adj = pieces(c, foe).filter((p) => p.piece === 'p' && Math.abs(fileOf(p.square) - fileOf(to)) === 1);
-  // An enemy pawn attacks `to` from one rank behind it (its own view); it can still get there while it stands that far back or further.
-  if (adj.some((p) => fwd(foe, p.square) <= fwd(foe, to) - 1)) return null;
   const past = adj.find((p) => 'cdef'.includes(p.square[0]) && fwd(foe, p.square) >= fwd(foe, to));
   if (!past) return null;
   return { id: 'square-behind-push', owner: m.color, piece: { square: to, piece: m.piece }, pawn: past.square };
