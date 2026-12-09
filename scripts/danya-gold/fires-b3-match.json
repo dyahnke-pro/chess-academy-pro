@@ -459,5 +459,57 @@
   "computer": "whyNotMove",
   "claim": "a3 doesn't work: you play Bxa3 — you win a pawn.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#160",
+  "round": "r5",
+  "idea": "White's Kg2 loses immediately; the opponent does not even take the knight.",
+  "fen": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RPK1/3Q4 b - - 4 23",
+  "readFen": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 w - - 3 23",
+  "san": "Kg2",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "Kg2 walks into …Nh4+, which forks their king on g2 and their pawn on f3, and the pawn on f3 falls.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#231",
+  "round": "r5",
+  "idea": "Says dxc5 is often not that scary in these positions.",
+  "fen": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+  "readFen": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+  "san": "dxc5",
+  "student": "b",
+  "computer": "habitMoments",
+  "claim": "dxc5 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#12",
+  "round": "r5",
+  "idea": "Nf6 completes his development.",
+  "fen": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R w KQ - 3 5",
+  "readFen": "rnbq1bnr/ppp1kppp/4p3/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R b KQ - 2 4",
+  "san": "Nf6",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…Nf6 brings out your knight, and it is the natural, best move here.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#14",
+  "round": "r5",
+  "idea": "If Black plays e6 here, White's d4 turns it into a French.",
+  "fen": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+  "readFen": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+  "san": "e6",
+  "student": "b",
+  "computer": "openingEquivalence",
+  "claim": "After your move, d4 would transpose into the French Defense.",
+  "note": "said (spokenOn) on its own board"
  }
 ]
