@@ -41,6 +41,19 @@ for i, j in JOBS.items():
     if fams: labels[i] = fams
     elif rows.get(i): nokey.append(i)
     else: unlabelled += 1
+# Labels from the labeller (audit-reports/danya-labels-<r>.json): a family, "none" (a lesson no
+# computer says yet) or "remark" (not chess teaching, out of the lesson count).
+none_ids, remark_ids = set(), set()
+for rn in sys.argv[1:]:
+    p = f'{ROOT}/audit-reports/danya-labels-{rn}.json'
+    if not os.path.exists(p): continue
+    for e in json.load(open(p)):
+        if e['id'] not in JOBS or e['id'] in labels: continue
+        lab = e.get('label') or 'none'
+        if lab == 'remark': remark_ids.add(e['id'])
+        elif lab == 'none': none_ids.add(e['id'])
+        else: labels[e['id']] = {lab.replace('computer:', '')}
+unlabelled = sum(1 for i, j in JOBS.items() if j.get('kind') in LESSON_KINDS and i not in labels and i not in none_ids and i not in remark_ids and i not in nokey)
 hits = collections.Counter(); seen = collections.Counter(); board_has = collections.defaultdict(set)
 for i, fams in labels.items():
     j = JOBS[i]; on = {fam(c) for f in facts_of(j) for c in f.get('claims', [])} | {f['computer'] for f in facts_of(j)}
@@ -59,6 +72,6 @@ for fm in fams_all:
     out.append({'family': fm, 'ideas': seen[fm], 'hit': hits[fm], 'boards_fired': len(on), 'noise_boards': noise, 'boards': len(READ)})
 lesson_ideas = sum(1 for j in JOBS.values() if j.get('kind') in LESSON_KINDS)
 hit_ideas = sum(1 for i, fams in labels.items() if any(fm in ({fam(c) for f in facts_of(JOBS[i]) for c in f.get('claims', [])} | {f['computer'] for f in facts_of(JOBS[i])}) for fm in fams))
-print(f'lesson/habit/practical ideas: {lesson_ideas}; labelled {len(labels)}; hit {hit_ideas} of the labelled; rows without a key {len(nokey)}; unlabelled {unlabelled}')
+print(f'lesson/habit/practical ideas: {lesson_ideas}; remarks {len(remark_ids)}; said by a computer {len(labels)} (on his board: {hit_ideas}); not computed yet {len(none_ids)}; rows without a key {len(nokey)}; unlabelled {unlabelled}')
 for o in out[:40]: print(f"  {o['family']:<40} ideas {o['ideas']:>3} hit {o['hit']:>3}  fires on {o['boards_fired']:>4}/{o['boards']} boards, {o['noise_boards']} where he is silent")
-json.dump({'ideas': lesson_ideas, 'labelled': len(labels), 'hit': hit_ideas, 'nokey': nokey, 'families': out}, open(f'{ROOT}/audit-reports/danya-lesson-grade.json', 'w'), indent=1)
+json.dump({'ideas': lesson_ideas, 'remarks': len(remark_ids), 'none': len(none_ids), 'labelled': len(labels), 'hit': hit_ideas, 'nokey': nokey, 'families': out}, open(f'{ROOT}/audit-reports/danya-lesson-grade.json', 'w'), indent=1)
