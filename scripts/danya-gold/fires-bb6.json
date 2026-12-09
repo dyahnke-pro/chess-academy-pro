@@ -111,7 +111,7 @@
   "readFen": "3r2k1/3Qnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 b - - 0 19",
   "student": "b",
   "computer": "pictureLedger",
-  "claim": "What is working for you: the rook on f7, on a file free of its own pawns. Two of your weak spots are in their reach. The worst is the pawn on d6. What is working for them: the rook on d1, on a file free of its own pawns."
+  "claim": "What is working for you: the rook on f7, on a file free of its own pawns. Two of your weak spots are in their reach. The worst is the pawn on d6. What is working for them: the rook on d1, on a file free of its own pawns. Their weak spot you can reach is the pawn on f2."
  },
  {
   "video": "KwbAHRLJ1RY",
