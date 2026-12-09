@@ -1248,5 +1248,49 @@
   "computer": "pictureTarget",
   "claim": "The target is the pawn on e5: six of your pieces and pawns can get at it, and only two of theirs can guard it.",
   "video": "3XUh57mV8a8"
+ },
+ {
+  "id": "3nyxVHwDCTY#53",
+  "round": "r4",
+  "idea": "If d4 happens, it leads to a very comfortable Najdorf-style structure for Black.",
+  "fen": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+  "san": "d4",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "d4 is a real mistake. It gives up about a pawn and a half.",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#74",
+  "round": "r4",
+  "idea": "Black is also hitting the pawn on e4, and he calls that the beginning of the end for White.",
+  "fen": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12",
+  "san": "e5",
+  "student": "b",
+  "computer": "purposeIdeas",
+  "claim": "…e5 makes two threats at once: exf4 and dxe4. One move cannot meet both.",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#237",
+  "round": "r4",
+  "idea": "Before pushing d5, White should first drive the knight on b4 away with a3, since that knight may matter later.",
+  "fen": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/5N2/PP3PPP/RNBQ1RK1 w kq - 3 10",
+  "san": "d5",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "Their plan in the best line: a3 hits your knight on b4, then after …Nxd5, cxd5 takes your knight on d5",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#243",
+  "round": "r4",
+  "idea": "...Nd4 is a good attempt by Black to get active, but it does not really achieve anything.",
+  "fen": "r1bqk2r/p2pbp1p/npn1p1p1/2pPP3/2P1B3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 11",
+  "san": "Nd4",
+  "student": "b",
+  "computer": "whyNotMove",
+  "claim": "…Nd4 hits their knight on f3, but it is guarded: the pawn on g2 covers it.",
+  "video": "3nyxVHwDCTY"
  }
 ]
