@@ -344,6 +344,19 @@
  },
  {
   "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#107",
+  "idea": "d6 is the entry point to many King's Indian variations.",
+  "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/1P2P3/P4PPP/RNBQKBNR b KQkq - 0 4",
+  "san": "b3",
+  "student": "b",
+  "readFen": "rnbqk2r/ppppppbp/5np1/8/2PP4/4P3/PP3PPP/RNBQKBNR w KQkq - 1 4",
+  "computer": "situationLesson",
+  "claim": "-",
+  "status": "not-built",
+  "why": "Book theory absent from our DB: the b3/e3 setup is out of the masters' table on this board and the next (no master game, no continuation), so the named lines reachable from it cannot be computed. openingTheory's gateway (namedLinesAhead) says it wherever the table has the board."
+ },
+ {
+  "video": "QVw89_6fh2Y",
   "id": "QVw89_6fh2Y#111",
   "idea": "Nfd7 is more common than moving the knight to g4.",
   "fen": "rnbq1rk1/ppp2pbp/3p1np1/4P3/2P5/1P2PN2/PB3PPP/RN1QKB1R b KQ - 0 7",
