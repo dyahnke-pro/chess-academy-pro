@@ -120,5 +120,82 @@
   "computer": "openingTheoryFacts",
   "claim": "Your first real decision comes next: …f6",
   "note": "Board-none queue (decision-weight): read on its pair r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5 / O-O."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#42",
+  "idea": "Taking on d4 would open the centre and play into White's hands.",
+  "fen": "r1bqkbnr/1pp3pp/p1p2p2/4p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6",
+  "san": "d4",
+  "student": "b",
+  "computer": "openCentre",
+  "claim": "Don't rush to open the centre when you are the one behind",
+  "note": "Board-none queue (why-not-move): read on its pair r1bqkbnr/1pp3pp/p1p2p2/4p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6 / d4."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#89",
+  "idea": "Black's top priority is to get rid of this x-ray.",
+  "fen": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/2P2N1P/PP3PP1/R1BQ1RK1 w - - 2 12",
+  "san": "Qb3",
+  "student": "b",
+  "computer": "purposeIdeas",
+  "claim": "Qb3 lines up with your king on g8: only their knight stands between",
+  "note": "Board-none queue (plan): read on its pair r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/2P2N1P/PP3PP1/R1BQ1RK1 w - - 2 12 / Qb3."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#140",
+  "idea": "Black cannot defend against a4 directly.",
+  "fen": "6k1/3rnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 w - - 0 20",
+  "san": "a4",
+  "student": "b",
+  "computer": "pictureCounterplay",
+  "claim": "Their counterplay is axb5",
+  "note": "Board-none queue (evaluation): read on its pair 6k1/3rnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 w - - 0 20 / a4."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#151",
+  "idea": "He thinks White's c4 is a tremendous move.",
+  "fen": "3r2k1/3rn1pp/p1pp4/1p2p3/P3P3/BPP4P/5PP1/R2R2K1 w - - 3 22",
+  "san": "c4",
+  "student": "b",
+  "computer": "pawnBreak",
+  "claim": "c4 is a pawn break: it attacks your pawn on b5",
+  "note": "Board-none queue (evaluation): read on its pair 3r2k1/3rn1pp/p1pp4/1p2p3/P3P3/BPP4P/5PP1/R2R2K1 w - - 3 22 / c4."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#161",
+  "idea": "The knight swings out to c6 to chase the bishop away.",
+  "fen": "3r4/3rnkpp/3p4/1p2p3/4P3/BP5P/5PP1/R2R2K1 w - - 0 25",
+  "san": "Rac1",
+  "student": "b",
+  "computer": "moveOrder",
+  "claim": "…Nc6, hitting the bishop with tempo",
+  "note": "Board-none queue (plan): read on its pair 3r4/3rnkpp/3p4/1p2p3/4P3/BP5P/5PP1/R2R2K1 w - - 0 25 / Rac1."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#189",
+  "idea": "Black may be able to grind the opponent down, given the last few moves.",
+  "fen": "8/3r2pp/3pk3/1p2p3/1B2P3/1r3PKP/6P1/2RR4 b - - 0 32",
+  "san": "Rxb4",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "Trade toward the ending, where the extra pawn counts most",
+  "note": "Board-none queue (plan): read on its pair 8/3r2pp/3pk3/1p2p3/1B2P3/1r3PKP/6P1/2RR4 b - - 0 32 / Rxb4."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#205",
+  "idea": "He is unsure whether the position leaves Black anything good.",
+  "fen": "8/3r2pp/3pk3/1R2p3/1pr1P3/5PKP/6P1/1R6 b - - 1 35",
+  "san": "Ra7",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "The endgame is level",
+  "note": "Board-none queue (evaluation): read on its pair 8/3r2pp/3pk3/1R2p3/1pr1P3/5PKP/6P1/1R6 b - - 1 35 / Ra7."
  }
 ]
