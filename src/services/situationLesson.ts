@@ -184,7 +184,42 @@ export type SituationLesson =
   | { id: 'danger-sources'; event: 'begins' | 'stands'; owner: Color; king: Square; attackers: PieceAt[] }
   /** Queens on: a d-pawn on its third rank behind an own e-pawn on its fourth goes on to the fourth (kept), or,
    *  by move 8, stands there with that push legal (stands): a d3 setup does not rule out d4 (QVw8 #238/#249/#250). */
-  | { id: 'd3-then-d4'; event: 'kept' | 'stands'; owner: Color; from: Square; to: Square; ePawn: Square };
+  | { id: 'd3-then-d4'; event: 'kept' | 'stands'; owner: Color; from: Square; to: Square; ePawn: Square }
+  // ── games 26–30 (lessons-none-r6, Builder b2, 2026-12-09): each carries the EVENT that makes it live ──
+  /** Queens on, one bishop each on opposite colours: the state begins with the move, or a bishop takes a minor
+   *  next move (its bishop recaptured where it can be) and leaves it; favoured = the side hitting more squares
+   *  around the other king (Lkxw #128). */
+  | { id: 'ocb-attack'; event: 'begins' | 'on-offer'; capture: string | null; bishops: Square[]; favoured: Color | null }
+  /** A recapture choice on one square where one way leaves more isolated pawns than the other (the clean one
+   *  not losing its unit): offered to the side to move (choice), or the move took the isolating way (made)
+   *  (KwbA #110). */
+  | { id: 'isolani-avoid'; event: 'choice' | 'made'; owner: Color; square: Square; clean: string; isolating: string; isolated: Square[] }
+  /** A knight on c3 (c6) can jump to the rim at a4 (a5), safe there, hitting a piece, while the other side's
+   *  a-pawn is still home: the a4 theme (MMEL #17/#110). */
+  | { id: 'rim-knight-theme'; event: 'available' | 'played'; owner: Color; knight: Square; to: Square; hits: PieceAt[]; aPawn: Square }
+  /** The other side has fianchettoed (bishop g7/g2 behind a pawn on g6/g3); the owner, king not castled short,
+   *  can push or pushes the h-pawn to its fourth rank against it (MMEL #133). */
+  | { id: 'h-pawn-fianchetto'; event: 'available' | 'played'; owner: Color; from: Square; push: Square; bishop: Square; gPawn: Square }
+  /** The king's knight still home with the queen behind f3 (f6): Nf3 would let their bishop pin it on g4 (g5) —
+   *  hold the knight back until the bishop commits (wait), the move allowed it (allows), or the bishop came to
+   *  pin it, often spending a second move (pin) (Nd2N #209/#210/#42). */
+  | { id: 'knight-pin-wait'; event: 'wait' | 'allows' | 'pin'; owner: Color; home: Square; knight: Square; queen: Square; bishop: Square; pinSquare: Square; secondMove: boolean }
+  /** The bishop on c8 (c1) still home with the e-pawn unmoved and the d-pawn gone from d7 (d2), the other bishop
+   *  home too: …e6 (e3) will be needed and shuts the bishop in, so it comes out first (Nd2N #205). */
+  | { id: 'bishop-before-pawn'; event: 'home'; owner: Color; bishop: Square; pawn: Square; shut: Square }
+  /** A queen trade (done, or offered defended) by a side whose king is under fire or who is behind: the trade
+   *  as a defence — no queen, far less danger of mate (KwbA #47, Lkxw #70). */
+  | { id: 'queen-trade-defence'; event: 'offer' | 'done'; owner: Color; square: Square; reason: 'king' | 'down'; attackers: PieceAt[]; down: number }
+  /** Black's move mirrors White's in the first moves: the board is symmetric (KwbA #2). */
+  | { id: 'mirror-opening'; event: 'mirror'; move: string }
+  /** An early single f-pawn step (…f6 / f3) with the king home and the knight still on g8 (g1): a pawn move that
+   *  develops nothing and takes the knight's square (KwbA #37). */
+  | { id: 'f-pawn-early'; event: 'played'; owner: Color; pawn: Square; knight: Square; king: Square; diagonal: boolean }
+  /** One piece masks a check from another and can uncover it in two or more ways (KAH #164). */
+  | { id: 'discovered-checks'; event: 'available' | 'played'; owner: Color; mask: PieceAt; checker: PieceAt; moves: string[] }
+  /** A pawn beside the enemy king, guarded only by the king and hit by a rook or bishop: queen squares from which
+   *  taking it would be mate (Lkxw #157). */
+  | { id: 'mate-square'; event: 'target'; owner: Color; target: Square; king: Square; line: PieceAt; squares: Square[]; safe: Square[] };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
@@ -1588,6 +1623,317 @@ function d3ThenD4Lesson(fenBefore: string, san: string, c: Chess): SituationLess
   return null;
 }
 
+// ── games 26–30 (lessons-none-r6, Builder b2, 2026-12-09) ──
+
+const colourOfSq = (sq: string): 0 | 1 => ((fileOf(sq) + rankOf(sq)) % 2) as 0 | 1;
+const hasQueen = (c: Chess, col: Color): boolean => pieces(c, col).some((p) => p.piece === 'q');
+const fullMove = (c: Chess): number => Number(c.fen().split(' ')[5] ?? 99);
+
+/** One bishop each, on opposite colours. */
+function ocbBishops(c: Chess): Square[] | null {
+  const w = pieces(c, 'w').filter((p) => p.piece === 'b'); const b = pieces(c, 'b').filter((p) => p.piece === 'b');
+  if (w.length !== 1 || b.length !== 1 || colourOfSq(w[0].square) === colourOfSq(b[0].square)) return null;
+  return [w[0].square, b[0].square];
+}
+
+/** Squares around `foe`'s king that `col`'s pieces (pawns and king aside) hit. */
+function zoneHits(c: Chess, col: Color): number {
+  const foe = other(col);
+  return [...kingZone(c, foe)].filter((sq) => c.attackers(sq as Square, col).some((s) => { const p = c.get(s); return !!p && p.type !== 'p' && p.type !== 'k'; })).length;
+}
+
+function ocbAttackLesson(fenBefore: string, c: Chess): SituationLesson | null {
+  if (!hasQueen(c, 'w') || !hasQueen(c, 'b')) return null;
+  const favouredOf = (x: Chess): Color | null => { const w = zoneHits(x, 'w'); const b = zoneHits(x, 'b'); return w - b >= 2 ? 'w' : b - w >= 2 ? 'b' : null; };
+  const now = ocbBishops(c);
+  if (now) {
+    if (ocbBishops(new Chess(fenBefore))) return null;
+    return { id: 'ocb-attack', event: 'begins', capture: null, bishops: now, favoured: favouredOf(c) };
+  }
+  for (const m of c.moves({ verbose: true })) {
+    if (m.piece !== 'b' || (m.captured !== 'n' && m.captured !== 'b')) continue;
+    const d = new Chess(c.fen()); d.move(m.san);
+    if (d.attackers(m.to as Square, other(m.color)).length) d.remove(m.to as Square);
+    const left = ocbBishops(d);
+    if (!left) continue;
+    return { id: 'ocb-attack', event: 'on-offer', capture: m.san, bishops: left, favoured: favouredOf(c) };
+  }
+  return null;
+}
+
+/** `col`'s pawns with no pawn of their own on a next file. */
+function isolatedPawns(c: Chess, col: Color): Square[] {
+  const ps = pieces(c, col).filter((p) => p.piece === 'p');
+  return ps.filter((p) => !ps.some((q) => Math.abs(fileOf(q.square) - fileOf(p.square)) === 1)).map((p) => p.square);
+}
+
+/** Every capture on `square` by the side to move on `x`, with the isolated pawns it leaves that side. */
+function recaptureIsolani(x: Chess, square: Square): Array<{ san: string; iso: Square[]; safe: boolean }> {
+  const owner = x.turn();
+  return x.moves({ verbose: true }).filter((m) => m.to === square && !!m.captured).map((m) => {
+    const d = new Chess(x.fen()); d.move(m.san);
+    return { san: m.san, iso: isolatedPawns(d, owner), safe: legalSeeGainFor(d.fen(), square, other(owner)) <= 0 };
+  });
+}
+
+function isolaniPick(opts: Array<{ san: string; iso: Square[]; safe: boolean }>): { clean: { san: string; iso: Square[] }; worst: { san: string; iso: Square[] } } | null {
+  if (opts.length < 2) return null;
+  const clean = opts.filter((o) => o.safe).sort((a, b) => a.iso.length - b.iso.length)[0];
+  const worst = [...opts].sort((a, b) => b.iso.length - a.iso.length)[0];
+  if (!clean || worst.iso.length <= clean.iso.length) return null;
+  return { clean, worst };
+}
+
+function isolaniAvoidLessons(fenBefore: string, san: string, c: Chess): SituationLesson[] {
+  const out: SituationLesson[] = [];
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m || !m.captured) return out;
+  const choice = isolaniPick(recaptureIsolani(c, m.to as Square));
+  if (choice) out.push({ id: 'isolani-avoid', event: 'choice', owner: c.turn(), square: m.to as Square, clean: choice.clean.san, isolating: choice.worst.san, isolated: choice.worst.iso.filter((s) => !choice.clean.iso.includes(s)) });
+  const before = new Chess(fenBefore);
+  const opts = recaptureIsolani(before, m.to as Square);
+  const played = opts.find((o) => o.san === m.san);
+  const best = opts.filter((o) => o.safe).sort((a, b) => a.iso.length - b.iso.length)[0];
+  if (played && best && played.iso.length > best.iso.length) out.push({ id: 'isolani-avoid', event: 'made', owner: m.color, square: m.to as Square, clean: best.san, isolating: m.san, isolated: played.iso.filter((s) => !best.iso.includes(s)) });
+  return out;
+}
+
+/** The c3 (c6) knight's jump to a4 (a5): legal, safe there, hitting a piece, their a-pawn still home. */
+function rimJump(x: Chess, owner: Color): { san: string; knight: Square; to: Square; hits: PieceAt[]; aPawn: Square } | null {
+  const knight = (owner === 'w' ? 'c3' : 'c6') as Square; const to = (owner === 'w' ? 'a4' : 'a5') as Square;
+  const aPawn = (owner === 'w' ? 'a7' : 'a2') as Square;
+  const kp = x.get(knight); const ap = x.get(aPawn);
+  if (!kp || kp.type !== 'n' || kp.color !== owner || !ap || ap.type !== 'p' || ap.color !== other(owner)) return null;
+  const asOwner = new Chess(sideToMoveAs(x.fen(), owner) ?? x.fen());
+  const mv = asOwner.moves({ verbose: true }).find((m) => m.from === knight && m.to === to);
+  if (!mv) return null;
+  const d = new Chess(asOwner.fen()); d.move(mv.san);
+  if (legalSeeGainFor(d.fen(), to, other(owner)) > 0) return null;
+  const hits: PieceAt[] = [];
+  for (const sq of ['b2', 'c3', 'c5', 'b6', 'b7', 'c4', 'c6', 'b3'] as Square[]) {
+    const p = d.get(sq);
+    if (p && p.color !== owner && p.type !== 'p' && p.type !== 'k' && d.attackers(sq, owner).includes(to)) hits.push({ square: sq, piece: p.type });
+  }
+  if (!hits.length) return null;
+  return { san: mv.san, knight, to, hits, aPawn };
+}
+
+function rimKnightLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m) return null;
+  if (m.piece === 'n') {
+    const j = rimJump(new Chess(fenBefore), m.color);
+    if (j && j.to === m.to && j.knight === m.from) return { id: 'rim-knight-theme', event: 'played', owner: m.color, knight: j.knight, to: j.to, hits: j.hits, aPawn: j.aPawn };
+  }
+  if (c.inCheck()) return null;
+  const j = rimJump(c, c.turn());
+  return j ? { id: 'rim-knight-theme', event: 'available', owner: c.turn(), knight: j.knight, to: j.to, hits: j.hits, aPawn: j.aPawn } : null;
+}
+
+/** `owner` may push its h-pawn to its fourth rank against `foe`'s fianchetto, its king not castled short. */
+function hPushOnFianchetto(x: Chess, owner: Color): { from: Square; push: Square; bishop: Square; gPawn: Square } | null {
+  if (!hasQueen(x, owner) || !hasQueen(x, other(owner))) return null;
+  const foe = other(owner);
+  const bishop = (foe === 'b' ? 'g7' : 'g2') as Square; const gPawn = (foe === 'b' ? 'g6' : 'g3') as Square;
+  const bp = x.get(bishop); const gp = x.get(gPawn);
+  if (!bp || bp.type !== 'b' || bp.color !== foe || !gp || gp.type !== 'p' || gp.color !== foe) return null;
+  const k = pieces(x, owner).find((p) => p.piece === 'k');
+  if (!k || 'fgh'.includes(k.square[0])) return null;
+  const push = (owner === 'w' ? 'h4' : 'h5') as Square;
+  const asOwner = new Chess(sideToMoveAs(x.fen(), owner) ?? x.fen());
+  const mv = asOwner.moves({ verbose: true }).find((m) => m.piece === 'p' && m.to === push && m.from[0] === 'h');
+  return mv ? { from: mv.from as Square, push, bishop, gPawn } : null;
+}
+
+function hPawnFianchettoLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m) return null;
+  if (m.piece === 'p' && m.from[0] === 'h') {
+    const h = hPushOnFianchetto(new Chess(fenBefore), m.color);
+    if (h && h.push === m.to) return { id: 'h-pawn-fianchetto', event: 'played', owner: m.color, ...h };
+  }
+  if (c.inCheck()) return null;
+  const h = hPushOnFianchetto(c, c.turn());
+  return h ? { id: 'h-pawn-fianchetto', event: 'available', owner: c.turn(), ...h } : null;
+}
+
+/** The king's-knight pin geometry of `owner`: home g1/g8, f3/f6, the queen d1/d8 behind e2/e7, the pin square g4/g5. */
+function pinGeo(owner: Color): { home: Square; knight: Square; queen: Square; between: Square; pinSquare: Square } {
+  return owner === 'w'
+    ? { home: 'g1', knight: 'f3', queen: 'd1', between: 'e2', pinSquare: 'g4' }
+    : { home: 'g8', knight: 'f6', queen: 'd8', between: 'e7', pinSquare: 'g5' };
+}
+
+/** On `x` with the knight on f3 (f6), queen d1 (d8), e2 (e7) empty: the bishop move of `foe` to g4 (g5) that pins it, safe there. */
+function pinMove(x: Chess, owner: Color): { san: string; from: Square } | null {
+  const g = pinGeo(owner); const foe = other(owner);
+  const kn = x.get(g.knight as Square); const q = x.get(g.queen as Square);
+  if (!kn || kn.type !== 'n' || kn.color !== owner || !q || q.type !== 'q' || q.color !== owner || x.get(g.between as Square)) return null;
+  const asFoe = new Chess(sideToMoveAs(x.fen(), foe) ?? x.fen());
+  const mv = asFoe.moves({ verbose: true }).find((m) => m.piece === 'b' && m.to === g.pinSquare);
+  if (!mv) return null;
+  const d = new Chess(asFoe.fen()); d.move(mv.san);
+  if (legalSeeGainFor(d.fen(), g.pinSquare as Square, owner) > 0) return null;
+  return { san: mv.san, from: mv.from as Square };
+}
+
+/** A bishop still on its starting square (the wait is for a bishop that has come out and not yet committed). */
+const bishopHome = (sq: string): boolean => ['c1', 'f1', 'c8', 'f8'].includes(sq);
+
+function knightPinWaitLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m || fullMove(c) > 15 || !hasQueen(c, 'w') || !hasQueen(c, 'b')) return null;
+  // pin: the move is their bishop landing on g4 (g5) pinning the knight to the queen.
+  if (m.piece === 'b') {
+    const owner = other(m.color); const g = pinGeo(owner);
+    if (m.to === g.pinSquare) {
+      const p = pinMove(new Chess(fenBefore), owner);
+      if (p && p.from === m.from) {
+        const home = (m.color === 'b' ? ['c8', 'f8'] : ['c1', 'f1']).includes(m.from);
+        return { id: 'knight-pin-wait', event: 'pin', owner, home: g.home as Square, knight: g.knight as Square, queen: g.queen as Square, bishop: m.to as Square, pinSquare: g.pinSquare as Square, secondMove: !home };
+      }
+    }
+  }
+  // allows: the move is Ng1-f3 (Ng8-f6) and their bishop can now pin it.
+  if (m.piece === 'n') {
+    const g = pinGeo(m.color);
+    if (m.from === g.home && m.to === g.knight) {
+      const p = pinMove(c, m.color);
+      if (p && !bishopHome(p.from)) return { id: 'knight-pin-wait', event: 'allows', owner: m.color, home: g.home as Square, knight: g.knight as Square, queen: g.queen as Square, bishop: p.from, pinSquare: g.pinSquare as Square, secondMove: false };
+      return null;
+    }
+  }
+  // wait: the side to move still has the knight home and Nf3 (Nf6) would allow the pin.
+  if (c.inCheck()) return null;
+  const owner = c.turn(); const g = pinGeo(owner);
+  const kn = c.get(g.home as Square);
+  if (!kn || kn.type !== 'n' || kn.color !== owner) return null;
+  const nf = c.moves({ verbose: true }).find((x) => x.from === g.home && x.to === g.knight);
+  if (!nf) return null;
+  const d = new Chess(c.fen()); d.move(nf.san);
+  const p = pinMove(d, owner);
+  return p && !bishopHome(p.from) ? { id: 'knight-pin-wait', event: 'wait', owner, home: g.home as Square, knight: g.knight as Square, queen: g.queen as Square, bishop: p.from, pinSquare: g.pinSquare as Square, secondMove: false } : null;
+}
+
+/** The side to move's bishop on c8 (c1) still home, the e-pawn home, the d-pawn gone from d7 (d2) and the
+ *  other bishop home: the e-pawn step it will need shuts the bishop in. */
+function bishopBeforePawnLesson(c: Chess): SituationLesson | null {
+  if (fullMove(c) > 12 || !hasQueen(c, 'w') || !hasQueen(c, 'b')) return null;
+  const owner = c.turn();
+  const [bishop, other_, pawn, dSq, shut] = (owner === 'b' ? ['c8', 'f8', 'e7', 'd7', 'e6'] : ['c1', 'f1', 'e2', 'd2', 'e3']) as Square[];
+  const is = (sq: Square, t: PieceSymbol): boolean => { const p = c.get(sq); return !!p && p.type === t && p.color === owner; };
+  if (!is(bishop, 'b') || !is(other_, 'b') || !is(pawn, 'p') || c.get(dSq) || c.get(shut)) return null;
+  // the bishop has a way out past the e-pawn's square (the long diagonal toward the kingside)
+  const out = c.moves({ verbose: true }).some((m) => m.from === bishop && rankOf(m.to) !== rankOf(dSq) && m.to !== shut);
+  if (!out) return null;
+  return { id: 'bishop-before-pawn', event: 'home', owner, bishop, pawn, shut };
+}
+
+function queenTradeDefenceLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m) return null;
+  const owner = m.color; const foe = other(owner);
+  let event: 'offer' | 'done' | null = null;
+  if (m.captured === 'q' && queensOff(c)) event = 'done';
+  else if (m.piece === 'q') {
+    const theirQ = pieces(c, foe).find((p) => p.piece === 'q');
+    if (theirQ && c.attackers(m.to as Square, foe).includes(theirQ.square) && c.attackers(m.to as Square, owner).length > 0) event = 'offer';
+  }
+  if (!event) return null;
+  const before = new Chess(fenBefore);
+  const zone = [...kingZone(before, owner)] as Square[];
+  const attackers = pieces(before, foe).filter((p) => p.piece !== 'p' && p.piece !== 'k' && zone.some((sq) => before.attackers(sq, foe).includes(p.square)));
+  const down = -materialBalance(c.fen()) * (owner === 'w' ? 1 : -1);
+  const reason: 'king' | 'down' | null = attackers.length >= 2 ? 'king' : down >= 1 ? 'down' : null;
+  if (!reason) return null;
+  return { id: 'queen-trade-defence', event, owner, square: m.to as Square, reason, attackers: reason === 'king' ? attackers : [], down: Math.max(0, down) };
+}
+
+function mirrorOpeningLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m || m.color !== 'b' || fullMove(c) > 4) return null;
+  for (let f = 0; f < 8; f += 1) for (let r = 0; r < 8; r += 1) {
+    const a = c.get(squareOf(f, r)!); const b = c.get(squareOf(f, 7 - r)!);
+    if (!a && !b) continue;
+    if (!a || !b || a.type !== b.type || a.color === b.color) return null;
+  }
+  return { id: 'mirror-opening', event: 'mirror', move: m.san };
+}
+
+function fPawnEarlyLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m || m.piece !== 'p' || m.from[0] !== 'f' || m.captured || fullMove(pre) > 10) return null;
+  const owner = m.color;
+  const [from, to, knight, king, g6, h5] = (owner === 'b' ? ['f7', 'f6', 'g8', 'e8', 'g6', 'h5'] : ['f2', 'f3', 'g1', 'e1', 'g3', 'h4']) as Square[];
+  if (m.from !== from || m.to !== to || !hasQueen(c, other(owner))) return null;
+  const kn = c.get(knight); const kg = c.get(king);
+  if (!kn || kn.type !== 'n' || kn.color !== owner || !kg || kg.type !== 'k' || kg.color !== owner) return null;
+  return { id: 'f-pawn-early', event: 'played', owner, pawn: to, knight, king, diagonal: !c.get(g6) && !c.get(h5) };
+}
+
+/** The side to move's discovered checks, grouped by the masking piece. */
+function discoveredChecks(x: Chess): Array<{ mask: PieceAt; checker: PieceAt; moves: string[] }> {
+  const groups = new Map<string, { mask: PieceAt; checker: PieceAt; moves: string[] }>();
+  for (const m of x.moves({ verbose: true })) {
+    const d = new Chess(x.fen()); d.move(m.san);
+    if (!d.inCheck()) continue;
+    const king = pieces(d, d.turn()).find((p) => p.piece === 'k')!.square;
+    const by = d.attackers(king, m.color).filter((s) => s !== m.to);
+    if (!by.length) continue;
+    const ck = d.get(by[0])!;
+    const g = groups.get(m.from) ?? { mask: { square: m.from as Square, piece: m.piece }, checker: { square: by[0], piece: ck.type }, moves: [] };
+    g.moves.push(m.san);
+    groups.set(m.from, g);
+  }
+  return [...groups.values()].filter((g) => g.moves.length >= 2);
+}
+
+function discoveredChecksLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m) return null;
+  const was = discoveredChecks(new Chess(fenBefore)).find((g) => g.mask.square === m.from && g.moves.includes(m.san));
+  if (was) return { id: 'discovered-checks', event: 'played', owner: m.color, mask: was.mask, checker: was.checker, moves: was.moves };
+  if (c.inCheck()) return null;
+  const now = discoveredChecks(c)[0];
+  return now ? { id: 'discovered-checks', event: 'available', owner: c.turn(), mask: now.mask, checker: now.checker, moves: now.moves } : null;
+}
+
+/** A pawn beside the other king, guarded by the king alone and hit by the side to move's rook or bishop: the
+ *  quiet queen moves after which taking it would be mate. */
+function mateSquareLesson(c: Chess): SituationLesson | null {
+  if (c.inCheck()) return null;
+  const owner = c.turn(); const foe = other(owner);
+  const king = pieces(c, foe).find((p) => p.piece === 'k');
+  const queen = pieces(c, owner).find((p) => p.piece === 'q');
+  if (!king || !queen) return null;
+  for (const sq of kingZone(c, foe)) {
+    const p = c.get(sq as Square);
+    if (!p || p.type !== 'p' || p.color !== foe) continue;
+    const guards = c.attackers(sq as Square, foe);
+    if (guards.length !== 1 || guards[0] !== king.square) continue;
+    const lineSq = c.attackers(sq as Square, owner).find((s) => { const q = c.get(s); return !!q && (q.type === 'r' || q.type === 'b'); });
+    if (!lineSq) continue;
+    const squares: Square[] = []; const safe: Square[] = [];
+    for (const m of c.moves({ verbose: true })) {
+      if (m.piece !== 'q' || m.captured) continue;
+      const d = new Chess(c.fen()); d.move(m.san);
+      if (d.inCheck()) continue;
+      const pass = sideToMoveAs(d.fen(), owner);
+      if (!pass) continue;
+      const e = new Chess(pass);
+      const take = e.moves({ verbose: true }).find((x) => x.from === m.to && x.to === sq);
+      if (!take) continue;
+      e.move(take.san);
+      if (!e.isCheckmate()) continue;
+      squares.push(m.to as Square);
+      if (legalSeeGainFor(d.fen(), m.to as Square, foe) <= 0) safe.push(m.to as Square);
+    }
+    if (!squares.length) continue;
+    return { id: 'mate-square', event: 'target', owner, target: sq as Square, king: king.square, line: { square: lineSq, piece: c.get(lineSq)!.type }, squares, safe };
+  }
+  return null;
+}
+
 /** Every lesson the board after `san` teaches, in table order. */
 export function situationLessons(fenBefore: string, san: string): SituationLesson[] {
   let c: Chess;
@@ -1650,6 +1996,17 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => bishopStaresLesson(fenBefore, san, c)));
   add(guard(() => dangerSourcesLesson(fenBefore, c)));
   add(guard(() => d3ThenD4Lesson(fenBefore, san, c)));
+  add(guard(() => ocbAttackLesson(fenBefore, c)));
+  out.push(...(guard(() => isolaniAvoidLessons(fenBefore, san, c)) ?? []));
+  add(guard(() => rimKnightLesson(fenBefore, san, c)));
+  add(guard(() => hPawnFianchettoLesson(fenBefore, san, c)));
+  add(guard(() => knightPinWaitLesson(fenBefore, san, c)));
+  add(guard(() => bishopBeforePawnLesson(c)));
+  add(guard(() => queenTradeDefenceLesson(fenBefore, san, c)));
+  add(guard(() => mirrorOpeningLesson(fenBefore, san, c)));
+  add(guard(() => fPawnEarlyLesson(fenBefore, san, c)));
+  add(guard(() => discoveredChecksLesson(fenBefore, san, c)));
+  add(guard(() => mateSquareLesson(c)));
   return out;
 }
 
@@ -1713,5 +2070,16 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'bishop-stares': return [l.pawn, l.bishop, l.king];
     case 'danger-sources': return [l.king, ...l.attackers.map((p) => p.square)];
     case 'd3-then-d4': return [l.from, l.to, l.ePawn];
+    case 'ocb-attack': return l.bishops;
+    case 'isolani-avoid': return [l.square, ...l.isolated];
+    case 'rim-knight-theme': return [l.knight, l.to, ...l.hits.map((p) => p.square), l.aPawn];
+    case 'h-pawn-fianchetto': return [l.from, l.push, l.gPawn, l.bishop];
+    case 'knight-pin-wait': return [l.knight, l.pinSquare, l.queen, l.bishop];
+    case 'bishop-before-pawn': return [l.bishop, l.pawn, l.shut];
+    case 'queen-trade-defence': return [l.square, ...l.attackers.map((p) => p.square)];
+    case 'mirror-opening': return [];
+    case 'f-pawn-early': return [l.pawn, l.knight, l.king];
+    case 'discovered-checks': return [l.mask.square, l.checker.square];
+    case 'mate-square': return [l.target, l.king, l.line.square, ...l.squares];
   }
 }
