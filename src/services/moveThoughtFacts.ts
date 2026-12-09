@@ -1174,7 +1174,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
             ...readBoardAll('kingActivityGap', { fen: after, lines, student }).map((f) => ({ f, idea: 'king-activity' as IdeaKind, weight: 56 })),
             ...readBoardAll('leverPasser', { fen: after, lines, student }).map((f) => ({ f, idea: 'passed-pawn' as IdeaKind, weight: 58 })),
             ...readBoardAll('coordinationGap', { fen: after, lines, student }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 46 })),
-            ...readBoardAll('endgameVerdict', { fen: after, lines, student }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 50 })),
+            ...readBoardAll('endgameVerdict', { fen: after, lines, student, passLines: i.reads?.passAfter?.length ? i.reads.passAfter.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })) : null }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 50 })),
             ...readBoardAll('defenderInTime', { fen: after, lines, student }).map((f) => ({ f, idea: 'route' as IdeaKind, weight: 50 })),
             ...readBoardAll('tactify', { fen: after, lines, student }).map((f) => ({ f, idea: 'choice' as IdeaKind, weight: 48 })),
             ...readBoardAll('pieceTempo', { fen: after, lines, student }).map((f) => ({ f, idea: 'tempo' as IdeaKind, weight: 46 })),

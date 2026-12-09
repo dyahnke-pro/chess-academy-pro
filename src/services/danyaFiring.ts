@@ -340,7 +340,7 @@ export const FIRING: Record<ComputerName, Firing> = {
   zugzwangIfPassed: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   leverPasser: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   coordinationGap: { family: 'positional', constraint: 'From move 15: one side has three or more pieces, none loose and at most one idle, the other side two or more loose or idle, and the engine has the coordinated side 80cp or more better. Under DANYA_RAW_FIRING (firingSwitch) every board: one army guarded and working, said alone when the other is not scattered (Builder b1, board-none r6).' },
-  endgameVerdict: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
+  endgameVerdict: { family: 'positional', constraint: 'Read for the side to move (checks that repeat, nothing to force, sit tight, a known draw). Under DANYA_RAW_FIRING the sit-tight read is also asked for the side not to move, on its pass board with the pass lines (Builder b1, board-none r6).' },
   defenderInTime: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   tactify: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   seventhRankMate: { family: 'tactical', constraint: 'family-only (its builder states the condition)' },

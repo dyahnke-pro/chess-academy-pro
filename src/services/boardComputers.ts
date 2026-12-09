@@ -1590,7 +1590,7 @@ export interface BoardContexts {
   /** One army guarded and working, the other loose or idle. */
   coordinationGap: { fen: string; lines: readonly EngineLine[]; student: Color };
   /** Checks that go round in circles, nothing to force, or sit tight. */
-  endgameVerdict: { fen: string; lines: readonly EngineLine[]; student: Color };
+  endgameVerdict: { fen: string; lines: readonly EngineLine[]; student: Color; passLines?: readonly EngineLine[] | null };
   /** A knight's route to a loose pawn against the king that gets there first. */
   defenderInTime: { fen: string; lines: readonly EngineLine[]; student: Color };
   /** In a level, quiet position, the equal move that asks them questions. */
@@ -9754,7 +9754,7 @@ export const BOARD_COMPUTERS = {
   endgameVerdict: {
     // "Nothing better than to repeat checks" / "no way to make progress" / "hunker down": the verdict on a board with nothing to force.
     read: (ctx, fact) => safe(() => {
-      const r = endgameVerdict(ctx.fen, ctx.lines, ctx.student);
+      const r = endgameVerdict(ctx.fen, ctx.lines, ctx.student, ctx.passLines ?? null);
       if (!r) return null;
       const key = r.draw ? `verdict:drawn:${r.draw}:${r.side}` : `verdict:${r.kind}:${r.side}`;
       return fact({ key, claims: [key], text: r.text, proof: squaresProof(r.text, [...r.squares]) ?? NO_PROOF.description, squares: [...r.squares], stakes: null,

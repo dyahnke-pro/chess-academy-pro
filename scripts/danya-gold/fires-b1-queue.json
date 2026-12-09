@@ -562,5 +562,17 @@
   "computer": "coordinationGap",
   "claim": "Your pieces work together: every one is guarded and in the game",
   "note": "Board-none queue (evaluation): read on its pair r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14 / Bf2. Said under DANYA_RAW_FIRING=1 (coordinationGap: one army guarded and working, its WHEN gates moved to danyaFiring)."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#128",
+  "idea": "Black is totally paralyzed, and not a single piece can move.",
+  "fen": "r2b1rk1/1p3ppp/n7/p2NPb2/8/P4N2/1P2BBPP/R4RK1 w - - 1 19",
+  "san": "Rac1",
+  "student": "w",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "excluded",
+  "why": "false on its board: after Rac1 (r2b1rk1/1p3ppp/n7/p2NPb2/8/P4N2/1P2BBPP/2R2RK1 b, Black to move) Black's pieces have safe moves: the bishop on f5 has six safe squares, the rook on a8 and knight on a6 two each, the rook on f8 and bishop on d8 one each. Not paralysed; passive-side's measure (legal piece moves 39 to 24) does not make two or more of them stuck"
  }
 ]

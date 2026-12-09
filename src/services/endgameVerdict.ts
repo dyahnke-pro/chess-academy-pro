@@ -22,6 +22,8 @@ import { renderChecksRepeat } from './teachingSentence';
 import { Chess, type Color, type Square } from 'chess.js';
 import { type EngineLine, isQuiet, lineScore, playLine, sortedLines } from './engineLineRead';
 import { drawnEnding, type DrawReason } from './drawnEnding';
+import { rawFiring } from './firingSwitch';
+import { sideToMoveAs } from './threatOut';
 
 export type VerdictKind = 'checksRepeat' | 'noProgress' | 'sitTight' | 'drawn';
 export interface EndgameVerdict { kind: VerdictKind; side: Color; text: string; squares: Square[]; /** For `drawn`: which drawing shape. */ draw?: DrawReason }
@@ -45,7 +47,20 @@ function pawnContact(fen: string, sq: Square, color: Color): boolean {
   return false;
 }
 
-export function endgameVerdict(fen: string, lines: readonly EngineLine[], student: Color): EndgameVerdict | null {
+/** `passLines`: the engine's lines on the same board with the other side to
+ *  move. Under DANYA_RAW_FIRING the sit-tight read is asked for BOTH sides
+ *  (Nd2 #58, "Black does not get any fun from this position", said on
+ *  White's move): the side not to move is read on its own pass board. */
+export function endgameVerdict(fen: string, lines: readonly EngineLine[], student: Color, passLines: readonly EngineLine[] | null = null): EndgameVerdict | null {
+  const own = verdictFor(fen, lines, student);
+  if (own || !rawFiring() || !passLines || passLines.length === 0) return own;
+  const pass = sideToMoveAs(fen, new Chess(fen).turn() === 'w' ? 'b' : 'w');
+  if (!pass) return null;
+  const other = verdictFor(pass, passLines, student);
+  return other && other.kind === 'sitTight' ? other : null;
+}
+
+function verdictFor(fen: string, lines: readonly EngineLine[], student: Color): EndgameVerdict | null {
   let c: Chess;
   try { c = new Chess(fen); } catch { return null; }
   // A KNOWN DRAW the engine confirms: the side behind holds it.
