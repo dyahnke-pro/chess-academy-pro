@@ -1075,7 +1075,10 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
           ...readBoardAll('pinComing', { fenBefore: i.fenBefore, san: i.san, student, namesMoves: i.namesPlayedMove }).map((f) => ({ f, idea: 'threat' as IdeaKind, weight: 56 })),
           ...readBoardAll('deadWing', { fenBefore: i.fenBefore, san: i.san, student }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 50 })),
           // Builder A (Danya gold, games 6–10): the lesson the board's state teaches.
-          ...readBoardAll('situationLesson', { fenBefore: i.fenBefore, san: i.san, student, history: i.history }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 54 })),
+          // A lesson whose point is the material it wins is that idea, not a plan
+          // (work-b29 purpose: the count's capture, the guard taken first —
+          // as 'plan' any lesson sharing one square was "the same idea").
+          ...readBoardAll('situationLesson', { fenBefore: i.fenBefore, san: i.san, student, history: i.history }).map((f) => ({ f, idea: (f.claims.some((c) => c === 'situation:count-take' || c === 'situation:guard-off') ? 'win-material' : 'plan') as IdeaKind, weight: 54 })),
         );
         {
           const lines = (i.reads?.before ?? []).map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null }));

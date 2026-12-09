@@ -6345,7 +6345,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const dt = (c: 'w' | 'b', x: string): string => `${c === 'b' ? '…' : ''}${x}`;
       const tgt = `${poss(foe)} ${l.target.piece === 'p' ? 'pawn' : PIECE_WORD[l.target.piece]} on ${l.target.square}`;
       const after = l.retake ? `after ${dt(foe, l.retake)}, ` : '';
-      return `${dt(l.owner, l.take)} takes the ${PIECE_WORD[l.guard.piece]} on ${l.guard.square}, a guard of ${tgt}: ${after}${l.target.square} is hit ${l.attackers === 2 ? 'twice' : `${countWord(l.attackers)} times`} and guarded only ${l.defenders === 1 ? 'once' : l.defenders === 2 ? 'twice' : `${countWord(l.defenders)} times`}, so ${dt(l.owner, l.next)} wins it next.`;
+      return `${l.event === 'next' ? 'Next, ' : ''}${dt(l.owner, l.take)} takes the ${PIECE_WORD[l.guard.piece]} on ${l.guard.square}, a guard of ${tgt}: ${after}${l.target.square} is hit ${l.attackers === 2 ? 'twice' : `${countWord(l.attackers)} times`} and guarded only ${l.defenders === 1 ? 'once' : l.defenders === 2 ? 'twice' : `${countWord(l.defenders)} times`}, so ${dt(l.owner, l.next)} wins it next.`;
     }
     case 'decoy': {
       // work-b29 (OMpu #132/#310/#312): the unit is a decoy — taking it pulls a guard off the king's squares.

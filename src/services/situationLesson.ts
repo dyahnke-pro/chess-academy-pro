@@ -253,11 +253,11 @@ export type SituationLesson =
   /** COUNT BEFORE YOU TAKE, said as the PURPOSE of a capture (work-b29 purpose, AtNl #141/#256): the move
    *  captures on a square its side hits more times than the other side guards it (batteries counted), and the
    *  legal exchange there nets material: the count is why the capture works. */
-  | { id: 'count-take'; event: 'works'; owner: Color; square: Square; move: string; by: PieceAt; attackers: PieceAt[]; defenders: PieceAt[] }
+  | { id: 'count-take'; event: 'works'; owner: Color; square: Square; move: string; by: PieceAt; attackers: PieceAt[]; defenders: PieceAt[]; gainPawns: number }
   /** A GUARD TAKEN FIRST (AtNl #148/#153): the side to move can capture a piece that guards a target of its
    *  own; once that guard is gone (and their recapture made), the target is hit more times than it is guarded,
    *  and the next capture there wins it. */
-  | { id: 'guard-off'; event: 'option'; owner: Color; take: string; guard: PieceAt; target: PieceAt; retake: string | null; next: string; attackers: number; defenders: number }
+  | { id: 'guard-off'; event: 'option' | 'next'; owner: Color; take: string; from: Square; guard: PieceAt; target: PieceAt; retake: string | null; next: string; nextFrom: Square; attackers: number; defenders: number; gainPawns: number }
   | { id: 'decoy'; event: 'offer'; owner: Color; unit: PieceAt; guard: PieceAt; take: string; square: Square; attackers: PieceAt[]; king: Square }
   /** The move captured, and the capturing unit now hits a piece worth more than itself (or a loose one): the other
    *  side must take back, and these are its ways (OMpu #109). */
@@ -2409,14 +2409,26 @@ function countTakeLesson(fenBefore: string, san: string): SituationLesson | null
   // the capture itself must come out ahead: what it took, less what their best
   // recapture sequence there nets them (a queen that takes a guarded pawn loses)
   const after = new Chess(fenBefore); after.move(san);
-  if ((MATERIAL_VALUE[m.captured] ?? 0) - Math.max(0, legalSeeGainFor(after.fen(), sq, foe)) <= 0) return null;
-  return { id: 'count-take', event: 'works', owner: mover, square: sq, move: m.san, by: { square: m.from as Square, piece: m.piece }, attackers: att.filter((u) => u.square !== m.from), defenders: def };
+  const net = (MATERIAL_VALUE[m.captured] ?? 0) - Math.max(0, legalSeeGainFor(after.fen(), sq, foe));
+  if (net <= 0) return null;
+  return { id: 'count-take', event: 'works', owner: mover, square: sq, move: m.san, by: { square: m.from as Square, piece: m.piece }, attackers: att.filter((u) => u.square !== m.from), defenders: def, gainPawns: net };
 }
 
 function guardOffLesson(fenBefore: string, san: string): SituationLesson | null {
+  let played; try { played = new Chess(fenBefore).move(san); } catch { return null; }
+  if (!played) return null;
+  const now = guardOffOn(fenBefore, played, 'option');
+  if (now) return now;
+  // the move played brings the capture (AtNl #148: Ng5, then Nxe6): read on the
+  // board after it, the other side passing
+  const a = new Chess(fenBefore); a.move(san);
+  const pass = sideToMoveAs(a.fen(), played.color);
+  return pass ? guardOffOn(pass, null, 'next') : null;
+}
+
+function guardOffOn(fenBefore: string, played: { from: string; to: string } | null, event: 'option' | 'next'): SituationLesson | null {
   const pre = new Chess(fenBefore);
   const mover = pre.turn(); const foe = other(mover);
-  let played; try { played = new Chess(fenBefore).move(san); } catch { return null; }
   for (const x of pre.moves({ verbose: true })) {
     if (!x.captured || x.captured === 'p' || x.piece === 'k') continue;
     if (played && x.from === played.from && x.to === played.to) continue;
@@ -2427,19 +2439,20 @@ function guardOffLesson(fenBefore: string, san: string): SituationLesson | null 
       if (!pre.attackers(t.square, foe).includes(x.to as Square)) continue;
       const a0 = layeredAttackers(pre, t.square, mover).filter((u) => u.piece !== 'k').length;
       const d0 = layeredAttackers(pre, t.square, foe).length;
-      if (a0 === 0 || a0 > d0) continue;
+      if (a0 === 0) continue;
       const b = new Chess(fenBefore); b.move(x.san);
       // their cheapest recapture on the guard's square, if any
       const re = b.moves({ verbose: true }).filter((r) => r.to === x.to && r.captured).sort((p, q) => (MATERIAL_VALUE[p.piece] ?? 0) - (MATERIAL_VALUE[q.piece] ?? 0))[0];
       if (re) b.move(re.san);
+      else { const ps = sideToMoveAs(b.fen(), mover); if (!ps) continue; b.load(ps); }
       if (b.turn() !== mover) continue;
       const a1 = layeredAttackers(b, t.square, mover).filter((u) => u.piece !== 'k');
       const d1 = layeredAttackers(b, t.square, foe);
-      if (a1.length <= d1.length) continue;
+      if (a1.length <= d1.length || a1.length - d1.length <= a0 - d0) continue;
       if (legalSeeGainFor(b.fen(), t.square, mover) <= 0) continue;
       const nx = b.moves({ verbose: true }).filter((r) => r.to === t.square && r.captured).sort((p, q) => (MATERIAL_VALUE[p.piece] ?? 0) - (MATERIAL_VALUE[q.piece] ?? 0))[0];
       if (!nx) continue;
-      return { id: 'guard-off', event: 'option', owner: mover, take: x.san, guard, target: t, retake: re ? re.san : null, next: nx.san, attackers: a1.length, defenders: d1.length };
+      return { id: 'guard-off', event, owner: mover, take: x.san, from: x.from as Square, guard, target: t, retake: re ? re.san : null, next: nx.san, nextFrom: nx.from as Square, attackers: a1.length, defenders: d1.length, gainPawns: (re ? 0 : (MATERIAL_VALUE[x.captured] ?? 0)) + legalSeeGainFor(b.fen(), t.square, mover) };
     }
   }
   return null;
@@ -2622,7 +2635,7 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'threat-check-answer': return [l.unit, l.hits.square];
     case 'mate-route': return [l.piece.square, l.to];
     case 'count-take': return [l.square, l.by.square, ...l.attackers.map((a) => a.square), ...l.defenders.map((d) => d.square)];
-    case 'guard-off': return [l.guard.square, l.target.square];
+    case 'guard-off': return [...new Set([l.from, l.guard.square, l.target.square, l.nextFrom])];
     case 'decoy': return [l.unit.square, l.guard.square, l.square, ...l.attackers.map((a) => a.square)];
     default: return boardIdeaSquares(l);
   }
