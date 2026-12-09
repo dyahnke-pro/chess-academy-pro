@@ -27,6 +27,8 @@
 //    pawn is moveStops' own read.)
 //
 // Pure: chess.js and the reads it imports.
+import { findPins } from './pinGeometry';
+import { kingRing as sharedKingRing } from './kingSafety';
 import { guardChasedBy, guardTakenBy } from './guardRemoval';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { sideToMoveAs, checkThenMateAgainst } from './threatOut';
@@ -408,11 +410,9 @@ function guardFirstLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLe
 
 /** The squares around `col`'s king (its own square excluded). */
 function kingRing(c: Chess, col: Color): Square[] {
+  // The one ring (`kingSafety.kingRing`).
   const k = kingAt(c, col);
-  if (!k) return [];
-  const out: Square[] = [];
-  for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) { const s = sqAt(fileOf(k) + df, rankOf(k) + dr); if (s && s !== k) out.push(s); }
-  return out;
+  return k ? sharedKingRing(k).filter((s) => s !== k) : [];
 }
 
 /** OMpu #90, OE2p #185: a pawn standing on its own bishop's diagonal toward the other king; its push opens
@@ -799,18 +799,15 @@ function pastGuardLesson(boards: Array<{ fen: string; san: string; color: Color 
 }
 
 /** A bishop's arrival that pinned a piece (not a pawn) to the queen or king behind it on that line. */
-function pinFrom(c: Chess, bishop: Square, owner: Color): { pinned: IdeaPiece; behind: IdeaPiece } | null {
-  const foe = other(owner);
-  for (const [df, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
-    const hit: IdeaPiece[] = [];
-    for (let f = fileOf(bishop) + df, r = rankOf(bishop) + dr; f >= 0 && f <= 7 && r >= 0 && r <= 7; f += df, r += dr) {
-      const s = sqAt(f, r)!; const p = c.get(s);
-      if (!p) continue;
-      if (p.color !== foe) break;
-      hit.push({ square: s, piece: p.type });
-      if (hit.length === 2) break;
-    }
-    if (hit.length === 2 && hit[0].piece !== 'p' && hit[0].piece !== 'k' && (hit[1].piece === 'q' || hit[1].piece === 'k')) return { pinned: hit[0], behind: hit[1] };
+/** The bishop's pin of a piece (not a pawn) to the queen or king behind it:
+ *  the one pin reader, `pinGeometry.findPins` (it refuses a pin the front
+ *  piece can walk out of). */
+function pinFrom(c: Chess, bishop: Square, _owner: Color): { pinned: IdeaPiece; behind: IdeaPiece } | null {
+  for (const p of findPins(c, bishop)) {
+    const [, pinnedSq, behindSq] = p.involvedSquares as Square[];
+    const pinned = c.get(pinnedSq); const behind = c.get(behindSq);
+    if (!pinned || !behind || pinned.type === 'p' || pinned.type === 'k' || (behind.type !== 'q' && behind.type !== 'k')) continue;
+    return { pinned: { square: pinnedSq, piece: pinned.type }, behind: { square: behindSq, piece: behind.type } };
   }
   return null;
 }
