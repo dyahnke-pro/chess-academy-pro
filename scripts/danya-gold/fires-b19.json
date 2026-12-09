@@ -18,7 +18,9 @@
     "san": "Bc4",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "That is why Bxf7+ does not threaten anything right now"
+    "claim": "That is why Bxf7+ does not threaten anything right now",
+    "readFen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+    "note": "The gold fen is the board after Bc4 (game ply 11); read from the board before it."
   },
   {
     "video": "OE2pJpVVzYw",
@@ -28,7 +30,9 @@
     "san": "g6",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "Their queen on d8 is guarded twice: by the knight on c6 and by the king on e8"
+    "claim": "Their queen on d8 is guarded twice: by the knight on c6 and by the king on e8",
+    "readFen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+    "note": "The gold fen is the board after g6 (game ply 12); read from the board before it."
   },
   {
     "video": "OE2pJpVVzYw",
@@ -38,7 +42,9 @@
     "san": "g6",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "The idea is to decoy the king away from the queen on d8"
+    "claim": "The idea is to decoy the king away from the queen on d8",
+    "readFen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+    "note": "The gold fen is the board after g6 (game ply 12); read from the board before it."
   },
   {
     "video": "OE2pJpVVzYw",
@@ -48,7 +54,9 @@
     "san": "g6",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "the line between the queens is shut by d4 and d6 and the knight on c6 still guards the queen, so it has to leave first"
+    "claim": "the line between the queens is shut by d4 and d6 and the knight on c6 still guards the queen, so it has to leave first",
+    "readFen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+    "note": "The gold fen is the board after g6 (game ply 12); read from the board before it."
   },
   {
     "video": "OE2pJpVVzYw",
@@ -58,7 +66,9 @@
     "san": "g6",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "the knight on c6 still guards the queen, so it has to leave first"
+    "claim": "the knight on c6 still guards the queen, so it has to leave first",
+    "readFen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+    "note": "The gold fen is the board after g6 (game ply 12); read from the board before it."
   },
   {
     "video": "OE2pJpVVzYw",
@@ -103,7 +113,8 @@
     "student": "w",
     "computer": "tryLines",
     "claim": "Bb3 is about as good as Bd3",
-    "note": "Said by tryLines on the board after …Qxf6 (an inner try board, read by extra-reads.py): the bishop retreats rated alike."
+    "note": "Said by tryLines on the board after …Qxf6 (an inner try board, read by extra-reads.py): the bishop retreats rated alike. The gold fen is the board after Qxf6 (game ply 22); read from the board before it.",
+    "readFen": "r1bqk2r/p1p2p1p/2p2Bp1/3p4/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 11"
   },
   {
     "video": "OE2pJpVVzYw",
@@ -147,7 +158,9 @@
     "san": "f6",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "they must respond to it (…Kh8), and then Qxh7# delivers checkmate"
+    "claim": "they must respond to it (…Kh8), and then Qxh7# delivers checkmate",
+    "readFen": "r4rk1/p1p2p1p/2p5/3p1RpQ/3q4/2NB4/PPP3PP/R6K b - - 2 18",
+    "note": "The gold fen is the board after f6 (game ply 36); read from the board before it."
   },
   {
     "video": "OE2pJpVVzYw",
@@ -224,7 +237,9 @@
     "san": "e6",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "it can be developed to a wide variety of squares: d2, e3, f4 and g5"
+    "claim": "it can be developed to a wide variety of squares: d2, e3, f4 and g5",
+    "readFen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+    "note": "The gold fen is the board after e6 (game ply 18); read from the board before it."
   },
   {
     "video": "OMpuTbOzyoc",
@@ -234,7 +249,9 @@
     "san": "h6",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "Their pieces are much more passive than yours: the rook on f8 and bishop on e7 have almost nowhere to go"
+    "claim": "Their pieces are much more passive than yours: the rook on f8 and bishop on e7 have almost nowhere to go",
+    "readFen": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+    "note": "The gold fen is the board after h6 (game ply 26); read from the board before it."
   },
   {
     "video": "OMpuTbOzyoc",
@@ -244,7 +261,9 @@
     "san": "h6",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "your bishop on f4 now looks straight at their pawn on h6"
+    "claim": "your bishop on f4 now looks straight at their pawn on h6",
+    "readFen": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+    "note": "The gold fen is the board after h6 (game ply 26); read from the board before it."
   },
   {
     "video": "OMpuTbOzyoc",
@@ -254,7 +273,9 @@
     "san": "h6",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "Qd2 would put the queen behind the bishop and build the battery, preparing the sacrifice on h6"
+    "claim": "Qd2 would put the queen behind the bishop and build the battery, preparing the sacrifice on h6",
+    "readFen": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+    "note": "The gold fen is the board after h6 (game ply 26); read from the board before it."
   },
   {
     "video": "OMpuTbOzyoc",
@@ -264,7 +285,9 @@
     "san": "Re8",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "the battery is built: Bxh6 …gxh6 lets the queen land on h6"
+    "claim": "the battery is built: Bxh6 …gxh6 lets the queen land on h6",
+    "readFen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 1 14",
+    "note": "The gold fen is the board after Re8 (game ply 28); read from the board before it."
   },
   {
     "video": "OMpuTbOzyoc",
@@ -386,7 +409,9 @@
     "san": "Ng4",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "Your knight on f1 has a road to f5 through g3 or e3"
+    "claim": "Your knight on f1 has a road to f5 through g3 or e3",
+    "readFen": "r1bq1rk1/2p2pp1/p1np1n1p/1pb1p3/4P3/1BPP1N2/PP3PPP/R1BQRNK1 b - - 1 10",
+    "note": "The gold fen is the board after Ng4 (game ply 20); read from the board before it."
   },
   {
     "video": "QJ3YfBMrVls",
@@ -396,7 +421,9 @@
     "san": "Ng4",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "For now the bishop on c8 covers f5, so it is not there yet"
+    "claim": "For now the bishop on c8 covers f5, so it is not there yet",
+    "readFen": "r1bq1rk1/2p2pp1/p1np1n1p/1pb1p3/4P3/1BPP1N2/PP3PPP/R1BQRNK1 b - - 1 10",
+    "note": "The gold fen is the board after Ng4 (game ply 20); read from the board before it."
   },
   {
     "video": "QJ3YfBMrVls",
@@ -430,7 +457,9 @@
     "san": "Qd2",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "After Bxh6 …gxh6 the queen lands on h6, beside the king on g8"
+    "claim": "After Bxh6 …gxh6 the queen lands on h6, beside the king on g8",
+    "readFen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+    "note": "The gold fen is the board after Qd2 (game ply 31); read from the board before it."
   },
   {
     "video": "QJ3YfBMrVls",
@@ -764,7 +793,9 @@
     "san": "Rxf5",
     "student": "w",
     "computer": "alsoGood",
-    "claim": "Rxf5 or Bxf5 — both keep the win"
+    "claim": "Rxf5 or Bxf5 — both keep the win",
+    "readFen": "r4rk1/p1p2p1p/2p2q2/3p1bpQ/8/2NB4/PPP3PP/R4RK1 w - - 0 17",
+    "note": "The gold fen is the board after Rxf5 (game ply 33); read from the board before it."
   },
   {
     "video": "OMpuTbOzyoc",
@@ -804,7 +835,9 @@
     "san": "exd6",
     "student": "w",
     "computer": "engineJudgements",
-    "claim": "gives you excellent chances, yet checkmate is nowhere near"
+    "claim": "gives you excellent chances, yet checkmate is nowhere near",
+    "readFen": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+    "note": "The gold fen is the board after exd6 (game ply 35); read from the board before it."
   },
   {
     "video": "OE2pJpVVzYw",
