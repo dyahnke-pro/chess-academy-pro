@@ -186,5 +186,18 @@
   "computer": "lineTactics",
   "claim": "Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your pawn on e5.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#20",
+  "round": "r5",
+  "idea": "Bg4 would pin the knight and put pressure on a pawn.",
+  "fen": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+  "readFen": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+  "san": "Bg4",
+  "student": "b",
+  "computer": "pinStrain",
+  "claim": "Your bishop on g4 pins their knight on f3 to their queen on d1: it can't guard e5, and you hit it.",
+  "note": "said (spokenOn) on its own board"
  }
 ]
