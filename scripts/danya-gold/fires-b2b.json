@@ -1413,5 +1413,49 @@
   "computer": "evalWords",
   "claim": "…g6 is where the game turned: you were better, and now you are losing. …Bg6 kept it.",
   "video": "Dj_hLEdDpAg"
+ },
+ {
+  "id": "HvrXmUORIcQ#18",
+  "round": "r5",
+  "idea": "After b3, his plan is Bg7.",
+  "fen": "rnbq1b1r/ppp1kp1p/4pnp1/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 0 6",
+  "san": "b3",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "After b3 …Ke8: the development plan: …Bg7 first, then …Nc6.",
+  "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "Dj_hLEdDpAg#150",
+  "round": "r5",
+  "idea": "If White's queen moves, d4 is lost, and he calls the position completely lost for White.",
+  "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+  "san": "Rb3",
+  "student": "b",
+  "computer": "frozenTarget",
+  "claim": "Their pawn on d4 cannot be held.",
+  "video": "Dj_hLEdDpAg"
+ },
+ {
+  "id": "Dj_hLEdDpAg#161",
+  "round": "r5",
+  "idea": "Knight h4 check looks like the fastest win.",
+  "fen": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RPK1/3Q4 b - - 4 23",
+  "san": "Nh4+",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Nh4+ is the engine's own choice here, and you stay winning.",
+  "video": "Dj_hLEdDpAg"
+ },
+ {
+  "id": "Dj_hLEdDpAg#162",
+  "round": "r5",
+  "idea": "Could take the pawn on f3 instead.",
+  "fen": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RPK1/3Q4 b - - 4 23",
+  "san": "Nh4+",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "…Nh4+ forks their king on g2 and their pawn on f3, and the pawn on f3 falls.",
+  "video": "Dj_hLEdDpAg"
  }
 ]
