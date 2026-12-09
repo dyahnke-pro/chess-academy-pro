@@ -427,3 +427,843 @@ It said: nothing: expected false to be true // Object.is equality[39m
  [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mmoveAspects · 3XUh57mV8a8#97 · They are just going to trade pieces here.[33m 2416[2mms[22m[39m
  [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mplanIdeas · 3XUh57mV8a8#188 · b3 is possible for White, but the king march still wins.[33m 2109[2mms[22m[39m
  [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mopeningAnnouncementForGame · 3nyxVHwDCTY#4 · Nc3 is an anti-Sicilian move, though not necessarily.[33m 8272[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mboardJudgements · 3nyxVHwDCTY#85 · Black can still castle queenside, and if the d-file opens, the queen becomes a target.[33m 7670[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mmoveAspects · 3nyxVHwDCTY#94 · Black can grab the bishop, and he notes that d7 is protected.[33m 16994[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mhabitMoments · 3nyxVHwDCTY#269 · If Black tries ...Qf6, White can take a rook.[33m 3122[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mwhyNotMove · 3nyxVHwDCTY#453 · White cannot keep its centre pawns protected, especially once the queens are off.[33m 11831[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mbuildReviewMoveTeachingFact · AtNlFBWBWPw#8 · Fianchettoing the bishop means putting it on the longest diagonal of the board.[33m 11369[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mpawnCentre · AtNlFBWBWPw#10 · The drawback is that Black leaves the centre to White, who can take it.[33m 11011[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mboardPlanFacts · AtNlFBWBWPw#42 · Otherwise one bishop takes the other, and the queen takes the place of White's bishop as an attacker.[33m 16791[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mmoveAspects · AtNlFBWBWPw#85 · The centre has been opened and White has to pay attention to that.[33m 11334[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mdetectCentralKingDanger · AtNlFBWBWPw#86 · The e-file is open and White's king is on the e-file, which he does not like.[33m 8246[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mcomputeMoveFundamentals · AtNlFBWBWPw#88 · Castling long moves the king to safety on the queenside.[33m 9177[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mcoordinationGap · AtNlFBWBWPw#158 · Black will struggle to coordinate the remaining pieces in time to stop the coming assault.[33m 8507[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mallowedClause · AtNlFBWBWPw#175 · Black's check forces a trade of pieces, which does not really help Black.[33m 6311[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mbuildReviewMoveTeachingFact · AtNlFBWBWPw#212 · A rook trade is welcome; otherwise the rook must move back, which gives White time for the attack.[33m 10384[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22msituationLesson · AtNlFBWBWPw#231 · Up a knight and two pawns, the rest is easy, but endgame wins are where players slip.[33m 6586[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22msituationLesson · AtNlFBWBWPw#233 · Players in this spot often do not know how to convert the advantage.[33m 2778[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mhabitMoments · AtNlFBWBWPw#267 · The essentials are to create the passed pawn, then use the king and knight to support it.[33m 2095[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22msituationLesson · 25w0mYsx_Lk#139 · Playing f4 created a weakness along this diagonal.[33m 10831[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mhabitMoments · 25w0mYsx_Lk#146 · Ng6 does not work, because after fxg6+ there is no follow-up.[33m 21926[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mplanIdeas · 358seoKegqA#141 · Rxg2 with Kxg2 is a line he mentions as a reminder.[33m 7184[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mpawnBreak · 3nyxVHwDCTY#446 · He says the situation changes completely if White plays exd5.[33m 10339[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mmoveAspects · AtNlFBWBWPw#262 · Trading the bishop gets the rook out, and then a fork wins a lot of material.[33m 34338[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mbreakNotReady · 25w0mYsx_Lk#121 · That is a weakening move, but at least White is not susceptible to f4.[33m 5841[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mfindColorComplexWeakness · 358seoKegqA#108 · The fianchetto would solve the problem of some of White's king side weaknesses.[33m 6945[2mms[22m[39m
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22msquareReads · 358seoKegqA#27 · That bishop also stops the knight from reaching a square and is not on a good square.[33m 12629[2mms[22m[39m
+[90mstdout[2m | src/services/danyaGoldFires.test.ts[2m > [22m[2mhis ideas fire on their own boards
+[22m[39mfires: fired 164, excluded 53, board-doubt 20, depth-dependent 1, not-built 0 (of 291)
+
+ [32m✓[39m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mopeningAnnouncementForGame · AtNlFBWBWPw#275 · The Pirc is the sister opening of the Modern, built on the same d6 idea.[33m 7276[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 53 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mplanIdeas · 1671V8LrEwk#34 · Next develop the bishop to e6
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b29-purpose.json: planIdeas did not say "Next comes development: …Be6" on r1bq1rk1/ppp2ppp/2n5/3p4/2B5/P1P5/3N1PPP/R2QR1K1 w - - 0 14 (Bf1).
+Its firing rule: family-only (its builder states the condition). Games 26–30 (ending-plan): queens off and the side a piece or more up (three points, more minors), the king step toward the centre is replaced by: the king need not centralise, the extra piece and pawns do the work. Split majorities (games 26–30): pawns level (six or more a side), both queens on, and split at the c/d files one side has the queenside majority and the other the central one (on distinct files): said once a board, for the queenside side. (Builder C, r6) fianchetto-trade: their king castled short behind a g-pawn on g3/g6 with one bishop of the fianchetto colour, and a line of the side within 50cp of its best captures that bishop with a piece of the side in its first eight plies: the squares of that colour round the king are weak. fianchetto-attack and the storm are vetoed when the engine has the side half a pawn worse (fianchetto-attack: also when the side to move's castling-long line leaves it half a pawn worse); a storm half a pawn down is said as a hope; the standing is the line the side TO MOVE picks.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mlineTactics · 2Mys0GRUgM4#56 · Point of Bg5: take on f6 and the d7 bishop falls
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b29-purpose.json: lineTactics did not say "If …Qxf6, Qxf6 uncovers your rook on d1 onto their bishop on d7" on 2rq1rk1/3b1pbp/2nQ1Bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR b - - 0 15 (Bxf6).
+Its firing rule: Fires on the move played, the board's best line, a weighed try (read on the board before the move) or a board one or two plies inside one of the two best tries. A shot is said only when the board before did not already hold the same striking move, motif and targets. A try's refuting shot only when the try costs TRY_STAKES_CP (100) or more against the best; a try's own shot only when the try is within 30 of the best and the shot wins material or mates. Every try fact carries a candidateWhy (tempting, equal, close, natural). Trapped: trappedPiece.trappedAt calls it trapped, or it has no safe square (queenNet.pieceSafeSquares) and a cheaper unit hits it; never on a check; and the line takes it. Hunted: a queen the move hits with one or two safe squares left (queenNet.pieceCornered), first move of a line only. Tempo: a try within 30 of the best that hits a rook, queen or loose piece the reply moves. New x-ray (positionReadingService.findXrays ready): only when an engine line moves the front piece within three moves. Guarded capture: a bigger unit takes a smaller one and the king is kept off or a taker would lose two points. Shot stopped: the move's own piece stops a pin to the king or queen, or a fork whose line wins two when passing costs STOP_STAKES_CP (150); never a plain capture or the attacked piece simply moving away.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mplanIdeas · 3nyxVHwDCTY#96 · With the d-file cleared, a rook can reach d8.
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mplanIdeas · 3nyxVHwDCTY#98 · Rook to d8 is where Black starts.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b29-purpose.json: planIdeas did not say "…Rd8 hits their queen on d4 and puts a rook on the open d-file" on r3kb1r/1b3ppp/p4n2/4N3/Pp2q3/8/1PP1NPPP/R2QK2R w KQkq - 0 18 (Qd4).
+Its firing rule: family-only (its builder states the condition). Games 26–30 (ending-plan): queens off and the side a piece or more up (three points, more minors), the king step toward the centre is replaced by: the king need not centralise, the extra piece and pawns do the work. Split majorities (games 26–30): pawns level (six or more a side), both queens on, and split at the c/d files one side has the queenside majority and the other the central one (on distinct files): said once a board, for the queenside side. (Builder C, r6) fianchetto-trade: their king castled short behind a g-pawn on g3/g6 with one bishop of the fianchetto colour, and a line of the side within 50cp of its best captures that bishop with a piece of the side in its first eight plies: the squares of that colour round the king are weak. fianchetto-attack and the storm are vetoed when the engine has the side half a pawn worse (fianchetto-attack: also when the side to move's castling-long line leaves it half a pawn worse); a storm half a pawn down is said as a hope; the standing is the line the side TO MOVE picks.
+It said: A good plan for them: f3 hits your queen on e4 and takes g4 from your knight, after …Qxd4, Nxd4 takes your queen on d4, then O-O-O puts their king in safety. | A good plan for you: …Rd8 hits their queen on d4, puts a rook on the open d-file and adds pressure on their queen on d4, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | A good plan for you: …Rc8 puts a rook on the half-open c-file and adds pressure on their pawn on c2, …Qxd4 takes their queen on d4, then …g6 opens g7 for your bishop on f8 and takes f5 from their knight. | A good plan for you: …b3 strikes at their pawn on c2, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | The development plan: …Be7 first, then …Bd6 and …Bc5. | Your bishop on f8 is still at home and your rooks are not connected: development is the priority. | A good plan for them: f3 hits your queen on e4 and takes g4 from your knight, after …Qxd4, Nxd4 takes your queen on d4, then O-O-O puts their king in safety. | A good plan for you: …Rd8 hits their queen on d4, puts a rook on the open d-file and adds pressure on their queen on d4, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | A good plan for you: …Rc8 puts a rook on the half-open c-file and adds pressure on their pawn on c2, …Qxd4 takes their queen on d4, then …g6 opens g7 for your bishop on f8 and takes f5 from their knight. | A good plan for you: …b3 strikes at their pawn on c2, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | The development plan: …Be7 first, then …Bd6 and …Bc5. | Your bishop on f8 is still at home and your rooks are not connected: development is the priority.: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mtradeJudgement · Dj_hLEdDpAg#135 · Once that link is cut, Bxf3 can destroy White's pawn structure.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b29-purpose.json: tradeJudgement did not say "taking back doubles their pawns" on 1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/2b1BN1P/R3RPP1/3Q1NK1 b - - 1 20 (Bxf3).
+Its firing rule: A like-for-like capture (not a pawn, not the king) the reply takes back on the same square, judged from the student's side: the engine's per-piece table (their best piece taken, your best given), else readTrade — piece quality, king attackers/guards under fire, the bishop pair, recapture damage, a file the retake opens, and (games 11–15) a retake by a rook, their cheapest retaker with their queen on, landing within three squares and two files of your king and nearer than it stood (rook-joins); ahead by two or more on a sound move, rook-joins is said with the count. Needs the engine's cost of the move.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mplanIdeas · Dj_hLEdDpAg#298 · After b3, taking on b3 is not scary; Black can simply capture and White is left with weak pawns.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b29-purpose.json: planIdeas did not say "their pawn on c3 has no pawn left that can guard it, so it is a new target" on r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/2P1BN1P/PP1N1PP1/2RQ1RK1 w kq - 0 13 (b3).
+Its firing rule: family-only (its builder states the condition). Games 26–30 (ending-plan): queens off and the side a piece or more up (three points, more minors), the king step toward the centre is replaced by: the king need not centralise, the extra piece and pawns do the work. Split majorities (games 26–30): pawns level (six or more a side), both queens on, and split at the c/d files one side has the queenside majority and the other the central one (on distinct files): said once a board, for the queenside side. (Builder C, r6) fianchetto-trade: their king castled short behind a g-pawn on g3/g6 with one bishop of the fianchetto colour, and a line of the side within 50cp of its best captures that bishop with a piece of the side in its first eight plies: the squares of that colour round the king are weak. fianchetto-attack and the storm are vetoed when the engine has the side half a pawn worse (fianchetto-attack: also when the side to move's castling-long line leaves it half a pawn worse); a storm half a pawn down is said as a hope; the standing is the line the side TO MOVE picks.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mmoveThreat · 475QvJRimkI#154 · Rd1 switches to the d-file: if the knight moves, mate on d8
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b29-purpose.json: moveThreat did not say "threatens mate in two" on 4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/Pq4P1/5R1K w - - 3 34 (Rd1).
+Its firing rule: family-only (its builder states the condition)
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mhabitMoments · Dj_hLEdDpAg#21 · Says Bg4 challenges White the most.
+[31m[1mAssertionError[22m[39m: scripts/danya-gold/fires-b2b.json: habitMoments did not say "only Bb5 keeps their score" on r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4 (Bg4).
+Its firing rule: The student's own move from move 8: think-budget 'complex' (three equal moves, both sides' captures loaded) and 'only' (one move 60cp clear, quiet or not) never on a board where the eval reader's choice speaks; 'won-many' when winning by 3+ with four moves within a pawn; won-not-simple; clock reads once a game per kind from the game's clocks (the student low: under an eighth of the base, max two minutes, whoever moved; the opponent low when they moved; they play fast: their moves at most 0.6 of the student's over the last five each — or over the whole game once the student is under half the base — and the student a tenth of the base behind; both burning; they burned: their last move a minute and a tenth of what they had, or their last two together; an instant reply from move 6; fast while short; a long game: base 15 minutes+, from move 8, the student over half the base left, never beside a hurry read (they play fast, both burning, a low clock, fast while short); a rating gap of 150+); the centre locked early; club practice in book. Round 4 (games 6–10 habits, no say-once rule yet): attacked-not-threat (student's move, nothing of theirs loose after it, an enemy piece hits a unit the move did not run from or guard more); undefended (student's move: a slider x-rays an undefended enemy piece through the moved piece or from it; else on the board the student moves on, an undefended enemy piece a student move hits — the engine's best first, any other landing safe — with the home bishop that cuts off a corner rook); threat-ignored (a unit of the mover's is winnable and the engine's best leaves it attacked, with its counter-threat); pawn-storm-calm (their pawn push on the student's castled wing, within four ranks of the king, engine has the student at −50 or better, no mate); question-automatic (the mover plays the engine's best, not a capture, and a capture among the lines is 40cp+ worse); autopilot (the move is not the best and costs 40–700cp); left-loose (the moved piece guarded a unit the other side now wins); escape-squares (the student's attacked piece moves to a safe square while some of its squares lose it); queen-hunted (a pawn or minor newly hits the other queen on c3–f6, with its safe squares); convert-pawns (the student 3+ points of material and 3 pawns up on the engine: a pawn move played near best, or one within 40cp of best and no worse than the move played); push-drawback (a pawn beside the mover's castled king moves, a square it guarded loses every pawn guard and an enemy piece eyes it); tempo-not-best (a non-capturing check or kick among the lines 25cp+ below the mover's best, or 75cp+ below the reply's best); check-answer (two habits, side by side: name the threat — a check that can be blocked, the blocks listed; and weigh every answer — a block 100cp+ worse than the best answer, or the answer played among those within 30cp); blocks-own-piece (the move takes the last square from a bishop at home); careful-reply (the move newly hits a winnable unit and a reply 75cp+ below the best exists); castle-pick (after the move the side to move keeps both castling rights at home and the engine's best clears one wing); win-objective (the student plays the engine's best quiet piece move from move 12, winning by 3+, hitting units of theirs). Games 21–25 (gaps-r5): open-centre adds why castling early matters; convert-pawns adds that a new queen mates faster than the rooks when the lead is 9+ and the student has a rook; undefended names the double attack when the move that hits the loose piece gives check; clock reads clock-behind (the student's clock under half the opponent's and under a quarter of the base, not yet low), clock-they-short (the opponent under 30% of the base and at most 80% of the student's time, not yet low) and game-frame (the game's first move: time control and the opponent's rating). Games 26–30 (gaps-r6): retreat-or-trade — a pawn push (not a capture, no check) hits a minor that has a capture of an equal or bigger piece, and the engine's best reply is a retreat of that minor no worse than the trade (the kick); or a minor hit by a pawn steps back, within 30cp of best, with such a trade legal (the retreat); knight-not-rim — a knight leaves b1/g1/b8/g8 for a square off the rim, within 50cp of best, while its usual c/f square holds its own piece and the rim square was open; threat-ignored says a pawn may go when the grabber's king is off its back rank with no castling and the mover's queen on; centre-piece adds their king on the d/e file with castling gone; castle-pick adds that long castling's extra move is not the argument.; (Builder C, r5) the undefended x-ray: after either side's move, a slider of the student's lined up on an unguarded enemy piece through one unit of the student's (a pawn included), standing, not only through the piece that moved; (Builder B, r7) threat-after-check: their move answers a check, a non-pawn unit of the student's that the same enemy unit attacked before the check is still winnable, and the engine's best moves it or takes the attacker; (Builder C, r6) opening-character: the openings he characterizes carry a gist (Danish, Blackmar-Diemer, Smith-Morra at 2.d4, Glek, Alekhine at 1…Nf6, keyed to the opening database's own board) — said on the move that makes the opening, the board's ply read off its FEN when no history is given; under DANYA_RAW_FIRING also on any move to move 15 while the game (its history, or the board before the move) passed through the opening's board; king-xray-flight: the king of the side to move stands on a line of an enemy queen, rook or bishop with one or two pieces between, one of them the slider's own, and a legal king step lands on another such line — read on the board after the move when the move's piece is on either line (under the raw switch also on the board before it, for the mover's king); (Builder A, lessons-none-r7) calm-threat — event begins: a quiet move (no capture, no check) newly aims the moved piece at an empty or enemy-held square next to the other king, and the engine's read gains the mover no more than 30cp (claim habit:calm-threat:begins) (Builder C, bc8) careful-reply adds hit-back-don't-run: the hit unit is not a pawn, the engine's best reply leaves it and itself captures or hits a piece of theirs, and every move of the hit unit is 150cp+ worse (a bound from the last listed line when none is listed); toothless never, and autopilot not under 100cp, on a move masters play in 1 of 20 or more of 200+ games (respectedMasterMove). Book compare (work-b29): on any master count (the 200-game bar is a WHEN decision for the fit; the count rides on the moment), the move played at least twice as often as the next master move (5%+), or the usual move played at least twice as often as it.
+It said: nothing: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mplanIdeas · 2Mys0GRUgM4#116 · Played properly, White adds Kb1, then attacks with h4, g4 and Bh6
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b2b.json: planIdeas did not say "Bh6 trades off their bishop on g7, the best defender of that king" on r1bq1rk1/1p1n1pbp/p2p1np1/3Pp3/4P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 1 (Kb1).
+Its firing rule: family-only (its builder states the condition). Games 26–30 (ending-plan): queens off and the side a piece or more up (three points, more minors), the king step toward the centre is replaced by: the king need not centralise, the extra piece and pawns do the work. Split majorities (games 26–30): pawns level (six or more a side), both queens on, and split at the c/d files one side has the queenside majority and the other the central one (on distinct files): said once a board, for the queenside side. (Builder C, r6) fianchetto-trade: their king castled short behind a g-pawn on g3/g6 with one bishop of the fianchetto colour, and a line of the side within 50cp of its best captures that bishop with a piece of the side in its first eight plies: the squares of that colour round the king are weak. fianchetto-attack and the storm are vetoed when the engine has the side half a pawn worse (fianchetto-attack: also when the side to move's castling-long line leaves it half a pawn worse); a storm half a pawn down is said as a hope; the standing is the line the side TO MOVE picks.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mlineTactics · 6si_sctYAS0#33 · With Qb6 the a8 rook is unguarded, so a4 is strong
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b2b.json: lineTactics did not say "leaves their rook on a8 to Rxa8" on r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8 (a4).
+Its firing rule: Fires on the move played, the board's best line, a weighed try (read on the board before the move) or a board one or two plies inside one of the two best tries. A shot is said only when the board before did not already hold the same striking move, motif and targets. A try's refuting shot only when the try costs TRY_STAKES_CP (100) or more against the best; a try's own shot only when the try is within 30 of the best and the shot wins material or mates. Every try fact carries a candidateWhy (tempting, equal, close, natural). Trapped: trappedPiece.trappedAt calls it trapped, or it has no safe square (queenNet.pieceSafeSquares) and a cheaper unit hits it; never on a check; and the line takes it. Hunted: a queen the move hits with one or two safe squares left (queenNet.pieceCornered), first move of a line only. Tempo: a try within 30 of the best that hits a rook, queen or loose piece the reply moves. New x-ray (positionReadingService.findXrays ready): only when an engine line moves the front piece within three moves. Guarded capture: a bigger unit takes a smaller one and the king is kept off or a taker would lose two points. Shot stopped: the move's own piece stops a pin to the king or queen, or a fork whose line wins two when passing costs STOP_STAKES_CP (150); never a plain capture or the attacked piece simply moving away.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mmoveOrder · 475QvJRimkI#81 · Qh3 first was possible, maybe better
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b2b.json: moveOrder did not say "Qh3 first — dxe5 straight away would have run into …Nxe5" on 2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18 (Qh3).
+Its firing rule: The mover's next move in the engine line after the move played (Y), played FIRST instead, read by the engine: fires when Y-first is worse for the mover by any amount (the ≥100cp bar is a WHEN decision left to the fit; the cost is the fact's stakes), the answer R does not simply take Y's piece, the move played is still legal after Y and R, and R mates, wins material by the line's ledger, or (work-b29) checks or hits a piece of the mover worth more than R's piece or unguarded — said as what the swapped order allows; with none of these, the engine's difference in pawns. Needs the read of the swapped board (the app: engineComputers; the bench: followfirst-reads.py). The tempo order (b19 r2, QVw8 #143): R, not a capture, hits the piece Y moved and the engine line moves that piece again — said as hitting it with tempo. Y is also the mover's own next move in a reviewed game (followFirstAlts), and (work-b29) its next two own moves in each top line (followFirstMore) and the board ahead (nextFollowFirst).
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mevalWords · Dj_hLEdDpAg#23 · Calls Bb5 a good move that develops White's bishop.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b2b.json: evalWords did not say "Bb5 brings out their bishop, and it is clearly the best move here" on r2qkbnr/pp2pppp/2n5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5 (Bb5).
+Its firing rule: Engine reads on the board: the grade of the move; "the choice hardly mattered" only when two or more moves sit within 0.04 expected score AND they are a real choice (a capture or castling against a quiet move, a lever among three or more, which unit takes back, where a hit piece goes, or the mover clearly ahead with two pieces that keep it) and the board is not loaded below a decided score; sound master roads (three or more masters' moves within half a pawn) in book; what the best line comes to (a piece's worth or more), a line that goes dry, what the trades hand over. (Builder C, bc8) 'practical' is not said under 100cp on a move masters play in 1 of 20 or more of 200+ games here.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mevalWords · Dj_hLEdDpAg#41 · Asks himself what about cxd4 in reply.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b2b.json: evalWords did not say "…cxd4 was not a big decision" on r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7 (cxd4).
+Its firing rule: Engine reads on the board: the grade of the move; "the choice hardly mattered" only when two or more moves sit within 0.04 expected score AND they are a real choice (a capture or castling against a quiet move, a lever among three or more, which unit takes back, where a hit piece goes, or the mover clearly ahead with two pieces that keep it) and the board is not loaded below a decided score; sound master roads (three or more masters' moves within half a pawn) in book; what the best line comes to (a piece's worth or more), a line that goes dry, what the trades hand over. (Builder C, bc8) 'practical' is not said under 100cp on a move masters play in 1 of 20 or more of 200+ games here.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mmoveOrder · Dj_hLEdDpAg#42 · The idea is cxd4 followed by Bxf3 for Black.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b2b.json: moveOrder did not say "…cxd4 first — …Bxf3 straight away would have run into Qxf3" on r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7 (cxd4).
+Its firing rule: The mover's next move in the engine line after the move played (Y), played FIRST instead, read by the engine: fires when Y-first is worse for the mover by any amount (the ≥100cp bar is a WHEN decision left to the fit; the cost is the fact's stakes), the answer R does not simply take Y's piece, the move played is still legal after Y and R, and R mates, wins material by the line's ledger, or (work-b29) checks or hits a piece of the mover worth more than R's piece or unguarded — said as what the swapped order allows; with none of these, the engine's difference in pawns. Needs the read of the swapped board (the app: engineComputers; the bench: followfirst-reads.py). The tempo order (b19 r2, QVw8 #143): R, not a capture, hits the piece Y moved and the engine line moves that piece again — said as hitting it with tempo. Y is also the mover's own next move in a reviewed game (followFirstAlts), and (work-b29) its next two own moves in each top line (followFirstMore) and the board ahead (nextFollowFirst).
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mhabitMoments · Dj_hLEdDpAg#56 · In this case Black should play the knight to f5.
+[31m[1mAssertionError[22m[39m: scripts/danya-gold/fires-b2b.json: habitMoments did not say "Nf5 was stronger by about two pawns" on r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 b kq - 3 9 (f5).
+Its firing rule: The student's own move from move 8: think-budget 'complex' (three equal moves, both sides' captures loaded) and 'only' (one move 60cp clear, quiet or not) never on a board where the eval reader's choice speaks; 'won-many' when winning by 3+ with four moves within a pawn; won-not-simple; clock reads once a game per kind from the game's clocks (the student low: under an eighth of the base, max two minutes, whoever moved; the opponent low when they moved; they play fast: their moves at most 0.6 of the student's over the last five each — or over the whole game once the student is under half the base — and the student a tenth of the base behind; both burning; they burned: their last move a minute and a tenth of what they had, or their last two together; an instant reply from move 6; fast while short; a long game: base 15 minutes+, from move 8, the student over half the base left, never beside a hurry read (they play fast, both burning, a low clock, fast while short); a rating gap of 150+); the centre locked early; club practice in book. Round 4 (games 6–10 habits, no say-once rule yet): attacked-not-threat (student's move, nothing of theirs loose after it, an enemy piece hits a unit the move did not run from or guard more); undefended (student's move: a slider x-rays an undefended enemy piece through the moved piece or from it; else on the board the student moves on, an undefended enemy piece a student move hits — the engine's best first, any other landing safe — with the home bishop that cuts off a corner rook); threat-ignored (a unit of the mover's is winnable and the engine's best leaves it attacked, with its counter-threat); pawn-storm-calm (their pawn push on the student's castled wing, within four ranks of the king, engine has the student at −50 or better, no mate); question-automatic (the mover plays the engine's best, not a capture, and a capture among the lines is 40cp+ worse); autopilot (the move is not the best and costs 40–700cp); left-loose (the moved piece guarded a unit the other side now wins); escape-squares (the student's attacked piece moves to a safe square while some of its squares lose it); queen-hunted (a pawn or minor newly hits the other queen on c3–f6, with its safe squares); convert-pawns (the student 3+ points of material and 3 pawns up on the engine: a pawn move played near best, or one within 40cp of best and no worse than the move played); push-drawback (a pawn beside the mover's castled king moves, a square it guarded loses every pawn guard and an enemy piece eyes it); tempo-not-best (a non-capturing check or kick among the lines 25cp+ below the mover's best, or 75cp+ below the reply's best); check-answer (two habits, side by side: name the threat — a check that can be blocked, the blocks listed; and weigh every answer — a block 100cp+ worse than the best answer, or the answer played among those within 30cp); blocks-own-piece (the move takes the last square from a bishop at home); careful-reply (the move newly hits a winnable unit and a reply 75cp+ below the best exists); castle-pick (after the move the side to move keeps both castling rights at home and the engine's best clears one wing); win-objective (the student plays the engine's best quiet piece move from move 12, winning by 3+, hitting units of theirs). Games 21–25 (gaps-r5): open-centre adds why castling early matters; convert-pawns adds that a new queen mates faster than the rooks when the lead is 9+ and the student has a rook; undefended names the double attack when the move that hits the loose piece gives check; clock reads clock-behind (the student's clock under half the opponent's and under a quarter of the base, not yet low), clock-they-short (the opponent under 30% of the base and at most 80% of the student's time, not yet low) and game-frame (the game's first move: time control and the opponent's rating). Games 26–30 (gaps-r6): retreat-or-trade — a pawn push (not a capture, no check) hits a minor that has a capture of an equal or bigger piece, and the engine's best reply is a retreat of that minor no worse than the trade (the kick); or a minor hit by a pawn steps back, within 30cp of best, with such a trade legal (the retreat); knight-not-rim — a knight leaves b1/g1/b8/g8 for a square off the rim, within 50cp of best, while its usual c/f square holds its own piece and the rim square was open; threat-ignored says a pawn may go when the grabber's king is off its back rank with no castling and the mover's queen on; centre-piece adds their king on the d/e file with castling gone; castle-pick adds that long castling's extra move is not the argument.; (Builder C, r5) the undefended x-ray: after either side's move, a slider of the student's lined up on an unguarded enemy piece through one unit of the student's (a pawn included), standing, not only through the piece that moved; (Builder B, r7) threat-after-check: their move answers a check, a non-pawn unit of the student's that the same enemy unit attacked before the check is still winnable, and the engine's best moves it or takes the attacker; (Builder C, r6) opening-character: the openings he characterizes carry a gist (Danish, Blackmar-Diemer, Smith-Morra at 2.d4, Glek, Alekhine at 1…Nf6, keyed to the opening database's own board) — said on the move that makes the opening, the board's ply read off its FEN when no history is given; under DANYA_RAW_FIRING also on any move to move 15 while the game (its history, or the board before the move) passed through the opening's board; king-xray-flight: the king of the side to move stands on a line of an enemy queen, rook or bishop with one or two pieces between, one of them the slider's own, and a legal king step lands on another such line — read on the board after the move when the move's piece is on either line (under the raw switch also on the board before it, for the mover's king); (Builder A, lessons-none-r7) calm-threat — event begins: a quiet move (no capture, no check) newly aims the moved piece at an empty or enemy-held square next to the other king, and the engine's read gains the mover no more than 30cp (claim habit:calm-threat:begins) (Builder C, bc8) careful-reply adds hit-back-don't-run: the hit unit is not a pawn, the engine's best reply leaves it and itself captures or hits a piece of theirs, and every move of the hit unit is 150cp+ worse (a bound from the last listed line when none is listed); toothless never, and autopilot not under 100cp, on a move masters play in 1 of 20 or more of 200+ games (respectedMasterMove). Book compare (work-b29): on any master count (the 200-game bar is a WHEN decision for the fit; the count rides on the moment), the move played at least twice as often as the next master move (5%+), or the usual move played at least twice as often as it.
+It said: nothing: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mlineTactics · Dj_hLEdDpAg#119 · If White plays Ra1, Bb2 comes with a fork.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b2b.json: lineTactics did not say "…Bb2 forks their rook on a1" on 1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/b1P1BN1P/5PP1/2RQRNK1 w - - 5 18 (Ra1).
+Its firing rule: Fires on the move played, the board's best line, a weighed try (read on the board before the move) or a board one or two plies inside one of the two best tries. A shot is said only when the board before did not already hold the same striking move, motif and targets. A try's refuting shot only when the try costs TRY_STAKES_CP (100) or more against the best; a try's own shot only when the try is within 30 of the best and the shot wins material or mates. Every try fact carries a candidateWhy (tempting, equal, close, natural). Trapped: trappedPiece.trappedAt calls it trapped, or it has no safe square (queenNet.pieceSafeSquares) and a cheaper unit hits it; never on a check; and the line takes it. Hunted: a queen the move hits with one or two safe squares left (queenNet.pieceCornered), first move of a line only. Tempo: a try within 30 of the best that hits a rook, queen or loose piece the reply moves. New x-ray (positionReadingService.findXrays ready): only when an engine line moves the front piece within three moves. Guarded capture: a bigger unit takes a smaller one and the king is kept off or a taker would lose two points. Shot stopped: the move's own piece stops a pin to the king or queen, or a fork whose line wins two when passing costs STOP_STAKES_CP (150); never a plain capture or the attacked piece simply moving away.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mplanIdeas · Dj_hLEdDpAg#180 · Suggests going Rb2.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b2b.json: planIdeas did not say "…R8b2 hits their queen on c2" on 1r4k1/p4ppp/2q1p3/3pP3/P1p4n/R3b1NP/2Q1RP1K/1r6 w - - 0 29 (Rexe3).
+Its firing rule: family-only (its builder states the condition). Games 26–30 (ending-plan): queens off and the side a piece or more up (three points, more minors), the king step toward the centre is replaced by: the king need not centralise, the extra piece and pawns do the work. Split majorities (games 26–30): pawns level (six or more a side), both queens on, and split at the c/d files one side has the queenside majority and the other the central one (on distinct files): said once a board, for the queenside side. (Builder C, r6) fianchetto-trade: their king castled short behind a g-pawn on g3/g6 with one bishop of the fianchetto colour, and a line of the side within 50cp of its best captures that bishop with a piece of the side in its first eight plies: the squares of that colour round the king are weak. fianchetto-attack and the storm are vetoed when the engine has the side half a pawn worse (fianchetto-attack: also when the side to move's castling-long line leaves it half a pawn worse); a storm half a pawn down is said as a hope; the standing is the line the side TO MOVE picks.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mpurposeIdeas · Dj_hLEdDpAg#253 · Ba3 is a candidate worth considering, possibly winning a rook or the exchange.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b2b.json: purposeIdeas did not say "Nxe3 and Bxc1" on r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13 (Ba3).
+Its firing rule: family-only for its other kinds; backsGuard (Builder b2, r4): a rook or queen moves, not capturing, onto a line behind its own rook (file/rank) or queen, and the front piece guards an own unit along that line that the other side attacks at least once and at least as often as it was guarded before the move (the move did not guard it from where it stood).
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mplanIdeas · 26ZXZEiudhA#16 · Black wants ...Rd8 to add pressure on d4
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b2b.json: planIdeas did not say "adds pressure on your pawn on d4" on r1b2rk1/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 w - - 4 10 (a4).
+Its firing rule: family-only (its builder states the condition). Games 26–30 (ending-plan): queens off and the side a piece or more up (three points, more minors), the king step toward the centre is replaced by: the king need not centralise, the extra piece and pawns do the work. Split majorities (games 26–30): pawns level (six or more a side), both queens on, and split at the c/d files one side has the queenside majority and the other the central one (on distinct files): said once a board, for the queenside side. (Builder C, r6) fianchetto-trade: their king castled short behind a g-pawn on g3/g6 with one bishop of the fianchetto colour, and a line of the side within 50cp of its best captures that bishop with a piece of the side in its first eight plies: the squares of that colour round the king are weak. fianchetto-attack and the storm are vetoed when the engine has the side half a pawn worse (fianchetto-attack: also when the side to move's castling-long line leaves it half a pawn worse); a storm half a pawn down is said as a hope; the standing is the line the side TO MOVE picks.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mplanIdeas · 475QvJRimkI#129 · Option: Nxe5 Qxe5 then Rd1 to pile on the pinned d7 knight
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b2b.json: planIdeas did not say "Rd1 takes the open d-file, and it piles on their pinned knight on d7" on 2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 1 22 (Nxe5).
+Its firing rule: family-only (its builder states the condition). Games 26–30 (ending-plan): queens off and the side a piece or more up (three points, more minors), the king step toward the centre is replaced by: the king need not centralise, the extra piece and pawns do the work. Split majorities (games 26–30): pawns level (six or more a side), both queens on, and split at the c/d files one side has the queenside majority and the other the central one (on distinct files): said once a board, for the queenside side. (Builder C, r6) fianchetto-trade: their king castled short behind a g-pawn on g3/g6 with one bishop of the fianchetto colour, and a line of the side within 50cp of its best captures that bishop with a piece of the side in its first eight plies: the squares of that colour round the king are weak. fianchetto-attack and the storm are vetoed when the engine has the side half a pawn worse (fianchetto-attack: also when the side to move's castling-long line leaves it half a pawn worse); a storm half a pawn down is said as a hope; the standing is the line the side TO MOVE picks.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mbuildReviewMoveTeachingFact · 1671V8LrEwk#68 · h5 stops Ng4 and kills all counterplay
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: buildReviewMoveTeachingFact did not say "Your pawn takes g4 away from their knight on h2." on 4r1k1/p4p1p/1pp3p1/n2p4/P7/2q4P/5PPN/1Q3BK1 b - - 1 26 (h5).
+Its firing rule: family-only (its builder states the condition)
+It said: You go h5, which takes g4 away from their knight on h2. | You went for h5, which takes g4 away from their knight on h2.: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mmoveStops · 3XUh57mV8a8#64 · Bf5 stops the knight from coming to e4.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: moveStops did not say "It also takes e4 from their knight on c3, where it would come at your king on g8." on r1b1r1k1/p1p2p2/2pp3p/2b5/8/2N2PB1/PPP2P1P/R4RK1 b - - 0 16 (Bf5).
+Its firing rule: family-only (its builder states the condition)
+It said: You go Bf5, which takes e4 from their knight on c3, where it would come at your king on g8. | You went for Bf5, which takes e4 from their knight on c3, where it would come at your king on g8.: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mlineTactics · 475QvJRimkI#121 · After dxe5, ...Nxe5 is illegal: the d7 knight is pinned to c8
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mlineTactics · 475QvJRimkI#120 · Before, dxe5 only gave Black the e5 outpost; with Nd7 pinned it now works
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: lineTactics did not say "Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your pawn on e5." on 2k2rn1/ppqnr2p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 w - - 2 19 (dxe5).
+Its firing rule: Fires on the move played, the board's best line, a weighed try (read on the board before the move) or a board one or two plies inside one of the two best tries. A shot is said only when the board before did not already hold the same striking move, motif and targets. A try's refuting shot only when the try costs TRY_STAKES_CP (100) or more against the best; a try's own shot only when the try is within 30 of the best and the shot wins material or mates. Every try fact carries a candidateWhy (tempting, equal, close, natural). Trapped: trappedPiece.trappedAt calls it trapped, or it has no safe square (queenNet.pieceSafeSquares) and a cheaper unit hits it; never on a check; and the line takes it. Hunted: a queen the move hits with one or two safe squares left (queenNet.pieceCornered), first move of a line only. Tempo: a try within 30 of the best that hits a rook, queen or loose piece the reply moves. New x-ray (positionReadingService.findXrays ready): only when an engine line moves the front piece within three moves. Guarded capture: a bigger unit takes a smaller one and the king is kept off or a taker would lose two points. Shot stopped: the move's own piece stops a pin to the king or queen, or a fork whose line wins two when passing costs STOP_STAKES_CP (150); never a plain capture or the attacked piece simply moving away.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mhabitMoments · 1671V8LrEwk#4 · c3 is the main move against Bc5
+[31m[1mAssertionError[22m[39m: scripts/danya-gold/fires-b3-match.json: habitMoments did not say "c3 is the main road: 55% of master games here go this way, so it is the solid, well-trodden line to learn first." on r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4 (c3).
+Its firing rule: The student's own move from move 8: think-budget 'complex' (three equal moves, both sides' captures loaded) and 'only' (one move 60cp clear, quiet or not) never on a board where the eval reader's choice speaks; 'won-many' when winning by 3+ with four moves within a pawn; won-not-simple; clock reads once a game per kind from the game's clocks (the student low: under an eighth of the base, max two minutes, whoever moved; the opponent low when they moved; they play fast: their moves at most 0.6 of the student's over the last five each — or over the whole game once the student is under half the base — and the student a tenth of the base behind; both burning; they burned: their last move a minute and a tenth of what they had, or their last two together; an instant reply from move 6; fast while short; a long game: base 15 minutes+, from move 8, the student over half the base left, never beside a hurry read (they play fast, both burning, a low clock, fast while short); a rating gap of 150+); the centre locked early; club practice in book. Round 4 (games 6–10 habits, no say-once rule yet): attacked-not-threat (student's move, nothing of theirs loose after it, an enemy piece hits a unit the move did not run from or guard more); undefended (student's move: a slider x-rays an undefended enemy piece through the moved piece or from it; else on the board the student moves on, an undefended enemy piece a student move hits — the engine's best first, any other landing safe — with the home bishop that cuts off a corner rook); threat-ignored (a unit of the mover's is winnable and the engine's best leaves it attacked, with its counter-threat); pawn-storm-calm (their pawn push on the student's castled wing, within four ranks of the king, engine has the student at −50 or better, no mate); question-automatic (the mover plays the engine's best, not a capture, and a capture among the lines is 40cp+ worse); autopilot (the move is not the best and costs 40–700cp); left-loose (the moved piece guarded a unit the other side now wins); escape-squares (the student's attacked piece moves to a safe square while some of its squares lose it); queen-hunted (a pawn or minor newly hits the other queen on c3–f6, with its safe squares); convert-pawns (the student 3+ points of material and 3 pawns up on the engine: a pawn move played near best, or one within 40cp of best and no worse than the move played); push-drawback (a pawn beside the mover's castled king moves, a square it guarded loses every pawn guard and an enemy piece eyes it); tempo-not-best (a non-capturing check or kick among the lines 25cp+ below the mover's best, or 75cp+ below the reply's best); check-answer (two habits, side by side: name the threat — a check that can be blocked, the blocks listed; and weigh every answer — a block 100cp+ worse than the best answer, or the answer played among those within 30cp); blocks-own-piece (the move takes the last square from a bishop at home); careful-reply (the move newly hits a winnable unit and a reply 75cp+ below the best exists); castle-pick (after the move the side to move keeps both castling rights at home and the engine's best clears one wing); win-objective (the student plays the engine's best quiet piece move from move 12, winning by 3+, hitting units of theirs). Games 21–25 (gaps-r5): open-centre adds why castling early matters; convert-pawns adds that a new queen mates faster than the rooks when the lead is 9+ and the student has a rook; undefended names the double attack when the move that hits the loose piece gives check; clock reads clock-behind (the student's clock under half the opponent's and under a quarter of the base, not yet low), clock-they-short (the opponent under 30% of the base and at most 80% of the student's time, not yet low) and game-frame (the game's first move: time control and the opponent's rating). Games 26–30 (gaps-r6): retreat-or-trade — a pawn push (not a capture, no check) hits a minor that has a capture of an equal or bigger piece, and the engine's best reply is a retreat of that minor no worse than the trade (the kick); or a minor hit by a pawn steps back, within 30cp of best, with such a trade legal (the retreat); knight-not-rim — a knight leaves b1/g1/b8/g8 for a square off the rim, within 50cp of best, while its usual c/f square holds its own piece and the rim square was open; threat-ignored says a pawn may go when the grabber's king is off its back rank with no castling and the mover's queen on; centre-piece adds their king on the d/e file with castling gone; castle-pick adds that long castling's extra move is not the argument.; (Builder C, r5) the undefended x-ray: after either side's move, a slider of the student's lined up on an unguarded enemy piece through one unit of the student's (a pawn included), standing, not only through the piece that moved; (Builder B, r7) threat-after-check: their move answers a check, a non-pawn unit of the student's that the same enemy unit attacked before the check is still winnable, and the engine's best moves it or takes the attacker; (Builder C, r6) opening-character: the openings he characterizes carry a gist (Danish, Blackmar-Diemer, Smith-Morra at 2.d4, Glek, Alekhine at 1…Nf6, keyed to the opening database's own board) — said on the move that makes the opening, the board's ply read off its FEN when no history is given; under DANYA_RAW_FIRING also on any move to move 15 while the game (its history, or the board before the move) passed through the opening's board; king-xray-flight: the king of the side to move stands on a line of an enemy queen, rook or bishop with one or two pieces between, one of them the slider's own, and a legal king step lands on another such line — read on the board after the move when the move's piece is on either line (under the raw switch also on the board before it, for the mover's king); (Builder A, lessons-none-r7) calm-threat — event begins: a quiet move (no capture, no check) newly aims the moved piece at an empty or enemy-held square next to the other king, and the engine's read gains the mover no more than 30cp (claim habit:calm-threat:begins) (Builder C, bc8) careful-reply adds hit-back-don't-run: the hit unit is not a pawn, the engine's best reply leaves it and itself captures or hits a piece of theirs, and every move of the hit unit is 150cp+ worse (a bound from the last listed line when none is listed); toothless never, and autopilot not under 100cp, on a move masters play in 1 of 20 or more of 200+ games (respectedMasterMove). Book compare (work-b29): on any master count (the 200-game bar is a WHEN decision for the fit; the count rides on the moment), the move played at least twice as often as the next master move (5%+), or the usual move played at least twice as often as it.
+It said: nothing: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mhabitMoments · 1671V8LrEwk#6 · d3 is the choice of top players
+[31m[1mAssertionError[22m[39m: scripts/danya-gold/fires-b3-match.json: habitMoments did not say "d3 is the main road: 76% of master games here go this way, so it is the solid, well-trodden line to learn first." on r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5 (d3).
+Its firing rule: The student's own move from move 8: think-budget 'complex' (three equal moves, both sides' captures loaded) and 'only' (one move 60cp clear, quiet or not) never on a board where the eval reader's choice speaks; 'won-many' when winning by 3+ with four moves within a pawn; won-not-simple; clock reads once a game per kind from the game's clocks (the student low: under an eighth of the base, max two minutes, whoever moved; the opponent low when they moved; they play fast: their moves at most 0.6 of the student's over the last five each — or over the whole game once the student is under half the base — and the student a tenth of the base behind; both burning; they burned: their last move a minute and a tenth of what they had, or their last two together; an instant reply from move 6; fast while short; a long game: base 15 minutes+, from move 8, the student over half the base left, never beside a hurry read (they play fast, both burning, a low clock, fast while short); a rating gap of 150+); the centre locked early; club practice in book. Round 4 (games 6–10 habits, no say-once rule yet): attacked-not-threat (student's move, nothing of theirs loose after it, an enemy piece hits a unit the move did not run from or guard more); undefended (student's move: a slider x-rays an undefended enemy piece through the moved piece or from it; else on the board the student moves on, an undefended enemy piece a student move hits — the engine's best first, any other landing safe — with the home bishop that cuts off a corner rook); threat-ignored (a unit of the mover's is winnable and the engine's best leaves it attacked, with its counter-threat); pawn-storm-calm (their pawn push on the student's castled wing, within four ranks of the king, engine has the student at −50 or better, no mate); question-automatic (the mover plays the engine's best, not a capture, and a capture among the lines is 40cp+ worse); autopilot (the move is not the best and costs 40–700cp); left-loose (the moved piece guarded a unit the other side now wins); escape-squares (the student's attacked piece moves to a safe square while some of its squares lose it); queen-hunted (a pawn or minor newly hits the other queen on c3–f6, with its safe squares); convert-pawns (the student 3+ points of material and 3 pawns up on the engine: a pawn move played near best, or one within 40cp of best and no worse than the move played); push-drawback (a pawn beside the mover's castled king moves, a square it guarded loses every pawn guard and an enemy piece eyes it); tempo-not-best (a non-capturing check or kick among the lines 25cp+ below the mover's best, or 75cp+ below the reply's best); check-answer (two habits, side by side: name the threat — a check that can be blocked, the blocks listed; and weigh every answer — a block 100cp+ worse than the best answer, or the answer played among those within 30cp); blocks-own-piece (the move takes the last square from a bishop at home); careful-reply (the move newly hits a winnable unit and a reply 75cp+ below the best exists); castle-pick (after the move the side to move keeps both castling rights at home and the engine's best clears one wing); win-objective (the student plays the engine's best quiet piece move from move 12, winning by 3+, hitting units of theirs). Games 21–25 (gaps-r5): open-centre adds why castling early matters; convert-pawns adds that a new queen mates faster than the rooks when the lead is 9+ and the student has a rook; undefended names the double attack when the move that hits the loose piece gives check; clock reads clock-behind (the student's clock under half the opponent's and under a quarter of the base, not yet low), clock-they-short (the opponent under 30% of the base and at most 80% of the student's time, not yet low) and game-frame (the game's first move: time control and the opponent's rating). Games 26–30 (gaps-r6): retreat-or-trade — a pawn push (not a capture, no check) hits a minor that has a capture of an equal or bigger piece, and the engine's best reply is a retreat of that minor no worse than the trade (the kick); or a minor hit by a pawn steps back, within 30cp of best, with such a trade legal (the retreat); knight-not-rim — a knight leaves b1/g1/b8/g8 for a square off the rim, within 50cp of best, while its usual c/f square holds its own piece and the rim square was open; threat-ignored says a pawn may go when the grabber's king is off its back rank with no castling and the mover's queen on; centre-piece adds their king on the d/e file with castling gone; castle-pick adds that long castling's extra move is not the argument.; (Builder C, r5) the undefended x-ray: after either side's move, a slider of the student's lined up on an unguarded enemy piece through one unit of the student's (a pawn included), standing, not only through the piece that moved; (Builder B, r7) threat-after-check: their move answers a check, a non-pawn unit of the student's that the same enemy unit attacked before the check is still winnable, and the engine's best moves it or takes the attacker; (Builder C, r6) opening-character: the openings he characterizes carry a gist (Danish, Blackmar-Diemer, Smith-Morra at 2.d4, Glek, Alekhine at 1…Nf6, keyed to the opening database's own board) — said on the move that makes the opening, the board's ply read off its FEN when no history is given; under DANYA_RAW_FIRING also on any move to move 15 while the game (its history, or the board before the move) passed through the opening's board; king-xray-flight: the king of the side to move stands on a line of an enemy queen, rook or bishop with one or two pieces between, one of them the slider's own, and a legal king step lands on another such line — read on the board after the move when the move's piece is on either line (under the raw switch also on the board before it, for the mover's king); (Builder A, lessons-none-r7) calm-threat — event begins: a quiet move (no capture, no check) newly aims the moved piece at an empty or enemy-held square next to the other king, and the engine's read gains the mover no more than 30cp (claim habit:calm-threat:begins) (Builder C, bc8) careful-reply adds hit-back-don't-run: the hit unit is not a pawn, the engine's best reply leaves it and itself captures or hits a piece of theirs, and every move of the hit unit is 150cp+ worse (a bound from the last listed line when none is listed); toothless never, and autopilot not under 100cp, on a move masters play in 1 of 20 or more of 200+ games (respectedMasterMove). Book compare (work-b29): on any master count (the 200-game bar is a WHEN decision for the fit; the count rides on the moment), the move played at least twice as often as the next master move (5%+), or the usual move played at least twice as often as it.
+It said: nothing: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mevalWords · 26ZXZEiudhA#13 · Bg5 is the right developing move
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: evalWords did not say "Bg5 brings out your bishop, and it is the natural, best move here." on r1b1k2r/1pp1bppp/p1nqpn2/8/2BP4/2N2N1P/PPP2PP1/R1BQ1RK1 w kq - 2 9 (Bg5).
+Its firing rule: Engine reads on the board: the grade of the move; "the choice hardly mattered" only when two or more moves sit within 0.04 expected score AND they are a real choice (a capture or castling against a quiet move, a lever among three or more, which unit takes back, where a hit piece goes, or the mover clearly ahead with two pieces that keep it) and the board is not loaded below a decided score; sound master roads (three or more masters' moves within half a pawn) in book; what the best line comes to (a piece's worth or more), a line that goes dry, what the trades hand over. (Builder C, bc8) 'practical' is not said under 100cp on a move masters play in 1 of 20 or more of 200+ games here.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mplanIdeas · 475QvJRimkI#88 · ...Rde8 is a strong move by Black
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: planIdeas did not say "…Rde8 faces your queen on e1 down the file, ready for when it opens, then …Re6 lifts the rook: as good as the engine's …h6." on 2kr1r2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 b - - 8 14 (Rde8).
+Its firing rule: family-only (its builder states the condition). Games 26–30 (ending-plan): queens off and the side a piece or more up (three points, more minors), the king step toward the centre is replaced by: the king need not centralise, the extra piece and pawns do the work. Split majorities (games 26–30): pawns level (six or more a side), both queens on, and split at the c/d files one side has the queenside majority and the other the central one (on distinct files): said once a board, for the queenside side. (Builder C, r6) fianchetto-trade: their king castled short behind a g-pawn on g3/g6 with one bishop of the fianchetto colour, and a line of the side within 50cp of its best captures that bishop with a piece of the side in its first eight plies: the squares of that colour round the king are weak. fianchetto-attack and the storm are vetoed when the engine has the side half a pawn worse (fianchetto-attack: also when the side to move's castling-long line leaves it half a pawn worse); a storm half a pawn down is said as a hope; the standing is the line the side TO MOVE picks.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mmoveOrder · 475QvJRimkI#190 · Qh3 ties Black down further and makes dxe5 a real problem
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: moveOrder did not say "Qh3 first — dxe5 straight away would have run into …Nxe5, which hits your bishop on d3 and your rook on f3 at once." on 2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18 (Qh3).
+Its firing rule: The mover's next move in the engine line after the move played (Y), played FIRST instead, read by the engine: fires when Y-first is worse for the mover by any amount (the ≥100cp bar is a WHEN decision left to the fit; the cost is the fact's stakes), the answer R does not simply take Y's piece, the move played is still legal after Y and R, and R mates, wins material by the line's ledger, or (work-b29) checks or hits a piece of the mover worth more than R's piece or unguarded — said as what the swapped order allows; with none of these, the engine's difference in pawns. Needs the read of the swapped board (the app: engineComputers; the bench: followfirst-reads.py). The tempo order (b19 r2, QVw8 #143): R, not a capture, hits the piece Y moved and the engine line moves that piece again — said as hitting it with tempo. Y is also the mover's own next move in a reviewed game (followFirstAlts), and (work-b29) its next two own moves in each top line (followFirstMore) and the board ahead (nextFollowFirst).
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mlineTactics · 475QvJRimkI#220 · If ...axb4, Nd6+ and Nxb7 is a fork
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: lineTactics did not say "After bxa5, …Qc5 and …Qxa5 both run into Nd6+, which forks their king on e8 and their pawn on b7." on 4k3/1p1nnNrp/1qp1Q1p1/p3P3/1PB5/2P2R2/P5P1/7K w - - 0 32 (Nd6+).
+Its firing rule: Fires on the move played, the board's best line, a weighed try (read on the board before the move) or a board one or two plies inside one of the two best tries. A shot is said only when the board before did not already hold the same striking move, motif and targets. A try's refuting shot only when the try costs TRY_STAKES_CP (100) or more against the best; a try's own shot only when the try is within 30 of the best and the shot wins material or mates. Every try fact carries a candidateWhy (tempting, equal, close, natural). Trapped: trappedPiece.trappedAt calls it trapped, or it has no safe square (queenNet.pieceSafeSquares) and a cheaper unit hits it; never on a check; and the line takes it. Hunted: a queen the move hits with one or two safe squares left (queenNet.pieceCornered), first move of a line only. Tempo: a try within 30 of the best that hits a rook, queen or loose piece the reply moves. New x-ray (positionReadingService.findXrays ready): only when an engine line moves the front piece within three moves. Guarded capture: a bigger unit takes a smaller one and the king is kept off or a taker would lose two points. Shot stopped: the move's own piece stops a pin to the king or queen, or a fork whose line wins two when passing costs STOP_STAKES_CP (150); never a plain capture or the attacked piece simply moving away.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mmoveOrder · 475QvJRimkI#258 · Take the rook with Bxe7 first
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: moveOrder did not say "Bxe7 first: it removes their rook on e7, the piece that would meet Qe6 with …Rxe6." on 2k2rn1/ppqnr2p/2p2pp1/2B1b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 2 22 (Bxe7).
+Its firing rule: The mover's next move in the engine line after the move played (Y), played FIRST instead, read by the engine: fires when Y-first is worse for the mover by any amount (the ≥100cp bar is a WHEN decision left to the fit; the cost is the fact's stakes), the answer R does not simply take Y's piece, the move played is still legal after Y and R, and R mates, wins material by the line's ledger, or (work-b29) checks or hits a piece of the mover worth more than R's piece or unguarded — said as what the swapped order allows; with none of these, the engine's difference in pawns. Needs the read of the swapped board (the app: engineComputers; the bench: followfirst-reads.py). The tempo order (b19 r2, QVw8 #143): R, not a capture, hits the piece Y moved and the engine line moves that piece again — said as hitting it with tempo. Y is also the mover's own next move in a reviewed game (followFirstAlts), and (work-b29) its next two own moves in each top line (followFirstMore) and the board ahead (nextFollowFirst).
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mpictureCounterplay · 26ZXZEiudhA#5 · Pushing d5 is the principled try but the pawn may become hard to hold
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: pictureCounterplay did not say "Their resource is the knight: from b4 it hits your pawn on d5. Nothing stops it in the best line." on r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6 (d5).
+Its firing rule: family-only (its builder states the condition)
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mhabitMoments · 475QvJRimkI#73 · ...f5 is not a threat now
+[31m[1mAssertionError[22m[39m: scripts/danya-gold/fires-b3-match.json: habitMoments did not say "Don't panic at f5: one pawn push is not a mating attack. Your king on g1 is fine — the engine has you about three pawns better — so carry on with your own plan." on 2k1rrn1/ppqn1ppp/2pb4/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 b - - 12 16 (f5).
+Its firing rule: The student's own move from move 8: think-budget 'complex' (three equal moves, both sides' captures loaded) and 'only' (one move 60cp clear, quiet or not) never on a board where the eval reader's choice speaks; 'won-many' when winning by 3+ with four moves within a pawn; won-not-simple; clock reads once a game per kind from the game's clocks (the student low: under an eighth of the base, max two minutes, whoever moved; the opponent low when they moved; they play fast: their moves at most 0.6 of the student's over the last five each — or over the whole game once the student is under half the base — and the student a tenth of the base behind; both burning; they burned: their last move a minute and a tenth of what they had, or their last two together; an instant reply from move 6; fast while short; a long game: base 15 minutes+, from move 8, the student over half the base left, never beside a hurry read (they play fast, both burning, a low clock, fast while short); a rating gap of 150+); the centre locked early; club practice in book. Round 4 (games 6–10 habits, no say-once rule yet): attacked-not-threat (student's move, nothing of theirs loose after it, an enemy piece hits a unit the move did not run from or guard more); undefended (student's move: a slider x-rays an undefended enemy piece through the moved piece or from it; else on the board the student moves on, an undefended enemy piece a student move hits — the engine's best first, any other landing safe — with the home bishop that cuts off a corner rook); threat-ignored (a unit of the mover's is winnable and the engine's best leaves it attacked, with its counter-threat); pawn-storm-calm (their pawn push on the student's castled wing, within four ranks of the king, engine has the student at −50 or better, no mate); question-automatic (the mover plays the engine's best, not a capture, and a capture among the lines is 40cp+ worse); autopilot (the move is not the best and costs 40–700cp); left-loose (the moved piece guarded a unit the other side now wins); escape-squares (the student's attacked piece moves to a safe square while some of its squares lose it); queen-hunted (a pawn or minor newly hits the other queen on c3–f6, with its safe squares); convert-pawns (the student 3+ points of material and 3 pawns up on the engine: a pawn move played near best, or one within 40cp of best and no worse than the move played); push-drawback (a pawn beside the mover's castled king moves, a square it guarded loses every pawn guard and an enemy piece eyes it); tempo-not-best (a non-capturing check or kick among the lines 25cp+ below the mover's best, or 75cp+ below the reply's best); check-answer (two habits, side by side: name the threat — a check that can be blocked, the blocks listed; and weigh every answer — a block 100cp+ worse than the best answer, or the answer played among those within 30cp); blocks-own-piece (the move takes the last square from a bishop at home); careful-reply (the move newly hits a winnable unit and a reply 75cp+ below the best exists); castle-pick (after the move the side to move keeps both castling rights at home and the engine's best clears one wing); win-objective (the student plays the engine's best quiet piece move from move 12, winning by 3+, hitting units of theirs). Games 21–25 (gaps-r5): open-centre adds why castling early matters; convert-pawns adds that a new queen mates faster than the rooks when the lead is 9+ and the student has a rook; undefended names the double attack when the move that hits the loose piece gives check; clock reads clock-behind (the student's clock under half the opponent's and under a quarter of the base, not yet low), clock-they-short (the opponent under 30% of the base and at most 80% of the student's time, not yet low) and game-frame (the game's first move: time control and the opponent's rating). Games 26–30 (gaps-r6): retreat-or-trade — a pawn push (not a capture, no check) hits a minor that has a capture of an equal or bigger piece, and the engine's best reply is a retreat of that minor no worse than the trade (the kick); or a minor hit by a pawn steps back, within 30cp of best, with such a trade legal (the retreat); knight-not-rim — a knight leaves b1/g1/b8/g8 for a square off the rim, within 50cp of best, while its usual c/f square holds its own piece and the rim square was open; threat-ignored says a pawn may go when the grabber's king is off its back rank with no castling and the mover's queen on; centre-piece adds their king on the d/e file with castling gone; castle-pick adds that long castling's extra move is not the argument.; (Builder C, r5) the undefended x-ray: after either side's move, a slider of the student's lined up on an unguarded enemy piece through one unit of the student's (a pawn included), standing, not only through the piece that moved; (Builder B, r7) threat-after-check: their move answers a check, a non-pawn unit of the student's that the same enemy unit attacked before the check is still winnable, and the engine's best moves it or takes the attacker; (Builder C, r6) opening-character: the openings he characterizes carry a gist (Danish, Blackmar-Diemer, Smith-Morra at 2.d4, Glek, Alekhine at 1…Nf6, keyed to the opening database's own board) — said on the move that makes the opening, the board's ply read off its FEN when no history is given; under DANYA_RAW_FIRING also on any move to move 15 while the game (its history, or the board before the move) passed through the opening's board; king-xray-flight: the king of the side to move stands on a line of an enemy queen, rook or bishop with one or two pieces between, one of them the slider's own, and a legal king step lands on another such line — read on the board after the move when the move's piece is on either line (under the raw switch also on the board before it, for the mover's king); (Builder A, lessons-none-r7) calm-threat — event begins: a quiet move (no capture, no check) newly aims the moved piece at an empty or enemy-held square next to the other king, and the engine's read gains the mover no more than 30cp (claim habit:calm-threat:begins) (Builder C, bc8) careful-reply adds hit-back-don't-run: the hit unit is not a pawn, the engine's best reply leaves it and itself captures or hits a piece of theirs, and every move of the hit unit is 150cp+ worse (a bound from the last listed line when none is listed); toothless never, and autopilot not under 100cp, on a move masters play in 1 of 20 or more of 200+ games (respectedMasterMove). Book compare (work-b29): on any master count (the 200-game bar is a WHEN decision for the fit; the count rides on the moment), the move played at least twice as often as the next master move (5%+), or the usual move played at least twice as often as it.
+It said: nothing: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mmoveIntent · 475QvJRimkI#61 · Qg3 prevents ...exd4 because Nxd6+ wins the bishop
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: moveIntent did not say "Your Qg3 stops …exd4, which would hit your pawn on c3." on 2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 w - - 9 15 (Qg3).
+Its firing rule: family-only (its builder states the condition)
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mmoveJob · 475QvJRimkI#147 · e5 anchors d6 so after Nd6+ the queen is free for tactics
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: moveJob did not say "It also gives your knight an anchor on d6, a square no pawn of theirs can hit." on 4k3/ppqnnNrp/2p1Q1p1/8/1P2P3/2PB1R2/P5P1/7K w - - 1 30 (e5).
+Its firing rule: family-only (its builder states the condition)
+It said: You go e5, which gives your knight an anchor on d6, a square no pawn of theirs can hit. | You went for e5, which gives your knight an anchor on d6, a square no pawn of theirs can hit.: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mmoveStops · 475QvJRimkI#261 · b4 stops the knight coming to c5
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: moveStops did not say "It also stops …Nc5, which would hit your queen on e6." on 4k1r1/ppqnnN1p/2p1Q1p1/8/4P3/2PB1R2/PP4P1/7K w - - 5 29 (b4).
+Its firing rule: family-only (its builder states the condition)
+It said: You play b4 — it stops …Nc5, which would hit your queen on e6. | You played b4 — it stops …Nc5, which would hit your queen on e6.: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mhabitMoments · Dj_hLEdDpAg#8 · Will show a practical, less-known line that starts with ...d5 instead.
+[31m[1mAssertionError[22m[39m: scripts/danya-gold/fires-b3-match.json: habitMoments did not say "d5 is a fully respected master line: 35% of master games here choose it." on r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 3 (d5).
+Its firing rule: The student's own move from move 8: think-budget 'complex' (three equal moves, both sides' captures loaded) and 'only' (one move 60cp clear, quiet or not) never on a board where the eval reader's choice speaks; 'won-many' when winning by 3+ with four moves within a pawn; won-not-simple; clock reads once a game per kind from the game's clocks (the student low: under an eighth of the base, max two minutes, whoever moved; the opponent low when they moved; they play fast: their moves at most 0.6 of the student's over the last five each — or over the whole game once the student is under half the base — and the student a tenth of the base behind; both burning; they burned: their last move a minute and a tenth of what they had, or their last two together; an instant reply from move 6; fast while short; a long game: base 15 minutes+, from move 8, the student over half the base left, never beside a hurry read (they play fast, both burning, a low clock, fast while short); a rating gap of 150+); the centre locked early; club practice in book. Round 4 (games 6–10 habits, no say-once rule yet): attacked-not-threat (student's move, nothing of theirs loose after it, an enemy piece hits a unit the move did not run from or guard more); undefended (student's move: a slider x-rays an undefended enemy piece through the moved piece or from it; else on the board the student moves on, an undefended enemy piece a student move hits — the engine's best first, any other landing safe — with the home bishop that cuts off a corner rook); threat-ignored (a unit of the mover's is winnable and the engine's best leaves it attacked, with its counter-threat); pawn-storm-calm (their pawn push on the student's castled wing, within four ranks of the king, engine has the student at −50 or better, no mate); question-automatic (the mover plays the engine's best, not a capture, and a capture among the lines is 40cp+ worse); autopilot (the move is not the best and costs 40–700cp); left-loose (the moved piece guarded a unit the other side now wins); escape-squares (the student's attacked piece moves to a safe square while some of its squares lose it); queen-hunted (a pawn or minor newly hits the other queen on c3–f6, with its safe squares); convert-pawns (the student 3+ points of material and 3 pawns up on the engine: a pawn move played near best, or one within 40cp of best and no worse than the move played); push-drawback (a pawn beside the mover's castled king moves, a square it guarded loses every pawn guard and an enemy piece eyes it); tempo-not-best (a non-capturing check or kick among the lines 25cp+ below the mover's best, or 75cp+ below the reply's best); check-answer (two habits, side by side: name the threat — a check that can be blocked, the blocks listed; and weigh every answer — a block 100cp+ worse than the best answer, or the answer played among those within 30cp); blocks-own-piece (the move takes the last square from a bishop at home); careful-reply (the move newly hits a winnable unit and a reply 75cp+ below the best exists); castle-pick (after the move the side to move keeps both castling rights at home and the engine's best clears one wing); win-objective (the student plays the engine's best quiet piece move from move 12, winning by 3+, hitting units of theirs). Games 21–25 (gaps-r5): open-centre adds why castling early matters; convert-pawns adds that a new queen mates faster than the rooks when the lead is 9+ and the student has a rook; undefended names the double attack when the move that hits the loose piece gives check; clock reads clock-behind (the student's clock under half the opponent's and under a quarter of the base, not yet low), clock-they-short (the opponent under 30% of the base and at most 80% of the student's time, not yet low) and game-frame (the game's first move: time control and the opponent's rating). Games 26–30 (gaps-r6): retreat-or-trade — a pawn push (not a capture, no check) hits a minor that has a capture of an equal or bigger piece, and the engine's best reply is a retreat of that minor no worse than the trade (the kick); or a minor hit by a pawn steps back, within 30cp of best, with such a trade legal (the retreat); knight-not-rim — a knight leaves b1/g1/b8/g8 for a square off the rim, within 50cp of best, while its usual c/f square holds its own piece and the rim square was open; threat-ignored says a pawn may go when the grabber's king is off its back rank with no castling and the mover's queen on; centre-piece adds their king on the d/e file with castling gone; castle-pick adds that long castling's extra move is not the argument.; (Builder C, r5) the undefended x-ray: after either side's move, a slider of the student's lined up on an unguarded enemy piece through one unit of the student's (a pawn included), standing, not only through the piece that moved; (Builder B, r7) threat-after-check: their move answers a check, a non-pawn unit of the student's that the same enemy unit attacked before the check is still winnable, and the engine's best moves it or takes the attacker; (Builder C, r6) opening-character: the openings he characterizes carry a gist (Danish, Blackmar-Diemer, Smith-Morra at 2.d4, Glek, Alekhine at 1…Nf6, keyed to the opening database's own board) — said on the move that makes the opening, the board's ply read off its FEN when no history is given; under DANYA_RAW_FIRING also on any move to move 15 while the game (its history, or the board before the move) passed through the opening's board; king-xray-flight: the king of the side to move stands on a line of an enemy queen, rook or bishop with one or two pieces between, one of them the slider's own, and a legal king step lands on another such line — read on the board after the move when the move's piece is on either line (under the raw switch also on the board before it, for the mover's king); (Builder A, lessons-none-r7) calm-threat — event begins: a quiet move (no capture, no check) newly aims the moved piece at an empty or enemy-held square next to the other king, and the engine's read gains the mover no more than 30cp (claim habit:calm-threat:begins) (Builder C, bc8) careful-reply adds hit-back-don't-run: the hit unit is not a pawn, the engine's best reply leaves it and itself captures or hits a piece of theirs, and every move of the hit unit is 150cp+ worse (a bound from the last listed line when none is listed); toothless never, and autopilot not under 100cp, on a move masters play in 1 of 20 or more of 200+ games (respectedMasterMove). Book compare (work-b29): on any master count (the 200-game bar is a WHEN decision for the fit; the count rides on the moment), the move played at least twice as often as the next master move (5%+), or the usual move played at least twice as often as it.
+It said: nothing: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mhabitMoments · Dj_hLEdDpAg#11 · Calls White's e5 a weird move.
+[31m[1mAssertionError[22m[39m: scripts/danya-gold/fires-b3-match.json: habitMoments did not say "exd5 is the usual move here (97% of master games); e5 is played in 1%, acceptable but less common." on r1bqkbnr/pp2pppp/2n5/2pp4/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 4 (e5).
+Its firing rule: The student's own move from move 8: think-budget 'complex' (three equal moves, both sides' captures loaded) and 'only' (one move 60cp clear, quiet or not) never on a board where the eval reader's choice speaks; 'won-many' when winning by 3+ with four moves within a pawn; won-not-simple; clock reads once a game per kind from the game's clocks (the student low: under an eighth of the base, max two minutes, whoever moved; the opponent low when they moved; they play fast: their moves at most 0.6 of the student's over the last five each — or over the whole game once the student is under half the base — and the student a tenth of the base behind; both burning; they burned: their last move a minute and a tenth of what they had, or their last two together; an instant reply from move 6; fast while short; a long game: base 15 minutes+, from move 8, the student over half the base left, never beside a hurry read (they play fast, both burning, a low clock, fast while short); a rating gap of 150+); the centre locked early; club practice in book. Round 4 (games 6–10 habits, no say-once rule yet): attacked-not-threat (student's move, nothing of theirs loose after it, an enemy piece hits a unit the move did not run from or guard more); undefended (student's move: a slider x-rays an undefended enemy piece through the moved piece or from it; else on the board the student moves on, an undefended enemy piece a student move hits — the engine's best first, any other landing safe — with the home bishop that cuts off a corner rook); threat-ignored (a unit of the mover's is winnable and the engine's best leaves it attacked, with its counter-threat); pawn-storm-calm (their pawn push on the student's castled wing, within four ranks of the king, engine has the student at −50 or better, no mate); question-automatic (the mover plays the engine's best, not a capture, and a capture among the lines is 40cp+ worse); autopilot (the move is not the best and costs 40–700cp); left-loose (the moved piece guarded a unit the other side now wins); escape-squares (the student's attacked piece moves to a safe square while some of its squares lose it); queen-hunted (a pawn or minor newly hits the other queen on c3–f6, with its safe squares); convert-pawns (the student 3+ points of material and 3 pawns up on the engine: a pawn move played near best, or one within 40cp of best and no worse than the move played); push-drawback (a pawn beside the mover's castled king moves, a square it guarded loses every pawn guard and an enemy piece eyes it); tempo-not-best (a non-capturing check or kick among the lines 25cp+ below the mover's best, or 75cp+ below the reply's best); check-answer (two habits, side by side: name the threat — a check that can be blocked, the blocks listed; and weigh every answer — a block 100cp+ worse than the best answer, or the answer played among those within 30cp); blocks-own-piece (the move takes the last square from a bishop at home); careful-reply (the move newly hits a winnable unit and a reply 75cp+ below the best exists); castle-pick (after the move the side to move keeps both castling rights at home and the engine's best clears one wing); win-objective (the student plays the engine's best quiet piece move from move 12, winning by 3+, hitting units of theirs). Games 21–25 (gaps-r5): open-centre adds why castling early matters; convert-pawns adds that a new queen mates faster than the rooks when the lead is 9+ and the student has a rook; undefended names the double attack when the move that hits the loose piece gives check; clock reads clock-behind (the student's clock under half the opponent's and under a quarter of the base, not yet low), clock-they-short (the opponent under 30% of the base and at most 80% of the student's time, not yet low) and game-frame (the game's first move: time control and the opponent's rating). Games 26–30 (gaps-r6): retreat-or-trade — a pawn push (not a capture, no check) hits a minor that has a capture of an equal or bigger piece, and the engine's best reply is a retreat of that minor no worse than the trade (the kick); or a minor hit by a pawn steps back, within 30cp of best, with such a trade legal (the retreat); knight-not-rim — a knight leaves b1/g1/b8/g8 for a square off the rim, within 50cp of best, while its usual c/f square holds its own piece and the rim square was open; threat-ignored says a pawn may go when the grabber's king is off its back rank with no castling and the mover's queen on; centre-piece adds their king on the d/e file with castling gone; castle-pick adds that long castling's extra move is not the argument.; (Builder C, r5) the undefended x-ray: after either side's move, a slider of the student's lined up on an unguarded enemy piece through one unit of the student's (a pawn included), standing, not only through the piece that moved; (Builder B, r7) threat-after-check: their move answers a check, a non-pawn unit of the student's that the same enemy unit attacked before the check is still winnable, and the engine's best moves it or takes the attacker; (Builder C, r6) opening-character: the openings he characterizes carry a gist (Danish, Blackmar-Diemer, Smith-Morra at 2.d4, Glek, Alekhine at 1…Nf6, keyed to the opening database's own board) — said on the move that makes the opening, the board's ply read off its FEN when no history is given; under DANYA_RAW_FIRING also on any move to move 15 while the game (its history, or the board before the move) passed through the opening's board; king-xray-flight: the king of the side to move stands on a line of an enemy queen, rook or bishop with one or two pieces between, one of them the slider's own, and a legal king step lands on another such line — read on the board after the move when the move's piece is on either line (under the raw switch also on the board before it, for the mover's king); (Builder A, lessons-none-r7) calm-threat — event begins: a quiet move (no capture, no check) newly aims the moved piece at an empty or enemy-held square next to the other king, and the engine's read gains the mover no more than 30cp (claim habit:calm-threat:begins) (Builder C, bc8) careful-reply adds hit-back-don't-run: the hit unit is not a pawn, the engine's best reply leaves it and itself captures or hits a piece of theirs, and every move of the hit unit is 150cp+ worse (a bound from the last listed line when none is listed); toothless never, and autopilot not under 100cp, on a move masters play in 1 of 20 or more of 200+ games (respectedMasterMove). Book compare (work-b29): on any master count (the 200-game bar is a WHEN decision for the fit; the count rides on the moment), the move played at least twice as often as the next master move (5%+), or the usual move played at least twice as often as it.
+It said: nothing: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mplanIdeas · Dj_hLEdDpAg#59 · Calls Nbd2 a good move of that kind.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: planIdeas did not say "Nbd2 develops: as good as the engine's h3." on r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 w kq - 4 10 (Nbd2).
+Its firing rule: family-only (its builder states the condition). Games 26–30 (ending-plan): queens off and the side a piece or more up (three points, more minors), the king step toward the centre is replaced by: the king need not centralise, the extra piece and pawns do the work. Split majorities (games 26–30): pawns level (six or more a side), both queens on, and split at the c/d files one side has the queenside majority and the other the central one (on distinct files): said once a board, for the queenside side. (Builder C, r6) fianchetto-trade: their king castled short behind a g-pawn on g3/g6 with one bishop of the fianchetto colour, and a line of the side within 50cp of its best captures that bishop with a piece of the side in its first eight plies: the squares of that colour round the king are weak. fianchetto-attack and the storm are vetoed when the engine has the side half a pawn worse (fianchetto-attack: also when the side to move's castling-long line leaves it half a pawn worse); a storm half a pawn down is said as a hope; the standing is the line the side TO MOVE picks.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mwhyNotMove · Dj_hLEdDpAg#93 · Bishop a3 is still an option to consider.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: whyNotMove did not say "a3 doesn't work: you play Bxa3 — you win a pawn." on r3k2r/p3bppp/2q1p3/1p1pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 w kq - 0 14 (a3).
+Its firing rule: Every weighed try (engine ranks, the eye's picks at the rating, the moves weighed for what they do, captures and checks, and a home minor's other squares in the opening) with a REQUIRED candidateWhy (equal / tempting / close / natural) and a board reason; less-central (same minor, 1-60cp worse, further from the centre) and can-wait (a piece try that hits a piece, met by a retreat that hits nothing, 1-60cp).; (Builder C, r5) a rook or queen check within two squares of their king that their cheapest capture wins by two points or more (check-taken, read even with no engine line); a home bishop whose every quiet developing move fails (covered by a piece that wins it, taking a home minor's square, or hit at once by a minor whose capture leaves only a pawn to take back), two or more named (home-squares) (Builder C, bc8) opens-king-file on a try the engine rates lower or the move played only when the engine's line after it puts a rook or queen of the other side on that file within four of their moves, the king still on it, and the reply is named; on the engine's own best the empty file stays the standing cost.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mlineTactics · Dj_hLEdDpAg#160 · White's Kg2 loses immediately; the opponent does not even take the knight.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: lineTactics did not say "Kg2 walks into …Nh4+, which forks their king on g2 and their pawn on f3, and the pawn on f3 falls." on 1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 w - - 3 23 (Kg2).
+Its firing rule: Fires on the move played, the board's best line, a weighed try (read on the board before the move) or a board one or two plies inside one of the two best tries. A shot is said only when the board before did not already hold the same striking move, motif and targets. A try's refuting shot only when the try costs TRY_STAKES_CP (100) or more against the best; a try's own shot only when the try is within 30 of the best and the shot wins material or mates. Every try fact carries a candidateWhy (tempting, equal, close, natural). Trapped: trappedPiece.trappedAt calls it trapped, or it has no safe square (queenNet.pieceSafeSquares) and a cheaper unit hits it; never on a check; and the line takes it. Hunted: a queen the move hits with one or two safe squares left (queenNet.pieceCornered), first move of a line only. Tempo: a try within 30 of the best that hits a rook, queen or loose piece the reply moves. New x-ray (positionReadingService.findXrays ready): only when an engine line moves the front piece within three moves. Guarded capture: a bigger unit takes a smaller one and the king is kept off or a taker would lose two points. Shot stopped: the move's own piece stops a pin to the king or queen, or a fork whose line wins two when passing costs STOP_STAKES_CP (150); never a plain capture or the attacked piece simply moving away.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mhabitMoments · Dj_hLEdDpAg#231 · Says dxc5 is often not that scary in these positions.
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mhabitMoments · Dj_hLEdDpAg#225 · dxc5 is almost never scary in these positions, though Black should not have allowed it.
+[31m[1mAssertionError[22m[39m: scripts/danya-gold/fires-b3-match.json: habitMoments did not say "dxc5 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced." on r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9 (dxc5).
+Its firing rule: The student's own move from move 8: think-budget 'complex' (three equal moves, both sides' captures loaded) and 'only' (one move 60cp clear, quiet or not) never on a board where the eval reader's choice speaks; 'won-many' when winning by 3+ with four moves within a pawn; won-not-simple; clock reads once a game per kind from the game's clocks (the student low: under an eighth of the base, max two minutes, whoever moved; the opponent low when they moved; they play fast: their moves at most 0.6 of the student's over the last five each — or over the whole game once the student is under half the base — and the student a tenth of the base behind; both burning; they burned: their last move a minute and a tenth of what they had, or their last two together; an instant reply from move 6; fast while short; a long game: base 15 minutes+, from move 8, the student over half the base left, never beside a hurry read (they play fast, both burning, a low clock, fast while short); a rating gap of 150+); the centre locked early; club practice in book. Round 4 (games 6–10 habits, no say-once rule yet): attacked-not-threat (student's move, nothing of theirs loose after it, an enemy piece hits a unit the move did not run from or guard more); undefended (student's move: a slider x-rays an undefended enemy piece through the moved piece or from it; else on the board the student moves on, an undefended enemy piece a student move hits — the engine's best first, any other landing safe — with the home bishop that cuts off a corner rook); threat-ignored (a unit of the mover's is winnable and the engine's best leaves it attacked, with its counter-threat); pawn-storm-calm (their pawn push on the student's castled wing, within four ranks of the king, engine has the student at −50 or better, no mate); question-automatic (the mover plays the engine's best, not a capture, and a capture among the lines is 40cp+ worse); autopilot (the move is not the best and costs 40–700cp); left-loose (the moved piece guarded a unit the other side now wins); escape-squares (the student's attacked piece moves to a safe square while some of its squares lose it); queen-hunted (a pawn or minor newly hits the other queen on c3–f6, with its safe squares); convert-pawns (the student 3+ points of material and 3 pawns up on the engine: a pawn move played near best, or one within 40cp of best and no worse than the move played); push-drawback (a pawn beside the mover's castled king moves, a square it guarded loses every pawn guard and an enemy piece eyes it); tempo-not-best (a non-capturing check or kick among the lines 25cp+ below the mover's best, or 75cp+ below the reply's best); check-answer (two habits, side by side: name the threat — a check that can be blocked, the blocks listed; and weigh every answer — a block 100cp+ worse than the best answer, or the answer played among those within 30cp); blocks-own-piece (the move takes the last square from a bishop at home); careful-reply (the move newly hits a winnable unit and a reply 75cp+ below the best exists); castle-pick (after the move the side to move keeps both castling rights at home and the engine's best clears one wing); win-objective (the student plays the engine's best quiet piece move from move 12, winning by 3+, hitting units of theirs). Games 21–25 (gaps-r5): open-centre adds why castling early matters; convert-pawns adds that a new queen mates faster than the rooks when the lead is 9+ and the student has a rook; undefended names the double attack when the move that hits the loose piece gives check; clock reads clock-behind (the student's clock under half the opponent's and under a quarter of the base, not yet low), clock-they-short (the opponent under 30% of the base and at most 80% of the student's time, not yet low) and game-frame (the game's first move: time control and the opponent's rating). Games 26–30 (gaps-r6): retreat-or-trade — a pawn push (not a capture, no check) hits a minor that has a capture of an equal or bigger piece, and the engine's best reply is a retreat of that minor no worse than the trade (the kick); or a minor hit by a pawn steps back, within 30cp of best, with such a trade legal (the retreat); knight-not-rim — a knight leaves b1/g1/b8/g8 for a square off the rim, within 50cp of best, while its usual c/f square holds its own piece and the rim square was open; threat-ignored says a pawn may go when the grabber's king is off its back rank with no castling and the mover's queen on; centre-piece adds their king on the d/e file with castling gone; castle-pick adds that long castling's extra move is not the argument.; (Builder C, r5) the undefended x-ray: after either side's move, a slider of the student's lined up on an unguarded enemy piece through one unit of the student's (a pawn included), standing, not only through the piece that moved; (Builder B, r7) threat-after-check: their move answers a check, a non-pawn unit of the student's that the same enemy unit attacked before the check is still winnable, and the engine's best moves it or takes the attacker; (Builder C, r6) opening-character: the openings he characterizes carry a gist (Danish, Blackmar-Diemer, Smith-Morra at 2.d4, Glek, Alekhine at 1…Nf6, keyed to the opening database's own board) — said on the move that makes the opening, the board's ply read off its FEN when no history is given; under DANYA_RAW_FIRING also on any move to move 15 while the game (its history, or the board before the move) passed through the opening's board; king-xray-flight: the king of the side to move stands on a line of an enemy queen, rook or bishop with one or two pieces between, one of them the slider's own, and a legal king step lands on another such line — read on the board after the move when the move's piece is on either line (under the raw switch also on the board before it, for the mover's king); (Builder A, lessons-none-r7) calm-threat — event begins: a quiet move (no capture, no check) newly aims the moved piece at an empty or enemy-held square next to the other king, and the engine's read gains the mover no more than 30cp (claim habit:calm-threat:begins) (Builder C, bc8) careful-reply adds hit-back-don't-run: the hit unit is not a pawn, the engine's best reply leaves it and itself captures or hits a piece of theirs, and every move of the hit unit is 150cp+ worse (a bound from the last listed line when none is listed); toothless never, and autopilot not under 100cp, on a move masters play in 1 of 20 or more of 200+ games (respectedMasterMove). Book compare (work-b29): on any master count (the 200-game bar is a WHEN decision for the fit; the count rides on the moment), the move played at least twice as often as the next master move (5%+), or the usual move played at least twice as often as it.
+It said: nothing: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mevalWords · HvrXmUORIcQ#12 · Nf6 completes his development.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: evalWords did not say "…Nf6 brings out your knight, and it is the natural, best move here." on rnbq1bnr/ppp1kppp/4p3/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R b KQ - 2 4 (Nf6).
+Its firing rule: Engine reads on the board: the grade of the move; "the choice hardly mattered" only when two or more moves sit within 0.04 expected score AND they are a real choice (a capture or castling against a quiet move, a lever among three or more, which unit takes back, where a hit piece goes, or the mover clearly ahead with two pieces that keep it) and the board is not loaded below a decided score; sound master roads (three or more masters' moves within half a pawn) in book; what the best line comes to (a piece's worth or more), a line that goes dry, what the trades hand over. (Builder C, bc8) 'practical' is not said under 100cp on a move masters play in 1 of 20 or more of 200+ games here.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mopeningEquivalence · Dj_hLEdDpAg#14 · If Black plays e6 here, White's d4 turns it into a French.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: openingEquivalence did not say "After your move, d4 would transpose into the French Defense." on r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4 (e6).
+Its firing rule: family-only (its builder states the condition)
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mallowedClause · 475QvJRimkI#148 · ...Nf8 loses to Nd6+
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: allowedClause did not say "It lets you play Nd6+, winning a queen for a knight." on 4k3/ppqnnNrp/2p1Q1p1/4P3/1P6/2PB1R2/P5P1/7K b - - 0 30 (Nf8).
+Its firing rule: family-only (its builder states the condition)
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mlineTactics · 475QvJRimkI#156 · Rd7 allows ...Qc1+ checks; Qxd7 gives none and ends it
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: lineTactics did not say "Rxd7 walks into …Qc1+, which forks your king on h1 and your pawn on c3." on 5k2/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/Pq4P1/3R3K w - - 5 35 (Rxd7).
+Its firing rule: Fires on the move played, the board's best line, a weighed try (read on the board before the move) or a board one or two plies inside one of the two best tries. A shot is said only when the board before did not already hold the same striking move, motif and targets. A try's refuting shot only when the try costs TRY_STAKES_CP (100) or more against the best; a try's own shot only when the try is within 30 of the best and the shot wins material or mates. Every try fact carries a candidateWhy (tempting, equal, close, natural). Trapped: trappedPiece.trappedAt calls it trapped, or it has no safe square (queenNet.pieceSafeSquares) and a cheaper unit hits it; never on a check; and the line takes it. Hunted: a queen the move hits with one or two safe squares left (queenNet.pieceCornered), first move of a line only. Tempo: a try within 30 of the best that hits a rook, queen or loose piece the reply moves. New x-ray (positionReadingService.findXrays ready): only when an engine line moves the front piece within three moves. Guarded capture: a bigger unit takes a smaller one and the king is kept off or a taker would lose two points. Shot stopped: the move's own piece stops a pin to the king or queen, or a fork whose line wins two when passing costs STOP_STAKES_CP (150); never a plain capture or the attacked piece simply moving away.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mtryLines · 475QvJRimkI#135 · After Rxf6, Nd6+ and Rxf6, taking with ...Nxf6 allows mate
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: tryLines did not say "If …Bxf6 Nd6+ …Kd8 Rxf6, taking back with …Nxf6 walks into Nf7, mate." on 2k1r3/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K w - - 2 24 (Rxf6).
+Its firing rule: family-only for its other reads; (Builder C, r5) recapture-loses reads the line's first reply OR their capture one exchange later, and the punish may be a discovered check that wins the recapturer against every king reply, or a pawn grab every recapture of which walks into that check; the move played is read on the board it made when it costs half a pawn or more (Builder C, bc8) harmless-hole: a pawn try the engine plays (or within 20cp of it), the mover winning (3+ pawns), leaves a square on a next file behind it that a pawn of the mover's covered before and none can cover after, empty, and a knight or bishop of theirs can step onto it now — said as a detail that does not matter. (Builder b19, r4) trades-level: the line opens with three or more captures in a row that leave the material count where it was. (Builder b19, r5) compare — the comparison computer, two candidate moves on one board both read: mate — the move played runs into a forced mate in four or fewer while another move goes on, naming the line that gives up the mover's queen when one within a pawn of the best non-mated move does (net material down five or more); equal — move ≤ 12, two to four non-pawn, non-king, non-capturing moves of two or more piece kinds within 20cp of the best; blocks-line — a pawn try onto a square of an enemy bishop's or queen's diagonal, open from the slider to it, that ran on (through empty squares or the mover's own units) to a square next to the mover's king at least two steps past it; keeps-lead — a capture try answered at once by a capture after which the side already a piece or more ahead is exactly as far ahead; trapped — at the line's quiet board, a piece (not pawn or king) in the other half with no square where the exchange count does not lose it, and the other side either takes it now with a gain of two or more or has a safe move that newly hits it and wins it, every escape still lost; compare max-back — the mover three or more points down with a piece hit by a pawn, and over every move read the most its line wins back at the quiet end is one or two pawns; trapped is read on every board of the line up to its quiet end, the first newly trapped piece said; guarded-square — the try puts a piece (not a pawn or king) on a square, a different enemy bishop, rook or queen two or more squares away takes it at once, and the try costs a pawn or more against the best: the guard is named; (Builder b1, r6) nearly-trapped — within the line's first six boards (or to its quiet end), a knight, bishop or queen newly hit by the move just played, with exactly one square it can go to without being lost by the exchange count, that square not the capture of the hitter, and with more than one such square the board before; count — a capture try whose target is defended twice or more and at least as often as it is attacked, the capture not winning it by the exchange count (said as the capture that does not win it), and at the end of the try's leading capture run, the unit standing there attacked and defended the same number of times (two or more); hits on a pawn try also names the piece of the mover's the step opens onto an enemy piece (not a pawn or king) it did not hit before; run-ends-up — a capture try opening a run of three or more captures after which the mover is three or more points up.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mhabitMoments · Dj_hLEdDpAg#145 · No need to rush with Qb6; the classy move is Rb3, which removes all doubt.
+[31m[1mAssertionError[22m[39m: scripts/danya-gold/fires-b3-match.json: habitMoments did not say "You are well ahead, and Qb6, Rb3, Qb7, Ba5 and Nh4 all keep it: pick the safest, simplest one rather than calculating the sharpest." on 1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21 (Qb6).
+Its firing rule: The student's own move from move 8: think-budget 'complex' (three equal moves, both sides' captures loaded) and 'only' (one move 60cp clear, quiet or not) never on a board where the eval reader's choice speaks; 'won-many' when winning by 3+ with four moves within a pawn; won-not-simple; clock reads once a game per kind from the game's clocks (the student low: under an eighth of the base, max two minutes, whoever moved; the opponent low when they moved; they play fast: their moves at most 0.6 of the student's over the last five each — or over the whole game once the student is under half the base — and the student a tenth of the base behind; both burning; they burned: their last move a minute and a tenth of what they had, or their last two together; an instant reply from move 6; fast while short; a long game: base 15 minutes+, from move 8, the student over half the base left, never beside a hurry read (they play fast, both burning, a low clock, fast while short); a rating gap of 150+); the centre locked early; club practice in book. Round 4 (games 6–10 habits, no say-once rule yet): attacked-not-threat (student's move, nothing of theirs loose after it, an enemy piece hits a unit the move did not run from or guard more); undefended (student's move: a slider x-rays an undefended enemy piece through the moved piece or from it; else on the board the student moves on, an undefended enemy piece a student move hits — the engine's best first, any other landing safe — with the home bishop that cuts off a corner rook); threat-ignored (a unit of the mover's is winnable and the engine's best leaves it attacked, with its counter-threat); pawn-storm-calm (their pawn push on the student's castled wing, within four ranks of the king, engine has the student at −50 or better, no mate); question-automatic (the mover plays the engine's best, not a capture, and a capture among the lines is 40cp+ worse); autopilot (the move is not the best and costs 40–700cp); left-loose (the moved piece guarded a unit the other side now wins); escape-squares (the student's attacked piece moves to a safe square while some of its squares lose it); queen-hunted (a pawn or minor newly hits the other queen on c3–f6, with its safe squares); convert-pawns (the student 3+ points of material and 3 pawns up on the engine: a pawn move played near best, or one within 40cp of best and no worse than the move played); push-drawback (a pawn beside the mover's castled king moves, a square it guarded loses every pawn guard and an enemy piece eyes it); tempo-not-best (a non-capturing check or kick among the lines 25cp+ below the mover's best, or 75cp+ below the reply's best); check-answer (two habits, side by side: name the threat — a check that can be blocked, the blocks listed; and weigh every answer — a block 100cp+ worse than the best answer, or the answer played among those within 30cp); blocks-own-piece (the move takes the last square from a bishop at home); careful-reply (the move newly hits a winnable unit and a reply 75cp+ below the best exists); castle-pick (after the move the side to move keeps both castling rights at home and the engine's best clears one wing); win-objective (the student plays the engine's best quiet piece move from move 12, winning by 3+, hitting units of theirs). Games 21–25 (gaps-r5): open-centre adds why castling early matters; convert-pawns adds that a new queen mates faster than the rooks when the lead is 9+ and the student has a rook; undefended names the double attack when the move that hits the loose piece gives check; clock reads clock-behind (the student's clock under half the opponent's and under a quarter of the base, not yet low), clock-they-short (the opponent under 30% of the base and at most 80% of the student's time, not yet low) and game-frame (the game's first move: time control and the opponent's rating). Games 26–30 (gaps-r6): retreat-or-trade — a pawn push (not a capture, no check) hits a minor that has a capture of an equal or bigger piece, and the engine's best reply is a retreat of that minor no worse than the trade (the kick); or a minor hit by a pawn steps back, within 30cp of best, with such a trade legal (the retreat); knight-not-rim — a knight leaves b1/g1/b8/g8 for a square off the rim, within 50cp of best, while its usual c/f square holds its own piece and the rim square was open; threat-ignored says a pawn may go when the grabber's king is off its back rank with no castling and the mover's queen on; centre-piece adds their king on the d/e file with castling gone; castle-pick adds that long castling's extra move is not the argument.; (Builder C, r5) the undefended x-ray: after either side's move, a slider of the student's lined up on an unguarded enemy piece through one unit of the student's (a pawn included), standing, not only through the piece that moved; (Builder B, r7) threat-after-check: their move answers a check, a non-pawn unit of the student's that the same enemy unit attacked before the check is still winnable, and the engine's best moves it or takes the attacker; (Builder C, r6) opening-character: the openings he characterizes carry a gist (Danish, Blackmar-Diemer, Smith-Morra at 2.d4, Glek, Alekhine at 1…Nf6, keyed to the opening database's own board) — said on the move that makes the opening, the board's ply read off its FEN when no history is given; under DANYA_RAW_FIRING also on any move to move 15 while the game (its history, or the board before the move) passed through the opening's board; king-xray-flight: the king of the side to move stands on a line of an enemy queen, rook or bishop with one or two pieces between, one of them the slider's own, and a legal king step lands on another such line — read on the board after the move when the move's piece is on either line (under the raw switch also on the board before it, for the mover's king); (Builder A, lessons-none-r7) calm-threat — event begins: a quiet move (no capture, no check) newly aims the moved piece at an empty or enemy-held square next to the other king, and the engine's read gains the mover no more than 30cp (claim habit:calm-threat:begins) (Builder C, bc8) careful-reply adds hit-back-don't-run: the hit unit is not a pawn, the engine's best reply leaves it and itself captures or hits a piece of theirs, and every move of the hit unit is 150cp+ worse (a bound from the last listed line when none is listed); toothless never, and autopilot not under 100cp, on a move masters play in 1 of 20 or more of 200+ games (respectedMasterMove). Book compare (work-b29): on any master count (the 200-game bar is a WHEN decision for the fit; the count rides on the moment), the move played at least twice as often as the next master move (5%+), or the usual move played at least twice as often as it.
+It said: nothing: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mplanIdeas · Dj_hLEdDpAg#296 · Playing a4 instead of b3, with the idea of a6 and a5, is an interesting question.
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: planIdeas did not say "a4, then a5 hits your queen on b6: a fair plan. The engine prefers Bf4, about half a pawn better." on r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/2P1BN1P/PP1N1PP1/2RQ1RK1 w kq - 0 13 (a4).
+Its firing rule: family-only (its builder states the condition). Games 26–30 (ending-plan): queens off and the side a piece or more up (three points, more minors), the king step toward the centre is replaced by: the king need not centralise, the extra piece and pawns do the work. Split majorities (games 26–30): pawns level (six or more a side), both queens on, and split at the c/d files one side has the queenside majority and the other the central one (on distinct files): said once a board, for the queenside side. (Builder C, r6) fianchetto-trade: their king castled short behind a g-pawn on g3/g6 with one bishop of the fianchetto colour, and a line of the side within 50cp of its best captures that bishop with a piece of the side in its first eight plies: the squares of that colour round the king are weak. fianchetto-attack and the storm are vetoed when the engine has the side half a pawn worse (fianchetto-attack: also when the side to move's castling-long line leaves it half a pawn worse); a storm half a pawn down is said as a hope; the standing is the line the side TO MOVE picks.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mtryLines · 475QvJRimkI#63 · If ...Nh5, queen retreats to h3 eyeing d7
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: tryLines did not say "After Qf2 …Nhf6 Qg3 …Be7 Qh3, the queen is on h3, where it hits their knight on d7." on 2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 10 15 (Nh5).
+Its firing rule: family-only for its other reads; (Builder C, r5) recapture-loses reads the line's first reply OR their capture one exchange later, and the punish may be a discovered check that wins the recapturer against every king reply, or a pawn grab every recapture of which walks into that check; the move played is read on the board it made when it costs half a pawn or more (Builder C, bc8) harmless-hole: a pawn try the engine plays (or within 20cp of it), the mover winning (3+ pawns), leaves a square on a next file behind it that a pawn of the mover's covered before and none can cover after, empty, and a knight or bishop of theirs can step onto it now — said as a detail that does not matter. (Builder b19, r4) trades-level: the line opens with three or more captures in a row that leave the material count where it was. (Builder b19, r5) compare — the comparison computer, two candidate moves on one board both read: mate — the move played runs into a forced mate in four or fewer while another move goes on, naming the line that gives up the mover's queen when one within a pawn of the best non-mated move does (net material down five or more); equal — move ≤ 12, two to four non-pawn, non-king, non-capturing moves of two or more piece kinds within 20cp of the best; blocks-line — a pawn try onto a square of an enemy bishop's or queen's diagonal, open from the slider to it, that ran on (through empty squares or the mover's own units) to a square next to the mover's king at least two steps past it; keeps-lead — a capture try answered at once by a capture after which the side already a piece or more ahead is exactly as far ahead; trapped — at the line's quiet board, a piece (not pawn or king) in the other half with no square where the exchange count does not lose it, and the other side either takes it now with a gain of two or more or has a safe move that newly hits it and wins it, every escape still lost; compare max-back — the mover three or more points down with a piece hit by a pawn, and over every move read the most its line wins back at the quiet end is one or two pawns; trapped is read on every board of the line up to its quiet end, the first newly trapped piece said; guarded-square — the try puts a piece (not a pawn or king) on a square, a different enemy bishop, rook or queen two or more squares away takes it at once, and the try costs a pawn or more against the best: the guard is named; (Builder b1, r6) nearly-trapped — within the line's first six boards (or to its quiet end), a knight, bishop or queen newly hit by the move just played, with exactly one square it can go to without being lost by the exchange count, that square not the capture of the hitter, and with more than one such square the board before; count — a capture try whose target is defended twice or more and at least as often as it is attacked, the capture not winning it by the exchange count (said as the capture that does not win it), and at the end of the try's leading capture run, the unit standing there attacked and defended the same number of times (two or more); hits on a pawn try also names the piece of the mover's the step opens onto an enemy piece (not a pawn or king) it did not hit before; run-ends-up — a capture try opening a run of three or more captures after which the mover is three or more points up.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mtryLines · 1671V8LrEwk#28 · Bb6 retreat lets the other knight reach d5 with activity
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: tryLines did not say "After …Bc5 Nde4 …d6 b4 …Bb6 Nd5, the knight is on d5, where it hits your bishop on b6 and eyes e7, a hole no pawn can cover." on r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11 (d5).
+Its firing rule: family-only for its other reads; (Builder C, r5) recapture-loses reads the line's first reply OR their capture one exchange later, and the punish may be a discovered check that wins the recapturer against every king reply, or a pawn grab every recapture of which walks into that check; the move played is read on the board it made when it costs half a pawn or more (Builder C, bc8) harmless-hole: a pawn try the engine plays (or within 20cp of it), the mover winning (3+ pawns), leaves a square on a next file behind it that a pawn of the mover's covered before and none can cover after, empty, and a knight or bishop of theirs can step onto it now — said as a detail that does not matter. (Builder b19, r4) trades-level: the line opens with three or more captures in a row that leave the material count where it was. (Builder b19, r5) compare — the comparison computer, two candidate moves on one board both read: mate — the move played runs into a forced mate in four or fewer while another move goes on, naming the line that gives up the mover's queen when one within a pawn of the best non-mated move does (net material down five or more); equal — move ≤ 12, two to four non-pawn, non-king, non-capturing moves of two or more piece kinds within 20cp of the best; blocks-line — a pawn try onto a square of an enemy bishop's or queen's diagonal, open from the slider to it, that ran on (through empty squares or the mover's own units) to a square next to the mover's king at least two steps past it; keeps-lead — a capture try answered at once by a capture after which the side already a piece or more ahead is exactly as far ahead; trapped — at the line's quiet board, a piece (not pawn or king) in the other half with no square where the exchange count does not lose it, and the other side either takes it now with a gain of two or more or has a safe move that newly hits it and wins it, every escape still lost; compare max-back — the mover three or more points down with a piece hit by a pawn, and over every move read the most its line wins back at the quiet end is one or two pawns; trapped is read on every board of the line up to its quiet end, the first newly trapped piece said; guarded-square — the try puts a piece (not a pawn or king) on a square, a different enemy bishop, rook or queen two or more squares away takes it at once, and the try costs a pawn or more against the best: the guard is named; (Builder b1, r6) nearly-trapped — within the line's first six boards (or to its quiet end), a knight, bishop or queen newly hit by the move just played, with exactly one square it can go to without being lost by the exchange count, that square not the capture of the hitter, and with more than one such square the board before; count — a capture try whose target is defended twice or more and at least as often as it is attacked, the capture not winning it by the exchange count (said as the capture that does not win it), and at the end of the try's leading capture run, the unit standing there attacked and defended the same number of times (two or more); hits on a pawn try also names the piece of the mover's the step opens onto an enemy piece (not a pawn or king) it did not hit before; run-ends-up — a capture try opening a run of three or more captures after which the mover is three or more points up.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/53]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/danyaGoldFires.test.ts[2m > [22mhis ideas fire on their own boards[2m > [22mtryLines · 475QvJRimkI#200 · Black's dream: ...g5, ...h5, ...h4
+[31m[1mAssertionError[22m: scripts/danya-gold/fires-b3-match.json: tryLines did not say "The plan on this board, starting with …Nxe7 Qe6 …b5 Qxe7 …bxc4 Bxc4 …Qd8: their hope is a pawn storm at your king on h1: …h5, …g5 and …h4." on 2k2rn1/ppqnB2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K b - - 0 22 (g5).
+Its firing rule: family-only for its other reads; (Builder C, r5) recapture-loses reads the line's first reply OR their capture one exchange later, and the punish may be a discovered check that wins the recapturer against every king reply, or a pawn grab every recapture of which walks into that check; the move played is read on the board it made when it costs half a pawn or more (Builder C, bc8) harmless-hole: a pawn try the engine plays (or within 20cp of it), the mover winning (3+ pawns), leaves a square on a next file behind it that a pawn of the mover's covered before and none can cover after, empty, and a knight or bishop of theirs can step onto it now — said as a detail that does not matter. (Builder b19, r4) trades-level: the line opens with three or more captures in a row that leave the material count where it was. (Builder b19, r5) compare — the comparison computer, two candidate moves on one board both read: mate — the move played runs into a forced mate in four or fewer while another move goes on, naming the line that gives up the mover's queen when one within a pawn of the best non-mated move does (net material down five or more); equal — move ≤ 12, two to four non-pawn, non-king, non-capturing moves of two or more piece kinds within 20cp of the best; blocks-line — a pawn try onto a square of an enemy bishop's or queen's diagonal, open from the slider to it, that ran on (through empty squares or the mover's own units) to a square next to the mover's king at least two steps past it; keeps-lead — a capture try answered at once by a capture after which the side already a piece or more ahead is exactly as far ahead; trapped — at the line's quiet board, a piece (not pawn or king) in the other half with no square where the exchange count does not lose it, and the other side either takes it now with a gain of two or more or has a safe move that newly hits it and wins it, every escape still lost; compare max-back — the mover three or more points down with a piece hit by a pawn, and over every move read the most its line wins back at the quiet end is one or two pawns; trapped is read on every board of the line up to its quiet end, the first newly trapped piece said; guarded-square — the try puts a piece (not a pawn or king) on a square, a different enemy bishop, rook or queen two or more squares away takes it at once, and the try costs a pawn or more against the best: the guard is named; (Builder b1, r6) nearly-trapped — within the line's first six boards (or to its quiet end), a knight, bishop or queen newly hit by the move just played, with exactly one square it can go to without being lost by the exchange count, that square not the capture of the hitter, and with more than one such square the board before; count — a capture try whose target is defended twice or more and at least as often as it is attacked, the capture not winning it by the exchange count (said as the capture that does not win it), and at the end of the try's leading capture run, the unit standing there attacked and defended the same number of times (two or more); hits on a pawn try also names the piece of the mover's the step opens onto an enemy piece (not a pawn or king) it did not hit before; run-ends-up — a capture try opening a run of three or more captures after which the mover is three or more points up.
+It said: nothing: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/danyaGoldFires.test.ts:[2m56:233[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/53]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m53 failed[39m[22m[2m | [22m[1m[32m239 passed[39m[22m[90m (292)[39m
+[2m   Start at [22m 23:18:35
+[2m   Duration [22m 1539.81s[2m (transform 8.63s, setup 127ms, import 10.66s, tests 1528.37s, environment 364ms)[22m
+

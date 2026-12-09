@@ -2,3 +2,6 @@ r6 exit 1
 r7 exit 1
 r1 exit 1
 r5 exit 1
+r4 exit 1
+r3 exit 1
+r2 exit 1
