@@ -24,6 +24,13 @@ if os.path.exists(pp):
 verify = {}
 for vp in glob.glob(f'{ROOT}/audit-reports/danya-verify-*.json'):
     verify.update({e['id']: e['label'] for e in json.load(open(vp))})
+# A WRONG BOARD IS NOT CLOSED (David 2026-12-09: "102 wrong boards need to be resolved. I won't accept
+# that as a road block"): a board-doubt row or label stays OPEN until the re-boarding found his board
+# (then it is a build target, open until built) or proved his claim false on every candidate board /
+# not about a board (audit-reports/danya-reboard-*.json).
+reboard = {}
+for rp in glob.glob(f'{ROOT}/audit-reports/danya-reboard-[ab].json'):
+    for e in json.load(open(rp)): reboard[e['id']] = e['verdict']
 out = {}; tot = collections.Counter()
 for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
     rn = jp.split('-')[-1][:-5]
@@ -47,6 +54,9 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
                 elif verify.get(i, '').startswith('partial'): st = 'OPEN (built: says only part)'
                 elif verify.get(i) == 'none': st = 'OPEN (built: says something else)'
                 else: st = 'OPEN (built: not yet verified)'
+            elif rows[i][0] == 'board-doubt':
+                v = reboard.get(i)
+                st = 'closed (re-boarded: claim false / not a board idea)' if v in ('false', 'not-on-board') else 'OPEN (re-boarded: build on his board)' if v == 'reboarded' else 'OPEN (wrong board, not yet resolved)'
             else: st = 'status:' + rows[i][0]
             if st == 'status:not-built': st = 'OPEN (row says not built)'
             if st.startswith('OPEN'): opn.append(i)
@@ -62,7 +72,11 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
             lab = blabels[i]
             if lab == 'none': c['OPEN board'] += 1; opn.append(i)
             elif lab.startswith('partial:'): c['OPEN board (partly said: strengthen)'] += 1; opn.append(i)
-            elif lab in ('board-doubt', 'not-chess'): c['label:' + lab] += 1
+            elif lab == 'board-doubt':
+                v = reboard.get(i)
+                if v in ('false', 'not-on-board'): c['closed (re-boarded: claim false / not a board idea)'] += 1
+                else: c['OPEN (wrong board, not yet resolved)' if v != 'reboarded' else 'OPEN (re-boarded: build on his board)'] += 1; opn.append(i)
+            elif lab == 'not-chess': c['label:' + lab] += 1
             else: c['said (labelled)'] += 1
         elif g in ('exact', 'match'): c['OPEN (word-graded ' + g + ', not labelled)'] += 1; opn.append(i)
         elif g == 'partial': c['OPEN board (partial, unlabelled)'] += 1; opn.append(i)
