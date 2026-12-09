@@ -54,5 +54,17 @@
     "student": "w",
     "computer": "tryLines",
     "claim": "opens the line for your bishop on e3 to hit their knight on b6"
+  },
+  {
+    "video": "Nd2NeAbF3k8",
+    "id": "Nd2NeAbF3k8#139",
+    "idea": "Both recaptures are obviously winning; neither is winning while the other is not.",
+    "fen": "r2br1k1/1p3ppp/n7/pB1NP3/8/P4b2/1P3BPP/2RR2K1 w - - 0 22",
+    "san": "Bxf3",
+    "student": "w",
+    "computer": "engineJudgements",
+    "claim": "gxf3 and Bxe8 both win",
+    "readFen": "r2br1k1/1p3ppp/n7/pB1NP3/4b3/P4N2/1P3BPP/2RR2K1 b - - 6 21",
+    "note": "The gold fen is the board after …Bxf3 (game ply 42); read from the board before it, the choice judged on the board after."
   }
 ]

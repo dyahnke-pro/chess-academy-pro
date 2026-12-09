@@ -6641,6 +6641,10 @@ export function renderEngineJudgement(j: import('./engineJudgements').EngineJudg
         `There are many good moves in this position: ${list} all keep ${who(j.side)} clearly ahead.`,
         `${Who(j.side)} have many good moves here: ${list} all keep ${who(j.side) === 'you' ? 'you' : 'them'} clearly better.`,
       ], k);
+      if (j.verdict === 'both-captures') return rotateStem([
+        `${j.moves[0]} and ${j.moves[1]} both win: neither capture is winning while the other is not.`,
+        `Either capture does it: ${j.moves[0]} and ${j.moves[1]} both win, and neither is winning while the other is not.`,
+      ], k);
       if (j.verdict === 'dicey') return rotateStem([
         `${Who(j.side)} are in a dicey spot, though it is still only something for ${j.side === student ? 'them' : 'you'}: only ${j.moves[0]} keeps it close.`,
         `It is dicey for ${who(j.side)}: ${j.moves[0]} is the one move that keeps it close, though it is still only something for ${j.side === student ? 'them' : 'you'}.`,
