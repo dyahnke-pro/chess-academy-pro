@@ -33,7 +33,7 @@
   "idea": "Bh6 is the best move and it is winning.",
   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
   "san": "Bh6",
-  "why": "His winning Bh6 is a later White move; on the packet board …Bh6 is Black's, −6.94 at depth 18."
+  "why": "His winning Bh6 is a later White move; on the packet board …Bh6 is Black's, −6.94 at depth 18. Engine check: On the packet board ...Bh6 is -6.89 vs Bf5 -0.36 (confirmed), but the why itself says his Bh6 is a later White move on a board not carried; the board where he said it decides it."
  },
  {
   "id": "3nyxVHwDCTY#480",
@@ -42,6 +42,42 @@
   "idea": "Bh3 is played with simple tactics to trade off the bishops.",
   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
   "san": "Bh3",
-  "why": "His Bh3 trading bishops is a later move; on the packet board …Bh3 is −5.77 at depth 18 (Bxh3 wins it)."
+  "why": "His Bh3 trading bishops is a later move; on the packet board …Bh3 is −5.77 at depth 18 (Bxh3 wins it). Engine check: On the packet board ...Bh3 -6.03 vs Bf5 -0.28 (confirmed), but by the why's own account his Bh3 is on a later board not in the packet; that board decides it."
+ },
+ {
+  "id": "Dj_hLEdDpAg#147",
+  "file": "audit-reports/danya-work-match-rest.json",
+  "round": "r5",
+  "idea": "Black might not need to win d4; Rb8 and Rb1 could let the problems solve themselves.",
+  "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+  "san": "Rb1",
+  "why": "Board unclear — the packet board is a move off or the wrong side to move. Engine check: Packet board is White-to-move; with Black to move at d18: Rb1 -1.22 (throws the win) but Rfb8 +5.18 is the engine's FIRST move (Qb6 +5.30 in another run). His 'Rb8' half is right: Black need not win d4. The why drops Rb8."
+ },
+ {
+  "id": "25w0mYsx_Lk#119",
+  "file": "audit-reports/danya-work-match-rest.json",
+  "round": "r4",
+  "idea": "Qh7 is just checking, and White needs to look at the whole board.",
+  "fen": "7k/p4qR1/1p3P1b/4rQ1P/8/2P5/6P1/6K1 w - - 0 36",
+  "san": "Qh7#",
+  "why": "Board unclear — the packet board is a move off or the wrong side to move. Engine check: Qh7 is mate here (#1, confirmed), so 'just checking' is false on this board; whether his remark belongs to another board/move would be decided by finding his board in the video."
+ },
+ {
+  "id": "358seoKegqA#246",
+  "file": "audit-reports/danya-work-match-rest.json",
+  "round": "r4",
+  "idea": "Rc1 and Ra2 do not work here.",
+  "fen": "8/K2k2p1/1P5p/8/2R3P1/pr6/8/8 w - - 5 63",
+  "san": "Rc1",
+  "why": "Board unclear — the packet board is a move off or the wrong side to move. Engine check: d18: all moves 0.00 (Rc1 0.00, Rc7+ 0.00); Ra2 is not legal for White here. If he meant 'does not win', he is right (nothing wins); if 'loses', he is wrong. His sense decides it."
+ },
+ {
+  "id": "358seoKegqA#308",
+  "file": "audit-reports/danya-work-match-rest.json",
+  "round": "r4",
+  "idea": "He says he is defending very well with Qd2.",
+  "fen": "3rbrk1/pp2q1p1/4p2p/8/2Pp2n1/2N3P1/PP3PBP/R1Q1R1K1 w - - 0 21",
+  "san": "Qd2",
+  "why": "Board unclear — the packet board is a move off or the wrong side to move. Engine check: The why's numbers fit the PRIOR board (Nc3, White to move): Qd2 -5.72 (dxc3), Ne4 -1.08 - confirmed. But the game went Ne4; on the packet board (knight on e4) with White to move Qd2 is -1.07 vs Qd1 -0.21 - only an inaccuracy. Which board he praised Qd2 on decides it."
  }
 ]

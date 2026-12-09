@@ -59,16 +59,6 @@
   "student": "w"
  },
  {
-  "video": "25w0mYsx_Lk",
-  "id": "25w0mYsx_Lk#119",
-  "round": "r4",
-  "idea": "Qh7 is just checking, and White needs to look at the whole board.",
-  "fen": "7k/p4qR1/1p3P1b/4rQ1P/8/2P5/6P1/6K1 w - - 0 36",
-  "status": "excluded",
-  "why": "Depth 18 on this board: Qh7 is mate (Qh7#), so \"just checking\" is not true here; his remark is about another move.",
-  "student": "w"
- },
- {
   "video": "358seoKegqA",
   "id": "358seoKegqA#54",
   "round": "r4",
@@ -89,16 +79,6 @@
   "student": "w"
  },
  {
-  "video": "358seoKegqA",
-  "id": "358seoKegqA#246",
-  "round": "r4",
-  "idea": "Rc1 and Ra2 do not work here.",
-  "fen": "8/K2k2p1/1P5p/8/2R3P1/pr6/8/8 w - - 5 63",
-  "status": "excluded",
-  "why": "Depth 18: Rc1 0.00, level with the best Rc7+ 0.00: Rc1 holds the draw here, so \"does not work\" is not true on this board.",
-  "student": "w"
- },
- {
   "video": "3nyxVHwDCTY",
   "id": "3nyxVHwDCTY#426",
   "round": "r4",
@@ -109,26 +89,6 @@
   "student": "b"
  },
  {
-  "video": "3nyxVHwDCTY",
-  "id": "3nyxVHwDCTY#460",
-  "round": "r4",
-  "idea": "Bh6 is the best move and it is winning.",
-  "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
-  "status": "excluded",
-  "why": "Board mismatch: on the only board where Bh6 is legal (move 6, Black) it is …Bh6 −6.94 against …c5 −0.39 at depth 18; his \"best and winning\" Bh6 is a later White move on a board the packet does not carry.",
-  "student": "b"
- },
- {
-  "video": "3nyxVHwDCTY",
-  "id": "3nyxVHwDCTY#480",
-  "round": "r4",
-  "idea": "Bh3 is played with simple tactics to trade off the bishops.",
-  "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
-  "status": "excluded",
-  "why": "Board mismatch: on the packet's board …Bh3 is −5.77 against …c6 −0.39 at depth 18 (Bxh3 wins it); his tactical Bh3 trade belongs to a later board not in the packet.",
-  "student": "b"
- },
- {
   "video": "Dj_hLEdDpAg",
   "id": "Dj_hLEdDpAg#125",
   "round": "r5",
@@ -136,16 +96,6 @@
   "fen": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/1b3PP1/R2QRNK1 w - - 7 19",
   "status": "excluded",
   "why": "Depth 18: …Rb2 −2.96 against …Bb2 +2.92 and …Bxf3 +2.71 (Black pov): Rb2 is not sufficient here — our turning-point call stands.",
-  "student": "b"
- },
- {
-  "video": "Dj_hLEdDpAg",
-  "id": "Dj_hLEdDpAg#147",
-  "round": "r5",
-  "idea": "Black might not need to win d4; Rb8 and Rb1 could let the problems solve themselves.",
-  "fen": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BP1P/R3RP2/3Q1NK1 w - - 1 22",
-  "status": "excluded",
-  "why": "Depth 18: …Rb1 −1.25 against …Qb6 +4.95 and …Rb3 +4.00 (Black pov): letting the problems solve themselves with Rb1 throws the win; our \"win d4\" read stands.",
   "student": "b"
  },
  {
@@ -1066,16 +1016,6 @@
   "fen": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 w - - 2 18",
   "status": "excluded",
   "why": "Stockfish depth 18 on the board (mover's pov): Rf5 +1.60; best Rae1 +3.29, Bc2 +3.08, Bc4 +3.07. Rf5 is about 1.7 worse than the best, not phenomenal; our \"right idea, wrong order: first Bc2\" stands.",
-  "student": "w"
- },
- {
-  "video": "358seoKegqA",
-  "id": "358seoKegqA#308",
-  "round": "r4",
-  "idea": "He says he is defending very well with Qd2.",
-  "fen": "3rbrk1/pp2q1p1/4p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 b - - 1 21",
-  "status": "excluded",
-  "why": "Stockfish depth 18 on the board (mover's pov): Qd2 -5.39; best Ne4 -1.17, Nd1 -1.36, Nd5 -1.57. Qd2 loses about four pawns more than Ne4; our blunder call stands.",
   "student": "w"
  },
  {
