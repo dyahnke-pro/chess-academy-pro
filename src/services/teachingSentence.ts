@@ -4265,7 +4265,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const why = m.homeBishop ? ` because their bishop on ${m.homeBishop} has not moved and cuts it off from the other rook` : '';
       // gaps-r5 (J4Wz #48): a check that also hits the loose piece is the double attack a loose piece invites.
       const dbl = m.move && m.check ? rotateStem([
-        ' A loose piece near an exposed king is how double attacks happen: the check and the hit come together.',
+        ' A loose piece and a king in the open: that is where double attacks come from, the check and the hit in one move.',
         ' That is the danger of a loose piece with the king in the open: one check hits both.',
       ], stemKeyOf(`${key}|dbl`)) : '';
       const hit = m.move ? ` ${m.move} hits it${m.check ? ' with check' : ''}.${dbl}` : '';
@@ -4334,8 +4334,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       // gaps-r5 (J4Wz #104/#115–#117): far ahead with rooks still on, a new queen mates faster than the rooks.
       const fast = m.rooks >= 1 && m.lead >= 9
         ? rotateStem([
-          ` A queen is by far the fastest piece to mate with, faster than ${m.rooks >= 2 ? 'two rooks' : 'the rook'}, so queen a pawn rather than hunt the king with ${m.rooks >= 2 ? 'the rooks' : 'the rook'}.`,
-          ` Push for a new queen rather than chasing mate with ${m.rooks >= 2 ? 'two rooks' : 'the rook'}: the queen mates much faster.`,
+          ` No piece mates faster than a queen, not even ${m.rooks >= 2 ? 'two rooks' : 'a rook'}, so make a new one rather than hunt the king with ${m.rooks >= 2 ? 'the rooks' : 'the rook'}.`,
+          ` Promote rather than chase mate with ${m.rooks >= 2 ? 'two rooks' : 'the rook'}: a new queen mates faster than ${m.rooks >= 2 ? 'they do' : 'it does'}.`,
         ], stemKeyOf(`${key}|fast`))
         : '';
       return (m.played
@@ -5324,14 +5324,14 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const tail = l.played ? '' : ` Here that was ${ck}.`;
       return rotateStem([
         `Both queens are hit: ${poss(l.owner)} queen on ${l.queen} by the ${PIECE_WORD[l.hitBy.piece]} on ${l.hitBy.square}, ${poss(foe)} queen on ${l.theirQueen} by the ${PIECE_WORD[l.theirHitBy.piece]} on ${l.theirHitBy.square}. First look for a queen move with check: it saves the queen and leaves no time to save the other.${l.played ? ` ${ck} does it.` : tail}`,
-        `With two queens hanging, the first question is whether ${poss(l.owner)} queen on ${l.queen} can step away with check, so ${poss(foe)} queen on ${l.theirQueen} stays hanging: ${ck}.`,
+        `When both queens are hit, ask first whether ${poss(l.owner)} queen on ${l.queen} can leave the attack giving check, so ${poss(foe)} queen on ${l.theirQueen} stays hit: ${ck}.`,
       ], k);
     }
     case 'knight-short-of-squares': {
       const sq = andList([...l.squares]);
       const only = `only ${sq}`;
       return rotateStem([
-        `${Poss(l.owner)} knight on ${l.knight} has ${only} to go to. Restriction means taking the squares a knight can use, so watch ${l.key}, the square it needs most.`,
+        `${Poss(l.owner)} knight on ${l.knight} has ${only} to go to. Restricting a knight means taking away the squares open to it, so watch ${l.key}, the one it needs most.`,
         `Look at the squares ${poss(l.owner)} knight on ${l.knight} can still use: ${only}. Control ${l.key} and the knight has almost nowhere to go.`,
       ], k);
     }
@@ -5341,15 +5341,15 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const by = andList(l.attackers.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`));
       return rotateStem([
         `${Poss(l.owner)} ${PIECE_WORD[l.unit.piece]} on ${l.unit.square} is attacked ${n === 2 ? 'twice' : `${countWord(n)} times`}, by ${poss(foe)} ${by}, and guarded once, by the ${PIECE_WORD[l.defender.piece]} on ${l.defender.square}: attacked more than defended makes it a clear target.`,
-        `Count attackers and defenders on ${l.unit.square}: ${poss(foe)} ${by} against ${poss(l.owner)} ${PIECE_WORD[l.defender.piece]} on ${l.defender.square}. ${n === 2 ? 'Two' : countWord(n).replace(/^./, (x) => x.toUpperCase())} against one, so the ${PIECE_WORD[l.unit.piece]} there is a target.`,
+        `Count attackers and defenders on ${l.unit.square}: ${poss(l.owner)} ${PIECE_WORD[l.unit.piece]} there is attacked ${n === 2 ? 'twice' : `${countWord(n)} times`}, by ${poss(foe)} ${by}, and guarded once, by the ${PIECE_WORD[l.defender.piece]} on ${l.defender.square}. More attackers than defenders makes it a target.`,
       ], k);
     }
     case 'minor-kick': {
       const side = l.owner === 'w' ? 'b' : 'w';
       const pc = `${PIECE_WORD[l.minor.piece]} on ${l.minor.square}`;
       return rotateStem([
-        `${Poss(l.owner)} ${pc} sits in ${poss(side)} half with nothing guarding it, where ${poss(side)} pawns can reach it: ${l.push} kicks it away.`,
-        `A minor piece on ${poss(side)} side of the board is a target for ${poss(side)} pawns: the ${pc} has no guard, and ${l.push} hits it.`,
+        `${Poss(l.owner)} ${pc} sits in ${poss(side)} half with no guard, where ${poss(side)} pawns can reach it: ${l.push} kicks it away.`,
+        `A minor piece on ${poss(side)} side of the board is a target for ${poss(side)} pawns: the ${pc} stands there with no guard, and ${l.push} hits it.`,
       ], k);
     }
     case 'queen-vs-pawn': {
