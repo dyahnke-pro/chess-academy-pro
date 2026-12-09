@@ -15,7 +15,7 @@
 // shapes are their tries, and a try that attacks a piece is said with its
 // answer ("If …h6, Bh4: …"). Data only: `teachingSentence.renderWhyNot`
 // writes the sentence.
-import { Chess, type Color, type Move, type Square } from 'chess.js';
+import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { eyeRead, CANDIDATE_BAR, refutationOf, candidateMoves, temptingRefuted, temptingOnBoard, squareChoiceSiblings, type WeighRead } from './weighedMoves';
 import { seatCp } from './winChance';
 import { legalSeeGainFor, asIfToMove } from './positionReadingService';
