@@ -376,12 +376,13 @@ import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
 import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab } from './evalWords';
+import { engineJudgements } from './engineJudgements';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { habitMoments, habitRoundFourSquares } from './habitMoments';
 import { renderHabitMoment } from './teachingSentence';
-import { renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderSquareSatOn, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget } from './teachingSentence';
+import { renderEngineJudgement, renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderSquareSatOn, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget } from './teachingSentence';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
 import { BOOK_JOB_IDEA, FUNDAMENTAL_IDEA } from './ideaKind';
 import { computeMoveFundamentals } from './moveFundamentals';
@@ -7649,6 +7650,16 @@ export const BOARD_COMPUTERS = {
         const claim = `standing:${signedBand(studentCp)}`;
         out.push(placedAs(fact({ key: `standing~eval~42~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
+      }
+      // HIS PLAIN JUDGEMENTS (Builder b19 r3): the engine's score against the
+      // material count — a dubious or sound sacrifice, a win under control, a
+      // king that is the problem with material level. Read off the line after
+      // the move (the read every surface already makes).
+      for (const j of engineJudgements(w.fenBefore, w.san, after[0])) {
+        const text = renderEngineJudgement(j, student, fenAfter.split(' ').slice(0, 4).join(' '));
+        const claim = `judge:${j.kind}:${'verdict' in j ? j.verdict : ''}:${j.side}`;
+        out.push(placedAs(fact({ key: `judgement~eval~44~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: j.kind === 'king-problem' ? [j.king, ...j.shield] : [], stakes: null,
+          seat: j.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
       }
       // DEVELOPMENT BEFORE THE PAWN (his "prioritize development over
       // grabbing pawns", "keeps developing as if no pressure exists").

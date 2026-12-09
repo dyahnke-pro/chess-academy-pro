@@ -6490,3 +6490,38 @@ export function renderLeverShut(l: { side: 'w' | 'b'; pawn: string; square: stri
     `${mine ? 'Your' : 'Their'} ${l.pawn[0]}-pawn has no lever on ${l.square}: ${foe} pawns on ${l.by[0]} and ${l.by[1]} both cover it.`,
   ], stem);
 }
+
+/** HIS PLAIN JUDGEMENT WORDS from the engine's numbers (`engineJudgements`, Builder b19 r3). */
+export function renderEngineJudgement(j: import('./engineJudgements').EngineJudgement, student: 'w' | 'b', boardKey: string): string {
+  const k = stemKeyOf(`${boardKey}|judge|${j.kind}`);
+  const who = (c: 'w' | 'b'): string => (c === student ? 'you' : 'they');
+  const Who = (c: 'w' | 'b'): string => (c === student ? 'You' : 'They');
+  const poss = (c: 'w' | 'b'): string => (c === student ? 'your' : 'their');
+  switch (j.kind) {
+    case 'sacrifice': {
+      const down = j.down >= 5 ? 'more than a piece' : j.down >= 3 ? 'a piece' : 'a piece for a pawn';
+      const them = (c: 'w' | 'b'): string => (c === student ? 'you' : 'them');
+      const other = j.side === 'w' ? 'b' : 'w';
+      return j.verdict === 'dubious'
+        ? rotateStem([
+          `This sacrifice is dubious: ${who(j.side)} are ${down} down, and the engine still has ${them(other)} better.`,
+          `The sacrifice does not quite pay: ${down} down, ${who(j.side)} have some play, but the engine prefers ${poss(other)} side.`,
+        ], k)
+        : rotateStem([
+          `The sacrifice is sound: ${who(j.side)} are ${down} down, and the engine still has ${them(j.side)} better.`,
+          `${Who(j.side)} gave ${down}, and it is totally sound: the engine prefers ${poss(j.side)} side.`,
+        ], k);
+    }
+    case 'under-control': return rotateStem([
+      `${Who(j.side)} have things under control: ${j.mate ? 'there is a forced mate' : 'the position is winning'}, and with no queen left ${j.side === student ? 'they have' : 'you have'} nothing to strike back with.`,
+      `Everything is under control for ${who(j.side)}: ${j.mate ? 'a forced mate is on the board' : 'it is winning'}, and no queen is left on the other side to cause trouble.`,
+    ], k);
+    case 'king-problem': {
+      const pawns = j.shield.length ? `only the pawn on ${j.shield[0]}` : 'no pawn';
+      return rotateStem([
+        `Material is equal, but ${poss(j.side)} king on ${j.king} is the problem: ${pawns} stands in front of it, and the engine has ${j.side === student ? 'them' : 'you'} clearly better.`,
+        `The material is level, yet ${poss(j.side)} king on ${j.king} is the problem, with ${pawns} left in front of it: that is why the engine prefers ${poss(j.side === 'w' ? 'b' : 'w')} side.`,
+      ], k);
+    }
+  }
+}
