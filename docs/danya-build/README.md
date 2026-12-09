@@ -524,7 +524,7 @@ this build won't be needed"). Measure first how often his games reach table posi
 - Learn line "Take your pawn chain apart with their own pawns" reads wrong (seat).
 
 ## 🔴 BUILDERS ONLY BUILD (David 2026-12-08, repeated: "builders SHOULD ONLY BE BUILDING")
-A builder writes the computer code and its fires rows, commits, pushes its branch and reports. It runs NO tests, checks, measurements or typechecks. All checks run once, at the merge, by the coordinator. A builder brief that asks for a test is wrong.
+A builder writes the computer code and its fires rows, commits, pushes its branch and reports. It runs NO tests, measurements or typechecks. ONE exception (David 2026-12-09: "Ok to keep the small check"): the builder may run the small said-check — `spokenOn` on the row's own board, one node process at the 1200 MB cap — so it never writes a fire row its composer does not say. Every formal check (fires run, labeller, engine check, compile) stays with the coordinator. All checks run once, at the merge, by the coordinator. A builder brief that asks for a test is wrong.
 
 ## 🔴 THE COORDINATOR CHECKS AND FIXES EACH BUILDER'S WORK (David 2026-12-08: "this is your job after each builder is done ... you fix the things that need fixing")
 When a builder reports done, the coordinator (not the builder, not a new agent) checks its work and fixes what is wrong, right then:
