@@ -465,5 +465,16 @@
   "computer": "purposeIdeas",
   "claim": "Nxe3 and Bxc1",
   "video": "Dj_hLEdDpAg"
+ },
+ {
+  "id": "Dj_hLEdDpAg#292",
+  "round": "r5",
+  "idea": "Taking on a4 opens the b-file, and then the rook can come to that file.",
+  "fen": "r3k2r/p3bppp/2q1p3/3pPn1b/p1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 w kq - 0 15",
+  "san": "bxa4",
+  "student": "b",
+  "computer": "pawnBreak",
+  "claim": "bxa4 is a pawn break, and it opens the b-file for their rooks",
+  "video": "Dj_hLEdDpAg"
  }
 ]

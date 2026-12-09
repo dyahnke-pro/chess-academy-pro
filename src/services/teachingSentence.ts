@@ -3049,6 +3049,7 @@ function stepDoesWords(d: StepDoes, your: string, their: string): string {
     case 'activates': return 'gets more active';
     case 'faces': return `faces ${their} ${d.piece === 'k' ? 'king' : 'queen'} on ${d.square} down the file, ready for when it opens`;
     case 'offers-trade': return `offers the trade of ${PIECE[d.piece]}s on ${d.square}`;
+    case 'presses': return d.pinned ? `piles on ${their} pinned ${PIECE[d.piece] ?? 'pawn'} on ${d.square}${d.behind ? `, lined up behind ${your} piece on ${d.behind}` : ''}` : `adds pressure on ${unit(d.piece, d.square)}`;
   }
 }
 
@@ -3159,7 +3160,12 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       return `${Your} ${p.wing} majority, ${NUM[p.count] ?? p.count} pawns against ${NUM[p.against] ?? p.against}, is the plan. ${p.support ? `${p.support} and then ${p.push}` : p.push} ${p.support ? 'push' : 'pushes'} for a passed pawn.`;
     case 'rooks-centre': {
       const out = [`${Your} minor pieces are out and ${your} king is safe, so the rooks go to the centre.`];
-      if (p.open) out.push(`${p.open.move} takes the open ${p.open.file}-file.`);
+      if (p.open) {
+        const PCE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
+        const pr = p.open.presses;
+        const tail = pr ? (pr.pinned ? `, and it piles on ${their} pinned ${PCE[pr.piece]} on ${pr.square}${pr.behind ? `, lined up behind ${your} piece on ${pr.behind}` : ''}` : `, and it adds pressure on ${their} ${PCE[pr.piece]} on ${pr.square}`) : '';
+        out.push(`${p.open.move} takes the open ${p.open.file}-file${tail}.`);
+      }
       if (p.behind) out.push(`${p.behind.move} backs ${your} pawn on ${p.behind.pawn}.`);
       return out.join(' ');
     }
