@@ -1061,5 +1061,27 @@
   "computer": "tryLines",
   "claim": "starting with …e6 O-O: …a6 hits their bishop on b5",
   "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#80",
+  "round": "r4",
+  "idea": "Once the pawn moves away, the bishop on f4 would make contact with f7, which is a worry while Black has not castled.",
+  "fen": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+  "san": "Bd2",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…c4 would block the diagonal of their bishop on b3, the line that runs on to f7 next to your king",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#83",
+  "round": "r4",
+  "idea": "After dxc4 the bishop will be pushed away, and then the knight can grab the pawn safely.",
+  "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+  "san": "dxc4",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "dxc4 …dxc4 Ba2 …Nxe4 wins their pawn on e4 for you",
+  "video": "3nyxVHwDCTY"
  }
 ]
