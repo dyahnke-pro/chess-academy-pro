@@ -631,3 +631,15 @@ Some of his ideas are two different calculations said as one (the try computer f
 6. **Links live only in `FACT_LINKS`,** each row naming the gold ideas it was made for and why. No other file joins facts.
 7. **The joined fact is ONE idea everywhere:** it keeps the lead's computer, carries both halves' claims plus `link:<id>`; the fires row names the lead computer and a claim from the joined text; the labeller verifies the joined sentence; at the fit the link gets its own firing rule and fires both halves or neither — never one half.
 8. **A link is used only where the labeller's note says the other half is already said by another computer on that board.**
+
+## What "built" means (David 2026-12-09: "the final check to make sure the computer actually does what it claims to do")
+
+An idea counts as BUILT in the ledger (`scripts/danya-gold/ledger.py`) only when all of these hold, measured, never claimed:
+
+1. **It fires on his board.** Its fire row passes `danyaGoldFires` on its own board; the check writes what the computer actually said, with the commit (`audit-reports/danya-fires-proof.jsonl`).
+2. **It says his whole idea.** A labeller reads that recorded sentence against his idea and marks it `full` (`audit-reports/danya-verify-*.json`). `partial` and `none` reopen it.
+3. **On the final code.** The proof file is rebuilt from scratch by the last fires run on the final merge; a computer changed after its proof is unproven until that run.
+4. **With the firing rules ON (after the fit).** The same rows run again with `DANYA_RAW_FIRING` unset; every idea must still fire on his board, and one that goes quiet is named.
+5. **And quiet elsewhere.** The rules-on run measures how often each computer speaks on all the other bench boards; a computer that says its idea everywhere is not done.
+
+Until 4 and 5 run (after the fit), "built" means 1–3. A wrong board, a "not built" row and a word-grader "match" are never closed by themselves: a wrong board stays open until re-boarded, a not-built row stays open, and a match stays open until labelled.
