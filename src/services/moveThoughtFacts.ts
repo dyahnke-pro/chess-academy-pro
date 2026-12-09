@@ -786,7 +786,8 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 48 });
       }
     } else if (i.reads) {
-      // A FORCED MATE INSIDE A TRY IS SAID ON EVERY SURFACE (David 2026-12-09:
+      // THE TRIES ON A SURFACE WITHOUT THE MOVE READS. A FORCED MATE INSIDE A
+      // TRY IS SAID ON EVERY SURFACE (David 2026-12-09:
       // "an idea built from a board must be said on that board"): a surface
       // that does not walk the tries (Review) still takes the try whose line
       // ends in a mate its proof plays out (`mateProven`), and nothing else.
@@ -796,7 +797,10 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
         ...readBoardAll('tryLines', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null }),
       ]) {
         const tf = { ...f, namesStudentMove: false, source: 'weighed' as const, idea: 'choice' as IdeaKind, weight: 48 };
-        if (mateProven(tf)) facts.push(tf);
+        // Review is the deep dive: it takes every try its board computes
+        // (David 2026-12-09); any other surface without the move reads, only
+        // a proven mate.
+        if (i.register === 'review' || mateProven(tf)) facts.push(tf);
       }
     }
     // THE TEACHING MOVES' NEW COMPUTERS (2026-11-05), through the one
