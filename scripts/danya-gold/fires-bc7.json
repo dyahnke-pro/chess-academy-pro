@@ -93,7 +93,7 @@
   "san": "O-O-O",
   "student": "w",
   "computer": "planIdeas",
-  "status": "engine-checked",
+  "status": "not-built",
   "why": "Stockfish d16 agrees with him: after …O-O-O White is +0.5 to +0.6 (Nd5, Bxf6 gxf6 then c3/b4), and after a quiet 9.Qd2 or 9.a3 Black's kingside tries (…h5, …Bh3) leave White +0.5 to +0.8. planIdeas was the wrong side: fianchetto-attack said Black's plan is a direct attack (…Bh3, …h5-h4). Fixed: fianchetto-attack is vetoed when the engine has the side half a pawn worse or its castling-long line does; the storm half a pawn down is said as a hope; the storm's standing now reads the line the side to move picks. His positive claim (the structure gives Black no kingside attack) has no computer yet."
  },
  {

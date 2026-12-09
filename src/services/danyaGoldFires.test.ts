@@ -11,7 +11,7 @@ import { factsOn } from '../test/danyaFactsOn';
 import { FIRING } from './danyaFiring';
 import type { ComputerName } from './coachFact';
 
-type FireStatus = 'excluded' | 'board-doubt' | 'depth-dependent';
+type FireStatus = 'excluded' | 'board-doubt' | 'depth-dependent' | 'not-built';
 interface FireRow { video: string; idea: string; fen: string; computer: ComputerName; claim: string; san: string; student?: 'w' | 'b'; readFen?: string; id?: string; history?: string[]; game?: string;
   /** A row that is not expected to fire, with the REQUIRED reason. Rows are
    *  never deleted to pass. */
@@ -27,7 +27,7 @@ const ROWS: Array<FireRow & { file: string }> = (existsSync(FIRE_DIR) ? readdirS
 const RUN = existsSync('data/danya-build-benchmark/reads.jsonl') && ROWS.length > 0;
 const norm = (t: string): string => t.replace(/[…]/g, '').replace(/\s+/g, ' ').toLowerCase();
 
-const COUNTS: Record<'fired' | FireStatus, number> = { fired: 0, excluded: 0, 'board-doubt': 0, 'depth-dependent': 0 };
+const COUNTS: Record<'fired' | FireStatus, number> = { fired: 0, excluded: 0, 'board-doubt': 0, 'depth-dependent': 0, 'not-built': 0 };
 
 describe('the fires rows are well formed', () => {
   it('every status row says why', () => {
@@ -36,7 +36,7 @@ describe('the fires rows are well formed', () => {
 });
 
 describe.runIf(RUN)('his ideas fire on their own boards', () => {
-  afterAll(() => { console.log(`fires: fired ${COUNTS.fired}, excluded ${COUNTS.excluded}, board-doubt ${COUNTS['board-doubt']}, depth-dependent ${COUNTS['depth-dependent']} (of ${ROWS.length})`); });
+  afterAll(() => { console.log(`fires: fired ${COUNTS.fired}, excluded ${COUNTS.excluded}, board-doubt ${COUNTS['board-doubt']}, depth-dependent ${COUNTS['depth-dependent']}, not-built ${COUNTS['not-built']} (of ${ROWS.length})`); });
   for (const r of ROWS.filter((x) => x.status)) {
     it(`${r.status} · ${r.computer} · ${r.id ?? r.video} · ${r.idea}`, () => { COUNTS[r.status!] += 1; expect((r.why ?? '').length).toBeGreaterThan(0); });
   }
