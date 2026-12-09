@@ -3463,7 +3463,9 @@ export function renderWhyNot(d: WhyNotData): string {
       first = rotateStem([`${d.name} shuts in ${own} ${r.piece} on ${r.square}`, `${d.name} blocks ${own} ${r.piece} on ${r.square}, which then has no square to go to`], d.stem);
       break;
     case 'opens-king-file':
-      first = `${d.name} opens the ${r.file}-file in front of ${own} king on ${r.king}`;
+      first = r.use
+        ? rotateStem([`${d.name} opens the ${r.file}-file in front of ${own} king on ${r.king}, and ${r.use} comes straight down it`, `${d.name} clears the ${r.file}-file onto ${own} king on ${r.king}: ${r.use} uses it at once`], d.stem)
+        : `${d.name} opens the ${r.file}-file in front of ${own} king on ${r.king}`;
       break;
     case 'outpost':
       first = `${d.name} lets ${r.reply} in, and no pawn of ${d.mine ? 'yours' : 'theirs'} can ever kick the ${r.piece} from ${r.square}`;
@@ -4537,9 +4539,19 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     }
     case 'careful-reply': {
       const who = m.replierMine ? 'your' : 'their';
+      // HIT BACK, DON'T RUN (bc8): the hit unit stays, the best answer hits
+      // a piece of theirs, and running with it costs a pawn and a half or more.
+      const piece = PIECE_NAMES[m.target.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+      const cost = m.run ? `${m.run.exact ? '' : 'at least '}${habitCpWords(m.run.gapCp)}` : '';
+      const run = m.run
+        ? rotateStem([
+          ` Moving the ${piece} away is not the answer: it costs ${cost}. Hitting back is.`,
+          ` Don't run with the ${piece}: that gives up ${cost}, so answer the attack by attacking.`,
+        ], stemKeyOf(`${key}|run`))
+        : '';
       return rotateStem([
-        `${san} hits ${who} ${habitUnitWords(m.target)}, so the next move needs care: ${andList(m.hold)} ${m.hold.length === 1 ? 'holds' : 'hold'}, while ${m.bad} gives up ${habitCpWords(m.gapCp)}.`,
-        `After ${san} the next move needs care, since ${who} ${habitUnitWords(m.target)} is under attack: ${m.bad} would cost ${habitCpWords(m.gapCp)}, ${andList(m.hold)} ${m.hold.length === 1 ? 'does' : 'do'} not.`,
+        `${san} hits ${who} ${habitUnitWords(m.target)}, so the next move needs care: ${andList(m.hold)} ${m.hold.length === 1 ? 'holds' : 'hold'}, while ${m.bad} gives up ${habitCpWords(m.gapCp)}.${run}`,
+        `After ${san} the next move needs care, since ${who} ${habitUnitWords(m.target)} is under attack: ${m.bad} would cost ${habitCpWords(m.gapCp)}, ${andList(m.hold)} ${m.hold.length === 1 ? 'does' : 'do'} not.${run}`,
       ], stemKeyOf(key));
     }
     case 'castle-pick': {

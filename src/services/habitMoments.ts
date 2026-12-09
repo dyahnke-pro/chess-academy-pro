@@ -113,7 +113,7 @@ export type HabitMoment =
   | { kind: 'tempo-not-best'; who: 'mover' | 'reply'; mine: boolean; tempo: string; how: 'check' | 'kick'; target: Unit | null; best: string; gapCp: number }
   | { kind: 'check-answer'; checkedMine: boolean; given: boolean; king: string; hold: string[]; bad: { san: string; gapCp: number; how: CheckAnswer } | null; played: string | null; blocks: string[] }
   | { kind: 'blocks-own-piece'; mine: boolean; piece: PieceSymbol; shut: string; by: string }
-  | { kind: 'careful-reply'; replierMine: boolean; target: Unit; hold: string[]; bad: string; gapCp: number }
+  | { kind: 'careful-reply'; replierMine: boolean; target: Unit; hold: string[]; bad: string; gapCp: number; run?: { gapCp: number; exact: boolean } | null }
   | { kind: 'castle-pick'; pickerMine: boolean; king: string; best: string; wing: 'kingside' | 'queenside'; theirs: 'kingside' | 'queenside' | null }
   | { kind: 'win-objective'; seat: 'student'; cp: number; piece: PieceSymbol; to: string; targets: Unit[] }
   /** A minor kicked by a pawn can trade itself off or step back, and stepping back is as good (KwbA #66/#71). */
@@ -1572,7 +1572,26 @@ function roundFour(x: R4): HabitMoment[] {
       if (ls.length >= 3 && Math.abs(ls[0].cp) < 5000) {
         const hold = ls.filter((y) => ls[0].cp - y.cp <= 30).map((y) => y.san);
         const bad = ls.find((y) => ls[0].cp - y.cp >= 75);
-        if (bad && hold.length >= 1) out.push({ kind: 'careful-reply', replierMine: them === i.student, target, hold, bad: bad.san, gapCp: ls[0].cp - bad.cp });
+        // HIT BACK, DON'T RUN (bc8, OE2pJpVVzYw#54: after …d5 hits the
+        // bishop on c4, taking on f6 is right, not saving the bishop): the
+        // engine's best leaves the hit unit where it stands and itself
+        // captures or attacks a piece of theirs, and every move of the hit
+        // unit is at least a pawn and a half worse. A target move outside the
+        // engine's listed lines scores no better than the last line, so the
+        // gap is then a lower bound.
+        let run: { gapCp: number; exact: boolean } | null = null;
+        const bestUci = i.after[0]?.moves[0] ?? '';
+        if (bad && hold.length >= 1 && target.piece !== 'p' && bestUci.slice(0, 2) !== target.square) {
+          const bp = boardOf(fenAfter);
+          const bm = bp ? (() => { try { return bp.move({ from: bestUci.slice(0, 2), to: bestUci.slice(2, 4), promotion: bestUci[4] }); } catch { return null; } })() : null;
+          const hitsBack = !!bm && (!!bm.captured || hitBy(bp!.fen(), bm.to, mover).some((u) => u.piece !== 'p'));
+          const runs = i.after.filter((l) => l.moves[0]?.slice(0, 2) === target.square).map((l) => cpFor(l, them)).filter((c): c is number => c != null);
+          const last = cpFor(i.after[i.after.length - 1], them);
+          const runCp = runs.length ? Math.max(...runs) : last;
+          const legalRun = (boardOf(fenAfter)?.moves({ square: target.square as Square, verbose: true }) ?? []).length > 0;
+          if (hitsBack && legalRun && runCp != null && ls[0].cp - runCp >= 150) run = { gapCp: ls[0].cp - runCp, exact: runs.length > 0 };
+        }
+        if (bad && hold.length >= 1) out.push({ kind: 'careful-reply', replierMine: them === i.student, target, hold, bad: bad.san, gapCp: ls[0].cp - bad.cp, run });
       }
     }
   }
