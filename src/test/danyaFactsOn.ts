@@ -174,10 +174,14 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
       return r && r.length ? { uci: y, line: linesOf(r)[0] } : null;
     } catch { return null; }
   })();
+  const followFirstMore = after.slice(1, 4).flatMap((a) => {
+    const y = a.pv?.[1]; if (!y) return [];
+    try { const c = new Chess(fen); if (!c.move({ from: y.slice(0, 2), to: y.slice(2, 4), promotion: y[4] })) return []; const r = READS!.get(key(c.fen())); return r && r.length ? [{ uci: y, line: linesOf(r)[0], xLine: linesOf([a])[0] }] : []; } catch { return []; }
+  });
   const reads: IntentReads | null = before.length || after.length ? {
     before: linesOf(before), after: linesOf(after),
     passBefore: linesOf(READS!.get(passKey(fen)) ?? []), passAfter: linesOf(READS!.get(passKey(fenAfter)) ?? []),
-    ...(weigh ? { weigh } : {}), ...(inner.length ? { inner } : {}), ...(followFirst ? { followFirst } : {}), ...(nextFollowFirst ? { nextFollowFirst } : {}),
+    ...(weigh ? { weigh } : {}), ...(inner.length ? { inner } : {}), ...(followFirst ? { followFirst } : {}), ...(nextFollowFirst ? { nextFollowFirst } : {}), ...(followFirstMore.length ? { followFirstMore } : {}),
   } : null;
   const costCp = before.length && after.length ? moverCost(mover, before[0], after[0]) : null;
   const line = (after[0]?.pv ?? []).length ? ((): string[] => { const c = new Chess(fenAfter); const o: string[] = []; for (const u of after[0].pv) { try { o.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } } return o; })().slice(0, BRIEFING_LINE_PLIES) : null;

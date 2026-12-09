@@ -619,6 +619,12 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   if (ff && xLine && i.moverIsStudent !== undefined) {
     for (const f of readBoardAll('followUpFirst', { words, followFirst: ff, line: xLine })) facts.push({ ...f, source: 'moveOrder', idea: 'order', weight: 70 });
   }
+  // THE OTHER LINES' FOLLOW-UPS (work-b29): the same order read against the
+  // follow-up of each other top line after the move.
+  for (const more of i.reads?.followFirstMore ?? []) {
+    if (i.moverIsStudent === undefined || (ff && more.uci === ff.uci)) continue;
+    for (const f of readBoardAll('followUpFirst', { words, followFirst: { uci: more.uci, line: more.line }, line: more.xLine })) facts.push({ ...f, source: 'moveOrder', idea: 'order', weight: 66 });
+  }
   // THE ORDER ON THE BOARD AHEAD (work-b29, David 2026-12-09: "X before Y, and
   // why the other order fails"): the side to move's best move before its
   // follow-up in the same line, the follow-up played first read by the engine.

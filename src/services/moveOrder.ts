@@ -136,8 +136,11 @@ export function moveOrder(
     // removes the very piece that would take Y (work-b29, OE2p #45–#47:
     // "Nxc6 first" — the knight on c6 is the one that answers e5 with …Nxe5).
     if (r.to === y.to && r.captured) {
-      if (!(x.captured && r.from === x.to)) return null;
-      removesTaker = true;
+      // Y a trade (it took a unit worth as much as its own) taken back: the
+      // order is the point, not a hanging piece (Nd2N #81: d5 before Bxb6).
+      const trade = !!y.captured && (MATERIAL_VALUE[y.captured] ?? 0) >= (MATERIAL_VALUE[y.piece] ?? 0);
+      if (x.captured && r.from === x.to) removesTaker = true;
+      else if (!trade) return null;
     }
     // The order must really swap: X still playable after Y and R.
     // (not when X's target is the very piece R moved: it has left the square)

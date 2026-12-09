@@ -56,6 +56,11 @@ export interface IntentReads {
    *  "X before Y" for the move in front of the mover, not only for the move
    *  played. Read where an engine is at hand. Absent: not read. */
   nextFollowFirst?: { uci: string; line: AnalysisLine } | null;
+  /** The follow-up of each of the engine's other top lines after the move
+   *  (`after[k].moves[1]`, k ≥ 1), played first instead, each read by the
+   *  engine (work-b29: his "d5 before trading on b6" is a follow-up of the
+   *  second line). Absent: not read. */
+  followFirstMore?: ReadonlyArray<{ uci: string; line: AnalysisLine; xLine: AnalysisLine }> | null;
   /** EVERY LEGAL REPLY on the board after the move, scored by one read (the
    *  reply tree's input, `ifTheyPlay`), with the rating the replies are read
    *  at — read by a surface that makes the read (a lesson). Absent: not read. */

@@ -4,7 +4,7 @@ import { readFileSync, appendFileSync } from 'node:fs';
 import { factsOn } from '../../src/test/danyaFactsOn';
 const [pairsFile, outFile, idList, comp] = process.argv.slice(2);
 const pairs = JSON.parse(readFileSync(pairsFile, 'utf8')) as Array<{ id: string; fen: string; readFen: string | null; san: string }>;
-const seats: Record<string, 'w' | 'b'> = JSON.parse(readFileSync('data/danya-build-benchmark-r7/seats.json', 'utf8'));
+const seats: Record<string, 'w' | 'b'> = JSON.parse(readFileSync(`${process.env.DANYA_FACTS_DIR ?? 'data/danya-build-benchmark-r7'}/seats.json`, 'utf8'));
 const want = idList && idList !== '-' ? new Set(idList.split(',')) : null;
 for (const p of pairs) {
   const vid = p.id.split('~')[0];
