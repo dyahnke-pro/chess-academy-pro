@@ -697,5 +697,16 @@
   "computer": "evalWords",
   "claim": "Bh6 is a mild inaccuracy, about a pawn worse than the best",
   "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3XUh57mV8a8#33",
+  "round": "r4",
+  "idea": "He gives a specific reason for playing h6.",
+  "fen": "r1bqk2r/p1pp1ppp/2p2n2/2b3B1/4P3/2N5/PPP2PPP/R2QKB1R b KQkq - 1 7",
+  "san": "h6",
+  "student": "b",
+  "computer": "moveJob",
+  "claim": "It also attacks their bishop on g5",
+  "video": "3XUh57mV8a8"
  }
 ]
