@@ -4447,9 +4447,14 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'castle-pick': {
       const own = m.pickerMine ? 'Your' : 'Their';
       const theirs = m.theirs ? ` while the other king has gone ${m.theirs === 'kingside' ? 'short' : 'long'}` : '';
+      // gaps-r6 (KAH #149): the extra move long castling costs is not what decides the wing.
+      const tempo = rotateStem([
+        ' Castling long costs one move more, but that is not the real argument: what counts is which wing shelters the king better.',
+        ' The extra move that long castling takes matters less than which side gives the king a safer home.',
+      ], stemKeyOf(`${key}|tempo`));
       return rotateStem([
-        `${own} king is still on ${m.king} with both ways to castle open${theirs}. Pick the side quickly: the engine's best, ${m.best}, clears the way to castle ${m.wing === 'kingside' ? 'short' : 'long'}.`,
-        `Time to pick the side for ${own.toLowerCase()} king on ${m.king}: ${m.best}, the engine's choice, prepares castling ${m.wing === 'kingside' ? 'short' : 'long'}${theirs}.`,
+        `${own} king is still on ${m.king} with both ways to castle open${theirs}. Pick the side quickly: the engine's best, ${m.best}, clears the way to castle ${m.wing === 'kingside' ? 'short' : 'long'}.${tempo}`,
+        `Time to pick the side for ${own.toLowerCase()} king on ${m.king}: ${m.best}, the engine's choice, prepares castling ${m.wing === 'kingside' ? 'short' : 'long'}${theirs}.${tempo}`,
       ], stemKeyOf(key));
     }
     case 'win-objective': {
