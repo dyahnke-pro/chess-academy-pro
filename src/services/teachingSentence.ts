@@ -6260,6 +6260,14 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `${first} before ${then}: the other way round, ${guard} takes back with ${answer} and ${gain}.`,
       ], k);
     }
+    case 'allows-mate': {
+      // OE2p #118: the move allows mate in two — a check that must be answered, then mate.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      return rotateStem([
+        `That allows mate in two: after ${mv(l.owner, l.check)}, ${l.owner === student ? 'they have' : 'you have'} to answer the check (${mv(foe, l.reply)}), and ${mv(l.owner, l.mate)} is checkmate.`,
+        `Now ${mv(l.owner, l.check)} comes with check; ${l.owner === student ? 'they must' : 'you must'} respond to it (${mv(foe, l.reply)}), and then ${mv(l.owner, l.mate)} delivers checkmate.`,
+      ], k);
+    }
     case 'passive-side': {
       // OMpu #75/#234, QVw8 #181: one side much more passive; its stuck pieces, clumped when they crowd together.
       const foe = l.owner === 'w' ? 'b' : 'w';

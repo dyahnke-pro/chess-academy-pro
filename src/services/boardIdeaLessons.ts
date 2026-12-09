@@ -28,7 +28,7 @@
 //
 // Pure: chess.js and the reads it imports.
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
-import { sideToMoveAs } from './threatOut';
+import { sideToMoveAs, checkThenMateAgainst } from './threatOut';
 import { legalSeeGainFor } from './positionReadingService';
 
 export interface IdeaPiece { square: Square; piece: PieceSymbol }
@@ -51,6 +51,8 @@ export type BoardIdeaLesson =
    *  passive side's stuck pieces named and, when three or more of them sit together on their back two ranks,
    *  said to be clumped (OMpu #75/#234, QVw8 #181). */
   | { id: 'passive-side'; event: 'stands'; owner: Color; stuck: IdeaPiece[]; clumped: boolean; theirMoves: number; ownMoves: number }
+  /** The move just played leaves the side to move a check after which every answer allows mate in one (OE2p #118). */
+  | { id: 'allows-mate'; event: 'two'; owner: Color; check: string; checkFrom: Square; reply: string; mate: string; mateOn: Square }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
   | { id: 'stop-push'; event: 'played'; owner: Color; pawn: Square; stops: string; enemy: Square; target: Square; threatened: IdeaPiece };
@@ -512,6 +514,14 @@ function passiveSideLesson(c: Chess): BoardIdeaLesson | null {
   return { id: 'passive-side', event: 'stands', owner: passive, stuck, clumped, theirMoves: passive === 'w' ? mb : mw, ownMoves: passive === 'w' ? mw : mb };
 }
 
+function allowsMateLesson(c: Chess): BoardIdeaLesson | null {
+  if (c.inCheck() || c.isGameOver()) return null;
+  const owner = c.turn();
+  const r = checkThenMateAgainst(c.fen(), other(owner));
+  if (!r) return null;
+  return { id: 'allows-mate', event: 'two', owner, check: r.check.san, checkFrom: r.check.from as Square, reply: r.reply, mate: r.mate.san, mateOn: r.mate.to as Square };
+}
+
 /** Every board-idea lesson the board after `san` teaches. */
 export function boardIdeaLessons(fenBefore: string, san: string, c: Chess): BoardIdeaLesson[] {
   const out: BoardIdeaLesson[] = [];
@@ -526,6 +536,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess): Boar
   add(guard(() => unmaskBishopLesson(fenBefore, san, c)));
   add(guard(() => kickRouteLesson(fenBefore, san, c)));
   add(guard(() => passiveSideLesson(c)));
+  add(guard(() => allowsMateLesson(c)));
   return out;
 }
 
@@ -538,6 +549,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'h-pawn-sac': return [l.pawn, l.guard, l.bishop, l.queen, l.king, ...l.via, ...l.cover.map((p) => p.piece.square)];
     case 'stop-push': return [l.pawn, l.target, l.enemy, l.threatened.square];
     case 'guard-first': return [l.guard.square, l.square];
+    case 'allows-mate': return [l.checkFrom, l.mateOn];
     case 'passive-side': return l.stuck.map((p) => p.square);
     case 'kick-route': return [l.pawn, l.knight, l.via, ...l.reaches, l.king];
     case 'unmask-bishop': return [l.bishop, l.pawn, l.push, ...l.sees, ...(l.blocker ? [l.blocker.square] : [])];
