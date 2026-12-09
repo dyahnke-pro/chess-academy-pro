@@ -147,5 +147,44 @@
   "status": "excluded",
   "why": "Depth 18: …Rb1 −1.25 against …Qb6 +4.95 and …Rb3 +4.00 (Black pov): letting the problems solve themselves with Rb1 throws the win; our \"win d4\" read stands.",
   "student": "b"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#124",
+  "round": "r1",
+  "idea": "Bc5 is safe: the pinned d7 knight cannot capture it",
+  "fen": "2k2rn1/ppqnr2p/2p2pp1/4b3/2N1P3/2PBBR1Q/PP4PP/5RK1 w - - 0 20",
+  "readFen": "2k2rn1/ppqnr2p/2p2pp1/4b3/2N1P3/2PBBR1Q/PP4PP/5RK1 w - - 0 20",
+  "san": "Bc5",
+  "student": "w",
+  "computer": "pinnedCannotTake",
+  "claim": "Bc5 is safe on c5: their knight on d7 cannot take it, because your queen on h3 pins it to their king on c8.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#121",
+  "round": "r1",
+  "idea": "After dxe5, ...Nxe5 is illegal: the d7 knight is pinned to c8",
+  "fen": "2k2rn1/ppqnr2p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 w - - 2 19",
+  "readFen": "2k2rn1/ppqnr2p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 w - - 2 19",
+  "san": "dxe5",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your pawn on e5.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#120",
+  "round": "r1",
+  "idea": "Before, dxe5 only gave Black the e5 outpost; with Nd7 pinned it now works",
+  "fen": "2k2rn1/ppqnr2p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 w - - 2 19",
+  "readFen": "2k2rn1/ppqnr2p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 w - - 2 19",
+  "san": "dxe5",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your pawn on e5.",
+  "note": "said (spokenOn) on its own board"
  }
 ]

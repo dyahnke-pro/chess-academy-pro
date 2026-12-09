@@ -6860,6 +6860,17 @@ export function renderShieldAim(x: import('./shieldAim').ShieldAim, student: 'w'
   return `${own === 'your' ? 'Your' : 'Their'} ${n(x.direct.piece)} on ${x.direct.square} and ${n(x.behind.piece)} on ${x.behind.square} are both aimed at the pawn on ${x.pawn} in front of ${other} king: the ${n(x.behind.piece)} through ${own} piece on ${x.behind.through}, so once that piece moves the pawn is hit twice.`;
 }
 
+/** THE PINNED PIECE THAT CANNOT TAKE (`pinnedCannotTake`), from the student's seat. */
+export function renderPinnedCannotTake(x: import('./pinnedCannotTake').PinnedCannotTake, student: 'w' | 'b'): string {
+  const N: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+  const mine = x.mover === student;
+  const own = mine ? 'your' : 'their'; const other = mine ? 'their' : 'your';
+  const pin = `${own} ${N[x.pinnerPiece]} on ${x.pinner} pins it to ${other} king on ${x.king}`;
+  return x.capture
+    ? `After ${x.san}, ${other} ${N[x.pinnedPiece]} on ${x.pinned} cannot take back on ${x.to}: ${pin}.`
+    : `${x.san} is safe on ${x.to}: ${other} ${N[x.pinnedPiece]} on ${x.pinned} cannot take it, because ${pin}.`;
+}
+
 /** THE PAWN PUSH THE MOVE STOPS (`replyPushStopped`), from the student's seat. */
 export function renderReplyPushStopped(x: import('./replyPushStopped').ReplyPushStopped, student: 'w' | 'b'): string {
   const mine = x.mover === student;

@@ -1,15 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { pushStopped } from '../src/services/pushStopped';
+import { pinnedCannotTake } from '../src/services/pinnedCannotTake';
 let n = 0, f = 0; const ex: string[] = [];
-for (const d of ['r4', 'r6', 'r7']) {
-  const reads = new Map<string, any>();
-  for (const l of readFileSync(`data/danya-build-benchmark-${d}/reads.jsonl`, 'utf8').split('\n')) if (l) { const j = JSON.parse(l); reads.set(j.fen.split(' ').slice(0, 4).join(' '), j); }
-  const lines = (fen: string) => (reads.get(fen.split(' ').slice(0, 4).join(' '))?.lines ?? []).map((x: any) => ({ moves: x.uci, evaluation: x.cp, mate: x.mate }));
-  const C = JSON.parse(readFileSync(`data/danya-build-benchmark-${d}/clocks.json`, 'utf8'));
-  for (const games of Object.values(C) as any[]) for (const g of games) for (let i = 1; i < g.moves.length; i++) {
-    const fb = g.moves[i - 1].fen; const L = lines(fb); if (!L.length) continue; n++;
-    const x = pushStopped(fb, g.moves[i].san, L, []);
-    if (x) { f++; if (ex.length < 8) ex.push(`${fb} ${x.san} stops ${x.push}`); }
-  }
-}
-console.log(n, f, (f / n).toFixed(3)); console.log(ex.join('\n'));
+for (const d of ['r1','r4','r5','r6','r7']) { let C: any; try { C = JSON.parse(readFileSync(`data/danya-build-benchmark-${d}/clocks.json`, 'utf8')); } catch { continue; }
+  for (const games of Object.values(C) as any[]) for (const g of games) for (let i = 1; i < g.moves.length; i++) { n++; const x = pinnedCannotTake(g.moves[i - 1].fen, g.moves[i].san); if (x) { f++; if (ex.length < 12) ex.push(`${g.moves[i-1].fen} ${x.san} ${x.pinned}`); } } }
+console.log(n, f, (f / n).toFixed(4)); console.log(ex.join('\n'));

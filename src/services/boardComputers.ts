@@ -127,7 +127,8 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard, renderReplyPushStopped } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard, renderReplyPushStopped, renderPinnedCannotTake } from './teachingSentence';
+import { pinnedCannotTake } from './pinnedCannotTake';
 import { replyPushStopped } from './replyPushStopped';
 import { kingAloneGuard } from './kingAloneGuard';
 import { boxedPiece } from './boxedPiece';
@@ -1318,6 +1319,8 @@ export interface BoardContexts {
   rookPasserPath: { words: MoveWords; student: Color };
   /** THE MOVE THAT TAKES AWAY CASTLING (`castleDenied`). */
   castleDeniedRead: { words: MoveWords; student: Color };
+  /** THE PINNED PIECE THAT CANNOT TAKE (`pinnedCannotTake`). */
+  pinnedCannotTakeRead: { words: MoveWords; student: Color };
   /** THE PAWN PUSH THE MOVE STOPS (`replyPushStopped`). */
   replyPushStoppedRead: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; passBefore: readonly AnalysisLine[] };
   /** THE GUARD THE MOVE TAKES AWAY, LEAVING ONLY THE KING (`kingAloneGuard`). */
@@ -7590,6 +7593,20 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'replyPushStopped',
     kind: 'stop',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  pinnedCannotTakeRead: {
+    // THE PINNED PIECE THAT CANNOT TAKE (danya b3 match): the moved unit is
+    // attacked only by a piece pinned to its king — the pin is why it works.
+    read: ({ words: w, student }, fact) => safe(() => {
+      const x = pinnedCannotTake(w.fenBefore, w.san);
+      if (!x) return null;
+      const text = renderPinnedCannotTake(x, student);
+      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'tactic', weight: 64, text, alsoText: text, squares: [x.to, x.pinned, x.pinner, x.king], extraClaims: [`pinned-cannot-take:${x.pinned}`] });
+    }),
+    computer: 'pinnedCannotTake',
+    kind: 'plan-line',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },
