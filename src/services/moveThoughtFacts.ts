@@ -1834,7 +1834,10 @@ export function withPlayedRead(reads: readonly WeighRead[] | null, fenBefore: st
   // that board, a ply deeper than the fan's line for it) in place of the
   // fan's line — what actually goes wrong after an error (INCkZz #221: the
   // fan has Nc3 …Bb4, the board after it …Bxf3).
-  if (ownBoard) return [...reads.filter((r) => r.moves[0] !== uci), { evaluation: after.evaluation, mate: after.mate, moves: [uci, ...after.moves] }];
+  // Not when the fan's own top line IS the move played: then it was no error,
+  // and a deeper read would only reshuffle it among the tries (Nd2NeAbF3k8
+  // #120: Nxd5, the engine's own choice, lost its verdict).
+  if (ownBoard && reads[0]?.moves[0] !== uci) return [...reads.filter((r) => r.moves[0] !== uci), { evaluation: after.evaluation, mate: after.mate, moves: [uci, ...after.moves] }];
   if (reads.some((r) => r.moves[0] === uci)) return reads;
   return [...reads, { evaluation: after.evaluation, mate: after.mate, moves: [uci, ...after.moves] }];
 }
