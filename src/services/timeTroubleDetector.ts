@@ -92,7 +92,14 @@ export type ClockRead =
   | { kind: 'clock-they-burned'; spentSec: number; theirLeftSec: number; yourLeftSec: number; move: number }
   | { kind: 'clock-instant'; spentSec: number; move: number; behindSec: number }
   | { kind: 'clock-fast-short'; theirLeftSec: number; theirAvgSec: number }
-  | { kind: 'rating-gap'; theirs: number; yours: number };
+  | { kind: 'rating-gap'; theirs: number; yours: number }
+  // ── games 21–25 (gaps-r5-lessons) ──
+  /** The student's clock is under half the opponent's and under a quarter of the base (INCk #142/#152–#154). */
+  | { kind: 'clock-behind'; yourLeftSec: number; theirLeftSec: number }
+  /** The opponent has under 30% of the base and at most 80% of the student's time (HvrX #140). */
+  | { kind: 'clock-they-short'; theirLeftSec: number; yourLeftSec: number; baseSec: number }
+  /** The game's first move: the time control and the opponent's rating (Dj #1). */
+  | { kind: 'game-frame'; baseSec: number; incSec: number; theirs: number | null; yours: number | null };
 
 /** Low: under a tenth of the base time, and never more than two minutes. */
 const LOW_SHARE = 0.1;
@@ -114,6 +121,12 @@ const INSTANT_SEC = 2;
 const INSTANT_FROM_MOVE = 6;
 /** A stronger opponent: this many rating points above the student. */
 const RATING_GAP = 150;
+/** Behind on the clock: under this share of the opponent's time, and of the base. */
+const BEHIND_SHARE = 0.5;
+const BEHIND_BASE_SHARE = 0.25;
+/** They may run short: under this share of the base, and at most this share of the student's time. */
+const THEY_SHORT_BASE_SHARE = 0.3;
+const THEY_SHORT_OF_YOURS = 0.8;
 
 function parseTc(tc: string | null): { base: number; inc: number } | null {
   if (!tc) return null;
@@ -143,6 +156,8 @@ export function clockReads(g: GameClock, student: 'w' | 'b'): ClockRead[] {
   const theirs = student === 'w' ? g.blackElo : g.whiteElo;
   if (yours != null && theirs != null && theirs - yours >= RATING_GAP) out.push({ kind: 'rating-gap', theirs, yours });
   if (!tc || ms.length === 0) return out;
+  // the game's first move: the frame it is played in (time control, the opponent's rating)
+  if (g.ply === 0) out.push({ kind: 'game-frame', baseSec: tc.base, incSec: tc.inc, theirs, yours });
   const last = Math.min(g.ply, ms.length - 1);
   const sideOf = (i: number): 'w' | 'b' => (i % 2 === 0 ? 'w' : 'b');
   const leftOf = (side: 'w' | 'b'): number | null => {
@@ -158,6 +173,14 @@ export function clockReads(g: GameClock, student: 'w' | 'b'): ClockRead[] {
   const mover = sideOf(last);
   const moverLeft = mover === student ? yourLeft : theirLeft;
   if (moverLeft < low) out.push({ kind: 'clock-low', mine: mover === student, leftSec: Math.round(moverLeft), otherSec: Math.round(mover === student ? theirLeft : yourLeft) });
+  // behind on the clock (not yet low): play fast, keep it simple
+  if (yourLeft >= low && yourLeft < theirLeft * BEHIND_SHARE && yourLeft < tc.base * BEHIND_BASE_SHARE) {
+    out.push({ kind: 'clock-behind', yourLeftSec: Math.round(yourLeft), theirLeftSec: Math.round(theirLeft) });
+  }
+  // the opponent may run short (not yet low)
+  if (theirLeft >= low && theirLeft < tc.base * THEY_SHORT_BASE_SHARE && theirLeft <= yourLeft * THEY_SHORT_OF_YOURS) {
+    out.push({ kind: 'clock-they-short', theirLeftSec: Math.round(theirLeft), yourLeftSec: Math.round(yourLeft), baseSec: tc.base });
+  }
   // average time a move over each side's last five moves
   const avg = (side: 'w' | 'b'): number | null => {
     const xs: number[] = [];

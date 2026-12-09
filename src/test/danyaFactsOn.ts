@@ -50,26 +50,35 @@ function load(): void {
 // through `habitMoments`) fire on the bench as they do on a real game.
 type ClockGame = { timeControl: string | null; whiteElo: number | null; blackElo: number | null; moves: Array<{ ply: number; fen: string; san: string | null; clock: number | null }> };
 let CLOCKS: Map<string, GameClock> | null = null;
-function clockOf(fen: string, san: string): GameClock | null {
+const CLOCK_VIDEOS = new Set<string>();
+// Keyed by video too: the start position (and any shared opening board) is in
+// every video's game, and a plain board key took the last video's clock and
+// ratings for all of them (gaps-r5: Dj's first move read J4Wz's ratings).
+function clockOf(fen: string, san: string, video?: string | null): GameClock | null {
   if (!CLOCKS) {
     CLOCKS = new Map();
     const f = `${DIR}/clocks.json`;
     if (existsSync(f)) {
       try {
         const byVideo = JSON.parse(readFileSync(f, 'utf8')) as Record<string, ClockGame[]>;
-        for (const games of Object.values(byVideo)) {
+        for (const [vid, games] of Object.entries(byVideo)) {
+          CLOCK_VIDEOS.add(vid);
           for (const g of games) {
             const ms = g.moves.slice(1).map((m) => (m.clock == null ? null : Math.round(m.clock * 1000))) as unknown as number[];
             for (let k = 0; k + 1 < g.moves.length; k += 1) {
               const next = g.moves[k + 1];
               if (!next.san) continue;
-              CLOCKS.set(`${key(g.moves[k].fen)}|${next.san}`, { clockRemainingMs: ms, timeControl: g.timeControl, whiteElo: g.whiteElo, blackElo: g.blackElo, ply: k });
+              const gc = { clockRemainingMs: ms, timeControl: g.timeControl, whiteElo: g.whiteElo, blackElo: g.blackElo, ply: k };
+              CLOCKS.set(`${key(g.moves[k].fen)}|${next.san}`, gc);
+              CLOCKS.set(`${vid}|${key(g.moves[k].fen)}|${next.san}`, gc);
             }
           }
         }
       } catch { /* no clocks */ }
     }
   }
+  // a video with its own clocks answers only from its own games
+  if (video && CLOCK_VIDEOS.has(video)) return CLOCKS.get(`${video}|${key(fen)}|${san}`) ?? null;
   return CLOCKS.get(`${key(fen)}|${san}`) ?? null;
 }
 
@@ -143,7 +152,7 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
   for (const reg of ['live', 'review'] as const) {
     const w = writerFor(reg === 'live' ? 'lesson' : 'review');
     const shown = { register: reg, namesPlayedMove: true, poolDepth: true, theory: true, story: true, namesOpening: true,
-      fenBefore: fen, san, clock: clockOf(fen, san), prev: NO_PREV_CAPTURE, moverIsStudent: mover === student, line, history: [...(opts.history ?? [])], theirLast: null, reads, costCp } as const;
+      fenBefore: fen, san, clock: clockOf(fen, san, opts.video), prev: NO_PREV_CAPTURE, moverIsStudent: mover === student, line, history: [...(opts.history ?? [])], theirLast: null, reads, costCp } as const;
     const input = { ...shown, tense: (reg === 'live' ? 'now' : w.tense), plainThreatsSeen: false, moveReads: w.moveReads, soundPlies: null, unpricedCredit: w.unpricedCredit } as const;
     const voice = newLessonVoice();
     voice.story.reach(plyOfFen(fen));

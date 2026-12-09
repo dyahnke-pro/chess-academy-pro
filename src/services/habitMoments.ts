@@ -105,7 +105,7 @@ export type HabitMoment =
   | { kind: 'left-loose'; mine: boolean; unit: Unit; by: Unit; costCp: number | null }
   | { kind: 'escape-squares'; seat: 'student'; piece: PieceSymbol; from: string; to: string; bad: string[]; safe: number }
   | { kind: 'queen-hunted'; queenMine: boolean; queen: string; by: Unit; safe: string[] }
-  | { kind: 'convert-pawns'; seat: 'student'; lead: number; pawn: string; played: boolean }
+  | { kind: 'convert-pawns'; seat: 'student'; lead: number; pawn: string; played: boolean; rooks: number }
   | { kind: 'push-drawback'; mine: boolean; holes: string[]; eyed: Array<{ hole: string; by: Unit }>; king: string }
   | { kind: 'tempo-not-best'; who: 'mover' | 'reply'; mine: boolean; tempo: string; how: 'check' | 'kick'; target: Unit | null; best: string; gapCp: number }
   | { kind: 'check-answer'; checkedMine: boolean; given: boolean; king: string; hold: string[]; bad: { san: string; gapCp: number; how: CheckAnswer } | null; played: string | null; blocks: string[] }
@@ -1256,10 +1256,12 @@ function roundFour(x: R4): HabitMoment[] {
     const lead = sign(i.student) * materialBalance(i.fenBefore);
     const best0 = moverLines[0]?.cp;
     if (lead >= 3 && best0 != null) {
-      if (mv.piece === 'p' && playedCost != null && playedCost <= 40) out.push({ kind: 'convert-pawns', seat: 'student', lead, pawn: mv.san, played: true });
+      // gaps-r5 (J4Wz #115–#117): the student's rooks, for "a new queen mates faster than the rooks"
+      const rooks = after.board().flat().filter((q) => q && q.color === i.student && q.type === 'r').length;
+      if (mv.piece === 'p' && playedCost != null && playedCost <= 40) out.push({ kind: 'convert-pawns', seat: 'student', lead, pawn: mv.san, played: true, rooks });
       else if (mv.piece !== 'p' && playedCp != null) {
         const p = moverLines.find((y) => y.san && isPawnSan(y.san) && y.cp != null && y.cp >= best0 - 40 && y.cp >= playedCp);
-        if (p) out.push({ kind: 'convert-pawns', seat: 'student', lead, pawn: p.san as string, played: false });
+        if (p) out.push({ kind: 'convert-pawns', seat: 'student', lead, pawn: p.san as string, played: false, rooks });
       }
     }
   }

@@ -4263,7 +4263,12 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         ], stemKeyOf(key));
       }
       const why = m.homeBishop ? ` because their bishop on ${m.homeBishop} has not moved and cuts it off from the other rook` : '';
-      const hit = m.move ? ` ${m.move} hits it${m.check ? ' with check' : ''}.` : '';
+      // gaps-r5 (J4Wz #48): a check that also hits the loose piece is the double attack a loose piece invites.
+      const dbl = m.move && m.check ? rotateStem([
+        ' A loose piece near an exposed king is how double attacks happen: the check and the hit come together.',
+        ' That is the danger of a loose piece with the king in the open: one check hits both.',
+      ], stemKeyOf(`${key}|dbl`)) : '';
+      const hit = m.move ? ` ${m.move} hits it${m.check ? ' with check' : ''}.${dbl}` : '';
       return rotateStem([
         `Look for the undefended pieces first: their ${habitUnitWords(m.target)} has no guard${why}.${hit}`,
         `Their ${habitUnitWords(m.target)} is undefended${why} — loose pieces are where tactics come from.${hit}`,
@@ -4325,8 +4330,15 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         `Count the queen's squares: ${hunter} ${habitUnitWords(m.by)} chases ${q} queen on ${m.queen}, and ${count}. Queens in the centre are easier to trap than people expect.`,
       ], stemKeyOf(key));
     }
-    case 'convert-pawns':
-      return m.played
+    case 'convert-pawns': {
+      // gaps-r5 (J4Wz #104/#115–#117): far ahead with rooks still on, a new queen mates faster than the rooks.
+      const fast = m.rooks >= 1 && m.lead >= 9
+        ? rotateStem([
+          ` A queen is by far the fastest piece to mate with, faster than ${m.rooks >= 2 ? 'two rooks' : 'the rook'}, so queen a pawn rather than hunt the king with ${m.rooks >= 2 ? 'the rooks' : 'the rook'}.`,
+          ` Push for a new queen rather than chasing mate with ${m.rooks >= 2 ? 'two rooks' : 'the rook'}: the queen mates much faster.`,
+        ], stemKeyOf(`${key}|fast`))
+        : '';
+      return (m.played
         ? rotateStem([
           `${san} is the simple way: you are ${countWord(m.lead)} points of material up, and the pawn turns that lead into a new queen. Far ahead, use your pawns — players with a big lead often lose track of the simple win.`,
           `Use your pawns: ${san} keeps it simple with a lead of ${countWord(m.lead)} points of material. A big lead is often hard to convert because players forget the simple way to win.`,
@@ -4334,7 +4346,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         : rotateStem([
           `You are ${countWord(m.lead)} points of material up, and ${m.pawn} keeps the win at least as well as ${san}. Don't forget your pawns — players with a big lead often try to win with the pieces alone and struggle to convert.`,
           `Don't forget your pawns: ${m.pawn} wins as well as ${san} with a lead of ${countWord(m.lead)} points of material. A big lead is often hard to convert when only the pieces play.`,
-        ], stemKeyOf(key));
+        ], stemKeyOf(key))) + fast;
+    }
     case 'push-drawback': {
       const e = m.eyed[0];
       const own = m.mine ? 'your' : 'their';
@@ -4767,6 +4780,8 @@ const OUT_OF_BOOK_MOVE = 12;
 /** THE CLOCK AND THE OPPONENT (`clockReads`), from the student's seat. */
 export function renderClockRead(r: ClockRead): string {
   const t = (sec: number): string => (sec >= 120 ? `${Math.round(sec / 60)} minutes` : `${sec} seconds`);
+  // a clock as it reads on the board, minutes:seconds (two clocks side by side must not round to the same words)
+  const clk = (sec: number): string => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
   switch (r.kind) {
     case 'clock-low': return r.mine
       ? `You are low on the clock, ${t(r.leftSec)} left: pick the simplest safe move and play fast; once the idea is clear, commit.`
@@ -4781,6 +4796,25 @@ export function renderClockRead(r: ClockRead): string {
       : `They answered at once, in ${t(r.spentSec)}: an instant reply here usually means they know the line.`;
     case 'clock-fast-short': return `They are short of time, ${t(r.theirLeftSec)} left, and moving fast, their last moves taking about ${t(r.theirAvgSec)}: fast moves under time pressure are where slips come from. Keep asking questions.`;
     case 'rating-gap': return `They are rated ${r.theirs - r.yours} points above you: against a much stronger opponent, play your real main repertoire, the lines you know, not a sideline.`;
+    // ── games 21–25 (gaps-r5-lessons) ──
+    case 'clock-behind': return rotateStem([
+      `You have ${clk(r.yourLeftSec)} to their ${clk(r.theirLeftSec)}, well behind on the clock: from here keep the moves quick and simple, and keep some time in hand.`,
+      `Behind on the clock, ${clk(r.yourLeftSec)} against ${clk(r.theirLeftSec)}: decide fast here, keep the moves simple, and save time for later.`,
+    ], stemKeyOf(`behind|${r.yourLeftSec}|${r.theirLeftSec}`));
+    case 'clock-they-short': return rotateStem([
+      `They are down to ${clk(r.theirLeftSec)} against your ${clk(r.yourLeftSec)}: at this rate they may run out of time, so keep giving them problems to solve.`,
+      `Their clock is getting short, ${clk(r.theirLeftSec)} to your ${clk(r.yourLeftSec)}: they could run out of time, and every hard question you set costs them more of it.`,
+    ], stemKeyOf(`short|${r.theirLeftSec}|${r.yourLeftSec}`));
+    case 'game-frame': {
+      const tc = `${Math.round(r.baseSec / 60)}+${r.incSec}`;
+      const each = `${t(r.baseSec)} each${r.incSec ? ` and ${r.incSec} seconds added a move` : ', no increment'}`;
+      const gap = r.theirs != null && r.yours != null ? r.theirs - r.yours : null;
+      const who = r.theirs == null ? '' : gap != null && gap >= 150 ? ` against a player rated ${r.theirs}` : gap != null && Math.abs(gap) < 50 ? ` against a player rated ${r.theirs}, about your level` : gap != null ? ` against a player rated ${r.theirs}, ${Math.abs(gap)} points ${gap > 0 ? 'above' : 'below'} you` : ` against a player rated ${r.theirs}`;
+      return rotateStem([
+        `A ${tc} game, ${each},${who}: know the clock and the opponent before the first move.`,
+        `This one is ${tc}: ${each}.${who ? ` The opponent is${who.replace(/^ against/, '')}.` : ''}`,
+      ], stemKeyOf(`frame|${tc}|${r.theirs}`));
+    }
   }
 }
 
@@ -5272,6 +5306,50 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       return rotateStem([
         `${Poss(l.owner)} rook on ${l.rook} sits on the seventh rank, the ideal place for a rook in an endgame: ${andList(bits)}.`,
         `The ideal endgame post for a rook is the seventh rank, and ${poss(l.owner)} rook on ${l.rook} is there: ${andList(bits)}.`,
+      ], k);
+    }
+    // ── games 21–25 (gaps-r5-lessons) ──
+    case 'king-lone-defender': {
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const pc = `${PIECE_WORD[l.piece.piece]} on ${l.piece.square}`;
+      const by = andList(l.attackers.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`));
+      return rotateStem([
+        `${Poss(l.owner)} ${pc} is guarded only by the king on ${l.king}, and ${poss(foe)} ${by} ${l.attackers.length === 1 ? 'hits' : 'hit'} it. A lone king defender is unstable: ${l.check} forces the king away, and the ${PIECE_WORD[l.piece.piece]} is left with no guard.`,
+        `Notice a king that guards a piece: ${poss(l.owner)} king on ${l.king} is the only guard of the ${pc}, which ${poss(foe)} ${by} ${l.attackers.length === 1 ? 'attacks' : 'attack'}. A check like ${l.check} moves the king off the job, and the ${PIECE_WORD[l.piece.piece]} hangs.`,
+      ], k);
+    }
+    case 'queens-hit-check': {
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const ck = orList(l.checks);
+      const tail = l.played ? '' : ` Here that was ${ck}.`;
+      return rotateStem([
+        `Both queens are hit: ${poss(l.owner)} queen on ${l.queen} by the ${PIECE_WORD[l.hitBy.piece]} on ${l.hitBy.square}, ${poss(foe)} queen on ${l.theirQueen} by the ${PIECE_WORD[l.theirHitBy.piece]} on ${l.theirHitBy.square}. First look for a queen move with check: it saves the queen and leaves no time to save the other.${l.played ? ` ${ck} does it.` : tail}`,
+        `With two queens hanging, the first question is whether ${poss(l.owner)} queen on ${l.queen} can step away with check, so ${poss(foe)} queen on ${l.theirQueen} stays hanging: ${ck}.`,
+      ], k);
+    }
+    case 'knight-short-of-squares': {
+      const sq = andList([...l.squares]);
+      const only = `only ${sq}`;
+      return rotateStem([
+        `${Poss(l.owner)} knight on ${l.knight} has ${only} to go to. Restriction means taking the squares a knight can use, so watch ${l.key}, the square it needs most.`,
+        `Look at the squares ${poss(l.owner)} knight on ${l.knight} can still use: ${only}. Control ${l.key} and the knight has almost nowhere to go.`,
+      ], k);
+    }
+    case 'outnumbered': {
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const n = l.attackers.length;
+      const by = andList(l.attackers.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`));
+      return rotateStem([
+        `${Poss(l.owner)} ${PIECE_WORD[l.unit.piece]} on ${l.unit.square} is attacked ${n === 2 ? 'twice' : `${countWord(n)} times`}, by ${poss(foe)} ${by}, and guarded once, by the ${PIECE_WORD[l.defender.piece]} on ${l.defender.square}: attacked more than defended makes it a clear target.`,
+        `Count attackers and defenders on ${l.unit.square}: ${poss(foe)} ${by} against ${poss(l.owner)} ${PIECE_WORD[l.defender.piece]} on ${l.defender.square}. ${n === 2 ? 'Two' : countWord(n).replace(/^./, (x) => x.toUpperCase())} against one, so the ${PIECE_WORD[l.unit.piece]} there is a target.`,
+      ], k);
+    }
+    case 'minor-kick': {
+      const side = l.owner === 'w' ? 'b' : 'w';
+      const pc = `${PIECE_WORD[l.minor.piece]} on ${l.minor.square}`;
+      return rotateStem([
+        `${Poss(l.owner)} ${pc} sits in ${poss(side)} half with nothing guarding it, where ${poss(side)} pawns can reach it: ${l.push} kicks it away.`,
+        `A minor piece on ${poss(side)} side of the board is a target for ${poss(side)} pawns: the ${pc} has no guard, and ${l.push} hits it.`,
       ], k);
     }
     case 'queen-vs-pawn': {

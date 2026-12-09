@@ -30,7 +30,7 @@ import { detectTactics } from './tacticsDetector';
 import { findLoosePieces } from './loosePieces';
 import { unpin } from './purposeIdeas';
 import { isPassedPawnAt, pawnsOf } from './boardStructure';
-import { findWeakPawns } from './positionReadingService';
+import { findWeakPawns, legalSeeGainFor } from './positionReadingService';
 
 export interface PieceAt { square: Square; piece: PieceSymbol }
 
@@ -105,7 +105,19 @@ export type SituationLesson =
   /** A queen against a pawn on its seventh beside its king (`queenVsPawn.queenVsSeventh`, the shared rule):
    *  alone, the manual's verdict; with other pawns on, only a rook or bishop pawn, as what it alone would give
    *  (a draw), and the defending side's pawns that can still move (then stalemate is no worry). */
-  | { id: 'queen-vs-pawn'; owner: Color; pawn: Square; fileWord: 'rook' | 'bishop' | 'knight' | 'centre'; expect: 'win' | 'draw'; alone: boolean; movers: Square[] };
+  | { id: 'queen-vs-pawn'; owner: Color; pawn: Square; fileWord: 'rook' | 'bishop' | 'knight' | 'centre'; expect: 'win' | 'draw'; alone: boolean; movers: Square[] }
+  // ── games 21–25 (gaps-r5-lessons, Builder A, 2026-12-09) ──
+  /** A piece attacked and guarded only by its own king, the other side to move with a check after which every
+   *  answer leaves it unguarded and still attacked: the lone defender is unstable (J4Wz #108/#110). */
+  | { id: 'king-lone-defender'; owner: Color; piece: PieceAt; king: Square; attackers: PieceAt[]; check: string }
+  /** Both queens attacked, the side to move has a queen move to a safe square with check (HvrX #147). */
+  | { id: 'queens-hit-check'; owner: Color; queen: Square; hitBy: PieceAt; theirQueen: Square; theirHitBy: PieceAt; checks: string[]; played: boolean }
+  /** A knight on the rim, off its home squares, with one or two safe squares left, the other side to move (J4Wz #157/#161). */
+  | { id: 'knight-short-of-squares'; owner: Color; knight: Square; squares: Square[]; key: Square }
+  /** The moved unit stands attacked twice (or more) and guarded once, and the exchange there wins it (J4Wz #62). */
+  | { id: 'outnumbered'; owner: Color; unit: PieceAt; attackers: PieceAt[]; defender: PieceAt }
+  /** A minor of the mover's on the other side's fourth rank with no guard, and a safe pawn push that hits it (J4Wz #45). */
+  | { id: 'minor-kick'; owner: Color; minor: PieceAt; push: string; pawn: Square };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
@@ -917,6 +929,129 @@ function bishopMobilityLesson(fenBefore: string, san: string, c: Chess): Situati
   return { id: 'bishop-mobility', owner: m.color, bishop: mine[0].square, other: theirs[0].square, blockers: ownPawnBlocks(c, theirs[0].square, foe) };
 }
 
+
+// ── games 21–25 (gaps-r5-lessons) ────────────────────────────────────────────
+
+/** A piece guarded only by its king: the side to move (the other side) has a
+ *  check after which every legal answer leaves the piece on its square,
+ *  unguarded and still attacked (the check itself is not simply taken). */
+function kingLoneDefenderLesson(c: Chess): SituationLesson | null {
+  if (c.isGameOver() || c.inCheck()) return null;
+  const foe = c.turn(); const owner = other(foe);
+  const king = pieces(c, owner).find((p) => p.piece === 'k');
+  if (!king) return null;
+  for (const p of pieces(c, owner)) {
+    if (p.piece === 'k' || p.piece === 'p') continue;
+    const guards = c.attackers(p.square, owner);
+    if (guards.length !== 1 || guards[0] !== king.square) continue;
+    const attackers = c.attackers(p.square, foe).map((s) => unitAt(c, s)).filter((x): x is PieceAt => !!x);
+    if (!attackers.length) continue;
+    for (const m of c.moves({ verbose: true })) {
+      if (!m.san.includes('+') || m.san.includes('#') || m.to === p.square) continue;
+      const n = new Chess(c.fen()); n.move(m.san);
+      const replies = n.moves({ verbose: true });
+      if (!replies.length) continue;
+      const holds = replies.every((r) => {
+        if (r.to === m.to) return false; // the check is taken
+        const a = new Chess(n.fen()); a.move(r.san);
+        const q = a.get(p.square);
+        if (!q || q.color !== owner) return false;
+        return a.attackers(p.square, owner).length === 0 && a.attackers(p.square, foe).length > 0;
+      });
+      if (holds) return { id: 'king-lone-defender', owner, piece: p, king: king.square, attackers, check: m.san };
+    }
+  }
+  return null;
+}
+
+/** Both queens hit, on the board the move was played from: the side to move's
+ *  queen moves with check to a square where it cannot be won. */
+function queensHitCheckLesson(fenBefore: string, san: string): SituationLesson | null {
+  const b = new Chess(fenBefore);
+  if (b.inCheck()) return null;
+  const owner = b.turn(); const foe = other(owner);
+  const q = pieces(b, owner).find((p) => p.piece === 'q'); const tq = pieces(b, foe).find((p) => p.piece === 'q');
+  if (!q || !tq) return null;
+  const cheapest = (sq: Square, by: Color): PieceAt | null => b.attackers(sq, by).map((s) => unitAt(b, s)).filter((x): x is PieceAt => !!x)
+    .sort((x, y) => MATERIAL_VALUE[x.piece] - MATERIAL_VALUE[y.piece])[0] ?? null;
+  const hitBy = cheapest(q.square, foe); const theirHitBy = cheapest(tq.square, owner);
+  if (!hitBy || !theirHitBy || hitBy.piece === 'k' || theirHitBy.piece === 'k') return null;
+  if (legalSeeGainFor(fenBefore, q.square, foe) <= 0) return null;
+  const checks: string[] = [];
+  for (const m of b.moves({ square: q.square, verbose: true })) {
+    if (!m.san.includes('+') || m.captured) continue;
+    const n = new Chess(fenBefore); n.move(m.san);
+    if (legalSeeGainFor(n.fen(), m.to as Square, foe) <= 0) checks.push(m.san);
+  }
+  if (!checks.length) return null;
+  return { id: 'queens-hit-check', owner, queen: q.square, hitBy, theirQueen: tq.square, theirHitBy, checks, played: checks.includes(san) };
+}
+
+const HOME_KNIGHT: Record<Color, Square[]> = { w: ['b1', 'g1'], b: ['b8', 'g8'] };
+/** On the board the move is played from: the other side's rim knight (a/h file
+ *  or its first/last rank, off its home squares, not attacked) with one or two
+ *  squares it can go to without being lost there — what the mover can restrict. */
+function knightShortLesson(fenBefore: string): SituationLesson | null {
+  const b = new Chess(fenBefore);
+  if (b.isGameOver() || b.inCheck()) return null;
+  const mover = b.turn(); const owner = other(mover);
+  const asOwner = sideToMoveAs(fenBefore, owner);
+  if (!asOwner) return null;
+  const o = new Chess(asOwner);
+  for (const kn of pieces(b, owner).filter((p) => p.piece === 'n')) {
+    const f = kn.square[0]; const r = kn.square[1];
+    if (!(f === 'a' || f === 'h' || r === '1' || r === '8') || HOME_KNIGHT[owner].includes(kn.square)) continue;
+    if (b.attackers(kn.square, mover).length > 0) continue;
+    const safe: Square[] = [];
+    for (const m of o.moves({ square: kn.square, verbose: true })) {
+      if (m.captured) continue;
+      const n = new Chess(asOwner); n.move(m.san);
+      if (legalSeeGainFor(n.fen(), m.to as Square, mover) <= 0) safe.push(m.to as Square);
+    }
+    if (safe.length < 1 || safe.length > 2) continue;
+    const centre = (s: Square): number => Math.abs(fileOf(s) - 3.5) + Math.abs(rankOf(s) - 3.5);
+    const key = [...safe].sort((x, y) => centre(x) - centre(y))[0];
+    return { id: 'knight-short-of-squares', owner, knight: kn.square, squares: safe, key };
+  }
+  return null;
+}
+
+/** The moved unit (not the king) attacked by two or more, guarded by exactly
+ *  one, and the exchange on its square wins it. */
+function outnumberedLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const m = new Chess(fenBefore).move(san);
+  if (!m || m.piece === 'k' || c.inCheck()) return null;
+  const owner = m.color; const foe = other(owner); const sq = m.to as Square;
+  const units = (by: Color): PieceAt[] => c.attackers(sq, by).map((s) => unitAt(c, s)).filter((x): x is PieceAt => !!x);
+  const attackers = units(foe); const defenders = units(owner);
+  if (attackers.length < 2 || defenders.length !== 1) return null;
+  if (legalSeeGainFor(c.fen(), sq, foe) <= 0) return null;
+  return { id: 'outnumbered', owner, unit: { square: sq, piece: m.promotion ?? m.piece }, attackers, defender: defenders[0] };
+}
+
+/** A minor of the mover's standing in the other side's half (on their
+ *  fourth rank) with no guard at all, and the side to move has a
+ *  pawn push that hits it and is not lost. */
+function minorKickLesson(c: Chess): SituationLesson | null {
+  if (c.isGameOver() || c.inCheck()) return null;
+  const side = c.turn(); const owner = other(side);
+  for (const p of pieces(c, owner).filter((x) => x.piece === 'n' || x.piece === 'b')) {
+    const rel = side === 'w' ? rankOf(p.square) : 7 - rankOf(p.square);
+    if (rel !== 3) continue;
+    // no guard at all: a loose minor in their half (a guarded bishop pin on g4/b4 is a normal opening piece)
+    if (c.attackers(p.square, owner).length > 0) continue;
+    if (c.attackers(p.square, side).some((s) => c.get(s)?.type === 'p')) continue; // already hit: another lesson
+    for (const mv of c.moves({ verbose: true })) {
+      if (mv.piece !== 'p' || mv.captured || mv.promotion) continue;
+      const n = new Chess(c.fen()); n.move(mv.san);
+      if (!n.attackers(p.square, side).includes(mv.to as Square)) continue;
+      if (legalSeeGainFor(n.fen(), mv.to as Square, owner) > 0) continue;
+      return { id: 'minor-kick', owner, minor: p, push: mv.san, pawn: mv.to as Square };
+    }
+  }
+  return null;
+}
+
 /** Every lesson the board after `san` teaches, in table order. */
 export function situationLessons(fenBefore: string, san: string): SituationLesson[] {
   let c: Chess;
@@ -955,6 +1090,11 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => recaptureTowardCentreLesson(fenBefore, san)));
   add(guard(() => bishopMobilityLesson(fenBefore, san, c)));
   add(guard(() => queenVsPawnLesson(c)));
+  add(guard(() => kingLoneDefenderLesson(c)));
+  add(guard(() => queensHitCheckLesson(fenBefore, san)));
+  add(guard(() => knightShortLesson(fenBefore)));
+  add(guard(() => outnumberedLesson(fenBefore, san, c)));
+  add(guard(() => minorKickLesson(c)));
   return out;
 }
 
@@ -994,5 +1134,10 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'bishop-no-rival': return [l.bishop, ...l.blockers, ...l.squares];
     case 'recapture-toward-centre': return [l.square, l.from, l.other];
     case 'bishop-mobility': return [l.bishop, l.other, ...l.blockers];
+    case 'king-lone-defender': return [l.piece.square, l.king, ...l.attackers.map((p) => p.square)];
+    case 'queens-hit-check': return [l.queen, l.hitBy.square, l.theirQueen, l.theirHitBy.square];
+    case 'knight-short-of-squares': return [l.knight, ...l.squares];
+    case 'outnumbered': return [l.unit.square, ...l.attackers.map((p) => p.square), l.defender.square];
+    case 'minor-kick': return [l.minor.square, l.pawn];
   }
 }
