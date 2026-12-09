@@ -54,5 +54,71 @@
   "computer": "computeMoveFundamentals",
   "claim": "f7 sits right beside your king",
   "note": "Board-none queue (move-purpose): read on its pair rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4 / Bc4."
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#150",
+  "idea": "Says stopping the d-pawn makes it hard for Black to develop the bishop.",
+  "fen": "rnbqkb1r/pp1p1ppp/2p5/2n1P3/2B5/8/PPP1QPPP/RNB1K1NR w KQkq - 2 6",
+  "san": "a3",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "…d5 and …d6 both run into exd6+",
+  "note": "Board-none queue (plan): read on its pair rnbqkb1r/pp1p1ppp/2p5/2n1P3/2B5/8/PPP1QPPP/RNB1K1NR w KQkq - 2 6 / a3."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#18",
+  "idea": "He calls taking on c6 a trap that many beginners do not notice.",
+  "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+  "san": "Bxc6",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "with the guard gone, Nxe5 is safe",
+  "note": "Board-none queue (tactic-found): read on its pair r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4 / Bxc6."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#19",
+  "idea": "He wants to see whether White follows up by taking the e5 pawn.",
+  "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+  "san": "Bxc6",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "with the guard gone, Nxe5 is safe",
+  "note": "Board-none queue (move-purpose): read on its pair r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4 / Bxc6."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#20",
+  "idea": "Queen to d4 would be a very good reply, and he asks which pawn should recapture.",
+  "fen": "r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+  "san": "dxc6",
+  "student": "b",
+  "computer": "recaptureChoice",
+  "claim": "…dxc6: it frees your bishop",
+  "note": "Board-none queue (decision-weight): read on its pair r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4 / dxc6."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#27",
+  "idea": "Queen to d4 takes the sting out of knight takes e5.",
+  "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+  "san": "Nxe5",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "…Qd4 hits their knight on e5 with tempo",
+  "note": "Board-none queue (threat-answered): read on its pair r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5 / Nxe5."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#35",
+  "idea": "All these defences are legitimate, and he is going to play one of them.",
+  "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+  "san": "O-O",
+  "student": "b",
+  "computer": "openingTheoryFacts",
+  "claim": "Your first real decision comes next: …f6",
+  "note": "Board-none queue (decision-weight): read on its pair r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5 / O-O."
  }
 ]
