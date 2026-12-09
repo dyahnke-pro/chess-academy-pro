@@ -4143,6 +4143,161 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       if (m.band === 'dubious-scores') return `${san} is the move ${who} play most here (${m.pct}% of their games), and it scores ${m.score}% for them, ${m.score >= m.others + 2 ? 'better than' : 'about as well as'} the other moves (${m.others}%), though the engine has it ${habitCpWords(m.costCp ?? 0)} behind ${m.best}: the practical result and the engine's verdict are not the same thing.`;
       return `${san} is the most common move of ${who} here: ${m.pct}% of their games go this way, more than any other move.`;
     }
+    case 'attacked-not-threat': {
+      const h = m.hits[0];
+      const by = andList(h.by.map(habitUnitWords));
+      const more = m.hits.length > 1 ? ` The same goes for your ${andList(m.hits.slice(1).map((x) => habitUnitWords(x.unit)))}.` : '';
+      const gave = m.gaveUp ? ' even with one guard fewer after your move' : '';
+      return rotateStem([
+        `Their ${by} ${h.by.length === 1 ? 'hits' : 'hit'} your ${habitUnitWords(h.unit)}, but it stays guarded well enough${gave}: they cannot win it.${more} Ask whether a capture is really a threat before you react.`,
+        `Before reacting, ask whether it is really a threat: their ${by} ${h.by.length === 1 ? 'eyes' : 'eye'} your ${habitUnitWords(h.unit)}, yet taking it wins them nothing${gave}.${more}`,
+      ], stemKeyOf(key));
+    }
+    case 'undefended': {
+      if (m.how === 'xray' && m.via && m.slider) {
+        return rotateStem([
+          `Their ${habitUnitWords(m.target)} is undefended, and your ${habitUnitWords(m.slider)} x-rays it through your ${habitUnitWords(m.via)}: once the ${PIECE_NAMES[m.via.piece as keyof typeof PIECE_NAMES] ?? 'piece'} moves, it hangs. Spot the undefended pieces, above all one in an x-ray.`,
+          `Spot the undefended pieces first: their ${habitUnitWords(m.target)} has no guard, and your ${habitUnitWords(m.slider)} lines up on it behind your ${habitUnitWords(m.via)} — an x-ray that strikes when the ${PIECE_NAMES[m.via.piece as keyof typeof PIECE_NAMES] ?? 'piece'} steps off.`,
+        ], stemKeyOf(key));
+      }
+      const why = m.homeBishop ? ` because their bishop on ${m.homeBishop} has not moved and cuts it off from the other rook` : '';
+      const hit = m.move ? ` ${m.move} hits it${m.check ? ' with check' : ''}.` : '';
+      return rotateStem([
+        `Look for the undefended pieces first: their ${habitUnitWords(m.target)} has no guard${why}.${hit}`,
+        `Their ${habitUnitWords(m.target)} is undefended${why} — loose pieces are where tactics come from.${hit}`,
+      ], stemKeyOf(key));
+    }
+    case 'threat-ignored': {
+      const unitOwner = m.mine ? 'their' : 'your';
+      const byOwner = m.mine ? 'your' : 'their';
+      const counter = m.counter ? `, and it makes a threat of its own on ${m.mine ? 'your' : 'their'} ${habitUnitWords(m.counter)}` : '';
+      const playedNote = m.played ? '' : m.moved ? ` ${san} runs with the ${PIECE_NAMES[m.unit.piece as keyof typeof PIECE_NAMES] ?? 'piece'} instead.` : '';
+      return rotateStem([
+        `${byOwner[0].toUpperCase()}${byOwner.slice(1)} ${habitUnitWords(m.by)} hits ${unitOwner} ${habitUnitWords(m.unit)}. The first question is whether to react at all: the engine's best, ${m.best}, leaves it there${counter}.${playedNote}`,
+        `Don't get scared of a threat automatically. ${unitOwner[0].toUpperCase()}${unitOwner.slice(1)} ${habitUnitWords(m.unit)} is attacked by ${byOwner} ${habitUnitWords(m.by)}, yet ${m.best} ignores it${counter} — first ask whether to react at all.${playedNote}`,
+      ], stemKeyOf(key));
+    }
+    case 'pawn-storm-calm':
+      return rotateStem([
+        `Their pawn comes up to ${m.pawn}, toward your king on ${m.king}. One pawn push is not a mating attack: the engine still has you ${habitCpWords(m.cp)} better, so keep playing your normal moves.`,
+        `Don't panic at ${san}: one pawn push is not a mating attack. Your king on ${m.king} is fine — the engine has you ${habitCpWords(m.cp)} better — so carry on with your own plan.`,
+      ], stemKeyOf(key));
+    case 'question-automatic': {
+      const who = m.mine ? 'you' : 'they';
+      return rotateStem([
+        `The automatic move is ${m.auto}, but ${san} is stronger by ${habitCpWords(m.gapCp)}. Don't play the first capture ${who} see — question each move.`,
+        `${m.auto} is the move that comes first to mind, yet ${san} gains ${habitCpWords(m.gapCp)} more. Question each move instead of playing it automatically.`,
+      ], stemKeyOf(key));
+    }
+    case 'autopilot':
+      return rotateStem([
+        `${m.mine ? 'Your' : 'Their'} ${san} looks natural, but ${m.best} was stronger by ${habitCpWords(m.costCp)}. Look for the strongest move every time, not the first one that comes to mind — unless the clock is short.`,
+        `${san} is the autopilot move: ${m.best} was ${habitCpWords(m.costCp)} better. Unless time is short, always look for the strongest move.`,
+      ], stemKeyOf(key));
+    case 'left-loose': {
+      const u = habitUnitWords(m.unit);
+      if (!m.mine) {
+        return rotateStem([
+          `${san} takes away the guard of their ${u}: your ${habitUnitWords(m.by)} can take it now. Never assume a piece cannot capture — check whether it can.`,
+          `Check whether your pieces can capture: after ${san} their ${u} is unguarded, and your ${habitUnitWords(m.by)} can take it.`,
+        ], stemKeyOf(key));
+      }
+      const sound = m.costCp != null && m.costCp <= 30;
+      return sound
+        ? `${san} gives up your ${u} — their ${habitUnitWords(m.by)} can take it — and the engine still rates the move ${m.costCp != null && m.costCp <= 10 ? 'best' : 'about level with the best'}. Judge a sacrifice by the board, not because the move looks good.`
+        : `${san} leaves your ${u} for their ${habitUnitWords(m.by)} to take, and the engine says it costs ${habitCpWords(m.costCp ?? 0)}. Don't give material away just because the move looks good — judge a sacrifice by the board.`;
+    }
+    case 'escape-squares': {
+      const piece = PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+      return rotateStem([
+        `Your ${piece} on ${m.from} was attacked, and not every square is safe: on ${andList(m.bad)} it would be lost. Ask what happens if you play each move — ${m.to} is one of ${countWord(m.safe)} squares where it stays safe.`,
+        `When your ${piece} on ${m.from} has to move, ask what happens on each square: ${andList(m.bad)} would lose it, ${m.to} does not.`,
+      ], stemKeyOf(key));
+    }
+    case 'queen-hunted': {
+      const q = m.queenMine ? 'your' : 'their';
+      const hunter = m.queenMine ? 'their' : 'your';
+      const count = m.safe.length === 0 ? 'it has no safe square at all' : m.safe.length <= 2 ? `it has only ${andList(m.safe)} to go to` : `it has ${countWord(m.safe.length)} safe squares`;
+      return rotateStem([
+        `${san} hits ${q} queen on ${m.queen} with ${hunter} ${habitUnitWords(m.by)}. A queen in the middle of the board is easier to trap than it looks: count its safe squares — ${count}.`,
+        `Count the queen's squares: ${hunter} ${habitUnitWords(m.by)} chases ${q} queen on ${m.queen}, and ${count}. Queens in the centre are easier to trap than people expect.`,
+      ], stemKeyOf(key));
+    }
+    case 'convert-pawns':
+      return m.played
+        ? rotateStem([
+          `${san} is the simple way: you are ${countWord(m.lead)} points of material up, and the pawn turns that lead into a new queen. Far ahead, use your pawns — players with a big lead often lose track of the simple win.`,
+          `Use your pawns: ${san} keeps it simple with a lead of ${countWord(m.lead)} points of material. A big lead is often hard to convert because players forget the simple way to win.`,
+        ], stemKeyOf(key))
+        : rotateStem([
+          `You are ${countWord(m.lead)} points of material up, and ${m.pawn} keeps the win at least as well as ${san}. Don't forget your pawns — players with a big lead often try to win with the pieces alone and struggle to convert.`,
+          `Don't forget your pawns: ${m.pawn} wins as well as ${san} with a lead of ${countWord(m.lead)} points of material. A big lead is often hard to convert when only the pieces play.`,
+        ], stemKeyOf(key));
+    case 'push-drawback': {
+      const e = m.eyed[0];
+      const own = m.mine ? 'your' : 'their';
+      const foe = m.mine ? 'their' : 'your';
+      return rotateStem([
+        `${san} has a drawback: ${andList(m.holes)} ${m.holes.length === 1 ? 'loses its' : 'lose their'} pawn guard next to ${own} king on ${m.king}, and ${foe} ${habitUnitWords(e.by)} already eyes ${e.hole}. Before every attacking pawn move, ask what it gives up.`,
+        `Every pawn move has a drawback, so ask what it is: after ${san}, no pawn guards ${andList(m.holes)} beside ${own} king, and ${foe} ${habitUnitWords(e.by)} is already looking at ${e.hole}.`,
+      ], stemKeyOf(key));
+    }
+    case 'tempo-not-best': {
+      const how = m.how === 'check' ? 'comes with check' : `hits the ${habitUnitWords(m.target as Unit)}`;
+      const pre = m.who === 'reply' ? `After ${san}, ` : '';
+      return rotateStem([
+        `${pre}${m.tempo} ${how}, but ${m.best} is better by ${habitCpWords(m.gapCp)}. A move is not good just because it comes with tempo — check the specifics.`,
+        `${pre}the straightforward ${m.tempo} ${how}, yet it gives up ${habitCpWords(m.gapCp)} next to ${m.best}. Don't play a move only because it comes with tempo.`,
+      ], stemKeyOf(key));
+    }
+    case 'check-answer': {
+      const k = m.checkedMine ? 'your' : 'their';
+      if (!m.bad) {
+        return `${san} is check: name the threat first — the check on ${k} king on ${m.king}. Then ask whether ${m.checkedMine ? 'you' : 'they'} can cover the square in between: ${andList(m.blocks)} ${m.blocks.length === 1 ? 'blocks' : 'block'} it.`;
+      }
+      const holds = m.hold.filter((x) => x !== m.played);
+      const badWords = `blocking with ${m.bad.san} costs ${habitCpWords(m.bad.gapCp)}`;
+      if (!m.given && m.played) {
+        return rotateStem([
+          `${m.played} is one of the answers that hold${holds.length ? `, with ${andList(holds)}` : ''}, while ${badWords}. Weigh every answer to a check: a king move is right when the natural block loses material.`,
+          `Weigh every answer to a check before you pick one: ${badWords}, but ${m.played} holds${holds.length ? ` as well as ${andList(holds)}` : ''}.`,
+        ], stemKeyOf(key));
+      }
+      return rotateStem([
+        `${san} asks how to answer the check on ${k} king on ${m.king}: ${andList(m.hold)} ${m.hold.length === 1 ? 'holds' : 'hold'}, but ${badWords}. Look at every answer to a check before blocking with the first piece.`,
+        `Look at every answer to a check: after ${san}, ${badWords}, while ${andList(m.hold)} ${m.hold.length === 1 ? 'keeps' : 'keep'} the game in hand. Blocking first can set off a cascade of problems.`,
+      ], stemKeyOf(key));
+    }
+    case 'blocks-own-piece': {
+      const own = m.mine ? 'your' : 'their';
+      return rotateStem([
+        `${san} shuts in ${own} bishop on ${m.shut}: with a piece on ${m.by} it has no square left. Avoid blocking your own pieces — a piece that cannot come out does not play.`,
+        `Avoid blocking your own pieces: after ${san}, ${own} bishop on ${m.shut} cannot move at all.`,
+      ], stemKeyOf(key));
+    }
+    case 'careful-reply': {
+      const who = m.replierMine ? 'your' : 'their';
+      return rotateStem([
+        `${san} hits ${who} ${habitUnitWords(m.target)}, so the next move needs care: ${andList(m.hold)} ${m.hold.length === 1 ? 'holds' : 'hold'}, while ${m.bad} gives up ${habitCpWords(m.gapCp)}.`,
+        `After ${san} the next move needs care, since ${who} ${habitUnitWords(m.target)} is under attack: ${m.bad} would cost ${habitCpWords(m.gapCp)}, ${andList(m.hold)} ${m.hold.length === 1 ? 'does' : 'do'} not.`,
+      ], stemKeyOf(key));
+    }
+    case 'castle-pick': {
+      const own = m.pickerMine ? 'Your' : 'Their';
+      const theirs = m.theirs ? ` while the other king has gone ${m.theirs === 'kingside' ? 'short' : 'long'}` : '';
+      return rotateStem([
+        `${own} king is still on ${m.king} with both ways to castle open${theirs}. Pick the side quickly: the engine's best, ${m.best}, clears the way to castle ${m.wing === 'kingside' ? 'short' : 'long'}.`,
+        `Time to pick the side for ${own.toLowerCase()} king on ${m.king}: ${m.best}, the engine's choice, prepares castling ${m.wing === 'kingside' ? 'short' : 'long'}${theirs}.`,
+      ], stemKeyOf(key));
+    }
+    case 'win-objective': {
+      const piece = PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+      const t = andList(m.targets.map(habitUnitWords));
+      return rotateStem([
+        `You are ${habitCpWords(m.cp)} up on the engine. Ask what your objective is and how the game will be won: ${san} brings your ${piece} to ${m.to}, where it hits their ${t}.`,
+        `Winning positions are won by a plan, so ask how the game will be won: from ${m.to} your ${piece} goes after their ${t}, and the engine has you ${habitCpWords(m.cp)} ahead.`,
+      ], stemKeyOf(key));
+    }
     case 'attack-stalled':
       return `Their last plan was on the ${m.wing}, where your king is (${m.went}), and now ${san} turns to the other wing: the attack found nothing, and the engine has the game level. There is no way to know in advance that an attack will fail — that is exactly why attacks fail.`;
   }

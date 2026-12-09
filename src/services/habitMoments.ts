@@ -30,7 +30,7 @@
 //
 // PURE: chess.js and the shared board readers.
 import { clockReads, type ClockRead, type GameClock } from './timeTroubleDetector';
-import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
+import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { legalSeeGainFor } from './positionReadingService';
 import { lockedPawnPairs, isPassedPawnAt } from './boardStructure';
@@ -95,6 +95,26 @@ export type HabitMoment =
   | { kind: 'study-pointer'; theme: StudyTheme; squares: string[] }
   | { kind: 'reply-findable'; best: string; band: 'natural' | 'hard'; p1400: number; p2000: number; rank: number }
   | { kind: 'club-practice'; mine: boolean; band: 'most-played' | 'dubious-scores' | 'scores-well'; pct: number; score: number; others: number; games: number; best: string | null; costCp: number | null; motif: 'greek-gift' | null }
+  // ── round 4 (games 6–10 habits, 2026-12-08) ──
+  | { kind: 'attacked-not-threat'; seat: 'student'; hits: Array<{ unit: Unit; by: Unit[] }>; gaveUp: boolean }
+  | { kind: 'undefended'; mine: boolean; target: Unit; how: 'hit' | 'xray'; move: string | null; check: boolean; homeBishop: string | null; via: Unit | null; slider: Unit | null }
+  | { kind: 'threat-ignored'; mine: boolean; unit: Unit; by: Unit; best: string; played: boolean; moved: boolean; counter: Unit | null }
+  | { kind: 'pawn-storm-calm'; seat: 'student'; pawn: string; king: string; cp: number }
+  | { kind: 'question-automatic'; mine: boolean; auto: string; gapCp: number }
+  | { kind: 'autopilot'; mine: boolean; best: string; costCp: number }
+  | { kind: 'left-loose'; mine: boolean; unit: Unit; by: Unit; costCp: number | null }
+  | { kind: 'escape-squares'; seat: 'student'; piece: PieceSymbol; from: string; to: string; bad: string[]; safe: number }
+  | { kind: 'queen-hunted'; queenMine: boolean; queen: string; by: Unit; safe: string[] }
+  | { kind: 'convert-pawns'; seat: 'student'; lead: number; pawn: string; played: boolean }
+  | { kind: 'push-drawback'; mine: boolean; holes: string[]; eyed: Array<{ hole: string; by: Unit }>; king: string }
+  | { kind: 'tempo-not-best'; who: 'mover' | 'reply'; mine: boolean; tempo: string; how: 'check' | 'kick'; target: Unit | null; best: string; gapCp: number }
+  | { kind: 'check-answer'; checkedMine: boolean; given: boolean; king: string; hold: string[]; bad: { san: string; gapCp: number; how: CheckAnswer } | null; played: string | null; blocks: string[] }
+  | { kind: 'blocks-own-piece'; mine: boolean; piece: PieceSymbol; shut: string; by: string }
+  | { kind: 'careful-reply'; replierMine: boolean; target: Unit; hold: string[]; bad: string; gapCp: number }
+  | { kind: 'castle-pick'; pickerMine: boolean; king: string; best: string; wing: 'kingside' | 'queenside'; theirs: 'kingside' | 'queenside' | null }
+  | { kind: 'win-objective'; seat: 'student'; cp: number; piece: PieceSymbol; to: string; targets: Unit[] }
+
+export type CheckAnswer = 'king' | 'block' | 'capture';
 
 export type HabitJob = { job: 'blocks-check' } | { job: 'develops'; piece: PieceSymbol } | { job: 'threatens'; unit: Unit } | { job: 'defends'; unit: Unit } | { job: 'wins'; unit: Unit };
 export type OpeningClass = 'solid' | 'positional' | 'attacking' | 'dynamic';
@@ -1004,7 +1024,399 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       if (!out.some((x) => x.kind === 'club-practice') && isTop && pct >= 30 && total >= 1000 && fullmoveNo <= 10 && choice) out.push({ ...base, band: 'most-played' });
     }
   }
+  out.push(...roundFour({ i, before, after, mv, mover, mine, fenAfter, moverLines, playedLine, playedCost, playedCp, moverBefore, moverAfter, fullmoveNo }));
   return out;
+}
+
+// ════════════ round 4 (games 6–10 habits) ════════════
+interface R4 {
+  i: HabitInput; before: Chess; after: Chess; mv: Move; mover: Color; mine: boolean; fenAfter: string;
+  moverLines: Array<{ l: AnalysisLine; cp: number | null; san: string | null }>;
+  playedLine: AnalysisLine | undefined; playedCost: number | null; playedCp: number | null;
+  moverBefore: number | null; moverAfter: number | null; fullmoveNo: number;
+}
+const unitAt = (c: Chess, sq: string): Unit | null => { const p = c.get(sq as Square); return p ? { square: sq, piece: p.type } : null; };
+/** `side`'s pieces attacking `sq` on `c`, cheapest first (the king last). */
+function attackersOf(c: Chess, sq: string, side: Color): Unit[] {
+  const out = c.attackers(sq as Square, side).map((s) => unitAt(c, s)).filter((u): u is Unit => !!u);
+  const v = (u: Unit): number => (u.piece === 'k' ? 99 : MATERIAL_VALUE[u.piece]);
+  return out.sort((a, b) => v(a) - v(b));
+}
+/** `side`'s units (not the king) with no defender at all. */
+function undefendedUnits(c: Chess, side: Color, pawns: boolean): Unit[] {
+  const out: Unit[] = [];
+  for (const row of c.board()) for (const p of row) {
+    if (!p || p.color !== side || p.type === 'k' || (!pawns && p.type === 'p')) continue;
+    if (c.attackers(p.square, side).length === 0) out.push({ square: p.square, piece: p.type });
+  }
+  return out.sort((a, b) => MATERIAL_VALUE[b.piece] - MATERIAL_VALUE[a.piece]);
+}
+const playUci = (fen: string, uci: string | undefined): { c: Chess; m: Move } | null => {
+  if (!uci) return null;
+  const c = boardOf(fen);
+  try { const m = c?.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }); return c && m ? { c, m } : null; } catch { return null; }
+};
+const isPawnSan = (san: string): boolean => /^[a-h]/.test(san);
+/** Squares strictly between two squares on one line (rank, file or diagonal). */
+function between(a: string, b: string): string[] {
+  const df = Math.sign(b.charCodeAt(0) - a.charCodeAt(0)); const dr = Math.sign(Number(b[1]) - Number(a[1]));
+  const nf = Math.abs(b.charCodeAt(0) - a.charCodeAt(0)); const nr = Math.abs(Number(b[1]) - Number(a[1]));
+  if (!(nf === 0 || nr === 0 || nf === nr)) return [];
+  const out: string[] = [];
+  for (let k = 1; k < Math.max(nf, nr); k++) out.push(`${String.fromCharCode(a.charCodeAt(0) + df * k)}${Number(a[1]) + dr * k}`);
+  return out;
+}
+const DIAG: Array<[number, number]> = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+const ORTHO: Array<[number, number]> = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+function roundFour(x: R4): HabitMoment[] {
+  const { i, before, after, mv, mover, mine, fenAfter, moverLines, playedLine, playedCost, playedCp, moverBefore, fullmoveNo } = x;
+  const out: HabitMoment[] = [];
+  const them = other(mover);
+  const isBest = !!playedLine && playedLine === i.before[0];
+
+  // IS THEIR CAPTURE REALLY A THREAT? (his "ask whether it is really a threat
+  // before reacting"): after the student's move nothing of theirs can be won,
+  // yet their pieces hit units the move did not run from or add a guard to.
+  if (mine && !before.inCheck() && !after.inCheck() && looseUnits(fenAfter, i.student).length === 0) {
+    const hits: Array<{ unit: Unit; by: Unit[] }> = [];
+    let gaveUp = false;
+    for (const row of after.board()) for (const p of row) {
+      if (!p || p.color !== mover || p.type === 'k' || p.square === mv.to) continue;
+      const by = attackersOf(after, p.square, them).filter((u) => u.piece !== 'k' && u.piece !== 'p');
+      if (by.length === 0) continue;
+      const guardsBefore = before.attackers(p.square, mover).length;
+      const guardsAfter = after.attackers(p.square, mover).length;
+      if (guardsAfter > guardsBefore) continue;
+      if (guardsAfter < guardsBefore) gaveUp = true;
+      hits.push({ unit: { square: p.square, piece: p.type }, by });
+    }
+    if (hits.length > 0) out.push({ kind: 'attacked-not-threat', seat: 'student', hits: hits.sort((a, b) => MATERIAL_VALUE[b.unit.piece] - MATERIAL_VALUE[a.unit.piece]), gaveUp });
+  }
+
+  // THE UNDEFENDED PIECES (his "look for the undefended pieces to find the
+  // tactic", "check first whether a rook is undefended", "especially one being
+  // x-rayed"). After the student's move: a slider of theirs x-rays an
+  // undefended enemy piece through one of their own. Else, on the board where
+  // the student is to move: an undefended enemy piece a student move can hit
+  // (the engine's best first), with the bishop still at home that leaves a
+  // corner rook unguarded.
+  {
+    let found: HabitMoment | null = null;
+    if (mine) {
+      for (const row of after.board()) for (const p of row) {
+        if (found || !p || p.color !== mover || !['b', 'r', 'q'].includes(p.type)) continue;
+        const dirs = p.type === 'b' ? DIAG : p.type === 'r' ? ORTHO : [...DIAG, ...ORTHO];
+        for (const [df, dr] of dirs) {
+          if (found) break;
+          const seen: Unit[] = [];
+          for (let k = 1; k < 8 && seen.length < 2; k++) {
+            const s = `${String.fromCharCode(p.square.charCodeAt(0) + df * k)}${Number(p.square[1]) + dr * k}`;
+            if (!/^[a-h][1-8]$/.test(s)) break;
+            const q = after.get(s as Square);
+            if (q) seen.push({ square: s, piece: q.type });
+          }
+          if (seen.length < 2) continue;
+          const [front, back] = seen;
+          const fp = after.get(front.square as Square); const bp = after.get(back.square as Square);
+          if (!fp || !bp || fp.color !== mover || fp.type === 'k' || bp.color !== them || bp.type === 'k' || bp.type === 'p') continue;
+          if (after.attackers(back.square as Square, them).length > 0) continue;
+          if (p.square !== mv.to && front.square !== mv.to) continue;
+          found = { kind: 'undefended', mine, target: back, how: 'xray', move: null, check: false, homeBishop: null, via: front, slider: { square: p.square, piece: p.type } };
+        }
+      }
+    }
+    if (!found) {
+      const board = mine ? before : after;
+      const fen = mine ? i.fenBefore : fenAfter;
+      const studentSide = i.student;
+      const targets = undefendedUnits(board, other(studentSide), false);
+      if (targets.length > 0 && board.turn() === studentSide && !board.inCheck()) {
+        const lines = mine ? i.before : i.after;
+        const bestUci = lines[0]?.moves[0];
+        // The engine's own best vouches for its landing square (a check the
+        // other side can take is still the tactic); any other move must land safe.
+        const hits = (m: Move): Unit | null => {
+          if (m.captured && targets.some((t) => t.square === m.to)) return { square: m.to, piece: m.captured };
+          const c2 = boardOf(fen); if (!c2) return null;
+          try { c2.move(m.san); } catch { return null; }
+          const engineBest = `${m.from}${m.to}${m.promotion ?? ''}` === bestUci;
+          if (!engineBest && legalSeeGainFor(c2.fen(), m.to as Square, other(studentSide)) > 0) return null;
+          const hit = hitBy(c2.fen(), m.to, other(studentSide));
+          return targets.find((t) => hit.some((h) => h.square === t.square)) ?? null;
+        };
+        const legal = board.moves({ verbose: true });
+        const ordered = [...legal.filter((m) => `${m.from}${m.to}${m.promotion ?? ''}` === bestUci), ...legal];
+        for (const m of ordered) {
+          const t = hits(m);
+          if (!t) continue;
+          const back = other(studentSide) === 'w' ? '1' : '8';
+          const bishopHome = t.piece === 'r' && t.square[1] === back
+            ? (t.square[0] === 'a' ? `c${back}` : t.square[0] === 'h' ? `f${back}` : null) : null;
+          const bh = bishopHome && board.get(bishopHome as Square)?.type === 'b' && board.get(bishopHome as Square)?.color === other(studentSide) ? bishopHome : null;
+          found = { kind: 'undefended', mine, target: t, how: 'hit', move: m.san, check: m.san.includes('+'), homeBishop: bh, via: null, slider: null };
+          break;
+        }
+      }
+    }
+    if (found) out.push(found);
+  }
+
+  // FIRST ASK WHETHER TO REACT AT ALL (his "can you play the planned move
+  // anyway, despite the threat", "don't get scared of a threat"): a unit of
+  // the mover's is really under attack, and the engine's best leaves it there.
+  if (!before.inCheck() && i.before[0]) {
+    const threatened = looseUnits(i.fenBefore, mover).filter((u) => attackersOf(before, u.square, them).some((a) => a.piece !== 'k'))
+      .sort((a, b) => MATERIAL_VALUE[b.piece] - MATERIAL_VALUE[a.piece]);
+    const t = threatened[0];
+    const best = playUci(i.fenBefore, i.before[0].moves[0]);
+    if (t && best && best.m.from !== t.square && !best.c.inCheck()) {
+      const by = attackersOf(before, t.square, them).filter((a) => a.piece !== 'k')[0];
+      const stillHit = best.c.get(t.square as Square)?.color === mover && legalSeeGainFor(best.c.fen(), t.square as Square, them) > 0;
+      if (by && stillHit && best.m.to !== by.square) {
+        const counterSan = best.m.san;
+        out.push({ kind: 'threat-ignored', mine, unit: t, by, best: counterSan, played: isBest, moved: mv.from === t.square, counter: newThreat(i.fenBefore, counterSan) });
+      }
+    }
+  }
+
+  // ONE PAWN PUSH IS NOT A MATING ATTACK (his "don't panic at a kingside pawn
+  // push"): their pawn comes up toward the student's castled king, and the
+  // engine still has the student fine.
+  if (!mine && mv.piece === 'p' && !mv.captured) {
+    const k = kingSquare(after, i.student);
+    const sCp = cpFor(i.after[0], i.student);
+    const wingOk = k && (k[0] >= 'f' ? mv.to[0] >= 'f' : k[0] <= 'c' ? mv.to[0] <= 'c' : false);
+    const homeRank = i.student === 'w' ? 1 : 8;
+    const mateAgainst = i.after.some((l) => l.mate != null && sign(i.student) * l.mate < 0);
+    if (k && wingOk && Number(k[1]) === homeRank && Math.abs(Number(mv.to[1]) - homeRank) <= 4 && sCp != null && sCp >= -50 && sCp < 5000 && !mateAgainst) {
+      out.push({ kind: 'pawn-storm-calm', seat: 'student', pawn: mv.to, king: k, cp: sCp });
+    }
+  }
+
+  // QUESTION THE AUTOMATIC MOVE (his "don't play automatic moves, question each
+  // one"): the mover plays the engine's best, and the capture that comes first
+  // to mind is clearly worse.
+  if (isBest && moverLines.length >= 2 && moverLines[0].cp != null && Math.abs(moverLines[0].cp) < 5000 && !mv.captured) {
+    const auto = moverLines.slice(1).find((x) => x.san && x.san.includes('x') && x.cp != null);
+    if (auto && auto.cp != null && moverLines[0].cp - auto.cp >= 40) out.push({ kind: 'question-automatic', mine, auto: auto.san as string, gapCp: moverLines[0].cp - auto.cp });
+  }
+
+  // NOT ON AUTOPILOT (his "look for the strongest move", "always look for a
+  // better move unless you are short of time"): the move played is not the
+  // engine's first choice and costs real value.
+  if (!isBest && playedCost != null && playedCost >= 40 && playedCost <= 700 && moverLines[0]?.san && moverBefore != null && Math.abs(moverBefore) < 5000) {
+    out.push({ kind: 'autopilot', mine, best: moverLines[0].san, costCp: playedCost });
+  }
+
+  // THE MOVE LEFT A UNIT LOOSE (his "don't sacrifice pawns just because it
+  // looks good", "don't assume a piece cannot capture"): the moved piece was
+  // guarding a unit that the other side can now win.
+  {
+    let best: { unit: Unit; by: Unit } | null = null;
+    for (const row of after.board()) for (const p of row) {
+      if (!p || p.color !== mover || p.type === 'k' || p.square === mv.to) continue;
+      if (!before.attackers(p.square, mover).includes(mv.from as Square)) continue;
+      if (legalSeeGainFor(i.fenBefore, p.square, them) > 0 || legalSeeGainFor(fenAfter, p.square, them) <= 0) continue;
+      const by = attackersOf(after, p.square, them)[0];
+      if (by && (!best || MATERIAL_VALUE[p.type] > MATERIAL_VALUE[best.unit.piece])) best = { unit: { square: p.square, piece: p.type }, by };
+    }
+    if (best && !after.inCheck()) out.push({ kind: 'left-loose', mine, unit: best.unit, by: best.by, costCp: playedCost });
+  }
+
+  // ASK WHAT HAPPENS ON EACH SQUARE (his "ask what happens if you play the
+  // move"): the student's attacked piece steps away, and some of its squares
+  // would lose it.
+  if (mine && !mv.captured && mv.piece !== 'p' && mv.piece !== 'k' && !before.inCheck() && legalSeeGainFor(i.fenBefore, mv.from as Square, them) > 0) {
+    const bad: string[] = []; let safe = 0;
+    for (const m of before.moves({ verbose: true })) {
+      if (m.from !== mv.from || m.captured) continue;
+      const c2 = boardOf(i.fenBefore); if (!c2) continue;
+      try { c2.move(m.san); } catch { continue; }
+      if (legalSeeGainFor(c2.fen(), m.to as Square, them) > 0) bad.push(m.to); else safe += 1;
+    }
+    const uniqBad = [...new Set(bad)];
+    if (uniqBad.length > 0 && !uniqBad.includes(mv.to)) out.push({ kind: 'escape-squares', seat: 'student', piece: mv.piece, from: mv.from, to: mv.to, bad: uniqBad, safe });
+  }
+
+  // A QUEEN IN THE CENTRE IS HUNTED (his "queen traps in the centre are more
+  // common than people think"): a pawn or minor hits the other queen on c3–f6.
+  if (['p', 'n', 'b'].includes(mv.piece) && !after.inCheck()) {
+    const hitNow = hitBy(fenAfter, mv.to, them).find((u) => u.piece === 'q');
+    const hitThen = hitBy(i.fenBefore, mv.from, them).some((u) => u.piece === 'q');
+    if (hitNow && !hitThen && 'cdef'.includes(hitNow.square[0]) && Number(hitNow.square[1]) >= 3 && Number(hitNow.square[1]) <= 6) {
+      out.push({ kind: 'queen-hunted', queenMine: them === i.student, queen: hitNow.square, by: { square: mv.to, piece: mv.piece }, safe: safeSquares(fenAfter, hitNow.square) });
+    }
+  }
+
+  // FAR AHEAD, USE THE PAWNS (his "players forget their pawns", "a big lead is
+  // hard to convert", "the simple way to win"): the student is well up in
+  // material and a pawn move keeps the win.
+  if (mine && moverBefore != null && moverBefore >= WON_CP && moverBefore < 5000) {
+    const lead = sign(i.student) * materialBalance(i.fenBefore);
+    const best0 = moverLines[0]?.cp;
+    if (lead >= 3 && best0 != null) {
+      if (mv.piece === 'p' && playedCost != null && playedCost <= 40) out.push({ kind: 'convert-pawns', seat: 'student', lead, pawn: mv.san, played: true });
+      else if (mv.piece !== 'p' && playedCp != null) {
+        const p = moverLines.find((y) => y.san && isPawnSan(y.san) && y.cp != null && y.cp >= best0 - 40 && y.cp >= playedCp);
+        if (p) out.push({ kind: 'convert-pawns', seat: 'student', lead, pawn: p.san as string, played: false });
+      }
+    }
+  }
+
+  // EVERY ATTACKING MOVE HAS A DRAWBACK (his "ask what the drawback of each
+  // move is"): a pawn in front of the mover's castled king moves, the squares
+  // it guarded lose their pawn guard, and an enemy piece already eyes one.
+  if (mv.piece === 'p' && !mv.captured) {
+    const k = kingSquare(after, mover);
+    const back = mover === 'w' ? '1' : '8';
+    if (k && k[1] === back && 'abcfgh'.includes(k[0]) && Math.abs(mv.from.charCodeAt(0) - k.charCodeAt(0)) <= 1) {
+      const dir = mover === 'w' ? 1 : -1;
+      const guarded = [-1, 1].map((df) => `${String.fromCharCode(mv.from.charCodeAt(0) + df)}${Number(mv.from[1]) + dir}`).filter((s) => /^[a-h][1-8]$/.test(s));
+      const holes = guarded.filter((s) => !attackersOf(after, s, mover).some((u) => u.piece === 'p'));
+      const eyed = holes.flatMap((h) => { const a = attackersOf(after, h, them).filter((u) => u.piece !== 'p' && u.piece !== 'k'); return a.length ? [{ hole: h, by: a[a.length - 1] }] : []; });
+      if (eyed.length > 0) out.push({ kind: 'push-drawback', mine, holes, eyed, king: k });
+    }
+  }
+
+  // A MOVE WITH TEMPO IS NOT GOOD FOR THAT ALONE (his "check the specifics",
+  // "think outside the box, not the straightforward move"): a check or a kick
+  // among the engine's lines is clearly worse than the best — for the mover
+  // here, or for the reply after the move.
+  {
+    const tempoOf = (fen: string, san: string | null): { how: 'check' | 'kick'; target: Unit | null } | null => {
+      if (!san || san.includes('x')) return null;
+      if (san.includes('+')) return { how: 'check', target: null };
+      const t = newThreat(fen, san);
+      return t ? { how: 'kick', target: t } : null;
+    };
+    const tryLines = (fen: string, lines: readonly AnalysisLine[], side: Color, who: 'mover' | 'reply'): boolean => {
+      const ls = lines.map((l) => ({ cp: cpFor(l, side), san: sanOf(fen, l.moves[0]) }));
+      const top = ls[0];
+      if (ls.length < 2 || !top || top.cp == null || Math.abs(top.cp) >= 5000 || !top.san) return false;
+      const topCp = top.cp; const topSan = top.san;
+      for (const y of ls.slice(1)) {
+        const t = tempoOf(fen, y.san);
+        if (!t || y.cp == null) continue;
+        const gap = topCp - y.cp;
+        if (gap >= (who === 'mover' ? 25 : 75)) {
+          out.push({ kind: 'tempo-not-best', who, mine: side === i.student, tempo: y.san as string, how: t.how, target: t.target, best: topSan, gapCp: gap });
+          return true;
+        }
+      }
+      return false;
+    };
+    if (!before.inCheck() && !isBest) tryLines(i.fenBefore, i.before, mover, 'mover');
+    if (!after.inCheck()) tryLines(fenAfter, i.after, them, 'reply');
+  }
+
+  // ANSWERING A CHECK (his "blocking first sets off a cascade", "which concrete
+  // signals make a king move right", "name the threat, then ask if you can
+  // cover the square"): every answer to a check, weighed.
+  {
+    const answerKind = (m: Move): CheckAnswer => (m.piece === 'k' ? 'king' : m.captured ? 'capture' : 'block');
+    const weigh = (fen: string, lines: readonly AnalysisLine[], side: Color): { hold: string[]; bad: { san: string; gapCp: number; how: CheckAnswer } | null } | null => {
+      const ls = lines.map((l) => { const p = playUci(fen, l.moves[0]); return { cp: cpFor(l, side), m: p?.m ?? null }; }).filter((y) => y.m && y.cp != null) as Array<{ cp: number; m: Move }>;
+      if (ls.length < 2 || Math.abs(ls[0].cp) >= 5000) return null;
+      const hold = ls.filter((y) => ls[0].cp - y.cp <= 30).map((y) => y.m.san);
+      const b = ls.find((y) => ls[0].cp - y.cp >= 100 && answerKind(y.m) === 'block');
+      return { hold, bad: b ? { san: b.m.san, gapCp: ls[0].cp - b.cp, how: 'block' } : null };
+    };
+    if (after.inCheck()) {
+      const king = kingSquare(after, them) ?? '';
+      const blocks = after.moves({ verbose: true }).filter((m) => m.piece !== 'k' && !m.captured && between(mv.to, king).includes(m.to)).map((m) => m.san);
+      if (i.after.length >= 2) {
+        const w = weigh(fenAfter, i.after, them);
+        if (w && w.bad) out.push({ kind: 'check-answer', checkedMine: them === i.student, given: true, king, hold: w.hold, bad: w.bad, played: null, blocks });
+      } else if (i.after.length === 0 && blocks.length > 0) {
+        out.push({ kind: 'check-answer', checkedMine: them === i.student, given: true, king, hold: [], bad: null, played: null, blocks });
+      }
+    }
+    if (before.inCheck() && i.before.length >= 2) {
+      const w = weigh(i.fenBefore, i.before, mover);
+      if (w && w.bad && w.hold.includes(mv.san)) out.push({ kind: 'check-answer', checkedMine: mine, given: false, king: kingSquare(before, mover) ?? '', hold: w.hold, bad: w.bad, played: mv.san, blocks: [] });
+    }
+  }
+
+  // DON'T BLOCK YOUR OWN PIECES (his "avoid blocking your pieces like that"):
+  // the move takes the last square from a bishop still at home.
+  {
+    const probeB = boardOf(asIfToMove(i.fenBefore, mover)); const probeA = boardOf(asIfToMove(fenAfter, mover));
+    for (const sq of HOME[`${mover}b`]) {
+      const p = before.get(sq as Square);
+      if (!probeB || !probeA || p?.type !== 'b' || p.color !== mover || after.get(sq as Square)?.type !== 'b') continue;
+      const nb = probeB.moves({ verbose: true }).filter((m) => m.from === sq).length;
+      const na = probeA.moves({ verbose: true }).filter((m) => m.from === sq).length;
+      const touches = Math.abs(mv.to.charCodeAt(0) - sq.charCodeAt(0)) === 1 && Math.abs(Number(mv.to[1]) - Number(sq[1])) === 1;
+      if (nb >= 1 && na === 0 && touches) out.push({ kind: 'blocks-own-piece', mine, piece: 'b', shut: sq, by: mv.to });
+    }
+  }
+
+  // CAREFUL FOR A MOVE (his "Black has to be tactically careful for one
+  // move"): the move hits a unit that can be won, and only some answers hold.
+  if (!after.inCheck() && i.after.length >= 3) {
+    const was = new Set(hitBy(i.fenBefore, mv.from, them).map((u) => u.square));
+    const target = hitBy(fenAfter, mv.to, them).find((u) => !was.has(u.square) && legalSeeGainFor(fenAfter, u.square as Square, mover) > 0);
+    if (target) {
+      const ls = i.after.map((l) => ({ cp: cpFor(l, them), san: sanOf(fenAfter, l.moves[0]) })).filter((y) => y.cp != null && y.san) as Array<{ cp: number; san: string }>;
+      if (ls.length >= 3 && Math.abs(ls[0].cp) < 5000) {
+        const hold = ls.filter((y) => ls[0].cp - y.cp <= 30).map((y) => y.san);
+        const bad = ls.find((y) => ls[0].cp - y.cp >= 75);
+        if (bad && hold.length >= 1) out.push({ kind: 'careful-reply', replierMine: them === i.student, target, hold, bad: bad.san, gapCp: ls[0].cp - bad.cp });
+      }
+    }
+  }
+
+  // PICK THE CASTLING SIDE (his "build the intuition to pick a side in
+  // seconds"): after the move, the side to move still has both castling
+  // rights, and the engine's best clears one wing.
+  {
+    const rights = fenAfter.split(' ')[2] ?? '-';
+    const [kr, qr] = them === 'w' ? ['K', 'Q'] : ['k', 'q'];
+    const home = them === 'w' ? 'e1' : 'e8';
+    const b0 = playUci(fenAfter, i.after[0]?.moves[0]);
+    if (fullmoveNo >= 6 && rights.includes(kr) && rights.includes(qr) && kingSquare(after, them) === home && b0 && b0.m.piece !== 'k') {
+      const back = home[1];
+      const wing = ['f', 'g'].includes(b0.m.from[0]) && b0.m.from[1] === back ? 'kingside' : ['b', 'c', 'd'].includes(b0.m.from[0]) && b0.m.from[1] === back ? 'queenside' : null;
+      const ok = kingSquare(after, mover);
+      const theirs = ok && castled(after, mover) ? (ok[0] >= 'f' ? 'kingside' : 'queenside') : null;
+      if (wing) out.push({ kind: 'castle-pick', pickerMine: them === i.student, king: home, best: b0.m.san, wing, theirs });
+    }
+  }
+
+  // KNOW HOW THE GAME WILL BE WON (his "ask what your objective is"): the
+  // student is winning, plays the engine's best quiet move, and it aims at
+  // units of theirs.
+  if (mine && isBest && !mv.captured && fullmoveNo >= 12 && mv.piece !== 'p') {
+    const sCp = cpFor(i.after[0], i.student);
+    if (sCp != null && sCp >= WON_CP && sCp < 5000) {
+      const targets = hitBy(fenAfter, mv.to, them);
+      if (targets.length > 0) out.push({ kind: 'win-objective', seat: 'student', cp: sCp, piece: mv.piece, to: mv.to, targets });
+    }
+  }
+  return out;
+}
+
+/** The squares a round-4 habit points at (null: not a round-4 kind). */
+export function habitRoundFourSquares(m: HabitMoment): string[] | null {
+  switch (m.kind) {
+    case 'attacked-not-threat': return m.hits.flatMap((h) => [h.unit.square, ...h.by.map((u) => u.square)]);
+    case 'undefended': return [m.target.square, ...(m.via ? [m.via.square] : []), ...(m.slider ? [m.slider.square] : []), ...(m.homeBishop ? [m.homeBishop] : [])];
+    case 'threat-ignored': return [m.unit.square, m.by.square, ...(m.counter ? [m.counter.square] : [])];
+    case 'pawn-storm-calm': return [m.pawn, m.king];
+    case 'left-loose': return [m.unit.square, m.by.square];
+    case 'escape-squares': return [m.to, ...m.bad];
+    case 'queen-hunted': return [m.queen, m.by.square, ...m.safe];
+    case 'push-drawback': return [...m.holes, ...m.eyed.map((e) => e.by.square)];
+    case 'tempo-not-best': return m.target ? [m.target.square] : [];
+    case 'check-answer': return [m.king];
+    case 'blocks-own-piece': return [m.shut, m.by];
+    case 'careful-reply': return [m.target.square];
+    case 'castle-pick': return [m.king];
+    case 'win-objective': return [m.to, ...m.targets.map((u) => u.square)];
+    case 'question-automatic': case 'autopilot': case 'convert-pawns': return [];
+    default: return null;
+  }
 }
 
 /** THE STAKES OF A LOADED BOARD: the mover has two captures or more and
