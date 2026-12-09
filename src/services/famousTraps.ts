@@ -175,7 +175,7 @@ export function famousTrapRead(i: { fenBefore: string; san: string; mover: 'w' |
   // played from holds the mover's famous slip, and the move is another one.
   // Only a slip the masters actually play here (their road): a famous slip
   // nobody walks into is no line "most players reach".
-  const roadsBefore = i.roadsAt ? i.roadsAt(i.fenBefore) : [];
+  const roadsBefore = i.roadsAt ? i.roadsAt(i.fenBefore).slice(0, 2) : [];
   for (const t of famousTrapsAt(i.fenBefore)) {
     if (t.by !== move.color || !roadsBefore.includes(bare(t.slip))) continue;
     const blow = t.punish[0] ? said(t.punish[0], t.by === 'w' ? 'b' : 'w') : null;
