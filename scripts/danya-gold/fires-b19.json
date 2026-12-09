@@ -96,30 +96,6 @@
  },
  {
   "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#70",
-  "idea": "Black can get at most a pawn for the bishop.",
-  "fen": "r1bqk2r/p1p1bp1p/2p2Pp1/3p2B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 10",
-  "san": "exf6",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"At most a pawn for the bishop\": a maximum over Black's replies after exf6 (…Bxf6 Bxf6 …Qxf6). Needs a reply-by-reply material ledger; not built."
- },
- {
-  "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#71",
-  "idea": "If Black takes the bishop, White takes Black's bishop and stays a piece up.",
-  "fen": "r1bqk2r/p1p1bp1p/2p2Pp1/3p2B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 10",
-  "san": "exf6",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "The line …dxc4 fxe7 keeping a piece up is a reply line two plies deep that is not in the engine's top lines here (it prefers …Bb4/…Bxf6); no computer walks a non-engine capture reply."
- },
- {
-  "video": "OE2pJpVVzYw",
   "id": "OE2pJpVVzYw#75",
   "idea": "Where the bishop goes does not really matter; it is a less essential decision.",
   "fen": "r1b1k2r/p1p2p1p/2p2qp1/3p4/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 0 12",
@@ -165,18 +141,6 @@
  },
  {
   "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#106",
-  "idea": "White could have taken the bishop instead, and that would have decided the game.",
-  "fen": "r4rk1/p1p2p1p/2p2q2/3p1RpQ/8/2NB4/PPP3PP/R5K1 b - - 0 17",
-  "san": "Rxf5",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Bxf5 would also have decided the game\": both Rxf5 and Bxf5 win; a computer saying an alternative wins as surely as the move played needs the try reads, absent from the r7 bench. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
- },
- {
-  "video": "OE2pJpVVzYw",
   "id": "OE2pJpVVzYw#118",
   "idea": "After a rook move with check, Black must respond to the check, and White then delivers checkmate.",
   "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
@@ -187,30 +151,6 @@
  },
  {
   "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#119",
-  "idea": "The second best move is to move the rook away and attack the queen at the same time.",
-  "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
-  "san": "f6",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "The second-best move (Rf4, hitting the queen while clearing f5): a ranking of the engine's second line with its job; not built."
- },
- {
-  "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#120",
-  "idea": "Black could give up the queen instead, and then Rxg5 is literally forced.",
-  "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
-  "san": "Rxg5+",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A counterfactual reply (Black gives up the queen, then Rxg5 is forced): not an engine line on this board; not built."
- },
- {
-  "video": "OE2pJpVVzYw",
   "id": "OE2pJpVVzYw#136",
   "idea": "The Scotch move d4 opens the diagonal for the bishop.",
   "fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
@@ -218,90 +158,6 @@
   "student": "w",
   "computer": "situationLesson",
   "claim": "d4 opened the diagonal of your bishop on c1: it now sees as far as h6"
- },
- {
-  "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#145",
-  "idea": "A knight move is also possible here.",
-  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
-  "san": "Nxd4",
-  "student": "w",
-  "computer": "openingTheoryFacts",
-  "claim": "-",
-  "status": "not-built",
-  "why": "On the board after 3…exd4 the book alternatives for Black's next move (…Nf6 beside …Bc5) belong to the next board; the read pair is White's Nxd4, where the theory computer names White's move, not Black's coming options."
- },
- {
-  "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#147",
-  "idea": "From a theoretical perspective, the bishop and knight moves are equivalent in strength.",
-  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
-  "san": "Nxd4",
-  "student": "w",
-  "computer": "openingTheoryFacts",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Same as #145: …Bc5 and …Nf6 rated equal in theory is a book fact of the next board (after Nxd4); not said on this read."
- },
- {
-  "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#153",
-  "idea": "Black is slightly worse, and White has better development.",
-  "fen": "r1b1k1nr/pppp1ppp/2N2q2/2b5/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
-  "san": "Qf3",
-  "student": "w",
-  "computer": "evalWords",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Slightly worse, with less development\" on the board after Qf3/Qe2 vs …Nxc6: our standing says White is slightly better but no fact joins it to a development count; not built."
- },
- {
-  "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#160",
-  "idea": "Bxf7 with the king taking on f7 loses the queen, which looks like the earlier moment, but this is not the same.",
-  "fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
-  "san": "Nd5",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A comparison of this Bxf7+/…Kxf7 queen loss with an earlier moment in the video: cross-board memory; not built."
- },
- {
-  "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#161",
-  "idea": "With the knight on b1 instead of c3, a bishop move before check wins back the queen.",
-  "fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
-  "san": "Nd5",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Counterfactual board (the knight on b1 instead of c3): not the board on screen; not built."
- },
- {
-  "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#162",
-  "idea": "With the knight on c3, none of that works.",
-  "fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
-  "san": "Nd5",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Counterfactual comparison (with the knight on c3 the trick fails): depends on #161's hypothetical board; not built."
- },
- {
-  "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#166",
-  "idea": "A bishop move still works in the position, but it loses all its effectiveness.",
-  "fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
-  "san": "Nd5",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"A bishop move still works but loses its force\": a judgement over a hypothetical line; not built."
  },
  {
   "video": "OE2pJpVVzYw",
@@ -317,30 +173,6 @@
  },
  {
   "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#173",
-  "idea": "White can pin the knight.",
-  "fen": "r1bqkb1r/p1p2p1p/2p2np1/4p3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
-  "san": "Bxf7+",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A quiet pin available instead of the played Bxf7+ (Bg5 on the f6 knight): a pin-on-offer computer for the side to move is not built; Bg5 is not in the engine's top lines here."
- },
- {
-  "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#177",
-  "idea": "The sequence he mentions is bishop to b7, a trade, bishop back, and castling.",
-  "fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
-  "san": "Bb7",
-  "student": "w",
-  "computer": "planIdeas",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A four-step plan sequence (…Bb7, a trade, the bishop back, castling): not an engine line on this board; not built."
- },
- {
-  "video": "OE2pJpVVzYw",
   "id": "OE2pJpVVzYw#178",
   "idea": "f4 opens the f-file.",
   "fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
@@ -349,18 +181,6 @@
   "computer": "situationLesson",
   "claim": "it opens the f-file toward their king on g8",
   "readFen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2QK2R w KQ - 2 13"
- },
- {
-  "video": "OE2pJpVVzYw",
-  "id": "OE2pJpVVzYw#180",
-  "idea": "Black's g5 prevents a very good rook lift, but the rook can still lift to f3 and h3.",
-  "fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
-  "san": "g5",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A rook lift (Rf3/Rh3) that …g5 prevents in one form but not another: a rook-lift route computer is not built."
  },
  {
   "video": "OE2pJpVVzYw",
@@ -398,66 +218,6 @@
  },
  {
   "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#14",
-  "idea": "Black's setup is already asking for trouble.",
-  "fen": "rnbqkbnr/1p2pppp/p2p4/8/3PP3/8/PP3PPP/RNBQKBNR w KQkq - 0 5",
-  "san": "a6",
-  "student": "w",
-  "computer": "evalWords",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Black's setup is already asking for trouble\": a judgement on a slow setup with no concrete fault on the board; slow-setup says only that nothing is in contact."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#25",
-  "idea": "Bb2 allows the nasty b4 idea, and the e4 pawn could get loose.",
-  "fen": "rnbqkb1r/4pppp/p2p1n2/1p6/3PP3/2N2N2/PP3PPP/R1BQKB1R w KQkq - 0 7",
-  "san": "b4",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A setup alternative (Bb2) letting …b4 hit the c3 knight and loosen e4: a counterfactual setup on another board; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#27",
-  "idea": "Bd3 is almost a prophylactic move.",
-  "fen": "rnbqkb1r/4pppp/p2p1n2/1p6/3PP3/2N2N2/PP3PPP/R1BQKB1R w KQkq - 0 7",
-  "san": "Bd3",
-  "student": "w",
-  "computer": "purposeIdeas",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Bd3 as prophylaxis (against …Bb7 hitting e4): the twin-board fact exists but not on this read; not built here."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#32",
-  "idea": "b4 is not a threat, for a conceptual reason.",
-  "fen": "rn1qkb1r/1b2pppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQK2R w KQkq - 2 8",
-  "san": "b4",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"…b4 is no threat for a conceptual reason\" (the knight has a good square): a kick-is-harmless computer is not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#46",
-  "idea": "White can still prepare e5 and support the e4 pawn.",
-  "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
-  "san": "e5",
-  "student": "w",
-  "computer": "planOfTheBoard",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Preparing e5 while supporting e4: a plan step not in the engine's lines on this board; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
   "id": "OMpuTbOzyoc#53",
   "idea": "The c1 bishop can be developed to a wide variety of squares.",
   "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
@@ -468,54 +228,6 @@
  },
  {
   "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#55",
-  "idea": "The earlier move now becomes a serious headache.",
-  "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
-  "san": "e6",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"The earlier move becomes a headache\": a reference to an earlier move of the game; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#56",
-  "idea": "The plan is to eliminate the headache.",
-  "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
-  "san": "e6",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"The plan is to eliminate the headache\": depends on #55; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#57",
-  "idea": "White has the luxury to do that because White has the center.",
-  "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
-  "san": "e6",
-  "student": "w",
-  "computer": "pawnCentre",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"White can afford it because of the centre\": a cause joined to an unnamed plan; the centre fact exists but the \"luxury\" link is not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#59",
-  "idea": "White has a couple of tempi in hand.",
-  "fen": "r2qk2r/1b1nbppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 w kq - 1 11",
-  "san": "Be7",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A tempo count (\"a couple of tempi in hand\"): a development-tempo ledger is not built."
- },
- {
-  "video": "OMpuTbOzyoc",
   "id": "OMpuTbOzyoc#75",
   "idea": "Black is much more passive than White.",
   "fen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
@@ -523,18 +235,6 @@
   "student": "w",
   "computer": "situationLesson",
   "claim": "Their pieces are much more passive than yours: the rook on f8 and bishop on e7 have almost nowhere to go"
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#76",
-  "idea": "White's attacking capabilities here are far greater than Black's.",
-  "fen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
-  "san": "h6",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A comparison of attacking chances: not built."
  },
  {
   "video": "OMpuTbOzyoc",
@@ -588,18 +288,6 @@
  },
  {
   "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#97",
-  "idea": "The opponent has concrete problems to deal with.",
-  "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
-  "san": "e5",
-  "student": "w",
-  "computer": "evalWords",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"The opponent has concrete problems\": a practical judgement; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
   "id": "OMpuTbOzyoc#100",
   "idea": "This idea is dubious.",
   "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
@@ -607,150 +295,6 @@
   "student": "w",
   "computer": "evalWords",
   "claim": "This sacrifice is dubious: you are a piece for a pawn down"
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#104",
-  "idea": "Black is not going to go quietly.",
-  "fen": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
-  "san": "Ndf8",
-  "student": "w",
-  "computer": "evalWords",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Black is not going to go quietly\": a remark on the defender's resources; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#107",
-  "idea": "The way to deal with Black's Bg5 idea is simply to take.",
-  "fen": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
-  "san": "Ndf8",
-  "student": "w",
-  "computer": "whyNotMove",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Just take\" as the answer to …Bg5: the engine prefers d5 here, so the recommendation runs against our reads; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#111",
-  "idea": "After Bf6, White has a potential fork of both of Black's pieces.",
-  "fen": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
-  "san": "Bf6",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A fork of two black pieces after …Bf6: the fork square is not in the engine lines on this read; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#114",
-  "idea": "White takes on g5 for a very beautiful reason.",
-  "fen": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
-  "san": "exd6",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Takes on g5 for a beautiful reason\": the later capture and its reason are two moves ahead; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#118",
-  "idea": "The whole idea is Qxd6, taking with the queen.",
-  "fen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
-  "san": "Qxd6",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Qxd6 as the point of Black's play: our facts show Qxd6 walking into mate; framing a losing try as the idea is not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#119",
-  "idea": "There are many good moves in this position.",
-  "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
-  "san": "Nxg5",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Many good moves here\": needs the try reads (several moves close to the best), absent from the r7 bench. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#128",
-  "idea": "h4 seems less exposing than f4.",
-  "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
-  "san": "d7",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "h4 against f4 compared by how much each exposes the king: not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#142",
-  "idea": "That line is definitely the best one so far.",
-  "fen": "2rqrnk1/1b3p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 b - - 0 22",
-  "san": "hxg5",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Best line so far\": a ranking against lines he looked at earlier; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#144",
-  "idea": "The idea doesn't quite work because the bishop on b7 guards that square.",
-  "fen": "2rqrnk1/1b3p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 b - - 0 22",
-  "san": "hxg5",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A knight route square covered by the b7 bishop, so the idea fails: a route-blocked-by-guard computer is not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#149",
-  "idea": "The rook lift is a good idea if Black does not take the pawn, but too slow if he does.",
-  "fen": "2rqrnk1/1b3p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 b - - 0 22",
-  "san": "hxg5",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "The rook lift good unless …Qxd4: a conditional over two replies; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#150",
-  "idea": "d5 would block the diagonal, which is also interesting.",
-  "fen": "2rqrnk1/1b3p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 b - - 0 22",
-  "san": "hxg5",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "d5 blocking the b7 bishop's diagonal: a pawn-blocks-diagonal fact for a try; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#157",
-  "idea": "Black's best is to defend.",
-  "fen": "3qr1k1/2r2p1n/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 w - - 1 25",
-  "san": "Nh7",
-  "student": "w",
-  "computer": "purposeIdeas",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Black's best is to defend\": our purpose fact reads …Nh7 as adding pressure; a defensive-best verdict is not built."
  },
  {
   "video": "OMpuTbOzyoc",
@@ -776,66 +320,6 @@
  },
  {
   "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#200",
-  "idea": "Black's a6 gives White full control of the centre and nice piece development.",
-  "fen": "rnbqkbnr/pp2pppp/3p4/8/3pP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
-  "san": "d6",
-  "student": "w",
-  "computer": "knownSlip",
-  "claim": "-",
-  "status": "not-built",
-  "why": "…a6 handing White the centre and easy development: our grade calls …a6 a small slip; the cause is not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#215",
-  "idea": "The square here is d5, and Black's knight on d5 is fine.",
-  "fen": "rn1qkb1r/1b2pppp/p7/1p1nP3/8/2NB1N2/PP3PPP/R1BQK2R w KQkq - 1 10",
-  "san": "Nxd5",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "The black knight on d5 being well placed: an outpost-for-the-defender read on this board is not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#216",
-  "idea": "Black can cement the outpost on d5.",
-  "fen": "rn1qkb1r/1b2pppp/p7/1p1nP3/8/2NB1N2/PP3PPP/R1BQK2R w KQkq - 1 10",
-  "san": "e6",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "…e6 cementing the d5 outpost: said only after …fxe6 by an existing fact; not on this board."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#234",
-  "idea": "The centre is well defended, and Black's development is okay but quite passive.",
-  "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQR1K1 b kq - 1 10",
-  "san": "e6",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Centre well defended, development passive\": a two-sided summary; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#236",
-  "idea": "The hole on c4 creates a complex of weaknesses around that pawn.",
-  "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
-  "san": "Qb3",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A hole on c4 and the weak squares around the pawn: the hole read does not name c4 here; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
   "id": "OMpuTbOzyoc#238",
   "idea": "The knight on b1 can reach c4, b3 or even a5.",
   "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQR1K1 b kq - 1 10",
@@ -843,42 +327,6 @@
   "student": "w",
   "computer": "situationLesson",
   "claim": "b3 or c4 in two moves, or even a5"
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#241",
-  "idea": "The tactical approach sacrifices the pawn, and in return White gets the e-file.",
-  "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
-  "san": "Nd5",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Nd5 as a pawn sacrifice for the e-file: our facts say Nd5 drops the knight; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#257",
-  "idea": "It is a nice solid setup for Black, and Black can try Nb6 later.",
-  "fen": "2rqr1k1/1b1nbppp/p2ppn2/1p2P3/3P1B2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 14",
-  "san": "Nb6",
-  "student": "w",
-  "computer": "evalWords",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"A nice solid setup, …Nb6 later\": a judgement plus a later plan; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#259",
-  "idea": "The knight on d5 gains little except a little space, while Black's bishop on the good diagonal is solid.",
-  "fen": "2rqr1k1/1b1nbppp/p2ppn2/1p2P3/3P1B2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 14",
-  "san": "d5",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A knight on d5 gaining little against a bishop on its diagonal: a piece-value comparison; not built."
  },
  {
   "video": "OMpuTbOzyoc",
@@ -891,18 +339,6 @@
   "claim": "-",
   "status": "excluded",
   "why": "A general maxim (keeping the status quo is sometimes best) with nothing on the board it names."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#263",
-  "idea": "Building a battery is one of the plans White can consider, to eventually threaten the knight on d5.",
-  "fen": "2rqr1k1/1b1nbppp/p2ppn2/1p6/3PPB2/P1N2N1P/1P3PP1/1BRQR1K1 b - - 2 14",
-  "san": "d5",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A battery aimed to threaten the knight on d5 later: a plan two moves ahead; not built."
  },
  {
   "video": "OMpuTbOzyoc",
@@ -926,30 +362,6 @@
  },
  {
   "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#283",
-  "idea": "Trading queens is advantageous for Black, who has the two bishops.",
-  "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
-  "san": "e5",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Trading queens favours the side with the two bishops: the bishop-pair fact and a queen-trade line are not joined; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#296",
-  "idea": "White has excellent attacking chances, but is nowhere near delivering checkmate.",
-  "fen": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
-  "san": "exd6",
-  "student": "w",
-  "computer": "evalWords",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Excellent attacking chances, but mate is far off\": our standing has Black clearly better on this read; depth-dependent judgement, not built."
- },
- {
-  "video": "OMpuTbOzyoc",
   "id": "OMpuTbOzyoc#303",
   "idea": "The intermediate move is Bxh7 with check, then you take, and then play d7.",
   "fen": "2r1rnk1/1b3p1n/p2Pp3/1p4Q1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
@@ -959,66 +371,6 @@
   "claim": "-",
   "status": "board-doubt",
   "why": "The zwischenzug Bxh7+, the recapture, then d7: the gold board has White's queen on g5 being taken by …Nxg5, and no bishop check on h7 is legal in the order he names; the board does not fit his line."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#305",
-  "idea": "The deflection idea is right.",
-  "fen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4b1/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 19",
-  "san": "Bg5",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"The deflection idea is right\": a deflection reader on this board is not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#309",
-  "idea": "After Ng5, an even nicer idea is d7.",
-  "fen": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
-  "san": "Ng5",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "d7 against …Ng5, ranked above dxe7: needs the try reads; not built. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#311",
-  "idea": "Hitting the knight removes its ability to come back to h7.",
-  "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
-  "san": "d7",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Hitting the g5 knight so it cannot come back to h7: a route-denial fact; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#314",
-  "idea": "Distracting the knight no longer works.",
-  "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
-  "san": "Nxg5",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Distracting the knight no longer works\" after …Nxg5: a before/after comparison of a tactic; not built."
- },
- {
-  "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#334",
-  "idea": "Adding a queen on a4 would not finish it, because Black would have a defence.",
-  "fen": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
-  "san": "Bxd5",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Adding the queen on a4 and Black's defence: a try not in the engine lines; not built."
  },
  {
   "video": "QJ3YfBMrVls",
@@ -1066,18 +418,6 @@
  },
  {
   "video": "QJ3YfBMrVls",
-  "id": "QJ3YfBMrVls#31",
-  "idea": "Black gives up control of f5, and the Black king is very weak.",
-  "fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
-  "san": "Bb7",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "…Bb7 giving up control of f5 and a weak king: a square-control-given-up fact; not built."
- },
- {
-  "video": "QJ3YfBMrVls",
   "id": "QJ3YfBMrVls#39",
   "idea": "After Bxh6 the queen lands on h6, a big task for it.",
   "fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
@@ -1085,18 +425,6 @@
   "student": "w",
   "computer": "situationLesson",
   "claim": "After Bxh6 …gxh6 the queen lands on h6, beside the king on g8"
- },
- {
-  "video": "QJ3YfBMrVls",
-  "id": "QJ3YfBMrVls#60",
-  "idea": "He does not particularly like the Bg4 move.",
-  "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
-  "san": "d4",
-  "student": "w",
-  "computer": "theirOpeningVerdict",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"He does not like …Bg4\": a verdict on a book move; our theory calls it normal; not built."
  },
  {
   "video": "QJ3YfBMrVls",
@@ -1166,18 +494,6 @@
  },
  {
   "video": "QJ3YfBMrVls",
-  "id": "QJ3YfBMrVls#78",
-  "idea": "Black keeps pushing pawns out and does not seem concerned about his position.",
-  "fen": "rn2kbnr/pp2qpp1/2p4p/4p3/2B1P3/2N2Q2/PPP2PPP/R1B2RK1 w kq - 0 9",
-  "san": "a4",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Black pushing pawns carelessly: an attitude over several moves; not built."
- },
- {
-  "video": "QJ3YfBMrVls",
   "id": "QJ3YfBMrVls#89",
   "idea": "Qh3 puts the queen on a safe square, shaded by pieces and pawns.",
   "fen": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2NQ4/PPP2PPP/R1BR2K1 b kq - 3 10",
@@ -1214,66 +530,6 @@
  },
  {
   "video": "QJ3YfBMrVls",
-  "id": "QJ3YfBMrVls#101",
-  "idea": "The d5 pawn is well defended, he says.",
-  "fen": "r1bqk2r/pp2bppp/2n2n2/2pp4/8/P1N2N2/BPPP1PPP/R1BQ1RK1 b kq - 5 8",
-  "san": "d4",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "The d5 pawn being well defended: a pawn-guard count read is not built for this board."
- },
- {
-  "video": "QJ3YfBMrVls",
-  "id": "QJ3YfBMrVls#105",
-  "idea": "h6 would stop the bishop reaching g5, but he says the bishop's development matters more.",
-  "fen": "r2q1rk1/pp2bppp/2n2n2/2pp3b/8/P1NP1N1P/BPP2PP1/R1BQ1RK1 w - - 1 11",
-  "san": "g4",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "…h6 (stopping Bg5) weighed against developing the bishop first: a move-order choice whose answer needs the engine read of both orders, absent here."
- },
- {
-  "video": "QJ3YfBMrVls",
-  "id": "QJ3YfBMrVls#106",
-  "idea": "The streamer, playing Black, is sacrificing a knight here and will not let White get away with it.",
-  "fen": "r2q1rk1/pp2bppp/2n2n2/2pp3b/6P1/P1NP1N1P/BPP2P2/R1BQ1RK1 b - - 0 11",
-  "san": "Bxg4",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "The streamer sacrificing a knight and refusing to let White off: narrative about the player; not built."
- },
- {
-  "video": "QJ3YfBMrVls",
-  "id": "QJ3YfBMrVls#110",
-  "idea": "The tension on the opponent's knight is currency to turn into an advantage.",
-  "fen": "r2q1rk1/pp2bppp/8/2pp4/3n1Bb1/P1NP1N2/BPP2P2/R2Q1RK1 w - - 2 14",
-  "san": "Nxd4",
-  "student": "w",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"The tension on the knight is currency\": a framing of pressure to cash in; not built."
- },
- {
-  "video": "QJ3YfBMrVls",
-  "id": "QJ3YfBMrVls#111",
-  "idea": "Bxd5 would have defended the knight; Kg2 is a big mistake, he says.",
-  "fen": "r2q1rk1/pp2bppp/8/2pp4/3n1Bb1/P1NP1N2/BPP2PK1/R2Q1R2 b - - 3 14",
-  "san": "Bxf3+",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Bxd5 would have defended the knight, Kg2 a big mistake: needs the read of the alternative; not built."
- },
- {
-  "video": "QJ3YfBMrVls",
   "id": "QJ3YfBMrVls#118",
   "idea": "The knight on f4 has replaced the bishop there.",
   "fen": "r2q1rk1/pp3ppp/8/2p5/5N2/P2P1K2/BPP2P2/R4R2 b - - 0 18",
@@ -1282,7 +538,7 @@
   "computer": "situationLesson",
   "claim": "-",
   "status": "not-built",
-  "why": "The knight now standing where the traded bishop stood: needs the game history; not built."
+  "why": "Tried: \"replaced\" and \"a worse defender than the bishop was\" need the moves before this board. The gold board comes from chess.com game 5714790324 (ply 35), whose moves are not in the repo or the bench, so there is no history to read; the history-reading lessons (situationLesson now gets history) would say it given those moves."
  },
  {
   "video": "QJ3YfBMrVls",
@@ -1294,31 +550,7 @@
   "computer": "situationLesson",
   "claim": "-",
   "status": "not-built",
-  "why": "Knight vs bishop as a defender of the king: a defender-value comparison; not built."
- },
- {
-  "video": "QJ3YfBMrVls",
-  "id": "QJ3YfBMrVls#138",
-  "idea": "The Italian and the Ruy Lopez transpose into each other.",
-  "fen": "r1bqr1k1/b1p2pp1/p1np3p/1p6/3Pn3/1B2BNNP/PP3PP1/R2QR1K1 w - - 0 16",
-  "san": "Bd5",
-  "student": "w",
-  "computer": "openingEquivalence",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Italian and Ruy Lopez transposing: a general opening remark on a middlegame board; no name data reaches it."
- },
- {
-  "video": "QJ3YfBMrVls",
-  "id": "QJ3YfBMrVls#149",
-  "idea": "The result is a huge material advantage for the side that attacks.",
-  "fen": "rn2kbnr/ppp1qppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
-  "san": "Be3",
-  "student": "w",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"A huge material advantage for the attacker\": a summary of a line not on this board; not built."
+  "why": "Tried: \"replaced\" and \"a worse defender than the bishop was\" need the moves before this board. The gold board comes from chess.com game 5714790324 (ply 35), whose moves are not in the repo or the bench, so there is no history to read; the history-reading lessons (situationLesson now gets history) would say it given those moves."
  },
  {
   "video": "QJ3YfBMrVls",
@@ -1358,30 +590,6 @@
  },
  {
   "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#52",
-  "idea": "Black should not stop at one pawn and must seize the opportunity.",
-  "fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
-  "san": "Ke2",
-  "student": "b",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Pressing for more than one pawn while White's king is stuck on e2: our pawn-up lesson says play simply; a press-the-stuck-king rule is not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#53",
-  "idea": "Black must seize the opportunity before White consolidates.",
-  "fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
-  "san": "Ke2",
-  "student": "b",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Acting before White consolidates: a time-pressure judgement; not built."
- },
- {
-  "video": "QVw89_6fh2Y",
   "id": "QVw89_6fh2Y#59",
   "idea": "If White takes the rook, Black recaptures with a fork.",
   "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/2RQ3R b - - 3 13",
@@ -1391,42 +599,6 @@
   "claim": "-",
   "status": "not-built",
   "why": "Open. The fork recapture (Rxc3 …Nxc3+, hitting the king on e2 and the queen on d1) stands two plies past the gold board, after …Nxa2, a board outside its pairs; the probe of the gold read (Rc1) says other forks (…Qxd3+, …Nc2+) but not this one. Needs the try read of the board after …Nxa2, read as a line from the gold board."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#70",
-  "idea": "Bd7 makes the a5 and a4 pushes smoother.",
-  "fen": "r4rk1/pp1bpp1p/3p2p1/2pP4/8/1P1BPN2/3K1PPP/3R4 w - - 1 17",
-  "san": "Bd7",
-  "student": "b",
-  "computer": "purposeIdeas",
-  "claim": "-",
-  "status": "not-built",
-  "why": "…Bd7 smoothing …a5/…a4: a prepares-a-push purpose; the engine prefers …a5 at once; not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#79",
-  "idea": "White's c4 is not a problem for Black.",
-  "fen": "r4rk1/3bpp1p/3p2p1/2pP4/p7/4P3/2BNKPPP/R7 b - - 1 21",
-  "san": "c4",
-  "student": "b",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "White's knight reaching c4 being harmless (answered by …Bb5): not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#114",
-  "idea": "The idea arises most often against the Zukertort or the double fianchetto with b3.",
-  "fen": "rnbq1rk1/pppn1p1p/3P2p1/8/2P5/1P2PN2/Pb3PPP/RN1QKB1R w KQ - 0 9",
-  "san": "Nbd2",
-  "student": "b",
-  "computer": "openingEquivalence",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Zukertort / double fianchetto systems as where the idea arises: no system classification data; not built."
  },
  {
   "video": "QVw89_6fh2Y",
@@ -1442,18 +614,6 @@
  },
  {
   "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#119",
-  "idea": "After Bd7, e5, dxe5 is the line the engine likes.",
-  "fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
-  "san": "e5",
-  "student": "b",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "The engine's line …Bd7, …e5, dxe5 rated favourably: not in the bench's top lines of this board."
- },
- {
-  "video": "QVw89_6fh2Y",
   "id": "QVw89_6fh2Y#122",
   "idea": "Nc3 made the diagonal exploitable.",
   "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
@@ -1463,30 +623,6 @@
   "claim": "-",
   "status": "board-doubt",
   "why": "The gold board is 1.d4 (start position for the pairs): the long diagonal toward c3 does not exist yet; the idea belongs to a later board."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#130",
-  "idea": "If White plays d5, the diagonal opens and Black has the idea Ne4.",
-  "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
-  "san": "d5",
-  "student": "b",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A White d5 opening the long diagonal for …Ne4 against c3: a pawn-move-opens-diagonal-for-tactic computer is not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#136",
-  "idea": "The King's Indian pattern appears once White castles.",
-  "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
-  "san": "c5",
-  "student": "b",
-  "computer": "openingEquivalence",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A King's Indian pattern once White castles: no data names the structure; not built."
  },
  {
   "video": "QVw89_6fh2Y",
@@ -1502,18 +638,6 @@
  },
  {
   "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#145",
-  "idea": "If White had castled, the idea was Bg4 to pressure the d4 pawn.",
-  "fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R w KQ - 2 8",
-  "san": "Qa5",
-  "student": "b",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Counterfactual (had White castled, …Bg4 against d4): not the board on screen."
- },
- {
-  "video": "QVw89_6fh2Y",
   "id": "QVw89_6fh2Y#147",
   "idea": "After d5, cxd5 wins a piece, because the knight move is no longer check.",
   "fen": "r4rk1/pp2ppbp/2np1np1/q1p5/2PP2b1/1PNBPN2/PB3PPP/R2Q1RK1 w - - 6 10",
@@ -1523,30 +647,6 @@
   "claim": "-",
   "status": "depth-dependent",
   "why": "Open. After d5 the trick …Nxd5 cxd5 …Bxc3 Bxc3 …Qxc3 dxc6 loses a piece for Black; in the game (White's king on e1) …Bxc3+ came with check. Saying \"because the knight move is no longer check\" needs a comparison with the hypothetical uncastled board (the king put back on e1): a counterfactual-board computer, not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#148",
-  "idea": "Ne5 or Nb4 are alternatives with great pressure.",
-  "fen": "r4rk1/pp2ppbp/2np1np1/q1p5/2PP2b1/1PNBPN2/PB3PPP/R2Q1RK1 w - - 6 10",
-  "san": "Ne5",
-  "student": "b",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "…Ne5 or …Nb4 as strong alternatives after d5: needs the try reads; not built. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#153",
-  "idea": "Don't take on d1, because after Bxb3 the knight is trapped.",
-  "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n1R1KPPP/3Q3R b - - 1 14",
-  "san": "Qxb3",
-  "student": "b",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Taking on d1 wrong because after Bxb3 the knight is trapped: a trapped-piece-after-capture line not in the reads; not built."
  },
  {
   "video": "QVw89_6fh2Y",
@@ -1574,30 +674,6 @@
  },
  {
   "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#163",
-  "idea": "d3 looks a little cowardly, while d4 is objectively better.",
-  "fen": "rnbq1rk1/ppp1bppp/3p1n2/4p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQ - 1 6",
-  "san": "d4",
-  "student": "b",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "d3 against d4 (\"cowardly\" vs objectively better): needs the try reads of both; not built. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#165",
-  "idea": "Which move is played does not really matter now.",
-  "fen": "rnbq1rk1/ppp1bppp/3p1n2/4p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQ - 1 6",
-  "san": "O-O",
-  "student": "b",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Which move hardly matters now\": needs the try reads (flat evals over several moves); absent. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
- },
- {
-  "video": "QVw89_6fh2Y",
   "id": "QVw89_6fh2Y#167",
   "idea": "a4 is a stopping move, with no further purpose named.",
   "fen": "rnbq1rk1/1pp1bppp/p2p1n2/4p3/P1B1P3/2NP1N2/1PP2PPP/R1BQ1RK1 b - - 0 7",
@@ -1607,30 +683,6 @@
   "claim": "The point of the pawn on a4 is to stop …b5: from b5 that pawn would hit their bishop on c4",
   "readFen": "rnbq1rk1/1pp1bppp/p2p1n2/4p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
   "note": "Read one move before the gold board: the move just played, a4 (the gold board is after it, with Black to move)."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#172",
-  "idea": "He is going to play an Italian-style setup.",
-  "fen": "r1bq1rk1/1ppnbpp1/p2p1n1p/4p3/P1B1P3/2NP1N1P/1PP2PP1/R1BQ1RK1 w - - 0 9",
-  "san": "a5",
-  "student": "b",
-  "computer": "openingEquivalence",
-  "claim": "-",
-  "status": "not-built",
-  "why": "An Italian-style setup as his plan: no data classifies the setup; not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#176",
-  "idea": "Nf5 or Ng6 are the knight options, and Ng6 is more primitive.",
-  "fen": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10",
-  "san": "a5",
-  "student": "b",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Knight routes Nf5 vs Ng6, one more primitive: a knight-route comparison; not built."
  },
  {
   "video": "QVw89_6fh2Y",
@@ -1646,18 +698,6 @@
  },
  {
   "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#180",
-  "idea": "Black has set themselves up for failure.",
-  "fen": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10",
-  "san": "a5",
-  "student": "b",
-  "computer": "evalWords",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Set up for failure\": a judgement; not built."
- },
- {
-  "video": "QVw89_6fh2Y",
   "id": "QVw89_6fh2Y#181",
   "idea": "Black's pieces are clumped together.",
   "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11",
@@ -1665,42 +705,6 @@
   "student": "b",
   "computer": "situationLesson",
   "claim": "They are clumped together on the back ranks, in each other's way"
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#182",
-  "idea": "White will start at least making threats.",
-  "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11",
-  "san": "Nf8",
-  "student": "b",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"White will start making threats\": a forecast; not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#184",
-  "idea": "The opponent immediately blunders on f7.",
-  "fen": "r1bq1r2/1p1nbBpk/p1pp1n1p/4p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 w - - 1 13",
-  "san": "Be6",
-  "student": "b",
-  "computer": "knownSlip",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Black's blunder on f7 named on the board after it: needs the previous move's grade on this read; not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#197",
-  "idea": "An exchange sacrifice on f3 is a possibility.",
-  "fen": "r4r2/1p2b1pk/p1p1qn1p/2p1N3/P3P3/2NP3P/1PPQ1PP1/R4RK1 w - - 1 17",
-  "san": "f3",
-  "student": "b",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "An exchange sacrifice on f3 for Black: not in the engine lines; not built."
  },
  {
   "video": "QVw89_6fh2Y",
@@ -1725,54 +729,6 @@
  },
  {
   "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#211",
-  "idea": "Be careful with Nd5.",
-  "fen": "3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w - - 0 21",
-  "san": "dxc4",
-  "student": "b",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Be careful with Nd5\": a warning about a try; not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#212",
-  "idea": "Rxd5 is a classic trick, but he calls it clear desperation.",
-  "fen": "3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w - - 0 21",
-  "san": "dxc4",
-  "student": "b",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "The …Rxd5 trick as desperation: a try not in the reads; not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#214",
-  "idea": "The threat is not scary.",
-  "fen": "3r1r2/4b1pk/p3qn1p/8/2Q1P3/2N1N2P/1PP2PP1/R4RK1 b - - 0 22",
-  "san": "Qxc4",
-  "student": "b",
-  "computer": "threatOut",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"The threat is not scary\": our threat fact treats …Qxe4 as real; a harmless-threat verdict is not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#220",
-  "idea": "The game is straightforward.",
-  "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
-  "san": "a5",
-  "student": "b",
-  "computer": "evalWords",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"The game is straightforward\": a judgement; not built."
- },
- {
-  "video": "QVw89_6fh2Y",
   "id": "QVw89_6fh2Y#225",
   "idea": "After Nf8 the sacrifice is totally sound.",
   "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
@@ -1785,90 +741,6 @@
  },
  {
   "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#229",
-  "idea": "White then has no follow-up.",
-  "fen": "r1bqrnk1/1p2bp2/p1pp1n1Q/4p3/P3P3/2NP1N1P/BPP2PP1/R4RK1 b - - 0 13",
-  "san": "Be6",
-  "student": "b",
-  "computer": "planIdeas",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"White has no follow-up\": we even give White a route (Ng3-f5); not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#230",
-  "idea": "White's knight regrouping into the attack is slow, and the attack goes nowhere.",
-  "fen": "r1bqrnk1/1p3p1n/p1pp1b1Q/4p3/P3P3/3P1N1P/BPP1NPP1/R4RK1 w - - 3 15",
-  "san": "Qh5",
-  "student": "b",
-  "computer": "planIdeas",
-  "claim": "-",
-  "status": "not-built",
-  "why": "The knight regrouping being too slow: a speed comparison of plans; not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#231",
-  "idea": "Black has a wide choice of defensive options here.",
-  "fen": "r1bqrnk1/1p3p1n/p1pp1b1Q/4p3/P3P3/3P1N1P/BPP1NPP1/R4RK1 w - - 3 15",
-  "san": "Qh5",
-  "student": "b",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"Black has many defensive options\": needs the try reads; absent. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#241",
-  "idea": "Playing d3 does not stop White from switching to a plan that opens the centre.",
-  "fen": "r1bqr1k1/1p2bpp1/p1pp1nnp/4p3/P2PP3/2N1BN1P/BPPQ1PP1/R4RK1 w - - 1 13",
-  "san": "d5",
-  "student": "b",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "…d3 not stopping a centre-opening plan: a plan-switch read; not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#242",
-  "idea": "Once the knight left d7, the e5 pawn becomes tender.",
-  "fen": "r1bqr1k1/1p2bpp1/p1pp1nnp/4p3/P2PP3/2N1BN1P/BPPQ1PP1/R4RK1 w - - 1 13",
-  "san": "d5",
-  "student": "b",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "The e5 pawn tender once the knight left d7: a lost-guard read across moves needs history; not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#245",
-  "idea": "Forcing Black to spend a tempo moving the knight is a gain for White.",
-  "fen": "r1bqr1k1/1p2bpp1/p1pp1nnp/4p3/P2PP3/2N1BN1P/BPPQ1PP1/R4RK1 w - - 1 13",
-  "san": "d5",
-  "student": "b",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Forcing a knight move as a tempo gain: a kick-tempo read on this board (d5 hits c6, a pawn); not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#246",
-  "idea": "Black is in a dicey spot, though still only something for White.",
-  "fen": "r1bqrnk1/1p2bpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 w - - 4 12",
-  "san": "d4",
-  "student": "b",
-  "computer": "evalWords",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"A dicey spot, still only something for White\": a two-part judgement; not built."
- },
- {
-  "video": "QVw89_6fh2Y",
   "id": "QVw89_6fh2Y#252",
   "idea": "This is a very nice version of the Philidor.",
   "fen": "r4r2/1p2b1pk/p1p1q2p/2p1N2n/P3PP2/2NP3P/1PPQ2P1/R4RK1 w - - 1 18",
@@ -1878,41 +750,5 @@
   "claim": "-",
   "status": "board-doubt",
   "why": "\"A nice version of the Philidor\" on a move-18 board: the opening name is not read on a middlegame board; the Philidor fires on its own board (#157)."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#258",
-  "idea": "A one-move threat can deter b5, which many players see as bad for White.",
-  "fen": "r4r2/1p2b1pk/p1p1q2p/2p1N2n/P3PP2/2NP3P/1PPQ2P1/R4RK1 w - - 1 18",
-  "san": "Ng4",
-  "student": "b",
-  "computer": "situationLesson",
-  "claim": "-",
-  "status": "not-built",
-  "why": "A one-move threat deterring …b5: not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#264",
-  "idea": "Qe2 keeps White alert.",
-  "fen": "r4r2/4b1pk/p1p1qn1p/1pp5/P3P3/2NPN2P/1PPQ1PP1/R4RK1 b - - 1 18",
-  "san": "Rad8",
-  "student": "b",
-  "computer": "purposeIdeas",
-  "claim": "-",
-  "status": "not-built",
-  "why": "Qe2 as keeping White alert: a prophylactic-purpose read; not built."
- },
- {
-  "video": "QVw89_6fh2Y",
-  "id": "QVw89_6fh2Y#265",
-  "idea": "Then White simply takes the material Black has offered.",
-  "fen": "r4r2/4b1pk/p1p1qn1p/2p5/Pp2P3/3PN2P/1PPQNPP1/R4RK1 b - - 1 19",
-  "san": "Rad8",
-  "student": "b",
-  "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"White simply takes what Black offered\": the capture is the next move; not built on this read."
  }
 ]
