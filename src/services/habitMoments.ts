@@ -1103,12 +1103,11 @@ function roundFour(x: R4): HabitMoment[] {
   // corner rook unguarded.
   {
     let found: HabitMoment | null = null;
-    // The x-ray onto an undefended piece, read for `side`'s sliders on the
-    // board after the move: after the student's move, through the piece that
-    // just moved (slider or front); after their move, with the student to
-    // move, every x-ray that stands — through a piece or a pawn of the
-    // student's (Builder C, r5, J4Wz: "your rook on b1 x-rays their rook on b8
-    // through b2", a line the …Rc5 move never touched).
+    // The x-ray onto an undefended piece, read for the student's sliders on
+    // the board after the move: every x-ray that stands, through a piece or a
+    // pawn of the student's (Builder C, r5, J4Wz: "your rook on b1 x-rays
+    // their rook on b8 through b2", a line the …Rc5 move never touched;
+    // `moved` narrows it to the piece that moved, for a caller that wants it).
     const xrayOf = (side: Color, moved: string | null): HabitMoment | null => {
       const foe = other(side);
       for (const row of after.board()) for (const p of row) {
@@ -1133,8 +1132,10 @@ function roundFour(x: R4): HabitMoment[] {
       }
       return null;
     };
-    if (mine) found = xrayOf(mover, mv.to);
-    else if (after.turn() === i.student && !after.inCheck()) {
+    // Read after either side's move: an x-ray stands until a piece moves off
+    // the line, and the move just played need not touch it (J4Wz #95: Nc6,
+    // with Rb1–b2–Rb8 still there).
+    if (!after.inCheck()) {
       const x = xrayOf(i.student, null);
       if (x) out.push(x);
     }

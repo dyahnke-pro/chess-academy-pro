@@ -3612,6 +3612,17 @@ export function renderOwnSquareTaken(d: { mine: boolean; to: string; knight: str
   return `${subject} takes ${d.to} from ${own} own knight on ${d.knight}, ${left}.`;
 }
 
+/** The board: a home knight's square sat on by its own bishop (`squareSatOn`). */
+export function renderSquareSatOn(d: { mine: boolean; knight: string; square: string; left: readonly string[] }, key: string): string {
+  const own = d.mine ? 'your' : 'their';
+  const Own = d.mine ? 'Your' : 'Their';
+  const left = d.left.length === 0 ? 'the knight has no good square left' : `the knight is left with only ${andList([...d.left])}`;
+  return rotateStem([
+    `${Own} bishop on ${d.square} sits on the square ${own} knight on ${d.knight} wants: ${left}.`,
+    `${Own} knight on ${d.knight} cannot use ${d.square}, where ${own} own bishop stands, so ${left}.`,
+  ], stemKeyOf(key));
+}
+
 /** The move clears its square for the mover's next piece. */
 export function renderVacatedFor(d: { mine: boolean; square: string; piece: string; from: string }, subject: string): string {
   return `${subject} clears ${d.square} for ${sqOwner(d.mine)} ${SQ_PIECE[d.piece] ?? 'piece'} on ${d.from}, which goes there next.`;

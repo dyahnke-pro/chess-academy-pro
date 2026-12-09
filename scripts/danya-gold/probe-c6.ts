@@ -10,7 +10,7 @@ for (const id of process.argv[2].split(',')) {
   const j = jobs.get(id); const v = id.split('#')[0];
   console.log(`\n=== ${id} [${j?.kind}] ${j?.idea}\n    fen ${j?.fen}`);
   if (!j) continue;
-  const extra = process.env.SANS ? process.env.SANS.split(',').map((s) => [j.fen, s]) : [];
+  const extra = process.env.SANS ? process.env.SANS.split(',').map((s) => [process.env.FEN ?? j.fen, s]) : [];
   for (const [fen, san] of [...j.pairs, ...extra]) {
     console.log(`  -- ${san} on ${fen}`);
     const seen = new Set<string>();
