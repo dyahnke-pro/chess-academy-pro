@@ -49,6 +49,7 @@ import { isWaypointOpening } from './openingIdentity';
 import { thinkStepOf } from './thinkingComputers';
 import type { ThinkingStep } from './thinkingSteps';
 import type { WeighRead } from './weighedMoves';
+import { WHY_NOT_PLAYED_COST } from './whyNotMove';
 import { consideredTries } from './tryCandidates';
 import { DEFAULT_STUDENT_RATING } from './ratingBands';
 import { BLUNDER_CP, INACCURACY_CP, MATE_EVAL_VALUE, MISTAKE_CP } from './engineConstants';
@@ -716,7 +717,10 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       // same moves walked along their own engine line — what the try does and
       // what its line leads to, each said as "if …" on its own board.
       for (const f of [
-        ...readBoardAll('tryLines', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san }),
+        // The move played is read as a try of its own where it is an error
+        // (half a pawn or more, `WHY_NOT_PLAYED_COST`): the line's tactic
+        // against it is said (Builder C, r5, INCkZz #221 Nc3 …Bxf3 …Nxd4).
+        ...readBoardAll('tryLines', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: (i.costCp ?? 0) >= WHY_NOT_PLAYED_COST ? withPlayedRead(weighReads, i.fenBefore, i.san, i.reads?.after[0] ?? null, true) : weighReads, played: i.san }),
         ...readBoardAll('tryLines', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null }),
       ]) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 48 });
@@ -1822,10 +1826,15 @@ export function kingWalkReads(r: { fenBefore: string; san: string; student: Colo
  *  the fan has none of it: the move, then the engine's best line from the
  *  board after it (that line's score is the move's). `whyNotMove` reads the
  *  played move's board reason off it. */
-export function withPlayedRead(reads: readonly WeighRead[] | null, fenBefore: string, san: string, after: { evaluation: number; mate: number | null; moves: readonly string[] } | null): readonly WeighRead[] | null {
+export function withPlayedRead(reads: readonly WeighRead[] | null, fenBefore: string, san: string, after: { evaluation: number; mate: number | null; moves: readonly string[] } | null, ownBoard = false): readonly WeighRead[] | null {
   if (!reads || !after) return reads;
   let uci: string;
   try { const m = new Chess(fenBefore).move(san); uci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return reads; }
+  // `ownBoard`: the move played is read on the board it made (the read of
+  // that board, a ply deeper than the fan's line for it) in place of the
+  // fan's line — what actually goes wrong after an error (INCkZz #221: the
+  // fan has Nc3 …Bb4, the board after it …Bxf3).
+  if (ownBoard) return [...reads.filter((r) => r.moves[0] !== uci), { evaluation: after.evaluation, mate: after.mate, moves: [uci, ...after.moves] }];
   if (reads.some((r) => r.moves[0] === uci)) return reads;
   return [...reads, { evaluation: after.evaluation, mate: after.mate, moves: [uci, ...after.moves] }];
 }

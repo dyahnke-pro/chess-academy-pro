@@ -3570,6 +3570,21 @@ export function renderWhyNot(d: WhyNotData): string {
     case 'loses':
       first = rotateStem([`${d.name} fails: ${r.because}`, `${d.name} doesn't work: ${r.because}`], d.stem);
       break;
+    case 'home-squares': {
+      const parts = r.squares.map((x) => x.why === 'covered'
+        ? `${x.to} is covered by ${opp} ${x.by?.piece ?? 'piece'} on ${x.by?.square ?? ''}`
+        : x.why === 'blocks'
+          ? `${x.to} takes the square from ${own} ${x.by?.piece ?? 'piece'} on ${x.by?.square ?? ''}`
+          : `on ${x.to} ${x.move ?? 'a minor'} hits it at once`);
+      first = rotateStem([
+        `${own === 'your' ? 'Your' : 'Their'} ${r.piece} on ${r.from} has no easy square yet: ${andList(parts)}`,
+        `Where does ${own} ${r.piece} on ${r.from} go? ${andList(parts).charAt(0).toUpperCase()}${andList(parts).slice(1)}`,
+      ], d.stem);
+      break;
+    }
+    case 'check-taken':
+      first = rotateStem([`${d.name} looks dangerous, but ${r.taker} just takes the ${r.piece}`, `${d.name} is a check at the king, yet ${r.taker} simply removes the ${r.piece}`], d.stem);
+      break;
     case 'king-steps':
       first = `${d.name} uncovers a check, but ${r.reply} steps the king out${r.hits ? `, and the king hits ${own} ${r.hits.piece} on ${r.hits.square}` : ''}`;
       break;
@@ -3611,6 +3626,17 @@ export function renderOwnSquareTaken(d: { mine: boolean; to: string; knight: str
   const own = sqOwner(d.mine);
   const left = d.left.length === 0 ? 'and it has no good square left' : `which is left with only ${andList([...d.left])}`;
   return `${subject} takes ${d.to} from ${own} own knight on ${d.knight}, ${left}.`;
+}
+
+/** The board: a home knight's square sat on by its own bishop (`squareSatOn`). */
+export function renderSquareSatOn(d: { mine: boolean; knight: string; square: string; left: readonly string[] }, key: string): string {
+  const own = d.mine ? 'your' : 'their';
+  const Own = d.mine ? 'Your' : 'Their';
+  const left = d.left.length === 0 ? 'the knight has no good square left' : `the knight is left with only ${andList([...d.left])}`;
+  return rotateStem([
+    `${Own} bishop on ${d.square} sits on the square ${own} knight on ${d.knight} wants: ${left}.`,
+    `${Own} knight on ${d.knight} cannot use ${d.square}, where ${own} own bishop stands, so ${left}.`,
+  ], stemKeyOf(key));
 }
 
 /** The move clears its square for the mover's next piece. */
@@ -3931,7 +3957,11 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'pair-now': return `${t.name} takes the bishop pair now. Given a move, ${tryUnit(c.bishop, student)} steps back to ${c.retreat}, out of the knight's reach.`;
     case 'ending-level': return 'With the queens off, the engine has this ending about level.';
     case 'opening': return `${t.name} would be the ${c.name}.`;
-    case 'recapture-loses': return `If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}.`;
+    case 'recapture-loses': return c.then
+      ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}: ${c.then.recapture} runs into ${c.then.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} lets ${c.punish} take ${tryUnit(c.lost, student)}, because ${c.then.recapture} walks into ${c.then.punish}, a discovered check.`], stem)
+      : c.discovered
+      ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} walks into ${c.punish}: the check uncovers an attack on ${tryUnit(c.lost, student)}.`], stem)
+      : `If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}.`;
     case 'new-guard': {
       const said = c.uncovered
         ? `${t.name} clears the line, so ${tryUnit(c.guard, student)} now guards ${tryUnit(c.guarded, student)}.`
@@ -5825,4 +5855,37 @@ export function renderTradeAheadRookJoins(subject: string, you: boolean, why: st
     `${subject} trades pieces while ${you ? "you're" : "they're"} ahead, which helps, but ${why}, so the attack is not over.`,
     `${subject} trades pieces while ${you ? "you're" : "they're"} ahead. The catch: ${why}.`,
   ], stemKeyOf(`${subject}|${why}`));
+}
+
+// ───────────── THE HOLES A PAWN LEFT (`findPawnLeftHoles`, read by the
+// colour-complex computer): his "…b6 weakened the light squares, where the
+// light bishop presses".
+export function renderPawnLeftHoles(h: { side: 'w' | 'b'; file: string; home: string; complex: 'light' | 'dark'; squares: readonly string[]; bishop: string | null; fix?: { from: string; route: readonly string[] } }, student: 'w' | 'b', stem: number): string {
+  const owner = h.side === student ? 'your' : 'their';
+  const Owner = h.side === student ? 'Your' : 'Their';
+  const bOwner = h.side === student ? 'their' : 'your';
+  const [a, b] = h.squares;
+  if (h.fix) {
+    const moves = h.fix.route.map((sq) => `${h.side === 'b' ? '…' : ''}B${sq}`);
+    return rotateStem([
+      `${Owner} ${h.file}-pawn has left ${h.home}, so ${a} and ${b} are ${h.complex}-square holes. The fianchetto fixes that: ${andList(moves)} put ${owner} bishop on ${h.home}, covering both.`,
+      `With ${owner} ${h.file}-pawn off ${h.home}, ${a} and ${b} are holes; a fianchetto covers them: ${andList(moves)} bring ${owner} bishop from ${h.fix.from} to ${h.home}.`,
+    ], stem);
+  }
+  return rotateStem([
+    `${Owner} ${h.file}-pawn has left ${h.home}: ${a} and ${b} are ${h.complex}-square holes no pawn of ${owner === 'your' ? 'yours' : 'theirs'} can cover, and ${bOwner} bishop on ${h.bishop} bears on them.`,
+    `With ${owner} ${h.file}-pawn off ${h.home}, ${a} and ${b} are ${h.complex}-square holes, and ${bOwner} bishop on ${h.bishop} presses on them.`,
+  ], stem);
+}
+
+/** THE LEVER THAT IS SHUT (`breakReady.leversShut`): the two-square push
+ *  lands where the two pawns it would strike both cover it. */
+export function renderLeverShut(l: { side: 'w' | 'b'; pawn: string; square: string; by: readonly string[] }, student: 'w' | 'b', stem: number): string {
+  const mine = l.side === student;
+  const push = `${l.side === 'b' ? '…' : ''}${l.square[0]}${l.square[1]}`;
+  const foe = mine ? 'their' : 'your';
+  return rotateStem([
+    `${push} is no break for ${mine ? 'you' : 'them'}: ${foe} pawns on ${l.by[0]} and ${l.by[1]} both cover ${l.square}.`,
+    `${mine ? 'Your' : 'Their'} ${l.pawn[0]}-pawn has no lever on ${l.square}: ${foe} pawns on ${l.by[0]} and ${l.by[1]} both cover it.`,
+  ], stem);
 }

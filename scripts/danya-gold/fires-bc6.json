@@ -1,0 +1,123 @@
+[
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#221",
+  "idea": "After Nc3, Black has a small tactic that is annoying, but White keeps the pawn edge.",
+  "fen": "r2q1rk1/ppp2ppp/2nb1n2/8/2PP2b1/5N2/PP2BPPP/RNBQ1RK1 w - - 1 10",
+  "san": "Nc3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Bxh2+, a discovered check"
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#223",
+  "idea": "Nxd4, and if Qxd4, a discovered check wins the queen, a common trick.",
+  "fen": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+  "san": "Nc6",
+  "readFen": "rn1q1rk1/ppp2ppp/3bbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 b - - 4 8",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Bxh2+, a discovered check",
+  "status": "board-doubt",
+  "why": "On its gold board (after 8…Nc6) the trick is false: Nf3 still guards d4, so …Nxd4 Qxd4 …Bxh2+ Kxh2 …Qxd4 Nxd4 only trades queens (Stockfish d16, after Re1 …Nxd4: Qxd4 is +4.4 for White). It is real one move order later, on #221's board: 10.Nc3 …Bxf3 Bxf3 …Nxd4 and Qxd4?? …Bxh2+ (Nc3 costs about a pawn, d16 +1.72 to +0.58) — tryLines says it there (#221's row)."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#131",
+  "idea": "A rook idea on h8 with a check looks dangerous, but Kf8 answers it, so it fails.",
+  "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+  "san": "Nf6",
+  "readFen": "4r1k1/pb3pb1/4p1N1/1p1q4/3PnPQ1/4B2R/PPr1N1P1/R5K1 b - - 0 25",
+  "student": "b",
+  "computer": "whyNotMove",
+  "claim": "…Bxh8 simply removes the rook"
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#36",
+  "idea": "If White captures hxg6, Black just recaptures with the h-pawn.",
+  "fen": "rnbqr1k1/pp3pbp/4pnp1/2ppN2P/2PP1P2/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 11",
+  "san": "h5",
+  "readFen": "rnbqr1k1/pp3pbp/4pnp1/2ppN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 w - - 0 11",
+  "student": "b",
+  "computer": "pawnBreak",
+  "claim": "take back with the h-pawn"
+ },
+ {
+  "video": "J4WzTSR3hmo",
+  "id": "J4WzTSR3hmo#40",
+  "idea": "The light squares weakened by b6 are where his light-squared bishop pressures.",
+  "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 2 9",
+  "san": "Bb5+",
+  "readFen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+  "student": "w",
+  "computer": "findColorComplexWeakness",
+  "claim": "light-square holes"
+ },
+ {
+  "video": "J4WzTSR3hmo",
+  "id": "J4WzTSR3hmo#41",
+  "idea": "Black's b6 creates holes all over the queenside, so the light bishop is worth keeping.",
+  "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+  "san": "Bd7",
+  "readFen": "r1bqkb1r/p1p2pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 2 9",
+  "student": "w",
+  "computer": "findColorComplexWeakness",
+  "claim": "light-square holes"
+ },
+ {
+  "video": "J4WzTSR3hmo",
+  "id": "J4WzTSR3hmo#81",
+  "idea": "An outpost is a square deep in the enemy camp, guarded by a pawn, that pawns cannot kick away.",
+  "fen": "7r/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 b - - 3 18",
+  "san": "Nd4",
+  "readFen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+  "student": "w",
+  "computer": "squareReads",
+  "claim": "can jump to c6, an outpost"
+ },
+ {
+  "video": "J4WzTSR3hmo",
+  "id": "J4WzTSR3hmo#91",
+  "idea": "An x-ray is one piece staring at an enemy piece through a blocker, and it ties into discovered attacks.",
+  "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+  "san": "Rc5",
+  "readFen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+  "student": "w",
+  "computer": "habitMoments",
+  "claim": "your rook on b1 x-rays it through your pawn on b2"
+ },
+ {
+  "video": "J4WzTSR3hmo",
+  "id": "J4WzTSR3hmo#95",
+  "idea": "Newer players should look for x-rays between their pieces and the opponent's valuable pieces.",
+  "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+  "san": "Nc6",
+  "readFen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+  "student": "w",
+  "computer": "habitMoments",
+  "claim": "your rook on b1 lines up on it behind your pawn on b2"
+ },
+ {
+  "video": "J4WzTSR3hmo",
+  "id": "J4WzTSR3hmo#97",
+  "idea": "Spotting an x-ray between your rook and an enemy queen is a precursor to simple tactics.",
+  "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+  "san": "Rc5",
+  "readFen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+  "student": "w",
+  "computer": "habitMoments",
+  "claim": "your rook on b1 x-rays it through your pawn on b2"
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#231",
+  "idea": "F4 is covered and D2 is a terrible square for the bishop, so E3 is passive and risks Ng4.",
+  "fen": "r2q1rk1/ppp2pp1/2nbbn1p/8/3P4/2P2N2/PP2BPPP/RNBQ1RK1 w - - 0 10",
+  "san": "Nbd2",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "on e3 …Ng4 hits it at once and f4 is covered by their bishop on d6"
+ }
+]

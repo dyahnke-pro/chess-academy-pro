@@ -83,7 +83,7 @@ import { costStakes } from './factStakes';
 import { whyNotMove, whyNotName } from './whyNotMove';
 import { tryLines } from './tryLines';
 import { dotted } from '../utils/sanMark';
-import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing, renderLoadedGuard, renderCastleByHandStanding } from './teachingSentence';
+import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing, renderLoadedGuard, renderCastleByHandStanding, renderPawnLeftHoles, renderLeverShut } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
@@ -164,7 +164,7 @@ import { nameEndgamePhase } from './reviewMoveTeaching';
 import { passedPawnPush, findTrappedPiece } from './reviewTeachingPoints';
 import { passThreat, passThreatSentence } from './passThreat';
 import { enemyKingStuckInCenter, sacrificeCompensation, describeSacBreaksKingShield } from './reviewSacrifice';
-import { findMinorityAttack, findColorComplexWeakness, findXrays, findKnightReroute, findRookLift, findFianchetto, findBlockades } from './positionReadingService';
+import { findMinorityAttack, findColorComplexWeakness, findPawnLeftHoles, findXrays, findKnightReroute, findRookLift, findFianchetto, findBlockades } from './positionReadingService';
 import { planRaceClause, planRaceProof, pawnSquareTaken, pawnSquareRaceProof } from './planRace';
 import { pieceWish } from './pieceWish';
 import { theirMoveCost } from './theirMoveCost';
@@ -202,7 +202,7 @@ import { pinnedPawnGuard } from './pinnedPawnGuard';
 import { castlingTakenAway } from './castlingTakenAway';
 import { structureRules } from './structureRules';
 import { lostSquares } from './lostSquares';
-import { breakNotReady } from './breakReady';
+import { breakNotReady, leversShut } from './breakReady';
 import { queenGrab, tradeRun } from './queenGrab';
 import { lineCompare, playedEarly } from './choiceTurn';
 import { castlingWing } from './castlingWing';
@@ -381,7 +381,7 @@ import { boardJudgements } from './boardJudgements';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { habitMoments, habitRoundFourSquares } from './habitMoments';
 import { renderHabitMoment } from './teachingSentence';
-import { renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget } from './teachingSentence';
+import { renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderSquareSatOn, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget } from './teachingSentence';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
 import { BOOK_JOB_IDEA, FUNDAMENTAL_IDEA } from './ideaKind';
 import { computeMoveFundamentals } from './moveFundamentals';
@@ -6875,6 +6875,15 @@ export const BOARD_COMPUTERS = {
         out.push(fact({ key: `complex:${student}:${mine.complex}`, claims: [`complex:${student}:${mine.complex}`], text, proof: squaresProof(text, mine.squares) ?? NO_PROOF.description, squares: [...mine.squares], stakes: null,
           seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
+      // The holes a pawn left, with the bishop of that colour on them
+      // (`findPawnLeftHoles`): the complex weakened while its own bishop is
+      // still there — the same claim of that side's complex.
+      for (const h of findPawnLeftHoles(fen)) {
+        if (all.some((cc) => cc.side === h.side && cc.complex === h.complex)) continue;
+        const text = renderPawnLeftHoles(h, student, stemKeyOf(`${fen}|pawn-holes|${h.file}`));
+        out.push(fact({ key: `complex:${h.side}:${h.complex}`, claims: [`complex:${h.side}:${h.complex}`], text, proof: squaresProof(text, h.squares) ?? NO_PROOF.description, squares: [...h.squares, ...(h.bishop ? [h.bishop] : []), ...(h.fix ? [h.fix.from, ...h.fix.route] : [])], stakes: null,
+          seat: h.side === student ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
       return out.length ? out : null;
     }),
     computer: 'findColorComplexWeakness',
@@ -7731,6 +7740,10 @@ export const BOARD_COMPUTERS = {
       for (const ks of sr.board?.stuck ?? []) boardFact('king', 'king-safety', 52, renderKingStuck({ mine: ks.side === student, king: ks.king, home: ks.home, pieces: ks.home.map(typeAt), blocksCastle: ks.blocksCastle }), [ks.king, ...ks.home], `king-stuck:${ks.king}:${ks.home.join(',')}`, ks.side === student);
       for (const op of sr.board?.outpost ?? []) boardFact('judgement', 'outpost', 48, renderOutpostWatch({ mine: op.side === student, knight: op.knight, square: op.square, pawn: op.pawn, watcher: op.watcher }, `${key}|outpost:${op.square}`), [op.knight, op.square, op.pawn, ...(op.watcher ? [op.watcher.square] : [])], `outpost-watch:${op.knight}${op.square}`, op.side === student);
       for (const cs of sr.board?.shorn ?? []) boardFact('king', 'king-safety', 46, renderCastleShorn({ mine: cs.side === student, king: cs.king, castleTo: cs.castleTo }, `${key}|shorn`), [cs.king, cs.castleTo, `f${cs.castleTo[1]}`], `castle-shorn:${cs.king}`, cs.side === student);
+      // The home knight's square its own bishop sits on (his "that bishop stops
+      // the knight from reaching a square"), unless the move itself did it
+      // (`taken`, said above).
+      for (const so of sr.board?.satOn ?? []) if (!(t && t.to === so.square)) boardFact('judgement', 'develop', 46, renderSquareSatOn({ mine: so.side === student, knight: so.knight, square: so.square, left: so.left }, `${key}|sat-on:${so.square}`), [so.knight, so.square, ...so.left], `sat-on:${so.knight}:${so.square}`, so.side === student);
       for (const pc of sr.board?.clamp ?? []) boardFact('judgement', 'space', 46, renderPawnClamp({ mine: pc.side === student, pawn: pc.pawn, taken: pc.taken }), [pc.pawn, ...pc.taken.map((t) => t.square)], `pawn-clamp:${pc.pawn}`, pc.side === student);
       const l = sr.board?.luft ?? null;
       if (l) boardFact('king', 'king-safety', 48, renderLuft({ mine: l.side === student, push: l.push, flight: l.flight, instead: l.instead, weakened: l.weakened }), [l.flight, ...(l.instead ? [l.instead.flight, l.instead.bishop] : [])], `luft:${l.king}:${l.push}`, l.side === student);
@@ -8390,15 +8403,28 @@ export const BOARD_COMPUTERS = {
   },
   breakCount: {
     read: ({ fenBefore, san, student }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const after = boardAfter(fenBefore, san) ?? fenBefore;
       const b = breakNotReady(fenBefore, san, student);
-      if (!b) return null;
-      const text = renderBreakNotReady({ san: b.san, push: b.push, square: b.square, against: b.against, support: b.support });
-      const key = `break-count:${b.square}`;
-      // One claim with the break's own read ("their one resource is the pawn
-      // break …e5 — your dxc5 stops it"): the same break, said once.
-      const mover = fenBefore.split(' ')[1] === 'b' ? '…' : '';
-      return fact({ key, claims: [key, `stops-break:${mover}${b.push}`], text, proof: squaresProof(text, [b.square]) ?? NO_PROOF.description, squares: [b.square], stakes: null,
-        seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: boardAfter(fenBefore, san) ?? fenBefore });
+      if (b) {
+        const text = renderBreakNotReady({ san: b.san, push: b.push, square: b.square, against: b.against, support: b.support });
+        const key = `break-count:${b.square}`;
+        // One claim with the break's own read ("their one resource is the pawn
+        // break …e5 — your dxc5 stops it"): the same break, said once.
+        const mover = fenBefore.split(' ')[1] === 'b' ? '…' : '';
+        out.push(fact({ key, claims: [key, `stops-break:${mover}${b.push}`], text, proof: squaresProof(text, [b.square]) ?? NO_PROOF.description, squares: [b.square], stakes: null,
+          seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after }));
+      }
+      // The lever that is shut on the board the move leaves (both seats):
+      // the two pawns it would strike both cover its square.
+      for (const l of leversShut(after)) {
+        const key = `lever-shut:${l.square}`;
+        const text = renderLeverShut(l, student, stemKeyOf(`${after}|${key}`));
+        const squares = [l.pawn, l.square, ...l.by];
+        out.push(fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+          seat: l.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after }));
+      }
+      return out.length ? out : null;
     }),
     computer: 'breakNotReady',
     kind: 'their-read',

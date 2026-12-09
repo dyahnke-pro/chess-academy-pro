@@ -52,3 +52,31 @@ export function breakNotReady(fenBefore: string, san: string, student: Color): (
   const b = breakAfter(fenBefore, san).find((x) => x.against > x.support);
   return b ? { ...b, san } : null;
 }
+
+/** THE LEVER THAT IS SHUT (Builder C, r4, his "at least White is not
+ *  susceptible to f4" after …g5): a pawn of `side` still on its home rank
+ *  whose two-square push lands where TWO pawns of the other side cover it —
+ *  the pawns it would strike both guard the square, so the lever is no break.
+ *  Read on the board, from move 8, the square empty and the road clear. */
+export interface LeverShut { side: Color; pawn: string; square: string; by: [string, string] }
+export function leversShut(fen: string): LeverShut[] {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return []; }
+  if (Number(fen.split(' ')[5] ?? '1') < 8) return [];
+  const out: LeverShut[] = [];
+  for (const side of ['w', 'b'] as Color[]) {
+    const them: Color = side === 'w' ? 'b' : 'w';
+    const home = side === 'w' ? 2 : 7; const dir = side === 'w' ? 1 : -1;
+    for (const f of 'bcdefg') {
+      const from = `${f}${home}` as Square;
+      const p = c.get(from);
+      if (!p || p.type !== 'p' || p.color !== side) continue;
+      const mid = `${f}${home + dir}` as Square; const to = `${f}${home + 2 * dir}` as Square;
+      if (c.get(mid) || c.get(to)) continue;
+      const strikes = [-1, 1].map((d) => `${String.fromCharCode(f.charCodeAt(0) + d)}${home + 3 * dir}` as Square);
+      if (!strikes.every((sq) => { const q = c.get(sq); return !!q && q.type === 'p' && q.color === them; })) continue;
+      out.push({ side, pawn: from, square: to, by: [strikes[0], strikes[1]] });
+    }
+  }
+  return out;
+}

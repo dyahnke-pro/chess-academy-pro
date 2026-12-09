@@ -1054,6 +1054,70 @@ export function findColorComplexWeakness(fen: string): ColorComplexWeakness[] {
   return out;
 }
 
+/** THE HOLES A PAWN LEFT BEHIND (Builder C, r5, his "the light squares …b6
+ *  weakened, where the light bishop presses"): a side's pawn has left its home
+ *  square, and the two squares it guarded from there are both holes (no pawn
+ *  of that side can ever cover them, `findWeakSquares`), one colour by
+ *  construction — and the other side's bishop of that colour already bears on
+ *  one of them. Read with that side's own bishop still on the board (the
+ *  colour complex, `findColorComplexWeakness`, owns the case where it is gone). */
+export interface PawnLeftHoles { side: Color; file: string; home: Square; complex: 'light' | 'dark'; squares: Square[]; bishop: Square | null;
+  /** Their bishop does not bear on them yet, but the side's own bishop of
+   *  that colour reaches the pawn's home square — the fianchetto that covers
+   *  both (his "the fianchetto would solve the kingside weaknesses"). */
+  fix?: { from: Square; route: Square[] } }
+export function findPawnLeftHoles(fen: string): PawnLeftHoles[] {
+  let chess: Chess;
+  try { chess = new Chess(fen); } catch { return []; }
+  const holes = findWeakSquares(fen);
+  const out: PawnLeftHoles[] = [];
+  for (const side of ['w', 'b'] as Color[]) {
+    const enemy: Color = side === 'w' ? 'b' : 'w';
+    const homeRank = side === 'w' ? 2 : 7;
+    const coverRank = side === 'w' ? 3 : 6;
+    const sideHoles = new Set(side === 'w' ? holes.white : holes.black);
+    for (const f of 'bcdefg') {
+      const home = `${f}${homeRank}` as Square;
+      const atHome = chess.get(home);
+      if (atHome && atHome.type === 'p' && atHome.color === side) continue;
+      // The pawn left by moving up its file (it still stands on it).
+      let advanced = false;
+      for (let r = 1; r <= 8; r += 1) { const c = chess.get(`${f}${r}` as Square); if (c && c.type === 'p' && c.color === side) advanced = true; }
+      if (!advanced) continue;
+      const sqs = [-1, 1].map((d) => `${String.fromCharCode(f.charCodeAt(0) + d)}${coverRank}` as Square);
+      if (!sqs.every((x) => sideHoles.has(x))) continue;
+      const complex = squareColor(sqs[0]);
+      const bishop = chess.board().flat().find((c) => c && c.color === enemy && c.type === 'b' && squareColor(c.square) === complex && sqs.some((x) => chess.attackers(x, enemy).includes(c.square)));
+      if (bishop) { out.push({ side, file: f, home, complex, squares: sqs, bishop: bishop.square }); continue; }
+      // The fianchetto that covers both: a b- or g-pawn's home, the side's own
+      // bishop of that colour one or two quiet moves from it, the home empty.
+      if ((f !== 'b' && f !== 'g') || chess.get(home)) continue;
+      const fix = fianchettoRoute(fen, side, home, complex);
+      if (fix) out.push({ side, file: f, home, complex, squares: sqs, bishop: null, fix });
+    }
+  }
+  return out;
+}
+
+/** The quiet road (one or two moves) for `side`'s bishop of `complex` to
+ *  `home`: the bishop's square and the squares it stops on. */
+function fianchettoRoute(fen: string, side: Color, home: Square, complex: 'light' | 'dark'): { from: Square; route: Square[] } | null {
+  const start = asIfToMove(fen, side) ?? forceTurn(fen, side);
+  let c: Chess;
+  try { c = new Chess(start); } catch { return null; }
+  const b = c.board().flat().find((x) => x && x.color === side && x.type === 'b' && squareColor(x.square) === complex);
+  if (!b) return null;
+  const first = c.moves({ square: b.square, verbose: true }).filter((m) => !m.captured);
+  if (first.some((m) => m.to === home)) return { from: b.square, route: [home] };
+  for (const m of first) {
+    const d = new Chess(c.fen()); d.move(m.san);
+    let e: Chess;
+    try { e = new Chess(forceTurn(d.fen(), side)); } catch { continue; }
+    if (e.moves({ square: m.to, verbose: true }).some((x) => x.to === home && !x.captured) && legalSeeGainFor(d.fen(), m.to, side === 'w' ? 'b' : 'w') <= 0) return { from: b.square, route: [m.to, home] };
+  }
+  return null;
+}
+
 interface MinorityAttack {
   /** The flank the minority runs on. */
   flank: 'queenside' | 'kingside';

@@ -171,6 +171,35 @@ export function ownSquareTaken(fenBefore: string, san: string): OwnSquareTakenRe
   return null;
 }
 
+// ───────────── the board: a home knight's square sat on by its own bishop ─────────────
+export interface SquareSatOnRead { side: Color; knight: Square; square: Square; bishop: Square; left: Square[] }
+
+/** THE BISHOP ON THE KNIGHT'S SQUARE, as the board stands (his "that bishop
+ *  stops the knight from reaching a square, and it is not a good square for
+ *  it": …Bd7 with the knight still on b8): a knight of `side` at home, one of
+ *  its squares held by its own bishop, and two squares or fewer left to it
+ *  (off squares an enemy pawn hits). `ownSquareTaken` reads the move that
+ *  does it; this reads the board it leaves, moves later. */
+export function squareSatOn(fen: string, side: Color): SquareSatOnRead | null {
+  let b: Chess;
+  try { b = new Chess(fen); } catch { return null; }
+  for (const home of KNIGHT_HOME[side]) {
+    const n = b.get(home);
+    if (!n || n.type !== 'n' || n.color !== side) continue;
+    const now = knightRoom(b, home, side);
+    if (now.length > 2) continue;
+    for (const t of knightHops(home)) {
+      // The b-knight's d-square (…Bd7 before …Nbd7): the classic one. A
+      // g-knight with its bishop on e2 still has f3, its own square.
+      if (t[0] !== 'd') continue;
+      const p = b.get(t);
+      if (!p || p.color !== side || p.type !== 'b' || pawnGuards(b, t, other(side)).length > 0) continue;
+      return { side, knight: home, square: t, bishop: t, left: now.sort() };
+    }
+  }
+  return null;
+}
+
 // ───────────── vacatedFor ─────────────
 export interface VacatedRead { mover: Color; square: Square; piece: PieceSymbol; from: Square; nextSan: string }
 
@@ -534,7 +563,11 @@ export function outpostWatch(fen: string, side: Color): OutpostWatchRead | null 
   let best: OutpostWatchRead | null = null;
   for (const c of cells(b)) {
     if (c.color !== side || c.type !== 'n') continue;
-    if (isOutpost(b, c.square, side, false)) continue;
+    // Already ON an outpost in their half: nothing to jump to. A knight on its
+    // own fourth rank (d4 with their c- and e-pawns gone) is safe from pawns,
+    // but it is not deep in their camp — the square ahead still is (Builder C,
+    // r5, J4Wz Nd4 eyeing c6).
+    if (relativeRank(c.square, side) >= 5 && isOutpost(b, c.square, side, false)) continue;
     for (const [df, dr] of hops) {
       const f = c.square.charCodeAt(0) - 97 + df; const r = Number(c.square[1]) - 1 + dr;
       if (f < 2 || f > 5 || r < 0 || r > 7) continue;
@@ -590,7 +623,7 @@ export function squareReads(fenBefore: string, san: string, line: readonly strin
   guards: SquareGuardsRead | null; taken: OwnSquareTakenRead | null; vacated: VacatedRead | null; rim: RimSquareRead | null;
   reroute: RerouteRead | null; bishop: BishopLeftRead | null; guardLost: GuardLostRead | null; overextended: OverextendedRead | null;
   fileTarget: FileTargetRead | null; relief: ChainReliefRead | null;
-  board: { adrift: QueenAdriftRead[]; stuck: KingStuckRead[]; luft: LuftRead | null; clamp: PawnClampRead[]; outpost: OutpostWatchRead[]; shorn: CastleShornRead[] } | null;
+  board: { adrift: QueenAdriftRead[]; stuck: KingStuckRead[]; luft: LuftRead | null; clamp: PawnClampRead[]; outpost: OutpostWatchRead[]; shorn: CastleShornRead[]; satOn: SquareSatOnRead[] } | null;
 } {
   let fenAfter: string | null = null;
   try { const c = new Chess(fenBefore); c.move(san); fenAfter = c.fen(); } catch { fenAfter = null; }
@@ -607,6 +640,7 @@ export function squareReads(fenBefore: string, san: string, line: readonly strin
       clamp: sides.map((s) => pawnClamp(fenAfter as string, s)).filter((x): x is PawnClampRead => !!x),
       outpost: sides.map((s) => outpostWatch(fenAfter as string, s)).filter((x): x is OutpostWatchRead => !!x),
       shorn: sides.map((s) => castleShorn(fenAfter as string, s)).filter((x): x is CastleShornRead => !!x),
+      satOn: sides.map((s) => squareSatOn(fenAfter as string, s)).filter((x): x is SquareSatOnRead => !!x),
     } : null,
   };
 }
