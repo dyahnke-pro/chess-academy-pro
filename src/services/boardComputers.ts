@@ -233,8 +233,8 @@ import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, ro
 import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
-import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderSituationLesson } from './teachingSentence';
-import { pinStrain, pinComingAfter } from './pinPressure';
+import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
+import { pinStrain, pinComingAfter, frozenPins } from './pinPressure';
 import { situationLessons, lessonSquares } from './situationLesson';
 import { deadWingAfter } from './wingWithoutPieces';
 import { offMainRoad } from './openingTheory';
@@ -7667,7 +7667,7 @@ export const BOARD_COMPUTERS = {
       const typeAt = (s: string): string => board.get(s as Square)?.type ?? 'p';
       const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : w.san.replace(/[!?+#]+$/, '');
       const key = `${w.fenBefore}|${w.san}`;
-      const j = boardJudgements(w.fenBefore, w.san, history, after, passAfter);
+      const j = boardJudgements(w.fenBefore, w.san, history, after, passAfter, student);
       const moveFact = (kind: CoachFactKind, idea: IdeaKind, weight: number, text: string, squares: readonly string[], tag: string): void => {
         const f = moveIdeaFact(fact, w, { kind, idea, weight, text, squares: [...squares], extraClaims: [`judge:${tag}`] });
         if (f) out.push(f);
@@ -7699,6 +7699,33 @@ export const BOARD_COMPUTERS = {
       if (j.pressure) {
         const mine = j.pressure.side === student;
         boardFact('judgement', 'pressure', 50, renderWingPressure({ mine, wing: j.pressure.wing, attackers: j.pressure.attackers, attackerTypes: j.pressure.attackers.map(typeAt), targets: j.pressure.targets }), [...j.pressure.attackers, ...j.pressure.targets], `wing-pressure:${j.pressure.side}:${j.pressure.wing}`, mine);
+      }
+      // Danya gold r2 (Builder C): castling made hard, a king left in the
+      // centre, a castled king under fire, a centre king its pieces guard,
+      // castling to the same wing, the pawn trade that opens a file, a
+      // fianchetto aimed at a guarded pawn.
+      if (j.castleHard) {
+        const mine = j.castleHard.side === student;
+        boardFact('king', 'king-safety', 52, renderCastleHard({ mine, wing: j.castleHard.wing, square: j.castleHard.square, by: j.castleHard.by, byPiece: j.castleHard.byPiece }), [j.castleHard.by, j.castleHard.square], `castle-hard:${j.castleHard.side}:${j.castleHard.wing}`, mine);
+      }
+      if (j.leftCentre) moveFact('does', 'king-safety', 54, renderKingLeftCentre({ mine: j.leftCentre.side === student, king: j.leftCentre.king, ahead: j.leftCentre.ahead }, subject), [j.leftCentre.king], `king-left-centre:${j.leftCentre.king}`);
+      if (j.underFire) {
+        const mine = j.underFire.side === student;
+        boardFact('king', 'king-safety', 58, renderKingUnderFire({ mine, king: j.underFire.king, attackers: j.underFire.attackers, attackerTypes: j.underFire.attackers.map(typeAt), locked: j.underFire.locked }), [j.underFire.king, ...j.underFire.attackers], `king-under-fire:${j.underFire.side}`, mine);
+      }
+      if (j.guarded) {
+        const mine = j.guarded.side === student;
+        boardFact('king', 'king-safety', 48, renderKingGuarded({ mine, king: j.guarded.king, guards: j.guarded.guards, guardTypes: j.guarded.guards.map(typeAt) }), [j.guarded.king, ...j.guarded.guards], `king-guarded:${j.guarded.side}`, mine);
+      }
+      if (j.castlesToo) moveFact('does', 'king-safety', 40, renderCastlesToo({ mine: j.castlesToo.side === student, wing: j.castlesToo.wing }), [j.castlesToo.king, j.castlesToo.theirKing], `castles-too:${j.castlesToo.wing}`);
+      if (j.opensFile) {
+        const mine = j.opensFile.side === student;
+        boardFact('judgement', 'file', 46, renderTensionOpensFile({ mine, capture: j.opensFile.capture, recapture: j.opensFile.recapture, square: j.opensFile.square, file: j.opensFile.file }), [j.opensFile.square], `opens-file:${j.opensFile.file}`, mine);
+      }
+      if (j.blunted) moveFact('does', 'diagonal', 46, renderFianchettoBlunted({ mine: j.blunted.side === student, square: j.blunted.square, blocker: j.blunted.blocker, guards: j.blunted.guards, guardTypes: j.blunted.guards.map(typeAt) }, subject), [j.blunted.square, j.blunted.blocker, ...j.blunted.guards], `fianchetto-blunted:${j.blunted.square}`);
+      if (j.boxed) {
+        const mine = j.boxed.side === student;
+        boardFact('judgement', 'weakness', 46, renderBishopBoxed({ mine, bishop: j.boxed.bishop, blockers: j.boxed.blockers, blockerTypes: j.boxed.blockers.map(typeAt) }), [j.boxed.bishop, ...j.boxed.blockers], `bishop-boxed:${j.boxed.bishop}`, mine);
       }
       return out;
     }),
@@ -8835,6 +8862,19 @@ export const BOARD_COMPUTERS = {
         const key = `pin-strain:${p.pinner}${p.pinned}`;
         out.push(fact({ key, claims: [key, `pin:${p.pinned}`], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after }));
+      }
+      // THE FROZEN PIN (Danya gold DqBi8Zt412s#33): a piece pinned to its own
+      // king with no legal move at all, on the board after the move, either side.
+      const after = boardAfter(fenBefore, san);
+      if (after) {
+        for (const z of frozenPins(after)) {
+          const mine = z.holder === student;
+          const text = renderFrozenPin({ mine, pinner: z.pinner, pinnerPiece: z.pinnerPiece, pinned: z.pinned, pinnedPiece: z.pinnedPiece, king: z.king });
+          const squares = [z.pinner, z.pinned, z.king];
+          const key = `pin-frozen:${z.pinner}${z.pinned}`;
+          out.push(fact({ key, claims: [key, `pin:${z.pinned}`], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+            seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after }));
+        }
       }
       return out.length ? out : null;
     }),

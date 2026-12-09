@@ -33,7 +33,7 @@
 // (a played line or the squares, `proof.ts`). A read that cannot prove itself
 // is not emitted. Phrasing rotates on the move number, never at random.
 import { openSentence, continueSentence } from '../utils/openSentence';
-import { Chess, type Square, type Move } from 'chess.js';
+import { Chess, type Square, type Move, type PieceSymbol } from 'chess.js';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { MATERIAL_VALUE } from './pieceValues';
 import { sayMoveClause } from './spokenMove';
@@ -293,31 +293,48 @@ export function stopsCastling(fen: string, me: Color, bestSan: string | null): K
   return null;
 }
 
+/** THE SQUARES A KING CROSSES TO CASTLE, COVERED (Danya gold DqBi8Zt412s#60:
+ *  their queen on g7 sees f8, so castling short will be hard). For every wing
+ *  `side` still has the right to, each square the king crosses or lands on
+ *  that a piece of the other side attacks, in wing then square order.
+ *  `pathEmpty`: nothing of its own stands between king and rook, so the cover
+ *  is the only thing in the way. Either side may be to move. */
+export interface CastleCover { side: Color; wing: 'k' | 'q'; square: Square; by: Square; byPiece: PieceSymbol; pathEmpty: boolean }
+export function castleCover(fen: string, side: Color): CastleCover[] {
+  const b = load(fen);
+  if (!b) return [];
+  const them = other(side);
+  const out: CastleCover[] = [];
+  for (const wing of castleRights(fen, side)) {
+    const [cross, land] = TRANSIT[side][wing];
+    const pathEmpty = [cross, land].every((s) => !b.get(s as Square)) && (wing === 'k' || !b.get((side === 'w' ? 'b1' : 'b8') as Square));
+    for (const sq of [cross, land]) {
+      const hit = attackedBy(b, sq, them)[0];
+      const piece = hit ? b.get(hit) : undefined;
+      if (!hit || !piece) continue;
+      out.push({ side, wing, square: sq as Square, by: hit, byPiece: piece.type, pathEmpty });
+      break;
+    }
+  }
+  return out;
+}
+
 /** YOUR CASTLING, BLOCKED: you still have the right, and their piece covers a
  *  square your king must cross. Said once a game per wing. */
 export function ownCastlingBlocked(fen: string, me: Color): KingRead | null {
   const b = load(fen);
   if (!b || b.turn() !== me || b.inCheck()) return null;
-  const them = other(me);
-  for (const wing of castleRights(fen, me)) {
-    const [cross, land] = TRANSIT[me][wing];
-    const empty = [cross, land].every((s) => !b.get(s as Square)) && (wing === 'k' || !b.get((me === 'w' ? 'b1' : 'b8') as Square));
-    if (!empty) continue;   // the pieces in the way are the usual reason, not this
-    for (const sq of [cross, land]) {
-      const hit = attackedBy(b, sq, them)[0];
-      if (!hit) continue;
-      const piece = b.get(hit);
-      if (!piece) continue;
-      const proof = squaresProof(`their ${name(piece.type)} on ${hit} covers ${sq}`, [hit, sq]);
-      if (!proof) return null;
-      return {
-        id: 'own-castling-blocked',
-        text: `You can't castle ${WING_WORD[wing]} right now — their ${name(piece.type)} on ${hit} sees ${sq}, a square your king has to cross.`,
-        squares: [hit, sq], proof, namesMove: false, claim: `kr:owncastle:${me}${wing}:${hit}`,
-      };
-    }
-  }
-  return null;
+  // the pieces in the way are the usual reason, not this
+  const cover = castleCover(fen, me).find((c) => c.pathEmpty);
+  if (!cover) return null;
+  const { wing, square: sq, by: hit, byPiece } = cover;
+  const proof = squaresProof(`their ${name(byPiece)} on ${hit} covers ${sq}`, [hit, sq]);
+  if (!proof) return null;
+  return {
+    id: 'own-castling-blocked',
+    text: `You can't castle ${WING_WORD[wing]} right now — their ${name(byPiece)} on ${hit} sees ${sq}, a square your king has to cross.`,
+    squares: [hit, sq], proof, namesMove: false, claim: `kr:owncastle:${me}${wing}:${hit}`,
+  };
 }
 
 /**
