@@ -877,5 +877,37 @@
     "computer": "situationLesson",
     "claim": "can still be played, but without the check it loses all its effectiveness",
     "note": "Read on the hypothetical board too: the same position with the c3 knight put back on b1 (homePieceBlocksLesson), then the bishop move on the real board."
+  },
+  {
+    "video": "OMpuTbOzyoc",
+    "id": "OMpuTbOzyoc#119",
+    "idea": "There are many good moves in this position.",
+    "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+    "san": "Nxg5",
+    "student": "w",
+    "computer": "evalWords",
+    "claim": "many good moves",
+    "readFen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+    "note": "The gold fen is the board after …Nxg5 (game ply 38); read from the board before it, so the board after is the gold board (the choice judgement on the side to move)."
+  },
+  {
+    "video": "QVw89_6fh2Y",
+    "id": "QVw89_6fh2Y#231",
+    "idea": "Black has a wide choice of defensive options here.",
+    "fen": "r1bqrnk1/1p3p1n/p1pp1b1Q/4p3/P3P3/3P1N1P/BPP1NPP1/R4RK1 w - - 3 15",
+    "san": "Qh5",
+    "student": "b",
+    "computer": "evalWords",
+    "claim": "wide choice of defensive options"
+  },
+  {
+    "video": "QVw89_6fh2Y",
+    "id": "QVw89_6fh2Y#165",
+    "idea": "Which move is played does not really matter now.",
+    "fen": "rnbq1rk1/ppp1bppp/3p1n2/4p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQ - 1 6",
+    "san": "O-O",
+    "student": "b",
+    "computer": "evalWords",
+    "claim": "does not really matter now"
   }
 ]

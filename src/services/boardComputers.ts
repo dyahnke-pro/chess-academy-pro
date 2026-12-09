@@ -376,7 +376,7 @@ import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
 import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab } from './evalWords';
-import { engineJudgements } from './engineJudgements';
+import { engineJudgements, choiceJudgement } from './engineJudgements';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
@@ -7620,6 +7620,17 @@ export const BOARD_COMPUTERS = {
       const mover = sideToMove(w.fenBefore);
       const mine = mover === student;
       const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : dotted(w.san.replace(/[!?]+$/, ''), mover);
+      // HOW MUCH THE CHOICE MATTERS (Builder b19 r5), on the board before the
+      // move (the mover's choice) and after it (theirs): read first, off the
+      // MultiPV alone, so a board whose other reads are missing still says it.
+      for (const j of [choiceJudgement(w.fenBefore, before), choiceJudgement(fenAfter, after)]) {
+        if (!j || j.kind !== 'choice') continue;
+        const claim = `judge:${j.kind}:${j.verdict}:${j.side}`;
+        const on = j.side === mover ? w.fenBefore : fenAfter;
+        const text = renderEngineJudgement(j, student, on.split(' ').slice(0, 4).join(' '));
+        out.push(placedAs(fact({ key: `judgement~eval~44~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
+          seat: j.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: on }), 'eval', null));
+      }
       const { verdict: v, weight, standing: st } = evalWords(w.fenBefore, w.san, fenAfter, before, after, after[0] ? seatCp(after[0], mover) : null, priorCostsCp);
       if (v) {
         const piece = (() => { try { return new Chess(w.fenBefore).move(w.san).piece; } catch { return 'p'; } })();

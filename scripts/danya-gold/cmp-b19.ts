@@ -11,6 +11,6 @@ const [fen, played, st] = process.argv.slice(2);
 for (const n of ['try-reads-extra.jsonl']) for (const l of readFileSync(`${DIR}/${n}`, 'utf8').split('\n')) {
   if (!l) continue; const r = JSON.parse(l); if (key(r.fen) !== key(fen)) continue;
   const reads = linesOf(r.fan.filter((x: any) => x.uci.length).map((x: any) => ({ uci: x.uci[0], cp: x.cp, mate: x.mate, pv: x.uci }))).map((x) => ({ evaluation: x.evaluation, mate: x.mate, moves: x.moves, earlier: null }));
-  for (const t of tryLines({ fen, reads, rating: DEFAULT_STUDENT_RATING, played: played === '-' ? null : played })) if (t.claim.kind === 'compare') console.log(t.key, '::', renderTryLine(t, st as 'w', stemKeyOf(`${fen}|try|${t.key}`)));
+  for (const t of tryLines({ fen, reads, rating: DEFAULT_STUDENT_RATING, played: played === '-' ? null : played })) if (!process.argv[5] || new RegExp(process.argv[5], 'i').test(t.key + renderTryLine(t, st as 'w', stemKeyOf(`${fen}|try|${t.key}`)))) console.log(t.key, '::', renderTryLine(t, st as 'w', stemKeyOf(`${fen}|try|${t.key}`)));
   break;
 }

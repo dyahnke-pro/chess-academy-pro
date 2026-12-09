@@ -27,7 +27,40 @@ export type EngineJudgement =
   | { kind: 'king-problem'; side: Color; king: Square; shield: Square[] }
   /** Two or more pieces (the queen among them) bear on the other king's squares, yet the engine finds no mate
    *  and does not have the attacker clearly better: attacking chances, mate nowhere near (OMpu #296). */
-  | { kind: 'attack-no-mate'; side: Color; attackers: Square[]; king: Square };
+  | { kind: 'attack-no-mate'; side: Color; attackers: Square[]; king: Square }
+  /** HOW MUCH THE CHOICE ON A BOARD MATTERS, read off its MultiPV (Builder b19 r5): `many-good` — every one
+   *  of five or more moves keeps `side` clearly better (1.5 pawns or more, under five, the spread within 2.5; OMpu #119);
+   *  `defend` — their queen within three squares of `side`'s king, and four or more moves within 0.4 of the
+   *  best, none losing (QVw8 #231); `any-move` — move ≤ 15, the board level within a pawn, five or more
+   *  moves within 0.12 (QVw8 #165). `moves`: the moves, best first. */
+  | { kind: 'choice'; verdict: 'many-good' | 'defend' | 'any-move'; side: Color; moves: string[] };
+
+interface ChoiceLine { evaluation: number; mate?: number | null; moves: readonly string[] }
+/** The choice judgement for the side to move on `fen`, off its MultiPV `lines` (best first). */
+export function choiceJudgement(fen: string, lines: readonly ChoiceLine[]): EngineJudgement | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const side = c.turn();
+  const seen = new Set<string>();
+  const ls = lines.filter((l) => l.moves[0] && !seen.has(l.moves[0]) && (seen.add(l.moves[0]), true));
+  if (ls.length < 4 || ls.some((l) => l.mate != null)) return null;
+  const cps = ls.map((l) => seatCp(l, side)).sort((a, b) => b - a);
+  const sans = (n: number): string[] => ls.slice(0, n).map((l) => {
+    try { const d = new Chess(fen); return d.move({ from: l.moves[0].slice(0, 2), to: l.moves[0].slice(2, 4), promotion: l.moves[0][4] }).san; } catch { return ''; }
+  }).filter(Boolean);
+  const best = cps[0];
+  const king = (() => { for (const row of c.board()) for (const x of row) if (x && x.type === 'k' && x.color === side) return x.square; return null; })();
+  const queen = (() => { for (const row of c.board()) for (const x of row) if (x && x.type === 'q' && x.color !== side) return x.square; return null; })();
+  const dist = (a: Square, b: Square): number => Math.max(Math.abs(FILES.indexOf(a[0]) - FILES.indexOf(b[0])), Math.abs(+a[1] - +b[1]));
+  const near = cps.filter((x) => best - x <= 40).length;
+  if (king && queen && dist(king, queen) <= 3 && near >= 4 && cps[3] >= -100) return { kind: 'choice', verdict: 'defend', side, moves: sans(near) };
+  if (cps.length >= 5 && cps.every((x) => x >= 150) && best - cps[cps.length - 1] <= 250 && best < 500) {
+    const n = cps.length;
+    return { kind: 'choice', verdict: 'many-good', side, moves: sans(n) };
+  }
+  if (c.moveNumber() <= 15 && Math.abs(best) < 100 && cps.filter((x) => best - x <= 12).length >= 5) return { kind: 'choice', verdict: 'any-move', side, moves: sans(cps.filter((x) => best - x <= 12).length) };
+  return null;
+}
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const FILES = 'abcdefgh';

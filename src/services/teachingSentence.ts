@@ -6583,6 +6583,21 @@ export function renderEngineJudgement(j: import('./engineJudgements').EngineJudg
         `The attack on the king on ${j.king} gives ${j.side === student ? 'you' : 'them'} excellent chances, yet checkmate is nowhere near: the engine finds no mate.`,
       ], k);
     }
+    case 'choice': {
+      const list = andList(j.moves.slice(0, 4));
+      if (j.verdict === 'many-good') return rotateStem([
+        `There are many good moves in this position: ${list} all keep ${who(j.side)} clearly ahead.`,
+        `${Who(j.side)} have many good moves here: ${list} all keep ${who(j.side) === 'you' ? 'you' : 'them'} clearly better.`,
+      ], k);
+      if (j.verdict === 'defend') return rotateStem([
+        `${Who(j.side)} have a wide choice of defensive options here: ${list} all hold.`,
+        `With the queen next to ${poss(j.side)} king, ${who(j.side)} still have a wide choice of defensive options: ${list} all hold.`,
+      ], k);
+      return rotateStem([
+        `Which move is played does not really matter now: ${list} all come to the same.`,
+        `${list} all come to the same: which move is played does not really matter now.`,
+      ], k);
+    }
     case 'king-problem': {
       const pawns = j.shield.length ? `only the pawn on ${j.shield[0]}` : 'no pawn';
       return rotateStem([
