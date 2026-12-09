@@ -511,5 +511,18 @@
   "computer": "openingEquivalence",
   "claim": "After your move, d4 would transpose into the French Defense.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#225",
+  "round": "r5",
+  "idea": "dxc5 is almost never scary in these positions, though Black should not have allowed it.",
+  "fen": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+  "readFen": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1QK2R w KQkq - 2 9",
+  "san": "dxc5",
+  "student": "b",
+  "computer": "habitMoments",
+  "claim": "dxc5 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced.",
+  "note": "said (spokenOn) on its own board"
  }
 ]
