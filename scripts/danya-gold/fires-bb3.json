@@ -947,13 +947,12 @@
     "id": "-FRuDd_oXz4#234",
     "idea": "Nxc5 is a good tactical find.",
     "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
-    "san": "Nd7",
+    "san": "Nxc5",
     "student": "w",
-    "computer": "evalReading",
-    "claim": "-",
-    "readFen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 b - - 2 14",
-    "status": "board-doubt",
-    "why": "Nxc5 is not legal on the gold board (no piece on c5; White's only knight is on g1) nor on the pair board; on these boards the capture on c5 is Bxc5 after …Nc5 (the engine's second line …Re8 Qd2 …Nd7 Rae1 …Nc5 Bxc5), so the move he names does not fit the record."
+    "computer": "readCriticalMoment",
+    "claim": "Nxc5 is easy to miss: only Nxc5 keeps the edge",
+    "readFen": "r1b2rk1/p1pnqppp/1p1p2n1/2PPp3/4P3/3BB1PP/P1P2P1K/R2Q1RN1 b - - 0 15",
+    "note": "Re-boarded (danya-work-reboarded): game board after 14...Nd7 with 15.c5: ...Nxc5 is legal, d12 top (-1.17 for White): Black gets the initiative"
   },
   {
     "video": "-FRuDd_oXz4",
@@ -973,12 +972,12 @@
     "id": "-FRuDd_oXz4#237",
     "idea": "Black's Nd7 is another great move.",
     "fen": "r1b2rk1/p1p1q1pp/1p1p2n1/3PNp1n/2P1P3/3BB1PP/P1P2P1K/R2Q1R2 b - - 0 14",
-    "san": "Nxe5",
+    "san": "Nd7",
     "student": "w",
-    "computer": "evalWords",
-    "claim": "-",
-    "status": "board-doubt",
-    "why": "…Nd7 is not legal on the gold board (Black's knights are on g6 and h5, the d7 square has no knight that reaches it); the board where …Nd7 is the move is r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 b (idea #234's board), where the engine has it best and evalWords already says '…Nd7 goes backwards, and it is still a good move'."
+    "computer": "squareReads",
+    "claim": "Nd7 drops their knight back to defend",
+    "readFen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 b - - 2 14",
+    "note": "Re-boarded (danya-work-reboarded): game move 14...Nd7 (ply 28)"
   },
   {
     "video": "-FRuDd_oXz4",
@@ -1140,12 +1139,12 @@
     "id": "-Y5bZoD6TM0#146",
     "idea": "Says Black should not play g6 here.",
     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
-    "san": "c5",
+    "san": "g6",
     "student": "w",
-    "computer": "whyNotMove",
-    "claim": "-",
-    "status": "board-doubt",
-    "why": "The gold board (move 18, White to move) has no white queen at all and the engine has White lost (-6.41 d12), so 'g6 targets the queen on d4' and the g6 structure talk belong to an earlier board where the queen stood on d4; the record is pinned to the wrong board."
+    "computer": "lineTactics",
+    "claim": "…g6 walks into Qxh8, which forks their knight on g8",
+    "readFen": "r1bqkbnr/pp1npppp/3p4/1B6/3QP3/5N2/PPP2PPP/RNB1K2R b KQkq - 0 5",
+    "note": "Re-boarded (danya-work-reboarded): same Qxd4 board as #135; ...g6 not top-3 at d12 (a6 +0.17 best)"
   },
   {
     "video": "-Y5bZoD6TM0",
@@ -1189,13 +1188,12 @@
     "id": "0ipLPOAN_m8#32",
     "idea": "Says White's Bxf6 gives Black the bishop pair.",
     "fen": "r1bq1rk1/ppp1ppb1/3p1npp/8/2PP4/2N2NP1/PP2PPBP/R2Q1RK1 b - - 1 9",
-    "san": "Nc3",
+    "san": "Bxf6",
     "student": "b",
-    "computer": "readTrade",
-    "claim": "-",
-    "readFen": "r1bq1rk1/ppp1ppb1/3p1npp/8/2PP4/5NP1/PP2PPBP/RN1Q1RK1 w - - 0 9",
-    "status": "board-doubt",
-    "why": "Bxf6 is not possible on the gold board: White has no dark-squared bishop on the board (c1 is empty and no white bishop stands on the g5-h4 diagonal), so the trade on f6 belongs to an earlier board; the record is pinned after it."
+    "computer": "evalWords",
+    "claim": "After they play Bxf6 and you answer Nxf6, the material is level, but you get the bishop pair",
+    "readFen": "r1bq1rk1/pppnppb1/3p1npp/6B1/2PP4/5NP1/PP2PPBP/RN1Q1RK1 w - - 0 8",
+    "note": "Re-boarded (danya-work-reboarded): 8.Bxf6 at ply 15 gives Black the bishop pair; d12 Bf4 +0.17 best, Bxf6 not top-3"
   },
   {
     "video": "-Y5bZoD6TM0",
