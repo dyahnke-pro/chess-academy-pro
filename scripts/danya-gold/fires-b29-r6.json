@@ -1,0 +1,43 @@
+[
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#81",
+  "idea": "Playing d5 before trading is what the streamer is doing.",
+  "fen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+  "san": "d5",
+  "readFen": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+  "student": "w",
+  "computer": "moveOrder",
+  "claim": "d5 comes first because it makes Bxb6 possible"
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#111",
+  "idea": "Should White play Rc1 first, or Nd4 first?",
+  "fen": "r2q1rk1/1p2bppp/2p5/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 w - - 0 15",
+  "san": "Rc1",
+  "student": "w",
+  "computer": "moveOrder",
+  "claim": "The order matters: Rc1 before Nd4. Nd4 at once would have met …Bg6"
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#77",
+  "idea": "Think about the correct approach after Nb4, before playing Bxb6.",
+  "fen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+  "san": "Nb4",
+  "student": "w",
+  "computer": "moveOrder",
+  "claim": "a3 first — Bxb6 straight away would run into …cxb6"
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#169",
+  "idea": "Something else has to come first before the knight can reach c6.",
+  "fen": "r7/3rn1pp/3pk3/1p2p3/1B2P3/1P5P/5PP1/2RR2K1 w - - 4 27",
+  "san": "f3",
+  "student": "b",
+  "computer": "moveOrder",
+  "claim": "…Ra6 has to come first: it makes c6 safe for your knight. …Nc6 straight away would lose it to Rxc6"
+ }
+]

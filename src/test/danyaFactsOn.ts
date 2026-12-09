@@ -7,8 +7,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 import { linesOf, moverCost, type EngineRead } from './replayGame';
 import { newLessonVoice, BRIEFING_LINE_PLIES } from '../services/reviewMoveBriefing';
-import { type ThoughtFact } from '../services/thoughtComposer';
-import { moveThoughtFacts, purposeFact, studentMoveFacts, lessonBoardFacts } from '../services/moveThoughtFacts';
+import { type ThoughtFact, composeThought, NOT_LED } from '../services/thoughtComposer';
+import { moveThoughtFacts, moveSquaresOf, purposeFact, studentMoveFacts, lessonBoardFacts } from '../services/moveThoughtFacts';
 import { writerFor } from '../services/writerRegister';
 import { NO_PREV_CAPTURE } from '../services/captureRun';
 import { plyOfFen } from '../utils/plyOfFen';
@@ -147,7 +147,7 @@ function arcFacts(video: string, fen: string, san: string, student: 'w' | 'b'): 
 /** `opts.history`: the game's moves to `fen` (the reads that need the game so
  *  far). `opts.video`: the video whose game holds this move (the review's
  *  whole-game reads). */
-export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { history?: readonly string[] | null; video?: string | null } = {}): ThoughtFact[] {
+export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { history?: readonly string[] | null; video?: string | null; spoken?: { live: ThoughtFact[]; review: ThoughtFact[] } } = {}): ThoughtFact[] {
   load();
   loadBooks();
   let fenAfter: string;
@@ -176,11 +176,33 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
       return l ? [{ uci: u, line: l }] : [];
     } catch { return []; }
   });
+  // The same read on the board ahead (`nextFollowFirst`): best move X, then
+  // the mover's follow-up Y (after[0].pv[2]) played first on fenAfter.
+  const nextFollowFirst = ((): { uci: string; line: ReturnType<typeof linesOf>[number] } | null => {
+    const pv = after[0]?.pv ?? []; const y = pv[2];
+    if (!y) return null;
+    try {
+      const c = new Chess(fenAfter);
+      if (!c.move({ from: y.slice(0, 2), to: y.slice(2, 4), promotion: y[4] })) return null;
+      const r = READS!.get(key(c.fen()));
+      return r && r.length ? { uci: y, line: linesOf(r)[0] } : null;
+    } catch { return null; }
+  })();
+  // (a follow-up not legal before the move goes with no read of its own: the
+  // move is what makes it possible — `moveOrder` says so)
+  // (the mover's next two own moves in each line: pv[1] and pv[3])
+  const followFirstMore = after.slice(0, 4).flatMap((a) => [a.pv?.[1], a.pv?.[3]].filter((y): y is string => !!y).flatMap((y) => {
+    const xl = linesOf([a])[0];
+    let legal = false; let sw = '';
+    try { const c = new Chess(fen); legal = !!c.move({ from: y.slice(0, 2), to: y.slice(2, 4), promotion: y[4] }); sw = c.fen(); } catch { legal = false; }
+    if (!legal) return [{ uci: y, line: xl, xLine: xl }];
+    const r = READS!.get(key(sw)); return r && r.length ? [{ uci: y, line: linesOf(r)[0], xLine: xl }] : [];
+  }));
   const reads: IntentReads | null = before.length || after.length ? {
     before: linesOf(before), after: linesOf(after),
     passBefore: linesOf(READS!.get(passKey(fen)) ?? []), passAfter: linesOf(READS!.get(passKey(fenAfter)) ?? []),
     ...(weigh ? { weigh } : {}), ...(inner.length ? { inner } : {}),
-    ...(firsts.length ? { followFirst: firsts[0], followFirstAlts: firsts.slice(1) } : {}),
+    ...(firsts.length ? { followFirst: firsts[0], followFirstAlts: firsts.slice(1) } : {}), ...(nextFollowFirst ? { nextFollowFirst } : {}), ...(followFirstMore.length ? { followFirstMore } : {}),
   } : null;
   const costCp = before.length && after.length ? moverCost(mover, before[0], after[0]) : null;
   const line = (after[0]?.pv ?? []).length ? ((): string[] => { const c = new Chess(fenAfter); const o: string[] = []; for (const u of after[0].pv) { try { o.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } } return o; })().slice(0, BRIEFING_LINE_PLIES) : null;
@@ -196,13 +218,29 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
     const input = { ...shown, tense: (reg === 'live' ? 'now' : w.tense), plainThreatsSeen: false, moveReads: w.moveReads, soundPlies: null, unpricedCredit: w.unpricedCredit } as const;
     const voice = newLessonVoice();
     voice.story.reach(plyOfFen(fen));
+    const reg_: ThoughtFact[] = [];
     try {
-      out.push(...moveThoughtFacts({ ...input, phrases: voice.phrases } as Parameters<typeof moveThoughtFacts>[0]));
+      reg_.push(...moveThoughtFacts({ ...input, phrases: voice.phrases } as Parameters<typeof moveThoughtFacts>[0]));
       const p = purposeFact(input as Parameters<typeof purposeFact>[0], voice);
-      if (p) out.push(p);
-      out.push(...studentMoveFacts(input as Parameters<typeof studentMoveFacts>[0]), ...lessonBoardFacts(input as Parameters<typeof lessonBoardFacts>[0]));
+      if (p) reg_.push(p);
+      reg_.push(...studentMoveFacts(input as Parameters<typeof studentMoveFacts>[0]), ...lessonBoardFacts(input as Parameters<typeof lessonBoardFacts>[0]));
     } catch { /* a computer that throws fires nothing */ }
+    out.push(...reg_);
+    // SAID ON ITS OWN BOARD (David 2026-12-09: "In the position the computer was
+    // made from, it needs to be 100% said"): what the surface's composer keeps.
+    if (opts.spoken) {
+      try { opts.spoken[reg].push(...composeThought(reg_, reg === 'live' ? 'lesson' : 'review', voice, NOT_LED, null, moveSquaresOf(fen, san)).kept); } catch { /* nothing kept */ }
+    }
   }
   if (opts.video) out.push(...arcFacts(opts.video, fen, san, student));
   return out;
+}
+
+/** What the composers actually SAY on this board: the facts the lesson (live)
+ *  and the Review composer keep. A computer counts as built only when its idea
+ *  is in one of these on the board it was built from (README: what built means). */
+export function spokenOn(fen: string, san: string, student: 'w' | 'b', opts: { history?: readonly string[] | null; video?: string | null } = {}): { live: ThoughtFact[]; review: ThoughtFact[] } {
+  const spoken = { live: [] as ThoughtFact[], review: [] as ThoughtFact[] };
+  factsOn(fen, san, student, { ...opts, spoken });
+  return spoken;
 }

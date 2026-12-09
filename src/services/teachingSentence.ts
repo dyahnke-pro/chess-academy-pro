@@ -873,6 +873,8 @@ export interface LedgerEntryWords {
   square: string;
   traits: readonly string[];
   tiedTo: ReadonlyArray<{ piece: string; square: string }> | null;
+  /** The other side's pieces (not pawns) already hitting this weak unit (work-b29, OMpu #64). */
+  hitBy?: ReadonlyArray<{ piece: string; square: string }>;
 }
 
 function assetWords(e: LedgerEntryWords): string {
@@ -914,7 +916,12 @@ export function renderLedger(l: { fen: string; key: number; sides: ReadonlyArray
         : rotateStem([`On their side: ${list}.`, `What is working for them: ${list}.`], l.key));
     }
     if (sd.weak) {
-      const worst = weakWords(sd.weak.worst);
+      // work-b29 (OMpu #64): the piece already bothering the worst weak spot is named with it.
+      const by = sd.weak.worst.hitBy ?? [];
+      const hit = by.length && sd.weak.worst.piece !== 'king' && sd.weak.worst.piece !== null
+        ? `, already hit by ${sd.mine ? 'their' : 'your'} ${andList(by.map((x) => `${x.piece} on ${x.square}`))}`
+        : '';
+      const worst = `${weakWords(sd.weak.worst)}${hit}`;
       if (sd.weak.count === 1) {
         out.push(sd.mine
           ? rotateStem([`They can get at your weak spot: ${worst}.`, `Your weak spot they can reach is ${worst}.`], l.key)
@@ -2899,6 +2906,29 @@ export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean
   return `${who} ${words}${ending}${count}.`;
 }
 
+/** THE STANDING IN HIS WORDS (`evalWords.standingColourOf`, work-b29): the
+ *  finer grade, the attack and the calm, from the student's seat. */
+export function renderStandingColour(d: { tier: 'crushing' | 'driver' | 'pleasant' | 'edge' | 'level'; favoursStudent: boolean | null; attack: boolean; calm: boolean; over: boolean }, key: string): string {
+  const k = stemKeyOf(key);
+  if (d.tier === 'level' || d.favoursStudent === null) {
+    // (how urgent the choice is — "time to regroup" — is engineJudgements' job)
+    return rotateStem([
+      'Both sides are solid here: nothing is under fire.',
+      'Neither side is under any immediate duress: both positions are solid.',
+    ], k);
+  }
+  const S = d.favoursStudent ? 'You' : 'They'; const poss = d.favoursStudent ? 'your' : 'their'; const owns = d.favoursStudent ? 'yours' : 'theirs';
+  switch (d.tier) {
+    case 'crushing': {
+      const lead = d.attack ? `The attack is crushing: ${S.toLowerCase()} are winning, and there is really not much to discuss.` : `${S} are totally crushing here.`;
+      return d.over ? `${lead} The game is as good as over.` : lead;
+    }
+    case 'driver': return `${S} are firmly in the driver's seat${d.attack ? ', with the attack still coming' : ''}.`;
+    case 'pleasant': return d.calm ? `${S} have a very pleasant position, and nothing of ${owns} is under fire.` : `${S} have a very pleasant position.`;
+    case 'edge': return `${S} have a solid position, a little better, and under no immediate duress.`;
+  }
+}
+
 /** The move's grade. `subject` names the move ("Nc6", "Your move"), `owner`
  *  says whose pieces ("your" / "their"). */
 export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder' | 'practical' | 'hastens'; nature: 'retreat' | 'again' | 'develop' | 'grab' | 'castle' | 'odd' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null; main: boolean; turning?: { before: 'level' | 'better'; now: 'level' | 'slightly' | 'clearly' | 'decisive' } | null }, subject: string, owner: 'your' | 'their', key: string): string {
@@ -3998,6 +4028,17 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'bad-bishop': return `${lead}, ${tryUnit(c.bishop, student)} is a bad bishop: ${c.bishop.color === student ? 'your' : 'their'} own pawns on ${andList(c.pawns)} stand on its colour and block it.`;
     case 'plan': {
       const said = renderPlanIdea(c.idea, student, `${t.key}|plan`);
+      // THE PLAN ON THIS BOARD (work-b29, the top partial gap of games 26–34):
+      // the engine's own line from here carries the plan, so it is said as the
+      // plan on the board, not as something that lives inside a try.
+      if (t.bestName === null) {
+        const m = /^(your|their) (?:plan in the best line|development plan|plan): (.*)$/is.exec(said);
+        const whose = m ? m[1].toLowerCase() : null;
+        const rest = m ? m[2] : said;
+        return whose
+          ? `${whose === 'your' ? 'Your' : 'Their'} plan on this board, starting with ${line}: ${rest}`
+          : `The plan on this board, starting with ${line}: ${/^(Your|Their|The|A|An|You|They)\b/.test(rest) ? rest.charAt(0).toLowerCase() + rest.slice(1) : rest}`;
+      }
       return `${lead}: ${/^(Your|Their|The|A|An|You|They)\b/.test(said) ? said.charAt(0).toLowerCase() + said.slice(1) : said}`;
     }
     case 'frees-square': return `${lead}, the pawn has left ${c.square}, so ${andList(c.pieces.map((x) => tryUnit(x, student)))} can use that square.`;
@@ -4277,6 +4318,12 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         : m.band === 'respected' ? `${san} is a fully respected master line: ${m.pct}% of master games here choose it.`
         : m.games === 0 ? `${san} is a rare move here: none of the ${m.total} master games in the database tried it, so many opponents will not know it.`
         : `${san} is a rare move here: only ${m.games} of ${m.total} master games tried it, so many opponents will not know it.`;
+    case 'book-compare': {
+      const other = m.other;
+      return m.more
+        ? `${san} is far more common than ${other} here: ${m.pct}% of master games choose it, against ${m.otherPct}%.`
+        : `${other} is the usual move here (${m.otherPct}% of master games); ${san} is played in ${m.pct}%, acceptable but less common.`;
+    }
     case 'castling-opens':
       return m.mine
         ? (m.both
@@ -6219,6 +6266,82 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `${Poss(foe)} pawn on ${l.target} is the target: ${poss(l.owner)} ${PIECE_WORD[l.line.piece]} on ${l.line.square} hits it and only the king on ${l.king} guards it, so a queen on ${sqs} would threaten mate by taking it.${safe}`,
         `Look at ${l.target}: hit by ${poss(l.owner)} ${PIECE_WORD[l.line.piece]} on ${l.line.square}, guarded by the king alone. A queen landing on ${sqs} would threaten to take there with mate.${safe}`,
       ], k);
+    }
+    case 'mate-defence': {
+      // work-b29 (OMpu #160/#161/#167, QJ3Y #46): a mate threat with no answer, or with the queen as the only answer.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dot = (c: 'w' | 'b', san: string): string => `${c === 'b' ? '…' : ''}${san.replace(/[+#]$/, '')}`;
+      const mate = dot(l.owner, l.mate);
+      const def = foe === student ? 'you' : 'they';
+      const core = l.kind === 'unstoppable'
+        ? (l.delays.length ? `${mate} mate is threatened and nothing stops it for long, so the game is over.` : `${mate} mate is threatened and nothing stops it: every answer ${def} have still allows mate, so the game is over.`)
+        : `${mate} mate is threatened, and the only way to stop it is to give up the queen (${orList(l.stops.map((x) => dot(foe, x)))}).`;
+      const delay = l.delays.length ? ` ${orList(l.delays.map((x) => dot(foe, x.move)))} only ${l.delays.length > 1 ? 'delay' : 'delays'} it: ${dot(l.owner, l.delays[0].answer)} and the threat is back.` : '';
+      return l.via ? `After ${dot(l.owner, l.via)}, ${core}${delay}` : `${core[0].toUpperCase()}${core.slice(1)}${delay}`;
+    }
+    case 'forced-recapture': {
+      // work-b29 (OMpu #109): the capture forces the recapture.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dot = (x: string): string => `${foe === 'b' ? '…' : ''}${x}`;
+      const unit = l.capturer.piece === 'p' ? 'pawn' : PIECE_WORD[l.capturer.piece];
+      return `${Poss(l.owner)} ${unit} on ${l.capturer.square} now hits ${named(foe, l.hits)}, so ${Subj(foe).toLowerCase()} are forced to take back: ${orList(l.ways.map(dot))}.`;
+    }
+    case 'bishop-one-square': return `With the pawn on ${l.pawn}, ${poss(l.owner)} bishop on ${l.bishop} can only come out to ${l.to}: a serviceable square, but the only one it has.`;
+    case 'bishop-reach': return `${Poss(l.owner)} bishop on ${l.piece.square} controls a lot of squares: ${countWord(l.count)} of them from there.`;
+    case 'check-gone': {
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      return `${foe === 'b' ? '…' : ''}${l.check} is no longer check: ${poss(l.owner)} ${l.by.piece === 'p' ? 'pawn' : PIECE_WORD[l.by.piece]} on ${l.block} now stands in the way.`;
+    }
+    case 'double-pawn-hit': return `${Poss(l.owner)} ${PIECE_WORD[l.piece.piece]} on ${l.piece.square} forks two pawns at once: ${andList(l.pawns)}.`;
+    case 'threat-check-answer': {
+      // work-b29 (OMpu #33/#34): their threat is no threat — a check picks the unit up.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dt = (c: 'w' | 'b', x: string): string => `${c === 'b' ? '…' : ''}${x}`;
+      return `${dt(foe, l.threat)} would hit ${poss(l.owner)} ${PIECE_WORD[l.hits.piece]} on ${l.hits.square}, but it is no real threat, for a specific reason: ${dt(l.owner, l.answer)} answers it, a check that also hits the unit on ${l.unit} and wins it.`;
+    }
+    case 'mate-route': {
+      // work-b29 (OMpu #167): the square the piece has to reach for the mate to become unstoppable.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dt = (x: string): string => `${l.owner === 'b' ? '…' : ''}${x.replace(/[+#]$/, '')}`;
+      const end = l.kind === 'unstoppable' ? `${Subj(foe).toLowerCase()} cannot stop the mate${l.mate ? ` (${dt(l.mate)})` : ''}, and the game is over` : l.mate ? `the mate (${dt(l.mate)}) can only be stopped by giving up the queen` : `the only answer is to give up the queen, and the game is over`;
+      return `Once ${poss(l.owner)} ${PIECE_WORD[l.piece.piece]} from ${l.piece.square} reaches ${l.to} (${dt(l.move)}), ${end}.`;
+    }
+    case 'decoy': {
+      // work-b29 (OMpu #132/#310/#312): the unit is a decoy — taking it pulls a guard off the king's squares.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const unit = l.unit.piece === 'p' ? 'pawn' : PIECE_WORD[l.unit.piece];
+      return `The ${unit} on ${l.unit.square} is a decoy: if ${foe === 'b' ? '…' : ''}${l.take}, ${poss(foe)} ${PIECE_WORD[l.guard.piece]} leaves ${l.guard.square}, where it guarded ${l.square}, and then ${named(l.owner, l.attackers)} bear on ${l.square}, next to ${poss(foe)} king.`;
+    }
+    case 'prepare-sac': {
+      // work-b29 (QJ3Y #32/#34): a sacrifice on the king's cover works once a piece is ready to take back.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dot = (c: 'w' | 'b', x: string): string => `${c === 'b' ? '…' : ''}${x}`;
+      return `${dot(l.owner, l.sac)} is a sacrifice to prepare, not to play yet: right now, after ${dot(foe, l.reply)}, nothing of ${l.owner === student ? 'yours' : 'theirs'} takes back on ${l.square}. ${orList(l.prepare.map((x) => dot(l.owner, x)))} first brings ${poss(l.owner)} ${PIECE_WORD[l.piece.piece]} in, so ${dot(foe, l.reply)} would be met by ${dot(l.owner, l.retake)}.`;
+    }
+    case 'break-shield': {
+      // work-b29 (OE2p #95): taking the break with a pawn of the king's cover breaks the cover.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const take = `${foe === 'b' ? '…' : ''}${l.take}`;
+      return `If ${take}, ${poss(foe)} pawn from ${l.target} leaves the cover in front of ${poss(foe)} king on ${l.king}: taking with that pawn wrecks the pawn structure around the king.`;
+    }
+    case 'break-queen-trade': {
+      // work-b29 (QVw8 #21): the break and its exchange put the queens face to face.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dot = (c: 'w' | 'b', x: string): string => `${c === 'b' ? '…' : ''}${x}`;
+      const where = l.line === 'file' ? `the ${l.queens[0][0]}-file` : l.line === 'rank' ? `the ${l.queens[0][1]}th rank` : 'the diagonal';
+      return `After ${dot(foe, l.take)} ${dot(l.owner, l.retake)}, the queens face each other on ${where} with nothing between, so the push allows a queen trade.`;
+    }
+    case 'last-defender': {
+      // work-b29 (QJ3Y #115): the one piece left next to an exposed king is the target.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      return `${Poss(l.owner)} ${PIECE_WORD[l.by.piece]} on ${l.by.square} goes after ${poss(foe)} ${PIECE_WORD[l.defender.piece]} on ${l.defender.square}, the last defender around ${poss(foe)} king on ${l.king}: with it gone, no piece stands next to the king.`;
+    }
+    case 'blocked-battery': {
+      // work-b29 (OE2p #114/#115/#116): the second attacker on the mate square is blocked by an own piece.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dot = (san: string): string => `${l.owner === 'b' ? '…' : ''}${san}`;
+      const lift = l.leaves.length ? ` ${orList(l.leaves.map(dot))} moves it with check.` : '';
+      return `${Poss(l.owner)} queen on ${l.queen} and ${PIECE_WORD[l.line.piece]} on ${l.line.square} both aim at ${l.target}, which only ${poss(foe)} king guards. ${Poss(l.owner)} ${PIECE_WORD[l.blocker.piece]} on ${l.blocker.square} stands in the ${PIECE_WORD[l.line.piece]}'s way: once it leaves ${l.blocker.square}, ${dot(l.mate.replace(/#$/, ''))} is mate.${lift}`;
     }
     default: return renderBoardIdeaLesson(l, student, boardKey);
   }

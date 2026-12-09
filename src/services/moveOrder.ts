@@ -23,6 +23,8 @@ import { Chess } from 'chess.js';
 import type { AnalysisLine } from '../types';
 import { proofCut } from './exchangeLedger';
 import { MATERIAL_VALUE } from './pieceValues';
+import { sideToMoveAs } from './threatOut';
+import { legalSeeGainFor } from './positionReadingService';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 
 /** Y-first must cost at least this much, in centipawns, against X. */
@@ -100,6 +102,9 @@ export function moveOrder(
    *  before knight to c4"); Review and chat name it. The opponent's own
    *  order is theirs, and is always named. */
   namesStudentMoves: boolean,
+  /** The move is not played yet: the order on the board ahead (the side to
+   *  move's best move X before its follow-up Y), said in the present. */
+  ahead: boolean = false,
 ): MoveOrderPoint | null {
   let mover: 'w' | 'b';
   let x; let y; let yFen: string;
@@ -109,8 +114,32 @@ export function moveOrder(
     x = a.move(playedSan);
     if (!x) return null;
     const b = new Chess(fenBefore);
-    y = b.move(moveOf(followUpUci));
-    if (!y) return null;
+    try { y = b.move(moveOf(followUpUci)); } catch { y = null; }
+    if (!y) {
+      // Y IS NOT POSSIBLE YET (work-b29, Nd2N #81: "d5 before trading on b6"
+      // — Bxb6 needs d4 cleared): the move played is what makes it possible.
+      // X itself must make it possible: Y plays on the board after X with
+      // the other side passing, and Y is not the same piece moving on (a
+      // route, not an order).
+      if (followUpUci.slice(0, 2) === x.to) return null;
+      // Out of check, every move is impossible until the check is answered:
+      // that is the check, not an order.
+      if (new Chess(fenBefore).inCheck()) return null;
+      const c = new Chess(fenBefore); c.move(playedSan);
+      const pass = sideToMoveAs(c.fen(), x.color);
+      let later; try { later = pass ? new Chess(pass).move(moveOf(followUpUci)) : null; } catch { later = null; }
+      if (!later) return null;
+      const dotx = (san: string, side: 'w' | 'b'): string => (side === 'b' ? `…${san}` : san);
+      const X = dotx(x.san, x.color); const Y = dotx(later.san, later.color);
+      const held = seat === 'student' && !namesStudentMoves;
+      const text = held
+        ? `${X} first: it clears the way for your ${NAME[later.piece] ?? 'piece'}, which could not go there before.`
+        : seat === 'student'
+        ? `${X} comes first because it makes ${Y} possible: before it, ${Y} could not be played.`
+        : `Their ${X} comes first because it makes ${Y} possible: before it, ${Y} could not be played.`;
+      return { text: ahead ? text.replace('could not be played', 'cannot be played') : text, squares: held ? [x.to, later.from] : [...new Set([x.to, later.from, later.to])],
+        followUp: { san: later.san, uci: followUpUci }, answer: { san: '', uci: '' }, costCp: 0, about: seat, held };
+    }
     yFen = b.fen();
   } catch { return null; }
   if (`${x.from}${x.to}` === `${y.from}${y.to}`) return null;
@@ -118,22 +147,47 @@ export function moveOrder(
 
   const vX = valueFor(xLine, mover);
   const vY = valueFor(yFirst, mover);
-  if (vX === null || vY === null || vX - vY < TEMPO_COST_CP) return null;
-  const materialCost = vX - vY >= ORDER_COST_CP;
+  // Any worse eval is a difference (work-b29, the coordinator: "the other
+  // order must cost a pawn" is a WHEN decision, left to FIRING and the fit;
+  // the cost rides as the fact's stakes). ORDER_COST_CP stays the old bar.
+  if (vX === null || vY === null || vX - vY <= 0) return null;
+  void ORDER_COST_CP;
 
   const rUci = yFirst.moves?.[0];
   if (!rUci) return null;
-  let r; let mates = false;
+  let r; let mates = false; let removesTaker = false; let squareReady = false;
   try {
     const c = new Chess(yFen);
     r = c.move(moveOf(rUci));
     if (!r) return null;
 
     mates = c.isCheckmate();
-    // Y simply hangs — a different lesson.
-    if (r.to === y.to && r.captured) return null;
+    // Y simply hangs — a different lesson. Unless X is the capture that
+    // removes the very piece that would take Y (work-b29, OE2p #45–#47:
+    // "Nxc6 first" — the knight on c6 is the one that answers e5 with …Nxe5).
+    if (r.to === y.to && r.captured) {
+      // Y a trade (it took a unit worth as much as its own) taken back: the
+      // order is the point, not a hanging piece (Nd2N #81: d5 before Bxb6).
+      const trade = !!y.captured && (MATERIAL_VALUE[y.captured] ?? 0) >= (MATERIAL_VALUE[y.piece] ?? 0);
+      if (x.captured && r.from === x.to) removesTaker = true;
+      else if (!trade) {
+        // THE SQUARE HAS TO BE MADE READY (work-b29, KwbA #169: "something has
+        // to come first before the knight can reach c6"): Y now hangs on its
+        // square, but after X (the other side passing) the same move lands
+        // safely — X is what makes the square safe for the piece.
+        let ready = false;
+        try {
+          const p0 = new Chess(fenBefore); p0.move(playedSan);
+          const pass = sideToMoveAs(p0.fen(), mover);
+          if (pass) { const p1 = new Chess(pass); const yy = p1.move(moveOf(followUpUci)); ready = !!yy && legalSeeGainFor(p1.fen(), yy.to, opp) <= 0; }
+        } catch { ready = false; }
+        if (!ready) return null;
+        squareReady = true;
+      }
+    }
     // The order must really swap: X still playable after Y and R.
-    if (!mates && !c.move(playedSan)) return null;
+    // (not when X's target is the very piece R moved: it has left the square)
+    if (!mates && !removesTaker && !c.move(playedSan)) return null;
   } catch { return null; }
 
   // What R wins, counted by exchange on its square (their gain, in pawns).
@@ -157,7 +211,7 @@ export function moveOrder(
   const DROPPED = 'would simply have dropped';
   let drops = false;
   if (mates) cost = 'and it would have been mate';
-  else if (r.captured) {
+  else if (r.captured && !(r.to === y.to && y.captured)) {
     // What R's LINE nets them, settled by the ledger (WO-OUTCOME-01 B) — the
     // engine's line after Y is in hand, so a one-square swap count is not the
     // proof. A line that gives the piece back never "dropped" it.
@@ -178,12 +232,41 @@ export function moveOrder(
     if (net >= (MATERIAL_VALUE[r.captured] ?? 0) && onSquare >= (MATERIAL_VALUE[r.captured] ?? 0)) { cost = `and the ${piece} on ${r.to} ${DROPPED}`; drops = true; }
     else if (net > 0) cost = onSquare > 0 ? `and it would have cost material on ${r.to}` : 'and the line after it would have cost material';
   }
-  if (cost && !mates && !materialCost) cost = null;
+  // WHAT THE SWAPPED ORDER ALLOWS when R wins nothing at once (work-b29,
+  // David 2026-12-09: "test the swapped order and say what it allows"): the
+  // check R gives, or the units it hits — read on the board after R, never an
+  // engine number. Still only where Y-first costs a pawn by the engine.
+  if (removesTaker && !mates) cost = 'removes-taker';
+  // THE TEMPO ORDER (QVw8 #143, B1 r2): R, not a capture, hits the piece Y
+  // moved and the line moves it again — said when R wins nothing at once.
+  let tempoHit = false;
   if (!cost && tempo) {
     const back = tempo.back ? (tempo.back === y.from ? `, and it has to go back to ${tempo.back}` : `, and it has to move again, to ${tempo.back}`) : '';
     cost = `hitting the ${NAME[y.piece] ?? 'piece'} with tempo${back}`;
+    tempoHit = true;
   }
-  if (!cost) return null;
+  const tempoOnly = !cost;
+  if (!cost && r) {
+    try {
+      const c = new Chess(yFen); c.move(moveOf(rUci));
+      const hit = c.board().flat().filter((u): u is NonNullable<typeof u> => !!u && u.color === mover && u.type !== 'p' && u.type !== 'k')
+        .filter((u) => c.attackers(u.square, opp).includes(r!.to))
+        .filter((u) => (MATERIAL_VALUE[u.type] ?? 0) > (MATERIAL_VALUE[r!.piece] ?? 0) || c.attackers(u.square, mover).length === 0);
+      const own = seat === 'student' ? 'your' : 'their';
+      const names = hit.map((u) => `${own} ${NAME[u.type]} on ${u.square}`);
+      if (c.inCheck() && names.length) cost = `which checks and hits ${names.join(' and ')}`;
+      else if (c.inCheck()) cost = 'which comes with check';
+      else if (names.length >= 2) cost = `which hits ${names.join(' and ')} at once`;
+      else if (names.length === 1) cost = `which hits ${names[0]}`;
+    } catch { /* nothing named, nothing said */ }
+  }
+  // Nothing on the board: the engine's difference itself, in pawns.
+  let evalOnly = false;
+  if (!cost) {
+    evalOnly = true;
+    const gap = vX - vY;
+    cost = gap >= MATE / 2 ? 'and it would have let the mate slip' : gap < 40 ? 'and the engine rates it a little worse' : gap < 80 ? 'and the engine rates it about half a pawn worse' : gap < 150 ? 'and the engine rates it about a pawn worse' : `and the engine rates it about ${Math.round(gap / 100)} pawns worse`;
+  }
 
   const dot = (san: string, side: 'w' | 'b'): string => (side === 'b' ? `…${san}` : san);
   const X = dot(x.san, mover); const Y = dot(y.san, mover); const R = dot(r.san, opp);
@@ -192,7 +275,7 @@ export function moveOrder(
   // Held: ONE sentence with its reason — the follow-up by its piece, the cost
   // without the square it lands on (the square would name the move). The
   // two-sentence stem lost its reason sentence on the live board.
-  const heldCost = mates ? 'would have run into mate' : tempo && !materialCost ? 'would have been hit with tempo' : drops && r.captured ? `${DROPPED} your ${NAME[r.captured] ?? 'piece'}` : 'would have cost material';
+  const heldCost = mates ? 'would have run into mate' : tempoHit ? 'would have been hit with tempo' : drops && r.captured ? `${DROPPED} your ${NAME[r.captured] ?? 'piece'}` : evalOnly ? 'would have been worse' : tempoOnly ? 'would have handed them a move with gain of time' : 'would have cost material';
   const text = held
     ? `${X} first, and the order matters: moving your ${NAME[y.piece] ?? 'piece'} straight away ${heldCost}.`
     : seat === 'student'
@@ -204,8 +287,25 @@ export function moveOrder(
       `Their ${X} comes first for a reason — ${Y} straight away would have run into your ${R}, ${cost}.`,
       `They get the order right: ${X} before ${Y}, because ${Y} at once would have walked into your ${R}, ${cost}.`,
     ], key);
+  // X removes the piece that would take Y: said as the reason for the order.
+  const said = squareReady
+    ? (held
+      ? `${X} has to come first: it makes the square safe for your ${NAME[y.piece] ?? 'piece'}, which would be lost there right now.`
+      : seat === 'student'
+      ? `${X} has to come first: it makes ${y.to} safe for your ${NAME[y.piece] ?? 'piece'}. ${Y} straight away would lose it to ${R}.`
+      : `Their ${X} has to come first: it makes ${y.to} safe for their ${NAME[y.piece] ?? 'piece'}. ${Y} straight away would lose it to your ${R}.`)
+    : removesTaker && cost === 'removes-taker'
+    ? (held
+      ? `${X} first: it removes the piece that would take your ${NAME[y.piece] ?? 'piece'} if it went first.`
+      : seat === 'student'
+      ? `${X} first: it removes their ${NAME[r.piece] ?? 'piece'} on ${r.from}, the piece that would meet ${Y} with ${R}.`
+      : `Their ${X} comes first: it removes your ${NAME[r.piece] ?? 'piece'} on ${r.from}, which would meet ${Y} with ${R}.`)
+    : text;
+  const tensed = ahead
+    ? said.replace(/would have been/g, 'would be').replace(/would simply have dropped/g, 'would simply drop').replace(/would have met/g, 'would meet').replace(/would have walked into/g, 'would walk into').replace(/would have /g, 'would ').replace(/^Their (\S+) comes first for a reason/, 'For them, $1 comes first')
+    : said;
   return {
-    text,
+    text: tensed,
     squares: held ? [x.to, y.from] : [...new Set([x.to, y.from, y.to, r.from, r.to])],
     followUp: { san: y.san, uci: followUpUci },
     answer: { san: r.san, uci: rUci },

@@ -68,6 +68,8 @@ export type HabitMoment =
   | { kind: 'defender-back'; mine: boolean; piece: PieceSymbol; to: string; covers: string[] }
   | { kind: 'see-the-mate'; seat: 'student'; moves: number }
   | { kind: 'book-standing'; mine: boolean; band: 'main' | 'respected' | 'rare'; pct: number; games: number; total: number }
+  /** The move against the other common master move here, by share (work-b29, QVw8 #111/#124, QJ3Y #29). */
+  | { kind: 'book-compare'; mine: boolean; more: boolean; other: string; pct: number; otherPct: number; total: number }
   // ── round 3 (habits3, 2026-12-07) ──
   | { kind: 'two-jobs'; mine: boolean; jobs: HabitJob[] }
   | { kind: 'same-target'; seat: 'student'; prev: string; target: Unit; took: string[]; safeLeft: string[] }
@@ -687,6 +689,21 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       if (hit && hit === top && pct >= 45) out.push({ kind: 'book-standing', mine, band: 'main', pct, games, total });
       else if (hit && pct >= 10) out.push({ kind: 'book-standing', mine, band: 'respected', pct, games, total });
       else if (hit && pct < 5 && cost != null && cost <= 50) out.push({ kind: 'book-standing', mine, band: 'rare', pct, games, total });
+    }
+    // THE MOVE AGAINST THE OTHER COMMON ONE (work-b29): computed on any
+    // master count (the 200-game bar is a WHEN decision, left to FIRING; the
+    // count rides on the moment): played at least twice as often as the next
+    // master move, or the usual move played at least twice as often as it —
+    // each with 5% of the games and three games or more.
+    if (hit && total > 0) {
+      const ranked = [...book].sort((a, b) => b.games - a.games);
+      const pctOf = (g: number): number => Math.round((100 * g) / total);
+      const pct = pctOf(hit.games);
+      const other = hit === top ? ranked[1] : top;
+      if (other && other.games >= 3 && pctOf(other.games) >= 5) {
+        if (hit.games >= 2 * other.games) out.push({ kind: 'book-compare', mine, more: true, other: other.san, pct, otherPct: pctOf(other.games), total });
+        else if (other.games >= 2 * hit.games && pct >= 1) out.push({ kind: 'book-compare', mine, more: false, other: other.san, pct, otherPct: pctOf(other.games), total });
+      }
     }
   }
   // ════════════ round 3 (habits3) ════════════

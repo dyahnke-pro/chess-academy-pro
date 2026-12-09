@@ -47,9 +47,12 @@ describe.runIf(RUN)('his ideas fire on their own boards', () => {
     it(`${r.status} · ${r.computer} · ${r.id ?? r.video} · ${r.idea}`, () => { COUNTS[r.status!] += 1; expect((r.why ?? '').length).toBeGreaterThan(0); });
   }
   it.each(ROWS.filter((r) => !r.status).map((r) => [`${r.computer} · ${r.id ?? r.video} · ${r.idea}`, r] as const))('%s', (_name, r) => {
-    const facts = factsOn(r.readFen ?? r.fen, r.san, r.student ?? 'w', { history: r.history ?? null, video: r.game ?? r.video }).filter((f) => f.computer === r.computer);
+    const spoken = { live: [] as ReturnType<typeof factsOn>, review: [] as ReturnType<typeof factsOn> };
+    const facts = factsOn(r.readFen ?? r.fen, r.san, r.student ?? 'w', { history: r.history ?? null, video: r.game ?? r.video, spoken }).filter((f) => f.computer === r.computer);
+    // SAID, not only computed (David 2026-12-09): the composers' kept facts on this board.
+    const spokenBy = (reg: 'live' | 'review'): string[] => spoken[reg].filter((f) => norm(f.text).includes(norm(r.claim))).map((f) => f.text);
     const said = facts.some((f) => norm(f.text).includes(norm(r.claim)));
-    if (said) { COUNTS.fired += 1; appendFileSync(PROOF, `${JSON.stringify({ id: r.id ?? null, video: r.video, idea: r.idea, computer: r.computer, claim: r.claim, said: facts.filter((f) => norm(f.text).includes(norm(r.claim))).map((f) => f.text), head: HEAD, at: new Date().toISOString() })}\n`); }
+    if (said) { COUNTS.fired += 1; appendFileSync(PROOF, `${JSON.stringify({ id: r.id ?? null, video: r.video, idea: r.idea, computer: r.computer, claim: r.claim, said: facts.filter((f) => norm(f.text).includes(norm(r.claim))).map((f) => f.text), spokenReview: spokenBy('review'), spokenLive: spokenBy('live'), head: HEAD, at: new Date().toISOString() })}\n`); }
     expect(said, `${r.file}: ${r.computer} did not say "${r.claim}" on ${r.readFen ?? r.fen} (${r.san}).\nIts firing rule: ${FIRING[r.computer]?.constraint ?? 'none'}\nIt said: ${facts.map((f) => f.text).join(' | ') || 'nothing'}`).toBe(true);
   }, 120_000);
 });

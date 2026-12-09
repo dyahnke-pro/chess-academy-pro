@@ -159,6 +159,9 @@ export function blockadeLine(b: BlockadeRead, own: 'your' | 'their', fenAfter: s
     ? `The pawn can't move, and no pawn of ${theirs} can ever come to kick the ${name} off.`
     : `The pawn can't move while the ${name} stays there.`;
   const reasons: string[] = [lead, hold];
+  // work-b29 (QVw8 #88): the blockade is a condition — the moment the
+  // blockader steps off, a passed pawn walks on to its square.
+  if (b.passed) reasons.push(`Once the ${name} leaves ${b.square}, the pawn steps on to ${b.square}.`);
   // A knight in the middle still reaches most of its squares; on the rim it
   // does not, and that is no reason to praise it.
   if (b.knightSquares !== null && b.knightSquares >= KNIGHT_ACTIVE) reasons.push(`From there the knight still covers ${NUMBER[b.knightSquares]} squares, so it blocks without going passive.`);

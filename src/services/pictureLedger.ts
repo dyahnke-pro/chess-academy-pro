@@ -1052,10 +1052,21 @@ export function ledgerText(led: Ledger, student: Color): string | null {
       return {
         mine: c === student,
         working: led[c].assets.filter((e) => e.working).map(ledgerWords),
-        weak: weak.length === 0 ? null : { count: weak.length, worst: ledgerWords(worstWeakness(led.fen, weak)) },
+        weak: weak.length === 0 ? null : { count: weak.length, worst: withHitBy(led.fen, ledgerWords(worstWeakness(led.fen, weak)), other(c)) },
       };
     }),
   });
+}
+
+/** The pieces (not pawns, not the king) of `by` already hitting a weak unit. */
+function withHitBy(fen: string, w: LedgerEntryWords, by: Color): LedgerEntryWords {
+  if (w.piece === null || w.piece === 'king') return w;
+  try {
+    const c = new Chess(fen);
+    const hitBy = c.attackers(w.square as Square, by).map((sq) => ({ sq, p: c.get(sq) })).filter((x) => x.p && x.p.type !== 'p' && x.p.type !== 'k')
+      .map((x) => ({ piece: NAME[x.p!.type], square: x.sq as string }));
+    return hitBy.length ? { ...w, hitBy } : w;
+  } catch { return w; }
 }
 
 /** A ledger entry as the renderer reads it. */

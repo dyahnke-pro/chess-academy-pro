@@ -89,6 +89,7 @@ import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
 import { planOf } from './planOf';
 import { masterMovesCachedSync } from './masterPlayLookup';
+import { famousTrapRead } from './famousTraps';
 import { compensation } from './compensation';
 import { openingTheoryFacts, lineTrendFact, heavyTheoryFacts, soundMasterRoads, soundRoadsText } from './openingTheory';
 import { moveStops } from './moveStops';
@@ -375,14 +376,14 @@ import type { FollowLines } from './exchangeLedger';
 import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
-import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab, verdictWords } from './evalWords';
+import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab, verdictWords, standingColourOf, standingOf } from './evalWords';
 import { engineJudgements, choiceJudgement, type EngineJudgement } from './engineJudgements';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { habitMoments, habitRoundFourSquares } from './habitMoments';
 import { renderHabitMoment } from './teachingSentence';
-import { renderEngineJudgement, renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderSquareSatOn, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget } from './teachingSentence';
+import { renderEngineJudgement, renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderSquareSatOn, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget, renderStandingColour } from './teachingSentence';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
 import { BOOK_JOB_IDEA, FUNDAMENTAL_IDEA } from './ideaKind';
 import { computeMoveFundamentals } from './moveFundamentals';
@@ -829,7 +830,9 @@ export interface BoardContexts {
   knownSlip: Omit<KnownSlipContext, 'on'>;
   /** The same index's slip at the board a move REACHED, when the game went
    *  another way: the trap or mistake named before it could land. */
-  trapAhead: Omit<KnownSlipContext, 'on'>;
+  /** `famousFrom` (work-b29): the move that reached the board, for the famous
+   *  traps by name — steered clear of, or the road to one a few master moves on. */
+  trapAhead: Omit<KnownSlipContext, 'on'> & { famousFrom?: { fenBefore: string; san: string } | null };
   /** THE REPLY TREE after a move (`fen`: the board after it, the replier to
    *  move): the replies likely at `rating` (the human model) and the engine's
    *  best, each with the mover's answer from ONE read of every legal reply
@@ -1315,7 +1318,7 @@ export interface BoardContexts {
   shieldAimRead: { words: MoveWords; student: Color };
   /** THE PLAN IN EVERY LINE (`nextInEveryLine`): `after`, the engine's lines on the board after the move (MultiPV, the other side to move). */
   planEveryLine: { words: MoveWords; after: readonly AnalysisLine[] };
-  desperadoMove: { words: MoveWords; bestUci: string | null };
+  desperadoMove: { words: MoveWords; bestUci: string | null; lines?: readonly AnalysisLine[] };
   emptyCheckMove: { words: MoveWords; costCp: number | null; replyUci: string | null };
   transposition: { words: MoveWords; history: readonly string[]; /** The engine's lines on the board after the move (their replies), or none. */ after?: readonly AnalysisLine[] };
   mastersBreak: { words: MoveWords; history: readonly string[] };
@@ -1324,7 +1327,7 @@ export interface BoardContexts {
   moveCage: { words: MoveWords };
   moveStopsBreak: { words: MoveWords; history: readonly string[] };
   moveRoute: { words: MoveWords; line: readonly string[] | null; skipFrom: string | null };
-  followUpFirst: { words: MoveWords; followFirst: { uci: string; line: AnalysisLine }; line: AnalysisLine };
+  followUpFirst: { words: MoveWords; followFirst: { uci: string; line: AnalysisLine }; line: AnalysisLine; ahead?: boolean };
   takesAway: { words: MoveWords };
   gambitOffer: { words: MoveWords; after: readonly AnalysisLine[]; student: Color; costCp: number | null };
   standingRead: { words: MoveWords; student: Color; before: AnalysisLine; after: AnalysisLine; lines: readonly AnalysisLine[] | null };
@@ -1332,6 +1335,8 @@ export interface BoardContexts {
    *  best, a sound grab, the simplest, an inaccuracy, a mistake), the standing
    *  it leaves, and whether the choice mattered at all — off the board's own
    *  MultiPV read (`before`, best first) and the read after the move. */
+  /** HIS FINER STANDING (`standingColour`, work-b29): the board after the move, read off the engine's best line. */
+  standingColour: { words: MoveWords; student: Color; after: readonly AnalysisLine[] };
   evalWords: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[]; /** REQUIRED: the mover's earlier costs in this game (cp), null where unknown — the main mistake so far is relative. */ priorCostsCp: readonly number[] | null };
   /** ENGINE JUDGEMENTS (`engineJudgements`, Builder b19): his plain judgement
    *  words read off the engine's numbers — a sacrifice dubious or sound, a win
@@ -4237,7 +4242,25 @@ export const BOARD_COMPUTERS = {
     // The index's slip at the board a move reached, the game having gone
     // another way: "a known trap here: x% of club players play X, and …" —
     // a trap named before it lands, both seats.
-    read: (ctx, fact) => safe(() => knownSlipFact(knownSlip({ ...ctx, on: 'reached' }), ctx.fen, fact)),
+    read: (ctx, fact) => safe(() => {
+      const own = knownSlipFact(knownSlip({ ...ctx, on: 'reached' }), ctx.fen, fact);
+      if (!ctx.famousFrom) return own;
+      // A FAMOUS TRAP BY NAME (work-b29, QJ3Y #1/#124/#127): the club index
+      // holds nothing here; the famous lines do — the one the move steered
+      // clear of, or the road to one down the masters' moves.
+      const ff = ctx.famousFrom;
+      const mover = ff.fenBefore.split(' ')[1] === 'b' ? 'b' : 'w';
+      const roadsAt = (f: string): string[] => (masterMovesCachedSync(f) ?? []).map((m) => m.san);
+      const r = famousTrapRead({ fenBefore: ff.fenBefore, san: ff.san, mover, student: ctx.student, roads: roadsAt(ctx.fen), roadsAt });
+      if (!r || r.slipPlayed) return own;
+      // the club read said something already: the famous name is added only
+      // where the move steered clear of a famous line (a different board)
+      if (own && !/steers clear/.test(r.text)) return own;
+      const key = `famous-trap:${ctx.fen.split(' ')[0]}`;
+      const famous = fact({ key, claims: [key], text: r.text, proof: NO_PROOF.description, squares: r.squares, stakes: null, seat: 'student',
+        namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen, role: 'teach' });
+      return own ? [own, famous] : famous;
+    }),
     computer: 'knownSlip',
     kind: 'trap-ahead',
     phase: ANY,
@@ -7519,8 +7542,8 @@ export const BOARD_COMPUTERS = {
   desperadoMove: {
     // TWO PIECES HANGING: SELL THE ONE YOU CANNOT SAVE (desperado, Danya
     // 1Rejj): the engine's best move is a capture by one of two hanging pieces.
-    read: ({ words: w, bestUci }, fact) => safe(() => {
-      const d = desperadoAt(w.fenBefore, w.san, bestUci);
+    read: ({ words: w, bestUci, lines }, fact) => safe(() => {
+      const d = desperadoAt(w.fenBefore, w.san, bestUci, lines ?? []);
       if (!d) return null;
       return moveIdeaFact(fact, w, { kind: 'defence-idea', idea: 'rescue', weight: 66, text: desperadoLine(d, w.moverIsStudent !== false ? 'your' : 'their', w.fenBefore), squares: [d.from, d.to, ...(d.other ? [d.other.square] : [])], extraClaims: [`desperado:${d.from}${d.to}`] });
     }),
@@ -7672,14 +7695,14 @@ export const BOARD_COMPUTERS = {
     // first would have run into an answer that costs material or mates — read
     // off the engine's line after this move and its line where the follow-up
     // came first. Both seats; the lesson shows its line, so the moves are named.
-    read: ({ words: w, followFirst, line }, fact) => safe(() => {
+    read: ({ words: w, followFirst, line, ahead }, fact) => safe(() => {
       const seat = moveSeat(w);
-      const mo = moveOrder(w.fenBefore, w.san, followFirst.uci, line, followFirst.line, seat, true);
+      const mo = moveOrder(w.fenBefore, w.san, followFirst.uci, line, followFirst.line, seat, true, ahead === true);
       if (!mo) return null;
       const m = new Chess(w.fenBefore).move(w.san);
       const fenAfter = boardAfter(w.fenBefore, w.san) ?? w.fenBefore;
       const said = closeSentence(mo.text);
-      const key = `order:${m.from}${m.to}>${mo.followUp.uci}`;
+      const key = `order:${ahead ? 'ahead:' : ''}${m.from}${m.to}>${mo.followUp.uci}`;
       return fact({ key, claims: [key], text: said, squares: mo.squares.filter((s) => s !== m.from && s !== m.to).filter((s, k, a) => a.indexOf(s) === k),
         stakes: costStakes(mo.costCp), proof: squaresProof(said, mo.squares) ?? NO_PROOF.description, seat, namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter, altFen: w.fenBefore });
     }),
@@ -7746,6 +7769,29 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'evalReading',
     kind: 'eval',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  standingColour: {
+    // HIS FINER GRADE OF A STANDING (work-b29, games 31–34): crushing / firmly
+    // in the driver's seat / very pleasant / solid, under no duress — the
+    // engine's band split finer with two board reads (the attack on the king,
+    // nothing under fire). Its own computer: one computer, one job.
+    read: ({ words: w, student, after }, fact) => safe(() => {
+      const fenAfter = boardAfter(w.fenBefore, w.san);
+      if (!fenAfter || after.length === 0) return null;
+      const st = standingOf(fenAfter, after);
+      if (!st) return null;
+      const col = standingColourOf(fenAfter, st);
+      if (!col) return null;
+      const mine = sideToMove(w.fenBefore) === student;
+      const text = renderStandingColour({ tier: col.tier, favoursStudent: col.favours === null ? null : col.favours === student, attack: col.attack, calm: col.calm, over: col.over }, fenAfter);
+      const claim = `standing-colour:${col.tier}${col.attack ? ':attack' : ''}`;
+      return placedAs(fact({ key: `standing-colour~eval~40~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
+        seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null);
+    }),
+    computer: 'standingColour',
+    kind: 'quality',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },

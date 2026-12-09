@@ -288,6 +288,7 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   habitMoments: 'standing',
   evalWords: 'standing',
   engineJudgements: 'standing',
+  standingColour: 'standing',
   boardJudgements: 'standing',
   squareReads: 'weakness',
   compensation: 'standing',

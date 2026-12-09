@@ -43,6 +43,16 @@ with open(RP, 'a') as out:
             c.push(m)
         except Exception: continue
         if key(c.fen()) not in have: read(c.fen(), out); added += 1
+        # the other top lines' follow-ups, first
+        for ln in a['lines'][0:4]:
+            for k in (1, 3):
+                if len(ln['uci']) <= k: continue
+                try:
+                    d = chess.Board(f); m3 = chess.Move.from_uci(ln['uci'][k])
+                    if m3 in d.legal_moves:
+                        d.push(m3)
+                        if key(d.fen()) not in have: read(d.fen(), out); added += 1
+                except Exception: pass
         # the board ahead: best move X, then the mover's follow-up Y (pv[2]) first
         pv = a['lines'][0]['uci']
         if len(pv) >= 3:

@@ -19,6 +19,7 @@ import { Chess, type Square } from 'chess.js';
 import { evalBand, type EvalBand } from './evalBand';
 import { expectedScore, seatCp } from './winChance';
 import { materialBalance } from './pieceValues';
+import { hasMateThreat, mustDefendPieces } from './threatOut';
 import { tradeGifts, type TradeGift } from './tradeQuality';
 import { respectedMasterMove } from './masterPlayLookup';
 
@@ -93,6 +94,64 @@ export function standingOf(fen: string, lines: readonly EvalLine[]): Standing | 
   // (a pawn up at +7 is winning for another reason).
   const explains = edge > 0 && edge >= Math.abs(cp) / 100 - 1.5;
   return { cp, band, favours, materialEdge: explains ? edge : 0, endgame: queens === 0, mate: top.mate != null };
+}
+
+// ───────────────────────── the standing in his words ─────────────────────────
+
+/** HOW HE GRADES A STANDING (work-b29, games 31–34: "absolutely devastating",
+ *  "firmly in the driver's seat", "a very pleasant position", "solid", "no
+ *  immediate duress"): the engine's band split finer, with two board reads —
+ *  the favoured side's pieces on the other king's squares (the attack) and
+ *  whether anything of a side is under fire (calm). Read on demand from the
+ *  reads the standing already has. */
+export interface StandingColour {
+  favours: Side | null;
+  tier: 'crushing' | 'driver' | 'pleasant' | 'edge' | 'level';
+  attack: boolean;
+  /** The favoured side (both sides when level) has nothing to defend. */
+  calm: boolean;
+  over: boolean;
+}
+
+const COLOUR_CRUSHING = 350; const COLOUR_DRIVER = 250; const COLOUR_PLEASANT = 100; const COLOUR_EDGE = 40;
+
+function underFire(fen: string, side: Side): boolean {
+  return mustDefendPieces(fen, side).length > 0 || hasMateThreat(fen, side);
+}
+
+export function standingColourOf(fenAfter: string, st: Standing): StandingColour | null {
+  let c: Chess;
+  try { c = new Chess(fenAfter); } catch { return null; }
+  const abs = Math.abs(st.cp);
+  if (!st.favours || abs < COLOUR_EDGE) {
+    const calm = !underFire(fenAfter, 'w') && !underFire(fenAfter, 'b');
+    return calm ? { favours: null, tier: 'level', attack: false, calm, over: false } : null;
+  }
+  const f = st.favours; const foe: Side = f === 'w' ? 'b' : 'w';
+  const tier = st.mate || abs >= COLOUR_CRUSHING ? 'crushing' : abs >= COLOUR_DRIVER ? 'driver' : abs >= COLOUR_PLEASANT ? 'pleasant' : 'edge';
+  const king = c.board().flat().find((u) => u?.type === 'k' && u.color === foe)?.square;
+  let attack = false;
+  if (king) {
+    const ring: string[] = [];
+    // the ring around the king and the two ranks in front of it (its cover)
+    const fwd = foe === 'w' ? 1 : -1;
+    for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 2; dr += 1) {
+      const fl = king.charCodeAt(0) - 97 + df; const rk = Number(king[1]) - 1 + dr * fwd;
+      if (fl >= 0 && fl < 8 && rk >= 0 && rk < 8) ring.push(`${String.fromCharCode(97 + fl)}${rk + 1}`);
+    }
+    const hitters = new Set<string>();
+    let queen = false;
+    // pieces, and pawns already in the other half, count as attackers
+    for (const sq of ring) for (const a of c.attackers(sq as Parameters<Chess['attackers']>[0], f)) {
+      const u = c.get(a); if (!u || u.type === 'k') continue;
+      if (u.type === 'p' && (f === 'w' ? Number(a[1]) < 5 : Number(a[1]) > 4)) continue;
+      hitters.add(a); if (u.type === 'q') queen = true;
+    }
+    attack = queen && hitters.size >= 2;
+  }
+  const calm = !underFire(fenAfter, f);
+  if (tier === 'edge' && !calm) return null;
+  return { favours: f, tier, attack, calm, over: st.mate || abs >= 600 };
 }
 
 // ───────────────────────── decision weight ─────────────────────────

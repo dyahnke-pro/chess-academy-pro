@@ -481,7 +481,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
 
   // TWO PIECES HANGING: SELL THE ONE YOU CANNOT SAVE (desperado), and A CHECK
   // THAT GOES NOWHERE.
-  push(readBoardAll('desperadoMove', { words, bestUci: i.reads?.before[0]?.moves[0] ?? null }), 'desperado');
+  push(readBoardAll('desperadoMove', { words, bestUci: i.reads?.before[0]?.moves[0] ?? null, lines: i.reads?.before ?? [] }), 'desperado');
   push(readBoardAll('emptyCheckMove', { words, costCp: i.costCp, replyUci: i.reads?.after[0]?.moves[0] ?? null }), 'emptyCheck');
 
   // THE TRADES (Danya speedruns, S4): the even trade offered while ahead, the
@@ -630,6 +630,26 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   if (ff && xLine && i.moverIsStudent !== undefined) {
     for (const one of [ff, ...(i.reads?.followFirstAlts ?? [])]) {
       for (const f of readBoardAll('followUpFirst', { words, followFirst: one, line: xLine })) facts.push({ ...f, source: 'moveOrder', idea: 'order', weight: 70 });
+    }
+  }
+  // THE OTHER LINES' FOLLOW-UPS (work-b29): the same order read against the
+  // follow-up of each other top line after the move.
+  for (const more of i.reads?.followFirstMore ?? []) {
+    if (i.moverIsStudent === undefined || (ff && more.uci === ff.uci && more.line !== more.xLine)) continue;
+    for (const f of readBoardAll('followUpFirst', { words, followFirst: { uci: more.uci, line: more.line }, line: more.xLine })) facts.push({ ...f, source: 'moveOrder', idea: 'order', weight: 66 });
+  }
+  // THE ORDER ON THE BOARD AHEAD (work-b29, David 2026-12-09: "X before Y, and
+  // why the other order fails"): the side to move's best move before its
+  // follow-up in the same line, the follow-up played first read by the engine.
+  const nff = i.reads?.nextFollowFirst;
+  const next = i.reads?.after[0];
+  if (nff && next && next.moves.length >= 3 && i.moverIsStudent !== undefined) {
+    let bestSan: string | null = null;
+    try { bestSan = new Chess(fenAfter).move({ from: next.moves[0].slice(0, 2), to: next.moves[0].slice(2, 4), promotion: next.moves[0][4] }).san; } catch { bestSan = null; }
+    if (bestSan) {
+      const nextWords: MoveWords = { fenBefore: fenAfter, san: bestSan, moverIsStudent: !i.moverIsStudent, tense: i.tense, namesPlayedMove: true };
+      const xNext = { ...next, moves: next.moves.slice(1) };
+      for (const f of readBoardAll('followUpFirst', { words: nextWords, followFirst: nff, line: xNext, ahead: true })) facts.push({ ...f, namesStudentMove: false, source: 'moveOrder', idea: 'order', weight: 64 });
     }
   }
 
@@ -1321,6 +1341,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       push(readBoardAll('evalWords', { words, student, before: i.reads.before, after: i.reads.after, priorCostsCp: i.moverPriorCostsCp ?? null }), 'evalRead');
       // HIS PLAIN JUDGEMENTS (`engineJudgements`, Builder b19): their own computer.
       push(readBoardAll('engineJudgements', { words, student, before: i.reads.before, after: i.reads.after }), 'evalRead');
+      push(readBoardAll('standingColour', { words, student, after: i.reads.after }), 'evalRead');
       // HIS RULES OF THUMB, TRIGGERED (`habitMoments`, Danya gold): material
       // just won, the grab, a threat over-valued, the centre locked or opened,
       // a piece moved twice, the assets and the won ending's order.
@@ -1610,6 +1631,16 @@ const LESSON_MOVE_READS: ReadonlyArray<{ idea: IdeaKind; seat: 'opponent' | 'stu
   // The geometry a move leaves (an overload, a line through two pieces), read
   // as Review reads it after either seat's move, on the engine's line after it.
   { idea: 'tactic', seat: 'student', standing: true, read: (fen, i, student) => readBoardAll('tacticGeometry', { fen, me: student, pv: i.reads?.after[0]?.moves ?? [], register: 'live' }) },
+  // The student's own move read as the first move of its own line (OMpu #312:
+  // d7 draws the knight off h7, then h4 goes after the other guard), on the
+  // engine's line after it.
+  { idea: 'tactic', seat: 'student', standing: false, read: (_f, i, student) => {
+    const after = i.reads?.after[0]?.moves ?? [];
+    if (after.length < 2) return [];
+    let uci: string | null = null;
+    try { const c = new Chess(i.fenBefore); if (c.turn() !== student) return []; const m = c.move(i.san); uci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return []; }
+    return readBoardAll('tacticGeometry', { fen: i.fenBefore, me: student, pv: [uci, ...after], register: 'live' });
+  } },
   { idea: 'tactic', seat: 'opponent', standing: true, read: (fen, i, student) => readBoardAll('tacticGeometry', { fen, me: student, pv: i.reads?.after[0]?.moves ?? [], lastOpponentMove: { fenBefore: i.fenBefore, san: i.san }, register: 'live' }) },
 ];
 
@@ -1929,7 +1960,7 @@ export function knownSlipReads(r: { fenBefore: string; fenAfter: string; san: st
   const told = r.told;
   const played = r.graded?.sound ? [] : readBoardAll('knownSlip', { fen: r.fenBefore, gems: knownSlipsAt(r.index, r.fenBefore), played: r.san, student: r.student, verdictPunish: r.graded?.punish ?? null, saidNext: null, told });
   if (played.length > 0) return played;
-  return readBoardAll('trapAhead', { fen: r.fenAfter, gems: knownSlipsAt(r.index, r.fenAfter), played: r.next, student: r.student, verdictPunish: null, saidNext: r.graded?.nextAlt ?? null, told });
+  return readBoardAll('trapAhead', { fen: r.fenAfter, gems: knownSlipsAt(r.index, r.fenAfter), played: r.next, student: r.student, verdictPunish: null, saidNext: r.graded?.nextAlt ?? null, told, famousFrom: { fenBefore: r.fenBefore, san: r.san } });
 }
 
 function sideOf(fen: string): 'w' | 'b' {

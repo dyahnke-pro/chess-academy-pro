@@ -379,7 +379,40 @@ export function decoyDeflection(ctx: GeometryContext): GeometryRead | null {
       `${first} was the way: once their ${NAME[r.piece]} took on ${s}, it no longer guarded ${m2.to}, and ${landed}.`);
     return { act: 'deflection', text, namesMove: true, idea: 'One of their pieces is doing a job — make it take something, and the job goes undone.', squares: [m1.to, r.from, m2.to], proof: lineProofHere, stakes: { points: gain, plies: 3 }, motif: 'deflection', claim: `geo:deflection:${r.from}${m2.to}` };
   }
+  // THE SECOND GUARD (work-b29, OMpu #310/#312: d7 pulls the knight off h7, then
+  // h4 hits the other guard): the capture took the piece off a square by
+  // their king that you hit, and the move after hits the one guard left there.
+  const king = pieces(afterR).find((p) => p.color === them && p.type === 'k');
+  if (king) {
+    for (const z of kingRing(king.square)) {
+      if (z === m2.to || z === s) continue;
+      if (!afterM1.attackers(z, them).includes(r.from) || afterR.attackers(z, them).includes(s)) continue;
+      if (!afterR.attackers(z, ctx.me).some((q) => afterR.get(q)?.type !== 'k')) continue;
+      const left = afterR.attackers(z, them).filter((q) => afterR.get(q)?.type !== 'k');
+      if (left.length !== 1) continue;
+      const g = left[0]; const gp = afterR.get(g);
+      if (!gp) continue;
+      const hit = m2.to === g || c.attackers(g, ctx.me).includes(m2.to);
+      if (!hit) continue;
+      const text = tense(ctx,
+        `${first}: once their ${NAME[r.piece]} takes on ${s}, it no longer guards ${z}. Then ${second} goes after the other guard of ${z}, the ${NAME[gp.type]} on ${g}.`,
+        `${first} was the way: once their ${NAME[r.piece]} took on ${s}, it no longer guarded ${z}. Then ${second} would have gone after the other guard of ${z}, the ${NAME[gp.type]} on ${g}.`);
+      return { act: 'deflection', text, namesMove: true, idea: 'When two pieces guard one square, draw off the first, then go after the second.', squares: [m1.to, r.from, z, g, m2.to], proof: lineProofHere, stakes: { points: gain, plies: 3 }, motif: 'deflection', claim: `geo:deflection2:${r.from}${z}${g}` };
+    }
+  }
   return null;
+}
+
+/** The squares beside a king. */
+function kingRing(k: Square): Square[] {
+  const f = k.charCodeAt(0); const r = Number(k[1]); const out: Square[] = [];
+  for (const df of [-1, 0, 1]) for (const dr of [-1, 0, 1]) {
+    if (!df && !dr) continue;
+    const ff = f + df; const rr = r + dr;
+    if (ff < 97 || ff > 104 || rr < 1 || rr > 8) continue;
+    out.push(`${String.fromCharCode(ff)}${rr}` as Square);
+  }
+  return out;
 }
 
 // ── 6. THE DISCOVERY AUDIT ────────────────────────────────────────────────────

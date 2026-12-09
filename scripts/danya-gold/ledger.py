@@ -14,7 +14,8 @@ for f in glob.glob(f'{ROOT}/scripts/danya-gold/fires-*.json'):
 # PROOF OF BUILT (David 2026-12-09): a fire row is BUILT only when (1) the fires check saw it fire
 # (audit-reports/danya-fires-proof.jsonl holds what the computer actually said) AND (2) a labeller read
 # that text against his idea and said it is the whole idea (audit-reports/danya-verify-*.json, label
-# 'full'). A word-grader 'match' is never proof (it is fully right only 30-74% of the time).
+# 'full') and (3) the Review composer SAYS it on that board (proof spokenReview, David 2026-12-09:
+# "In the position the computer was made from, it needs to be 100% said"). A word-grader 'match' is never proof (it is fully right only 30-74% of the time).
 proof = {}
 pp = f'{ROOT}/audit-reports/danya-fires-proof.jsonl'
 if os.path.exists(pp):
@@ -58,7 +59,9 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
         if rows.get(i):
             if 'fire' in rows[i]:
                 if i not in proof: st = 'OPEN (built: never seen firing)'
-                elif verify.get(i) == 'full': st = 'built (fires, verified whole)'
+                elif 'spokenReview' not in proof[i]: st = 'OPEN (built: not yet checked spoken on its board)'
+                elif not proof[i]['spokenReview']: st = 'OPEN (built: fires but the composer does not say it)'
+                elif verify.get(i) == 'full': st = 'built (said on its board, verified whole)'
                 elif verify.get(i, '').startswith('partial'): st = 'OPEN (built: says only part)'
                 elif verify.get(i) == 'none': st = 'OPEN (built: says something else)'
                 else: st = 'OPEN (built: not yet verified)'
