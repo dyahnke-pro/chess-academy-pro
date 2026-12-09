@@ -25,7 +25,7 @@ it.runIf(process.env.DANYA_GRADE === '1')('read every gold idea on its board', (
     if (n % sn !== si || done.has(k)) return;
     const [fen, san] = k.split('|');
     let rec: object;
-    try { rec = { id: k, fen, san, facts: factsOn(fen, san, seat.get(k)!, { video: video.get(k) ?? null }).map((x) => ({ computer: x.computer, text: x.text, kind: (x as { kind?: string }).kind ?? null })) }; }
+    try { rec = { id: k, fen, san, facts: factsOn(fen, san, seat.get(k)!, { video: video.get(k) ?? null }).map((x) => ({ computer: x.computer, text: x.text, kind: (x as { kind?: string }).kind ?? null, claims: (x as { claims?: readonly string[] }).claims ?? [] })) }; }
     catch (e) { rec = { id: k, fen, san, err: String(e).slice(0, 200) }; }
     appendFileSync(OUT, JSON.stringify(rec) + '\n');
   });
