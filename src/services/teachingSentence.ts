@@ -5686,13 +5686,32 @@ export function renderTradeAheadRookJoins(subject: string, you: boolean, why: st
 // ───────────── THE HOLES A PAWN LEFT (`findPawnLeftHoles`, read by the
 // colour-complex computer): his "…b6 weakened the light squares, where the
 // light bishop presses".
-export function renderPawnLeftHoles(h: { side: 'w' | 'b'; file: string; home: string; complex: 'light' | 'dark'; squares: readonly string[]; bishop: string }, student: 'w' | 'b', stem: number): string {
+export function renderPawnLeftHoles(h: { side: 'w' | 'b'; file: string; home: string; complex: 'light' | 'dark'; squares: readonly string[]; bishop: string | null; fix?: { from: string; route: readonly string[] } }, student: 'w' | 'b', stem: number): string {
   const owner = h.side === student ? 'your' : 'their';
   const Owner = h.side === student ? 'Your' : 'Their';
   const bOwner = h.side === student ? 'their' : 'your';
   const [a, b] = h.squares;
+  if (h.fix) {
+    const moves = h.fix.route.map((sq) => `${h.side === 'b' ? '…' : ''}B${sq}`);
+    return rotateStem([
+      `${Owner} ${h.file}-pawn has left ${h.home}, so ${a} and ${b} are ${h.complex}-square holes. The fianchetto fixes that: ${andList(moves)} put ${owner} bishop on ${h.home}, covering both.`,
+      `With ${owner} ${h.file}-pawn off ${h.home}, ${a} and ${b} are holes; a fianchetto covers them: ${andList(moves)} bring ${owner} bishop from ${h.fix.from} to ${h.home}.`,
+    ], stem);
+  }
   return rotateStem([
     `${Owner} ${h.file}-pawn has left ${h.home}: ${a} and ${b} are ${h.complex}-square holes no pawn of ${owner === 'your' ? 'yours' : 'theirs'} can cover, and ${bOwner} bishop on ${h.bishop} bears on them.`,
     `With ${owner} ${h.file}-pawn off ${h.home}, ${a} and ${b} are ${h.complex}-square holes, and ${bOwner} bishop on ${h.bishop} presses on them.`,
+  ], stem);
+}
+
+/** THE LEVER THAT IS SHUT (`breakReady.leversShut`): the two-square push
+ *  lands where the two pawns it would strike both cover it. */
+export function renderLeverShut(l: { side: 'w' | 'b'; pawn: string; square: string; by: readonly string[] }, student: 'w' | 'b', stem: number): string {
+  const mine = l.side === student;
+  const push = `${l.side === 'b' ? '…' : ''}${l.square[0]}${l.square[1]}`;
+  const foe = mine ? 'their' : 'your';
+  return rotateStem([
+    `${push} is no break for ${mine ? 'you' : 'them'}: ${foe} pawns on ${l.by[0]} and ${l.by[1]} both cover ${l.square}.`,
+    `${mine ? 'Your' : 'Their'} ${l.pawn[0]}-pawn has no lever on ${l.square}: ${foe} pawns on ${l.by[0]} and ${l.by[1]} both cover it.`,
   ], stem);
 }

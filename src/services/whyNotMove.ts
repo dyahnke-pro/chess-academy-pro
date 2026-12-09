@@ -1060,6 +1060,7 @@ function homeSquares(fen: string): Array<{ m: Move; reason: WhyNotReason }> {
   const moves = b.moves({ verbose: true });
   const homeMinors = b.board().flat().filter((p) => p && p.color === me && (p.type === 'n' || p.type === 'b') && p.square[1] === home) as Array<{ square: Square; type: PieceSymbol }>;
   for (const pc of homeMinors) {
+    if (pc.type !== 'b') continue; // the bishop's diagonal is the choice he weighs; a knight's squares are its own read
     const devs = moves.filter((m) => m.from === pc.square && !m.captured);
     if (devs.length < 2) continue;
     const named: Array<{ to: string; why: 'covered' | 'blocks' | 'hit'; by: { piece: string; square: string } | null; move: string | null }> = [];
@@ -1088,7 +1089,16 @@ function homeSquares(fen: string): Array<{ m: Move; reason: WhyNotReason }> {
       const mine = (sq: string): boolean => (me === 'w' ? Number(sq[1]) <= 4 : Number(sq[1]) >= 5);
       const hit = (theirs?.moves({ verbose: true }) ?? []).filter((x) => (x.piece === 'n' || x.piece === 'b') && !x.captured && ((): boolean => {
         const c = new Chess(theirs!.fen()); c.move(x.san);
-        return c.attackers(m.to as Square, them).includes(x.to) && legalSeeGainFor(c.fen(), x.to, me) <= 0;
+        if (!c.attackers(m.to as Square, them).includes(x.to) || legalSeeGainFor(c.fen(), x.to, me) > 0) return false;
+        // …and taking on the square leaves only a pawn to take back (the
+        // trade that damages the pawns: …Ng4xe3, fxe3).
+        const t = new Chess(c.fen()); const tf = t.fen().split(' '); tf[1] = them; tf[3] = '-';
+        let tt: Chess; try { tt = new Chess(tf.join(' ')); } catch { return false; }
+        const take = tt.moves({ verbose: true }).find((y) => y.from === x.to && y.to === m.to);
+        if (!take) return false;
+        tt.move(take.san);
+        const backs = tt.moves({ verbose: true }).filter((y) => y.to === m.to && y.captured);
+        return backs.length > 0 && backs.every((y) => y.piece === 'p');
       })()).sort((x, y) => Number(mine(y.to)) - Number(mine(x.to)) || near(x.to) - near(y.to))[0];
       if (hit) { named.push({ to: m.to, why: 'hit', by: { piece: name(hit.piece), square: hit.to }, move: dotted(hit.san, them) }); first ??= m; continue; }
       allFail = false; break;

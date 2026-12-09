@@ -1061,7 +1061,11 @@ export function findColorComplexWeakness(fen: string): ColorComplexWeakness[] {
  *  construction — and the other side's bishop of that colour already bears on
  *  one of them. Read with that side's own bishop still on the board (the
  *  colour complex, `findColorComplexWeakness`, owns the case where it is gone). */
-export interface PawnLeftHoles { side: Color; file: string; home: Square; complex: 'light' | 'dark'; squares: Square[]; bishop: Square }
+export interface PawnLeftHoles { side: Color; file: string; home: Square; complex: 'light' | 'dark'; squares: Square[]; bishop: Square | null;
+  /** Their bishop does not bear on them yet, but the side's own bishop of
+   *  that colour reaches the pawn's home square — the fianchetto that covers
+   *  both (his "the fianchetto would solve the kingside weaknesses"). */
+  fix?: { from: Square; route: Square[] } }
 export function findPawnLeftHoles(fen: string): PawnLeftHoles[] {
   let chess: Chess;
   try { chess = new Chess(fen); } catch { return []; }
@@ -1084,11 +1088,34 @@ export function findPawnLeftHoles(fen: string): PawnLeftHoles[] {
       if (!sqs.every((x) => sideHoles.has(x))) continue;
       const complex = squareColor(sqs[0]);
       const bishop = chess.board().flat().find((c) => c && c.color === enemy && c.type === 'b' && squareColor(c.square) === complex && sqs.some((x) => chess.attackers(x, enemy).includes(c.square)));
-      if (!bishop) continue;
-      out.push({ side, file: f, home, complex, squares: sqs, bishop: bishop.square });
+      if (bishop) { out.push({ side, file: f, home, complex, squares: sqs, bishop: bishop.square }); continue; }
+      // The fianchetto that covers both: a b- or g-pawn's home, the side's own
+      // bishop of that colour one or two quiet moves from it, the home empty.
+      if ((f !== 'b' && f !== 'g') || chess.get(home)) continue;
+      const fix = fianchettoRoute(fen, side, home, complex);
+      if (fix) out.push({ side, file: f, home, complex, squares: sqs, bishop: null, fix });
     }
   }
   return out;
+}
+
+/** The quiet road (one or two moves) for `side`'s bishop of `complex` to
+ *  `home`: the bishop's square and the squares it stops on. */
+function fianchettoRoute(fen: string, side: Color, home: Square, complex: 'light' | 'dark'): { from: Square; route: Square[] } | null {
+  const start = asIfToMove(fen, side) ?? forceTurn(fen, side);
+  let c: Chess;
+  try { c = new Chess(start); } catch { return null; }
+  const b = c.board().flat().find((x) => x && x.color === side && x.type === 'b' && squareColor(x.square) === complex);
+  if (!b) return null;
+  const first = c.moves({ square: b.square, verbose: true }).filter((m) => !m.captured);
+  if (first.some((m) => m.to === home)) return { from: b.square, route: [home] };
+  for (const m of first) {
+    const d = new Chess(c.fen()); d.move(m.san);
+    let e: Chess;
+    try { e = new Chess(forceTurn(d.fen(), side)); } catch { continue; }
+    if (e.moves({ square: m.to, verbose: true }).some((x) => x.to === home && !x.captured) && legalSeeGainFor(d.fen(), m.to, side === 'w' ? 'b' : 'w') <= 0) return { from: b.square, route: [m.to, home] };
+  }
+  return null;
 }
 
 interface MinorityAttack {
