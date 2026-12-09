@@ -524,5 +524,44 @@
   "computer": "habitMoments",
   "claim": "dxc5 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#148",
+  "round": "r1",
+  "idea": "...Nf8 loses to Nd6+",
+  "fen": "4k3/ppqnnNrp/2p1Q1p1/4P3/1P6/2PB1R2/P5P1/7K b - - 0 30",
+  "readFen": "4k3/ppqnnNrp/2p1Q1p1/4P3/1P6/2PB1R2/P5P1/7K b - - 0 30",
+  "san": "Nf8",
+  "student": "w",
+  "computer": "allowedClause",
+  "claim": "It lets you play Nd6+, winning a queen for a knight.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#156",
+  "round": "r1",
+  "idea": "Rd7 allows ...Qc1+ checks; Qxd7 gives none and ends it",
+  "fen": "5k2/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/Pq4P1/3R3K w - - 5 35",
+  "readFen": "5k2/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/Pq4P1/3R3K w - - 5 35",
+  "san": "Rxd7",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Rxd7 walks into …Qc1+, which forks your king on h1 and your pawn on c3.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "2Mys0GRUgM4",
+  "id": "2Mys0GRUgM4#98",
+  "round": "r1",
+  "idea": "Black's ...Be3 is a good, active move",
+  "fen": "1r1r2k1/5p1p/1q4p1/p5b1/2PpP3/P2B1P2/1PQ1N1PP/1K1R3R b - - 5 22",
+  "readFen": "1r1r2k1/5p1p/1q4p1/p5b1/2PpP3/P2B1P2/1PQ1N1PP/1K1R3R b - - 5 22",
+  "san": "Be3",
+  "student": "w",
+  "computer": "outOfReach",
+  "claim": "Their bishop settles on e3, where no pawn of yours can kick it. On g5, f4 would have chased it.",
+  "note": "said (spokenOn) on its own board"
  }
 ]
