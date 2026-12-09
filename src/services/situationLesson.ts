@@ -24,6 +24,7 @@
 // reads it imports.
 import { kingOnlyGuards } from './guardThinned';
 import { safeSquaresOf } from './trappedPiece';
+import { guardCaptureOn } from './guardRemoval';
 import { queenVsSeventh } from './queenVsPawn';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
@@ -2408,35 +2409,9 @@ function guardOffLesson(fenBefore: string, san: string): SituationLesson | null 
 }
 
 function guardOffOn(fenBefore: string, played: { from: string; to: string } | null, event: 'option' | 'next'): SituationLesson | null {
-  const pre = new Chess(fenBefore);
-  const mover = pre.turn(); const foe = other(mover);
-  for (const x of pre.moves({ verbose: true })) {
-    if (!x.captured || x.captured === 'p' || x.piece === 'k') continue;
-    if (played && x.from === played.from && x.to === played.to) continue;
-    const guard: PieceAt = { square: x.to as Square, piece: x.captured };
-    // the targets this guard holds: a unit of theirs it guards, hit by the mover, not outnumbered now
-    for (const t of pieces(pre, foe)) {
-      if (t.piece === 'k' || t.square === x.to) continue;
-      if (!pre.attackers(t.square, foe).includes(x.to as Square)) continue;
-      const a0 = layeredAttackers(pre, t.square, mover).filter((u) => u.piece !== 'k').length;
-      const d0 = layeredAttackers(pre, t.square, foe).length;
-      if (a0 === 0) continue;
-      const b = new Chess(fenBefore); b.move(x.san);
-      // their cheapest recapture on the guard's square, if any
-      const re = b.moves({ verbose: true }).filter((r) => r.to === x.to && r.captured).sort((p, q) => (MATERIAL_VALUE[p.piece] ?? 0) - (MATERIAL_VALUE[q.piece] ?? 0))[0];
-      if (re) b.move(re.san);
-      else { const ps = sideToMoveAs(b.fen(), mover); if (!ps) continue; b.load(ps); }
-      if (b.turn() !== mover) continue;
-      const a1 = layeredAttackers(b, t.square, mover).filter((u) => u.piece !== 'k');
-      const d1 = layeredAttackers(b, t.square, foe);
-      if (a1.length <= d1.length || a1.length - d1.length <= a0 - d0) continue;
-      if (legalSeeGainFor(b.fen(), t.square, mover) <= 0) continue;
-      const nx = b.moves({ verbose: true }).filter((r) => r.to === t.square && r.captured).sort((p, q) => (MATERIAL_VALUE[p.piece] ?? 0) - (MATERIAL_VALUE[q.piece] ?? 0))[0];
-      if (!nx) continue;
-      return { id: 'guard-off', event, owner: mover, take: x.san, from: x.from as Square, guard, target: t, retake: re ? re.san : null, next: nx.san, nextFrom: nx.from as Square, attackers: a1.length, defenders: d1.length, gainPawns: (re ? 0 : (MATERIAL_VALUE[x.captured] ?? 0)) + legalSeeGainFor(b.fen(), t.square, mover) };
-    }
-  }
-  return null;
+  // The read is guardRemoval's (`guardCaptureOn`); the lesson words it.
+  const x = guardCaptureOn(fenBefore, played);
+  return x ? { id: 'guard-off', event, ...x } : null;
 }
 
 export function situationLessons(fenBefore: string, san: string, history: readonly string[] = []): SituationLesson[] {

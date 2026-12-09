@@ -27,6 +27,7 @@
 //    pawn is moveStops' own read.)
 //
 // Pure: chess.js and the reads it imports.
+import { guardChasedBy, guardTakenBy } from './guardRemoval';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { sideToMoveAs, checkThenMateAgainst } from './threatOut';
 import { legalSeeGainFor } from './positionReadingService';
@@ -664,7 +665,6 @@ function castledTrickLesson(c: Chess): BoardIdeaLesson | null {
   return null;
 }
 
-const VAL: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 const MINOR_HOMES: Record<Color, Record<'n' | 'b', Square[]>> = { w: { n: ['b1', 'g1'], b: ['c1', 'f1'] }, b: { n: ['b8', 'g8'], b: ['c8', 'f8'] } };
 /** A knight's natural first square from each home (the move that put it in the way). */
 const KNIGHT_FIRST: Record<string, Square> = { b1: 'c3', g1: 'f3', b8: 'c6', g8: 'f6' };
@@ -736,59 +736,16 @@ function underpromoteMateLesson(fenBefore: string, san: string, c: Chess): Board
   return { id: 'underpromote-mate', event: 'played', owner: m.color, piece: m.promotion as PieceSymbol, square: m.to as Square, queenToo: !!qm && q.isCheckmate() };
 }
 
-function dislodgeGuardLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
-  const before = new Chess(fenBefore);
-  const m = before.move(san);
-  if (!m) return null;
-  const owner = m.color; const foe = other(owner);
-  const b0 = new Chess(fenBefore);
-  for (const y of pieces(b0, foe)) {
-    if (y.piece === 'k' || y.piece === 'p') continue;
-    const guards = b0.attackers(y.square, foe);
-    if (guards.length !== 1 || !b0.attackers(y.square, owner).length) continue;
-    if (legalSeeGainFor(fenBefore, y.square, owner) > 0) continue;            // not already winnable
-    const g = guards[0];
-    if (!c.attackers(g, owner).includes(m.to as Square)) continue;              // the move hits the guard
-    const replies = c.moves({ verbose: true });
-    if (!replies.length) continue;
-    let all = true; let take = '';
-    for (const r of replies) {
-      const d = new Chess(c.fen()); d.move(r.san);
-      const at = d.get(y.square);
-      if (!at || at.color !== foe || legalSeeGainFor(d.fen(), y.square, owner) < 2) { all = false; break; }
-      if (!take) { const t = d.moves({ verbose: true }).filter((x) => x.to === y.square).sort((a, z) => VAL[a.piece] - VAL[z.piece])[0]; if (t) take = t.san; }
-    }
-    if (!all || !take) continue;
-    const gp = b0.get(g)!;
-    return { id: 'dislodge-guard', event: 'played', owner, guard: { square: g, piece: gp.type }, target: { square: y.square, piece: y.piece }, take };
-  }
-  return null;
+function dislodgeGuardLesson(fenBefore: string, san: string, _c: Chess): BoardIdeaLesson | null {
+  // The read is guardRemoval's (`guardChasedBy`); the lesson words it.
+  const x = guardChasedBy(fenBefore, san);
+  return x ? { id: 'dislodge-guard', event: 'played', owner: x.owner, guard: x.guard, target: x.target, take: x.take } : null;
 }
 
 function removesDefenderLesson(fenBefore: string, san: string): BoardIdeaLesson | null {
-  const before = new Chess(fenBefore);
-  const m = before.move(san);
-  if (!m || !m.captured || m.captured === 'p') return null;
-  const owner = m.color; const foe = other(owner);
-  const b0 = new Chess(fenBefore);
-  for (const y of pieces(b0, foe)) {
-    if (y.piece === 'k' || y.square === m.to) continue;
-    if (!b0.attackers(y.square, foe).includes(m.to as Square)) continue;       // the captured unit guarded it
-    if (!b0.attackers(y.square, owner).length) continue;                       // and the mover already hits it
-    if (legalSeeGainFor(fenBefore, y.square, owner) > 0) continue;              // it was safe before
-    // the reply: their best recapture on the square (or none)
-    const after = new Chess(before.fen());
-    const recs = after.moves({ verbose: true }).filter((r) => r.to === m.to && r.captured);
-    let rec: string | null = null; let board = after;
-    if (recs.length) {
-      const r = recs.sort((x, z) => VAL[x.piece] - VAL[z.piece])[0];
-      const d = new Chess(after.fen()); d.move(r.san); rec = r.san; board = d;
-      if (board.attackers(y.square, foe).includes(r.to as Square)) continue;  // the recapturer takes over the guard
-    }
-    if (legalSeeGainFor(board.fen(), y.square, owner) <= 0) continue;
-    return { id: 'removes-defender', event: 'played', owner, guard: { square: m.to as Square, piece: m.captured }, target: { square: y.square, piece: y.piece }, recapture: rec };
-  }
-  return null;
+  // The read is guardRemoval's (`guardTakenBy`); the lesson words it.
+  const x = guardTakenBy(fenBefore, san);
+  return x ? { id: 'removes-defender', event: 'played', owner: x.owner, guard: x.guard, target: x.target, recapture: x.recapture } : null;
 }
 
 function givesUpSquareLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
