@@ -127,7 +127,9 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard, renderReplyPushStopped, renderPinnedCannotTake } from './teachingSentence';
+import { pinnedCannotTake } from './pinnedCannotTake';
+import { replyPushStopped } from './replyPushStopped';
 import { kingAloneGuard } from './kingAloneGuard';
 import { boxedPiece } from './boxedPiece';
 import { checkFirst } from './checkFirst';
@@ -1317,6 +1319,10 @@ export interface BoardContexts {
   rookPasserPath: { words: MoveWords; student: Color };
   /** THE MOVE THAT TAKES AWAY CASTLING (`castleDenied`). */
   castleDeniedRead: { words: MoveWords; student: Color };
+  /** THE PINNED PIECE THAT CANNOT TAKE (`pinnedCannotTake`). */
+  pinnedCannotTakeRead: { words: MoveWords; student: Color };
+  /** THE PAWN PUSH THE MOVE STOPS (`replyPushStopped`). */
+  replyPushStoppedRead: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; passBefore: readonly AnalysisLine[] };
   /** THE GUARD THE MOVE TAKES AWAY, LEAVING ONLY THE KING (`kingAloneGuard`). */
   kingAloneGuardRead: { words: MoveWords; student: Color };
   /** THE PIECE A PAWN BOXES IN (`boxedPiece`). */
@@ -7573,6 +7579,34 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'kingAloneGuard',
     kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  replyPushStoppedRead: {
+    // THE PAWN PUSH THE MOVE STOPS (danya b3 match): a quiet push of theirs
+    // that the engine's other lines play, safe before, losing after.
+    read: ({ words: w, student, before, passBefore }, fact) => safe(() => {
+      const x = replyPushStopped(w.fenBefore, w.san, before, passBefore);
+      if (!x) return null;
+      const text = renderReplyPushStopped(x, student);
+      return moveIdeaFact(fact, w, { kind: 'stop', idea: 'prevent', weight: 66, text, alsoText: text, squares: [x.to], extraClaims: [`push-hold:${x.to}`, `stops:${x.push}`] });
+    }),
+    computer: 'replyPushStopped',
+    kind: 'stop',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  pinnedCannotTakeRead: {
+    // THE PINNED PIECE THAT CANNOT TAKE (danya b3 match): the moved unit is
+    // attacked only by a piece pinned to its king — the pin is why it works.
+    read: ({ words: w, student }, fact) => safe(() => {
+      const x = pinnedCannotTake(w.fenBefore, w.san);
+      if (!x) return null;
+      const text = renderPinnedCannotTake(x, student);
+      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'tactic', weight: 64, text, alsoText: text, squares: [x.to, x.pinned, x.pinner, x.king], extraClaims: [`pinned-cannot-take:${x.pinned}`] });
+    }),
+    computer: 'pinnedCannotTake',
+    kind: 'plan-line',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },
