@@ -708,5 +708,38 @@
   "computer": "situationLesson",
   "claim": "Moving the queenside pawns this early can backfire in a big way",
   "note": "Board-none queue (weakness): read on its pair r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10 / Qb3."
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#305",
+  "idea": "The deflection idea is right.",
+  "fen": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
+  "san": "Bg5",
+  "student": "w",
+  "computer": "moveOrder",
+  "claim": "Bxh7+ first: it removes their knight on h7",
+  "note": "Board-none queue (tactic-found): read on its pair 2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18 / Bg5."
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#311",
+  "idea": "Hitting the knight removes its ability to come back to h7.",
+  "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+  "san": "d7",
+  "student": "w",
+  "computer": "geometryReads",
+  "claim": "once their knight takes on d7, it no longer guards h7",
+  "note": "Board-none queue (plan): read on its pair 2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20 / d7."
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#314",
+  "idea": "Distracting the knight no longer works.",
+  "fen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+  "san": "Nxg5",
+  "student": "w",
+  "computer": "moveIntent",
+  "claim": "it rules out your bishop taking their knight on h7, with check",
+  "note": "Board-none queue (why-not-move): read on its pair 2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19 / Nxg5."
  }
 ]
