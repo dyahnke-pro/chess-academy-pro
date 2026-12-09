@@ -47,6 +47,10 @@ export type BoardIdeaLesson =
    *  guard first) or available (the side to move has that order in front of it). */
   | { id: 'unmask-bishop'; event: 'played' | 'available' | 'when-free'; owner: Color; pawn: Square; push: Square; bishop: Square; sees: Square[]; king: Square; blocker: IdeaPiece | null }
   | { id: 'kick-route'; event: 'played'; owner: Color; pawn: Square; knight: Square; via: Square; reaches: Square[]; king: Square }
+  /** One side's pieces much more passive than the other's (legal piece moves, knights to queens), with the
+   *  passive side's stuck pieces named and, when three or more of them sit together on their back two ranks,
+   *  said to be clumped (OMpu #75/#234, QVw8 #181). */
+  | { id: 'passive-side'; event: 'stands'; owner: Color; stuck: IdeaPiece[]; clumped: boolean; theirMoves: number; ownMoves: number }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
   | { id: 'stop-push'; event: 'played'; owner: Color; pawn: Square; stops: string; enemy: Square; target: Square; threatened: IdeaPiece };
@@ -480,6 +484,34 @@ function kickRouteLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLes
   return { id: 'kick-route', event: 'played', owner, pawn: m.to as Square, knight: hit, via: best.via, reaches: best.reaches, king };
 }
 
+// ── passive-side ──
+
+/** `col`'s pieces (knights to queens) and how many legal moves each has. */
+function mobility(c: Chess, col: Color): Array<{ p: IdeaPiece; moves: number }> | null {
+  const x = col === c.turn() ? c : asSide(c.fen(), col);
+  if (!x) return null;
+  const count = new Map<string, number>();
+  for (const m of x.moves({ verbose: true })) if ('nbrq'.includes(m.piece)) count.set(m.from, (count.get(m.from) ?? 0) + 1);
+  return pieces(x, col).filter((p) => 'nbrq'.includes(p.piece)).map((p) => ({ p, moves: count.get(p.square) ?? 0 }));
+}
+
+function passiveSideLesson(c: Chess): BoardIdeaLesson | null {
+  if (fullMove(c.fen()) < 8 || !hasQueen(c, 'w') || !hasQueen(c, 'b') || c.inCheck()) return null;
+  const w = mobility(c, 'w'); const b = mobility(c, 'b');
+  if (!w || !b) return null;
+  const sum = (a: Array<{ moves: number }>): number => a.reduce((t, x) => t + x.moves, 0);
+  const [mw, mb] = [sum(w), sum(b)];
+  const passive: Color | null = mw >= 1.35 * mb && mw - mb >= 9 ? 'b' : mb >= 1.35 * mw && mb - mw >= 9 ? 'w' : null;
+  if (!passive) return null;
+  const mine = passive === 'w' ? w : b;
+  const stuck = mine.filter((x) => x.p.piece !== 'q' && x.moves <= 2).map((x) => x.p);
+  if (!stuck.length) return null;
+  const back = stuck.filter((p) => relRank(passive, p.square) <= 1);
+  const files = back.map((p) => fileOf(p.square));
+  const clumped = back.length >= 3 && Math.max(...files) - Math.min(...files) <= 4;
+  return { id: 'passive-side', event: 'stands', owner: passive, stuck, clumped, theirMoves: passive === 'w' ? mb : mw, ownMoves: passive === 'w' ? mw : mb };
+}
+
 /** Every board-idea lesson the board after `san` teaches. */
 export function boardIdeaLessons(fenBefore: string, san: string, c: Chess): BoardIdeaLesson[] {
   const out: BoardIdeaLesson[] = [];
@@ -493,6 +525,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess): Boar
   add(guard(() => guardFirstLesson(fenBefore, san, c)));
   add(guard(() => unmaskBishopLesson(fenBefore, san, c)));
   add(guard(() => kickRouteLesson(fenBefore, san, c)));
+  add(guard(() => passiveSideLesson(c)));
   return out;
 }
 
@@ -505,6 +538,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'h-pawn-sac': return [l.pawn, l.guard, l.bishop, l.queen, l.king, ...l.via, ...l.cover.map((p) => p.piece.square)];
     case 'stop-push': return [l.pawn, l.target, l.enemy, l.threatened.square];
     case 'guard-first': return [l.guard.square, l.square];
+    case 'passive-side': return l.stuck.map((p) => p.square);
     case 'kick-route': return [l.pawn, l.knight, l.via, ...l.reaches, l.king];
     case 'unmask-bishop': return [l.bishop, l.pawn, l.push, ...l.sees, ...(l.blocker ? [l.blocker.square] : [])];
   }

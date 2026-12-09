@@ -6260,6 +6260,16 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `${first} before ${then}: the other way round, ${guard} takes back with ${answer} and ${gain}.`,
       ], k);
     }
+    case 'passive-side': {
+      // OMpu #75/#234, QVw8 #181: one side much more passive; its stuck pieces, clumped when they crowd together.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const stuck = andList(l.stuck.map((p) => piece(p)));
+      const clump = l.clumped ? ' They are clumped together on the back ranks, in each other\'s way.' : '';
+      return rotateStem([
+        `${Poss(l.owner)} pieces are much more passive than ${poss(foe)}s: the ${stuck} ${l.stuck.length === 1 ? 'has' : 'have'} almost nowhere to go.${clump}`,
+        `${l.owner === student ? 'You are' : 'They are'} much more passive here. The ${stuck} ${l.stuck.length === 1 ? 'has' : 'have'} two squares at most.${clump}`,
+      ], k);
+    }
     case 'kick-route': {
       // QVw8 #200/#201: the kick sends the knight down its road toward the kicker's king.
       const foe = l.owner === 'w' ? 'b' : 'w';
