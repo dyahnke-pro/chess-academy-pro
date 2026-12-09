@@ -394,12 +394,12 @@
     "id": "OMpuTbOzyoc#303",
     "idea": "The intermediate move is Bxh7 with check, then you take, and then play d7.",
     "fen": "2r1rnk1/1b3p1n/p2Pp3/1p4Q1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
-    "san": "Nxg5",
+    "san": "Bxh7+",
     "student": "w",
-    "computer": "tryLines",
-    "claim": "-",
-    "status": "board-doubt",
-    "why": "The zwischenzug Bxh7+, the recapture, then d7: the gold board has White's queen on g5 being taken by …Nxg5, and no bishop check on h7 is legal in the order he names; the board does not fit his line."
+    "computer": "moveOrder",
+    "claim": "Bxh7+ first: it removes their knight on h7, the piece that would meet Qxg5+ with …Nxg5",
+    "readFen": "2r1rnk1/1b3p1n/p2Pp2Q/1p4q1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+    "note": "Re-boarded (danya-work-reboarded): variation off game ply 37 (37.Nxg5 Qxg5): d16 Bxh7+ +5.29 (Nxh7 Qxg5+ Nxg5 d7) vs Qxg5+ -0.36"
   },
   {
     "video": "QJ3YfBMrVls",
