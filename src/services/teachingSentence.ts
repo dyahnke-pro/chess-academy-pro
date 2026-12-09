@@ -3554,6 +3554,18 @@ export function renderWhyNot(d: WhyNotData): string {
     case 'loses':
       first = rotateStem([`${d.name} fails: ${r.because}`, `${d.name} doesn't work: ${r.because}`], d.stem);
       break;
+    case 'home-squares': {
+      const parts = r.squares.map((x) => x.why === 'covered'
+        ? `${x.to} is covered by ${opp} ${x.by?.piece ?? 'piece'} on ${x.by?.square ?? ''}`
+        : x.why === 'blocks'
+          ? `${x.to} takes the square from ${own} ${x.by?.piece ?? 'piece'} on ${x.by?.square ?? ''}`
+          : `on ${x.to} ${x.move ?? 'a minor'} hits it at once`);
+      first = rotateStem([
+        `${own === 'your' ? 'Your' : 'Their'} ${r.piece} on ${r.from} has no easy square yet: ${andList(parts)}`,
+        `Where does ${own} ${r.piece} on ${r.from} go? ${andList(parts).charAt(0).toUpperCase()}${andList(parts).slice(1)}`,
+      ], d.stem);
+      break;
+    }
     case 'check-taken':
       first = rotateStem([`${d.name} looks dangerous, but ${r.taker} just takes the ${r.piece}`, `${d.name} is a check at the king, yet ${r.taker} simply removes the ${r.piece}`], d.stem);
       break;
@@ -3918,7 +3930,9 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'pair-now': return `${t.name} takes the bishop pair now. Given a move, ${tryUnit(c.bishop, student)} steps back to ${c.retreat}, out of the knight's reach.`;
     case 'ending-level': return 'With the queens off, the engine has this ending about level.';
     case 'opening': return `${t.name} would be the ${c.name}.`;
-    case 'recapture-loses': return c.discovered
+    case 'recapture-loses': return c.then
+      ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}: ${c.then.recapture} runs into ${c.then.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} lets ${c.punish} take ${tryUnit(c.lost, student)}, because ${c.then.recapture} walks into ${c.then.punish}, a discovered check.`], stem)
+      : c.discovered
       ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} walks into ${c.punish}: the check uncovers an attack on ${tryUnit(c.lost, student)}.`], stem)
       : `If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}.`;
     case 'new-guard': {

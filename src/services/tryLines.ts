@@ -98,7 +98,7 @@ export type TryClaim =
   | { kind: 'plan'; idea: PlanIdea }
   /** The reply captures, and taking back the natural way (`recapture`)
    *  leaves `lost` to `punish`. */
-  | { kind: 'recapture-loses'; reply: string; recapture: string; punish: string; lost: TryUnit; discovered?: boolean }
+  | { kind: 'recapture-loses'; reply: string; recapture: string; punish: string; lost: TryUnit; discovered?: boolean; then?: { recapture: string; punish: string } }
   /** The try gives an unguarded unit of the mover's a guard: the moved piece
    *  itself, or a piece whose line the try clears (`uncovered`). */
   | { kind: 'new-guard'; guard: TryUnit; guarded: TryUnit; uncovered: boolean;
@@ -852,12 +852,41 @@ function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null
         if (gain >= 2 && (!best || gain > best.gain)) best = { san: y.san, gain, unit: { piece: y.captured as PieceSymbol, square: y.to, color: mover }, discovered: false };
       }
       if (!best) best = discoveryPunish(c, x.to, other(mover));
+      let then: { recapture: string; punish: string } | undefined;
+      if (!best) {
+        const g = trappedGrab(c, other(mover));
+        if (g) { best = { san: g.san, gain: 1, unit: g.unit, discovered: true }; then = g.then; }
+      }
       // Only a unit the board before the try did not already leave hanging.
       if (best && legalSeeGainFor(w.boards[0].fen(), best.unit.square, other(mover)) < 2) {
         const reply = w.moves.slice(1, i + 1).map((m) => dotted(m.san, m.color)).join(' ');
-        return { claim: { kind: 'recapture-loses', reply, recapture: dotted(x.san, x.color), punish: dotted(best.san, other(mover)), lost: best.unit, discovered: best.discovered }, at: i };
+        return { claim: { kind: 'recapture-loses', reply, recapture: dotted(x.san, x.color), punish: dotted(best.san, other(mover)), lost: best.unit, discovered: best.discovered, ...(then ? { then } : {}) }, at: i };
       }
     }
+  }
+  return null;
+}
+
+/** A pawn of the other side that `by` takes and that cannot be taken back:
+ *  every recapture on its square runs into a discovered check
+ *  (`discoveryPunish`) — his "…Nxd4, and if Qxd4, the discovered check wins
+ *  the queen". `then`: the heaviest recapture and the check that punishes it. */
+function trappedGrab(c: Chess, by: Color): { san: string; unit: TryUnit; then: { recapture: string; punish: string } } | null {
+  for (const y of c.moves({ verbose: true })) {
+    if (y.captured !== 'p') continue;
+    const d = new Chess(c.fen()); d.move(y.san);
+    const backs = d.moves({ verbose: true }).filter((z) => z.to === y.to && z.captured);
+    if (backs.length === 0) continue;
+    let worst: { z: Move; p: { san: string } } | null = null;
+    let ok = true;
+    for (const z of backs) {
+      const e = new Chess(d.fen()); e.move(z.san);
+      const p = discoveryPunish(e, y.to, by);
+      if (!p) { ok = false; break; }
+      if (!worst || V[z.piece] > V[worst.z.piece]) worst = { z, p };
+    }
+    if (!ok || !worst) continue;
+    return { san: y.san, unit: { piece: 'p', square: y.to, color: other(by) }, then: { recapture: dotted(worst.z.san, worst.z.color), punish: dotted(worst.p.san, by) } };
   }
   return null;
 }

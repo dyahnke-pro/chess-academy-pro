@@ -89,6 +89,12 @@ export type WhyNotReason =
    *  piece is simply taken and the exchange loses (`taker`: the capture). Read
    *  on the board alone, so a check the engine never lists is still weighed. */
   | { kind: 'check-taken'; piece: string; square: string; taker: string }
+  /** WHERE A HOME MINOR GOES (his "f4 is covered, d2 is a terrible square,
+   *  e3 risks …Ng4"): every square it can develop to falls short — covered by
+   *  a piece of theirs that wins it, taking the square another home minor
+   *  wants, or hit at once by a minor of theirs that lands safely. Squares a
+   *  pawn of theirs hits fail too and are not named (no one weighs them). */
+  | { kind: 'home-squares'; piece: string; from: string; squares: Array<{ to: string; why: 'covered' | 'blocks' | 'hit'; by: { piece: string; square: string } | null; move: string | null }> }
   /** A pawn move gives up a square in the mover's camp for good: no pawn of
    *  the mover's can ever cover it again, and a minor of theirs can reach it
    *  (`by`: the piece, and its square). */
@@ -1041,6 +1047,58 @@ function checkTakenReason(fen: string, m: Move): WhyNotReason | null {
   return { kind: 'check-taken', piece: name(m.piece), square: m.to, taker: dotted(t.san, them) };
 }
 
+/** WHERE A HOME MINOR GOES (`home-squares`): for the side to move, a bishop
+ *  or knight on its home square whose every quiet developing move falls
+ *  short, with at least two of them named. Returns the reason on the move a
+ *  player would weigh first (the first named square). */
+function homeSquares(fen: string): Array<{ m: Move; reason: WhyNotReason }> {
+  const b = boardOf(fen);
+  if (!b || b.inCheck()) return [];
+  const me = b.turn(); const them = other(me);
+  const home = me === 'w' ? '1' : '8';
+  const out: Array<{ m: Move; reason: WhyNotReason }> = [];
+  const moves = b.moves({ verbose: true });
+  const homeMinors = b.board().flat().filter((p) => p && p.color === me && (p.type === 'n' || p.type === 'b') && p.square[1] === home) as Array<{ square: Square; type: PieceSymbol }>;
+  for (const pc of homeMinors) {
+    const devs = moves.filter((m) => m.from === pc.square && !m.captured);
+    if (devs.length < 2) continue;
+    const named: Array<{ to: string; why: 'covered' | 'blocks' | 'hit'; by: { piece: string; square: string } | null; move: string | null }> = [];
+    let first: Move | null = null;
+    let allFail = true;
+    for (const m of devs) {
+      const after = boardOf(fen);
+      if (!after || !play(after, uciOf(m))) { allFail = false; break; }
+      const hitters = after.attackers(m.to as Square, them);
+      if (hitters.some((h) => after.get(h)?.type === 'p')) continue; // a pawn takes it: no one weighs it
+      if (legalSeeGainFor(after.fen(), m.to as Square, them) >= 2) {
+        const by = hitters.map((h) => ({ sq: h, t: after.get(h)!.type })).sort((x, y) => value(x.t) - value(y.t))[0];
+        named.push({ to: m.to, why: 'covered', by: by ? { piece: name(by.t), square: by.sq } : null, move: null });
+        first ??= m; continue;
+      }
+      const other2 = homeMinors.find((o2) => o2.square !== pc.square && moves.some((x) => x.from === o2.square && x.to === m.to && !x.captured));
+      if (other2) { named.push({ to: m.to, why: 'blocks', by: { piece: name(other2.type), square: other2.square }, move: null }); first ??= m; continue; }
+      // Hit at once: a quiet minor move of theirs that lands safe and attacks it.
+      const turn = after.fen().split(' '); turn[3] = '-';
+      let theirs: Chess | null = null;
+      try { theirs = new Chess(turn.join(' ')); } catch { theirs = null; }
+      // The hit that comes into the mover's half nearest its king first (his
+      // …Ng4, not …Nd5).
+      const king = after.board().flat().find((p) => p && p.type === 'k' && p.color === me)?.square ?? null;
+      const near = (sq: string): number => (king ? Math.max(Math.abs(sq.charCodeAt(0) - king.charCodeAt(0)), Math.abs(Number(sq[1]) - Number(king[1]))) : 0);
+      const mine = (sq: string): boolean => (me === 'w' ? Number(sq[1]) <= 4 : Number(sq[1]) >= 5);
+      const hit = (theirs?.moves({ verbose: true }) ?? []).filter((x) => (x.piece === 'n' || x.piece === 'b') && !x.captured && ((): boolean => {
+        const c = new Chess(theirs!.fen()); c.move(x.san);
+        return c.attackers(m.to as Square, them).includes(x.to) && legalSeeGainFor(c.fen(), x.to, me) <= 0;
+      })()).sort((x, y) => Number(mine(y.to)) - Number(mine(x.to)) || near(x.to) - near(y.to))[0];
+      if (hit) { named.push({ to: m.to, why: 'hit', by: { piece: name(hit.piece), square: hit.to }, move: dotted(hit.san, them) }); first ??= m; continue; }
+      allFail = false; break;
+    }
+    if (!allFail || named.length < 2 || !first) continue;
+    out.push({ m: first, reason: { kind: 'home-squares', piece: name(pc.type), from: pc.square, squares: named } });
+  }
+  return out;
+}
+
 /** THE HOLE (his "…d6 hands White the e6 square"): a pawn move that leaves a
  *  square in the mover's own half, one the pawn covered from where it stood,
  *  with no pawn of the mover's that can ever cover it again — and a knight or
@@ -1287,6 +1345,8 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     if (why === null) continue;
     for (const reason of reasons) out.push({ ...build(args.fen, m, reason, { best: isBest ? (against ? legal.get(against.moves[0])?.san ?? null : null) : bestSan, cost, engineBest: isBest, played: false, line }), candidateWhy: why });
   }
+  // Where a home minor goes, when no square works (read on the board alone).
+  for (const h of homeSquares(args.fen)) out.push({ ...build(args.fen, h.m, h.reason, { best: null, cost: null, engineBest: false, played: false, line: [] }), candidateWhy: 'natural' });
   // ONE CHECK, MANY TRIES: where the same check costs castling after two or
   // more tries, it is the board's threat, said once with the tries it answers
   // (most tempting first), not one "runs into" line per try.
@@ -1439,6 +1499,7 @@ function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | n
     case 'check-king': sq.add(reason.king); break;
     case 'lever': sq.add(reason.square); break;
     case 'double': for (const t of reason.targets) sq.add(t.square); break;
+    case 'home-squares': for (const x of reason.squares) sq.add(x.to); break;
     case 'exposed': case 'hangs': case 'check-taken': case 'hole': case 'pawn-loose': sq.add(reason.square); break;
     case 'hands-square': sq.add(reason.square); sq.add(reason.from); if (typeof reason.landing.hit === 'object') sq.add(reason.landing.hit.square); break;
     case 'king-runs': sq.add(reason.to); break;
