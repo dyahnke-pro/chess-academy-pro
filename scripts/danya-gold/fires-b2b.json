@@ -1358,5 +1358,60 @@
   "computer": "tryLines",
   "claim": "Your plan on this board, starting with Nc5 …Qe8: Be2 develops, Nxd5 takes their pawn on d5",
   "video": "AtNlFBWBWPw"
+ },
+ {
+  "id": "AtNlFBWBWPw#182",
+  "round": "r4",
+  "idea": "Taking back on d3 reinforces the defence of the knight and wins a second pawn.",
+  "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3pBP2/1PPQ2PP/2KR3R w - - 0 21",
+  "san": "Qxd3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Qxd3 guards your knight on d5, which nothing guarded before.",
+  "video": "AtNlFBWBWPw"
+ },
+ {
+  "id": "AtNlFBWBWPw#202",
+  "round": "r4",
+  "idea": "The rook on h1 could have come into play, with h4 a little slow but workable.",
+  "fen": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R w - - 1 22",
+  "san": "h4",
+  "student": "w",
+  "computer": "kingSiege",
+  "claim": "The pawn on h4 heads for the pawn on g6, to pry open the h-file toward their king on g8 — with your rook on h1 already behind it.",
+  "video": "AtNlFBWBWPw"
+ },
+ {
+  "id": "AtNlFBWBWPw#222",
+  "round": "r4",
+  "idea": "Nc7 is the better fork, hitting the queen and the rook together.",
+  "fen": "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+  "san": "Nc7",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Nc7 traps their rook on a8: it is hit where it stands and has no safe square to go to.",
+  "video": "AtNlFBWBWPw"
+ },
+ {
+  "id": "Dj_hLEdDpAg#63",
+  "round": "r5",
+  "idea": "The bishop can drop back to g6 after Ne7.",
+  "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+  "san": "Ne7",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "your plan in the best line: …Bh5 drops back, …Rc8 puts a rook on the open c-file, then …Bg6 gets more active.",
+  "video": "Dj_hLEdDpAg"
+ },
+ {
+  "id": "Dj_hLEdDpAg#86",
+  "round": "r5",
+  "idea": "If the rook goes to c2, the other bishop can drop back to g6.",
+  "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+  "san": "g6",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…g6 is where the game turned: you were better, and now you are losing. …Bg6 kept it.",
+  "video": "Dj_hLEdDpAg"
  }
 ]
