@@ -127,9 +127,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard, renderReplyPushStopped, renderPinnedCannotTake, renderPaperGuard } from './teachingSentence';
-import { paperGuard } from './paperGuard';
-import { pinnedCannotTake } from './pinnedCannotTake';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard, renderReplyPushStopped } from './teachingSentence';
 import { replyPushStopped } from './replyPushStopped';
 import { kingAloneGuard } from './kingAloneGuard';
 import { boxedPiece } from './boxedPiece';
@@ -239,7 +237,7 @@ import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
 import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
-import { pinnedCaptures } from './pinnedCaptures';
+import { pinnedCaptures, guardOnPaper } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
 import { pinStrain, pinComingAfter, frozenPins } from './pinPressure';
@@ -1317,10 +1315,6 @@ export interface BoardContexts {
   guardThin: { words: MoveWords };
   /** THE ROOK IN ITS OWN PASSER'S PATH (`rookBlocksPasser`). */
   rookPasserPath: { words: MoveWords; student: Color };
-  /** THE GUARD THAT ONLY WORKS ON PAPER (`paperGuard`). */
-  paperGuardRead: { words: MoveWords; student: Color };
-  /** THE PINNED PIECE THAT CANNOT TAKE (`pinnedCannotTake`). */
-  pinnedCannotTakeRead: { words: MoveWords; student: Color };
   /** THE PAWN PUSH THE MOVE STOPS (`replyPushStopped`). */
   replyPushStoppedRead: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; passBefore: readonly AnalysisLine[] };
   /** THE GUARD THE MOVE TAKES AWAY, LEAVING ONLY THE KING (`kingAloneGuard`). */
@@ -7602,34 +7596,6 @@ export const BOARD_COMPUTERS = {
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },
-  pinnedCannotTakeRead: {
-    // THE PINNED PIECE THAT CANNOT TAKE (danya b3 match): the moved unit is
-    // attacked only by a piece pinned to its king — the pin is why it works.
-    read: ({ words: w, student }, fact) => safe(() => {
-      const x = pinnedCannotTake(w.fenBefore, w.san);
-      if (!x) return null;
-      const text = renderPinnedCannotTake(x, student);
-      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'tactic', weight: 64, text, alsoText: text, squares: [x.to, x.pinned, x.pinner, x.king], extraClaims: [`pinned-cannot-take:${x.pinned}`] });
-    }),
-    computer: 'pinnedCannotTake',
-    kind: 'plan-line',
-    phase: ANY,
-    surfaces: FACT_SET_SURFACES,
-  },
-  paperGuardRead: {
-    // THE GUARD THAT ONLY WORKS ON PAPER (danya b3 match): the new guard's
-    // take-back opens a line onto a piece of its own, which falls.
-    read: ({ words: w, student }, fact) => safe(() => {
-      const x = paperGuard(w.fenBefore, w.san);
-      if (!x) return null;
-      const text = renderPaperGuard(x, student);
-      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'tactic', weight: 66, text, alsoText: text, squares: [x.loss], extraClaims: [`paper-guard:${x.unit}`] });
-    }),
-    computer: 'paperGuard',
-    kind: 'plan-line',
-    phase: ANY,
-    surfaces: FACT_SET_SURFACES,
-  },
   desperadoMove: {
     // TWO PIECES HANGING: SELL THE ONE YOU CANNOT SAVE (desperado, Danya
     // 1Rejj): the engine's best move is a capture by one of two hanging pieces.
@@ -10028,6 +9994,15 @@ export const BOARD_COMPUTERS = {
             out.push(fact({ key, claims: [key], text: texts[k], proof: squaresProof(texts[k], squares) ?? NO_PROOF.description, squares, stakes: null,
               seat: shift.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: shift.mover === ctx.student, thread: LOCAL_THREAD, fen: ctx.fen }));
           });
+        }
+        // The guard the move played adds that only works on paper: the
+        // take-back opens a line onto a piece of its own (`guardOnPaper`).
+        const paper = guardOnPaper(ctx.prior.fenBefore, ctx.prior.san);
+        if (paper) {
+          const key = `paper-guard:${paper.unit}`;
+          const text = renderGuardOnPaper(paper, ctx.student);
+          out.push(fact({ key, claims: [key], text, proof: squaresProof(text, paper.squares) ?? NO_PROOF.description, squares: paper.squares, stakes: null,
+            seat: paper.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: paper.mover === ctx.student, thread: LOCAL_THREAD, fen: ctx.fen }));
         }
         for (const d of takeBackDrops(ctx.prior.fenBefore, ctx.prior.san)) {
           const key = `take-back-drop:${d.defence}:${d.lost.square}`;

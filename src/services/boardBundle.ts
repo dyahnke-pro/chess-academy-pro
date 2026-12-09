@@ -501,8 +501,6 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   boxedPieceRead: (b) => { const words = wordsOf(b); return words ? { words, student: b.student } : null; },
   kingAloneGuardRead: (b) => { const words = wordsOf(b); return words ? { words, student: b.student } : null; },
   replyPushStoppedRead: (b) => { const words = wordsOf(b); return words ? { words, student: b.student, before: [], passBefore: [] } : null; },
-  pinnedCannotTakeRead: (b) => { const words = wordsOf(b); return words ? { words, student: b.student } : null; },
-  paperGuardRead: (b) => { const words = wordsOf(b); return words ? { words, student: b.student } : null; },
   desperadoMove: (b) => { const words = wordsOf(b); return words ? { words, bestUci: b.priorLines?.[0]?.moves[0] ?? null, lines: priorAnalysis(b) ?? [] } : null; },
   emptyCheckMove: (b) => { const words = wordsOf(b); return words ? { words, costCp: cpLossOf(b), replyUci: b.lines[0]?.moves[0] ?? null } : null; },
   transposition: (b) => { const words = wordsOf(b); const before = sansBefore(b); return words && before ? { words, history: before, after: analysisOf(b) } : null; },

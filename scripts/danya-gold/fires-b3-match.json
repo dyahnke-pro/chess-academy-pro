@@ -107,9 +107,9 @@
   "readFen": "2k2rn1/ppqnr2p/2p2pp1/4b3/2N1P3/2PBBR1Q/PP4PP/5RK1 w - - 0 20",
   "san": "Bc5",
   "student": "w",
-  "computer": "pinnedCannotTake",
-  "claim": "Bc5 is safe on c5: their knight on d7 cannot take it, because your queen on h3 pins it to their king on c8.",
-  "note": "said (spokenOn) on its own board"
+  "computer": "lineTactics",
+  "claim": "Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your bishop on c5.",
+  "note": "said (spokenOn) on its own board; folded from pinnedCannotTake into pinnedCaptures cannot-take (dedupe 2026-12-09), said in Review"
  },
  {
   "video": "475QvJRimkI",
@@ -523,9 +523,9 @@
   "readFen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
   "san": "a6",
   "student": "w",
-  "computer": "paperGuard",
-  "claim": "Their …a6 guards b5 only on paper: after axb5, taking back with …axb5 drops their rook on a8 to Rxa8.",
-  "note": "said (spokenOn) on its own board"
+  "computer": "lineTactics",
+  "claim": "Their …a6 guards b5 only on paper: after axb5, taking back with …axb5 opens the a-file onto their rook on a8, and Rxa8 wins it.",
+  "note": "said (spokenOn) on its own board; folded from paperGuard into pinnedCaptures.guardOnPaper (uncovers) (dedupe 2026-12-09), said in Review"
  },
  {
   "video": "475QvJRimkI",

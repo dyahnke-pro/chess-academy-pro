@@ -569,8 +569,6 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   push(readBoardAll('boxedPieceRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   push(readBoardAll('kingAloneGuardRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   if (i.reads) push(readBoardAll('replyPushStoppedRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', before: i.reads.before, passBefore: i.reads.passBefore ?? [] }), 'studentMove');
-  push(readBoardAll('pinnedCannotTakeRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
-  push(readBoardAll('paperGuardRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
 
   // THE OPENING'S STORY in the lesson (infrastructure item 2, 2026-11-12):
   // the fork ahead, the road chosen and its price, their setup, the coming

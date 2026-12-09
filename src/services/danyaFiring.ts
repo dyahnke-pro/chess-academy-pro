@@ -40,8 +40,6 @@ export const FIRING: Record<ComputerName, Firing> = {
   boxedPiece: { family: 'tactical', constraint: 'a pawn move hits a knight or bishop it cannot simply be taken by (pawnHit), not trapped, two exits or more, every exit attacked by the mover' },
   kingAloneGuard: { family: 'positional', constraint: 'not a king move; a unit of the mover attacked by the other side was guarded by the moved piece, and after the move its only guard is the king' },
   replyPushStopped: { family: 'positional', constraint: 'their quiet non-checking pawn push from the other engine lines (their replies) or the passed board, hitting no unit of the mover but the moved one, SEE-safe before and losing at least a pawn after' },
-  pinnedCannotTake: { family: 'tactical', constraint: 'not in check; a piece of the other side attacks the moved unit but cannot legally take it, pinned to its king by a line piece; a quiet move only when nothing else can take it' },
-  paperGuard: { family: 'tactical', constraint: 'a quiet move that newly guards a unit the other side can take; after their capture and the take-back by the moved unit, a piece of the mover (not the unit) falls to a capture worth a piece or more net over the sequence, which was not there before the take-back' },
   stopsBreak: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   preparesBreakClause: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   onlyMove: { family: 'positional', constraint: 'family-only (its builder states the condition)' },

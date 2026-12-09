@@ -59,8 +59,6 @@ export const THINK_STEP: Record<ComputerName, ThinkAnswer> = {
   boxedPiece: 'assess',
   kingAloneGuard: 'is-my-move-safe',
   replyPushStopped: 'assess',
-  pinnedCannotTake: 'is-my-move-safe',
-  paperGuard: 'is-my-move-safe',
   stopsBreak: 'assess',
   preparesBreakClause: 'assess',
   onlyMove: 'candidates',

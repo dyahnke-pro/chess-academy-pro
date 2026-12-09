@@ -312,8 +312,6 @@ export const COMPUTER_CATALOG = {
   boxedPiece: { file: 'services/boxedPiece.ts', says: 'a pawn hits a knight or bishop and every square it can go to is covered, so it is almost trapped' },
   kingAloneGuard: { file: 'services/kingAloneGuard.ts', says: 'the moved piece guarded an attacked unit of its side, and now only the king guards it' },
   replyPushStopped: { file: 'services/replyPushStopped.ts', says: 'a quiet pawn push of theirs that the engine lines play is safe before the move and loses material after it: the move is there to stop it' },
-  pinnedCannotTake: { file: 'services/pinnedCannotTake.ts', says: 'the moved unit is attacked by a piece of theirs that cannot legally take it, because it is pinned to its king' },
-  paperGuard: { file: 'services/paperGuard.ts', says: 'the move adds a guard to an attacked unit, but taking back with it opens a line onto a piece of its own, which falls' },
   stopsBreak: { file: 'services/moveStops.ts', says: "the move makes the pawn break the other side plays in master games from here lose material, or takes it away" },
   preparesBreakClause: { file: 'services/mastersPlanRead.ts', says: "the move covers the square of its side's masters' break: it prepares the break, with how often masters push it from here" },
   onlyMove: { file: 'services/thoughtReads.ts', says: "the move played is the only one that holds: the engine's next best gives up at least the only-move gap" },

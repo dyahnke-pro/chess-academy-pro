@@ -168,3 +168,31 @@ export function pinnedCaptures(fen: string, arrived: string | null = null): Pinn
   }
   return out;
 }
+
+/** THE GUARD THAT ONLY WORKS ON PAPER (danya b3, 6si_sctYAS0#30: "…a6 fails
+ *  because axb5 axb5 drops the a8 rook"), read with this computer's own
+ *  'uncovers': the move played adds a NEW guard to a unit of its side, the
+ *  other side takes that unit, and the take-back by the new guard is a capture
+ *  that opens a line onto a piece of its own, which falls. Null when the move
+ *  captures, gives check or adds no such guard. */
+export interface PaperGuard { mover: Color; san: string; unit: string; capture: string; uncovers: Extract<PinnedCapture, { kind: 'uncovers' }>; squares: string[] }
+
+export function guardOnPaper(fenBefore: string, san: string): PaperGuard | null {
+  let c: Chess; let m: Move;
+  try { c = new Chess(fenBefore); m = c.move(san); } catch { return null; }
+  if (m.captured || c.inCheck()) return null;
+  const me = m.color;
+  const before = new Chess(fenBefore);
+  const caps = c.moves({ verbose: true }).filter((x) => x.captured).sort((a, b) => VALUE[a.piece] - VALUE[b.piece]);
+  for (const cap of caps) {
+    const u = cap.to as Square;
+    if (!c.attackers(u, me).includes(m.to as Square) || before.attackers(u, me).includes(m.from as Square)) continue;
+    const t = new Chess(c.fen());
+    t.move(cap.san);
+    for (const f of pinnedCaptures(t.fen())) {
+      if (f.data.kind !== 'uncovers' || f.key !== `pinned-capture:${m.to}${u}`) continue;
+      return { mover: me, san: m.san, unit: u, capture: cap.san, uncovers: f.data, squares: f.squares };
+    }
+  }
+  return null;
+}
