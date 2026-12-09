@@ -294,13 +294,12 @@
     "id": "Dj_hLEdDpAg#197",
     "idea": "The opponent starts thinking, a little too late.",
     "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p3NP/R4P1K/1r6 w - - 0 35",
-    "san": "c3",
-    "readFen": "6k1/p4p1p/2q1p3/4P1p1/P1ppR2n/6NP/R4P1K/1r6 b - - 1 34",
+    "san": "f3",
+    "readFen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p3NP/R4P1K/1r6 w - - 0 35",
     "student": "b",
     "computer": "habitMoments",
-    "claim": "spent",
-    "status": "board-doubt",
-    "why": "the think he sees is their reply 35.f3: 80 s (670.7 s → 600.3 s, +10 s) of the 680 s they had, where clockReads' clock-they-burned fires on the board of f3; on the board of his …c3 that think has not happened yet"
+    "claim": "They spent 80 seconds on that move",
+    "note": "Re-boarded (danya-work-reboarded): the opponent's late think is on their reply 35.f3 (ply 69): clock 670.7 s -> 600.3 s, about 80 s"
   },
   {
     "video": "Dj_hLEdDpAg",
