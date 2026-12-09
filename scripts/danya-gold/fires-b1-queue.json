@@ -574,5 +574,38 @@
   "claim": "(not built)",
   "status": "excluded",
   "why": "false on its board: after Rac1 (r2b1rk1/1p3ppp/n7/p2NPb2/8/P4N2/1P2BBPP/2R2RK1 b, Black to move) Black's pieces have safe moves: the bishop on f5 has six safe squares, the rook on a8 and knight on a6 two each, the rook on f8 and bishop on d8 one each. Not paralysed; passive-side's measure (legal piece moves 39 to 24) does not make two or more of them stuck"
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#14",
+  "idea": "Black's setup is already asking for trouble.",
+  "fen": "rnbqkbnr/pp2pppp/3p4/8/3PP3/8/PP3PPP/RNBQKBNR b KQkq - 0 4",
+  "san": "a6",
+  "student": "w",
+  "computer": "pawnCentre",
+  "claim": "They have no centre pawn to challenge them",
+  "note": "Board-none queue (evaluation): read on its pair rnbqkbnr/pp2pppp/3p4/8/3PP3/8/PP3PPP/RNBQKBNR b KQkq - 0 4 / a6."
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#25",
+  "idea": "Bb2 allows the nasty b4 idea, and the e4 pawn could get loose.",
+  "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 3 6",
+  "san": "b5",
+  "student": "w",
+  "computer": "planIdeas",
+  "claim": "then …b4 hits your knight on c3",
+  "note": "Board-none queue (why-not-move): read on its pair rnbqkb1r/1p2pppp/p2p1n2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 3 6 / b5."
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#27",
+  "idea": "Bd3 is almost a prophylactic move.",
+  "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 3 6",
+  "san": "b5",
+  "student": "w",
+  "computer": "pictureCounterplay",
+  "claim": "Their queen can come to a5 and hit your pawn on e4. But your Bd3 stops it",
+  "note": "Board-none queue (move-purpose): read on its pair rnbqkb1r/1p2pppp/p2p1n2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 3 6 / b5."
  }
 ]
