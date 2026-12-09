@@ -589,3 +589,30 @@ Grader caveat to fix before rules lean on it: it credits long facts that name ma
 "best match" spots); credit a fact only for the claim the idea makes.
 Games 11–15: -FRuDd_oXz4, -Y5bZoD6TM0, 0ipLPOAN_m8, 1AMYr01rkHE, 1rcEbI44WqE (next non-held-out in GOLD-CHECKLIST).
 David's favorite 3Qw4AL8RDOw (Scandinavian Modern speedrun) is not board-checked yet — add it to the board session's list.
+
+## STATE 2026-12-09 2:40 AM CT (merge head danya-build-r1 6114c283)
+| games | ideas | match | partial | missing | builder rounds |
+|---|---|---|---|---|---|
+| 1–5 | 853 | 412 (50%) | 234 | 142 | b1–b5, fixer, repairs |
+| 6–10 | 860 | 403 (47%) | 228 | 229 | ba/bb/bc |
+| 11–15 | 1,605 | 679 (42%) | 480 | 406 | ba3/bb3 + bc4 leftovers |
+| 16–20 | 1,508 | 691 (46%) | 433 | 377 | ba4/bb4 |
+| 21–25 | 1,266 | grading | | | Dj_hLEdDpAg, HvrXmUORIcQ, INCkZzSMk98, J4WzTSR3hmo, JzGMXud3GWE |
+Fires check on each round's own reads (2026-12-09): 16–20 116/116, 11–15 174/174 (every fire row fires; status rows carry a why).
+Skipped as games 21–25: -B2wrOqn5sQ (commentary on other players' game — no seat), HiCeU8tIh0U (bank game not on this machine).
+
+**How a round is run (so every 5 games are built the same):**
+- Gold: flatten `wt-data2/.../board-check/haiku-merged/<v>/cNNN.json` (moments → ideas, 'text' → 'idea', chunk, moment)
+  into `data/danya-gold-rN/<v>.json`; seats from the bank game (`/tmp/bank-boards/<v>.json`, account vs white) into
+  `data/danya-build-benchmark-rN/seats.json`.
+- `/home/claude/fit/prep.sh rN`: name check → off-board marks → jobs → engine reads (d12 MultiPV 5) into the bench dir.
+- Clocks: `/home/claude/fit/clocks.py <bench dir> <videos>` builds `clocks.json` from the cached chess.com archives
+  (`/tmp/chesscom-cache`, the games' own [%clk]); chess.com itself is 403 from this machine.
+- Grade rules-off (2 shards, `/home/claude/grade-driver.sh` holds every launch line; resumable), then grade.py, then
+  gap lists: missing ideas, lessons = practical/principle/habit, board = every other kind but history/other-game.
+- Each round's rows live in their own fires file; check them with `/home/claude/fit/rowcheck.py <file> rN` (gold id and
+  text, san in the idea's own pairs, seat, held-out, a why on status rows, duplicates) and on their own reads:
+  `DANYA_FIRES_FILES=<files> DANYA_FACTS_DIR=<bench dir> npx vitest run src/services/danyaGoldFires.test.ts`.
+  Reads dirs: 1–5 `danya-build-benchmark`, 6–10 `-r2` (NOT -next: it has seats only), 11–15 `-r3`, 16–20 `-r4`.
+- Never launch 3 builders while 2 grading shards and a fires run share the 4 CPUs / 8 GB: the grading workers time
+  out at startup (vitest-pool) and the compile is OOM-killed. Builders start once a round's gap lists exist.
