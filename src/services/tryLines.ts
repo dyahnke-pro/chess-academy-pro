@@ -149,7 +149,10 @@ export type TryClaim =
   | { kind: 'compare'; mode: 'equal'; moves: string[]; spread: number }
   /** A pawn try that stands in the way of an enemy bishop or queen whose line, open up to the square,
    *  ran on to the mover's king's side (a square next to the king) (OMpu #150: "d5 would block the diagonal"). */
-  | { kind: 'blocks-line'; slider: TryUnit; toward: Square };
+  | { kind: 'blocks-line'; slider: TryUnit; toward: Square }
+  /** A capture try answered by a capture that leaves the side ahead exactly as far ahead (a piece or more):
+   *  the grab changes nothing (OE2p #71: "White takes Black's bishop and stays a piece up"). */
+  | { kind: 'keeps-lead'; side: Color; lead: number; squares: Square[] };
 
 export interface TryLine {
   /** The try as a player names it ("…exd4"). */
@@ -1164,6 +1167,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'loose-holds': return [c.pawn.square];
     case 'trades-level': return c.squares;
     case 'blocks-line': return [c.slider.square, c.toward];
+    case 'keeps-lead': return c.squares;
     default: return [];
   }
 }
@@ -1171,6 +1175,17 @@ function squaresOf(c: TryClaim): string[] {
 /** WHAT EACH TRY LEADS TO on `fen`: the candidates a player weighs (with
  *  their reads), each walked along the engine's line; facts that say why the
  *  try is good or bad or what it leads to, relation `try`, with their path. */
+/** A capture try met by a capture after which the side already ahead (by a piece or more) is exactly as far ahead. */
+function keepsLeadRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const a = w.moves[0]; const b2 = w.moves[1];
+  if (!a?.captured || !b2?.captured || !w.boards[2]) return null;
+  const mover = a.color;
+  const bal = (x: Chess): number => materialOf(x, mover) - materialOf(x, other(mover));
+  const l0 = bal(w.boards[0]); const l2 = bal(w.boards[2]);
+  if (Math.abs(l0) < 3 || l0 !== l2) return null;
+  return { claim: { kind: 'keeps-lead', side: l0 > 0 ? mover : other(mover), lead: Math.abs(l0), squares: [a.to as Square, b2.to as Square] }, at: 1 };
+}
+
 /** Material a side has on the board (pawn = 1). */
 function materialOf(b: Chess, side: Color): number {
   return units(b, side).reduce((n, x) => n + V[x.piece], 0);
@@ -1301,7 +1316,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);
     const rl = lineFacts.find((f) => f.claim.kind === 'recapture-loses');

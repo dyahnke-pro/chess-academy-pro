@@ -3967,6 +3967,13 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       return closeSentence(parts.join(', '));
     }
     case 'frees-queen': return `${t.name} clears the way for ${t.mover === student ? 'your' : 'their'} queen on ${c.queen} to swing over to ${c.to}, toward ${t.mover === student ? 'their' : 'your'} king.`;
+    case 'keeps-lead': {
+      const lead = c.lead >= 9 ? 'a queen' : c.lead >= 5 ? 'a rook' : c.lead >= 3 ? 'a piece' : `${c.lead} pawns`;
+      return rotateStem([
+        `If ${line}, ${tryWho(c.side, student)} stay ${lead} up: the capture changes nothing.`,
+        `${t.name} gets nowhere: after ${line}, ${tryWho(c.side, student)} are still ${lead} up.`,
+      ], stem);
+    }
     case 'blocks-line': return rotateStem([
       `${t.name} would block the diagonal of ${tryUnit(c.slider, student)}, the line that runs on to ${c.toward} next to ${t.mover === student ? 'your' : 'their'} king.`,
       `${t.name} shuts the diagonal of ${tryUnit(c.slider, student)}, which runs on toward ${c.toward}, next to ${t.mover === student ? 'your' : 'their'} king.`,

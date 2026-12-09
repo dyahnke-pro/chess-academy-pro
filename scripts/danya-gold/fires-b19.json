@@ -921,5 +921,16 @@
     "claim": "shuts the diagonal of their bishop on b7",
     "readFen": "2rqrnk1/1b3p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 w - - 1 22",
     "note": "The gold fen is the board after hxg5 (game ply 43); his d5 is the alternative on the board before it, read there as a try."
+  },
+  {
+    "video": "OE2pJpVVzYw",
+    "id": "OE2pJpVVzYw#71",
+    "idea": "If Black takes the bishop, White takes Black's bishop and stays a piece up.",
+    "fen": "r1bqk2r/p1p1bp1p/2p2Pp1/3p2B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 10",
+    "san": "dxc4",
+    "student": "w",
+    "computer": "tryLines",
+    "claim": "after …dxc4 fxe7, you are still a piece up",
+    "note": "The gold fen is the board after exf6; his \"if Black takes the bishop\" is Black's …dxc4 on it, read as the move from that board (the capture try and its answer)."
   }
 ]
