@@ -19,6 +19,7 @@
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { legalSeeGainFor } from './positionReadingService';
 import { materialBalance } from './pieceValues';
+import { kingRing } from './kingSafety';
 
 export interface Deflection {
   /** The side that deflects (the side to move on the board read). */
@@ -104,6 +105,41 @@ export function deflectionOn(fen: string): Deflection | null {
     }
     if (least < DEFLECT_GAIN) continue;
     return { ...found, gain: Math.min(least, MATE_VALUE) };
+  }
+  return null;
+}
+
+/** THE DECOY AT THE KING (the king-zone form of the deflection, dedupe
+ *  2026-12-09 — situationLesson's 'decoy' reads it): the move played offers a
+ *  unit (not a king, the board not in check) that a piece of the other side
+ *  can take; that piece guards a square around its own king, and once it has
+ *  taken, that square is hit by two or more of the offerer's pieces (kings
+ *  aside) and by more than now guard it. The target is a king-zone square,
+ *  not material. */
+export interface KingZoneDecoy { owner: Color; unit: { square: Square; piece: PieceSymbol }; guard: { square: Square; piece: PieceSymbol }; take: string; square: Square; attackers: Array<{ square: Square; piece: PieceSymbol }>; king: Square }
+export function decoyToKingZone(fenBefore: string, san: string): KingZoneDecoy | null {
+  const c = new Chess(fenBefore);
+  let m: Move;
+  try { m = c.move(san); } catch { return null; }
+  if (!m || m.piece === 'k' || c.inCheck()) return null;
+  const owner = m.color; const foe: Color = owner === 'w' ? 'b' : 'w';
+  const king = c.board().flat().find((u) => u && u.type === 'k' && u.color === foe)?.square;
+  if (!king) return null;
+  const zone = kingRing(king);
+  for (const x of c.moves({ verbose: true })) {
+    if (x.to !== m.to || x.piece === 'k' || x.piece === 'p') continue;
+    const guarded = zone.filter((z) => c.attackers(z, foe).includes(x.from as Square));
+    if (!guarded.length) continue;
+    const d = new Chess(c.fen()); d.move(x.san);
+    for (const z of guarded) {
+      if (d.attackers(z, foe).includes(x.to as Square)) continue;
+      const atk = d.attackers(z, owner).filter((q) => d.get(q)?.type !== 'k');
+      const def = d.attackers(z, foe);
+      const occ = d.get(z);
+      if (occ && occ.color === owner) continue;
+      if (atk.length < 2 || atk.length <= def.length) continue;
+      return { owner, unit: { square: m.to as Square, piece: m.piece }, guard: { square: x.from as Square, piece: x.piece }, take: x.san, square: z, attackers: atk.map((q) => ({ square: q, piece: d.get(q)!.type })), king };
+    }
   }
   return null;
 }

@@ -25,6 +25,7 @@
 import { kingOnlyGuards } from './guardThinned';
 import { safeSquaresOf } from './trappedPiece';
 import { guardCaptureOn } from './guardRemoval';
+import { decoyToKingZone } from './deflection';
 import { queenVsSeventh } from './queenVsPawn';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
@@ -2212,29 +2213,10 @@ function prepareSacLesson(c: Chess): SituationLesson | null {
 }
 
 /** The moved unit lures a guard of the king's squares away. */
-function decoyLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
-  const pre = new Chess(fenBefore); const m = pre.move(san);
-  if (!m || m.piece === 'k' || c.inCheck()) return null;
-  const owner = m.color; const foe = other(owner);
-  const king = pieces(c, foe).find((p) => p.piece === 'k');
-  if (!king) return null;
-  const zone = [...kingZone(c, foe)].filter((z) => z !== king.square) as Square[];
-  for (const x of c.moves({ verbose: true })) {
-    if (x.to !== m.to || x.piece === 'k' || x.piece === 'p') continue;
-    const guarded = zone.filter((z) => c.attackers(z, foe).includes(x.from as Square));
-    if (!guarded.length) continue;
-    const d = new Chess(c.fen()); d.move(x.san);
-    for (const z of guarded) {
-      if (d.attackers(z, foe).includes(x.to as Square)) continue;
-      const atk = d.attackers(z, owner).filter((q) => d.get(q)?.type !== 'k');
-      const def = d.attackers(z, foe);
-      const occ = d.get(z);
-      if (occ && occ.color === owner) continue;
-      if (atk.length < 2 || atk.length <= def.length) continue;
-      return { id: 'decoy', event: 'offer', owner, unit: { square: m.to as Square, piece: m.piece }, guard: { square: x.from as Square, piece: x.piece }, take: x.san, square: z, attackers: atk.map((q) => ({ square: q, piece: d.get(q)!.type })), king: king.square };
-    }
-  }
-  return null;
+function decoyLesson(fenBefore: string, san: string, _c: Chess): SituationLesson | null {
+  // The read is the deflection's king-zone form (`deflection.decoyToKingZone`).
+  const x = decoyToKingZone(fenBefore, san);
+  return x ? { id: 'decoy', event: 'offer', ...x } : null;
 }
 
 function forcedRecaptureLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
