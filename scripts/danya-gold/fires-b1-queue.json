@@ -375,5 +375,61 @@
   "computer": "evalReading",
   "claim": "your centre pawns give you more space",
   "note": "Board-none queue (evaluation): read on its pair r2q1rk1/1pp1bppp/1n2p3/p2PPb2/1nP5/2N1BN2/PP2B1PP/R2Q1RK1 w - - 1 13 / Bxb6."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#138",
+  "idea": "Bxf3 is the one move that needed to be calculated.",
+  "fen": "r2br1k1/1p3ppp/n7/p2NP3/4b3/P4N2/1P2BBPP/2RR2K1 w - - 5 21",
+  "san": "Bb5",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "…Bxf3 before …Rxe5: the other way round",
+  "note": "Board-none queue (tactic-found): read on its pair r2br1k1/1p3ppp/n7/p2NP3/4b3/P4N2/1P2BBPP/2RR2K1 w - - 5 21 / Bb5."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#179",
+  "idea": "This is one of the craziest lines in the Alekhine.",
+  "fen": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+  "san": "dxe5",
+  "student": "w",
+  "computer": "openingAnnouncementForGame",
+  "claim": "Alekhine Defense: Modern Variation, Larsen Variation",
+  "note": "Board-none queue (opening-name): read on its pair rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4 / dxe5."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#186",
+  "idea": "White can repeat moves with Qg4, which is a repetition option.",
+  "fen": "r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+  "san": "Qg4",
+  "student": "w",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "excluded",
+  "why": "refuted by the engine on its board (r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w, White to move), depth 18: Qg4 is -4.52 for White (pv 6...Nxe5 7.Qd1 Ng6), the knight on e5 is lost; no repetition is on offer, and the best is Nxf7 +1.21"
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#218",
+  "idea": "He says the position is fairly easy to understand, with nothing crazy going on.",
+  "fen": "r2q1rk1/ppp1bppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP2B1PP/R2QK2R w KQ - 4 11",
+  "san": "O-O",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Nothing is in contact yet",
+  "note": "Board-none queue (evaluation): read on its pair r2q1rk1/ppp1bppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP2B1PP/R2QK2R w KQ - 4 11 / O-O."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#230",
+  "idea": "Identifying the threat may reveal more than one threat in a position.",
+  "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+  "san": "Qc1",
+  "student": "w",
+  "computer": "moveStops",
+  "claim": "It also stops …Qe3+",
+  "note": "Board-none queue (threat-made): read on its pair r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16 / Qc1."
  }
 ]
