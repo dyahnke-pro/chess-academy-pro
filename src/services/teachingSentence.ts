@@ -5228,11 +5228,11 @@ export function renderPushStopped(v: { mine: boolean; san: string; push: string;
  *  would be bad for White, who has sacrificed material"): the side down
  *  material, paid by the attack, wants the queens on. `who`: the side with the
  *  compensation, from the student's seat. */
-export function renderCompQueens(v: { who: 'you' | 'they'; kept: { trade: readonly string[]; comp: number } | null }): string {
+export function renderCompQueens(v: { who: 'you' | 'they'; kept: { trade: readonly string[]; comp: number; first: LineSeat; fen: string } | null }): string {
   if (v.kept) {
     // THE ATTACK OUTLIVES THE QUEENS (bc8, Lkxw7bVvnHs#64): the engine's own
     // line trades them and the compensated side stays better.
-    const line = lineShape(v.kept.trade);
+    const line = lineShape(v.kept.trade, v.kept.first, v.kept.fen, null);
     return v.who === 'you'
       ? rotateStem([
         `Even with the queens off (${line} in the engine's line) your play goes on: the missing material still does not count yet.`,

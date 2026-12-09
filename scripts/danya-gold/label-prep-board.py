@@ -19,10 +19,15 @@ for p in glob.glob(f'{ROOT}/audit-reports/danya-grade-final-{rn}.*.jsonl'):
         try: r = json.loads(l); READ[r['id']] = r
         except Exception: pass
 rnd = random.Random(7); out = []
+# every match too (the 10% sample on games 26-30 found the word grader's "match" fully right only 43-74% of the time)
+DONE = set()
+for bp in glob.glob(f'{ROOT}/audit-reports/danya-board-labels-{rn}*.json'):
+    DONE |= {e['id'] for e in json.load(open(bp))}
 for j in json.load(open(f'{ROOT}/audit-reports/danya-grade-jobs-{rn}.json')):
     i = j['id']; g = grades.get(i)
     if j.get('kind') in SKIP or i in rowed: continue
-    if g not in ('partial', 'missing') and not (g == 'match' and rnd.random() < 0.10): continue
+    if i in DONE: continue
+    if g not in ('partial', 'missing', 'match'): continue
     idea = j['idea'] or ''
     names = {m.lower() for m in MV.findall(idea.replace('…', ''))} | set(SQ.findall(idea))
     words = {w for w in re.findall(r"[a-z]+", idea.lower()) if w not in STOP and len(w) > 2}

@@ -136,7 +136,7 @@ export function compensation(fenAfter: string, student: Color, studentCp: number
     const badOff = lines.find((l) => l !== top && queensOffAt(fenAfter, l.moves, 6) !== null && compOf(top) - compOf(l) >= 100);
     if (keptOff) {
       const at = queensOffAt(fenAfter, keptOff.moves, 8) ?? 0;
-      queens = ` ${renderCompQueens({ who, kept: { trade: sanOf(fenAfter, keptOff.moves, at), comp: compOf(keptOff) } })}`;
+      queens = ` ${renderCompQueens({ who, kept: { trade: sanOf(fenAfter, keptOff.moves, at), comp: compOf(keptOff), first: fenAfter.split(' ')[1] === student ? 'you' : 'they', fen: fenAfter } })}`;
     } else if (bestOff === null && badOff) queens = ` ${renderCompQueens({ who, kept: null })}`;
   }
   const text = `${head}, but ${bandWords}: ${why}.${queens}`;

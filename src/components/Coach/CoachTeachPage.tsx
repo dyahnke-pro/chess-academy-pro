@@ -11677,7 +11677,7 @@ export function CoachTeachPage({ mode }: {
                         const l = r?.topLines?.[0];
                         if (l && l.mate == null && l.moves[0] === ocUci) ocCapture = { uci: ocUci, studentCp: seatCp({ evaluation: l.evaluation, mate: null }, ocSide), line: l.moves };
                       }
-                      const oc = ocUci ? readBoard('openCentre', { fen: probe.fen(), student: ocSide, theirMove: ocMove, best: ocScored[0] ?? null, capture: ocCapture }) : null;
+                      const oc = ocUci ? readBoard('openCentre', { fen: probe.fen(), student: ocSide, theirMove: ocMove, best: ocScored[0] ?? null, capture: ocCapture, others: ocScored.slice(1) }) : null;
                       if (oc) queueSpokenHint(probe.fen(), { computer: oc.computer, text: oc.text, lane: 'openCentre', proof: oc.proof, namesStudentMove: false, squares: oc.squares, claims: oc.claims, lines: oc.lines });
                       // THE CENTRE LOCKED, A KICK COSTS LITTLE (`closedCentreKick`).
                       const cck = m ? readBoard('closedCentreKick', { fen: probe.fen(), student: playerColor === 'white' ? 'w' : 'b', theirMove: { from: m.from, to: m.to, piece: m.piece }, engineFirstMoves: firsts }) : null;
