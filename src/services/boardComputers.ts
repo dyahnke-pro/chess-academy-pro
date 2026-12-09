@@ -28,7 +28,7 @@ import { LOCAL_THREAD, placeFact, stakesOf, type CoachFact, type CoachFactKind, 
 import { threadKey, PLAN_GOAL, type PictureConclusionId } from './gameStory';
 import { findPinBreaks, pinBreakLine, pinBreakProof } from './pinBreak';
 import { findProphylaxis, prophylaxisKey, prophylaxisLine, prophylaxisIdea, prophylaxisProof, prophylaxisThreatProof, theirWantedMoves } from './prophylaxis';
-import { inBetweenMove, takesFirst, takesFirstLine } from './inBetweenMove';
+import { inBetweenMove, takesFirst, takesFirstLine, checkFirst } from './inBetweenMove';
 import { hookCreated } from './moveInsight';
 import { criticalityThresholds } from './criticalityScan';
 import { sayMoveClause } from './spokenMove';
@@ -129,7 +129,6 @@ import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
 import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece } from './teachingSentence';
 import { boxedPiece } from './boxedPiece';
-import { checkFirst } from './checkFirst';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingsInOpen } from './kingInOpen';
@@ -1317,7 +1316,7 @@ export interface BoardContexts {
   replyPushStoppedRead: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; passBefore: readonly AnalysisLine[] };
   /** THE PIECE A PAWN BOXES IN (`boxedPiece`). */
   boxedPieceRead: { words: MoveWords; student: Color };
-  /** THE CHECK THROWN IN FIRST (`checkFirst`). */
+  /** THE CHECK THROWN IN FIRST (`inBetweenMove.checkFirst`). */
   checkFirstRead: { words: MoveWords; student: Color; after: readonly AnalysisLine[] };
   /** TWO PIECES AIMED AT THE KING'S PAWN (`shieldAim`), read on the board before the move. */
   shieldAimRead: { words: MoveWords; student: Color };
@@ -7551,7 +7550,7 @@ export const BOARD_COMPUTERS = {
       const text = renderCheckFirst(x, student);
       return moveIdeaFact(fact, w, { kind: 'move-order', idea: 'order', weight: 54, text, alsoText: text, squares: [], extraClaims: [`check-first:${x.checkSan}`] });
     }),
-    computer: 'checkFirst',
+    computer: 'inBetweenMove',
     kind: 'move-order',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,

@@ -308,14 +308,13 @@ export const COMPUTER_CATALOG = {
   nextInEveryLine: { file: 'services/nextInEveryLine.ts', says: "the same move of the mover follows each of the other side's top answers in the engine's lines: the plan on the board, whatever they answer" },
   rookBlocksPasser: { file: 'services/rookBlocksPasser.ts', says: "a rook stands on its own passed pawn's file in front of it, in the pawn's path" },
   shieldAim: { file: 'services/shieldAim.ts', says: "two pieces aimed at a pawn beside the other king, one through the side's own piece (an x-ray that opens when it moves)" },
-  checkFirst: { file: 'services/checkFirst.ts', says: 'a quiet check with one or two answers can be thrown in before the best move, which still comes as good' },
   boxedPiece: { file: 'services/boxedPiece.ts', says: 'a pawn hits a knight or bishop and every square it can go to is covered, so it is almost trapped' },
   stopsBreak: { file: 'services/moveStops.ts', says: "the move makes the pawn break the other side plays in master games from here lose material, or takes it away" },
   preparesBreakClause: { file: 'services/mastersPlanRead.ts', says: "the move covers the square of its side's masters' break: it prepares the break, with how often masters push it from here" },
   onlyMove: { file: 'services/thoughtReads.ts', says: "the move played is the only one that holds: the engine's next best gives up at least the only-move gap" },
   moveStops: { file: 'services/moveStops.ts', says: "the opponent's useful moves (a pin, a kick, a fork, a safe check) a move takes away" },
   openingTheoryFacts: { file: 'services/openingTheory.ts', says: "opening theory, calculated from the masters' games: the main move, the other tries and their aims, the reply, the score" },
-  inBetweenMove: { file: 'services/inBetweenMove.ts', says: 'not yet, first this: a forcing move before the capture that is still there after; and the attacked piece (not lost) that takes or checks first instead of retreating' },
+  inBetweenMove: { file: 'services/inBetweenMove.ts', says: 'not yet, first this: a forcing move before the capture that is still there after; and the attacked piece (not lost) that takes or checks first instead of retreating; and the quiet check with one or two answers thrown in before the best move, which still comes' },
   findProphylaxis: { file: 'services/prophylaxis.ts', says: 'the other side\'s wanted pin, kick or fork, and the move that stops it' },
   // The weighing as a choices fact — handed to the composer by the Danya
   // bench's `thought` variant today; the lesson reads it in P1-9.

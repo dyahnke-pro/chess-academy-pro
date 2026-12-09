@@ -280,8 +280,9 @@
   "fen": "3r1r2/ppp3pk/7p/5p2/7q/4BQR1/PPP2P1P/n5K1 w - - 0 20",
   "san": "Qxb7",
   "student": "b",
-  "computer": "checkFirst",
-  "claim": "You can throw in …Rd1+ first: Kg2 is the only answer, and …Qc4 still comes."
+  "computer": "inBetweenMove",
+  "claim": "You can throw in …Rd1+ first: Kg2 is the only answer, and …Qc4 still comes.",
+  "note": "; checkFirst folded into inBetweenMove (dedupe 2026-12-09)"
  },
  {
   "video": "KAH-POAsnyE",

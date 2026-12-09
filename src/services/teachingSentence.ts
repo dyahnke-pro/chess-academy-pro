@@ -6973,8 +6973,8 @@ export function renderBoxedPiece(x: import('./boxedPiece').BoxedPiece, student: 
   return `${mine ? 'Your' : 'Their'} pawn on ${x.pawnTo} hits ${mine ? 'their' : 'your'} ${pc} on ${x.square}, and every square it can go to is covered: ${sq}. It is almost trapped.`;
 }
 
-/** THE CHECK THROWN IN FIRST (`checkFirst`), from the student's seat. */
-export function renderCheckFirst(x: import('./checkFirst').CheckFirst, student: 'w' | 'b'): string {
+/** THE CHECK THROWN IN FIRST (`inBetweenMove.checkFirst`), from the student's seat. */
+export function renderCheckFirst(x: import('./inBetweenMove').CheckFirst, student: 'w' | 'b'): string {
   const you = x.actor === student;
   const dots = x.actor === 'b' ? '…' : '';
   const ans = x.answers.length === 1 ? `${x.answers[0]} is the only answer` : `only ${x.answers[0]} or ${x.answers[1]} answers it`;

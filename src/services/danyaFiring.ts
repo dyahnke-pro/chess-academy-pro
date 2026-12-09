@@ -36,7 +36,6 @@ export const FIRING: Record<ComputerName, Firing> = {
   nextInEveryLine: { family: 'positional', constraint: "the same follow-up after at least two (and half) of the other side\'s top engine answers, within the mover\'s next two moves; never a recapture" },
   rookBlocksPasser: { family: 'positional', constraint: "the move put the rook in front of its own passer, or the passer\'s side is to move" },
   shieldAim: { family: 'tactical', constraint: "the side to move hits a pawn next to the other king once directly and once through its own piece" },
-  checkFirst: { family: 'tactical', constraint: 'best move no check; another top line opens with a quiet non-capturing check leaving one or two answers, then plays the best move, within 0.03 expected score' },
   boxedPiece: { family: 'tactical', constraint: 'a pawn move hits a knight or bishop it cannot simply be taken by (pawnHit), not trapped, two exits or more, every exit attacked by the mover' },
   stopsBreak: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   preparesBreakClause: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
