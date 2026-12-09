@@ -6180,6 +6180,12 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const delay = l.delays.length ? ` ${orList(l.delays.map((x) => dot(foe, x.move)))} only ${l.delays.length > 1 ? 'delay' : 'delays'} it: ${dot(l.owner, l.delays[0].answer)} and the threat is back.` : '';
       return l.via ? `After ${dot(l.owner, l.via)}, ${core}${delay}` : `${core[0].toUpperCase()}${core.slice(1)}${delay}`;
     }
+    case 'prepare-sac': {
+      // work-b29 (QJ3Y #32/#34): a sacrifice on the king's cover works once a piece is ready to take back.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dot = (c: 'w' | 'b', x: string): string => `${c === 'b' ? '…' : ''}${x}`;
+      return `${dot(l.owner, l.sac)} is a sacrifice to prepare, not to play yet: right now, after ${dot(foe, l.reply)}, nothing of ${l.owner === student ? 'yours' : 'theirs'} takes back on ${l.square}. ${orList(l.prepare.map((x) => dot(l.owner, x)))} first brings ${poss(l.owner)} ${PIECE_WORD[l.piece.piece]} in, so ${dot(foe, l.reply)} would be met by ${dot(l.owner, l.retake)}.`;
+    }
     case 'break-shield': {
       // work-b29 (OE2p #95): taking the break with a pawn of the king's cover breaks the cover.
       const foe = l.owner === 'w' ? 'b' : 'w';

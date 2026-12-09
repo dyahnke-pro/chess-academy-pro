@@ -238,7 +238,11 @@ export type SituationLesson =
   | { id: 'break-shield'; event: 'offer'; owner: Color; pawn: Square; target: Square; take: string; king: Square }
   /** A pawn push into the other side's pawns, where the capture and the pawn recapture leave the two queens
    *  facing each other on an open line: the push lets the queens come off (QVw8 #21). */
-  | { id: 'break-queen-trade'; event: 'allows'; owner: Color; take: string; retake: string; line: 'file' | 'rank' | 'diagonal'; queens: Square[] };
+  | { id: 'break-queen-trade'; event: 'allows'; owner: Color; take: string; retake: string; line: 'file' | 'rank' | 'diagonal'; queens: Square[] }
+  /** The side to move has a piece sacrifice on a pawn in front of the other king that loses the piece now with
+   *  nothing to take back on that square; a quiet move first (P) brings a piece in, so the recapture is met by
+   *  taking back there: prepare the sacrifice before playing it (QJ3Y #32/#34). */
+  | { id: 'prepare-sac'; event: 'prepare'; owner: Color; sac: string; square: Square; reply: string; prepare: string[]; retake: string; piece: PieceAt; king: Square };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
@@ -2132,6 +2136,52 @@ function breakQueenTradeLesson(fenBefore: string, san: string, c: Chess): Situat
   return null;
 }
 
+/** The other side's cheapest capture on `sq`, then the side to move's
+ *  captures there: what taking back on the square looks like. */
+function retakesAfter(c: Chess, sac: string, sq: Square): { reply: string; retakes: string[] } | null {
+  const d = new Chess(c.fen());
+  try { if (!d.move(sac)) return null; } catch { return null; }
+  const caps = d.moves({ verbose: true }).filter((m) => m.to === sq && m.captured).sort((a, b) => (MATERIAL_VALUE[a.piece] ?? 9) - (MATERIAL_VALUE[b.piece] ?? 9));
+  if (!caps.length) return null;
+  d.move(caps[0].san);
+  return { reply: caps[0].san, retakes: d.moves({ verbose: true }).filter((m) => m.to === sq && m.captured).map((m) => m.san) };
+}
+
+/** A piece sacrifice on a cover pawn that nothing backs up yet, and the quiet
+ *  moves that would back it up. */
+function prepareSacLesson(c: Chess): SituationLesson | null {
+  if (c.inCheck()) return null;
+  const owner = c.turn(); const foe = other(owner);
+  const shield = kingShield(c, foe);
+  if (!shield) return null;
+  for (const t of c.moves({ verbose: true })) {
+    if ((t.piece !== 'n' && t.piece !== 'b') || t.captured !== 'p' || !shield.squares.includes(t.to as Square)) continue;
+    const now = retakesAfter(c, t.san, t.to as Square);
+    if (!now || now.retakes.length) continue;
+    // the piece is really given: they take it and nothing takes back
+    const byPiece: Array<{ san: string; retake: string; piece: PieceAt }> = [];
+    for (const p of c.moves({ verbose: true })) {
+      if (p.captured || p.san.endsWith('+') || p.from === t.from || p.piece === 'k') continue;
+      const d = new Chess(c.fen()); d.move(p.san);
+      const pass = sideToMoveAs(d.fen(), owner);
+      if (!pass) continue;
+      const e = new Chess(pass);
+      if (e.inCheck()) continue;
+      const later = retakesAfter(e, t.san, t.to as Square);
+      if (!later || !later.retakes.length || later.reply !== now.reply) continue;
+      const by = later.retakes.find((x) => { try { const m = new Chess(pass); m.move(t.san); m.move(later.reply); const mv = m.move(x); return !!mv && mv.from === p.to; } catch { return false; } });
+      if (!by) continue;
+      byPiece.push({ san: p.san, retake: by, piece: { square: p.to as Square, piece: p.piece } });
+    }
+    if (!byPiece.length) continue;
+    // one piece is named: the queen when it can come in, its moves listed
+    const kind = byPiece.some((x) => x.piece.piece === 'q') ? 'q' : byPiece[0].piece.piece;
+    const same = byPiece.filter((x) => x.piece.piece === kind);
+    return { id: 'prepare-sac', event: 'prepare', owner, sac: t.san, square: t.to as Square, reply: now.reply, prepare: same.slice(0, 3).map((x) => x.san), retake: same[0].retake, piece: same[0].piece, king: shield.king };
+  }
+  return null;
+}
+
 /** Every lesson the board after `san` teaches, in table order. */
 export function situationLessons(fenBefore: string, san: string): SituationLesson[] {
   let c: Chess;
@@ -2210,6 +2260,7 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => lastDefenderLesson(fenBefore, san, c)));
   add(guard(() => breakShieldLesson(fenBefore, san, c)));
   add(guard(() => breakQueenTradeLesson(fenBefore, san, c)));
+  add(guard(() => prepareSacLesson(c)));
   return out;
 }
 
@@ -2289,5 +2340,6 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'last-defender': return [l.by.square, l.defender.square, l.king];
     case 'break-shield': return [l.pawn, l.target, l.king];
     case 'break-queen-trade': return l.queens;
+    case 'prepare-sac': return [l.square, l.piece.square, l.king];
   }
 }
