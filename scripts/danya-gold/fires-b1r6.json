@@ -44,5 +44,15 @@
     "claim": "If Kxf3, …Qe4# is mate in 1",
     "readFen": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/3r4 b - - 4 24",
     "note": "The gold fen is the board after …Re1+ (game ply 48); read from the board before it. The route read no longer words the mating queen move as a hit on e3."
+  },
+  {
+    "video": "Nd2NeAbF3k8",
+    "id": "Nd2NeAbF3k8#223",
+    "idea": "After d5, the bishop on e3 attacks the knight on b6, so that knight has to move first.",
+    "fen": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+    "san": "d5",
+    "student": "w",
+    "computer": "tryLines",
+    "claim": "opens the line for your bishop on e3 to hit their knight on b6"
   }
 ]

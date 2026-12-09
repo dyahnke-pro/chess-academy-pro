@@ -650,7 +650,14 @@ function hitsRead(fen: string, m: Move): TryClaim | null {
   if (!b || !after || !play(after, uciOf(m)) || m.captured) return null;
   if (m.piece === 'p') {
     const t = hitsFrom(after, m.to).filter((u) => u.piece !== 'p' && u.piece !== 'k');
-    return t.length ? { kind: 'hits', targets: t, discovered: null, pins: [], frees: null } : null;
+    // the pawn step can also open a piece of the mover's onto a unit (Nd2 #223: "after d5 the bishop on e3 attacks the knight on b6")
+    let disc: { by: TryUnit; target: TryUnit } | null = null;
+    for (const u of units(after, other(m.color))) {
+      if (u.piece === 'k' || u.piece === 'p') continue;
+      const by = after.attackers(u.square, m.color).find((x) => x !== m.to && !b.attackers(u.square, m.color).includes(x));
+      if (by) { const p = after.get(by)!; disc = { by: { piece: p.type, square: by, color: p.color }, target: u }; break; }
+    }
+    return t.length || disc ? { kind: 'hits', targets: t, discovered: disc, pins: [], frees: null } : null;
   }
   const targets = hitsFrom(after, m.to).filter((u) => u.piece !== 'k' && !b.attackers(u.square, m.color).length && (u.piece !== 'p' || after.attackers(u.square, u.color).length <= 1));
   const pins = pinsOn(after, m.color).filter((p) => p.pinner.square === m.to && p.behind.piece === 'k' && p.pinned.piece !== 'p').map((p) => p.pinned);
