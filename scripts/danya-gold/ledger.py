@@ -11,13 +11,26 @@ LESSON = {'practical', 'principle', 'habit'}
 rows = collections.defaultdict(list)
 for f in glob.glob(f'{ROOT}/scripts/danya-gold/fires-*.json'):
     for r in json.load(open(f)): rows[r['id']].append(r.get('status') or 'fire')
+# PROOF OF BUILT (David 2026-12-09): a fire row is BUILT only when (1) the fires check saw it fire
+# (audit-reports/danya-fires-proof.jsonl holds what the computer actually said) AND (2) a labeller read
+# that text against his idea and said it is the whole idea (audit-reports/danya-verify-*.json, label
+# 'full'). A word-grader 'match' is never proof (it is fully right only 30-74% of the time).
+proof = {}
+pp = f'{ROOT}/audit-reports/danya-fires-proof.jsonl'
+if os.path.exists(pp):
+    for l in open(pp):
+        try: x = json.loads(l); proof[x['id']] = x
+        except Exception: pass
+verify = {}
+for vp in glob.glob(f'{ROOT}/audit-reports/danya-verify-*.json'):
+    verify.update({e['id']: e['label'] for e in json.load(open(vp))})
 out = {}; tot = collections.Counter()
 for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
     rn = jp.split('-')[-1][:-5]
     gp = f'{ROOT}/audit-reports/danya-grade-final-{rn}.json'
     if not os.path.exists(gp): gp = f'{ROOT}/audit-reports/danya-grade-{rn}.json'
-    if not os.path.exists(gp): continue
-    grades = {x['id']: x for x in json.load(open(gp))}
+    # A round with no grade file is NOT skipped: every idea in it is open until graded.
+    grades = {x['id']: x for x in json.load(open(gp))} if os.path.exists(gp) else {}
     labels = {}
     lp = f'{ROOT}/audit-reports/danya-labels-{rn}.json'
     if os.path.exists(lp): labels = {e['id']: e['label'] for e in json.load(open(lp))}
@@ -28,7 +41,16 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
     for j in json.load(open(jp)):
         i = j['id']; k = j.get('kind'); g = grades.get(i, {}).get('grade')
         if rows.get(i):
-            c['built' if 'fire' in rows[i] else 'status:' + rows[i][0]] += 1; continue
+            if 'fire' in rows[i]:
+                if i not in proof: st = 'OPEN (built: never seen firing)'
+                elif verify.get(i) == 'full': st = 'built (fires, verified whole)'
+                elif verify.get(i, '').startswith('partial'): st = 'OPEN (built: says only part)'
+                elif verify.get(i) == 'none': st = 'OPEN (built: says something else)'
+                else: st = 'OPEN (built: not yet verified)'
+            else: st = 'status:' + rows[i][0]
+            if st == 'status:not-built': st = 'OPEN (row says not built)'
+            if st.startswith('OPEN'): opn.append(i)
+            c[st] += 1; continue
         if k in LESSON:
             lab = labels.get(i)
             if lab == 'remark': c['remark'] += 1
@@ -42,8 +64,9 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
             elif lab.startswith('partial:'): c['OPEN board (partly said: strengthen)'] += 1; opn.append(i)
             elif lab in ('board-doubt', 'not-chess'): c['label:' + lab] += 1
             else: c['said (labelled)'] += 1
-        elif g in ('exact', 'match'): c[g] += 1
+        elif g in ('exact', 'match'): c['OPEN (word-graded ' + g + ', not labelled)'] += 1; opn.append(i)
         elif g == 'partial': c['OPEN board (partial, unlabelled)'] += 1; opn.append(i)
+        elif g is None: c['OPEN (not graded)'] += 1; opn.append(i)
         else: c['OPEN board'] += 1; opn.append(i)
     out[rn] = {'counts': dict(c), 'open': opn, 'grade': os.path.basename(gp)}
     tot.update(c)

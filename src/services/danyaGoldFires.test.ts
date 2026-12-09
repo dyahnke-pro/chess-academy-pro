@@ -6,7 +6,8 @@
 // the idea is about the board one move earlier, `readFen`. A failing row names
 // the computer's firing constraint (`danyaFiring.FIRING`).
 import { describe, it, expect, afterAll } from 'vitest';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, appendFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
 import { factsOn } from '../test/danyaFactsOn';
 import { FIRING } from './danyaFiring';
 import type { ComputerName } from './coachFact';
@@ -25,6 +26,11 @@ const ROWS: Array<FireRow & { file: string }> = (existsSync(FIRE_DIR) ? readdirS
   .filter((n) => !process.env.DANYA_FIRES_FILES || process.env.DANYA_FIRES_FILES.split(',').includes(n))
   .flatMap((n) => (JSON.parse(readFileSync(`${FIRE_DIR}/${n}`, 'utf8')) as FireRow[]).map((r) => ({ ...r, file: `${FIRE_DIR}/${n}` })));
 const RUN = existsSync('data/danya-build-benchmark/reads.jsonl') && ROWS.length > 0;
+// PROOF OF BUILT (David 2026-12-09: "make sure we cannot report computers done when they aren't"):
+// every row that fires writes what the computer ACTUALLY said there, with the commit, so the
+// ledger can count it built only after a labeller has read that text against his idea.
+const PROOF = 'audit-reports/danya-fires-proof.jsonl';
+const HEAD = ((): string => { try { return execSync('git rev-parse --short HEAD').toString().trim(); } catch { return 'unknown'; } })();
 const norm = (t: string): string => t.replace(/[…]/g, '').replace(/\s+/g, ' ').toLowerCase();
 
 const COUNTS: Record<'fired' | FireStatus, number> = { fired: 0, excluded: 0, 'board-doubt': 0, 'depth-dependent': 0, 'not-built': 0 };
@@ -43,7 +49,7 @@ describe.runIf(RUN)('his ideas fire on their own boards', () => {
   it.each(ROWS.filter((r) => !r.status).map((r) => [`${r.computer} · ${r.id ?? r.video} · ${r.idea}`, r] as const))('%s', (_name, r) => {
     const facts = factsOn(r.readFen ?? r.fen, r.san, r.student ?? 'w', { history: r.history ?? null, video: r.game ?? r.video }).filter((f) => f.computer === r.computer);
     const said = facts.some((f) => norm(f.text).includes(norm(r.claim)));
-    if (said) COUNTS.fired += 1;
+    if (said) { COUNTS.fired += 1; appendFileSync(PROOF, `${JSON.stringify({ id: r.id ?? null, video: r.video, idea: r.idea, computer: r.computer, claim: r.claim, said: facts.filter((f) => norm(f.text).includes(norm(r.claim))).map((f) => f.text), head: HEAD, at: new Date().toISOString() })}\n`); }
     expect(said, `${r.file}: ${r.computer} did not say "${r.claim}" on ${r.readFen ?? r.fen} (${r.san}).\nIts firing rule: ${FIRING[r.computer]?.constraint ?? 'none'}\nIt said: ${facts.map((f) => f.text).join(' | ') || 'nothing'}`).toBe(true);
   }, 120_000);
 });
