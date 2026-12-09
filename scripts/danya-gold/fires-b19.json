@@ -780,5 +780,15 @@
   "student": "w",
   "computer": "situationLesson",
   "claim": "…e6 would cement the outpost"
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#145",
+  "idea": "A knight move is also possible here.",
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+  "san": "Nxd4",
+  "student": "w",
+  "computer": "openingTheoryFacts",
+  "claim": "The usual reply is …Nf6"
  }
 ]
