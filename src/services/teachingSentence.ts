@@ -2901,7 +2901,7 @@ export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean
 
 /** The move's grade. `subject` names the move ("Nc6", "Your move"), `owner`
  *  says whose pieces ("your" / "their"). */
-export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder' | 'practical' | 'hastens'; nature: 'retreat' | 'again' | 'develop' | 'grab' | 'castle' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null; main: boolean; turning?: { before: 'level' | 'better'; now: 'level' | 'slightly' | 'clearly' | 'decisive' } | null }, subject: string, owner: 'your' | 'their', key: string): string {
+export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder' | 'practical' | 'hastens'; nature: 'retreat' | 'again' | 'develop' | 'grab' | 'castle' | 'odd' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null; main: boolean; turning?: { before: 'level' | 'better'; now: 'level' | 'slightly' | 'clearly' | 'decisive' } | null }, subject: string, owner: 'your' | 'their', key: string): string {
   const k = stemKeyOf(key);
   const piece = PIECE_WORD[v.piece] ?? 'piece';
   // WHERE THE GAME TURNED: the error that took a level (or better) board to a
@@ -2942,6 +2942,7 @@ export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest'
       if (v.nature === 'develop') return `${subject} brings out ${owner} ${piece}, and it is the natural, best move here.`;
       if (v.nature === 'castle') return `Castling is the natural move here: ${subject} gets ${owner} king safe.`;
       if (v.nature === 'grab') return rotateStem([`${subject} takes the pawn, and the grab is sound: it costs nothing.`, `${subject} grabs a pawn, and it holds.`], k);
+      if (v.nature === 'odd') return rotateStem([`${subject} may look odd, but nothing is wrong with it: it is as good as the engine's best here.`, `${subject} is a perfectly good move here, whatever it looks like: it costs nothing.`], k);
       return `${subject} is a good move.`;
   }
 }

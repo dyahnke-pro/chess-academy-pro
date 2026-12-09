@@ -240,7 +240,7 @@ export type MoveGrade =
   // A lost game made lost faster: the best move would have held out longer.
   | 'hastens';
 
-export type MoveNature = 'retreat' | 'again' | 'develop' | 'grab' | 'castle' | null;
+export type MoveNature = 'retreat' | 'again' | 'develop' | 'grab' | 'castle' | 'odd' | null;
 
 export interface MoveVerdict {
   san: string;
@@ -401,9 +401,19 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
   // A good move speaks only for what it is — the retreat that is still good,
   // the second move of a piece that costs nothing, the developing move that is
   // the best, the pawn grab that holds.
-  const nature = cost <= 15 ? natureOf(fenBefore, move as never) : null;
+  const nature = cost <= 15 ? natureOf(fenBefore, move as never) ?? (oddLooking(fenBefore, move as never) ? 'odd' as const : null) : null;
   if (!nature) return null;
   return { ...base, grade: 'good', nature };
+}
+
+/** A sound move a player might doubt (danya b3r6: "nothing is wrong with f3",
+ *  "Rg3 is a good move for sure"): a quiet f-, g- or h-pawn step, or a rook
+ *  lifted to the third (sixth) rank. */
+function oddLooking(fen: string, m: { piece: string; from: string; to: string; color: string; captured?: string; san: string }): boolean {
+  if (m.captured || /[+#]/.test(m.san)) return false;
+  if (m.piece === 'p') return ['f', 'g', 'h'].includes(m.from[0]) && (m.color === 'w' ? m.to[1] === '3' || m.to[1] === '4' : m.to[1] === '6' || m.to[1] === '5');
+  if (m.piece === 'r') return m.color === 'w' ? m.to[1] === '3' && m.from[1] !== '3' : m.to[1] === '6' && m.from[1] !== '6';
+  return false;
 }
 
 // ───────────────────────── develop before grabbing ─────────────────────────
