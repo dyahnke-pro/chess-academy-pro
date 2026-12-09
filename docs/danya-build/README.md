@@ -661,6 +661,7 @@ Then the ledger. A builder's "done" is a claim until these four pass.
 - **a status row that holds** — excluded / depth-dependent, with a why, not rejected by the engine check (`danya-status-*checked.json`);
 - **a wrong board resolved as not his board** — the re-boarding (`danya-reboard-*.json`) proved his claim false on every candidate board, or found no board (a general remark);
 - **a labelled said / remark / not-chess** — a labeller (never the word grader) marked it.
+- **set aside as a remark** (David 2026-12-09: "Remarks like that set aside for now. Ie the black has no fun opinion statements we don't need right now") — a lesson idea a labeller marked `remark` (an opinion or aside about the position, e.g. one side "has no fun", with no chess claim to compute) is set aside, not built and not open. It may be revisited after the fit; until then no builder works on it.
 
 Everything else is OPEN, including: an exclusion for a reason the locked rules do not allow (taste, judgement, general, advice, not a board fact, with no engine numbers); a fire row never seen firing, or computed but not kept by the composer, or not yet checked for that, or said only in part / something else; a "not built" row; a wrong board not yet resolved, or re-boarded (then a build target); an excluded / depth-dependent row the engine check found wrong or unclear; a word-grader "match" or "exact" not yet labelled (the grader is right about 1 in 5); a round with no grade file (every idea in it).
 
