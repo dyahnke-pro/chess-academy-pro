@@ -527,7 +527,9 @@ function roomAim(fenBefore: string, after: Chess, m: Move): PurposeIdea | null {
   if (!me || !was) return null;
   const legalBefore = new Set(was.moves({ verbose: true }).map((x) => `${x.from}${x.to}`));
   for (const x of me.moves({ verbose: true })) {
-    if (x.to !== m.from || x.captured || !'brq'.includes(x.piece) || legalBefore.has(`${x.from}${x.to}`)) continue;
+    // The moved piece stepping back to where it came from is no room made
+    // (…Qe6 'clears e7 for their queen': Qe7 is just the queen going back).
+    if (x.from === m.to || x.to !== m.from || x.captured || !'brq'.includes(x.piece) || legalBefore.has(`${x.from}${x.to}`)) continue;
     if (kingAim(me, x.from, m.color)) continue;
     const t = new Chess(me.fen()); t.move({ from: x.from, to: x.to });
     const hitters = t.attackers(x.to, other(m.color));
