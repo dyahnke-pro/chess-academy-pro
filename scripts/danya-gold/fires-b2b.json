@@ -841,5 +841,49 @@
   "computer": "tryLines",
   "claim": "starting with Raf1 …f6: b4 takes c5 from their knight, then Nxd6 takes their bishop on d6",
   "video": "475QvJRimkI"
+ },
+ {
+  "id": "475QvJRimkI#219",
+  "round": "r1",
+  "idea": "...a5 was a good try, but White's play puts too much strain",
+  "fen": "4k3/ppqnnNrp/2p1Q1p1/4P3/1P6/2PB1R2/P5P1/7K b - - 0 30",
+  "san": "Qb6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "The engine still rates …a5 fine: they get enough for it",
+  "video": "475QvJRimkI"
+ },
+ {
+  "id": "26ZXZEiudhA#180",
+  "round": "r1",
+  "idea": "...Bf5 is a perfectly sound developing move here",
+  "fen": "r1b3k1/p1p1p1b1/1pnq2pp/3p4/3P1r2/1NPQ1N1P/PP3PP1/2KR3R b - - 1 14",
+  "san": "Bf5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Bf5 is the engine's own choice here",
+  "video": "26ZXZEiudhA"
+ },
+ {
+  "id": "475QvJRimkI#127",
+  "round": "r1",
+  "idea": "Of the options, simply capture the e7 rook",
+  "fen": "2k2rn1/ppqnr2p/2p2pp1/2B1b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 2 22",
+  "san": "Bxe7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Bxe7 is the engine's own choice here",
+  "video": "475QvJRimkI"
+ },
+ {
+  "id": "475QvJRimkI#130",
+  "round": "r1",
+  "idea": "Qe6 plants the queen in Black's camp and keeps the initiative",
+  "fen": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 1 22",
+  "san": "Qe6",
+  "student": "w",
+  "computer": "pictureVerdict",
+  "claim": "You're clearly better, and Qe6 goes straight for it",
+  "video": "475QvJRimkI"
  }
 ]
