@@ -561,6 +561,25 @@ export function standingHitPins(fen: string): HitPin[] {
   return out;
 }
 
+/** The hit piece on `sq` (the defender to move) has a move to a square where
+ *  the mover cannot win it: nothing of the mover hits it there, or every hitter
+ *  is worth at least as much and the square is guarded. */
+function hasSafeStep(b: Chess, sq: Square, mover: Color): boolean {
+  const unit = b.get(sq);
+  // A pawn's step is a structural choice the trick's line already weighs
+  // (6si_sctYAS0#116: a4 against b5, his own line), so only a piece escapes.
+  if (!unit || unit.color === mover || unit.type === 'p') return false;
+  for (const x of b.moves({ verbose: true })) {
+    if (x.from !== sq) continue;
+    const b1 = new Chess(b.fen());
+    b1.move(x);
+    const hitters = b1.attackers(x.to, mover).map((s) => (b1.get(s) as { type: PieceSymbol }).type);
+    if (hitters.length === 0) return true;
+    if (guarded(b1, x.to, other(mover)) && hitters.every((t) => t === 'k' ? false : STRIKE_VALUE[t] >= STRIKE_VALUE[unit.type])) return true;
+  }
+  return false;
+}
+
 /** THE TAKE-BACK THAT DROPS A PIECE: the move `san` on `fenBefore` hits a unit
  *  of theirs; their pawn move that guards it (`defence`) is met by the capture
  *  of the unit, and taking back with that pawn opens a line onto a loose piece
@@ -574,6 +593,10 @@ export function takeBackDrops(fenBefore: string, san: string): DropRead[] {
   const out: DropRead[] = [];
   const hit = attackedBy(b, m.to).filter((sq) => !guarded(b, sq, other(mover)) || STRIKE_VALUE[(b.get(sq) as { type: PieceSymbol }).type] >= STRIKE_VALUE[m.piece]);
   for (const target of hit) {
+    // The lever WINS the unit only when the unit cannot simply step away: a
+    // knight a3 hits that takes …Nxd5 (QVw89_6fh2Y#55, a3 at -3.5 against
+    // Bc4's -2.8 at depth 20) was never lost, so the pawn defence is not forced.
+    if (hasSafeStep(b, target, mover)) continue;
     for (const d of b.moves({ verbose: true })) {
       if (d.piece !== 'p' || d.captured) continue;
       const b1 = new Chess(b.fen());
