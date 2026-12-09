@@ -180,8 +180,7 @@ export async function readEngineComputers(b: BoardBundle, engine: BundleEngine, 
   }
   // THE OTHER LINES' FOLLOW-UPS (work-b29): each other top line's follow-up
   // played first instead, read on demand.
-  for (const a of after.slice(0, 4)) {
-    const y = a.moves[1];
+  for (const a of after.slice(0, 4)) for (const y of [a.moves[1], a.moves[3]]) {
     if (!y) continue;
     let sw: string | null = null;
     try { const c = new Chess(pm.fenBefore); c.move({ from: y.slice(0, 2), to: y.slice(2, 4), promotion: y[4] }); sw = c.fen(); } catch { sw = null; }

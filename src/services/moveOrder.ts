@@ -24,6 +24,7 @@ import type { AnalysisLine } from '../types';
 import { proofCut } from './exchangeLedger';
 import { MATERIAL_VALUE } from './pieceValues';
 import { sideToMoveAs } from './threatOut';
+import { legalSeeGainFor } from './positionReadingService';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 
 /** Y-first must cost at least this much, in centipawns, against X. */
@@ -147,7 +148,7 @@ export function moveOrder(
 
   const rUci = yFirst.moves?.[0];
   if (!rUci) return null;
-  let r; let mates = false; let removesTaker = false;
+  let r; let mates = false; let removesTaker = false; let squareReady = false;
   try {
     const c = new Chess(yFen);
     r = c.move(moveOf(rUci));
@@ -162,7 +163,20 @@ export function moveOrder(
       // order is the point, not a hanging piece (Nd2N #81: d5 before Bxb6).
       const trade = !!y.captured && (MATERIAL_VALUE[y.captured] ?? 0) >= (MATERIAL_VALUE[y.piece] ?? 0);
       if (x.captured && r.from === x.to) removesTaker = true;
-      else if (!trade) return null;
+      else if (!trade) {
+        // THE SQUARE HAS TO BE MADE READY (work-b29, KwbA #169: "something has
+        // to come first before the knight can reach c6"): Y now hangs on its
+        // square, but after X (the other side passing) the same move lands
+        // safely — X is what makes the square safe for the piece.
+        let ready = false;
+        try {
+          const p0 = new Chess(fenBefore); p0.move(playedSan);
+          const pass = sideToMoveAs(p0.fen(), mover);
+          if (pass) { const p1 = new Chess(pass); const yy = p1.move(moveOf(followUpUci)); ready = !!yy && legalSeeGainFor(p1.fen(), yy.to, opp) <= 0; }
+        } catch { ready = false; }
+        if (!ready) return null;
+        squareReady = true;
+      }
     }
     // The order must really swap: X still playable after Y and R.
     // (not when X's target is the very piece R moved: it has left the square)
@@ -245,7 +259,13 @@ export function moveOrder(
       `They get the order right: ${X} before ${Y}, because ${Y} at once would have walked into your ${R}.`,
     ], key);
   // X removes the piece that would take Y: said as the reason for the order.
-  const said = removesTaker && cost === 'removes-taker'
+  const said = squareReady
+    ? (held
+      ? `${X} has to come first: it makes the square safe for your ${NAME[y.piece] ?? 'piece'}, which would be lost there right now.`
+      : seat === 'student'
+      ? `${X} has to come first: it makes ${y.to} safe for your ${NAME[y.piece] ?? 'piece'}. ${Y} straight away would lose it to ${R}.`
+      : `Their ${X} has to come first: it makes ${y.to} safe for their ${NAME[y.piece] ?? 'piece'}. ${Y} straight away would lose it to your ${R}.`)
+    : removesTaker && cost === 'removes-taker'
     ? (held
       ? `${X} first: it removes the piece that would take your ${NAME[y.piece] ?? 'piece'} if it went first.`
       : seat === 'student'
