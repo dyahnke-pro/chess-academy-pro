@@ -33,7 +33,7 @@
 //   wingPressure     the move adds an attacker on the other side's pawns on one
 //                    wing: three or more units hit two or more of them
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
-import { findWeakPawns } from './positionReadingService';
+import { findWeakPawns, findPieceQuality } from './positionReadingService';
 import type { AnalysisLine } from '../types';
 import { castleCover } from './kingAttackReads';
 
@@ -565,7 +565,10 @@ export function bishopBoxed(fenBefore: string, san: string, student: Color): Bis
         const x = p.after.get(s);
         if (x && x.color === side) blockers.push(s); else free = true;
       }
-      if (!free && blockers.length > 0) return { side, bishop: c.square, blockers: blockers.sort() };
+      // The pawn-hemmed bad bishop is the shared finder's claim
+      // (findPieceQuality 'bad-bishop', 2026-12-08 dedupe): this read keeps only
+      // the case it misses, a bishop with no square at all.
+      if (!free && blockers.length > 0 && !findPieceQuality(p.after.fen()).some((q) => q.square === c.square && q.kind === 'bad-bishop')) return { side, bishop: c.square, blockers: blockers.sort() };
     }
   }
   return null;
