@@ -157,6 +157,9 @@ export type TryClaim =
   /** A capture try answered by a capture that leaves the side ahead exactly as far ahead (a piece or more):
    *  the grab changes nothing (OE2p #71: "White takes Black's bishop and stays a piece up"). */
   | { kind: 'keeps-lead'; side: Color; lead: number; squares: Square[] }
+  /** A try that opens a run of three or more captures, after which the mover is a piece or more up
+   *  (Nd2 #141: "we take the rook, they take the bishop, we retake: still up a piece"). */
+  | { kind: 'run-ends-up'; lead: number; squares: Square[] }
   /** THE TRAPPED PIECE (general): on a board of the line, a piece in the other half with no safe square
    *  (every move of it lost by the exchange count), and a move of the other side (`win`) that hits it and wins
    *  it, every escape still lost (QVw8 #153: "after Bxb3 the knight is trapped"). */
@@ -164,7 +167,13 @@ export type TryClaim =
   /** The try puts a piece on a square an enemy bishop, rook or queen guards from a distance, the line opens with
    *  that guard taking it, and the line comes out worse for the mover: the guard is named (OMpu #144: "the
    *  bishop on b7 guards that square"). */
-  | { kind: 'guarded-square'; square: Square; guard: TryUnit; take: string };
+  | { kind: 'guarded-square'; square: Square; guard: TryUnit; take: string }
+  /** NEARLY TRAPPED: on a board of the line, a piece (not a pawn or king) hit by the other side, with exactly
+   *  one square it can go to without being lost (`out`) (MMEL #39: "only h6 open"; Nd2 #78). */
+  | { kind: 'nearly-trapped'; unit: TryUnit; out: Square }
+  /** THE COUNT: at the line's quiet end, the unit on the square the line's capture run ended on is attacked
+   *  and defended the same number of times (two or more): taking it does not win it (Nd2 #63/#64). */
+  | { kind: 'count'; unit: TryUnit; attackers: number; defenders: number; take: string | null };
 
 export interface TryLine {
   /** The try as a player names it ("…exd4"). */
@@ -588,6 +597,8 @@ function routeRead(w: LineWalk): Array<{ claim: TryClaim; at: number }> {
     const second = i % 2 === 0 && m.from === at && m.piece === first.piece && m.piece !== 'p';
     if (second) at = m.to;
     else if (m.to === at) at = 'a0' as Square;
+    // a mating move is said as the mate (lineTactics), never as the squares it hits (Lkxw #171)
+    if (m.san.includes('#')) break;
     if (m.captured || (!second && m.piece !== 'n' && m.piece !== 'q')) continue;
     const b = w.boards[i + 1];
     const hits = hitsFrom(b, m.to).filter((u) => u.piece !== 'k' && !w.boards[i].attackers(u.square, m.color).includes(m.from) && (u.piece !== 'p' || b.attackers(u.square, u.color).length === 0 || u.square[1] === (m.color === 'w' ? '4' : '5')));
@@ -642,7 +653,14 @@ function hitsRead(fen: string, m: Move): TryClaim | null {
   if (!b || !after || !play(after, uciOf(m)) || m.captured) return null;
   if (m.piece === 'p') {
     const t = hitsFrom(after, m.to).filter((u) => u.piece !== 'p' && u.piece !== 'k');
-    return t.length ? { kind: 'hits', targets: t, discovered: null, pins: [], frees: null } : null;
+    // the pawn step can also open a piece of the mover's onto a unit (Nd2 #223: "after d5 the bishop on e3 attacks the knight on b6")
+    let disc: { by: TryUnit; target: TryUnit } | null = null;
+    for (const u of units(after, other(m.color))) {
+      if (u.piece === 'k' || u.piece === 'p') continue;
+      const by = after.attackers(u.square, m.color).find((x) => x !== m.to && !b.attackers(u.square, m.color).includes(x));
+      if (by) { const p = after.get(by)!; disc = { by: { piece: p.type, square: by, color: p.color }, target: u }; break; }
+    }
+    return t.length || disc ? { kind: 'hits', targets: t, discovered: disc, pins: [], frees: null } : null;
   }
   const targets = hitsFrom(after, m.to).filter((u) => u.piece !== 'k' && !b.attackers(u.square, m.color).length && (u.piece !== 'p' || after.attackers(u.square, u.color).length <= 1));
   const pins = pinsOn(after, m.color).filter((p) => p.pinner.square === m.to && p.behind.piece === 'k' && p.pinned.piece !== 'p').map((p) => p.pinned);
@@ -1187,8 +1205,11 @@ function squaresOf(c: TryClaim): string[] {
     case 'trades-level': return c.squares;
     case 'blocks-line': return [c.slider.square, c.toward];
     case 'keeps-lead': return c.squares;
+    case 'run-ends-up': return c.squares;
     case 'trapped': return [c.unit.square];
     case 'guarded-square': return [c.square, c.guard.square];
+    case 'nearly-trapped': return [c.unit.square, c.out];
+    case 'count': return c.take ? [c.unit.square] : [c.unit.square, c.unit.square];
     case 'compare': return c.mode === 'max-back' && c.lost ? [c.lost.square] : [];
     default: return [];
   }
@@ -1253,7 +1274,7 @@ function trappedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const root = trappedOn(w.boards[0]);
   // the first board of the line (to its quiet end) where a piece is newly trapped
   for (let i = 1; i <= at + 1 && i < w.boards.length; i += 1) {
-    const t = trappedOn(w.boards[i]).find((x) => !root.some((y) => y.unit.square === x.unit.square));
+    const t = trappedOn(w.boards[i]).find((x) => !root.some((y) => y.unit.square === x.unit.square) && !(w.moves[i - 1].color === x.unit.color && w.moves[i - 1].to === x.unit.square));
     if (t) return { claim: { kind: 'trapped', unit: t.unit, win: t.win }, at: i - 1 };
   }
   return null;
@@ -1268,6 +1289,70 @@ function guardedSquareRead(w: LineWalk, read: WeighRead, best: WeighRead): { cla
   if (dist < 2) return null;
   if (seatCp(best, a.color) - seatCp(read, a.color) < 100) return null;
   return { claim: { kind: 'guarded-square', square: a.to as Square, guard: { piece: t.piece, square: t.from as Square, color: t.color }, take: dotted(t.san, t.color) }, at: 1 };
+}
+
+/** The squares a unit can go to without being lost by the exchange count (as its own side to move). */
+function safeSquaresOf(b: Chess, sq: Square, col: Color): Square[] {
+  const pass = asTurn(b, col);
+  if (!pass) return [];
+  return pass.moves({ square: sq, verbose: true }).filter((mv) => {
+    const c = new Chess(pass.fen()); c.move(mv.san);
+    return legalSeeGainFor(c.fen(), mv.to as Square, other(col)) <= 0;
+  }).map((mv) => mv.to as Square);
+}
+function nearlyTrappedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const q = quietIndex(w);
+  const at = q < 0 ? w.moves.length - 1 : q;
+  const was = (b: Chess, sq: Square): boolean => { const p = b.get(sq); return !!p && p.type !== 'p' && p.type !== 'k' && b.attackers(sq, other(p.color)).length > 0 && safeSquaresOf(b, sq, p.color).length === 1; };
+  for (let i = 1; i <= Math.max(at + 1, 6) && i < w.boards.length; i += 1) {
+    const b = w.boards[i];
+    for (const col of ['w', 'b'] as Color[]) for (const u of units(b, col)) {
+      if (u.piece === 'p' || u.piece === 'k' || u.piece === 'r') continue;
+      const mv = w.moves[i - 1];
+      // newly hit: the move just played (by the other side) attacks it
+      if (mv.color === col || !b.attackers(u.square, other(col)).includes(mv.to as Square)) continue;
+      const safe = safeSquaresOf(b, u.square, col);
+      if (safe.length !== 1 || safe[0] === mv.to || (w.boards[0].get(u.square)?.type === u.piece && w.boards[0].get(u.square)?.color === col && was(w.boards[0], u.square)) || safeSquaresOf(w.boards[i - 1], u.square, col).length <= 1) continue;
+      return { claim: { kind: 'nearly-trapped', unit: u, out: safe[0] }, at: i - 1 };
+    }
+  }
+  return null;
+}
+function countRead(w: LineWalk): Array<{ claim: TryClaim; at: number }> {
+  const out: Array<{ claim: TryClaim; at: number }> = [];
+  // the capture try itself: the unit it takes is defended at least as often as it is attacked (twice or more)
+  const m0 = w.moves[0];
+  if (m0?.captured) {
+    const b0 = w.boards[0]; const sq0 = m0.to as Square; const v = b0.get(sq0);
+    if (v) {
+      const att = b0.attackers(sq0, m0.color).length; const def = b0.attackers(sq0, v.color).length;
+      if (def >= 2 && def >= att && legalSeeGainFor(b0.fen(), sq0, m0.color) <= 0) out.push({ claim: { kind: 'count', unit: { piece: v.type, square: sq0, color: v.color }, attackers: att, defenders: def, take: dotted(m0.san, m0.color) }, at: 0 });
+    }
+  }
+  let last = -1;
+  for (let i = 0; i < w.moves.length && i < 6; i += 1) { if (w.moves[i].captured || (i === 0)) last = i; else break; }
+  if (last < 1) return out;
+  const sq = w.moves[last].to as Square;
+  const b = w.boards[last + 1];
+  const p = b.get(sq);
+  if (!p || p.type === 'k') return out;
+  const att = b.attackers(sq, other(p.color)).length; const def = b.attackers(sq, p.color).length;
+  if (att < 2 || att !== def || legalSeeGainFor(b.fen(), sq, other(p.color)) > 0) return out;
+  out.push({ claim: { kind: 'count', unit: { piece: p.type, square: sq, color: p.color }, attackers: att, defenders: def, take: null }, at: last });
+  return out;
+}
+
+/** The try's leading run of three or more captures leaves the mover a piece or more up. */
+function runEndsUpRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  if (!w.moves[0]?.captured) return null;
+  let at = 0;
+  while (at + 1 < w.moves.length && w.moves[at + 1].captured) at += 1;
+  if (at < 2) return null;
+  const mover = w.moves[0].color;
+  const end = w.boards[at + 1];
+  const lead = materialOf(end, mover) - materialOf(end, other(mover));
+  if (lead < 3) return null;
+  return { claim: { kind: 'run-ends-up', lead, squares: w.moves.slice(0, at + 1).map((m) => m.to as Square) }, at };
 }
 
 /** Material a side has on the board (pawn = 1). */
@@ -1424,7 +1509,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), trappedRead(w), guardedSquareRead(w, read, best)].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);
     const rl = lineFacts.find((f) => f.claim.kind === 'recapture-loses');

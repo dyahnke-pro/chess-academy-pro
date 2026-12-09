@@ -3998,6 +3998,21 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       return closeSentence(parts.join(', '));
     }
     case 'frees-queen': return `${t.name} clears the way for ${t.mover === student ? 'your' : 'their'} queen on ${c.queen} to swing over to ${c.to}, toward ${t.mover === student ? 'their' : 'your'} king.`;
+    case 'nearly-trapped': return rotateStem([
+      `${lead}, ${tryUnit(c.unit, student)} is nearly trapped: only ${c.out} is open.`,
+      `${lead}, ${tryUnit(c.unit, student)} is almost trapped, with only ${c.out} left to go to.`,
+    ], stem);
+    case 'count': {
+      const n = (x: number): string => (x === 1 ? 'once' : x === 2 ? 'twice' : x === 3 ? 'three times' : `${x} times`);
+      if (c.take) return rotateStem([
+        `${c.take} does not win ${tryUnit(c.unit, student)}: it is defended ${n(c.defenders)}, and attacked only ${n(c.attackers)}.`.replace(', and attacked only ' + n(c.defenders) + '.', ', as often as it is attacked.'),
+        `${t.name} cannot take ${tryUnit(c.unit, student)} for free, because it is defended ${n(c.defenders)}.`,
+      ], stem);
+      return rotateStem([
+        `${lead}, ${tryUnit(c.unit, student)} is attacked ${n(c.attackers)} and defended ${n(c.defenders)}: taking it does not win it.`,
+        `${lead}, ${tryUnit(c.unit, student)} is attacked ${n(c.attackers)} and defended ${n(c.defenders)}, so it cannot be won by taking.`,
+      ], stem);
+    }
     case 'guarded-square': return rotateStem([
       `${t.name} does not quite work, because ${tryUnit(c.guard, student)} guards ${c.square}: ${c.take} takes it at once.`,
       `The trouble with ${t.name} is that ${tryUnit(c.guard, student)} guards ${c.square}, so ${c.take} comes at once and the idea does not quite work.`,
@@ -4006,6 +4021,13 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       `${lead}, ${tryUnit(c.unit, student)} is trapped: it has no safe square, and ${c.win} wins it.`,
       `${lead}, ${tryUnit(c.unit, student)} has no way out: every square it can go to loses it, and ${c.win} comes to take it.`,
     ], stem);
+    case 'run-ends-up': {
+      const lead = c.lead >= 9 ? 'a queen' : c.lead >= 5 ? 'a rook' : 'a piece';
+      return rotateStem([
+        `If ${line}, ${tryWho(t.mover, student)} are still ${lead} up.`,
+        `After ${line}, the trades are done and ${tryWho(t.mover, student)} are still ${lead} up.`,
+      ], stem);
+    }
     case 'keeps-lead': {
       const lead = c.lead >= 9 ? 'a queen' : c.lead >= 5 ? 'a rook' : c.lead >= 3 ? 'a piece' : `${c.lead} pawns`;
       return rotateStem([
@@ -6748,6 +6770,10 @@ export function renderEngineJudgement(j: import('./engineJudgements').EngineJudg
       if (j.verdict === 'many-good') return rotateStem([
         `There are many good moves in this position: ${list} all keep ${who(j.side)} clearly ahead.`,
         `${Who(j.side)} have many good moves here: ${list} all keep ${who(j.side) === 'you' ? 'you' : 'them'} clearly better.`,
+      ], k);
+      if (j.verdict === 'both-captures') return rotateStem([
+        `${j.moves[0]} and ${j.moves[1]} both win: neither capture is winning while the other is not.`,
+        `Either capture does it: ${j.moves[0]} and ${j.moves[1]} both win, and neither is winning while the other is not.`,
       ], k);
       if (j.verdict === 'dicey') return rotateStem([
         `${Who(j.side)} are in a dicey spot, though it is still only something for ${j.side === student ? 'them' : 'you'}: only ${j.moves[0]} keeps it close.`,

@@ -1,0 +1,80 @@
+[
+  {
+    "video": "MMELgpZ4CeQ",
+    "id": "MMELgpZ4CeQ#39",
+    "idea": "After Bxh3 Qxh3 and Ng5, the queen is nearly trapped with only h6 open.",
+    "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+    "san": "Bxh3",
+    "student": "w",
+    "computer": "tryLines",
+    "claim": "their queen on h3 is almost trapped, with only h6 left to go to"
+  },
+  {
+    "video": "Nd2NeAbF3k8",
+    "id": "Nd2NeAbF3k8#64",
+    "idea": "Black cannot take on d5 with the knight, because the pawn is defended twice.",
+    "fen": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+    "san": "Nxd5",
+    "student": "w",
+    "computer": "tryLines",
+    "claim": "…Nxd5 does not win your pawn on d5",
+    "readFen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+    "note": "His point is Black's knight capture on d5 right after d5; read as Black's …Nxd5 on the board after d5."
+  },
+  {
+    "video": "Nd2NeAbF3k8",
+    "id": "Nd2NeAbF3k8#63",
+    "idea": "After d5, exd5 and cxd5, the d5 pawn is defended twice and attacked twice.",
+    "fen": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+    "san": "exd5",
+    "student": "w",
+    "computer": "tryLines",
+    "claim": "After …exd5 cxd5, your pawn on d5 is attacked twice and defended twice",
+    "readFen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+    "note": "Read as Black's …exd5 on the board after d5, the exchange he counts."
+  },
+  {
+    "video": "Lkxw7bVvnHs",
+    "id": "Lkxw7bVvnHs#171",
+    "idea": "Queen to e4 is checkmate.",
+    "fen": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/4r3 w - - 5 25",
+    "san": "Re1+",
+    "student": "b",
+    "computer": "lineTactics",
+    "claim": "If Kxf3, …Qe4# is mate in 1",
+    "readFen": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/3r4 b - - 4 24",
+    "note": "The gold fen is the board after …Re1+ (game ply 48); read from the board before it. The route read no longer words the mating queen move as a hit on e3."
+  },
+  {
+    "video": "Nd2NeAbF3k8",
+    "id": "Nd2NeAbF3k8#223",
+    "idea": "After d5, the bishop on e3 attacks the knight on b6, so that knight has to move first.",
+    "fen": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+    "san": "d5",
+    "student": "w",
+    "computer": "tryLines",
+    "claim": "opens the line for your bishop on e3 to hit their knight on b6"
+  },
+  {
+    "video": "Nd2NeAbF3k8",
+    "id": "Nd2NeAbF3k8#139",
+    "idea": "Both recaptures are obviously winning; neither is winning while the other is not.",
+    "fen": "r2br1k1/1p3ppp/n7/pB1NP3/8/P4b2/1P3BPP/2RR2K1 w - - 0 22",
+    "san": "Bxf3",
+    "student": "w",
+    "computer": "engineJudgements",
+    "claim": "gxf3 and Bxe8 both win",
+    "readFen": "r2br1k1/1p3ppp/n7/pB1NP3/4b3/P4N2/1P3BPP/2RR2K1 b - - 6 21",
+    "note": "The gold fen is the board after …Bxf3 (game ply 42); read from the board before it, the choice judged on the board after."
+  },
+  {
+    "video": "Nd2NeAbF3k8",
+    "id": "Nd2NeAbF3k8#141",
+    "idea": "If we take the rook, they take the bishop, and we retake with our rook, we are still up a piece.",
+    "fen": "r2br1k1/1p3ppp/n7/pB1NP3/8/P4b2/1P3BPP/2RR2K1 w - - 0 22",
+    "san": "Bxe8",
+    "student": "w",
+    "computer": "tryLines",
+    "claim": "you are still a piece up"
+  }
+]

@@ -5,7 +5,7 @@ import { renderTryLine } from '../../src/services/teachingSentence';
 import { linesOf } from '../../src/test/replayGame';
 import { stemKeyOf } from '../../src/utils/rotateStem';
 import { DEFAULT_STUDENT_RATING } from '../../src/services/ratingBands';
-const DIR = '/home/claude/wt-r1/data/danya-build-benchmark-r7';
+const DIR = process.env.DANYA_FACTS_DIR ?? '/home/claude/wt-r1/data/danya-build-benchmark-r7';
 const key = (f: string): string => f.split(' ').slice(0, 4).join(' ');
 const [fen, played, st] = process.argv.slice(2);
 for (const n of ['try-reads-extra.jsonl']) for (const l of readFileSync(`${DIR}/${n}`, 'utf8').split('\n')) {

@@ -33,7 +33,7 @@ export type EngineJudgement =
    *  `defend` — their queen within three squares of `side`'s king, and four or more moves within 0.4 of the
    *  best, none losing (QVw8 #231); `any-move` — move ≤ 15, the board level within a pawn, five or more
    *  moves within 0.12 (QVw8 #165). `moves`: the moves, best first. */
-  | { kind: 'choice'; verdict: 'many-good' | 'defend' | 'any-move' | 'dicey' | 'straightforward' | 'not-quietly'; side: Color; moves: string[] };
+  | { kind: 'choice'; verdict: 'many-good' | 'defend' | 'any-move' | 'dicey' | 'straightforward' | 'not-quietly' | 'both-captures'; side: Color; moves: string[] };
 
 interface ChoiceLine { evaluation: number; mate?: number | null; moves: readonly string[] }
 /** The choice judgement for the side to move on `fen`, off its MultiPV `lines` (best first). */
@@ -57,6 +57,12 @@ export function choiceJudgement(fen: string, lines: readonly ChoiceLine[]): Engi
   if (cps.length >= 5 && cps.every((x) => x >= 150) && best - cps[cps.length - 1] <= 250 && best < 500) {
     const n = cps.length;
     return { kind: 'choice', verdict: 'many-good', side, moves: sans(n) };
+  }
+  // both captures win: the two best moves are captures, both winning by three pawns or more and within 0.3 of
+  // each other, the third a pawn below them (Nd2 #139: "both recaptures are obviously winning")
+  {
+    const two = sans(2);
+    if (two.length === 2 && two.every((x) => x.includes('x')) && cps[1] >= 300 && best - cps[1] <= 30 && cps[2] <= best - 100) return { kind: 'choice', verdict: 'both-captures', side, moves: two };
   }
   // dicey: only one move keeps it close to level (the side a little worse or level, every other move a pawn worse)
   if (best <= 20 && best >= -120 && cps[1] <= best - 100) return { kind: 'choice', verdict: 'dicey', side, moves: sans(1) };
