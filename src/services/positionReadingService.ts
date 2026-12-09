@@ -1317,13 +1317,13 @@ const KNIGHT_STEPS: readonly [number, number][] = [[1, 2], [2, 1], [2, -1], [1, 
  *  gets the wheels turning). Gated hard to stay intent-true: the target must be
  *  worth winning (≥ the slider), never a bare pawn, so we don't narrate every
  *  geometric line. Pure ray geometry (G3). */
-export function findXrays(fen: string, color: Color, opts?: { latent?: boolean; ready?: boolean }): XrayNote[] {
+export function findXrays(fen: string, color: Color, opts?: { latent?: boolean; ready?: boolean; shieldPawn?: boolean }): XrayNote[] {
   // LATENT (2026-12-07, the lead's dedupe): the line itself, not yet a threat —
   // a slider lined up on their QUEEN or KING through one or two pieces of
   // either colour (his "Re1 x-rays the queen on e7"). The move-fundamentals'
   // x-ray reads this; the default (a discovery that wins) is unchanged.
   if (opts?.latent) return latentXrays(fen, color);
-  if (opts?.ready) return readyXrays(fen, color);
+  if (opts?.ready) return readyXrays(fen, color, !!opts.shieldPawn);
   let chess: Chess;
   try { chess = new Chess(fen); } catch { return []; }
   const enemy: Color = color === 'w' ? 'b' : 'w';
@@ -1399,7 +1399,9 @@ export function findXrays(fen: string, color: Color, opts?: { latent?: boolean; 
  *  guard. Moving the front piece uncovers it ("the queen x-rays the d4
  *  knight through the d2 knight"; "…Qe7 behind the e4 knight, aimed at e1").
  *  The diff against the board before is `lineTactics.newXrays`. */
-function readyXrays(fen: string, color: Color): XrayNote[] {
+/** `shieldPawn`: a pawn of theirs beside their king is a target too (the
+ *  shieldAim read: two pieces aimed at the king's pawn). */
+function readyXrays(fen: string, color: Color, shieldPawn = false): XrayNote[] {
   let chess: Chess;
   try { chess = new Chess(fen); } catch { return []; }
   const out: XrayNote[] = [];
@@ -1422,7 +1424,8 @@ function readyXrays(fen: string, color: Color): XrayNote[] {
           mask = s;
           continue;
         }
-        if (p.color !== color && (p.type === 'k' || PIECE_VALUE[p.type] > PIECE_VALUE[cell.type] || (PIECE_VALUE[p.type] >= 3 && chess.attackers(s, p.color).length === 0))) {
+        const besideKing = shieldPawn && p.type === 'p' && p.color !== color && chess.attackers(s, p.color).some((g) => chess.get(g)?.type === 'k');
+        if (p.color !== color && (besideKing || p.type === 'k' || PIECE_VALUE[p.type] > PIECE_VALUE[cell.type] || (PIECE_VALUE[p.type] >= 3 && chess.attackers(s, p.color).length === 0))) {
           out.push({ slider: cell.square, sliderPiece: cell.type, target: s, targetPiece: p.type, blocker: mask });
         }
         break;
