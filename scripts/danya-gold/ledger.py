@@ -32,6 +32,11 @@ for vp in glob.glob(f'{ROOT}/audit-reports/danya-verify-*.json'):
 reboard = {}
 for rp in glob.glob(f'{ROOT}/audit-reports/danya-reboard-[ab].json'):
     for e in json.load(open(rp)): reboard[e['id']] = e['verdict']
+# A STATUS ROW IS CHECKED TOO (the builder-done stop): an excluded / depth-dependent row the engine
+# checker found wrong or could not confirm reopens.
+stcheck = {}
+for sp in glob.glob(f'{ROOT}/audit-reports/danya-status-*checked.json'):
+    for e in json.load(open(sp)): stcheck[e['id']] = e['verdict']
 out = {}; tot = collections.Counter()
 for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
     rn = jp.split('-')[-1][:-5]
@@ -60,6 +65,8 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
             elif rows[i][0] == 'board-doubt':
                 v = reboard.get(i)
                 st = 'closed (re-boarded: claim false / not a board idea)' if v in ('false', 'not-on-board') else 'OPEN (re-boarded: build on his board)' if v == 'reboarded' else 'OPEN (wrong board, not yet resolved)'
+            elif rows[i][0] in ('excluded', 'depth-dependent') and stcheck.get(i) in ('wrong', 'unclear'):
+                st = f'OPEN ({rows[i][0]} row {stcheck[i]} on the engine check)'
             else: st = 'status:' + rows[i][0]
             if st == 'status:not-built': st = 'OPEN (row says not built)'
             if st.startswith('OPEN'): opn.append(i)
