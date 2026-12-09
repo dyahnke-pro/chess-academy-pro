@@ -460,5 +460,29 @@
   "computer": "boxedPiece",
   "claim": "Your pawn on d6 hits their bishop on e7, and every square it can go to is covered: d6, f6, g5 and h4. It is almost trapped.",
   "note": "read on his analysis line (verified)"
+ },
+ {
+  "video": "Lkxw7bVvnHs",
+  "id": "Lkxw7bVvnHs#171",
+  "idea": "Queen to e4 is checkmate.",
+  "fen": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/3r4 b - - 4 24",
+  "readFen": "5r2/p1Q3pk/7p/5p2/7q/4BKR1/PP3P1P/4r3 b - - 0 25",
+  "san": "Qe4",
+  "student": "b",
+  "computer": "moveAspects",
+  "claim": "You deliver checkmate — the king has no reply.",
+  "note": "read on his analysis line (verified)"
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#95",
+  "idea": "If dxc4, Bc4 leaves Black no compensation.",
+  "fen": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+  "readFen": "r2q1rk1/1pp1bppp/8/p3Pb2/1np5/2N2N2/PP2BBPP/R2Q1RK1 w - - 0 15",
+  "san": "Bxc4",
+  "student": "w",
+  "computer": "moveAspects",
+  "claim": "You go Bxc4, which wins a pawn, and nothing can take back.",
+  "note": "read on his analysis line (verified)"
  }
 ]

@@ -36,5 +36,29 @@
   "claim": "-",
   "status": "not-built",
   "why": "Tried: alsoGood already says Qe2 keeps the a-file shut where axb5 opens it; \"keeps White alert\" is a mood word with no board fact behind it."
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#32",
+  "idea": "The bishop on c4 controls a lot of squares.",
+  "fen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+  "readFen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+  "san": "Bc4",
+  "student": "w",
+  "computer": "computeMoveFundamentals",
+  "claim": "fighting for the center on d5, holding back the d-pawn, aiming at e6 — f7 sits right beside their king",
+  "note": "read on his analysis line (verified)"
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#246",
+  "idea": "Black can play e6 and give up the pawn, or a5 first to defend it, though that is iffy.",
+  "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+  "readFen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/1QNB1N2/PP3PPP/R1B1R1K1 b kq - 1 10",
+  "san": "a5",
+  "student": "w",
+  "computer": "moveJob",
+  "claim": "They play a5 — it adds one guard to their pawn on b4, which your queen attacks.",
+  "note": "read on his analysis line (verified)"
  }
 ]
