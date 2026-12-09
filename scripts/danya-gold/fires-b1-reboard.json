@@ -131,5 +131,102 @@
     "computer": "knownSlip",
     "claim": "Club players go wrong with …d6 here — a known mistake: after cxd4 you win two pawns",
     "note": "Re-boarded (danya-work-reboarded): after 3...d6 White gets the centre with 4.cxd4 for free: Stockfish d16 3...d6 -0.92 vs 3...dxc3 +0.22"
+  },
+  {
+    "video": "MMELgpZ4CeQ",
+    "id": "MMELgpZ4CeQ#263",
+    "idea": "E4 should not be feared here.",
+    "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+    "student": "w",
+    "readFen": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+    "san": "e4",
+    "computer": "lineTactics",
+    "claim": "…e4 walks into Nxd6+, which forks their king on e8 and their pawn on e4",
+    "note": "Re-boarded (danya-work-reboarded): (game B of this speedrun, 1.e4 c6 2.d4 d6 ..., is not in clocks; its boards exist only as the gold snapshots, and game B moves 23-28 were reconstructed from them: 23.Nxe5 dxe5 24.Bxc5+ bxc5 25.Qxc5+ Q"
+  },
+  {
+    "video": "Nd2NeAbF3k8",
+    "id": "Nd2NeAbF3k8#194",
+    "idea": "f4 is the principled move here.",
+    "fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+    "student": "w",
+    "readFen": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+    "san": "f4",
+    "computer": "evalWords",
+    "claim": "f4 may look odd, but nothing is wrong with it: it is as good as the engine's best here",
+    "note": "Re-boarded (danya-work-reboarded): 5.f4 (ply 9, the Four Pawns Attack) on the board after 4...Nb6: Stockfish d14 +0.86, the best move"
+  },
+  {
+    "video": "MMELgpZ4CeQ",
+    "id": "MMELgpZ4CeQ#47",
+    "idea": "Ng5 worked like a charm, and Black resigns.",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+    "student": "w",
+    "readFen": "2kr3r/ppp2p2/2npq3/2bNp2p/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 0 13",
+    "san": "Ng5",
+    "computer": "evalWords",
+    "claim": "Ng5 is clearly the best move here",
+    "note": "Re-boarded (danya-work-reboarded): 13.Ng5 is the last move of the recorded game (ply 25, Black resigned); Stockfish d16 +3.61, best"
+  },
+  {
+    "video": "MMELgpZ4CeQ",
+    "id": "MMELgpZ4CeQ#219",
+    "idea": "White can push f5 if necessary.",
+    "fen": "r1bqk1nr/1p1n1pb1/2ppp2p/p6P/3PPB2/2N5/PPPQ2P1/2KR1BNR b kq - 0 11",
+    "student": "w",
+    "readFen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+    "san": "g4",
+    "computer": "planIdeas",
+    "claim": "f5 strikes at their pawn on e6",
+    "note": "Re-boarded (danya-work-reboarded): (game B of this speedrun, 1.e4 c6 2.d4 d6 ..., is not in clocks; its boards exist only as the gold snapshots, and game B moves 23-28 were reconstructed from them: 23.Nxe5 dxe5 24.Bxc5+ bxc5 25.Qxc5+ Q"
+  },
+  {
+    "video": "MMELgpZ4CeQ",
+    "id": "MMELgpZ4CeQ#256",
+    "idea": "Nxg5 is not convincing, since Black just blocks the check with the bishop.",
+    "fen": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+    "student": "w",
+    "readFen": "r1bq2nr/1p1nk1b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R w - - 2 18",
+    "san": "Nxg5",
+    "computer": "lineCompare",
+    "claim": "After Nxg5 hxg5 Kb1 Bh6, you give up a knight for a pawn",
+    "note": "Re-boarded (danya-work-reboarded): (game B of this speedrun, 1.e4 c6 2.d4 d6 ..., is not in clocks; its boards exist only as the gold snapshots, and game B moves 23-28 were reconstructed from them: 23.Nxe5 dxe5 24.Bxc5+ bxc5 25.Qxc5+ Q"
+  },
+  {
+    "video": "Nd2NeAbF3k8",
+    "id": "Nd2NeAbF3k8#163",
+    "idea": "Bb5 attacks the rook on a6.",
+    "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+    "student": "w",
+    "readFen": "3b2k1/1pnB1ppp/rN6/p1B1P3/8/P7/1P4PP/3R2K1 w - - 7 27",
+    "san": "Bb5",
+    "computer": "buildReviewMoveBriefing",
+    "claim": "Your bishop trains on their rook on a6, worth more than the bishop, so it has to move or be guarded",
+    "note": "Re-boarded (danya-work-reboarded): after 26...Ra6 (ply 52) White played 27.Bb5 (ply 53) hitting the rook on a6: Stockfish d14 +6.44"
+  },
+  {
+    "video": "KwbAHRLJ1RY",
+    "id": "KwbAHRLJ1RY#217",
+    "idea": "He says the main line goes castling, then f6 and Bg4.",
+    "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+    "student": "b",
+    "readFen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+    "san": "O-O",
+    "computer": "openingTheoryFacts",
+    "claim": "Your first real decision comes next: …f6",
+    "note": "Re-boarded (danya-work-reboarded): the game itself follows that main line from the board after 4...dxc6: 5.O-O f6 6.d4 Bg4 (plies 9-12)"
+  },
+  {
+    "video": "MMELgpZ4CeQ",
+    "id": "MMELgpZ4CeQ#218",
+    "idea": "To stay in the game, Black would probably have needed g4.",
+    "fen": "r1bqk1nr/1p1n1pb1/2ppp2p/p6P/3PPB2/2N5/PPPQ2P1/2KR1BNR b kq - 0 11",
+    "student": "w",
+    "status": "excluded",
+    "why": "Engine at depth 18 on the re-board: …g4 is +3.64 for White (Nh4 …Ne7 f5 …exf5 exf5); the best move …Ne7 is +2.76. …g4 was not what Black needed to stay in the game: it is about a pawn worse than …Ne7, and Black is lost either way.",
+    "readFen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+    "san": "g4",
+    "computer": "tryLines",
+    "claim": "-"
   }
 ]
