@@ -6493,6 +6493,14 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `With ${mv(l.owner, l.move)}, ${poss(l.owner)} bishop on ${l.bishop} has its diagonal open, all the way to ${l.reach}.`,
       ], k);
     }
+    case 'underpromote-mate': {
+      const p = PIECE_WORD[l.piece];
+      const also = l.queenToo ? ` A queen would mate too, but a queen is not always needed.` : ` Here a queen would not even mate: the ${p} is the only promotion that does.`;
+      return rotateStem([
+        `Promoting to a ${p} is checkmate: do not be afraid to promote to a ${p} when it is mate.${also}`,
+        `The ${p} on ${l.square} mates. Do not be afraid to promote to a ${p} when it is mate.${also}`,
+      ], k);
+    }
     case 'dislodge-guard': {
       // J4W #120–#127: the "type two" undefended piece — guarded once, and the guard can be driven off.
       const foe = l.owner === 'w' ? 'b' : 'w';

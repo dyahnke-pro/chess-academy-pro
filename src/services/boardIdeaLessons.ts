@@ -90,6 +90,9 @@ export type BoardIdeaLesson =
   /** The move hits the lone guard of an enemy unit the mover already attacks (a king by check, or any guard
    *  it attacks), and whatever they answer the unit is left undefended and falls (J4W #120–#127: a bishop
    *  guarded only by the king; Nd7+ drives the king off). */
+  /** A promotion to a rook, bishop or knight that mates (D7sb #139: "do not be afraid to promote to a rook when
+   *  it is mate"): `queenToo` when a queen would have mated as well. */
+  | { id: 'underpromote-mate'; event: 'played'; owner: Color; piece: PieceSymbol; square: Square; queenToo: boolean }
   | { id: 'dislodge-guard'; event: 'played'; owner: Color; guard: IdeaPiece; target: IdeaPiece; take: string }
   | { id: 'removes-defender'; event: 'played'; owner: Color; guard: IdeaPiece; target: IdeaPiece; recapture: string | null }
   | { id: 'gives-up-square'; event: 'played'; owner: Color; piece: IdeaPiece; square: Square; knight: Square; king: Square; shield: number }
@@ -736,6 +739,14 @@ function homePieceBlocksLesson(c: Chess): BoardIdeaLesson | null {
   return null;
 }
 
+function underpromoteMateLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
+  const b = new Chess(fenBefore);
+  const m = b.move(san);
+  if (!m || !m.promotion || m.promotion === 'q' || !c.isCheckmate()) return null;
+  const q = new Chess(fenBefore); const qm = q.move({ from: m.from, to: m.to, promotion: 'q' });
+  return { id: 'underpromote-mate', event: 'played', owner: m.color, piece: m.promotion as PieceSymbol, square: m.to as Square, queenToo: !!qm && q.isCheckmate() };
+}
+
 function dislodgeGuardLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
   const before = new Chess(fenBefore);
   const m = before.move(san);
@@ -924,6 +935,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, histo
   add(guard(() => givesUpSquareLesson(fenBefore, san, c)));
   add(guard(() => removesDefenderLesson(fenBefore, san)));
   add(guard(() => dislodgeGuardLesson(fenBefore, san, c)));
+  add(guard(() => underpromoteMateLesson(fenBefore, san, c)));
   if (fullMove(c.fen()) >= 10) add(guard(() => homeKnightRoadsFor(c, c.turn()) ?? homeKnightRoadsFor(c, other(c.turn()))));
   const boards = guard(() => historyBoards(history, fenBefore));
   if (boards) {
@@ -952,6 +964,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'gives-up-square': return [l.piece.square, l.square, l.knight, l.king];
     case 'removes-defender': return [l.guard.square, l.target.square];
     case 'dislodge-guard': return [l.guard.square, l.target.square];
+    case 'underpromote-mate': return [l.square];
     case 'home-knight-roads': return [l.knight, ...l.two, ...l.three];
     case 'knight-road': return [l.knight, ...l.via, l.to, ...l.hits.map((p) => p.square), ...l.covered.map((p) => p.square)];
     case 'allows-mate': return [l.checkFrom, l.mateOn];

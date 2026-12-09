@@ -299,6 +299,12 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       for (const f of readBoardAll('everyMate', { fenBefore: i.fenBefore, san: i.san, student })) {
         facts.push({ ...f, namesStudentMove: false, source: 'boardRead', idea: 'choice', weight: 70 });
       }
+      // THE LESSON A MATE TEACHES (D7sb#139, "do not be afraid to promote to a
+      // rook when it is mate"): the board-state lessons that read the mating
+      // move itself — the rest of the turn's reads have nothing after mate.
+      for (const f of readBoardAll('situationLesson', { fenBefore: i.fenBefore, san: i.san, student, history: i.history }).filter((x) => x.claims.some((c) => c.startsWith('situation:underpromote-mate')))) {
+        facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'plan', weight: 66 });
+      }
     }
     return facts;
   }
