@@ -30,6 +30,7 @@
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { sideToMoveAs, checkThenMateAgainst } from './threatOut';
 import { legalSeeGainFor } from './positionReadingService';
+import { isOutpost } from './outpost';
 
 export interface IdeaPiece { square: Square; piece: PieceSymbol }
 
@@ -67,6 +68,10 @@ export type BoardIdeaLesson =
   /** A knight still on its home square past the opening: the squares it can reach in two moves (and the
    *  farther ones in three) that no enemy pawn hits — its roads back into the game (OMpu #238). */
   | { id: 'home-knight-roads'; event: 'home'; owner: Color; knight: Square; two: Square[]; three: Square[] }
+  /** On the board the move is played from: a knight of the side waiting (not to move) on a central outpost no
+   *  pawn of the mover's can ever chase, not yet guarded by a pawn, and its own pawn push that would cement it
+   *  (OMpu #215/#216). */
+  | { id: 'knight-outpost'; event: 'fine'; owner: Color; knight: Square; cement: string[] }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
   | { id: 'stop-push'; event: 'played'; owner: Color; pawn: Square; stops: string; enemy: Square; target: Square; threatened: IdeaPiece };
@@ -592,6 +597,30 @@ function homeKnightRoadsFor(c: Chess, owner: Color): BoardIdeaLesson | null {
   return null;
 }
 
+function knightOutpostLesson(fenBefore: string): BoardIdeaLesson | null {
+  const b = new Chess(fenBefore);
+  const owner = other(b.turn());
+  for (const n of pieces(b, owner).filter((p) => p.piece === 'n')) {
+    if (!'cdef'.includes(n.square[0]) || !isOutpost(b, n.square, owner, false) || relRank(owner, n.square) > 4) continue;
+    if (b.attackers(n.square, owner).some((s) => b.get(s)?.type === 'p')) continue;
+    // its own pawn steps that would guard it
+    const cement: string[] = [];
+    for (const df of [-1, 1]) {
+      const g = sqAt(fileOf(n.square) + df, rankOf(n.square) - fwd(owner));
+      if (!g || b.get(g)) continue;
+      for (const back of [1, 2]) {
+        const from = sqAt(fileOf(g), rankOf(g) - back * fwd(owner));
+        if (!from) continue;
+        const p = b.get(from);
+        if (p && p.type === 'p' && p.color === owner && (back === 1 || (relRank(owner, from) === 1 && !b.get(sqAt(fileOf(g), rankOf(g) - fwd(owner))!)))) { cement.push(`${owner === 'b' ? '…' : ''}${g}`); break; }
+        if (p) break;
+      }
+    }
+    if (cement.length) return { id: 'knight-outpost', event: 'fine', owner, knight: n.square, cement };
+  }
+  return null;
+}
+
 function knightRoadLesson(c: Chess): BoardIdeaLesson | null {
   if (fullMove(c.fen()) < 6) return null;
   return knightRoadFor(c, c.turn());
@@ -699,6 +728,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, histo
   add(guard(() => passiveSideLesson(c)));
   add(guard(() => allowsMateLesson(c)));
   add(guard(() => knightRoadLesson(c)));
+  add(guard(() => knightOutpostLesson(fenBefore)));
   if (fullMove(c.fen()) >= 10) add(guard(() => homeKnightRoadsFor(c, c.turn()) ?? homeKnightRoadsFor(c, other(c.turn()))));
   const boards = guard(() => historyBoards(history, fenBefore));
   if (boards) {
@@ -721,6 +751,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'past-guard': return [l.guard.square, l.square];
     case 'pin-purpose': return [l.bishop, l.pinned.square, l.behind.square];
     case 'diagonal-opened': return [l.bishop, l.reach];
+    case 'knight-outpost': return [l.knight];
     case 'home-knight-roads': return [l.knight, ...l.two, ...l.three];
     case 'knight-road': return [l.knight, ...l.via, l.to, ...l.hits.map((p) => p.square), ...l.covered.map((p) => p.square)];
     case 'allows-mate': return [l.checkFrom, l.mateOn];

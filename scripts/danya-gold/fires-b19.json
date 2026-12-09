@@ -760,5 +760,25 @@
   "student": "w",
   "computer": "alsoGood",
   "claim": "Rxf5 or Bxf5 — both keep the win"
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#215",
+  "idea": "The square here is d5, and Black's knight on d5 is fine.",
+  "fen": "rn1qkb1r/1b2pppp/p7/1p1nP3/8/2NB1N2/PP3PPP/R1BQK2R w KQkq - 1 10",
+  "san": "Nxd5",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Their knight on d5 is fine there: no pawn of yours can ever chase it"
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#216",
+  "idea": "Black can cement the outpost on d5.",
+  "fen": "rn1qkb1r/1b2pppp/p7/1p1nP3/8/2NB1N2/PP3PPP/R1BQK2R w KQkq - 1 10",
+  "san": "e6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "…e6 would cement the outpost"
  }
 ]

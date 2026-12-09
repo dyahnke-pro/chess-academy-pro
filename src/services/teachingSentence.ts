@@ -6293,6 +6293,14 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `With ${mv(l.owner, l.move)}, ${poss(l.owner)} bishop on ${l.bishop} has its diagonal open, all the way to ${l.reach}.`,
       ], k);
     }
+    case 'knight-outpost': {
+      // OMpu #215/#216: the knight on an outpost is fine there, and the pawn step that cements it.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      return rotateStem([
+        `${Poss(l.owner)} knight on ${l.knight} is fine there: no pawn of ${poss(foe)}s can ever chase it, and ${orList([...l.cement])} would cement the outpost.`,
+        `The square here is ${l.knight}, and ${poss(l.owner)} knight on it is fine: no pawn can ever kick it, and ${orList([...l.cement])} would cement the outpost.`,
+      ], k);
+    }
     case 'home-knight-roads': {
       // OMpu #238: the home knight's roads back into the game.
       const far = l.three.length ? `, or even ${orList([...l.three])}` : '';
