@@ -6493,6 +6493,16 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `With ${mv(l.owner, l.move)}, ${poss(l.owner)} bishop on ${l.bishop} has its diagonal open, all the way to ${l.reach}.`,
       ], k);
     }
+    case 'dislodge-guard': {
+      // J4W #120–#127: the "type two" undefended piece — guarded once, and the guard can be driven off.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const g = l.guard.piece === 'k' ? 'the king' : `the ${PIECE_WORD[l.guard.piece]} on ${l.guard.square}`;
+      const p = PIECE_WORD[l.target.piece];
+      return rotateStem([
+        `${Poss(foe)} ${p} on ${l.target.square} has a lone defender, ${g}. It is easy to overlook, because it looks defended, but a piece with one defender can still be in trouble: a lone defender can be dislodged. This move drives ${g} away, and whatever they answer, the ${p} is left completely undefended and ${mv(l.owner, l.take)} wins it.`,
+        `A piece with one defender can still be in trouble: ${poss(foe)} ${p} on ${l.target.square} has a lone defender, ${g}, and a lone defender can be dislodged. It is easy to overlook, because it looks defended. Once this move drives ${g} away, the ${p} is left completely undefended, and ${mv(l.owner, l.take)} wins it.`,
+      ], k);
+    }
     case 'removes-defender': {
       const foe = l.owner === 'w' ? 'b' : 'w';
       const after = l.recapture ? ` Even after ${mv(foe, l.recapture)}, it is attacked more than it is defended.` : '';

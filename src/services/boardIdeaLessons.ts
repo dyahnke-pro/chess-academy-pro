@@ -87,6 +87,10 @@ export type BoardIdeaLesson =
   /** The capture takes off the guard of an enemy unit the mover hits: after the recapture (none taking the
    *  guard's place) the unit is attacked more than defended and falls (OMpu #43: "Bxf3 removes the defender
    *  of the pawn"). */
+  /** The move hits the lone guard of an enemy unit the mover already attacks (a king by check, or any guard
+   *  it attacks), and whatever they answer the unit is left undefended and falls (J4W #120–#127: a bishop
+   *  guarded only by the king; Nd7+ drives the king off). */
+  | { id: 'dislodge-guard'; event: 'played'; owner: Color; guard: IdeaPiece; target: IdeaPiece; take: string }
   | { id: 'removes-defender'; event: 'played'; owner: Color; guard: IdeaPiece; target: IdeaPiece; recapture: string | null }
   | { id: 'gives-up-square'; event: 'played'; owner: Color; piece: IdeaPiece; square: Square; knight: Square; king: Square; shield: number }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
@@ -732,6 +736,35 @@ function homePieceBlocksLesson(c: Chess): BoardIdeaLesson | null {
   return null;
 }
 
+function dislodgeGuardLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
+  const before = new Chess(fenBefore);
+  const m = before.move(san);
+  if (!m) return null;
+  const owner = m.color; const foe = other(owner);
+  const b0 = new Chess(fenBefore);
+  for (const y of pieces(b0, foe)) {
+    if (y.piece === 'k' || y.piece === 'p') continue;
+    const guards = b0.attackers(y.square, foe);
+    if (guards.length !== 1 || !b0.attackers(y.square, owner).length) continue;
+    if (legalSeeGainFor(fenBefore, y.square, owner) > 0) continue;            // not already winnable
+    const g = guards[0];
+    if (!c.attackers(g, owner).includes(m.to as Square)) continue;              // the move hits the guard
+    const replies = c.moves({ verbose: true });
+    if (!replies.length) continue;
+    let all = true; let take = '';
+    for (const r of replies) {
+      const d = new Chess(c.fen()); d.move(r.san);
+      const at = d.get(y.square);
+      if (!at || at.color !== foe || legalSeeGainFor(d.fen(), y.square, owner) < 2) { all = false; break; }
+      if (!take) { const t = d.moves({ verbose: true }).filter((x) => x.to === y.square).sort((a, z) => VAL[a.piece] - VAL[z.piece])[0]; if (t) take = t.san; }
+    }
+    if (!all || !take) continue;
+    const gp = b0.get(g)!;
+    return { id: 'dislodge-guard', event: 'played', owner, guard: { square: g, piece: gp.type }, target: { square: y.square, piece: y.piece }, take };
+  }
+  return null;
+}
+
 function removesDefenderLesson(fenBefore: string, san: string): BoardIdeaLesson | null {
   const before = new Chess(fenBefore);
   const m = before.move(san);
@@ -890,6 +923,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, histo
   add(guard(() => homePieceBlocksLesson(new Chess(fenBefore))));
   add(guard(() => givesUpSquareLesson(fenBefore, san, c)));
   add(guard(() => removesDefenderLesson(fenBefore, san)));
+  add(guard(() => dislodgeGuardLesson(fenBefore, san, c)));
   if (fullMove(c.fen()) >= 10) add(guard(() => homeKnightRoadsFor(c, c.turn()) ?? homeKnightRoadsFor(c, other(c.turn()))));
   const boards = guard(() => historyBoards(history, fenBefore));
   if (boards) {
@@ -917,6 +951,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'home-piece-blocks': return [l.blocker.square, l.home];
     case 'gives-up-square': return [l.piece.square, l.square, l.knight, l.king];
     case 'removes-defender': return [l.guard.square, l.target.square];
+    case 'dislodge-guard': return [l.guard.square, l.target.square];
     case 'home-knight-roads': return [l.knight, ...l.two, ...l.three];
     case 'knight-road': return [l.knight, ...l.via, l.to, ...l.hits.map((p) => p.square), ...l.covered.map((p) => p.square)];
     case 'allows-mate': return [l.checkFrom, l.mateOn];
