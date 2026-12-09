@@ -47,7 +47,28 @@ const NUM = ['no', 'one', 'two', 'three', 'four'];
  *  going: when the line's next move is a capture or a check, the material on
  *  the board is not the material the position settles on (Bxg5 said "two
  *  pawns down" with …Qxg5 Qxg5 to come). No line, no read. */
-export function compensation(fenAfter: string, student: Color, studentCp: number, line: readonly string[]): Assessment | null {
+/** One MultiPV line after the move: its moves (UCI, side to move first) and
+ *  its value from the student's seat. */
+export interface CompLine { moves: readonly string[]; studentCp: number }
+
+/** The ply (1-based) at which both queens are off the board walking `moves`
+ *  from `fen`, within `max` plies; null when they stay on or a move fails. */
+function queensOffAt(fen: string, moves: readonly string[], max: number): number | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  for (let k = 0; k < Math.min(moves.length, max); k += 1) {
+    try { c.move({ from: moves[k].slice(0, 2), to: moves[k].slice(2, 4), promotion: moves[k].slice(4, 5) || undefined }); } catch { return null; }
+    if (c.findPiece({ type: 'q', color: 'w' }).length === 0 && c.findPiece({ type: 'q', color: 'b' }).length === 0) return k + 1;
+  }
+  return null;
+}
+const sanOf = (fen: string, moves: readonly string[], n: number): string[] => {
+  const out: string[] = [];
+  try { const c = new Chess(fen); for (const u of moves.slice(0, n)) out.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u.slice(4, 5) || undefined }).san); } catch { /* */ }
+  return out;
+};
+
+export function compensation(fenAfter: string, student: Color, studentCp: number, line: readonly string[], lines: readonly CompLine[] = []): Assessment | null {
   let board: Chess;
   try { board = new Chess(fenAfter); } catch { return null; }
   const first = line[0];
@@ -97,7 +118,28 @@ export function compensation(fenAfter: string, student: Color, studentCp: number
   // initiative): the queen trade decides it, so say which side wants it.
   const attackPays = reasons.some((r) => r.includes('king is still in the middle') || r.includes('the initiative'));
   const queensOn = board.findPiece({ type: 'q', color: 'w' }).length > 0 && board.findPiece({ type: 'q', color: 'b' }).length > 0;
-  const text = `${head}, but ${bandWords}: ${why}.${attackPays && queensOn && compCp >= -50 ? ` ${renderCompQueens({ who })}` : ''}`;
+  // WHICH SIDE WANTS THE QUEENS — PROVEN, never assumed (bc8,
+  // Lkxw7bVvnHs#64: "a queen trade would be bad for them" was said where the
+  // engine's own line trades queens, …Qa5 Qxa5 Nxa5, and keeps the gambiteer
+  // a pawn and a half up with the other king stuck in the middle). Said only
+  // from the engine's lines: a line that takes the queens off a pawn or more
+  // worse for the compensated side while the best line keeps them on (the
+  // trade is bad for them); or the best line, or one within a third of a pawn
+  // of it, trading queens with the compensated side still better (the attack
+  // goes on without them, his "queens off does not end the attack").
+  let queens = '';
+  if (attackPays && queensOn && compCp >= -50 && lines.length) {
+    const compOf = (l: CompLine): number => (comp === student ? l.studentCp : -l.studentCp);
+    const top = lines[0];
+    const bestOff = queensOffAt(fenAfter, top.moves, 8);
+    const keptOff = lines.find((l) => compOf(top) - compOf(l) <= 30 && queensOffAt(fenAfter, l.moves, 8) !== null && compOf(l) >= 50);
+    const badOff = lines.find((l) => l !== top && queensOffAt(fenAfter, l.moves, 6) !== null && compOf(top) - compOf(l) >= 100);
+    if (keptOff) {
+      const at = queensOffAt(fenAfter, keptOff.moves, 8) ?? 0;
+      queens = ` ${renderCompQueens({ who, kept: { trade: sanOf(fenAfter, keptOff.moves, at), comp: compOf(keptOff) } })}`;
+    } else if (bestOff === null && badOff) queens = ` ${renderCompQueens({ who, kept: null })}`;
+  }
+  const text = `${head}, but ${bandWords}: ${why}.${queens}`;
   return { who, down, band, reasons, squares, text };
 }
 

@@ -905,7 +905,7 @@ export interface BoardContexts {
    *  and still level or better by the engine (`studentCp`, the student's
    *  seat), with the board reason that pays for it. `line`: the engine's line
    *  from `fenAfter` (UCI) — a capture or check next is a trade still going. */
-  compensation: { fenAfter: string; student: Color; studentCp: number; line: readonly string[] };
+  compensation: { fenAfter: string; student: Color; studentCp: number; line: readonly string[]; lines?: Array<{ moves: readonly string[]; studentCp: number }> };
   /** RATE A PIN (`harmlessPin`, Danya 1Rejj 7.Bb5): the move `san` on
    *  `fenBefore` (either seat) pins a piece that a pawn guards, and the
    *  engine's line `line` from the board after it (UCI, their reply first)
@@ -4682,8 +4682,8 @@ export const BOARD_COMPUTERS = {
   compensation: {
     // The writers' "a pawn down, but slightly better" (2026-11-12): said only
     // when material and the engine disagree, with the board reason for it.
-    read: ({ fenAfter, student, studentCp, line }, fact) => safe(() => {
-      const a = compensation(fenAfter, student, studentCp, line);
+    read: ({ fenAfter, student, studentCp, line, lines }, fact) => safe(() => {
+      const a = compensation(fenAfter, student, studentCp, line, lines ?? []);
       if (!a) return null;
       const key = `compensation:${a.who}:${a.down}`;
       return fact({ key, claims: [key], text: a.text, proof: squaresProof(a.text, a.squares) ?? NO_PROOF.description, squares: a.squares, stakes: null,

@@ -371,7 +371,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   // The bundle's MultiPV is a fan: each line reads its first move.
   pictureVerdict: (b) => pictureCtx(b),
   picturePlan: (b) => pictureCtx(b),
-  compensation: (b) => ({ fenAfter: b.fen, student: b.student, studentCp: studentCp(b) ?? 0, line: b.lines[0]?.moves ?? [] }),
+  compensation: (b) => ({ fenAfter: b.fen, student: b.student, studentCp: studentCp(b) ?? 0, line: b.lines[0]?.moves ?? [], lines: b.lines.filter((l) => l.mate === null && l.cp !== null && l.moves.length).map((l) => ({ moves: l.moves, studentCp: (l.cp ?? 0) * (b.student === 'w' ? 1 : -1) })) }),
   harmlessPin: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student, line: b.lines[0]?.moves ?? [] } : null; },
   queenNet: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student } : null; },
   bothSaved: (b) => { const MOVE = moveOf(b); return MOVE && b.lines.length > 0 ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student, replies: b.lines } : null; },

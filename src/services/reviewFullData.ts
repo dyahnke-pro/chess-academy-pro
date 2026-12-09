@@ -1422,7 +1422,7 @@ export function computeMoveFacets(
       // The plan's next steps off the engine's line after the move, and the
       // compensation a side down material is playing for (2026-11-12).
       if (ctx.playedLineUci.length) add(readBoardAll('planSteps', { fenAfter, line: ctx.playedLineUci, student: studentColorWB, played: playedUci(fenBefore, san) })[0]);
-      if (ctx.evaluation != null && storedMate(ctx.evaluation) == null) add(readBoardAll('compensation', { fenAfter, student: studentColorWB, studentCp: ctx.evaluation * (studentColorWB === 'w' ? 1 : -1), line: ctx.playedLineUci })[0]);
+      if (ctx.evaluation != null && storedMate(ctx.evaluation) == null) add(readBoardAll('compensation', { fenAfter, student: studentColorWB, studentCp: ctx.evaluation * (studentColorWB === 'w' ? 1 : -1), line: ctx.playedLineUci, lines: [{ moves: ctx.playedLineUci, studentCp: ctx.evaluation * (studentColorWB === 'w' ? 1 : -1) }] })[0]);
       // Defence, both seats (Danya's speedruns, 2026-11-17): a pin that will
       // not hold, the queen's escapes counted, two hanging pieces one move
       // saves (the record keeps one line after the move, so a save the engine

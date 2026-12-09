@@ -1286,7 +1286,8 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       }
     }
     if (!standingSaid && after0 && after0.mate == null) {
-      for (const f of readBoardAll('compensation', { fenAfter, student, studentCp: after0.evaluation * (student === 'w' ? 1 : -1), line: after0.moves })) {
+      const compLines = (i.reads?.after ?? []).filter((l) => l.mate == null && l.moves.length).map((l) => ({ moves: l.moves, studentCp: l.evaluation * (student === 'w' ? 1 : -1) }));
+      for (const f of readBoardAll('compensation', { fenAfter, student, studentCp: after0.evaluation * (student === 'w' ? 1 : -1), line: after0.moves, lines: compLines })) {
         facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'eval', weight: 48 });
         standingSaid = true;
       }

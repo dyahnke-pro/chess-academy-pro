@@ -5215,7 +5215,21 @@ export function renderPushStopped(v: { mine: boolean; san: string; push: string;
  *  would be bad for White, who has sacrificed material"): the side down
  *  material, paid by the attack, wants the queens on. `who`: the side with the
  *  compensation, from the student's seat. */
-export function renderCompQueens(v: { who: 'you' | 'they' }): string {
+export function renderCompQueens(v: { who: 'you' | 'they'; kept: { trade: readonly string[]; comp: number } | null }): string {
+  if (v.kept) {
+    // THE ATTACK OUTLIVES THE QUEENS (bc8, Lkxw7bVvnHs#64): the engine's own
+    // line trades them and the compensated side stays better.
+    const line = lineShape(v.kept.trade);
+    return v.who === 'you'
+      ? rotateStem([
+        `Even with the queens off (${line} in the engine's line) your play goes on: the missing material still does not count yet.`,
+        `Don't rule out a queen trade: after ${line} the engine still has you better, so the queens are not what your attack lives on.`,
+      ], stemKeyOf(`comp-queens-kept|you|${line}`))
+      : rotateStem([
+        `Even with the queens off (${line} in the engine's line) their play goes on: your extra material still does not count yet.`,
+        `A queen trade does not end their attack here: after ${line} the engine still has them better.`,
+      ], stemKeyOf(`comp-queens-kept|they|${line}`));
+  }
   return v.who === 'you'
     ? rotateStem([
       'Keep the queens on: trading them would end the attack, and then only your missing material counts.',
