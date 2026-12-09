@@ -1103,12 +1103,18 @@ function roundFour(x: R4): HabitMoment[] {
   // corner rook unguarded.
   {
     let found: HabitMoment | null = null;
-    if (mine) {
+    // The x-ray onto an undefended piece, read for `side`'s sliders on the
+    // board after the move: after the student's move, through the piece that
+    // just moved (slider or front); after their move, with the student to
+    // move, every x-ray that stands — through a piece or a pawn of the
+    // student's (Builder C, r5, J4Wz: "your rook on b1 x-rays their rook on b8
+    // through b2", a line the …Rc5 move never touched).
+    const xrayOf = (side: Color, moved: string | null): HabitMoment | null => {
+      const foe = other(side);
       for (const row of after.board()) for (const p of row) {
-        if (found || !p || p.color !== mover || !['b', 'r', 'q'].includes(p.type)) continue;
+        if (!p || p.color !== side || !['b', 'r', 'q'].includes(p.type)) continue;
         const dirs = p.type === 'b' ? DIAG : p.type === 'r' ? ORTHO : [...DIAG, ...ORTHO];
         for (const [df, dr] of dirs) {
-          if (found) break;
           const seen: Unit[] = [];
           for (let k = 1; k < 8 && seen.length < 2; k++) {
             const s = `${String.fromCharCode(p.square.charCodeAt(0) + df * k)}${Number(p.square[1]) + dr * k}`;
@@ -1119,12 +1125,18 @@ function roundFour(x: R4): HabitMoment[] {
           if (seen.length < 2) continue;
           const [front, back] = seen;
           const fp = after.get(front.square as Square); const bp = after.get(back.square as Square);
-          if (!fp || !bp || fp.color !== mover || fp.type === 'k' || bp.color !== them || bp.type === 'k' || bp.type === 'p') continue;
-          if (after.attackers(back.square as Square, them).length > 0) continue;
-          if (p.square !== mv.to && front.square !== mv.to) continue;
-          found = { kind: 'undefended', mine, target: back, how: 'xray', move: null, check: false, homeBishop: null, via: front, slider: { square: p.square, piece: p.type } };
+          if (!fp || !bp || fp.color !== side || fp.type === 'k' || bp.color !== foe || bp.type === 'k' || bp.type === 'p') continue;
+          if (after.attackers(back.square as Square, foe).length > 0) continue;
+          if (moved && p.square !== moved && front.square !== moved) continue;
+          return { kind: 'undefended', mine: side === i.student, target: back, how: 'xray', move: null, check: false, homeBishop: null, via: front, slider: { square: p.square, piece: p.type } };
         }
       }
+      return null;
+    };
+    if (mine) found = xrayOf(mover, mv.to);
+    else if (after.turn() === i.student && !after.inCheck()) {
+      const x = xrayOf(i.student, null);
+      if (x) out.push(x);
     }
     if (!found) {
       const board = mine ? before : after;

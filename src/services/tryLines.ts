@@ -1083,6 +1083,12 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
   const best = ranked[0];
   const bestMove = legal.get(best.moves[0])!;
   const picks = weighedPicks(args.fen, args.rating, args.played, ranked);
+  // The move played, when the caller hands its own read (an error worth
+  // reading — `moveThoughtFacts` adds it where the move costs half a pawn):
+  // what goes wrong in its line is his "after Nc3, Black has a small tactic".
+  if (args.played) {
+    try { const pm = new Chess(args.fen).move(args.played); const pu = uciOf(pm); if (uniq.some((r) => r.moves[0] === pu)) picks.add(pu); } catch { /* not legal here */ }
+  }
   // His tries also include the pawn breaks (a pawn move that hits a pawn) and
   // the piece move onto a square one of their pawns covers (the move that
   // loses the piece).

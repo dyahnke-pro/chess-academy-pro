@@ -534,7 +534,11 @@ export function outpostWatch(fen: string, side: Color): OutpostWatchRead | null 
   let best: OutpostWatchRead | null = null;
   for (const c of cells(b)) {
     if (c.color !== side || c.type !== 'n') continue;
-    if (isOutpost(b, c.square, side, false)) continue;
+    // Already ON an outpost in their half: nothing to jump to. A knight on its
+    // own fourth rank (d4 with their c- and e-pawns gone) is safe from pawns,
+    // but it is not deep in their camp — the square ahead still is (Builder C,
+    // r5, J4Wz Nd4 eyeing c6).
+    if (relativeRank(c.square, side) >= 5 && isOutpost(b, c.square, side, false)) continue;
     for (const [df, dr] of hops) {
       const f = c.square.charCodeAt(0) - 97 + df; const r = Number(c.square[1]) - 1 + dr;
       if (f < 2 || f > 5 || r < 0 || r > 7) continue;
