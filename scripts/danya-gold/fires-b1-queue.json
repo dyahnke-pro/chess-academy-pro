@@ -675,5 +675,38 @@
   "claim": "(not built)",
   "status": "board-doubt",
   "why": "off-board: the capture on g5 is not on its pair board (2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w), whose move is exd6; Nxg5 comes a move later"
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#149",
+  "idea": "The rook lift is a good idea if Black does not take the pawn, but too slow if he does.",
+  "fen": "2rqrnk1/1b3p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 w - - 1 22",
+  "san": "hxg5",
+  "student": "w",
+  "computer": "picturePlan",
+  "claim": "the rook lift, starting with Re3",
+  "note": "Board-none queue (decision-weight): read on its pair 2rqrnk1/1b3p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 w - - 1 22 / hxg5."
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#234",
+  "idea": "The centre is well defended, and Black's development is okay but quite passive.",
+  "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQR1K1 b kq - 1 10",
+  "san": "e6",
+  "student": "w",
+  "computer": "pawnCentre",
+  "claim": "Your d- and e-pawns hold the centre",
+  "note": "Board-none queue (evaluation): read on its pair r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQR1K1 b kq - 1 10 / e6."
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#236",
+  "idea": "The hole on c4 creates a complex of weaknesses around that pawn.",
+  "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+  "san": "Qb3",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Moving the queenside pawns this early can backfire in a big way",
+  "note": "Board-none queue (weakness): read on its pair r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10 / Qb3."
  }
 ]
