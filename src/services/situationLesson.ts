@@ -2308,7 +2308,7 @@ function doublePawnHitLesson(fenBefore: string, san: string, c: Chess): Situatio
     }
   }
   const pawns = pieces(c, foe).filter((p) => p.piece === 'p' && ((c.attackers(p.square, owner).includes(m.to as Square) && !b0.attackers(p.square, owner).includes(m.from as Square)) || xray.has(p.square)))
-    .filter((p) => { const g = c.attackers(p.square, foe); return g.length === 0 || (g.length === 1 && g[0] === king) || c.attackers(p.square, owner).length >= g.length; }).map((p) => p.square);
+    .filter((p) => { const g = c.attackers(p.square, foe); return g.length === 0 || (g.length === 1 && g[0] === king) || c.attackers(p.square, owner).length + (xray.has(p.square) ? 1 : 0) >= g.length; }).map((p) => p.square);
   return pawns.length >= 2 ? { id: 'double-pawn-hit', event: 'made', owner, piece: { square: m.to as Square, piece: m.piece }, pawns } : null;
 }
 
