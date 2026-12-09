@@ -308,6 +308,7 @@ export const COMPUTER_CATALOG = {
   nextInEveryLine: { file: 'services/nextInEveryLine.ts', says: "the same move of the mover follows each of the other side's top answers in the engine's lines: the plan on the board, whatever they answer" },
   rookBlocksPasser: { file: 'services/rookBlocksPasser.ts', says: "a rook stands on its own passed pawn's file in front of it, in the pawn's path" },
   shieldAim: { file: 'services/shieldAim.ts', says: "two pieces aimed at a pawn beside the other king, one through the side's own piece (an x-ray that opens when it moves)" },
+  castleDenied: { file: 'services/castleDenied.ts', says: 'the moved piece now hits a square the other king must cross or land on to castle on a wing it still has the right to' },
   stopsBreak: { file: 'services/moveStops.ts', says: "the move makes the pawn break the other side plays in master games from here lose material, or takes it away" },
   preparesBreakClause: { file: 'services/mastersPlanRead.ts', says: "the move covers the square of its side's masters' break: it prepares the break, with how often masters push it from here" },
   onlyMove: { file: 'services/thoughtReads.ts', says: "the move played is the only one that holds: the engine's next best gives up at least the only-move gap" },

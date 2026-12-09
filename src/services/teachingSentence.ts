@@ -6379,3 +6379,11 @@ export function renderShieldAim(x: import('./shieldAim').ShieldAim, student: 'w'
   const n = (p: string): string => PIECE_NAMES[p as keyof typeof PIECE_NAMES] ?? 'piece';
   return `${own === 'your' ? 'Your' : 'Their'} ${n(x.direct.piece)} on ${x.direct.square} and ${n(x.behind.piece)} on ${x.behind.square} are both aimed at the pawn on ${x.pawn} in front of ${other} king: the ${n(x.behind.piece)} through ${own} piece on ${x.behind.through}, so once that piece moves the pawn is hit twice.`;
 }
+
+/** THE MOVE THAT TAKES AWAY CASTLING (`castleDenied`), from the student's seat. */
+export function renderCastleDenied(x: import('./castleDenied').CastleDenied, student: 'w' | 'b'): string {
+  const own = x.mover === student ? 'your' : 'their';
+  const other = x.mover === student ? 'they' : 'you';
+  const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+  return `${own === 'your' ? 'Your' : 'Their'} ${pc} on ${x.to} covers ${x.square}, so ${other} cannot castle ${x.wing} while it stays there.`;
+}

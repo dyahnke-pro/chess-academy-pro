@@ -207,5 +207,17 @@
   "claim": "-",
   "status": "excluded",
   "why": "Depth 18 on the board before Rg3: c3 -2.94, Bd2 -3.21, Rd3 -3.24, Rg3 -3.71 (-4.04 searched alone) — Rg3 gives up 0.8–1.1 pawns; our \"a clear step down from c3\" stands, \"good for sure\" is not borne out."
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#106",
+  "idea": "Says Bc5 keeps White from castling short, because it covers g1.",
+  "fen": "r1bqkb1r/ppp2ppp/4pn2/3Pn3/4P3/2N5/PPP3PP/R1BQKBNR w KQkq - 0 7",
+  "readFen": "r1bqkb1r/ppp2ppp/4pn2/3Pn3/4P3/2N2N2/PPP3PP/R1BQKB1R b KQkq - 1 7",
+  "san": "Bc5",
+  "student": "b",
+  "computer": "castleDenied",
+  "claim": "bishop on c5 covers g1, so they cannot castle short",
+  "note": "read on his analysis line (Nf3 Bc5 — Nf3 is the bridge move; pending the line check)"
  }
 ]
