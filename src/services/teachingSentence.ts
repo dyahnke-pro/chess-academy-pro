@@ -6493,6 +6493,14 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `With ${mv(l.owner, l.move)}, ${poss(l.owner)} bishop on ${l.bishop} has its diagonal open, all the way to ${l.reach}.`,
       ], k);
     }
+    case 'removes-defender': {
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const after = l.recapture ? ` Even after ${mv(foe, l.recapture)}, it is attacked more than it is defended.` : '';
+      return rotateStem([
+        `This removes the defender of ${poss(foe)} ${PIECE_WORD[l.target.piece]} on ${l.target.square}: the ${PIECE_WORD[l.guard.piece]} on ${l.guard.square} was guarding it.${after}`,
+        `The ${PIECE_WORD[l.guard.piece]} on ${l.guard.square} was the defender of ${poss(foe)} ${PIECE_WORD[l.target.piece]} on ${l.target.square}; taking it removes the defender.${after}`,
+      ], k);
+    }
     case 'gives-up-square': {
       // QJ3Y #31: the guard of a square by the king walks away, and their knight can jump in.
       const foe = l.owner === 'w' ? 'b' : 'w';

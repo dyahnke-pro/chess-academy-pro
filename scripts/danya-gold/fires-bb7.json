@@ -64,13 +64,12 @@
     "id": "OE2pJpVVzYw#188",
     "idea": "Rxg5 is a simple discovery, and then Qxh7 is checkmate.",
     "fen": "r4rk1/p1p4Q/2p5/3p2p1/3q4/2NB4/PPP3PP/R6K b - - 0 20",
-    "san": "Qxh7#",
-    "readFen": "r4rk1/p1p4p/2p5/3p2pQ/3q4/2NB4/PPP3PP/R6K w - - 0 20",
+    "san": "Rxg5+",
+    "readFen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
     "student": "w",
-    "computer": "-",
-    "claim": "-",
-    "status": "board-doubt",
-    "why": "Rxg5 needs a White rook that reaches g5: on the read board White's only rook is on a1, so the discovery he names is from the board before, with the rook on f5. The game move Qxh7 is mate here."
+    "computer": "deepCombination",
+    "claim": "Rxg5+ gives up your rook on g5. After …fxg5, you play Qxh7#. It ends in mate",
+    "note": "Re-boarded (danya-work-reboarded): board after 18...f6: 19.Rxg5+ (the f5 rook takes with discovered pressure) fxg5 20.Qxh7# - Stockfish d16 mate in 2"
   },
   {
     "video": "OMpuTbOzyoc",
@@ -99,13 +98,12 @@
     "id": "OMpuTbOzyoc#43",
     "idea": "Bxf3 removes the defender of the pawn.",
     "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
-    "san": "Nbd7",
-    "readFen": "rn1qkb1r/1b2pppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 b kq - 3 8",
+    "san": "Bxf3",
+    "readFen": "r2qkb1r/1b1npppp/p4n2/1p2P3/8/2NB1N2/PP3PPP/R1BQ1RK1 b kq - 0 10",
     "student": "w",
-    "computer": "-",
-    "claim": "-",
-    "status": "board-doubt",
-    "why": "…Bxf3 is illegal on the read board and after …Nbd7: White's pawn on e4 blocks the bishop on b7, so the capture belongs to a line where e4 has gone."
+    "computer": "situationLesson",
+    "claim": "removes the defender of your pawn on e5",
+    "note": "Re-boarded (danya-work-reboarded): from the gold read board (after 8...Nbd7), Stockfish d16 best line for 9.e5 is 9...dxe5 10.dxe5 Bxf3 11.Qxf3 Nxe5: with e4 gone the b7 bishop takes the f3 knight that guards e5 (10...Bxf3 +0.15 for Bl"
   },
   {
     "video": "OMpuTbOzyoc",
