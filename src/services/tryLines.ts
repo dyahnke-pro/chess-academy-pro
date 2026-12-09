@@ -1270,7 +1270,7 @@ function trappedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const root = trappedOn(w.boards[0]);
   // the first board of the line (to its quiet end) where a piece is newly trapped
   for (let i = 1; i <= at + 1 && i < w.boards.length; i += 1) {
-    const t = trappedOn(w.boards[i]).find((x) => !root.some((y) => y.unit.square === x.unit.square));
+    const t = trappedOn(w.boards[i]).find((x) => !root.some((y) => y.unit.square === x.unit.square) && !(w.moves[i - 1].color === x.unit.color && w.moves[i - 1].to === x.unit.square));
     if (t) return { claim: { kind: 'trapped', unit: t.unit, win: t.win }, at: i - 1 };
   }
   return null;
