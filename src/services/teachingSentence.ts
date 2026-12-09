@@ -4137,6 +4137,19 @@ export function renderFianchettoBlunted(d: { mine: boolean; square: string; bloc
   return `${subject} makes room for ${sqOwner(d.mine)} bishop on ${d.square}, but from there its long diagonal runs into ${sqOwner(!d.mine)} pawn on ${d.blocker}, guarded by ${sqOwner(!d.mine)} ${pieceAt(d.guards, d.guardTypes)}: the bishop would bite on it.`;
 }
 
+/** THE FIANCHETTO DOES NOT VETO THE PAWN (`boardJudgements.fianchettoNoVeto`,
+ *  bc8): their long-diagonal bishop eyes the square, the pawn goes there anyway
+ *  and holds. */
+export function renderFianchettoNoVeto(d: { mine: boolean; pawn: string; bishop: string; guards: readonly string[]; guardTypes: readonly string[]; blockers: readonly string[]; blockerTypes: readonly string[] }, subject: string, key: string): string {
+  const own = sqOwner(d.mine); const opp = sqOwner(!d.mine);
+  const guard = d.guards.length ? `, guarded by ${own} ${pieceAt(d.guards, d.guardTypes)}` : '';
+  const block = d.blockers.length ? ` The bishop's view of ${d.pawn} is cut anyway, by ${opp} own ${pieceAt(d.blockers, d.blockerTypes)}.` : '';
+  return rotateStem([
+    `${opp[0].toUpperCase()}${opp.slice(1)} fianchettoed bishop on ${d.bishop} looks down the long diagonal at ${d.pawn}, but that does not rule out ${subject}: the pawn holds there${guard}.${block}`,
+    `${subject} goes onto the long diagonal of ${opp} bishop on ${d.bishop} anyway, and that is fine: a fianchetto is no veto, and the pawn on ${d.pawn} cannot be won${guard}.${block}`,
+  ], stemKeyOf(`fianchetto-no-veto|${key}|${d.pawn}`));
+}
+
 // ───────────── HABIT MOMENTS (`habitMoments`): his rules of thumb, said on
 // the move they belong to (Danya gold, principle / habit / practical).
 const habitUnitWords = (u: Unit): string => `${PIECE_NAMES[u.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${u.square}`;
