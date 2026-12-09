@@ -1060,5 +1060,31 @@
   "computer": "tryLines",
   "claim": "After Qf2 …Nhf6 Qg3 …Be7 Qh3, the queen is on h3, where it hits their knight on d7.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "1671V8LrEwk",
+  "id": "1671V8LrEwk#28",
+  "round": "r1",
+  "idea": "Bb6 retreat lets the other knight reach d5 with activity",
+  "fen": "r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11",
+  "readFen": "r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11",
+  "san": "d5",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "After …Bc5 Nde4 …d6 b4 …Bb6 Nd5, the knight is on d5, where it hits your bishop on b6 and eyes e7, a hole no pawn can cover.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#200",
+  "round": "r1",
+  "idea": "Black's dream: ...g5, ...h5, ...h4",
+  "fen": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
+  "readFen": "2k2rn1/ppqnB2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K b - - 0 22",
+  "san": "g5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "The plan on this board, starting with …Nxe7 Qe6 …b5 Qxe7 …bxc4 Bxc4 …Qd8: their hope is a pawn storm at your king on h1: …h5, …g5 and …h4.",
+  "note": "said (spokenOn) on its own board"
  }
 ]
