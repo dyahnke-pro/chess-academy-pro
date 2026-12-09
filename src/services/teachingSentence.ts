@@ -4289,10 +4289,20 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       ], stemKeyOf(key));
     }
     case 'threat-ignored': {
-      const unitOwner = m.mine ? 'their' : 'your';
-      const byOwner = m.mine ? 'your' : 'their';
-      const counter = m.counter ? `, and it makes a threat of its own on ${m.mine ? 'your' : 'their'} ${habitUnitWords(m.counter)}` : '';
+      // The unit is the MOVER's, hit by the other side; the counter-threat lands on the other side's unit
+      // (the seats were swapped here: KAH 8.Be3 read "their bishop on f8 hits your pawn on d6" to Black).
+      const unitOwner = m.mine ? 'your' : 'their';
+      const byOwner = m.mine ? 'their' : 'your';
+      const counter = m.counter ? `, and it makes a threat of its own on ${m.mine ? 'their' : 'your'} ${habitUnitWords(m.counter)}` : '';
       const playedNote = m.played ? '' : m.moved ? ` ${san} runs with the ${PIECE_NAMES[m.unit.piece as keyof typeof PIECE_NAMES] ?? 'piece'} instead.` : '';
+      if (m.exposedKing) {
+        // gaps-r6 (KAH #158): a pawn is fair to give when the other king is in real danger.
+        const kingOwner = m.mine ? 'their' : 'your';
+        return rotateStem([
+          `${byOwner[0].toUpperCase()}${byOwner.slice(1)} ${habitUnitWords(m.by)} hits ${unitOwner} ${habitUnitWords(m.unit)}, and ${m.best}, the engine's best, lets it go: with ${kingOwner} king stuck on ${m.exposedKing} and no castling left, a pawn is a fair price for keeping the attack going.${playedNote}`,
+          `A pawn can be given up when the enemy king is really in danger: ${kingOwner} king on ${m.exposedKing} has lost castling, so ${m.best} ignores the hit on ${unitOwner} ${habitUnitWords(m.unit)}.${playedNote}`,
+        ], stemKeyOf(key));
+      }
       return rotateStem([
         `${byOwner[0].toUpperCase()}${byOwner.slice(1)} ${habitUnitWords(m.by)} hits ${unitOwner} ${habitUnitWords(m.unit)}. The first question is whether to react at all: the engine's best, ${m.best}, leaves it there${counter}.${playedNote}`,
         `Don't get scared of a threat automatically. ${unitOwner[0].toUpperCase()}${unitOwner.slice(1)} ${habitUnitWords(m.unit)} is attacked by ${byOwner} ${habitUnitWords(m.by)}, yet ${m.best} ignores it${counter} — first ask whether to react at all.${playedNote}`,

@@ -98,7 +98,7 @@ export type HabitMoment =
   // ── round 4 (games 6–10 habits, 2026-12-08) ──
   | { kind: 'attacked-not-threat'; seat: 'student'; hits: Array<{ unit: Unit; by: Unit[] }>; gaveUp: boolean }
   | { kind: 'undefended'; mine: boolean; target: Unit; how: 'hit' | 'xray'; move: string | null; check: boolean; homeBishop: string | null; via: Unit | null; slider: Unit | null }
-  | { kind: 'threat-ignored'; mine: boolean; unit: Unit; by: Unit; best: string; played: boolean; moved: boolean; counter: Unit | null }
+  | { kind: 'threat-ignored'; mine: boolean; unit: Unit; by: Unit; best: string; played: boolean; moved: boolean; counter: Unit | null; exposedKing?: string | null }
   | { kind: 'pawn-storm-calm'; seat: 'student'; pawn: string; king: string; cp: number }
   | { kind: 'question-automatic'; mine: boolean; auto: string; gapCp: number }
   | { kind: 'autopilot'; mine: boolean; best: string; costCp: number }
@@ -1177,7 +1177,16 @@ function roundFour(x: R4): HabitMoment[] {
       const stillHit = best.c.get(t.square as Square)?.color === mover && legalSeeGainFor(best.c.fen(), t.square as Square, them) > 0;
       if (by && stillHit && best.m.to !== by.square) {
         const counterSan = best.m.san;
-        out.push({ kind: 'threat-ignored', mine, unit: t, by, best: counterSan, played: isBest, moved: mv.from === t.square, counter: newThreat(i.fenBefore, counterSan) });
+        // gaps-r6 (KAH #158): a pawn left hanging because the grabber's king is
+        // in real danger — off its back rank with no castling left, the
+        // mover's queen still on.
+        const gk = kingSquare(before, them);
+        const backRk = them === 'w' ? '1' : '8';
+        const rights = i.fenBefore.split(' ')[2] ?? '-';
+        const canCastle = them === 'w' ? /[KQ]/.test(rights) : /[kq]/.test(rights);
+        const moverQueen = before.board().flat().some((p) => p && p.type === 'q' && p.color === mover);
+        const exposedKing = t.piece === 'p' && gk && gk[1] !== backRk && !canCastle && moverQueen ? gk : null;
+        out.push({ kind: 'threat-ignored', mine, unit: t, by, best: counterSan, played: isBest, moved: mv.from === t.square, counter: newThreat(i.fenBefore, counterSan), exposedKing });
       }
     }
   }
