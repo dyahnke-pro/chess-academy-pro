@@ -45,6 +45,7 @@ export type BoardIdeaLesson =
   /** THE MOVE ORDER: take the guard first, then recapture. The other order (recapture first) lets the guard
    *  take back and win material; with the guard taken first, the recapture is safe. Played (the move took the
    *  guard first) or available (the side to move has that order in front of it). */
+  | { id: 'unmask-bishop'; event: 'played' | 'available' | 'when-free'; owner: Color; pawn: Square; push: Square; bishop: Square; sees: Square[]; king: Square; blocker: IdeaPiece | null }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
   | { id: 'stop-push'; event: 'played'; owner: Color; pawn: Square; stops: string; enemy: Square; target: Square; threatened: IdeaPiece };
@@ -383,6 +384,68 @@ function guardFirstLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLe
   return avail ? { id: 'guard-first', event: 'available', owner: c.turn(), ...avail } : null;
 }
 
+// ── unmask-bishop ──
+
+/** The squares around `col`'s king (its own square excluded). */
+function kingRing(c: Chess, col: Color): Square[] {
+  const k = kingAt(c, col);
+  if (!k) return [];
+  const out: Square[] = [];
+  for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) { const s = sqAt(fileOf(k) + df, rankOf(k) + dr); if (s && s !== k) out.push(s); }
+  return out;
+}
+
+/** OMpu #90, OE2p #185: a pawn standing on its own bishop's diagonal toward the other king; its push opens
+ *  the bishop onto squares around that king it did not see. Played (the move was that push), available (the
+ *  side to move can push), or when-free (an enemy piece stands on the push square). */
+function unmaskBishopFor(c: Chess, owner: Color): BoardIdeaLesson | null {
+  const foe = other(owner);
+  const king = kingAt(c, foe);
+  if (!king) return null;
+  const ring = new Set(kingRing(c, foe));
+  for (const b of pieces(c, owner).filter((p) => p.piece === 'b')) {
+    for (const [df, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
+      // walk to the first unit on this diagonal: an own pawn, pointing toward the king's side.
+      let f = fileOf(b.square) + df; let r = rankOf(b.square) + dr; let pawn: Square | null = null;
+      for (; f >= 0 && f <= 7 && r >= 0 && r <= 7; f += df, r += dr) { const s = sqAt(f, r)!; if (c.get(s)) { pawn = s; break; } }
+      if (!pawn) continue;
+      const pp = c.get(pawn);
+      if (!pp || pp.type !== 'p' || pp.color !== owner) continue;
+      // squares the bishop would see past the pawn, stopping at the first unit
+      const sees: Square[] = [];
+      for (let g = f + df, q = r + dr; g >= 0 && g <= 7 && q >= 0 && q <= 7; g += df, q += dr) { const s = sqAt(g, q)!; sees.push(s); if (c.get(s)) break; }
+      const near = sees.filter((s) => ring.has(s) || s === king);
+      if (!near.length) continue;
+      const push = sqAt(fileOf(pawn), rankOf(pawn) + fwd(owner));
+      if (!push || sees.includes(push)) continue;
+      const on = c.get(push);
+      if (on && on.color === foe && on.type !== 'p') return { id: 'unmask-bishop', event: 'when-free', owner, pawn, push, bishop: b.square, sees: near, king, blocker: { square: push, piece: on.type } };
+      if (!on && owner === c.turn()) return { id: 'unmask-bishop', event: 'available', owner, pawn, push, bishop: b.square, sees: near, king, blocker: null };
+    }
+  }
+  return null;
+}
+
+function unmaskBishopLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
+  // Played: the move was a pawn push off the bishop's diagonal — read on the board before.
+  const before = new Chess(fenBefore);
+  const m = before.move(san);
+  if (m && m.piece === 'p' && !m.captured) {
+    const owner = m.color; const foe = other(owner);
+    const king = kingAt(c, foe);
+    const ring = new Set(kingRing(c, foe));
+    const was = new Chess(fenBefore);
+    for (const b of pieces(c, owner).filter((p) => p.piece === 'b')) {
+      const seenBefore = new Set(kingRing(was, foe).filter((s) => was.attackers(s, owner).includes(b.square)));
+      const nowSees = [...ring].filter((s) => c.attackers(s, owner).includes(b.square) && !seenBefore.has(s));
+      if (king && nowSees.length && between(b.square, m.from)?.every((s) => !c.get(s)) && isDiagonal(b.square, m.from)) {
+        return { id: 'unmask-bishop', event: 'played', owner, pawn: m.from as Square, push: m.to as Square, bishop: b.square, sees: nowSees, king, blocker: null };
+      }
+    }
+  }
+  return unmaskBishopFor(c, c.turn()) ?? unmaskBishopFor(c, other(c.turn()));
+}
+
 /** Every board-idea lesson the board after `san` teaches. */
 export function boardIdeaLessons(fenBefore: string, san: string, c: Chess): BoardIdeaLesson[] {
   const out: BoardIdeaLesson[] = [];
@@ -394,6 +457,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess): Boar
   add(guard(() => hPawnSacLesson(c)));
   add(guard(() => stopPushLesson(fenBefore, san, c)));
   add(guard(() => guardFirstLesson(fenBefore, san, c)));
+  add(guard(() => unmaskBishopLesson(fenBefore, san, c)));
   return out;
 }
 
@@ -406,5 +470,6 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'h-pawn-sac': return [l.pawn, l.guard, l.bishop, l.queen, l.king, ...l.via, ...l.cover.map((p) => p.piece.square)];
     case 'stop-push': return [l.pawn, l.target, l.enemy, l.threatened.square];
     case 'guard-first': return [l.guard.square, l.square];
+    case 'unmask-bishop': return [l.bishop, l.pawn, l.push, ...l.sees, ...(l.blocker ? [l.blocker.square] : [])];
   }
 }

@@ -6260,6 +6260,28 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `${first} before ${then}: the other way round, ${guard} takes back with ${answer} and ${gain}.`,
       ], k);
     }
+    case 'unmask-bishop': {
+      // OMpu #90, OE2p #185: the pawn push that opens the bishop onto the squares around their king.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const sees = andList([...l.sees]);
+      const b = `${poss(l.owner)} bishop on ${l.bishop}`;
+      if (l.event === 'played') {
+        return rotateStem([
+          `${mv(l.owner, l.push)} opens the diagonal of ${b}: it now sees ${sees}, next to ${poss(foe)} king on ${l.king}.`,
+          `With the pawn gone from ${l.pawn}, ${b} looks at ${sees}, right by ${poss(foe)} king on ${l.king}. That is what the push was for.`,
+        ], k);
+      }
+      if (l.event === 'when-free') {
+        return rotateStem([
+          `${Poss(l.owner)} pawn on ${l.pawn} blocks ${b}. When ${poss(foe)} ${piece(l.blocker!)} moves, ${mv(l.owner, l.push)} opens the bishop onto ${sees}, next to the king on ${l.king}.`,
+          `Once ${poss(foe)} ${PIECE_WORD[l.blocker!.piece]} leaves ${l.push}, the push ${mv(l.owner, l.push)} opens ${b} onto ${sees}, by the king on ${l.king}.`,
+        ], k);
+      }
+      return rotateStem([
+        `${mv(l.owner, l.push)} would open the diagonal of ${b} onto ${sees}, next to ${poss(foe)} king on ${l.king}.`,
+        `${Poss(l.owner)} pawn on ${l.pawn} stands in front of ${b}: push it to ${l.push} and the bishop sees ${sees}, by the king on ${l.king}.`,
+      ], k);
+    }
     case 'stop-push': {
       // QVw8 #167: a pawn move whose job is to stop the other side's push.
       const foe = l.owner === 'w' ? 'b' : 'w';
