@@ -10,8 +10,17 @@ import json, glob, os, collections
 ROOT = __file__.rsplit('/scripts/', 1)[0]
 LESSON = {'practical', 'principle', 'habit'}
 rows = collections.defaultdict(list)
+# A LOCKED RULE (README "Locked rules", 2026-12-06): an exclusion is valid only when the claim is false on the board /
+# refuted by the engine, the board does not exist, or it is not chess teaching. "Advice", "a judgement", "general",
+# "taste", "not a board fact" are NOT valid: such a row stays OPEN (principles, habits and judgements get built).
+import re as _re
+BANNED = _re.compile(r'\b(taste|judg\w*|advice|general|small talk|off-topic|not a board|recap|style|intuition|praise|maxim|temperament|opinion)\b', _re.I)
+ENGINE = _re.compile(r'(\d+\s*cp|[+-]\d+\.\d+|depth|\bd1[0-9]\b|engine)', _re.I)
+bannedWhy = set()
 for f in glob.glob(f'{ROOT}/scripts/danya-gold/fires-*.json'):
-    for r in json.load(open(f)): rows[r['id']].append(r.get('status') or 'fire')
+    for r in json.load(open(f)):
+        rows[r['id']].append(r.get('status') or 'fire')
+        if r.get('status') in ('excluded', 'depth-dependent') and BANNED.search(r.get('why', '')) and not ENGINE.search(r.get('why', '')): bannedWhy.add(r['id'])
 # PROOF OF BUILT (David 2026-12-09): a fire row is BUILT only when (1) the fires check saw it fire
 # (audit-reports/danya-fires-proof.jsonl holds what the computer actually said) AND (2) a labeller read
 # that text against his idea and said it is the whole idea (audit-reports/danya-verify-*.json, label
@@ -72,6 +81,8 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
             elif rows[i][0] == 'board-doubt':
                 v = reboard.get(i)
                 st = 'closed (re-boarded: claim false / not a board idea)' if v in ('false', 'not-on-board') else 'OPEN (re-boarded: build on his board)' if v == 'reboarded' else 'OPEN (wrong board, not yet resolved)'
+            elif rows[i][0] in ('excluded', 'depth-dependent') and i in bannedWhy:
+                st = 'OPEN (excluded for a reason the rules do not allow: build it)'
             elif rows[i][0] in ('excluded', 'depth-dependent') and stcheck.get(i) in ('wrong', 'unclear'):
                 st = f'OPEN ({rows[i][0]} row {stcheck[i]} on the engine check)'
             else: st = 'status:' + rows[i][0]
