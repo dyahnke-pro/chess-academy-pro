@@ -10,7 +10,8 @@
 import { Chess, type Color, type Square } from 'chess.js';
 import { theirWantedMoves } from './prophylaxis';
 import { sideToMoveAs, mateThreatsAgainst, mustDefendPieces } from './threatOut';
-import { legalSeeGainFor } from './positionReadingService';
+import { legalSeeGainFor, asIfToMove } from './positionReadingService';
+import type { AnalysisLine } from '../types';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { seatPieceWords } from './pieceRef';
 import { isOutpost } from './outpost';
@@ -19,7 +20,7 @@ import { MATERIAL_VALUE } from './pieceValues';
 export interface MoveStop {
   /** `square`: a development square taken from their knight. `break`: their
    *  masters' pawn break, which would now lose material. */
-  kind: 'pin' | 'kick' | 'fork' | 'check' | 'square' | 'break' | 'mate' | 'attack' | 'landing' | 'capture';
+  kind: 'pin' | 'kick' | 'fork' | 'check' | 'square' | 'break' | 'mate' | 'attack' | 'landing' | 'capture' | 'push';
   /** Their move it stops, as they would have played it (SAN). */
   san: string;
   /** "would pin your knight on c3 against your queen" — from the mover's seat. */
@@ -410,4 +411,56 @@ export function stopsBreak(fenBefore: string, san: string, breakSan: string, min
   const theirs = mine ? 'their' : 'your';
   const would = now.to ? 'would now lose a pawn' : "can't be played now";
   return { kind: 'break', san: dot(breakSan), would, clause: `stops ${dot(breakSan)}, ${theirs} break in master games from here: it ${would}`, squares: [was.to] };
+}
+
+/** THEIR QUIET PUSH, STOPPED (danya b3 match, AtNlFBWBWPw#26: "a4 is the
+ *  corner pawn push that stops …b5 from working"; "…a5 prevents b4"). The
+ *  wanted-move source widened with the engine: a quiet pawn push of the other
+ *  side that the engine's other lines on the board play (their reply in a
+ *  line the mover did not choose, or their move on the passed board), safe
+ *  before the move and losing material after it. A push that hits a unit of
+ *  the mover's is a kick or a break, read above; this is the advance. */
+export function pushesStopped(fenBefore: string, san: string, before: readonly AnalysisLine[], passBefore: readonly AnalysisLine[]): MoveStop[] {
+  let c: Chess; let m;
+  try { c = new Chess(fenBefore); m = c.move(san); } catch { return []; }
+  if (c.inCheck()) return [];
+  const me: Color = m.color; const them: Color = them0(me);
+  const played = `${m.from}${m.to}`;
+  const pushesIn = (fen: string, lines: readonly AnalysisLine[], theirPly: number[]): Set<string> => {
+    const out = new Set<string>();
+    for (const l of lines) {
+      try {
+        const b = new Chess(fen);
+        (l.moves ?? []).slice(0, Math.max(...theirPly) + 1).forEach((u, k) => {
+          const x = b.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+          if (theirPly.includes(k) && x.piece === 'p' && !x.captured) out.add(`${x.from}${x.to}`);
+        });
+      } catch { /* the legal prefix */ }
+    }
+    return out;
+  };
+  const pass = asIfToMove(fenBefore, them);
+  const wanted = new Set<string>([
+    ...pushesIn(fenBefore, before.filter((l) => l.moves?.[0] !== played), [1, 3]),
+    ...(pass ? pushesIn(pass, passBefore, [0]) : []),
+  ]);
+  const pb = asIfToMove(fenBefore, them); const pa = asIfToMove(c.fen(), them);
+  if (!pb || !pa) return [];
+  const dot = (x: string): string => (them === 'b' ? `…${x}` : x);
+  for (const u of wanted) {
+    const from = u.slice(0, 2) as Square; const to = u.slice(2, 4) as Square;
+    let gainBefore = 0; let gainAfter = 0; let pushSan = '';
+    try { const b = new Chess(pb); b.move({ from, to }); gainBefore = legalSeeGainFor(b.fen(), to, me); } catch { continue; }
+    try {
+      const a = new Chess(pa); const pm = a.move({ from, to }); pushSan = pm.san;
+      gainAfter = legalSeeGainFor(a.fen(), to, me);
+      const fileOf = to.charCodeAt(0); const ahead = Number(to[1]) + (them === 'w' ? 1 : -1);
+      if ([fileOf - 1, fileOf + 1].some((fc) => { const sq = `${String.fromCharCode(fc)}${ahead}`; const p = fc >= 97 && fc <= 104 && ahead >= 1 && ahead <= 8 ? a.get(sq as Square) : null; return !!p && p.color === me && sq !== m.to; })) continue;
+    } catch { continue; }
+    if (gainBefore > 0 || gainAfter < 1 || /[+#]/.test(pushSan)) continue;
+    const lost = gainAfter >= 3 ? 'a piece' : gainAfter === 1 ? 'a pawn' : `${gainAfter} pawns`;
+    const would = `just loses ${lost} now`;
+    return [{ kind: 'push', san: dot(pushSan), would, clause: `is there to stop ${dot(pushSan)}: after it, ${dot(pushSan)} just loses ${lost}`, squares: [to] }];
+  }
+  return [];
 }

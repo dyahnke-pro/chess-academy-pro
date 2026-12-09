@@ -92,7 +92,7 @@ import { masterMovesCachedSync } from './masterPlayLookup';
 import { famousTrapRead } from './famousTraps';
 import { compensation } from './compensation';
 import { openingTheoryFacts, lineTrendFact, heavyTheoryFacts, soundMasterRoads, soundRoadsText } from './openingTheory';
-import { moveStops } from './moveStops';
+import { pushesStopped, moveStops } from './moveStops';
 import { pieceOutFirst } from './pieceOutFirst';
 import { lineCut, guardCut } from './lineCut';
 import { harmlessPin, harmlessPinLine } from './harmlessPin';
@@ -127,8 +127,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece, renderReplyPushStopped } from './teachingSentence';
-import { replyPushStopped } from './replyPushStopped';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece } from './teachingSentence';
 import { boxedPiece } from './boxedPiece';
 import { checkFirst } from './checkFirst';
 import { misplacedQueen } from './misplacedQueen';
@@ -1314,7 +1313,7 @@ export interface BoardContexts {
   guardThin: { words: MoveWords; student: Color };
   /** THE ROOK IN ITS OWN PASSER'S PATH (`rookBlocksPasser`). */
   rookPasserPath: { words: MoveWords; student: Color };
-  /** THE PAWN PUSH THE MOVE STOPS (`replyPushStopped`). */
+  /** THEIR QUIET PUSH, STOPPED (`moveStops.pushesStopped`). */
   replyPushStoppedRead: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; passBefore: readonly AnalysisLine[] };
   /** THE PIECE A PAWN BOXES IN (`boxedPiece`). */
   boxedPieceRead: { words: MoveWords; student: Color };
@@ -7569,15 +7568,17 @@ export const BOARD_COMPUTERS = {
   },
 
   replyPushStoppedRead: {
-    // THE PAWN PUSH THE MOVE STOPS (danya b3 match): a quiet push of theirs
-    // that the engine's other lines play, safe before, losing after.
-    read: ({ words: w, student, before, passBefore }, fact) => safe(() => {
-      const x = replyPushStopped(w.fenBefore, w.san, before, passBefore);
-      if (!x) return null;
-      const text = renderReplyPushStopped(x, student);
-      return moveIdeaFact(fact, w, { kind: 'stop', idea: 'prevent', weight: 66, text, alsoText: text, squares: [x.to], extraClaims: [`push-hold:${x.to}`, `stops:${x.push}`] });
+    // THEIR QUIET PUSH, STOPPED (`moveStops.pushesStopped`, danya b3 match):
+    // a quiet push of theirs the engine's other lines play, safe before,
+    // losing after — moveStops' wanted moves widened with the engine.
+    read: ({ words: w, before, passBefore }, fact) => safe(() => {
+      const out = pushesStopped(w.fenBefore, w.san, before, passBefore).flatMap((st) => {
+        const f = moveIdeaFact(fact, w, { kind: 'stop', idea: 'prevent', weight: 66, text: moveLead(w, st.clause), alsoText: `It ${st.clause.replace(/^is /, 'is also ')}`, squares: st.squares, extraClaims: [`push-hold:${st.squares[0]}`, `stops:${st.san}`] });
+        return f ? [f] : [];
+      });
+      return out.length > 0 ? out : null;
     }),
-    computer: 'replyPushStopped',
+    computer: 'moveStops',
     kind: 'point',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,

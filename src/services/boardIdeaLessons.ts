@@ -23,8 +23,8 @@
 //    g-pawn alone, a bishop already aimed at it, and the queen behind the
 //    bishop (ready) or one quiet move from getting there (prepare)
 //    (OMpu #81, #83, QVw8 #177, QJ3Y #39).
-//  - stop-push: a pawn push whose whole job is to stop an enemy pawn's push
-//    that would hit one of the mover's pieces (QVw8 #167).
+//  (stop-push folded into moveStops 2026-12-09: their kick now met by a
+//    pawn is moveStops' own read.)
 //
 // Pure: chess.js and the reads it imports.
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
@@ -99,7 +99,6 @@ export type BoardIdeaLesson =
   | { id: 'gives-up-square'; event: 'played'; owner: Color; piece: IdeaPiece; square: Square; knight: Square; king: Square; shield: number }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
-  | { id: 'stop-push'; event: 'played'; owner: Color; pawn: Square; stops: string; enemy: Square; target: Square; threatened: IdeaPiece };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const FILES = 'abcdefgh';
@@ -355,37 +354,6 @@ function sacTooEarly(x: Chess, bishop: Square, pawn: Square, guard: Square, owne
 
 function hPawnSacLesson(c: Chess): BoardIdeaLesson | null {
   return hPawnSacFor(c, c.turn()) ?? hPawnSacFor(c, other(c.turn()));
-}
-
-// ── stop-push ──
-
-function stopPushLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
-  let m: ReturnType<Chess['move']> | null;
-  try { m = new Chess(fenBefore).move(san); } catch { return null; }
-  if (!m || m.piece !== 'p' || m.captured || m.promotion) return null;
-  const owner = m.color; const foe = other(owner);
-  const to = m.to as Square;
-  // The moved pawn hits no enemy unit: its job is not an attack.
-  const hit = [fileOf(to) - 1, fileOf(to) + 1].map((f) => sqAt(f, rankOf(to) + fwd(owner))).filter((s): s is Square => !!s);
-  if (hit.some((s) => { const p = c.get(s); return !!p && p.color === foe; })) return null;
-  for (const target of hit) {
-    // An enemy pawn that could push onto `target` (one step, or two from home).
-    const one = sqAt(fileOf(target), rankOf(target) - fwd(foe));
-    const two = sqAt(fileOf(target), rankOf(target) - 2 * fwd(foe));
-    let enemy: Square | null = null;
-    const p1 = one ? c.get(one) : null;
-    if (one && p1 && p1.type === 'p' && p1.color === foe) enemy = one;
-    else if (one && !p1 && two) { const p2 = c.get(two); if (p2 && p2.type === 'p' && p2.color === foe && relRank(foe, two) === 1) enemy = two; }
-    if (!enemy) continue;
-    // Before the move, that push was not already covered by the owner's pawns, and from `target` it would hit a piece of the owner.
-    const before = new Chess(fenBefore);
-    if (before.attackers(target, owner).some((s) => before.get(s)?.type === 'p')) continue;
-    const victims = [fileOf(target) - 1, fileOf(target) + 1].map((f) => sqAt(f, rankOf(target) + fwd(foe))).filter((s): s is Square => !!s)
-      .flatMap((s) => { const p = c.get(s); return p && p.color === owner && p.type !== 'p' && p.type !== 'k' ? [{ square: s, piece: p.type }] : []; });
-    if (!victims.length) continue;
-    return { id: 'stop-push', event: 'played', owner, pawn: to, stops: `${foe === 'b' ? '…' : ''}${target}`, enemy, target, threatened: victims[0] };
-  }
-  return null;
 }
 
 // ── guard-first (the move order) ──
@@ -943,7 +911,6 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, histo
   out.push(...(guard(() => bishopSquaresLessons(c)) ?? []));
   add(guard(() => fLeverLesson(c)));
   add(guard(() => hPawnSacLesson(c)));
-  add(guard(() => stopPushLesson(fenBefore, san, c)));
   add(guard(() => guardFirstLesson(fenBefore, san, c)));
   add(guard(() => unmaskBishopLesson(fenBefore, san, c)));
   add(guard(() => kickRouteLesson(fenBefore, san, c)));
@@ -975,7 +942,6 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'bishop-squares': return [l.bishop, ...(l.event === 'choice' ? l.active.map((a) => a.square) : l.squares)];
     case 'f-lever': return [l.pawn, l.push, ...l.takers, l.king, ...(l.rook ? [l.rook] : [])];
     case 'h-pawn-sac': return [l.pawn, l.guard, l.bishop, l.queen, l.king, ...l.via, ...l.cover.map((p) => p.piece.square)];
-    case 'stop-push': return [l.pawn, l.target, l.enemy, l.threatened.square];
     case 'guard-first': return [l.guard.square, l.square];
     case 'past-guard': return [l.guard.square, l.square];
     case 'pin-purpose': return [l.bishop, l.pinned.square, l.behind.square];

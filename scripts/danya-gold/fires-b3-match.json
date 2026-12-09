@@ -8,9 +8,9 @@
   "readFen": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
   "san": "a4",
   "student": "w",
-  "computer": "replyPushStopped",
+  "computer": "moveStops",
   "claim": "Your a4 is there to stop …b5: after it, …b5 just loses a pawn.",
-  "note": "said (spokenOn) on its own board"
+  "note": "said (spokenOn) on its own board; folded from replyPushStopped into moveStops.pushesStopped (dedupe 2026-12-09). NOT said on r1 HEAD 66d0493c before the fold either (replyPushStopped computed nothing on this board with the r1 reads: no line of theirs plays …b5) — open, needs the engine line with …b5 on this board"
  },
  {
   "video": "1671V8LrEwk",

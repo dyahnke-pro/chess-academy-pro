@@ -6679,15 +6679,6 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `${Poss(l.owner)} pawn on ${l.pawn} stands in front of ${b}: push it to ${l.push} and the bishop sees ${sees}, by the king on ${l.king}.`,
       ], k);
     }
-    case 'stop-push': {
-      // QVw8 #167: a pawn move whose job is to stop the other side's push.
-      const foe = l.owner === 'w' ? 'b' : 'w';
-      const push = `${mv(foe, l.target)}`;
-      return rotateStem([
-        `${Poss(l.owner)} pawn on ${l.pawn} is a stopping move: it stops ${push}, which would hit ${poss(l.owner)} ${piece(l.threatened)}. That is its whole job.`,
-        `The point of the pawn on ${l.pawn} is to stop ${push}: from ${l.target} that pawn would hit ${poss(l.owner)} ${piece(l.threatened)}.`,
-      ], k);
-    }
   }
 }
 
@@ -6972,15 +6963,6 @@ export function renderShieldAim(x: import('./shieldAim').ShieldAim, student: 'w'
   const other = x.attacker === student ? 'their' : 'your';
   const n = (p: string): string => PIECE_NAMES[p as keyof typeof PIECE_NAMES] ?? 'piece';
   return `${own === 'your' ? 'Your' : 'Their'} ${n(x.direct.piece)} on ${x.direct.square} and ${n(x.behind.piece)} on ${x.behind.square} are both aimed at the pawn on ${x.pawn} in front of ${other} king: the ${n(x.behind.piece)} through ${own} piece on ${x.behind.through}, so once that piece moves the pawn is hit twice.`;
-}
-
-/** THE PAWN PUSH THE MOVE STOPS (`replyPushStopped`), from the student's seat. */
-export function renderReplyPushStopped(x: import('./replyPushStopped').ReplyPushStopped, student: 'w' | 'b'): string {
-  const mine = x.mover === student;
-  const theirDots = x.mover === 'w' ? '…' : '';
-  const myDots = x.mover === 'b' ? '…' : '';
-  const lost = x.gain >= 3 ? 'a piece' : x.gain === 1 ? 'a pawn' : `${x.gain} pawns`;
-  return `${mine ? 'Your' : 'Their'} ${myDots}${x.san} is there to stop ${theirDots}${x.push}: after it, ${theirDots}${x.push} just loses ${lost}.`;
 }
 
 /** THE PIECE A PAWN BOXES IN (`boxedPiece`), from the student's seat. */
