@@ -16,7 +16,7 @@ import type { IntentReads } from '../services/moveIntent';
 import { weighCandidateUcis, innerBoards } from '../services/weighedMoves';
 import { foldScore } from '../services/humanReply';
 
-const DIR = 'data/danya-build-benchmark';
+const DIR = process.env.DANYA_FACTS_DIR ?? 'data/danya-build-benchmark';
 const key = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
 const passKey = (fen: string): string => { const p = fen.split(' '); return [p[0], p[1] === 'w' ? 'b' : 'w', p[2], '-'].join(' '); };
 type Raw = { uci: string[]; cp: number | null; mate: number | null };

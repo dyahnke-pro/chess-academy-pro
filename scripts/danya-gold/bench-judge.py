@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import common
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-DIR = os.path.join(ROOT, 'data', 'danya-build-benchmark')
+DIR = os.path.join(ROOT, os.environ.get('BENCH_DIR', 'data/danya-build-benchmark'))
 FACTS = next((a for a in sys.argv[1:] if a.endswith('.jsonl')), os.path.join(ROOT, 'audit-reports', 'danya-benchmark-facts.jsonl'))
 OUTP = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else os.path.join(ROOT, 'audit-reports', 'danya-benchmark.json')
 CACHE = os.path.join(DIR, 'judge-cache.json')
