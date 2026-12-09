@@ -1,0 +1,58 @@
+[
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#11",
+  "idea": "Says White does not have enough compensation for the pawn.",
+  "fen": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4",
+  "san": "f3",
+  "student": "b",
+  "computer": "evalReading",
+  "claim": "you're up a pawn",
+  "note": "Board-none queue (evaluation): read on its pair rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4 / f3."
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#13",
+  "idea": "Says Black does not need to react to the f3 pawn.",
+  "fen": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4",
+  "san": "f3",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "your job is simple play: there is no need for anything fancy",
+  "note": "Board-none queue (plan): read on its pair rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4 / f3."
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#107",
+  "idea": "Says Black can sneak the knight into e5, where it gets established.",
+  "fen": "r1bqkb1r/ppp1pppp/2n2n2/8/3PpB2/2N2P2/PPP3PP/R2QKBNR b KQkq - 2 5",
+  "san": "Ne5",
+  "student": "b",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "excluded",
+  "why": "wrong on its board (r1bqkb1r/ppp1pppp/2n2n2/8/3PpB2/2N2P2/PPP3PP/R2QKBNR b, Black to move), depth 18: ...Ne5 +5.93 (pv 6.dxe5 Nd7 7.e6 fxe6), the knight is simply lost to dxe5 with the d4 pawn on the board; best ...Bf5 -1.17"
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#135",
+  "idea": "Says Bc4 will be a crusher unless Black reacts very precisely.",
+  "fen": "rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+  "san": "Bc4",
+  "student": "b",
+  "computer": "engineJudgements",
+  "claim": "They have excellent attacking chances against the king on e8",
+  "note": "Board-none queue (evaluation): read on its pair rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4 / Bc4."
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#132",
+  "idea": "Says Bc4 is the move he really likes here.",
+  "fen": "rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+  "san": "Bc4",
+  "student": "b",
+  "computer": "computeMoveFundamentals",
+  "claim": "f7 sits right beside your king",
+  "note": "Board-none queue (move-purpose): read on its pair rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4 / Bc4."
+ }
+]
