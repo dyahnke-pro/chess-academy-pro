@@ -56,6 +56,14 @@ export type BoardIdeaLesson =
   /** A knight still on its own back two ranks with a two-move road to a square in the other half by the other
    *  king that no enemy pawn hits: the road, what it hits there, and what covers the square for now (QJ3Y #15/#16). */
   | { id: 'knight-road'; event: 'road'; owner: Color; knight: Square; via: Square[]; to: Square; hits: IdeaPiece[]; covered: IdeaPiece[]; king: Square }
+  /** Read from the moves before (b19 r3): a capture made earlier took the guard of a square, so the other
+   *  capture could follow (QJ3Y #65/#66). */
+  | { id: 'past-guard'; event: 'past'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string }
+  /** Read from the moves before: a bishop came to a square where it pinned a piece to the queen or king, and a
+   *  later move took that piece (QJ3Y #64). */
+  | { id: 'pin-purpose'; event: 'cashed' | 'standing'; owner: Color; arrival: string; bishop: Square; pinned: IdeaPiece; behind: IdeaPiece; take: string | null }
+  /** Read from the moves before: the side's last pawn move cleared its home bishop's diagonal (OE2p #136). */
+  | { id: 'diagonal-opened'; event: 'opened'; owner: Color; move: string; bishop: Square; reach: Square }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
   | { id: 'stop-push'; event: 'played'; owner: Color; pawn: Square; stops: string; enemy: Square; target: Square; threatened: IdeaPiece };
@@ -566,8 +574,94 @@ function knightRoadLesson(c: Chess): BoardIdeaLesson | null {
   return knightRoadFor(c, c.turn()) ?? knightRoadFor(c, other(c.turn()));
 }
 
-/** Every board-idea lesson the board after `san` teaches. */
-export function boardIdeaLessons(fenBefore: string, san: string, c: Chess): BoardIdeaLesson[] {
+// ── lessons read from the moves before (history) ──
+
+/** The boards of `history` from the start, the last equal to `fenBefore` — or null when they do not lead there. */
+function historyBoards(history: readonly string[], fenBefore: string): Array<{ fen: string; san: string; color: Color }> | null {
+  if (!history.length) return null;
+  const c = new Chess();
+  const out: Array<{ fen: string; san: string; color: Color }> = [];
+  try {
+    for (const h of history) { const fen = c.fen(); const m = c.move(h); if (!m) return null; out.push({ fen, san: m.san, color: m.color }); }
+  } catch { return null; }
+  return c.fen().split(' ').slice(0, 4).join(' ') === fenBefore.split(' ').slice(0, 4).join(' ') ? out : null;
+}
+
+/** HOW FAR BACK a lesson about the moves before looks: four plies (the side's last two moves). */
+const LOOK_BACK = 4;
+
+function pastGuardLesson(boards: Array<{ fen: string; san: string; color: Color }>): BoardIdeaLesson | null {
+  for (let k = boards.length - 1; k >= Math.max(0, boards.length - LOOK_BACK); k -= 1) {
+    const b = boards[k];
+    const g = guardFirstOn(new Chess(b.fen), b.color, b.san);
+    if (g) return { id: 'past-guard', event: 'past', owner: b.color, first: g.first, then: g.then, guard: g.guard, square: g.square, answer: g.answer };
+  }
+  return null;
+}
+
+/** A bishop's arrival that pinned a piece (not a pawn) to the queen or king behind it on that line. */
+function pinFrom(c: Chess, bishop: Square, owner: Color): { pinned: IdeaPiece; behind: IdeaPiece } | null {
+  const foe = other(owner);
+  for (const [df, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
+    const hit: IdeaPiece[] = [];
+    for (let f = fileOf(bishop) + df, r = rankOf(bishop) + dr; f >= 0 && f <= 7 && r >= 0 && r <= 7; f += df, r += dr) {
+      const s = sqAt(f, r)!; const p = c.get(s);
+      if (!p) continue;
+      if (p.color !== foe) break;
+      hit.push({ square: s, piece: p.type });
+      if (hit.length === 2) break;
+    }
+    if (hit.length === 2 && hit[0].piece !== 'p' && hit[0].piece !== 'k' && (hit[1].piece === 'q' || hit[1].piece === 'k')) return { pinned: hit[0], behind: hit[1] };
+  }
+  return null;
+}
+
+function pinPurposeLesson(boards: Array<{ fen: string; san: string; color: Color }>, fenBefore: string, san: string): BoardIdeaLesson | null {
+  const all = [...boards, { fen: fenBefore, san, color: new Chess(fenBefore).turn() }];
+  for (let k = all.length - 1; k >= Math.max(0, all.length - LOOK_BACK - 1); k -= 1) {
+    const b = all[k];
+    const c = new Chess(b.fen); const m = c.move(b.san);
+    if (!m || m.piece !== 'b' || m.captured) continue;
+    const pin = pinFrom(c, m.to as Square, m.color);
+    if (!pin) continue;
+    // A later move of the same side took the pinned piece with that bishop.
+    let take: string | null = null;
+    for (let j = k + 2; j < all.length; j += 2) {
+      const d = new Chess(all[j].fen); const t = d.move(all[j].san);
+      if (t && t.from === m.to && t.to === pin.pinned.square) { take = t.san; break; }
+    }
+    if (!take && k !== all.length - 1) continue;
+    return { id: 'pin-purpose', event: take ? 'cashed' : 'standing', owner: m.color, arrival: m.san, bishop: m.to as Square, pinned: pin.pinned, behind: pin.behind, take };
+  }
+  return null;
+}
+
+const BISHOP_DOOR: Record<Square, { bishop: Square; df: number; dr: number }> = {
+  d2: { bishop: 'c1', df: 1, dr: 1 }, e2: { bishop: 'f1', df: -1, dr: 1 }, d7: { bishop: 'c8', df: 1, dr: -1 }, e7: { bishop: 'f8', df: -1, dr: -1 },
+} as Record<Square, { bishop: Square; df: number; dr: number }>;
+
+function diagonalOpenedLesson(boards: Array<{ fen: string; san: string; color: Color }>, c: Chess): BoardIdeaLesson | null {
+  for (let k = boards.length - 1; k >= Math.max(0, boards.length - 2); k -= 1) {
+    const b = boards[k];
+    const m = new Chess(b.fen).move(b.san);
+    if (!m || m.piece !== 'p') continue;
+    const door = BISHOP_DOOR[m.from as Square];
+    if (!door) continue;
+    const bp = c.get(door.bishop);
+    if (!bp || bp.type !== 'b' || bp.color !== m.color) continue;
+    let reach: Square | null = null;
+    for (let f = fileOf(door.bishop) + door.df, r = rankOf(door.bishop) + door.dr; f >= 0 && f <= 7 && r >= 0 && r <= 7; f += door.df, r += door.dr) {
+      const s = sqAt(f, r)!; reach = s;
+      if (c.get(s)) break;
+    }
+    if (!reach || dist(reach, door.bishop) < 4) continue;
+    return { id: 'diagonal-opened', event: 'opened', owner: m.color, move: m.san, bishop: door.bishop, reach };
+  }
+  return null;
+}
+
+/** Every board-idea lesson the board after `san` teaches. `history`: the moves from the start to `fenBefore`. */
+export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, history: readonly string[] = []): BoardIdeaLesson[] {
   const out: BoardIdeaLesson[] = [];
   const add = (l: BoardIdeaLesson | null): void => { if (l) out.push(l); };
   const guard = <T>(f: () => T): T | null => { try { return f(); } catch { return null; } };
@@ -582,6 +676,12 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess): Boar
   add(guard(() => passiveSideLesson(c)));
   add(guard(() => allowsMateLesson(c)));
   add(guard(() => knightRoadLesson(c)));
+  const boards = guard(() => historyBoards(history, fenBefore));
+  if (boards) {
+    add(guard(() => pastGuardLesson(boards)));
+    add(guard(() => pinPurposeLesson(boards, fenBefore, san)));
+    add(guard(() => diagonalOpenedLesson(boards, c)));
+  }
   return out;
 }
 
@@ -594,6 +694,9 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'h-pawn-sac': return [l.pawn, l.guard, l.bishop, l.queen, l.king, ...l.via, ...l.cover.map((p) => p.piece.square)];
     case 'stop-push': return [l.pawn, l.target, l.enemy, l.threatened.square];
     case 'guard-first': return [l.guard.square, l.square];
+    case 'past-guard': return [l.guard.square, l.square];
+    case 'pin-purpose': return [l.bishop, l.pinned.square, l.behind.square];
+    case 'diagonal-opened': return [l.bishop, l.reach];
     case 'knight-road': return [l.knight, ...l.via, l.to, ...l.hits.map((p) => p.square), ...l.covered.map((p) => p.square)];
     case 'allows-mate': return [l.checkFrom, l.mateOn];
     case 'passive-side': return l.stuck.map((p) => p.square);

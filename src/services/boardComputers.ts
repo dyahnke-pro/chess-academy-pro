@@ -1501,7 +1501,8 @@ export interface BoardContexts {
    *  teaches by its state (a lead, a mate threat, a battery's order, a
    *  breakable pin, loose pieces, a king walk, the bishop pair, a locked
    *  centre, a blocked c-pawn, an early queen that wins something). */
-  situationLesson: { fenBefore: string; san: string; student: Color };
+  /** `history`: the game (or the line played) up to `fenBefore`, from the start — the lessons that read what came before (b19 r3); absent where a surface has none. */
+  situationLesson: { fenBefore: string; san: string; student: Color; history?: readonly string[] };
   /** The dead wing after `san`, and where the play is. */
   deadWing: { fenBefore: string; san: string; student: Color };
   /** The sideline's practical frame (`history`: the game to the board). */
@@ -9028,11 +9029,11 @@ export const BOARD_COMPUTERS = {
   // Builder A (Danya gold, games 6–10, gaps-r2-lessons): the lesson a state of
   // the board teaches, both seats, each naming this board's pieces.
   situationLesson: {
-    read: ({ fenBefore, san, student }, fact) => safe(() => {
+    read: ({ fenBefore, san, student, history }, fact) => safe(() => {
       const after = boardAfter(fenBefore, san);
       if (!after) return null;
       const out: CoachFact[] = [];
-      for (const l of situationLessons(fenBefore, san)) {
+      for (const l of situationLessons(fenBefore, san, history ?? [])) {
         const text = renderSituationLesson(l, student, after.split(' ').slice(0, 4).join(' '));
         const squares = lessonSquares(l);
         const key = `situation:${l.id}:${squares.join('')}`;

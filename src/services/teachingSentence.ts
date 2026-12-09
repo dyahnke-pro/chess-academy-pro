@@ -6264,6 +6264,35 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `${first} before ${then}: the other way round, ${guard} takes back with ${answer} and ${gain}.`,
       ], k);
     }
+    case 'past-guard': {
+      // QJ3Y #65/#66: the earlier capture took the guard so the other capture could follow.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      return rotateStem([
+        `${mv(l.owner, l.first)} came first for a reason: the ${piece(l.guard)} was the problem, guarding ${l.square}. ${mv(l.owner, l.then)} at once would have run into ${mv(foe, l.answer)}, so the ${PIECE_WORD[l.guard.piece]} had to be taken first to be able to take back on ${l.square}.`,
+        `${Poss(foe)} ${piece(l.guard)} was the problem for ${mv(l.owner, l.then)}: it guarded ${l.square}. That is why ${mv(l.owner, l.first)} came first, to be able to recapture on ${l.square}.`,
+      ], k);
+    }
+    case 'pin-purpose': {
+      // QJ3Y #64: the bishop came to pin; then it took.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const what = `${poss(foe)} ${piece(l.pinned)} to the ${PIECE_WORD[l.behind.piece]} on ${l.behind.square}`;
+      return l.take
+        ? rotateStem([
+          `The idea of ${mv(l.owner, l.arrival)} was to pin ${what}, and ${mv(l.owner, l.take)} cashed it in.`,
+          `${mv(l.owner, l.arrival)} came to pin ${what}; ${mv(l.owner, l.take)} then took the pinned piece.`,
+        ], k)
+        : rotateStem([
+          `The idea of ${mv(l.owner, l.arrival)} is to pin ${what}.`,
+          `${mv(l.owner, l.arrival)} pins ${what}: that is the idea of the move.`,
+        ], k);
+    }
+    case 'diagonal-opened': {
+      // OE2p #136: the pawn move that opened the bishop's diagonal.
+      return rotateStem([
+        `${mv(l.owner, l.move)} opened the diagonal of ${poss(l.owner)} bishop on ${l.bishop}: it now sees as far as ${l.reach}.`,
+        `With ${mv(l.owner, l.move)}, ${poss(l.owner)} bishop on ${l.bishop} has its diagonal open, all the way to ${l.reach}.`,
+      ], k);
+    }
     case 'knight-road': {
       // QJ3Y #15/#16: a strong square for the knight, two moves away, and what covers it for now.
       const foe = l.owner === 'w' ? 'b' : 'w';

@@ -1938,7 +1938,8 @@ function mateSquareLesson(c: Chess): SituationLesson | null {
 }
 
 /** Every lesson the board after `san` teaches, in table order. */
-export function situationLessons(fenBefore: string, san: string): SituationLesson[] {
+/** `history`: the moves from the start to `fenBefore` (empty when unknown) — read only by the lessons that need what came before. */
+export function situationLessons(fenBefore: string, san: string, history: readonly string[] = []): SituationLesson[] {
   let c: Chess;
   try { c = new Chess(fenBefore); if (!c.move(san)) return []; } catch { return []; }
   const mover = other(c.turn());
@@ -2010,7 +2011,7 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => fPawnEarlyLesson(fenBefore, san, c)));
   add(guard(() => discoveredChecksLesson(fenBefore, san, c)));
   add(guard(() => mateSquareLesson(c)));
-  out.push(...(guard(() => boardIdeaLessons(fenBefore, san, c)) ?? []));
+  out.push(...(guard(() => boardIdeaLessons(fenBefore, san, c, history)) ?? []));
   return out;
 }
 
