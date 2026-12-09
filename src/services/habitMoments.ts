@@ -123,6 +123,10 @@ export type HabitMoment =
    *  student's that was already hit before the check is still hit — the
    *  engine's best saves it. */
   | { kind: 'threat-after-check'; answer: string; unit: Unit; by: Unit }
+  /** lessons-none-r7 (OE2p #30, QVw8 #234/#257): a quiet move newly aims a piece
+   *  at a square next to the other king, and the engine says it wins nothing:
+   *  one move rarely decides — do not fear every one-move threat. */
+  | { kind: 'calm-threat'; mine: boolean; piece: PieceSymbol; to: string; aim: string; king: string; gainCp: number }
   | { kind: 'retreat-or-trade'; mine: boolean; stage: 'kick' | 'retreat'; piece: PieceSymbol; from: string; retreat: string; trade: string; pawn: string }
 
 export type CheckAnswer = 'king' | 'block' | 'capture';
@@ -179,6 +183,18 @@ function looseUnits(fen: string, side: Color): Unit[] {
   for (const row of c.board()) for (const p of row) {
     if (!p || p.color !== side || p.type === 'k') continue;
     if (legalSeeGainFor(fen, p.square, other(side)) > 0) out.push({ square: p.square, piece: p.type });
+  }
+  return out;
+}
+
+/** The eight squares around a king. */
+function kingRing(sq: string): string[] {
+  const f = sq.charCodeAt(0); const r = Number(sq[1]);
+  const out: string[] = [];
+  for (let df = -1; df <= 1; df++) for (let dr = -1; dr <= 1; dr++) {
+    if (!df && !dr) continue;
+    const nf = f + df; const nr = r + dr;
+    if (nf >= 97 && nf <= 104 && nr >= 1 && nr <= 8) out.push(`${String.fromCharCode(nf)}${nr}`);
   }
   return out;
 }
@@ -1076,6 +1092,22 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       if (!out.some((x) => x.kind === 'club-practice') && isTop && pct >= 30 && total >= 1000 && fullmoveNo <= 10 && choice) out.push({ ...base, band: 'most-played' });
     }
   }
+  // ONE MOVE RARELY DECIDES (lessons-none-r7, OE2p #30, QVw8 #234/#257): a
+  // quiet move (no capture, no check) newly aims the moved piece at a square
+  // next to the other king, and the engine says it gained nothing — the side
+  // under it is not losing. Event `begins`: the aim is new with this move.
+  if (!mv.captured && !after.inCheck() && moverBefore != null && moverAfter != null && moverAfter - moverBefore <= 30) {
+    const them2 = other(mover);
+    const king = kingSquare(after, them2);
+    if (king) {
+      const aim = kingRing(king).find((z) => {
+        const occ = after.get(z as Square);
+        if (occ && occ.color === mover) return false;
+        return after.attackers(z as Square, mover).includes(mv.to as Square) && !before.attackers(z as Square, mover).includes(mv.from as Square);
+      });
+      if (aim) out.push({ kind: 'calm-threat', mine, piece: mv.piece, to: mv.to, aim, king, gainCp: moverAfter - moverBefore });
+    }
+  }
   out.push(...roundFour({ i, before, after, mv, mover, mine, fenAfter, moverLines, playedLine, playedCost, playedCp, moverBefore, moverAfter, fullmoveNo }));
   return out;
 }
@@ -1619,6 +1651,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'retreat-or-trade': return [m.from, m.pawn];
     case 'knight-not-rim': return [m.to, m.rim, m.usual];
     case 'threat-after-check': return [m.unit.square, m.by.square];
+    case 'calm-threat': return [m.to, m.aim, m.king];
     case 'queen-hunted': return [m.queen, m.by.square, ...m.safe];
     case 'push-drawback': return [...m.holes, ...m.eyed.map((e) => e.by.square)];
     case 'tempo-not-best': return m.target ? [m.target.square] : [];
