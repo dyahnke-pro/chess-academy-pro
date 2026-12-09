@@ -6308,3 +6308,37 @@ export function renderGuardThinned(x: import('./guardThinned').GuardThinned, own
   const left = x.left.length === 0 ? 'nothing guards it now' : `only ${who(x.left[0])} guards it now`;
   return `The pawn leaving ${x.pawnFrom} takes a guard away from ${own} ${pc} on ${x.square}, so it is a little looser: ${left}.`;
 }
+
+/** THE PLAN IN EVERY LINE (`nextInEveryLine`), from the mover's seat. */
+export function renderNextInEveryLine(x: import('./nextInEveryLine').NextInEveryLine, own: 'your' | 'their'): string {
+  const mv = x.mover === 'b' ? `…${x.san}` : x.san;
+  const rep = x.replies.map((r) => (x.mover === 'b' ? r : `…${r}`));
+  const whose = own === 'your' ? 'they' : 'you';
+  return x.soon
+    ? `Whatever ${whose} answer, ${mv} comes next: the engine plays it after ${orList(rep)}.`
+    : `${mv} is the plan whatever ${whose} answer: it comes within two moves after ${orList(rep)}.`;
+}
+
+/** HIS VERDICT WORDS (`evalWords.verdictWords`), from the student's seat. */
+export function renderVerdictWord(v: import('./evalWords').VerdictWord, student: 'w' | 'b'): string {
+  const who = (s: 'w' | 'b'): string => (s === student ? 'you' : 'they');
+  const are = (s: 'w' | 'b'): string => (s === student ? 'You are' : 'They are');
+  const dot = (san: string, s: 'w' | 'b'): string => (s === 'b' ? `…${san}` : san);
+  switch (v.kind) {
+    case 'decided': {
+      const up = v.edge === 1 ? 'a pawn' : v.edge >= 3 ? `${countWord(Math.round(v.edge))} pawns' worth` : `${countWord(Math.round(v.edge))} pawns`;
+      const rest = v.easy ? ` It is an easy conversion now: several moves keep it, so ${who(v.favours)} can pick the simple ones.` : ' The rest is technique.';
+      return v.endgame
+        ? `${are(v.favours)} ${up} up in an ending: the game is basically decided, though not over yet.${rest}`
+        : `${are(v.favours)} ${up} up: the game is effectively decided.${rest}`;
+    }
+    case 'dire':
+      return `${v.loser === student ? 'Your' : 'Their'} position is dire whatever ${who(v.loser)} play: even the best try, ${dot(v.bestSan, v.loser)}, leaves ${v.loser === student ? 'you' : 'them'} clearly lost.`;
+    case 'recaptures':
+      return v.bothWin
+        ? `Both recaptures win: ${v.played} and ${v.other} on ${v.square} are within a hair of each other, and neither gives the win away.`
+        : `The difference between the two recaptures on ${v.square} is marginal: ${v.other} is about as good as ${v.played}.`;
+    case 'empty-threat':
+      return `${v.san} threatens to take on ${v.target}, but it is not a scary threat: ${v.answer} meets it, and the score stays where it was.`;
+  }
+}

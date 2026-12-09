@@ -540,6 +540,8 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   push(readBoardAll('orderPrepared', { words, history: i.history }), 'moveOrder');
   // A GUARD TAKEN AWAY (danya b3r6): the pawn's step leaves an own piece looser.
   push(readBoardAll('guardThin', { words }), 'studentMove');
+  // THE PLAN IN EVERY LINE (danya b3r6): the same follow-up after each of their top answers.
+  if (i.reads) push(readBoardAll('planEveryLine', { words, after: i.reads.after }), 'planChoice');
 
   // THE OPENING'S STORY in the lesson (infrastructure item 2, 2026-11-12):
   // the fork ahead, the road chosen and its price, their setup, the coming

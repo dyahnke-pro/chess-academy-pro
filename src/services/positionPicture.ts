@@ -71,6 +71,7 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   orderByThreat: 'move',
   preparedOrder: 'move',
   guardThinned: 'move',
+  nextInEveryLine: 'move',
   stopsBreak: 'resource',
   preparesBreakClause: 'resource',
   onlyMove: 'standing',

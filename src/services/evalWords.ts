@@ -684,3 +684,83 @@ export function evalWords(fenBefore: string, san: string, fenAfter: string, befo
     standing: standingOf(fenAfter, after),
   };
 }
+
+// ───────────────── his verdict words, banded (danya b3r6) ─────────────────
+// "The game is effectively decided", "an easy conversion", "Black's position
+// is dire whatever they do", "both recaptures win — the difference is
+// marginal", "a threat, but not a scary one". Each read off the same engine
+// reads the grade uses; worded by the renderer (`renderVerdictWord`).
+
+export type VerdictWord =
+  | { kind: 'decided'; favours: Side; edge: number; endgame: boolean; easy: boolean }
+  | { kind: 'dire'; loser: Side; bestSan: string; cp: number }
+  | { kind: 'recaptures'; played: string; other: string; square: string; bothWin: boolean }
+  | { kind: 'empty-threat'; san: string; target: string; answer: string };
+
+const DECIDED_CP = 500;
+const ENDING_DECIDED_CP = 250;
+const MARGINAL_CP = 40;
+const sanOf = (fen: string, uci: string | undefined): string | null => {
+  if (!uci) return null;
+  try { return new Chess(fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san; } catch { return null; }
+};
+
+export function verdictWords(fenBefore: string, san: string, before: readonly EvalLine[], after: readonly EvalLine[]): VerdictWord[] {
+  const out: VerdictWord[] = [];
+  let c: Chess; let m;
+  try { c = new Chess(fenBefore); m = c.move(san); } catch { return out; }
+  const fenAfter = c.fen();
+  const mover = m.color as Side;
+  const st = standingOf(fenAfter, after);
+  // DECIDED: a big edge carried by material, or two pawns in an ending.
+  if (st && st.favours && !st.mate) {
+    const a = Math.abs(st.cp);
+    if ((a >= DECIDED_CP && st.materialEdge >= 2) || (st.endgame && a >= ENDING_DECIDED_CP && st.materialEdge >= 2)) {
+      // Easy: the winning side, when on move, keeps it with several moves.
+      const toMove = sideToMove(fenAfter);
+      const keep = toMove === st.favours ? after.filter((l) => seatCp(l, st.favours as Side) >= Math.max(ENDING_DECIDED_CP, a - 150)).length : 0;
+      out.push({ kind: 'decided', favours: st.favours, edge: st.materialEdge, endgame: st.endgame, easy: keep >= 3 });
+    }
+  }
+  // DIRE: the side to move after the move is clearly lost in every top line.
+  {
+    const loser = sideToMove(fenAfter);
+    const vals = after.slice(0, 3).map((l) => seatCp(l, loser));
+    if (vals.length >= 2 && vals.every((v) => v <= -300) && vals[0] > -MATE_FOLD) {
+      const best = sanOf(fenAfter, after[0]?.moves[0]);
+      if (best) out.push({ kind: 'dire', loser, bestSan: best, cp: vals[0] });
+    }
+  }
+  // RECAPTURES: the move takes back, and another take-back on that square in
+  // the board's read is within a hair of it.
+  if (m.captured) {
+    const own = before.find((l) => l.moves[0] === `${m.from}${m.to}${m.promotion ?? ''}`);
+    for (const l of before) {
+      const u = l.moves[0];
+      if (!u || u.slice(2, 4) !== m.to || u.slice(0, 2) === m.from || !own) continue;
+      const other = sanOf(fenBefore, u);
+      if (!other || !other.includes('x')) continue;
+      const a = seatCp(own, mover); const b = seatCp(l, mover);
+      if (Math.abs(a - b) <= MARGINAL_CP) out.push({ kind: 'recaptures', played: m.san, other, square: m.to, bothWin: Math.min(a, b) >= 300 });
+      break;
+    }
+  }
+  // A THREAT THAT IS NOT SCARY: the move hits a unit it could take for free
+  // next, but their best answer leaves the score where the board had it.
+  {
+    const probe = new Chess([fenAfter.split(' ')[0], mover, fenAfter.split(' ')[2], '-', '0', '1'].join(' '));
+    const hit = probe.moves({ verbose: true }).find((x) => x.from === m.to && x.captured && x.captured !== 'k'
+      && (probe.attackers(x.to as Square, x.color === 'w' ? 'b' : 'w').length === 0 || (UNIT_VALUE[x.captured] ?? 0) > (UNIT_VALUE[x.piece] ?? 0)));
+    const best = before[0]; const ans = after[0];
+    if (hit && best && ans && !c.inCheck()) {
+      const kept = seatCp(ans, mover);
+      const had = seatCp(best, mover);
+      const answer = sanOf(fenAfter, ans.moves[0]);
+      // Their answer takes the threat away: the mover gains nothing over what the board held.
+      if (answer && kept <= had + 30 && had - kept <= 60 && Math.abs(kept) < 300) out.push({ kind: 'empty-threat', san: m.san, target: hit.to, answer });
+    }
+  }
+  return out;
+}
+const MATE_FOLD = 20_000;
+const sideToMove = (fen: string): Side => (fen.split(' ')[1] === 'b' ? 'b' : 'w');

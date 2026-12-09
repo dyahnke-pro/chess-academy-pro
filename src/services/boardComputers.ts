@@ -126,7 +126,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingsInOpen } from './kingInOpen';
@@ -375,7 +375,7 @@ import type { FollowLines } from './exchangeLedger';
 import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
-import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab } from './evalWords';
+import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab, verdictWords } from './evalWords';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
@@ -404,6 +404,7 @@ import { pieceRoute } from './pieceRoute';
 import { moveOrder } from './moveOrder';
 import { outsideChain, roomMade } from './preparedOrder';
 import { guardThinned } from './guardThinned';
+import { nextInEveryLine } from './nextInEveryLine';
 import { gambitIdea } from './gambitIdea';
 import { BLUNDER_CP } from './engineConstants';
 import { STORY_KEY } from './gameStory';
@@ -1301,6 +1302,8 @@ export interface BoardContexts {
   orderPrepared: { words: MoveWords; history: readonly string[] };
   /** A GUARD TAKEN AWAY (`guardThinned`): the pawn move leaves one of its own pieces with one guard or none. */
   guardThin: { words: MoveWords };
+  /** THE PLAN IN EVERY LINE (`nextInEveryLine`): `after`, the engine's lines on the board after the move (MultiPV, the other side to move). */
+  planEveryLine: { words: MoveWords; after: readonly AnalysisLine[] };
   desperadoMove: { words: MoveWords; bestUci: string | null };
   emptyCheckMove: { words: MoveWords; costCp: number | null; replyUci: string | null };
   transposition: { words: MoveWords; history: readonly string[] };
@@ -7436,6 +7439,21 @@ export const BOARD_COMPUTERS = {
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },
+  planEveryLine: {
+    // THE PLAN THAT LIVES ONLY INSIDE THE LINES (danya b3r6): the same move of
+    // the mover follows each of the other side's top answers — said as the
+    // plan on the board now, whatever they answer.
+    read: ({ words: w, after }, fact) => safe(() => {
+      const x = nextInEveryLine(w.fenBefore, w.san, after);
+      if (!x) return null;
+      const text = renderNextInEveryLine(x, w.moverIsStudent !== false ? 'your' : 'their');
+      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'plan', weight: 56, text, alsoText: text, squares: [x.uci.slice(0, 2), x.uci.slice(2, 4)], extraClaims: [`plan-every-line:${x.uci}`] });
+    }),
+    computer: 'nextInEveryLine',
+    kind: 'plan-line',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
   desperadoMove: {
     // TWO PIECES HANGING: SELL THE ONE YOU CANNOT SAVE (desperado, Danya
     // 1Rejj): the engine's best move is a capture by one of two hanging pieces.
@@ -7694,6 +7712,15 @@ export const BOARD_COMPUTERS = {
         const claim = `standing:${signedBand(studentCp)}`;
         out.push(placedAs(fact({ key: `standing~eval~42~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
+      }
+      // HIS VERDICT WORDS (danya b3r6): decided / an easy conversion, dire
+      // whatever they play, both recaptures win (marginal difference), a
+      // threat that is not scary — off the same reads.
+      for (const vw of verdictWords(w.fenBefore, w.san, before, after)) {
+        const text = renderVerdictWord(vw, student);
+        const sq = vw.kind === 'recaptures' ? [vw.square] : vw.kind === 'empty-threat' ? [vw.target] : [];
+        const f = moveIdeaFact(fact, w, { kind: vw.kind === 'recaptures' ? 'contrast' : 'quality', idea: vw.kind === 'recaptures' ? 'choice' : 'eval', weight: 48, text, alsoText: text, squares: sq, extraClaims: [`verdict-word:${vw.kind}`] });
+        if (f) out.push(f);
       }
       // DEVELOPMENT BEFORE THE PAWN (his "prioritize development over
       // grabbing pawns", "keeps developing as if no pressure exists").
