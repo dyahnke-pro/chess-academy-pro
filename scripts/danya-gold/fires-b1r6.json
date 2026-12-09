@@ -32,5 +32,17 @@
     "claim": "After …exd5 cxd5, your pawn on d5 is attacked twice and defended twice",
     "readFen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
     "note": "Read as Black's …exd5 on the board after d5, the exchange he counts."
+  },
+  {
+    "video": "Lkxw7bVvnHs",
+    "id": "Lkxw7bVvnHs#171",
+    "idea": "Queen to e4 is checkmate.",
+    "fen": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/4r3 w - - 5 25",
+    "san": "Re1+",
+    "student": "b",
+    "computer": "lineTactics",
+    "claim": "If Kxf3, …Qe4# is mate in 1",
+    "readFen": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/3r4 b - - 4 24",
+    "note": "The gold fen is the board after …Re1+ (game ply 48); read from the board before it. The route read no longer words the mating queen move as a hit on e3."
   }
 ]

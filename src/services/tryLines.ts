@@ -594,6 +594,8 @@ function routeRead(w: LineWalk): Array<{ claim: TryClaim; at: number }> {
     const second = i % 2 === 0 && m.from === at && m.piece === first.piece && m.piece !== 'p';
     if (second) at = m.to;
     else if (m.to === at) at = 'a0' as Square;
+    // a mating move is said as the mate (lineTactics), never as the squares it hits (Lkxw #171)
+    if (m.san.includes('#')) break;
     if (m.captured || (!second && m.piece !== 'n' && m.piece !== 'q')) continue;
     const b = w.boards[i + 1];
     const hits = hitsFrom(b, m.to).filter((u) => u.piece !== 'k' && !w.boards[i].attackers(u.square, m.color).includes(m.from) && (u.piece !== 'p' || b.attackers(u.square, u.color).length === 0 || u.square[1] === (m.color === 'w' ? '4' : '5')));
