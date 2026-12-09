@@ -83,7 +83,7 @@ import { costStakes } from './factStakes';
 import { whyNotMove, whyNotName } from './whyNotMove';
 import { tryLines } from './tryLines';
 import { dotted } from '../utils/sanMark';
-import { renderWhyNot, renderTryLine, renderLinePerpetual } from './teachingSentence';
+import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
@@ -274,7 +274,7 @@ import { conceptForBoard } from './conceptEngine';
 import { pinPressureConcept, guardRemovalConcept, type BoardConcept } from './boardTeachConcepts';
 import { deliberationFacts, deliberationMarks, fullWeighingSays, deliberationWeighing, HELD_WEIGHING_SAYS, type Deliberation } from './deliberation';
 import { detectLatentDangers, latentDangerClause, detectTradesCreatingPin, tradeDangerClause } from './latentDanger';
-import { detectLatentFork, latentForkClause } from './latentFork';
+import { detectLatentFork, latentForkClause, standingKnightFork, forkTargetWords } from './latentFork';
 import { detectCentralKingDanger, centralKingDangerClause } from './kingSafety';
 import { readConversion } from './conversionMethod';
 import { phaseVerdictLine } from './reviewPositionalAssessment';
@@ -720,7 +720,7 @@ export interface BoardContexts {
   /** A trade of the student's that would line their own pieces up for a pin. */
   tradeDanger: { fen: string; student: Color };
   /** A knight fork two quiet moves away — the student's own first, else theirs. */
-  latentFork: { fen: string; student: Color };
+  latentFork: { fen: string; student: Color; landed?: string | null };
   /** 🔴 THE PIECE MANEUVERS THE BOARD OFFERS (2026-12-03): an x-ray through a
    *  piece, a knight's route to an outpost, a rook lift, a fianchetto, a
    *  blockade of a passer. REQUIRED `namesMoves`: a route is a move of the
@@ -3302,19 +3302,35 @@ export const BOARD_COMPUTERS = {
   latentFork: {
     // The student's own fork first (a plan you can execute beats a plan you
     // must prevent); the seat is the forker's, and decides opportunity or danger.
-    read: ({ fen, student }, fact) => safe(() => {
+    read: ({ fen, student, landed }, fact) => safe(() => {
       const seat = student === 'w' ? 'white' as const : 'black' as const;
+      const out: CoachFact[] = [];
+      // The latent fork first (`readBoard` callers take the first fact).
       const f = detectLatentFork(fen, seat) ?? detectLatentFork(fen, seat === 'white' ? 'black' : 'white');
-      if (!f) return null;
-      const targets = f.targets.map((t) => t.square);
-      const key = forkThreatKey(f.square, targets);
-      const text = latentForkClause(f, seat);
-      // The route is withheld from the words: the line names no move.
-      return fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [f.square, ...targets],
-        stakes: { points: forkPoints(f.targets.map((t) => t.piece)), plies: 2 * f.moves },
-        seat: f.forker === seat ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen,
-        // Both ways: your fork to set up, or theirs to stop (`moveInsight.positionPosed`).
-        skill: f.forker === seat ? 'missed-your-fork' : 'missed-their-fork' });
+      if (f) {
+        const targets = f.targets.map((t) => t.square);
+        const key = forkThreatKey(f.square, targets);
+        const text = latentForkClause(f, seat);
+        // The route is withheld from the words: the line names no move.
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [f.square, ...targets],
+          stakes: { points: forkPoints(f.targets.map((t) => t.piece)), plies: 2 * f.moves },
+          seat: f.forker === seat ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen,
+          // Both ways: your fork to set up, or theirs to stop (`moveInsight.positionPosed`).
+          skill: f.forker === seat ? 'missed-your-fork' : 'missed-their-fork' }));
+      }
+      // The fork already standing (N = 0), the forked side to move.
+      const s = standingKnightFork(fen, landed ?? null);
+      if (s) {
+        const targets = s.targets.map((t) => t.square);
+        const key = forkThreatKey(s.square, targets);
+        const mine = s.forker === seat;
+        const text = renderStandingFork({ mine, square: s.square, targets: forkTargetWords(s.targets, mine ? 'their' : 'your'), boardKey: fen });
+        out.push(fact({ key: `standing-${key}`, claims: [key, `standing-fork:${s.square}`], text, proof: squaresProof(text, [s.square, ...targets]) ?? NO_PROOF.description, squares: [s.square, ...targets],
+          stakes: { points: forkPoints(s.targets.map((t) => t.piece)), plies: 1 },
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen,
+          skill: mine ? 'missed-your-fork' : 'missed-their-fork' }));
+      }
+      return out.length ? out : null;
     }),
     computer: 'detectLatentFork',
     kind: 'latent-chance',

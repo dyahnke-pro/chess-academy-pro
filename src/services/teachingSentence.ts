@@ -5314,3 +5314,18 @@ export function renderLinePerpetual(t: { mine: boolean; isTry: boolean; path: re
     ], stemKeyOf(t.boardKey));
   return `${lead}, ${tail}`;
 }
+
+/** A KNIGHT FORK ALREADY STANDING (`latentFork.standingKnightFork`): the
+ *  knight, the pieces it hits (by name, `targets` already grouped), the side
+ *  that has to answer it to move. */
+export function renderStandingFork(t: { mine: boolean; square: string; targets: string; boardKey: string }): string {
+  return t.mine
+    ? rotateStem([
+      `Your knight on ${t.square} already forks ${t.targets}: they cannot get both out of its reach, so one of them falls for at most the knight.`,
+      `Look at your knight on ${t.square}: it hits ${t.targets} at once, and they can move only one of them.`,
+    ], stemKeyOf(t.boardKey))
+    : rotateStem([
+      `Their knight on ${t.square} already forks ${t.targets}: you cannot get both out of its reach, so one of them falls for at most the knight.`,
+      `Their knight on ${t.square} hits ${t.targets} at once, and you can move only one of them.`,
+    ], stemKeyOf(t.boardKey));
+}
