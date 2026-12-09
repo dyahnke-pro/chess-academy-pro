@@ -280,7 +280,7 @@ function lineUp(after: Chess, m: Move): PurposeIdea | null {
 }
 
 // ── unpin ─────────────────────────────────────────────────────────────────
-function unpin(before: Chess, after: Chess, m: Move): PurposeIdea | null {
+export function unpin(before: Chess, after: Chess, m: Move): PurposeIdea | null {
   if (m.piece === 'p') return null;
   const them = other(m.color);
   // THE PINNER TAKEN (merged from the fundamentals' "unpins", 2026-12-07 dedupe):

@@ -20,6 +20,7 @@ import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { midTradeSquare, mateThreatsAgainst, sideToMoveAs } from './threatOut';
 import { detectTactics } from './tacticsDetector';
 import { findLoosePieces } from './loosePieces';
+import { unpin } from './purposeIdeas';
 
 export interface PieceAt { square: Square; piece: PieceSymbol }
 
@@ -221,9 +222,17 @@ function pinBreak(fen: string, owner: Color, pin: [Square, Square, Square], toKi
   const tries = c.moves({ verbose: true }).filter((m) => m.from !== pin[1] && !m.captured && (m.san.startsWith('O-O') || (m.from === pin[2] && !toKing) || between.has(m.to)));
   const order = (m: { san: string; from: string }): number => (m.san.startsWith('O-O') ? 0 : m.from === pin[2] ? 1 : 2);
   for (const m of tries.sort((x, y) => order(x) - order(y))) {
-    const n = new Chess(asOwner); n.move(m.san);
+    const n = new Chess(asOwner); const mv = n.move(m.san);
+    // Castling and the back piece stepping off are judged by the ONE unpin read
+    // (purposeIdeas.unpin, 2026-12-08 dedupe); a block is this lesson's own case.
+    const blocks = between.has(m.to);
+    if (!blocks) {
+      const u = unpin(new Chess(asOwner), n, mv);
+      if (u && u.kind === 'unpin' && u.pinned.square === pin[1]) return { how: m.san.startsWith('O-O') ? 'castle' : 'step-off', via: m.to as Square };
+      continue;
+    }
     const still = PINS(n.fen()).some((p) => p.sq[0] === pin[0] && p.sq[1] === pin[1]);
-    if (!still && n.get(pin[1])) return { how: m.san.startsWith('O-O') ? 'castle' : m.from === pin[2] ? 'step-off' : 'block', via: m.to as Square };
+    if (!still && n.get(pin[1])) return { how: 'block', via: m.to as Square };
   }
   return null;
 }
