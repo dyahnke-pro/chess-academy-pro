@@ -4067,7 +4067,9 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'pair-now': return `${t.name} takes the bishop pair now. Given a move, ${tryUnit(c.bishop, student)} steps back to ${c.retreat}, out of the knight's reach.`;
     case 'ending-level': return 'With the queens off, the engine has this ending about level.';
     case 'opening': return `${t.name} would be the ${c.name}.`;
-    case 'recapture-loses': return c.then
+    case 'recapture-loses': return c.mate
+      ? `If ${t.name} ${c.reply}, taking back with ${c.recapture} walks into ${c.punish.replace(/#$/, "")}, mate.`
+      : c.then
       ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}: ${c.then.recapture} runs into ${c.then.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} lets ${c.punish} take ${tryUnit(c.lost, student)}, because ${c.then.recapture} walks into ${c.then.punish}, a discovered check.`], stem)
       : c.discovered
       ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} walks into ${c.punish}: the check uncovers an attack on ${tryUnit(c.lost, student)}.`], stem)

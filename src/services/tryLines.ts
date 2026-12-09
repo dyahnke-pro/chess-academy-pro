@@ -104,7 +104,7 @@ export type TryClaim =
   | { kind: 'plan'; idea: PlanIdea }
   /** The reply captures, and taking back the natural way (`recapture`)
    *  leaves `lost` to `punish`. */
-  | { kind: 'recapture-loses'; reply: string; recapture: string; punish: string; lost: TryUnit; discovered?: boolean; then?: { recapture: string; punish: string } }
+  | { kind: 'recapture-loses'; reply: string; recapture: string; punish: string; lost: TryUnit; discovered?: boolean; then?: { recapture: string; punish: string }; mate?: boolean }
   /** The try gives an unguarded unit of the mover's a guard: the moved piece
    *  itself, or a piece whose line the try clears (`uncovered`). */
   | { kind: 'new-guard'; guard: TryUnit; guarded: TryUnit; uncovered: boolean;
@@ -945,6 +945,13 @@ function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null
       if (x.to !== r.to || !x.captured) continue;
       if (w.moves[i + 1] && uciOf(w.moves[i + 1]) === uciOf(x)) continue;
       const c = new Chess(b.fen()); c.move(x.san);
+      // THE TAKE-BACK THAT WALKS INTO MATE (475QvJRimkI#135: "taking with
+      // …Nxf6 allows mate" — Nf7#): a mate in one after it outranks any loss.
+      const mateIn1 = c.moves({ verbose: true }).find((y) => { const t = new Chess(c.fen()); t.move(y.san); return t.isCheckmate(); });
+      if (mateIn1) {
+        const reply = w.moves.slice(1, i + 1).map((m) => dotted(m.san, m.color)).join(' ');
+        return { claim: { kind: 'recapture-loses', reply, recapture: dotted(x.san, x.color), punish: dotted(mateIn1.san, other(mover)), lost: { piece: 'k', square: c.findPiece({ type: 'k', color: x.color })[0] ?? x.to, color: x.color }, mate: true }, at: i };
+      }
       let best: { san: string; gain: number; unit: TryUnit; discovered: boolean } | null = null;
       for (const y of c.moves({ verbose: true })) {
         if (!y.captured || y.captured === 'p' || y.captured === 'k') continue;
