@@ -35,7 +35,7 @@ import { detectTactics } from './tacticsDetector';
 import { findLoosePieces } from './loosePieces';
 import { unpin } from './purposeIdeas';
 import { isPassedPawnAt, pawnsOf } from './boardStructure';
-import { findWeakPawns, legalSeeGainFor, rookStandsBehindPasser, pressureCount } from './positionReadingService';
+import { findWeakPawns, legalSeeGainFor, rookStandsBehindPasser, pressureCount, findXrays } from './positionReadingService';
 import { boardIdeaLessons, boardIdeaSquares, type BoardIdeaLesson } from './boardIdeaLessons';
 
 export interface PieceAt { square: Square; piece: PieceSymbol }
@@ -1336,23 +1336,20 @@ function openCentreLesson(c: Chess): SituationLesson | null {
 /** Two opposite pieces facing each other along a line both slide on, a queen
  *  among them, with exactly two units between, at least one a piece. */
 function standoffLesson(c: Chess): SituationLesson | null {
-  const all = [...pieces(c, 'w').map((p) => ({ ...p, color: 'w' as Color })), ...pieces(c, 'b').map((p) => ({ ...p, color: 'b' as Color }))];
-  const slides = (pc: PieceSymbol, kind: 'file' | 'rank' | 'diagonal'): boolean => pc === 'q' || (pc === 'r' ? kind !== 'diagonal' : pc === 'b' ? kind === 'diagonal' : false);
-  for (const a of all) {
-    if (a.color !== 'w' || !['q', 'r', 'b'].includes(a.piece)) continue;
-    for (const b of all) {
-      if (b.color !== 'b' || !['q', 'r', 'b'].includes(b.piece)) continue;
-      if (a.piece !== 'q' && b.piece !== 'q') continue;
-      const kind = lineKind(a.square, b.square);
-      if (!kind || !slides(a.piece, kind) || !slides(b.piece, kind)) continue;
-      const df = Math.sign(fileOf(b.square) - fileOf(a.square)); const dr = Math.sign(rankOf(b.square) - rankOf(a.square));
-      const between: Array<PieceAt & { color: Color }> = [];
-      for (let f = fileOf(a.square) + df, r = rankOf(a.square) + dr; !(f === fileOf(b.square) && r === rankOf(b.square)); f += df, r += dr) {
-        const sq = squareOf(f, r); const p = sq ? c.get(sq) : undefined;
-        if (sq && p) between.push({ square: sq, piece: p.type, color: p.color });
-      }
-      if (between.length !== 2 || between.every((p) => p.piece === 'p')) continue;
-      return { id: 'standoff', a, b, between, line: kind };
+  // The line is the x-ray reader's latent read (`findXrays({ latent })`): a
+  // slider lined up on the other queen through two units, one of them a piece.
+  const fen = c.fen();
+  for (const col of ['w', 'b'] as const) {
+    for (const x of findXrays(fen, col, { latent: true })) {
+      if (x.targetPiece !== 'q' || (x.between ?? []).length !== 2) continue;
+      const kind = lineKind(x.slider, x.target);
+      if (!kind) continue;
+      const units = (x.between ?? []).map((sq) => { const p = c.get(sq)!; return { square: sq, piece: p.type, color: p.color }; });
+      if (units.every((p) => p.piece === 'p')) continue;
+      const sl = { square: x.slider, piece: x.sliderPiece, color: col };
+      const tg = { square: x.target, piece: x.targetPiece, color: (col === 'w' ? 'b' : 'w') as Color };
+      const [a, b] = col === 'w' ? [sl, tg] : [tg, sl];
+      return { id: 'standoff', a, b, between: col === 'w' ? units : [...units].reverse(), line: kind };
     }
   }
   return null;
