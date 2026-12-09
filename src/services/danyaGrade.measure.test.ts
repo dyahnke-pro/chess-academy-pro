@@ -18,11 +18,14 @@ it.runIf(process.env.DANYA_GRADE === '1')('read every gold idea on its board', (
   const jobs = JSON.parse(readFileSync(JOBS, 'utf8')) as Array<{ id: string; idea: string; kind: string; fen: string; pairs: Array<[string, string]> }>;
   const seat = new Map<string, 'w' | 'b'>();
   for (const j of jobs) for (const [fen, san] of j.pairs) seat.set(`${fen}|${san}`, SEATS[j.id.split('#')[0]] ?? 'w');
+  // The game a pair belongs to, so the clocks read are that game's (clocks.json is keyed by video).
+  const video = new Map<string, string>();
+  for (const j of jobs) for (const [fen, san] of j.pairs) if (!video.has(`${fen}|${san}`)) video.set(`${fen}|${san}`, j.id.split('#')[0]);
   [...seat.keys()].sort().forEach((k, n) => {
     if (n % sn !== si || done.has(k)) return;
     const [fen, san] = k.split('|');
     let rec: object;
-    try { rec = { id: k, fen, san, facts: factsOn(fen, san, seat.get(k)!).map((x) => ({ computer: x.computer, text: x.text, kind: (x as { kind?: string }).kind ?? null })) }; }
+    try { rec = { id: k, fen, san, facts: factsOn(fen, san, seat.get(k)!, { video: video.get(k) ?? null }).map((x) => ({ computer: x.computer, text: x.text, kind: (x as { kind?: string }).kind ?? null })) }; }
     catch (e) { rec = { id: k, fen, san, err: String(e).slice(0, 200) }; }
     appendFileSync(OUT, JSON.stringify(rec) + '\n');
   });

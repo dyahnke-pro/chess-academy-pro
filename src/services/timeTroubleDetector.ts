@@ -122,7 +122,7 @@ const FAST_MOVE_SEC = 10;
 const FAST_RATIO = 0.6;
 /** ...and the student this share of the base behind on the clock. Measured:
  *  in a 300s game he warned at 59s behind (a 60s floor missed it). */
-const BEHIND_SHARE = 0.1;
+const FAST_BEHIND_BASE_SHARE = 0.1;
 /** A long game: from this base, past this move, with this share of the base
  *  left, there is time to think a sharp move through. */
 const LONG_BASE_SEC = 900;
@@ -134,7 +134,7 @@ const INSTANT_FROM_MOVE = 6;
 /** A stronger opponent: this many rating points above the student. */
 const RATING_GAP = 150;
 /** Behind on the clock: under this share of the opponent's time, and of the base. */
-const BEHIND_SHARE = 0.5;
+const BEHIND_OF_THEIRS = 0.5;
 const BEHIND_BASE_SHARE = 0.25;
 /** They may run short: under this share of the base, and at most this share of the student's time. */
 const THEY_SHORT_BASE_SHARE = 0.3;
@@ -187,7 +187,7 @@ export function clockReads(g: GameClock, student: 'w' | 'b'): ClockRead[] {
   if (yourLeft < low) out.push({ kind: 'clock-low', mine: true, leftSec: Math.round(yourLeft), otherSec: Math.round(theirLeft) });
   if (mover !== student && theirLeft < low) out.push({ kind: 'clock-low', mine: false, leftSec: Math.round(theirLeft), otherSec: Math.round(yourLeft) });
   // behind on the clock (not yet low): play fast, keep it simple
-  if (yourLeft >= low && yourLeft < theirLeft * BEHIND_SHARE && yourLeft < tc.base * BEHIND_BASE_SHARE) {
+  if (yourLeft >= low && yourLeft < theirLeft * BEHIND_OF_THEIRS && yourLeft < tc.base * BEHIND_BASE_SHARE) {
     out.push({ kind: 'clock-behind', yourLeftSec: Math.round(yourLeft), theirLeftSec: Math.round(theirLeft) });
   }
   // the opponent may run short (not yet low)
@@ -206,7 +206,7 @@ export function clockReads(g: GameClock, student: 'w' | 'b'): ClockRead[] {
   const movesOf = (side: 'w' | 'b'): number => { let n = 0; for (let i = last; i >= 0; i -= 1) if (sideOf(i) === side) n += 1; return n; };
   const gameAvg = (side: 'w' | 'b', left: number): number | null => { const n = movesOf(side); return n >= 3 ? (tc.base + tc.inc * n - left) / n : null; };
   const tg = gameAvg(them, theirLeft); const yg = gameAvg(student, yourLeft);
-  const behind = theirLeft - yourLeft >= tc.base * BEHIND_SHARE;
+  const behind = theirLeft - yourLeft >= tc.base * FAST_BEHIND_BASE_SHARE;
   const recentFast = ta != null && ya != null && ta <= ya * FAST_RATIO;
   // the whole game counts once the student is under half the base (in a
   // 300s game he says it at 121s, his last five moves no slower than theirs)
