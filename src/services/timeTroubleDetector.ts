@@ -196,13 +196,13 @@ export function clockReads(g: GameClock, student: 'w' | 'b'): ClockRead[] {
   const recent: number[] = [];
   for (let i = last; i >= 0 && recent.length < 2; i -= 1) if (sideOf(i) === them) { const x = spentAt(ms, i, tc.base, tc.inc); if (x != null) recent.push(x); }
   if (recent.length === 2 && theirLeft < tc.base * SHORT_SHARE && Math.max(...recent) <= FAST_MOVE_SEC) out.push({ kind: 'clock-fast-short', theirLeftSec: Math.round(theirLeft), theirAvgSec: Math.round((recent[0] + recent[1]) / 2) });
-  // a long game, time to think — never beside "speed up"
-  if (tc.base >= LONG_BASE_SEC && moveNo >= LONG_FROM_MOVE && yourLeft >= tc.base * LONG_LEFT_SHARE && !out.some((r) => r.kind === 'clock-they-fast')) out.push({ kind: 'clock-long-game', baseSec: tc.base, yourLeftSec: Math.round(yourLeft) });
   // both burning
   const used = (left: number): number => tc.base + tc.inc * moveNo - left;
   if (moveNo <= BURN_BY_MOVE && used(yourLeft) >= tc.base * BURN_SHARE && used(theirLeft) >= tc.base * BURN_SHARE) {
     out.push({ kind: 'clock-both-burning', whiteSec: Math.round(student === 'w' ? yourLeft : theirLeft), blackSec: Math.round(student === 'w' ? theirLeft : yourLeft), move: moveNo, baseSec: tc.base });
   }
+  // a long game, time to think — never beside a hurry (speed up, a time scramble, a low clock)
+  if (tc.base >= LONG_BASE_SEC && moveNo >= LONG_FROM_MOVE && yourLeft >= tc.base * LONG_LEFT_SHARE && !out.some((r) => r.kind === 'clock-they-fast' || r.kind === 'clock-both-burning' || r.kind === 'clock-low' || r.kind === 'clock-fast-short')) out.push({ kind: 'clock-long-game', baseSec: tc.base, yourLeftSec: Math.round(yourLeft) });
   // the opponent's last move: burned, or instant; else their last two moves
   // together burned (measured: he calls a 116s think then a 12s move
   // "burning clock", and a 119s then 50s pair a sign they are struggling)
