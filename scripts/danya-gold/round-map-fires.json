@@ -1,15 +1,6 @@
 {
-"r1": [
-"fires-b1.json",
-"fires-b2.json",
-"fires-b29-purpose.json",
-"fires-b3-match.json",
-"fires-b3.json",
-"fires-b4.json",
-"fires-b5.json",
-"fires-fixer.json"
-],
 "r7": [
+"fires-b1-reboard.json",
 "fires-b19.json",
 "fires-b29.json",
 "fires-b39-r7.json",
@@ -20,6 +11,7 @@
 "fires-bc8-r7.json"
 ],
 "r6": [
+"fires-b1-reboard.json",
 "fires-b1r6.json",
 "fires-b29-r6.json",
 "fires-b39-r6.json",
@@ -29,6 +21,16 @@
 "fires-bb8.json",
 "fires-bc7.json",
 "fires-bc8-r6.json"
+],
+"r1": [
+"fires-b1.json",
+"fires-b2.json",
+"fires-b29-purpose.json",
+"fires-b3-match.json",
+"fires-b3.json",
+"fires-b4.json",
+"fires-b5.json",
+"fires-fixer.json"
 ],
 "r4": [
 "fires-b29-purpose.json",

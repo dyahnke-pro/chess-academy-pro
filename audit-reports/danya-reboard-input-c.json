@@ -1,0 +1,47 @@
+[
+ {
+  "id": "475QvJRimkI#205",
+  "file": "audit-reports/danya-work-match-rest.json",
+  "round": "r1",
+  "idea": "...Rf8 was forced",
+  "fen": "3k1r2/ppqnn2p/2pNQRp1/8/4P3/2PB4/PP4P1/7K w - - 1 27",
+  "san": "Rxf8+",
+  "why": "The idea is about Black's …Rf8 (forced); the packet board carries White's Rxf8+, a different move and side."
+ },
+ {
+  "id": "6si_sctYAS0#97",
+  "file": "audit-reports/danya-work-match-rest.json",
+  "round": "r1",
+  "idea": "Castling here loses to the Greek gift Bxh7+, Ng5+, Qg4",
+  "fen": "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQ1RK1 w kq - 8 9",
+  "san": "Bxh7",
+  "why": "The Greek-gift idea is about Black castling; on the packet board …O-O is not legal (White to move, Bxh7 named on a board where it is no sacrifice)."
+ },
+ {
+  "id": "6si_sctYAS0#98",
+  "file": "audit-reports/danya-work-match-rest.json",
+  "round": "r1",
+  "idea": "Black dodges the Greek gift by delaying castling with Bd7",
+  "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 9 9",
+  "san": "Bd7",
+  "why": "Delaying castling with …Bd7 to dodge the Greek gift: on this board …O-O is illegal (knight still on g8), so the castling try cannot be read here."
+ },
+ {
+  "id": "3nyxVHwDCTY#460",
+  "file": "audit-reports/danya-work-match-rest.json",
+  "round": "r4",
+  "idea": "Bh6 is the best move and it is winning.",
+  "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+  "san": "Bh6",
+  "why": "His winning Bh6 is a later White move; on the packet board …Bh6 is Black's, −6.94 at depth 18."
+ },
+ {
+  "id": "3nyxVHwDCTY#480",
+  "file": "audit-reports/danya-work-match-rest.json",
+  "round": "r4",
+  "idea": "Bh3 is played with simple tactics to trade off the bishops.",
+  "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+  "san": "Bh3",
+  "why": "His Bh3 trading bishops is a later move; on the packet board …Bh3 is −5.77 at depth 18 (Bxh3 wins it)."
+ }
+]
