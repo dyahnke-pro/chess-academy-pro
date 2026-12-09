@@ -29,7 +29,7 @@ const RUN = existsSync('data/danya-build-benchmark/reads.jsonl') && ROWS.length 
 // PROOF OF BUILT (David 2026-12-09: "make sure we cannot report computers done when they aren't"):
 // every row that fires writes what the computer ACTUALLY said there, with the commit, so the
 // ledger can count it built only after a labeller has read that text against his idea.
-const PROOF = 'audit-reports/danya-fires-proof.jsonl';
+const PROOF = process.env.DANYA_PROOF ?? 'audit-reports/danya-fires-proof.jsonl';
 const HEAD = ((): string => { try { return execSync('git rev-parse --short HEAD').toString().trim(); } catch { return 'unknown'; } })();
 const norm = (t: string): string => t.replace(/[…]/g, '').replace(/\s+/g, ' ').toLowerCase();
 
