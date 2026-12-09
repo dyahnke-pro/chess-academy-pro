@@ -1,0 +1,344 @@
+[
+ {
+  "id": "KAH-POAsnyE#23",
+  "label": "none",
+  "fact": "",
+  "why": "Flexible thinking habit; no fact describes it."
+ },
+ {
+  "id": "KAH-POAsnyE#25",
+  "label": "none",
+  "fact": "",
+  "why": "Calculating away scary-looking moves; no fact frames that habit here."
+ },
+ {
+  "id": "KAH-POAsnyE#58",
+  "label": "none",
+  "fact": "",
+  "why": "Speed from practice is a general maxim; think-budget fact is about choosing safe moves, not experience."
+ },
+ {
+  "id": "KAH-POAsnyE#60",
+  "label": "none",
+  "fact": "",
+  "why": "Intuition from practice; general maxim."
+ },
+ {
+  "id": "KAH-POAsnyE#102",
+  "label": "none",
+  "fact": "",
+  "why": "Pawn loss is survivable because development continues; no fact makes that claim."
+ },
+ {
+  "id": "KAH-POAsnyE#164",
+  "label": "none",
+  "fact": "",
+  "why": "Habit of listing every discovered check; only one discovered check is examined."
+ },
+ {
+  "id": "KAH-POAsnyE#166",
+  "label": "none",
+  "fact": "",
+  "why": "Pausing before the automatic recapture on c5; no autopilot or stop-and-check fact on this board."
+ },
+ {
+  "id": "KAH-POAsnyE#172",
+  "label": "none",
+  "fact": "",
+  "why": "Calm look before reacting to a threat; facts only say the mate threat must be answered."
+ },
+ {
+  "id": "KAH-POAsnyE#178",
+  "label": "none",
+  "fact": "",
+  "why": "Time-pressure maxim, not computed."
+ },
+ {
+  "id": "KwbAHRLJ1RY#2",
+  "label": "none",
+  "fact": "",
+  "why": "Symmetrical openings as the most basic; no fact classifies openings that way."
+ },
+ {
+  "id": "KwbAHRLJ1RY#10",
+  "label": "none",
+  "fact": "",
+  "why": "King attack as goal with pawn pressure along the way; not computed."
+ },
+ {
+  "id": "KwbAHRLJ1RY#29",
+  "label": "none",
+  "fact": "",
+  "why": "Why castling beats grabbing e5 here (the Qd4 trick) is not computed for White."
+ },
+ {
+  "id": "KwbAHRLJ1RY#37",
+  "label": "none",
+  "fact": "",
+  "why": "f6 breaking development principles; facts only call f6 a respected book move."
+ },
+ {
+  "id": "KwbAHRLJ1RY#46",
+  "label": "none",
+  "fact": "The plan from here is to make your bishop pair count. Here's how: trade pawns to open the board and keep both bishops — on an open board two bishops outgun their knight and bishop.",
+  "why": "DISAGREES: our plan says open the board for the bishop pair; he says keep the centre closed while behind in development."
+ },
+ {
+  "id": "KwbAHRLJ1RY#47",
+  "label": "none",
+  "fact": "",
+  "why": "Queen trade lowering mating danger; no fact says it here."
+ },
+ {
+  "id": "KwbAHRLJ1RY#110",
+  "label": "none",
+  "fact": "",
+  "why": "Avoid isolated pawns; our fact only says how to play with one."
+ },
+ {
+  "id": "KwbAHRLJ1RY#181",
+  "label": "none",
+  "fact": "",
+  "why": "Two equivalent ways in endings; not computed."
+ },
+ {
+  "id": "Lkxw7bVvnHs#24",
+  "label": "none",
+  "fact": "",
+  "why": "Which developing move to start with; no fact recommends Bc4 here."
+ },
+ {
+  "id": "Lkxw7bVvnHs#29",
+  "label": "none",
+  "fact": "",
+  "why": "White playing the push quickly despite calculation; practical, not computed."
+ },
+ {
+  "id": "Lkxw7bVvnHs#51",
+  "label": "none",
+  "fact": "",
+  "why": "Gambit mentality limiting risk; compensation fact explains their edge, not the low-risk point."
+ },
+ {
+  "id": "Lkxw7bVvnHs#64",
+  "label": "none",
+  "fact": "They're two pawns down, but they're clearly better: your king is still in the middle. A queen trade would be bad for them: their attack is what pays for the material, and without queens your extra material starts to count.",
+  "why": "DISAGREES: our compensation fact says a queen trade kills their attack; he says the attack survives without queens."
+ },
+ {
+  "id": "Lkxw7bVvnHs#70",
+  "label": "none",
+  "fact": "",
+  "why": "Keeping the queen trade on the table when down material; no fact here."
+ },
+ {
+  "id": "Lkxw7bVvnHs#78",
+  "label": "none",
+  "fact": "",
+  "why": "Obvious threats needing no calculation; not computed."
+ },
+ {
+  "id": "Lkxw7bVvnHs#86",
+  "label": "none",
+  "fact": "",
+  "why": "Too vague to match a fact; candidate-move guidance not specific."
+ },
+ {
+  "id": "Lkxw7bVvnHs#128",
+  "label": "none",
+  "fact": "",
+  "why": "Opposite-coloured bishops favouring the attacker; not computed."
+ },
+ {
+  "id": "Lkxw7bVvnHs#157",
+  "label": "none",
+  "fact": "",
+  "why": "g7 as the target and a queen square creating a mate threat; no fact names it here."
+ },
+ {
+  "id": "Lkxw7bVvnHs#172",
+  "label": "none",
+  "fact": "",
+  "why": "Puzzle practice as the source of mate spotting; general study maxim."
+ },
+ {
+  "id": "Lkxw7bVvnHs#181",
+  "label": "none",
+  "fact": "",
+  "why": "Study theory to get good positions; general study maxim."
+ },
+ {
+  "id": "Lkxw7bVvnHs#182",
+  "label": "none",
+  "fact": "",
+  "why": "Study maxim about switching openings; not computed."
+ },
+ {
+  "id": "MMELgpZ4CeQ#17",
+  "label": "none",
+  "fact": "",
+  "why": "Na4 as a standing idea until the a-pawn moves; our Na4 fact only says it is no threat now."
+ },
+ {
+  "id": "MMELgpZ4CeQ#44",
+  "label": "none",
+  "fact": "",
+  "why": "Prefer a simple move over a messy line; no simplicity fact on this board."
+ },
+ {
+  "id": "MMELgpZ4CeQ#80",
+  "label": "none",
+  "fact": "",
+  "why": "Bh5 and Nh3 ideas not in any fact on this board."
+ },
+ {
+  "id": "MMELgpZ4CeQ#103",
+  "label": "none",
+  "fact": "",
+  "why": "Knight needs no extra defender; no fact judges guard sufficiency here."
+ },
+ {
+  "id": "MMELgpZ4CeQ#110",
+  "label": "none",
+  "fact": "",
+  "why": "Na4 as a recurring theme; not computed on this board."
+ },
+ {
+  "id": "MMELgpZ4CeQ#120",
+  "label": "none",
+  "fact": "",
+  "why": "Tailor play to the opponent's line; general maxim."
+ },
+ {
+  "id": "MMELgpZ4CeQ#133",
+  "label": "none",
+  "fact": "",
+  "why": "h4 against fianchetto setups; we only call h4 a space move of no great weight."
+ },
+ {
+  "id": "MMELgpZ4CeQ#177",
+  "label": "none",
+  "fact": "",
+  "why": "Develop first, then shut down their play; no fact frames that order."
+ },
+ {
+  "id": "MMELgpZ4CeQ#205",
+  "label": "none",
+  "fact": "",
+  "why": "Judging the sacrifice without deep calculation; not computed."
+ },
+ {
+  "id": "MMELgpZ4CeQ#207",
+  "label": "none",
+  "fact": "",
+  "why": "General reasoning over perfect engine moves; maxim, not computed."
+ },
+ {
+  "id": "MMELgpZ4CeQ#208",
+  "label": "none",
+  "fact": "",
+  "why": "Study the grounding behind moves; general study maxim."
+ },
+ {
+  "id": "MMELgpZ4CeQ#209",
+  "label": "none",
+  "fact": "",
+  "why": "Takeaway is the attacking approach; general maxim."
+ },
+ {
+  "id": "MMELgpZ4CeQ#234",
+  "label": "none",
+  "fact": "",
+  "why": "Don't review attacking games with the engine; study maxim."
+ },
+ {
+  "id": "MMELgpZ4CeQ#253",
+  "label": "none",
+  "fact": "",
+  "why": "Why d5 was better needs a line we do not compute on this board."
+ },
+ {
+  "id": "MMELgpZ4CeQ#257",
+  "label": "none",
+  "fact": "",
+  "why": "Sacrifice only when confident it wins; not computed here."
+ },
+ {
+  "id": "MMELgpZ4CeQ#266",
+  "label": "none",
+  "fact": "",
+  "why": "Wait for tactics to appear; no fact states that patience."
+ },
+ {
+  "id": "MMELgpZ4CeQ#283",
+  "label": "none",
+  "fact": "",
+  "why": "Learning attacking technique from a failed attack; study maxim."
+ },
+ {
+  "id": "MMELgpZ4CeQ#284",
+  "label": "none",
+  "fact": "",
+  "why": "Attacking skill as a mix of judgement, patience and vision; general maxim."
+ },
+ {
+  "id": "MMELgpZ4CeQ#285",
+  "label": "none",
+  "fact": "",
+  "why": "Spotting the final combination as a skill; general claim, the fork fact is a different point."
+ },
+ {
+  "id": "MMELgpZ4CeQ#286",
+  "label": "none",
+  "fact": "",
+  "why": "Skills come with experience; study maxim."
+ },
+ {
+  "id": "Nd2NeAbF3k8#42",
+  "label": "none",
+  "fact": "",
+  "why": "Players spending a tempo to get Bg4 in; no fact says this."
+ },
+ {
+  "id": "Nd2NeAbF3k8#146",
+  "label": "none",
+  "fact": "",
+  "why": "Not fearing threats as such; the threat to the bishop here is real and no fact makes his point."
+ },
+ {
+  "id": "Nd2NeAbF3k8#168",
+  "label": "none",
+  "fact": "",
+  "why": "Forgetting one line costs games; opening-study maxim."
+ },
+ {
+  "id": "Nd2NeAbF3k8#205",
+  "label": "none",
+  "fact": "",
+  "why": "The bishop cannot stay home much longer; no fact says delay is impossible here."
+ },
+ {
+  "id": "Nd2NeAbF3k8#209",
+  "label": "none",
+  "fact": "",
+  "why": "Hold Nf3 until their bishop commits; no move-order fact covers it."
+ },
+ {
+  "id": "Nd2NeAbF3k8#210",
+  "label": "none",
+  "fact": "",
+  "why": "Waiting with a ready plan to win a tempo; not computed."
+ },
+ {
+  "id": "Nd2NeAbF3k8#240",
+  "label": "none",
+  "fact": "",
+  "why": "One move that meets every threat at once; no fact frames Qc1 that way."
+ },
+ {
+  "id": "Nd2NeAbF3k8#249",
+  "label": "none",
+  "fact": "",
+  "why": "Linking e5's weakness to trading queens; ledger names e5, convert names trades, nothing joins them."
+ }
+]

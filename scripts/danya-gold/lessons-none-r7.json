@@ -1,0 +1,284 @@
+[
+ {
+  "id": "OE2pJpVVzYw#30",
+  "label": "none",
+  "fact": "",
+  "why": "chess is gradual, one move does not decide; not computed"
+ },
+ {
+  "id": "OE2pJpVVzYw#54",
+  "label": "none",
+  "fact": "",
+  "why": "he says taking opens it up and is right; our facts prefer Bg5 over exf6"
+ },
+ {
+  "id": "OE2pJpVVzYw#62",
+  "label": "none",
+  "fact": "",
+  "why": "take the knight when they are behind in development; not said"
+ },
+ {
+  "id": "OE2pJpVVzYw#65",
+  "label": "none",
+  "fact": "",
+  "why": "using the opened e-file to check an exposed king; our e-file fact is about our own king"
+ },
+ {
+  "id": "OE2pJpVVzYw#146",
+  "label": "none",
+  "fact": "",
+  "why": "knights before bishops as the classical order; not computed"
+ },
+ {
+  "id": "OE2pJpVVzYw#149",
+  "label": "none",
+  "fact": "",
+  "why": "Nc3 develops; our facts call Nc3 a slip here"
+ },
+ {
+  "id": "OE2pJpVVzYw#151",
+  "label": "none",
+  "fact": "",
+  "why": "two tempi on one bishop is too slow; not said on this board"
+ },
+ {
+  "id": "OE2pJpVVzYw#167",
+  "label": "none",
+  "fact": "",
+  "why": "general maxim about small details; no board fact"
+ },
+ {
+  "id": "OE2pJpVVzYw#168",
+  "label": "none",
+  "fact": "",
+  "why": "study advice to compare positions; no board fact"
+ },
+ {
+  "id": "OMpuTbOzyoc#52",
+  "label": "none",
+  "fact": "",
+  "why": "the gambiteer must play for long-term compensation; not said here"
+ },
+ {
+  "id": "OMpuTbOzyoc#66",
+  "label": "none",
+  "fact": "",
+  "why": "improving moves activate pieces; no fact makes this general point here"
+ },
+ {
+  "id": "OMpuTbOzyoc#79",
+  "label": "none",
+  "fact": "",
+  "why": "a bishop aimed at a pawn as a tactical alarm; not computed here"
+ },
+ {
+  "id": "OMpuTbOzyoc#105",
+  "label": "none",
+  "fact": "",
+  "why": "identify where the danger and threats come from first; not said"
+ },
+ {
+  "id": "OMpuTbOzyoc#120",
+  "label": "none",
+  "fact": "",
+  "why": "think about a plan before choosing a move; generic, not computed"
+ },
+ {
+  "id": "OMpuTbOzyoc#147",
+  "label": "none",
+  "fact": "",
+  "why": "scan the opponent's position for ideas at once; not computed"
+ },
+ {
+  "id": "OMpuTbOzyoc#239",
+  "label": "none",
+  "fact": "",
+  "why": "queenside pawn moves backfire without good reason; not said here"
+ },
+ {
+  "id": "OMpuTbOzyoc#249",
+  "label": "none",
+  "fact": "",
+  "why": "passive development demands more care; not computed"
+ },
+ {
+  "id": "OMpuTbOzyoc#261",
+  "label": "none",
+  "fact": "",
+  "why": "weigh candidate moves without obsessing; generic, not computed"
+ },
+ {
+  "id": "OMpuTbOzyoc#321",
+  "label": "none",
+  "fact": "",
+  "why": "a pawn guard counts as a real defence; not stated here"
+ },
+ {
+  "id": "OMpuTbOzyoc#323",
+  "label": "none",
+  "fact": "",
+  "why": "the queen is a poor defender, easily distracted; not said on this board"
+ },
+ {
+  "id": "OMpuTbOzyoc#333",
+  "label": "none",
+  "fact": "",
+  "why": "the pin is strong and hard to meet; our fact says pins can be broken"
+ },
+ {
+  "id": "QJ3YfBMrVls#26",
+  "label": "none",
+  "fact": "",
+  "why": "develop without blocking your own pawns or squares; not computed"
+ },
+ {
+  "id": "QJ3YfBMrVls#38",
+  "label": "none",
+  "fact": "",
+  "why": "save the queen for big tasks; not computed"
+ },
+ {
+  "id": "QJ3YfBMrVls#47",
+  "label": "none",
+  "fact": "",
+  "why": "prepare slowly then attack fast; not computed"
+ },
+ {
+  "id": "QJ3YfBMrVls#77",
+  "label": "none",
+  "fact": "",
+  "why": "development order is flexible; not said as a principle"
+ },
+ {
+  "id": "QJ3YfBMrVls#85",
+  "label": "none",
+  "fact": "",
+  "why": "queen best in a supporting role; not computed"
+ },
+ {
+  "id": "QJ3YfBMrVls#87",
+  "label": "none",
+  "fact": "",
+  "why": "queen works best from afar; not computed"
+ },
+ {
+  "id": "QJ3YfBMrVls#108",
+  "label": "none",
+  "fact": "",
+  "why": "attack in an orderly way, not piece by piece at random; not said"
+ },
+ {
+  "id": "QJ3YfBMrVls#152",
+  "label": "none",
+  "fact": "",
+  "why": "know the theory to play the opening safely; not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#2",
+  "label": "none",
+  "fact": "",
+  "why": "understand ideas to handle surprises; general study principle, not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#5",
+  "label": "none",
+  "fact": "",
+  "why": "know your setup and how to react to theirs; not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#13",
+  "label": "none",
+  "fact": "",
+  "why": "stay flexible about which break to play; not said"
+ },
+ {
+  "id": "QVw89_6fh2Y#69",
+  "label": "none",
+  "fact": "",
+  "why": "he calls b5 harmless here; our facts say b5 drops a pawn"
+ },
+ {
+  "id": "QVw89_6fh2Y#121",
+  "label": "none",
+  "fact": "",
+  "why": "e5 still playable against a fianchetto; our facts call e5 a slip here"
+ },
+ {
+  "id": "QVw89_6fh2Y#123",
+  "label": "none",
+  "fact": "",
+  "why": "switch setups depending on theirs; not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#128",
+  "label": "none",
+  "fact": "",
+  "why": "open the queenside against a king stuck in the centre; not linked here"
+ },
+ {
+  "id": "QVw89_6fh2Y#134",
+  "label": "none",
+  "fact": "",
+  "why": "tactics can yield positional, not only material, gains; not said"
+ },
+ {
+  "id": "QVw89_6fh2Y#155",
+  "label": "none",
+  "fact": "",
+  "why": "Bf5 as the best reply to Kd3; we name the queen grab instead and only show Bf5 inside a line"
+ },
+ {
+  "id": "QVw89_6fh2Y#166",
+  "label": "none",
+  "fact": "",
+  "why": "any setup is fine as long as they keep developing; not said"
+ },
+ {
+  "id": "QVw89_6fh2Y#171",
+  "label": "none",
+  "fact": "",
+  "why": "prophylactic h6 is good now; no fact on this board says it"
+ },
+ {
+  "id": "QVw89_6fh2Y#221",
+  "label": "none",
+  "fact": "",
+  "why": "the d3 setup's merit against the Philidor; not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#234",
+  "label": "none",
+  "fact": "",
+  "why": "don't fear a sacrifice everywhere; not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#238",
+  "label": "none",
+  "fact": "",
+  "why": "d3 does not rule out d4 later; our fact says d4 is unlikely soon"
+ },
+ {
+  "id": "QVw89_6fh2Y#240",
+  "label": "none",
+  "fact": "",
+  "why": "c4 controls the centre; our facts call c4 toothless here"
+ },
+ {
+  "id": "QVw89_6fh2Y#249",
+  "label": "none",
+  "fact": "",
+  "why": "stay flexible about setups; not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#250",
+  "label": "none",
+  "fact": "",
+  "why": "play according to the opponent's choices; not computed"
+ },
+ {
+  "id": "QVw89_6fh2Y#257",
+  "label": "none",
+  "fact": "",
+  "why": "don't fear one-move threats; not said on this board"
+ }
+]
