@@ -6328,6 +6328,21 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const end = l.kind === 'unstoppable' ? `${Subj(foe).toLowerCase()} cannot stop the mate${l.mate ? ` (${dt(l.mate)})` : ''}, and the game is over` : l.mate ? `the mate (${dt(l.mate)}) can only be stopped by giving up the queen` : `the only answer is to give up the queen, and the game is over`;
       return `Once ${poss(l.owner)} ${PIECE_WORD[l.piece.piece]} from ${l.piece.square} reaches ${l.to} (${dt(l.move)}), ${end}.`;
     }
+    case 'count-take': {
+      // work-b29 purpose (AtNl #141/#256): the count is why the capture works.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const times = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' : `${countWord(n)} times`);
+      const by = (us: ReadonlyArray<{ square: string; piece: string }>, side: 'w' | 'b'): string => andList(us.map((u) => `${poss(side)} ${u.piece === 'p' ? 'pawn' : PIECE_WORD[u.piece]} on ${u.square}`));
+      return `${l.owner === 'b' ? '…' : ''}${l.move} works by the count: ${l.square} is hit ${times(l.attackers.length)}, by ${by(l.attackers, l.owner)}, and guarded only ${times(l.defenders.length)}, by ${by(l.defenders, foe)}. More attackers than defenders, so the last capture on ${l.square} is ${l.owner === student ? 'yours' : 'theirs'}.`;
+    }
+    case 'guard-off': {
+      // work-b29 purpose (AtNl #148/#153): take the guard first, then the target it held.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dt = (c: 'w' | 'b', x: string): string => `${c === 'b' ? '…' : ''}${x}`;
+      const tgt = `${poss(foe)} ${l.target.piece === 'p' ? 'pawn' : PIECE_WORD[l.target.piece]} on ${l.target.square}`;
+      const after = l.retake ? `after ${dt(foe, l.retake)}, ` : '';
+      return `${dt(l.owner, l.take)} takes the ${PIECE_WORD[l.guard.piece]} on ${l.guard.square}, a guard of ${tgt}: ${after}${l.target.square} is hit ${l.attackers === 2 ? 'twice' : `${countWord(l.attackers)} times`} and guarded only ${l.defenders === 1 ? 'once' : l.defenders === 2 ? 'twice' : `${countWord(l.defenders)} times`}, so ${dt(l.owner, l.next)} wins it next.`;
+    }
     case 'decoy': {
       // work-b29 (OMpu #132/#310/#312): the unit is a decoy — taking it pulls a guard off the king's squares.
       const foe = l.owner === 'w' ? 'b' : 'w';

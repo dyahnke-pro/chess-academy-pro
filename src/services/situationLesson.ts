@@ -250,6 +250,14 @@ export type SituationLesson =
    *  passing), lands on a square from where the mate cannot be stopped (every answer allows a mate in one), or
    *  only by giving up the queen. */
   | { id: 'mate-route'; event: 'once'; owner: Color; piece: PieceAt; to: Square; move: string; kind: 'unstoppable' | 'only-queen'; mate: string | null }
+  /** COUNT BEFORE YOU TAKE, said as the PURPOSE of a capture (work-b29 purpose, AtNl #141/#256): the move
+   *  captures on a square its side hits more times than the other side guards it (batteries counted), and the
+   *  legal exchange there nets material: the count is why the capture works. */
+  | { id: 'count-take'; event: 'works'; owner: Color; square: Square; move: string; attackers: PieceAt[]; defenders: PieceAt[] }
+  /** A GUARD TAKEN FIRST (AtNl #148/#153): the side to move can capture a piece that guards a target of its
+   *  own; once that guard is gone (and their recapture made), the target is hit more times than it is guarded,
+   *  and the next capture there wins it. */
+  | { id: 'guard-off'; event: 'option'; owner: Color; take: string; guard: PieceAt; target: PieceAt; retake: string | null; next: string; attackers: number; defenders: number }
   | { id: 'decoy'; event: 'offer'; owner: Color; unit: PieceAt; guard: PieceAt; take: string; square: Square; attackers: PieceAt[]; king: Square }
   /** The move captured, and the capturing unit now hits a piece worth more than itself (or a loose one): the other
    *  side must take back, and these are its ways (OMpu #109). */
@@ -2374,6 +2382,66 @@ function mateRouteLesson(c: Chess, mover: Color): SituationLesson | null {
 
 /** Every lesson the board after `san` teaches, in table order. */
 /** `history`: the moves from the start to `fenBefore` (empty when unknown) — read only by the lessons that need what came before. */
+/** Every unit of `by` that bears on `sq`, batteries behind them counted: each layer is lifted off a copy and
+ *  the next looked at. */
+function layeredAttackers(c: Chess, sq: Square, by: Color): PieceAt[] {
+  const out: PieceAt[] = [];
+  let b: Chess;
+  try { b = new Chess(c.fen()); } catch { return out; }
+  for (let k = 0; k < 6; k++) {
+    const layer = b.attackers(sq, by).map((s) => unitAt(b, s)).filter((x): x is PieceAt => !!x);
+    if (!layer.length) break;
+    out.push(...layer);
+    for (const u of layer) b.remove(u.square);
+  }
+  return out;
+}
+
+function countTakeLesson(fenBefore: string, san: string): SituationLesson | null {
+  const pre = new Chess(fenBefore);
+  const mover = pre.turn(); const foe = other(mover);
+  const m = new Chess(fenBefore).move(san);
+  if (!m || !m.captured || m.piece === 'k') return null;
+  const sq = m.to as Square;
+  const att = layeredAttackers(pre, sq, mover).filter((u) => u.piece !== 'k');
+  const def = layeredAttackers(pre, sq, foe);
+  if (att.length <= def.length || def.length === 0) return null;
+  if (legalSeeGainFor(fenBefore, sq, mover) <= 0) return null;
+  return { id: 'count-take', event: 'works', owner: mover, square: sq, move: m.san, attackers: att, defenders: def };
+}
+
+function guardOffLesson(fenBefore: string, san: string): SituationLesson | null {
+  const pre = new Chess(fenBefore);
+  const mover = pre.turn(); const foe = other(mover);
+  let played; try { played = new Chess(fenBefore).move(san); } catch { return null; }
+  for (const x of pre.moves({ verbose: true })) {
+    if (!x.captured || x.captured === 'p' || x.piece === 'k') continue;
+    if (played && x.from === played.from && x.to === played.to) continue;
+    const guard: PieceAt = { square: x.to as Square, piece: x.captured };
+    // the targets this guard holds: a unit of theirs it guards, hit by the mover, not outnumbered now
+    for (const t of pieces(pre, foe)) {
+      if (t.piece === 'k' || t.square === x.to) continue;
+      if (!pre.attackers(t.square, foe).includes(x.to as Square)) continue;
+      const a0 = layeredAttackers(pre, t.square, mover).filter((u) => u.piece !== 'k').length;
+      const d0 = layeredAttackers(pre, t.square, foe).length;
+      if (a0 === 0 || a0 > d0) continue;
+      const b = new Chess(fenBefore); b.move(x.san);
+      // their cheapest recapture on the guard's square, if any
+      const re = b.moves({ verbose: true }).filter((r) => r.to === x.to && r.captured).sort((p, q) => (MATERIAL_VALUE[p.piece] ?? 0) - (MATERIAL_VALUE[q.piece] ?? 0))[0];
+      if (re) b.move(re.san);
+      if (b.turn() !== mover) continue;
+      const a1 = layeredAttackers(b, t.square, mover).filter((u) => u.piece !== 'k');
+      const d1 = layeredAttackers(b, t.square, foe);
+      if (a1.length <= d1.length) continue;
+      if (legalSeeGainFor(b.fen(), t.square, mover) <= 0) continue;
+      const nx = b.moves({ verbose: true }).filter((r) => r.to === t.square && r.captured).sort((p, q) => (MATERIAL_VALUE[p.piece] ?? 0) - (MATERIAL_VALUE[q.piece] ?? 0))[0];
+      if (!nx) continue;
+      return { id: 'guard-off', event: 'option', owner: mover, take: x.san, guard, target: t, retake: re ? re.san : null, next: nx.san, attackers: a1.length, defenders: d1.length };
+    }
+  }
+  return null;
+}
+
 export function situationLessons(fenBefore: string, san: string, history: readonly string[] = []): SituationLesson[] {
   let c: Chess;
   try { c = new Chess(fenBefore); if (!c.move(san)) return []; } catch { return []; }
@@ -2461,6 +2529,8 @@ export function situationLessons(fenBefore: string, san: string, history: readon
   add(guard(() => doublePawnHitLesson(fenBefore, san, c)));
   add(guard(() => threatCheckAnswerLesson(fenBefore, san, c)));
   add(guard(() => mateRouteLesson(c, mover)));
+  add(guard(() => countTakeLesson(fenBefore, san)));
+  add(guard(() => guardOffLesson(fenBefore, san)));
   return out;
 }
 
@@ -2548,6 +2618,8 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'double-pawn-hit': return [l.piece.square, ...l.pawns];
     case 'threat-check-answer': return [l.unit, l.hits.square];
     case 'mate-route': return [l.piece.square, l.to];
+    case 'count-take': return [l.square, ...l.attackers.map((a) => a.square), ...l.defenders.map((d) => d.square)];
+    case 'guard-off': return [l.guard.square, l.target.square];
     case 'decoy': return [l.unit.square, l.guard.square, l.square, ...l.attackers.map((a) => a.square)];
     default: return boardIdeaSquares(l);
   }
