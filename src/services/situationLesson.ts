@@ -23,6 +23,7 @@
 // naturally; the WHEN rules come from data later). Pure: chess.js and the
 // reads it imports.
 import { kingOnlyGuards } from './guardThinned';
+import { safeSquaresOf } from './trappedPiece';
 import { queenVsSeventh } from './queenVsPawn';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
@@ -1179,17 +1180,11 @@ function knightShortLesson(fenBefore: string): SituationLesson | null {
   const mover = b.turn(); const owner = other(mover);
   const asOwner = sideToMoveAs(fenBefore, owner);
   if (!asOwner) return null;
-  const o = new Chess(asOwner);
   for (const kn of pieces(b, owner).filter((p) => p.piece === 'n')) {
     const f = kn.square[0]; const r = kn.square[1];
     if (!(f === 'a' || f === 'h' || r === '1' || r === '8') || HOME_KNIGHT[owner].includes(kn.square)) continue;
     if (b.attackers(kn.square, mover).length > 0) continue;
-    const safe: Square[] = [];
-    for (const m of o.moves({ square: kn.square, verbose: true })) {
-      if (m.captured) continue;
-      const n = new Chess(asOwner); n.move(m.san);
-      if (legalSeeGainFor(n.fen(), m.to as Square, mover) <= 0) safe.push(m.to as Square);
-    }
+    const safe = safeSquaresOf(asOwner, kn.square, { quiet: true });
     if (safe.length < 1 || safe.length > 2) continue;
     const centre = (s: Square): number => Math.abs(fileOf(s) - 3.5) + Math.abs(rankOf(s) - 3.5);
     const key = [...safe].sort((x, y) => centre(x) - centre(y))[0];

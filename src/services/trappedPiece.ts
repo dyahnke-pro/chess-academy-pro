@@ -4,7 +4,7 @@
 // "kicks their knight off a5, gaining time"). A leaf: chess.js and the legal
 // static exchange, nothing that imports the coach.
 import { Chess, type Color, type Square } from 'chess.js';
-import { legalSeeGainOn, signedLegalSeeFor } from './positionReadingService';
+import { legalSeeGainOn, signedLegalSeeFor, legalSeeGainFor } from './positionReadingService';
 import { MATERIAL_VALUE } from './pieceValues';
 import { sideToMoveAs } from './threatOut';
 import { liteMoves, makeLite, undoLite } from './liteMoves';
@@ -182,4 +182,33 @@ export function strandedAt(fen: string, sq: string): { squares: string[] } | nul
     if (safe) return null;
   }
   return { squares: [...new Set(moves.map((m) => m.to))].sort() };
+}
+
+/**
+ * THE SAFE SQUARES OF A PIECE — the one count every "almost trapped", "boxed
+ * in" and "short of squares" reading asks (dedupe 2026-12-09: tryLines,
+ * boxedPiece and situationLesson each had their own). The squares the unit on
+ * `sq` can go to without being lost there by the exchange count, its owner
+ * handed the move (the one null-move rule). `quiet`: captures are not counted
+ * as squares to go to. `unattacked`: a square the other side hits at all is
+ * not counted (a trade there is no square of its own — boxedPiece). Empty when nothing stands there or the owner cannot be
+ * handed the move.
+ */
+export function safeSquaresOf(fen: string, sq: string, opts: { quiet?: boolean; unattacked?: boolean } = {}): Square[] {
+  let b: Chess;
+  try { b = new Chess(fen); } catch { return []; }
+  const piece = b.get(sq as Square);
+  if (!piece) return [];
+  const side = piece.color;
+  const enemy: Color = side === 'w' ? 'b' : 'w';
+  const ownerFen = b.turn() === side ? b.fen() : sideToMoveAs(b.fen(), side);
+  if (!ownerFen) return [];
+  const probe = new Chess(ownerFen);
+  const out: Square[] = [];
+  for (const m of probe.moves({ square: sq as Square, verbose: true })) {
+    if (opts.quiet && m.captured) continue;
+    const c = new Chess(ownerFen); c.move(m.san);
+    if (opts.unattacked ? !c.isAttacked(m.to as Square, enemy) : legalSeeGainFor(c.fen(), m.to as Square, enemy) <= 0) out.push(m.to as Square);
+  }
+  return [...new Set(out)];
 }

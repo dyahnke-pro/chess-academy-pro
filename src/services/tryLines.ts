@@ -17,6 +17,7 @@
 //
 // Data only: `teachingSentence.renderTryLine` writes the sentence. Pure:
 // chess.js and the engine reads handed in (no engine call).
+import { safeSquaresOf as sharedSafeSquares } from './trappedPiece';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { seatCp, wcGap } from './winChance';
 import { legalSeeGainFor } from './positionReadingService';
@@ -1239,14 +1240,7 @@ function keepsLeadRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 /** The trapped-piece read on one board: units with no safe square that the other side can then win. */
 export function trappedOn(b: Chess): Array<{ unit: TryUnit; win: string }> {
   const out: Array<{ unit: TryUnit; win: string }> = [];
-  const safeCount = (x: Chess, sq: Square, col: Color): number => {
-    const pass = asTurn(x, col);
-    if (!pass) return 99;
-    return pass.moves({ square: sq, verbose: true }).filter((mv) => {
-      const c = new Chess(pass.fen()); c.move(mv.san);
-      return legalSeeGainFor(c.fen(), mv.to as Square, other(col)) <= 0;
-    }).length;
-  };
+  const safeCount = (x: Chess, sq: Square, _col: Color): number => sharedSafeSquares(x.fen(), sq).length;
   for (const col of ['w', 'b'] as Color[]) {
     const enemyHalf = col === 'w' ? ['5', '6', '7', '8'] : ['1', '2', '3', '4'];
     for (const u of units(b, col)) {
@@ -1298,15 +1292,8 @@ function guardedSquareRead(w: LineWalk, read: WeighRead, best: WeighRead): { cla
   return { claim: { kind: 'guarded-square', square: a.to as Square, guard: { piece: t.piece, square: t.from as Square, color: t.color }, take: dotted(t.san, t.color) }, at: 1 };
 }
 
-/** The squares a unit can go to without being lost by the exchange count (as its own side to move). */
-function safeSquaresOf(b: Chess, sq: Square, col: Color): Square[] {
-  const pass = asTurn(b, col);
-  if (!pass) return [];
-  return pass.moves({ square: sq, verbose: true }).filter((mv) => {
-    const c = new Chess(pass.fen()); c.move(mv.san);
-    return legalSeeGainFor(c.fen(), mv.to as Square, other(col)) <= 0;
-  }).map((mv) => mv.to as Square);
-}
+/** The squares a unit can go to safely: the one count, `trappedPiece.safeSquaresOf`. */
+const safeSquaresOf = (b: Chess, sq: Square, _col: Color): Square[] => sharedSafeSquares(b.fen(), sq);
 function nearlyTrappedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const q = quietIndex(w);
   const at = q < 0 ? w.moves.length - 1 : q;
