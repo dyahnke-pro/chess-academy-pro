@@ -4798,13 +4798,34 @@ export function renderClockRead(r: ClockRead): string {
   const clk = (sec: number): string => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
   switch (r.kind) {
     case 'clock-low': return r.mine
-      ? `You are low on the clock, ${t(r.leftSec)} left: pick the simplest safe move and play fast; once the idea is clear, commit.`
-      : `They are down to ${t(r.leftSec)} on their clock against your ${t(r.otherSec)}: keep the position complicated and make them find moves.`;
-    case 'clock-they-fast': return `They play fast: about ${t(r.theirAvgSec)} a move to your ${t(r.yourAvgSec)}, and you have ${t(r.yourLeftSec)} left to their ${t(r.theirLeftSec)}. Speed up so you don't fall behind on the clock.`;
+      ? rotateStem([
+        `You are low on the clock, ${t(r.leftSec)} left: pick the simplest safe move and play fast; once the idea is clear, commit.`,
+        `You are low on the clock, ${t(r.leftSec)} left against their ${t(r.otherSec)}: play quickly and keep it simple, so you don't lose on time.`,
+      ], stemKeyOf(`clock-low|mine|${r.leftSec}`))
+      : rotateStem([
+        `They are down to ${t(r.leftSec)} on their clock against your ${t(r.otherSec)}: keep the position complicated and make them find moves.`,
+        `They are down to ${t(r.leftSec)} on their clock, you have ${t(r.otherSec)}: set them problems and let the clock work for you.`,
+      ], stemKeyOf(`clock-low|theirs|${r.leftSec}`));
+    case 'clock-they-fast': return rotateStem([
+      `They play fast: about ${t(r.theirAvgSec)} a move to your ${t(r.yourAvgSec)}, and you have ${t(r.yourLeftSec)} left to their ${t(r.theirLeftSec)}. Speed up so you don't fall behind on the clock.`,
+      `They play fast, about ${t(r.theirAvgSec)} a move against your ${t(r.yourAvgSec)}: you are down to ${t(r.yourLeftSec)} while they keep ${t(r.theirLeftSec)}. Speed up a little before the clock becomes the problem.`,
+    ], stemKeyOf(`clock-fast|${r.yourLeftSec}|${r.theirLeftSec}`));
     case 'clock-both-burning': return `Both of you are spending lots of time: by move ${r.move} White has ${t(r.whiteSec)} and Black ${t(r.blackSec)} of the ${t(r.baseSec)}. This may end in a time scramble: once the idea is clear, commit to the move.`;
-    case 'clock-they-burned': return r.move <= OUT_OF_BOOK_MOVE
-      ? `They spent ${t(r.spentSec)} on that move: a long think this early usually means they are out of their preparation.`
-      : `They spent ${t(r.spentSec)} on that move and have ${t(r.theirLeftSec)} left to your ${t(r.yourLeftSec)}. Making them burn the clock is a gain in itself.`;
+    case 'clock-they-burned': {
+      const spent = r.over === 2 ? `They are burning their clock, ${t(r.spentSec)} over their last two moves,` : `They spent ${t(r.spentSec)} on that move,`;
+      if (r.move <= OUT_OF_BOOK_MOVE) return rotateStem([
+        `${spent} and a long think this early usually means they are out of their preparation.`,
+        `${spent} ${t(r.theirLeftSec)} left: this early, that is a sign they are out of their preparation.`,
+      ], stemKeyOf(`clock-burn|${r.move}|${r.spentSec}`));
+      return rotateStem([
+        `${spent} and have ${t(r.theirLeftSec)} left to your ${t(r.yourLeftSec)}. Long thinks mean they are struggling to find moves, and making them burn the clock is a gain in itself.`,
+        `${spent} ${t(r.theirLeftSec)} left to your ${t(r.yourLeftSec)}: long thinks like that are a sign they are struggling, and making them burn the clock is a gain in itself.`,
+      ], stemKeyOf(`clock-burn|${r.move}|${r.spentSec}`));
+    }
+    case 'clock-long-game': return rotateStem([
+      `You still have ${t(r.yourLeftSec)} of your ${t(r.baseSec)}: there is time to think the consequences through here, which a three-minute game would not give you.`,
+      `With ${t(r.yourLeftSec)} of your ${t(r.baseSec)} left, this game gives you time to think the consequences through; use it on a move like this, unlike in blitz.`,
+    ], stemKeyOf(`clock-long|${r.yourLeftSec}`));
     case 'clock-instant': return r.behindSec >= 60
       ? `They answered at once, and you are ${t(r.behindSec)} behind on the clock: they play fast, so speed up so you don't fall behind.`
       : `They answered at once, in ${t(r.spentSec)}: an instant reply here usually means they know the line.`;

@@ -236,9 +236,7 @@
   "readFen": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
   "student": "w",
   "computer": "habitMoments",
-  "claim": "(not built)",
-  "status": "depth-dependent",
-  "why": "needs the game clocks: the clock read (timeTroubleDetector.clockReads via habitMoments) exists, but games 16–20 have no clocks.json yet, so the time point cannot be read on this board"
+  "claim": "they play fast"
  },
  {
   "video": "358seoKegqA",
@@ -249,9 +247,7 @@
   "readFen": "rn1qkb1r/pp1b1ppp/4Pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 8",
   "student": "w",
   "computer": "habitMoments",
-  "claim": "(not built)",
-  "status": "depth-dependent",
-  "why": "needs the game clocks: the clock read (timeTroubleDetector.clockReads via habitMoments) exists, but games 16–20 have no clocks.json yet, so the time point cannot be read on this board"
+  "claim": "they play fast"
  },
  {
   "video": "358seoKegqA",
@@ -262,9 +258,7 @@
   "readFen": "rn1qkb1r/pp1b1ppp/4Pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 8",
   "student": "w",
   "computer": "habitMoments",
-  "claim": "(not built)",
-  "status": "depth-dependent",
-  "why": "needs the game clocks: the clock read (timeTroubleDetector.clockReads via habitMoments) exists, but games 16–20 have no clocks.json yet, so the time point cannot be read on this board"
+  "claim": "speed up"
  },
  {
   "video": "358seoKegqA",
@@ -275,9 +269,7 @@
   "readFen": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 b - - 0 15",
   "student": "w",
   "computer": "habitMoments",
-  "claim": "(not built)",
-  "status": "depth-dependent",
-  "why": "needs the game clocks: the clock read (timeTroubleDetector.clockReads via habitMoments) exists, but games 16–20 have no clocks.json yet, so the time point cannot be read on this board"
+  "claim": "they answered at once"
  },
  {
   "video": "AtNlFBWBWPw",
@@ -288,9 +280,7 @@
   "readFen": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR b KQkq - 0 6",
   "student": "w",
   "computer": "habitMoments",
-  "claim": "(not built)",
-  "status": "depth-dependent",
-  "why": "needs the game clocks: the clock read (timeTroubleDetector.clockReads via habitMoments) exists, but games 16–20 have no clocks.json yet, so the time point cannot be read on this board"
+  "claim": "they play fast"
  },
  {
   "video": "AtNlFBWBWPw",
@@ -301,9 +291,7 @@
   "readFen": "rnbq1rk1/pp1n1pbp/2p3p1/3pP3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 1 11",
   "student": "w",
   "computer": "habitMoments",
-  "claim": "(not built)",
-  "status": "depth-dependent",
-  "why": "needs the game clocks: the clock read (timeTroubleDetector.clockReads via habitMoments) exists, but games 16–20 have no clocks.json yet, so the time point cannot be read on this board"
+  "claim": "time to think the consequences through"
  },
  {
   "video": "AtNlFBWBWPw",
@@ -314,9 +302,7 @@
   "readFen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 0 13",
   "student": "w",
   "computer": "habitMoments",
-  "claim": "(not built)",
-  "status": "depth-dependent",
-  "why": "needs the game clocks: the clock read (timeTroubleDetector.clockReads via habitMoments) exists, but games 16–20 have no clocks.json yet, so the time point cannot be read on this board"
+  "claim": "they are burning their clock"
  },
  {
   "video": "AtNlFBWBWPw",
@@ -327,9 +313,7 @@
   "readFen": "rn1q2k1/p4rbp/1p2b1p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R w - - 2 17",
   "student": "w",
   "computer": "habitMoments",
-  "claim": "(not built)",
-  "status": "depth-dependent",
-  "why": "needs the game clocks: the clock read (timeTroubleDetector.clockReads via habitMoments) exists, but games 16–20 have no clocks.json yet, so the time point cannot be read on this board"
+  "claim": "they are struggling"
  },
  {
   "video": "3nyxVHwDCTY",
@@ -340,7 +324,7 @@
   "student": "b",
   "computer": "habitMoments",
   "claim": "(not built)",
-  "status": "depth-dependent",
-  "why": "needs the game clocks: the clock read (timeTroubleDetector.clockReads via habitMoments) exists, but games 16–20 have no clocks.json yet, so the time point cannot be read on this board"
+  "status": "board-doubt",
+  "why": "no clock to read: a5 on this board is not a move of the game (clocks.json's game never reaches this ending; it is a review example), so no clock read can fire on it; the tip's time angle needs the student's own clock at a real move"
  }
 ]
