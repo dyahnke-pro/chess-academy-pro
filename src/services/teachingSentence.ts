@@ -3019,6 +3019,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'pawn-target': return { ...p, hitters: p.hitters.map((h) => ({ ...h, move: own(h.move) })) };
     case 'capture-target': return { ...p, capture: own(p.capture), recapture: opp(p.recapture) };
     case 'fianchetto-attack': return { ...p, close: ownN(p.close), develop: p.develop.map(own), trade: ownN(p.trade) };
+    case 'fianchetto-trade': return { ...p, trade: dotted(p.trade, p.tradeBy) };
     case 'storm-slow': return { ...p, piece: p.piece ? own(p.piece) : p.piece, storm: p.storm ? { ...p.storm, moves: p.storm.moves.map(own) } : null };
     case 'central-squares': return { ...p, moves: p.moves.map(own) };
     case 'majority-push': return { ...p, support: ownN(p.support), push: own(p.push) };
@@ -3092,6 +3093,13 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       if (p.hPawn) out.push(`The h-pawn goes ${p.hPawn.from === p.hPawn.to ? '' : `from ${p.hPawn.from} `}to ${p.hPawn.to} to hit ${their} pawn on ${p.hPawn.hits} and open the h-file.`);
       if (p.gPawn) out.push(`${Your} pawn on ${p.gPawn.support} backs a g-pawn push${p.gPawn.kicks ? `, and ${p.side === 'w' ? 'g5' : 'g4'} would kick ${their} knight off ${p.gPawn.kicks}` : ''}.`);
       return out.join(' ');
+    }
+    case 'fianchetto-trade': {
+      const colour = (p.bishop.charCodeAt(0) - 97 + Number(p.bishop[1])) % 2 === 1 ? 'dark' : 'light';
+      return rotateStem([
+        `Once ${their} bishop on ${p.bishop} is traded — ${p.trade} in the line — ${their} king on ${p.king} is a little weak: the ${colour} squares round it${p.squares.length ? `, ${andList(p.squares)},` : ''} have no bishop left to guard them.`,
+        `${p.trade} trades off ${their} bishop on ${p.bishop}, the fianchetto bishop that guards ${their} king on ${p.king}. Without it the ${colour} squares${p.squares.length ? ` ${andList(p.squares)}` : ''} round that king are weak.`,
+      ], stemKeyOf(key));
     }
     case 'central-squares':
       return `${Your} knight${p.moves.length > 1 ? 's have' : ' has'} a central square to go to: ${orList(p.moves)}, where no pawn of ${mine ? 'theirs' : 'yours'} hits ${p.moves.length > 1 ? 'them' : 'it'}. Put the pieces on central squares first.`;
@@ -4297,7 +4305,17 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       // The style is the curated line's: White's system against a defence is
       // said as the line against it, never as the defence itself.
       const named = m.against ? `${m.mine === false ? 'their' : m.mine ? 'your' : 'White\'s'} line against ${openingInWords(m.name)}` : `${m.mine === false ? 'their ' : m.mine ? 'your ' : ''}${openingInWords(m.name).replace(/^the /, m.mine == null ? 'the ' : '')}`;
-      return `This is ${named}, a${/^[aeiou]/.test(what) ? 'n' : ''} ${what} ${m.against ? 'one' : 'opening'}: ${gloss}.`;
+      const an = `a${/^[aeiou]/.test(what) ? 'n' : ''} ${what} ${m.against ? 'one' : 'opening'}`;
+      // An opening he characterizes carries its gist: what it gives and what
+      // it plays for. Said as the game's frame while the game is in it.
+      if (m.gist) {
+        const cap = named.charAt(0).toUpperCase() + named.slice(1);
+        return rotateStem([
+          `${m.made ? 'This is' : 'The game is still in'} ${named}, ${an}: ${m.gist}.`,
+          `${cap} is ${an} — ${m.gist}.`,
+        ], stemKeyOf(key));
+      }
+      return `${m.made ? 'This is' : 'The game is still in'} ${named}, ${an}: ${gloss}.`;
     }
     case 'out-of-book':
       return `${san} takes the game out of the book: ${m.games === 0 ? `none of the ${m.total} master games here played it` : `the master database follows none of its ${m.games} games past this move`}, so from now on both sides are on their own. After the game, look this position up in an opening explorer.`;
@@ -4329,6 +4347,15 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return rotateStem([
         `Their ${by} ${h.by.length === 1 ? 'hits' : 'hit'} your ${habitUnitWords(h.unit)}, but it stays guarded well enough${gave}: they cannot win it.${more} Ask whether a capture is really a threat before you react.`,
         `Before reacting, ask whether it is really a threat: their ${by} ${h.by.length === 1 ? 'eyes' : 'eye'} your ${habitUnitWords(h.unit)}, yet taking it wins them nothing${gave}.${more}`,
+      ], stemKeyOf(key));
+    }
+    case 'king-xray-flight': {
+      const whose = m.mine ? 'your' : 'their';
+      const theirs = m.mine ? 'their' : 'your';
+      const pc = (u: { piece: string }): string => PIECE_NAMES[u.piece as keyof typeof PIECE_NAMES];
+      return rotateStem([
+        `${whose.charAt(0).toUpperCase() + whose.slice(1)} king on ${m.king} already stands on a line with ${theirs} ${pc(m.again!)} on ${m.again!.square}, and ${m.flight} is no way out of it: there it would sit on the line of ${theirs} ${pc(m.slider)} on ${m.slider.square}, with pieces in between that can step aside.`,
+        `If ${whose} king steps from ${m.king} to ${m.flight}, it is x-rayed again — this time by ${theirs} ${pc(m.slider)} on ${m.slider.square}. A king on a line with a queen, rook or bishop is one moved piece away from a discovered check.`,
       ], stemKeyOf(key));
     }
     case 'undefended': {
