@@ -38,9 +38,9 @@ export type SituationLesson =
   /** A small, clean lead (one or two pawns, nothing else unequal): keep it simple. */
   | { id: 'pawn-up-simple'; leader: Color; pawns: number; ownPawns: number; theirPawns: number; undeveloped: PieceAt[] }
   /** A lead of a piece or more: convert by trading or by attack; the trailing side's pieces to trade off. */
-  | { id: 'far-ahead-convert'; leader: Color; lead: string; theirPieces: PieceAt[] }
+  | { id: 'far-ahead-convert'; leader: Color; lead: string; theirPieces: PieceAt[]; extraPiece: boolean }
   /** A lead of four points or more: giving a pawn back for something is fine; getting material back is the trailer's goal. */
-  | { id: 'far-ahead-give-back'; leader: Color; lead: string; pawnsAttacked: Square[] }
+  | { id: 'far-ahead-give-back'; leader: Color; lead: string; pawnsAttacked: Square[]; extraPiece: boolean }
   /** The side that moved threatens mate: it comes first, other threats need judgment. */
   | { id: 'mate-threat-first'; attacker: Color; piece: PieceAt; mateOn: Square[]; backer: PieceAt | null }
   /** The side that moved threatens mate in two: a check, and mate next move whatever the answer (-FRuD #145). */
@@ -132,7 +132,19 @@ export type SituationLesson =
   | { id: 'slow-setup'; owner: Color; centre: Square[]; idle: PieceAt[] }
   /** The move captures and the side to move has two pawn recaptures on that square, one toward the centre and one
    *  away that opens a file or frees a bishop: the toward-the-centre rule is not automatic (KwbA #23/#25). */
-  | { id: 'recapture-choice'; owner: Color; square: Square; toward: string; away: string; opensFile: string | null; frees: Square | null };
+  | { id: 'recapture-choice'; owner: Color; square: Square; toward: string; away: string; opensFile: string | null; frees: Square | null }
+  // ── games 31–34 (gaps-r7-lessons, Builder A, 2026-12-09) ──
+  /** In the opening (move ≤ 12, queens on) at most two pawns are left on the d- and e-files together: the centre
+   *  is open, every piece has to come out, and a slip is punished; the side with more minors at home is behind
+   *  (OE2p #7/#9/#10/#11/#12/#64). */
+  | { id: 'open-centre'; move: number; behind: Color | null; behindHome: PieceAt[] }
+  /** Two pieces of opposite sides that both slide along one line (a queen at least one of them) face each other
+   *  with exactly two units between, one of them a piece: a standoff that can turn tactical once the line opens
+   *  (OE2p #37/#38/#39, QVw8 #210). */
+  | { id: 'standoff'; a: PieceAt & { color: Color }; b: PieceAt & { color: Color }; between: Array<PieceAt & { color: Color }>; line: 'file' | 'rank' | 'diagonal' }
+  /** The mover's piece lands on a central square that an enemy pawn on the next file has already gone past, and
+   *  no enemy pawn can ever attack it again: the square a central pawn push left behind (OMpu #214). */
+  | { id: 'square-behind-push'; owner: Color; piece: PieceAt; pawn: Square };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
@@ -223,16 +235,21 @@ function materialLessons(fenBefore: string, san: string, c: Chess): SituationLes
     const undeveloped = pieces(c, leader).filter((p) => (p.piece === 'n' || p.piece === 'b') && MINOR_HOME[leader].includes(p.square));
     out.push({ id: 'pawn-up-simple', leader, pawns: pts, ownPawns: a.p, theirPawns: b.p, undeveloped });
   }
-  if (pts >= 3) {
-    const theirPieces = pieces(c, other(leader)).filter((p) => p.piece !== 'p' && p.piece !== 'k')
-      .sort((x, y) => MATERIAL_VALUE[y.piece] - MATERIAL_VALUE[x.piece]);
-    if (theirPieces.length) out.push({ id: 'far-ahead-convert', leader, lead: leadWords(c, leader, pts), theirPieces });
-  }
   // gaps-r6 (Nd2 #101/#134): a whole piece up (three points with a piece more) is as far ahead as four points.
   const pieceUp = a.n + a.b + a.r * 2 + a.q * 3 > b.n + b.b + b.r * 2 + b.q * 3;
-  if (pts >= 4 || (pts >= 3 && pieceUp)) {
+  // gaps-r7 (OE2p #81–#92, OMpu #269/#287): a whole minor piece more, queens and rooks even, for one pawn
+  // (two points on the count) is still the extra piece the conversion lessons are about.
+  const pieceForPawn = pts === 2 && a.q === b.q && a.r === b.r && a.n + a.b === b.n + b.b + 1 && b.p === a.p + 1;
+  const extraPiece = a.q === b.q && a.r === b.r && a.n + a.b > b.n + b.b;
+  const lead = pieceForPawn ? 'a piece (for a pawn)' : leadWords(c, leader, pts);
+  if (pts >= 3 || pieceForPawn) {
+    const theirPieces = pieces(c, other(leader)).filter((p) => p.piece !== 'p' && p.piece !== 'k')
+      .sort((x, y) => MATERIAL_VALUE[y.piece] - MATERIAL_VALUE[x.piece]);
+    if (theirPieces.length) out.push({ id: 'far-ahead-convert', leader, lead, theirPieces, extraPiece });
+  }
+  if (pts >= 4 || (pts >= 3 && pieceUp) || pieceForPawn) {
     const pawnsAttacked = pieces(c, leader).filter((p) => p.piece === 'p' && c.attackers(p.square, other(leader)).length > 0).map((p) => p.square);
-    out.push({ id: 'far-ahead-give-back', leader, lead: leadWords(c, leader, pts), pawnsAttacked });
+    out.push({ id: 'far-ahead-give-back', leader, lead, pawnsAttacked, extraPiece });
   }
   return out;
 }
@@ -1192,6 +1209,63 @@ function recaptureChoiceLesson(fenBefore: string, san: string, c: Chess): Situat
   return { id: 'recapture-choice', owner, square: m.to as Square, toward: toward.san, away: away.san, opensFile, frees };
 }
 
+/** The open centre in the opening: queens on, move ≤ 12, at most two pawns
+ *  left on the d- and e-files together; the side with more minors still at
+ *  home is the one behind. */
+function openCentreLesson(c: Chess): SituationLesson | null {
+  const move = Number(c.fen().split(' ')[5] ?? 99);
+  if (move > 12 || queensOff(c)) return null;
+  const centre = [...pieces(c, 'w'), ...pieces(c, 'b')].filter((p) => p.piece === 'p' && (p.square[0] === 'd' || p.square[0] === 'e'));
+  if (centre.length > 2) return null;
+  const home = (col: Color): PieceAt[] => pieces(c, col).filter((p) => (p.piece === 'n' || p.piece === 'b') && MINOR_HOME[col].includes(p.square));
+  const w = home('w'); const b = home('b');
+  const behind: Color | null = w.length > b.length ? 'w' : b.length > w.length ? 'b' : null;
+  return { id: 'open-centre', move, behind, behindHome: behind === 'w' ? w : behind === 'b' ? b : [] };
+}
+
+/** Two opposite pieces facing each other along a line both slide on, a queen
+ *  among them, with exactly two units between, at least one a piece. */
+function standoffLesson(c: Chess): SituationLesson | null {
+  const all = [...pieces(c, 'w').map((p) => ({ ...p, color: 'w' as Color })), ...pieces(c, 'b').map((p) => ({ ...p, color: 'b' as Color }))];
+  const slides = (pc: PieceSymbol, kind: 'file' | 'rank' | 'diagonal'): boolean => pc === 'q' || (pc === 'r' ? kind !== 'diagonal' : pc === 'b' ? kind === 'diagonal' : false);
+  for (const a of all) {
+    if (a.color !== 'w' || !['q', 'r', 'b'].includes(a.piece)) continue;
+    for (const b of all) {
+      if (b.color !== 'b' || !['q', 'r', 'b'].includes(b.piece)) continue;
+      if (a.piece !== 'q' && b.piece !== 'q') continue;
+      const kind = lineKind(a.square, b.square);
+      if (!kind || !slides(a.piece, kind) || !slides(b.piece, kind)) continue;
+      const df = Math.sign(fileOf(b.square) - fileOf(a.square)); const dr = Math.sign(rankOf(b.square) - rankOf(a.square));
+      const between: Array<PieceAt & { color: Color }> = [];
+      for (let f = fileOf(a.square) + df, r = rankOf(a.square) + dr; !(f === fileOf(b.square) && r === rankOf(b.square)); f += df, r += dr) {
+        const sq = squareOf(f, r); const p = sq ? c.get(sq) : undefined;
+        if (sq && p) between.push({ square: sq, piece: p.type, color: p.color });
+      }
+      if (between.length !== 2 || between.every((p) => p.piece === 'p')) continue;
+      return { id: 'standoff', a, b, between, line: kind };
+    }
+  }
+  return null;
+}
+
+/** The mover's knight or bishop lands on a c–f square that an enemy pawn on a
+ *  next file has already gone past, with no enemy pawn left that could ever
+ *  attack it: the hole a central pawn push leaves behind. */
+function squareBehindPushLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const m = new Chess(fenBefore).move(san);
+  if (!m || (m.piece !== 'n' && m.piece !== 'b')) return null;
+  const to = m.to as Square;
+  if (!'cdef'.includes(to[0])) return null;
+  const foe = other(m.color);
+  const fwd = (col: Color, sq: string): number => (col === 'w' ? rankOf(sq) : 7 - rankOf(sq));
+  const adj = pieces(c, foe).filter((p) => p.piece === 'p' && Math.abs(fileOf(p.square) - fileOf(to)) === 1);
+  // An enemy pawn attacks `to` from one rank behind it (its own view); it can still get there while it stands that far back or further.
+  if (adj.some((p) => fwd(foe, p.square) <= fwd(foe, to) - 1)) return null;
+  const past = adj.find((p) => 'cdef'.includes(p.square[0]) && fwd(foe, p.square) >= fwd(foe, to));
+  if (!past) return null;
+  return { id: 'square-behind-push', owner: m.color, piece: { square: to, piece: m.piece }, pawn: past.square };
+}
+
 /** Every lesson the board after `san` teaches, in table order. */
 export function situationLessons(fenBefore: string, san: string): SituationLesson[] {
   let c: Chess;
@@ -1240,6 +1314,9 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => queensOffEarlyLesson(c)));
   add(guard(() => slowSetupLesson(c)));
   add(guard(() => recaptureChoiceLesson(fenBefore, san, c)));
+  add(guard(() => openCentreLesson(c)));
+  add(guard(() => standoffLesson(c)));
+  add(guard(() => squareBehindPushLesson(fenBefore, san, c)));
   return out;
 }
 
@@ -1289,5 +1366,8 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'queens-off-early': return [];
     case 'slow-setup': return [...l.centre, ...l.idle.map((p) => p.square)];
     case 'recapture-choice': return [l.square, ...(l.frees ? [l.frees] : [])];
+    case 'open-centre': return l.behindHome.map((p) => p.square);
+    case 'standoff': return [l.a.square, ...l.between.map((p) => p.square), l.b.square];
+    case 'square-behind-push': return [l.piece.square, l.pawn];
   }
 }
