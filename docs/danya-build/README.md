@@ -640,6 +640,6 @@ An idea counts as BUILT in the ledger (`scripts/danya-gold/ledger.py`) only when
 2. **It says his whole idea.** A labeller reads that recorded sentence against his idea and marks it `full` (`audit-reports/danya-verify-*.json`). `partial` and `none` reopen it.
 3. **On the final code.** The proof file is rebuilt from scratch by the last fires run on the final merge; a computer changed after its proof is unproven until that run.
 4. **With the firing rules ON (after the fit).** The same rows run again with `DANYA_RAW_FIRING` unset; every idea must still fire on his board, and one that goes quiet is named.
-5. **And quiet elsewhere.** The rules-on run measures how often each computer speaks on all the other bench boards; a computer that says its idea everywhere is not done.
+5. **Noise is dialed in later, not a build gate** (David 2026-12-09: "noise, we will dial in as we get through the ~400"). The rules-on run still records how often each computer speaks on the other boards, so the fits have the numbers, but a noisy computer is not reopened for it.
 
-Until 4 and 5 run (after the fit), "built" means 1–3. A wrong board, a "not built" row and a word-grader "match" are never closed by themselves: a wrong board stays open until re-boarded, a not-built row stays open, and a match stays open until labelled.
+Until 4 runs (after the fit), "built" means 1–3. A wrong board, a "not built" row and a word-grader "match" are never closed by themselves: a wrong board stays open until re-boarded, a not-built row stays open, and a match stays open until labelled.
