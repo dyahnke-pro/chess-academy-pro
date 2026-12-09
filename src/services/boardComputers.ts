@@ -3650,7 +3650,10 @@ export const BOARD_COMPUTERS = {
         const seat = studentToMove ? 'student' as const : 'opponent' as const;
         const text = renderPracticalRead({ ...pr, seat });
         const key = `practical:${pr.shape}:${pr.bestSan}`;
-        return fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [], stakes: pr.naturalCostCp !== null ? costStakes(pr.naturalCostCp) : null,
+        // The square of the one move it names (Qd5, DqBi#207): a claim about THAT
+        // move, never every choice on the board.
+        const at = (() => { try { return [moveTo(fen, pr.bestSan)].filter((x): x is string => !!x); } catch { return []; } })();
+        return fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: at, stakes: pr.naturalCostCp !== null ? costStakes(pr.naturalCostCp) : null,
           seat, namesStudentMove: false, thread: LOCAL_THREAD, fen });
       })() : null;
       const count = ((): CoachFact | null => {

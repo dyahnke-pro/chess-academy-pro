@@ -414,24 +414,24 @@
     "id": "DqBi8Zt412s#176",
     "idea": "He asks why not Qa3, and then considers Qh3 instead.",
     "fen": "r1b1k1nr/ppppqpQp/6n1/8/1b2PP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 7",
-    "san": "Qxe4+",
+    "san": "Qa3",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "neither queen reaches a3 or h3 on its board (White Qg7, Black Qe4)"
+    "computer": "evalWords",
+    "claim": "Qa3 is a blunder",
+    "readFen": "r1b1k1nr/pp1p1p1p/2p3n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 0 10",
+    "note": "Re-boarded (danya-work-reboarded): board after 9...c6 (game 10.Nf3): Stockfish d14 10.Qa3 +0.08 and 10.Qh3 0.00, both far worse than 10.Nf3 +2.73"
   },
   {
     "video": "DqBi8Zt412s",
     "id": "DqBi8Zt412s#187",
     "idea": "Ne7 would have prepared quick castling, which was the better move.",
     "fen": "r1b1k2r/ppppnp1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 1 10",
-    "san": "Qxc7",
+    "san": "N8e7",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "off-board: Black's knight already stands on e7 on its board"
+    "computer": "moveIntent",
+    "claim": "clears the way to castle",
+    "readFen": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+    "note": "Re-boarded (danya-work-reboarded): board after 9.Qxc3 (game 9...c6): 9...Ne7 (g8 knight) prepares castling, Stockfish d14 -0.56 for Black vs 9...c6 -2.55 - the better move"
   },
   {
     "video": "DqBi8Zt412s",
@@ -450,12 +450,12 @@
     "id": "DqBi8Zt412s#207",
     "idea": "Qd5 and Re1 check may be Black's most resilient option.",
     "fen": "r3k1nr/pp2qp1p/2p1b1n1/8/3Q1P2/3B1N2/PPP3PP/R1BKR3 b kq - 0 14",
-    "san": "Nh6",
+    "san": "Qd5",
     "student": "w",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "off-board: White's rook already stands on e1 and Black's queen on e7 has no ...Qd5 with Re1+ to come as described"
+    "computer": "readCriticalMoment",
+    "claim": "only Qd5 holds",
+    "readFen": "r1b1k1nr/pp3p1p/2p3n1/2Q5/3pqP2/3B1N2/PPP3PP/R1BK3R b kq - 1 12",
+    "note": "Re-boarded (danya-work-reboarded): board after 12.Qc5: 12...Qd5 13.Re1+ is what happened; Stockfish d14 12...Qd5 -3.65 is Black's best (12...Qe7 -4.37)"
   },
   {
     "video": "Mre1JH64oWs",
@@ -474,12 +474,12 @@
     "id": "Mre1JH64oWs#105",
     "idea": "Nxb3 is too early.",
     "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
-    "san": "Nb3",
+    "san": "Nxb3",
     "student": "b",
-    "computer": "(not built)",
-    "claim": "(not built)",
-    "status": "board-doubt",
-    "why": "nothing stands on b3, so Nxb3 is not a move on its board (Nb3 is the quiet knight move)"
+    "computer": "evalWords",
+    "claim": "…Nxb3 is where the game turned",
+    "readFen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/3P3P/PP2P3/1BPNQPB1/R3K1NR b KQ - 0 13",
+    "note": "Re-boarded (danya-work-reboarded): first board where ...Nxb3 exists (after 13.d4, knight on c5): Stockfish d14 13...Nxb3 -1.60 for Black vs 13...exd4 +2.51 - too early"
   },
   {
     "video": "91lZ8sfu-XU",
