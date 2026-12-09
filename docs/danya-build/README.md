@@ -618,3 +618,16 @@ Skipped as games 21–25: -B2wrOqn5sQ (commentary on other players' game — no 
   Reads dirs: 1–5 `danya-build-benchmark`, 6–10 `-r2` (NOT -next: it has seats only), 11–15 `-r3`, 16–20 `-r4`.
 - Never launch 3 builders while 2 grading shards and a fires run share the 4 CPUs / 8 GB: the grading workers time
   out at startup (vitest-pool) and the compile is OOM-killed. Builders start once a round's gap lists exist.
+
+## Linking two computers (David 2026-12-09: "linking is best when it's called for")
+
+Some of his ideas are two different calculations said as one (the try computer finds "if …g5, the bishop falls", the eval computer says "White is clearly better"). A LINK joins the two facts into one before the decider sees them. Code: `src/services/factLinks.ts` (`FACT_LINKS`, `linkFacts`, wired at the end of `moveThoughtFacts`; worded by `teachingSentence.renderLinked`). The rules every builder follows:
+
+1. **Link only two DIFFERENT calculations made by two DIFFERENT computers.** If the missing half is the same calculation, finish that computer instead — a link must never hide an unfinished computer.
+2. **One computer, one job.** Never add a second, different calculation to a computer to close an idea (the eval-words computer is already carrying too many jobs). Build the second computer and link it.
+3. **Exactly two facts per link.** No chains, no fact in two links; the first matching row wins.
+4. **Every link needs an anchor on the board:** a shared square, or the same move. No anchor, no link. When only one half fires, it stands alone as before — a link never forces a pairing.
+5. **Each half must be true and sayable alone.** A link never makes a wrong half right.
+6. **Links live only in `FACT_LINKS`,** each row naming the gold ideas it was made for and why. No other file joins facts.
+7. **The joined fact is ONE idea everywhere:** it keeps the lead's computer, carries both halves' claims plus `link:<id>`; the fires row names the lead computer and a claim from the joined text; the labeller verifies the joined sentence; at the fit the link gets its own firing rule and fires both halves or neither — never one half.
+8. **A link is used only where the labeller's note says the other half is already said by another computer on that board.**
