@@ -31,11 +31,12 @@ export function rookBlocksPasser(fenBefore: string, san: string): RookBlocksPass
     for (let k = 1; k <= 8; k += 1) {
       const rr = p.color === 'w' ? r + k : r - k;
       if (rr < 1 || rr > 8) break;
-      const q = c.get(`${p.square[0]}${rr}` as Square);
+      const at = `${p.square[0]}${rr}`;
+      const q = c.get(at as Square);
       if (!q) continue;
       if (q.type === 'r' && q.color === p.color) {
-        const newly = m.piece === 'r' && m.to === q.square && m.color === p.color;
-        if (newly || toMove === p.color) return { side: p.color, rook: q.square, pawn: p.square, newly };
+        const newly = m.piece === 'r' && m.to === at && m.color === p.color;
+        if (newly || toMove === p.color) return { side: p.color, rook: at, pawn: p.square, newly };
       }
       break;
     }
