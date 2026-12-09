@@ -39,6 +39,7 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
         elif i in blabels:
             lab = blabels[i]
             if lab == 'none': c['OPEN board'] += 1; opn.append(i)
+            elif lab.startswith('partial:'): c['OPEN board (partly said: strengthen)'] += 1; opn.append(i)
             elif lab in ('board-doubt', 'not-chess'): c['label:' + lab] += 1
             else: c['said (labelled)'] += 1
         elif g in ('exact', 'match'): c[g] += 1
