@@ -157,7 +157,7 @@ export function famousTrapLine(i: { trap: FamousTrap; slipBy: FactSeat; before?:
  *  3. a famous slip is one move away: after a legal reply (the masters'
  *     roads first), the board holds one for the side then to move.
  *  `student` is the student's seat. Null when no famous trap is near. */
-export function famousTrapRead(i: { fenBefore: string; san: string; mover: 'w' | 'b'; student: 'w' | 'b'; roads?: readonly string[] }): { text: string; squares: string[]; slipPlayed: boolean } | null {
+export function famousTrapRead(i: { fenBefore: string; san: string; mover: 'w' | 'b'; student: 'w' | 'b'; roads?: readonly string[]; roadsAt?: (fen: string) => readonly string[] }): { text: string; squares: string[]; slipPlayed: boolean } | null {
   const seat = (slipper: 'w' | 'b'): FactSeat => (slipper === i.student ? 'student' : 'opponent');
   let after: Chess;
   let move;
@@ -170,6 +170,13 @@ export function famousTrapRead(i: { fenBefore: string; san: string; mover: 'w' |
     if (m.from !== move.from || m.to !== move.to) continue;
     const r = famousTrapLine({ trap: t, slipBy: seat(t.by), played: true });
     if (r) return { ...r, slipPlayed: true };
+  }
+  // 1b. STEERED CLEAR (work-b29, QJ3Y #124/#127): the board the move was
+  // played from holds the mover's famous slip, and the move is another one.
+  for (const t of famousTrapsAt(i.fenBefore)) {
+    if (t.by !== move.color) continue;
+    const r = famousTrapLine({ trap: t, slipBy: seat(t.by) });
+    if (r) return { text: `${said(move.san, move.color)} steers clear of ${famousTrapName(t.name)}, the line most players reach here. ${r.text}`, squares: r.squares, slipPlayed: false };
   }
   // 2. On offer on this board.
   for (const t of famousTrapsAt(after.fen())) {
@@ -187,6 +194,29 @@ export function famousTrapRead(i: { fenBefore: string; san: string; mover: 'w' |
       const r = famousTrapLine({ trap: t, slipBy: seat(t.by), before: { san: m.san, color: m.color } });
       if (r) return { ...r, slipPlayed: false };
     }
+  }
+  // 4. A ROAD AWAY (work-b29, QJ3Y #1: "the Fried Liver is an option here"):
+  // two or three moves down the masters' roads (their top two at each
+  // board), a board that holds a famous slip — named as where the road goes.
+  if (i.roadsAt) {
+    const walk = (fen: string, path: Array<{ san: string; color: 'w' | 'b' }>): { text: string; squares: string[] } | null => {
+      for (const t of famousTrapsAt(fen)) {
+        if (path.length < 2) continue;
+        const name = famousTrapName(t.name);
+        const way = path.map((p) => said(p.san, p.color)).join(' ');
+        return { text: `${way} is the road to ${name}: then ${said(t.slip, t.by)} walks into ${t.punish[0] ? said(t.punish[0], t.by === 'w' ? 'b' : 'w') : 'it'}.`, squares: [] };
+      }
+      if (path.length >= 3) return null;
+      for (const s2 of (i.roadsAt!(fen) ?? []).slice(0, 2)) {
+        const b = new Chess(fen); let m;
+        try { m = b.move(s2); } catch { continue; }
+        const r = walk(b.fen(), [...path, { san: m.san, color: m.color }]);
+        if (r) return r;
+      }
+      return null;
+    };
+    const r = walk(after.fen(), []);
+    if (r) return { ...r, slipPlayed: false };
   }
   return null;
 }

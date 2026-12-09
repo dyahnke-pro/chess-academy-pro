@@ -224,7 +224,7 @@ export const FIRING: Record<ComputerName, Firing> = {
   kingFromCentre: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   keptHome: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   kingSquares: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
-  knownSlip: { family: 'tactical', constraint: 'family-only (its builder states the condition)' },
+  knownSlip: { family: 'tactical', constraint: 'family-only (its builder states the condition) Famous traps by name (work-b29), on the board a move reached when the club index holds nothing: the move steered clear of the mover\'s famous slip on the board it was played from, or a famous slip two to three moves down the masters\' top two roads.' },
   ifTheyPlay: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   baitBranch: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   temptingRefuted: { family: 'tactical', constraint: 'family-only (its builder states the condition)' },

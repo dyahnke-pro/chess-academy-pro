@@ -1926,7 +1926,7 @@ export function knownSlipReads(r: { fenBefore: string; fenAfter: string; san: st
   const told = r.told;
   const played = r.graded?.sound ? [] : readBoardAll('knownSlip', { fen: r.fenBefore, gems: knownSlipsAt(r.index, r.fenBefore), played: r.san, student: r.student, verdictPunish: r.graded?.punish ?? null, saidNext: null, told });
   if (played.length > 0) return played;
-  return readBoardAll('trapAhead', { fen: r.fenAfter, gems: knownSlipsAt(r.index, r.fenAfter), played: r.next, student: r.student, verdictPunish: null, saidNext: r.graded?.nextAlt ?? null, told });
+  return readBoardAll('trapAhead', { fen: r.fenAfter, gems: knownSlipsAt(r.index, r.fenAfter), played: r.next, student: r.student, verdictPunish: null, saidNext: r.graded?.nextAlt ?? null, told, famousFrom: { fenBefore: r.fenBefore, san: r.san } });
 }
 
 function sideOf(fen: string): 'w' | 'b' {

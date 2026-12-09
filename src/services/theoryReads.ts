@@ -435,7 +435,7 @@ export function trapRead(i: { fenBefore: string; san: string; mover: Color; slip
   };
   // F. A FAMOUS TRAP, by name (`famousTrapRead`): the slip played, on offer
   // here, or one move away — always named, saying what the engine says it wins.
-  const famous = famousTrapRead({ fenBefore: i.fenBefore, san: i.san, mover: i.mover, student: i.mover, roads: roadsAfter(i.fenBefore, i.san, i.movesAt) });
+  const famous = famousTrapRead({ fenBefore: i.fenBefore, san: i.san, mover: i.mover, student: i.mover, roads: roadsAfter(i.fenBefore, i.san, i.movesAt), roadsAt: (f) => (i.movesAt(f) ?? []).map((m) => m.san) });
   if (famous) return famous;
   // 0. The move itself leaves a piece hanging: a piece of the mover's that the
   // other side wins by the exchange count (a minor piece's worth or more), and

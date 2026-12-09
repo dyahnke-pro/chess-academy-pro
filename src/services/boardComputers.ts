@@ -89,6 +89,7 @@ import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
 import { planOf } from './planOf';
 import { masterMovesCachedSync } from './masterPlayLookup';
+import { famousTrapRead } from './famousTraps';
 import { compensation } from './compensation';
 import { openingTheoryFacts, lineTrendFact, heavyTheoryFacts, soundMasterRoads, soundRoadsText } from './openingTheory';
 import { moveStops } from './moveStops';
@@ -821,7 +822,9 @@ export interface BoardContexts {
   knownSlip: Omit<KnownSlipContext, 'on'>;
   /** The same index's slip at the board a move REACHED, when the game went
    *  another way: the trap or mistake named before it could land. */
-  trapAhead: Omit<KnownSlipContext, 'on'>;
+  /** `famousFrom` (work-b29): the move that reached the board, for the famous
+   *  traps by name — steered clear of, or the road to one a few master moves on. */
+  trapAhead: Omit<KnownSlipContext, 'on'> & { famousFrom?: { fenBefore: string; san: string } | null };
   /** THE REPLY TREE after a move (`fen`: the board after it, the replier to
    *  move): the replies likely at `rating` (the human model) and the engine's
    *  best, each with the mover's answer from ONE read of every legal reply
@@ -4206,7 +4209,21 @@ export const BOARD_COMPUTERS = {
     // The index's slip at the board a move reached, the game having gone
     // another way: "a known trap here: x% of club players play X, and …" —
     // a trap named before it lands, both seats.
-    read: (ctx, fact) => safe(() => knownSlipFact(knownSlip({ ...ctx, on: 'reached' }), ctx.fen, fact)),
+    read: (ctx, fact) => safe(() => {
+      const own = knownSlipFact(knownSlip({ ...ctx, on: 'reached' }), ctx.fen, fact);
+      if (own || !ctx.famousFrom) return own;
+      // A FAMOUS TRAP BY NAME (work-b29, QJ3Y #1/#124/#127): the club index
+      // holds nothing here; the famous lines do — the one the move steered
+      // clear of, or the road to one down the masters' moves.
+      const ff = ctx.famousFrom;
+      const mover = ff.fenBefore.split(' ')[1] === 'b' ? 'b' : 'w';
+      const roadsAt = (f: string): string[] => (masterMovesCachedSync(f) ?? []).map((m) => m.san);
+      const r = famousTrapRead({ fenBefore: ff.fenBefore, san: ff.san, mover, student: ctx.student, roads: roadsAt(ctx.fen), roadsAt });
+      if (!r || r.slipPlayed) return null;
+      const key = `famous-trap:${ctx.fen.split(' ')[0]}`;
+      return fact({ key, claims: [key], text: r.text, proof: NO_PROOF.description, squares: r.squares, stakes: null, seat: 'student',
+        namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen, role: 'teach' });
+    }),
     computer: 'knownSlip',
     kind: 'trap-ahead',
     phase: ANY,
