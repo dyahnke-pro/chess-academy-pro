@@ -5309,6 +5309,13 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       `${Poss(l.owner)} rook on ${l.rook} stands beside the passed pawn on ${l.pawn}, not in front of it: on ${l.front} it would block the pawn${l.front === l.queening ? ' on its queening square' : `'s road to ${l.queening}`}. That is the technique for promoting a passed pawn.`,
       `Beside the passed pawn, not in front of it: ${poss(l.owner)} rook on ${l.rook} backs the pawn on ${l.pawn} toward ${l.queening} without standing on ${l.front}. It is the technique for promoting a passed pawn.`,
     ], k);
+    case 'rook-behind-passer': {
+      const q = l.stacked.length ? `, with ${poss(l.owner)} queen on ${andList([...l.stacked])} in front of it,` : '';
+      return rotateStem([
+        `${Poss(l.owner)} rook on ${l.rook}${q} stands behind the passed pawn on ${l.pawn}: the endgame setup, where every push toward ${l.queening} stays backed. Now the pawn runs.`,
+        `Rook behind the passed pawn, as in an endgame: ${poss(l.owner)} rook on ${l.rook}${q} backs the pawn on ${l.pawn} all the way to ${l.queening}, so the plan is simply to push it.`,
+      ], k);
+    }
     case 'queen-trade': {
       const core = l.passers.length
         ? `${poss(l.owner)} passed ${l.passers.length === 1 ? 'pawn' : 'pawns'} on ${andList([...l.passers])} ${l.passers.length === 1 ? 'is' : 'are'} far harder to stop`

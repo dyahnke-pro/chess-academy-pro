@@ -68,6 +68,8 @@ export type SituationLesson =
   | { id: 'endgame-king'; owner: Color; king: Square; toward: Square; checker: PieceAt | null; from: Square | null }
   /** An advanced passed pawn with its own rook beside it (next file, within a rank), not in front of it. */
   | { id: 'rook-beside-passer'; owner: Color; rook: Square; pawn: Square; front: Square; queening: Square }
+  /** An advanced passed pawn with its own rook behind it on its file (own queen or rook may stand between), on a board that is no pure rook ending: Tarrasch's rule, then push. */
+  | { id: 'rook-behind-passer'; owner: Color; rook: Square; pawn: Square; queening: Square; stacked: Square[] }
   /** The queens come off (or one is offered, defended, to the other): a trade as a weapon, with what it serves. */
   | { id: 'queen-trade'; owner: Color; how: 'offer' | 'done'; square: Square; passers: Square[]; lead: number }
   /** A king castled on the g-file with no f-pawn, enemy pawn or heavy piece on the h-file: sacrifices there rarely work. */
@@ -548,6 +550,42 @@ function rookBesidePasserLesson(c: Chess): SituationLesson | null {
   return null;
 }
 
+// Builder b2, r5 (his "the rook behind the pawn, as in an endgame, is the
+// setup; then push", INCk#145): a passed pawn on its fifth rank or further
+// with its own rook behind it on its file, nothing between them but its own
+// queen or rook (a battery behind the pawn). The pure rook ending is the
+// endgame technique's own (endgameTechnique.detectRookBehindPasser), so a
+// board of kings, rooks and pawns only is left to it.
+function rookBehindPasserLesson(c: Chess): SituationLesson | null {
+  const fen = c.fen();
+  const all = [...pieces(c, 'w').map((p) => ({ ...p, color: 'w' as Color })), ...pieces(c, 'b').map((p) => ({ ...p, color: 'b' as Color }))];
+  if (all.every((p) => p.piece === 'k' || p.piece === 'r' || p.piece === 'p')) return null;
+  for (const owner of ['w', 'b'] as const) {
+    const fwd = owner === 'w' ? 1 : -1;
+    for (const pawn of pieces(c, owner).filter((p) => p.piece === 'p')) {
+      const rel = owner === 'w' ? rankOf(pawn.square) : 7 - rankOf(pawn.square);
+      if (rel < 4 || !isPassedPawnAt(fen, pawn.square, owner)) continue;
+      const f = fileOf(pawn.square);
+      const stacked: Square[] = [];
+      for (let r = rankOf(pawn.square) - fwd; r >= 0 && r <= 7; r -= fwd) {
+        const s = squareOf(f, r);
+        if (!s) break;
+        const u = all.find((p) => p.square === s);
+        if (!u) continue;
+        if (u.color !== owner) break;
+        if (u.piece === 'r') {
+          const queening = squareOf(f, owner === 'w' ? 7 : 0);
+          if (!queening) break;
+          return { id: 'rook-behind-passer', owner, rook: u.square, pawn: pawn.square, queening, stacked };
+        }
+        if (u.piece === 'q') { stacked.push(u.square); continue; }
+        break;
+      }
+    }
+  }
+  return null;
+}
+
 function queenTradeLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
   const m = new Chess(fenBefore).move(san);
   if (!m) return null;
@@ -938,6 +976,7 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => rookSeventhLesson(c)));
   add(guard(() => endgameKingLesson(c, fenBefore, san)));
   add(guard(() => rookBesidePasserLesson(c)));
+  add(guard(() => rookBehindPasserLesson(c)));
   add(guard(() => queenTradeLesson(fenBefore, san, c)));
   add(guard(() => fPawnGoneLesson(c)));
   add(guard(() => checkEscapeLesson(fenBefore, san, c, mover)));
@@ -978,6 +1017,7 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'endgame-king': return [...(l.from ? [l.from] : []), l.king, ...(l.toward !== l.king ? [l.toward] : []), ...(l.checker ? [l.checker.square] : [])];
     case 'queen-vs-pawn': return [l.pawn, ...l.movers];
     case 'rook-beside-passer': return [l.rook, l.pawn, l.front, l.queening];
+    case 'rook-behind-passer': return [l.rook, ...l.stacked, l.pawn, l.queening];
     case 'queen-trade': return [l.square, ...l.passers];
     case 'f-pawn-gone': return [l.king, l.escape, ...l.hFile.map((p) => p.square)];
     case 'check-escape': return [l.checker.square, l.king, ...l.escapes, ...l.other.escapes];
