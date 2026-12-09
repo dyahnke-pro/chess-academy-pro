@@ -200,7 +200,7 @@
     "student": "w",
     "readFen": "3b2k1/1pnB1ppp/rN6/p1B1P3/8/P7/1P4PP/3R2K1 w - - 7 27",
     "san": "Bb5",
-    "computer": "buildReviewMoveBriefing",
+    "computer": "buildReviewMoveTeachingFact",
     "claim": "Your bishop trains on their rook on a6, worth more than the bishop, so it has to move or be guarded",
     "note": "Re-boarded (danya-work-reboarded): after 26...Ra6 (ply 52) White played 27.Bb5 (ply 53) hitting the rook on a6: Stockfish d14 +6.44"
   },
