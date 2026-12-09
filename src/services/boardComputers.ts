@@ -83,7 +83,7 @@ import { costStakes } from './factStakes';
 import { whyNotMove, whyNotName } from './whyNotMove';
 import { tryLines } from './tryLines';
 import { dotted } from '../utils/sanMark';
-import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing, renderLoadedGuard, renderCastleByHandStanding, renderPawnLeftHoles, renderLeverShut } from './teachingSentence';
+import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing, renderLoadedGuard, renderCastleByHandStanding, renderPawnLeftHoles, renderLeverShut, renderPawnPassedHole } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
@@ -164,7 +164,7 @@ import { nameEndgamePhase } from './reviewMoveTeaching';
 import { passedPawnPush, findTrappedPiece } from './reviewTeachingPoints';
 import { passThreat, passThreatSentence } from './passThreat';
 import { enemyKingStuckInCenter, sacrificeCompensation, describeSacBreaksKingShield } from './reviewSacrifice';
-import { findMinorityAttack, findColorComplexWeakness, findPawnLeftHoles, findXrays, findKnightReroute, findRookLift, findFianchetto, findBlockades } from './positionReadingService';
+import { findMinorityAttack, findColorComplexWeakness, findPawnLeftHoles, findPawnPassedHoles, findXrays, findKnightReroute, findRookLift, findFianchetto, findBlockades } from './positionReadingService';
 import { planRaceClause, planRaceProof, pawnSquareTaken, pawnSquareRaceProof } from './planRace';
 import { pieceWish } from './pieceWish';
 import { theirMoveCost } from './theirMoveCost';
@@ -6882,6 +6882,16 @@ export const BOARD_COMPUTERS = {
         if (all.some((cc) => cc.side === h.side && cc.complex === h.complex)) continue;
         const text = renderPawnLeftHoles(h, student, stemKeyOf(`${fen}|pawn-holes|${h.file}`));
         out.push(fact({ key: `complex:${h.side}:${h.complex}`, claims: [`complex:${h.side}:${h.complex}`], text, proof: squaresProof(text, h.squares) ?? NO_PROOF.description, squares: [...h.squares, ...(h.bishop ? [h.bishop] : []), ...(h.fix ? [h.fix.from, ...h.fix.route] : [])], stakes: null,
+          seat: h.side === student ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      // The square a pawn went past, its colour with no bishop of that side
+      // (`findPawnPassedHoles`, gaps-r7): the same claim of that side's
+      // complex when nothing above said it.
+      for (const h of findPawnPassedHoles(fen)) {
+        const claim = `complex:${h.side}:${h.complex}`;
+        if (out.some((f) => f.claims.includes(claim))) continue;
+        const text = renderPawnPassedHole(h, student, stemKeyOf(`${fen}|passed-hole|${h.square}`));
+        out.push(fact({ key: claim, claims: [claim], text, proof: squaresProof(text, [h.square]) ?? NO_PROOF.description, squares: [h.pawn, h.square], stakes: null,
           seat: h.side === student ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
       return out.length ? out : null;

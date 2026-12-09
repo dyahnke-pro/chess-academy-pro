@@ -5896,6 +5896,19 @@ export function renderPawnLeftHoles(h: { side: 'w' | 'b'; file: string; home: st
   ], stem);
 }
 
+/** THE SQUARE A PAWN WENT PAST (`findPawnPassedHoles`, gaps-r7 QVw8 #261/#262). */
+export function renderPawnPassedHole(h: { side: 'w' | 'b'; pawn: string; square: string; complex: 'light' | 'dark'; by: 'knight' | 'bishop' }, student: 'w' | 'b', stem: number): string {
+  const mine = h.side === student;
+  const Owner = mine ? 'Your' : 'Their';
+  const owner = mine ? 'your' : 'their';
+  const other = mine ? 'their' : 'your';
+  const minor = h.by === 'knight' ? `${other} knight` : `${other} bishop`;
+  return rotateStem([
+    `${Owner} pawn on ${h.pawn} has gone past ${h.square}, so no pawn of ${mine ? 'yours' : 'theirs'} covers it any more, and with no ${h.complex}-squared bishop ${owner} ${h.complex} squares are weak: ${minor} can settle on ${h.square}.`,
+    `With ${owner} pawn on ${h.pawn} pushed past it, ${h.square} has lost its pawn guard for good. ${Owner} ${h.complex} squares are weakened, and ${h.square} is a square for ${minor}.`,
+  ], stem);
+}
+
 /** THE LEVER THAT IS SHUT (`breakReady.leversShut`): the two-square push
  *  lands where the two pawns it would strike both cover it. */
 export function renderLeverShut(l: { side: 'w' | 'b'; pawn: string; square: string; by: readonly string[] }, student: 'w' | 'b', stem: number): string {
