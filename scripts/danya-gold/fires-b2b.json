@@ -663,5 +663,27 @@
   "student": "w",
   "why": "A remark that he explains a choice; the idea states no reason, so there is no claim to compute. On this board Review says …Ke8 walks into b8=Q+, forking the king on e8 and the rook on b3 (…Kc7 keeps the rook).",
   "video": "358seoKegqA"
+ },
+ {
+  "id": "3XUh57mV8a8#6",
+  "round": "r4",
+  "idea": "The d4 push makes this the Four Knights Scotch.",
+  "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+  "san": "d4",
+  "student": "b",
+  "computer": "openingEquivalence",
+  "claim": "It transposes into the Four Knights Game: Scotch Variation",
+  "video": "3XUh57mV8a8"
+ },
+ {
+  "id": "3XUh57mV8a8#111",
+  "round": "r4",
+  "idea": "Now Black goes d5.",
+  "fen": "8/p1p2p2/2pp3p/4k3/6K1/2P3P1/PP3P2/8 b - - 4 28",
+  "san": "d5",
+  "student": "b",
+  "computer": "replyPushStopped",
+  "claim": "Your …d5 is there to stop c4",
+  "video": "3XUh57mV8a8"
  }
 ]
