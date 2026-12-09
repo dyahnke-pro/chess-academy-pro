@@ -377,10 +377,10 @@ import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefi
 import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab } from './evalWords';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
-import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
+import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { habitMoments, habitRoundFourSquares } from './habitMoments';
 import { renderHabitMoment } from './teachingSentence';
-import { renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget } from './teachingSentence';
+import { renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget } from './teachingSentence';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
 import { BOOK_JOB_IDEA, FUNDAMENTAL_IDEA } from './ideaKind';
 import { computeMoveFundamentals } from './moveFundamentals';
@@ -1988,10 +1988,10 @@ const timesWord = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' :
 /** The idea each purpose states, in the ONE vocabulary, and its weight. */
 const PURPOSE_IDEA: Record<PurposeIdea['kind'], IdeaKind> = {
   room: 'prepare', heads: 'route', lineUp: 'diagonal', unpin: 'unpin', queenOut: 'develop', pressure: 'pressure',
-  twoThreats: 'threat', kickSafe: 'prevent', handover: 'guard', kingOffLine: 'prevent', otherRecapture: 'choice', keepsGuard: 'guard', aimsKing: 'diagonal', clearsLine: 'diagonal', wrongWing: 'king-safety', takesRetreat: 'choice', guardsRookFile: 'file', tradesRouter: 'prevent', closeButWeakens: 'weakness', releasesTension: 'tempo',
+  twoThreats: 'threat', kickSafe: 'prevent', handover: 'guard', kingOffLine: 'prevent', otherRecapture: 'choice', keepsGuard: 'guard', aimsKing: 'diagonal', clearsLine: 'diagonal', wrongWing: 'king-safety', takesRetreat: 'choice', guardsRookFile: 'file', tradesRouter: 'prevent', closeButWeakens: 'weakness', releasesTension: 'tempo', backsGuard: 'guard',
 };
 const PURPOSE_WEIGHT: Record<PurposeIdea['kind'], number> = {
-  room: 58, heads: 54, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52, aimsKing: 54, clearsLine: 52, wrongWing: 56, takesRetreat: 50, guardsRookFile: 50, tradesRouter: 52, closeButWeakens: 48, releasesTension: 50,
+  room: 58, heads: 54, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52, aimsKing: 54, clearsLine: 52, wrongWing: 56, takesRetreat: 50, guardsRookFile: 50, tradesRouter: 52, closeButWeakens: 48, releasesTension: 50, backsGuard: 50,
 };
 
 export const BOARD_COMPUTERS = {
@@ -7650,6 +7650,8 @@ export const BOARD_COMPUTERS = {
       };
       for (const q of sr.board?.adrift ?? []) boardFact('judgement', 'pressure', 50, renderQueenAdrift({ mine: q.side === student, queen: q.queen, safe: q.safe }), [q.queen, ...q.safe], `queen-adrift:${q.queen}`, q.side === student);
       for (const ks of sr.board?.stuck ?? []) boardFact('king', 'king-safety', 52, renderKingStuck({ mine: ks.side === student, king: ks.king, home: ks.home, pieces: ks.home.map(typeAt), blocksCastle: ks.blocksCastle }), [ks.king, ...ks.home], `king-stuck:${ks.king}:${ks.home.join(',')}`, ks.side === student);
+      for (const op of sr.board?.outpost ?? []) boardFact('judgement', 'outpost', 48, renderOutpostWatch({ mine: op.side === student, knight: op.knight, square: op.square, pawn: op.pawn, watcher: op.watcher }, `${key}|outpost:${op.square}`), [op.knight, op.square, op.pawn, ...(op.watcher ? [op.watcher.square] : [])], `outpost-watch:${op.knight}${op.square}`, op.side === student);
+      for (const cs of sr.board?.shorn ?? []) boardFact('king', 'king-safety', 46, renderCastleShorn({ mine: cs.side === student, king: cs.king, castleTo: cs.castleTo }, `${key}|shorn`), [cs.king, cs.castleTo, `f${cs.castleTo[1]}`], `castle-shorn:${cs.king}`, cs.side === student);
       for (const pc of sr.board?.clamp ?? []) boardFact('judgement', 'space', 46, renderPawnClamp({ mine: pc.side === student, pawn: pc.pawn, taken: pc.taken }), [pc.pawn, ...pc.taken.map((t) => t.square)], `pawn-clamp:${pc.pawn}`, pc.side === student);
       const l = sr.board?.luft ?? null;
       if (l) boardFact('king', 'king-safety', 48, renderLuft({ mine: l.side === student, push: l.push, flight: l.flight, instead: l.instead, weakened: l.weakened }), [l.flight, ...(l.instead ? [l.instead.flight, l.instead.bishop] : [])], `luft:${l.king}:${l.push}`, l.side === student);
@@ -7694,6 +7696,7 @@ export const BOARD_COMPUTERS = {
         const mine = j.passive.side === student;
         boardFact('judgement', 'pressure', 50, renderPassiveTurn({ mine, retreats: j.passive.retreats, back: j.passive.back, backTypes: j.passive.back.map(typeAt) }), j.passive.back, `passive:${j.passive.side}`, mine);
       }
+      if (j.ruined) boardFact('judgement', 'weakness', 48, renderRuinedStructure({ mine: j.ruined.side === student, doubled: j.ruined.doubled, isolated: j.ruined.isolated }, `${key}|ruined`), j.ruined.isolated, `ruined:${j.ruined.side}`, j.ruined.side === student);
       if (j.sound) moveFact('does', 'weakness', 48, renderSoundStructure({ mine: j.sound.side === student, pawn: j.sound.pawn, captured: j.sound.captured }, subject), [j.sound.pawn, j.sound.captured], `sound:${j.sound.captured}`);
       if (j.safe) {
         const mine = j.safe.side === student;

@@ -26,7 +26,7 @@
 //   luftChoice      the castled king with no flight square: which pawn makes luft
 //   kingStuck       a king left in the middle with its pieces at home
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
-import { noPawnCanChallenge } from './outpost';
+import { noPawnCanChallenge, isOutpost, relativeRank } from './outpost';
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const fileOf = (s: string): number => s.charCodeAt(0) - 97;
@@ -471,6 +471,29 @@ export function kingStuck(fen: string, side: Color): KingStuckRead | null {
   return { side, king: k.square, home: home.sort(), blocksCastle: blocks };
 }
 
+// ───────────── the board: castling short onto a side with no f-pawn ─────────────
+export interface CastleShornRead { side: Color; king: Square; castleTo: Square; file: 'f' }
+
+/** CASTLING INTO A THINNER SIDE (his "when Black castles kingside, that king
+ *  side is not as safe as it used to be", after …fxe6): a king still on its
+ *  home square with the right to castle short, whose f-pawn has left the
+ *  f-file (no pawn of its own on it), while the other side still has its
+ *  queen — the short side it would castle to has lost a cover pawn. */
+export function castleShorn(fen: string, side: Color): CastleShornRead | null {
+  let board: Chess;
+  try { board = new Chess(fen); } catch { return null; }
+  const rights = fen.split(' ')[2] ?? '-';
+  if (!rights.includes(side === 'w' ? 'K' : 'k')) return null;
+  const back = side === 'w' ? 1 : 8;
+  const all = cells(board);
+  if (!all.some((c) => c.type === 'k' && c.color === side && c.square === `e${back}`)) return null;
+  if (!all.some((c) => c.type === 'q' && c.color === other(side))) return null;
+  if (all.some((c) => c.type === 'p' && c.color === side && c.square[0] === 'f')) return null;
+  // The g- and h-pawns still home: the f-pawn alone is what has gone.
+  if (!all.some((c) => c.type === 'p' && c.color === side && c.square === `g${side === 'w' ? 2 : 7}`)) return null;
+  return { side, king: `e${back}` as Square, castleTo: `g${back}` as Square, file: 'f' };
+}
+
 // ───────────── fileTarget ─────────────
 export interface FileTargetRead { mover: Color; pawn: Square; heavy: Square }
 
@@ -490,6 +513,43 @@ export function fileTarget(fenBefore: string, san: string): FileTargetRead | nul
   if (all.some((c) => c.color === them && c.type === 'p' && c.square[0] === m.to[0])) return null;
   const heavy = after.attackers(m.to as Square, them).find((a) => { const t = after.get(a)?.type; return (t === 'r' || t === 'q') && a[0] === m.to[0]; });
   return heavy ? { mover: me, pawn: m.to as Square, heavy } : null;
+}
+
+// ───────────── the board: an outpost a knight can jump to ─────────────
+export interface OutpostWatchRead { side: Color; knight: Square; square: Square; pawn: Square; watcher: { square: Square; piece: PieceSymbol } | null }
+
+/** THE OUTPOST TO WATCH (his "a Black outpost on d4 is a positional risk that
+ *  White must fight", "if White trades on d4 the knight is replaced by a very
+ *  annoying pawn"): a knight of `side`, not already on an outpost, is one hop
+ *  from an empty central square (files c–f) in the other side's half (its
+ *  fifth or sixth rank) that a pawn of `side` guards and no pawn of the other
+ *  side can ever attack (`outpost.isOutpost`, pawn support required).
+ *  `watcher` is a knight or bishop of the other side that covers the square
+ *  now: trading it for the knight there brings the guarding pawn onto it. */
+export function outpostWatch(fen: string, side: Color): OutpostWatchRead | null {
+  let b: Chess;
+  try { b = new Chess(fen); } catch { return null; }
+  const them = other(side);
+  const hops: ReadonlyArray<readonly [number, number]> = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
+  let best: OutpostWatchRead | null = null;
+  for (const c of cells(b)) {
+    if (c.color !== side || c.type !== 'n') continue;
+    if (isOutpost(b, c.square, side, false)) continue;
+    for (const [df, dr] of hops) {
+      const f = c.square.charCodeAt(0) - 97 + df; const r = Number(c.square[1]) - 1 + dr;
+      if (f < 2 || f > 5 || r < 0 || r > 7) continue;
+      const to = `${String.fromCharCode(97 + f)}${r + 1}` as Square;
+      const rel = relativeRank(to, side);
+      if (rel < 5 || rel > 6 || b.get(to)) continue;
+      if (!isOutpost(b, to, side, true)) continue;
+      const pawn = b.attackers(to, side).find((a) => b.get(a)?.type === 'p');
+      if (!pawn) continue;
+      const w = b.attackers(to, them).find((a) => { const t = b.get(a)?.type; return t === 'n' || t === 'b'; });
+      const read: OutpostWatchRead = { side, knight: c.square, square: to, pawn, watcher: w ? { square: w, piece: b.get(w)!.type } : null };
+      if (!best || (read.watcher && !best.watcher)) best = read;
+    }
+  }
+  return best;
 }
 
 /** EVERY READ OF ONE MOVE, and of the board it leaves — the registry's one call. */
@@ -530,7 +590,7 @@ export function squareReads(fenBefore: string, san: string, line: readonly strin
   guards: SquareGuardsRead | null; taken: OwnSquareTakenRead | null; vacated: VacatedRead | null; rim: RimSquareRead | null;
   reroute: RerouteRead | null; bishop: BishopLeftRead | null; guardLost: GuardLostRead | null; overextended: OverextendedRead | null;
   fileTarget: FileTargetRead | null; relief: ChainReliefRead | null;
-  board: { adrift: QueenAdriftRead[]; stuck: KingStuckRead[]; luft: LuftRead | null; clamp: PawnClampRead[] } | null;
+  board: { adrift: QueenAdriftRead[]; stuck: KingStuckRead[]; luft: LuftRead | null; clamp: PawnClampRead[]; outpost: OutpostWatchRead[]; shorn: CastleShornRead[] } | null;
 } {
   let fenAfter: string | null = null;
   try { const c = new Chess(fenBefore); c.move(san); fenAfter = c.fen(); } catch { fenAfter = null; }
@@ -545,6 +605,8 @@ export function squareReads(fenBefore: string, san: string, line: readonly strin
       stuck: sides.map((s) => kingStuck(fenAfter as string, s)).filter((x): x is KingStuckRead => !!x),
       luft: luftChoice(fenAfter, new Chess(fenAfter).turn()),
       clamp: sides.map((s) => pawnClamp(fenAfter as string, s)).filter((x): x is PawnClampRead => !!x),
+      outpost: sides.map((s) => outpostWatch(fenAfter as string, s)).filter((x): x is OutpostWatchRead => !!x),
+      shorn: sides.map((s) => castleShorn(fenAfter as string, s)).filter((x): x is CastleShornRead => !!x),
     } : null,
   };
 }

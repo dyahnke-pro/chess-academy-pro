@@ -22,6 +22,7 @@
 // Fires with no "only when new" rule (the bench measures what fires
 // naturally; the WHEN rules come from data later). Pure: chess.js and the
 // reads it imports.
+import { queenVsSeventh } from './queenVsPawn';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { midTradeSquare, mateThreatsAgainst, sideToMoveAs } from './threatOut';
@@ -97,7 +98,12 @@ export type SituationLesson =
   /** A pawn takes back from the file further from the centre, where another pawn could have taken: toward the centre. */
   | { id: 'recapture-toward-centre'; owner: Color; square: Square; from: Square; other: Square }
   /** Queens off, one bishop each, the moved bishop far freer than the other one. */
-  | { id: 'bishop-mobility'; owner: Color; bishop: Square; other: Square; blockers: Square[] };
+  | { id: 'bishop-mobility'; owner: Color; bishop: Square; other: Square; blockers: Square[] }
+  // ── games 16–20 (gaps-r4-board, Builder b2, 2026-12-09) ──
+  /** A queen against a pawn on its seventh beside its king (`queenVsPawn.queenVsSeventh`, the shared rule):
+   *  alone, the manual's verdict; with other pawns on, only a rook or bishop pawn, as what it alone would give
+   *  (a draw), and the defending side's pawns that can still move (then stalemate is no worry). */
+  | { id: 'queen-vs-pawn'; owner: Color; pawn: Square; fileWord: 'rook' | 'bishop' | 'knight' | 'centre'; expect: 'win' | 'draw'; alone: boolean; movers: Square[] };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
@@ -471,6 +477,14 @@ function rookSeventhLesson(c: Chess): SituationLesson | null {
     }
   }
   return null;
+}
+
+function queenVsPawnLesson(c: Chess): SituationLesson | null {
+  const r = queenVsSeventh(c.fen());
+  if (!r) return null;
+  const f = r.pawn[0];
+  const fileWord = f === 'a' || f === 'h' ? 'rook' : f === 'c' || f === 'f' ? 'bishop' : f === 'b' || f === 'g' ? 'knight' : 'centre';
+  return { id: 'queen-vs-pawn', owner: r.queenSide, pawn: r.pawn as Square, fileWord, expect: r.expect, alone: !!r.alone, movers: (r.alone?.movers ?? []) as Square[] };
 }
 
 function endgameKingLesson(c: Chess, fenBefore: string, san: string): SituationLesson | null {
@@ -927,6 +941,7 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => bishopNoRivalLesson(c)));
   add(guard(() => recaptureTowardCentreLesson(fenBefore, san)));
   add(guard(() => bishopMobilityLesson(fenBefore, san, c)));
+  add(guard(() => queenVsPawnLesson(c)));
   return out;
 }
 
@@ -947,6 +962,7 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'early-queen-tactic': return [l.queen, ...l.targets.map((p) => p.square), ...l.home.map((p) => p.square)];
     case 'rook-seventh': return [l.rook, ...l.pawns, ...(l.king ? [l.king] : [])];
     case 'endgame-king': return [...(l.from ? [l.from] : []), l.king, ...(l.toward !== l.king ? [l.toward] : []), ...(l.checker ? [l.checker.square] : [])];
+    case 'queen-vs-pawn': return [l.pawn, ...l.movers];
     case 'rook-beside-passer': return [l.rook, l.pawn, l.front, l.queening];
     case 'queen-trade': return [l.square, ...l.passers];
     case 'f-pawn-gone': return [l.king, l.escape, ...l.hFile.map((p) => p.square)];

@@ -256,6 +256,31 @@ export function soundStructure(fenBefore: string, san: string): SoundStructureRe
   return { side: mover, pawn: hit[0].square, captured: p.m.to as Square };
 }
 
+// ──────────────────────────────── ruinedStructure ─────────────────────────────
+export interface RuinedStructureRead { side: Color; doubled: string[]; isolated: Square[] }
+
+/** A RUINED PAWN STRUCTURE (Builder b2, r4, his "Black's pawn structure is
+ *  somewhat ruined here"): queens off, after the move one side has three or
+ *  more weak pawns — isolated pawns, and doubled pawns counted once a file —
+ *  while the other side has at most one (`findWeakPawns`, the one reader). */
+export function ruinedStructure(fenBefore: string, san: string): RuinedStructureRead | null {
+  const p = played(fenBefore, san);
+  if (!p) return null;
+  const all = cells(p.after);
+  if (all.some((c) => c.type === 'q')) return null;
+  const weakOf = (side: Color): { doubled: string[]; isolated: Square[]; n: number } => {
+    const w = findWeakPawns(p.after.fen(), side);
+    const doubled = [...new Set(w.doubled.map((s) => s[0]))].sort();
+    const isolated = [...new Set(w.isolated)].filter((s) => !doubled.includes(s[0])).sort() as Square[];
+    return { doubled, isolated, n: doubled.length + isolated.length };
+  };
+  for (const side of ['w', 'b'] as const) {
+    const mine = weakOf(side); const theirs = weakOf(other(side));
+    if (mine.n >= 3 && theirs.n <= 1) return { side, doubled: mine.doubled, isolated: mine.isolated };
+  }
+  return null;
+}
+
 // ───────────────────────────────── kingSafe ──────────────────────────────────
 export interface KingSafeRead { side: Color; king: Square; door: Square; near: Square[] }
 
@@ -590,6 +615,7 @@ export interface BoardJudgements {
   opensFile: TensionOpensFileRead | null;
   blunted: FianchettoBluntedRead | null;
   boxed: BishopBoxedRead | null;
+  ruined: RuinedStructureRead | null;
 }
 
 export function boardJudgements(fenBefore: string, san: string, history: readonly string[], after: readonly AnalysisLine[] | null, passAfter: readonly AnalysisLine[] | null, student?: Color): BoardJudgements {
@@ -612,5 +638,6 @@ export function boardJudgements(fenBefore: string, san: string, history: readonl
     opensFile: tensionOpensFile(fenBefore, san),
     blunted: fianchettoBlunted(fenBefore, san),
     boxed: student ? bishopBoxed(fenBefore, san, student) : null,
+    ruined: ruinedStructure(fenBefore, san),
   };
 }

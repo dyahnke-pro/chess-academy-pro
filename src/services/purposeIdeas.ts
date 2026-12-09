@@ -35,6 +35,11 @@
 //   · kingOffLine — the other side's best reply pins a unit to the mover's
 //               king, and a king move of the fan before, as good as the move
 //               played, takes the king off that line first.
+//   · backsGuard — a rook or queen lands behind its own rook or queen on one
+//               line, and that front piece guards an own unit the other side
+//               hits at least as often as it is guarded: the back piece is
+//               one more guard of it through the front one (his "Re1 defends
+//               the e4 pawn", behind the queen on e2).
 //
 // Every claim is checked on its own board with chess.js and the legal static
 // exchange; the engine's reads come in as data. Computers return data; the
@@ -71,7 +76,11 @@ export type PurposeIdea =
   | { kind: 'takesRetreat'; knight: Square; square: Square; kick: string; left: readonly Square[] }
   | { kind: 'wrongWing'; castle: string; costCp: number }
   | { kind: 'releasesTension'; kicked: { square: Square; piece: PieceSymbol }; released: Square }
-  | { kind: 'kingOffLine'; reply: string; pinned: { square: Square; piece: PieceSymbol }; king: Square; kingMove: string; line: 'diagonal' | 'file' | 'rank' };
+  | { kind: 'kingOffLine'; reply: string; pinned: { square: Square; piece: PieceSymbol }; king: Square; kingMove: string; line: 'diagonal' | 'file' | 'rank' }
+  /** The move's rook or queen stands behind its own rook or queen (`front`)
+   *  on one line; the front piece guards `target`, which the other side hits
+   *  `attackers` times and the mover guarded `guards` times before the move. */
+  | { kind: 'backsGuard'; piece: PieceSymbol; front: { square: Square; piece: PieceSymbol }; target: { square: Square; piece: PieceSymbol }; attackers: number; guards: number };
 
 /** One weighed candidate: the fan's own read of a move (a WeighRead or an AnalysisLine). */
 export interface WeighLine { evaluation: number; mate?: number | null; moves: readonly string[] }
@@ -775,6 +784,43 @@ function keepsGuard(fenBefore: string, after: Chess, m: Move, reads: { before: r
   return null;
 }
 
+/** THE GUARD FROM BEHIND (his "Re1 defends the pawn more than the bishop"):
+ *  a rook or queen moves onto a line behind its own rook or queen, the front
+ *  piece guards an own unit along that same line, and the other side hits
+ *  that unit at least as often as it was guarded — so the back piece is a
+ *  guard that counts. A capture, or a unit the move already guarded from
+ *  where it stood, is not this read. */
+function backsGuard(before: Chess, after: Chess, m: Move): PurposeIdea | null {
+  if (m.captured || (m.piece !== 'r' && m.piece !== 'q')) return null;
+  const them = other(m.color);
+  let best: PurposeIdea | null = null;
+  for (const [df, dr] of SLIDE[m.piece] ?? []) {
+    const straight = df === 0 || dr === 0;
+    let f = fileOf(m.to) + df; let r = rankOf(m.to) + dr;
+    let front: { square: Square; piece: PieceSymbol } | null = null;
+    while (onBoard(f, r)) {
+      const at = sq(f, r);
+      const c = after.get(at);
+      if (c) {
+        if (!front) {
+          if (c.color !== m.color || (straight ? c.type !== 'r' && c.type !== 'q' : c.type !== 'q')) break;
+          front = { square: at, piece: c.type };
+        } else {
+          if (c.color !== m.color || c.type === 'k') break;
+          const atk = after.attackers(at, them).length;
+          const guards = before.attackers(at, m.color).filter((g) => g !== m.from).length;
+          if (atk >= 1 && atk >= guards && guards >= 1 && !before.attackers(at, m.color).includes(m.from)) {
+            if (!best || (best.kind === 'backsGuard' && MATERIAL_VALUE[c.type] > MATERIAL_VALUE[best.target.piece])) best = { kind: 'backsGuard', piece: m.piece, front, target: { square: at, piece: c.type }, attackers: atk, guards };
+          }
+          break;
+        }
+      }
+      f += df; r += dr;
+    }
+  }
+  return best;
+}
+
 /** Every purpose the board and the line prove for the move. */
 export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
   const p = play(i.fenBefore, i.san.replace(/[!?]+$/, ''));
@@ -804,6 +850,7 @@ export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
   push(kingOffLine(i.fenBefore, after, m, i));
   push(otherRecapture(i.fenBefore, after, m, i));
   push(keepsGuard(i.fenBefore, after, m, i));
+  push(backsGuard(before, after, m));
   return out;
 }
 
@@ -830,5 +877,6 @@ export function purposeSquares(x: PurposeIdea): string[] {
     case 'kingOffLine': return [x.pinned.square, x.king];
     case 'otherRecapture': return [x.guards.square, x.by.square];
     case 'keepsGuard': return [x.guard.square, x.target.square, ...x.attackers.map((a) => a.square)];
+    case 'backsGuard': return [x.front.square, x.target.square];
   }
 }

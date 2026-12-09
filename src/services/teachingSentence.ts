@@ -3643,6 +3643,30 @@ export function renderPawnClamp(d: { mine: boolean; pawn: string; taken: Array<{
   return `${d.mine ? 'Your' : 'Their'} pawn on ${d.pawn} takes ${andList(parts)}: it clamps ${whose} development.`;
 }
 
+/** A knight one hop from an outpost its pawn backs and no enemy pawn can
+ *  ever hit; `watcher` covers the square now, and a trade there brings the
+ *  backing pawn onto it. */
+export function renderOutpostWatch(d: { mine: boolean; knight: string; square: string; pawn: string; watcher: { square: string; piece: string } | null }, key: string): string {
+  const own = d.mine ? 'your' : 'their';
+  const foe = d.mine ? 'their' : 'your';
+  const tail = d.watcher
+    ? ` ${foe === 'your' ? 'Your' : 'Their'} ${PIECE_NAMES[d.watcher.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${d.watcher.square} keeps watch on ${d.square}, but a trade there brings ${own} pawn from ${d.pawn} to ${d.square} instead.`
+    : ` Nothing of ${d.mine ? 'theirs' : 'yours'} covers ${d.square} yet.`;
+  return rotateStem([
+    `${d.mine ? 'Your' : 'Their'} knight on ${d.knight} can jump to ${d.square}, an outpost: ${own} pawn on ${d.pawn} backs it up, and no pawn of ${d.mine ? 'theirs' : 'yours'} can ever kick it.${tail}`,
+    `${d.square} is an outpost for ${own} knight on ${d.knight}, one jump away: no pawn of ${d.mine ? 'theirs' : 'yours'} can ever kick it, and ${own} pawn on ${d.pawn} backs it up.${tail}`,
+  ], stemKeyOf(key));
+}
+
+/** A king that can still castle short onto a side whose f-pawn has gone. */
+export function renderCastleShorn(d: { mine: boolean; king: string; castleTo: string }, key: string): string {
+  const own = d.mine ? 'your' : 'their';
+  return rotateStem([
+    `${d.mine ? 'Your' : 'Their'} king on ${d.king} can still castle short, but that side is not as safe as it used to be: ${own} f-pawn is gone, so the f-file leads straight to ${d.castleTo}.`,
+    `Castling short is not as safe for ${own} king as it used to be: with ${own} f-pawn gone, nothing covers the f-file in front of ${d.castleTo}.`,
+  ], stemKeyOf(key));
+}
+
 /** A pawn pushed up the board with nothing guarding it. */
 export function renderOverextended(d: { mine: boolean; pawn: string; hitFrom: string }, subject: string): string {
   return `${subject} runs ${sqOwner(d.mine)} pawn forward to ${d.pawn} with no piece or pawn guarding it, so it is overextended: ${d.hitFrom} hits it at once.`;
@@ -3748,6 +3772,13 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
       return `${x.alt} was just as good, and it would also have guarded ${own} ${P(x.guards.piece)} on ${x.guards.square}, which ${other} ${P(x.by.piece)} on ${x.by.square} attacks.`;
     case 'keepsGuard':
       return `${Sub} keeps ${own} ${P(x.guard.piece)} on ${x.guard.square}, where it guards ${own} ${P(x.target.piece)} on ${x.target.square} against ${other} ${andList(x.attackers.map((a) => P(a.piece)))}.`;
+    case 'backsGuard': {
+      const times = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' : n === 3 ? 'three times' : `${n} times`);
+      return rotateStem([
+        `${Sub} puts ${own} ${P(x.piece)} behind ${own} ${P(x.front.piece)} on ${x.front.square}, so it guards ${own} ${P(x.target.piece)} on ${x.target.square} too: hit ${times(x.attackers)}, it is now guarded ${times(x.guards + 1)}.`,
+        `${Sub} backs up ${own} ${P(x.front.piece)} on ${x.front.square} from behind: one more guard for ${own} ${P(x.target.piece)} on ${x.target.square}, which ${other} pieces hit ${times(x.attackers)}.`,
+      ], stemKeyOf(key));
+    }
     case 'closeButWeakens': {
       const best = mine ? x.best : `…${x.best}`;
       return `${Sub} is ${x.costCp < 10 ? 'about as good as' : 'close to'} ${best}, but it leaves ${own} pawn on ${x.loose} with no pawn to guard it.`;
@@ -3944,6 +3975,19 @@ export function renderPassiveTurn(d: { mine: boolean; retreats: readonly string[
 }
 
 /** A capture of the pawn that offered tension, with no weak pawn left behind. */
+/** One side's pawns ruined: doubled and isolated pawns, the other side's whole. */
+export function renderRuinedStructure(d: { mine: boolean; doubled: readonly string[]; isolated: readonly string[] }, key: string): string {
+  const own = d.mine ? 'your' : 'their';
+  const parts = [
+    ...(d.doubled.length ? [`doubled ${andList(d.doubled.map((f) => `${f}-pawns`))}`] : []),
+    ...(d.isolated.length ? [`${d.isolated.length === 1 ? 'an isolated pawn' : 'isolated pawns'} on ${andList([...d.isolated])}`] : []),
+  ];
+  return rotateStem([
+    `${d.mine ? 'Your' : 'Their'} pawn structure is ruined: ${andList(parts)}, while ${d.mine ? 'theirs' : 'yours'} has no real weakness. In an ending every one of those pawns is a target.`,
+    `With the queens off, ${own} pawns are the problem: ${andList(parts)}. The structure is ruined, and ${d.mine ? 'theirs' : 'yours'} is whole.`,
+  ], stemKeyOf(key));
+}
+
 export function renderSoundStructure(d: { mine: boolean; pawn: string; captured: string }, subject: string): string {
   return `${subject} takes the pawn on ${d.captured} that hit ${sqOwner(d.mine)} pawn on ${d.pawn}. ${sqOwnerCap(d.mine)} pawns stay healthy, with nothing isolated, doubled or backward, so opening the position leaves no weak pawn of ${d.mine ? 'yours' : 'theirs'} to aim at.`;
 }
@@ -5221,6 +5265,25 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       return rotateStem([
         `${Poss(l.owner)} rook on ${l.rook} sits on the seventh rank, the ideal place for a rook in an endgame: ${andList(bits)}.`,
         `The ideal endgame post for a rook is the seventh rank, and ${poss(l.owner)} rook on ${l.rook} is there: ${andList(bits)}.`,
+      ], k);
+    }
+    case 'queen-vs-pawn': {
+      const pawnWords = `${l.fileWord === 'centre' ? 'a centre' : `a ${l.fileWord}`} pawn`;
+      if (!l.alone) {
+        return l.expect === 'draw'
+          ? rotateStem([
+            `A queen against ${pawnWords} on the seventh is usually a draw: the king hides in the corner, and taking the pawn on ${l.pawn} would be stalemate, unless the queen's king is close enough to help.`,
+            `Queen against ${pawnWords} on ${l.pawn}, one step from queening, is usually only a draw: the king runs into the corner, and taking the pawn is stalemate.`,
+          ], k)
+          : rotateStem([
+            `A queen against ${pawnWords} on the seventh wins: check, then pin or block, force the king in front of its own pawn on ${l.pawn}, and every tempo that buys brings the queen's king one step closer.`,
+            `Queen against ${pawnWords} on ${l.pawn} wins: drive the king in front of its own pawn with checks, and each time it blocks, the queen's king steps closer.`,
+          ], k);
+      }
+      const noWorry = l.movers.length ? ` Here stalemate is no worry, since the pawns on ${andList(l.movers)} can still move.` : '';
+      return rotateStem([
+        `Against the ${l.fileWord} pawn on ${l.pawn} alone, a queen would only draw: the king hides in the corner, and taking the pawn is stalemate.${noWorry}`,
+        `With nothing else on the board, a queen against ${pawnWords} on ${l.pawn} would only draw, because taking it ends in stalemate.${noWorry}`,
       ], k);
     }
     case 'endgame-king': {
