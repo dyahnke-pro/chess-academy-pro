@@ -376,7 +376,7 @@ import type { FollowLines } from './exchangeLedger';
 import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
-import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab, standingColourOf } from './evalWords';
+import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab, standingColourOf, standingOf } from './evalWords';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
@@ -1313,6 +1313,8 @@ export interface BoardContexts {
    *  best, a sound grab, the simplest, an inaccuracy, a mistake), the standing
    *  it leaves, and whether the choice mattered at all — off the board's own
    *  MultiPV read (`before`, best first) and the read after the move. */
+  /** HIS FINER STANDING (`standingColour`, work-b29): the board after the move, read off the engine's best line. */
+  standingColour: { words: MoveWords; student: Color; after: readonly AnalysisLine[] };
   evalWords: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[]; /** REQUIRED: the mover's earlier costs in this game (cp), null where unknown — the main mistake so far is relative. */ priorCostsCp: readonly number[] | null };
   /** SQUARE READS (`squareReads`): what the move's square does for its piece
    *  (guards, a square taken from an own knight, a square cleared for the next
@@ -7625,6 +7627,29 @@ export const BOARD_COMPUTERS = {
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },
+  standingColour: {
+    // HIS FINER GRADE OF A STANDING (work-b29, games 31–34): crushing / firmly
+    // in the driver's seat / very pleasant / solid, under no duress — the
+    // engine's band split finer with two board reads (the attack on the king,
+    // nothing under fire). Its own computer: one computer, one job.
+    read: ({ words: w, student, after }, fact) => safe(() => {
+      const fenAfter = boardAfter(w.fenBefore, w.san);
+      if (!fenAfter || after.length === 0) return null;
+      const st = standingOf(fenAfter, after);
+      if (!st) return null;
+      const col = standingColourOf(fenAfter, st);
+      if (!col) return null;
+      const mine = sideToMove(w.fenBefore) === student;
+      const text = renderStandingColour({ tier: col.tier, favoursStudent: col.favours === null ? null : col.favours === student, attack: col.attack, calm: col.calm, over: col.over }, fenAfter);
+      const claim = `standing-colour:${col.tier}${col.attack ? ':attack' : ''}`;
+      return placedAs(fact({ key: `standing-colour~eval~40~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
+        seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null);
+    }),
+    computer: 'standingColour',
+    kind: 'quality',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
   evalWords: {
     // HIS GRADES AND HIS "THIS ONE DOESN'T MATTER" (Danya gold, evaluation +
     // decision-weight): priced off the engine's reads, worded by the renderer.
@@ -7665,15 +7690,6 @@ export const BOARD_COMPUTERS = {
         const claim = `standing:${signedBand(studentCp)}`;
         out.push(placedAs(fact({ key: `standing~eval~42~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
-        // HIS FINER GRADE (work-b29): crushing / driver's seat / very pleasant /
-        // solid, with the attack and the calm read off the board.
-        const col = standingColourOf(fenAfter, st);
-        if (col) {
-          const ctext = renderStandingColour({ tier: col.tier, favoursStudent: col.favours === null ? null : col.favours === student, attack: col.attack, calm: col.calm, over: col.over }, fenAfter);
-          const cclaim = `standing-colour:${col.tier}${col.attack ? ':attack' : ''}`;
-          out.push(placedAs(fact({ key: `standing-colour~eval~40~0~~${cclaim}`, claims: [cclaim], text: ctext, proof: NO_PROOF.description, squares: [], stakes: null,
-            seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
-        }
       }
       // DEVELOPMENT BEFORE THE PAWN (his "prioritize development over
       // grabbing pawns", "keeps developing as if no pressure exists").

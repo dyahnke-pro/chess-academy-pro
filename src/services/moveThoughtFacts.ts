@@ -1327,6 +1327,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // it leaves (one claim with the standing above: `standing:<band>`).
     if (i.reads && i.reads.before.length > 0) {
       push(readBoardAll('evalWords', { words, student, before: i.reads.before, after: i.reads.after, priorCostsCp: i.moverPriorCostsCp ?? null }), 'evalRead');
+      push(readBoardAll('standingColour', { words, student, after: i.reads.after }), 'evalRead');
       // HIS RULES OF THUMB, TRIGGERED (`habitMoments`, Danya gold): material
       // just won, the grab, a threat over-valued, the centre locked or opened,
       // a piece moved twice, the assets and the won ending's order.

@@ -108,7 +108,7 @@
   "fen": "r4rk1/p1pb1p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 w - - 2 17",
   "san": "Kh1",
   "student": "w",
-  "computer": "evalWords",
+  "computer": "standingColour",
   "claim": "The attack is crushing"
  },
  {
@@ -118,7 +118,7 @@
   "fen": "r4rk1/p1pb1p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 w - - 2 17",
   "san": "Kh1",
   "student": "w",
-  "computer": "evalWords",
+  "computer": "standingColour",
   "claim": "crushing"
  },
  {
@@ -142,7 +142,7 @@
   "san": "a3",
   "student": "w",
   "readFen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
-  "computer": "evalWords",
+  "computer": "standingColour",
   "claim": "Both sides are solid here"
  },
  {
@@ -209,7 +209,7 @@
   "san": "a6",
   "student": "w",
   "readFen": "rnbqkbnr/pp2pppp/3p4/8/3PP3/8/PP3PPP/RNBQKBNR b KQkq - 0 4",
-  "computer": "evalWords",
+  "computer": "standingColour",
   "claim": "You have a very pleasant position"
  },
  {
@@ -219,7 +219,7 @@
   "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQR1K1 b kq - 1 10",
   "san": "e6",
   "student": "w",
-  "computer": "evalWords",
+  "computer": "standingColour",
   "claim": "under no immediate duress"
  },
  {
@@ -229,7 +229,7 @@
   "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQR1K1 b kq - 1 10",
   "san": "e6",
   "student": "w",
-  "computer": "evalWords",
+  "computer": "standingColour",
   "claim": "there is time to reroute your pieces"
  },
  {
@@ -307,7 +307,7 @@
   "san": "Nf1",
   "student": "w",
   "readFen": "r1bq1rk1/2p2pp1/p1np1n1p/1pb1p3/4P3/1BPP1N2/PP1N1PPP/R1BQR1K1 w - - 0 10",
-  "computer": "evalWords",
+  "computer": "standingColour",
   "claim": "Both sides are solid here"
  },
  {
