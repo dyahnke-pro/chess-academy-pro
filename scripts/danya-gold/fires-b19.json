@@ -949,11 +949,11 @@
     "id": "QVw89_6fh2Y#153",
     "idea": "Don't take on d1, because after Bxb3 the knight is trapped.",
     "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n1R1KPPP/3Q3R b - - 1 14",
-    "san": "Qxb3",
+    "san": "Nxd1+",
     "student": "b",
     "computer": "tryLines",
-    "claim": "-",
-    "status": "not-built",
-    "why": "Tried: the general trapped-piece read (tryLines trapped / trappedOn: a piece in the other half with no safe square, and a move that hits and wins it) is built and finds the a2 knight's fate only in lines where Rxa2 simply takes it. His line cannot be put on this board: there is no capture on d1 for Black here and no bishop that can reach b3 (the d3 bishop does not see b3), so the line he names is not legal from the gold board and the board it belongs to is not in the bench or the game record."
+    "claim": "After …Nxd1+ Bxb3, your knight on d1",
+    "readFen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/2B5/1qnKPN2/2R2PPP/3Q3R b - - 3 16",
+    "note": "His \"take on d1\" is …Nxd1+ two moves on, in the game's own line (…Qxb3 Bc4 …Nc3+ Kd3, rebuilt by search from the gold board to the game board at move 17 in the bench reads); read on the board where the capture is played (try reads added for it by extra-reads.py), the trapped-piece read on the line."
   }
 ]

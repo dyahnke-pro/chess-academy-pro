@@ -1238,10 +1238,13 @@ export function trappedOn(b: Chess): Array<{ unit: TryUnit; win: string }> {
 function trappedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const q = quietIndex(w);
   const at = q < 0 ? w.moves.length - 1 : q;
-  const b = w.boards[at + 1];
-  if (!b) return null;
-  const t = trappedOn(b).find((x) => !trappedOn(w.boards[0]).some((y) => y.unit.square === x.unit.square));
-  return t ? { claim: { kind: 'trapped', unit: t.unit, win: t.win }, at } : null;
+  const root = trappedOn(w.boards[0]);
+  // the first board of the line (to its quiet end) where a piece is newly trapped
+  for (let i = 1; i <= at + 1 && i < w.boards.length; i += 1) {
+    const t = trappedOn(w.boards[i]).find((x) => !root.some((y) => y.unit.square === x.unit.square));
+    if (t) return { claim: { kind: 'trapped', unit: t.unit, win: t.win }, at: i - 1 };
+  }
+  return null;
 }
 
 /** Material a side has on the board (pawn = 1). */
