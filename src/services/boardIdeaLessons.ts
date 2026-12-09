@@ -84,6 +84,17 @@ export type BoardIdeaLesson =
   | { id: 'home-piece-blocks'; event: 'counterfactual'; owner: Color; blocker: IdeaPiece; home: Square; check: string; block: string; take: string; still: string | null }
   /** The move takes a piece off the only guard of a square by its own king that an enemy knight can now jump
    *  to, no pawn able to hit it there (QJ3Y #31). */
+  /** The capture takes off the guard of an enemy unit the mover hits: after the recapture (none taking the
+   *  guard's place) the unit is attacked more than defended and falls (OMpu #43: "Bxf3 removes the defender
+   *  of the pawn"). */
+  /** The move hits the lone guard of an enemy unit the mover already attacks (a king by check, or any guard
+   *  it attacks), and whatever they answer the unit is left undefended and falls (J4W #120–#127: a bishop
+   *  guarded only by the king; Nd7+ drives the king off). */
+  /** A promotion to a rook, bishop or knight that mates (D7sb #139: "do not be afraid to promote to a rook when
+   *  it is mate"): `queenToo` when a queen would have mated as well. */
+  | { id: 'underpromote-mate'; event: 'played'; owner: Color; piece: PieceSymbol; square: Square; queenToo: boolean }
+  | { id: 'dislodge-guard'; event: 'played'; owner: Color; guard: IdeaPiece; target: IdeaPiece; take: string }
+  | { id: 'removes-defender'; event: 'played'; owner: Color; guard: IdeaPiece; target: IdeaPiece; recapture: string | null }
   | { id: 'gives-up-square'; event: 'played'; owner: Color; piece: IdeaPiece; square: Square; knight: Square; king: Square; shield: number }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
@@ -684,7 +695,10 @@ function castledTrickLesson(c: Chess): BoardIdeaLesson | null {
   return null;
 }
 
+const VAL: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 const MINOR_HOMES: Record<Color, Record<'n' | 'b', Square[]>> = { w: { n: ['b1', 'g1'], b: ['c1', 'f1'] }, b: { n: ['b8', 'g8'], b: ['c8', 'f8'] } };
+/** A knight's natural first square from each home (the move that put it in the way). */
+const KNIGHT_FIRST: Record<string, Square> = { b1: 'c3', g1: 'f3', b8: 'c6', g8: 'f6' };
 
 function homePieceBlocksLesson(c: Chess): BoardIdeaLesson | null {
   if (c.inCheck()) return null;
@@ -704,6 +718,8 @@ function homePieceBlocksLesson(c: Chess): BoardIdeaLesson | null {
     if (bp.color !== foe || (bp.type !== 'n' && bp.type !== 'b')) continue;
     for (const home of MINOR_HOMES[foe][bp.type as 'n' | 'b']) {
       if (c.get(home)) continue;
+      // only the knight that came out to its natural square from that home (OE2p #160: the c3 knight), never a bishop or a knight elsewhere
+      if (bp.type !== 'n' || KNIGHT_FIRST[home] !== units[0]) continue;
       // the hypothetical board: the blocker back home
       const h = new Chess(c.fen());
       h.remove(units[0]); h.put({ type: bp.type, color: foe }, home);
@@ -719,6 +735,69 @@ function homePieceBlocksLesson(c: Chess): BoardIdeaLesson | null {
         return { id: 'home-piece-blocks', event: 'counterfactual', owner, blocker: { square: units[0], piece: bp.type }, home, check: hx.san, block: r.san, take: take.san, still: x.san };
       }
     }
+  }
+  return null;
+}
+
+function underpromoteMateLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
+  const b = new Chess(fenBefore);
+  const m = b.move(san);
+  if (!m || !m.promotion || m.promotion === 'q' || !c.isCheckmate()) return null;
+  const q = new Chess(fenBefore); const qm = q.move({ from: m.from, to: m.to, promotion: 'q' });
+  return { id: 'underpromote-mate', event: 'played', owner: m.color, piece: m.promotion as PieceSymbol, square: m.to as Square, queenToo: !!qm && q.isCheckmate() };
+}
+
+function dislodgeGuardLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
+  const before = new Chess(fenBefore);
+  const m = before.move(san);
+  if (!m) return null;
+  const owner = m.color; const foe = other(owner);
+  const b0 = new Chess(fenBefore);
+  for (const y of pieces(b0, foe)) {
+    if (y.piece === 'k' || y.piece === 'p') continue;
+    const guards = b0.attackers(y.square, foe);
+    if (guards.length !== 1 || !b0.attackers(y.square, owner).length) continue;
+    if (legalSeeGainFor(fenBefore, y.square, owner) > 0) continue;            // not already winnable
+    const g = guards[0];
+    if (!c.attackers(g, owner).includes(m.to as Square)) continue;              // the move hits the guard
+    const replies = c.moves({ verbose: true });
+    if (!replies.length) continue;
+    let all = true; let take = '';
+    for (const r of replies) {
+      const d = new Chess(c.fen()); d.move(r.san);
+      const at = d.get(y.square);
+      if (!at || at.color !== foe || legalSeeGainFor(d.fen(), y.square, owner) < 2) { all = false; break; }
+      if (!take) { const t = d.moves({ verbose: true }).filter((x) => x.to === y.square).sort((a, z) => VAL[a.piece] - VAL[z.piece])[0]; if (t) take = t.san; }
+    }
+    if (!all || !take) continue;
+    const gp = b0.get(g)!;
+    return { id: 'dislodge-guard', event: 'played', owner, guard: { square: g, piece: gp.type }, target: { square: y.square, piece: y.piece }, take };
+  }
+  return null;
+}
+
+function removesDefenderLesson(fenBefore: string, san: string): BoardIdeaLesson | null {
+  const before = new Chess(fenBefore);
+  const m = before.move(san);
+  if (!m || !m.captured || m.captured === 'p') return null;
+  const owner = m.color; const foe = other(owner);
+  const b0 = new Chess(fenBefore);
+  for (const y of pieces(b0, foe)) {
+    if (y.piece === 'k' || y.square === m.to) continue;
+    if (!b0.attackers(y.square, foe).includes(m.to as Square)) continue;       // the captured unit guarded it
+    if (!b0.attackers(y.square, owner).length) continue;                       // and the mover already hits it
+    if (legalSeeGainFor(fenBefore, y.square, owner) > 0) continue;              // it was safe before
+    // the reply: their best recapture on the square (or none)
+    const after = new Chess(before.fen());
+    const recs = after.moves({ verbose: true }).filter((r) => r.to === m.to && r.captured);
+    let rec: string | null = null; let board = after;
+    if (recs.length) {
+      const r = recs.sort((x, z) => VAL[x.piece] - VAL[z.piece])[0];
+      const d = new Chess(after.fen()); d.move(r.san); rec = r.san; board = d;
+      if (board.attackers(y.square, foe).includes(r.to as Square)) continue;  // the recapturer takes over the guard
+    }
+    if (legalSeeGainFor(board.fen(), y.square, owner) <= 0) continue;
+    return { id: 'removes-defender', event: 'played', owner, guard: { square: m.to as Square, piece: m.captured }, target: { square: y.square, piece: y.piece }, recapture: rec };
   }
   return null;
 }
@@ -854,6 +933,9 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, histo
   add(guard(() => castledTrickLesson(c)));
   add(guard(() => homePieceBlocksLesson(new Chess(fenBefore))));
   add(guard(() => givesUpSquareLesson(fenBefore, san, c)));
+  add(guard(() => removesDefenderLesson(fenBefore, san)));
+  add(guard(() => dislodgeGuardLesson(fenBefore, san, c)));
+  add(guard(() => underpromoteMateLesson(fenBefore, san, c)));
   if (fullMove(c.fen()) >= 10) add(guard(() => homeKnightRoadsFor(c, c.turn()) ?? homeKnightRoadsFor(c, other(c.turn()))));
   const boards = guard(() => historyBoards(history, fenBefore));
   if (boards) {
@@ -880,6 +962,9 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'castled-trick': return [l.home];
     case 'home-piece-blocks': return [l.blocker.square, l.home];
     case 'gives-up-square': return [l.piece.square, l.square, l.knight, l.king];
+    case 'removes-defender': return [l.guard.square, l.target.square];
+    case 'dislodge-guard': return [l.guard.square, l.target.square];
+    case 'underpromote-mate': return [l.square];
     case 'home-knight-roads': return [l.knight, ...l.two, ...l.three];
     case 'knight-road': return [l.knight, ...l.via, l.to, ...l.hits.map((p) => p.square), ...l.covered.map((p) => p.square)];
     case 'allows-mate': return [l.checkFrom, l.mateOn];

@@ -6279,7 +6279,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       return rotateStem([
         `${pc[0].toUpperCase()}${pc.slice(1)} can uncover check from the ${PIECE_WORD[l.checker.piece]} on ${l.checker.square} in ${countWord(l.moves.length)} ways: ${list}. Before playing a discovered check, look at every one of them.`,
         `There are ${countWord(l.moves.length)} discovered checks here (${list}), each moving ${pc} out of the line of the ${PIECE_WORD[l.checker.piece]} on ${l.checker.square}. List them all before choosing one.`,
-      ], k);
+      ], k) + (l.tail ? ` ${l.owner === student ? 'Their' : 'Your'} ${l.tail} hits the ${PIECE_WORD[l.checker.piece]} on ${l.checker.square}, the tail of the discovery: every one of those checks needs that ${PIECE_WORD[l.checker.piece]}.` : '') + (l.queenAway ? ` They look alarming, but none of them wins a piece or hits ${l.owner === student ? 'their' : 'your'} queen on ${l.queenAway}: the queen only needs to be far enough away.` : '');
     }
     case 'mate-square': {
       // Lkxw #157: the pawn guarded only by the king is the target; the queen squares that threaten mate on it.
@@ -6512,6 +6512,32 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
       return rotateStem([
         `${mv(l.owner, l.move)} opened the diagonal of ${poss(l.owner)} bishop on ${l.bishop}: it now sees as far as ${l.reach}.`,
         `With ${mv(l.owner, l.move)}, ${poss(l.owner)} bishop on ${l.bishop} has its diagonal open, all the way to ${l.reach}.`,
+      ], k);
+    }
+    case 'underpromote-mate': {
+      const p = PIECE_WORD[l.piece];
+      const also = l.queenToo ? ` A queen would mate too, but a queen is not always needed.` : ` Here a queen would not even mate: the ${p} is the only promotion that does.`;
+      return rotateStem([
+        `Promoting to a ${p} is checkmate: do not be afraid to promote to a ${p} when it is mate.${also}`,
+        `The ${p} on ${l.square} mates. Do not be afraid to promote to a ${p} when it is mate.${also}`,
+      ], k);
+    }
+    case 'dislodge-guard': {
+      // J4W #120–#127: the "type two" undefended piece — guarded once, and the guard can be driven off.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const g = l.guard.piece === 'k' ? 'the king' : `the ${PIECE_WORD[l.guard.piece]} on ${l.guard.square}`;
+      const p = PIECE_WORD[l.target.piece];
+      return rotateStem([
+        `${Poss(foe)} ${p} on ${l.target.square} has a lone defender, ${g}. It is easy to overlook, because it looks defended, but a piece with one defender can still be in trouble: a lone defender can be dislodged. This move drives ${g} away, and whatever they answer, the ${p} is left completely undefended and ${mv(l.owner, l.take)} wins it.`,
+        `A piece with one defender can still be in trouble: ${poss(foe)} ${p} on ${l.target.square} has a lone defender, ${g}, and a lone defender can be dislodged. It is easy to overlook, because it looks defended. Once this move drives ${g} away, the ${p} is left completely undefended, and ${mv(l.owner, l.take)} wins it.`,
+      ], k);
+    }
+    case 'removes-defender': {
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const after = l.recapture ? ` Even after ${mv(foe, l.recapture)}, it is attacked more than it is defended.` : '';
+      return rotateStem([
+        `This removes the defender of ${poss(foe)} ${PIECE_WORD[l.target.piece]} on ${l.target.square}: the ${PIECE_WORD[l.guard.piece]} on ${l.guard.square} was guarding it.${after}`,
+        `The ${PIECE_WORD[l.guard.piece]} on ${l.guard.square} was the defender of ${poss(foe)} ${PIECE_WORD[l.target.piece]} on ${l.target.square}; taking it removes the defender.${after}`,
       ], k);
     }
     case 'gives-up-square': {
