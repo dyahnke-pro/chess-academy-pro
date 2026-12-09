@@ -1,0 +1,2328 @@
+[
+ {
+  "id": "-FRuDd_oXz4#0",
+  "kind": "practical",
+  "idea": "He is playing a 10+0 game at a 2051 rating, so play will be quick and explanation during the game will be shorter.",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "pairs": [
+   [
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "e4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#5",
+  "kind": "practical",
+  "idea": "He wants to see what higher-rated players do against this setup.",
+  "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 4",
+  "pairs": [
+   [
+    "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+    "d4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#23",
+  "kind": "principle",
+  "idea": "In a closed centre the value of each individual move is greatly reduced, so many move orders work.",
+  "fen": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 w kq - 1 9",
+  "pairs": [
+   [
+    "r1bqk2r/ppp1nppp/3p1n2/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 b kq - 0 8",
+    "Ng6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#25",
+  "kind": "principle",
+  "idea": "In positions like this, the general plan matters more than the value of each single move.",
+  "fen": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 w kq - 1 9",
+  "pairs": [
+   [
+    "r1bqk2r/ppp1nppp/3p1n2/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 b kq - 0 8",
+    "Ng6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#38",
+  "kind": "practical",
+  "idea": "He will break the game down step by step after it is over.",
+  "fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PPK/R2Q1R2 b - - 3 12",
+  "pairs": [
+   [
+    "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PP1/R2Q1RK1 w - - 2 12",
+    "Kh2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#71",
+  "kind": "habit",
+  "idea": "Do not follow your plan blindly; check how the opponent's last move changed things and look for new plans.",
+  "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+  "pairs": [
+   [
+    "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 b - - 2 14",
+    "Nd7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#96",
+  "kind": "habit",
+  "idea": "In lines like this you have to calculate move for move, or you lose.",
+  "fen": "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1Pn2/3B2P1/P1P2P1K/R2Q1RN1 w - - 0 18",
+  "pairs": [
+   [
+    "r1b2rk1/p1p1qppp/1p1p4/2BPp2P/2P1Pn2/3B2P1/P1P2P1K/R2Q1RN1 b - - 0 17",
+    "bxc5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#99",
+  "kind": "practical",
+  "idea": "He jokes that you can cheat here.",
+  "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B4/P1P2PK1/R2Q1RN1 w - - 0 20",
+  "pairs": [
+   [
+    "r1b2rk1/p1p2ppp/3p4/2pPp2P/2P1PP1q/3B4/P1P2PK1/R2Q1RN1 b - - 2 19",
+    "exf4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#103",
+  "kind": "practical",
+  "idea": "This has been a very tough run of the last couple of games in the speedrun.",
+  "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+  "pairs": [
+   [
+    "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B4/P1P2PK1/R2Q1RN1 w - - 0 20",
+    "Qf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#132",
+  "kind": "practical",
+  "idea": "He says he is entering time pressure again; the game started late at 10+0 with less counterplay.",
+  "fen": "5rk1/p1p3p1/3p3p/2pP3r/2P2p1q/5Q1N/P1P2P2/4RK1R b - - 1 26",
+  "pairs": [
+   [
+    "5rk1/p1p3p1/3p3p/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R w - - 0 26",
+    "Kf1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#137",
+  "kind": "habit",
+  "idea": "He says he must keep playing accurately, since the black king is now very weak.",
+  "fen": "6k1/p1p2r2/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R w - - 2 28",
+  "pairs": [
+   [
+    "5rk1/p1p5/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R b - - 1 27",
+    "Rf7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#139",
+  "kind": "habit",
+  "idea": "He says he might need to be very accurate here.",
+  "fen": "6k1/p1p2r2/3pR2p/2pP2pr/2P1Qp1q/7N/P1P2P2/5K1R b - - 3 28",
+  "pairs": [
+   [
+    "6k1/p1p2r2/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R w - - 2 28",
+    "Qe4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#145",
+  "kind": "habit",
+  "idea": "This is a mating pattern you should be familiar with.",
+  "fen": "5k2/p1p2r2/3pQ1Rp/2pP3r/2P2ppq/7N/P1P2P2/5K1R b - - 3 30",
+  "pairs": [
+   [
+    "5k2/p1p2r2/3p2Rp/2pP3r/2P1Qppq/7N/P1P2P2/5K1R w - - 2 30",
+    "Qe6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#146",
+  "kind": "practical",
+  "idea": "He notes that the clock shows only 48 seconds.",
+  "fen": "5k2/p1p2r2/3pQ1Rp/2pP3r/2P2ppq/7N/P1P2P2/5K1R b - - 3 30",
+  "pairs": [
+   [
+    "5k2/p1p2r2/3p2Rp/2pP3r/2P1Qppq/7N/P1P2P2/5K1R w - - 2 30",
+    "Qe6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#149",
+  "kind": "principle",
+  "idea": "In this position the order of the moves does not matter much.",
+  "fen": "4rk2/p1p2r2/3p2Rp/2pP4/2P2pQq/7N/P1P2P2/5K1R b - - 0 32",
+  "pairs": [
+   [
+    "2Q1rk2/p1p2r2/3p2Rp/2pP4/2P2ppq/7N/P1P2P2/5K1R w - - 6 32",
+    "Qxg4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#154",
+  "kind": "practical",
+  "idea": "He says he still needs to play quickly.",
+  "fen": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2P2/5K1R w - - 1 34",
+  "pairs": [
+   [
+    "4rk2/p1p2r2/3p3p/2pP4/2P2pR1/7N/P1P2P2/5K1R b - - 0 33",
+    "Re4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#159",
+  "kind": "habit",
+  "idea": "Accuracy is needed here.",
+  "fen": "8/p1p1kr2/3p3p/2pP2N1/6R1/8/r4PK1/4R3 b - - 3 38",
+  "pairs": [
+   [
+    "8/p1p1kr2/3pN2p/2pP4/6R1/8/r4PK1/4R3 w - - 2 38",
+    "Ng5+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#160",
+  "kind": "practical",
+  "idea": "He is trying to avoid losing on time by a flag.",
+  "fen": "8/p1p1kr2/3p3p/2pP2N1/6R1/8/r4PK1/4R3 b - - 3 38",
+  "pairs": [
+   [
+    "8/p1p1kr2/3pN2p/2pP4/6R1/8/r4PK1/4R3 w - - 2 38",
+    "Ng5+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#165",
+  "kind": "practical",
+  "idea": "He notes the clock has shortened, so time is short.",
+  "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+  "pairs": [
+   [
+    "5R2/p1p5/3pR2p/2pP2k1/8/8/4rPK1/8 w - - 6 43",
+    "Rxe2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#166",
+  "kind": "practical",
+  "idea": "He calls the position nerve-wracking.",
+  "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+  "pairs": [
+   [
+    "5R2/p1p5/3pR2p/2pP2k1/8/8/4rPK1/8 w - - 6 43",
+    "Rxe2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#179",
+  "kind": "habit",
+  "idea": "To disarm a discovered check, attack the piece giving the check, not the piece that moves.",
+  "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+  "pairs": [
+   [
+    "5R2/p1p5/3pR2p/2pP2k1/8/8/4rPK1/8 w - - 6 43",
+    "Rxe2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#185",
+  "kind": "principle",
+  "idea": "This queen motif is a common theme that shows up in similar positions.",
+  "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+  "pairs": [
+   [
+    "5R2/p1p5/3pR2p/2pP2k1/8/8/4rPK1/8 w - - 6 43",
+    "Rxe2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#219",
+  "kind": "principle",
+  "idea": "A simple exchange sacrifice can give the side that makes it excellent play.",
+  "fen": "r1b2rk1/p1p1q1pp/1p1p2n1/3Ppp1n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 0 14",
+  "pairs": [
+   [
+    "r1b2rk1/p1p1q1pp/1p1p2n1/3Ppp1n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 0 14",
+    "Ng5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#228",
+  "kind": "habit",
+  "idea": "Always consider a tempting capture in positions like this.",
+  "fen": "r1b2rk1/p1p1q1pp/1p1p4/3Pnp1Q/2P1P3/3BB1PP/P1P2P1K/R4R2 b - - 0 15",
+  "pairs": [
+   [
+    "r1b2rk1/p1p1q1pp/1p1p4/3Pnp1Q/2P1P3/3BB1PP/P1P2P1K/R4R2 b - - 0 15",
+    "fxe4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#229",
+  "kind": "habit",
+  "idea": "Do not stop calculating after a capture and count the material as won.",
+  "fen": "r1b2rk1/p1p1q1pp/1p1p4/3Pnp1Q/2P1P3/3BB1PP/P1P2P1K/R4R2 b - - 0 15",
+  "pairs": [
+   [
+    "r1b2rk1/p1p1q1pp/1p1p4/3Pnp1Q/2P1P3/3BB1PP/P1P2P1K/R4R2 b - - 0 15",
+    "fxe4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#277",
+  "kind": "habit",
+  "idea": "Situations like this simply have to be calculated; there is no way around it.",
+  "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+  "pairs": [
+   [
+    "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+    "Rfb1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#280",
+  "kind": "principle",
+  "idea": "Do not trade the bishops when a bishop is a key attacking asset.",
+  "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+  "pairs": [
+   [
+    "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+    "Rfb1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#282",
+  "kind": "practical",
+  "idea": "Viewers can try to work out this line themselves.",
+  "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+  "pairs": [
+   [
+    "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+    "Rfb1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#289",
+  "kind": "practical",
+  "idea": "The right move here is a non-obvious engine move that has to be found.",
+  "fen": "r1b3k1/p1p2ppp/3p4/2pP2rP/2P1Pp1q/3B1Q2/P1P2P2/R1R2KN1 b - - 7 23",
+  "pairs": [
+   [
+    "r1b3k1/p1p2ppp/3p4/2pP2rP/2P1Pp1q/3B1Q2/P1P2P2/R1R2KN1 b - - 7 23",
+    "Qh2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#298",
+  "kind": "practical",
+  "idea": "He sets a puzzle: Black to play and win, and asks viewers to find the move.",
+  "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2pbq/3B1Q2/P1P2P2/R1R2KN1 b - - 2 24",
+  "pairs": [
+   [
+    "r5k1/p1p2ppp/3p4/2pPP1rP/2P2pbq/3B1Q2/P1P2P2/R1R2KN1 b - - 2 24",
+    "Bxf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#313",
+  "kind": "principle",
+  "idea": "For a newer player, the takeaway is to move the rook away and then run the king.",
+  "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+  "pairs": [
+   [
+    "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+    "Rfb1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#314",
+  "kind": "principle",
+  "idea": "Tactics are complicated because everything comes down to these small details.",
+  "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+  "pairs": [
+   [
+    "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+    "Rfb1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#315",
+  "kind": "principle",
+  "idea": "Tactical details six or seven moves into a variation need a well-developed calculation.",
+  "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+  "pairs": [
+   [
+    "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+    "Rfb1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#317",
+  "kind": "practical",
+  "idea": "His coach would give him an hour to choose between the candidate moves, such as Rc1.",
+  "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+  "pairs": [
+   [
+    "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+    "Rfb1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#319",
+  "kind": "practical",
+  "idea": "He would need about thirty minutes to choose between these three moves.",
+  "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+  "pairs": [
+   [
+    "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+    "Rfb1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#320",
+  "kind": "practical",
+  "idea": "You do not have to learn from every variation; enjoying an engine line now and then is fine.",
+  "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+  "pairs": [
+   [
+    "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+    "Rfb1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#331",
+  "kind": "principle",
+  "idea": "Indirect defense is a real resource: a piece can be defended by a move that counterattacks.",
+  "fen": "5rk1/p1p5/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R b - - 1 27",
+  "pairs": [
+   [
+    "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27",
+    "Re6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#332",
+  "kind": "habit",
+  "idea": "Newer players under time pressure panic and blunder the knight or the rook; remember indirect defense.",
+  "fen": "5rk1/p1p5/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R b - - 1 27",
+  "pairs": [
+   [
+    "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27",
+    "Re6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#355",
+  "kind": "principle",
+  "idea": "A piece that is being attacked can itself block a check in a discovery; players often forget this and assume the rook is lost.",
+  "fen": "5k2/p1p2r2/3pN2p/2pP4/6R1/8/r4PK1/4R3 b - - 1 37",
+  "pairs": [
+   [
+    "5k2/p1p2r2/3p3p/2pP4/5NR1/8/r4PK1/4R3 w - - 0 37",
+    "Ne6+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#356",
+  "kind": "habit",
+  "idea": "Often you need to leave a certain square open for that piece.",
+  "fen": "5k2/p1p2r2/3pN2p/2pP4/6R1/8/r4PK1/4R3 b - - 1 37",
+  "pairs": [
+   [
+    "5k2/p1p2r2/3p3p/2pP4/5NR1/8/r4PK1/4R3 w - - 0 37",
+    "Ne6+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#361",
+  "kind": "principle",
+  "idea": "It is not about the space advantage; it is about who has the easier plan.",
+  "fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PP1/R2Q1RK1 w - - 2 12",
+  "pairs": [
+   [
+    "r1bq1rk1/p1p2ppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PP1/R2Q1RK1 b - - 1 11",
+    "Qe7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#366",
+  "kind": "habit",
+  "idea": "The ability to switch plans at a moment's notice is a skill worth having.",
+  "fen": "r1b2rk1/p1p1qppp/1p1p4/2nPp2P/2P1Pn2/3BB1P1/P1P2P1K/R2Q1RN1 w - - 1 17",
+  "pairs": [
+   [
+    "r1b2rk1/p1p1qppp/1p1p2n1/2nPp2P/2P1P3/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 16",
+    "Nf4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#369",
+  "kind": "principle",
+  "idea": "Calculation is indispensable at this level, and many games come down to pure calculation and tactics.",
+  "fen": "r1b2rk1/p1p1qppp/1p1p4/2nPp2P/2P1Pn2/3BB1P1/P1P2P1K/R2Q1RN1 w - - 1 17",
+  "pairs": [
+   [
+    "r1b2rk1/p1p1qppp/1p1p2n1/2nPp2P/2P1P3/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 16",
+    "Nf4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#370",
+  "kind": "principle",
+  "idea": "Positional knowledge is great because it helps you reach good positions.",
+  "fen": "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1PP2/3B4/P1P2P1K/R2Q1RN1 b - - 0 18",
+  "pairs": [
+   [
+    "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1Pn2/3B2P1/P1P2P1K/R2Q1RN1 w - - 0 18",
+    "gxf4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#371",
+  "kind": "principle",
+  "idea": "Many games come down to whether you can detect tactical finesse.",
+  "fen": "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1PP2/3B4/P1P2P1K/R2Q1RN1 b - - 0 18",
+  "pairs": [
+   [
+    "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1Pn2/3B2P1/P1P2P1K/R2Q1RN1 w - - 0 18",
+    "gxf4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-FRuDd_oXz4#372",
+  "kind": "practical",
+  "idea": "Keep solving puzzles and build robust pattern recognition; that is what gets a player past 2000.",
+  "fen": "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1PP2/3B4/P1P2P1K/R2Q1RN1 b - - 0 18",
+  "pairs": [
+   [
+    "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1Pn2/3B2P1/P1P2P1K/R2Q1RN1 w - - 0 18",
+    "gxf4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#0",
+  "kind": "practical",
+  "idea": "Says he is near 1300 rating, moving into intermediate level, and will play a 10-minute game to keep his standard rating moving.",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "pairs": [
+   [
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "e4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#14",
+  "kind": "habit",
+  "idea": "Says reacting to the opponent's reply is not the right approach.",
+  "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 3 4",
+  "pairs": [
+   [
+    "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 3 4",
+    "e6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#20",
+  "kind": "principle",
+  "idea": "Says developing the kingside is often a good idea.",
+  "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 3 4",
+  "pairs": [
+   [
+    "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 3 4",
+    "e6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#31",
+  "kind": "practical",
+  "idea": "Says a Dragon-minded player can fianchetto the bishop with nothing wrong.",
+  "fen": "r1bqk2r/pp1nbppp/3ppn2/1Bp3B1/4P3/2NP1N2/PPP2PPP/R2QK2R w KQkq - 2 7",
+  "pairs": [
+   [
+    "r1bqk2r/pp1nbppp/3ppn2/1Bp3B1/4P3/2NP1N2/PPP2PPP/R2QK2R w KQkq - 2 7",
+    "d4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#48",
+  "kind": "practical",
+  "idea": "Says he wants to show how a visually unappealing move can work out in the long run.",
+  "fen": "r1bq1rk1/pp1nbppp/4p3/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R w KQ - 0 10",
+  "pairs": [
+   [
+    "r1bq1rk1/pp1nbppp/4p3/1Bp3B1/8/2NP4/PPP2PPP/R2QK2R w KQ - 0 10",
+    "Bxe7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#50",
+  "kind": "practical",
+  "idea": "Says being able to outplay opponents in calm positions matters for reaching intermediate level.",
+  "fen": "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+  "pairs": [
+   [
+    "r1b2rk1/pp1nqppp/4p3/1Bp5/4N3/3P4/PPP2PPP/R2QK2R b KQ - 1 11",
+    "b6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#70",
+  "kind": "principle",
+  "idea": "Says a move that almost works calls for a sharper idea.",
+  "fen": "r1b2rk1/pp2qppp/1n2p3/1Bp5/4N1Q1/3P4/PPP2PPP/R3K2R b KQ - 3 12",
+  "pairs": [
+   [
+    "r1b2rk1/pp2qppp/1n2p3/1Bp5/4N1Q1/3P4/PPP2PPP/R3K2R b KQ - 3 12",
+    "a6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#74",
+  "kind": "habit",
+  "idea": "Says to look at the other side of the board for a tactical front that makes the idea work.",
+  "fen": "r1b2rk1/pp2qppp/1n2p3/1Bp5/4N1Q1/3P4/PPP2PPP/R3K2R b KQ - 3 12",
+  "pairs": [
+   [
+    "r1b2rk1/pp2qppp/1n2p3/1Bp5/4N1Q1/3P4/PPP2PPP/R3K2R b KQ - 3 12",
+    "a6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#89",
+  "kind": "practical",
+  "idea": "Says converting a position like this should be comfortable at 1300, even with two minutes on the clock.",
+  "fen": "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R3K2R w KQ - 0 15",
+  "pairs": [
+   [
+    "r1b2rk1/pp3ppp/1n2p3/1B6/2p5/2NP1Q2/PqP2PPP/R3K2R w KQ - 0 15",
+    "Kd2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#95",
+  "kind": "practical",
+  "idea": "Says the opponent resigned promptly.",
+  "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+  "pairs": [
+   [
+    "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+    "c5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#97",
+  "kind": "practical",
+  "idea": "Says more advanced players who know an alternate line can keep playing it.",
+  "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+  "pairs": [
+   [
+    "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+    "Bd7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#110",
+  "kind": "practical",
+  "idea": "Says the line is too theoretical to cover fully, so he will show only a few variations.",
+  "fen": "r1bqkbnr/pp1npppp/3p4/2p5/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 4",
+  "pairs": [
+   [
+    "r1bqkbnr/pp1npppp/3p4/2p5/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 4",
+    "Nf6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#139",
+  "kind": "practical",
+  "idea": "Invites viewers to pause and find the tactical resource before he explains it.",
+  "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+  "pairs": [
+   [
+    "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+    "c5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#157",
+  "kind": "principle",
+  "idea": "Says a Sicilian player should not make pawn structure their main concern.",
+  "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+  "pairs": [
+   [
+    "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+    "c5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#182",
+  "kind": "principle",
+  "idea": "Says understanding an opening means knowing the specific idea behind a useful move like Rc8.",
+  "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+  "pairs": [
+   [
+    "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+    "c5"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#202",
+  "kind": "principle",
+  "idea": "Says controlling the centre hits differently when you hold the bishop pair.",
+  "fen": "r1bqkbnr/1p1Bpppp/p2p4/2p5/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 0 5",
+  "pairs": [
+   [
+    "r1bqkbnr/1p1Bpppp/p2p4/2p5/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 0 5",
+    "Bxd7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#242",
+  "kind": "practical",
+  "idea": "Says the proper punishment is fairly boring and poses a question to viewers.",
+  "fen": "r1b2rk1/pp2qppp/1n2p3/8/2B1N1Q1/3P4/PPP2PPP/R3K2R b KQ - 0 13",
+  "pairs": [
+   [
+    "r1b2rk1/pp2qppp/1n2p3/8/2B1N1Q1/3P4/PPP2PPP/R3K2R b KQ - 0 13",
+    "Nxc4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#248",
+  "kind": "habit",
+  "idea": "Says a move that almost works but fails to a tactical defence needs a distraction on the other side of the board.",
+  "fen": "r1b2rk1/pp4pp/4p3/5p2/2P1N1Q1/2P5/Pq3PPP/R4RK1 w - - 0 17",
+  "pairs": [
+   [
+    "r1b2rk1/pp4pp/4p3/5p2/2P1N1Q1/2P5/Pq3PPP/R4RK1 w - - 0 17",
+    "Qh4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#249",
+  "kind": "habit",
+  "idea": "Says creating preconditions for a tactic on the other side, like activating a piece or opening a check, can make the idea work.",
+  "fen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+  "pairs": [
+   [
+    "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+    "O-O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#253",
+  "kind": "habit",
+  "idea": "Pause and ask what you would play with the Black pieces here before reading on.",
+  "fen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+  "pairs": [
+   [
+    "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+    "O-O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#256",
+  "kind": "habit",
+  "idea": "Look at the side of the board the attack is not on and ask which piece is not joining.",
+  "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+  "pairs": [
+   [
+    "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+    "c5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#264",
+  "kind": "principle",
+  "idea": "The two wings of the board link up in hidden ways, so treat the board as one unit.",
+  "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+  "pairs": [
+   [
+    "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+    "c5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#265",
+  "kind": "habit",
+  "idea": "Keep awareness of the whole board, not just the wing where the action is.",
+  "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+  "pairs": [
+   [
+    "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+    "c5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#269",
+  "kind": "principle",
+  "idea": "Counting how many pieces take part in an attack shows how crushing it should be.",
+  "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+  "pairs": [
+   [
+    "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+    "c5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#285",
+  "kind": "principle",
+  "idea": "Starting with a check lets Black prolong the game by blocking with the queen, so the order matters.",
+  "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+  "pairs": [
+   [
+    "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+    "c5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#288",
+  "kind": "principle",
+  "idea": "Small factors on one wing can decide the game, because both wings are linked.",
+  "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+  "pairs": [
+   [
+    "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
+    "c5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#350",
+  "kind": "practical",
+  "idea": "Says he hopes the opponent resigns here.",
+  "fen": "1k1r3r/pp1qRp2/3p4/6Q1/2p3p1/2N3P1/PPP3B1/5RK1 b - - 4 23",
+  "pairs": [
+   [
+    "1k1r3r/pp1q1p2/3p4/6Q1/2p3p1/2N3P1/PPP3B1/4RRK1 w - - 3 23",
+    "Re7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#358",
+  "kind": "principle",
+  "idea": "When hunting a king, aim for the fastest mate and do not get bogged down.",
+  "fen": "3r3r/p7/5Q2/2kB4/2p3p1/2N3P1/PPP5/6K1 w - - 3 29",
+  "pairs": [
+   [
+    "3r3r/p7/1k3Q2/3B4/2p3p1/2N3P1/PPP5/6K1 b - - 2 28",
+    "Kc5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#365",
+  "kind": "principle",
+  "idea": "Passive setups let the attacker do everything, leaving the defender in a miserable position.",
+  "fen": "r1bqk2r/ppppbppp/2n2n2/4p3/4P3/2N2NP1/PPPP1P1P/R1BQKB1R w KQkq - 1 5",
+  "pairs": [
+   [
+    "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2NP1/PPPP1P1P/R1BQKB1R b KQkq - 0 4",
+    "Be7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "-Y5bZoD6TM0#376",
+  "kind": "principle",
+  "idea": "Black should probably castle kingside here.",
+  "fen": "r2qk2r/ppp1bpp1/2npbn1p/4p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 w kq - 0 8",
+  "pairs": [
+   [
+    "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 b kq - 0 7",
+    "h6"
+   ],
+   [
+    "r2qk2r/ppp1bppp/2npbn2/4p3/4P3/2N2NPP/PPPP1PB1/R1BQ1RK1 b kq - 0 7",
+    "O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#5",
+  "kind": "practical",
+  "idea": "Says lower-rated opponents have played complete nonsense against this opening.",
+  "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+  "pairs": [
+   [
+    "rnbqkb1r/pppppp1p/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+    "Bg7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#6",
+  "kind": "practical",
+  "idea": "Says at higher levels opponents have a legitimate line, so you must know mainstream theory.",
+  "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+  "pairs": [
+   [
+    "rnbqkb1r/pppppp1p/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+    "Bg7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#16",
+  "kind": "practical",
+  "idea": "Says he has tried almost every system against the fianchetto over his career.",
+  "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+  "pairs": [
+   [
+    "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQK2R w KQ - 2 6",
+    "O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#20",
+  "kind": "practical",
+  "idea": "Says the system is easy to learn and easy to understand.",
+  "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+  "pairs": [
+   [
+    "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQK2R w KQ - 2 6",
+    "O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#21",
+  "kind": "practical",
+  "idea": "Says this is what he plays in his serious blitz games.",
+  "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+  "pairs": [
+   [
+    "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQK2R w KQ - 2 6",
+    "O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#33",
+  "kind": "principle",
+  "idea": "Says recapturing with the knight shows flexibility.",
+  "fen": "r1bq1rk1/pppnppb1/3p1Bpp/8/2PP4/5NP1/PP2PPBP/RN1Q1RK1 b - - 0 8",
+  "pairs": [
+   [
+    "r1bq1rk1/pppnppb1/3p1Bpp/8/2PP4/5NP1/PP2PPBP/RN1Q1RK1 b - - 0 8",
+    "Nxf6"
+   ],
+   [
+    "r1bq1rk1/pppnppb1/3p1npp/6B1/2PP4/5NP1/PP2PPBP/RN1Q1RK1 w - - 0 8",
+    "Bxf6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#43",
+  "kind": "principle",
+  "idea": "Says White controlling a large part of the centre is not necessarily an inherent advantage for White.",
+  "fen": "r2q1rk1/pp2ppb1/3p1npp/2pP1b2/2P5/2N3P1/PP1NPPBP/R2Q1RK1 b - - 2 11",
+  "pairs": [
+   [
+    "r2q1rk1/pp2ppb1/3p1npp/2pP1b2/2P5/2N2NP1/PP2PPBP/R2Q1RK1 w - - 1 11",
+    "Nd2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#64",
+  "kind": "principle",
+  "idea": "Says a pawn push always clears a square for a piece.",
+  "fen": "r2q1rk1/4pp2/3p2pp/1bpPb3/1p2P1P1/7P/PP1QNPB1/R4RK1 w - - 2 20",
+  "pairs": [
+   [
+    "r2q1rk1/3bpp2/3p2pp/2pPb3/1p2P1P1/7P/PP1QNPB1/R4RK1 b - - 1 19",
+    "Bb5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#85",
+  "kind": "principle",
+  "idea": "Says a queen trade can itself be a weapon, which people forget.",
+  "fen": "5rk1/4ppb1/3p3p/1b1P2pP/r3P1P1/2pN4/P4PB1/R3R1K1 w - - 0 28",
+  "pairs": [
+   [
+    "r4rk1/4ppb1/3p3p/1b1P2pP/Q3P1P1/2pN4/P4PB1/R3R1K1 b - - 0 27",
+    "Rxa4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#100",
+  "kind": "practical",
+  "idea": "Says he expects White to resign the game.",
+  "fen": "6k1/4pp2/3p3p/3P2pP/4P1P1/r2b1P2/r1p3BK/2R5 w - - 1 36",
+  "pairs": [
+   [
+    "6k1/4pp2/3p3p/1b1P2pP/4P1P1/r4P2/r1p3BK/2R5 b - - 0 35",
+    "Bd3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#109",
+  "kind": "practical",
+  "idea": "Says he is interested in playing the King's Indian rather than the Grunfeld or the Slav.",
+  "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq - 0 4",
+  "pairs": [
+   [
+    "rnbqk2r/ppppppbp/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+    "g3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#134",
+  "kind": "practical",
+  "idea": "Says after pawn to c6, White typically plays a positional move like h3, and Black deploys the queen to a5, which he finds practical and exciting.",
+  "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+  "pairs": [
+   [
+    "6k1/4pp2/3p3p/3P2pP/4b1P1/r4PKB/r7/8 b - - 1 40",
+    "Rxf3#"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#152",
+  "kind": "practical",
+  "idea": "Says White has a specific idea that creates problems for the king side, which he finds quite unpleasant.",
+  "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+  "pairs": [
+   [
+    "6k1/4pp2/3p3p/3P2pP/4b1P1/r4PKB/r7/8 b - - 1 40",
+    "Rxf3#"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#169",
+  "kind": "principle",
+  "idea": "Says a queen trade is a legitimate weapon, like a sacrifice or a pawn storm, and not only a copout or bailout.",
+  "fen": "r4rk1/4ppb1/3p3p/1b1P2pP/q3P1P1/2pN4/P1Q2PB1/R3R1K1 w - - 2 27",
+  "pairs": [
+   [
+    "r4rk1/4ppb1/3p3p/qb1P2pP/4P1P1/2pN4/P1Q2PB1/R3R1K1 b - - 1 26",
+    "Qa4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#176",
+  "kind": "principle",
+  "idea": "Calls this the weaponized queen trade, and says the queen trade can achieve your aims in many positions.",
+  "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
+  "pairs": [
+   [
+    "6k1/4pp2/3p3p/3P2pP/4b1P1/r4PKB/r7/8 b - - 1 40",
+    "Rxf3#"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#205",
+  "kind": "practical",
+  "idea": "Attackers should know the standard way to play such a position.",
+  "fen": "rnbq1rk1/4p1bp/2p2npB/pp1p4/3P4/2N2P2/PPPQ2PP/1K1R1BNR w - - 2 12",
+  "pairs": [
+   [
+    "rnbq1rk1/4p1bp/2p2npB/pp1p4/3P4/2N2P2/PPPQ2PP/1K1R1BNR w - - 2 12",
+    "Bxg7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#218",
+  "kind": "principle",
+  "idea": "If a king is missing its f-pawn, this kind of sacrifice rarely works.",
+  "fen": "r1bq1rk1/3np1bp/2p2npB/p2p3P/Np1P4/5P2/PPPQ2P1/1K1R1BNR b - - 0 14",
+  "pairs": [
+   [
+    "r1bq1rk1/3np1bp/2p2npB/p2p3P/Np1P4/5P2/PPPQ2P1/1K1R1BNR b - - 0 14",
+    "Bxh6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#237",
+  "kind": "principle",
+  "idea": "Identify the king's evacuation routes and make sure you do not help the king reach them.",
+  "fen": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 20",
+  "pairs": [
+   [
+    "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 20",
+    "Qxg6+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#238",
+  "kind": "principle",
+  "idea": "Before giving checks, make sure they do not drive the king toward its escape squares.",
+  "fen": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 20",
+  "pairs": [
+   [
+    "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR w - - 1 20",
+    "Qxg6+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#250",
+  "kind": "principle",
+  "idea": "Pattern recognition at a high level is what this kind of game is about.",
+  "fen": "r1bq1rn1/3np2Q/2pk2p1/p2p2P1/Np1P4/5P2/PPP5/1K2RBNR w - - 3 21",
+  "pairs": [
+   [
+    "r1bq1rn1/3np2Q/2pk2p1/p2p2P1/Np1P4/5P2/PPP5/1K2RBNR w - - 3 21",
+    "Qh2+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#314",
+  "kind": "principle",
+  "idea": "The King's Indian can be played essentially against any White setup.",
+  "fen": "rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 1 2",
+  "pairs": [
+   [
+    "rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 1 2",
+    "Nf3"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#325",
+  "kind": "practical",
+  "idea": "Black is essentially playing with the White pieces in this structure, so the move order is no real complaint.",
+  "fen": "rnbq1rk1/pp2ppbp/5np1/3p4/3P4/2N2NP1/PP2PPBP/R1BQK2R b KQ - 0 8",
+  "pairs": [
+   [
+    "rnbq1rk1/pp2ppbp/5np1/3p4/3P4/2N2NP1/PP2PPBP/R1BQK2R b KQ - 0 8",
+    "Nc6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#355",
+  "kind": "principle",
+  "idea": "Black can calmly ignore White's idea and let it come to nothing.",
+  "fen": "2r2rk1/p3ppbp/1p4p1/3p4/2nP4/2P1P1Pq/P4PNP/2RQBRK1 w - - 2 21",
+  "pairs": [
+   [
+    "2r2rk1/p3ppbp/1p4p1/3p4/2nP4/2P1P1Pq/P4PNP/2RQBRK1 w - - 2 21",
+    "Qe2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#356",
+  "kind": "habit",
+  "idea": "A stronger player stops preventing every idea as their level rises.",
+  "fen": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2P1P1P1/P4P1P/2RQBRK1 w - - 4 22",
+  "pairs": [
+   [
+    "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2P1P1P1/P4P1P/2RQBRK1 w - - 4 22",
+    "Qe2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#357",
+  "kind": "habit",
+  "idea": "Before preventing an idea, evaluate whether it is actually dangerous.",
+  "fen": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2P1P1P1/P4P1P/2RQBRK1 w - - 4 22",
+  "pairs": [
+   [
+    "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2P1P1P1/P4P1P/2RQBRK1 w - - 4 22",
+    "Qe2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#358",
+  "kind": "principle",
+  "idea": "Prophylaxis should not be overused.",
+  "fen": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2P1P1P1/P4P1P/2RQBRK1 w - - 4 22",
+  "pairs": [
+   [
+    "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2P1P1P1/P4P1P/2RQBRK1 w - - 4 22",
+    "Qe2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#363",
+  "kind": "principle",
+  "idea": "Allowing an idea is often more effective than preventing it at the cost of your advantage.",
+  "fen": "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2PQP1P1/P4P1P/2R1BRK1 b - - 5 22",
+  "pairs": [
+   [
+    "2r2rk1/p3ppbp/1p4p1/3p1q2/2nP1N2/2PQP1P1/P4P1P/2R1BRK1 b - - 5 22",
+    "Qd7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#371",
+  "kind": "principle",
+  "idea": "Winning a backward pawn needs more than blockading it.",
+  "fen": "2r3k1/p1r1ppbp/1p1n2p1/3p4/3P4/2PNP1P1/P3KP1P/2R1BR2 b - - 6 26",
+  "pairs": [
+   [
+    "2r3k1/p1r1ppbp/1p1n2p1/3p4/3P4/2PNP1P1/P3KP1P/2R1BR2 b - - 6 26",
+    "Rc4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#405",
+  "kind": "principle",
+  "idea": "Put the rook beside the passed pawn, not in front of it.",
+  "fen": "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+  "pairs": [
+   [
+    "R7/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8 b - - 3 43",
+    "Rb3+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#419",
+  "kind": "principle",
+  "idea": "Promoting a passed pawn is a key technique worth learning.",
+  "fen": "8/R6p/4k1p1/3p2P1/1p1PP2P/3K4/pr6/8 b - - 0 49",
+  "pairs": [
+   [
+    "8/R6p/4k1p1/3p2P1/1p1PP2P/3K4/pr6/8 b - - 0 49",
+    "Rb3+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#423",
+  "kind": "habit",
+  "idea": "Calls this a small theme that keeps coming up.",
+  "fen": "8/R6p/4k1p1/3p2P1/1p1PP2P/1r6/p1K5/8 b - - 2 50",
+  "pairs": [
+   [
+    "8/R6p/4k1p1/3p2P1/1p1PP2P/1r6/p1K5/8 b - - 2 50",
+    "Ra3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#425",
+  "kind": "practical",
+  "idea": "Says this kind of rook method has won many games and is sometimes the only winning way.",
+  "fen": "8/R6p/6p1/3k2P1/1p1P3P/r7/p1K5/8 w - - 0 52",
+  "pairs": [
+   [
+    "8/R6p/6p1/3k2P1/1p1P3P/r7/p1K5/8 w - - 0 52",
+    "Rd7+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#426",
+  "kind": "principle",
+  "idea": "In a less one-sided version of this position, a concept he thinks is worth knowing applies.",
+  "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+  "pairs": [
+   [
+    "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+    "h5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#433",
+  "kind": "principle",
+  "idea": "Repeats that this structure tends to come up with the colours swapped.",
+  "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+  "pairs": [
+   [
+    "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+    "h5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#435",
+  "kind": "practical",
+  "idea": "Notes that theory is hard to remember when the colours are reversed.",
+  "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+  "pairs": [
+   [
+    "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+    "h5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#436",
+  "kind": "habit",
+  "idea": "Says positions with reversed colours are often hard to remember, but this one is not.",
+  "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+  "pairs": [
+   [
+    "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+    "h5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#447",
+  "kind": "practical",
+  "idea": "Says they played simple moves and let the opponent's ideas happen.",
+  "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+  "pairs": [
+   [
+    "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+    "h5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#450",
+  "kind": "principle",
+  "idea": "Says the win came from tying down the opponent's defenders.",
+  "fen": "6k1/p4p1p/1p2p1p1/3p4/1b1P1PP1/r3P3/P3K2P/2N2R2 b - - 2 34",
+  "pairs": [
+   [
+    "6k1/p4p1p/1p2p1p1/3p4/1b1P1PP1/r3P3/P3K2P/2N2R2 b - - 2 34",
+    "Kg7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "0ipLPOAN_m8#454",
+  "kind": "habit",
+  "idea": "Says the real goal is self-directed improvement at chess.",
+  "fen": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+  "pairs": [
+   [
+    "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8 w - - 0 53",
+    "h5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#2",
+  "kind": "practical",
+  "idea": "Speaks to Accelerated Dragon players, but the advice itself is cut off in his words.",
+  "fen": "r1bqkbnr/pp1ppppp/2n5/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+  "pairs": [
+   [
+    "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "Bb5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#26",
+  "kind": "practical",
+  "idea": "Notes the opponent is rated about 2300 and that he is playing faster than usual.",
+  "fen": "r4rk1/p2qn1bp/bpp2pp1/2p1p3/P1N1P3/2PP1N1P/1P3PP1/R1BQR1K1 w - - 1 13",
+  "pairs": [
+   [
+    "r2q1rk1/p3n1bp/bpp2pp1/2p1p3/P1N1P3/2PP1N1P/1P3PP1/R1BQR1K1 b - - 0 12",
+    "Qd7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#27",
+  "kind": "practical",
+  "idea": "Warns that time pressure against this opponent could cause trouble.",
+  "fen": "r4rk1/p2qn1bp/bpp2pp1/2p1p3/P1N1P3/2PP1N1P/1P3PP1/R1BQR1K1 w - - 1 13",
+  "pairs": [
+   [
+    "r2q1rk1/p3n1bp/bpp2pp1/2p1p3/P1N1P3/2PP1N1P/1P3PP1/R1BQR1K1 b - - 0 12",
+    "Qd7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#35",
+  "kind": "habit",
+  "idea": "Admits he was tricked and needs to slow down and think.",
+  "fen": "r4rk1/p2qn1bp/b1p2pp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 b - - 1 14",
+  "pairs": [
+   [
+    "r4rk1/p2qn1bp/b1p2pp1/Ppp1p3/2N1P3/2PP1N1P/1P3PP1/R1BQR1K1 w - - 0 14",
+    "Na3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#36",
+  "kind": "practical",
+  "idea": "Says he has to find a good move here.",
+  "fen": "r4rk1/p2qn1bp/b1p2pp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 b - - 1 14",
+  "pairs": [
+   [
+    "r4rk1/p2qn1bp/b1p2pp1/Ppp1p3/2N1P3/2PP1N1P/1P3PP1/R1BQR1K1 w - - 0 14",
+    "Na3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#50",
+  "kind": "practical",
+  "idea": "Says he is short on clock time and must play a little fast.",
+  "fen": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 w - - 1 18",
+  "pairs": [
+   [
+    "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 b - - 0 17",
+    "Rd7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#51",
+  "kind": "practical",
+  "idea": "Warns viewers that there will be positions where quick moves are needed.",
+  "fen": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 w - - 1 18",
+  "pairs": [
+   [
+    "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 b - - 0 17",
+    "Rd7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#52",
+  "kind": "practical",
+  "idea": "Says he cannot fully explain the position, given the level he wants to play at.",
+  "fen": "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R1Q1R1K1 b - - 2 18",
+  "pairs": [
+   [
+    "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 w - - 1 18",
+    "Qc1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#56",
+  "kind": "practical",
+  "idea": "Says the opponent is really good, so he has to speed up a little.",
+  "fen": "r5k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/NpP1BN1P/1P3PP1/R1Q1R1K1 w - - 0 20",
+  "pairs": [
+   [
+    "r5k1/p2rn1bp/b1p1qpp1/P1p1p3/3PP3/NpP1BN1P/1P3PP1/R1Q1R1K1 b - - 1 19",
+    "c4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#65",
+  "kind": "practical",
+  "idea": "Says the opponent is extremely underrated.",
+  "fen": "3r2k1/3r2bp/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P2RPPK/R1Q5 b - - 1 25",
+  "pairs": [
+   [
+    "3r2k1/3r2bp/p1pnqpp1/Pb2p3/2pPP3/1pP1BNNP/1P3PPK/R1Q1R3 w - - 0 25",
+    "Re2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#78",
+  "kind": "practical",
+  "idea": "Says bringing the bishop back is no problem.",
+  "fen": "5bk1/5n1p/p1p1q1p1/Pb2p3/2p1P3/1pPrB1NP/1P3PPK/R1Q2N2 w - - 5 32",
+  "pairs": [
+   [
+    "6k1/5n1p/p1p1q1pb/Pb2p3/2p1P3/1pPrB1NP/1P3PPK/R1Q2N2 b - - 4 31",
+    "Bf8"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#82",
+  "kind": "practical",
+  "idea": "Asks viewers to bear with the complexity, since a lot is going on.",
+  "fen": "5bk1/5n2/pB2q1p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R1Q2N2 w - - 0 34",
+  "pairs": [
+   [
+    "5bk1/5n2/pBp1q1p1/Pb2p2p/2p1P3/1pPr1PNP/1P4PK/R1Q2N2 b - - 0 33",
+    "c5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#83",
+  "kind": "practical",
+  "idea": "Says the position will be instructive, with many concepts to unpack.",
+  "fen": "5bk1/5n2/pB1q2p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R3QN2 w - - 2 35",
+  "pairs": [
+   [
+    "5bk1/5n2/pB2q1p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R3QN2 b - - 1 34",
+    "Qd6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#87",
+  "kind": "practical",
+  "idea": "Describes the opponent as strong, playing at a high level with ease.",
+  "fen": "6k1/5n2/pB1q2p1/Pbp1p2p/2p1Pb2/1pPr1P1P/1P3NPK/R3QN2 w - - 6 37",
+  "pairs": [
+   [
+    "6k1/5n2/pB1q2pb/Pbp1p2p/2p1P3/1pPr1P1P/1P3NPK/R3QN2 b - - 5 36",
+    "Bf4+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#93",
+  "kind": "practical",
+  "idea": "Says he is getting nervous himself.",
+  "fen": "6k1/8/pB2q1p1/Pbp1p1np/2P1Pb2/1p1p1P1P/1P1N2P1/R3Q2K b - - 0 42",
+  "pairs": [
+   [
+    "6k1/8/pB2q1p1/Pbp1p1np/4Pb2/1pPp1P1P/1P1N2P1/R3Q2K w - - 2 40",
+    "c4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#96",
+  "kind": "practical",
+  "idea": "Says those players are extremely good.",
+  "fen": "6k1/8/p3q1p1/P1B1p1np/2p1Pb2/1p1p1P1P/1P1N2P1/R3Q2K b - - 1 46",
+  "pairs": [
+   [
+    "6k1/8/p3q1p1/P1B1p1np/2p1Pb2/1p1p1P1P/1P1N2P1/R3Q2K b - - 1 46",
+    "Nxh3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#101",
+  "kind": "practical",
+  "idea": "Thinks his opponent may already know the answer.",
+  "fen": "6k1/8/p3q1p1/Pb2p2p/4Pn2/1p1p1P2/1P1N2P1/2R1Q2K b - - 1 44",
+  "pairs": [
+   [
+    "6k1/8/p3q1p1/Pb2p2p/4Pn2/1p1p1P2/1P1N2P1/R3Q2K w - - 0 44",
+    "Rc1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#102",
+  "kind": "practical",
+  "idea": "Says the opponent is playing against him with his best, as he always does.",
+  "fen": "6k1/8/p3q1p1/Pb2p2p/4P3/1p1p1P2/1P1Nn1P1/2R1Q2K w - - 2 45",
+  "pairs": [
+   [
+    "6k1/8/p3q1p1/Pb2p2p/4Pn2/1p1p1P2/1P1N2P1/2R1Q2K b - - 1 44",
+    "Ne2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#108",
+  "kind": "practical",
+  "idea": "Says the opponent might be beating him here.",
+  "fen": "8/1R6/p6k/Pb2p1pp/3nPq2/1p1pQP2/1P1N2P1/7K w - - 2 51",
+  "pairs": [
+   [
+    "8/1R6/p6k/Pb2p1pp/3nPq2/1p1pQP2/1P1N2P1/7K w - - 2 51",
+    "Qxf4"
+   ],
+   [
+    "8/1R6/p4q1k/Pb2p1pp/3nP3/1p1pQP2/1P1N2P1/7K b - - 1 50",
+    "Qf4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#109",
+  "kind": "practical",
+  "idea": "Says the game is taking a long time.",
+  "fen": "8/8/p7/PR2p1k1/3nPp1p/1p1p1P2/1P1N1KP1/8 b - - 0 54",
+  "pairs": [
+   [
+    "8/1R6/p7/Pb2p1k1/3nPp1p/1p1p1P2/1P1N1KP1/8 w - - 0 54",
+    "Rxb5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#113",
+  "kind": "practical",
+  "idea": "Says the opponent played at roughly grandmaster strength.",
+  "fen": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+  "pairs": [
+   [
+    "8/8/p7/P1N1p1k1/4Pp2/1P3P1p/5Kn1/8 b - - 1 61",
+    "Ne3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#114",
+  "kind": "practical",
+  "idea": "Says the game crossed 2100 and he will make it understandable.",
+  "fen": "8/8/p7/P3p1k1/4Pp2/1P1NnP2/5K1p/8 w - - 0 63",
+  "pairs": [
+   [
+    "8/8/p7/P3p1k1/4Pp2/1P1NnP2/5K1p/8 w - - 0 63",
+    "Ke2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#115",
+  "kind": "practical",
+  "idea": "Calls the opponent incredible and says Russian players are built differently.",
+  "fen": "8/8/p7/P3p1k1/4Pp2/1P1NnP2/5K1p/8 w - - 0 63",
+  "pairs": [
+   [
+    "8/8/p7/P3p1k1/4Pp2/1P1NnP2/5K1p/8 w - - 0 63",
+    "Ke2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#117",
+  "kind": "practical",
+  "idea": "Says accuracy was low because of time pressure, so it should not be trusted much.",
+  "fen": "8/8/p7/P3p1k1/4Pp2/1P1NnP2/5K1p/8 w - - 0 63",
+  "pairs": [
+   [
+    "8/8/p7/P3p1k1/4Pp2/1P1NnP2/5K1p/8 w - - 0 63",
+    "Ke2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#118",
+  "kind": "practical",
+  "idea": "Gives the accuracy figures, 79.1 for the opponent against his 87.5, and calls his play solid for blitz.",
+  "fen": "8/8/p7/P1N1p1k1/4Pp2/1P2nP1p/5K2/8 w - - 2 62",
+  "pairs": [
+   [
+    "8/8/p7/P1N1p1k1/4Pp2/1P3P1p/5Kn1/8 b - - 1 61",
+    "Ne3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#127",
+  "kind": "principle",
+  "idea": "Says at this level you must accept some cost, like breaking eggs to make an omelette.",
+  "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 7",
+  "pairs": [
+   [
+    "r1bqk1nr/pp2ppbp/2p3p1/2p5/4P3/5N1P/PPPP1PP1/RNBQ1RK1 b kq - 2 6",
+    "e5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#128",
+  "kind": "principle",
+  "idea": "Says reaching a goal sometimes means making one of your own pieces less active.",
+  "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 7",
+  "pairs": [
+   [
+    "r1bqk1nr/pp2ppbp/2p3p1/2p5/4P3/5N1P/PPPP1PP1/RNBQ1RK1 b kq - 2 6",
+    "e5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#131",
+  "kind": "principle",
+  "idea": "Says a bishop and the pawn it guards should be judged together as one working unit.",
+  "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 7",
+  "pairs": [
+   [
+    "r1bqk1nr/pp2ppbp/2p3p1/2p5/4P3/5N1P/PPPP1PP1/RNBQ1RK1 b kq - 2 6",
+    "e5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#132",
+  "kind": "principle",
+  "idea": "Says a piece can look passive because it controls few squares, yet still have a useful role.",
+  "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 7",
+  "pairs": [
+   [
+    "r1bqk1nr/pp2ppbp/2p3p1/2p5/4P3/5N1P/PPPP1PP1/RNBQ1RK1 b kq - 2 6",
+    "e5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#138",
+  "kind": "principle",
+  "idea": "Says attacking a weakness can be confused with removing it, and a pawn move may help the opponent remove it.",
+  "fen": "r1bqk2r/pp3pbp/2p2np1/2p1N3/4P3/7P/PPPP1PP1/RNBQR1K1 b kq - 0 8",
+  "pairs": [
+   [
+    "r1bqk2r/pp3pbp/2p2np1/2p1N3/4P3/7P/PPPP1PP1/RNBQR1K1 b kq - 0 8",
+    "h6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#139",
+  "kind": "principle",
+  "idea": "Warns that attacking a weakness with a pawn may help the opponent get rid of it.",
+  "fen": "r2q1rk1/p3npbp/bpp3p1/2p1p3/2N1P3/2PP1N1P/PP3PP1/R1BQR1K1 b - - 3 11",
+  "pairs": [
+   [
+    "r2q1rk1/p3npbp/bpp3p1/2p1p3/4P3/N1PP1N1P/PP3PP1/R1BQR1K1 w - - 2 11",
+    "Nc4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#158",
+  "kind": "principle",
+  "idea": "Says he starts with the broad picture of what the game revolves around, before the details.",
+  "fen": "r4rk1/p3n1bp/b1p1qpp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 w - - 2 15",
+  "pairs": [
+   [
+    "r4rk1/p2qn1bp/b1p2pp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 b - - 1 14",
+    "Qe6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#163",
+  "kind": "principle",
+  "idea": "Says deciding the move is visually obvious once you see what attacks and defends each square.",
+  "fen": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 b - - 0 17",
+  "pairs": [
+   [
+    "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/2PPBN1P/1PN2PP1/R2QR1K1 w - - 2 17",
+    "d4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#164",
+  "kind": "practical",
+  "idea": "Says he would recommend around ten minutes per move at this level.",
+  "fen": "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p1PP3/2P1BN1P/1PN2PP1/R2QR1K1 b - - 0 17",
+  "pairs": [
+   [
+    "r2r2k1/p3n1bp/b1p1qpp1/P1p1p3/1p2P3/2PPBN1P/1PN2PP1/R2QR1K1 w - - 2 17",
+    "d4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#179",
+  "kind": "principle",
+  "idea": "Says both sides agree on a quiet stretch, so each must improve its pieces before fighting resumes.",
+  "fen": "3r2k1/p2rn1bp/2p1qpp1/Pb2p3/2pPP3/1pP1BN1P/1P3PP1/R1Q1RNK1 b - - 5 22",
+  "pairs": [
+   [
+    "3r2k1/p2rn1bp/2p1qpp1/Pb2p3/2pPP3/1pP1BN1P/1P1N1PP1/R1Q1R1K1 w - - 4 22",
+    "Nf1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#194",
+  "kind": "habit",
+  "idea": "Before choosing a move, ask what the opponent wants with it.",
+  "fen": "5bk1/5n2/pB1q2p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R3QN2 w - - 2 35",
+  "pairs": [
+   [
+    "5bk1/5n2/pB2q1p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R3QN2 b - - 1 34",
+    "Qd6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#201",
+  "kind": "habit",
+  "idea": "In a tense spot, it is important not to panic when losing material.",
+  "fen": "5bk1/8/pB1q2p1/Pbp1p1np/2p1P3/1pP2r1P/1P3NPK/R3QN2 w - - 0 37",
+  "pairs": [
+   [
+    "5bk1/8/pB1q2p1/Pbp1p1np/2p1P3/1pP2r1P/1P3NPK/R3QN2 w - - 0 37",
+    "h4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#230",
+  "kind": "practical",
+  "idea": "Time pressure made the opponent panic, which matters in practical play.",
+  "fen": "8/1R6/p4q1k/Pb2p1pp/3nP3/1p1pQP2/1P1N2P1/7K b - - 1 50",
+  "pairs": [
+   [
+    "8/2R5/p4q1k/Pb2p1pp/3nP3/1p1pQP2/1P1N2P1/7K w - - 0 50",
+    "Rb7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#243",
+  "kind": "practical",
+  "idea": "The higher the rating, the more complicated this gets; you must engage fully with the position against strong players.",
+  "fen": "6k1/8/p3q1p1/Pb2p2p/4Pn2/1p1p1P2/1P1N2P1/2R1Q2K b - - 1 44",
+  "pairs": [
+   [
+    "6k1/8/p3q1p1/Pb2p2p/4Pn2/1p1p1P2/1P1N2P1/R3Q2K w - - 0 44",
+    "Rc1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1AMYr01rkHE#246",
+  "kind": "practical",
+  "idea": "He makes the same kinds of misjudgments as the viewers, so nobody should be put on a pedestal.",
+  "fen": "r4rk1/p2qn1bp/b1p2pp1/Ppp1p3/4P3/N1PP1N1P/1P3PP1/R1BQR1K1 b - - 1 14",
+  "pairs": [
+   [
+    "r4rk1/p2qn1bp/b1p2pp1/Ppp1p3/2N1P3/2PP1N1P/1P3PP1/R1BQR1K1 w - - 0 14",
+    "Na3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1rcEbI44WqE#7",
+  "kind": "principle",
+  "idea": "Says the Four Pawns line is ambitious and may be the best way to fight for an advantage.",
+  "fen": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+  "pairs": [
+   [
+    "rnbqkb1r/ppp1pppp/3p4/3nP3/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 4",
+    "Nb6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1rcEbI44WqE#8",
+  "kind": "principle",
+  "idea": "Warns that without knowing the line well, White can get crushed in a few moves.",
+  "fen": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+  "pairs": [
+   [
+    "rnbqkb1r/ppp1pppp/3p4/3nP3/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 4",
+    "Nb6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1rcEbI44WqE#52",
+  "kind": "principle",
+  "idea": "Says he will see Black's reply first, then map out the next course of action.",
+  "fen": "2kr1b1r/ppp2ppp/2n1p3/2PqP3/3P2b1/4BN1P/PP2BKP1/R2Q3R b - - 0 14",
+  "pairs": [
+   [
+    "2kr1b1r/ppp2ppp/2n1p3/2PqP3/3P2b1/4BN2/PP2BKPP/R2Q3R w - - 0 14",
+    "h3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1rcEbI44WqE#75",
+  "kind": "principle",
+  "idea": "Says this is tremendously complex, and at this level the game just happens; you make the most of the chaos.",
+  "fen": "1nkr3r/Qpp1bppp/4p3/1bP1P3/3P4/4BN1P/P1q1BKP1/R3R3 w - - 0 21",
+  "pairs": [
+   [
+    "1nkr3r/Qpp1bppp/4p3/1PP1P3/3P4/3bBN1P/P1q1BKP1/R3R3 b - - 2 20",
+    "Bxb5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1rcEbI44WqE#93",
+  "kind": "principle",
+  "idea": "Says recapturing with the knight keeps the pawn structure intact and avoids isolated pawns.",
+  "fen": "1nkr1r2/1pp1b1pp/2b1p3/2P1N3/3P4/4BBKP/P5P1/1R2R3 b - - 2 27",
+  "pairs": [
+   [
+    "1nkr1r2/1pp1b1pp/2b1p3/2P1N3/3P4/4BBKP/P5P1/1R2R3 b - - 2 27",
+    "Bxf3"
+   ],
+   [
+    "1nkr1r2/1pp1b1pp/2b1p3/2P1N3/3P4/4BB1P/P4KP1/1R2R3 w - - 1 27",
+    "Kg3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1rcEbI44WqE#112",
+  "kind": "principle",
+  "idea": "Says he prefers to play more patiently rather than rush.",
+  "fen": "3k4/1pp1b3/4p1rp/2Pr2p1/3PR1N1/7P/P5PK/4R3 w - - 3 37",
+  "pairs": [
+   [
+    "3k4/1pp1b3/4pr1p/2Pr2p1/3PR1N1/7P/P5PK/4R3 b - - 2 36",
+    "Rg6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1rcEbI44WqE#122",
+  "kind": "principle",
+  "idea": "Says steady pressure is how blunders come, and that White got lucky this time.",
+  "fen": "2k5/1pprb3/4p1r1/2P1N2p/3PR1p1/7P/P5PK/1R6 b - - 1 41",
+  "pairs": [
+   [
+    "2k5/1pprb3/4p1r1/2P4p/2NPR1p1/7P/P5PK/1R6 w - - 0 41",
+    "Ne5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1rcEbI44WqE#124",
+  "kind": "principle",
+  "idea": "Says a common source of blunders is that the last move looked obvious to the player who made it, but not to the opponent.",
+  "fen": "2k5/1pprb3/4p1r1/2P1N2p/3PR3/6pP/P5P1/1R4K1 b - - 1 42",
+  "pairs": [
+   [
+    "2k5/1pprb3/4p1r1/2P1N2p/3PR3/6pP/P5PK/1R6 w - - 0 42",
+    "Kg1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1rcEbI44WqE#132",
+  "kind": "principle",
+  "idea": "Says rooks on the seventh rank are the ideal placement in an endgame.",
+  "fen": "4k3/1pp1b2R/4p1r1/2P5/3P1R1p/6pP/P5P1/6K1 b - - 1 47",
+  "pairs": [
+   [
+    "4k3/1pp1b2R/4p1r1/2P5/3PR2p/6pP/P5P1/6K1 w - - 0 47",
+    "Rf4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "1rcEbI44WqE#141",
+  "kind": "principle",
+  "idea": "Says in endgames you want the king as close to the centre as possible, away from mating nets.",
+  "fen": "4k3/1pR4R/4pr2/2P5/3b3p/6pP/P5P1/5K2 w - - 1 53",
+  "pairs": [
+   [
+    "4k3/1pR4R/4p1r1/2P5/3b3p/6pP/P5P1/5K2 b - - 0 52",
+    "Rf6+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ }
+]
