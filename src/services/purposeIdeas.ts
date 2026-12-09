@@ -44,6 +44,7 @@
 // Every claim is checked on its own board with chess.js and the legal static
 // exchange; the engine's reads come in as data. Computers return data; the
 // sentences are `teachingSentence.renderPurposeIdea`.
+import { noPawnCanChallenge } from './outpost';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { legalSeeGainFor } from './positionReadingService';
 import { MATERIAL_VALUE } from './pieceValues';
@@ -236,20 +237,6 @@ function guardsNow(before: Chess, after: Chess, at: Square, color: Color): { squ
  *  enemy unit it did not hit before — loose, or worth more than the piece — or
  *  sits on a central square no enemy pawn can ever kick it from. */
 const CENTRE_OUTPOSTS: readonly Square[] = ['c4', 'd4', 'e4', 'f4', 'c5', 'd5', 'e5', 'f5'];
-function pawnCanKick(board: Chess, at: Square, color: Color): boolean {
-  const them = other(color);
-  const f = at.charCodeAt(0); const r = Number(at[1]); const dir = them === 'w' ? 1 : -1;
-  for (const df of [-1, 1]) {
-    const file = String.fromCharCode(f + df);
-    if (file < 'a' || file > 'h') continue;
-    // An enemy pawn on that file still behind the square can come up to hit it.
-    for (let rr = r - dir; rr >= 1 && rr <= 8; rr -= dir) {
-      const c = board.get(`${file}${rr}` as Square);
-      if (c && c.type === 'p' && c.color === them) return true;
-    }
-  }
-  return false;
-}
 function route(m: Move, after: Chess, line: readonly string[]): PurposeIdea | null {
   if (m.captured || m.piece === 'p' || m.piece === 'k' || after.inCheck()) return null;
   let board = after;
@@ -285,7 +272,7 @@ function route(m: Move, after: Chess, line: readonly string[]): PurposeIdea | nu
       if (!loose && MATERIAL_VALUE[c.type] <= MATERIAL_VALUE[nm.piece]) continue;
       if (!target || MATERIAL_VALUE[c.type] > MATERIAL_VALUE[target.piece]) target = { square: sq, piece: c.type };
     }
-    const outpost = (nm.piece === 'n' || nm.piece === 'b') && CENTRE_OUTPOSTS.includes(nm.to) && !pawnCanKick(n.board, nm.to, m.color);
+    const outpost = (nm.piece === 'n' || nm.piece === 'b') && CENTRE_OUTPOSTS.includes(nm.to) && noPawnCanChallenge(n.board, nm.to, m.color);
     if (!target && !outpost) return null;
     return { kind: 'route', piece: nm.piece, to: nm.to, target, outpost };
   }
