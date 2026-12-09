@@ -324,7 +324,7 @@ export const FIRING: Record<ComputerName, Firing> = {
   answeringMove: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   ownThreat: { family: 'tactical', constraint: 'family-only (its builder states the condition)' },
   theirWorstPiece: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
-  kingInOpen: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
+  kingInOpen: { family: 'positional', constraint: 'The other side has a queen. A king with at most one pawn of cover: off its castled squares with two checking pieces, or on its castled back-rank square with one pawn of cover or none and two or more checks (the king in the open), or (Builder b2, r3) with three or more of its own pieces on the squares next to it (surrounded by its own pieces).' },
   kingActivityGap: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   zugzwangIfPassed: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   leverPasser: { family: 'positional', constraint: 'family-only (its builder states the condition)' },

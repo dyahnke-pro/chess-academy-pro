@@ -50,8 +50,33 @@ export function kingInOpen(fen: string, lines: readonly EngineLine[] | null, stu
     if (!c.findPiece({ type: 'q', color: attacker }).length) continue;
     const cover = kingCover(c, side);
     if (!cover) continue;
+    // THE KING IN A COCOON OF ITS OWN PIECES (Danya: "the king is surrounded
+    // by a lot of White's own pieces … friendly forces all around it"): little
+    // pawn cover, but three or more of its own pieces (not pawns) on the
+    // squares next to it. The other half of the same read.
+    if (cover.present <= 1) {
+      const ks = cover.kingSquare as Square;
+      const kf = ks.charCodeAt(0); const kr = Number(ks[1]);
+      const near: Square[] = [];
+      for (const row of c.board()) for (const p of row) {
+        if (!p || p.color !== side || p.type === 'p' || p.type === 'k') continue;
+        if (Math.max(Math.abs(p.square.charCodeAt(0) - kf), Math.abs(Number(p.square[1]) - kr)) === 1) near.push(p.square);
+      }
+      if (near.length >= 3) {
+        const mine = side === student;
+        const names = near.map((s) => PIECE_NAME[c.get(s)?.type ?? 'p']);
+        const coverWords = cover.present === 0 ? 'no pawn of its own' : 'only one pawn of its own';
+        const text = `${mine ? 'Your' : 'Their'} king on ${ks} has ${coverWords} near it, but it is surrounded by ${mine ? 'your' : 'their'} own pieces: the ${andList(names)} stand right next to it.`;
+        return { side, king: ks, cover: cover.present, checkers: [], text, squares: [ks, ...near] };
+      }
+    }
     const back = side === 'w' ? Number(cover.kingSquare[1]) <= 2 : Number(cover.kingSquare[1]) >= 7;
-    if (cover.castled && back) continue;
+    // A castled king on its back rank is sheltered — unless the shelter is
+    // gone: at most one pawn of cover and two or more checks against it
+    // (Danya: "Black's king is severely exposed, which is the first thing I
+    // see", the king on g8 with no pawn on f7, g7 or h7).
+    const bare = cover.castled && back;
+    if (bare && cover.present > 1) continue;
     // The centre king that can still castle has its own read
     // (`detectCentralKingDanger`, "get castled"). One that has lost the right
     // has no shelter coming: Danya's king on f1, "not exactly surrounded by a
@@ -61,7 +86,7 @@ export function kingInOpen(fen: string, lines: readonly EngineLine[] | null, stu
     if (cover.present > 1) continue;
     const { from: checkers, checks } = checkingPieces(fen, attacker);
     // Two pieces that can check, or one (the queen) with three checks of its own.
-    if (checkers.length < 2 && checks < 3) continue;
+    if (checkers.length < 2 && checks < 3 && !(bare && checks >= 2)) continue;
     if (lines) {
       const ls = sortedLines(lines, attacker);
       if (!ls.length || lineScore(ls[0], attacker) < 0) continue;
