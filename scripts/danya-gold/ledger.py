@@ -28,7 +28,9 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
     for j in json.load(open(jp)):
         i = j['id']; k = j.get('kind'); g = grades.get(i, {}).get('grade')
         if rows.get(i):
-            c['built' if 'fire' in rows[i] else 'status:' + rows[i][0]] += 1; continue
+            st = 'built' if 'fire' in rows[i] else 'status:' + rows[i][0]
+            if st == 'status:not-built': st = 'OPEN (row says not built)'; opn.append(i)
+            c[st] += 1; continue
         if k in LESSON:
             lab = labels.get(i)
             if lab == 'remark': c['remark'] += 1
