@@ -678,13 +678,12 @@
     "id": "0ipLPOAN_m8#154",
     "idea": "Says b5 is the best move, and it is the one he played.",
     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
-    "san": "Rxf3#",
+    "san": "b5",
     "student": "b",
-    "computer": "planIdeas",
-    "claim": "-",
-    "readFen": "6k1/4pp2/3p3p/3P2pP/4b1P1/r4PKB/r7/8 b - - 1 40",
-    "status": "board-doubt",
-    "why": "off-board: the moves it names (b5) play neither from the gold board (6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43) nor from its bank board (6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43), the board before it or one reply on (python-chess, nameCheck off-board); his analysis board for this idea is not in the record, so no computer can be built against it until the board session reads it."
+    "computer": "pictureVerdict",
+    "claim": "…b5 goes straight for it",
+    "readFen": "r2q1rk1/1p1bpp2/p2p2pp/2pPb3/2P1P1P1/2N4P/PP3PB1/R2Q1RK1 b - - 0 16",
+    "note": "Re-boarded (danya-work-reboarded): game move 16...b5 (ply 32); d12 top move (-1.53)"
   },
   {
     "video": "0ipLPOAN_m8",
@@ -730,13 +729,12 @@
     "id": "0ipLPOAN_m8#161",
     "idea": "Says the point of b5 is to open the queenside, not only to start a pawn storm, and the pieces can attack as well.",
     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
-    "san": "Rxf3#",
+    "san": "b5",
     "student": "b",
-    "computer": "planIdeas",
-    "claim": "-",
-    "readFen": "6k1/4pp2/3p3p/3P2pP/4b1P1/r4PKB/r7/8 b - - 1 40",
-    "status": "board-doubt",
-    "why": "off-board: the moves it names (b5) play neither from the gold board (6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43) nor from its bank board (6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43), the board before it or one reply on (python-chess, nameCheck off-board); his analysis board for this idea is not in the record, so no computer can be built against it until the board session reads it."
+    "computer": "pawnBreak",
+    "claim": "A pawn break: …b5 attacks their pawn on c4, the base of the pawn chain",
+    "readFen": "r2q1rk1/1p1bpp2/p2p2pp/2pPb3/2P1P1P1/2N4P/PP3PB1/R2Q1RK1 b - - 0 16",
+    "note": "Re-boarded (danya-work-reboarded): game move 16...b5 (ply 32); d12 top move (-1.53)"
   },
   {
     "video": "0ipLPOAN_m8",
@@ -830,12 +828,12 @@
     "id": "0ipLPOAN_m8#316",
     "idea": "Black's g6 is another fianchetto setup.",
     "fen": "rnbqkb1r/pppppp1p/5np1/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3",
-    "san": "d4",
+    "san": "g6",
     "student": "b",
-    "computer": "openingTheoryFacts",
-    "claim": "-",
-    "status": "board-doubt",
-    "why": "off-board: the moves it names (g6) play neither from the gold board (rnbqkb1r/pppppp1p/5np1/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3) nor from its bank board (rnbqkb1r/pppppp1p/5np1/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3), the board before it or one reply on (python-chess, nameCheck off-board); his analysis board for this idea is not in the record, so no computer can be built against it until the board session reads it."
+    "computer": "computeMoveFundamentals",
+    "claim": "it prepares to fianchetto the bishop to g7",
+    "readFen": "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+    "note": "Re-boarded (danya-work-reboarded): 1.c4 Nf6 2.Nc3: ...g6 is the fianchetto (gold is the board after it); legal, d12 e5 +0.04 top"
   },
   {
     "video": "0ipLPOAN_m8",
@@ -913,12 +911,12 @@
     "id": "-FRuDd_oXz4#224",
     "idea": "exf5 is not the move here; Ng5 is what he means.",
     "fen": "r1b2rk1/p1p1q1pp/1p1p4/3Pnp1Q/2P1P3/3BB1PP/P1P2P1K/R4R2 b - - 0 15",
-    "san": "fxe4",
+    "san": "Ng5",
     "student": "w",
-    "computer": "whyNotMove",
-    "claim": "-",
-    "status": "board-doubt",
-    "why": "The words fit the move-14 board r1b2rk1/p1p1q1pp/1p1p2n1/3Ppp1n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w (gold idea #218's board), two plies before this gold board: there the engine has Ng5 +1.90 against exf5 +1.03, and evalWords already says 'Ng5 is clearly the best move here. The next best, exf5, gives up about a pawn' and whyNotMove 'exf5 doubles your pawns on the f-file'. On this gold board (black to move, no white knight on f3) Ng5 is not legal; the board needs re-pinning."
+    "computer": "moveOrder",
+    "claim": "Ng5 first — exf5 straight away would have run into …Bxf5",
+    "readFen": "r1b2rk1/p1p1q1pp/1p1p2n1/3Ppp1n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 0 14",
+    "note": "Re-boarded (danya-work-reboarded): variation 13...f5 instead of the game ...Nf6 (board in reads): d12 Ng5 +2.07 top, tied with exf5"
   },
   {
     "video": "-FRuDd_oXz4",
