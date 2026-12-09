@@ -219,5 +219,56 @@
   "computer": "castleDenied",
   "claim": "bishop on c5 covers g1, so they cannot castle short",
   "note": "read on his analysis line (Nf3 Bc5 — Nf3 is the bridge move; pending the line check)"
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#180",
+  "idea": "With development complete, the rooks gain access to open files, such as Rhf1 or Rhe1.",
+  "fen": "r1bq2nr/1p1nk1b1/3p3p/1N1Pp1pP/p7/P2BBN2/1PP2QP1/2KR3R b - - 3 18",
+  "readFen": "r1bq3r/1p1nk1b1/3p1n1p/1N1Pp1pP/p7/P2BBN2/1PP2QP1/2KR3R w - - 4 19",
+  "san": "Rhf1",
+  "student": "w",
+  "computer": "computeMoveFundamentals",
+  "claim": "minor pieces are out and your king is castled, so the rooks come to the open files",
+  "note": "read on his analysis line"
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#108",
+  "idea": "Queen to b1 is a very cute move: it unpins the knight and creates an x-ray against the king on the b-file.",
+  "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P1b1/3P1NP1/PPP2PBP/R2Q1RK1 w - - 3 13",
+  "readFen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P1b1/3P1NP1/PPP2PBP/R2Q1RK1 w - - 3 13",
+  "san": "Qb1",
+  "student": "w",
+  "computer": "-",
+  "claim": "-",
+  "status": "not-built",
+  "why": "Tried: the unpin is said; the \"x-ray against the king on the b-file\" is not true on the board — the king is on c8, the b-file ends at b7/b8, so no computer can honestly say it."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#140",
+  "idea": "If you take the bishop on f3, the rook under attack can take on instead.",
+  "fen": "r2br1k1/1p3ppp/n7/pB1NP3/4b3/P4N2/1P3BPP/2RR2K1 b - - 6 21",
+  "readFen": "r2br1k1/1p3ppp/n7/pB1NP3/4b3/P4N2/1P3BPP/2RR2K1 b - - 6 21",
+  "san": "Bxf3",
+  "student": "w",
+  "computer": "-",
+  "claim": "-",
+  "status": "not-built",
+  "why": "Tried: tryLines already says both gxf3 and Bxe8 hold after ...Bxf3; the \"attacked rook takes instead\" has no rook of White under attack on the board (Re8 is Black's), so the extra claim is not a board fact."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#235",
+  "idea": "The knight can go to c2, then c1 for the rook, and swing to e3 for a devastating fork.",
+  "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+  "readFen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R1Q2RK1 b - - 1 16",
+  "san": "Nc2",
+  "student": "w",
+  "computer": "-",
+  "claim": "-",
+  "status": "excluded",
+  "why": "Stockfish depth 18 on his board (Qc1 already played): ...Nc2 loses to Qxg5, -646 for Black (Nxa1 Qh4); second best Nd5 line -178. The route to a fork on e3 does not work here."
  }
 ]
