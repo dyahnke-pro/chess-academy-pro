@@ -36,6 +36,7 @@
  * (`coachDecider`) can read.
  */
 import { sameClaim as oneClaim } from './factSelector';
+import { rawFiring } from './firingSwitch';
 import { Chess, type Square } from 'chess.js';
 import { PICTURE_ROLE, type PictureRole } from './positionPicture';
 import weightTable from '../data/read-decider-weights.json';
@@ -320,7 +321,7 @@ export function decideRead<F extends ReadFact>(factsIn0: readonly F[], ctx: Read
   // once a band is said in a game, a standing in that band is not said again
   // — its claim is the band (`standing:<band>`). A verdict whose band was
   // said goes on without it (`afterStanding`).
-  const bandSaid = (f: F): boolean => (f.claims ?? []).some((c) => c.startsWith('standing:') && ctx.said.has(c));
+  const bandSaid = (f: F): boolean => !rawFiring() && (f.claims ?? []).some((c) => c.startsWith('standing:') && ctx.said.has(c));
   const factsIn = factsIn0.flatMap((f): F[] => {
     if (f.computer === 'pictureVerdict' && bandSaid(f)) return f.afterStanding ? [{ ...f, text: f.afterStanding }] : [];
     return [f];

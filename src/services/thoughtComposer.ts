@@ -26,6 +26,7 @@
 //      interface talk).
 // Surfaces differ only in which steps they ask for and whose record they
 // read; the order and the choice are this file's.
+import { rawFiring } from './firingSwitch';
 import { composerSelect, reviewSelect, danyaPick, lastMoveOf, rememberMove, type SelectSurface } from './danyaSelect';
 import { shortenLevel } from './recordShortening';
 import { fadeText, type FadeLevels } from './fadeText';
@@ -744,7 +745,7 @@ export function composeThought(
   };
   for (const f0 of sorted) {
     // A standing already said: the fact is said without it (`onceSaid`).
-    let f = memory && f0.onceSaid && memory.keys.has(claimKey(f0.onceSaid.claim))
+    let f = !rawFiring() && memory && f0.onceSaid && memory.keys.has(claimKey(f0.onceSaid.claim))
       ? { ...f0, text: f0.onceSaid.text, alsoText: undefined, claims: f0.claims.filter((c) => c !== f0.onceSaid?.claim) }
       : f0;
     if (!reg.steps.has(f.step)) { held.push({ fact: f, why: 'step-not-asked' }); continue; }
