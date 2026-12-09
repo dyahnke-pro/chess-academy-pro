@@ -53,3 +53,36 @@ export function keepQueens(fen: string): KeepQueens | null {
   }
   return null;
 }
+
+/** THE KING TAKES BACK THE QUEEN (his "a king on the d-file does not mean
+ *  Black gets mated"): in the engine's line from `fenAfter` (UCI moves), a
+ *  queen takes the other queen with check and the king takes back, so a king
+ *  that could still castle is pulled into the middle. With both queens gone
+ *  the walk costs nothing: no mate is coming. Returns the line to the king's
+ *  recapture (SAN), the king's side and square; null when the line has no
+ *  such trade within its first six plies, or a queen stays on. */
+export interface KingTakesBack { king: Color; square: Square; line: string[] }
+export function kingTakesBack(fenAfter: string, moves: readonly string[]): KingTakesBack | null {
+  let c: Chess;
+  try { c = new Chess(fenAfter); } catch { return null; }
+  const sans: string[] = [];
+  for (let i = 0; i < Math.min(moves.length, 6); i += 1) {
+    const u = moves[i];
+    const before = c.fen();
+    let m;
+    try { m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; }
+    sans.push(m.san);
+    if (m.piece !== 'q' || m.captured !== 'q' || !c.inCheck()) continue;
+    const next = moves[i + 1];
+    if (!next || next.slice(2, 4) !== m.to) return null;
+    const castled = (col: Color): boolean => { const cr = before.split(' ')[2]; return col === 'w' ? /[KQ]/.test(cr) : /[kq]/.test(cr); };
+    let r;
+    try { r = c.move({ from: next.slice(0, 2), to: next.slice(2, 4) }); } catch { return null; }
+    if (r.piece !== 'k') return null;
+    sans.push(r.san);
+    if (!castled(r.color)) return null; // a king that could not castle lost nothing
+    if (c.findPiece({ type: 'q', color: 'w' }).length + c.findPiece({ type: 'q', color: 'b' }).length > 0) return null;
+    return { king: r.color, square: r.to as Square, line: sans };
+  }
+  return null;
+}

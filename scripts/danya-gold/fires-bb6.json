@@ -827,5 +827,27 @@
   "student": "w",
   "computer": "computeMoveFundamentals",
   "claim": "You castle kingside — it tucks your king into safety and swings the rook toward the center."
+ },
+ {
+  "video": "Lkxw7bVvnHs",
+  "id": "Lkxw7bVvnHs#49",
+  "idea": "Bxd5 is winning for White.",
+  "fen": "rn1qkb1r/pp3ppp/8/3BP2n/8/5Q1P/PP3PP1/R1B2RK1 b kq - 0 12",
+  "san": "Qc7",
+  "readFen": "rn1qkb1r/pp3ppp/8/3BP2n/8/5Q1P/PP3PP1/R1B2RK1 b kq - 0 12",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "They are winning."
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#29",
+  "idea": "Says a king on the d-file does not mean Black gets checkmated.",
+  "fen": "r1bqkb1r/ppp1pppp/5n2/1N6/3npB2/5P2/PPP3PP/R2QKBNR b KQkq - 1 6",
+  "san": "Nb5",
+  "readFen": "r1bqkb1r/ppp1pppp/5n2/8/3npB2/2N2P2/PPP3PP/R2QKBNR w KQkq - 0 6",
+  "student": "b",
+  "computer": "kingSiege",
+  "claim": "…Nxb5 Qxd8+ …Kxd8 pulls your king to d8 and costs you castling. That is fine: with both queens gone, nothing can mate it there."
  }
 ]

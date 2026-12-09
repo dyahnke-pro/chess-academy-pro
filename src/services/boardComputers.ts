@@ -219,7 +219,7 @@ import { passantHold } from './passantHold';
 import { queenMeetsQueen } from './queenMeetsQueen';
 import { mutualTie } from './mutualTie';
 import { pushStopped } from './pushStopped';
-import { keepQueens } from './keepQueens';
+import { keepQueens, kingTakesBack } from './keepQueens';
 import { keepTheBishop } from './keepTheBishop';
 import { knightVsKnight } from './knightVsKnight';
 import { complexMoot } from './complexMoot';
@@ -230,7 +230,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
@@ -5006,6 +5006,18 @@ export const BOARD_COMPUTERS = {
         const key = `keep-the-bishop:${kb.bishop}:${kb.knight}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [kb.knight, kb.bishop, ...kb.keep], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
+      // THE KING TAKES BACK THE QUEEN: the engine's line trades queens with
+      // check and the king recaptures, losing castling — harmless with the
+      // queens gone (his "a king on the d-file does not mean mate").
+      const ktb = top ? kingTakesBack(fenAfter, top.moves) : null;
+      if (ktb) {
+        const mine = ktb.king === student;
+        const black0 = fenAfter.split(' ')[1] === 'b';
+        const line = ktb.line.map((x, i) => ((i % 2 === 0) === black0 ? `…${x}` : x)).join(' ');
+        const key = `king-takes-back:${ktb.square}`;
+        out.push(fact({ key, claims: [key], text: renderKingTakesBack({ mine, square: ktb.square, line }), proof: NO_PROOF.description, squares: [ktb.square], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: true, thread: LOCAL_THREAD, fen: fenAfter }));
       }
       // THE HARMLESS CHECK: the move checks, and a knight or bishop blocks it
       // safely with nothing left loose (his "…Qe4+ is a paper tiger").

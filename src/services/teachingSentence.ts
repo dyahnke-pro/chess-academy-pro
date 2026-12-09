@@ -5060,6 +5060,20 @@ export function renderCompQueens(v: { who: 'you' | 'they' }): string {
     ], stemKeyOf('comp-queens|they'));
 }
 
+/** THE KING TAKES BACK THE QUEEN (`keepQueens.kingTakesBack`). `mine`: the
+ *  king is the student's. `line`: the moves to the recapture, marked. */
+export function renderKingTakesBack(v: { mine: boolean; square: string; line: string }): string {
+  return v.mine
+    ? rotateStem([
+      `After ${v.line}, your king takes back on ${v.square} and can no longer castle, but with the queens off a king in the middle is no target: there is no mate to fear.`,
+      `${openSentence(v.line)} pulls your king to ${v.square} and costs you castling. That is fine: with both queens gone, nothing can mate it there.`,
+    ], stemKeyOf(`king-takes-back|${v.square}|${v.line}`))
+    : rotateStem([
+      `After ${v.line}, their king takes back on ${v.square} and loses castling, but with the queens off it is in no danger there.`,
+      `${openSentence(v.line)} drags their king to ${v.square}, yet with both queens gone that costs them little: no mate is coming.`,
+    ], stemKeyOf(`king-takes-back|${v.square}|${v.line}|theirs`));
+}
+
 /** THE QUEEN TRADE AND THE EXPOSED KING (`keepQueens`). `mine`: the exposed
  *  king is the student's. `trade`: the trading move, marked, or null when it
  *  may not be named. */
