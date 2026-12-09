@@ -617,7 +617,9 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   const ff = i.reads?.followFirst;
   const xLine = i.reads?.after[0];
   if (ff && xLine && i.moverIsStudent !== undefined) {
-    for (const f of readBoardAll('followUpFirst', { words, followFirst: ff, line: xLine })) facts.push({ ...f, source: 'moveOrder', idea: 'order', weight: 70 });
+    for (const one of [ff, ...(i.reads?.followFirstAlts ?? [])]) {
+      for (const f of readBoardAll('followUpFirst', { words, followFirst: one, line: xLine })) facts.push({ ...f, source: 'moveOrder', idea: 'order', weight: 70 });
+    }
   }
 
   // THE STOP: the other side's wanted pin, kick or fork, and this is the move

@@ -27,6 +27,10 @@ import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 
 /** Y-first must cost at least this much, in centipawns, against X. */
 const ORDER_COST_CP = 100;
+/** THE TEMPO ORDER (QVw8 #143, gaps-r7: "…Nc6 earlier runs into d5 with tempo"):
+ *  Y-first loses no material but their answer hits Y's piece and the engine's
+ *  line sends it back — a smaller cost, still the order's whole point. */
+const TEMPO_COST_CP = 40;
 
 const NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
 const MATE = 100_000;
@@ -114,7 +118,8 @@ export function moveOrder(
 
   const vX = valueFor(xLine, mover);
   const vY = valueFor(yFirst, mover);
-  if (vX === null || vY === null || vX - vY < ORDER_COST_CP) return null;
+  if (vX === null || vY === null || vX - vY < TEMPO_COST_CP) return null;
+  const materialCost = vX - vY >= ORDER_COST_CP;
 
   const rUci = yFirst.moves?.[0];
   if (!rUci) return null;
@@ -133,6 +138,20 @@ export function moveOrder(
 
   // What R wins, counted by exchange on its square (their gain, in pawns).
   let cost: string | null = null;
+  // The tempo: R (no capture) hits the piece Y moved, and the engine's line
+  // after it moves that piece again — Y's move was spent for nothing.
+  let tempo: { back: string | null } | null = null;
+  if (!mates && !r.captured) {
+    try {
+      const t = new Chess(yFen); t.move(moveOf(rUci));
+      const hit = t.attackers(y.to, opp).includes(r.to);
+      const next = yFirst.moves?.[1];
+      if (hit && next && next.slice(0, 2) === y.to) {
+        const back = t.move(moveOf(next));
+        tempo = { back: back ? back.to : null };
+      }
+    } catch { tempo = null; }
+  }
   // One wording for the drop, said by both forms (WO-OUTCOME-01: an outcome
   // is worded once per producer, from the ledger's count).
   const DROPPED = 'would simply have dropped';
@@ -159,6 +178,11 @@ export function moveOrder(
     if (net >= (MATERIAL_VALUE[r.captured] ?? 0) && onSquare >= (MATERIAL_VALUE[r.captured] ?? 0)) { cost = `and the ${piece} on ${r.to} ${DROPPED}`; drops = true; }
     else if (net > 0) cost = onSquare > 0 ? `and it would have cost material on ${r.to}` : 'and the line after it would have cost material';
   }
+  if (cost && !mates && !materialCost) cost = null;
+  if (!cost && tempo) {
+    const back = tempo.back ? (tempo.back === y.from ? `, and it has to go back to ${tempo.back}` : `, and it has to move again, to ${tempo.back}`) : '';
+    cost = `hitting the ${NAME[y.piece] ?? 'piece'} with tempo${back}`;
+  }
   if (!cost) return null;
 
   const dot = (san: string, side: 'w' | 'b'): string => (side === 'b' ? `…${san}` : san);
@@ -168,7 +192,7 @@ export function moveOrder(
   // Held: ONE sentence with its reason — the follow-up by its piece, the cost
   // without the square it lands on (the square would name the move). The
   // two-sentence stem lost its reason sentence on the live board.
-  const heldCost = mates ? 'would have run into mate' : drops && r.captured ? `${DROPPED} your ${NAME[r.captured] ?? 'piece'}` : 'would have cost material';
+  const heldCost = mates ? 'would have run into mate' : tempo && !materialCost ? 'would have been hit with tempo' : drops && r.captured ? `${DROPPED} your ${NAME[r.captured] ?? 'piece'}` : 'would have cost material';
   const text = held
     ? `${X} first, and the order matters: moving your ${NAME[y.piece] ?? 'piece'} straight away ${heldCost}.`
     : seat === 'student'
@@ -177,8 +201,8 @@ export function moveOrder(
       `The order matters: ${X} before ${Y}. ${Y} at once would have met ${R}, ${cost}.`,
     ], key)
     : rotateStem([
-      `Their ${X} comes first for a reason — ${Y} straight away would have run into your ${R}.`,
-      `They get the order right: ${X} before ${Y}, because ${Y} at once would have walked into your ${R}.`,
+      `Their ${X} comes first for a reason — ${Y} straight away would have run into your ${R}, ${cost}.`,
+      `They get the order right: ${X} before ${Y}, because ${Y} at once would have walked into your ${R}, ${cost}.`,
     ], key);
   return {
     text,

@@ -50,6 +50,11 @@ export interface IntentReads {
    *  opponent to move — read by a surface that makes the extra search (a
    *  lesson, when the follow-up is legal before the move). Absent: not read. */
   followFirst?: { uci: string; line: AnalysisLine } | null;
+  /** MORE FOLLOW-UPS PLAYED FIRST: other moves of the mover's to come (the
+   *  mover's next move in a reviewed game, beside the engine's follow-up), each
+   *  with the engine's read of the swapped board — made by the surface that
+   *  holds the game (Review: an on-demand engine call per follow-up). */
+  followFirstAlts?: ReadonlyArray<{ uci: string; line: AnalysisLine }>;
   /** EVERY LEGAL REPLY on the board after the move, scored by one read (the
    *  reply tree's input, `ifTheyPlay`), with the rating the replies are read
    *  at — read by a surface that makes the read (a lesson). Absent: not read. */

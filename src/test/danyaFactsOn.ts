@@ -32,12 +32,19 @@ function load(): void {
   if (READS) return;
   READS = new Map();
   TRIES = new Map();
-  for (const l of readFileSync(`${DIR}/reads.jsonl`, 'utf8').split('\n')) {
-    if (!l) continue;
-    try { const r = JSON.parse(l) as { fen: string; lines: Raw[] }; READS.set(key(r.fen), r.lines.filter((x) => x.uci.length).map(toRead)); } catch { /* */ }
+  // reads-extra.jsonl / try-reads-extra.jsonl (`scripts/danya-gold/extra-reads.py`):
+  // the boards a computer needs that the round's first pass did not read — the
+  // swapped order, the try boards. In the app each is an on-demand engine call.
+  for (const name of ['reads.jsonl', 'reads-extra.jsonl']) {
+    if (!existsSync(`${DIR}/${name}`)) continue;
+    for (const l of readFileSync(`${DIR}/${name}`, 'utf8').split('\n')) {
+      if (!l) continue;
+      try { const r = JSON.parse(l) as { fen: string; lines: Raw[] }; READS.set(key(r.fen), r.lines.filter((x) => x.uci.length).map(toRead)); } catch { /* */ }
+    }
   }
-  if (existsSync(`${DIR}/try-reads.jsonl`)) {
-    for (const l of readFileSync(`${DIR}/try-reads.jsonl`, 'utf8').split('\n')) {
+  for (const name of ['try-reads.jsonl', 'try-reads-extra.jsonl']) {
+    if (!existsSync(`${DIR}/${name}`)) continue;
+    for (const l of readFileSync(`${DIR}/${name}`, 'utf8').split('\n')) {
       if (!l) continue;
       try { const r = JSON.parse(l) as { fen: string; wide: Raw[]; fan: Raw[] }; TRIES.set(key(r.fen), { wide: r.wide.filter((x) => x.uci.length).map(toRead), fan: r.fan.filter((x) => x.uci.length).map(toRead) }); } catch { /* */ }
     }
@@ -53,6 +60,8 @@ let CLOCKS: Map<string, GameClock> | null = null;
 /** The game's moves up to the board, by the same keys as CLOCKS: the history a
  *  real game hands the reads (the opening the game is in, the story). */
 const HISTORY = new Map<string, string[]>();
+/** The mover's next move in the video's game after this one (the review holds the whole game). */
+const NEXT_OWN = new Map<string, string>();
 const CLOCK_VIDEOS = new Set<string>();
 // Keyed by video too: the start position (and any shared opening board) is in
 // every video's game, and a plain board key took the last video's clock and
@@ -76,6 +85,8 @@ function clockOf(fen: string, san: string, video?: string | null): GameClock | n
               CLOCKS.set(`${vid}|${key(g.moves[k].fen)}|${next.san}`, gc);
               const hist = g.moves.slice(1, k + 1).map((m) => m.san ?? '');
               if (hist.every(Boolean)) HISTORY.set(`${vid}|${key(g.moves[k].fen)}|${next.san}`, hist);
+              const own = g.moves[k + 3]?.san;
+              if (own) NEXT_OWN.set(`${vid}|${key(g.moves[k].fen)}|${next.san}`, own);
             }
           }
         }
@@ -146,10 +157,30 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
   const after = READS!.get(key(fenAfter)) ?? [];
   const weigh = candidates(fen, san);
   const inner = weigh ? innerBoards(fen, san, weigh).flatMap((b) => { const w = candidates(b.fen, null); return w ? [{ path: b.path, reads: w }] : []; }) : [];
+  // THE SWAPPED ORDER (`moveOrder`): the mover's follow-up played first — the
+  // engine's follow-up (its line's second move) and, in a game, the mover's next
+  // move in that game — each read where it is legal before the move. In the app:
+  // `engineComputers.readEngineComputers` / the lesson generator make the read.
+  clockOf(fen, san, opts.video);
+  const follows: string[] = [];
+  const engineFollow = after[0]?.pv?.[1];
+  if (engineFollow) follows.push(engineFollow);
+  const gameNext = opts.video ? NEXT_OWN.get(`${opts.video}|${key(fen)}|${san}`) : undefined;
+  if (gameNext) { try { const m = new Chess(fen).move(gameNext); if (m) follows.push(`${m.from}${m.to}${m.promotion ?? ''}`); } catch { /* not legal before the move */ } }
+  const firsts = follows.filter((u, k, a) => a.indexOf(u) === k).flatMap((u) => {
+    try {
+      const c = new Chess(fen);
+      c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+      const r = READS!.get(key(c.fen()));
+      const l = r && r.length ? linesOf(r)[0] : undefined;
+      return l ? [{ uci: u, line: l }] : [];
+    } catch { return []; }
+  });
   const reads: IntentReads | null = before.length || after.length ? {
     before: linesOf(before), after: linesOf(after),
     passBefore: linesOf(READS!.get(passKey(fen)) ?? []), passAfter: linesOf(READS!.get(passKey(fenAfter)) ?? []),
     ...(weigh ? { weigh } : {}), ...(inner.length ? { inner } : {}),
+    ...(firsts.length ? { followFirst: firsts[0], followFirstAlts: firsts.slice(1) } : {}),
   } : null;
   const costCp = before.length && after.length ? moverCost(mover, before[0], after[0]) : null;
   const line = (after[0]?.pv ?? []).length ? ((): string[] => { const c = new Chess(fenAfter); const o: string[] = []; for (const u of after[0].pv) { try { o.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } } return o; })().slice(0, BRIEFING_LINE_PLIES) : null;
