@@ -377,5 +377,93 @@
   "computer": "buildDeliberation",
   "claim": "two moves later, you play Nxd5 — you win a pawn",
   "video": "AtNlFBWBWPw"
+ },
+ {
+  "id": "Dj_hLEdDpAg#23",
+  "round": "r5",
+  "idea": "Calls Bb5 a good move that develops White's bishop.",
+  "fen": "r2qkbnr/pp2pppp/2n5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+  "san": "Bb5",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "Bb5 brings out their bishop, and it is clearly the best move here",
+  "video": "Dj_hLEdDpAg"
+ },
+ {
+  "id": "Dj_hLEdDpAg#41",
+  "round": "r5",
+  "idea": "Asks himself what about cxd4 in reply.",
+  "fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+  "san": "cxd4",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…cxd4 was not a big decision",
+  "video": "Dj_hLEdDpAg"
+ },
+ {
+  "id": "Dj_hLEdDpAg#42",
+  "round": "r5",
+  "idea": "The idea is cxd4 followed by Bxf3 for Black.",
+  "fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+  "san": "cxd4",
+  "student": "b",
+  "computer": "moveOrder",
+  "claim": "…cxd4 first — …Bxf3 straight away would have run into Qxf3",
+  "video": "Dj_hLEdDpAg"
+ },
+ {
+  "id": "Dj_hLEdDpAg#56",
+  "round": "r5",
+  "idea": "In this case Black should play the knight to f5.",
+  "fen": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 b kq - 3 9",
+  "san": "f5",
+  "student": "b",
+  "computer": "habitMoments",
+  "claim": "Nf5 was stronger by about two pawns",
+  "video": "Dj_hLEdDpAg"
+ },
+ {
+  "id": "Dj_hLEdDpAg#119",
+  "round": "r5",
+  "idea": "If White plays Ra1, Bb2 comes with a fork.",
+  "fen": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/b1P1BN1P/5PP1/2RQRNK1 w - - 5 18",
+  "san": "Ra1",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "…Bb2 forks their rook on a1",
+  "video": "Dj_hLEdDpAg"
+ },
+ {
+  "id": "Dj_hLEdDpAg#151",
+  "round": "r5",
+  "idea": "Ng3 is a good move for White.",
+  "fen": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BP1P/R3RP2/3Q1NK1 w - - 1 22",
+  "san": "Ng3",
+  "student": "b",
+  "computer": "moveJob",
+  "claim": "it challenges your knight on f5, offering to trade knights",
+  "video": "Dj_hLEdDpAg"
+ },
+ {
+  "id": "Dj_hLEdDpAg#180",
+  "round": "r5",
+  "idea": "Suggests going Rb2.",
+  "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1p4n/R3b1NP/2Q1RP1K/1r6 w - - 0 29",
+  "san": "Rexe3",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "…R8b2 hits their queen on c2",
+  "video": "Dj_hLEdDpAg"
+ },
+ {
+  "id": "Dj_hLEdDpAg#253",
+  "round": "r5",
+  "idea": "Ba3 is a candidate worth considering, possibly winning a rook or the exchange.",
+  "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+  "san": "Ba3",
+  "student": "b",
+  "computer": "purposeIdeas",
+  "claim": "Nxe3 and Bxc1",
+  "video": "Dj_hLEdDpAg"
  }
 ]
