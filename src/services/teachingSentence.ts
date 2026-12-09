@@ -6293,6 +6293,15 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `With ${mv(l.owner, l.move)}, ${poss(l.owner)} bishop on ${l.bishop} has its diagonal open, all the way to ${l.reach}.`,
       ], k);
     }
+    case 'home-piece-blocks': {
+      // OE2p #160–#162: the same trick with the blocking piece still at home.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const p = PIECE_WORD[l.blocker.piece];
+      return rotateStem([
+        `This is not the same as the earlier moment. With ${poss(foe)} ${p} on ${l.home} instead of ${l.blocker.square}, ${mv(l.owner, l.check)} would come with check and win the queen back: blocking with ${mv(foe, l.block)} drops it to ${mv(l.owner, l.take)}. With the ${p} on ${l.blocker.square}, none of that works.`,
+        `With the ${p} on ${l.blocker.square}, none of that works: it blocks the line. Were it still on ${l.home}, ${mv(l.owner, l.check)} would come with check, and blocking with ${mv(foe, l.block)} would drop the queen to ${mv(l.owner, l.take)}.`,
+      ], k);
+    }
     case 'castled-trick': {
       // QVw8 #147: the trick that needs a check, and the castled king that takes the check away.
       const foe = l.owner === 'w' ? 'b' : 'w';

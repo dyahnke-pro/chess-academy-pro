@@ -77,6 +77,11 @@ export type BoardIdeaLesson =
    *  that hypothetical board — but with it castled there is no check, and at the run's end the other side wins
    *  a piece back. */
   | { id: 'castled-trick'; event: 'fails'; owner: Color; line: string[]; checks: string[]; wins: string; home: Square }
+  /** THE SAME BOARD WITH A PIECE STILL HOME (OE2p #160–#162): an enemy knight or bishop off its home square
+   *  stands between one of the side to move's pieces and the enemy king; put back home (read on that
+   *  hypothetical board), a move of that piece would be check, the queen would have to block, and taking it
+   *  wins the queen back — with the piece where it is, none of that works. */
+  | { id: 'home-piece-blocks'; event: 'counterfactual'; owner: Color; blocker: IdeaPiece; home: Square; check: string; block: string; take: string }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
   | { id: 'stop-push'; event: 'played'; owner: Color; pawn: Square; stops: string; enemy: Square; target: Square; threatened: IdeaPiece };
@@ -676,6 +681,45 @@ function castledTrickLesson(c: Chess): BoardIdeaLesson | null {
   return null;
 }
 
+const MINOR_HOMES: Record<Color, Record<'n' | 'b', Square[]>> = { w: { n: ['b1', 'g1'], b: ['c1', 'f1'] }, b: { n: ['b8', 'g8'], b: ['c8', 'f8'] } };
+
+function homePieceBlocksLesson(c: Chess): BoardIdeaLesson | null {
+  if (c.inCheck()) return null;
+  const owner = c.turn(); const foe = other(owner);
+  const king = kingAt(c, foe);
+  if (!king) return null;
+  for (const x of c.moves({ verbose: true })) {
+    if (x.san.includes('+') || !'bqr'.includes(x.piece)) continue;
+    const line = between(x.to, king);
+    if (!line) continue;
+    if (x.piece === 'b' && !isDiagonal(x.to, king)) continue;
+    if (x.piece === 'r' && !isStraight(x.to, king)) continue;
+    const d = new Chess(c.fen()); d.move(x.san);
+    const units = line.filter((s2) => !!d.get(s2));
+    if (units.length !== 1) continue;
+    const bp = d.get(units[0])!;
+    if (bp.color !== foe || (bp.type !== 'n' && bp.type !== 'b')) continue;
+    for (const home of MINOR_HOMES[foe][bp.type as 'n' | 'b']) {
+      if (c.get(home)) continue;
+      // the hypothetical board: the blocker back home
+      const h = new Chess(c.fen());
+      h.remove(units[0]); h.put({ type: bp.type, color: foe }, home);
+      if (h.inCheck()) continue;
+      const hx = h.moves({ verbose: true }).find((m) => m.from === x.from && m.to === x.to);
+      if (!hx || !hx.san.includes('+')) continue;
+      const g = new Chess(h.fen()); g.move(hx.san);
+      for (const r of g.moves({ verbose: true })) {
+        if (r.piece !== 'q' || r.captured) continue;
+        const e = new Chess(g.fen()); e.move(r.san);
+        const take = e.moves({ verbose: true }).find((m) => m.to === r.to && m.captured === 'q');
+        if (!take || legalSeeGainFor(e.fen(), r.to as Square, owner) < 5) continue;
+        return { id: 'home-piece-blocks', event: 'counterfactual', owner, blocker: { square: units[0], piece: bp.type }, home, check: hx.san, block: r.san, take: take.san };
+      }
+    }
+  }
+  return null;
+}
+
 function knightRoadLesson(c: Chess): BoardIdeaLesson | null {
   if (fullMove(c.fen()) < 6) return null;
   return knightRoadFor(c, c.turn());
@@ -785,6 +829,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, histo
   add(guard(() => knightRoadLesson(c)));
   add(guard(() => knightOutpostLesson(fenBefore)));
   add(guard(() => castledTrickLesson(c)));
+  add(guard(() => homePieceBlocksLesson(new Chess(fenBefore))));
   if (fullMove(c.fen()) >= 10) add(guard(() => homeKnightRoadsFor(c, c.turn()) ?? homeKnightRoadsFor(c, other(c.turn()))));
   const boards = guard(() => historyBoards(history, fenBefore));
   if (boards) {
@@ -809,6 +854,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'diagonal-opened': return [l.bishop, l.reach];
     case 'knight-outpost': return [l.knight];
     case 'castled-trick': return [l.home];
+    case 'home-piece-blocks': return [l.blocker.square, l.home];
     case 'home-knight-roads': return [l.knight, ...l.two, ...l.three];
     case 'knight-road': return [l.knight, ...l.via, l.to, ...l.hits.map((p) => p.square), ...l.covered.map((p) => p.square)];
     case 'allows-mate': return [l.checkFrom, l.mateOn];

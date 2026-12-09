@@ -799,5 +799,38 @@
   "student": "w",
   "computer": "evalWords",
   "claim": "gives you excellent chances, yet checkmate is nowhere near"
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#160",
+  "idea": "Bxf7 with the king taking on f7 loses the queen, which looks like the earlier moment, but this is not the same.",
+  "fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
+  "san": "Nd5",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "This is not the same as the earlier moment",
+  "note": "Read on the hypothetical board too: the same position with the c3 knight put back on b1 (homePieceBlocksLesson)."
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#161",
+  "idea": "With the knight on b1 instead of c3, a bishop move before check wins back the queen.",
+  "fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
+  "san": "Nd5",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "With your knight on b1 instead of c3, …Bb4+ would come with check and win the queen back",
+  "note": "Read on the hypothetical board too: the same position with the c3 knight put back on b1 (homePieceBlocksLesson)."
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#162",
+  "idea": "With the knight on c3, none of that works.",
+  "fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
+  "san": "Nd5",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "With the knight on c3, none of that works",
+  "note": "Read on the hypothetical board too: the same position with the c3 knight put back on b1 (homePieceBlocksLesson)."
  }
 ]
