@@ -5044,6 +5044,22 @@ export function renderPushStopped(v: { mine: boolean; san: string; push: string;
     : `Their ${v.san} stops your ${v.push}: ${tail}.`;
 }
 
+/** THE SACRIFICE AND THE QUEEN TRADE (`compensation`, his "trading queens
+ *  would be bad for White, who has sacrificed material"): the side down
+ *  material, paid by the attack, wants the queens on. `who`: the side with the
+ *  compensation, from the student's seat. */
+export function renderCompQueens(v: { who: 'you' | 'they' }): string {
+  return v.who === 'you'
+    ? rotateStem([
+      'Keep the queens on: trading them would end the attack, and then only your missing material counts.',
+      'A queen trade would be bad for you here: the attack is what pays for the material, and it needs the queens.',
+    ], stemKeyOf('comp-queens|you'))
+    : rotateStem([
+      'A queen trade would be bad for them: their attack is what pays for the material, and without queens your extra material starts to count.',
+      'Trading queens suits you: it takes the sting out of their attack, and then the material they gave up is simply gone.',
+    ], stemKeyOf('comp-queens|they'));
+}
+
 /** THE QUEEN TRADE AND THE EXPOSED KING (`keepQueens`). `mine`: the exposed
  *  king is the student's. `trade`: the trading move, marked, or null when it
  *  may not be named. */

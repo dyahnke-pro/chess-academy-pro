@@ -64,5 +64,77 @@
   "student": "b",
   "computer": "planIdeas",
   "claim": "A piece up, your king need not march to the centre: your extra bishop and the pawns do that work, so the usual endgame rule matters less here."
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#179",
+  "idea": "Says the flashy move is worse than Qe5, which is better.",
+  "fen": "rn1qkb1r/pp3ppp/2pPb3/2n5/2B5/2N1B3/PPP1QPPP/R3K1NR b KQkq - 2 8",
+  "san": "Bxc4",
+  "readFen": "rn1qkb1r/pp3ppp/2pPb3/2n5/2B5/2N1B3/PPP1QPPP/R3K1NR b KQkq - 2 8",
+  "student": "b",
+  "computer": "-",
+  "claim": "-",
+  "status": "board-doubt",
+  "why": "Qe5 is legal on neither board: the read board has Black to move with the queen on d8 (no route to e5), and after …Bxc4 White's queen on e2 is blocked by its own bishop on e3. His flashy move and Qe5 belong to another line."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#3",
+  "idea": "He names his reply Nc6, developing the knight.",
+  "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+  "san": "Bb5",
+  "readFen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "student": "b",
+  "computer": "-",
+  "claim": "-",
+  "status": "excluded",
+  "why": "About …Nc6, played before the only pair: the knight already stands on c6 on the read board, and the read is White's Bb5."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#51",
+  "idea": "Nf3 cannot move, because a more valuable piece stands behind it.",
+  "fen": "r2qkbnr/1pp3pp/p1p2p2/4p3/3PP1b1/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
+  "san": "c3",
+  "readFen": "r2qkbnr/1pp3pp/p1p2p2/4p3/3PP1b1/5N2/PPP2PPP/RNBQ1RK1 w kq - 1 7",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "Your bishop on g4 pins their knight on f3 to the queen on d1, but the queen on d1 can step off the line, and the pin costs only a tempo: pins are often less than they look."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#136",
+  "idea": "Black's pawns are kind of weak now that the game is an endgame.",
+  "fen": "6k1/3rnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 w - - 0 20",
+  "san": "Rxd7",
+  "readFen": "3r2k1/3Qnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 b - - 0 19",
+  "student": "b",
+  "computer": "pictureLedger",
+  "claim": "What is working for you: the rook on f7, on a file free of its own pawns. Two of your weak spots are in their reach. The worst is the pawn on d6. What is working for them: the rook on d1, on a file free of its own pawns."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#228",
+  "idea": "Rd5 was very accurate.",
+  "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+  "san": "Rc7",
+  "readFen": "8/r5pp/3pk3/4p3/1R2P3/5PKP/6P1/8 b - - 0 37",
+  "student": "b",
+  "computer": "-",
+  "claim": "-",
+  "status": "board-doubt",
+  "why": "Rd5 is no move on the read board or after …Rc7: no rook can reach d5 (Black's on a7, White's on b4 reaches neither the d-file nor the fifth rank square in one move), so he praises a move from another moment."
+ },
+ {
+  "video": "Lkxw7bVvnHs",
+  "id": "Lkxw7bVvnHs#33",
+  "idea": "Trading queens would be bad for White, who has sacrificed material.",
+  "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+  "san": "Bb5+",
+  "readFen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+  "student": "b",
+  "computer": "compensation",
+  "claim": "They're a pawn down, but they're winning: your king is still in the middle and they have the initiative. A queen trade would be bad for them: their attack is what pays for the material, and without queens your extra material starts to count."
  }
 ]

@@ -15,6 +15,7 @@ import { materialBalance } from './pieceValues';
 import { evalBand, evalBandWords } from './evalBand';
 import { initiativeRead } from './initiativeRead';
 import { boardEdgeWords } from '../utils/countWords';
+import { renderCompQueens } from './teachingSentence';
 
 export interface Assessment {
   /** Whose compensation it is, from the student's seat. */
@@ -92,7 +93,11 @@ export function compensation(fenAfter: string, student: Color, studentCp: number
   const head = words.startsWith('material:')
     ? `${who === 'you' ? "They're" : "You're"} up ${words}`
     : `${who === 'you' ? "You're" : "They're"} ${pawns} down`;
-  const text = `${head}, but ${bandWords}: ${why}.`;
+  // Both queens on and the pay is the attack (their king in the middle, or the
+  // initiative): the queen trade decides it, so say which side wants it.
+  const attackPays = reasons.some((r) => r.includes('king is still in the middle') || r.includes('the initiative'));
+  const queensOn = board.findPiece({ type: 'q', color: 'w' }).length > 0 && board.findPiece({ type: 'q', color: 'b' }).length > 0;
+  const text = `${head}, but ${bandWords}: ${why}.${attackPays && queensOn && compCp >= -50 ? ` ${renderCompQueens({ who })}` : ''}`;
   return { who, down, band, reasons, squares, text };
 }
 
