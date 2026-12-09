@@ -129,7 +129,10 @@ export type SituationLesson =
   | { id: 'queens-off-early'; move: number; minors: number }
   /** Moves 4–12, queens on, no pawn can take anything: one side holds two centre pawns on its fourth rank and the
    *  other has kept every pawn on its second or third rank — a slow setup; development is not a race (MMEL #121/#125). */
-  | { id: 'slow-setup'; owner: Color; centre: Square[]; idle: PieceAt[] };
+  | { id: 'slow-setup'; owner: Color; centre: Square[]; idle: PieceAt[] }
+  /** The move captures and the side to move has two pawn recaptures on that square, one toward the centre and one
+   *  away that opens a file or frees a bishop: the toward-the-centre rule is not automatic (KwbA #23/#25). */
+  | { id: 'recapture-choice'; owner: Color; square: Square; toward: string; away: string; opensFile: string | null; frees: Square | null };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
@@ -225,7 +228,9 @@ function materialLessons(fenBefore: string, san: string, c: Chess): SituationLes
       .sort((x, y) => MATERIAL_VALUE[y.piece] - MATERIAL_VALUE[x.piece]);
     if (theirPieces.length) out.push({ id: 'far-ahead-convert', leader, lead: leadWords(c, leader, pts), theirPieces });
   }
-  if (pts >= 4) {
+  // gaps-r6 (Nd2 #101/#134): a whole piece up (three points with a piece more) is as far ahead as four points.
+  const pieceUp = a.n + a.b + a.r * 2 + a.q * 3 > b.n + b.b + b.r * 2 + b.q * 3;
+  if (pts >= 4 || (pts >= 3 && pieceUp)) {
     const pawnsAttacked = pieces(c, leader).filter((p) => p.piece === 'p' && c.attackers(p.square, other(leader)).length > 0).map((p) => p.square);
     out.push({ id: 'far-ahead-give-back', leader, lead: leadWords(c, leader, pts), pawnsAttacked });
   }
@@ -1159,6 +1164,31 @@ function slowSetupLesson(c: Chess): SituationLesson | null {
   return null;
 }
 
+/** Two pawn recaptures on the square the move took on: one stepping toward
+ *  the centre files, one stepping away whose leaving opens a file (no pawn of
+ *  that side left on it) or frees a bishop standing diagonally behind it. */
+function recaptureChoiceLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const m = new Chess(fenBefore).move(san);
+  if (!m || !m.captured) return null;
+  const owner = c.turn();
+  const takes = c.moves({ verbose: true }).filter((x) => x.piece === 'p' && x.to === m.to && !!x.captured);
+  const dist = (sq: string): number => Math.abs(fileOf(sq) - 3.5);
+  const toward = takes.find((x) => dist(x.to) < dist(x.from));
+  const away = takes.find((x) => dist(x.to) > dist(x.from));
+  if (!toward || !away) return null;
+  const fileLetter = away.from[0];
+  const opensFile = pieces(c, owner).some((p) => p.piece === 'p' && p.square[0] === fileLetter && p.square !== away.from) ? null : `${fileLetter}-file`;
+  const back = owner === 'w' ? -1 : 1;
+  let frees: Square | null = null;
+  for (const df of [-1, 1]) {
+    const sq = squareOf(fileOf(away.from) + df, rankOf(away.from) + back);
+    const p = sq ? c.get(sq) : undefined;
+    if (sq && p && p.type === 'b' && p.color === owner) frees = sq;
+  }
+  if (!opensFile && !frees) return null;
+  return { id: 'recapture-choice', owner, square: m.to as Square, toward: toward.san, away: away.san, opensFile, frees };
+}
+
 /** Every lesson the board after `san` teaches, in table order. */
 export function situationLessons(fenBefore: string, san: string): SituationLesson[] {
   let c: Chess;
@@ -1206,6 +1236,7 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => gambitLesson(fenBefore, san, c)));
   add(guard(() => queensOffEarlyLesson(c)));
   add(guard(() => slowSetupLesson(c)));
+  add(guard(() => recaptureChoiceLesson(fenBefore, san, c)));
   return out;
 }
 
@@ -1254,5 +1285,6 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'gambit': return l.leaderHome.map((p) => p.square);
     case 'queens-off-early': return [];
     case 'slow-setup': return [...l.centre, ...l.idle.map((p) => p.square)];
+    case 'recapture-choice': return [l.square, ...(l.frees ? [l.frees] : [])];
   }
 }

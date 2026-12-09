@@ -5650,6 +5650,14 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `${Poss(l.owner)} bishop on ${l.bishop} has no rival on the ${l.colour} squares, since ${poss(foe)} bishop of that colour is gone: activate it${l.squares.length ? ` via ${sqs}` : ''}, out from behind ${blk}.`,
       ], k);
     }
+    case 'recapture-choice': {
+      // gaps-r6 (KwbA #23/#25): toward the centre is a rule to weigh, not to obey.
+      const gain = [l.opensFile ? `opens the ${l.opensFile}` : '', l.frees ? `frees the bishop on ${l.frees}` : ''].filter(Boolean).join(' and ');
+      return rotateStem([
+        `Two ways to take back on ${l.square}: ${l.toward} toward the centre, as the rule says, or ${l.away} away from it, which ${gain}. Capturing toward the centre is an overrated rule; weigh what each recapture does.`,
+        `${l.toward} follows the toward-the-centre rule, but ${l.away} ${gain}, and that can count for more. Even a move that follows a rule needs its pros and cons weighed.`,
+      ], k);
+    }
     case 'recapture-toward-centre': return rotateStem([
       `${Poss(l.owner)} pawn takes on ${l.square} from ${l.from}, toward the centre, rather than the pawn from ${l.other}: capture toward the centre is the rule.`,
       `Capture toward the centre: the pawn from ${l.from} takes on ${l.square}, not the one from ${l.other}, which would step away from the middle.`,
