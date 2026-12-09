@@ -638,11 +638,12 @@ An idea counts as BUILT in the ledger (`scripts/danya-gold/ledger.py`) only when
 
 1. **It fires on his board.** Its fire row passes `danyaGoldFires` on its own board; the check writes what the computer actually said, with the commit (`audit-reports/danya-fires-proof.jsonl`).
 2. **It says his whole idea.** A labeller reads that recorded sentence against his idea and marks it `full` (`audit-reports/danya-verify-*.json`). `partial` and `none` reopen it.
-3. **On the final code.** The proof file is rebuilt from scratch by the last fires run on the final merge; a computer changed after its proof is unproven until that run.
-4. **With the firing rules ON (after the fit).** The same rows run again with `DANYA_RAW_FIRING` unset; every idea must still fire on his board, and one that goes quiet is named.
-5. **Noise is dialed in later, not a build gate** (David 2026-12-09: "noise, we will dial in as we get through the ~400"). The rules-on run still records how often each computer speaks on the other boards, so the fits have the numbers. A noisy computer is not reopened for it YET: once the ~400 are in and noise is dialed in, noise becomes a gate too.
+3. **It is SAID on that board (David 2026-12-09: "In the position the computer was made from, it needs to be 100% said").** Computed is not said: the composer must keep it. The fires check runs the real composers on the same board (`spokenOn` in `src/test/danyaFactsOn.ts`) and records what Review and the lesson keep (`spokenReview`, `spokenLive` in the proof). Review — the deep dive that says every job — must say it; a row whose idea the composer drops is open (`fires but the composer does not say it`), and it is fixed in the decider / composer, never by loosening the check. Learn's one-reason turn is recorded too, for the fit.
+4. **On the final code.** The proof file is rebuilt from scratch by the last fires run on the final merge; a computer changed after its proof is unproven until that run.
+5. **With the firing rules ON (after the fit).** The same rows run again with `DANYA_RAW_FIRING` unset; every idea must still fire on his board, and one that goes quiet is named.
+6. **Noise is dialed in later, not a build gate** (David 2026-12-09: "noise, we will dial in as we get through the ~400"). The rules-on run still records how often each computer speaks on the other boards, so the fits have the numbers. A noisy computer is not reopened for it YET: once the ~400 are in and noise is dialed in, noise becomes a gate too.
 
-Until 4 runs (after the fit), "built" means 1–3. A wrong board, a "not built" row and a word-grader "match" are never closed by themselves: a wrong board stays open until re-boarded, a not-built row stays open, and a match stays open until labelled.
+Until 5 runs (after the fit), "built" means 1–4. A wrong board, a "not built" row and a word-grader "match" are never closed by themselves: a wrong board stays open until re-boarded, a not-built row stays open, and a match stays open until labelled.
 
 ## The builder-done stop (David 2026-12-09: "make sure these checks get done once the builder claims it's done")
 
@@ -656,14 +657,18 @@ Then the ledger. A builder's "done" is a claim until these four pass.
 ## The ledger's rules (all of them; update this list whenever one changes — David 2026-12-09)
 
 `scripts/danya-gold/ledger.py` counts every idea of every round. An idea is CLOSED only by:
-- **built** — a fire row that the fires check saw fire (proof recorded) AND a labeller marked the said text `full`;
+- **built** — a fire row that the fires check saw fire (proof recorded), that the Review composer SAYS on its own board (`spokenReview`), AND a labeller marked the said text `full`;
 - **a status row that holds** — excluded / depth-dependent, with a why, not rejected by the engine check (`danya-status-*checked.json`);
 - **a wrong board resolved as not his board** — the re-boarding (`danya-reboard-*.json`) proved his claim false on every candidate board, or found no board (a general remark);
 - **a labelled said / remark / not-chess** — a labeller (never the word grader) marked it.
 
-Everything else is OPEN, including: a fire row never seen firing, or said only in part / something else; a "not built" row; a wrong board not yet resolved, or re-boarded (then a build target); an excluded / depth-dependent row the engine check found wrong or unclear; a word-grader "match" or "exact" not yet labelled (the grader is right about 1 in 5); a round with no grade file (every idea in it).
+Everything else is OPEN, including: a fire row never seen firing, or computed but not kept by the composer, or not yet checked for that, or said only in part / something else; a "not built" row; a wrong board not yet resolved, or re-boarded (then a build target); an excluded / depth-dependent row the engine check found wrong or unclear; a word-grader "match" or "exact" not yet labelled (the grader is right about 1 in 5); a round with no grade file (every idea in it).
 
 Checks that keep it honest:
 - **The builder-done stop** (above) on every finished builder.
 - **Status-row sampling:** a random fifth (at least 5) of a builder's excluded / depth-dependent rows go to the engine at depth 18; one wrong or unclear row and ALL of them are re-checked. (2026-12-09: 2 wrong + 2 unclear in 40, both wrong ones depth-dependent → all 216 re-checked.)
 - **Every rule change is written here in the same commit.**
+
+## Purpose before description (David 2026-12-09: "The purpose has been missing since day one … stop saying what the move did")
+
+Of the word grader's "matches", the labellers found most partials name his move (often inside a played-out `tryLines` line) without his POINT: why it is good, bad, a trick, or worth trying. The point is the idea; what the move did is not. Builders working partials build the PURPOSE (the reason it is played, or the reason it fails) and the composer must lead with it. A move played out in a line is never counted as saying his idea.
