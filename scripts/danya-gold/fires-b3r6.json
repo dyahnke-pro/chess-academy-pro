@@ -52,7 +52,7 @@
   "san": "g4",
   "student": "b",
   "computer": "nextInEveryLine",
-  "claim": "\u2026g3+ comes next"
+  "claim": "…g3+ comes next"
  },
  {
   "video": "KAH-POAsnyE",
@@ -106,7 +106,7 @@
   "san": "Nc3",
   "student": "w",
   "computer": "openingEquivalence",
-  "claim": "\u2026e5 would transpose into the Vienna Game"
+  "claim": "…e5 would transpose into the Vienna Game"
  },
  {
   "video": "KwbAHRLJ1RY",
@@ -150,7 +150,7 @@
   "computer": "-",
   "claim": "-",
   "status": "not-built",
-  "why": "Tried (openingAtPosition over src/data/openings-lichess.json): the board after 1.d4 d5 2.e4 dxe4 3.f3 e5 is no DB position \u2014 the Blackmar-Diemer with \u2026e5 (the Lemberger is 3.Nc3 e5) is a name our DB does not hold here."
+  "why": "Tried (openingAtPosition over src/data/openings-lichess.json): the board after 1.d4 d5 2.e4 dxe4 3.f3 e5 is no DB position — the Blackmar-Diemer with …e5 (the Lemberger is 3.Nc3 e5) is a name our DB does not hold here."
  },
  {
   "video": "KAH-POAsnyE",
@@ -162,7 +162,7 @@
   "computer": "-",
   "claim": "-",
   "status": "not-built",
-  "why": "Tried: the Danish Gambit (1.e4 e5 2.d4 exd4 3.c3) is not on this board or one reply away \u2014 Black played \u2026Nf6, and no DB position named Danish is reachable; his \"going to attempt\" is an intention, not a board fact."
+  "why": "Tried: the Danish Gambit (1.e4 e5 2.d4 exd4 3.c3) is not on this board or one reply away — Black played …Nf6, and no DB position named Danish is reachable; his \"going to attempt\" is an intention, not a board fact."
  },
  {
   "video": "Nd2NeAbF3k8",
@@ -172,7 +172,7 @@
   "san": "Qc1",
   "student": "w",
   "computer": "moveStops",
-  "claim": "it stops \u2026Qe3+, which would give check from e3 and win your pawn on e5"
+  "claim": "it stops …Qe3+, which would give check from e3 and win your pawn on e5"
  },
  {
   "video": "MMELgpZ4CeQ",
@@ -206,7 +206,7 @@
   "computer": "-",
   "claim": "-",
   "status": "excluded",
-  "why": "Depth 18 on the board before Rg3: c3 -2.94, Bd2 -3.21, Rd3 -3.24, Rg3 -3.71 (-4.04 searched alone) \u2014 Rg3 gives up 0.8\u20131.1 pawns; our \"a clear step down from c3\" stands, \"good for sure\" is not borne out."
+  "why": "Depth 18 on the board before Rg3: c3 -2.94, Bd2 -3.21, Rd3 -3.24, Rg3 -3.71 (-4.04 searched alone) — Rg3 gives up 0.8–1.1 pawns; our \"a clear step down from c3\" stands, \"good for sure\" is not borne out."
  },
  {
   "video": "KAH-POAsnyE",
@@ -216,9 +216,9 @@
   "readFen": "r1bqkb1r/ppp2ppp/4pn2/3Pn3/4P3/2N2N2/PPP3PP/R1BQKB1R b KQkq - 1 7",
   "san": "Bc5",
   "student": "b",
-  "computer": "castleDenied",
+  "computer": "castlingTakenAway",
   "claim": "bishop on c5 covers g1, so they cannot castle short",
-  "note": "read on his analysis line (Nf3 Bc5 \u2014 Nf3 is the bridge move; pending the line check)"
+  "note": "read on his analysis line (Nf3 Bc5 — Nf3 is the bridge move; pending the line check); folded from castleDenied (dedupe 2026-12-09)"
  },
  {
   "video": "MMELgpZ4CeQ",
@@ -243,7 +243,7 @@
   "computer": "-",
   "claim": "-",
   "status": "not-built",
-  "why": "Tried: the unpin is said; the \"x-ray against the king on the b-file\" is not true on the board \u2014 the king is on c8, the b-file ends at b7/b8, so no computer can honestly say it."
+  "why": "Tried: the unpin is said; the \"x-ray against the king on the b-file\" is not true on the board — the king is on c8, the b-file ends at b7/b8, so no computer can honestly say it."
  },
  {
   "video": "Nd2NeAbF3k8",
@@ -279,7 +279,7 @@
   "san": "Qxb7",
   "student": "b",
   "computer": "checkFirst",
-  "claim": "You can throw in \u2026Rd1+ first: Kg2 is the only answer, and \u2026Qc4 still comes."
+  "claim": "You can throw in …Rd1+ first: Kg2 is the only answer, and …Qc4 still comes."
  },
  {
   "video": "KAH-POAsnyE",
@@ -302,7 +302,7 @@
   "san": "exf3",
   "student": "b",
   "computer": "tryLines",
-  "claim": "If \u2026exf3, you win their pawn on f3.",
+  "claim": "If …exf3, you win their pawn on f3.",
   "note": "read on his analysis line (verified)"
  },
  {
@@ -362,7 +362,7 @@
   "san": "Ne7",
   "student": "w",
   "computer": "tryLines",
-  "claim": "\u2026Ne7 clears the way, so they can castle next.",
+  "claim": "…Ne7 clears the way, so they can castle next.",
   "note": "read on his analysis line (verified)"
  },
  {
@@ -410,7 +410,7 @@
   "san": "Nxg5",
   "student": "w",
   "computer": "whyNotMove",
-  "claim": "Nxg5 drops your knight: \u2026hxg5 takes it.",
+  "claim": "Nxg5 drops your knight: …hxg5 takes it.",
   "note": "read on his analysis line (verified)"
  },
  {
@@ -470,7 +470,7 @@
   "san": "Qe4",
   "student": "b",
   "computer": "moveAspects",
-  "claim": "You deliver checkmate \u2014 the king has no reply.",
+  "claim": "You deliver checkmate — the king has no reply.",
   "note": "read on his analysis line (verified)"
  },
  {

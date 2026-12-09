@@ -127,7 +127,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard, renderReplyPushStopped, renderPinnedCannotTake, renderPaperGuard } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard, renderReplyPushStopped, renderPinnedCannotTake, renderPaperGuard } from './teachingSentence';
 import { paperGuard } from './paperGuard';
 import { pinnedCannotTake } from './pinnedCannotTake';
 import { replyPushStopped } from './replyPushStopped';
@@ -416,7 +416,6 @@ import { nextInEveryLine } from './nextInEveryLine';
 import { replyTransposes, setupNamed } from './openingAhead';
 import { rookBlocksPasser } from './rookBlocksPasser';
 import { shieldAim } from './shieldAim';
-import { castleDenied } from './castleDenied';
 import { gambitIdea } from './gambitIdea';
 import { BLUNDER_CP } from './engineConstants';
 import { STORY_KEY } from './gameStory';
@@ -1318,8 +1317,6 @@ export interface BoardContexts {
   guardThin: { words: MoveWords };
   /** THE ROOK IN ITS OWN PASSER'S PATH (`rookBlocksPasser`). */
   rookPasserPath: { words: MoveWords; student: Color };
-  /** THE MOVE THAT TAKES AWAY CASTLING (`castleDenied`). */
-  castleDeniedRead: { words: MoveWords; student: Color };
   /** THE GUARD THAT ONLY WORKS ON PAPER (`paperGuard`). */
   paperGuardRead: { words: MoveWords; student: Color };
   /** THE PINNED PIECE THAT CANNOT TAKE (`pinnedCannotTake`). */
@@ -7629,20 +7626,6 @@ export const BOARD_COMPUTERS = {
       return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'tactic', weight: 66, text, alsoText: text, squares: [x.loss], extraClaims: [`paper-guard:${x.unit}`] });
     }),
     computer: 'paperGuard',
-    kind: 'plan-line',
-    phase: ANY,
-    surfaces: FACT_SET_SURFACES,
-  },
-  castleDeniedRead: {
-    // THE MOVE THAT TAKES AWAY CASTLING (danya b3r6): the moved piece now hits
-    // a square the other king must cross or land on to castle.
-    read: ({ words: w, student }, fact) => safe(() => {
-      const x = castleDenied(w.fenBefore, w.san);
-      if (!x) return null;
-      const text = renderCastleDenied(x, student);
-      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'king-safety', weight: 52, text, alsoText: text, squares: [x.square], extraClaims: [`castle-denied:${x.square}`] });
-    }),
-    computer: 'castleDenied',
     kind: 'plan-line',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,

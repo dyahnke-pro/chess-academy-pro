@@ -7011,10 +7011,3 @@ export function renderCheckFirst(x: import('./checkFirst').CheckFirst, student: 
   return `${you ? 'You' : 'They'} can throw in ${dots}${x.checkSan} first: ${ans}, and ${dots}${x.nextSan} still comes.`;
 }
 
-/** THE MOVE THAT TAKES AWAY CASTLING (`castleDenied`), from the student's seat. */
-export function renderCastleDenied(x: import('./castleDenied').CastleDenied, student: 'w' | 'b'): string {
-  const own = x.mover === student ? 'your' : 'their';
-  const other = x.mover === student ? 'they' : 'you';
-  const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
-  return `${own === 'your' ? 'Your' : 'Their'} ${pc} on ${x.to} covers ${x.square}, so ${other} cannot castle ${x.wing} while it stays there.`;
-}
