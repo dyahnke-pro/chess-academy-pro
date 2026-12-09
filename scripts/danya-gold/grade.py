@@ -32,7 +32,8 @@ READ = {}
 for p in sys.argv[1:]:
     for l in open(p):
         r = json.loads(l); READ[r['id']] = r
-for x in json.load(open(f'{ROOT}/audit-reports/danya-grade-jobs-r1.json')):
+import os
+for x in json.load(open(os.environ.get('GRADE_JOBS', f'{ROOT}/audit-reports/danya-grade-jobs-r1.json'))):
     if x['pairs'] and not all(f'{a}|{b}' in READ for a, b in x['pairs']): continue
     x['reads'] = [READ[f'{a}|{b}'] for a, b in x['pairs']]
     if True:
@@ -61,4 +62,4 @@ for x in json.load(open(f'{ROOT}/audit-reports/danya-grade-jobs-r1.json')):
 tot = sum(cnt.values())
 print(f'ideas graded: {tot}'); [print(f'  {k}: {c} ({100*c/tot:.0f}%)') for k, c in cnt.most_common()]
 print('by kind:'); [print(f'  {k or "-"}: ' + ', '.join(f'{g} {c}' for g, c in v.most_common())) for k, v in sorted(bykind.items(), key=lambda z: -sum(z[1].values()))]
-json.dump(out, open(f'{ROOT}/audit-reports/danya-grade-r1.json', 'w'), indent=1)
+json.dump(out, open(os.environ.get('GRADE_OUT', f'{ROOT}/audit-reports/danya-grade-r1.json'), 'w'), indent=1)

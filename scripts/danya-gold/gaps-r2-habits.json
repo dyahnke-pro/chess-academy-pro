@@ -1,0 +1,636 @@
+[
+ {
+  "id": "8O4UG9NtUoM#9",
+  "kind": "habit",
+  "idea": "It is very important to avoid blocking your pieces like that.",
+  "fen": "r1bqkbnr/pppn1ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 4",
+  "pairs": [
+   [
+    "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+    "Nd7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "8O4UG9NtUoM#107",
+  "kind": "habit",
+  "idea": "Use judgment; do not sacrifice pawns just because it looks good.",
+  "fen": "5rk1/5pp1/7p/4N3/1QpP2b1/3q4/P4PPP/R4RK1 b - - 2 22",
+  "pairs": [
+   [
+    "5rk1/5pp1/7p/8/1QpP2b1/3q1N2/P4PPP/R4RK1 w - - 1 22",
+    "Ne5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "8O4UG9NtUoM#112",
+  "kind": "habit",
+  "idea": "He wants people to be careful with simplifying ideas.",
+  "fen": "5rk1/5pp1/4b2p/8/1Q1P4/3p4/P4PPP/R4RK1 w - - 0 24",
+  "pairs": [
+   [
+    "5rk1/5pp1/4b2p/8/1QpP4/3N4/P4PPP/R4RK1 b - - 0 23",
+    "cxd3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "8O4UG9NtUoM#114",
+  "kind": "habit",
+  "idea": "If move order put you into an opening you do not play, focus on pressure points.",
+  "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+  "pairs": [
+   [
+    "rnbqkbnr/ppp2ppp/4p3/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 0 3",
+    "e4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "8O4UG9NtUoM#115",
+  "kind": "habit",
+  "idea": "First make sure you are not blundering anything; accuracy matters less.",
+  "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+  "pairs": [
+   [
+    "rnbqkbnr/ppp2ppp/4p3/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 0 3",
+    "e4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "8O4UG9NtUoM#129",
+  "kind": "habit",
+  "idea": "Look for the strongest move instead of playing on autopilot.",
+  "fen": "r1b2rk1/pp1n1pp1/3b1q1p/8/2pP4/2P2N2/PPB2PPP/R1BQ1RK1 w - - 0 12",
+  "pairs": [
+   [
+    "r1b2rk1/pp1n1pp1/3b1q1p/2p5/3P4/2P2N2/PPB2PPP/R1BQ1RK1 b - - 1 11",
+    "c4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "8O4UG9NtUoM#137",
+  "kind": "habit",
+  "idea": "Ask yourself whether the opponent's capture is really a threat before reacting.",
+  "fen": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B1QPPP/R1B2RK1 b - - 1 14",
+  "pairs": [
+   [
+    "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B2PPP/R1BQ1RK1 w - - 0 14",
+    "Qe2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "8O4UG9NtUoM#141",
+  "kind": "habit",
+  "idea": "Do not assume a pawn must be protected; check whether the threat is real.",
+  "fen": "r4rk1/p2n1pp1/b2b1q1p/8/2QP4/2P2N2/P1B2PPP/R1B2RK1 w - - 1 16",
+  "pairs": [
+   [
+    "r4rk1/p2n1pp1/b2b1q1p/8/2QP4/2P2N2/P1B2PPP/R1B2RK1 w - - 1 16",
+    "Qa4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "8O4UG9NtUoM#143",
+  "kind": "habit",
+  "idea": "Check first whether a rook is undefended, since a bishop that has not moved leaves it loose.",
+  "fen": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B1QPPP/R1B2RK1 b - - 1 14",
+  "pairs": [
+   [
+    "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B2PPP/R1BQ1RK1 w - - 0 14",
+    "Qe2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "91lZ8sfu-XU#8",
+  "kind": "habit",
+  "idea": "Spotting small subtleties in the opening is important.",
+  "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/2P1P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+  "pairs": [
+   [
+    "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/4P3/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+    "c3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "91lZ8sfu-XU#24",
+  "kind": "habit",
+  "idea": "Black has to be tactically careful for one move.",
+  "fen": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2PQP3/PP3PPP/RNB1K1NR b KQkq - 1 6",
+  "pairs": [
+   [
+    "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+    "Qd3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "91lZ8sfu-XU#29",
+  "kind": "habit",
+  "idea": "Black has to be careful for a couple of moves.",
+  "fen": "rn2kb1r/pppq1ppp/5n2/3p1p2/3P4/2PQPN2/PP3PPP/RNB1K2R b KQkq - 3 7",
+  "pairs": [
+   [
+    "rn2kb1r/pppq1ppp/5n2/3p1p2/3P4/2PQP3/PP3PPP/RNB1K1NR w KQkq - 2 7",
+    "Nf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "91lZ8sfu-XU#81",
+  "kind": "habit",
+  "idea": "When attacking you need to think about the drawbacks of a move.",
+  "fen": "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PNP1/PBQN1P1P/3R1RK1 b - - 0 16",
+  "pairs": [
+   [
+    "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 16",
+    "g3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "91lZ8sfu-XU#86",
+  "kind": "habit",
+  "idea": "When you are attacking, ask yourself what the drawback of each move is.",
+  "fen": "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PNP1/PBQN1P1P/3R1RK1 b - - 0 16",
+  "pairs": [
+   [
+    "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 16",
+    "g3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "91lZ8sfu-XU#101",
+  "kind": "habit",
+  "idea": "Ask what Black's objective is and how the game will be won.",
+  "fen": "r3r1k1/ppb2ppp/2p5/2Pp1p2/3Pn1nN/1P2PNPq/PBQ2P1P/3R1RK1 w - - 5 19",
+  "pairs": [
+   [
+    "r3r1k1/ppb2ppp/2p2n2/2Pp1p2/3Pn2N/1P2PNPq/PBQ2P1P/3R1RK1 b - - 4 18",
+    "Ng4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "91lZ8sfu-XU#107",
+  "kind": "habit",
+  "idea": "It is important to stay flexible.",
+  "fen": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2P1P/3RNRK1 b - - 8 20",
+  "pairs": [
+   [
+    "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2P1P/3RNRK1 b - - 8 20",
+    "Re6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "D7sbbap9lIc#31",
+  "kind": "habit",
+  "idea": "Build the intuition to pick a castling side within seconds.",
+  "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+  "pairs": [
+   [
+    "r1bq1rk1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R b KQ - 2 8",
+    "h6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "D7sbbap9lIc#55",
+  "kind": "habit",
+  "idea": "When attacking, think outside the box rather than making straightforward moves that squander the attack.",
+  "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+  "pairs": [
+   [
+    "r2q1r2/ppp2ppk/2npbn1p/8/4P1P1/2N1BP2/PPPQ3P/2KR1B1R b - - 0 12",
+    "Ne5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "D7sbbap9lIc#81",
+  "kind": "habit",
+  "idea": "The first question to ask is whether you can play the planned move anyway, despite the threat.",
+  "fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+  "pairs": [
+   [
+    "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+    "Nc4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "D7sbbap9lIc#84",
+  "kind": "habit",
+  "idea": "Do not automatically get scared of a threat.",
+  "fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+  "pairs": [
+   [
+    "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+    "Nc4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "D7sbbap9lIc#103",
+  "kind": "habit",
+  "idea": "Don't play automatic moves; question each one.",
+  "fen": "r4rn1/ppp2ppk/3p3p/6P1/4Q3/2NPn3/PP5P/2KR3R b - - 1 21",
+  "pairs": [
+   [
+    "r4rn1/ppp2ppk/3p3p/6P1/8/2NPn3/PP4QP/2KR3R w - - 0 21",
+    "Qe4+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "D7sbbap9lIc#104",
+  "kind": "habit",
+  "idea": "Don't assume a piece cannot capture; check whether it can.",
+  "fen": "4rrnk/ppp2pp1/3p3p/6P1/8/2NPQ3/PP5P/2KR3R w - - 1 23",
+  "pairs": [
+   [
+    "r4rnk/ppp2pp1/3p3p/6P1/8/2NPQ3/PP5P/2KR3R b - - 0 22",
+    "Rae8"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "D7sbbap9lIc#105",
+  "kind": "habit",
+  "idea": "Ask yourself what happens if you play the move; that is how you notice tactical detail.",
+  "fen": "4rrnk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2KR3R b - - 2 23",
+  "pairs": [
+   [
+    "4rrnk/ppp2pp1/3p3p/6P1/8/2NPQ3/PP5P/2KR3R w - - 1 23",
+    "Qh3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "D7sbbap9lIc#131",
+  "kind": "habit",
+  "idea": "In positions like this, players forget to use their pawns, and he has seen that happen many times.",
+  "fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+  "pairs": [
+   [
+    "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+    "Qd8"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "D7sbbap9lIc#132",
+  "kind": "habit",
+  "idea": "Players with a large material edge often struggle to convert it, and he has watched this happen many times.",
+  "fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+  "pairs": [
+   [
+    "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+    "Qd8"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "D7sbbap9lIc#136",
+  "kind": "habit",
+  "idea": "Once far ahead, students often lose track of the simple way to win; he has seen this many times and calls it important.",
+  "fen": "3Q2nk/6p1/p7/3P2Nr/8/2K5/PP6/8 b - - 0 40",
+  "pairs": [
+   [
+    "3Q2nk/6p1/p7/6Nr/3P4/2K5/PP6/8 w - - 1 40",
+    "d5"
+   ],
+   [
+    "3Q2nk/6p1/p7/6Nr/3P4/2K5/PP6/8 w - - 1 40",
+    "Qxg8+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "D7sbbap9lIc#140",
+  "kind": "habit",
+  "idea": "Identify the undefended pieces, especially one that is being x-rayed, and be attentive to it.",
+  "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+  "pairs": [
+   [
+    "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+    "Be3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "D7sbbap9lIc#188",
+  "kind": "habit",
+  "idea": "Always check your opponent's sideways bishop moves, since they are easy to overlook.",
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+  "pairs": [
+   [
+    "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "Nc3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "D7sbbap9lIc#189",
+  "kind": "habit",
+  "idea": "Queen traps in the centre are more common than people realise, so students should watch for them.",
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+  "pairs": [
+   [
+    "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "Nc3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "D7sbbap9lIc#194",
+  "kind": "habit",
+  "idea": "Queens can get trapped almost anywhere on the board, so keep an eye out for it.",
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+  "pairs": [
+   [
+    "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "Nc3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "DqBi8Zt412s#54",
+  "kind": "habit",
+  "idea": "Blocking first sets off a cascade of problems.",
+  "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+  "pairs": [
+   [
+    "r1b1k1nr/ppppqpQp/6n1/8/1b2PP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 7",
+    "Qxe4+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "DqBi8Zt412s#74",
+  "kind": "habit",
+  "idea": "Do not play a move just because it comes with tempo; check the specifics.",
+  "fen": "r1b1k1nr/pp1p1p1p/2p3n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 0 10",
+  "pairs": [
+   [
+    "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+    "c6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "DqBi8Zt412s#77",
+  "kind": "habit",
+  "idea": "Always check for hanging pawns, not only general ideas.",
+  "fen": "r1b1k1nr/pp1p1p1p/2p3n1/8/4qP2/2Q2N2/PPP3PP/R1BK1B1R b kq - 1 10",
+  "pairs": [
+   [
+    "r1b1k1nr/pp1p1p1p/2p3n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 0 10",
+    "Nf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "DqBi8Zt412s#84",
+  "kind": "habit",
+  "idea": "Keep the queen in contact with the rook, and notice when it is lost.",
+  "fen": "r1b1k1nr/pp3p1p/2p3n1/3p4/4qP2/2QB1N2/PPP3PP/R1BK3R b kq - 1 11",
+  "pairs": [
+   [
+    "r1b1k1nr/pp3p1p/2p3n1/3p4/4qP2/2Q2N2/PPP3PP/R1BK1B1R w kq - 0 11",
+    "Bd3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "DqBi8Zt412s#96",
+  "kind": "habit",
+  "idea": "Consider where Black will put his queen before choosing.",
+  "fen": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+  "pairs": [
+   [
+    "r1b1k1nr/pp3p1p/2p3n1/3p4/4qP2/2QB1N2/PPP3PP/R1BK3R b kq - 1 11",
+    "d4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "DqBi8Zt412s#148",
+  "kind": "habit",
+  "idea": "Players with sharp tactical vision spot Black's saving resource.",
+  "fen": "r1b1k1nr/pppp1pQp/2n5/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+  "pairs": [
+   [
+    "r1b1k1nr/pppp1pQp/2n5/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+    "Ne2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "DqBi8Zt412s#151",
+  "kind": "habit",
+  "idea": "Tell yourself the threat first, then ask whether you can cover that square.",
+  "fen": "r1b1k1nr/pppp1pQp/2n5/8/1b2qP2/2N5/PPP3PP/R1BK1BNR b kq - 1 8",
+  "pairs": [
+   [
+    "r1b1k1nr/pppp1pQp/2n5/8/1b2qP2/2N5/PPP3PP/R1BK1BNR b kq - 1 8",
+    "Qd4+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "DqBi8Zt412s#171",
+  "kind": "habit",
+  "idea": "When this diagonal is open, always watch for Qa5-type ideas.",
+  "fen": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+  "pairs": [
+   [
+    "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+    "Nc6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "DqBi8Zt412s#181",
+  "kind": "habit",
+  "idea": "Ask which concrete signals make a king move the right one.",
+  "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1BK1BNR b kq - 1 8",
+  "pairs": [
+   [
+    "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+    "Kd1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Mre1JH64oWs#49",
+  "kind": "habit",
+  "idea": "Look carefully for the undefended pieces to find the tactic.",
+  "fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2PQ2/1BPN1PB1/R3K1NR b KQ - 4 16",
+  "pairs": [
+   [
+    "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2P3/1BPNQPB1/R3K1NR w KQ - 3 16",
+    "Qf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Mre1JH64oWs#56",
+  "kind": "habit",
+  "idea": "Always look for a better move; do not play automatically unless you are short on time.",
+  "fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R2K2NR b - - 6 17",
+  "pairs": [
+   [
+    "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R3K1NR w KQ - 5 17",
+    "Kd1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Mre1JH64oWs#58",
+  "kind": "habit",
+  "idea": "Not playing automatically opens your eyes to more options.",
+  "fen": "r2qr1k1/1p3ppp/2pb4/p1np2P1/6bP/PP1nPQ2/1BPN1PB1/R2K2NR w - - 7 18",
+  "pairs": [
+   [
+    "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R2K2NR b - - 6 17",
+    "Bg4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Mre1JH64oWs#71",
+  "kind": "habit",
+  "idea": "Beginners think that one kingside pawn push means they are already mated; that is not so.",
+  "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+  "pairs": [
+   [
+    "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/8/PP1PP2P/1BPNQPB1/R3K1NR w KQ - 1 12",
+    "h4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Mre1JH64oWs#79",
+  "kind": "habit",
+  "idea": "Do not fear attacks that seem to come out of nowhere.",
+  "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+  "pairs": [
+   [
+    "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/8/PP1PP2P/1BPNQPB1/R3K1NR w KQ - 1 12",
+    "h4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "Mre1JH64oWs#82",
+  "kind": "habit",
+  "idea": "Keep playing your normal moves instead of panicking at a kingside pawn push.",
+  "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+  "pairs": [
+   [
+    "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/8/PP1PP2P/1BPNQPB1/R3K1NR w KQ - 1 12",
+    "h4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ }
+]
