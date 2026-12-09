@@ -263,7 +263,7 @@
   "computer": "evalWords",
   "claim": "-",
   "status": "excluded",
-  "why": "Taste, no board fact: \"never seen it before\" and \"very sensible\" are his impression of …c5; the engine has it level with the alternatives, and that verdict (evalWords) is the board fact we can say."
+  "why": "Taste, no board fact: \"never seen it before\" and \"very sensible\" are his impression of …c5; the board facts about …c5 (it strikes at d4 from the flank, the c5 pawn as a target) are said."
  },
  {
   "video": "3XUh57mV8a8",
@@ -341,7 +341,7 @@
   "computer": "evalWords",
   "claim": "-",
   "status": "excluded",
-  "why": "Taste, no board fact: \"more ambitious\" compares two squares by temperament; the engine has …Bg4 and the alternative about equal, so no board number makes one more ambitious."
+  "why": "Taste, no board fact: \"more ambitious\" compares two squares by temperament; no board number makes one square more ambitious than the other."
  },
  {
   "video": "Dj_hLEdDpAg",
@@ -367,7 +367,7 @@
   "computer": "evalWords",
   "claim": "-",
   "status": "excluded",
-  "why": "Taste, no board fact: \"feels more natural\" is his feel; the engine rates …e6 about equal to the alternatives, which evalWords says."
+  "why": "Taste, no board fact: \"feels more natural\" is his feel; the board facts about …e6 (it stops d5, and the b4 break) are said."
  },
  {
   "video": "HvrXmUORIcQ",
@@ -393,7 +393,7 @@
   "computer": "evalWords",
   "claim": "-",
   "status": "excluded",
-  "why": "Taste, no board fact: \"feels like he is getting crushed\" is his mood; the engine has the position only somewhat worse, and the board fact (…Qe6+ comes with check and gains a tempo) is said by temptingOnBoard."
+  "why": "Taste, no board fact: \"feels like he is getting crushed\" is his mood, not a board fact; the board half (…Qe6+ comes with check and gains a tempo) is said by temptingOnBoard."
  },
  {
   "video": "3nyxVHwDCTY",
