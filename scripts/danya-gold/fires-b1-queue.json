@@ -331,5 +331,49 @@
   "computer": "squareReads",
   "claim": "so it is overextended: d6 hits it at once",
   "note": "Board-none queue (decision-weight): read on its pair rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2 / e5."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#19",
+  "idea": "The four pawns attack is considered one of the best lines, objectively, if White knows what to do.",
+  "fen": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+  "san": "f4",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "it is as good as the engine's best here",
+  "note": "Board-none queue (evaluation): read on its pair rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5 / f4."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#53",
+  "idea": "F6 is the main move here.",
+  "fen": "r2q1rk1/ppp1bppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP2B1PP/R2QK2R w KQ - 4 11",
+  "san": "O-O",
+  "student": "w",
+  "computer": "pictureCounterplay",
+  "claim": "Their one resource is the pawn break …f6",
+  "note": "Board-none queue (opening-name): read on its pair r2q1rk1/ppp1bppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP2B1PP/R2QK2R w KQ - 4 11 / O-O."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#70",
+  "idea": "A3 is not the idea, because Black can take the pawn.",
+  "fen": "r2q1rk1/ppp1bppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 b - - 5 11",
+  "san": "a5",
+  "student": "w",
+  "computer": "kingSiege",
+  "claim": "now a pawn pushed to b4 is simply taken",
+  "note": "Board-none queue (why-not-move): read on its pair r2q1rk1/ppp1bppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 b - - 5 11 / a5."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#90",
+  "idea": "White still basically dominates the position.",
+  "fen": "r2q1rk1/1pp1bppp/1n2p3/p2PPb2/1nP5/2N1BN2/PP2B1PP/R2Q1RK1 w - - 1 13",
+  "san": "Bxb6",
+  "student": "w",
+  "computer": "evalReading",
+  "claim": "your centre pawns give you more space",
+  "note": "Board-none queue (evaluation): read on its pair r2q1rk1/1pp1bppp/1n2p3/p2PPb2/1nP5/2N1BN2/PP2B1PP/R2Q1RK1 w - - 1 13 / Bxb6."
  }
 ]
