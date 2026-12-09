@@ -35,7 +35,7 @@ import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { legalSeeGainFor } from './positionReadingService';
 import { lockedPawnPairs, isPassedPawnAt } from './boardStructure';
 import type { AnalysisLine } from '../types';
-import { mastersMovesSync } from './masterPlayLookup';
+import { mastersMovesSync, respectedMasterMove } from './masterPlayLookup';
 import { evalBand, type EvalBand } from './evalBand';
 import { loadedCaptures, decisionWeightOf } from './evalWords';
 import OPENING_CHARACTER from '../data/opening-character.json';
@@ -635,6 +635,12 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
 
   // WHERE THE MOVE STANDS IN MASTER PRACTICE.
   const book = mastersMovesSync(i.fenBefore);
+  // A MOVE THE MASTERS PLAY here (`respectedMasterMove`): a book move is
+  // never "toothless" or "autopilot" over a shallow read's few centipawns
+  // (bc8, QVw89_6fh2Y#240: 1.c4 was called a stock move with no bite that
+  // "gives up about half a pawn" to 1.e4 — at depth 20 the gap is a fifth of
+  // a pawn, and 1.c4 is a main opening).
+  const respectedBook = respectedMasterMove(i.fenBefore, mv.san);
   if (book && book.length > 0) {
     const total = book.reduce((n, m) => n + m.games, 0);
     const hit = book.find((m) => m.san === mv.san);
@@ -891,7 +897,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // TOOTHLESS, NOT A BLUNDER. Their quiet move gives up a little and with it
   // the edge they had: a stock move, no mistake, no bite.
   if (!mine && !mv.captured && !after.inCheck() && moverBefore != null && moverAfter != null && moverBefore >= 0 && moverAfter < 0
-    && playedCost != null && playedCost >= 25 && playedCost <= 80 && playedLine !== i.before[0] && moverLines[0].san && !newThreat(i.fenBefore, i.san)) {
+    && playedCost != null && playedCost >= 25 && playedCost <= 80 && playedLine !== i.before[0] && moverLines[0].san && !newThreat(i.fenBefore, i.san) && !respectedBook) {
     out.push({ kind: 'toothless', mine: false, best: moverLines[0].san, costCp: playedCost });
   }
 
@@ -1332,7 +1338,7 @@ function roundFour(x: R4): HabitMoment[] {
   // NOT ON AUTOPILOT (his "look for the strongest move", "always look for a
   // better move unless you are short of time"): the move played is not the
   // engine's first choice and costs real value.
-  if (!isBest && playedCost != null && playedCost >= 40 && playedCost <= 700 && moverLines[0]?.san && moverBefore != null && Math.abs(moverBefore) < 5000) {
+  if (!isBest && playedCost != null && playedCost >= 40 && playedCost <= 700 && moverLines[0]?.san && moverBefore != null && Math.abs(moverBefore) < 5000 && !(playedCost < 100 && respectedMasterMove(i.fenBefore, mv.san))) {
     out.push({ kind: 'autopilot', mine, best: moverLines[0].san, costCp: playedCost });
   }
 
