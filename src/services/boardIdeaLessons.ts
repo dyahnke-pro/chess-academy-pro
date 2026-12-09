@@ -506,8 +506,11 @@ function passiveSideLesson(c: Chess): BoardIdeaLesson | null {
   const passive: Color | null = mw >= 1.35 * mb && mw - mb >= 9 ? 'b' : mb >= 1.35 * mw && mb - mw >= 9 ? 'w' : null;
   if (!passive) return null;
   const mine = passive === 'w' ? w : b;
+  const theirs = passive === 'w' ? b : w;
   const stuck = mine.filter((x) => x.p.piece !== 'q' && x.moves <= 2).map((x) => x.p);
-  if (!stuck.length) return null;
+  // News, not a count: two or more stuck pieces, and two more than the active side has.
+  const activeStuck = theirs.filter((x) => x.p.piece !== 'q' && x.moves <= 2).length;
+  if (stuck.length < 2 || stuck.length - activeStuck < 2) return null;
   const back = stuck.filter((p) => relRank(passive, p.square) <= 1);
   const files = back.map((p) => fileOf(p.square));
   const clumped = back.length >= 3 && Math.max(...files) - Math.min(...files) <= 4;
