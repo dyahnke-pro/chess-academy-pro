@@ -239,7 +239,7 @@ export type MoveGrade =
   // A lost game made lost faster: the best move would have held out longer.
   | 'hastens';
 
-export type MoveNature = 'retreat' | 'again' | 'develop' | 'grab' | null;
+export type MoveNature = 'retreat' | 'again' | 'develop' | 'grab' | 'castle' | null;
 
 export interface MoveVerdict {
   san: string;
@@ -285,6 +285,9 @@ function kickedByPawn(fen: string, sq: string, color: Side): boolean {
 
 function natureOf(fen: string, m: { from: string; to: string; piece: string; color: Side; captured?: string }): MoveNature {
   if (m.captured) return m.captured === 'p' ? 'grab' : null;
+  // Castling: the king two files over — the natural move he names ("castling
+  // is available here as a natural option").
+  if (m.piece === 'k' && Math.abs(m.from.charCodeAt(0) - m.to.charCodeAt(0)) === 2) return 'castle';
   if (m.piece === 'p' || m.piece === 'k') return null;
   // A piece a pawn kicked, moved again: the second move of it costs nothing
   // here (his "you can afford to move the same piece twice").
