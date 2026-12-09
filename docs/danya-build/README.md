@@ -643,3 +643,12 @@ An idea counts as BUILT in the ledger (`scripts/danya-gold/ledger.py`) only when
 5. **Noise is dialed in later, not a build gate** (David 2026-12-09: "noise, we will dial in as we get through the ~400"). The rules-on run still records how often each computer speaks on the other boards, so the fits have the numbers. A noisy computer is not reopened for it YET: once the ~400 are in and noise is dialed in, noise becomes a gate too.
 
 Until 4 runs (after the fit), "built" means 1–3. A wrong board, a "not built" row and a word-grader "match" are never closed by themselves: a wrong board stays open until re-boarded, a not-built row stays open, and a match stays open until labelled.
+
+## The builder-done stop (David 2026-12-09: "make sure these checks get done once the builder claims it's done")
+
+When a builder reports done, the coordinator merges it and runs, before anything counts:
+1. `/home/claude/fit/builder-done.sh <branch>` — every status row has a why; every fire row's move is legal on its board; the fires check (rules off) on the builder's rows, writing what each computer actually said (`danya-fires-proof.jsonl`); the verify input; a random sample (a fifth, at least 5) of its excluded / depth-dependent rows.
+2. A labeller on the verify input: each said sentence against his idea → full / partial / none (`danya-verify-<branch>.json`). Only full counts as built.
+3. An engine checker (depth 18) on the status sample. If the sample holds, the rest stand; if any is wrong, all of that builder's status rows are re-checked.
+4. The compile.
+Then the ledger. A builder's "done" is a claim until these four pass.
