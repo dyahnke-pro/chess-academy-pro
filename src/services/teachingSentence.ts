@@ -4091,7 +4091,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'chain-defence':
       return `${san} props up ${yours(m.mine)} pawn on ${m.pawn}. A pawn chain is worth what its defence is worth, not the space it takes: ${m.lever} is coming to hit ${m.target}.`;
     case 'open-centre':
-      return `${san} opens the centre while ${m.mine ? 'their' : 'your'} king is still on ${m.king} and ${m.mine ? 'you are' : 'they are'} further developed. Open lines favour the side with more pieces out.`;
+      // gaps-r5 (J4Wz #31): the reason to castle early, said where an uncastled king meets the opened centre.
+      return rotateStem([
+        `${san} opens the centre while ${m.mine ? 'their' : 'your'} king is still on ${m.king} and ${m.mine ? 'you are' : 'they are'} further developed. Open lines favour the side with more pieces out, and this is why castling early matters: a king left in the middle gets caught when the centre opens.`,
+        `${san} opens the centre with ${m.mine ? 'their' : 'your'} king still on ${m.king}, and ${m.mine ? 'you have' : 'they have'} more pieces out to use the open lines. Castling early matters for exactly this moment: a king left in the middle gets caught when the centre opens.`,
+      ], stemKeyOf(key));
     case 'king-walk':
       return `${m.mine ? 'Your' : 'Their'} king walks out to ${m.king} with the queens still on. With a king this exposed every move needs calculating, so this is no time to play fast.`;
     case 'assets': {
