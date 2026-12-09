@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { factsOn } from '../../src/test/danyaFactsOn';
 const norm = (t: string): string => t.replace(/[…]/g, '').replace(/\s+/g, ' ').toLowerCase();
-const rows = JSON.parse(readFileSync('scripts/danya-gold/fires-b29.json', 'utf8')) as Array<Record<string, string>>;
+const rows = JSON.parse(readFileSync(process.env.FIRES_FILE ?? 'scripts/danya-gold/fires-b29.json', 'utf8')) as Array<Record<string, string>>;
 for (const r of rows.filter((x) => !x.status)) {
   const fs = factsOn(r.readFen ?? r.fen, r.san, r.student as 'w', { history: null, video: r.video }).filter((f) => f.computer === r.computer);
   const ok = fs.some((f) => norm(f.text).includes(norm(r.claim)));
