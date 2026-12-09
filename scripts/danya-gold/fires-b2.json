@@ -52,7 +52,7 @@
   "fen": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/P5P1/1q3R1K b - - 2 33",
   "san": "Qb2",
   "computer": "whyNotMove",
-  "claim": "lets your rook on f1 into d1"
+  "claim": "your rook on f1"
  },
  {
   "video": "6si_sctYAS0",
@@ -89,7 +89,8 @@
   "computer": "planIdeas",
   "claim": "it drops back to d3, aimed at",
   "id": "26ZXZEiudhA#28",
-  "san": "Na5"
+  "san": "b3",
+  "readFen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/5N1P/1PP1NPP1/R2Q1RK1 w - - 3 12"
  },
  {
   "video": "26ZXZEiudhA",
@@ -187,7 +188,7 @@
   "fen": "r2qk2r/pp1nbppp/2p2n2/4p1Bb/2BPP3/2P2N2/PP4PP/RN1Q1RK1 w kq - 3 10",
   "readFen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
   "san": "Bxf3",
-  "student": "b",
+  "student": "w",
   "computer": "purposeIdeas",
   "claim": "removes your knight before it can come h4 and f5"
  },
