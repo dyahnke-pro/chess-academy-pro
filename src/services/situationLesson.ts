@@ -232,7 +232,13 @@ export type SituationLesson =
   /** A king with at most one own pawn on the six squares in front has exactly one of its own pieces on the
    *  squares next to it, and the move just played newly attacks that piece: it goes after the last defender
    *  around the king (QJ3Y #115). */
-  | { id: 'last-defender'; event: 'hit'; owner: Color; king: Square; defender: PieceAt; by: PieceAt };
+  | { id: 'last-defender'; event: 'hit'; owner: Color; king: Square; defender: PieceAt; by: PieceAt }
+  /** The moved pawn hits a pawn on the six squares in front of the other king: taking it with that pawn pulls
+   *  the pawn out of the king's cover (OE2p #95). */
+  | { id: 'break-shield'; event: 'offer'; owner: Color; pawn: Square; target: Square; take: string; king: Square }
+  /** A pawn push into the other side's pawns, where the capture and the pawn recapture leave the two queens
+   *  facing each other on an open line: the push lets the queens come off (QVw8 #21). */
+  | { id: 'break-queen-trade'; event: 'allows'; owner: Color; take: string; retake: string; line: 'file' | 'rank' | 'diagonal'; queens: Square[] };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
@@ -2084,6 +2090,48 @@ function lastDefenderLesson(fenBefore: string, san: string, c: Chess): Situation
   return { id: 'last-defender', event: 'hit', owner, king: k, defender: d, by: { square: m.to as Square, piece: m.piece } };
 }
 
+/** A pawn of the mover hits a pawn in front of the other king; taking it with
+ *  that pawn leaves the cover with fewer pawns. */
+function breakShieldLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m || m.piece !== 'p' || c.inCheck()) return null;
+  const owner = m.color; const foe = other(owner);
+  const shield = kingShield(c, foe);
+  if (!shield || shield.pawns < 2) return null;
+  for (const x of c.moves({ verbose: true })) {
+    if (x.piece !== 'p' || x.to !== m.to || !shield.squares.includes(x.from as Square)) continue;
+    const d = new Chess(c.fen()); d.move(x.san);
+    const after = kingShield(d, foe);
+    if (!after || after.pawns >= shield.pawns) continue;
+    if (shield.squares.includes(x.to as Square)) continue;
+    return { id: 'break-shield', event: 'offer', owner, pawn: m.to as Square, target: x.from as Square, take: x.san, king: shield.king };
+  }
+  return null;
+}
+
+/** A pawn push met by a pawn capture and a pawn recapture that leaves the
+ *  queens on one open line, queen able to take queen. */
+function breakQueenTradeLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m || m.piece !== 'p' || m.captured || c.inCheck()) return null;
+  const owner = m.color;
+  for (const x of c.moves({ verbose: true })) {
+    if (x.piece !== 'p' || x.to !== m.to) continue;
+    const d = new Chess(c.fen()); d.move(x.san);
+    for (const y of d.moves({ verbose: true })) {
+      if (y.piece !== 'p' || y.to !== x.to) continue;
+      const e = new Chess(d.fen()); e.move(y.san);
+      const qa = pieces(e, owner).find((p) => p.piece === 'q'); const qb = pieces(e, other(owner)).find((p) => p.piece === 'q');
+      if (!qa || !qb) continue;
+      const line = lineKind(qa.square, qb.square);
+      if (!line) continue;
+      if (!e.moves({ verbose: true }).some((z) => z.from === qb.square && z.to === qa.square)) continue;
+      return { id: 'break-queen-trade', event: 'allows', owner, take: x.san, retake: y.san, line, queens: [qa.square, qb.square] };
+    }
+  }
+  return null;
+}
+
 /** Every lesson the board after `san` teaches, in table order. */
 export function situationLessons(fenBefore: string, san: string): SituationLesson[] {
   let c: Chess;
@@ -2160,6 +2208,8 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => mateDefenceLesson(c, mover)));
   add(guard(() => blockedBatteryLesson(c)));
   add(guard(() => lastDefenderLesson(fenBefore, san, c)));
+  add(guard(() => breakShieldLesson(fenBefore, san, c)));
+  add(guard(() => breakQueenTradeLesson(fenBefore, san, c)));
   return out;
 }
 
@@ -2237,5 +2287,7 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'mate-defence': return [l.mateOn];
     case 'blocked-battery': return [l.queen, l.line.square, l.blocker.square, l.target, l.king];
     case 'last-defender': return [l.by.square, l.defender.square, l.king];
+    case 'break-shield': return [l.pawn, l.target, l.king];
+    case 'break-queen-trade': return l.queens;
   }
 }

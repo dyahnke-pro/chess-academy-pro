@@ -6180,6 +6180,19 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const delay = l.delays.length ? ` ${orList(l.delays.map((x) => dot(foe, x.move)))} only ${l.delays.length > 1 ? 'delay' : 'delays'} it: ${dot(l.owner, l.delays[0].answer)} and the threat is back.` : '';
       return l.via ? `After ${dot(l.owner, l.via)}, ${core}${delay}` : `${core[0].toUpperCase()}${core.slice(1)}${delay}`;
     }
+    case 'break-shield': {
+      // work-b29 (OE2p #95): taking the break with a pawn of the king's cover breaks the cover.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const take = `${foe === 'b' ? '…' : ''}${l.take}`;
+      return `If ${take}, ${poss(foe)} pawn from ${l.target} leaves the cover in front of ${poss(foe)} king on ${l.king}: taking with that pawn wrecks the pawn structure around the king.`;
+    }
+    case 'break-queen-trade': {
+      // work-b29 (QVw8 #21): the break and its exchange put the queens face to face.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dot = (c: 'w' | 'b', x: string): string => `${c === 'b' ? '…' : ''}${x}`;
+      const where = l.line === 'file' ? `the ${l.queens[0][0]}-file` : l.line === 'rank' ? `the ${l.queens[0][1]}th rank` : 'the diagonal';
+      return `After ${dot(foe, l.take)} ${dot(l.owner, l.retake)}, the queens face each other on ${where} with nothing between, so the push allows a queen trade.`;
+    }
     case 'last-defender': {
       // work-b29 (QJ3Y #115): the one piece left next to an exposed king is the target.
       const foe = l.owner === 'w' ? 'b' : 'w';

@@ -146,10 +146,26 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
   const after = READS!.get(key(fenAfter)) ?? [];
   const weigh = candidates(fen, san);
   const inner = weigh ? innerBoards(fen, san, weigh).flatMap((b) => { const w = candidates(b.fen, null); return w ? [{ path: b.path, reads: w }] : []; }) : [];
+  // THE ORDER MATTERS (`moveOrder`): the mover's next move in the line after
+  // this one, played FIRST instead, read on its own board — the same read the
+  // app makes where an engine is at hand (`engineComputers`). Without it the
+  // move-order computer could never fire on the bench (work-b29, the root of
+  // the move-order partials). The board's read comes from the bench reads
+  // (`scripts/danya-gold/followfirst-reads.py` adds the missing ones).
+  const followFirst = ((): { uci: string; line: ReturnType<typeof linesOf>[number] } | null => {
+    const follow = after[0]?.pv?.[1];
+    if (!follow) return null;
+    try {
+      const c = new Chess(fen);
+      if (!c.move({ from: follow.slice(0, 2), to: follow.slice(2, 4), promotion: follow[4] })) return null;
+      const r = READS!.get(key(c.fen()));
+      return r && r.length ? { uci: follow, line: linesOf(r)[0] } : null;
+    } catch { return null; }
+  })();
   const reads: IntentReads | null = before.length || after.length ? {
     before: linesOf(before), after: linesOf(after),
     passBefore: linesOf(READS!.get(passKey(fen)) ?? []), passAfter: linesOf(READS!.get(passKey(fenAfter)) ?? []),
-    ...(weigh ? { weigh } : {}), ...(inner.length ? { inner } : {}),
+    ...(weigh ? { weigh } : {}), ...(inner.length ? { inner } : {}), ...(followFirst ? { followFirst } : {}),
   } : null;
   const costCp = before.length && after.length ? moverCost(mover, before[0], after[0]) : null;
   const line = (after[0]?.pv ?? []).length ? ((): string[] => { const c = new Chess(fenAfter); const o: string[] = []; for (const u of after[0].pv) { try { o.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } } return o; })().slice(0, BRIEFING_LINE_PLIES) : null;

@@ -159,6 +159,25 @@ export function moveOrder(
     if (net >= (MATERIAL_VALUE[r.captured] ?? 0) && onSquare >= (MATERIAL_VALUE[r.captured] ?? 0)) { cost = `and the ${piece} on ${r.to} ${DROPPED}`; drops = true; }
     else if (net > 0) cost = onSquare > 0 ? `and it would have cost material on ${r.to}` : 'and the line after it would have cost material';
   }
+  // WHAT THE SWAPPED ORDER ALLOWS when R wins nothing at once (work-b29,
+  // David 2026-12-09: "test the swapped order and say what it allows"): the
+  // check R gives, or the units it hits — read on the board after R, never an
+  // engine number. Still only where Y-first costs a pawn by the engine.
+  const tempoOnly = !cost;
+  if (!cost && r) {
+    try {
+      const c = new Chess(yFen); c.move(moveOf(rUci));
+      const hit = c.board().flat().filter((u): u is NonNullable<typeof u> => !!u && u.color === mover && u.type !== 'p' && u.type !== 'k')
+        .filter((u) => c.attackers(u.square, opp).includes(r!.to))
+        .filter((u) => (MATERIAL_VALUE[u.type] ?? 0) > (MATERIAL_VALUE[r!.piece] ?? 0) || c.attackers(u.square, mover).length === 0);
+      const own = seat === 'student' ? 'your' : 'their';
+      const names = hit.map((u) => `${own} ${NAME[u.type]} on ${u.square}`);
+      if (c.inCheck() && names.length) cost = `which checks and hits ${names.join(' and ')}`;
+      else if (c.inCheck()) cost = 'which comes with check';
+      else if (names.length >= 2) cost = `which hits ${names.join(' and ')} at once`;
+      else if (names.length === 1) cost = `which hits ${names[0]}`;
+    } catch { /* nothing named, nothing said */ }
+  }
   if (!cost) return null;
 
   const dot = (san: string, side: 'w' | 'b'): string => (side === 'b' ? `…${san}` : san);
@@ -168,7 +187,7 @@ export function moveOrder(
   // Held: ONE sentence with its reason — the follow-up by its piece, the cost
   // without the square it lands on (the square would name the move). The
   // two-sentence stem lost its reason sentence on the live board.
-  const heldCost = mates ? 'would have run into mate' : drops && r.captured ? `${DROPPED} your ${NAME[r.captured] ?? 'piece'}` : 'would have cost material';
+  const heldCost = mates ? 'would have run into mate' : drops && r.captured ? `${DROPPED} your ${NAME[r.captured] ?? 'piece'}` : tempoOnly ? 'would have handed them a move with gain of time' : 'would have cost material';
   const text = held
     ? `${X} first, and the order matters: moving your ${NAME[y.piece] ?? 'piece'} straight away ${heldCost}.`
     : seat === 'student'
