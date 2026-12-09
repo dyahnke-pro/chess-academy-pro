@@ -987,7 +987,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'removes-defender': return [l.guard.square, l.target.square];
     case 'dislodge-guard': return [l.guard.square, l.target.square];
     case 'underpromote-mate': return [l.square];
-    case 'opens-king-diagonal': return [l.king, ...l.checks.map((x) => x.replace(/[+#]/g, '').slice(-2))];
+    case 'opens-king-diagonal': return [l.king, ...l.checks.map((x) => x.replace(/[+#]/g, '').slice(-2) as Square)];
     case 'home-knight-roads': return [l.knight, ...l.two, ...l.three];
     case 'knight-road': return [l.knight, ...l.via, l.to, ...l.hits.map((p) => p.square), ...l.covered.map((p) => p.square)];
     case 'allows-mate': return [l.checkFrom, l.mateOn];
