@@ -1292,5 +1292,71 @@
   "computer": "whyNotMove",
   "claim": "…Nd4 hits their knight on f3, but it is guarded: the pawn on g2 covers it.",
   "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#442",
+  "round": "r4",
+  "idea": "He likes Black's position, but thinks White is very solid after Nd4.",
+  "fen": "r2q1rk1/1p3pbp/1nppbnp1/8/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - - 0 14",
+  "san": "Nd4",
+  "student": "b",
+  "computer": "habitMoments",
+  "claim": "Nd4 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "AtNlFBWBWPw#103",
+  "round": "r4",
+  "idea": "The first task is to move the knight off d4.",
+  "fen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+  "san": "c5",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "f4 does nothing against the threat: your knight on d4 was already hanging",
+  "video": "AtNlFBWBWPw"
+ },
+ {
+  "id": "AtNlFBWBWPw#107",
+  "round": "r4",
+  "idea": "The c5 pawn is now attacked by two different pieces, the knight and the bishop.",
+  "fen": "rnbq2k1/pp3rbp/6p1/2ppn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 14",
+  "san": "Nb3",
+  "student": "w",
+  "computer": "buildReviewMoveTeachingFact",
+  "claim": "Your knight hits their pawn on c5, and nothing guards it.",
+  "video": "AtNlFBWBWPw"
+ },
+ {
+  "id": "AtNlFBWBWPw#121",
+  "round": "r4",
+  "idea": "A relatively active square on the queenside keeps the pressure on the weak d5 pawn.",
+  "fen": "rnbq2k1/pp3rbp/6p1/3pn3/P1p5/1NN1BP2/1PPQ2PP/2KR1B1R w - - 0 15",
+  "san": "Nc5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Your plan on this board, starting with Nc5 …Qe8: Be2 develops, Nxd5 takes their pawn on d5",
+  "video": "AtNlFBWBWPw"
+ },
+ {
+  "id": "AtNlFBWBWPw#122",
+  "round": "r4",
+  "idea": "The new knight square must keep the knight active as well as the pressure on d5.",
+  "fen": "rnbq2k1/pp3rbp/6p1/3pn3/P1p5/1NN1BP2/1PPQ2PP/2KR1B1R w - - 0 15",
+  "san": "Nc5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Your plan on this board, starting with Nc5 …Qe8: Be2 develops, Nxd5 takes their pawn on d5",
+  "video": "AtNlFBWBWPw"
+ },
+ {
+  "id": "AtNlFBWBWPw#132",
+  "round": "r4",
+  "idea": "The king-side ideas may be moot, since the d5 pawn will likely fall and play goes to the centre.",
+  "fen": "rnbq2k1/pp3rbp/6p1/3pn3/P1p5/1NN1BP2/1PPQ2PP/2KR1B1R w - - 0 15",
+  "san": "Nc5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Your plan on this board, starting with Nc5 …Qe8: Be2 develops, Nxd5 takes their pawn on d5",
+  "video": "AtNlFBWBWPw"
  }
 ]
