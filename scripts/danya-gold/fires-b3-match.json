@@ -1031,5 +1031,31 @@
   "computer": "kingSiege",
   "claim": "The pawn on h4 heads for the pawn on g6, to pry open the h-file toward their king on g8 — with your rook on h1 already behind it.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#145",
+  "round": "r5",
+  "idea": "No need to rush with Qb6; the classy move is Rb3, which removes all doubt.",
+  "fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+  "readFen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+  "san": "Qb6",
+  "student": "b",
+  "computer": "habitMoments",
+  "claim": "You are well ahead, and Qb6, Rb3, Qb7, Ba5 and Nh4 all keep it: pick the safest, simplest one rather than calculating the sharpest.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#296",
+  "round": "r5",
+  "idea": "Playing a4 instead of b3, with the idea of a6 and a5, is an interesting question.",
+  "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/2P1BN1P/PP1N1PP1/2RQ1RK1 w kq - 0 13",
+  "readFen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/2P1BN1P/PP1N1PP1/2RQ1RK1 w kq - 0 13",
+  "san": "a4",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "a4, then a5 hits your queen on b6: a fair plan. The engine prefers Bf4, about half a pawn better.",
+  "note": "said (spokenOn) on its own board"
  }
 ]
