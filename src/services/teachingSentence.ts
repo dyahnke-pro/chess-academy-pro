@@ -933,7 +933,7 @@ export function renderLedger(l: { fen: string; key: number; sides: ReadonlyArray
 /** The target, with the count that chose it. */
 export function renderTarget(t: { mine: boolean; now: boolean; thing: string; attackers: number; defenders: number; levers: boolean; stem: number }): string {
   const units = t.levers ? 'pieces and pawns' : 'pieces';
-  const why = `${countOf(t.attackers)} ${t.mine ? `of your ${units}` : `of their ${units}`} can get at it, and only ${countOf(t.defenders)} ${t.mine ? 'of theirs' : 'of yours'} can guard it`;
+  const why = `${countOf(t.attackers)} ${t.mine ? `of your ${units}` : `of their ${units}`} can get at it, and ${t.defenders === 0 ? `nothing ${t.mine ? 'of theirs' : 'of yours'} can guard it` : `only ${countOf(t.defenders)} ${t.mine ? 'of theirs' : 'of yours'} can guard it`}`;
   const lead = t.now ? (t.mine ? 'The target is now' : 'Their target is now')
     : t.mine ? rotateStem(['The target is', 'Aim at'], t.stem) : rotateStem(['Their target is', 'They will aim at'], t.stem);
   return `${lead} ${t.thing}: ${why}.`;

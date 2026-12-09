@@ -20,6 +20,9 @@ interface FireRow { video: string; idea: string; fen: string; computer: Computer
 const FIRE_DIR = 'scripts/danya-gold';
 const ROWS: Array<FireRow & { file: string }> = (existsSync(FIRE_DIR) ? readdirSync(FIRE_DIR) : [])
   .filter((n) => /^fires-.*\.json$/.test(n)).sort()
+  // DANYA_FIRES_FILES=fires-ba4.json,fires-bb4.json: only the rows whose engine
+  // reads sit in DANYA_FACTS_DIR (each round's rows are read on its own reads).
+  .filter((n) => !process.env.DANYA_FIRES_FILES || process.env.DANYA_FIRES_FILES.split(',').includes(n))
   .flatMap((n) => (JSON.parse(readFileSync(`${FIRE_DIR}/${n}`, 'utf8')) as FireRow[]).map((r) => ({ ...r, file: `${FIRE_DIR}/${n}` })));
 const RUN = existsSync('data/danya-build-benchmark/reads.jsonl') && ROWS.length > 0;
 const norm = (t: string): string => t.replace(/[…]/g, '').replace(/\s+/g, ' ').toLowerCase();
