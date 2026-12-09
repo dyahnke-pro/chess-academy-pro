@@ -6525,8 +6525,10 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
       const foe = l.owner === 'w' ? 'b' : 'w';
       const after = l.recapture ? ` Even after ${mv(foe, l.recapture)}, it is attacked more than it is defended.` : '';
       return rotateStem([
-        `This removes the defender of ${poss(foe)} ${PIECE_WORD[l.target.piece]} on ${l.target.square}: the ${PIECE_WORD[l.guard.piece]} on ${l.guard.square} was guarding it.${after}`,
-        `The ${PIECE_WORD[l.guard.piece]} on ${l.guard.square} was the defender of ${poss(foe)} ${PIECE_WORD[l.target.piece]} on ${l.target.square}; taking it removes the defender.${after}`,
+        // The guard is gone from the board the sentence is read on: named by
+        // what the move did to it, never as a piece standing on its square.
+        `Taking on ${l.guard.square} removes the defender of ${poss(foe)} ${PIECE_WORD[l.target.piece]} on ${l.target.square}: the ${PIECE_WORD[l.guard.piece]} it takes was its guard.${after}`,
+        `The ${PIECE_WORD[l.guard.piece]} taken on ${l.guard.square} was the defender of ${poss(foe)} ${PIECE_WORD[l.target.piece]} on ${l.target.square}, so the capture removes the defender.${after}`,
       ], k);
     }
     case 'gives-up-square': {
