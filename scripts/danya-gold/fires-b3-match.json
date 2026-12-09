@@ -355,5 +355,44 @@
   "computer": "moveIntent",
   "claim": "Your Qg3 stops …exd4, which would hit your pawn on c3.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#147",
+  "round": "r1",
+  "idea": "e5 anchors d6 so after Nd6+ the queen is free for tactics",
+  "fen": "4k3/ppqnnNrp/2p1Q1p1/8/1P2P3/2PB1R2/P5P1/7K w - - 1 30",
+  "readFen": "4k3/ppqnnNrp/2p1Q1p1/8/1P2P3/2PB1R2/P5P1/7K w - - 1 30",
+  "san": "e5",
+  "student": "w",
+  "computer": "moveJob",
+  "claim": "It also gives your knight an anchor on d6, a square no pawn of theirs can hit.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#261",
+  "round": "r1",
+  "idea": "b4 stops the knight coming to c5",
+  "fen": "4k1r1/ppqnnN1p/2p1Q1p1/8/4P3/2PB1R2/PP4P1/7K w - - 5 29",
+  "readFen": "4k1r1/ppqnnN1p/2p1Q1p1/8/4P3/2PB1R2/PP4P1/7K w - - 5 29",
+  "san": "b4",
+  "student": "w",
+  "computer": "moveStops",
+  "claim": "It also stops …Nc5, which would hit your queen on e6.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "6si_sctYAS0",
+  "id": "6si_sctYAS0#29",
+  "round": "r1",
+  "idea": "After a4 Black's queenside is under heavy fire",
+  "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+  "readFen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+  "san": "a4",
+  "student": "w",
+  "computer": "boardJudgements",
+  "claim": "Their queenside is under fire: your pawn on a4, pawn on b3 and bishop on e2 hit their pawns on b5 and c4.",
+  "note": "said (spokenOn) on its own board"
  }
 ]
