@@ -5344,3 +5344,16 @@ export function renderCrippledWing(t: { mine: boolean; wing: string; pawns: read
     `${own} ${n} pawns on the ${t.wing}, ${andList([...t.pawns])}, stand on only ${f} files because of the doubled ${t.doubled}-pawns. Against ${other} ${m} there, pushing them cannot make a passed pawn, so that wing gives ${t.mine ? 'you' : 'them'} no pawn play.`,
   ], stemKeyOf(t.boardKey));
 }
+
+/** A GUARD A LOADED LINE TIES (`tiedDefender.loadedLoneGuards`): the unit, its
+ *  one guard, the slider behind its own pawn. `mine`: the slider is the
+ *  student's. */
+export function renderLoadedGuard(t: { mine: boolean; target: string; targetSq: string; guard: string; guardSq: string; slider: string; sliderSq: string; blocker: string; boardKey: string }): string {
+  const own = t.mine ? 'their' : 'your';
+  const hold = t.mine ? 'your' : 'their';
+  const Own = t.mine ? 'Their' : 'Your';
+  return rotateStem([
+    `${Own} ${t.target} on ${t.targetSq} has one guard, the ${t.guard} on ${t.guardSq}, and ${hold} ${t.slider} on ${t.sliderSq} already aims at it from behind ${hold} pawn on ${t.blocker}. Once that pawn moves, the ${t.guard} cannot leave without dropping the ${t.target}.`,
+    `${hold === 'your' ? 'Your' : 'Their'} ${t.slider} on ${t.sliderSq} sits behind ${hold} pawn on ${t.blocker}, aimed at ${own} ${t.target} on ${t.targetSq}. The ${t.target}'s only guard is the ${t.guard} on ${t.guardSq}, so that ${t.guard} is tied to it.`,
+  ], stemKeyOf(t.boardKey));
+}

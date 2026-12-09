@@ -40,7 +40,7 @@ import { closedCentreKick } from './closedCentreKick';
 import { readPosition } from './positionalRead';
 import { detectKingExposure, kingExposureClause } from './kingSafety';
 import { findEnablingMove, enablingMoveLine, enablingMoveProof } from './enablingMove';
-import { findTiedDefenders, newTiedDefender, tiedDefenderLine, tiedDefenderProof } from './tiedDefender';
+import { findTiedDefenders, newTiedDefender, tiedDefenderLine, tiedDefenderProof, loadedLoneGuards } from './tiedDefender';
 import { obligationLifted, obligationLiftedLine } from './obligationLifted';
 import { findQueenGrabTraps, queenGrabTrapLine, queenGrabTrapProof } from './queenGrabTrap';
 import { looseClaims, provenThreatLine, threatStakes } from './threatProof';
@@ -83,7 +83,7 @@ import { costStakes } from './factStakes';
 import { whyNotMove, whyNotName } from './whyNotMove';
 import { tryLines } from './tryLines';
 import { dotted } from '../utils/sanMark';
-import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing } from './teachingSentence';
+import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing, renderLoadedGuard } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
@@ -3954,7 +3954,28 @@ export const BOARD_COMPUTERS = {
     surfaces: LIVE_READ,
   },
   guardRemoval: {
-    read: ({ fen, student }, fact) => safe(() => conceptFact(guardRemovalConcept(fen, student), fact, fen)),
+    read: ({ fen, student }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const c = conceptFact(guardRemovalConcept(fen, student), fact, fen);
+      if (c) out.push(c);
+      // The one guard a loaded line already ties (1AMY #176): the unit not hit
+      // yet, its slider waiting behind its own pawn. Both seats; one a target.
+      const seen = new Set<string>();
+      for (const holder of [student, student === 'w' ? 'b' : 'w'] as Color[]) {
+        for (const g of loadedLoneGuards(fen, holder)) {
+          if (seen.has(g.target.square)) continue;
+          seen.add(g.target.square);
+          const mine = holder === student;
+          const text = renderLoadedGuard({ mine, target: PIECE_NAMES[g.target.piece], targetSq: g.target.square, guard: PIECE_NAMES[g.guard.piece], guardSq: g.guard.square,
+            slider: PIECE_NAMES[g.slider.piece], sliderSq: g.slider.square, blocker: g.blocker, boardKey: fen });
+          const key = `loaded-guard:${g.target.square}:${g.guard.square}`;
+          out.push(fact({ key, claims: [key, `one-guard:${g.target.square}`], text, proof: squaresProof(text, [g.target.square, g.guard.square, g.slider.square, g.blocker]) ?? NO_PROOF.description,
+            squares: [g.target.square, g.guard.square, g.slider.square, g.blocker], stakes: null,
+            seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+        }
+      }
+      return out.length ? out : null;
+    }),
     computer: 'guardRemovalConcept',
     kind: 'concept',
     phase: ANY,
