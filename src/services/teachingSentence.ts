@@ -4328,6 +4328,20 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         ? `${san} gives up your ${u} — their ${habitUnitWords(m.by)} can take it — and the engine still rates the move ${m.costCp != null && m.costCp <= 10 ? 'best' : 'about level with the best'}. Judge a sacrifice by the board, not because the move looks good.`
         : `${san} leaves your ${u} for their ${habitUnitWords(m.by)} to take, and the engine says it costs ${habitCpWords(m.costCp ?? 0)}. Don't give material away just because the move looks good — judge a sacrifice by the board.`;
     }
+    case 'retreat-or-trade': {
+      // gaps-r6 (KwbA #66/#71): a retreat is judged by what it keeps, not its direction.
+      const pc = PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES];
+      if (m.stage === 'kick') {
+        return rotateStem([
+          `The pawn on ${m.pawn} asks ${yours(m.mine)} ${pc} on ${m.from} to decide: trade itself off with ${m.trade}, or step back with ${m.retreat}. Many players trade whenever they can, but the retreat is at least as good here.`,
+          `Hit by the pawn on ${m.pawn}, ${yours(m.mine)} ${pc} on ${m.from} has two choices: ${m.trade}, a trade, or ${m.retreat}, a step back. Don't trade just because it is possible: ${m.retreat} keeps the ${pc} in play and is no worse.`,
+        ], stemKeyOf(key));
+      }
+      return rotateStem([
+        `${m.retreat} is a retreat, and that is no mark against it: a retreat is good or bad by what it keeps, not by its direction. ${m.trade} was the trade on offer, and stepping back is just as sound.`,
+        `Stepping back with ${m.retreat} rather than trading with ${m.trade} is fine: a backward move is not weak by nature, it is judged case by case, and here the ${pc} stays useful.`,
+      ], stemKeyOf(key));
+    }
     case 'escape-squares': {
       const piece = PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES] ?? 'piece';
       return rotateStem([

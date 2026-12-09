@@ -113,6 +113,8 @@ export type HabitMoment =
   | { kind: 'careful-reply'; replierMine: boolean; target: Unit; hold: string[]; bad: string; gapCp: number }
   | { kind: 'castle-pick'; pickerMine: boolean; king: string; best: string; wing: 'kingside' | 'queenside'; theirs: 'kingside' | 'queenside' | null }
   | { kind: 'win-objective'; seat: 'student'; cp: number; piece: PieceSymbol; to: string; targets: Unit[] }
+  /** A minor kicked by a pawn can trade itself off or step back, and stepping back is as good (KwbA #66/#71). */
+  | { kind: 'retreat-or-trade'; mine: boolean; stage: 'kick' | 'retreat'; piece: PieceSymbol; from: string; retreat: string; trade: string; pawn: string }
 
 export type CheckAnswer = 'king' | 'block' | 'capture';
 
@@ -1239,6 +1241,47 @@ function roundFour(x: R4): HabitMoment[] {
     if (uniqBad.length > 0 && !uniqBad.includes(mv.to)) out.push({ kind: 'escape-squares', seat: 'student', piece: mv.piece, from: mv.from, to: mv.to, bad: uniqBad, safe });
   }
 
+  // A RETREAT IS NOT BAD BY ITSELF (his "retreating moves are not bad in
+  // themselves", "beginners trade whenever they can"; KwbA #66/#71): a minor
+  // hit by a pawn can trade itself off on an equal or bigger piece or step
+  // back, and stepping back is as good. Said on the kick (the piece's owner
+  // to move: the engine's best reply is a retreat of that piece within 30cp of
+  // the best trade) and on the retreat played (within 30cp of the best, a
+  // trade by the same piece legal on the board).
+  {
+    const minorTrade = (c0: Chess, from: string): string | null => {
+      const own = c0.get(from as Square);
+      if (!own) return null;
+      const t = c0.moves({ verbose: true }).find((m) => m.from === from && m.captured && m.captured !== 'p' && MATERIAL_VALUE[m.captured] >= MATERIAL_VALUE[own.type]);
+      return t ? t.san : null;
+    };
+    const backward = (color: Color, from: string, to: string): boolean => (color === 'w' ? Number(to[1]) <= Number(from[1]) : Number(to[1]) >= Number(from[1]));
+    // the kick: the mover's pawn hits a minor of the other side
+    if (mv.piece === 'p' && !mv.captured && !after.inCheck()) {
+      for (const u of hitBy(fenAfter, mv.to, them).filter((x) => x.piece === 'n' || x.piece === 'b')) {
+        const trade = minorTrade(after, u.square);
+        if (!trade) continue;
+        const lines = i.after.map((l) => ({ cp: cpFor(l, them), san: sanOf(fenAfter, l.moves[0]), uci: l.moves[0] }));
+        const tradeUci = (() => { const c2 = boardOf(fenAfter); const m2 = c2?.move(trade); return m2 ? `${m2.from}${m2.to}` : ''; })();
+        const best = lines[0];
+        if (!best?.san || best.cp == null || !best.uci || best.uci.slice(0, 2) !== u.square) continue;
+        const bm = boardOf(fenAfter)?.move(best.san);
+        if (!bm || bm.captured || !backward(them, bm.from, bm.to)) continue;
+        const tl = lines.find((l) => l.uci?.slice(0, 4) === tradeUci);
+        if (tl && tl.cp != null && tl.cp > best.cp) continue;
+        out.push({ kind: 'retreat-or-trade', mine: them === i.student, stage: 'kick', piece: u.piece, from: u.square, retreat: best.san, trade, pawn: mv.to });
+        break;
+      }
+    }
+    // the retreat played: the piece was hit by a pawn and a trade was there
+    if ((mv.piece === 'n' || mv.piece === 'b') && !mv.captured && !before.inCheck() && backward(mover, mv.from, mv.to)
+      && attackersOf(before, mv.from as Square, them).some((a) => a.piece === 'p') && (playedCost == null || playedCost <= 30)) {
+      const trade = minorTrade(boardOf(i.fenBefore)!, mv.from);
+      const pawn = attackersOf(before, mv.from as Square, them).find((a) => a.piece === 'p');
+      if (trade && pawn) out.push({ kind: 'retreat-or-trade', mine, stage: 'retreat', piece: mv.piece, from: mv.from, retreat: mv.san, trade, pawn: pawn.square });
+    }
+  }
+
   // A QUEEN IN THE CENTRE IS HUNTED (his "queen traps in the centre are more
   // common than people think"): a pawn or minor hits the other queen on c3–f6.
   if (['p', 'n', 'b'].includes(mv.piece) && !after.inCheck()) {
@@ -1411,6 +1454,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'pawn-storm-calm': return [m.pawn, m.king];
     case 'left-loose': return [m.unit.square, m.by.square];
     case 'escape-squares': return [m.to, ...m.bad];
+    case 'retreat-or-trade': return [m.from, m.pawn];
     case 'queen-hunted': return [m.queen, m.by.square, ...m.safe];
     case 'push-drawback': return [...m.holes, ...m.eyed.map((e) => e.by.square)];
     case 'tempo-not-best': return m.target ? [m.target.square] : [];
