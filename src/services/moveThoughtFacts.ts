@@ -1126,6 +1126,16 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
             // what this move changed (a king going long, a pawn freed, a new
             // target). Both seats; the engine's lines veto and order.
             ...readBoardAll('planIdeas', { fen: after, prior: { fenBefore: i.fenBefore, san: i.san }, lines, priorLines: (i.reads?.before ?? []).map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })), student }).map((f) => ({ f, idea: planIdeaKind(f.claims[0] ?? ''), weight: 50 })),
+            // The decision in front of the mover (his "then White can regain
+            // the pawn", "if …Na5, the bishop drops to d3"): the plan kinds
+            // read off the mover's own lines on the board before the move,
+            // a claim the board after already says left to it.
+            ...((): Array<{ f: CoachFact; idea: IdeaKind; weight: number }> => {
+              const before = i.reads?.before ?? [];
+              if (!before.length) return [];
+              return readBoardAll('planIdeas', { fen: i.fenBefore, prior: null, lines: before.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })), student, decisionFor: i.san })
+                .map((f) => ({ f, idea: planIdeaKind(f.claims[0] ?? ''), weight: 50 }));
+            })(),
             // The tactic in the line (transcript gold, tactic-found/missed):
             // the shot the move lands, the one the board's best line holds or
             // the move walked into, the one the mover's best move had, the

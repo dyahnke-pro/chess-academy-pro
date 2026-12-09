@@ -172,7 +172,7 @@ import { threatStoppedBy, playItAnyway } from './opponentMovePurpose';
 import { trickSidestepped } from './forkTrick';
 import { habitsOf, opponentHabits } from './thinkAloud';
 import { knownAttack } from './attackLibrary';
-import { planIdeas, planIdeaSquares, chainLeversOf } from './planIdeas';
+import { planIdeas, planIdeaSquares, chainLeversOf, DECISION_KINDS } from './planIdeas';
 import { lineTactics, newHitPins, takeBackDrops, newXrays, guardedCapture, dropsShifted, forkAnswered, shotsStopped } from './lineTactics';
 import { purposeIdeas, purposeSquares, type PurposeIdea } from './purposeIdeas';
 import { readTiming, timingClause } from './moveTiming';
@@ -1565,7 +1565,12 @@ export interface BoardContexts {
    *  guard, the pawn deep in your half, the fianchetto attack, the slow storm,
    *  the majority, the rooks to the centre, development next, the swing to
    *  the king, and what the move that reached `fen` changed. Both seats. */
-  planIdeas: { fen: string; prior: { fenBefore: string; san: string } | null; lines: readonly EngineLine[]; priorLines?: readonly EngineLine[]; student: Color };
+  planIdeas: { fen: string; prior: { fenBefore: string; san: string } | null; lines: readonly EngineLine[]; priorLines?: readonly EngineLine[]; student: Color;
+    /** The board BEFORE a move (the decision in front of the mover), read
+     *  with the mover's own lines: only the decision kinds speak
+     *  (`planIdeas.DECISION_KINDS`), and a kick try that IS the move played
+     *  (`decisionFor`, its SAN) is left to the board after it. */
+    decisionFor?: string };
   /** THE TACTIC IN A LINE (`lineTactics`): the shot the move played lands,
    *  the one the board's best line holds (or the move walked into), the one
    *  the mover's best move had, the tries of the side to move it punishes
@@ -9462,7 +9467,9 @@ export const BOARD_COMPUTERS = {
   // and ordering where the plan names the next move.
   planIdeas: {
     read: (ctx, fact) => safe(() => {
-      const ps = planIdeas({ fen: ctx.fen, prior: ctx.prior, lines: ctx.lines, priorLines: ctx.priorLines ?? [] });
+      const all = planIdeas({ fen: ctx.fen, prior: ctx.prior, lines: ctx.lines, priorLines: ctx.priorLines ?? [] });
+      const ps = ctx.decisionFor === undefined ? all
+        : all.filter((p) => DECISION_KINDS.has(p.kind) && !(p.kind === 'if-kicked' && (p.played || p.their === ctx.decisionFor)));
       if (ps.length === 0) return null;
       return ps.map((p) => {
         const squares = planIdeaSquares(p);
