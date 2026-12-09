@@ -217,7 +217,7 @@ export type SituationLesson =
    *  develops nothing and takes the knight's square (KwbA #37). */
   | { id: 'f-pawn-early'; event: 'played'; owner: Color; pawn: Square; knight: Square; king: Square; diagonal: boolean }
   /** One piece masks a check from another and can uncover it in two or more ways (KAH #164). */
-  | { id: 'discovered-checks'; event: 'available' | 'played'; owner: Color; mask: PieceAt; checker: PieceAt; moves: string[] }
+  | { id: 'discovered-checks'; event: 'available' | 'played'; owner: Color; mask: PieceAt; checker: PieceAt; moves: string[]; /** the other queen, when no discovering move hits it or takes anything: it is far enough away (-FRu #176) */ queenAway: Square | null }
   /** A pawn beside the enemy king, guarded only by the king and hit by a rook or bishop: queen squares from which
    *  taking it would be mate (Lkxw #157). */
   | { id: 'mate-square'; event: 'target'; owner: Color; target: Square; king: Square; line: PieceAt; squares: Square[]; safe: Square[] }
@@ -1937,14 +1937,26 @@ function discoveredChecks(x: Chess): Array<{ mask: PieceAt; checker: PieceAt; mo
   return [...groups.values()].filter((g) => g.moves.length >= 2);
 }
 
+/** The other side's queen, when none of these discovering moves takes a piece or lands hitting it. */
+function queenAwayFrom(x: Chess, moves: readonly string[]): Square | null {
+  const q = pieces(x, other(x.turn())).find((p) => p.piece === 'q');
+  if (!q) return null;
+  for (const san of moves) {
+    const d = new Chess(x.fen()); const m = d.move(san);
+    if (!m || (m.captured && m.captured !== 'p')) return null;
+    if (d.attackers(q.square, m.color).includes(m.to as Square)) return null;
+  }
+  return q.square;
+}
+
 function discoveredChecksLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
   const pre = new Chess(fenBefore); const m = pre.move(san);
   if (!m) return null;
   const was = discoveredChecks(new Chess(fenBefore)).find((g) => g.mask.square === m.from && g.moves.includes(m.san));
-  if (was) return { id: 'discovered-checks', event: 'played', owner: m.color, mask: was.mask, checker: was.checker, moves: was.moves };
+  if (was) return { id: 'discovered-checks', event: 'played', owner: m.color, mask: was.mask, checker: was.checker, moves: was.moves, queenAway: queenAwayFrom(new Chess(fenBefore), was.moves) };
   if (c.inCheck()) return null;
   const now = discoveredChecks(c)[0];
-  return now ? { id: 'discovered-checks', event: 'available', owner: c.turn(), mask: now.mask, checker: now.checker, moves: now.moves } : null;
+  return now ? { id: 'discovered-checks', event: 'available', owner: c.turn(), mask: now.mask, checker: now.checker, moves: now.moves, queenAway: queenAwayFrom(c, now.moves) } : null;
 }
 
 /** A pawn beside the other king, guarded by the king alone and hit by the side to move's rook or bishop: the
