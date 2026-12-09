@@ -173,10 +173,13 @@ export function famousTrapRead(i: { fenBefore: string; san: string; mover: 'w' |
   }
   // 1b. STEERED CLEAR (work-b29, QJ3Y #124/#127): the board the move was
   // played from holds the mover's famous slip, and the move is another one.
+  // Only a slip the masters actually play here (their road): a famous slip
+  // nobody walks into is no line "most players reach".
+  const roadsBefore = i.roadsAt ? i.roadsAt(i.fenBefore) : [];
   for (const t of famousTrapsAt(i.fenBefore)) {
-    if (t.by !== move.color) continue;
-    const r = famousTrapLine({ trap: t, slipBy: seat(t.by) });
-    if (r) return { text: `${said(move.san, move.color)} steers clear of ${famousTrapName(t.name)}, the line most players reach here. ${r.text}`, squares: r.squares, slipPlayed: false };
+    if (t.by !== move.color || !roadsBefore.includes(bare(t.slip))) continue;
+    const blow = t.punish[0] ? said(t.punish[0], t.by === 'w' ? 'b' : 'w') : null;
+    return { text: `${said(move.san, move.color)} steers clear of ${famousTrapName(t.name)}, the line many players reach here: ${said(t.slip, t.by)} there${blow ? ` allows ${blow}` : ' walks into it'}.`, squares: [], slipPlayed: false };
   }
   // 2. On offer on this board.
   for (const t of famousTrapsAt(after.fen())) {

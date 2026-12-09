@@ -1998,7 +1998,8 @@ function mateDefenceRead(fen: string, depth = 1): { mate: string; mateOn: Square
       // the queen is given up: after the answer the attacker takes it, with a
       // lesser piece or where nothing of the defender's takes back
       const q = pieces(c, defender).find((p) => p.piece === 'q');
-      const lost = !q || c.moves({ verbose: true }).some((x) => x.to === q.square && x.captured === 'q' && (x.piece !== 'q' || c.attackers(q.square, defender).length === 0));
+      // (the answer itself puts or keeps the queen there: a queen move)
+      const lost = r.piece === 'q' && (!q || c.moves({ verbose: true }).some((x) => x.to === q.square && x.captured === 'q' && (x.piece !== 'q' || c.attackers(q.square, defender).length === 0)));
       // an answer that only delays: the attacker takes or checks and the same
       // question stands again (no answer, or only the queen)
       let delayedBy: string | null = null;
@@ -2018,7 +2019,7 @@ function mateDefenceRead(fen: string, depth = 1): { mate: string; mateOn: Square
   }
   const mate = t.moves[0];
   if (stops.length === 0) return { mate: mate.san, mateOn: mate.to as Square, stops, delays, kind: 'unstoppable' };
-  if (queenless && pieces(c, defender).some((p) => p.piece === 'q')) return { mate: mate.san, mateOn: mate.to as Square, stops, delays, kind: 'only-queen' };
+  if (queenless && stops.length <= 3 && pieces(c, defender).some((p) => p.piece === 'q')) return { mate: mate.san, mateOn: mate.to as Square, stops, delays, kind: 'only-queen' };
   return null;
 }
 
