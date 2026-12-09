@@ -7455,7 +7455,7 @@ export const BOARD_COMPUTERS = {
       return moveIdeaFact(fact, w, { kind: 'aspect-own-weakness', idea: 'weakness', weight: 46, text, alsoText: text, squares: [g.square, g.pawnFrom, ...g.left.map((u) => u.square)], extraClaims: [`guard-thin:${g.square}`] });
     }),
     computer: 'guardThinned',
-    kind: 'aspect-own-weakness',
+    kind: 'point',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },

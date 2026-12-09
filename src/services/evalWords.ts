@@ -409,7 +409,7 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
 /** A sound move a player might doubt (danya b3r6: "nothing is wrong with f3",
  *  "Rg3 is a good move for sure"): a quiet f-, g- or h-pawn step, or a rook
  *  lifted to the third (sixth) rank. */
-function oddLooking(fen: string, m: { piece: string; from: string; to: string; color: string; captured?: string; san: string }): boolean {
+function oddLooking(_fen: string, m: { piece: string; from: string; to: string; color: string; captured?: string; san: string }): boolean {
   if (m.captured || /[+#]/.test(m.san)) return false;
   if (m.piece === 'p') return ['f', 'g', 'h'].includes(m.from[0]) && (m.color === 'w' ? m.to[1] === '3' || m.to[1] === '4' : m.to[1] === '6' || m.to[1] === '5');
   // A lift off the back ranks, or a swing along the third rank to the king's wing.

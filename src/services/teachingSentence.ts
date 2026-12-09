@@ -6589,7 +6589,6 @@ export function renderLeverShut(l: { side: 'w' | 'b'; pawn: string; square: stri
   ], stem);
 }
 
-<<<<<<< HEAD
 /** HIS PLAIN JUDGEMENT WORDS from the engine's numbers (`engineJudgements`, Builder b19 r3). */
 export function renderEngineJudgement(j: import('./engineJudgements').EngineJudgement, student: 'w' | 'b', boardKey: string): string {
   const k = stemKeyOf(`${boardKey}|judge|${j.kind}`);
@@ -6657,7 +6656,7 @@ export function renderEngineJudgement(j: import('./engineJudgements').EngineJudg
     }
   }
 }
-=======
+
 /** THE ORDER THAT PREPARED THE MOVE (`preparedOrder`), from the mover's seat
  *  (`own`: 'your' | 'their'). */
 export function renderPreparedOrder(x: import('./preparedOrder').PreparedOrder, own: 'your' | 'their'): string {
@@ -6745,4 +6744,3 @@ export function renderCastleDenied(x: import('./castleDenied').CastleDenied, stu
   const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
   return `${own === 'your' ? 'Your' : 'Their'} ${pc} on ${x.to} covers ${x.square}, so ${other} cannot castle ${x.wing} while it stays there.`;
 }
->>>>>>> danya-build-b3

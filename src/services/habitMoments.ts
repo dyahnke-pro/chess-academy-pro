@@ -1192,6 +1192,7 @@ const ORTHO: Array<[number, number]> = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
 function roundFour(x: R4): HabitMoment[] {
   const { i, before, after, mv, mover, mine, fenAfter, moverLines, playedLine, playedCost, playedCp, moverBefore, fullmoveNo } = x;
+  const playedStakes = moverBefore != null && playedCp != null ? wcGap(moverBefore, playedCp) : null;
   const out: HabitMoment[] = [];
   const them = other(mover);
   const isBest = !!playedLine && playedLine === i.before[0];
