@@ -4217,6 +4217,12 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'squeeze':
       return `Put yourself in their shoes after ${san}: only ${m.only} keeps their score, and the next best, ${m.next}, gives up ${habitCpWords(m.gapCp)}. Patient play like this is not lame — it leaves them almost no good moves.`;
     case 'centre-piece':
+      if (m.theirKing) {
+        return rotateStem([
+          `${san} plants your ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} in the centre, where no pawn of theirs can chase it — and with their king stuck on ${m.theirKing}, the centre is exactly where your pieces belong.`,
+          `With their king still in the middle on ${m.theirKing}, bring the pieces to the centre: ${san} puts your ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} on ${m.square}, where no pawn of theirs can ever chase it.`,
+        ], stemKeyOf(key));
+      }
       return `${san} plants your ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} in the centre, where no pawn of theirs can ever chase it. Ask what each piece does${m.eyes.length ? ` — from ${m.square} it eyes ${andList(m.eyes)}` : ''} — but a centralised piece is worth something even before it has a target.`;
     case 'save-or-play':
       return `${san} takes your pawn from ${m.pawn} out of reach so they get no counterplay against it. ${m.best} was a touch stronger but leaves that pawn unprotected: saving a pawn costs a move, and a move can give them time to regroup.`;

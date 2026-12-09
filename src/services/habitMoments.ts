@@ -86,7 +86,7 @@ export type HabitMoment =
   | { kind: 'level-not-mistake'; mine: false; best: string | null; costCp: number }
   | { kind: 'quiet'; mine: boolean }
   | { kind: 'squeeze'; seat: 'student'; only: string; next: string; gapCp: number }
-  | { kind: 'centre-piece'; seat: 'student'; piece: PieceSymbol; square: string; eyes: string[] }
+  | { kind: 'centre-piece'; seat: 'student'; piece: PieceSymbol; square: string; eyes: string[]; theirKing?: string | null }
   | { kind: 'save-or-play'; seat: 'student'; pawn: string; best: string; gapCp: number }
   | { kind: 'cash-in'; seat: 'student'; lead: number; plies: number }
   | { kind: 'castle-side'; seat: 'student'; wing: 'kingside' | 'queenside'; gap: string; healthy: boolean }
@@ -919,7 +919,12 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     });
     if (!kick) {
       const eyes = mv.piece === 'n' ? knightReach(mv.to).filter((sq) => (mover === 'w' ? Number(sq[1]) >= 4 : Number(sq[1]) <= 5) && after.get(sq as Square)?.color !== mover) : [];
-      out.push({ kind: 'centre-piece', seat: 'student', piece: mv.piece, square: mv.to, eyes });
+      // gaps-r6 (MMEL #278): all the more with their king still in the centre (d/e file, castling gone).
+      const foe = other(mover);
+      const tk = kingSquare(after, foe);
+      const rights = fenAfter.split(' ')[2] ?? '-';
+      const theirKing = tk && (tk[0] === 'd' || tk[0] === 'e') && !(foe === 'w' ? /[KQ]/.test(rights) : /[kq]/.test(rights)) ? tk : null;
+      out.push({ kind: 'centre-piece', seat: 'student', piece: mv.piece, square: mv.to, eyes, theirKing });
     }
   }
 
