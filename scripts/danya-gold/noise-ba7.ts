@@ -5,7 +5,7 @@ import { situationLessons } from '../../src/services/situationLesson';
 const jobs = JSON.parse(readFileSync(process.argv[2], 'utf8')) as Array<{ id: string; pairs: [string, string][] }>;
 const pairs = new Set<string>();
 for (const j of jobs) for (const [fen, san] of j.pairs) pairs.add(`${fen}|${san}`);
-const S = new Set(['open-centre', 'standoff', 'square-behind-push', 'far-ahead-convert', 'far-ahead-give-back', 'pawn-up-simple']);
+const S = new Set(['join-attack', 'open-centre', 'standoff', 'square-behind-push', 'far-ahead-convert', 'far-ahead-give-back', 'pawn-up-simple']);
 const count = new Map<string, number>();
 let n = 0;
 for (const p of pairs) {

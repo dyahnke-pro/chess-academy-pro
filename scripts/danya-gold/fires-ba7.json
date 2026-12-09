@@ -361,5 +361,16 @@
   "student": "b",
   "computer": "situationLesson",
   "claim": "convert by trading pieces or by attack"
+ },
+ {
+  "video": "QJ3YfBMrVls",
+  "id": "QJ3YfBMrVls#122",
+  "idea": "Rules of attack: bring all the attacking pieces, not only the queen.",
+  "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+  "san": "Rae8+",
+  "readFen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "bring the other attackers in, not only the queen"
  }
 ]

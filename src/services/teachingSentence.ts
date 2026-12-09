@@ -5811,6 +5811,15 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `A standoff: ${pc(l.a)} and ${pc(l.b)} look at each other down the ${line}, ${mid} standing between them. One unit between, and the attacker's own, would make it an x-ray. As the position opens, a line like this can turn tactical.`,
       ], k);
     }
+    case 'join-attack': {
+      // gaps-r7 (QJ3Y #122): an attack is all the pieces, not the queen alone.
+      const pc = `${poss(l.owner)} ${PIECE_WORD[l.piece.piece]} on ${l.piece.square}`;
+      const how = l.check ? 'with check' : `toward ${poss(l.owner === 'w' ? 'b' : 'w')} king on ${l.king}`;
+      return rotateStem([
+        `${pc[0].toUpperCase()}${pc.slice(1)} joins the attack ${how}, next to ${poss(l.owner)} queen on ${l.queen}: a queen alone rarely mates, so bring the other attackers in, not only the queen.`,
+        `${Poss(l.owner)} queen on ${l.queen} gets help: ${pc} comes in ${how}. That is the rule of attack: bring the other attackers in, not only the queen.`,
+      ], k);
+    }
     case 'square-behind-push': {
       // gaps-r7 (OMpu #214): every central pawn push leaves a square behind it.
       const foe = l.owner === 'w' ? 'b' : 'w';

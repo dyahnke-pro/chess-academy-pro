@@ -144,7 +144,10 @@ export type SituationLesson =
   | { id: 'standoff'; a: PieceAt & { color: Color }; b: PieceAt & { color: Color }; between: Array<PieceAt & { color: Color }>; line: 'file' | 'rank' | 'diagonal' }
   /** The mover's piece lands on a central square that an enemy pawn on the next file has already gone past, and
    *  no enemy pawn can ever attack it again: the square a central pawn push left behind (OMpu #214). */
-  | { id: 'square-behind-push'; owner: Color; piece: PieceAt; pawn: Square };
+  | { id: 'square-behind-push'; owner: Color; piece: PieceAt; pawn: Square }
+  /** The mover's queen already bears on the enemy king's squares and the move brings a rook, knight or bishop to
+   *  bear on them too (it did not from where it stood): the queen alone rarely mates (QJ3Y #122). */
+  | { id: 'join-attack'; owner: Color; piece: PieceAt; queen: Square; king: Square; check: boolean };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
@@ -1266,6 +1269,26 @@ function squareBehindPushLesson(fenBefore: string, san: string, c: Chess): Situa
   return { id: 'square-behind-push', owner: m.color, piece: { square: to, piece: m.piece }, pawn: past.square };
 }
 
+/** A rook, knight or bishop joins a queen that already bears on the enemy
+ *  king's squares: after the move it hits a square around that king (or the
+ *  king), which it did not from its old square. */
+function joinAttackLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const b = new Chess(fenBefore); const m = b.move(san);
+  if (!m || !['r', 'n', 'b'].includes(m.piece)) return null;
+  const owner = m.color; const foe = other(owner);
+  const zone = [...kingZone(c, foe)] as Square[];
+  const king = pieces(c, foe).find((p) => p.piece === 'k')?.square;
+  const queen = pieces(c, owner).find((p) => p.piece === 'q');
+  if (!king || !queen) return null;
+  if (!zone.some((sq) => c.attackers(sq, owner).includes(queen.square))) return null;
+  const now = zone.filter((sq) => c.attackers(sq, owner).includes(m.to as Square));
+  if (!now.length) return null;
+  const before = new Chess(fenBefore);
+  const zoneBefore = [...kingZone(before, foe)] as Square[];
+  if (zoneBefore.some((sq) => before.attackers(sq, owner).includes(m.from as Square))) return null;
+  return { id: 'join-attack', owner, piece: { square: m.to as Square, piece: m.piece }, queen: queen.square, king, check: c.inCheck() };
+}
+
 /** Every lesson the board after `san` teaches, in table order. */
 export function situationLessons(fenBefore: string, san: string): SituationLesson[] {
   let c: Chess;
@@ -1317,6 +1340,7 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => openCentreLesson(c)));
   add(guard(() => standoffLesson(c)));
   add(guard(() => squareBehindPushLesson(fenBefore, san, c)));
+  add(guard(() => joinAttackLesson(fenBefore, san, c)));
   return out;
 }
 
@@ -1369,5 +1393,6 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'open-centre': return l.behindHome.map((p) => p.square);
     case 'standoff': return [l.a.square, ...l.between.map((p) => p.square), l.b.square];
     case 'square-behind-push': return [l.piece.square, l.pawn];
+    case 'join-attack': return [l.piece.square, l.queen, l.king];
   }
 }
