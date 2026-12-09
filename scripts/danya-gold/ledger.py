@@ -18,8 +18,8 @@ for f in glob.glob(f'{ROOT}/scripts/danya-gold/fires-*.json'):
 # 'full') and (3) the Review composer SAYS it on that board (proof spokenReview, David 2026-12-09:
 # "In the position the computer was made from, it needs to be 100% said"). A word-grader 'match' is never proof (it is fully right only 30-74% of the time).
 proof = {}
-pp = f'{ROOT}/audit-reports/danya-fires-proof.jsonl'
-if os.path.exists(pp):
+for pp in [f'{ROOT}/audit-reports/danya-fires-proof.jsonl'] + sorted(glob.glob(f'{ROOT}/audit-reports/fires5-proof-*.jsonl')):
+  if os.path.exists(pp):
     for l in open(pp):
         try: x = json.loads(l); proof[x['id']] = x
         except Exception: pass
