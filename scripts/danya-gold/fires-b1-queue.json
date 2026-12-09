@@ -230,5 +230,27 @@
   "computer": "situationLesson",
   "claim": "Bxc6 would leave one bishop each, on c1 and h7, on opposite colours",
   "note": "Board-none queue (decision-weight): read on its pair rn1q1rk1/ppp2ppb/4p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 b - - 0 12 / Nc6."
+ },
+ {
+  "video": "Lkxw7bVvnHs",
+  "id": "Lkxw7bVvnHs#143",
+  "idea": "Black needs to act now, before White's bishop comes out and defends the queen.",
+  "fen": "r2q1r2/ppp3pk/2n1R2p/5p2/3P3P/8/PPP2P1P/R1BQ2K1 b - - 0 15",
+  "san": "Nxd4",
+  "student": "b",
+  "computer": "moveOrder",
+  "claim": "…Qxh4 at once would have met c3",
+  "note": "Board-none queue (plan): read on its pair r2q1r2/ppp3pk/2n1R2p/5p2/3P3P/8/PPP2P1P/R1BQ2K1 b - - 0 15 / Nxd4."
+ },
+ {
+  "video": "Lkxw7bVvnHs",
+  "id": "Lkxw7bVvnHs#177",
+  "idea": "After e4, White runs out of a plan, while Black still has c5 available.",
+  "fen": "rn1qk2r/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 b kq - 3 7",
+  "san": "c5",
+  "student": "b",
+  "computer": "pawnBreak",
+  "claim": "…c5 attacks their pawn on d4 in the centre",
+  "note": "Board-none queue (plan): read on its pair rn1qk2r/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 b kq - 3 7 / c5."
  }
 ]
