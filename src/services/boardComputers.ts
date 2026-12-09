@@ -127,7 +127,8 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard, renderReplyPushStopped } from './teachingSentence';
+import { replyPushStopped } from './replyPushStopped';
 import { kingAloneGuard } from './kingAloneGuard';
 import { boxedPiece } from './boxedPiece';
 import { checkFirst } from './checkFirst';
@@ -1317,6 +1318,8 @@ export interface BoardContexts {
   rookPasserPath: { words: MoveWords; student: Color };
   /** THE MOVE THAT TAKES AWAY CASTLING (`castleDenied`). */
   castleDeniedRead: { words: MoveWords; student: Color };
+  /** THE PAWN PUSH THE MOVE STOPS (`replyPushStopped`). */
+  replyPushStoppedRead: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; passBefore: readonly AnalysisLine[] };
   /** THE GUARD THE MOVE TAKES AWAY, LEAVING ONLY THE KING (`kingAloneGuard`). */
   kingAloneGuardRead: { words: MoveWords; student: Color };
   /** THE PIECE A PAWN BOXES IN (`boxedPiece`). */
@@ -7573,6 +7576,20 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'kingAloneGuard',
     kind: 'aspect-own-weakness',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  replyPushStoppedRead: {
+    // THE PAWN PUSH THE MOVE STOPS (danya b3 match): a quiet push of theirs
+    // that the engine's other lines play, safe before, losing after.
+    read: ({ words: w, student, before, passBefore }, fact) => safe(() => {
+      const x = replyPushStopped(w.fenBefore, w.san, before, passBefore);
+      if (!x) return null;
+      const text = renderReplyPushStopped(x, student);
+      return moveIdeaFact(fact, w, { kind: 'stop', idea: 'prevent', weight: 66, text, alsoText: text, squares: [x.to], extraClaims: [`push-hold:${x.to}`, `stops:${x.push}`] });
+    }),
+    computer: 'replyPushStopped',
+    kind: 'stop',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },

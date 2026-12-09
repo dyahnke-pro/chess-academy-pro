@@ -6860,6 +6860,15 @@ export function renderShieldAim(x: import('./shieldAim').ShieldAim, student: 'w'
   return `${own === 'your' ? 'Your' : 'Their'} ${n(x.direct.piece)} on ${x.direct.square} and ${n(x.behind.piece)} on ${x.behind.square} are both aimed at the pawn on ${x.pawn} in front of ${other} king: the ${n(x.behind.piece)} through ${own} piece on ${x.behind.through}, so once that piece moves the pawn is hit twice.`;
 }
 
+/** THE PAWN PUSH THE MOVE STOPS (`replyPushStopped`), from the student's seat. */
+export function renderReplyPushStopped(x: import('./replyPushStopped').ReplyPushStopped, student: 'w' | 'b'): string {
+  const mine = x.mover === student;
+  const theirDots = x.mover === 'w' ? '…' : '';
+  const myDots = x.mover === 'b' ? '…' : '';
+  const lost = x.gain >= 3 ? 'a piece' : x.gain === 1 ? 'a pawn' : `${x.gain} pawns`;
+  return `${mine ? 'Your' : 'Their'} ${myDots}${x.san} is there to stop ${theirDots}${x.push}: after it, ${theirDots}${x.push} just loses ${lost}.`;
+}
+
 /** THE GUARD THE MOVE TAKES AWAY (`kingAloneGuard`), from the student's seat. */
 export function renderKingAloneGuard(x: import('./kingAloneGuard').KingAloneGuard, student: 'w' | 'b'): string {
   const mine = x.mover === student;

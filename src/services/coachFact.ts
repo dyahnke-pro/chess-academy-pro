@@ -311,6 +311,7 @@ export const COMPUTER_CATALOG = {
   checkFirst: { file: 'services/checkFirst.ts', says: 'a quiet check with one or two answers can be thrown in before the best move, which still comes as good' },
   boxedPiece: { file: 'services/boxedPiece.ts', says: 'a pawn hits a knight or bishop and every square it can go to is covered, so it is almost trapped' },
   kingAloneGuard: { file: 'services/kingAloneGuard.ts', says: 'the moved piece guarded an attacked unit of its side, and now only the king guards it' },
+  replyPushStopped: { file: 'services/replyPushStopped.ts', says: 'a quiet pawn push of theirs that the engine lines play is safe before the move and loses material after it: the move is there to stop it' },
   castleDenied: { file: 'services/castleDenied.ts', says: 'the moved piece now hits a square the other king must cross or land on to castle on a wing it still has the right to' },
   stopsBreak: { file: 'services/moveStops.ts', says: "the move makes the pawn break the other side plays in master games from here lose material, or takes it away" },
   preparesBreakClause: { file: 'services/mastersPlanRead.ts', says: "the move covers the square of its side's masters' break: it prepares the break, with how often masters push it from here" },

@@ -39,6 +39,7 @@ export const FIRING: Record<ComputerName, Firing> = {
   checkFirst: { family: 'tactical', constraint: 'best move no check; another top line opens with a quiet non-capturing check leaving one or two answers, then plays the best move, within 0.03 expected score' },
   boxedPiece: { family: 'tactical', constraint: 'a pawn move hits a knight or bishop it cannot simply be taken by (pawnHit), not trapped, two exits or more, every exit attacked by the mover' },
   kingAloneGuard: { family: 'positional', constraint: 'not a king move; a unit of the mover attacked by the other side was guarded by the moved piece, and after the move its only guard is the king' },
+  replyPushStopped: { family: 'positional', constraint: 'their quiet non-checking pawn push from the other engine lines (their replies) or the passed board, hitting no unit of the mover but the moved one, SEE-safe before and losing at least a pawn after' },
   castleDenied: { family: 'positional', constraint: 'new with the move: the moved piece hits a castling square of a wing the other side still has the right to, which nothing of the mover hit before' },
   stopsBreak: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   preparesBreakClause: { family: 'positional', constraint: 'family-only (its builder states the condition)' },

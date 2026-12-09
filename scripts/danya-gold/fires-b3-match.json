@@ -1,0 +1,41 @@
+[
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#26",
+  "round": "r4",
+  "idea": "a4 is the corner pawn push that stops b5 from working.",
+  "fen": "rnbqk1nr/pp2ppbp/2pp2p1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR b KQkq - 0 5",
+  "readFen": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+  "san": "a4",
+  "student": "w",
+  "computer": "replyPushStopped",
+  "claim": "Your a4 is there to stop …b5: after it, …b5 just loses a pawn.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "1671V8LrEwk",
+  "id": "1671V8LrEwk#68",
+  "round": "r1",
+  "idea": "h5 stops Ng4 and kills all counterplay",
+  "fen": "6k1/p4p1p/1pp3p1/n2p4/P7/2q4P/5PPN/1Q2rBK1 w - - 2 27",
+  "readFen": "4r1k1/p4p1p/1pp3p1/n2p4/P7/2q4P/5PPN/1Q3BK1 b - - 1 26",
+  "san": "h5",
+  "student": "b",
+  "computer": "buildReviewMoveTeachingFact",
+  "claim": "Your pawn takes g4 away from their knight on h2.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "3XUh57mV8a8",
+  "id": "3XUh57mV8a8#64",
+  "round": "r4",
+  "idea": "Bf5 stops the knight from coming to e4.",
+  "fen": "r3r1k1/p1p2p2/2pp3p/2b2b2/8/2N2PB1/PPP2P1P/R4RK1 w - - 1 17",
+  "readFen": "r1b1r1k1/p1p2p2/2pp3p/2b5/8/2N2PB1/PPP2P1P/R4RK1 b - - 0 16",
+  "san": "Bf5",
+  "student": "b",
+  "computer": "moveStops",
+  "claim": "It also takes e4 from their knight on c3, where it would come at your king on g8.",
+  "note": "said (spokenOn) on its own board"
+ }
+]
