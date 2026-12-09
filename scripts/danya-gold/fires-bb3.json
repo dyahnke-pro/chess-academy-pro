@@ -319,12 +319,12 @@
     "id": "-Y5bZoD6TM0#238",
     "idea": "Says White collapses with Qf3 in the game, allowing immediate devastation after Qb4 check.",
     "fen": "r1b2rk1/1p4pp/pn2p3/1B3pQ1/1qp5/2NP4/PPP2PPP/2KR3R w - - 0 16",
-    "san": "a3",
+    "san": "Qf3",
     "student": "w",
-    "computer": "evalReading",
-    "claim": "-",
-    "status": "board-doubt",
-    "why": "off-board: the moves it names (Qf3, Qb4+) play neither from the gold board (r1b2rk1/1p4pp/pn2p3/1B3pQ1/1qp5/2NP4/PPP2PPP/2KR3R w - - 0 16) nor from its bank board (r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18), the board before it or one reply on (python-chess, nameCheck off-board); his analysis board for this idea is not in the record, so no computer can be built against it until the board session reads it."
+    "computer": "lineTactics",
+    "claim": "Qf3 walks into …Qb4+, which forks your king on e1",
+    "readFen": "r1b2rk1/pp2qppp/1n2p3/1B6/2p1N1Q1/3P4/PPP2PPP/R3K2R w KQ - 0 13",
+    "note": "Re-boarded (danya-work-reboarded): analysis of his Moscow Sicilian game (1.e4 c5 Nf3 d6 Bb5+ Nd7 Nc3), its boards found in the bench reads tree: after ...Nb6 Qg4 c4, Qf3 then ...Qb4+ is the tree line (Qb4+ Nc3 Qxb2); d12 O-O-O +0.06, Q"
   },
   {
     "video": "-Y5bZoD6TM0",
@@ -343,24 +343,25 @@
     "id": "-Y5bZoD6TM0#255",
     "idea": "Nf3 and Ng4 both nearly work, but White has just enough to keep the knight away.",
     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
-    "san": "c5",
+    "san": "Nf3+",
     "student": "w",
-    "computer": "whyNotMove",
-    "claim": "-",
-    "status": "board-doubt",
-    "why": "off-board: the moves it names (Nf3, Ng4) play neither from the gold board (r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18) nor from its bank board (r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18), the board before it or one reply on (python-chess, nameCheck off-board); his analysis board for this idea is not in the record, so no computer can be built against it until the board session reads it."
+    "computer": "evalWords",
+    "claim": "…Nf3+ is a blunder: it gives away more than a piece",
+    "readFen": "r2qk2r/ppp1bpp1/3pbn1p/8/3nPP2/2N3PP/PPP3B1/R1BQ1RK1 b kq - 0 10",
+    "note": "Re-boarded (danya-work-reboarded): game ply 18 with 10.f4 instead of Qxd4 (tree board): ...Nf3+ and ...Ng4 legal; d12 Nc6 -3.89 best, Nf3+ not top-3 (\"nearly works\")"
   },
   {
     "video": "-Y5bZoD6TM0",
     "id": "-Y5bZoD6TM0#261",
     "idea": "Nf3 check is even more effective, or maybe Ng4.",
     "fen": "r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18",
-    "san": "c5",
+    "san": "Nf3+",
     "student": "w",
     "computer": "evalWords",
     "claim": "-",
-    "status": "board-doubt",
-    "why": "off-board: the moves it names (Nf3, Ng4) play neither from the gold board (r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18) nor from its bank board (r1b2rk1/1p3ppp/pn2p3/1B6/2P5/5P2/P1P2P1P/R4RK1 w - - 0 18), the board before it or one reply on (python-chess, nameCheck off-board); his analysis board for this idea is not in the record, so no computer can be built against it until the board session reads it."
+    "status": "excluded",
+    "why": "Engine at depth 18 on the re-board: …Nf3+ is +0.81 for White (Qxf3 …c6 b3 …Qa5); the best moves …c5 -3.72 and …Nc6 -3.50. Nf3+ is not more effective, it throws the win away.",
+    "readFen": "r2qk2r/ppp1bpp1/3pbn1p/8/3nPP2/2N3PP/PPP3B1/R1BQ1RK1 b kq - 0 10"
   },
   {
     "video": "-Y5bZoD6TM0",
@@ -480,13 +481,12 @@
     "id": "0ipLPOAN_m8#127",
     "idea": "Says Nc6, the Panno attack, is one of Black's reputable options, and he has played it as an international master with decent results.",
     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
-    "san": "Rxf3#",
+    "san": "Nc6",
     "student": "b",
-    "computer": "openingTheoryFacts",
-    "claim": "-",
-    "readFen": "6k1/4pp2/3p3p/3P2pP/4b1P1/r4PKB/r7/8 b - - 1 40",
-    "status": "board-doubt",
-    "why": "off-board: the moves it names (Nc6) play neither from the gold board (6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43) nor from its bank board (6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43), the board before it or one reply on (python-chess, nameCheck off-board); his analysis board for this idea is not in the record, so no computer can be built against it until the board session reads it."
+    "computer": "habitMoments",
+    "claim": "Nc6 is a fully respected master line",
+    "readFen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+    "note": "Re-boarded (danya-work-reboarded): game board after 6.O-O; ...Nc6 (Panno) instead of the game ...Nbd7; d12 c6/Nbd7 +0.36, Nc6 also playable"
   },
   {
     "video": "0ipLPOAN_m8",
@@ -506,26 +506,24 @@
     "id": "0ipLPOAN_m8#129",
     "idea": "Says Na5 looks odd but is intuitive for King's Indian players, since it hits the c4 pawn that White must defend.",
     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
-    "san": "Rxf3#",
+    "san": "Na5",
     "student": "b",
-    "computer": "purposeIdeas",
-    "claim": "-",
-    "readFen": "6k1/4pp2/3p3p/3P2pP/4b1P1/r4PKB/r7/8 b - - 1 40",
-    "status": "board-doubt",
-    "why": "off-board: the moves it names (Na5) play neither from the gold board (6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43) nor from its bank board (6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43), the board before it or one reply on (python-chess, nameCheck off-board); his analysis board for this idea is not in the record, so no computer can be built against it until the board session reads it."
+    "computer": "chainBase",
+    "claim": "Your knight on a5 attacks c4, the base of their pawn chain",
+    "readFen": "r1bq1rk1/ppp1ppbp/2np1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 b - - 0 7",
+    "note": "Re-boarded (danya-work-reboarded): after ...Nc6 d5 the knight goes ...Na5 hitting c4; d12 Na5 is top (+0.29)"
   },
   {
     "video": "0ipLPOAN_m8",
     "id": "0ipLPOAN_m8#130",
     "idea": "Says the next move is always c5, to stop b4.",
     "fen": "6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43",
-    "san": "Rxf3#",
+    "san": "c5",
     "student": "b",
-    "computer": "planIdeas",
-    "claim": "-",
-    "readFen": "6k1/4pp2/3p3p/3P2pP/4b1P1/r4PKB/r7/8 b - - 1 40",
-    "status": "board-doubt",
-    "why": "off-board: the moves it names (c5) play neither from the gold board (6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43) nor from its bank board (6k1/4pp2/3p3p/3P2pP/4b1P1/5rKB/r7/8 w - - 0 43), the board before it or one reply on (python-chess, nameCheck off-board); his analysis board for this idea is not in the record, so no computer can be built against it until the board session reads it."
+    "computer": "moveJob",
+    "claim": "It also stops their pawn coming to b4, where it would hit your knight on a5",
+    "readFen": "r1bq1rk1/ppp1ppbp/3p1np1/n2P4/2P5/N4NP1/PP2PPBP/R1BQ1RK1 b - - 2 8",
+    "note": "Re-boarded (danya-work-reboarded): after ...Na5 and the engine-top Na3, ...c5 is d12 top (+0.62) and stops b4 hitting the a5 knight"
   },
   {
     "video": "0ipLPOAN_m8",
