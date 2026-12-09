@@ -21,7 +21,7 @@ for f in glob.glob(f'{ROOT}/scripts/danya-gold/fires-*.json'):
         if not r.get('status'): rows[r['id']].append(r)
 READ, JOBS = {}, {}
 for rn in sys.argv[1:]:
-    for p in glob.glob(f'{ROOT}/audit-reports/danya-grade-raw-{rn}.*.jsonl'):
+    for p in glob.glob(f"{ROOT}/audit-reports/danya-grade-{os.environ.get('RAW', 'raw')}-{rn}.*.jsonl"):
         for l in open(p):
             try: r = json.loads(l)
             except Exception: continue
