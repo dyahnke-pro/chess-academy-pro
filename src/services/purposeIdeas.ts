@@ -388,13 +388,22 @@ function pressure(before: Chess, after: Chess, m: Move): PurposeIdea | null {
 // ── twoThreats ────────────────────────────────────────────────────────────
 const THREAT_GAIN = 100;
 const SECOND_THREAT_GAIN = 50;
-function twoThreats(after: Chess, mover: Color, reads: { after: readonly AnalysisLine[]; passAfter: readonly AnalysisLine[] }): PurposeIdea | null {
+function twoThreats(before: Chess, after: Chess, mover: Color, reads: { after: readonly AnalysisLine[]; passAfter: readonly AnalysisLine[] }): PurposeIdea | null {
   const a0 = reads.after[0];
+  // A threat the move MADE: the same capture or check was not already on the
+  // board before the move (same piece, same target square, same victim). Two
+  // threats that both stood before are not the move's purpose.
+  const stood = new Set<string>();
+  for (const x of before.moves({ verbose: true })) {
+    if (x.color !== mover) continue;
+    if (!x.captured && !x.san.includes('+')) continue;
+    stood.add(`${x.from}${x.to}${x.captured ?? ''}${x.san.includes('+') ? '+' : ''}`);
+  }
   if (!a0 || reads.passAfter.length < 2) return null;
   const base = valueFor(a0, mover);
   const again = asMover(after.fen(), mover);
   if (!again || again.inCheck()) return null;
-  const found: Array<{ san: string; gain: number; piece: Square }> = [];
+  const found: Array<{ san: string; gain: number; piece: Square; isNew: boolean }> = [];
   for (const l of reads.passAfter) {
     const u = l.moves[0];
     if (!u) continue;
@@ -402,8 +411,10 @@ function twoThreats(after: Chess, mover: Color, reads: { after: readonly Analysi
     if (!p || !(p.move.captured || p.board.inCheck())) continue;
     const gain = valueFor(l, mover) - base;
     if (gain < SECOND_THREAT_GAIN || found.some((x) => x.piece === p.move.from)) continue;
-    found.push({ san: p.move.san, gain, piece: p.move.from });
+    const isNew = !stood.has(`${p.move.from}${p.move.to}${p.move.captured ?? ''}${p.board.inCheck() ? '+' : ''}`);
+    found.push({ san: p.move.san, gain, piece: p.move.from, isNew });
   }
+  if (!found.some((x) => x.isNew)) return null;
   if (found.length < 2 || Math.max(...found.map((x) => x.gain)) < THREAT_GAIN) return null;
   found.sort((x, y) => y.gain - x.gain);
   return { kind: 'twoThreats', threats: found.slice(0, 2).map((x) => x.san) };
@@ -838,7 +849,7 @@ export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
   push(aimsKing(before, after, m));
   push(clearsLine(after, m));
   push(pressure(before, after, m));
-  push(twoThreats(after, m.color, i));
+  push(twoThreats(before, after, m.color, i));
   push(kickSafe(after, m));
   for (const l of i.lines) push(handover(before, after, m, l));
   push(wrongWing(i.fenBefore, after, m, i));
