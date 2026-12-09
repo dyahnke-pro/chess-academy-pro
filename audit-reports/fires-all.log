@@ -1,0 +1,8 @@
+r1 fires: fired 66, excluded 6, board-doubt 8, depth-dependent 4, not-built 0 (of 86) |       Tests  2 failed | 85 passed (87)
+r2 fires: fired 72, excluded 1, board-doubt 30, depth-dependent 0, not-built 0 (of 103) |       Tests  104 passed (104)
+r3 fires: fired 49, excluded 21, board-doubt 102, depth-dependent 1, not-built 0 (of 173) |       Tests  174 passed (174)
+r4 fires: fired 69, excluded 23, board-doubt 27, depth-dependent 0, not-built 0 (of 119) |       Tests  120 passed (120)
+r5 fires: fired 46, excluded 21, board-doubt 54, depth-dependent 0, not-built 0 (of 121) |       Tests  122 passed (122)
+r6 fires: fired 141, excluded 48, board-doubt 27, depth-dependent 3, not-built 57 (of 281) |       Tests  5 failed | 277 passed (282)
+r7 fires: fired 182, excluded 71, board-doubt 30, depth-dependent 18, not-built 33 (of 339) |       Tests  5 failed | 335 passed (340) (re-run alone; first pass timed out at 309/340, see fires-all-r7-timeout.log)
+ALLDONE

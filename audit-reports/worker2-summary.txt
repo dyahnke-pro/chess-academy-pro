@@ -1,0 +1,44 @@
+worker2 fires summary — branch danya-worker2, code danya-build-r1@d57dd50f + compile fix (kingAloneGuardRead spec kind 'aspect-own-weakness' -> 'point')
+
+Per round (fires-all.log):
+  r1: fires: fired 66, excluded 6, board-doubt 8, depth-dependent 4, not-built 0 (of 86); failed tests 2
+      FAIL habitMoments · 475QvJRimkI#110 · Speed up: opponent is a fast player, don't fall behind on clock
+      FAIL tryLines · 26ZXZEiudhA#93 · Had ...f6 come earlier, e6 couldn't be won at once; centralise instead
+  r2: fires: fired 72, excluded 1, board-doubt 30, depth-dependent 0, not-built 0 (of 103); failed tests 0
+  r3: fires: fired 49, excluded 21, board-doubt 102, depth-dependent 1, not-built 0 (of 173); failed tests 0
+  r4: fires: fired 69, excluded 23, board-doubt 27, depth-dependent 0, not-built 0 (of 119); failed tests 0
+  r5: fires: fired 46, excluded 21, board-doubt 54, depth-dependent 0, not-built 0 (of 121); failed tests 0
+  r6: fires: fired 141, excluded 48, board-doubt 27, depth-dependent 3, not-built 57 (of 281); failed tests 5
+      FAIL compensation · Lkxw7bVvnHs#33 · Trading queens would be bad for White, who has sacrificed material.
+      FAIL pictureLedger · KwbAHRLJ1RY#136 · Black's pawns are kind of weak now that the game is an endgame.
+      FAIL pictureLedger · MMELgpZ4CeQ#171 · Black has many weak squares and weak pawns, so the position collapses on its own.
+      FAIL tryLines · KAH-POAsnyE#48 · Black now takes on f3, since White's knight has left g1.
+      FAIL tryLines · MMELgpZ4CeQ#128 · Ne2 is a move he would consider.
+  r7: fires: fired 182, excluded 71, board-doubt 30, depth-dependent 18, not-built 33 (of 339); failed tests 5
+      FAIL openingTheoryFacts · OE2pJpVVzYw#145 · A knight move is also possible here.
+      FAIL situationLesson · OE2pJpVVzYw#136 · The Scotch move d4 opens the diagonal for the bishop.
+      FAIL situationLesson · OE2pJpVVzYw#185 · When the queen moves, White can open the bishop with f6.
+      FAIL situationLesson · OMpuTbOzyoc#90 · The bishop went to d3 so that White can play e5.
+      FAIL tryLines · OMpuTbOzyoc#258 · Pushing e5 gives Black a very nice square on d5 for a knight.
+
+Proof rows (unique id+computer): 622
+  empty spokenReview (computed, not said in Review): 318 of 622
+  empty spokenLive: 537; empty in both: 293
+  empty spokenReview by round: r1 23/66, r2 40/71, r3 18/49, r4 31/69, r5 29/46, r6 73/139, r7 104/182
+
+Top 15 computers by computed-but-not-said-in-Review rows (not-said / fired; also not-said-live):
+  habitMoments: 93/106 (live empty 80)
+  situationLesson: 81/226 (live empty 203)
+  tryLines: 35/35 (live empty 34)
+  whyNotMove: 11/13 (live empty 12)
+  computeMoveFundamentals: 11/12 (live empty 11)
+  engineJudgements: 8/9 (live empty 9)
+  moveAspects: 7/11 (live empty 7)
+  evalWords: 6/22 (live empty 22)
+  lineTactics: 6/19 (live empty 19)
+  standingColour: 6/6 (live empty 6)
+  planIdeas: 5/19 (live empty 19)
+  moveJob: 5/6 (live empty 5)
+  boardPlanFacts: 4/4 (live empty 4)
+  detectCentralKingDanger: 4/5 (live empty 5)
+  moveStops: 3/4 (live empty 4)
