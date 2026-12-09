@@ -21,6 +21,9 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
     labels = {}
     lp = f'{ROOT}/audit-reports/danya-labels-{rn}.json'
     if os.path.exists(lp): labels = {e['id']: e['label'] for e in json.load(open(lp))}
+    blabels = {}
+    for bp in glob.glob(f'{ROOT}/audit-reports/danya-board-labels-{rn}*.json'):
+        blabels.update({e['id']: e['label'] for e in json.load(open(bp))})
     c = collections.Counter(); opn = []
     for j in json.load(open(jp)):
         i = j['id']; k = j.get('kind'); g = grades.get(i, {}).get('grade')
@@ -33,7 +36,13 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
             elif lab == 'none': c['OPEN lesson'] += 1; opn.append(i)
             else: c['OPEN lesson (unlabelled)'] += 1; opn.append(i)
         elif k in ('history', 'other-game', 'other'): c['not a board idea'] += 1
-        elif g in ('exact', 'match', 'partial'): c[g] += 1
+        elif i in blabels:
+            lab = blabels[i]
+            if lab == 'none': c['OPEN board'] += 1; opn.append(i)
+            elif lab in ('board-doubt', 'not-chess'): c['label:' + lab] += 1
+            else: c['said (labelled)'] += 1
+        elif g in ('exact', 'match'): c[g] += 1
+        elif g == 'partial': c['OPEN board (partial, unlabelled)'] += 1; opn.append(i)
         else: c['OPEN board'] += 1; opn.append(i)
     out[rn] = {'counts': dict(c), 'open': opn, 'grade': os.path.basename(gp)}
     tot.update(c)
