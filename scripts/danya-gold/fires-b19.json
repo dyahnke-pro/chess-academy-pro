@@ -609,8 +609,8 @@
   "student": "b",
   "computer": "openingTheoryFacts",
   "claim": "-",
-  "status": "not-built",
-  "why": "His preference for …c5 with …e5 legitimate: theory calls c5 a sideline; a personal preference is not data (G3)."
+  "status": "depth-dependent",
+  "why": "Tried with the try reads: on this board tryLines says …c5 is about as good as the engine's …O-O (his preference holds), but rates …e5 a real mistake at depth 12, where he calls it a legitimate variation; the two disagree at this depth, so …e5's standing needs a deeper read before it can be said either way."
  },
  {
   "video": "QVw89_6fh2Y",
@@ -750,5 +750,15 @@
   "claim": "-",
   "status": "board-doubt",
   "why": "\"A nice version of the Philidor\" on a move-18 board: the opening name is not read on a middlegame board; the Philidor fires on its own board (#157)."
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#106",
+  "idea": "White could have taken the bishop instead, and that would have decided the game.",
+  "fen": "r4rk1/p1p2p1p/2p2q2/3p1RpQ/8/2NB4/PPP3PP/R5K1 b - - 0 17",
+  "san": "Rxf5",
+  "student": "w",
+  "computer": "alsoGood",
+  "claim": "Rxf5 or Bxf5 — both keep the win"
  }
 ]
