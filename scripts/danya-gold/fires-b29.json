@@ -322,6 +322,17 @@
  },
  {
   "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#7",
+  "idea": "The first step is to play the standard King's Indian moves, starting with castling.",
+  "fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/P4PPP/RNBQKBNR w KQ - 1 5",
+  "san": "O-O",
+  "student": "b",
+  "readFen": "rnbqk2r/ppppppbp/5np1/8/2PP4/1P2P3/P4PPP/RNBQKBNR b KQkq - 0 4",
+  "computer": "moveOrder",
+  "claim": "The order matters: …O-O before …d6"
+ },
+ {
+  "video": "QVw89_6fh2Y",
   "id": "QVw89_6fh2Y#21",
   "idea": "Playing e5 here allows a queen trade, which he does not want.",
   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1PN1P3/PB3PPP/R2QKBNR b KQ - 1 6",
