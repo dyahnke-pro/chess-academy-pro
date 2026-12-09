@@ -412,7 +412,8 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
 function oddLooking(fen: string, m: { piece: string; from: string; to: string; color: string; captured?: string; san: string }): boolean {
   if (m.captured || /[+#]/.test(m.san)) return false;
   if (m.piece === 'p') return ['f', 'g', 'h'].includes(m.from[0]) && (m.color === 'w' ? m.to[1] === '3' || m.to[1] === '4' : m.to[1] === '6' || m.to[1] === '5');
-  if (m.piece === 'r') return m.color === 'w' ? m.to[1] === '3' && m.from[1] !== '3' : m.to[1] === '6' && m.from[1] !== '6';
+  // A lift off the back ranks, or a swing along the third rank to the king's wing.
+  if (m.piece === 'r') { const third = m.color === 'w' ? '3' : '6'; return m.to[1] === third && (m.from[1] !== third || ['f', 'g', 'h'].includes(m.to[0])); }
   return false;
 }
 
