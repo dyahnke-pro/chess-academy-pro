@@ -7933,7 +7933,7 @@ export const BOARD_COMPUTERS = {
       if (tl) {
         const sign = student === 'w' ? 1 : -1;
         const text = renderMoveTradesLeave({ sans: tl.sans, first: tl.first === student ? 'you' : 'they', fenStart: w.fenBefore, edgeEnd: tl.edgeEnd * sign,
-          gifts: tl.gifts.map((g) => ({ kind: g.kind, mine: g.side === student, ...(g.kind === 'half-open-file' ? { file: g.file, rook: g.rook } : {}) })) });
+          gifts: tl.gifts.map((g) => ({ kind: g.kind, mine: g.side === student, ...(g.kind === 'half-open-file' ? { file: g.file, rook: g.rook } : g.kind === 'doubled-isolated' ? { file: g.file } : {}) })) });
         const claim = `trades-leave:${tl.gifts.map((g) => `${g.kind}:${g.side}`).join(',')}`;
         out.push(placedAs(fact({ key: `trades-leave~eval~46~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: w.fenBefore }), 'eval', null));

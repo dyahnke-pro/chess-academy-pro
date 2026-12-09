@@ -495,7 +495,11 @@ function canReach(chess: Chess, from: Square, target: Square, color: Color): boo
 
 export type TradeGift =
   | { kind: 'bishop-pair'; side: Color }
-  | { kind: 'half-open-file'; side: Color; file: string; rook: string };
+  | { kind: 'half-open-file'; side: Color; file: string; rook: string }
+  /** A cost, not a gift: the trades leave `side` with doubled pawns on
+   *  `file` and no pawn of its own on a file beside them (DqBi#136, "bxc3
+   *  damages White's pawn structure"). */
+  | { kind: 'doubled-isolated'; side: Color; file: string };
 
 /** WHAT A RUN OF TRADES HANDS OVER (the trade owner's read over a whole
  *  line; `readTrade` judges the one capture), read on the board before it and where it
@@ -523,6 +527,15 @@ export function tradeGifts(fenStart: string, fenEnd: string): TradeGift[] {
     const f = x.square[0];
     const them: Color = x.color === 'w' ? 'b' : 'w';
     if (!pawnOn(b, x.color, f) && pawnOn(b, them, f) && pawnOn(a, x.color, f)) out.push({ kind: 'half-open-file', side: x.color, file: f, rook: x.square });
+  }
+  const pawnsOn = (c: Chess, side: Color, file: string): number => c.board().flat().filter((x) => x && x.type === 'p' && x.color === side && x.square[0] === file).length;
+  for (const side of ['w', 'b'] as const) {
+    for (const f of 'abcdefgh') {
+      if (pawnsOn(b, side, f) < 2 || pawnsOn(a, side, f) >= 2) continue;
+      const near = [String.fromCharCode(f.charCodeAt(0) - 1), String.fromCharCode(f.charCodeAt(0) + 1)].filter((g) => g >= 'a' && g <= 'h');
+      if (near.some((g) => pawnOn(b, side, g))) continue;
+      out.push({ kind: 'doubled-isolated', side, file: f });
+    }
   }
   return out;
 }
