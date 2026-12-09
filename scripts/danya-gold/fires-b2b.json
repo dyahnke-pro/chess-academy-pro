@@ -500,39 +500,6 @@
   "video": "475QvJRimkI"
  },
  {
-  "id": "3XUh57mV8a8#33",
-  "round": "r4",
-  "status": "excluded",
-  "idea": "He gives a specific reason for playing h6.",
-  "fen": "r1bqk2r/p1pp1ppp/2p2n2/2b3B1/4P3/2N5/PPP2PPP/R2QKB1R b KQkq - 1 7",
-  "san": "O-O",
-  "student": "b",
-  "why": "A remark about his talk, not a chess claim: the idea says only that he gives a reason for …h6 and names none. On this board (…h6, game move) Review already says what …h6 does (it attacks their bishop on g5; it stops e5; the order …h6 before …O-O). Nothing further to compute.",
-  "video": "3XUh57mV8a8"
- },
- {
-  "id": "3XUh57mV8a8#141",
-  "round": "r4",
-  "status": "excluded",
-  "idea": "After Nxc6 bxc6, he turns to Bg5 to take stock.",
-  "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
-  "san": "Nxc6",
-  "student": "b",
-  "why": "A remark about his own process ('turns to Bg5 to take stock'), not a claim about the board.",
-  "video": "3XUh57mV8a8"
- },
- {
-  "id": "3nyxVHwDCTY#233",
-  "round": "r4",
-  "status": "excluded",
-  "idea": "the streamer is not playing Bh6 at all",
-  "fen": "rnbqk2r/p2pbp1p/1p2p1p1/2pnP3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 1 8",
-  "san": "Bh6",
-  "student": "b",
-  "why": "A remark about the streamer's choice ('not playing Bh6 at all'), not a claim about the board; the board facts on Bh6 (an inaccuracy about a pawn, the bishop loose on h6) are already said.",
-  "video": "3nyxVHwDCTY"
- },
- {
   "id": "3nyxVHwDCTY#331",
   "round": "r4",
   "status": "excluded",
@@ -540,19 +507,8 @@
   "fen": "r2q1rk1/1p1b1pbp/1npp1np1/3Pp3/pPP1P3/5NP1/PB1N1PBP/1R1Q1RK1 b - - 0 13",
   "san": "a3",
   "student": "b",
-  "why": "The idea itself says the speech sets up a purpose it does not finish: there is no claim to compute. Review says …a3's purposes on this board (two threats, axb2; …a3 makes …Na4 possible).",
+  "why": "Not chess: the idea is a note about his speech ('sets up a purpose it does not finish') and names no purpose.",
   "video": "3nyxVHwDCTY"
- },
- {
-  "id": "358seoKegqA#346",
-  "round": "r4",
-  "status": "excluded",
-  "idea": "The one mistake was taking on e4 instead of the better move he names as 95.",
-  "fen": "3rbrk1/pp2q1p1/4p2p/2p5/2Pn2n1/2N2NP1/PP3PBP/R1Q1R1K1 w - - 9 20",
-  "san": "Nxd4",
-  "student": "w",
-  "why": "The idea names the better move only as '95' (a garbled caption); with no move named there is no claim a computer can say. On this board Review says Nxd4 comes first and Rxe6 at once loses material.",
-  "video": "358seoKegqA"
  },
  {
   "id": "25w0mYsx_Lk#15",
@@ -654,17 +610,6 @@
   "video": "358seoKegqA"
  },
  {
-  "id": "358seoKegqA#336",
-  "round": "r4",
-  "status": "excluded",
-  "idea": "He explains why Ke8 is chosen instead of Ke7.",
-  "fen": "8/KP1k2p1/7p/8/R5P1/1r6/p7/8 b - - 1 64",
-  "san": "Ke8",
-  "student": "w",
-  "why": "A remark that he explains a choice; the idea states no reason, so there is no claim to compute. On this board Review says …Ke8 walks into b8=Q+, forking the king on e8 and the rook on b3 (…Kc7 keeps the rook).",
-  "video": "358seoKegqA"
- },
- {
   "id": "3XUh57mV8a8#6",
   "round": "r4",
   "idea": "The d4 push makes this the Four Knights Scotch.",
@@ -727,7 +672,30 @@
   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
   "san": "Nc3",
   "student": "b",
-  "why": "A remark about the lines his video covers ('the gateway'), not a claim about the board. On this board Review names the opening (Van Geet) and says Nc3 is a sideline, e4 the main move.",
+  "why": "Not chess: a note about which lines his video covers ('the gateway to the lines he is covering').",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "1671V8LrEwk#39",
+  "round": "r1",
+  "idea": "On f5 the bishop would be exposed to Qf3 and aimless",
+  "fen": "r1bq1rk1/ppp2ppp/2n5/3p4/8/P1P5/3N1PPP/R2QRBK1 b - - 1 14",
+  "san": "Be6",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "If …Bf5, Qf3 hits your units on d5 and f5 at once. e6 is a quieter square for your bishop than f5, and it does real work",
+  "note": "link:exposed-square — tryLines (the try on f5 and its reply Qf3) joined with squareReads (the bishop on e6 guards d5 and f7).",
+  "video": "1671V8LrEwk"
+ },
+ {
+  "id": "3nyxVHwDCTY#233",
+  "round": "r4",
+  "idea": "the streamer is not playing Bh6 at all",
+  "fen": "rnbqk2r/p2pbp1p/1p2p1p1/2pnP3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 1 8",
+  "san": "Bh6",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "Bh6 is a mild inaccuracy, about a pawn worse than the best",
   "video": "3nyxVHwDCTY"
  }
 ]
