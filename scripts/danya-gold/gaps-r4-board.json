@@ -1,0 +1,1558 @@
+[
+ {
+  "id": "25w0mYsx_Lk#63",
+  "kind": "move-purpose",
+  "idea": "Re1 defends the pawn more than the bishop, which is defended twice anyway.",
+  "fen": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 b - - 3 18",
+  "pairs": [
+   [
+    "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 w - - 2 18",
+    "Rae1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "25w0mYsx_Lk#65",
+  "kind": "move-purpose",
+  "idea": "Re1 harmoniously positions the rook, and it is oriented toward the future, though it may not come in handy.",
+  "fen": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 b - - 3 18",
+  "pairs": [
+   [
+    "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 w - - 2 18",
+    "Rae1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "25w0mYsx_Lk#83",
+  "kind": "move-purpose",
+  "idea": "Qf2 looks like an unpin, but it adds an attacker, and the knight stays pinned.",
+  "fen": "4r1k1/p1p2qb1/bp3P2/6p1/8/2P3B1/PP3QPP/4RRK1 b - - 0 24",
+  "pairs": [
+   [
+    "4r1k1/p1p2qb1/bp3n2/4P1p1/8/2P3B1/PP3QPP/4RRK1 w - - 3 24",
+    "exf6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "25w0mYsx_Lk#115",
+  "kind": "tactic-found",
+  "idea": "Qf5 wins the game, if the calculation holds.",
+  "fen": "7k/p4qR1/1p3P1b/4BQ1P/8/2P5/4r1P1/6K1 b - - 7 35",
+  "pairs": [
+   [
+    "7k/p4q2/1p3P1b/4BQ1P/8/2P3R1/4r1P1/6K1 w - - 6 35",
+    "Rg7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "25w0mYsx_Lk#118",
+  "kind": "why-not-move",
+  "idea": "Re5 is a nice defensive move, but it is one he already saw.",
+  "fen": "7k/p4qR1/1p3P1b/4BQ1P/8/2P5/4r1P1/6K1 b - - 7 35",
+  "pairs": [
+   [
+    "7k/p4qR1/1p3P1b/4BQ1P/8/2P5/4r1P1/6K1 b - - 7 35",
+    "Rxe5"
+   ],
+   [
+    "7k/p4q2/1p3P1b/4BQ1P/8/2P3R1/4r1P1/6K1 w - - 6 35",
+    "Rg7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "25w0mYsx_Lk#121",
+  "kind": "evaluation",
+  "idea": "That is a weakening move, but at least White is not susceptible to f4.",
+  "fen": "r1b2rk1/ppp1qpb1/5n1p/4p1p1/2N1P3/2PB2B1/PP3PPP/R2Q1RK1 b - - 1 13",
+  "pairs": [
+   [
+    "r1b2rk1/ppp1qpb1/5n1p/4p1p1/2N1P3/2PB2B1/PP3PPP/R2Q1RK1 b - - 1 13",
+    "Rd8"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "25w0mYsx_Lk#138",
+  "kind": "tactic-found",
+  "idea": "Bishop to d4 is check, a discovered check that wins.",
+  "fen": "r3qrk1/pbp2p2/1p6/4b1p1/4B3/2P3B1/PP2Q1PP/R4RK1 w - - 0 19",
+  "pairs": [
+   [
+    "r3qrk1/pbp2p2/1p6/4b1p1/4B3/2P3B1/PP2Q1PP/R4RK1 w - - 0 19",
+    "Bxe5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "25w0mYsx_Lk#139",
+  "kind": "weakness",
+  "idea": "Playing f4 created a weakness along this diagonal.",
+  "fen": "r3qrk1/pbp2p2/1p6/4b1p1/4B3/2P3B1/PP2Q1PP/R4RK1 w - - 0 19",
+  "pairs": [
+   [
+    "r3qrk1/pbp2p2/1p6/4b1p1/4B3/2P3B1/PP2Q1PP/R4RK1 w - - 0 19",
+    "Bxe5"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "25w0mYsx_Lk#146",
+  "kind": "why-not-move",
+  "idea": "Ng6 does not work, because after fxg6+ there is no follow-up.",
+  "fen": "3rqrk1/pbpn2b1/1p4p1/6p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 0 20",
+  "pairs": [
+   [
+    "3rqrk1/pbpn2b1/1p4p1/6p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 0 20",
+    "Bc4+"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "25w0mYsx_Lk#147",
+  "kind": "why-not-move",
+  "idea": "A queen check on the h-file does not do the job, because the bishop can block it on h6.",
+  "fen": "3rq1k1/pbpn1rb1/1p6/6p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 0 20",
+  "pairs": [
+   [
+    "3rqrk1/pbpn1Nb1/1p6/6p1/4P3/2PB2B1/PP2Q1PP/4RRK1 b - - 0 19",
+    "Rxf7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#13",
+  "kind": "move-purpose",
+  "idea": "Bb5 delivers check, which he says should make sense.",
+  "fen": "rn1qkb1r/pppbpppp/5n2/1B1P4/8/8/PPPP1PPP/RNBQK1NR w KQkq - 3 4",
+  "pairs": [
+   [
+    "rnbqkb1r/ppp1pppp/5n2/1B1P4/8/8/PPPP1PPP/RNBQK1NR b KQkq - 2 3",
+    "Bd7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#27",
+  "kind": "weakness",
+  "idea": "That bishop also stops the knight from reaching a square and is not on a good square.",
+  "fen": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+  "pairs": [
+   [
+    "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+    "c5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#49",
+  "kind": "trade",
+  "idea": "If Black recaptures Bxe6, White can trade queens.",
+  "fen": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+  "pairs": [
+   [
+    "rn1qkb1r/pp1bpppp/5n2/2pP4/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 7",
+    "e6"
+   ],
+   [
+    "rn1qkb1r/pp1bpppp/5n2/2pP4/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 7",
+    "Be6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#57",
+  "kind": "king-safety",
+  "idea": "When Black castles kingside, that king side is not as safe as it used to be.",
+  "fen": "rn1qkb1r/pp1b2pp/4pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 9",
+  "pairs": [
+   [
+    "rn1qkb1r/pp1b1ppp/4Pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 8",
+    "fxe6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#61",
+  "kind": "move-purpose",
+  "idea": "Nc3 is the first developing move White plays.",
+  "fen": "r2qkb1r/pp1b2pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQK2R b KQkq - 3 10",
+  "pairs": [
+   [
+    "r2qkb1r/pp1b2pp/2n1pn2/2p5/2P5/2N5/PP2BPPP/R1BQK1NR w KQkq - 2 10",
+    "Nf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#68",
+  "kind": "weakness",
+  "idea": "A Black outpost on d4 is a positional risk, not quite a weakness, that White must fight.",
+  "fen": "r2q1rk1/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 w - - 6 12",
+  "pairs": [
+   [
+    "r2qk2r/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 b kq - 5 11",
+    "O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#69",
+  "kind": "trade",
+  "idea": "If White trades on d4, the knight is replaced by a very annoying pawn, like White's own pawn.",
+  "fen": "r2q1rk1/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 w - - 6 12",
+  "pairs": [
+   [
+    "r2qk2r/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 b kq - 5 11",
+    "O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#70",
+  "kind": "plan",
+  "idea": "White should not allow Black to establish an outpost on d4.",
+  "fen": "r2q1rk1/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 w - - 6 12",
+  "pairs": [
+   [
+    "r2qk2r/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 b kq - 5 11",
+    "O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#82",
+  "kind": "trade",
+  "idea": "Black's position leads to a trade of the dark-squared bishops, which White is not forced to enter.",
+  "fen": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+  "pairs": [
+   [
+    "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+    "Bxe7"
+   ],
+   [
+    "r2q1rk1/pp1bb1p1/2n1pn1p/2p5/2P4B/2N2N2/PP2BPPP/R2Q1RK1 b - - 1 13",
+    "Nh5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#108",
+  "kind": "weakness",
+  "idea": "The fianchetto would solve the problem of some of White's king side weaknesses.",
+  "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+  "pairs": [
+   [
+    "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2QR1K1 b - - 2 16",
+    "Nf6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#113",
+  "kind": "evaluation",
+  "idea": "Nf6 is an amazing move that makes it very hard to find a reply.",
+  "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R2QRBK1 b - - 4 17",
+  "pairs": [
+   [
+    "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+    "Bf1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#125",
+  "kind": "evaluation",
+  "idea": "Black's Nd4 is a mistake, though the scenario now looks very scary.",
+  "fen": "3rbrk1/pp2q1p1/4p2p/8/2Pp2n1/2N3P1/PP3PBP/R1Q1R1K1 w - - 0 21",
+  "pairs": [
+   [
+    "3rbrk1/pp2q1p1/4p2p/2p5/2PN2n1/2N3P1/PP3PBP/R1Q1R1K1 b - - 0 20",
+    "cxd4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#127",
+  "kind": "why-not-move",
+  "idea": "Rxd5 is tempting, but when the smoke clears Black is simply up a piece.",
+  "fen": "3rbrk1/pp2q1p1/4p2p/8/2Pp2n1/2N3P1/PP3PBP/R1Q1R1K1 w - - 0 21",
+  "pairs": [
+   [
+    "3rbrk1/pp2q1p1/4p2p/2p5/2PN2n1/2N3P1/PP3PBP/R1Q1R1K1 b - - 0 20",
+    "cxd4"
+   ],
+   [
+    "3rbrk1/pp2q1p1/4p2p/2p5/2PN2n1/2N3P1/PP3PBP/R1Q1R1K1 b - - 0 20",
+    "Rd5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#141",
+  "kind": "tactic-found",
+  "idea": "Rxg2 with Kxg2 is a line he mentions as a reminder.",
+  "fen": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+  "pairs": [
+   [
+    "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 w - - 2 22",
+    "Qd2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#179",
+  "kind": "trade",
+  "idea": "He is surprised his opponent avoided a queen trade, and the game is pretty easy to control for White.",
+  "fen": "3r2k1/pp4p1/7p/4q3/2P1p1Q1/1P4PK/P6P/5R2 w - - 3 33",
+  "pairs": [
+   [
+    "3r2k1/pp4p1/4q2p/8/2P1p1Q1/1P4PK/P6P/5R2 b - - 2 32",
+    "Qe5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#195",
+  "kind": "trade",
+  "idea": "Opponents who fall for pushing a pawn often leave the king exposed or allow a queen trade, and White would gain from a queen trade even at the cost of a pawn.",
+  "fen": "3r2k1/pp4p1/4q2p/5R2/2P1p1P1/1P2Q3/P5KP/8 b - - 2 37",
+  "pairs": [
+   [
+    "3r2k1/pp4p1/4q2p/5R2/2P1p1P1/1P2Q2K/P6P/8 w - - 1 37",
+    "Kg2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#210",
+  "kind": "tactic-missed",
+  "idea": "He missed d5, a straightforward move that he says stops the rook's route.",
+  "fen": "8/pp3kp1/7p/8/2P1R1P1/1P4K1/r6P/8 w - - 1 42",
+  "pairs": [
+   [
+    "6k1/pp4p1/7p/8/2P1R1P1/1P4K1/r6P/8 b - - 0 41",
+    "Kf7"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#249",
+  "kind": "evaluation",
+  "idea": "With White's king on a8 the position would be winning.",
+  "fen": "8/KP1k2p1/7p/8/R5P1/1r6/p7/8 b - - 1 64",
+  "pairs": [
+   [
+    "8/KP1k2p1/7p/8/2R3P1/1r6/p7/8 w - - 4 66",
+    "Ra4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#281",
+  "kind": "move-purpose",
+  "idea": "c5 contests the centre immediately.",
+  "fen": "rn1qkb1r/pp1b1ppp/4Pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 8",
+  "pairs": [
+   [
+    "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+    "dxe6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#287",
+  "kind": "weakness",
+  "idea": "The semi-open f-file is the second factor behind the misjudgment.",
+  "fen": "rn1qkb1r/pp1b2pp/4pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 9",
+  "pairs": [
+   [
+    "rn1qkb1r/pp1b1ppp/4Pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 8",
+    "fxe6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#290",
+  "kind": "evaluation",
+  "idea": "Bxe6 was correctly evaluated, and he thought White was quite a bit better.",
+  "fen": "rn1k1b1r/pp3ppp/4bn2/2p5/2P5/8/PP2BPPP/RNB1K1NR w KQ - 0 10",
+  "pairs": [
+   [
+    "rn1k1b1r/pp3ppp/4bn2/2p5/2P5/8/PP2BPPP/RNB1K1NR w KQ - 0 10",
+    "Bf4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#291",
+  "kind": "weakness",
+  "idea": "Not having an f-pawn is a drawback, but White's pieces are not active enough to punish Black for it.",
+  "fen": "rn1k1b1r/pp3ppp/4bn2/2p5/2P5/8/PP2BPPP/RNB1K1NR w KQ - 0 10",
+  "pairs": [
+   [
+    "rn1k1b1r/pp3ppp/4bn2/2p5/2P5/8/PP2BPPP/RNB1K1NR w KQ - 0 10",
+    "Bf4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#293",
+  "kind": "evaluation",
+  "idea": "Be2 is an obscure move, and he doubts the opponent knows it well.",
+  "fen": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2NB1N2/PP3PPP/R2Q1RK1 b - - 1 15",
+  "pairs": [
+   [
+    "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2NB1N2/PP3PPP/R2Q1RK1 b - - 1 15",
+    "Be8"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#305",
+  "kind": "evaluation",
+  "idea": "Nd4 is the top move, though he had thought it a mistake.",
+  "fen": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+  "pairs": [
+   [
+    "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 w - - 2 22",
+    "Qd2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#307",
+  "kind": "evaluation",
+  "idea": "Black made a mistake, and the best move was Ng4.",
+  "fen": "3r1rk1/pp2q1p1/2b1p2p/4n3/2PpN3/6P1/PP1Q1PBP/R3R1K1 w - - 4 23",
+  "pairs": [
+   [
+    "3r1rk1/pp2q1p1/2b1p2p/4n3/2PpN3/6P1/PP1Q1PBP/R3R1K1 w - - 4 23",
+    "Qd1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#311",
+  "kind": "weakness",
+  "idea": "The light squares on the king side are very weak.",
+  "fen": "3r1rk1/pp2q1p1/2b1p2p/4n3/2PpN3/6P1/PP1Q1PBP/R3R1K1 w - - 4 23",
+  "pairs": [
+   [
+    "3r1rk1/pp2q1p1/2b1p2p/4n3/2PpN3/6P1/PP1Q1PBP/R3R1K1 w - - 4 23",
+    "Qd1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#312",
+  "kind": "evaluation",
+  "idea": "Black's retreat Ne5 is a very instructive move.",
+  "fen": "3r1rk1/pp2q1p1/2b1p2p/8/2npNP2/6P1/PP1Q2BP/R3R1K1 w - - 0 24",
+  "pairs": [
+   [
+    "3r1rk1/pp2q1p1/2b1p2p/8/2npNP2/6P1/PP1Q2BP/R3R1K1 w - - 0 24",
+    "Qc1"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#321",
+  "kind": "tactic-missed",
+  "idea": "He forgot that the rook can move onto a defended square.",
+  "fen": "8/1p4p1/4k2p/P1P5/r4RP1/6K1/7P/8 b - - 0 45",
+  "pairs": [
+   [
+    "8/1p4p1/4k2p/P1P5/r4RP1/6K1/7P/8 b - - 0 45",
+    "Ra3+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "358seoKegqA#345",
+  "kind": "evaluation",
+  "idea": "Capturing on c6 reads as a super GM decision, showing deep understanding.",
+  "fen": "6k1/pp4p1/7p/8/2P1R1P1/1P4K1/r6P/8 b - - 0 41",
+  "pairs": [
+   [
+    "6k1/pp4p1/7p/8/2P1qRP1/1P4K1/r6P/8 w - - 0 41",
+    "Rxe4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#45",
+  "kind": "king-safety",
+  "idea": "He plans to show that Black's king is essentially safe.",
+  "fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 w - - 0 13",
+  "pairs": [
+   [
+    "r1bqr1k1/p1p2p2/2pp1n1p/2b3p1/4P3/2N2BB1/PPP2PPP/R2Q1RK1 b - - 1 12",
+    "g4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#54",
+  "kind": "decision-weight",
+  "idea": "Qxf6 removes that pawn and gives a good position.",
+  "fen": "r1b1r1k1/p1p2p2/2pp1q1p/2b5/8/2N2QB1/PPP2PPP/R4RK1 b - - 0 15",
+  "pairs": [
+   [
+    "r1b1r1k1/p1p2p2/2pp1q1p/2b5/8/2N2pB1/PPP2PPP/R2Q1RK1 w - - 0 15",
+    "Qxf3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#68",
+  "kind": "threat-made",
+  "idea": "The opponent gives the knight away anyway by playing Ne4.",
+  "fen": "r3r1k1/p1p2p2/2pq3p/2b2b2/4N3/5PB1/PPP2P1P/R4RK1 b - - 2 17",
+  "pairs": [
+   [
+    "r3r1k1/p1p2p2/2pq3p/2b2b2/4N3/5PB1/PPP2P1P/R4RK1 b - - 2 17",
+    "Bxe4"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#84",
+  "kind": "trade",
+  "idea": "Black is now going to trade rooks.",
+  "fen": "8/p1p2pk1/2pp3p/2b5/8/6B1/PPP2P1P/4rK2 w - - 0 23",
+  "pairs": [
+   [
+    "8/p1p2pk1/2pp3p/2b5/4r3/6B1/PPP2P1P/4RK2 b - - 1 22",
+    "Rxe1+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#97",
+  "kind": "trade",
+  "idea": "They are just going to trade pieces here.",
+  "fen": "8/p1p2pk1/2pp3p/8/8/2P3b1/PP2KP1P/8 w - - 0 26",
+  "pairs": [
+   [
+    "8/p1p2pk1/2pp3p/4b3/8/2P3B1/PP2KP1P/8 b - - 2 25",
+    "Bxg3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#98",
+  "kind": "weakness",
+  "idea": "Black's pawn structure is somewhat ruined here.",
+  "fen": "8/p1p2pk1/2pp3p/8/8/2P3P1/PP2KP2/8 b - - 0 26",
+  "pairs": [
+   [
+    "8/p1p2pk1/2pp3p/8/8/2P3b1/PP2KP1P/8 w - - 0 26",
+    "hxg3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#131",
+  "kind": "endgame-technique",
+  "idea": "To be super clinical you need technique; queen against this pawn alone would be drawn.",
+  "fen": "8/p1p2PK1/3q4/8/4k1p1/8/PP6/8 b - - 2 39",
+  "pairs": [
+   [
+    "8/p1p2P2/3q2K1/8/4k1p1/8/PP6/8 w - - 1 39",
+    "Kg7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#132",
+  "kind": "endgame-technique",
+  "idea": "Stalemate is not a worry here, so the queen need not be given up for the pawn.",
+  "fen": "8/p1p1qPK1/8/8/4k1p1/8/PP6/8 w - - 3 40",
+  "pairs": [
+   [
+    "8/p1p2PK1/3q4/8/4k1p1/8/PP6/8 b - - 2 39",
+    "Qe7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#135",
+  "kind": "move-purpose",
+  "idea": "Bc5 is a good move.",
+  "fen": "8/p1p1qPK1/8/8/4k1p1/8/PP6/8 w - - 3 40",
+  "pairs": [
+   [
+    "8/p1p2PK1/3q4/8/4k1p1/8/PP6/8 b - - 2 39",
+    "Qe7"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#138",
+  "kind": "decision-weight",
+  "idea": "Be3 is another possibility for White.",
+  "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+  "pairs": [
+   [
+    "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+    "Bxd4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#165",
+  "kind": "threat-made",
+  "idea": "Rd4 would attack the queen.",
+  "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N5/PPP1BPPP/R2Q1R1K b - - 3 11",
+  "pairs": [
+   [
+    "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N5/PPP1BPPP/R2Q1R1K b - - 3 11",
+    "Bb4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#169",
+  "kind": "decision-weight",
+  "idea": "Bd3 was the best move for White.",
+  "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2PP1B/2NB4/PPP3PP/R2Q1RK1 b - - 0 12",
+  "pairs": [
+   [
+    "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2PP1B/2NB4/PPP3PP/R2Q1RK1 b - - 0 12",
+    "Bb7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#171",
+  "kind": "weakness",
+  "idea": "Black has pushed many pawns in front of the king; this is a classic situation.",
+  "fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/6p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 0 13",
+  "pairs": [
+   [
+    "r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 w - - 0 13",
+    "e5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#181",
+  "kind": "threat-made",
+  "idea": "Qxg3 is a threat Black would have.",
+  "fen": "r1bqr1k1/p1p2p2/2pp3p/2b5/4n1p1/2N3B1/PPP1BPPP/R2Q1RK1 w - - 0 14",
+  "pairs": [
+   [
+    "r1bqr1k1/p1p2p2/2pp3p/2b5/4n1p1/2N3B1/PPP1BPPP/R2Q1RK1 w - - 0 14",
+    "Bxg4"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#188",
+  "kind": "move-purpose",
+  "idea": "b3 is possible for White, but the king march still wins.",
+  "fen": "8/p1p2pk1/2pp1b1p/8/5P2/2P3B1/PP5P/4K3 b - - 0 25",
+  "pairs": [
+   [
+    "8/p1p2pk1/2pp1b1p/8/5P2/2P3B1/PP5P/4K3 b - - 0 25",
+    "Kg6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#192",
+  "kind": "weakness",
+  "idea": "After the bishop trade, White no longer touches c7.",
+  "fen": "8/p1p2p2/2pp1k1p/8/8/2P3P1/PP2KP2/8 w - - 1 27",
+  "pairs": [
+   [
+    "8/p1p2pk1/2pp3p/8/8/2P3P1/PP2KP2/8 b - - 0 26",
+    "Kf6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#196",
+  "kind": "why-not-move",
+  "idea": "The f4 check is a big mistake for White.",
+  "fen": "8/p1p2p2/2pp3p/4k3/8/2P1K1P1/PP3P2/8 b - - 4 28",
+  "pairs": [
+   [
+    "8/p1p2p2/2pp3p/4k3/8/2P1K1P1/PP3P2/8 b - - 4 28",
+    "c5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#208",
+  "kind": "move-purpose",
+  "idea": "The engine says Bf3 is best for White.",
+  "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+  "pairs": [
+   [
+    "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+    "g5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#210",
+  "kind": "evaluation",
+  "idea": "Bxg4 leads to an about-equal position.",
+  "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+  "pairs": [
+   [
+    "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+    "Bg4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#214",
+  "kind": "move-purpose",
+  "idea": "Bd4 is good, but Kf6 is also possible.",
+  "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+  "pairs": [
+   [
+    "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+    "g5"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "3XUh57mV8a8#216",
+  "kind": "plan",
+  "idea": "After Kf5 it is still winning, with Kf3 to follow.",
+  "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+  "pairs": [
+   [
+    "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+    "g5"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#4",
+  "kind": "opening-name",
+  "idea": "Nc3 is an anti-Sicilian move, though not necessarily.",
+  "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+  "pairs": [
+   [
+    "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+    "Nc6"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#24",
+  "kind": "move-purpose",
+  "idea": "Black's Nd7 develops the knight.",
+  "fen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+  "pairs": [
+   [
+    "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+    "e6"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#34",
+  "kind": "plan",
+  "idea": "White's idea is probably to prepare b4.",
+  "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/P1NP1N2/1PP2PPP/R1BQK2R b KQkq - 0 6",
+  "pairs": [
+   [
+    "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/P1NP1N2/1PP2PPP/R1BQK2R b KQkq - 0 6",
+    "a6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#36",
+  "kind": "plan",
+  "idea": "There is a sleek way to prevent b4.",
+  "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/P1NP1N2/1PP2PPP/R1BQK2R b KQkq - 0 6",
+  "pairs": [
+   [
+    "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/P1NP1N2/1PP2PPP/R1BQK2R b KQkq - 0 6",
+    "a6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#44",
+  "kind": "tactic-found",
+  "idea": "After b4, cxb4 is the answer, and the queen x-rays the knight.",
+  "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/P1NP1N2/1PP2PPP/R1BQK2R b KQkq - 0 6",
+  "pairs": [
+   [
+    "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/P1NP1N2/1PP2PPP/R1BQK2R b KQkq - 0 6",
+    "a6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#56",
+  "kind": "king-safety",
+  "idea": "Black's pawn structure is very solid, and nothing can really happen to it.",
+  "fen": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+  "pairs": [
+   [
+    "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+    "O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#85",
+  "kind": "king-safety",
+  "idea": "Black can still castle queenside, and if the d-file opens, the queen becomes a target.",
+  "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+  "pairs": [
+   [
+    "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+    "Ba2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#94",
+  "kind": "move-purpose",
+  "idea": "Black can grab the bishop, and he notes that d7 is protected.",
+  "fen": "r3kb1r/1b1n1ppp/p4n2/4B3/Ppq1P3/5N2/1PP1NPPP/R2QK2R b KQkq - 0 16",
+  "pairs": [
+   [
+    "r3kb1r/1b1n1ppp/p4n2/4B3/Ppq1P3/5N2/1PP1NPPP/R2QK2R b KQkq - 0 16",
+    "Nxe5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#178",
+  "kind": "tactic-found",
+  "idea": "The bishop on d2 keeps an x-ray through the knight, an important resource to remember.",
+  "fen": "r3kb1r/1pqb1ppp/p2ppn2/2p5/4P3/P1NP1N2/1PPB1PPP/R2QK2R w KQkq - 0 9",
+  "pairs": [
+   [
+    "r3kb1r/1pqb1ppp/p2ppn2/2p5/4P3/P1NP1N2/1PPB1PPP/R2QK2R w KQkq - 0 9",
+    "h3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#194",
+  "kind": "tactic-found",
+  "idea": "Black keeps an extra piece in several ways, and Nd3 check is one of them.",
+  "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/P1p1P3/3P1NB1/1Pp1NPPP/RB1QK2R w KQkq - 0 16",
+  "pairs": [
+   [
+    "r3kb1r/1bqn1ppp/p4n2/3pp3/P1p1P3/3P1NB1/1Pp1NPPP/RB1QK2R w KQkq - 0 16",
+    "Qxc2"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#201",
+  "kind": "tactic-found",
+  "idea": "Nxc4 runs into a trick, where the opponent picks up the queen and recovers the lost piece.",
+  "fen": "r3kb1r/1b3ppp/p4n2/4N3/Pp2q3/8/1PP1NPPP/R2QK2R w KQkq - 0 18",
+  "pairs": [
+   [
+    "r3kb1r/1b3ppp/p4n2/4N3/Pp2q3/8/1PP1NPPP/R2QK2R w KQkq - 0 18",
+    "Nc4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#251",
+  "kind": "piece-square",
+  "idea": "White would have to move the bishop away from the centre, which lets Black develop the bishop instead of going for an extra pawn.",
+  "fen": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+  "pairs": [
+   [
+    "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+    "Bf4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#269",
+  "kind": "tactic-found",
+  "idea": "If Black tries ...Qf6, White can take a rook.",
+  "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+  "pairs": [
+   [
+    "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+    "Qxf6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#275",
+  "kind": "why-not-move",
+  "idea": "a3 is not the most accurate move, because of the reply ...Qa5.",
+  "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+  "pairs": [
+   [
+    "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+    "d3"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#281",
+  "kind": "tactic-found",
+  "idea": "Re1 is even stronger than taking the knight, and it shows why Black's position is resignable.",
+  "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+  "pairs": [
+   [
+    "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+    "d3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#286",
+  "kind": "move-purpose",
+  "idea": "After the knight move, the bishop comes to f3 next, whatever Black answers.",
+  "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+  "pairs": [
+   [
+    "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+    "d3"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#288",
+  "kind": "tactic-found",
+  "idea": "The same concept appears in the old Queen's Gambit trap, where Qf3 traps the rook.",
+  "fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+  "pairs": [
+   [
+    "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+    "d3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#427",
+  "kind": "tactic-found",
+  "idea": "If the rook slides back into the corner, Nxd5 is a simple tactic that exposes a discovered attack on the rook.",
+  "fen": "r2q1rk1/ppp1ppbp/1n1p1np1/3P1b2/2P5/5NP1/PP1NPPBP/1RBQ1RK1 w - - 5 10",
+  "pairs": [
+   [
+    "r2q1rk1/ppp1ppbp/1n1p1np1/3P1b2/2P5/5NP1/PP1NPPBP/1RBQ1RK1 w - - 5 10",
+    "Ra1"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#429",
+  "kind": "weakness",
+  "idea": "In all cases the rook is trapped again.",
+  "fen": "r2q1rk1/1ppbppbp/1n1p1np1/p2P4/2P5/5NP1/PP1NPPBP/1RBQ1RK1 w - - 0 10",
+  "pairs": [
+   [
+    "r2q1rk1/pppbppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/1RBQ1RK1 b - - 4 9",
+    "a5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#446",
+  "kind": "evaluation",
+  "idea": "He says the situation changes completely if White plays exd5.",
+  "fen": "r2q1rk1/1p3pbp/1nppbnp1/8/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - - 0 14",
+  "pairs": [
+   [
+    "r2q1rk1/1p3pbp/1nppbnp1/8/p1P1P3/1P3NP1/PB1N1PBP/1R1Q1RK1 w - - 0 14",
+    "Nd4"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#453",
+  "kind": "weakness",
+  "idea": "White cannot keep its centre pawns protected, especially once the queens are off.",
+  "fen": "r3qrk1/1p3pbp/3p1np1/3Ppb2/1PP5/pQ3NP1/Pn1N1PBP/B1R2RK1 w - - 5 19",
+  "pairs": [
+   [
+    "r3qrk1/1p3pbp/3p1np1/3Ppb2/1PP5/pQ3NP1/Pn1N1PBP/B1R2RK1 w - - 5 19",
+    "c5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#470",
+  "kind": "trade",
+  "idea": "The dark-squared bishop can be deployed in several ways or traded for White's dark bishop.",
+  "fen": "r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/pQ2RNP1/Pn1N1PBP/B5K1 w - - 3 22",
+  "pairs": [
+   [
+    "r4rk1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/pQ2RNP1/Pn1N1PBP/B5K1 b - - 2 21",
+    "Rfc8"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#471",
+  "kind": "trade",
+  "idea": "Trading your dark bishop for the opponent's dark bishop is also very typical.",
+  "fen": "r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/pQ2RNP1/Pn1N1PBP/B5K1 w - - 3 22",
+  "pairs": [
+   [
+    "r4rk1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/pQ2RNP1/Pn1N1PBP/B5K1 b - - 2 21",
+    "Rfc8"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#472",
+  "kind": "weakness",
+  "idea": "Dark-square weaknesses on the kingside are the theme he points to.",
+  "fen": "r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/4RNP1/PQ1N1PBP/6K1 b - - 0 23",
+  "pairs": [
+   [
+    "r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/1Q2RNP1/Pp1N1PBP/6K1 w - - 0 23",
+    "Qxb2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#481",
+  "kind": "tactic-found",
+  "idea": "Qh5 check picks up the bishop.",
+  "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+  "pairs": [
+   [
+    "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQK2R w KQ - 0 6",
+    "O-O"
+   ]
+  ],
+  "offBoard": true,
+  "closest": []
+ },
+ {
+  "id": "3nyxVHwDCTY#482",
+  "kind": "weakness",
+  "idea": "He points to the light squares in Black's territory.",
+  "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+  "pairs": [
+   [
+    "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQK2R w KQ - 0 6",
+    "O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#7",
+  "kind": "evaluation",
+  "idea": "Black's g6 is not actually bad; he often plays this move himself with Black.",
+  "fen": "rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+  "pairs": [
+   [
+    "rnbqkbnr/pppppp1p/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+    "Bg7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#8",
+  "kind": "piece-square",
+  "idea": "Fianchettoing the bishop means putting it on the longest diagonal of the board.",
+  "fen": "rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+  "pairs": [
+   [
+    "rnbqkbnr/pppppp1p/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+    "Bg7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#10",
+  "kind": "weakness",
+  "idea": "The drawback is that Black leaves the centre to White, who can take it.",
+  "fen": "rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+  "pairs": [
+   [
+    "rnbqkbnr/pppppp1p/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+    "Bg7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#42",
+  "kind": "trade",
+  "idea": "Otherwise one bishop takes the other, and the queen takes the place of White's bishop as an attacker.",
+  "fen": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PPQ2PP/R3KBNR b KQ - 2 7",
+  "pairs": [
+   [
+    "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR w KQ - 1 7",
+    "Qd2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#50",
+  "kind": "move-purpose",
+  "idea": "Ne2 develops the knight, though it is not the optimal square because it blocks the bishop.",
+  "fen": "rnbq1rk1/pp3pbp/2pp1np1/4p3/P2PP3/2N1BP2/1PPQN1PP/R3KB1R b KQ - 1 8",
+  "pairs": [
+   [
+    "rnbq1rk1/pp3pbp/2pp1np1/4p3/P2PP3/2N1BP2/1PPQ2PP/R3KBNR w KQ - 0 8",
+    "Nge2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#72",
+  "kind": "weakness",
+  "idea": "Removing one of the pawns that shields Black's king on the kingside is a real benefit for White.",
+  "fen": "rnbq1rk1/pp1n1pbp/2p1P1p1/3p4/P2N4/2N1BP2/1PPQ2PP/R3KB1R b KQ - 0 11",
+  "pairs": [
+   [
+    "rnbq1rk1/pp1n1pbp/2p3p1/3pP3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 1 11",
+    "e6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#85",
+  "kind": "weakness",
+  "idea": "The centre has been opened and White has to pay attention to that.",
+  "fen": "rnbq1rk1/pp3Pbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/R3KB1R b KQ - 0 12",
+  "pairs": [
+   [
+    "rnbq1rk1/pp3pbp/2p1P1p1/3pn3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 1 12",
+    "exf7+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#86",
+  "kind": "king-safety",
+  "idea": "The e-file is open and White's king is on the e-file, which he does not like.",
+  "fen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 0 13",
+  "pairs": [
+   [
+    "rnbq1rk1/pp3Pbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/R3KB1R b KQ - 0 12",
+    "Rxf7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#88",
+  "kind": "king-safety",
+  "idea": "Castling long moves the king to safety on the queenside.",
+  "fen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+  "pairs": [
+   [
+    "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 0 13",
+    "O-O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#89",
+  "kind": "threat-answered",
+  "idea": "A pawn that has left its starting square does not mean Black threatens checkmate.",
+  "fen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+  "pairs": [
+   [
+    "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 0 13",
+    "O-O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#92",
+  "kind": "king-safety",
+  "idea": "If the pawn is lost anyway, the king can slide over to b1.",
+  "fen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+  "pairs": [
+   [
+    "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 0 13",
+    "O-O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#93",
+  "kind": "threat-answered",
+  "idea": "Even without the a4 pawn, Black would have no immediate checkmating ideas.",
+  "fen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+  "pairs": [
+   [
+    "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 0 13",
+    "O-O-O"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#158",
+  "kind": "weakness",
+  "idea": "Black will struggle to coordinate the remaining pieces in time to stop the coming assault.",
+  "fen": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+  "pairs": [
+   [
+    "rn1q2k1/p4rbp/1p2b1p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R w - - 2 17",
+    "Ng5"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#175",
+  "kind": "trade",
+  "idea": "Black's check forces a trade of pieces, which does not really help Black.",
+  "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+  "pairs": [
+   [
+    "rn1q2k1/p5bp/1p2r1p1/3Nn3/P1p5/4BP2/1PPQ2PP/2KR1B1R b - - 0 19",
+    "Nd3+"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#212",
+  "kind": "trade",
+  "idea": "A rook trade is welcome; otherwise the rook must move back, which gives White time for the attack.",
+  "fen": "rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R b - - 2 24",
+  "pairs": [
+   [
+    "rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PP1r1PP/2KR3R w - - 1 24",
+    "Rd2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#228",
+  "kind": "trade",
+  "idea": "Taking the queen keeps the material edge, up a knight and two pawns.",
+  "fen": "r5k1/p6p/1pn1N1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 0 26",
+  "pairs": [
+   [
+    "r5k1/p1N4p/1pn1q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R w - - 5 26",
+    "Nxe6"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#231",
+  "kind": "endgame-technique",
+  "idea": "Up a knight and two pawns, the rest is easy, but endgame wins are where players slip.",
+  "fen": "r5k1/p6p/1p4p1/8/P2N4/5P2/1PPRr1PP/2K4R b - - 0 27",
+  "pairs": [
+   [
+    "r5k1/p6p/1p2N1p1/8/P2n4/5P2/1PPRr1PP/2K4R w - - 0 27",
+    "Nxd4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#233",
+  "kind": "weakness",
+  "idea": "Players in this spot often do not know how to convert the advantage.",
+  "fen": "r5k1/p6p/1p4p1/8/P2N4/5P2/1PPK2PP/7R b - - 0 28",
+  "pairs": [
+   [
+    "r5k1/p6p/1p4p1/8/P2N4/5P2/1PPr2PP/2K4R w - - 0 28",
+    "Kxd2"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#259",
+  "kind": "weakness",
+  "idea": "Black's undeveloped queenside leaves the rook trapped.",
+  "fen": "r5k1/p5bp/1pn1r1p1/3B4/P1p5/4BP2/1PPR2PP/2K4R b - - 2 23",
+  "pairs": [
+   [
+    "r5k1/p5bp/1pn1r1p1/3B4/P1p5/4BP2/1PPR2PP/2K4R b - - 2 23",
+    "Re8"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#261",
+  "kind": "weakness",
+  "idea": "He says Black's position has so many holes in it.",
+  "fen": "r5k1/p5bp/1pn1r1p1/3B4/P1p5/4BP2/1PPR2PP/2K4R b - - 2 23",
+  "pairs": [
+   [
+    "r5k1/p5bp/1pn1r1p1/3B4/P1p5/4BP2/1PPR2PP/2K4R b - - 2 23",
+    "Re8"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#262",
+  "kind": "trade",
+  "idea": "Trading the bishop gets the rook out, and then a fork wins a lot of material.",
+  "fen": "rn4k1/p1N4p/1p2q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 4 25",
+  "pairs": [
+   [
+    "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+    "Nc7"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#267",
+  "kind": "endgame-technique",
+  "idea": "The essentials are to create the passed pawn, then use the king and knight to support it.",
+  "fen": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+  "pairs": [
+   [
+    "3r4/p4k1p/1p4p1/8/P2N4/2P2P2/1P1K2PP/7R w - - 1 30",
+    "f4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#275",
+  "kind": "opening-name",
+  "idea": "The Pirc is the sister opening of the Modern, built on the same d6 idea.",
+  "fen": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "pairs": [
+   [
+    "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "d4"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ },
+ {
+  "id": "AtNlFBWBWPw#279",
+  "kind": "king-safety",
+  "idea": "Castling long is still a question, even with the a-pawn pushed to a4.",
+  "fen": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+  "pairs": [
+   [
+    "rnbq2k1/pp3rbp/6p1/2ppn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 14",
+    "Nb3"
+   ]
+  ],
+  "offBoard": false,
+  "closest": []
+ }
+]
