@@ -6161,6 +6161,94 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `Look at ${l.target}: hit by ${poss(l.owner)} ${PIECE_WORD[l.line.piece]} on ${l.line.square}, guarded by the king alone. A queen landing on ${sqs} would threaten to take there with mate.${safe}`,
       ], k);
     }
+    default: return renderBoardIdeaLesson(l, student, boardKey);
+  }
+}
+
+// ── BOARD IDEAS (Builder b19, work-b19: games 31–34) ────────────────────────
+// `boardIdeaLessons` returns the state and its pieces; this writes the lesson.
+// One core phrase per lesson in every rotation, the frame rotated on the board.
+export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaLesson, student: 'w' | 'b', boardKey: string): string {
+  const k = stemKeyOf(`${boardKey}|${l.id}`);
+  const poss = (c: 'w' | 'b'): string => (c === student ? 'your' : 'their');
+  const Poss = (c: 'w' | 'b'): string => (c === student ? 'Your' : 'Their');
+  const mv = (c: 'w' | 'b', san: string): string => `${c === 'b' ? '…' : ''}${san}`;
+  const piece = (p: { square: string; piece: string }): string => `${PIECE_WORD[p.piece]} on ${p.square}`;
+  switch (l.id) {
+    case 'king-decoy': {
+      // OE2p #29/#41–#44: the decoy of the king off its queen, and what still stops it.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const decoy = mv(l.owner, l.decoy); const take = mv(foe, l.take);
+      const others = l.guards.filter((g) => g.piece !== 'k');
+      const guarded = others.length
+        ? `${Poss(foe)} queen on ${l.queen} is guarded ${others.length === 1 ? 'twice' : `${countWord(others.length + 1)} times`}: by the ${andList(others.map(piece))} and by the king on ${l.king}.`
+        : `${Poss(foe)} queen on ${l.queen} is guarded by the king on ${l.king} alone.`;
+      if (l.event === 'works') {
+        const step = l.stepUp.length ? ` The king can still step to ${orList([...l.stepUp])} instead of taking, and keep guarding the queen.` : '';
+        return rotateStem([
+          `${guarded} ${decoy} decoys the king away: after ${take}, ${mv(l.owner, `Qx${l.queen}`)} takes the queen.${step}`,
+          `${decoy} drags the king off its queen. ${guarded} After ${take} the queen on ${l.queen} is left to ${poss(l.owner)} queen.${step}`,
+        ], k);
+      }
+      const why: string[] = [];
+      if (l.blockers.length) why.push(`the line between the queens is shut by ${andList([...l.blockers])}`);
+      if (l.stillGuards.length) why.push(`the ${andList(l.stillGuards.map(piece))} still ${l.stillGuards.length === 1 ? 'guards' : 'guard'} the queen, so ${l.stillGuards.length === 1 ? 'it has' : 'they have'} to leave first`);
+      const not = why.length ? ` It does not work yet: ${andList(why)}.` : '';
+      return rotateStem([
+        `${decoy} is no threat yet: after ${take} the ${PIECE_WORD[l.piece.piece]} is simply gone for a pawn. The idea is to decoy the king away from the queen on ${l.queen}. ${guarded}${not}`,
+        `${guarded} That is why ${decoy} does not threaten anything right now: the point would be to decoy the king off the queen, but after ${take} the ${PIECE_WORD[l.piece.piece]} is just lost.${not}`,
+      ], k);
+    }
+    case 'bishop-squares': {
+      // OE2p #22, OMpu #53: the home bishop's choice of squares.
+      const b = `${poss(l.owner)} bishop on ${l.bishop}`;
+      if (l.event === 'choice') {
+        const opts = l.active.map((a) => `${a.square}, where it hits ${andList(a.hits.map((h) => `${l.owner === student ? 'their' : 'your'} ${piece(h)}`))}`);
+        return rotateStem([
+          `${b[0].toUpperCase()}${b.slice(1)} has two squares to consider: ${opts.join(', and ')}.`,
+          `Where does ${b} go? Two squares to consider: ${opts.join(', or ')}.`,
+        ], k);
+      }
+      return rotateStem([
+        `${b[0].toUpperCase()}${b.slice(1)} is the last minor piece at home, and it can be developed to a wide variety of squares: ${andList([...l.squares])}.`,
+        `Only ${b} is still at home, with a wide variety of squares to choose from: ${andList([...l.squares])}.`,
+      ], k);
+    }
+    case 'f-lever': {
+      // OE2p #90/#94/#178: the f-pawn push that opens the f-file toward the king.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const takers = andList(l.takers.map((s) => `the pawn on ${s}`));
+      const rook = l.rook ? `${poss(l.owner)} rook on ${l.rook} is waiting behind it` : `once ${l.owner === student ? 'you castle' : 'they castle'}, the rook on ${l.owner === 'w' ? 'f1' : 'f8'} is waiting behind it`;
+      return rotateStem([
+        `${Poss(l.owner)} pawn on ${l.pawn} is a lever: next comes ${mv(l.owner, l.push)}, offered as a sacrifice to ${takers}. Taken or not, it opens the f-file toward ${poss(foe)} king on ${l.king}, and ${rook}.`,
+        `The plan with the pawn on ${l.pawn} is ${mv(l.owner, l.push)}, a pawn offered to ${takers}, to open the f-file as a route to ${poss(foe)} king on ${l.king}: ${rook}.`,
+      ], k);
+    }
+    case 'h-pawn-sac': {
+      // OMpu #81/#83, QVw8 #177, QJ3Y #39: the sacrifice on h6 (h3) and the battery behind it.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const sac = `${mv(l.owner, `Bx${l.pawn}`)} ${mv(foe, `gx${l.pawn}`)}`;
+      const target = `${Poss(foe)} pawn on ${l.pawn} is guarded only by the pawn on ${l.guard}, and ${poss(l.owner)} bishop on ${l.bishop} is aimed at it.`;
+      if (l.event === 'ready') {
+        return rotateStem([
+          `${target} With the queen on ${l.queen} behind the bishop, the battery is built: ${sac} lets the queen land on ${l.pawn}, next to ${poss(foe)} king on ${l.king}. That sacrifice is ready if the conditions are right.`,
+          `The battery is built: ${poss(l.owner)} queen on ${l.queen} stands behind the bishop on ${l.bishop}. ${target} After ${sac} the queen lands on ${l.pawn}, beside the king on ${l.king}, so the sacrifice on ${l.pawn} is ready if the conditions are right.`,
+        ], k);
+      }
+      return rotateStem([
+        `${target} ${mv(l.owner, `Q${l.via[0]}`)} would put the queen behind the bishop and build the battery, preparing the sacrifice on ${l.pawn}: after ${sac} the queen lands on ${l.pawn}, next to the king on ${l.king}.`,
+        `The sacrifice on ${l.pawn} can be prepared. ${target} The queen goes behind the bishop first (${orList(l.via.map((s) => mv(l.owner, `Q${s}`)))}), so that after ${sac} the queen lands on ${l.pawn}.`,
+      ], k);
+    }
+    case 'stop-push': {
+      // QVw8 #167: a pawn move whose job is to stop the other side's push.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const push = `${mv(foe, l.target)}`;
+      return rotateStem([
+        `${Poss(l.owner)} pawn on ${l.pawn} is a stopping move: it stops ${push}, which would hit ${poss(l.owner)} ${piece(l.threatened)}. That is its whole job.`,
+        `The point of the pawn on ${l.pawn} is to stop ${push}: from ${l.target} that pawn would hit ${poss(l.owner)} ${piece(l.threatened)}.`,
+      ], k);
+    }
   }
 }
 

@@ -31,6 +31,7 @@ import { findLoosePieces } from './loosePieces';
 import { unpin } from './purposeIdeas';
 import { isPassedPawnAt, pawnsOf } from './boardStructure';
 import { findWeakPawns, legalSeeGainFor } from './positionReadingService';
+import { boardIdeaLessons, boardIdeaSquares, type BoardIdeaLesson } from './boardIdeaLessons';
 
 export interface PieceAt { square: Square; piece: PieceSymbol }
 
@@ -219,7 +220,9 @@ export type SituationLesson =
   | { id: 'discovered-checks'; event: 'available' | 'played'; owner: Color; mask: PieceAt; checker: PieceAt; moves: string[] }
   /** A pawn beside the enemy king, guarded only by the king and hit by a rook or bishop: queen squares from which
    *  taking it would be mate (Lkxw #157). */
-  | { id: 'mate-square'; event: 'target'; owner: Color; target: Square; king: Square; line: PieceAt; squares: Square[]; safe: Square[] };
+  | { id: 'mate-square'; event: 'target'; owner: Color; target: Square; king: Square; line: PieceAt; squares: Square[]; safe: Square[] }
+  // ── games 31–34 board ideas (work-b19, Builder b19): boardIdeaLessons.ts ──
+  | BoardIdeaLesson;
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
@@ -2007,6 +2010,7 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => fPawnEarlyLesson(fenBefore, san, c)));
   add(guard(() => discoveredChecksLesson(fenBefore, san, c)));
   add(guard(() => mateSquareLesson(c)));
+  out.push(...(guard(() => boardIdeaLessons(fenBefore, san, c)) ?? []));
   return out;
 }
 
@@ -2081,5 +2085,6 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'f-pawn-early': return [l.pawn, l.knight, l.king];
     case 'discovered-checks': return [l.mask.square, l.checker.square];
     case 'mate-square': return [l.target, l.king, l.line.square, ...l.squares];
+    default: return boardIdeaSquares(l);
   }
 }
