@@ -108,8 +108,29 @@ export function moveOrder(
     x = a.move(playedSan);
     if (!x) return null;
     const b = new Chess(fenBefore);
-    y = b.move(moveOf(followUpUci));
-    if (!y) return null;
+    try { y = b.move(moveOf(followUpUci)); } catch { y = null; }
+    if (!y) {
+      // Y IS NOT POSSIBLE YET (work-b29, Nd2N #81: "d5 before trading on b6"
+      // — Bxb6 needs d4 cleared): the move played is what makes it possible.
+      const c = new Chess(fenBefore); c.move(playedSan);
+      let later; try { later = c.move(moveOf(followUpUci)); } catch { later = null; }
+      if (!later) {
+        // the reply comes first in the line: try Y after X and the reply
+        const pvx = xLine.moves ?? [];
+        try { const c2 = new Chess(fenBefore); c2.move(playedSan); if (pvx[0]) c2.move(moveOf(pvx[0])); later = c2.move(moveOf(followUpUci)); } catch { later = null; }
+      }
+      if (!later) return null;
+      const dotx = (san: string, side: 'w' | 'b'): string => (side === 'b' ? `…${san}` : san);
+      const X = dotx(x.san, x.color); const Y = dotx(later.san, later.color);
+      const held = seat === 'student' && !namesStudentMoves;
+      const text = held
+        ? `${X} first: it clears the way for your ${NAME[later.piece] ?? 'piece'}, which could not go there before.`
+        : seat === 'student'
+        ? `${X} comes first because it makes ${Y} possible: before it, ${Y} could not be played.`
+        : `Their ${X} comes first because it makes ${Y} possible: before it, ${Y} could not be played.`;
+      return { text: ahead ? text.replace('could not be played', 'cannot be played') : text, squares: held ? [x.to, later.from] : [...new Set([x.to, later.from, later.to])],
+        followUp: { san: later.san, uci: followUpUci }, answer: { san: '', uci: '' }, costCp: 0, about: seat, held };
+    }
     yFen = b.fen();
   } catch { return null; }
   if (`${x.from}${x.to}` === `${y.from}${y.to}`) return null;
@@ -154,7 +175,7 @@ export function moveOrder(
   const DROPPED = 'would simply have dropped';
   let drops = false;
   if (mates) cost = 'and it would have been mate';
-  else if (r.captured) {
+  else if (r.captured && !(r.to === y.to && y.captured)) {
     // What R's LINE nets them, settled by the ledger (WO-OUTCOME-01 B) — the
     // engine's line after Y is in hand, so a one-square swap count is not the
     // proof. A line that gives the piece back never "dropped" it.

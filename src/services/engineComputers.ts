@@ -180,12 +180,15 @@ export async function readEngineComputers(b: BoardBundle, engine: BundleEngine, 
   }
   // THE OTHER LINES' FOLLOW-UPS (work-b29): each other top line's follow-up
   // played first instead, read on demand.
-  for (const a of after.slice(1, 4)) {
+  for (const a of after.slice(0, 4)) {
     const y = a.moves[1];
-    if (!y || y === follow) continue;
+    if (!y) continue;
     let sw: string | null = null;
     try { const c = new Chess(pm.fenBefore); c.move({ from: y.slice(0, 2), to: y.slice(2, 4), promotion: y[4] }); sw = c.fen(); } catch { sw = null; }
-    const yl = sw ? (await linesAt(sw))[0] : undefined;
+    // not legal before the move: the move makes it possible (no read needed)
+    if (!sw) { out.push(...read('followUpFirst', { words, followFirst: { uci: y, line: a }, line: a })); continue; }
+    if (y === follow) continue;
+    const yl = (await linesAt(sw))[0];
     if (yl) out.push(...read('followUpFirst', { words, followFirst: { uci: y, line: yl }, line: a }));
   }
   // THE ORDER ON THE BOARD AHEAD (work-b29): the side to move's best move

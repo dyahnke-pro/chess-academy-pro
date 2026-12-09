@@ -622,7 +622,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // THE OTHER LINES' FOLLOW-UPS (work-b29): the same order read against the
   // follow-up of each other top line after the move.
   for (const more of i.reads?.followFirstMore ?? []) {
-    if (i.moverIsStudent === undefined || (ff && more.uci === ff.uci)) continue;
+    if (i.moverIsStudent === undefined || (ff && more.uci === ff.uci && more.line !== more.xLine)) continue;
     for (const f of readBoardAll('followUpFirst', { words, followFirst: { uci: more.uci, line: more.line }, line: more.xLine })) facts.push({ ...f, source: 'moveOrder', idea: 'order', weight: 66 });
   }
   // THE ORDER ON THE BOARD AHEAD (work-b29, David 2026-12-09: "X before Y, and

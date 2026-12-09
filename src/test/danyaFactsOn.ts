@@ -174,9 +174,15 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
       return r && r.length ? { uci: y, line: linesOf(r)[0] } : null;
     } catch { return null; }
   })();
-  const followFirstMore = after.slice(1, 4).flatMap((a) => {
+  // (a follow-up not legal before the move goes with no read of its own: the
+  // move is what makes it possible — `moveOrder` says so)
+  const followFirstMore = after.slice(0, 4).flatMap((a) => {
     const y = a.pv?.[1]; if (!y) return [];
-    try { const c = new Chess(fen); if (!c.move({ from: y.slice(0, 2), to: y.slice(2, 4), promotion: y[4] })) return []; const r = READS!.get(key(c.fen())); return r && r.length ? [{ uci: y, line: linesOf(r)[0], xLine: linesOf([a])[0] }] : []; } catch { return []; }
+    const xl = linesOf([a])[0];
+    let legal = false; let sw = '';
+    try { const c = new Chess(fen); legal = !!c.move({ from: y.slice(0, 2), to: y.slice(2, 4), promotion: y[4] }); sw = c.fen(); } catch { legal = false; }
+    if (!legal) return [{ uci: y, line: xl, xLine: xl }];
+    const r = READS!.get(key(sw)); return r && r.length ? [{ uci: y, line: linesOf(r)[0], xLine: xl }] : [];
   });
   const reads: IntentReads | null = before.length || after.length ? {
     before: linesOf(before), after: linesOf(after),
