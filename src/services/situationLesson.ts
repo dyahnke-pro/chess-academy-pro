@@ -25,7 +25,7 @@
 import { queenVsSeventh } from './queenVsPawn';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
-import { midTradeSquare, mateThreatsAgainst, sideToMoveAs } from './threatOut';
+import { midTradeSquare, mateThreatsAgainst, checkThenMateAgainst, sideToMoveAs } from './threatOut';
 import { detectTactics } from './tacticsDetector';
 import { findLoosePieces } from './loosePieces';
 import { unpin } from './purposeIdeas';
@@ -43,6 +43,8 @@ export type SituationLesson =
   | { id: 'far-ahead-give-back'; leader: Color; lead: string; pawnsAttacked: Square[] }
   /** The side that moved threatens mate: it comes first, other threats need judgment. */
   | { id: 'mate-threat-first'; attacker: Color; piece: PieceAt; mateOn: Square[]; backer: PieceAt | null }
+  /** The side that moved threatens mate in two: a check, and mate next move whatever the answer (-FRuD #145). */
+  | { id: 'mate-in-two-threat'; attacker: Color; checker: PieceAt; checkOn: Square; reply: string; mater: PieceAt; mateOn: Square }
   /** A queen and bishop on one diagonal into the enemy king's zone, and their order. */
   | { id: 'battery-order'; owner: Color; order: 'queen-front' | 'bishop-front' | 'queen-would-go-behind'; bishop: Square; queen: Square; aim: Square }
   /** Loose pieces (no defender) that are attacked. */
@@ -209,7 +211,18 @@ function materialLessons(fenBefore: string, san: string, c: Chess): SituationLes
 function mateLesson(c: Chess, mover: Color): SituationLesson | null {
   if (c.isGameOver()) return null;
   const t = mateThreatsAgainst(c.fen(), other(mover));
-  if (!t.moves.length) return null;
+  if (!t.moves.length) {
+    // No mate in one: a check that mates next move whatever the answer.
+    const two = checkThenMateAgainst(c.fen(), other(mover));
+    if (!two) return null;
+    const probe = new Chess(two.fen);
+    const checker = probe.get(two.check.from as Square);
+    probe.move(two.check.san); probe.move(two.reply);
+    const mateMove = probe.moves({ verbose: true }).find((m) => m.san === two.mate.san);
+    if (!checker || !mateMove) return null;
+    return { id: 'mate-in-two-threat', attacker: mover, checker: { square: two.check.from as Square, piece: checker.type }, checkOn: two.check.to as Square, reply: two.reply,
+      mater: { square: mateMove.from, piece: mateMove.piece }, mateOn: mateMove.to };
+  }
   const by = t.moves[0];
   const at = c.get(by.from as Square);
   if (!at) return null;
@@ -952,6 +965,7 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'far-ahead-convert': return l.theirPieces.map((p) => p.square);
     case 'far-ahead-give-back': return l.pawnsAttacked;
     case 'mate-threat-first': return [l.piece.square, ...l.mateOn, ...(l.backer ? [l.backer.square] : [])];
+    case 'mate-in-two-threat': return [l.checker.square, l.checkOn, l.mater.square, l.mateOn];
     case 'battery-order': return [l.bishop, l.queen, l.aim];
     case 'loose-pieces': return [...l.loose.map((p) => p.square), ...(l.weakKing ? [l.weakKing.king] : [])];
     case 'pin-breakable': return [l.pinner.square, l.pinned.square, l.behind.square];

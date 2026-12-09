@@ -40,7 +40,7 @@ import { closedCentreKick } from './closedCentreKick';
 import { readPosition } from './positionalRead';
 import { detectKingExposure, kingExposureClause } from './kingSafety';
 import { findEnablingMove, enablingMoveLine, enablingMoveProof } from './enablingMove';
-import { findTiedDefenders, newTiedDefender, tiedDefenderLine, tiedDefenderProof } from './tiedDefender';
+import { findTiedDefenders, newTiedDefender, tiedDefenderLine, tiedDefenderProof, loadedLoneGuards } from './tiedDefender';
 import { obligationLifted, obligationLiftedLine } from './obligationLifted';
 import { findQueenGrabTraps, queenGrabTrapLine, queenGrabTrapProof } from './queenGrabTrap';
 import { looseClaims, provenThreatLine, threatStakes } from './threatProof';
@@ -83,7 +83,7 @@ import { costStakes } from './factStakes';
 import { whyNotMove, whyNotName } from './whyNotMove';
 import { tryLines } from './tryLines';
 import { dotted } from '../utils/sanMark';
-import { renderWhyNot, renderTryLine } from './teachingSentence';
+import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing, renderLoadedGuard } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
@@ -97,7 +97,7 @@ import { lineCut, guardCut } from './lineCut';
 import { harmlessPin, harmlessPinLine } from './harmlessPin';
 import { queenNet, queenNetLine, queenCornered, pieceCornered } from './queenNet';
 import { bothSaved, bothSavedLine, type ReplyLine } from './bothSaved';
-import { perpetualCheck, perpetualStartedBy, perpetualLine, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
+import { perpetualCheck, perpetualStartedBy, perpetualLine, perpetualInLine, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
 import { minorMatchup } from './minorMatchup';
 import { kingSiege, siegeSpeaks, siegeLine, siegeSquares, thinAttack, backRankWeakness, backRankLine, backRankSquares, loadedDiscovery, discoverySpeaks, discoveryLine, discoverySquares, kingSacrifice, kingSacrificeLine, kingSacrificeSquares } from './kingSiege';
 import { stalemateTrick, stalemateTraps, stalemateTrapLine, stalemateTrickLine } from './stalemateWatch';
@@ -119,7 +119,7 @@ import { selfBlock } from './selfBlock';
 import { mateThreatLever } from './mateThreatLever';
 import { queenlessMate } from './queenlessMate';
 import { inaccessibleHole } from './inaccessibleHole';
-import { harmlessWeakPawns } from './harmlessWeakPawns';
+import { harmlessWeakPawns, crippledWing } from './harmlessWeakPawns';
 import { wingWithoutPieces } from './wingWithoutPieces';
 import type { EngineLine } from './engineLineRead';
 import { urgentStrike } from './urgentStrike';
@@ -274,7 +274,7 @@ import { conceptForBoard } from './conceptEngine';
 import { pinPressureConcept, guardRemovalConcept, type BoardConcept } from './boardTeachConcepts';
 import { deliberationFacts, deliberationMarks, fullWeighingSays, deliberationWeighing, HELD_WEIGHING_SAYS, type Deliberation } from './deliberation';
 import { detectLatentDangers, latentDangerClause, detectTradesCreatingPin, tradeDangerClause } from './latentDanger';
-import { detectLatentFork, latentForkClause } from './latentFork';
+import { detectLatentFork, latentForkClause, standingKnightFork, forkTargetWords } from './latentFork';
 import { detectCentralKingDanger, centralKingDangerClause } from './kingSafety';
 import { readConversion } from './conversionMethod';
 import { phaseVerdictLine } from './reviewPositionalAssessment';
@@ -720,7 +720,7 @@ export interface BoardContexts {
   /** A trade of the student's that would line their own pieces up for a pin. */
   tradeDanger: { fen: string; student: Color };
   /** A knight fork two quiet moves away — the student's own first, else theirs. */
-  latentFork: { fen: string; student: Color };
+  latentFork: { fen: string; student: Color; landed?: string | null };
   /** 🔴 THE PIECE MANEUVERS THE BOARD OFFERS (2026-12-03): an x-ray through a
    *  piece, a knight's route to an outpost, a rook lift, a fianchetto, a
    *  blockade of a passer. REQUIRED `namesMoves`: a route is a move of the
@@ -927,7 +927,7 @@ export interface BoardContexts {
    *  (either seat) starts one, or leaves the side to move one it can force.
    *  `replies`: the engine's lines from the board after the move (White-POV
    *  cp), to stay quiet where the side with the checks is winning anyway. */
-  perpetualCheck: { fenBefore: string; san: string; student: Color; replies: readonly ReplyLine[] };
+  perpetualCheck: { fenBefore: string; san: string; student: Color; replies: readonly ReplyLine[]; tries?: readonly ReplyLine[] };
   /** A WINDMILL (`repeatingChecks`): the move `san` on `fenBefore` (either
    *  seat) turns one, or leaves the side to move one. */
   windmill: { fenBefore: string; san: string; student: Color };
@@ -3302,19 +3302,35 @@ export const BOARD_COMPUTERS = {
   latentFork: {
     // The student's own fork first (a plan you can execute beats a plan you
     // must prevent); the seat is the forker's, and decides opportunity or danger.
-    read: ({ fen, student }, fact) => safe(() => {
+    read: ({ fen, student, landed }, fact) => safe(() => {
       const seat = student === 'w' ? 'white' as const : 'black' as const;
+      const out: CoachFact[] = [];
+      // The latent fork first (`readBoard` callers take the first fact).
       const f = detectLatentFork(fen, seat) ?? detectLatentFork(fen, seat === 'white' ? 'black' : 'white');
-      if (!f) return null;
-      const targets = f.targets.map((t) => t.square);
-      const key = forkThreatKey(f.square, targets);
-      const text = latentForkClause(f, seat);
-      // The route is withheld from the words: the line names no move.
-      return fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [f.square, ...targets],
-        stakes: { points: forkPoints(f.targets.map((t) => t.piece)), plies: 2 * f.moves },
-        seat: f.forker === seat ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen,
-        // Both ways: your fork to set up, or theirs to stop (`moveInsight.positionPosed`).
-        skill: f.forker === seat ? 'missed-your-fork' : 'missed-their-fork' });
+      if (f) {
+        const targets = f.targets.map((t) => t.square);
+        const key = forkThreatKey(f.square, targets);
+        const text = latentForkClause(f, seat);
+        // The route is withheld from the words: the line names no move.
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [f.square, ...targets],
+          stakes: { points: forkPoints(f.targets.map((t) => t.piece)), plies: 2 * f.moves },
+          seat: f.forker === seat ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen,
+          // Both ways: your fork to set up, or theirs to stop (`moveInsight.positionPosed`).
+          skill: f.forker === seat ? 'missed-your-fork' : 'missed-their-fork' }));
+      }
+      // The fork already standing (N = 0), the forked side to move.
+      const s = standingKnightFork(fen, landed ?? null);
+      if (s) {
+        const targets = s.targets.map((t) => t.square);
+        const key = forkThreatKey(s.square, targets);
+        const mine = s.forker === seat;
+        const text = renderStandingFork({ mine, square: s.square, targets: forkTargetWords(s.targets, mine ? 'their' : 'your'), boardKey: fen });
+        out.push(fact({ key: `standing-${key}`, claims: [key, `standing-fork:${s.square}`], text, proof: squaresProof(text, [s.square, ...targets]) ?? NO_PROOF.description, squares: [s.square, ...targets],
+          stakes: { points: forkPoints(s.targets.map((t) => t.piece)), plies: 1 },
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen,
+          skill: mine ? 'missed-your-fork' : 'missed-their-fork' }));
+      }
+      return out.length ? out : null;
     }),
     computer: 'detectLatentFork',
     kind: 'latent-chance',
@@ -3938,7 +3954,28 @@ export const BOARD_COMPUTERS = {
     surfaces: LIVE_READ,
   },
   guardRemoval: {
-    read: ({ fen, student }, fact) => safe(() => conceptFact(guardRemovalConcept(fen, student), fact, fen)),
+    read: ({ fen, student }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const c = conceptFact(guardRemovalConcept(fen, student), fact, fen);
+      if (c) out.push(c);
+      // The one guard a loaded line already ties (1AMY #176): the unit not hit
+      // yet, its slider waiting behind its own pawn. Both seats; one a target.
+      const seen = new Set<string>();
+      for (const holder of [student, student === 'w' ? 'b' : 'w'] as Color[]) {
+        for (const g of loadedLoneGuards(fen, holder)) {
+          if (seen.has(g.target.square)) continue;
+          seen.add(g.target.square);
+          const mine = holder === student;
+          const text = renderLoadedGuard({ mine, target: PIECE_NAMES[g.target.piece], targetSq: g.target.square, guard: PIECE_NAMES[g.guard.piece], guardSq: g.guard.square,
+            slider: PIECE_NAMES[g.slider.piece], sliderSq: g.slider.square, blocker: g.blocker, boardKey: fen });
+          const key = `loaded-guard:${g.target.square}:${g.guard.square}`;
+          out.push(fact({ key, claims: [key, `one-guard:${g.target.square}`], text, proof: squaresProof(text, [g.target.square, g.guard.square, g.slider.square, g.blocker]) ?? NO_PROOF.description,
+            squares: [g.target.square, g.guard.square, g.slider.square, g.blocker], stakes: null,
+            seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+        }
+      }
+      return out.length ? out : null;
+    }),
     computer: 'guardRemovalConcept',
     kind: 'concept',
     phase: ANY,
@@ -4747,13 +4784,14 @@ export const BOARD_COMPUTERS = {
     // His "list the checking squares and check whether the king can run"
     // (8QxDmN): checks that come back to the same board, the king with no way
     // out, both seats. The move that starts it, or the one that allows it.
-    read: ({ fenBefore, san, student, replies }, fact) => safe(() => {
+    read: ({ fenBefore, san, student, replies, tries }, fact) => safe(() => {
       const fenAfter = boardAfter(fenBefore, san);
       if (!fenAfter) return null;
       const mover = new Chess(fenBefore).turn();
       const started = perpetualStartedBy(fenBefore, san);
       const p = started ?? perpetualCheck(fenAfter);
-      if (!p || winningAnyway(replies, p.side)) return null;
+      if (!p) return perpetualInLines(fenBefore, san, fenAfter, student, replies, tries ?? [], fact);
+      if (winningAnyway(replies, p.side)) return null;
       const mine = p.side === student;
       const text = perpetualLine(p, mine, !!started, fenAfter);
       const from = started ? fenBefore : fenAfter;
@@ -8706,12 +8744,25 @@ export const BOARD_COMPUTERS = {
     // "Piece placement trumps pawn structure": doubled pawns guarded by a
     // piece and out of reach, both seats.
     read: ({ fen, student, best }, fact) => safe(() => {
+      const out: CoachFact[] = [];
       const h = harmlessWeakPawns(fen, student, best);
-      if (!h) return null;
-      const side = h.side;
-      const key = `harmless-weak:${side}:${h.pawns.map((x) => x.square).sort().join(',')}`;
-      return fact({ key, claims: [key], text: h.text, proof: squaresProof(h.text, h.squares) ?? NO_PROOF.description, squares: [...h.squares], stakes: null,
-        seat: side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+      if (h) {
+        const side = h.side;
+        const key = `harmless-weak:${side}:${h.pawns.map((x) => x.square).sort().join(',')}`;
+        out.push(fact({ key, claims: [key], text: h.text, proof: squaresProof(h.text, h.squares) ?? NO_PROOF.description, squares: [...h.squares], stakes: null,
+          seat: side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      // The converse: a wing the doubled pair cripples (no passed pawn can
+      // come from it), both seats.
+      const w = crippledWing(fen, student, best);
+      if (w) {
+        const mine = w.side === student;
+        const text = renderCrippledWing({ mine, wing: w.wing, pawns: w.pawns, doubled: w.doubled, theirs: w.theirs.length, files: w.files, boardKey: fen });
+        const key = `crippled-wing:${w.side}:${w.wing}`;
+        out.push(fact({ key, claims: [key, `weak-pawns:${w.side}:${w.doubled}`], text, proof: squaresProof(text, w.pawns) ?? NO_PROOF.description, squares: [...w.pawns], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      return out.length ? out : null;
     }),
     computer: 'harmlessWeakPawns',
     kind: 'structure',
@@ -10189,6 +10240,41 @@ type KindOf<K extends ComputerId> = K extends 'openingStory' ? (typeof STORY_KIN
 export type BoardFact<K extends ComputerId> = CoachFact & { kind: KindOf<K> };
 
 /** Every fact, in speaking order. */
+/** THE PERPETUAL IN THE ENGINE'S LINES (games 11–15, -FRuD #258/#266: the
+ *  checks …Qg5+/…Qh4+ repeat in the engine's lines while no checks-only
+ *  search finds them on the board itself — they come after a quiet move or
+ *  two). The lines after the move (relation `line`) and the lines of the
+ *  other moves on the board before it (relation `try`), each line on its own
+ *  board; one fact per checking side and squares. */
+function perpetualInLines(fenBefore: string, san: string, fenAfter: string, student: Color, replies: readonly ReplyLine[], tries: readonly ReplyLine[], fact: MakeFact): CoachFact[] | null {
+  const played = (() => { try { const m = new Chess(fenBefore).move(san); return `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; } })();
+  const out: CoachFact[] = [];
+  const seen = new Set<string>();
+  const read = (from: string, l: ReplyLine, isTry: boolean): void => {
+    if (l.moves.length < 3) return;
+    const r = perpetualInLine(from, l.moves, l.cp, l.mate);
+    if (!r) return;
+    const k = `${r.p.side}:${r.p.from.map((f) => f.square).sort().join('')}:${isTry ? l.moves[0] : 'line'}`;
+    if (seen.has(k)) return;
+    seen.add(k);
+    const c = new Chess(from);
+    const path: string[] = [];
+    for (const u of r.prefixUci) { const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); path.push(dotted(m.san, m.color)); }
+    const pieces = new Set(r.p.from.map((f) => f.piece));
+    const mine = r.p.side === student;
+    const text = renderLinePerpetual({ mine, isTry, path, piece: pieces.size === 1 ? PIECE_NAMES[r.p.from[0].piece] : null,
+      squares: r.p.from.map((f) => f.square), king: r.p.king, forced: r.forced, boardKey: `${from}|${l.moves.join('')}` });
+    const proof = legalLineProof(r.fen, r.p.line, lineSeatAt(r.fen, student), true) ?? NO_PROOF.description;
+    const key = `perpetual-line:${k}`;
+    out.push(fact({ key, claims: [key, `perpetual:${r.p.side}`], text, proof, squares: [...r.p.from.map((f) => f.square), r.p.king], stakes: null,
+      seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: r.fen, altFen: isTry ? fenBefore : fenAfter,
+      ...(isProof(proof) && proof.line ? { lines: [proof.line] } : {}) }));
+  };
+  for (const l of replies) read(fenAfter, l, false);
+  for (const l of tries) if (l.moves[0] !== played) read(fenBefore, l, true);
+  return out.length ? out : null;
+}
+
 export function readBoardAll<K extends ComputerId>(id: K, ctx: BoardContexts[K]): BoardFact<K>[] {
   const spec: ComputerSpec<BoardContexts[K]> = SPECS[id];
   if (outOfPhase(spec.phase, ctx)) return [];

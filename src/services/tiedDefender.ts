@@ -76,3 +76,70 @@ export function tiedDefenderLine(t: TiedDefender): string {
   const f = tiedDefenderProof(t).full;
   return `Their ${NAME[t.defender.piece]} on ${t.defender.square} is tied down now: ${f}. That is what pressure buys — a piece that cannot leave.`;
 }
+
+/** THE GUARD A LOADED LINE TIES (games 11–15, 1AMY #176: "if the rook ever
+ *  leaves, a7 falls"). A unit nothing attacks yet, with exactly ONE guard (a
+ *  piece, not the king), on the line of an enemy slider whose only blocker is
+ *  that slider's own pawn, and the pawn can step off the line (a legal push
+ *  or capture that leaves it). The guard is tied before the attack lands:
+ *  once the pawn moves, the slider hits the unit. Both seats; `holder` is the
+ *  side whose slider waits. */
+export interface LoadedGuard {
+  holder: Color;
+  target: { square: Square; piece: PieceSymbol };
+  guard: { square: Square; piece: PieceSymbol };
+  slider: { square: Square; piece: PieceSymbol };
+  /** The holder's own pawn in the way. */
+  blocker: Square;
+}
+
+const DIRS: Readonly<Record<'b' | 'r' | 'q', ReadonlyArray<readonly [number, number]>>> = {
+  b: [[1, 1], [1, -1], [-1, 1], [-1, -1]],
+  r: [[1, 0], [-1, 0], [0, 1], [0, -1]],
+  q: [[1, 1], [1, -1], [-1, 1], [-1, -1], [1, 0], [-1, 0], [0, 1], [0, -1]],
+};
+const FILES = 'abcdefgh';
+
+export function loadedLoneGuards(fen: string, holder: Color): LoadedGuard[] {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return []; }
+  const them: Color = holder === 'w' ? 'b' : 'w';
+  const out: LoadedGuard[] = [];
+  for (const row of c.board()) for (const cell of row) {
+    if (!cell || cell.color !== holder || (cell.type !== 'b' && cell.type !== 'r' && cell.type !== 'q')) continue;
+    for (const [df, dr] of DIRS[cell.type]) {
+      let f = FILES.indexOf(cell.square[0]) + df; let r = Number(cell.square[1]) + dr;
+      let blocker: Square | null = null;
+      while (f >= 0 && f < 8 && r >= 1 && r <= 8) {
+        const sq = `${FILES[f]}${r}` as Square;
+        const p = c.get(sq);
+        if (p) {
+          if (!blocker) {
+            if (p.color !== holder || p.type !== 'p') break;
+            blocker = sq;
+          } else {
+            if (p.color === them && p.type !== 'k' && VAL[p.type] <= VAL[cell.type]) {
+              const guards = c.attackers(sq, them);
+              const attackers = c.attackers(sq, holder);
+              const g = guards.length === 1 ? c.get(guards[0]) : null;
+              // The pawn can leave the line: a legal move of it (as if to move)
+              // to a square off the slider's line.
+              const asIf = new Chess(fen.replace(/ [wb] /, ` ${holder} `).replace(/ [a-h][36] /, ' - '));
+              const onLine = (s: string): boolean => {
+                const sf = FILES.indexOf(s[0]) - FILES.indexOf(cell.square[0]); const sr = Number(s[1]) - Number(cell.square[1]);
+                return (df === 0 ? sf === 0 && Math.sign(sr) === dr : dr === 0 ? sr === 0 && Math.sign(sf) === df : sf * dr === sr * df && Math.sign(sf) === df);
+              };
+              const leaves = asIf.moves({ verbose: true, square: blocker }).some((m) => !onLine(m.to));
+              if (attackers.length === 0 && g && g.type !== 'k' && g.type !== 'p' && leaves) {
+                out.push({ holder, target: { square: sq, piece: p.type }, guard: { square: guards[0], piece: g.type }, slider: { square: cell.square, piece: cell.type }, blocker });
+              }
+            }
+            break;
+          }
+        }
+        f += df; r += dr;
+      }
+    }
+  }
+  return out;
+}

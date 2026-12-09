@@ -5171,6 +5171,13 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `Mate on ${on} is threatened by ${poss(l.attacker)} ${PIECE_WORD[l.piece.piece]} on ${l.piece.square}${back}. A mate threat has to be answered first, so everything else waits a move.`,
       ], k);
     }
+    case 'mate-in-two-threat': {
+      const chk = `${poss(l.attacker)} ${PIECE_WORD[l.checker.piece]} on ${l.checker.square}`;
+      return rotateStem([
+        `${Poss(l.attacker)} pieces threaten mate in two: ${chk} checks on ${l.checkOn}, and every answer allows mate next move. After ${dotted(l.reply, l.attacker === 'w' ? 'b' : 'w')}, the ${PIECE_WORD[l.mater.piece]} on ${l.mater.square} mates on ${l.mateOn}. It is a pattern worth knowing: a check that drives the king into the mating net.`,
+        `A mating pattern: ${chk} can check on ${l.checkOn}, and every answer runs into mate next move: after ${dotted(l.reply, l.attacker === 'w' ? 'b' : 'w')}, the ${PIECE_WORD[l.mater.piece]} mates on ${l.mateOn}. A mate threat comes first, so it has to be answered now.`,
+      ], k);
+    }
     case 'battery-order': {
       const b = `${poss(l.owner)} bishop on ${l.bishop}`; const q = `${poss(l.owner)} queen on ${l.queen}`;
       if (l.order === 'queen-front') return rotateStem([
@@ -5455,4 +5462,84 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       ], k);
     }
   }
+}
+
+/** A PERPETUAL INSIDE A LINE (`repeatingChecks.perpetualInLine`): the line's
+ *  moves before the checks (`path`, already dotted, the first one the try
+ *  when `isTry`), who checks, from where, and whether the checks-only search
+ *  proved it (`forced`) or the engine's line shows the checks coming back. */
+export function renderLinePerpetual(t: { mine: boolean; isTry: boolean; path: readonly string[]; piece: string | null; squares: readonly string[]; king: string; forced: boolean; boardKey: string }): string {
+  const own = t.mine ? 'your' : 'their';
+  const other = t.mine ? 'their' : 'your';
+  const who = t.piece ? `${own} ${t.piece}` : `${own} pieces`;
+  const from = andList([...t.squares]);
+  const lead = t.isTry ? `If ${t.path.join(' ')}` : `After ${t.path.join(' ')}`;
+  const tail = t.forced
+    ? rotateStem([
+      `${who} checks from ${from} and ${other} king on ${t.king} cannot get away: a perpetual.`,
+      `${other} king on ${t.king} has no shelter from ${who}, which checks from ${from} again and again. That is a perpetual check.`,
+    ], stemKeyOf(t.boardKey))
+    : rotateStem([
+      `${who} keeps checking from ${from}, and the engine's line ends in a draw by repeated checks.`,
+      `${who} goes back and forth checking from ${from}, and the engine scores the line as a draw: a perpetual check.`,
+    ], stemKeyOf(t.boardKey));
+  return `${lead}, ${tail}`;
+}
+
+/** A KNIGHT FORK ALREADY STANDING (`latentFork.standingKnightFork`): the
+ *  knight, the pieces it hits (by name, `targets` already grouped), the side
+ *  that has to answer it to move. */
+export function renderStandingFork(t: { mine: boolean; square: string; targets: string; boardKey: string }): string {
+  return t.mine
+    ? rotateStem([
+      `Your knight on ${t.square} already forks ${t.targets}: they cannot get both out of its reach, so one of them falls for at most the knight.`,
+      `Look at your knight on ${t.square}: it hits ${t.targets} at once, and they can move only one of them.`,
+    ], stemKeyOf(t.boardKey))
+    : rotateStem([
+      `Their knight on ${t.square} already forks ${t.targets}: you cannot get both out of its reach, so one of them falls for at most the knight.`,
+      `Their knight on ${t.square} hits ${t.targets} at once, and you can move only one of them.`,
+    ], stemKeyOf(t.boardKey));
+}
+
+/** A WING CRIPPLED BY A DOUBLED PAIR (`harmlessWeakPawns.crippledWing`): as
+ *  many pawns as the other side there, on fewer files, so no passed pawn can
+ *  come from that wing. */
+export function renderCrippledWing(t: { mine: boolean; wing: string; pawns: readonly string[]; doubled: string; theirs: number; files: number; boardKey: string }): string {
+  const own = t.mine ? 'Your' : 'Their';
+  const other = t.mine ? 'their' : 'your';
+  const n = countWord(t.pawns.length);
+  const f = countWord(t.files);
+  const m = countWord(t.theirs);
+  return rotateStem([
+    `${own} ${t.wing} pawns on ${andList([...t.pawns])} are crippled: the ${t.doubled}-pawns are doubled, so ${n} pawns do the work of ${f} against ${other} ${m}, and pushing alone they cannot make a passed pawn there.`,
+    `${own} ${n} pawns on the ${t.wing}, ${andList([...t.pawns])}, stand on only ${f} files because of the doubled ${t.doubled}-pawns. Against ${other} ${m} there, pushing them cannot make a passed pawn, so that wing gives ${t.mine ? 'you' : 'them'} no pawn play.`,
+  ], stemKeyOf(t.boardKey));
+}
+
+/** A GUARD A LOADED LINE TIES (`tiedDefender.loadedLoneGuards`): the unit, its
+ *  one guard, the slider behind its own pawn. `mine`: the slider is the
+ *  student's. */
+export function renderLoadedGuard(t: { mine: boolean; target: string; targetSq: string; guard: string; guardSq: string; slider: string; sliderSq: string; blocker: string; boardKey: string }): string {
+  const own = t.mine ? 'their' : 'your';
+  const hold = t.mine ? 'your' : 'their';
+  const Own = t.mine ? 'Their' : 'Your';
+  return rotateStem([
+    `${Own} ${t.target} on ${t.targetSq} has one guard, the ${t.guard} on ${t.guardSq}, and ${hold} ${t.slider} on ${t.sliderSq} already aims at it from behind ${hold} pawn on ${t.blocker}. Once that pawn moves, the ${t.guard} cannot leave without dropping the ${t.target}.`,
+    `${hold === 'your' ? 'Your' : 'Their'} ${t.slider} on ${t.sliderSq} sits behind ${hold} pawn on ${t.blocker}, aimed at ${own} ${t.target} on ${t.targetSq}. The ${t.target}'s only guard is the ${t.guard} on ${t.guardSq}, so that ${t.guard} is tied to it.`,
+  ], stemKeyOf(t.boardKey));
+}
+
+/** The retake that brings their rook into the attack (`tradeQuality.recaptureRookJoins`),
+ *  as a clause: `you` — the trade is the student's. */
+export function rookJoinsWhy(from: string, to: string, you: boolean): string {
+  return `taking back brings ${you ? 'their' : 'your'} rook from ${from} to ${to}, much closer to ${you ? 'your' : 'their'} king`;
+}
+
+/** A trade made while ahead whose retake brings their rook into the attack:
+ *  the trade helps the count and still costs something. */
+export function renderTradeAheadRookJoins(subject: string, you: boolean, why: string): string {
+  return rotateStem([
+    `${subject} trades pieces while ${you ? "you're" : "they're"} ahead, which helps, but ${why}, so the attack is not over.`,
+    `${subject} trades pieces while ${you ? "you're" : "they're"} ahead. The catch: ${why}.`,
+  ], stemKeyOf(`${subject}|${why}`));
 }

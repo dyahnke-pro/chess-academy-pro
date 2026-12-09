@@ -217,6 +217,11 @@ const BOARD_DEPTH: ReadonlyArray<{ key: 'latentDanger' | 'tradeDanger' | 'latent
   { key: 'guardRemoval', idea: 'pressure', weight: 58 },
 ];
 
+/** The square the move lands on (null when it does not play). */
+function landedOf(fenBefore: string, san: string): string | null {
+  try { return new Chess(fenBefore).move(san).to; } catch { return null; }
+}
+
 /** Every fact a move earns on its own board. */
 /** THE NAME THE GAME ALREADY SAID — the one say-once for the opening's name
  *  in a lesson (once a game, on the move that makes it). A lesson narrates
@@ -414,7 +419,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     const studentSide: 'w' | 'b' = mine || i.moverIsStudent === undefined
       ? sideOf(i.fenBefore) : sideOf(i.fenBefore) === 'w' ? 'b' : 'w';
     for (const { key, idea, weight } of BOARD_DEPTH) {
-      for (const f of readBoardAll(key, { fen: fenAfter, student: studentSide })) {
+      for (const f of readBoardAll(key, { fen: fenAfter, student: studentSide, landed: landedOf(i.fenBefore, i.san) })) {
         facts.push({ ...f, source: 'boardDepth', idea, weight,
           claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, fenAfter)] });
       }
@@ -953,7 +958,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       }
       // Checks that come back to the same board (a perpetual) and the
       // discovered-check see-saw (a windmill), both seats.
-      for (const f of readBoardAll('perpetualCheck', { fenBefore: i.fenBefore, san: i.san, student, replies })) {
+      for (const f of readBoardAll('perpetualCheck', { fenBefore: i.fenBefore, san: i.san, student, replies, tries: (i.reads?.before ?? []).map((l) => ({ cp: l.evaluation, mate: l.mate ?? null, moves: l.moves })) })) {
         facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'tactic', weight: 66 });
       }
       for (const f of readBoardAll('windmill', { fenBefore: i.fenBefore, san: i.san, student })) {

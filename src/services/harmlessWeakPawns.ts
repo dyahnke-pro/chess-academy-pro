@@ -67,3 +67,63 @@ export function harmlessWeakPawns(fen: string, student: Color, best: { cp: numbe
   }
   return null;
 }
+
+/** THE CONVERSE (games 11–15, -FRuD #248/#253: "the pawns are bad", "crippled
+ *  pawns, no real play on the queenside"): a wing where a side has as many
+ *  pawns as the other but a doubled pair among them, so they stand on fewer
+ *  files than the other side's — the count says level or more, the files say
+ *  fewer, and a passed pawn cannot come from a wing where every file is
+ *  matched. A wing that already holds a passed pawn of the side is not this;
+ *  pawns the harmless read clears are not either. */
+export interface CrippledWing {
+  side: Color;
+  wing: 'queenside' | 'kingside';
+  pawns: Square[];
+  doubled: string;
+  /** The other side's pawns on the wing. */
+  theirs: Square[];
+  /** Files the side's pawns stand on. */
+  files: number;
+}
+
+const WINGS: ReadonlyArray<{ wing: 'queenside' | 'kingside'; files: string }> = [
+  { wing: 'queenside', files: 'abc' },
+  { wing: 'kingside', files: 'fgh' },
+];
+
+export function crippledWing(fen: string, student: Color, best: { cp: number | null; mate: number | null } | null): CrippledWing | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const harmless = harmlessWeakPawns(fen, student, best);
+  const pawnsOf = (side: Color, files: string): Square[] => {
+    const out: Square[] = [];
+    for (const row of c.board()) for (const p of row) if (p && p.type === 'p' && p.color === side && files.includes(p.square[0])) out.push(p.square);
+    return out;
+  };
+  // Ahead of every pawn of the other side on its file and the files beside it.
+  const passed = (sq: Square, side: Color): boolean => {
+    const f = sq.charCodeAt(0); const r = Number(sq[1]);
+    for (const row of c.board()) for (const p of row) {
+      if (!p || p.type !== 'p' || p.color === side) continue;
+      if (Math.abs(p.square.charCodeAt(0) - f) > 1) continue;
+      const pr = Number(p.square[1]);
+      if (side === 'w' ? pr > r : pr < r) return false;
+    }
+    return true;
+  };
+  for (const side of [student, other(student)]) {
+    for (const { wing, files } of WINGS) {
+      const mine = pawnsOf(side, files);
+      const theirs = pawnsOf(other(side), files);
+      if (mine.length < 2 || theirs.length < 1 || mine.length < theirs.length) continue;
+      const fileSet = new Set(mine.map((s) => s[0]));
+      if (fileSet.size >= theirs.length) continue;
+      const doubled = [...fileSet].find((f) => mine.filter((s) => s[0] === f).length >= 2);
+      if (!doubled) continue;
+      if (mine.some((s) => passed(s, side))) continue;
+      if (harmless && harmless.side === side && harmless.pawns.some((p) => p.square[0] === doubled)) continue;
+      return { side, wing, pawns: [...mine].sort(), doubled, theirs, files: fileSet.size };
+    }
+  }
+  return null;
+}

@@ -243,6 +243,21 @@ const PIECE_WORD: Record<string, string> = {
   p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king',
 };
 
+/** The pieces a fork hits, by what they are, with their owner where English
+ *  puts it ("their queen and rook", "both their rooks"). */
+export function forkTargetWords(targets: ReadonlyArray<{ piece: string }>, own: 'their' | 'your'): string {
+  const byPiece = new Map<string, number>();
+  for (const t of targets) byPiece.set(t.piece, (byPiece.get(t.piece) ?? 0) + 1);
+  const groups = [...byPiece.entries()];
+  const names = groups.map(([p, n], k) => {
+    const w = PIECE_WORD[p];
+    if (n === 1) return k === 0 ? `${own} ${w}` : w;
+    const head = n === 2 ? 'both' : 'all three';
+    return k === 0 ? (n === 2 ? `${head} ${own} ${w}s` : `${head} of ${own} ${w}s`) : `${head} ${w}s`;
+  });
+  return names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
+
 /**
  * The spoken clause, in the app's one perspective (student = "you/your",
  * opponent = "they/their"). `studentSide` is REQUIRED for the same reason the
@@ -257,21 +272,7 @@ export function latentForkClause(fork: LatentFork, studentSide: 'white' | 'black
   // The targets by what they are ("their queen and rook", "both rooks"); their
   // squares ride on the clause and are lit on the board, never read out
   // (David 2026-11-05: "naming a bunch of squares … sounds too robotic").
-  const byPiece = new Map<string, number>();
-  for (const t of fork.targets) byPiece.set(t.piece, (byPiece.get(t.piece) ?? 0) + 1);
-  // The owner goes where English puts it: "their queen and both rooks", "both
-  // their rooks", "all three of your knights" — never "their both rooks"
-  // (learn-mistakes-only bug 10).
-  const groups = [...byPiece.entries()];
-  const owned = (own: 'their' | 'your'): string => {
-    const names = groups.map(([p, n], k) => {
-      const w = PIECE_WORD[p];
-      if (n === 1) return k === 0 ? `${own} ${w}` : w;
-      const head = n === 2 ? 'both' : 'all three';
-      return k === 0 ? (n === 2 ? `${head} ${own} ${w}s` : `${head} of ${own} ${w}s`) : `${head} ${w}s`;
-    });
-    return names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
-  };
+  const owned = (own: 'their' | 'your'): string => forkTargetWords(fork.targets, own);
   return fork.forker === studentSide
     // THE ROUTE IS WITHHELD (OS-10, David's record 2026-10-19, move 27: "your
     // knight has a fork waiting on c7 — via b5, then c7" named his next move).
@@ -279,4 +280,36 @@ export function latentForkClause(fork: LatentFork, studentSide: 'white' | 'black
     // move": the square and the targets are said, the way there is his to find.
     ? `Your knight has a fork waiting on ${fork.square} — it would hit ${owned('their')}. Find the way there.`
     : `Watch ${fork.square} — a knight lands there in ${fork.moves} and forks ${owned('your')}, so take the square away before it arrives.`;
+}
+
+/** THE FORK ALREADY ON THE BOARD (N = 0; games 11–15, 1rcE #123: a knight on
+ *  e5 already hitting both rooks, the forked side to move). The other end of
+ *  this computer's domain: the latent fork is two moves away, the live threat
+ *  lane owns the move that lands it, and this is the fork that STANDS — a
+ *  knight hitting two pieces worth more than it (or the king and one), with
+ *  the forked side to move and unable to win the knight. `landed`: the square
+ *  the move just played landed on (that fork is the threat lane's). */
+export function standingKnightFork(fen: string, landed: string | null): LatentFork | null {
+  let chess: Chess;
+  try { chess = new Chess(fen); } catch { return null; }
+  const them = chess.turn();
+  const me = them === 'w' ? 'b' : 'w';
+  let best: LatentFork | null = null;
+  for (const row of chess.board()) {
+    for (const cell of row) {
+      if (!cell || cell.color !== me || cell.type !== 'n' || cell.square === landed) continue;
+      const hit: Array<{ square: string; piece: string }> = [];
+      for (const s of squaresHitFrom(cell.square)) {
+        const p = chess.get(s as Square);
+        if (p && p.color === them && (VAL[p.type] > VAL.n || p.type === 'k')) hit.push({ square: s, piece: p.type });
+      }
+      if (hit.length < 2) continue;
+      // They cannot simply win the knight back.
+      if (!landingIsSafe(fen, cell.square)) continue;
+      hit.sort((a, b) => (VAL[b.piece] ?? 0) - (VAL[a.piece] ?? 0));
+      const found: LatentFork = { square: cell.square, from: cell.square, moves: 0, targets: hit, forker: me === 'w' ? 'white' : 'black', via: cell.square };
+      if (!best || found.targets.reduce((n, t) => n + (VAL[t.piece] ?? 0), 0) > best.targets.reduce((n, t) => n + (VAL[t.piece] ?? 0), 0)) best = found;
+    }
+  }
+  return best;
 }
