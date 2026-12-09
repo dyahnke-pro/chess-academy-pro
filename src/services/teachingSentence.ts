@@ -6161,6 +6161,25 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `Look at ${l.target}: hit by ${poss(l.owner)} ${PIECE_WORD[l.line.piece]} on ${l.line.square}, guarded by the king alone. A queen landing on ${sqs} would threaten to take there with mate.${safe}`,
       ], k);
     }
+    case 'mate-defence': {
+      // work-b29 (OMpu #160/#161/#167, QJ3Y #46): a mate threat with no answer, or with the queen as the only answer.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dot = (c: 'w' | 'b', san: string): string => `${c === 'b' ? '…' : ''}${san.replace(/[+#]$/, '')}`;
+      const mate = dot(l.owner, l.mate);
+      const def = foe === student ? 'you' : 'they';
+      const core = l.kind === 'unstoppable'
+        ? (l.delays.length ? `${mate} mate is threatened and nothing stops it for long, so the game is over.` : `${mate} mate is threatened and nothing stops it: every answer ${def} have still allows mate, so the game is over.`)
+        : `${mate} mate is threatened, and the only way to stop it is to give up the queen (${orList(l.stops.map((x) => dot(foe, x)))}).`;
+      const delay = l.delays.length ? ` ${orList(l.delays.map((x) => dot(foe, x.move)))} only ${l.delays.length > 1 ? 'delay' : 'delays'} it: ${dot(l.owner, l.delays[0].answer)} and the threat is back.` : '';
+      return l.via ? `After ${dot(l.owner, l.via)}, ${core}${delay}` : `${core[0].toUpperCase()}${core.slice(1)}${delay}`;
+    }
+    case 'blocked-battery': {
+      // work-b29 (OE2p #114/#115/#116): the second attacker on the mate square is blocked by an own piece.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dot = (san: string): string => `${l.owner === 'b' ? '…' : ''}${san}`;
+      const lift = l.leaves.length ? ` ${orList(l.leaves.map(dot))} moves it with check.` : '';
+      return `${Poss(l.owner)} queen on ${l.queen} and ${PIECE_WORD[l.line.piece]} on ${l.line.square} both aim at ${l.target}, which only ${poss(foe)} king guards. ${Poss(l.owner)} ${PIECE_WORD[l.blocker.piece]} on ${l.blocker.square} stands in the ${PIECE_WORD[l.line.piece]}'s way: once it leaves ${l.blocker.square}, ${dot(l.mate.replace(/#$/, ''))} is mate.${lift}`;
+    }
   }
 }
 
