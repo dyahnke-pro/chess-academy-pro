@@ -15,6 +15,7 @@
 //   - the pusher has at least two officers (knight, bishop, rook, queen), and
 //     NONE of them stands on that wing (the three files of it);
 //   - the WHY names the officers and where they stand.
+import { rawFiring } from './firingSwitch';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { andList } from '../utils/andList';
 
@@ -151,6 +152,7 @@ export function deadWingAfter(fenBefore: string, san: string): DeadWing | null {
   try { c = new Chess(fenBefore); const m = c.move(san); if (!m) return null; changed = m.piece === 'p' || !!m.captured; } catch { return null; }
   const now = deadWing(c.fen());
   if (!now) return null;
+  if (rawFiring()) return now;
   const side = now.side;
   const flipped = fenBefore.split(' ');
   flipped[1] = side; flipped[3] = '-';

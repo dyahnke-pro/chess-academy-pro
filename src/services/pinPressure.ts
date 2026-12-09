@@ -20,6 +20,7 @@
 // No such move → null. A pin with nothing to pile on is not this principle.
 //
 // PURE: chess.js + the existing pin detector and SEE. Never decides by prose.
+import { rawFiring } from './firingSwitch';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { detectTactics } from './tacticsDetector';
 import { capturesWinMaterial } from './positionReadingService';
@@ -326,6 +327,7 @@ export function pinStrain(fenBefore: string, san: string): PinnedDuties[] {
     detectTactics(withMover(fenBefore, holder === 'w' ? 'b' : 'w') ?? fenBefore).tactics
       .filter((t) => t.type === 'pin' && t.beneficiary === holder).map((t) => `${t.involvedSquares[0]}${t.involvedSquares[1]}`),
   );
+  if (rawFiring()) return pinnedDuties(after.fen(), holder);
   return pinnedDuties(after.fen(), holder).filter((p) => !before.has(`${p.pinner}${p.pinned}`) && !beforePins.has(`${p.pinner}${p.pinned}`));
 }
 
@@ -407,7 +409,9 @@ export function pinComingAfter(fenBefore: string, san: string): PinComing | null
   try {
     after = new Chess(fenBefore);
     const m = after.move(san);
-    if (!m || m.piece !== 'p') return null;
+    if (!m) return null;
+    if (rawFiring()) return pinComing(after.fen());
+    if (m.piece !== 'p') return null;
     to = m.to;
   } catch { return null; }
   // Cheap first: the pushed pawn must hit an enemy piece (not a pawn or king).

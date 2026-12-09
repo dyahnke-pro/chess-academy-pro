@@ -24,6 +24,7 @@
  * (the student's own finished game) with the locked perspective: the student is
  * "you", the opponent "they".
  */
+import { rawFiring } from './firingSwitch';
 import { introWithGerund, introWithPredicate, type IntroTense } from '../utils/moveIntro';
 import { evalBand } from './evalBand';
 import { openSentence, continueSentence } from '../utils/openSentence';
@@ -191,7 +192,7 @@ export function evalReading(fenAfter: string, povBeforeCp: number | null, povAft
 export function evalReadingEvidence(fenAfter: string, povBeforeCp: number | null, povAfterCp: number, swingCp: number | null, studentWB: 'w' | 'b', lastMove: LastMove | null, lines: readonly InitiativeLine[] | null): { text: string; squares: string[]; proofLines: Array<{ fen: string; sans: string[] }> } | null {
   const swing = swingCp ?? (povBeforeCp != null ? povAfterCp - povBeforeCp : 0);
   const bandChanged = povBeforeCp != null && signedBand(povAfterCp) !== signedBand(povBeforeCp);
-  if (!bandChanged && Math.abs(swing) < 40) return null;
+  if (!rawFiring() && !bandChanged && Math.abs(swing) < 40) return null;
   const read = evalWhy(fenAfter, povAfterCp, studentWB, lastMove, lines);
   if (!read.clauses.length) return null;
   return { text: explainEvalOf(read, povAfterCp), squares: read.squares, proofLines: read.proofLines };

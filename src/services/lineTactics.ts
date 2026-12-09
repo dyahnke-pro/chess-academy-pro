@@ -25,6 +25,7 @@
  * take-back opens a line onto a loose piece of theirs (…a6, axb5: taking back
  * with …axb5 leaves the rook on a8 to Rxa8).
  */
+import { rawFiring } from './firingSwitch';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import type { EngineLine } from './engineLineRead';
 import type { CandidateWhy } from './coachFact';
@@ -692,6 +693,7 @@ function priorShots(i: LineTacticsInput): Set<string> {
  *  `walks-into`) is always this board's news. */
 export function lineTactics(i: LineTacticsInput): LineTactic[] {
   const all = lineTacticsAll(i);
+  if (rawFiring()) return all;
   const before = priorShots(i);
   if (before.size === 0) return all;
   // A read made on the board before the move, with the move (the shot the
@@ -703,7 +705,7 @@ export function lineTactics(i: LineTacticsInput): LineTactic[] {
  *  move (`priorFen`) did not already hold the same pin hit by the same unit. */
 export function newHitPins(fen: string, priorFen: string | null): HitPin[] {
   const now = standingHitPins(fen);
-  if (!priorFen) return now;
+  if (!priorFen || rawFiring()) return now;
   const sig = (p: HitPin): string => `${p.pinner.square}${p.pinned.square}${p.behind.square}${p.hitBy.square}`;
   const was = new Set(standingHitPins(priorFen).map(sig));
   return now.filter((p) => !was.has(sig(p)));

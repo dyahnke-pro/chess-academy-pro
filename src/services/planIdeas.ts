@@ -35,6 +35,7 @@
 //                      pawn can guard any more: a new target.
 // Pure: chess.js.
 import { Chess, type Color, type Move, type Square } from 'chess.js';
+import { rawFiring } from './firingSwitch';
 import { withMover } from '../utils/sideToMove';
 import { type EngineLine, lineScore, playLine, sortedLines } from './engineLineRead';
 import { pawnHook } from './moveInsight';
@@ -477,13 +478,15 @@ function stormSupported(c: Chess, fen: string, side: Color, lines: readonly Engi
   }
   // NEW ON THIS BOARD: the move that reached it castled or moved a king (the
   // wings just became opposite), or pushed a pawn on the storm's files.
-  if (!prior) return null;
-  let pm: Move;
-  try { pm = new Chess(prior.fenBefore).move(prior.san); } catch { return null; }
   const tk = kingOf(c, other(side));
   if (!tk) return null;
-  const stormFile = pm.piece === 'p' && pm.color === side && Math.abs(fileOf(pm.from) - fileOf(tk)) <= 1;
-  if (pm.piece !== 'k' && !stormFile) return null;
+  if (!rawFiring()) {
+    if (!prior) return null;
+    let pm: Move;
+    try { pm = new Chess(prior.fenBefore).move(prior.san); } catch { return null; }
+    const stormFile = pm.piece === 'p' && pm.color === side && Math.abs(fileOf(pm.from) - fileOf(tk)) <= 1;
+    if (pm.piece !== 'k' && !stormFile) return null;
+  }
   const ls = sortedLines(lines, side);
   if (ls.length === 0 || lineScore(ls[0], side) < -100) return null;
   if (c.turn() === side && stormNotWanted(fen, lines, side) !== false) return null;
@@ -523,7 +526,15 @@ function centralCandidates(c: Chess, fen: string, side: Color, kicked: ReadonlyS
  *  move that reached the board kicked one of `side`'s knights, or made a
  *  central jump that was not there before it. */
 function centralSquares(c: Chess, fen: string, side: Color, lines: readonly EngineLine[], prior: { fenBefore: string; san: string } | null): PlanIdea | null {
-  if (lines.length === 0 || !prior) return null;
+  if (lines.length === 0) return null;
+  if (rawFiring()) {
+    // RAW FIRING: every central jump the engine's lines play, new or not.
+    const ls = sortedLines(lines, c.turn());
+    const top = lineScore(ls[0], c.turn());
+    const all = centralCandidates(c, fen, side, new Set()).filter((m) => ls.filter((l) => c.turn() !== side || top - lineScore(l, c.turn()) <= GOOD_CP).some((l) => playLine(fen, l.moves, 4).moves.some((x) => x.color === side && x.from === m.from && x.to === m.to)));
+    return all.length ? { kind: 'central-squares', side, moves: all.map((m) => m.san) } : null;
+  }
+  if (!prior) return null;
   const pb = load(prior.fenBefore);
   if (!pb) return null;
   let pm: Move;
@@ -724,7 +735,27 @@ function developNext(fen: string, side: Color, lines: readonly EngineLine[]): Pl
     }
     if (out.length) return { kind: 'develop-next', side, moves: out };
   }
-  return null;
+  return rawFiring() ? developHome(fen, side) : null;
+}
+
+/** RAW FIRING (`firingSwitch`): the develop plan without the engine-line
+ *  requirement — every legal move of a minor still on its home square that
+ *  lands where no enemy pawn hits it. */
+function developHome(fen: string, side: Color): PlanIdea | null {
+  const c = load(fen);
+  if (!c || !minorsHome(c, side)) return null;
+  const backRank = side === 'w' ? '1' : '8';
+  const them = other(side);
+  const out: string[] = [];
+  for (const m of movesOf(fen, side)) {
+    if ((m.piece !== 'n' && m.piece !== 'b') || m.from[1] !== backRank || m.captured) continue;
+    const t = load(withMover(fen, side) ?? '');
+    if (!t) continue;
+    try { t.move({ from: m.from, to: m.to }); } catch { continue; }
+    if (t.attackers(m.to as Square, them).some((x) => t.get(x)?.type === 'p')) continue;
+    out.push(m.san);
+  }
+  return out.length ? { kind: 'develop-next', side, moves: out } : null;
 }
 
 /** THE DEVELOPING MOVES `planIdeas` says for `side` on `fen` (develop-next,
@@ -1953,6 +1984,8 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
       if (side === toMove) push(stormSlow(c, input.fen, side, input.lines));
       push(developNext(input.fen, side, input.lines));
       push(swing(input.fen, side, input.lines));
+    } else if (rawFiring()) {
+      push(developHome(input.fen, side));
     }
   }
   if (input.lines.length) {
@@ -1977,7 +2010,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   if (input.prior) {
     for (const p of [guard(() => targetGone(input.prior!, input.fen), null), castleSignal(input.prior, input.fen), pawnFreed(input.prior, input.fen), targetShift(input.prior, input.fen)]) if (p) out.push(p);
   }
-  if (!input.prior) return out;
+  if (!input.prior || rawFiring()) return out;
   // What stood before the move: the plans on the board before it, read off its
   // own engine lines (the surface's priorLines). A standing plan that was
   // already there is not new, whichever squares it touches.
