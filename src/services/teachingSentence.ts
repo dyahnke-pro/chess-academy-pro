@@ -3829,7 +3829,14 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       return `${rotateStem([`If ${line}, ${who} win ${what}.`, `${line} wins ${what} for ${c.gainer === student ? 'you' : 'them'}.`], stem)}${verdict}`;
     }
     case 'centre': return `${lead}, ${c.side === student ? 'you have' : 'they have'} two pawns side by side in the centre, on ${c.squares[0]} and ${c.squares[1]}: a strong centre.`;
-    case 'bishop-pair': return `${lead}, ${c.side === student ? 'you keep' : 'they keep'} the bishop pair: ${c.capture} takes the bishop with a knight.`;
+    case 'bishop-pair': {
+      if (c.given) {
+        const own = c.side === student ? 'your' : 'their';
+        const get = c.side === student ? 'you get' : 'they get';
+        return c.doubled ? `${lead}, ${own} pawns are doubled, but ${get} the bishop pair.` : `${lead}, ${get} the bishop pair: ${c.capture} gives a bishop for a knight.`;
+      }
+      return `${lead}, ${c.side === student ? 'you keep' : 'they keep'} the bishop pair: ${c.capture} takes the bishop with a knight.`;
+    }
     case 'stuck': return `${lead}, ${tryUnit(c.unit, student)} is stuck there: it has ${c.safe === 0 ? 'no safe square' : 'only one safe square'} to go to.`;
     case 'double-hit': {
       const targets = c.targets.map((u) => `${u.square}`).join(' and ');

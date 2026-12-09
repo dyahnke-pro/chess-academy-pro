@@ -26,6 +26,7 @@ import type { CandidateWhy } from './coachFact';
 import type { WeighRead } from './weighedMoves';
 import { planIdeas, planIdeaSquares, type PlanIdea } from './planIdeas';
 import { openingAtPosition } from './openingPositions';
+import { recaptureDamage } from './tradeQuality';
 
 export interface TryUnit { piece: PieceSymbol; square: Square; color: Color }
 
@@ -36,7 +37,10 @@ export type TryClaim =
   /** The line gives `side` two centre pawns side by side it did not have. */
   | { kind: 'centre'; side: Color; squares: [Square, Square] }
   /** A knight takes a bishop and `side` keeps the only two bishops. */
-  | { kind: 'bishop-pair'; side: Color; capture: string }
+  /** `given`: a bishop took a knight and a pawn took back — the recapturing
+   *  side gets the pair; `doubled`: that recapture doubles its pawns
+   *  (`tradeQuality.recaptureDamage`, the one damage read). */
+  | { kind: 'bishop-pair'; side: Color; capture: string; given?: boolean; doubled?: boolean }
   /** At the line's end a piece of `unit.color` has no safe square to go. */
   | { kind: 'stuck'; unit: TryUnit; safe: number }
   /** A move of the line hits two units at once; `guard`: the next move of the
@@ -299,10 +303,21 @@ function bishops(b: Chess, c: Color): number { return units(b, c).filter((u) => 
 function bishopPairRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   for (let i = 0; i < w.moves.length; i += 1) {
     const m = w.moves[i];
-    if (m.piece !== 'n' || m.captured !== 'b') continue;
     const after = w.boards[i + 1];
-    if (bishops(after, m.color) === 2 && bishops(after, other(m.color)) === 0) {
+    if (m.piece === 'n' && m.captured === 'b' && bishops(after, m.color) === 2 && bishops(after, other(m.color)) === 0) {
       return { claim: { kind: 'bishop-pair', side: m.color, capture: dotted(m.san, m.color) }, at: i };
+    }
+    // A bishop for a knight, taken back by a pawn: structure against the pair
+    // (Danya weighs exactly this — the pawns get damaged, but the recapturer
+    // gets the bishop pair).
+    const r = w.moves[i + 1];
+    if (m.piece === 'b' && m.captured === 'n' && r && r.piece === 'p' && r.to === m.to) {
+      const end = w.boards[i + 2];
+      const side = r.color;
+      if (bishops(end, side) === 2 && bishops(end, m.color) < 2) {
+        const doubled = recaptureDamage(new Chess(after.fen()), m.to) === 'doubled';
+        return { claim: { kind: 'bishop-pair', side, capture: dotted(m.san, m.color), given: true, doubled }, at: i + 1 };
+      }
     }
   }
   return null;
