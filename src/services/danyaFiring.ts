@@ -333,7 +333,7 @@ export const FIRING: Record<ComputerName, Firing> = {
   defenderInTime: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   tactify: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   seventhRankMate: { family: 'tactical', constraint: 'family-only (its builder states the condition)' },
-  planIdeas: { family: 'positional', constraint: 'family-only (its builder states the condition). Games 26–30 (ending-plan): queens off and the side a piece or more up (three points, more minors), the king step toward the centre is replaced by: the king need not centralise, the extra piece and pawns do the work.' },
+  planIdeas: { family: 'positional', constraint: 'family-only (its builder states the condition). Games 26–30 (ending-plan): queens off and the side a piece or more up (three points, more minors), the king step toward the centre is replaced by: the king need not centralise, the extra piece and pawns do the work. Split majorities (games 26–30): pawns level (six or more a side), both queens on, and split at the c/d files one side has the queenside majority and the other the central one (on distinct files): said once a board, for the queenside side.' },
   lineTactics: {
     family: 'tactical',
     constraint: 'Fires on the move played, the board\'s best line, a weighed try (read on the board before the move) or a board one or two plies inside one of the two best tries. '

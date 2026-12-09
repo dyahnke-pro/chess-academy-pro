@@ -3047,6 +3047,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'recapture-choice': return { ...p, pawn: own(p.pawn), piece: own(p.piece) };
     case 'keep-pressure': return { ...p, first: own(p.first) };
     case 'develop-race': return { ...p, strike: own(p.strike) };
+    case 'split-majorities': return p;
     case 'regain-later': return { ...p, capture: own(p.capture), prep: p.prep.map(own) };
   }
 }
@@ -3218,6 +3219,13 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     }
     case 'best-retreat':
       return `The best move is a retreat: ${p.move} drops ${your} ${PIECE[p.piece] ?? 'piece'} back from ${p.from}.${p.next && p.nextCost !== null ? ` ${p.next}, the next choice, is ${p.nextCost < 25 ? 'close behind' : p.nextCost < 60 ? 'about half a pawn worse' : 'clearly worse'}.` : ''}`;
+    case 'split-majorities': {
+      const n = (x: number): string => NUM[x] ?? String(x);
+      return rotateStem([
+        `The pawns are balanced: ${your} majority is on the queenside, ${n(p.count)} against ${n(p.against)}, and ${their} is in the centre, ${n(p.theirCount)} against ${n(p.theirAgainst)}. Each side's plan grows from its own majority.`,
+        `A balanced structure: ${mine ? 'you have' : 'they have'} the queenside majority (${n(p.count)} against ${n(p.against)}), ${mine ? 'they have' : 'you have'} the central one (${n(p.theirCount)} against ${n(p.theirAgainst)}).`,
+      ], stemKeyOf(`split-maj|${p.side}|${p.count}|${p.theirCount}`));
+    }
     case 'develop-race': {
       const w = p.does.map((d) => stepDoesWords(d, your, their)).filter((x): x is string => !!x);
       const n = (k: number): string => (k === 0 ? 'no moves' : k === 1 ? 'one move' : 'two moves');

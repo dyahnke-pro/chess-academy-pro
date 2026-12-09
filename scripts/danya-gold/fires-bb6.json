@@ -932,5 +932,108 @@
   "claim": "-",
   "status": "excluded",
   "why": "Same board as #235: …Nxe4 is not the engine's choice (…b5 +1.26 is; …Nxe4 drops the knight to Nxe4, +1 piece for White in the reads), so there is no top-engine Ne4 whose follow-up could be found."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#25",
+  "idea": "The minus is delayed development, so the center can come under serious fire.",
+  "fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+  "san": "Nc6",
+  "readFen": "rnbqkb1r/ppp1pppp/1n6/4P3/2PP4/8/PP4PP/RNBQKBNR b KQkq - 0 6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Your knight on b1, knight on g1, bishop on c1 and bishop on f1 are still at home: finishing development is the plan, before anything else."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#28",
+  "idea": "If White develops slowly, the centre could lose all three of its pawns.",
+  "fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+  "san": "Nc6",
+  "readFen": "rnbqkb1r/ppp1pppp/1n6/4P3/2PP4/8/PP4PP/RNBQKBNR b KQkq - 0 6",
+  "student": "w",
+  "computer": "chainBase",
+  "claim": "Their knight on c6 hits d4, the base of your pawn chain. d4 holds e5, and right now it is short of guards."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#52",
+  "idea": "F6 immediately chips away at White's center.",
+  "fen": "r2qk2r/ppp1bppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP2B1PP/R2QK2R b KQkq - 3 10",
+  "san": "f6",
+  "readFen": "r2qk2r/ppp1bppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP2B1PP/R2QK2R b KQkq - 3 10",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…f6 hits your pawn on e5: a pawn break against the chain."
+ },
+ {
+  "video": "KwbAHRLJ1RY",
+  "id": "KwbAHRLJ1RY#75",
+  "idea": "Pushing pawns in front of your own king exposes the king and makes those pawns easier to attack.",
+  "fen": "r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 1 10",
+  "san": "Bh5",
+  "readFen": "r2qk2r/1pp1n1pp/p1pb1p2/4p3/3PP1b1/2P2N1P/PP1N1PP1/R1BQ1RK1 b kq - 0 9",
+  "student": "b",
+  "computer": "-",
+  "claim": "-",
+  "status": "excluded",
+  "why": "About White's h3, played before the only pair: the pawn already stands on h3 on the read board (it is what hit the bishop), and the read is Black's …Bh5."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#120",
+  "idea": "Nd5 would have been perfectly fine too.",
+  "fen": "r2q1rk1/1p2bppp/n7/p2pPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 w - - 0 17",
+  "san": "Nxd5",
+  "readFen": "r2q1rk1/1p2bppp/n7/p2pPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 w - - 0 17",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Nxd5 is the engine's own choice here, and you stay winning."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#152",
+  "idea": "Meekly trading the knights is not the best option here.",
+  "fen": "r2b1k2/1pnB1ppp/8/p2NP3/8/P7/1P3BPP/3R2K1 w - - 3 25",
+  "san": "Nc7",
+  "readFen": "r2b1k2/1p1B1ppp/n7/p2NP3/8/P7/1P3BPP/3R2K1 b - - 2 24",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Nxc7 is playable, a little below Nb6, and you stay winning."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#178",
+  "idea": "Nf3 still gives White an edge.",
+  "fen": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+  "san": "Bf5",
+  "readFen": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+  "student": "w",
+  "computer": "evalReading",
+  "claim": "You're slightly better — your pawns on d4 and e5 give you more space."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#184",
+  "idea": "Nd7 is not particularly common now, and he is unsure of its current evaluation.",
+  "fen": "r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+  "san": "Nxd7",
+  "readFen": "r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+  "student": "w",
+  "computer": "-",
+  "claim": "-",
+  "status": "excluded",
+  "why": "About …Nd7, played before the only pair: the knight already stands on d7 on the read board, and the read is White's Nxd7."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#191",
+  "idea": "After cxd6, the pawn structure is balanced: White gets a queenside majority and Black gets a central majority.",
+  "fen": "rnbqkb1r/pp2pppp/1n1p4/8/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 6",
+  "san": "Nc3",
+  "readFen": "rnbqkb1r/pp2pppp/1n1p4/8/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 6",
+  "student": "w",
+  "computer": "planIdeas",
+  "claim": "A balanced structure: you have the queenside majority (three against two), they have the central one (five against four)."
  }
 ]

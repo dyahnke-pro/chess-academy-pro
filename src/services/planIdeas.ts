@@ -90,6 +90,7 @@ export type PlanIdea =
   | { kind: 'practical-move'; side: Color; move: string; does: StepDoes[]; then: PlanStep | null; best: string; costCp: number }
   | { kind: 'best-retreat'; side: Color; move: string; piece: string; from: string; next: string | null; nextCost: number | null }
   | { kind: 'develop-race'; side: Color; need: number; theirNeed: number; strike: string; does: StepDoes[] }
+  | { kind: 'split-majorities'; side: Color; wing: 'queenside' | 'centre'; count: number; against: number; theirCount: number; theirAgainst: number }
   | { kind: 'recapture-choice'; side: Color; pawn: string; piece: string; square: string; clears: string; users: string[]; costCp: number }
   | { kind: 'keep-pressure'; side: Color; cp: number; quiet: number; first: string }
   | { kind: 'knight-starved'; side: Color; knight: string; takes: Array<{ pawn: string; square: string }> }
@@ -652,6 +653,29 @@ function majorityPush(c: Chess, fen: string, side: Color, sideCp: number | null)
     return { kind: 'majority-push', side, wing: wing === 'q' ? 'queenside' : 'kingside', count: m.length, against: t.length, pawn: cand, support, push: push.san };
   }
   return null;
+}
+
+// ── split-majorities ───────────────────────────────────────────────────────
+/** THE BALANCED STRUCTURE WITH TWO MAJORITIES (his "after cxd6 the structure
+ *  is balanced: White gets a queenside majority, Black a central one"): pawns
+ *  level, both queens on, at least six pawns a side, and split by the a–c and
+ *  d–h files each side has more pawns than the other on one of the two parts.
+ *  Read for the side whose majority is on the queenside, so each board says it
+ *  once. */
+function splitMajorities(c: Chess, side: Color): PlanIdea | null {
+  const them = other(side);
+  const mine = pawns(c, side); const theirs = pawns(c, them);
+  if (mine.length !== theirs.length || mine.length < 6) return null;
+  if (c.findPiece({ type: 'q', color: 'w' }).length === 0 || c.findPiece({ type: 'q', color: 'b' }).length === 0) return null;
+  const q = (ps: string[]): number => ps.filter((p) => fileOf(p) <= 2).length;
+  const mq = q(mine); const tq = q(theirs);
+  if (mq <= tq) return null;
+  const mc = mine.length - mq; const tc = theirs.length - tq;
+  if (tc <= mc) return null;
+  // Real majorities: the extra pawns stand on distinct files.
+  if (new Set(mine.filter((p) => fileOf(p) <= 2).map((p) => p[0])).size <= tq) return null;
+  if (new Set(theirs.filter((p) => fileOf(p) > 2).map((p) => p[0])).size <= mc) return null;
+  return { kind: 'split-majorities', side, wing: 'queenside', count: mq, against: tq, theirCount: tc, theirAgainst: mc };
 }
 
 // ── rooks-centre ───────────────────────────────────────────────────────────
@@ -1971,6 +1995,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     push(chainLever(c, input.fen, side));
     push(pawnGuard(c, input.fen, side, input.lines));
     push(majorityPush(c, input.fen, side, cpFor(side)));
+    push(splitMajorities(c, side));
     push(pawnTarget(c, input.fen, side));
     push(captureTarget(c, input.fen, side));
     push(fianchettoAttack(c, input.fen, side, cpFor(side)));
@@ -2131,6 +2156,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'recapture-choice': return [p.square, p.clears];
     case 'keep-pressure': return sqOf(p.first);
     case 'develop-race': return sqOf(p.strike);
+    case 'split-majorities': return [];
   }
 }
 
@@ -2143,7 +2169,7 @@ const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
   route: 'route', 'pawn-offer': 'choice', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
   'greek-gift-setup': 'attack-king', 'outpost-trade': 'outpost', 'if-kicked': 'attack-king', 'tension-gone': 'tempo', 'move-order': 'order',
-  'line-plan': 'plan', 'cannot-stop': 'prepare', 'target-gone': 'king-safety', 'develop-lag': 'develop', 'ending-plan': 'king-activity', 'clear-queening': 'passed-pawn', 'regain-later': 'win-material', 'knight-starved': 'pressure', 'practical-move': 'choice', 'best-retreat': 'choice', 'recapture-choice': 'choice', 'keep-pressure': 'pressure', 'develop-race': 'tempo',
+  'line-plan': 'plan', 'cannot-stop': 'prepare', 'target-gone': 'king-safety', 'develop-lag': 'develop', 'ending-plan': 'king-activity', 'clear-queening': 'passed-pawn', 'regain-later': 'win-material', 'knight-starved': 'pressure', 'practical-move': 'choice', 'best-retreat': 'choice', 'recapture-choice': 'choice', 'keep-pressure': 'pressure', 'develop-race': 'tempo', 'split-majorities': 'structure',
 };
 export function planIdeaKind(key: string): IdeaKind {
   return PLAN_IDEA_KIND[key.split(':')[1] as PlanIdea['kind']] ?? 'plan';
