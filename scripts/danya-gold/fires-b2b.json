@@ -311,5 +311,71 @@
   "computer": "planIdeas",
   "claim": "Your …a6 hits their bishop on b5, but it can drop back to a4",
   "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#227",
+  "round": "r4",
+  "idea": "If Black plays ...Nf6 on move two, the answer is e5, a typical advance in this kind of Elephant structure.",
+  "fen": "rnbqk2r/p2pbp1p/1p2pnp1/2p5/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 4 7",
+  "san": "e5",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "Your knight on f6 is kicked by e5",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#230",
+  "round": "r4",
+  "idea": "If Black plays ...Nf6 on move two, the answer is e5, a typical advance in this kind of Elephant structure.",
+  "fen": "rnbqk2r/p2pbp1p/1p2pnp1/2p5/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 4 7",
+  "san": "e5",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "Your knight on f6 is kicked by e5",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#321",
+  "round": "r4",
+  "idea": "Queen to c8 and a bishop to h3 are potential ideas here.",
+  "fen": "r2q1rk1/pppbppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/R1BQ1RK1 w - - 3 9",
+  "san": "h3",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "…Qc8 first brings your queen in, so Bxh3 would be met by …Qxh3",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#387",
+  "round": "r4",
+  "idea": "His recommendation is to play c6 and then Bf5, which he will explain later.",
+  "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 1 6",
+  "san": "c6",
+  "student": "b",
+  "computer": "flexibleMove",
+  "claim": "The bishop can still go to f5",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#467",
+  "round": "r4",
+  "idea": "The bishop joins the fight with Bh6.",
+  "fen": "r4rk1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/pQ2RNP1/Pn1N1PBP/B5K1 b - - 2 21",
+  "san": "Bh6",
+  "student": "b",
+  "computer": "purposeIdeas",
+  "claim": "…Bh6 adds a second attacker on their rook on e3",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "AtNlFBWBWPw#123",
+  "round": "r4",
+  "idea": "The knight on c5 keeps the pressure on the weak d5 pawn.",
+  "fen": "rnbq2k1/pp3rbp/6p1/3pn3/P1p5/1NN1BP2/1PPQ2PP/2KR1B1R w - - 0 15",
+  "san": "Nc5",
+  "student": "w",
+  "computer": "buildDeliberation",
+  "claim": "two moves later, you play Nxd5 — you win a pawn",
+  "video": "AtNlFBWBWPw"
  }
 ]
