@@ -602,5 +602,44 @@
   "computer": "pawnBreak",
   "claim": "A pawn break: f5 attacks their pawn on g6. If they take, it opens the f-file for your rooks, toward their king. The pawn on g6 is part of the cover in front of their king on g8. Should you take on g6, they take back with the h-pawn.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "25w0mYsx_Lk",
+  "id": "25w0mYsx_Lk#12",
+  "round": "r4",
+  "idea": "After h6, the bishop has to give up and retreat to h4.",
+  "fen": "r1bq1rk1/ppp1ppb1/2np1npp/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 8",
+  "readFen": "r1bq1rk1/ppp1ppbp/2np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 b - - 7 7",
+  "san": "h6",
+  "student": "w",
+  "computer": "planIdeas",
+  "claim": "A good plan for you: Bh4 drops back, h3 takes g4 from their bishop, then Bg3 heads for h2.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "25w0mYsx_Lk",
+  "id": "25w0mYsx_Lk#44",
+  "round": "r4",
+  "idea": "Qe2 protects the e4 pawn, which is attacked twice and defended once, and it avoids the pin.",
+  "fen": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP2Q1PP/R4RK1 b - - 2 15",
+  "readFen": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 15",
+  "san": "Qe2",
+  "student": "w",
+  "computer": "moveJob",
+  "claim": "You play Qe2 — it adds a second guard to your pawn on e4, which their light-squared bishop attacks.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "25w0mYsx_Lk",
+  "id": "25w0mYsx_Lk#84",
+  "round": "r4",
+  "idea": "Ba6 is the correct move for Black, and it wins back the material while Black stays down.",
+  "fen": "4r1k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP3QPP/4RRK1 b - - 2 23",
+  "readFen": "4r1k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP3QPP/4RRK1 b - - 2 23",
+  "san": "Ba6",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "…Ba6 traps your rook on f1: it is hit where it stands and has no safe square to go to.",
+  "note": "said (spokenOn) on its own board"
  }
 ]
