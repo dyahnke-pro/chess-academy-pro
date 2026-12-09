@@ -2331,8 +2331,10 @@ function threatCheckAnswerLesson(fenBefore: string, san: string, c: Chess): Situ
       if (!e.attackers(x.to as Square, answerer).includes(ch.to as Square)) continue;
       if (e.attackers(ch.to as Square, threatener).length > 0) continue;
       // every answer to the check leaves the unit hit and unguarded
-      const ok = e.moves({ verbose: true }).every((r) => { const f = new Chess(e.fen()); f.move(r.san); const u = f.get(r.to === x.to ? r.to : x.to as Square);
-        return !!u && u.color === threatener && f.attackers(x.to as Square, answerer).length > 0 && f.attackers(x.to as Square, threatener).length === 0; });
+      // every answer to the check leaves the unit there and winnable by the
+      // legal exchange count (a guard that is pinned does not count)
+      const ok = e.moves({ verbose: true }).every((r) => { const f = new Chess(e.fen()); f.move(r.san); const u = f.get(x.to as Square);
+        return !!u && u.color === threatener && legalSeeGainFor(f.fen(), x.to as Square, answerer) > 0; });
       if (!ok) continue;
       return { id: 'threat-check-answer', event: 'if', owner: answerer, threat: x.san, hits: hit, answer: ch.san, unit: x.to as Square };
     }
