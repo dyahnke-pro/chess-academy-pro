@@ -484,5 +484,17 @@
   "computer": "moveAspects",
   "claim": "You go Bxc4, which wins a pawn, and nothing can take back.",
   "note": "read on his analysis line (verified)"
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#180",
+  "idea": "Nd7 is an old move that tries to trade the knights.",
+  "fen": "r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+  "readFen": "rnbqkb1r/ppp1pppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+  "san": "Nd7",
+  "student": "w",
+  "computer": "moveJob",
+  "claim": "They go Nd7, which challenges your knight on e5, offering to trade knights.",
+  "note": "read on his analysis line (verified)"
  }
 ]

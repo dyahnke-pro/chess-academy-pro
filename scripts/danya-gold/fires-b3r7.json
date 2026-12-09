@@ -60,5 +60,17 @@
   "computer": "moveJob",
   "claim": "They play a5 — it adds one guard to their pawn on b4, which your queen attacks.",
   "note": "read on his analysis line (verified)"
+ },
+ {
+  "video": "QJ3YfBMrVls",
+  "id": "QJ3YfBMrVls#105",
+  "idea": "h6 would stop the bishop reaching g5, but he says the bishop's development matters more.",
+  "fen": "r2q1rk1/pp2bppp/2n2n2/2pp3b/8/P1NP1N1P/BPP2PP1/R1BQ1RK1 w - - 1 11",
+  "readFen": "r2q1rk1/pp2bppp/2n2n2/2pp3b/8/P1NP1N1P/BPP2PP1/R1BQ1RK1 w - - 1 11",
+  "san": "Bg5",
+  "student": "w",
+  "computer": "computeMoveFundamentals",
+  "claim": "You play Bg5: it completes your development",
+  "note": "read on his analysis line (verified)"
  }
 ]
