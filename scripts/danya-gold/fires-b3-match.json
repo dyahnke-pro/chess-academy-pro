@@ -797,5 +797,70 @@
   "computer": "moveAspects",
   "claim": "You play Rae8 — it lands a battery.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "3XUh57mV8a8",
+  "id": "3XUh57mV8a8#179",
+  "round": "r4",
+  "idea": "He says White should probably play Bxg4 here.",
+  "fen": "r1bqr1k1/p1p2p2/2pp3p/2b5/4n1p1/2N3B1/PPP1BPPP/R2Q1RK1 w - - 0 14",
+  "readFen": "r1bqr1k1/p1p2p2/2pp3p/2b5/4n1p1/2N3B1/PPP1BPPP/R2Q1RK1 w - - 0 14",
+  "san": "Bxg4",
+  "student": "b",
+  "computer": "habitMoments",
+  "claim": "Bxg4 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#189",
+  "round": "r4",
+  "idea": "White has an extra resource, Nxe5, which comes out of nowhere and is very hard to see.",
+  "fen": "r3kb1r/1bqn1ppp/p4n2/4p3/Ppp1p3/3P1NB1/BPP1NPPP/R2QK2R w KQkq - 0 15",
+  "readFen": "r3kb1r/1bqn1ppp/p4n2/4p3/Ppp1p3/3P1NB1/BPP1NPPP/R2QK2R w KQkq - 0 15",
+  "san": "Nxe5",
+  "student": "b",
+  "computer": "desperadoAt",
+  "claim": "Their knight on f3 is attacked, but instead of simply retreating it takes a pawn first: Nxe5. A piece that has to go spends itself on the way, and the engine rates that about a pawn above any retreat.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#236",
+  "round": "r4",
+  "idea": "After Be4, the push d5 would be completely devastating for Black.",
+  "fen": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/5N2/PP3PPP/RNBQ1RK1 w kq - 3 10",
+  "readFen": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/5N2/PP3PPP/RNBQ1RK1 w kq - 3 10",
+  "san": "d5",
+  "student": "b",
+  "computer": "habitMoments",
+  "claim": "dxc5 is the move that comes first to mind, yet d5 gains about two pawns more. Question each move instead of playing it automatically.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#237",
+  "round": "r4",
+  "idea": "Before pushing d5, White should first drive the knight on b4 away with a3, since that knight may matter later.",
+  "fen": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/5N2/PP3PPP/RNBQ1RK1 w kq - 3 10",
+  "readFen": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/5N2/PP3PPP/RNBQ1RK1 w kq - 3 10",
+  "san": "d5",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "Their plan in the best line: a3 hits your knight on b4, then after …Nxd5, cxd5 takes your knight on d5 and hits your knight on c6.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#252",
+  "round": "r4",
+  "idea": "The real prize is on d6 and f6, and White should keep the eyes focused there.",
+  "fen": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+  "readFen": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnBB2/P4N2/1P3PPP/RN1Q1RK1 b k - 1 14",
+  "san": "d6",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "d6 is one pawn break; f6 was the other choice. Stay flexible as long as you can, and pick the break by what the other side has set up.",
+  "note": "said (spokenOn) on its own board"
  }
 ]
