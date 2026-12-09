@@ -6334,7 +6334,7 @@ export function renderVerdictWord(v: import('./evalWords').VerdictWord, student:
         : `${are(v.favours)} ${up} up: the game is effectively decided.${rest}`;
     }
     case 'dire':
-      return `${v.loser === student ? 'Your' : 'Their'} position is dire whatever ${who(v.loser)} play: even the best try, ${dot(v.bestSan, v.loser)}, leaves ${v.loser === student ? 'you' : 'them'} clearly lost.`;
+      return `${v.loser === student ? 'Your' : 'Their'} position is dire whatever ${who(v.loser)} play: even the best try, ${dot(v.bestSan, v.loser)}, leaves ${v.loser === student ? 'you' : 'them'} ${v.cp <= -300 ? 'clearly lost' : 'clearly worse'}.`;
     case 'recaptures':
       return v.bothWin
         ? `Both recaptures win: ${v.played} and ${v.other} on ${v.square} are within a hair of each other, and neither gives the win away.`
