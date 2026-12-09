@@ -708,5 +708,94 @@
   "computer": "moveJob",
   "claim": "It also attacks their bishop on g5",
   "video": "3XUh57mV8a8"
+ },
+ {
+  "id": "358seoKegqA#29",
+  "round": "r4",
+  "idea": "He has never seen c5 before and calls it a very sensible move.",
+  "fen": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+  "san": "c5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…c5 is about as good as …Bf5",
+  "note": "engine check d18: …c5 4th of top 5, 14cp from the best; bench reads the same (close band); Review also says …c5 hits d4, a pawn break against the chain.",
+  "video": "358seoKegqA"
+ },
+ {
+  "id": "3XUh57mV8a8#37",
+  "round": "r4",
+  "idea": "Re8 is the traditional, old-school move.",
+  "fen": "r1bq1rk1/p1p2pp1/2pp1n1p/2b5/4P2B/2N5/PPP1BPPP/R2Q1RK1 b - - 1 10",
+  "san": "Re8",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Re8 is the engine's own choice here",
+  "video": "3XUh57mV8a8"
+ },
+ {
+  "id": "AtNlFBWBWPw#172",
+  "round": "r4",
+  "idea": "Black's knight check on d3 looks imposing, but it is not intimidating.",
+  "fen": "rn1q2k1/p5bp/1p2r1p1/3Nn3/P1p5/4BP2/1PPQ2PP/2KR1B1R b - - 0 19",
+  "san": "Nd3+",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "…Nd3+ doesn't work: you play Bxd3",
+  "video": "AtNlFBWBWPw"
+ },
+ {
+  "id": "3XUh57mV8a8#163",
+  "round": "r4",
+  "idea": "Kh1 might be a grandmaster-level move; he suggests Bd3 instead.",
+  "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N5/PPP1BPPP/R2Q1RK1 w - - 2 11",
+  "san": "Kh1",
+  "student": "b",
+  "computer": "moveOrder",
+  "claim": "They get the order right: Kh1 before Bg3, because Bg3 at once would have walked into your …Bb4",
+  "video": "3XUh57mV8a8"
+ },
+ {
+  "id": "358seoKegqA#145",
+  "round": "r4",
+  "idea": "The opponent is probably calculating Bxe4.",
+  "fen": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+  "san": "Bxe4",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "The knight taken on e4 was the defender of your pawn on f2, so the capture removes the defender",
+  "video": "358seoKegqA"
+ },
+ {
+  "id": "Dj_hLEdDpAg#223",
+  "round": "r5",
+  "idea": "e6 feels more natural than the alternatives.",
+  "fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+  "san": "e6",
+  "student": "b",
+  "computer": "moveIntent",
+  "claim": "You play …e6 first, to free your knight on g8 for …Ne7",
+  "video": "Dj_hLEdDpAg"
+ },
+ {
+  "id": "3nyxVHwDCTY#209",
+  "round": "r4",
+  "status": "excluded",
+  "idea": "Black's e6 is a clear sign that the opponent is at a loss.",
+  "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "san": "c3",
+  "student": "b",
+  "why": "The engine refutes the claim on the board after 2.c3: …e6 is its 2nd choice, +0.25 against …Nf6 +0.20 (5cp, depth 18), a sound move, not a sign of being at a loss.",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "358seoKegqA#170",
+  "round": "r4",
+  "status": "excluded",
+  "idea": "Black's Qe6 makes him feel like he is just getting crushed.",
+  "fen": "3r2k1/pp4p1/2q4p/4p3/2P5/6PK/PP2Q2P/5R2 b - - 3 30",
+  "san": "e4",
+  "student": "w",
+  "why": "The engine refutes the claim on the board (the move before …Qe6+): …Qe6+ evaluates -0.09 (Black slightly better), against the best …e4 -0.26 (depth 18) — the game is level, White is not getting crushed.",
+  "video": "358seoKegqA"
  }
 ]
