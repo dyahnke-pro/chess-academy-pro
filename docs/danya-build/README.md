@@ -662,7 +662,7 @@ Then the ledger. A builder's "done" is a claim until these four pass.
 - **a wrong board resolved as not his board** — the re-boarding (`danya-reboard-*.json`) proved his claim false on every candidate board, or found no board (a general remark);
 - **a labelled said / remark / not-chess** — a labeller (never the word grader) marked it.
 
-Everything else is OPEN, including: a fire row never seen firing, or computed but not kept by the composer, or not yet checked for that, or said only in part / something else; a "not built" row; a wrong board not yet resolved, or re-boarded (then a build target); an excluded / depth-dependent row the engine check found wrong or unclear; a word-grader "match" or "exact" not yet labelled (the grader is right about 1 in 5); a round with no grade file (every idea in it).
+Everything else is OPEN, including: an exclusion for a reason the locked rules do not allow (taste, judgement, general, advice, not a board fact, with no engine numbers); a fire row never seen firing, or computed but not kept by the composer, or not yet checked for that, or said only in part / something else; a "not built" row; a wrong board not yet resolved, or re-boarded (then a build target); an excluded / depth-dependent row the engine check found wrong or unclear; a word-grader "match" or "exact" not yet labelled (the grader is right about 1 in 5); a round with no grade file (every idea in it).
 
 Checks that keep it honest:
 - **The builder-done stop** (above) on every finished builder.
