@@ -23,6 +23,7 @@ import { MATERIAL_VALUE } from './pieceValues';
 import { settledLeadFor, type LastMove } from './material';
 import { describeStructure } from './boardStructure';
 import { INACCURACY_CP } from './engineConstants';
+import { rookJoinsWhy, renderTradeAheadRookJoins } from './teachingSentence';
 
 const VAL: Readonly<Record<string, number>> = MATERIAL_VALUE;
 const NAME: Record<PieceSymbol, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
@@ -147,6 +148,26 @@ export function recaptureOpensFile(after: Chess, sq: Square): string | null {
     file = f;
   }
   return file;
+}
+
+/** THE RETAKE THAT BRINGS A ROOK INTO THE ATTACK (games 11–15, -FRuD #115:
+ *  Bxf5 trades off an attacker, but …Rxf5 lifts the rook from f8 to f5, next
+ *  to the king). The side to move on `after` takes back on `sq` with a rook,
+ *  its cheapest retaker; its queen is on the board; the rook ends within three
+ *  squares of the other king, no more than two files from it, and nearer than
+ *  it stood. Returns where the rook comes from, or null. */
+export function recaptureRookJoins(after: Chess, sq: Square): Square | null {
+  if (cheapestRetaker(after, sq) !== 'r') return null;
+  const side = after.turn();
+  const board = after.board().flat();
+  if (!board.some((c) => c && c.type === 'q' && c.color === side)) return null;
+  const king = board.find((c) => c && c.type === 'k' && c.color !== side);
+  if (!king) return null;
+  const dist = (a: string, b: string): number => Math.max(Math.abs(a.charCodeAt(0) - b.charCodeAt(0)), Math.abs(Number(a[1]) - Number(b[1])));
+  if (dist(sq, king.square) > 3 || Math.abs(sq.charCodeAt(0) - king.square.charCodeAt(0)) > 2) return null;
+  const from = after.moves({ verbose: true }).filter((m) => m.to === sq && m.captured && m.piece === 'r').map((m) => m.from)
+    .sort((a, b) => dist(b, king.square) - dist(a, king.square))[0];
+  return from && dist(from, king.square) > dist(sq, king.square) ? from : null;
 }
 
 /** The piece the side to move would take back on `sq` with: its least
@@ -279,6 +300,8 @@ export function readTrade(
   if (mv.piece === 'b' && mv.captured === 'n' && bishopCount(board0, enemy) === 2 && cheapestRetaker(new Chess(after.fen()), mv.to) !== 'b') {
     bad.push({ why: `it hands ${you ? 'them' : 'you'} the bishop pair`, key: 'pair-handed', sq: [mv.from] });
   }
+  const joins = recaptureRookJoins(new Chess(after.fen()), mv.to);
+  if (joins) bad.push({ why: rookJoinsWhy(joins, mv.to, you), key: 'rook-joins', sq: [joins, mv.to] });
   const opened = recaptureOpensFile(new Chess(after.fen()), mv.to);
   if (opened) bad.push({ why: `taking back opens the ${opened}-file for ${theirs('rook')}`, key: 'opens-file', sq: [mv.to] });
   const damage = recaptureDamage(new Chess(after.fen()), mv.to);
@@ -345,13 +368,18 @@ export function readTrade(
   // A STRUCTURE TRADED FOR A STRUCTURE IS THE LESSON, said as the weighing
   // (Danya weighs exactly these: doubled pawns against the bishop pair or the
   // file the recapture opens). Any other mix stays silent — not a lesson.
-  const WEIGHED = new Set(['pair-handed', 'pair-given', 'opens-file']);
+  const WEIGHED = new Set(['pair-handed', 'pair-given', 'opens-file', 'rook-joins']);
   // One gain against one handed-over asset is a weighing too ("Bxf6 takes
   // off the knight bearing down on your king, but hands them the bishop pair").
   const gS = good.length === 1 ? good[0] : undefined;
   const bW = bad.length === 1 && WEIGHED.has(bad[0].key) ? bad[0] : undefined;
   if (gS && bW) {
     return { call: 'mixed', text: `${subject} cuts both ways${forWhom}: ${gS.why}, but ${bW.why}.`, squares: [...new Set([...gS.sq, ...bW.sq])], key: `trade:mixed:${gS.key}:${bW.key}`, moverIsStudent, headsMove: true };
+  }
+  // Ahead, the trade helps — but the retake brings their rook in: the count
+  // and the cost said together (-FRuD #115).
+  if (!good.length && bad.length === 1 && bad[0].key === 'rook-joins' && edge0 >= 2 && sound) {
+    return { call: 'mixed', text: renderTradeAheadRookJoins(subject, you, bad[0].why), squares: bad[0].sq, key: 'trade:ahead:rook-joins', moverIsStudent, headsMove: true };
   }
   if (good.length || bad.length) return null; // mixed — not a lesson
   // Neutral pieces: the material count decides who the trade helps.

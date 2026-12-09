@@ -5357,3 +5357,18 @@ export function renderLoadedGuard(t: { mine: boolean; target: string; targetSq: 
     `${hold === 'your' ? 'Your' : 'Their'} ${t.slider} on ${t.sliderSq} sits behind ${hold} pawn on ${t.blocker}, aimed at ${own} ${t.target} on ${t.targetSq}. The ${t.target}'s only guard is the ${t.guard} on ${t.guardSq}, so that ${t.guard} is tied to it.`,
   ], stemKeyOf(t.boardKey));
 }
+
+/** The retake that brings their rook into the attack (`tradeQuality.recaptureRookJoins`),
+ *  as a clause: `you` — the trade is the student's. */
+export function rookJoinsWhy(from: string, to: string, you: boolean): string {
+  return `taking back brings ${you ? 'their' : 'your'} rook from ${from} to ${to}, much closer to ${you ? 'your' : 'their'} king`;
+}
+
+/** A trade made while ahead whose retake brings their rook into the attack:
+ *  the trade helps the count and still costs something. */
+export function renderTradeAheadRookJoins(subject: string, you: boolean, why: string): string {
+  return rotateStem([
+    `${subject} trades pieces while ${you ? "you're" : "they're"} ahead, which helps, but ${why}, so the attack is not over.`,
+    `${subject} trades pieces while ${you ? "you're" : "they're"} ahead. The catch: ${why}.`,
+  ], stemKeyOf(`${subject}|${why}`));
+}
