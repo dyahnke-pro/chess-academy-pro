@@ -29,8 +29,8 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
     rn = jp.split('-')[-1][:-5]
     gp = f'{ROOT}/audit-reports/danya-grade-final-{rn}.json'
     if not os.path.exists(gp): gp = f'{ROOT}/audit-reports/danya-grade-{rn}.json'
-    if not os.path.exists(gp): continue
-    grades = {x['id']: x for x in json.load(open(gp))}
+    # A round with no grade file is NOT skipped: every idea in it is open until graded.
+    grades = {x['id']: x for x in json.load(open(gp))} if os.path.exists(gp) else {}
     labels = {}
     lp = f'{ROOT}/audit-reports/danya-labels-{rn}.json'
     if os.path.exists(lp): labels = {e['id']: e['label'] for e in json.load(open(lp))}
@@ -66,6 +66,7 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
             else: c['said (labelled)'] += 1
         elif g in ('exact', 'match'): c['OPEN (word-graded ' + g + ', not labelled)'] += 1; opn.append(i)
         elif g == 'partial': c['OPEN board (partial, unlabelled)'] += 1; opn.append(i)
+        elif g is None: c['OPEN (not graded)'] += 1; opn.append(i)
         else: c['OPEN board'] += 1; opn.append(i)
     out[rn] = {'counts': dict(c), 'open': opn, 'grade': os.path.basename(gp)}
     tot.update(c)
