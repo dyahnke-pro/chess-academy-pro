@@ -72,5 +72,29 @@
   "computer": "computeMoveFundamentals",
   "claim": "You play Bg5: it completes your development",
   "note": "read on his analysis line (verified)"
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#224",
+  "idea": "Re8 is acceptable, but Black should have followed it with Nf8.",
+  "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+  "readFen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11",
+  "san": "Nf8",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Nf8 is the engine's own choice here, and the game stays about level.",
+  "note": "read on his analysis line (verified)"
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#208",
+  "idea": "Ne3 places the knights nicely.",
+  "fen": "3r1r2/4b1pk/p1p1qn1p/1Pp5/2N1P3/2NP3P/1PP1QPP1/R4RK1 b - - 0 19",
+  "readFen": "3r1r2/4b1pk/p3qn1p/1pp5/2N1P3/2NP3P/1PP1QPP1/R4RK1 w - - 0 20",
+  "san": "Ne3",
+  "student": "b",
+  "computer": "computeMoveFundamentals",
+  "claim": "They play Ne3 — it eyes d5, a square no pawn of yours can cover.",
+  "note": "read on his analysis line (verified)"
  }
 ]
