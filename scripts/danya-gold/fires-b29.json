@@ -169,6 +169,17 @@
  },
  {
   "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#132",
+  "idea": "There will be an idea that uses the pawn on d6 as a decoy.",
+  "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+  "san": "d7",
+  "student": "w",
+  "readFen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+  "computer": "geometryReads",
+  "claim": "First the pawn to d7: once their knight takes on d7, it no longer guards h7"
+ },
+ {
+  "video": "OMpuTbOzyoc",
   "id": "OMpuTbOzyoc#137",
   "idea": "The knight is already lost, so it can ruin White's structure.",
   "fen": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 b - - 0 21",
@@ -242,6 +253,16 @@
   "student": "w",
   "computer": "standingColour",
   "claim": "under no immediate duress"
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#310",
+  "idea": "The reverse logic: distract the knight that controls h7, so it moves to d7.",
+  "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+  "san": "d7",
+  "student": "w",
+  "computer": "geometryReads",
+  "claim": "once their knight takes on d7, it no longer guards h7. Then the pawn to h4 goes after the other guard of h7, the knight on g5"
  },
  {
   "video": "QJ3YfBMrVls",

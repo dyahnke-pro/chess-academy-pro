@@ -1617,6 +1617,16 @@ const LESSON_MOVE_READS: ReadonlyArray<{ idea: IdeaKind; seat: 'opponent' | 'stu
   // The geometry a move leaves (an overload, a line through two pieces), read
   // as Review reads it after either seat's move, on the engine's line after it.
   { idea: 'tactic', seat: 'student', standing: true, read: (fen, i, student) => readBoardAll('tacticGeometry', { fen, me: student, pv: i.reads?.after[0]?.moves ?? [], register: 'live' }) },
+  // The student's own move read as the first move of its own line (OMpu #312:
+  // d7 draws the knight off h7, then h4 goes after the other guard), on the
+  // engine's line after it.
+  { idea: 'tactic', seat: 'student', standing: false, read: (_f, i, student) => {
+    const after = i.reads?.after[0]?.moves ?? [];
+    if (after.length < 2) return [];
+    let uci: string | null = null;
+    try { const c = new Chess(i.fenBefore); if (c.turn() !== student) return []; const m = c.move(i.san); uci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return []; }
+    return readBoardAll('tacticGeometry', { fen: i.fenBefore, me: student, pv: [uci, ...after], register: 'live' });
+  } },
   { idea: 'tactic', seat: 'opponent', standing: true, read: (fen, i, student) => readBoardAll('tacticGeometry', { fen, me: student, pv: i.reads?.after[0]?.moves ?? [], lastOpponentMove: { fenBefore: i.fenBefore, san: i.san }, register: 'live' }) },
 ];
 
