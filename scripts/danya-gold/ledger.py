@@ -45,6 +45,8 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
     blabels = {}
     for bp in glob.glob(f'{ROOT}/audit-reports/danya-board-labels-{rn}*.json'):
         blabels.update({e['id']: e['label'] for e in json.load(open(bp))})
+    for mp in glob.glob(f'{ROOT}/audit-reports/danya-board-labels-match*.json'):
+        blabels.update({e['id']: e['label'] for e in json.load(open(mp)) if e.get('round') == rn})
     c = collections.Counter(); opn = []
     for j in json.load(open(jp)):
         i = j['id']; k = j.get('kind'); g = grades.get(i, {}).get('grade')
