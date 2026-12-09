@@ -10,6 +10,7 @@
 // the other side to move). Null when fewer than two lines agree.
 import { Chess } from 'chess.js';
 import type { AnalysisLine } from '../types';
+import { expectedScore } from './winChance';
 
 export interface NextInEveryLine { mover: 'w' | 'b'; san: string; uci: string; replies: string[]; of: number; soon: boolean }
 
@@ -27,7 +28,13 @@ export function nextInEveryLine(fenBefore: string, san: string, after: readonly 
   let c: Chess; let m;
   try { c = new Chess(fenBefore); m = c.move(san); } catch { return null; }
   const fenAfter = c.fen();
-  const lines = after.filter((l) => (l.moves?.length ?? 0) >= 2);
+  // Out of the opening: development there has its own facts.
+  if (Number(fenBefore.split(' ')[5] ?? 0) <= 12) return null;
+  // Real alternatives only: the lines within a pawn of their best answer.
+  // (in expected score, so two lines of a won game count as one standing).
+  const cpOf = (l: AnalysisLine): number => (l.mate != null ? (l.mate > 0 ? 100_000 : -100_000) : l.evaluation ?? 0);
+  const top = after[0] ? cpOf(after[0]) : 0;
+  const lines = after.filter((l) => (l.moves?.length ?? 0) >= 2 && Math.abs(expectedScore(cpOf(l)) - expectedScore(top)) <= 0.05);
   if (lines.length < 2) return null;
   // The mover's next two moves in each line (plies 1 and 3), with the reply.
   const seen = new Map<string, { replies: Set<string>; soon: number; san: string }>();
@@ -41,6 +48,8 @@ export function nextInEveryLine(fenBefore: string, san: string, after: readonly 
       // Not a recapture of what their reply took, not a check answer forced on the mover.
       const replyTo = l.moves[0].slice(2, 4);
       if (k === 1 && u.slice(2, 4) === replyTo && sans[k].includes('x')) continue;
+      // A plan move, not a capture or a check (those are the tactic's own facts).
+      if (sans[k].includes('x') || (/[+#]/.test(sans[k]) && /^[A-Z]/.test(sans[k]))) continue;
       const e = seen.get(u) ?? { replies: new Set<string>(), soon: 0, san: sans[k] };
       if (!e.replies.has(reply)) { e.replies.add(reply); if (k === 1) e.soon += 1; }
       seen.set(u, e);
