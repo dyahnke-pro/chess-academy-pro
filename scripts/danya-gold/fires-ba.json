@@ -1,0 +1,282 @@
+[
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#14",
+  "idea": "When already a pawn up, there is no need to reinvent the wheel.",
+  "fen": "r1bqkbnr/pppn1ppp/8/3N4/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 5",
+  "san": "Ngf6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "no need for anything fancy"
+ },
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#23",
+  "idea": "Pins are among the most powerful tactical concepts, yet often overestimated.",
+  "fen": "r1b1kb1r/pppn1ppp/5q2/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQkq - 1 7",
+  "san": "Bd6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "pins are often less than they look"
+ },
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#24",
+  "idea": "A pin can often be removed, and then you only lose a tempo.",
+  "fen": "r1b1kb1r/pppn1ppp/5q2/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQkq - 1 7",
+  "san": "Bd6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "castling breaks it"
+ },
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#33",
+  "idea": "Many people struggle in positions like this, even when a pawn up with a great position.",
+  "fen": "r1b2rk1/pppn1ppp/3b1q2/8/3P4/3B1N2/PPP2PPP/R1BQ1RK1 b - - 5 9",
+  "san": "h6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "no need for anything fancy"
+ },
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#42",
+  "idea": "With the queen placed before the bishop, the battery is much less effective.",
+  "fen": "r1b2rk1/pppn1pp1/3b1q1p/8/3P4/3B1N2/PPP2PPP/R1BQ1RK1 w - - 0 10",
+  "san": "c3",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "the queen in front of the bishop"
+ },
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#43",
+  "idea": "Usually the bishop goes in front of the queen, because the queen can then lead and threaten checkmate.",
+  "fen": "r1b2rk1/pppn1pp1/3b1q1p/8/3P4/3B1N2/PPP2PPP/R1BQ1RK1 w - - 0 10",
+  "san": "c3",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "the queen in front of the bishop"
+ },
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#70",
+  "idea": "This shows how effective a battery can be.",
+  "fen": "r1b2rk1/p4pp1/1n1b1q1p/8/2pP4/2P2N2/P1B1QPPP/R1B2RK1 w - - 2 15",
+  "san": "Qe4",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "the queen in front of the bishop"
+ },
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#90",
+  "idea": "Loose pieces drop off, and this rule applies in many positions.",
+  "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P4PPP/R1B2RK1 w - - 0 18",
+  "san": "Bd2",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "loose pieces drop off"
+ },
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#96",
+  "idea": "Converting an advantage works by trades or by attack.",
+  "fen": "2b2rk1/5pp1/1Q1b3p/8/2pP4/3q1N2/P2B1PPP/R4RK1 b - - 0 19",
+  "san": "Ba3",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "convert by trading pieces or by attack"
+ },
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#101",
+  "idea": "When far ahead, giving up a pawn for something important is fine.",
+  "fen": "2b2rk1/5pp1/7p/8/1QpP4/3q1N2/P4PPP/R4RK1 b - - 0 21",
+  "san": "Bg4",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "a pawn given back is fine"
+ },
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#105",
+  "idea": "Giving up a pawn can be worthwhile when far ahead in material.",
+  "fen": "5rk1/5pp1/7p/8/1QpP2b1/3q1N2/P4PPP/R4RK1 w - - 1 22",
+  "san": "Ne5",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "a pawn given back is fine"
+ },
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#106",
+  "idea": "Restoring material balance is not the goal when you are winning.",
+  "fen": "5rk1/5pp1/7p/8/1QpP2b1/3q1N2/P4PPP/R4RK1 w - - 1 22",
+  "san": "Ne5",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "a pawn given back is fine"
+ },
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#108",
+  "idea": "When far ahead, keeping every inch of your kingdom is an obsession.",
+  "fen": "5rk1/5pp1/4b2p/8/1QpP4/3N4/P4PPP/R4RK1 b - - 0 23",
+  "san": "cxd3",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "no need to hold every pawn"
+ },
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#131",
+  "idea": "A threat of checkmate lets you ignore other things for a moment.",
+  "fen": "r1b2rk1/p2n1pp1/3b1q1p/1p6/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 w - - 0 13",
+  "san": "Qd3",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "a mate threat has to be answered first"
+ },
+ {
+  "video": "8O4UG9NtUoM",
+  "id": "8O4UG9NtUoM#153",
+  "idea": "When up a rook, trading pieces is easier than taking more risks.",
+  "fen": "5rk1/5pp1/7p/1Q3b2/3P4/3p4/P4PPP/R4RK1 w - - 2 25",
+  "san": "Qxf5",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "convert by trading pieces or by attack"
+ },
+ {
+  "video": "91lZ8sfu-XU",
+  "id": "91lZ8sfu-XU#31",
+  "idea": "In queen's pawn game openings he does not like blocking the c-pawn.",
+  "fen": "rn2kb1r/pppq1ppp/5n2/3p1p2/3P4/2PQP3/PP3PPP/RNB1K1NR w KQkq - 2 7",
+  "san": "Nf3",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "keep the c-pawn free"
+ },
+ {
+  "video": "91lZ8sfu-XU",
+  "id": "91lZ8sfu-XU#45",
+  "idea": "Opening up a clamped centre goes against the plan, since it gives the opponent more room to breathe.",
+  "fen": "rn3rk1/pppq1ppp/3b1n2/3p1p2/3P4/2PQPN2/PP3PPP/RNB2RK1 w - - 6 9",
+  "san": "b3",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "the centre is locked"
+ },
+ {
+  "video": "91lZ8sfu-XU",
+  "id": "91lZ8sfu-XU#56",
+  "idea": "The position is closed, so Black does not need to develop all pieces at once.",
+  "fen": "rn2r1k1/pppq1ppp/3b1n2/3p1p2/3P4/1PPQPN2/P2N1PPP/R1B2RK1 b - - 2 10",
+  "san": "Ne4",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "the centre is locked"
+ },
+ {
+  "video": "91lZ8sfu-XU",
+  "id": "91lZ8sfu-XU#125",
+  "idea": "White has to open the position as quickly as possible.",
+  "fen": "rn2kb1r/pppq1ppp/5n2/3p1p2/3P4/2PQPN2/PP3PPP/RNB1K2R b KQkq - 3 7",
+  "san": "Bd6",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "comes from a pawn break"
+ },
+ {
+  "video": "91lZ8sfu-XU",
+  "id": "91lZ8sfu-XU#144",
+  "idea": "White has to open things up rather than bring pieces into the centre slowly.",
+  "fen": "rn2r1k1/pppq1ppp/3b4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/R4RK1 b - - 4 11",
+  "san": "c6",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "comes from a pawn break"
+ },
+ {
+  "video": "D7sbbap9lIc",
+  "id": "D7sbbap9lIc#24",
+  "idea": "An open board suits the two bishops.",
+  "fen": "r1bqk2r/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R b KQkq - 0 7",
+  "san": "O-O",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "an open board suits the two bishops"
+ },
+ {
+  "video": "D7sbbap9lIc",
+  "id": "D7sbbap9lIc#121",
+  "idea": "He is keen to wrap the game up now.",
+  "fen": "6nk/p1Q2pp1/7r/1N6/8/3P4/PP1K3P/8 b - - 0 33",
+  "san": "a6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "convert by trading pieces or by attack"
+ },
+ {
+  "video": "D7sbbap9lIc",
+  "id": "D7sbbap9lIc#122",
+  "idea": "Once the win is in sight, you stop worrying about a few pawns and go straight for the win.",
+  "fen": "6nk/2Q2pp1/p2N4/8/8/3P4/PP1K3r/8 w - - 0 35",
+  "san": "Kc3",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "a pawn given back is fine"
+ },
+ {
+  "video": "D7sbbap9lIc",
+  "id": "D7sbbap9lIc#125",
+  "idea": "The game has dragged on, so he is looking for the cleanest way to convert the advantage.",
+  "fen": "6n1/2Q3pk/p7/6N1/8/2KP4/PP3r2/8 b - - 2 37",
+  "san": "Kh8",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "convert by trading pieces or by attack"
+ },
+ {
+  "video": "DqBi8Zt412s",
+  "id": "DqBi8Zt412s#31",
+  "idea": "Breaking the develop-quickly rule can be right to exploit a temporary flaw.",
+  "fen": "r1bqk1nr/pppp1ppp/8/4n3/1b2P3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 5",
+  "san": "Qd4",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "breaking the develop-first rule"
+ },
+ {
+  "video": "DqBi8Zt412s",
+  "id": "DqBi8Zt412s#51",
+  "idea": "Moving the king in the opening is generally unthinkable.",
+  "fen": "r1b1k1nr/ppppqpQp/6n1/8/1b2PP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 7",
+  "san": "Qxe4+",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "a king move is played with a heavy heart"
+ },
+ {
+  "video": "DqBi8Zt412s",
+  "id": "DqBi8Zt412s#158",
+  "idea": "The better you get, the more you must break principles for concrete play.",
+  "fen": "r1b1k1nr/ppppqpQp/6n1/8/1b2PP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 7",
+  "san": "Qxe4+",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "only for a concrete reason"
+ },
+ {
+  "video": "DqBi8Zt412s",
+  "id": "DqBi8Zt412s#180",
+  "idea": "Keep nothing on the e-file except a rook.",
+  "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+  "san": "Kd1",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "would stay pinned on the e-file"
+ }
+]

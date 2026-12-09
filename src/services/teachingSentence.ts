@@ -4906,15 +4906,15 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
     case 'battery-order': {
       const b = `${poss(l.owner)} bishop on ${l.bishop}`; const q = `${poss(l.owner)} queen on ${l.queen}`;
       if (l.order === 'queen-front') return rotateStem([
-        `${Poss(l.owner)} queen on ${l.queen} leads and ${b} backs it toward ${l.aim}: the queen in front of the bishop is the strong order, because the queen is the piece that lands with mate.`,
+        `${Poss(l.owner)} queen on ${l.queen} leads and ${b} backs it toward ${l.aim}: the queen in front of the bishop is the strong order, because the queen is the piece that lands there.`,
         `The queen in front of the bishop: ${q} points at ${l.aim} with ${b} behind it, so the queen can land there backed by the bishop.`,
       ], k);
       if (l.order === 'bishop-front') return rotateStem([
         `${Poss(l.owner)} bishop on ${l.bishop} stands in front of the queen on ${l.queen} toward ${l.aim}, so only the bishop reaches it: the queen in front of the bishop is the stronger battery.`,
-        `With ${b} in front of ${q}, the battery aimed at ${l.aim} is weaker: the queen in front of the bishop is the order that threatens mate.`,
+        `With ${b} in front of ${q}, the battery aimed at ${l.aim} is weaker: the queen in front of the bishop is the stronger order.`,
       ], k);
       return rotateStem([
-        `${Poss(l.owner)} bishop on ${l.bishop} aims at ${l.aim}. A queen tucked behind it on ${l.queen} makes the weaker battery: the queen in front of the bishop is the order that threatens mate.`,
+        `${Poss(l.owner)} bishop on ${l.bishop} aims at ${l.aim}. A queen tucked behind it on ${l.queen} makes the weaker battery: the queen in front of the bishop is the stronger order.`,
         `${b[0].toUpperCase()}${b.slice(1)} eyes ${l.aim}, but the queen joining behind it on ${l.queen} only backs the bishop up: the queen in front of the bishop is what makes the battery bite.`,
       ], k);
     }

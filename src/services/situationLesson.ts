@@ -140,10 +140,20 @@ function mateLesson(c: Chess, mover: Color): SituationLesson | null {
   const at = c.get(by.from as Square);
   if (!at) return null;
   const mateOn = [...new Set(t.moves.filter((m) => m.from === by.from).map((m) => m.to as Square))];
-  const bat = detectTactics(c.fen()).tactics.find((x) => x.type === 'battery' && x.beneficiary === mover && x.involvedSquares.slice(0, 2).includes(by.from));
-  const backSq = bat ? (bat.involvedSquares.slice(0, 2).find((s) => s !== by.from) as Square | undefined) : undefined;
-  const back = backSq ? c.get(backSq) : null;
-  return { id: 'mate-threat-first', attacker: mover, piece: { square: by.from as Square, piece: at.type }, mateOn, backer: back && backSq ? { square: backSq, piece: back.type } : null };
+  // the piece behind it on the same line, backing the mate square
+  let backer: PieceAt | null = null;
+  const line = lineKind(by.from, by.to);
+  if (line) {
+    const df = Math.sign(fileOf(by.to) - fileOf(by.from)); const dr = Math.sign(rankOf(by.to) - rankOf(by.from));
+    for (let f = fileOf(by.from) - df, r = rankOf(by.from) - dr, s = squareOf(f, r); s; f -= df, r -= dr, s = squareOf(f, r)) {
+      const p = c.get(s);
+      if (!p) continue;
+      const slides = line === 'diagonal' ? p.type === 'b' || p.type === 'q' : p.type === 'r' || p.type === 'q';
+      if (p.color === mover && slides) backer = { square: s, piece: p.type };
+      break;
+    }
+  }
+  return { id: 'mate-threat-first', attacker: mover, piece: { square: by.from as Square, piece: at.type }, mateOn, backer };
 }
 
 const DIAGS: Array<[number, number]> = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
@@ -199,7 +209,7 @@ const PINS = (fen: string): Array<{ side: Color; sq: [Square, Square, Square] }>
 
 /** Does the pinned side have a move (not moving the pinned piece) after which
  *  the pin is gone: castling, the back piece stepping off, a block. */
-function pinBreak(fen: string, owner: Color, pin: [Square, Square, Square]): { how: 'castle' | 'step-off' | 'block'; via: Square } | null {
+function pinBreak(fen: string, owner: Color, pin: [Square, Square, Square], toKing: boolean): { how: 'castle' | 'step-off' | 'block'; via: Square } | null {
   const asOwner = sideToMoveAs(fen, owner);
   if (!asOwner) return null;
   const c = new Chess(asOwner);
@@ -208,7 +218,7 @@ function pinBreak(fen: string, owner: Color, pin: [Square, Square, Square]): { h
     const [a, , b] = pin; const df = Math.sign(fileOf(b) - fileOf(a)); const dr = Math.sign(rankOf(b) - rankOf(a));
     for (let f = fileOf(a) + df, r = rankOf(a) + dr, s = squareOf(f, r); s && s !== b; f += df, r += dr, s = squareOf(f, r)) if (s !== pin[1]) between.add(s);
   }
-  const tries = c.moves({ verbose: true }).filter((m) => m.from !== pin[1] && !m.captured && (m.san.startsWith('O-O') || m.from === pin[2] || between.has(m.to)));
+  const tries = c.moves({ verbose: true }).filter((m) => m.from !== pin[1] && !m.captured && (m.san.startsWith('O-O') || (m.from === pin[2] && !toKing) || between.has(m.to)));
   const order = (m: { san: string; from: string }): number => (m.san.startsWith('O-O') ? 0 : m.from === pin[2] ? 1 : 2);
   for (const m of tries.sort((x, y) => order(x) - order(y))) {
     const n = new Chess(asOwner); n.move(m.san);
@@ -221,9 +231,14 @@ function pinBreak(fen: string, owner: Color, pin: [Square, Square, Square]): { h
 function pinLesson(c: Chess): SituationLesson | null {
   const fen = c.fen();
   const make = (side: Color, sq: [Square, Square, Square], threat: boolean, on: Chess): SituationLesson | null => {
-    const br = pinBreak(on.fen(), other(side), sq);
     const [a, b, k] = sq.map((s) => on.get(s));
-    if (!br || !a || !b || !k) return null;
+    if (!a || !b || !k) return null;
+    // a pin worth breaking: a piece (not a pawn), no dearer than its pinner,
+    // and guarded (an unguarded pinned piece is simply lost)
+    if (b.type === 'p' || MATERIAL_VALUE[b.type] > MATERIAL_VALUE[a.type]) return null;
+    if (on.attackers(sq[1], b.color).length === 0) return null;
+    const br = pinBreak(on.fen(), other(side), sq, k.type === 'k');
+    if (!br) return null;
     return { id: 'pin-breakable', pinnerSide: side, pinner: { square: sq[0], piece: a.type }, pinned: { square: sq[1], piece: b.type }, behind: { square: sq[2], piece: k.type }, how: br.how, threat, via: br.via };
   };
   for (const p of PINS(fen)) { const l = make(p.side, p.sq, false, c); if (l) return l; }
@@ -303,6 +318,13 @@ function centreLesson(c: Chess): SituationLesson | null {
       const w = `${file}${r}` as Square; const b = `${file}${r + 1}` as Square;
       const pw = c.get(w); const pb = c.get(b);
       if (!(pw && pw.type === 'p' && pw.color === 'w' && pb && pb.type === 'p' && pb.color === 'b')) continue;
+      // an e-file pair is a closed centre only with a d-pawn advanced and
+      // blocked (a chain); e4 against e5 with the d-pawns home is an open game
+      if (file === 'e') {
+        const chain = (['w', 'b'] as const).some((col) => pieces(c, col).some((p) => p.piece === 'p' && p.square[0] === 'd'
+          && (col === 'w' ? rankOf(p.square) >= 3 : rankOf(p.square) <= 4) && !!c.get(squareOf(3, rankOf(p.square) + (col === 'w' ? 1 : -1)) as Square)));
+        if (!chain) continue;
+      }
       // no pawn capture between the centre pawns (c–f files) is on the board
       const pawnTakes = (color: Color): boolean => { const a = sideToMoveAs(c.fen(), color); return !!a && new Chess(a).moves({ verbose: true }).some((m) => m.piece === 'p' && !!m.captured && 'cdef'.includes(m.to[0]) && 'cdef'.includes(m.from[0])); };
       if (pawnTakes('w') || pawnTakes('b')) continue;
@@ -337,11 +359,11 @@ function earlyQueenLesson(fenBefore: string, san: string, c: Chess): SituationLe
   if (Number(fenBefore.split(' ')[5] ?? 99) > 10) return null;
   const home = pieces(c, m.color).filter((p) => (p.piece === 'n' || p.piece === 'b') && MINOR_HOME[m.color].includes(p.square));
   if (home.length < 2) return null;
-  const t = detectTactics(c.fen()).tactics.find((x) => (x.type === 'fork' || x.type === 'pin') && x.beneficiary === m.color && x.involvedSquares[0] === m.to);
+  const t = detectTactics(c.fen()).tactics.find((x) => x.type === 'fork' && x.beneficiary === m.color && x.involvedSquares[0] === m.to);
   if (!t) return null;
   const targets = t.involvedSquares.slice(1).map((s) => ({ square: s as Square, piece: c.get(s as Square)?.type ?? 'p' })).filter((p) => p.piece !== 'p');
   if (!targets.length) return null;
-  return { id: 'early-queen-tactic', owner: m.color, queen: m.to as Square, home, targets, motif: t.type === 'fork' ? 'fork' : 'pin' };
+  return { id: 'early-queen-tactic', owner: m.color, queen: m.to as Square, home, targets, motif: 'fork' };
 }
 
 /** Every lesson the board after `san` teaches, in table order. */
