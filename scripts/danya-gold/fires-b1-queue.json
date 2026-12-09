@@ -629,5 +629,51 @@
   "computer": "pawnCentre",
   "claim": "Your d- and e-pawns hold the centre",
   "note": "Board-none queue (evaluation): read on its pair r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9 / e6."
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#97",
+  "idea": "The opponent has concrete problems to deal with.",
+  "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+  "san": "e5",
+  "student": "w",
+  "computer": "purposeIdeas",
+  "claim": "e5 makes two threats at once: Qxh6 and exf6",
+  "note": "Board-none queue (evaluation): read on its pair 2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16 / e5."
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#104",
+  "idea": "Black is not going to go quietly.",
+  "fen": "2rqr1k1/1b1nbp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 17",
+  "san": "Ndf8",
+  "student": "w",
+  "computer": "purposeIdeas",
+  "claim": "…Ndf8 makes two threats at once: Bxf3 and dxe5",
+  "note": "Board-none queue (evaluation): read on its pair 2rqr1k1/1b1nbp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 17 / Ndf8."
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#118",
+  "idea": "The whole idea is Qxd6, taking with the queen.",
+  "fen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+  "san": "Qxd6",
+  "student": "w",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "excluded",
+  "why": "refuted by the engine on its board (2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b, Black to move), depth 18: …Qxd6 is mate for White (pv 20.Bxh7+ Nxh7 21.Qxh7+ Kf8 22.Qxf7#); Black's best is …Nxg5 (+4.59)"
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#114",
+  "idea": "White takes on g5 for a very beautiful reason.",
+  "fen": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+  "san": "exd6",
+  "student": "w",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "board-doubt",
+  "why": "off-board: the capture on g5 is not on its pair board (2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w), whose move is exd6; Nxg5 comes a move later"
  }
 ]
