@@ -5875,7 +5875,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       ], k) + rotateStem([
         // lessons-none-r7 (QJ3Y #47): the preparation is slow, the blow is fast.
         ' Prepare slowly, then attack fast: once the pieces are placed, the attack almost plays itself.',
-        ' The build-up can be slow; the attack itself should be fast, and good preparation is what makes it easy.',
+        ' The build-up can be slow: prepare slowly, attack fast, and good preparation is what makes the attack easy.',
       ], k + 1);
     }
     // ── games 31–34 principles (lessons-none-r7, Builder A) ──
@@ -5885,7 +5885,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       if (l.event === 'kept') {
         return rotateStem([
           `${pc[0].toUpperCase()}${pc.slice(1)} comes out before the bishops: knights before bishops is the classical order, because a knight's best square is clear early and a bishop's often is not.`,
-          `Knight first, bishops later: that is the classical development order, and ${pc} follows it. Where the bishops belong becomes clearer once the centre settles.`,
+          `Knights before bishops is the classical development order, and ${pc} follows it. Where the bishops belong becomes clearer once the centre settles.`,
         ], k);
       }
       return rotateStem([
@@ -5895,16 +5895,18 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
     }
     case 'queen-support': {
       // QJ3Y #38/#85/#87: the queen in a supporting role, working from afar.
+      const rel = (sq: string): number => (l.owner === 'w' ? Number(sq[1]) : 9 - Number(sq[1]));
+      const back = rel(l.from) > rel(l.queen) ? 'steps back to' : 'settles on';
       return rotateStem([
-        `${Poss(l.owner)} queen steps back to ${l.queen}: a queen is often best in a supporting role, working from a distance behind its pieces and kept for the big tasks.`,
-        `From ${l.queen}, ${poss(l.owner)} queen backs the pieces up from far away. The queen often does most in the shadows, saved for the biggest jobs rather than leading the charge.`,
+        `${Poss(l.owner)} queen ${back} ${l.queen}: a queen is often best in a supporting role, working from a distance behind its pieces and kept for the big tasks.`,
+        `From ${l.queen}, ${poss(l.owner)} queen backs the pieces up from a distance, in a supporting role. The queen often does most in the shadows, saved for the biggest jobs rather than leading the charge.`,
       ], k);
     }
     case 'queen-defender': {
       // OMpu #323: a queen is a poor defender.
       const foe = l.owner === 'w' ? 'b' : 'w';
       return rotateStem([
-        `${Poss(l.owner)} queen on ${l.queen} is the only guard of ${l.square}, which ${poss(foe)} queen on ${l.hitBy} hits: a queen makes a poor defender, because it is easy to distract or trade off.`,
+        `${Poss(l.owner)} queen on ${l.queen} is the only guard of ${l.square}, which ${poss(foe)} queen on ${l.hitBy} hits: a queen is a poor defender, because it is easy to distract or trade off.`,
         `Only ${poss(l.owner)} queen on ${l.queen} holds ${l.square} against ${poss(foe)} queen on ${l.hitBy}. A queen is a poor defender: chase it or offer a trade and the square falls.`,
       ], k);
     }
@@ -5915,20 +5917,20 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const g = l.attackers[0];
       return rotateStem([
         `${pc[0].toUpperCase()}${pc.slice(1)} takes on ${poss(foe)} ${PIECE_WORD[g.piece]} on ${g.square}, a guard of the king on ${l.king}: an attack goes in order, guards first, rather than throwing pieces at the king at random.`,
-        `Attack in order: ${pc} goes after the ${PIECE_WORD[g.piece]} on ${g.square} that guards ${poss(foe)} king on ${l.king}. Pieces thrown at a king one by one at random do not break it; a planned attack does.`,
+        `Attack in order, guards first: ${pc} goes after the ${PIECE_WORD[g.piece]} on ${g.square} that guards ${poss(foe)} king on ${l.king}. Pieces thrown at a king one by one at random do not break it; a planned attack does.`,
       ], k);
     }
     case 'break-choice': {
       // QVw8 #13/#123/#249/#250: keep the choice of break open; play by their setup.
       if (l.event === 'kept') {
         return rotateStem([
-          `${l.played} is one pawn break; ${andList([...l.breaks])} ${l.breaks.length === 1 ? 'was' : 'were'} the other choice. Keep that flexibility as long as you can, and pick the break by what the other side has set up.`,
+          `${l.played} is one pawn break; ${andList([...l.breaks])} ${l.breaks.length === 1 ? 'was' : 'were'} the other choice. Stay flexible as long as you can, and pick the break by what the other side has set up.`,
           `${l.played} picks one break out of several (${andList([...l.breaks])} too): which break to play depends on the other side's setup, so stay flexible until it is clear.`,
         ], k);
       }
       return rotateStem([
         `${Poss(l.owner)} pawn breaks are all still there: ${andList([...l.breaks])}. Stay flexible about which one to play, and choose it by the other side's setup.`,
-        `Several breaks are open to ${poss(l.owner)} side (${andList([...l.breaks])}): keep the choice open and let the other side's setup decide it.`,
+        `Several breaks are open to ${poss(l.owner)} side (${andList([...l.breaks])}): stay flexible and let the other side's setup decide which.`,
       ], k);
     }
     case 'flank-pawns-early': {
@@ -5959,13 +5961,13 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const pawn = `${poss(l.owner)} pawn on ${l.from}`;
       if (l.event === 'kept') {
         return rotateStem([
-          `The d-pawn goes on from ${l.from} to ${l.to} after all: many players think a quiet ${l.from} rules out ${l.to} for good, but it only waits for the right moment, and the right moment depends on what the other side has done.`,
+          `The d-pawn goes on from ${l.from} to ${l.to} after all: a quiet ${l.from} does not rule out ${l.to}, whatever many players think. It only waits for the right moment, and the right moment depends on what the other side has done.`,
           `${l.to} comes a move later than it could have: a ${l.from} setup does not rule out ${l.to}, it keeps it in reserve, and the other side's setup decides when to play it.`,
         ], k);
       }
       return rotateStem([
-        `${pawn[0].toUpperCase()}${pawn.slice(1)}, behind the pawn on ${l.ePawn}, does not rule out ${l.to} later: many players wrongly think it does. Stay flexible and play it when the other side's setup asks for it.`,
-        `A pawn on ${l.from} next to ${l.ePawn} still keeps ${l.to} in reserve: it is a flexible setup, not a promise. When the moment comes, the pawn can still go on.`,
+        `${pawn[0].toUpperCase()}${pawn.slice(1)}, next to the pawn on ${l.ePawn}, does not rule out ${l.to} later: many players wrongly think it does. Stay flexible and play it when the other side's setup asks for it.`,
+        `A pawn on ${l.from} next to ${l.ePawn} does not rule out ${l.to}: it keeps it in reserve, a flexible setup, not a promise. When the moment comes, the pawn can still go on.`,
       ], k);
     }
     case 'danger-sources': {
@@ -5973,8 +5975,8 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const foe = l.owner === 'w' ? 'b' : 'w';
       const who = named(foe, l.attackers);
       return rotateStem([
-        `Before choosing a move, find where the danger comes from: ${who} all bear on the squares around ${poss(l.owner)} king on ${l.king}.`,
-        `First identify the sources of danger around ${poss(l.owner)} king on ${l.king}: ${who}. Only then pick the move.`,
+        `Before choosing a move, find where the danger comes from: ${who} ${l.attackers.length === 2 ? 'both' : 'all'} bear on the squares around ${poss(l.owner)} king on ${l.king}.`,
+        `First work out where the danger comes from around ${poss(l.owner)} king on ${l.king}: ${who}. Only then pick the move.`,
       ], k);
     }
     case 'square-behind-push': {
