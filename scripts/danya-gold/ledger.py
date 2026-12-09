@@ -91,7 +91,7 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
             inc(st); continue
         if k in LESSON:
             lab = labels.get(i)
-            if lab == 'remark': inc('remark')
+            if lab == 'remark': inc('set aside (remark)')
             elif lab and lab != 'none': inc('said')
             elif lab == 'none': inc('OPEN lesson'); opn.append(i)
             else: inc('OPEN lesson (unlabelled)'); opn.append(i)
