@@ -214,16 +214,6 @@
  },
  {
   "video": "OMpuTbOzyoc",
-  "id": "OMpuTbOzyoc#225",
-  "idea": "White is just totally crushing here.",
-  "fen": "r2qkb1r/1b2pppp/p1np1n2/8/Qp1PP3/2NB1N2/PP3PPP/R1B2RK1 w kq - 2 10",
-  "san": "d5",
-  "student": "w",
-  "computer": "evalWords",
-  "claim": "You are totally crushing here"
- },
- {
-  "video": "OMpuTbOzyoc",
   "id": "OMpuTbOzyoc#233",
   "idea": "White's position is under no immediate duress.",
   "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQR1K1 b kq - 1 10",
@@ -308,16 +298,6 @@
   "student": "w",
   "computer": "situationLesson",
   "claim": "the last defender around your king on f3"
- },
- {
-  "video": "QJ3YfBMrVls",
-  "id": "QJ3YfBMrVls#124",
-  "idea": "This is the main-line Italian, where most players reach the Fried Liver.",
-  "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
-  "san": "b5",
-  "student": "w",
-  "computer": "knownSlip",
-  "claim": "steers clear of the Fried Liver Attack, the line many players reach here"
  },
  {
   "video": "QJ3YfBMrVls",
