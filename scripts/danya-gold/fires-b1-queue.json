@@ -252,5 +252,39 @@
   "computer": "pawnBreak",
   "claim": "…c5 attacks their pawn on d4 in the centre",
   "note": "Board-none queue (plan): read on its pair rn1qk2r/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 b kq - 3 7 / c5."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#33",
+  "idea": "Taking on h3 or taking on f6 is rejected as making no sense.",
+  "fen": "2kr3r/pppq1p1p/2np1p2/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 2 11",
+  "san": "Bxh3",
+  "student": "w",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "excluded",
+  "why": "refuted by the engine on its board (2kr3r/pppq1p1p/2np1p2/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w, White to move), depth 18: Bxh3 is the engine's first choice (+2.38; played +2.32, pv 11...Qxh3 12.c3) and Nxf6 is third (+2.10, played +2.00): neither 'makes no sense'"
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#102",
+  "idea": "C4 is bad, because it weakens d4 and gives Black the outpost.",
+  "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+  "san": "c4",
+  "student": "w",
+  "computer": "squareReads",
+  "claim": "d4 is an outpost for their knight on c6",
+  "note": "Board-none queue (why-not-move): read on its pair 2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12 / c4."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#116",
+  "idea": "Black is not going to put every pawn on the sixth rank.",
+  "fen": "r1bqkbnr/pp1n1ppp/2ppp3/8/3PP3/2N2P2/PPP3PP/R1BQKBNR w KQkq - 2 5",
+  "san": "f4",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Their pawn breaks are all still there",
+  "note": "Board-none queue (move-purpose): read on its pair r1bqkbnr/pp1n1ppp/2ppp3/8/3PP3/2N2P2/PPP3PP/R1BQKBNR w KQkq - 2 5 / f4."
  }
 ]
