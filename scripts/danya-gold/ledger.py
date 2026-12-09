@@ -5,6 +5,7 @@ or be graded covered (exact/match), or be a labelled remark. Everything else is 
   board ideas: open when graded missing/partial-less (missing) and no row
   lesson ideas: open when labelled 'none' (or not yet labelled) and no row
 python3 -I scripts/danya-gold/ledger.py  -> audit-reports/danya-ledger.json"""
+STATUS = {}
 import json, glob, os, collections
 ROOT = __file__.rsplit('/scripts/', 1)[0]
 LESSON = {'practical', 'principle', 'habit'}
@@ -54,6 +55,8 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
     for mp in glob.glob(f'{ROOT}/audit-reports/danya-board-labels-match*.json'):
         blabels.update({e['id']: e['label'] for e in json.load(open(mp)) if e.get('round') == rn})
     c = collections.Counter(); opn = []
+    def inc(k):
+        c[k] += 1; STATUS[i] = (rn, k)
     for j in json.load(open(jp)):
         i = j['id']; k = j.get('kind'); g = grades.get(i, {}).get('grade')
         if rows.get(i):
@@ -73,30 +76,31 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
             else: st = 'status:' + rows[i][0]
             if st == 'status:not-built': st = 'OPEN (row says not built)'
             if st.startswith('OPEN'): opn.append(i)
-            c[st] += 1; continue
+            inc(st); continue
         if k in LESSON:
             lab = labels.get(i)
-            if lab == 'remark': c['remark'] += 1
-            elif lab and lab != 'none': c['said'] += 1
-            elif lab == 'none': c['OPEN lesson'] += 1; opn.append(i)
-            else: c['OPEN lesson (unlabelled)'] += 1; opn.append(i)
-        elif k in ('history', 'other-game', 'other'): c['not a board idea'] += 1
+            if lab == 'remark': inc('remark')
+            elif lab and lab != 'none': inc('said')
+            elif lab == 'none': inc('OPEN lesson'); opn.append(i)
+            else: inc('OPEN lesson (unlabelled)'); opn.append(i)
+        elif k in ('history', 'other-game', 'other'): inc('not a board idea')
         elif i in blabels:
             lab = blabels[i]
-            if lab == 'none': c['OPEN board'] += 1; opn.append(i)
-            elif lab.startswith('partial:'): c['OPEN board (partly said: strengthen)'] += 1; opn.append(i)
+            if lab == 'none': inc('OPEN board'); opn.append(i)
+            elif lab.startswith('partial:'): inc('OPEN board (partly said: strengthen)'); opn.append(i)
             elif lab == 'board-doubt':
                 v = reboard.get(i)
-                if v in ('false', 'not-on-board'): c['closed (re-boarded: claim false / not a board idea)'] += 1
+                if v in ('false', 'not-on-board'): inc('closed (re-boarded: claim false / not a board idea)')
                 else: c['OPEN (wrong board, not yet resolved)' if v != 'reboarded' else 'OPEN (re-boarded: build on his board)'] += 1; opn.append(i)
-            elif lab == 'not-chess': c['label:' + lab] += 1
-            else: c['said (labelled)'] += 1
-        elif g in ('exact', 'match'): c['OPEN (word-graded ' + g + ', not labelled)'] += 1; opn.append(i)
-        elif g == 'partial': c['OPEN board (partial, unlabelled)'] += 1; opn.append(i)
-        elif g is None: c['OPEN (not graded)'] += 1; opn.append(i)
-        else: c['OPEN board'] += 1; opn.append(i)
+            elif lab == 'not-chess': inc('label:' + lab)
+            else: inc('said (labelled)')
+        elif g in ('exact', 'match'): inc('OPEN (word-graded ' + g + ', not labelled)'); opn.append(i)
+        elif g == 'partial': inc('OPEN board (partial, unlabelled)'); opn.append(i)
+        elif g is None: inc('OPEN (not graded)'); opn.append(i)
+        else: inc('OPEN board'); opn.append(i)
     out[rn] = {'counts': dict(c), 'open': opn, 'grade': os.path.basename(gp)}
     tot.update(c)
     print(rn, os.path.basename(gp), dict(sorted(c.items())))
+json.dump(STATUS, open(f'{ROOT}/audit-reports/danya-ledger-status.json', 'w'))
 print('ALL OPEN:', sum(v for k, v in tot.items() if k.startswith('OPEN')))
 json.dump(out, open(f'{ROOT}/audit-reports/danya-ledger.json', 'w'), indent=1)
