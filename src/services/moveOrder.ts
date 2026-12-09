@@ -118,17 +118,23 @@ export function moveOrder(
 
   const rUci = yFirst.moves?.[0];
   if (!rUci) return null;
-  let r; let mates = false;
+  let r; let mates = false; let removesTaker = false;
   try {
     const c = new Chess(yFen);
     r = c.move(moveOf(rUci));
     if (!r) return null;
 
     mates = c.isCheckmate();
-    // Y simply hangs — a different lesson.
-    if (r.to === y.to && r.captured) return null;
+    // Y simply hangs — a different lesson. Unless X is the capture that
+    // removes the very piece that would take Y (work-b29, OE2p #45–#47:
+    // "Nxc6 first" — the knight on c6 is the one that answers e5 with …Nxe5).
+    if (r.to === y.to && r.captured) {
+      if (!(x.captured && r.from === x.to)) return null;
+      removesTaker = true;
+    }
     // The order must really swap: X still playable after Y and R.
-    if (!mates && !c.move(playedSan)) return null;
+    // (not when X's target is the very piece R moved: it has left the square)
+    if (!mates && !removesTaker && !c.move(playedSan)) return null;
   } catch { return null; }
 
   // What R wins, counted by exchange on its square (their gain, in pawns).
@@ -163,6 +169,7 @@ export function moveOrder(
   // David 2026-12-09: "test the swapped order and say what it allows"): the
   // check R gives, or the units it hits — read on the board after R, never an
   // engine number. Still only where Y-first costs a pawn by the engine.
+  if (removesTaker && !mates) cost = 'removes-taker';
   const tempoOnly = !cost;
   if (!cost && r) {
     try {
@@ -199,8 +206,16 @@ export function moveOrder(
       `Their ${X} comes first for a reason — ${Y} straight away would have run into your ${R}.`,
       `They get the order right: ${X} before ${Y}, because ${Y} at once would have walked into your ${R}.`,
     ], key);
+  // X removes the piece that would take Y: said as the reason for the order.
+  const said = removesTaker && cost === 'removes-taker'
+    ? (held
+      ? `${X} first: it removes the piece that would take your ${NAME[y.piece] ?? 'piece'} if it went first.`
+      : seat === 'student'
+      ? `${X} first: it removes their ${NAME[r.piece] ?? 'piece'} on ${r.from}, the piece that would meet ${Y} with ${R}.`
+      : `Their ${X} comes first: it removes your ${NAME[r.piece] ?? 'piece'} on ${r.from}, which would meet ${Y} with ${R}.`)
+    : text;
   return {
-    text,
+    text: said,
     squares: held ? [x.to, y.from] : [...new Set([x.to, y.from, y.to, r.from, r.to])],
     followUp: { san: y.san, uci: followUpUci },
     answer: { san: r.san, uci: rUci },
