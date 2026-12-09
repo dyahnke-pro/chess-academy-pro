@@ -48,7 +48,8 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
     grades = {x['id']: x for x in json.load(open(gp))} if os.path.exists(gp) else {}
     labels = {}
     lp = f'{ROOT}/audit-reports/danya-labels-{rn}.json'
-    if os.path.exists(lp): labels = {e['id']: e['label'] for e in json.load(open(lp))}
+    for lp2 in [lp] + glob.glob(f'{ROOT}/audit-reports/danya-labels-{rn}-*.json'):
+        if os.path.exists(lp2): labels.update({e['id']: e['label'] for e in json.load(open(lp2))})
     blabels = {}
     for bp in glob.glob(f'{ROOT}/audit-reports/danya-board-labels-{rn}*.json'):
         blabels.update({e['id']: e['label'] for e in json.load(open(bp))})
