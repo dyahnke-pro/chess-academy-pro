@@ -1,0 +1,13 @@
+[
+ {
+  "video": "Mre1JH64oWs",
+  "id": "Mre1JH64oWs#56",
+  "idea": "Always look for a better move; do not play automatically unless you are short on time.",
+  "fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R2K2NR b - - 6 17",
+  "san": "Kd1",
+  "readFen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R3K1NR w KQ - 5 17",
+  "student": "b",
+  "computer": "habitMoments",
+  "claim": "unless time is short, always look for the strongest move"
+ }
+]
