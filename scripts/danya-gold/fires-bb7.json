@@ -393,13 +393,12 @@
     "id": "QJ3YfBMrVls#168",
     "idea": "Ke2 is probably a mistake, though a reputable player has played it.",
     "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
-    "san": "Rae8+",
-    "readFen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+    "san": "Ke2",
+    "readFen": "r1bqk2r/pppp1Npp/2n2n2/4p3/2B1P3/8/PPPP1bPP/RNBQK2R w KQkq - 0 6",
     "student": "w",
-    "computer": "-",
-    "claim": "-",
-    "status": "board-doubt",
-    "why": "The read board (Black's …Rae8+) is a middlegame with queens and rooks and no knights at all, White's king already on e2 and no pawns on e4 or d6; the Fried Liver line he discusses (Nxf7, d4, Ke2 after the knight sacrifice) is from the opening board, not this one."
+    "computer": "evalWords",
+    "claim": "Ke2 is a mistake: it costs about a pawn and a half",
+    "note": "Re-boarded (danya-work-reboarded): (the gold Rae8+ board, White king on e2, is from a game not in clocks - the recorded game is a quiet Italian; this is his opening analysis of 4.Ng5 lines) after 5...Bxf2+ Stockfish d20: 6.Ke2 -1.97 (6"
   },
   {
     "video": "QJ3YfBMrVls",
