@@ -4107,7 +4107,17 @@ export function renderTensionOpensFile(d: { mine: boolean; capture: string; reca
 
 /** A bishop blocked in by its own men (Mre1JH64oWs#33). `mine`: the
  *  bishop is the student's. */
-export function renderBishopBoxed(d: { mine: boolean; bishop: string; blockers: readonly string[]; blockerTypes: readonly string[] }): string {
+export function renderBishopBoxed(d: { mine: boolean; bishop: string; blockers: readonly string[]; blockerTypes: readonly string[]; queen?: string | null }, key = ''): string {
+  // gaps-r7 (QJ3Y #76): the queen standing in front of its own home bishop.
+  if (d.queen) {
+    const rest = d.blockers.filter((b) => b !== d.queen);
+    const restTypes = d.blockers.map((b, k) => (b === d.queen ? null : d.blockerTypes[k])).filter((t): t is string => t != null);
+    const also = rest.length ? ` and ${sqOwner(d.mine)} ${pieceAt(rest, restTypes)} the other` : '';
+    return rotateStem([
+      `${sqOwnerCap(d.mine)} queen on ${d.queen} is in the way of ${sqOwner(d.mine)} bishop on ${d.bishop}: it blocks one diagonal${also}, so the bishop cannot develop until the queen moves again.`,
+      `${sqOwnerCap(d.mine)} bishop on ${d.bishop} is stuck at home behind ${sqOwner(d.mine)} own queen on ${d.queen}${rest.length ? ` and ${pieceAt(rest, restTypes)}` : ''}. An early queen move in front of a bishop costs development.`,
+    ], stemKeyOf(`${key}|boxed:${d.bishop}`));
+  }
   return `${sqOwnerCap(d.mine)} bishop on ${d.bishop} is blocked: ${sqOwner(d.mine)} own ${pieceAt(d.blockers, d.blockerTypes)} stand on its diagonals, so it has no square to go to.`;
 }
 
@@ -4395,6 +4405,14 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return rotateStem([
         `With ${m.usual} taken, ${yours(m.mine)} knight still develops toward the centre on ${m.to} rather than to ${m.rim}: a knight on the rim reaches only a few squares.`,
         `${san} keeps ${yours(m.mine)} knight pointed at the centre. ${m.rim[0].toUpperCase()}${m.rim.slice(1)} was the other way out, but knights are rarely good on the edge of the board.`,
+      ], stemKeyOf(key));
+    }
+    case 'threat-after-check': {
+      // gaps-r7 (QVw8 #51): the check is over, the old threat is not.
+      const u = habitUnitWords(m.unit); const b = habitUnitWords(m.by);
+      return rotateStem([
+        `${m.answer} meets the check, but your ${u} is still hit by their ${b}. Once the checks stop, look back at what was hanging before them: save it first.`,
+        `The check is answered, and the old threat is back: their ${b} still attacks your ${u}. Don't let the checks make you forget a piece that was already loose.`,
       ], stemKeyOf(key));
     }
     case 'retreat-or-trade': {
@@ -5929,6 +5947,19 @@ export function renderPawnLeftHoles(h: { side: 'w' | 'b'; file: string; home: st
   return rotateStem([
     `${Owner} ${h.file}-pawn has left ${h.home}: ${a} and ${b} are ${h.complex}-square holes no pawn of ${owner === 'your' ? 'yours' : 'theirs'} can cover, and ${bOwner} bishop on ${h.bishop} bears on them.`,
     `With ${owner} ${h.file}-pawn off ${h.home}, ${a} and ${b} are ${h.complex}-square holes, and ${bOwner} bishop on ${h.bishop} presses on them.`,
+  ], stem);
+}
+
+/** THE SQUARE A PAWN WENT PAST (`findPawnPassedHoles`, gaps-r7 QVw8 #261/#262). */
+export function renderPawnPassedHole(h: { side: 'w' | 'b'; pawn: string; square: string; complex: 'light' | 'dark'; by: 'knight' | 'bishop' }, student: 'w' | 'b', stem: number): string {
+  const mine = h.side === student;
+  const Owner = mine ? 'Your' : 'Their';
+  const owner = mine ? 'your' : 'their';
+  const other = mine ? 'their' : 'your';
+  const minor = h.by === 'knight' ? `${other} knight` : `${other} bishop`;
+  return rotateStem([
+    `${Owner} pawn on ${h.pawn} has gone past ${h.square}, so no pawn of ${mine ? 'yours' : 'theirs'} covers it any more, and with no ${h.complex}-squared bishop ${owner} ${h.complex} squares are weak: ${minor} can settle on ${h.square}.`,
+    `With ${owner} pawn on ${h.pawn} pushed past it, ${h.square} has lost its pawn guard for good. ${Owner} ${h.complex} squares are weakened, and ${h.square} is a square for ${minor}.`,
   ], stem);
 }
 

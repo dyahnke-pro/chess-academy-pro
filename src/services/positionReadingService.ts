@@ -1099,6 +1099,47 @@ export function findPawnLeftHoles(fen: string): PawnLeftHoles[] {
   return out;
 }
 
+/** THE SQUARE A PAWN WENT PAST (gaps-r7, QVw8 #261/#262: "…b4 weakened the
+ *  light squares, and that helps White's knight"): a side's pawn has advanced
+ *  into the other side's half, so a square beside it on its own rank — one it
+ *  guarded from the square behind — is now a hole no pawn of that side can
+ *  cover (`findWeakSquares`), of a colour that side has no bishop for, empty or
+ *  holding a minor of the other side, and the other side's minor can settle
+ *  there (`minorSettles`). */
+export interface PawnPassedHole { side: Color; pawn: Square; square: Square; complex: 'light' | 'dark'; by: 'knight' | 'bishop' }
+export function findPawnPassedHoles(fen: string): PawnPassedHole[] {
+  let chess: Chess;
+  try { chess = new Chess(fen); } catch { return []; }
+  const holes = findWeakSquares(fen);
+  const out: PawnPassedHole[] = [];
+  for (const side of ['w', 'b'] as Color[]) {
+    const enemy: Color = side === 'w' ? 'b' : 'w';
+    const sideHoles = new Set(side === 'w' ? holes.white : holes.black);
+    const bishopOf = { light: false, dark: false };
+    for (const row of chess.board()) for (const c of row) if (c && c.color === side && c.type === 'b') bishopOf[squareColor(c.square)] = true;
+    for (const row of chess.board()) for (const c of row) {
+      if (!c || c.color !== side || c.type !== 'p') continue;
+      const r = Number(c.square[1]);
+      if (side === 'w' ? r < 5 : r > 4) continue;
+      for (const d of [-1, 1]) {
+        const fc = c.square.charCodeAt(0) + d;
+        if (fc < 97 || fc > 104) continue;
+        const sq = `${String.fromCharCode(fc)}${r}` as Square;
+        if (!sideHoles.has(sq) || sq[0] === 'a' || sq[0] === 'h') continue;
+        const complex = squareColor(sq);
+        if (bishopOf[complex]) continue;
+        const occ = chess.get(sq);
+        if (occ && !(occ.color === enemy && (occ.type === 'n' || occ.type === 'b'))) continue;
+        const t = occ ? occ.type as 'n' | 'b' : minorSettles(fen, sq, enemy, side);
+        if (!t) continue;
+        if (out.some((o) => o.square === sq)) continue;
+        out.push({ side, pawn: c.square, square: sq, complex, by: t === 'b' ? 'bishop' : 'knight' });
+      }
+    }
+  }
+  return out;
+}
+
 /** The quiet road (one or two moves) for `side`'s bishop of `complex` to
  *  `home`: the bishop's square and the squares it stops on. */
 function fianchettoRoute(fen: string, side: Color, home: Square, complex: 'light' | 'dark'): { from: Square; route: Square[] } | null {
