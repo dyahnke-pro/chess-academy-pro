@@ -6901,11 +6901,16 @@ export function renderPreparedOrder(x: import('./preparedOrder').PreparedOrder, 
 }
 
 /** A GUARD TAKEN AWAY (`guardThinned`), from the mover's seat. */
-export function renderGuardThinned(x: import('./guardThinned').GuardThinned, own: 'your' | 'their'): string {
-  const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
-  const who = (u: { piece: string; square: string }): string => `the ${u.piece === 'p' ? 'pawn' : PIECE_NAMES[u.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${u.square}`;
+export function renderGuardThinned(x: import('./guardThinned').GuardThinned, student: 'w' | 'b'): string {
+  const N: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+  const mine = x.mover === student;
+  const own = mine ? 'your' : 'their'; const other = mine ? 'their' : 'your';
+  if (x.kingLeft && x.attacker) {
+    return `${mine ? 'Your' : 'Their'} ${N[x.moved]} leaves ${x.from}, where it guarded ${own} ${N[x.piece]} on ${x.square}: ${other} ${N[x.attacker.piece]} on ${x.attacker.square} attacks it, and now only ${own} king guards it.`;
+  }
+  const who = (u: { piece: string; square: string }): string => `the ${N[u.piece] ?? 'piece'} on ${u.square}`;
   const left = x.left.length === 0 ? 'nothing guards it now' : `only ${who(x.left[0])} guards it now`;
-  return `The pawn leaving ${x.pawnFrom} takes a guard away from ${own} ${pc} on ${x.square}, so it is a little looser: ${left}.`;
+  return `The pawn leaving ${x.from} takes a guard away from ${own} ${N[x.piece] ?? 'piece'} on ${x.square}, so it is a little looser: ${left}.`;
 }
 
 /** THE PLAN IN EVERY LINE (`nextInEveryLine`), from the mover's seat. */
@@ -6976,14 +6981,6 @@ export function renderReplyPushStopped(x: import('./replyPushStopped').ReplyPush
   const myDots = x.mover === 'b' ? '…' : '';
   const lost = x.gain >= 3 ? 'a piece' : x.gain === 1 ? 'a pawn' : `${x.gain} pawns`;
   return `${mine ? 'Your' : 'Their'} ${myDots}${x.san} is there to stop ${theirDots}${x.push}: after it, ${theirDots}${x.push} just loses ${lost}.`;
-}
-
-/** THE GUARD THE MOVE TAKES AWAY (`kingAloneGuard`), from the student's seat. */
-export function renderKingAloneGuard(x: import('./kingAloneGuard').KingAloneGuard, student: 'w' | 'b'): string {
-  const mine = x.mover === student;
-  const N: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
-  const own = mine ? 'your' : 'their'; const other = mine ? 'their' : 'your';
-  return `${mine ? 'Your' : 'Their'} ${N[x.piece]} leaves ${x.from}, where it guarded ${own} ${N[x.unit]} on ${x.square}: ${other} ${N[x.attackerPiece]} on ${x.attacker} attacks it, and now only ${own} king guards it.`;
 }
 
 /** THE PIECE A PAWN BOXES IN (`boxedPiece`), from the student's seat. */

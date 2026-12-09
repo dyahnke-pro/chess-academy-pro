@@ -560,14 +560,13 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // chain closed, the retreat square an own pawn made earlier.
   push(readBoardAll('orderPrepared', { words, history: i.history }), 'moveOrder');
   // A GUARD TAKEN AWAY (danya b3r6): the pawn's step leaves an own piece looser.
-  push(readBoardAll('guardThin', { words }), 'studentMove');
+  push(readBoardAll('guardThin', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   // THE PLAN IN EVERY LINE (danya b3r6): the same follow-up after each of their top answers.
   if (i.reads) push(readBoardAll('planEveryLine', { words, after: i.reads.after }), 'planChoice');
   push(readBoardAll('rookPasserPath', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   push(readBoardAll('shieldAimRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   if (i.reads) push(readBoardAll('checkFirstRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', after: i.reads.after }), 'studentMove');
   push(readBoardAll('boxedPieceRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
-  push(readBoardAll('kingAloneGuardRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   if (i.reads) push(readBoardAll('replyPushStoppedRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', before: i.reads.before, passBefore: i.reads.passBefore ?? [] }), 'studentMove');
 
   // THE OPENING'S STORY in the lesson (infrastructure item 2, 2026-11-12):

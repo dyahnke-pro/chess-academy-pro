@@ -8,7 +8,8 @@
   "san": "a5",
   "student": "w",
   "computer": "guardThinned",
-  "claim": "takes a guard away from their knight on b6, so it is a little looser: only the pawn on c7 guards it now"
+  "claim": "The pawn leaving a7 takes a guard away from their knight on b6, so it is a little looser: only the pawn on c7 guards it now.",
+  "note": "; dedupe 2026-12-09: still guardThinned, said in Review"
  },
  {
   "video": "Nd2NeAbF3k8",
@@ -19,7 +20,8 @@
   "san": "a5",
   "student": "w",
   "computer": "guardThinned",
-  "claim": "takes a guard away from their knight on b6, so it is a little looser"
+  "claim": "The pawn leaving a7 takes a guard away from their knight on b6, so it is a little looser: only the pawn on c7 guards it now.",
+  "note": "; dedupe 2026-12-09: still guardThinned, said in Review"
  },
  {
   "video": "Lkxw7bVvnHs",
@@ -337,9 +339,9 @@
   "readFen": "8/3r2pp/2npk3/1p1Rp3/1P2P3/1rB2P1P/6PK/2R5 b - - 2 31",
   "san": "Rb7",
   "student": "b",
-  "computer": "kingAloneGuard",
-  "claim": "Your rook leaves d7, where it guarded your pawn on d6: their rook on d5 attacks it, and now only your king guards it.",
-  "note": "read on his analysis line (verified)"
+  "computer": "habitMoments",
+  "claim": "Before reacting, ask whether it is really a threat: their rook on d5 eyes your pawn on d6, yet taking it wins them nothing even with one guard fewer after your move.",
+  "note": "read on his analysis line (verified); dedupe 2026-12-09: kingAloneGuard folded into guardThinned (kingLeft). On r1 HEAD 66d0493c the kingAloneGuard sentence was already held in Review as same-idea with this habitMoments line, which is the one Review says (d6 one guard fewer; the king still holds it: Rxd6+ Kxd6). guardThinned still computes the king-only sentence (held same-idea in Review, not-his-idea in Learn)."
  },
  {
   "video": "KwbAHRLJ1RY",

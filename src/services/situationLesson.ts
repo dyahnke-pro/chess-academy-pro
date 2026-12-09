@@ -22,6 +22,7 @@
 // Fires with no "only when new" rule (the bench measures what fires
 // naturally; the WHEN rules come from data later). Pure: chess.js and the
 // reads it imports.
+import { kingOnlyGuards } from './guardThinned';
 import { queenVsSeventh } from './queenVsPawn';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
@@ -1142,10 +1143,9 @@ function kingLoneDefenderLesson(c: Chess): SituationLesson | null {
   const foe = c.turn(); const owner = other(foe);
   const king = pieces(c, owner).find((p) => p.piece === 'k');
   if (!king) return null;
+  const kingOnly = new Set<string>(kingOnlyGuards(c, owner));
   for (const p of pieces(c, owner)) {
-    if (p.piece === 'k' || p.piece === 'p') continue;
-    const guards = c.attackers(p.square, owner);
-    if (guards.length !== 1 || guards[0] !== king.square) continue;
+    if (p.piece === 'k' || p.piece === 'p' || !kingOnly.has(p.square)) continue;
     const attackers = c.attackers(p.square, foe).map((s) => unitAt(c, s)).filter((x): x is PieceAt => !!x);
     if (!attackers.length) continue;
     for (const m of c.moves({ verbose: true })) {

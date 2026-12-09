@@ -127,9 +127,8 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard, renderReplyPushStopped } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece, renderReplyPushStopped } from './teachingSentence';
 import { replyPushStopped } from './replyPushStopped';
-import { kingAloneGuard } from './kingAloneGuard';
 import { boxedPiece } from './boxedPiece';
 import { checkFirst } from './checkFirst';
 import { misplacedQueen } from './misplacedQueen';
@@ -1312,13 +1311,11 @@ export interface BoardContexts {
    *  the moves before `words.fenBefore`, from the start). */
   orderPrepared: { words: MoveWords; history: readonly string[] };
   /** A GUARD TAKEN AWAY (`guardThinned`): the pawn move leaves one of its own pieces with one guard or none. */
-  guardThin: { words: MoveWords };
+  guardThin: { words: MoveWords; student: Color };
   /** THE ROOK IN ITS OWN PASSER'S PATH (`rookBlocksPasser`). */
   rookPasserPath: { words: MoveWords; student: Color };
   /** THE PAWN PUSH THE MOVE STOPS (`replyPushStopped`). */
   replyPushStoppedRead: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; passBefore: readonly AnalysisLine[] };
-  /** THE GUARD THE MOVE TAKES AWAY, LEAVING ONLY THE KING (`kingAloneGuard`). */
-  kingAloneGuardRead: { words: MoveWords; student: Color };
   /** THE PIECE A PAWN BOXES IN (`boxedPiece`). */
   boxedPieceRead: { words: MoveWords; student: Color };
   /** THE CHECK THROWN IN FIRST (`checkFirst`). */
@@ -7484,13 +7481,15 @@ export const BOARD_COMPUTERS = {
     surfaces: FACT_SET_SURFACES,
   },
   guardThin: {
-    // A GUARD TAKEN AWAY (danya b3r6): the pawn's step leaves an own piece it
-    // guarded with one guard, or none — said as the piece grown looser.
-    read: ({ words: w }, fact) => safe(() => {
+    // A GUARD TAKEN AWAY (danya b3r6): the move leaves an own unit it guarded
+    // with one guard or none — a piece grown looser after a pawn step, or an
+    // attacked unit with only its king to guard it.
+    read: ({ words: w, student }, fact) => safe(() => {
       const g = guardThinned(w.fenBefore, w.san);
       if (!g) return null;
-      const text = renderGuardThinned(g, w.moverIsStudent !== false ? 'your' : 'their');
-      return moveIdeaFact(fact, w, { kind: 'aspect-own-weakness', idea: 'weakness', weight: 46, text, alsoText: text, squares: [g.square, g.pawnFrom, ...g.left.map((u) => u.square)], extraClaims: [`guard-thin:${g.square}`] });
+      const text = renderGuardThinned(g, student);
+      const squares = g.kingLeft && g.attacker ? [g.square, g.attacker.square] : [g.square, g.from, ...g.left.map((u) => u.square)];
+      return moveIdeaFact(fact, w, { kind: 'aspect-own-weakness', idea: 'weakness', weight: g.kingLeft ? 55 : 46, text, alsoText: text, squares, extraClaims: [`guard-thin:${g.square}`] });
     }),
     computer: 'guardThinned',
     kind: 'point',
@@ -7568,20 +7567,7 @@ export const BOARD_COMPUTERS = {
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },
-  kingAloneGuardRead: {
-    // THE GUARD THE MOVE TAKES AWAY (danya b3r6): an attacked unit the moved
-    // piece guarded is left with only the king to guard it.
-    read: ({ words: w, student }, fact) => safe(() => {
-      const x = kingAloneGuard(w.fenBefore, w.san);
-      if (!x) return null;
-      const text = renderKingAloneGuard(x, student);
-      return moveIdeaFact(fact, w, { kind: 'aspect-own-weakness', idea: 'weakness', weight: 55, text, alsoText: text, squares: [x.square, x.attacker], extraClaims: [`king-alone-guard:${x.square}`] });
-    }),
-    computer: 'kingAloneGuard',
-    kind: 'point',
-    phase: ANY,
-    surfaces: FACT_SET_SURFACES,
-  },
+
   replyPushStoppedRead: {
     // THE PAWN PUSH THE MOVE STOPS (danya b3 match): a quiet push of theirs
     // that the engine's other lines play, safe before, losing after.
