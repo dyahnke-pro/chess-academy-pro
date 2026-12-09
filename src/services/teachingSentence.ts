@@ -2911,9 +2911,10 @@ export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean
 export function renderStandingColour(d: { tier: 'crushing' | 'driver' | 'pleasant' | 'edge' | 'level'; favoursStudent: boolean | null; attack: boolean; calm: boolean; over: boolean }, key: string): string {
   const k = stemKeyOf(key);
   if (d.tier === 'level' || d.favoursStudent === null) {
+    // (how urgent the choice is — "time to regroup" — is engineJudgements' job)
     return rotateStem([
-      'Both sides are solid here: nothing is under fire, so there is time to regroup the pieces.',
-      'Neither side is under any immediate duress: both positions are solid, and there is time to reroute the pieces.',
+      'Both sides are solid here: nothing is under fire.',
+      'Neither side is under any immediate duress: both positions are solid.',
     ], k);
   }
   const S = d.favoursStudent ? 'You' : 'They'; const poss = d.favoursStudent ? 'your' : 'their'; const owns = d.favoursStudent ? 'yours' : 'theirs';
@@ -2924,7 +2925,7 @@ export function renderStandingColour(d: { tier: 'crushing' | 'driver' | 'pleasan
     }
     case 'driver': return `${S} are firmly in the driver's seat${d.attack ? ', with the attack still coming' : ''}.`;
     case 'pleasant': return d.calm ? `${S} have a very pleasant position, and nothing of ${owns} is under fire.` : `${S} have a very pleasant position.`;
-    case 'edge': return `${S} have a solid position, a little better, and under no immediate duress: there is time to reroute ${poss} pieces.`;
+    case 'edge': return `${S} have a solid position, a little better, and under no immediate duress.`;
   }
 }
 
