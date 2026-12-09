@@ -41,7 +41,11 @@ export type BoardIdeaLesson =
   /** The f-pawn on its fourth rank, the push offered to an enemy pawn, opening the f-file toward a king castled short. */
   | { id: 'f-lever'; event: 'plan'; owner: Color; pawn: Square; push: Square; takers: Square[]; king: Square; rook: Square | null; castle: boolean }
   /** Their castled king behind an h-pawn on its third rank guarded by the g-pawn alone, a bishop aimed at it, the queen behind it or one move away. */
-  | { id: 'h-pawn-sac'; event: 'ready' | 'prepare'; owner: Color; pawn: Square; guard: Square; king: Square; bishop: Square; queen: Square; via: Square[] }
+  | { id: 'h-pawn-sac'; event: 'ready' | 'prepare'; owner: Color; pawn: Square; guard: Square; king: Square; bishop: Square; queen: Square; via: Square[]; cover: Array<{ san: string; piece: IdeaPiece }> }
+  /** THE MOVE ORDER: take the guard first, then recapture. The other order (recapture first) lets the guard
+   *  take back and win material; with the guard taken first, the recapture is safe. Played (the move took the
+   *  guard first) or available (the side to move has that order in front of it). */
+  | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
   | { id: 'stop-push'; event: 'played'; owner: Color; pawn: Square; stops: string; enemy: Square; target: Square; threatened: IdeaPiece };
 
@@ -255,7 +259,7 @@ function hPawnSacFor(c: Chess, owner: Color): BoardIdeaLesson | null {
   // Ready: the queen on that line with nothing between it and the bishop.
   const qi = behind.indexOf(queen.square);
   if (qi >= 0 && behind.slice(0, qi).every((s) => !c.get(s))) {
-    return { id: 'h-pawn-sac', event: 'ready', owner, pawn, guard, king, bishop, queen: queen.square, via: [] };
+    return { id: 'h-pawn-sac', event: 'ready', owner, pawn, guard, king, bishop, queen: queen.square, via: [], cover: [] };
   }
   // Prepare: one quiet, safe queen move onto that line with nothing between it and the bishop.
   const x = owner === c.turn() ? c : asSide(c.fen(), owner);
@@ -271,7 +275,30 @@ function hPawnSacFor(c: Chess, owner: Color): BoardIdeaLesson | null {
     via.push(m.to as Square);
   }
   if (!via.length) return null;
-  return { id: 'h-pawn-sac', event: 'prepare', owner, pawn, guard, king, bishop, queen: queen.square, via };
+  return { id: 'h-pawn-sac', event: 'prepare', owner, pawn, guard, king, bishop, queen: queen.square, via, cover: sacTooEarly(x, bishop, pawn, guard, owner) };
+}
+
+/** THE ORDER OF THE SACRIFICE: Bxh6 before the battery. After Bxh6 gxh6 (the queen not yet behind the
+ *  bishop), the defender's quiet moves that guard h6 in time — the reason the battery comes first. */
+function sacTooEarly(x: Chess, bishop: Square, pawn: Square, guard: Square, owner: Color): Array<{ san: string; piece: IdeaPiece }> {
+  const foe = other(owner);
+  const d = new Chess(x.fen());
+  const take = d.moves({ verbose: true }).find((m) => m.from === bishop && m.to === pawn);
+  if (!take) return [];
+  d.move(take.san);
+  const back = d.moves({ verbose: true }).find((m) => m.from === guard && m.to === pawn);
+  if (!back) return [];
+  d.move(back.san);
+  const f = asSide(d.fen(), foe);
+  if (!f) return [];
+  const out: Array<{ san: string; piece: IdeaPiece }> = [];
+  for (const m of f.moves({ verbose: true })) {
+    if (m.captured || m.piece === 'p' || m.piece === 'k') continue;
+    const e = new Chess(f.fen()); e.move(m.san);
+    if (!e.attackers(pawn, foe).includes(m.to as Square)) continue;
+    out.push({ san: m.san, piece: { square: m.from as Square, piece: m.piece } });
+  }
+  return out;
 }
 
 function hPawnSacLesson(c: Chess): BoardIdeaLesson | null {
@@ -309,6 +336,53 @@ function stopPushLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLess
   return null;
 }
 
+// ── guard-first (the move order) ──
+
+/** On `x` (owner to move): the owner's capture `first` of an enemy piece that is the guard of a square where
+ *  the owner's other capture `then` would otherwise be taken back at a loss. Tested on the board: `then` at
+ *  once lets the guard win material there; after `first` (the owner moving again), `then` is safe. */
+function guardFirstOn(x: Chess, owner: Color, onlyFirst: string | null): { first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number } | null {
+  const foe = other(owner);
+  if (x.inCheck()) return null;
+  const moves = x.moves({ verbose: true });
+  for (const f of moves) {
+    if (!f.captured || f.captured === 'p' || (onlyFirst && f.san !== onlyFirst)) continue;
+    const guardSq = f.to as Square;
+    for (const y of moves) {
+      if (!y.captured || y.to === guardSq || y.from === f.from) continue;
+      const t = y.to as Square;
+      // The other order: `then` at once, and the guard takes back at a profit.
+      const a = new Chess(x.fen()); a.move(y.san);
+      if (!a.attackers(t, foe).includes(guardSq)) continue;
+      const lose = legalSeeGainFor(a.fen(), t, foe);
+      if (lose <= 0) continue;
+      const answer = a.moves({ verbose: true }).find((r) => r.from === guardSq && r.to === t);
+      if (!answer) continue;
+      // This order: the guard taken first, then the capture is safe.
+      const b = new Chess(x.fen()); b.move(f.san);
+      const bx = asSide(b.fen(), owner);
+      if (!bx) continue;
+      const again = bx.moves({ verbose: true }).find((r) => r.from === y.from && r.to === y.to);
+      if (!again) continue;
+      const c = new Chess(bx.fen()); c.move(again.san);
+      if (legalSeeGainFor(c.fen(), t, foe) > 0) continue;
+      const g = at(x, guardSq);
+      if (!g) continue;
+      return { first: f.san, then: y.san, guard: g, square: t, answer: answer.san, wins: lose };
+    }
+  }
+  return null;
+}
+
+function guardFirstLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
+  const before = new Chess(fenBefore);
+  const owner = before.turn();
+  const played = guardFirstOn(before, owner, san);
+  if (played) return { id: 'guard-first', event: 'played', owner, ...played };
+  const avail = guardFirstOn(c, c.turn(), null);
+  return avail ? { id: 'guard-first', event: 'available', owner: c.turn(), ...avail } : null;
+}
+
 /** Every board-idea lesson the board after `san` teaches. */
 export function boardIdeaLessons(fenBefore: string, san: string, c: Chess): BoardIdeaLesson[] {
   const out: BoardIdeaLesson[] = [];
@@ -319,6 +393,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess): Boar
   add(guard(() => fLeverLesson(c)));
   add(guard(() => hPawnSacLesson(c)));
   add(guard(() => stopPushLesson(fenBefore, san, c)));
+  add(guard(() => guardFirstLesson(fenBefore, san, c)));
   return out;
 }
 
@@ -328,7 +403,8 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'king-decoy': return [l.piece.square, l.pawn, l.king, l.queen, ...l.guards.map((p) => p.square), ...l.blockers];
     case 'bishop-squares': return [l.bishop, ...(l.event === 'choice' ? l.active.map((a) => a.square) : l.squares)];
     case 'f-lever': return [l.pawn, l.push, ...l.takers, l.king, ...(l.rook ? [l.rook] : [])];
-    case 'h-pawn-sac': return [l.pawn, l.guard, l.bishop, l.queen, l.king, ...l.via];
+    case 'h-pawn-sac': return [l.pawn, l.guard, l.bishop, l.queen, l.king, ...l.via, ...l.cover.map((p) => p.piece.square)];
     case 'stop-push': return [l.pawn, l.target, l.enemy, l.threatened.square];
+    case 'guard-first': return [l.guard.square, l.square];
   }
 }

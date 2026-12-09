@@ -6238,6 +6238,26 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
       return rotateStem([
         `${target} ${mv(l.owner, `Q${l.via[0]}`)} would put the queen behind the bishop and build the battery, preparing the sacrifice on ${l.pawn}: after ${sac} the queen lands on ${l.pawn}, next to the king on ${l.king}.`,
         `The sacrifice on ${l.pawn} can be prepared. ${target} The queen goes behind the bishop first (${orList(l.via.map((s) => mv(l.owner, `Q${s}`)))}), so that after ${sac} the queen lands on ${l.pawn}.`,
+      ], k) + (l.cover.length
+        // OMpu #264: the order — the battery before the sacrifice, or the defender covers h6 in time.
+        ? ` Taking on ${l.pawn} first is premature: after ${sac} the queen is not behind the bishop yet, and ${orList(l.cover.map((c) => mv(foe, c.san)))} covers ${l.pawn} in time. The battery comes first.`
+        : '');
+    }
+    case 'guard-first': {
+      // QJ3Y #66: the move order — take the guard first, then recapture; the other order lets it take back.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const first = mv(l.owner, l.first); const then = mv(l.owner, l.then); const answer = mv(foe, l.answer);
+      const guard = `${poss(foe)} ${piece(l.guard)}`;
+      const gain = l.wins >= 3 ? 'wins material' : 'wins a pawn';
+      if (l.event === 'played') {
+        return rotateStem([
+          `The move order matters: ${first} first takes ${guard}, the piece that guards ${l.square}. ${then} at once would run into ${answer}, which ${gain}; with the guard gone, ${then} is safe.`,
+          `${first} comes first for a reason: ${then} straight away lets ${guard} take back with ${answer}, which ${gain}. Take the guard first, then ${then}.`,
+        ], k);
+      }
+      return rotateStem([
+        `Mind the move order: take ${guard} first with ${first}, then ${then}. ${then} at once runs into ${answer}, which ${gain}.`,
+        `${first} before ${then}: the other way round, ${guard} takes back with ${answer} and ${gain}.`,
       ], k);
     }
     case 'stop-push': {
