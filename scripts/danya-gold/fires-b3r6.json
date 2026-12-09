@@ -270,5 +270,15 @@
   "claim": "-",
   "status": "excluded",
   "why": "Stockfish depth 18 on his board (Qc1 already played): ...Nc2 loses to Qxg5, -646 for Black (Nxa1 Qh4); second best Nd5 line -178. The route to a fork on e3 does not work here."
+ },
+ {
+  "video": "Lkxw7bVvnHs",
+  "id": "Lkxw7bVvnHs#163",
+  "idea": "A check can be thrown in here.",
+  "fen": "3r1r2/ppp3pk/7p/5p2/7q/4BQR1/PPP2P1P/n5K1 w - - 0 20",
+  "san": "Qxb7",
+  "student": "b",
+  "computer": "checkFirst",
+  "claim": "You can throw in …Rd1+ first: Kg2 is the only answer, and …Qc4 still comes."
  }
 ]

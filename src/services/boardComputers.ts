@@ -126,7 +126,8 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst } from './teachingSentence';
+import { checkFirst } from './checkFirst';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingsInOpen } from './kingInOpen';
@@ -1311,6 +1312,8 @@ export interface BoardContexts {
   rookPasserPath: { words: MoveWords; student: Color };
   /** THE MOVE THAT TAKES AWAY CASTLING (`castleDenied`). */
   castleDeniedRead: { words: MoveWords; student: Color };
+  /** THE CHECK THROWN IN FIRST (`checkFirst`). */
+  checkFirstRead: { words: MoveWords; student: Color; after: readonly AnalysisLine[] };
   /** TWO PIECES AIMED AT THE KING'S PAWN (`shieldAim`), read on the board before the move. */
   shieldAimRead: { words: MoveWords; student: Color };
   /** THE PLAN IN EVERY LINE (`nextInEveryLine`): `after`, the engine's lines on the board after the move (MultiPV, the other side to move). */
@@ -7499,6 +7502,20 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'shieldAim',
     kind: 'plan-line',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  checkFirstRead: {
+    // THE CHECK THROWN IN FIRST (danya b3r6): a quiet check with one or two
+    // answers, after which the best move still comes, as good.
+    read: ({ words: w, student, after }, fact) => safe(() => {
+      const x = checkFirst(w.fenBefore, w.san, after);
+      if (!x) return null;
+      const text = renderCheckFirst(x, student);
+      return moveIdeaFact(fact, w, { kind: 'move-order', idea: 'order', weight: 54, text, alsoText: text, squares: [], extraClaims: [`check-first:${x.checkSan}`] });
+    }),
+    computer: 'checkFirst',
+    kind: 'move-order',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },

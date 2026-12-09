@@ -75,6 +75,7 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   rookBlocksPasser: 'move',
   shieldAim: 'move',
   castleDenied: 'move',
+  checkFirst: 'move',
   stopsBreak: 'resource',
   preparesBreakClause: 'resource',
   onlyMove: 'standing',

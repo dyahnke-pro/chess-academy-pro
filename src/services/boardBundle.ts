@@ -497,6 +497,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   planEveryLine: (b) => { const words = wordsOf(b); return words ? { words, after: analysisOf(b) } : null; },
   rookPasserPath: (b) => { const words = wordsOf(b); return words ? { words, student: b.student } : null; },
   shieldAimRead: (b) => { const words = wordsOf(b); return words ? { words, student: b.student } : null; },
+  checkFirstRead: (b) => { const words = wordsOf(b); return words ? { words, student: b.student, after: analysisOf(b) } : null; },
   castleDeniedRead: (b) => { const words = wordsOf(b); return words ? { words, student: b.student } : null; },
   desperadoMove: (b) => { const words = wordsOf(b); return words ? { words, bestUci: b.priorLines?.[0]?.moves[0] ?? null } : null; },
   emptyCheckMove: (b) => { const words = wordsOf(b); return words ? { words, costCp: cpLossOf(b), replyUci: b.lines[0]?.moves[0] ?? null } : null; },
