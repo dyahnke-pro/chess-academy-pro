@@ -46,5 +46,66 @@
     "computer": "planIdeas",
     "claim": "…e6 takes d5 from your bishop",
     "note": "Re-boarded (danya-work-reboarded): reconstructed gold (gold is after ...e6, so the challenge is the move before): 3...e6 blunts the c4 bishop and prepares ...d5, Stockfish d16 best (+0.46 for Black)"
+  },
+  {
+    "video": "QVw89_6fh2Y",
+    "id": "QVw89_6fh2Y#103",
+    "idea": "The big blunder came from choosing the right pawn break.",
+    "fen": "6k1/4pp2/3p2p1/3P4/6P1/4PK2/2r2P2/1q6 w - - 0 37",
+    "student": "b",
+    "readFen": "r1b2rk1/pp2ppbp/2np1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R w KQ - 4 9",
+    "san": "d5",
+    "computer": "evalWords",
+    "claim": "d5 is where the game turned",
+    "note": "Re-boarded (danya-work-reboarded): the decisive error of the game is White's pawn break 9.d5? (ply 17): Stockfish d16 -2.49 vs 9.O-O +0.07, after 9...Nxd5 10.cxd5 Bxc3+ 11.Bxc3 Qxc3+"
+  },
+  {
+    "video": "QVw89_6fh2Y",
+    "id": "QVw89_6fh2Y#113",
+    "idea": "White cannot move the e5 pawn, because the bishop would fall.",
+    "fen": "rnbq1rk1/pppn1p1p/3P2p1/8/2P5/1P2PN2/Pb3PPP/RN1QKB1R w KQ - 0 9",
+    "student": "b",
+    "readFen": "rnbq1rk1/pppn1pbp/3p2p1/4P3/2P5/1P2PN2/PB3PPP/RN1QKB1R w KQ - 0 8",
+    "san": "exd6",
+    "computer": "lineCompare",
+    "claim": "After exd6 Bxb2, they give up a bishop for a pawn",
+    "note": "Re-boarded (danya-work-reboarded): gold is after 8.exd6 Bxb2; the board before has White's e5 pawn shutting the g7-b2 diagonal: Stockfish d16 8.exd6 -4.83 (the b2 bishop falls) vs 8.Nc3 0.00"
+  },
+  {
+    "video": "QVw89_6fh2Y",
+    "id": "QVw89_6fh2Y#149",
+    "idea": "Once the pawn is won the game is basically over.",
+    "fen": "r4rk1/pp2ppbp/2np1np1/q1p5/2PP2b1/1PNBPN2/PB3PPP/R2Q1RK1 w - - 6 10",
+    "student": "b",
+    "readFen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/2RQ3R b - - 3 13",
+    "san": "Nxa2",
+    "computer": "evalWords",
+    "claim": "Their position is dire whatever they play",
+    "note": "Re-boarded (danya-work-reboarded): 13...Nxa2 wins the a-pawn and the game is decided: Stockfish d16 +4.54 for Black"
+  },
+  {
+    "video": "OE2pJpVVzYw",
+    "id": "OE2pJpVVzYw#142",
+    "idea": "In that position Be3 is the best move, and that is theory.",
+    "fen": "r1b1k1nr/pppp1ppp/2N2q2/2b5/4P3/2P5/PP3PPP/RNBQKB1R b KQkq - 0 6",
+    "student": "w",
+    "readFen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+    "san": "Be3",
+    "computer": "evalWords",
+    "claim": "Be3 brings out your bishop, and it is the natural, best move here",
+    "note": "Re-boarded (danya-work-reboarded): his theory line (Scotch 4...Bc5; game went 4...d6): Stockfish d16 5.Be3 +0.29, 5.Nb3 +0.33, 5.Nxc6 +0.19 - Be3 is the main theory move and near best"
+  },
+  {
+    "video": "OE2pJpVVzYw",
+    "id": "OE2pJpVVzYw#150",
+    "idea": "Black's g6 is a big mistake.",
+    "fen": "r1b1k1nr/pppp1ppp/2N2q2/2b5/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+    "student": "w",
+    "status": "excluded",
+    "why": "Engine at depth 18 on the re-board: …g6 is +1.08 for White (Bg5 …Bg7 Nxc6 …bxc6 e5); the best move …Be7 is +0.40. So …g6 costs about 0.7 of a pawn: an inaccuracy, not the big mistake he calls it.",
+    "readFen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+    "san": "g6",
+    "computer": "tryLines",
+    "claim": "-"
   }
 ]
