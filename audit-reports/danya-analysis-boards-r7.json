@@ -1,0 +1,1735 @@
+[
+ {
+  "id": "OE2pJpVVzYw#8",
+  "idea": "The earlier d4 opens up the center.",
+  "named": [
+   "d4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OE2pJpVVzYw#15",
+  "idea": "The dark-squared bishop can then only reach e7, which is a serviceable square but not a great one.",
+  "goldFen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+  "line": [
+   "Be7"
+  ],
+  "readFen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+  "san": "Be7",
+  "nFacts": 78,
+  "closest": [
+   {
+    "computer": "situationLesson",
+    "text": "The centre is open: every piece has to come out to an active square, the clear lines make a piece less easy to blunder, and a slip is punished at once. A locked centre lets slow play go unpunished; an open one does not. Your knight on b1, bishop on c1 and bishop on f1 are still at home: when the centre is open, the side behind in development is the one in danger.",
+    "overlap": 0.3
+   },
+   {
+    "computer": "tryLines",
+    "text": "After …Be7 Nc3 …Bb4, the bishop is on b4, where it hits your knight on c3. Moving it also frees their queen on d8.",
+    "overlap": 0.25
+   },
+   {
+    "computer": "tryLines",
+    "text": "After …Be7 Nc3 …Bb4 Bf4 …Bxc3+ bxc3, your pawns are doubled, but you get the bishop pair.",
+    "overlap": 0.25
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "OE2pJpVVzYw#32",
+  "idea": "The bishop on c4 controls a lot of squares.",
+  "goldFen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+  "line": [
+   "Bc4"
+  ],
+  "readFen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+  "san": "Bc4",
+  "nFacts": 68,
+  "closest": [
+   {
+    "computer": "computeMoveFundamentals",
+    "text": "You went for Bc4, which takes c4 while it is free — after …Be6, their bishop would cover it.",
+    "overlap": 0.55
+   },
+   {
+    "computer": "computeMoveFundamentals",
+    "text": "You go Bc4, which takes c4 while it is free — after …Be6, their bishop would cover it.",
+    "overlap": 0.55
+   },
+   {
+    "computer": "situationLesson",
+    "text": "Their knight on c6 has the a5 jump, hitting the bishop on c4. It is a common theme, and it stays on the radar until the pawn on a2 moves.",
+    "overlap": 0.4
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "OE2pJpVVzYw#41",
+  "idea": "Black's queen on d8 is defended by two pieces: the knight and the king.",
+  "named": [
+   "d8"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OE2pJpVVzYw#42",
+  "idea": "White wants to decoy the king away from defending the d8 queen and the f7 pawn, which is not possible yet.",
+  "named": [
+   "d8",
+   "f7"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OE2pJpVVzYw#43",
+  "idea": "Once the queens face each other, the decoy of the king could be played, but the knight on c6 must move first.",
+  "goldFen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+  "line": [
+   "Nxc6"
+  ],
+  "readFen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+  "san": "Nxc6",
+  "nFacts": 81,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "If Bg5 …Bg7 Nxc6 …bxc6, they win back your knight on c6.",
+    "overlap": 0.29
+   },
+   {
+    "computer": "tryLines",
+    "text": "After Bg5 …Bg7 Nxc6 …bxc6 e5: their knight has a central square to go to: …Nd5, where no pawn of yours hits it. Put the pieces on central squares first.",
+    "overlap": 0.29
+   },
+   {
+    "computer": "purposeIdeas",
+    "text": "Nxc6 removes their knight before it can come e5 and g4, next to your king on e1.",
+    "overlap": 0.29
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "OE2pJpVVzYw#44",
+  "idea": "White needs two more things before the attack works: the knight must leave c6.",
+  "goldFen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+  "line": [
+   "Nxc6"
+  ],
+  "readFen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+  "san": "Nxc6",
+  "nFacts": 81,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "If Bg5 …Bg7 Nxc6 …bxc6, they win back your knight on c6.",
+    "overlap": 0.33
+   },
+   {
+    "computer": "purposeIdeas",
+    "text": "Nxc6 removes their knight before it can come e5 and g4, next to your king on e1.",
+    "overlap": 0.33
+   },
+   {
+    "computer": "tryLines",
+    "text": "After Nxc6 …bxc6 e5 …Ng4, the knight is on g4, where it hits your pawn on e5. Moving it also frees their queen on d8.",
+    "overlap": 0.24
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "OE2pJpVVzYw#46",
+  "idea": "Taking on f7 is possible only if the d6 pawn is dealt with.",
+  "named": [
+   "d6",
+   "f7"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OE2pJpVVzYw#73",
+  "idea": "After Black recaptures with the queen, the bishop on c4 would be attacked and must move.",
+  "named": [
+   "c4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OE2pJpVVzYw#74",
+  "idea": "White now has to decide where to move the bishop from c4.",
+  "named": [
+   "c4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OE2pJpVVzYw#114",
+  "idea": "The bishop and the queen are both aimed at the h7 pawn.",
+  "goldFen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+  "line": [
+   "Qxh7+"
+  ],
+  "readFen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+  "san": "Qxh7+",
+  "nFacts": 48,
+  "closest": [
+   {
+    "computer": "whyNotMove",
+    "text": "Qxh7+ leaves your queen on h7 to be taken: …Kxh7 wins it.",
+    "overlap": 0.48
+   },
+   {
+    "computer": "tryLines",
+    "text": "Rff1 …Qh4 Bxh7+ …Kg7 Qxh4 wins their pawn on h7 for you. Even so, the engine prefers Rxg5+.",
+    "overlap": 0.33
+   },
+   {
+    "computer": "tryLines",
+    "text": "Rf4 hits their queen on d4, and it clears the way for your bishop on d3.",
+    "overlap": 0.33
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "OE2pJpVVzYw#116",
+  "idea": "The rook on f5 has to move away.",
+  "named": [
+   "f5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OE2pJpVVzYw#136",
+  "idea": "The Scotch move d4 opens the diagonal for the bishop.",
+  "named": [
+   "d4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OE2pJpVVzYw#160",
+  "idea": "Bxf7 with the king taking on f7 loses the queen, which looks like the earlier moment, but this is not the same.",
+  "named": [
+   "Bxf7",
+   "f7"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OE2pJpVVzYw#161",
+  "idea": "With the knight on b1 instead of c3, a bishop move before check wins back the queen.",
+  "goldFen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
+  "line": [
+   "Nd5",
+   "Nb1",
+   "Nc3"
+  ],
+  "readFen": "r1bQ1b1r/p1p2k1p/2p3p1/3np3/8/8/PPP2PPP/RNB1K2R b KQ - 2 11",
+  "san": "Nc3",
+  "nFacts": 97,
+  "closest": [
+   {
+    "computer": "whyNotMove",
+    "text": "…Nc3 leaves their knight on c3 to be taken: Nxc3 wins it.",
+    "overlap": 0.42
+   },
+   {
+    "computer": "tryLines",
+    "text": "After …Nc3 Nxc3 …a6 Qxc7+ …Be7: Bg5 offers to trade their bishop on e7, the only piece guarding c5. With that bishop gone, your knight on c3 has a square on c5 no pawn can ever chase it from.",
+    "overlap": 0.42
+   },
+   {
+    "computer": "tryLines",
+    "text": "bxc3 is a safe grab: nothing in the line wins the knight on c3 back.",
+    "overlap": 0.36
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "OE2pJpVVzYw#162",
+  "idea": "With the knight on c3, none of that works.",
+  "named": [
+   "c3"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OE2pJpVVzYw#177",
+  "idea": "The sequence he mentions is bishop to b7, a trade, bishop back, and castling.",
+  "goldFen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+  "line": [
+   "Bb7"
+  ],
+  "readFen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+  "san": "Bb7",
+  "nFacts": 55,
+  "closest": [
+   {
+    "computer": "squareReads",
+    "text": "Bb7 puts their bishop on a modest square, but it has a job there: on b7 it guards their rook on a8 and their pawn on c6.",
+    "overlap": 0.44
+   },
+   {
+    "computer": "purposeIdeas",
+    "text": "…Bb7 guards their rook on a8, which faces your rook on a1 down the a-file: once the pawns there trade, the file opens and the rook is not left hanging.",
+    "overlap": 0.29
+   },
+   {
+    "computer": "moveJob",
+    "text": "They went for Bb7, which brings their bishop out.",
+    "overlap": 0.29
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "OE2pJpVVzYw#185",
+  "idea": "When the queen moves, White can open the bishop with f6.",
+  "named": [
+   "f6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OE2pJpVVzYw#187",
+  "idea": "Black's taking on f5 hastens the defeat, and the position is tough for Black even without it.",
+  "named": [
+   "f5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#0",
+  "idea": "He chooses e4 as White's first move.",
+  "named": [
+   "e4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#22",
+  "idea": "White does not have many choices for the f1 bishop.",
+  "named": [
+   "f1"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#53",
+  "idea": "The c1 bishop can be developed to a wide variety of squares.",
+  "named": [
+   "c1"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#64",
+  "idea": "Bf4 begins to harass the d6 pawn a little.",
+  "named": [
+   "Bf4",
+   "d6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#83",
+  "idea": "Build a battery, and White is ready to sacrifice on h6 if the conditions are right.",
+  "named": [
+   "h6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#86",
+  "idea": "There is something very interesting: a sacrifice on h6.",
+  "named": [
+   "h6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#93",
+  "idea": "If the knight moves, White takes on h6, which would be suicidal for Black.",
+  "named": [
+   "h6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#103",
+  "idea": "Taking on h7 is a leap of faith, not a bad idea.",
+  "named": [
+   "h7"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#108",
+  "idea": "Taking on d6 is how to deal with the idea.",
+  "named": [
+   "d6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#114",
+  "idea": "White takes on g5 for a very beautiful reason.",
+  "named": [
+   "g5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#117",
+  "idea": "Black's knight capture is a very difficult move after Bg5.",
+  "named": [
+   "Bg5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#131",
+  "idea": "Leaving the pawn on d6 is going to be a pretty big mistake.",
+  "named": [
+   "d6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#132",
+  "idea": "There will be an idea that uses the pawn on d6 as a decoy.",
+  "named": [
+   "d6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#144",
+  "idea": "The idea doesn't quite work because the bishop on b7 guards that square.",
+  "named": [
+   "b7"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#154",
+  "idea": "Rh3 comes too slowly if Black takes the pawn, because Black's queen swings back to g7.",
+  "goldFen": "2rqrnk1/1b3p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 w - - 1 22",
+  "line": [
+   "Qg7+"
+  ],
+  "readFen": "2rqrnk1/1b3p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 w - - 1 22",
+  "san": "Qg7+",
+  "nFacts": 75,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "After Re5 …Ngh7 Bxh7+ …Nxh7 Rh5 …Qxd4 Qxh7+ …Kf8: their plan in the best line: …Qg7 aims at your pawn on g2 in front of your king, brings more force toward your king, offers the trade of queens on h7 and drops back, then …Qxh7 takes your queen on h7 and hits your rook on h5.",
+    "overlap": 0.48
+   },
+   {
+    "computer": "whyNotMove",
+    "text": "Qg7+ fails: they play Kxg7, you answer hxg5 and they play Qxg5 — they win a queen and a pawn for a knight.",
+    "overlap": 0.32
+   },
+   {
+    "computer": "lineCompare",
+    "text": "After Qg7+ Kxg7 hxg5 Qxg5, you give up your queen and a pawn for a knight. Re3 keeps it.",
+    "overlap": 0.32
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "OMpuTbOzyoc#155",
+  "idea": "The pawn on d4 does the job the bishop had, securing the fourth square.",
+  "named": [
+   "d4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#207",
+  "idea": "He doesn't love a4, because it creates a little hole on b4.",
+  "named": [
+   "a4",
+   "b4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#210",
+  "idea": "The bishop comes out to support the d4 pawn.",
+  "named": [
+   "d4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#212",
+  "idea": "Pushing e5 is not the move, because it doesn't do all that much.",
+  "named": [
+   "e5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#215",
+  "idea": "The square here is d5, and Black's knight on d5 is fine.",
+  "goldFen": "rn1qkb1r/1b2pppp/p7/1p1nP3/8/2NB1N2/PP3PPP/R1BQK2R w KQkq - 1 10",
+  "line": [
+   "Nxd5"
+  ],
+  "readFen": "rn1qkb1r/1b2pppp/p7/1p1nP3/8/2NB1N2/PP3PPP/R1BQK2R w KQkq - 1 10",
+  "san": "Nxd5",
+  "nFacts": 61,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "If Be4 …e6 Nxd5 …exd5, they win back your knight on d5. The engine still rates Be4 fine: you get enough for it.",
+    "overlap": 0.65
+   },
+   {
+    "computer": "tryLines",
+    "text": "If Nxd5 …Qxd5, they win back your knight on d5.",
+    "overlap": 0.48
+   },
+   {
+    "computer": "tryLines",
+    "text": "…Qxd5 is a safe grab: nothing in the line wins the knight on d5 back.",
+    "overlap": 0.33
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "OMpuTbOzyoc#216",
+  "idea": "Black can cement the outpost on d5.",
+  "named": [
+   "d5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#218",
+  "idea": "e6 sacrifices the pawn to slow down Black's bishop.",
+  "named": [
+   "e6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#219",
+  "idea": "He felt e6 was a little over the top.",
+  "named": [
+   "e6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#229",
+  "idea": "If the queen takes on c6, you just take the knight, because that square is not defended.",
+  "named": [
+   "c6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#230",
+  "idea": "e6 is a good move now, and Black can still play b4 here.",
+  "named": [
+   "b4",
+   "e6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#236",
+  "idea": "The hole on c4 creates a complex of weaknesses around that pawn.",
+  "named": [
+   "c4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#246",
+  "idea": "Black can play e6 and give up the pawn, or a5 first to defend it, though that is iffy.",
+  "goldFen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+  "line": [
+   "Qb3",
+   "a5"
+  ],
+  "readFen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/1QNB1N2/PP3PPP/R1B1R1K1 b kq - 1 10",
+  "san": "a5",
+  "nFacts": 93,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "…a5 guards b4, and then …e6 holds: the line no longer wins their pawn on b4.",
+    "overlap": 0.42
+   },
+   {
+    "computer": "moveJob",
+    "text": "They play a5 — it adds one guard to their pawn on b4, which your queen attacks.",
+    "overlap": 0.42
+   },
+   {
+    "computer": "lineCompare",
+    "text": "After a5 Nb5 e6 Bf4 Be7 Bxd6, they lose a pawn. bxc3 keeps it.",
+    "overlap": 0.42
+   }
+  ],
+  "said": "yes",
+  "saidBy": "tryLines"
+ },
+ {
+  "id": "OMpuTbOzyoc#255",
+  "idea": "Black does not need to play h6 to survive.",
+  "named": [
+   "h6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#271",
+  "idea": "The point is not to hold on to the extra piece. White can play exf6, Bf6 and gxf3, and White is restored.",
+  "goldFen": "2rqr1k1/1b1nbp2/p3pn1p/1p2P3/8/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 17",
+  "line": [
+   "Nc5",
+   "exf6",
+   "Bxf6"
+  ],
+  "readFen": "2rqr1k1/1b2bp2/p3pP1p/1pn5/8/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 18",
+  "san": "Bxf6",
+  "nFacts": 70,
+  "closest": [
+   {
+    "computer": "moveJob",
+    "text": "They play Bxf6 — it wins a pawn back.",
+    "overlap": 0.25
+   },
+   {
+    "computer": "moveAspects",
+    "text": "They play Bxf6 — it wins a pawn back.",
+    "overlap": 0.25
+   },
+   {
+    "computer": "computeMoveFundamentals",
+    "text": "They play Bxf6 — it takes aim at the center, hitting d4, keeping the knight on f3 off it, and backing the e-pawn's push.",
+    "overlap": 0.25
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "OMpuTbOzyoc#299",
+  "idea": "The idea of d7 could come in very handy.",
+  "named": [
+   "d7"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#301",
+  "idea": "If you can deal with the threat of checkmate, you play d7 and win one of the rooks.",
+  "named": [
+   "d7"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#303",
+  "idea": "The intermediate move is Bxh7 with check, then you take, and then play d7.",
+  "goldFen": "2r1rnk1/1b3p1n/p2Pp3/1p4Q1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+  "line": [
+   "Nxg5",
+   "Bh7+"
+  ],
+  "readFen": "2r1rnk1/1b3p2/p2Pp3/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 21",
+  "san": "Bh7+",
+  "nFacts": 102,
+  "closest": [
+   {
+    "computer": "moveJob",
+    "text": "You play Bh7+ — it gives check.",
+    "overlap": 0.53
+   },
+   {
+    "computer": "moveJob",
+    "text": "You played Bh7+ — it gives check.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "moveAspects",
+    "text": "You play Bh7+ — it checks the king, forcing a reply.",
+    "overlap": 0.4
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "OMpuTbOzyoc#311",
+  "idea": "Hitting the knight removes its ability to come back to h7.",
+  "named": [
+   "h7"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "OMpuTbOzyoc#334",
+  "idea": "Adding a queen on a4 would not finish it, because Black would have a defence.",
+  "goldFen": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+  "line": [
+   "exd5",
+   "Qa4"
+  ],
+  "readFen": "r2qkb1r/1b1n1ppp/p2p1n2/3p4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 w Qkq - 0 12",
+  "san": "Qa4",
+  "nFacts": 121,
+  "closest": [
+   {
+    "computer": "situationLesson",
+    "text": "Your queen on a4 pins their knight on d7 to the king on e8, but a piece can come in between on c6, and the pin costs only a tempo: pins are often less than they look.",
+    "overlap": 0.29
+   },
+   {
+    "computer": "situationLesson",
+    "text": "With a piece more, convert by trading pieces or by attack. Trading your queen on a4, rook on a1, rook on g1, bishop on d3, knight on f3 and bishop on c1 is easier than taking new risks. Trading is not the only way, though: the extra piece can also join the attack on their king. And traded down to that piece and pawns, it has the pawns for target practice.",
+    "overlap": 0.29
+   },
+   {
+    "computer": "pinStrain",
+    "text": "Their knight on d7 cannot move: your queen on a4 pins it to their king on e8.",
+    "overlap": 0.29
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QJ3YfBMrVls#15",
+  "idea": "f5 is an incredibly strong square for the knight, though not immediately.",
+  "named": [
+   "f5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#16",
+  "idea": "Nf5 would threaten, but the bishop on c8 covers that square.",
+  "named": [
+   "Nf5",
+   "c8"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#21",
+  "idea": "Black's exd4 gives White the whole centre, which he calls not a good idea.",
+  "named": [
+   "exd4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#28",
+  "idea": "The e3 idea relies on tactics, but he keeps things simple in this game.",
+  "named": [
+   "e3"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#31",
+  "idea": "Black gives up control of f5, and the Black king is very weak.",
+  "named": [
+   "f5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#32",
+  "idea": "A typical sacrifice on h6 could blast open the king if prepared.",
+  "named": [
+   "h6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#37",
+  "idea": "Giving up e4 is acceptable, and taking on h6 is good.",
+  "named": [
+   "e4",
+   "h6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#60",
+  "idea": "He does not particularly like the Bg4 move.",
+  "goldFen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+  "line": [
+   "d4",
+   "Bg4"
+  ],
+  "readFen": "rnbqkbnr/ppp2ppp/3p4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+  "san": "Bg4",
+  "nFacts": 86,
+  "closest": [
+   {
+    "computer": "openingTheoryFacts",
+    "text": "They went for Bg4, which is a sideline — masters rarely play it, and …exd4 is the main move.",
+    "overlap": 0.55
+   },
+   {
+    "computer": "openingTheoryFacts",
+    "text": "They go Bg4, which is a sideline — masters rarely play it, and …exd4 is the main move.",
+    "overlap": 0.55
+   },
+   {
+    "computer": "tryLines",
+    "text": "Their threats here are …Nc6 and …Bxf3: each wins material against a move that does not meet it.",
+    "overlap": 0.4
+   }
+  ],
+  "said": "partial",
+  "saidBy": "openingTheoryFacts",
+  "missing": "…Bg4 a rare sideline said; his dislike not"
+ },
+ {
+  "id": "QJ3YfBMrVls#64",
+  "idea": "The idea of Bg4 is to pin the knight on f3.",
+  "named": [
+   "Bg4",
+   "f3"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#65",
+  "idea": "Says the knight on f3 is the problem for this idea.",
+  "named": [
+   "f3"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#89",
+  "idea": "Qh3 puts the queen on a safe square, shaded by pieces and pawns.",
+  "goldFen": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2NQ4/PPP2PPP/R1BR2K1 b kq - 3 10",
+  "line": [
+   "Qe7",
+   "Qh3"
+  ],
+  "readFen": "rn2kbnr/pp2qpp1/2p4p/4p3/2B1P3/2NQ4/PPP2PPP/R1BR2K1 w kq - 4 11",
+  "san": "Qh3",
+  "nFacts": 67,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "After Qh3 …Nd7: their plan in the best line: …Ngf6 develops, …Rd8 puts a rook on the open d-file, then …Nb6 hits your bishop on c4 and gets more active.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "buildReviewMoveTeachingFact",
+    "text": "You played Qh3: it bears down on f5, holding back their f-pawn — d7 sits right beside their king. It is also keeping their queen off e6 and keeping their knight off d7.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "buildReviewMoveTeachingFact",
+    "text": "You play Qh3: it bears down on f5, holding back their f-pawn — d7 sits right beside their king. It is also keeping their queen off e6 and keeping their knight off d7.",
+    "overlap": 0.4
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QJ3YfBMrVls#90",
+  "idea": "From h3 the queen aims at c8 and d7, better than d3 aimed at covered d8.",
+  "goldFen": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2N4Q/PPP2PPP/R1BR2K1 b kq - 3 10",
+  "line": [
+   "Be7",
+   "Qc8+"
+  ],
+  "readFen": "rn2k1nr/pp2bpp1/2p2q1p/4p3/2B1P3/2N4Q/PPP2PPP/R1BR2K1 w kq - 4 11",
+  "san": "Qc8+",
+  "nFacts": 66,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "After b4 …Bd8 Qc8, the queen is on c8, where it hits their knight on b8, their bishop on d8 and their pawn on b7.",
+    "overlap": 0.42
+   },
+   {
+    "computer": "tryLines",
+    "text": "After a4 …Bd8 Qc8, the queen is on c8, where it hits their knight on b8, their bishop on d8 and their pawn on b7.",
+    "overlap": 0.42
+   },
+   {
+    "computer": "tryLines",
+    "text": "After Be3 …Bd8 Qc8, the queen is on c8, where it hits their knight on b8, their bishop on d8 and their pawn on b7.",
+    "overlap": 0.42
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QJ3YfBMrVls#92",
+  "idea": "Bc4 against the Sicilian is commonly played by beginners.",
+  "named": [
+   "Bc4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#97",
+  "idea": "Black can also play d5 here.",
+  "named": [
+   "d5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#98",
+  "idea": "Black takes the centre with d5, gaining a tempo.",
+  "named": [
+   "d5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#100",
+  "idea": "White's bishop on a2 stares down the diagonal at the d5 pawn.",
+  "named": [
+   "a2",
+   "d5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#101",
+  "idea": "The d5 pawn is well defended, he says.",
+  "named": [
+   "d5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#105",
+  "idea": "h6 would stop the bishop reaching g5, but he says the bishop's development matters more.",
+  "goldFen": "r2q1rk1/pp2bppp/2n2n2/2pp3b/8/P1NP1N1P/BPP2PP1/R1BQ1RK1 w - - 1 11",
+  "line": [
+   "Bg5"
+  ],
+  "readFen": "r2q1rk1/pp2bppp/2n2n2/2pp3b/8/P1NP1N1P/BPP2PP1/R1BQ1RK1 w - - 1 11",
+  "san": "Bg5",
+  "nFacts": 79,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "After …Rb8 Bf4: their plan in the best line: …Bd6 offers the trade of bishops on f4 and gets more active, then after Bg5, …h6 hits your bishop on g5.",
+    "overlap": 0.58
+   },
+   {
+    "computer": "tryLines",
+    "text": "After Bg5 …Rb8 Re1 …h6 Bh4 …g5 Bg3, the bishop is on g3, where it hits their rook on b8.",
+    "overlap": 0.58
+   },
+   {
+    "computer": "tryLines",
+    "text": "After Bf4 …Qd7: they improve their pieces, one by one: …Rfe8 puts a rook on the open e-file, …Nd4 offers the trade of knights on f3 and centralises on d4, then after Bg5, …Qf5 hits your bishop on g5, aims at your pawn on f2 in front of your king, brings more force toward your king and centralises on f5.",
+    "overlap": 0.44
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QJ3YfBMrVls#109",
+  "idea": "Bxd5 would both capture and defend the knight, he says.",
+  "goldFen": "r2q1rk1/pp2bppp/2n5/2pp4/5Bb1/P1NP1N2/BPP2P2/R2Q1RK1 b - - 1 13",
+  "line": [
+   "Bd6",
+   "Bxd5"
+  ],
+  "readFen": "r2q1rk1/pp3ppp/2nb4/2pp4/5Bb1/P1NP1N2/BPP2P2/R2Q1RK1 w - - 2 14",
+  "san": "Bxd5",
+  "nFacts": 104,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "After Bxd5 …Bxf4 Bxc6 …bxc6 Re1 …Qf6, the queen is on f6, where it hits your knight on c3. Moving it also frees their rook on a8.",
+    "overlap": 0.55
+   },
+   {
+    "computer": "tryLines",
+    "text": "After Bg5 …Qd7 Bh4 …Rae8 Bxd5 …Nd4, the knight is on d4, where it hits your knight on f3 and eyes e2, a hole no pawn can cover. Moving it also frees their queen on d7.",
+    "overlap": 0.55
+   },
+   {
+    "computer": "tryLines",
+    "text": "After Bg3 …Nd4 Bxd5 …Qf6: …Bc7 offers to trade your bishop on g3, the only piece guarding f4. With that bishop gone, their knight on d4 has a square on f4 no pawn can ever chase it from.",
+    "overlap": 0.55
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QJ3YfBMrVls#111",
+  "idea": "Bxd5 would have defended the knight; Kg2 is a big mistake, he says.",
+  "named": [
+   "Bxd5",
+   "Kg2"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#118",
+  "idea": "The knight on f4 has replaced the bishop there.",
+  "named": [
+   "f4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#139",
+  "idea": "Bishop e3 is a common idea in both openings.",
+  "goldFen": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/4P1n1/1BPP1N2/PP3PPP/R1BQRNK1 w - - 2 11",
+  "line": [
+   "Be3"
+  ],
+  "readFen": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/4P1n1/1BPP1N2/PP3PPP/R1BQRNK1 w - - 2 11",
+  "san": "Be3",
+  "nFacts": 71,
+  "closest": [
+   {
+    "computer": "whyNotMove",
+    "text": "Your bishop on c1 has no easy square yet: d2 takes the square from your knight on f1 and e3 takes the square from your knight on f1.",
+    "overlap": 0.33
+   },
+   {
+    "computer": "tryLines",
+    "text": "If …Nxe3 Nxe3, taking back with …Bxe3 drops their bishop on e3 to fxe3.",
+    "overlap": 0.33
+   },
+   {
+    "computer": "tryLines",
+    "text": "After Re3 …Bxe3: a race: you need one move to finish developing, they need two moves, and you are on move, so strike first: Bxe3 takes their bishop on e3.",
+    "overlap": 0.33
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QJ3YfBMrVls#140",
+  "idea": "Nxe4 is risky: Black can take on e1 with check and then take the bishop.",
+  "named": [
+   "Nxe4",
+   "e1"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QJ3YfBMrVls#141",
+  "idea": "Qc2 also forks, but Black can defend both pieces with Qe8.",
+  "goldFen": "r1bqr1k1/b1p2pp1/p1np3p/1p6/3Pn3/1B2BNNP/PP3PP1/R2QR1K1 b - - 1 16",
+  "line": [
+   "Nxg3",
+   "Qc2"
+  ],
+  "readFen": "r1bqr1k1/b1p2pp1/p1np3p/1p6/3P4/1B2BNnP/PP3PP1/R2QR1K1 w - - 0 17",
+  "san": "Qc2",
+  "nFacts": 124,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "After Qc2 …Na5: your minor pieces are out and your king is safe, so the rooks go to the centre. Rad1 backs your pawn on d4.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "pictureVerdict",
+    "text": "You're slightly worse, and the active tries only make it worse. Qc2 and Qc1 both fail.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "moveAspects",
+    "text": "You played Qc2: it threatens Qxc6 — wins a knight and forks the rook on a8 and rook on e8.",
+    "overlap": 0.4
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QJ3YfBMrVls#154",
+  "idea": "Bc4 here is called the Scholastic variation, which many kids play against the Sicilian.",
+  "goldFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+  "line": [
+   "e5",
+   "Bc4"
+  ],
+  "readFen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "san": "Bc4",
+  "nFacts": 73,
+  "closest": [
+   {
+    "computer": "habitMoments",
+    "text": "Bc4 is a rare move here: only 9323 of 314409 master games tried it, so many opponents will not know it.",
+    "overlap": 0.45
+   },
+   {
+    "computer": "openingTheoryFacts",
+    "text": "You went for Bc4, which is a sideline — masters rarely play it, and Nf3 is the main move.",
+    "overlap": 0.35
+   },
+   {
+    "computer": "openingTheoryFacts",
+    "text": "You go Bc4, which is a sideline — masters rarely play it, and Nf3 is the main move.",
+    "overlap": 0.35
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QJ3YfBMrVls#155",
+  "idea": "Bc4 loses much of its point against the Sicilian.",
+  "goldFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+  "line": [
+   "e5",
+   "Bc4"
+  ],
+  "readFen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "san": "Bc4",
+  "nFacts": 73,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "If Bc4, it hits their pawn on f7 but threatens nothing serious, so they have time for …Nf6.",
+    "overlap": 0.32
+   },
+   {
+    "computer": "tryLines",
+    "text": "Bc4 would be the Bishop's Opening.",
+    "overlap": 0.32
+   },
+   {
+    "computer": "tryLines",
+    "text": "Bc4 is playable, a little below Nf3, and the game stays about level.",
+    "overlap": 0.32
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QJ3YfBMrVls#156",
+  "idea": "Bc4 against the Sicilian is called the scholastic variation.",
+  "named": [
+   "Bc4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#55",
+  "idea": "The knight on b4 is stable, and White is lost.",
+  "goldFen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
+  "line": [
+   "Nb4"
+  ],
+  "readFen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P3KPPP/R2Q3R b - - 1 12",
+  "san": "Nb4",
+  "nFacts": 96,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "After Re1 …Nxd5 Rc1 …Qf6 Kf1 …Nb4, the knight is on b4, where it hits their bishop on d3 and their pawn on a2 and eyes c2, a hole no pawn can cover.",
+    "overlap": 0.55
+   },
+   {
+    "computer": "habitMoments",
+    "text": "After Nb4, the straightforward a3 hits the knight on b4, yet it gives up about a pawn next to Bc4. Don't play a move only because it comes with tempo.",
+    "overlap": 0.55
+   },
+   {
+    "computer": "evalWords",
+    "text": "…Nb4 moves your knight again after the pawn kicked it, and here that costs nothing: a lost move matters little when nothing can punish it.",
+    "overlap": 0.55
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#61",
+  "idea": "Nxa2 also hits the rook.",
+  "goldFen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PnBPN2/4KPPP/3Q3R w - - 0 15",
+  "line": [
+   "Kd2",
+   "Na2"
+  ],
+  "readFen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PnBPN2/3K1PPP/3Q3R b - - 1 15",
+  "san": "Na2",
+  "nFacts": 78,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "Qb1 hits your knight on a2, and it clears the way for their rook on h1.",
+    "overlap": 0.5
+   },
+   {
+    "computer": "tryLines",
+    "text": "Qa1 hits your knight on a2, and it clears the way for their rook on h1.",
+    "overlap": 0.5
+   },
+   {
+    "computer": "tryLines",
+    "text": "After …Na2 e4: their pawn chain is the target, and your pawns are the tool. …e6 hits their pawn on d5. Then …f5 hits their pawn on e4.",
+    "overlap": 0.4
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#88",
+  "idea": "If the bishop moves again, the pawn goes to a2.",
+  "goldFen": "r5k1/4pp1p/3p2p1/2pP4/1rB5/p3PK2/5PPP/R7 w - - 2 26",
+  "line": [
+   "Ke2",
+   "a2"
+  ],
+  "readFen": "r5k1/4pp1p/3p2p1/2pP4/1rB5/p3P3/4KPPP/R7 b - - 3 26",
+  "san": "a2",
+  "nFacts": 52,
+  "closest": [
+   {
+    "computer": "situationLesson",
+    "text": "Count attackers and defenders on a2: your pawn there is attacked twice, by their bishop on c4 and rook on a1, and guarded once, by the rook on a8. More attackers than defenders makes it a target.",
+    "overlap": 0.65
+   },
+   {
+    "computer": "whyNotMove",
+    "text": "…a2 drops your pawn: Rxa2 takes it.",
+    "overlap": 0.48
+   },
+   {
+    "computer": "tryLines",
+    "text": "If Bxa2, …Rb2+ hits their bishop on a2.",
+    "overlap": 0.48
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#99",
+  "idea": "The last step is to get this rook to b1.",
+  "goldFen": "6k1/4pp1p/3p2p1/3P3P/6P1/4PK2/p1r2P2/Rr6 w - - 1 35",
+  "line": [
+   "Rxb1"
+  ],
+  "readFen": "6k1/4pp1p/3p2p1/3P3P/6P1/4PK2/p1r2P2/Rr6 w - - 1 35",
+  "san": "Rxb1",
+  "nFacts": 79,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "…axb1=R is a safe grab: nothing in the line wins the rook on b1 back.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "tryLines",
+    "text": "…axb1=R Kg3 …gxh5 wins their rook on b1 for you.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "tryLines",
+    "text": "…axb1=Q is a safe grab: nothing in the line wins the rook on b1 back.",
+    "overlap": 0.4
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#112",
+  "idea": "The e5 pawn is attacked three times and cannot be defended.",
+  "named": [
+   "e5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#114",
+  "idea": "The idea arises most often against the Zukertort or the double fianchetto with b3.",
+  "named": [
+   "b3"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#137",
+  "idea": "Black plays Nxe4, winning a pawn, and then Bxb2.",
+  "goldFen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+  "line": [
+   "Ne4"
+  ],
+  "readFen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+  "san": "Ne4",
+  "nFacts": 70,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "After Ne4 …Nxe4: your plan in the best line: …Nf6 drops back, then after d5, …e6 strikes at their pawn on d5 and takes f5 from their bishop.",
+    "overlap": 0.48
+   },
+   {
+    "computer": "allowedClause",
+    "text": "They went for Ne4, which lets you play …Nxe4, winning a knight.",
+    "overlap": 0.48
+   },
+   {
+    "computer": "allowedClause",
+    "text": "They go Ne4, which lets you play …Nxe4, winning a knight.",
+    "overlap": 0.48
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#152",
+  "idea": "Queen takes b3 is possible, and if White skewers the knight, Black drops back with check.",
+  "goldFen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n1R1KPPP/3Q3R b - - 1 14",
+  "line": [
+   "Qxb3"
+  ],
+  "readFen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n1R1KPPP/3Q3R b - - 1 14",
+  "san": "Qxb3",
+  "nFacts": 124,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "…Qxb3 is a safe grab: nothing in the line wins the pawn on b3 back.",
+    "overlap": 0.33
+   },
+   {
+    "computer": "tryLines",
+    "text": "If their pawn on b3 falls (…Qxb3), no pawn can ever kick a knight from a4: a perfect square for your knight.",
+    "overlap": 0.33
+   },
+   {
+    "computer": "tryLines",
+    "text": "After …Qxb3 h4 …Nc3+, the knight is on c3, where it hits their pawn on d5 and their queen on d1 and eyes a4 and a2, holes no pawn can cover.",
+    "overlap": 0.33
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#153",
+  "idea": "Don't take on d1, because after Bxb3 the knight is trapped.",
+  "named": [
+   "Bxb3",
+   "d1"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#167",
+  "idea": "a4 is a stopping move, with no further purpose named.",
+  "named": [
+   "a4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#176",
+  "idea": "Nf5 or Ng6 are the knight options, and Ng6 is more primitive.",
+  "named": [
+   "Nf5",
+   "Ng6"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#177",
+  "idea": "Bb3, then Qd2, then a sacrifice on h6.",
+  "goldFen": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10",
+  "line": [
+   "a5",
+   "Bb3"
+  ],
+  "readFen": "r1bq1rk1/1p1nbpp1/2pp1n1p/p3p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 0 11",
+  "san": "Bb3",
+  "nFacts": 43,
+  "closest": [
+   {
+    "computer": "habitMoments",
+    "text": "Bb3 is no mistake — it is a hair from Re1, the engine's choice. A level game does not mean someone went wrong: the position is simply balanced.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "evalWords",
+    "text": "The choice hardly mattered here: Bb3 and five other moves are about equally good, Re1, Qe2 and Nd2 the closest.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "computeMoveFundamentals",
+    "text": "They went for Bb3, which lines up on your king on g8 through f7: when that piece moves, the king is hit.",
+    "overlap": 0.4
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#179",
+  "idea": "Black's knight on d7 blocks the rook.",
+  "named": [
+   "d7"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#183",
+  "idea": "Bxf7 is a sacrifice, which he calls a sack.",
+  "goldFen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11",
+  "line": [
+   "Nf8",
+   "Bxf7+"
+  ],
+  "readFen": "r1bqrnk1/1p2bpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 w - - 4 12",
+  "san": "Bxf7+",
+  "nFacts": 58,
+  "closest": [
+   {
+    "computer": "whyNotMove",
+    "text": "Bxf7+ doesn't work: you play Kxf7 — you win a bishop for a pawn.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "tryLines",
+    "text": "If Bxf7+ …Kxf7, you win their bishop on f7 and come out 2 pawns' worth up.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "tryLines",
+    "text": "Bxf7+ is a real mistake: the engine prefers d4.",
+    "overlap": 0.4
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#184",
+  "idea": "The opponent immediately blunders on f7.",
+  "named": [
+   "f7"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#191",
+  "idea": "He says taking on e5 would be a blunder.",
+  "named": [
+   "e5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#201",
+  "idea": "From e3 the knight gets access to f5.",
+  "named": [
+   "e3",
+   "f5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#208",
+  "idea": "Ne3 places the knights nicely.",
+  "goldFen": "3r1r2/4b1pk/p1p1qn1p/1Pp5/2N1P3/2NP3P/1PP1QPP1/R4RK1 b - - 0 19",
+  "line": [
+   "cxb5",
+   "Ne3"
+  ],
+  "readFen": "3r1r2/4b1pk/p3qn1p/1pp5/2N1P3/2NP3P/1PP1QPP1/R4RK1 w - - 0 20",
+  "san": "Ne3",
+  "nFacts": 77,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "e5 is a real mistake: the engine prefers Ne3.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "tryLines",
+    "text": "Ne3 is the engine's own choice here, and they stay clearly better.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "tryLines",
+    "text": "Nd2 is about as good as Ne3, and they stay clearly better.",
+    "overlap": 0.4
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#211",
+  "idea": "Be careful with Nd5.",
+  "goldFen": "3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w - - 0 21",
+  "line": [
+   "dxc4",
+   "Nd5"
+  ],
+  "readFen": "3r1r2/4b1pk/p3qn1p/1p6/2P1P3/2N1N2P/1PP1QPP1/R4RK1 b - - 0 21",
+  "san": "Nd5",
+  "nFacts": 100,
+  "closest": [
+   {
+    "computer": "whyNotMove",
+    "text": "…Nd5 hits their knight on c3, but it is guarded: the pawn on b2 covers it.",
+    "overlap": 0.65
+   },
+   {
+    "computer": "whyNotMove",
+    "text": "…Nd5 fails: they play exd5 — they win a knight.",
+    "overlap": 0.65
+   },
+   {
+    "computer": "tryLines",
+    "text": "…Nd5 is a real mistake: the engine prefers …b4.",
+    "overlap": 0.65
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#212",
+  "idea": "Rxd5 is a classic trick, but he calls it clear desperation.",
+  "goldFen": "3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w - - 0 21",
+  "line": [
+   "dxc4",
+   "Rd5"
+  ],
+  "readFen": "3r1r2/4b1pk/p3qn1p/1p6/2P1P3/2N1N2P/1PP1QPP1/R4RK1 b - - 0 21",
+  "san": "Rd5",
+  "nFacts": 89,
+  "closest": [
+   {
+    "computer": "whyNotMove",
+    "text": "…Rd5 fails: they play cxd5 — they win a rook.",
+    "overlap": 0.15
+   },
+   {
+    "computer": "tryLines",
+    "text": "…Rd5 is a real mistake: the engine prefers …b4.",
+    "overlap": 0.15
+   },
+   {
+    "computer": "tryLines",
+    "text": "If …Rd5 cxd5, taking back with …Qxd5 drops your queen on d5 to exd5.",
+    "overlap": 0.15
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#221",
+  "idea": "The d3 setup shows its merits against the Philidor.",
+  "named": [
+   "d3"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#224",
+  "idea": "Re8 is acceptable, but Black should have followed it with Nf8.",
+  "goldFen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+  "line": [
+   "a5",
+   "Nf8"
+  ],
+  "readFen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/P3p3/4P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 0 11",
+  "san": "Nf8",
+  "nFacts": 54,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "…Nf8 is about as good as …Bf8, and they stay a little better.",
+    "overlap": 0.32
+   },
+   {
+    "computer": "tryLines",
+    "text": "After …Nf8 Bb6: their plan in the best line: d4 strikes at your pawn on e5, then after …exd4, Bxd4 takes your pawn on d4.",
+    "overlap": 0.32
+   },
+   {
+    "computer": "squareReads",
+    "text": "Nf8 clears d7 for your queen on d8, which goes there next.",
+    "overlap": 0.32
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#225",
+  "idea": "After Nf8 the sacrifice is totally sound.",
+  "goldFen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+  "line": [
+   "a5",
+   "Nf8"
+  ],
+  "readFen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/P3p3/4P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 0 11",
+  "san": "Nf8",
+  "nFacts": 54,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "After …Nf8 Bb6: their plan in the best line: d4 strikes at your pawn on e5, then after …exd4, Bxd4 takes your pawn on d4.",
+    "overlap": 0.55
+   },
+   {
+    "computer": "tryLines",
+    "text": "…Nf8 is about as good as …Bf8, and they stay a little better.",
+    "overlap": 0.35
+   },
+   {
+    "computer": "squareReads",
+    "text": "Nf8 clears d7 for your queen on d8, which goes there next.",
+    "overlap": 0.35
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#227",
+  "idea": "The other knight goes to h7, and that is the better choice.",
+  "named": [
+   "h7"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#228",
+  "idea": "That knight holds g6, and the bishops join the defence.",
+  "goldFen": "r1bqrnk1/1p2bp2/p1pp1n1Q/4p3/P3P3/2NP1N1P/BPP2PP1/R4RK1 b - - 0 13",
+  "line": [
+   "Ng6"
+  ],
+  "readFen": "r1bqrnk1/1p2bp2/p1pp1n1Q/4p3/P3P3/2NP1N1P/BPP2PP1/R4RK1 b - - 0 13",
+  "san": "Ng6",
+  "nFacts": 76,
+  "closest": [
+   {
+    "computer": "tryLines",
+    "text": "Qxg6+ …Kh8 Bxf7 wins your knight on g6 for them. Even so, the engine prefers Bxf7+.",
+    "overlap": 0.33
+   },
+   {
+    "computer": "tryLines",
+    "text": "Qxg6+ is a safe grab: nothing in the line wins the knight on g6 back.",
+    "overlap": 0.33
+   },
+   {
+    "computer": "squareChoice",
+    "text": "Why g6 for your knight? On e6 or d7 it would block your light-squared bishop.",
+    "overlap": 0.33
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#237",
+  "idea": "Against that, White would reply d4.",
+  "named": [
+   "d4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#238",
+  "idea": "Many players wrongly think d3 rules out d4 for good.",
+  "named": [
+   "d3",
+   "d4"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#241",
+  "idea": "Playing d3 does not stop White from switching to a plan that opens the centre.",
+  "named": [
+   "d3"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#242",
+  "idea": "Once the knight left d7, the e5 pawn becomes tender.",
+  "goldFen": "r1bqr1k1/1p2bpp1/p1pp1nnp/4p3/P2PP3/2N1BN1P/BPPQ1PP1/R4RK1 w - - 1 13",
+  "line": [
+   "d5",
+   "Nd7",
+   "Nxe5"
+  ],
+  "readFen": "r1bqr1k1/1p1nbpp1/p1pp2np/3Pp3/P3P3/2N1BN1P/BPPQ1PP1/R4RK1 w - - 1 14",
+  "san": "Nxe5",
+  "nFacts": 74,
+  "closest": [
+   {
+    "computer": "whyNotMove",
+    "text": "Nxe5 doesn't work: you play dxe5 — you win a knight for a pawn.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "tryLines",
+    "text": "If Nxe5 …dxe5, you win their knight on e5 and come out 2 pawns' worth up.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "tryLines",
+    "text": "After Nxe5 …dxe5: Bc5 offers to trade your bishop on e7, the only piece guarding d6. With that bishop gone, their knight on c3 has a square on d6 no pawn can ever chase it from.",
+    "overlap": 0.4
+   }
+  ],
+  "said": "no"
+ },
+ {
+  "id": "QVw89_6fh2Y#258",
+  "idea": "A one-move threat can deter b5, which many players see as bad for White.",
+  "named": [
+   "b5"
+  ],
+  "dropped": "no named move or square has exactly one legal move to it from the gold board, the game's next move or the engine's best"
+ },
+ {
+  "id": "QVw89_6fh2Y#264",
+  "idea": "Qe2 keeps White alert.",
+  "goldFen": "r4r2/4b1pk/p1p1qn1p/1pp5/P3P3/2NPN2P/1PPQ1PP1/R4RK1 b - - 1 18",
+  "line": [
+   "Rad8",
+   "Qe2"
+  ],
+  "readFen": "3r1r2/4b1pk/p1p1qn1p/1pp5/P3P3/2NPN2P/1PPQ1PP1/R4RK1 w - - 2 19",
+  "san": "Qe2",
+  "nFacts": 63,
+  "closest": [
+   {
+    "computer": "alsoGood",
+    "text": "Qe2 and axb5 both hold here, and what separates them is that axb5 opens the a-file for their rook on a1, and Qe2 keeps it shut.",
+    "overlap": 0.65
+   },
+   {
+    "computer": "tryLines",
+    "text": "Qe2 steps out of the pin, so their pawn on d3 is free to move.",
+    "overlap": 0.4
+   },
+   {
+    "computer": "tryLines",
+    "text": "Qe2 is about as good as Rae1, and they stay clearly better.",
+    "overlap": 0.4
+   }
+  ],
+  "said": "partial",
+  "saidBy": "alsoGood",
+  "missing": "Qe2 keeps the a-file shut said; keeping White alert not"
+ }
+]
