@@ -26,6 +26,7 @@
 "fires-b1.json",
 "fires-b2.json",
 "fires-b29-purpose.json",
+"fires-b2b.json",
 "fires-b3-match.json",
 "fires-b3.json",
 "fires-b4.json",
@@ -34,6 +35,7 @@
 ],
 "r4": [
 "fires-b29-purpose.json",
+"fires-b2b.json",
 "fires-b3-match.json",
 "fires-ba4.json",
 "fires-bb4.json",
@@ -41,6 +43,7 @@
 ],
 "r5": [
 "fires-b29-purpose.json",
+"fires-b2b.json",
 "fires-b3-match.json",
 "fires-ba5.json",
 "fires-bb5.json",
