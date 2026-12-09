@@ -6300,3 +6300,11 @@ export function renderPreparedOrder(x: import('./preparedOrder').PreparedOrder, 
   const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
   return `${dot(x.pawnSan)} earlier made room for this: ${own} ${pc} drops back to ${x.to}, the square the pawn left.`;
 }
+
+/** A GUARD TAKEN AWAY (`guardThinned`), from the mover's seat. */
+export function renderGuardThinned(x: import('./guardThinned').GuardThinned, own: 'your' | 'their'): string {
+  const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+  const who = (u: { piece: string; square: string }): string => `the ${u.piece === 'p' ? 'pawn' : PIECE_NAMES[u.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${u.square}`;
+  const left = x.left.length === 0 ? 'nothing guards it now' : `only ${who(x.left[0])} guards it now`;
+  return `The pawn leaving ${x.pawnFrom} takes a guard away from ${own} ${pc} on ${x.square}, so it is a little looser: ${left}.`;
+}

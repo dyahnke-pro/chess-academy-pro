@@ -493,6 +493,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   outFirst: (b) => { const words = wordsOf(b); return words ? { words, line: lineSans(b) } : null; },
   orderFirst: (b) => { const words = wordsOf(b); return words ? { words, line: lineSans(b), fan: priorAnalysis(b) ?? [] } : null; },
   orderPrepared: (b) => { const words = wordsOf(b); const before = sansBefore(b); return words && before ? { words, history: before } : null; },
+  guardThin: (b) => { const words = wordsOf(b); return words ? { words } : null; },
   desperadoMove: (b) => { const words = wordsOf(b); return words ? { words, bestUci: b.priorLines?.[0]?.moves[0] ?? null } : null; },
   emptyCheckMove: (b) => { const words = wordsOf(b); return words ? { words, costCp: cpLossOf(b), replyUci: b.lines[0]?.moves[0] ?? null } : null; },
   transposition: (b) => { const words = wordsOf(b); const before = sansBefore(b); return words && before ? { words, history: before } : null; },

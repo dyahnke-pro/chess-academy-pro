@@ -126,7 +126,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingsInOpen } from './kingInOpen';
@@ -403,6 +403,7 @@ import { stopsBreak } from './moveStops';
 import { pieceRoute } from './pieceRoute';
 import { moveOrder } from './moveOrder';
 import { outsideChain, roomMade } from './preparedOrder';
+import { guardThinned } from './guardThinned';
 import { gambitIdea } from './gambitIdea';
 import { BLUNDER_CP } from './engineConstants';
 import { STORY_KEY } from './gameStory';
@@ -1298,6 +1299,8 @@ export interface BoardContexts {
    *  the pawn chain closed, or a square an own pawn left earlier (`history`:
    *  the moves before `words.fenBefore`, from the start). */
   orderPrepared: { words: MoveWords; history: readonly string[] };
+  /** A GUARD TAKEN AWAY (`guardThinned`): the pawn move leaves one of its own pieces with one guard or none. */
+  guardThin: { words: MoveWords };
   desperadoMove: { words: MoveWords; bestUci: string | null };
   emptyCheckMove: { words: MoveWords; costCp: number | null; replyUci: string | null };
   transposition: { words: MoveWords; history: readonly string[] };
@@ -7416,6 +7419,20 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'preparedOrder',
     kind: 'move-order',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  guardThin: {
+    // A GUARD TAKEN AWAY (danya b3r6): the pawn's step leaves an own piece it
+    // guarded with one guard, or none — said as the piece grown looser.
+    read: ({ words: w }, fact) => safe(() => {
+      const g = guardThinned(w.fenBefore, w.san);
+      if (!g) return null;
+      const text = renderGuardThinned(g, w.moverIsStudent !== false ? 'your' : 'their');
+      return moveIdeaFact(fact, w, { kind: 'aspect-own-weakness', idea: 'weakness', weight: 46, text, alsoText: text, squares: [g.square, g.pawnFrom, ...g.left.map((u) => u.square)], extraClaims: [`guard-thin:${g.square}`] });
+    }),
+    computer: 'guardThinned',
+    kind: 'aspect-own-weakness',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },

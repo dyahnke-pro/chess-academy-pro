@@ -70,6 +70,7 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   namedStructureFormed: 'move',
   orderByThreat: 'move',
   preparedOrder: 'move',
+  guardThinned: 'move',
   stopsBreak: 'resource',
   preparesBreakClause: 'resource',
   onlyMove: 'standing',
