@@ -4305,7 +4305,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
           `${cap} is ${an} — ${m.gist}.`,
         ], stemKeyOf(key));
       }
-      return `This is ${named}, ${an}: ${gloss}.`;
+      return `${m.made ? 'This is' : 'The game is still in'} ${named}, ${an}: ${gloss}.`;
     }
     case 'out-of-book':
       return `${san} takes the game out of the book: ${m.games === 0 ? `none of the ${m.total} master games here played it` : `the master database follows none of its ${m.games} games past this move`}, so from now on both sides are on their own. After the game, look this position up in an opening explorer.`;

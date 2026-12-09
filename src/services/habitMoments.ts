@@ -312,20 +312,28 @@ const CHARACTER_LAST_MOVE = 15;
  *  passed through (the history's boards and the board after the move). A
  *  board's own ply is read off its FEN when no history is given, so the board
  *  that makes the opening is known from the board alone. */
-function gameCharacter(history: readonly string[], fenBefore: string, fenAfter: string): { ch: (typeof CHARACTER)[string]; made: boolean } | null {
-  const here = CHARACTER[key4(fenAfter)];
-  if (here && plyOfFen(fenAfter) === here.ply) return { ch: here, made: true };
+function gameCharacter(history: readonly string[], fenBefore: string, fenAfter: string): { ch: (typeof CHARACTER)[string]; made: boolean; gist: string | null } | null {
+  const passed: Array<(typeof CHARACTER)[string]> = [];
   // The board before the move is the opening's own board: the game is in it
   // (read off the board, when no history reaches it).
   const was = CHARACTER[key4(fenBefore)];
-  let found: (typeof CHARACTER)[string] | null = was && plyOfFen(fenBefore) === was.ply ? was : null;
+  if (was && plyOfFen(fenBefore) === was.ply) passed.push(was);
   const c = new Chess();
   for (const m of history) {
-    try { c.move(m); } catch { return found ? { ch: found, made: false } : null; }
+    try { c.move(m); } catch { break; }
     const k = CHARACTER[key4(c.fen())];
-    if (k && c.history().length === k.ply) found = k;
+    if (k && c.history().length === k.ply && !passed.includes(k)) passed.push(k);
   }
-  return found ? { ch: found, made: false } : null;
+  const here = CHARACTER[key4(fenAfter)];
+  const made = !!here && plyOfFen(fenAfter) === here.ply;
+  if (made && !passed.includes(here)) passed.push(here);
+  const ch = passed[passed.length - 1];
+  if (!ch) return null;
+  // A deeper name keeps the gist of its family's first board (the Alekhine's
+  // gist rides on its Normal Variation).
+  const fam = (n: string): string => n.split(':')[0].trim();
+  const gist = [...passed].reverse().find((x) => x.gist && fam(x.name) === fam(ch.name))?.gist ?? null;
+  return { ch, made, gist };
 }
 /** The board after `moves` from the start, or null. */
 function boardAfter(moves: readonly string[]): Chess | null {
@@ -993,7 +1001,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const g = gameCharacter(i.history, i.fenBefore, fenAfter);
     if (g && (g.made || (rawFiring() && fullmoveNo <= CHARACTER_LAST_MOVE))) {
       const ch = g.ch;
-      out.push({ kind: 'opening-character', name: ch.name, classes: ch.classes, mine: ch.side == null ? null : ch.side === i.student, against: ch.side === 'w' && !ch.name.includes(':') && /Defen[cs]e$/.test(ch.name), gist: ch.gist ?? null, made: g.made });
+      out.push({ kind: 'opening-character', name: ch.name, classes: ch.classes, mine: ch.side == null ? null : ch.side === i.student, against: ch.side === 'w' && !ch.name.includes(':') && /Defen[cs]e$/.test(ch.name), gist: g.gist, made: g.made });
     }
   }
 
