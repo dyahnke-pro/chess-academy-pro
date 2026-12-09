@@ -23,6 +23,7 @@ if os.path.exists(pp):
         except Exception: pass
 verify = {}
 for vp in glob.glob(f'{ROOT}/audit-reports/danya-verify-*.json'):
+    if vp.endswith('-input.json'): continue
     verify.update({e['id']: e['label'] for e in json.load(open(vp))})
 # A WRONG BOARD IS NOT CLOSED (David 2026-12-09: "102 wrong boards need to be resolved. I won't accept
 # that as a road block"): a board-doubt row or label stays OPEN until the re-boarding found his board
