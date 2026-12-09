@@ -31,6 +31,7 @@ export const FIRING: Record<ComputerName, Firing> = {
   knightSquareTaken: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   namedStructureFormed: { family: 'framing', constraint: 'family-only (its builder states the condition)' },
   orderByThreat: { family: 'tactical', constraint: 'family-only (its builder states the condition)' },
+  preparedOrder: { family: 'positional', constraint: 'new on the board: the pawn joining the chain with its bishop already in front, or a retreat onto a square an own pawn left within 16 plies and nothing stood on since' },
   stopsBreak: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   preparesBreakClause: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   onlyMove: { family: 'positional', constraint: 'family-only (its builder states the condition)' },

@@ -69,6 +69,7 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   knightSquareTaken: 'move',
   namedStructureFormed: 'move',
   orderByThreat: 'move',
+  preparedOrder: 'move',
   stopsBreak: 'resource',
   preparesBreakClause: 'resource',
   onlyMove: 'standing',

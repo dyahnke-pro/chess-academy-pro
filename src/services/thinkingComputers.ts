@@ -50,6 +50,7 @@ export const THINK_STEP: Record<ComputerName, ThinkAnswer> = {
   knightSquareTaken: 'assess',
   namedStructureFormed: 'assess',
   orderByThreat: 'is-my-move-safe',
+  preparedOrder: 'assess',
   stopsBreak: 'assess',
   preparesBreakClause: 'assess',
   onlyMove: 'candidates',

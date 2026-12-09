@@ -126,7 +126,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingsInOpen } from './kingInOpen';
@@ -402,6 +402,7 @@ import { namedStructureFormed, namedStructureLine } from './namedStructure';
 import { stopsBreak } from './moveStops';
 import { pieceRoute } from './pieceRoute';
 import { moveOrder } from './moveOrder';
+import { outsideChain, roomMade } from './preparedOrder';
 import { gambitIdea } from './gambitIdea';
 import { BLUNDER_CP } from './engineConstants';
 import { STORY_KEY } from './gameStory';
@@ -1293,6 +1294,10 @@ export interface BoardContexts {
   theirAim: { words: MoveWords; line: readonly string[] | null; plainSeen: boolean };
   outFirst: { words: MoveWords; line: readonly string[] };
   orderFirst: { words: MoveWords; line: readonly string[]; fan: readonly AnalysisLine[] };
+  /** THE ORDER THAT PREPARED THE MOVE (`preparedOrder`): the bishop out before
+   *  the pawn chain closed, or a square an own pawn left earlier (`history`:
+   *  the moves before `words.fenBefore`, from the start). */
+  orderPrepared: { words: MoveWords; history: readonly string[] };
   desperadoMove: { words: MoveWords; bestUci: string | null };
   emptyCheckMove: { words: MoveWords; costCp: number | null; replyUci: string | null };
   transposition: { words: MoveWords; history: readonly string[] };
@@ -7386,6 +7391,30 @@ export const BOARD_COMPUTERS = {
       return moveIdeaFact(fact, w, { kind: 'move-order', idea: 'order', weight: 72, text: said, alsoText: said, squares: order.squares, extraClaims: [`order-board:${order.follow}>${order.answer}`, `stops:${order.answer}`] });
     }),
     computer: 'orderByThreat',
+    kind: 'move-order',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  orderPrepared: {
+    // THE ORDER THAT PREPARED THE MOVE (danya b3r6): the bishop came out before
+    // the pawn reached the chain, so it stands outside it; or the square the
+    // piece goes to was made by an own pawn earlier in the game.
+    read: ({ words: w, history }, fact) => safe(() => {
+      const own = w.moverIsStudent !== false ? 'your' as const : 'their' as const;
+      const out: CoachFact[] = [];
+      const oc = outsideChain(w.fenBefore, w.san);
+      if (oc) {
+        const f = moveIdeaFact(fact, w, { kind: 'move-order', idea: 'order', weight: 54, text: renderPreparedOrder(oc, own), alsoText: renderPreparedOrder(oc, own), squares: [oc.bishop, oc.pawn, oc.chainWith], extraClaims: [`order-prepared:outside:${oc.bishop}${oc.pawn}`] });
+        if (f) out.push(f);
+      }
+      const rm = roomMade(w.fenBefore, w.san, history);
+      if (rm) {
+        const f = moveIdeaFact(fact, w, { kind: 'move-order', idea: 'order', weight: 54, text: renderPreparedOrder(rm, own), alsoText: renderPreparedOrder(rm, own), squares: [rm.pawnFrom, rm.to], extraClaims: [`order-prepared:room:${rm.to}`] });
+        if (f) out.push(f);
+      }
+      return out;
+    }),
+    computer: 'preparedOrder',
     kind: 'move-order',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,

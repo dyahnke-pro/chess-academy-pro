@@ -535,6 +535,9 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // THE STRUCTURE BY NAME, WITH ITS PLANS (gap D1): said when the move
   // creates it, from the student's seat.
   push(readBoardAll('structureFormed', { words }), 'structureLines');
+  // THE ORDER THAT PREPARED THE MOVE (danya b3r6): the bishop out before the
+  // chain closed, the retreat square an own pawn made earlier.
+  push(readBoardAll('orderPrepared', { words, history: i.history }), 'moveOrder');
 
   // THE OPENING'S STORY in the lesson (infrastructure item 2, 2026-11-12):
   // the fork ahead, the road chosen and its price, their setup, the coming

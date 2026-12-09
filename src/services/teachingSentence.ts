@@ -6289,3 +6289,14 @@ export function renderLeverShut(l: { side: 'w' | 'b'; pawn: string; square: stri
     `${mine ? 'Your' : 'Their'} ${l.pawn[0]}-pawn has no lever on ${l.square}: ${foe} pawns on ${l.by[0]} and ${l.by[1]} both cover it.`,
   ], stem);
 }
+
+/** THE ORDER THAT PREPARED THE MOVE (`preparedOrder`), from the mover's seat
+ *  (`own`: 'your' | 'their'). */
+export function renderPreparedOrder(x: import('./preparedOrder').PreparedOrder, own: 'your' | 'their'): string {
+  const dot = (san: string): string => (x.mover === 'b' ? `…${san}` : san);
+  if (x.kind === 'outside-chain') {
+    return `${own === 'your' ? 'Your' : 'Their'} bishop came out to ${x.bishop} before the pawn reached ${x.pawn}, so it stands outside the pawn chain (${x.chainWith} and ${x.pawn}) instead of being shut in behind it.`;
+  }
+  const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+  return `${dot(x.pawnSan)} earlier made room for this: ${own} ${pc} drops back to ${x.to}, the square the pawn left.`;
+}

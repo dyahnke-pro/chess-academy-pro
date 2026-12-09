@@ -303,6 +303,7 @@ export const COMPUTER_CATALOG = {
   knightSquareTaken: { file: 'services/knightSquareTaken.ts', says: "a c- or f-pawn pushed onto its knight's natural square while the knight is still at home, in a move that cost an inaccuracy or more" },
   namedStructureFormed: { file: 'services/namedStructure.ts', says: 'the move creates a named pawn structure (Carlsbad, French chain, KID chain, Maróczy, Stonewall, Hedgehog, Benoni, Scheveningen), said with both sides\' plans' },
   orderByThreat: { file: 'services/orderByThreat.ts', says: "the mover's next move in the line, played first, would let the other side pin, fork or kick a piece this order keeps safe" },
+  preparedOrder: { file: 'services/preparedOrder.ts', says: 'the order that prepared the move: the bishop came out before the pawn chain closed, or the square the piece drops back to was made by an own pawn earlier in the game' },
   stopsBreak: { file: 'services/moveStops.ts', says: "the move makes the pawn break the other side plays in master games from here lose material, or takes it away" },
   preparesBreakClause: { file: 'services/mastersPlanRead.ts', says: "the move covers the square of its side's masters' break: it prepares the break, with how often masters push it from here" },
   onlyMove: { file: 'services/thoughtReads.ts', says: "the move played is the only one that holds: the engine's next best gives up at least the only-move gap" },
