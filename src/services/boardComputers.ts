@@ -9345,7 +9345,11 @@ export const BOARD_COMPUTERS = {
         const seat = 'leader' in l ? l.leader : 'owner' in l ? l.owner : 'attacker' in l ? l.attacker : 'pinnerSide' in l ? (l.pinnerSide === 'w' ? 'b' : 'w') : student;
         // lessons-none-r7: a principle lesson names the event that made it live (broken / kept / begins / stands).
         const event = 'event' in l ? [`situation:${l.id}:${l.event}`] : [];
-        out.push(fact({ key, claims: [key, `situation:${l.id}`, ...event], text, proof: squaresProof(text, squares) ?? NO_PROOF.method, squares: [...squares], stakes: null,
+        // A lesson that wins material carries it as its stakes (work-b29 purpose:
+        // the count's capture, the guard taken first), so the decider weighs it
+        // against the plain "it hits the bishop" facts on the same squares.
+        const gain = 'gainPawns' in l && typeof l.gainPawns === 'number' && l.gainPawns > 0 ? { points: l.gainPawns, plies: 2 } : null;
+        out.push(fact({ key, claims: [key, `situation:${l.id}`, ...event], text, proof: squaresProof(text, squares) ?? NO_PROOF.method, squares: [...squares], stakes: gain,
           seat: seat === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after }));
       }
       return out.length ? out : null;

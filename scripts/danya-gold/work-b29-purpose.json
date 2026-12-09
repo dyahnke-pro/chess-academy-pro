@@ -1,0 +1,4164 @@
+[
+{
+"id": "1671V8LrEwk#34",
+"round": "r1",
+"idea": "Next develop the bishop to e6",
+"fen": "r1bq1rk1/ppp2ppp/2n5/3p4/2B5/P1P5/3N1PPP/R2QR1K1 w - - 0 14",
+"said": [
+"After Bd3 \u2026g6: the development plan: \u2026Bd7 first, then \u2026Be6, \u2026Bf5 and \u2026Bg4.",
+"After Bf1 \u2026Qf6: the development plan: \u2026Bd7 first, then \u2026Be6, \u2026Bf5 and \u2026Bg4.",
+"After Bb3 \u2026Be6: Improve your pieces, one by one: \u2026Re8 puts a rook on the open e-file, then \u2026Qf6 brings more force toward their king."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "lists Be6 among development moves but puts Bd7 first; not Be6 as the next move"
+},
+{
+"id": "1671V8LrEwk#39",
+"round": "r1",
+"idea": "On f5 the bishop would be exposed to Qf3 and aimless",
+"fen": "r1bq1rk1/ppp2ppp/2n5/3p4/8/P1P5/3N1PPP/R2QRBK1 b - - 1 14",
+"said": [
+"If \u2026Bf5, Qf3 hits your units on d5 and f5 at once.",
+"If \u2026Bf5, Qf3 hits your bishop on f5.",
+"If \u2026Bf5, Qf3 hits your units on d5 and f5 at once."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Qf3 hitting f5 stated; missing that the bishop is aimless there"
+},
+{
+"id": "26ZXZEiudhA#15",
+"round": "r1",
+"idea": "Be3 is a bit more passive but also playable",
+"fen": "r1b1k2r/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 b kq - 3 9",
+"said": [
+"Be3 runs into \u2026b5, which hits your bishop on c4, so they gain a tempo. The engine prefers Re1.",
+"After Be3 \u2026b5: their bishop on c8 is still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing.",
+"After Be3 \u2026b5: their bishop on c8 is still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "explains Be3 allows b5 tempo; misses that it is still playable"
+},
+{
+"id": "26ZXZEiudhA#16",
+"round": "r1",
+"idea": "Black wants ...Rd8 to add pressure on d4",
+"fen": "r1b2rk1/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 w - - 4 10",
+"said": [
+"a4 \u2026Rd8 Qe2 \u2026Nxd4 Nxd4 \u2026Qxd4 Rfd1 \u2026Qc5 Rxd8+ \u2026Bxd8 wins your pawn on d4 for them. The engine still rates a4 fine: you get enough for it.",
+"After a4 \u2026Rd8 Qe2 \u2026Nxd4 Nxd4 \u2026Qxd4 Rfd1 \u2026Qc5, the queen is on c5, where it hits your bishop on g5. Moving it also frees their rook on d8.",
+"After \u2026Rd8 Ne2: your plan in the best line: Bf4 hits their queen on d6, drops back and centralises on f4, Re1 puts a rook on the half-open e-file, then c3 backs your pawn on d4 and takes b4 from their bishop."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "line shows Rd8 leading to winning d4 but not stated as Black's aim"
+},
+{
+"id": "26ZXZEiudhA#79",
+"round": "r1",
+"idea": "Recap: develop, stop Black's ideas with h3 and a4, secure d4 with c3",
+"fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
+"said": [
+"After \u2026h6 Bd3: your plan in the best line: Nb5 hits their queen on d6, c3 backs your pawn on d4 and takes b4 from their knight, then O-O puts your king in safety.",
+"After Be3 \u2026a6: their plan in the best line: \u2026Bf5 develops, \u2026e6 takes d5 from your bishop, then \u2026Nd5 offers the trade of knights on c3 and centralises on d5.",
+"After Bd3 \u2026Bg4: your plan in the best line: Be3 develops, h3 hits their bishop on g4, then after \u2026Bxf3, Qxf3 takes their bishop on f3."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "mentions h3 and c3 backing d4; misses a4 and the recap"
+},
+{
+"id": "26ZXZEiudhA#145",
+"round": "r1",
+"idea": "Not ...g5: too many kingside weaknesses",
+"fen": "r1bq2k1/ppp1prb1/2n3pp/3p4/3P4/2PN1N1P/PP3PP1/R1BQK2R b KQ - 3 11",
+"said": [
+"If \u2026g5 h4 \u2026g4, Nfe5 hits their units on f7 and c6 at once.",
+"\u2026Qd6 takes the queen off the line, so Bg5 would no longer pin their pawn on e7.",
+"\u2026Qf8 takes the queen off the line, so Bg5 would no longer pin their pawn on e7."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "gives a concrete fork after g5, not the kingside-weakness reason"
+},
+{
+"id": "2Mys0GRUgM4#56",
+"round": "r1",
+"idea": "Point of Bg5: take on f6 and the d7 bishop falls",
+"fen": "2rq1rk1/3b1pbp/2nQ1Bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR b - - 0 15",
+"said": [
+"After \u2026Qxf6 Qxf6 \u2026Bxf6 Rxd7 \u2026Bg5+ Kc2: their minor pieces are out and their king is safe, so the rooks go to the centre. \u2026Rcd8 takes the open d-file.",
+"After \u2026Qxf6 Qxf6 \u2026Bxf6 Rxd7 \u2026Bg5+ Kc2: their minor pieces are out and their king is safe, so the rooks go to the centre. \u2026Rcd8 takes the open d-file.",
+"\u2026Qxf6 steps out of the pin, so their bishop on d7 is free to move."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "line ends with Rxd7 but the point (Bxf6 removes the defender, bishop falls) is not said"
+},
+{
+"id": "2Mys0GRUgM4#57",
+"round": "r1",
+"idea": "After winning the bishop, expect \u2026Qb6 counterplay",
+"fen": "2rq1rk1/3Q1p1p/2n2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR b - - 0 16",
+"said": [
+"After \u2026Bg5+, f4 hits their bishop on g5, and you gain a tempo. The engine prefers \u2026Qb6.",
+"After \u2026Bg5+ f4 \u2026Bxf4+ Kb1 \u2026Qb6, the queen is on b6, where it hits your knight on b5 and your knight on g1. Moving it also frees their rook on c8.",
+"After \u2026Bg5+ f4 \u2026Bxf4+ Kb1 \u2026Qb6 Qh3 \u2026Nd4, the knight is on d4, where it hits your knight on b5 and eyes e2, c2 and b3, holes no pawn can cover. Moving it also frees their rook on c8."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "shows Qb6 hitting knights; not framed as counterplay to expect after winning the piece"
+},
+{
+"id": "2Mys0GRUgM4#63",
+"round": "r1",
+"idea": "Qg4 abandons the king; keep the queen close",
+"fen": "2r2rk1/3Q1p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR w - - 1 17",
+"said": [
+"If Qg4, it hits their pawn on g6 but threatens nothing serious, so they have time for \u2026Rfd8.",
+"After Qg4 \u2026Rfd8: your knight on g1 and bishop on f1 are still at home and your rooks are not connected: development is the priority.",
+"If Qg4, it hits their pawn on g6 but threatens nothing serious, so they have time for \u2026Rfd8."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "says Qg4 threatens nothing; misses leaving the king undefended"
+},
+{
+"id": "2Mys0GRUgM4#68",
+"round": "r1",
+"idea": "If \u2026Nd4, simply take the knight; c4 is well defended",
+"fen": "2rr2k1/5p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1PQ3PP/2KR1BNR b - - 4 18",
+"said": [
+"\u2026Nd4 hits your knight on b5, but it is guarded: the pawn on c4 covers it.",
+"Your passed pawn on c4 can't advance yet: their rook on c8 covers c5. For now it needs guarding, not pushing.",
+"Your passed pawn on c4 can't advance yet: their rook on c8 covers c5. For now it needs guarding, not pushing."
+],
+"computers": [
+"whyNotMove",
+"boardPlanFacts",
+"boardPlanFacts"
+],
+"label": "partial:whyNotMove",
+"why": "c4 guarding b5 stated; missing simply capturing the d4 knight"
+},
+{
+"id": "2Mys0GRUgM4#116",
+"round": "r1",
+"idea": "Played properly, White adds Kb1, then attacks with h4, g4 and Bh6",
+"fen": "r1bq1rk1/1p1n1pbp/p2p1np1/3Pp3/4P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 1",
+"said": [
+"After \u2026Nc5 Bxg7 \u2026Kxg7 Kb1: With the kings on opposite wings, your attacking plan is a pawn storm at their king on g7: g4, h4 and g5.",
+"With the kings on opposite wings, your attacking plan is a pawn storm at their king on g8: g4, h4 and g5.",
+"With the kings on opposite wings, your attacking plan is a pawn storm at their king on g8: g4, h4 and g5."
+],
+"computers": [
+"tryLines",
+"planIdeas",
+"planIdeas"
+],
+"label": "partial:tryLines",
+"why": "Kb1 then g4/h4 storm stated; Bh6 missing"
+},
+{
+"id": "475QvJRimkI#75",
+"round": "r1",
+"idea": "Plan: Raf1, provoke ...f6, take bishop, reroute",
+"fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17",
+"said": [
+"After Raf1 \u2026f6: your plan in the best line: b4 takes c5 from their knight, then Nxd6 takes their bishop on d6 and hits their rook on e8.",
+"After Raf1 \u2026f6: their hope is a pawn storm at your king on g1: \u2026h5, \u2026g5 and \u2026g4.",
+"After Raf1 \u2026f6: their development plan: \u2026Nh6 first, then \u2026Ne7."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Raf1 f6 then Nxd6 taking the bishop; missing the reroute"
+},
+{
+"id": "475QvJRimkI#76",
+"round": "r1",
+"idea": "a4 queenside pawn push to grab space",
+"fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17",
+"said": [
+"After Re1 \u2026Kb8 Nxd6 \u2026Qxd6 Rff1: With the kings on opposite wings, your attacking plan is a pawn storm at their king on b8: b4, a4 and c4.",
+"After Rxf7 \u2026Rxf7: your plan in the best line: b4 takes c5 from their knight, a4 stops their pawn coming to b5, then a5 takes b6 from their knight.",
+"After Rxf7 \u2026Rxf7 b4: your plan in the best line: a4 stops their pawn coming to b5, a5 takes b6 from their knight, then d5 strikes at their pawn on c6."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "a4 push shown but as stopping b5, not grabbing space"
+},
+{
+"id": "475QvJRimkI#77",
+"round": "r1",
+"idea": "Raf1 doubles the rooks on the f-file",
+"fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 b - - 1 17",
+"said": [
+"After b4 \u2026Kb8: the kings are on opposite wings, but your pawn storm is slow here: the pawn on b4 needs one moves to reach b5 and touch the hook on c6. Attack with pieces instead: Raf1 is among the best moves.",
+"After Qh3 \u2026Kb8: the kings are on opposite wings, but your pawn storm is slow here: the pawn on b2 needs two moves to reach b5 and touch the hook on c6. Attack with pieces instead: Raf1 is among the best moves.",
+"After Raf1 \u2026f6: dxe5 changes the structure: after \u2026fxe5 takes back, their pawn on e5 has no pawn left that can guard it, so it becomes a target."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "recommends Raf1 but not as doubling on the f-file"
+},
+{
+"id": "475QvJRimkI#81",
+"round": "r1",
+"idea": "Qh3 first was possible, maybe better",
+"fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 b - - 1 18",
+"said": [
+"You play Qh3 \u2014 it hits their pawn on h7, and nothing guards it.",
+"You play Qh3 \u2014 it stops \u2026b5, which would hit your knight.",
+"Qh3 would hit their units on d7 and h7 at once."
+],
+"computers": [
+"buildReviewMoveTeachingFact",
+"moveStops",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "what Qh3 would hit stated; not that it was possibly better first"
+},
+{
+"id": "475QvJRimkI#129",
+"round": "r1",
+"idea": "Option: Nxe5 Qxe5 then Rd1 to pile on the pinned d7 knight",
+"fen": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 1 22",
+"said": [
+"After Rd1 \u2026Kb8: their plan in the best line: \u2026Nb6 offers the trade of knights on c4 and gets more active, after Nxe5, \u2026Qxe5 takes your knight on e5, then \u2026Re8 puts a rook on the half-open e-file.",
+"After Be2 \u2026b5 Nxe5 \u2026Qxe5 Rd1: a good plan: \u2026Nd5 and then \u2026Nf4, the route for their knight.",
+"After Bb1 \u2026g5 Nxe5 \u2026Qxe5 Rd1 \u2026f5 exf5 \u2026Nd5: your plan in the best line: f6 pushes the passed pawn and takes e7 from their knight."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Nxe5 Qxe5 Rd1 sequence appears but not as piling on the pinned knight"
+},
+{
+"id": "475QvJRimkI#154",
+"round": "r1",
+"idea": "Rd1 switches to the d-file: if the knight moves, mate on d8",
+"fen": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/Pq4P1/3R3K b - - 4 34",
+"said": [
+"After Nd6+ \u2026Kd8 Rd1 \u2026g5 Ne8, the knight is on e8, where it hits their rook on g7 and eyes f6, d6 and c7, holes no pawn can cover. Moving it also frees your queen on e6.",
+"After Nd6+ \u2026Kd8: your plan in the best line: Rd1 puts a rook on the open d-file and faces their king on d8 down the file, ready for when it opens, Ne8 hits their rook on g7, then Nxg7 takes their rook on g7.",
+"So first Qd6. Later in the line, after Qe6+, the queen on e6 hits their king, which answers Nd6+ with \u2026Kd8 and Rd1 with \u2026Kf8. You play Qd6 first, so that Rd1 can take the open d-file."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"picturePlan"
+],
+"label": "partial:tryLines",
+"why": "rook on d1 facing the d8 king stated; not mate on d8 if the knight moves"
+},
+{
+"id": "475QvJRimkI#187",
+"round": "r1",
+"idea": "After Qg3 Black's position is already unpleasant",
+"fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 10 15",
+"said": [
+"You go Qg3, which lines up on their queen on c7 through e5 and d6: when those pieces move, the queen is hit.",
+"Qg3 is about as good as Kh1, and you stay clearly better.",
+"You went for Qg3, which lines up on their queen on c7 through e5 and d6: when those pieces move, the queen is hit."
+],
+"computers": [
+"computeMoveFundamentals",
+"tryLines",
+"computeMoveFundamentals"
+],
+"label": "partial:tryLines",
+"why": "'you stay clearly better' only; no sense of Black being unpleasant/tied"
+},
+{
+"id": "475QvJRimkI#196",
+"round": "r1",
+"idea": "Qxh2 is terrible: the pin on d7 is gone and ...Nxc5 follows",
+"fen": "2k2rn1/ppqnr2p/2p2pp1/2B5/2N1P3/2PB1R2/PP4PQ/5RK1 b - - 0 21",
+"said": [
+"If \u2026Qxh2+ Kxh2 \u2026Nxc5 e5 \u2026Nd7 exf6 \u2026Rxf6, they win your bishop on c5.",
+"If \u2026Qxh2+ Kxh2 \u2026Nxc5 e5 \u2026Nd7 exf6 \u2026Rxf6, they win your bishop on c5.",
+"They play Qxh2+ \u2014 it stops Qh3, which would pin their knight on d7 against their king."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"moveStops"
+],
+"label": "partial:tryLines",
+"why": "line shows Nxc5 winning the bishop after h2 is taken; the lost pin on d7 is not said"
+},
+{
+"id": "475QvJRimkI#209",
+"round": "r1",
+"idea": "After Qf6, if the knight moves, Qh8 wins the knight",
+"fen": "3k1R2/ppqnn2p/2pNQ1p1/8/4P3/2PB4/PP4P1/7K b - - 0 27",
+"said": [
+"After Nxb7+ \u2026Qxb7 Qf6 \u2026Nd7 Qh8+ \u2026Kc7: your plan in the best line: b4 takes c5 from their knight, then Qxh7 takes their pawn on h7 and hits their knight on e7.",
+"Qf6 hits their knight on f8, and it pins their knight on e7 to the king.",
+"Qf6 pins their knight on e7 to their king on d8."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"lineTactics"
+],
+"label": "partial:tryLines",
+"why": "Qf6 pinning the e7 knight stated; Qh8 winning it if it moves is not"
+},
+{
+"id": "475QvJRimkI#210",
+"round": "r1",
+"idea": "If ...Kd7 there, e5 is overwhelming; Bc4 and e6 lead to mate",
+"fen": "3k1n2/ppq1n2p/2pN1Qp1/8/4P3/2PB4/PP4P1/7K b - - 1 28",
+"said": [
+"Nb5 \u2026Qg3 Bc4 \u2026cxb5 Bxb5+ \u2026Nc6 Bxc6+ wins their pawn on b5 for you. Even so, the engine prefers e5.",
+"After e5 \u2026Qa5 Nxb7 \u2026Qb6 Qd6+ \u2026Ke8 Qb8+ \u2026Kd7: their plan in the best line: \u2026Nf5 brings more force toward your king, gets more active and centralises on f5, then \u2026Qxb7 takes your knight on b7.",
+"e5 \u2026Qa5 Nxb7 wins their pawn on b7 for you."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "engine prefers e5; nothing on Kd7, Bc4, e6 or mate"
+},
+{
+"id": "475QvJRimkI#219",
+"round": "r1",
+"idea": "...a5 was a good try, but White's play puts too much strain",
+"fen": "4k3/pp1nnNrp/1qp1Q1p1/4P3/1P6/2PB1R2/P5P1/7K w - - 1 31",
+"said": [
+"After \u2026a5 bxa5: you are a pawn up, so opening lines with bxa5 suits you: the b-file has no pawn of yours on it now.",
+"\u2026a5 is playable, a little below \u2026a6, and you stay winning.",
+"bxa5 gives up the c5 square for good: no pawn of yours can cover it again, and their knight on d7 can get there. The engine still rates it best, a little ahead of Nd6+."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"whyNotMove"
+],
+"label": "partial:tryLines",
+"why": "calls a5 playable; the strain from White's play is missing"
+},
+{
+"id": "475QvJRimkI#223",
+"round": "r1",
+"idea": "After ...Qxf1+ Bxf1, ...Rf5 hits back; not trivial",
+"fen": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P2R2/P5P1/1q5K w - - 1 33",
+"said": [
+"If Rf1 \u2026Qxf1+ Bxf1, you win their queen on f1 and come out a pawn up.",
+"If Rf1 \u2026Qxf1+ Bxf1, you win their queen on f1 and come out a pawn up.",
+"Rf1 is the obvious try, but \u2026Qxf1+ is the answer. \u2026Qxf1+ comes with check, so they gain a tempo. Rf1 achieves nothing, and gives back part of your edge."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"temptingOnBoard"
+],
+"label": "partial:tryLines",
+"why": "Rf5 adds an attacker after Qxf1+ Bxf1; another line calls it simply winning"
+},
+{
+"id": "475QvJRimkI#246",
+"round": "r1",
+"idea": "Next stage: provoke kingside weaknesses and put the queen on h3",
+"fen": "2k1rrn1/ppqn1ppp/2pb4/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 b - - 12 16",
+"said": [
+"After Qh3 \u2026h6: the kings are on opposite wings, but your pawn storm is slow here: the pawn on b2 needs two moves to reach b5 and touch the hook on c6. Attack with pieces instead: Bh4 is among the best moves.",
+"After Qh3 \u2026h6: their development plan: \u2026Nf6 first, then \u2026Ne7.",
+"After Qh3 \u2026h6: their \u2026h6 hits your bishop on g5, but it can drop back to h4, aimed at their king on c8."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Qh3 provoking h6 appears; kingside weaknesses not stated"
+},
+{
+"id": "475QvJRimkI#251",
+"round": "r1",
+"idea": "Engine: ...Rxf7 and ...Qe5 gave most chances, an exchange down",
+"fen": "3k4/ppqnnr1p/2p1QRp1/8/4P3/2PB4/PP4P1/7K w - - 0 28",
+"said": [
+"After Rxf7 \u2026Qe5 Rf8+ \u2026Kc7 Qxe5+ \u2026Nxe5 Be2: In the ending the king is a fighting piece: \u2026Kd6 brings their king toward the centre.",
+"After Rxf7 \u2026Qe5 Rf8+ \u2026Kc7 Qxe5+ \u2026Nxe5 Be2: their plan in the best line: \u2026Kd6 brings their king toward the centre, then \u2026h5 takes g4 from your bishop.",
+"There is one clean way to cash in, and it has an order: Rxf7 Qe5 Rf8+ Kc7 Qxe5+. Work the order out before you start \u2014 the next best, Qxf7, wins clearly less."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"habitMoments"
+],
+"label": "partial:tryLines",
+"why": "Rxf7 Qe5 line shown, not as Black's best try an exchange down"
+},
+{
+"id": "475QvJRimkI#271",
+"round": "r1",
+"idea": "Qh7 or Qg7 were viable too, but Qe6 caught the eye",
+"fen": "2k2r2/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K b - - 1 23",
+"said": [
+"Rd1 is about as good as Qe6, and you stay clearly better.",
+"Be2 is about as good as Qe6, and you stay clearly better.",
+"Bb1 is about as good as Qe6, and you stay clearly better."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "alternatives equal to Qe6 stated but not Qh7/Qg7"
+},
+{
+"id": "475QvJRimkI#275",
+"round": "r1",
+"idea": "Bc4 there allows ...Rf5 and ...Rxc5, bringing Black back",
+"fen": "4k3/1p1nnr1p/2p1Q1p1/P3P3/8/2P5/P5P1/5B1K w - - 0 35",
+"said": [
+"After Bc4 \u2026Rf4: your pawn on e5 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: \u2026Rf5 or \u2026Re4 adds another attacker.",
+"If Bc4 \u2026Rf4 Bd3, \u2026Nc5 hits your units on e6 and d3 at once.",
+"If Bc4, \u2026Rf4 hits your bishop on c4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Bc4 allows Rf4/Rf5 pressure; Rxc5 missing"
+},
+{
+"id": "6si_sctYAS0#33",
+"round": "r1",
+"idea": "With Qb6 the a8 rook is unguarded, so a4 is strong",
+"fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+"said": [
+"After O-O \u2026Rb8: your plan in the best line: a4 strikes at their pawn on b5, axb5 takes their pawn on b5 and hits their knight on c6, then c3 backs your pawn on d4 and takes b4 from their bishop.",
+"After a4 \u2026b4: bxc4 changes the structure: after \u2026dxc4 takes back, their pawn on c4 has no pawn left that can guard it, so it becomes a target.",
+"After a4 \u2026b4 bxc4 \u2026dxc4 Nbd2: their plan in the best line: \u2026c3 hits your knight on d2 and takes b2 from your bishop."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "a4 striking b5 stated; the unguarded a8 rook missing"
+},
+{
+"id": "25w0mYsx_Lk#0",
+"round": "r4",
+"idea": "Black answers with g6, the Modern defence.",
+"fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+"said": [
+"After e3 \u2026Nf6: their plan in the best line: \u2026g6 opens g7 for their bishop on f8, \u2026Bg7 develops, then \u2026O-O puts their king in safety."
+],
+"computers": [
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "g6/Bg7 plan stated; not named as the Modern"
+},
+{
+"id": "25w0mYsx_Lk#13",
+"round": "r4",
+"idea": "Black threatens to take on d4, then push g5 and g4 to dislodge the knight that defends the d-pawn.",
+"fen": "r1bq1rk1/ppp2pb1/2np1npp/4p3/3PP2B/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 9",
+"said": [
+"After Bc2 \u2026Bg4 dxe5 \u2026Nxe5 Nbd2 \u2026g5 Bg3 \u2026Nh5, the knight is on h5, where it hits your bishop on g3.",
+"After Bc2 \u2026Bg4 dxe5 \u2026Nxe5 Nbd2: their plan in the best line: \u2026g5 hits your bishop on h4, \u2026Nh5 brings more force toward your king, then \u2026Qf6 brings more force toward your king.",
+"After Bc2 \u2026Bg4 dxe5 \u2026Nxe5 Nbd2: a race: they need one move to finish developing, you need one move, and they are on move, so they strike first: \u2026g5 hits your bishop on h4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "g5 push stated but against the h4 bishop, not exd4/g4 dislodging the knight"
+},
+{
+"id": "25w0mYsx_Lk#17",
+"round": "r4",
+"idea": "So the knight goes to a3.",
+"fen": "r1bq1rk1/ppp2pb1/5npp/4p3/4P2B/2PB4/PP3PPP/RN1Q1RK1 w - - 0 11",
+"said": [
+"After f3 \u2026Qe8 Qc2 \u2026Nh5 Na3 \u2026Nf4 Bc4 \u2026Qc6, the queen is on c6, where it hits your bishop on c4. Moving it also frees their rook on f8.",
+"After Na3 \u2026Be6: your minor pieces are out and your king is safe, so the rooks go to the centre. Re1 backs your pawn on e4.",
+"After Na3 \u2026Be6: your plan in the best line: f4 strikes at their pawn on e5 and stops their pawn coming to g5."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Na3 appears inside lines, not stated as the move"
+},
+{
+"id": "25w0mYsx_Lk#21",
+"round": "r4",
+"idea": "The knight is going to c4 next.",
+"fen": "r1b2rk1/ppp1qpb1/5npp/4p3/4P2B/N1PB4/PP3PPP/R2Q1RK1 w - - 2 12",
+"said": [
+"f3 gives up the e3 square for good: no pawn of yours can cover it again, and their knight on f6 can get there. The engine still rates it best, a little ahead of Nc4.",
+"After Nc4 \u2026Rd8: their plan in the best line: \u2026g5 hits your bishop on h4, \u2026Nh5 brings more force toward your king, then \u2026Nf4 brings more force toward your king, gets more active and centralises on f4.",
+"After Nc4 \u2026Rd8: their development plan: \u2026Bd7 first, then \u2026Be6 and \u2026Bg4."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Nc4 shown in lines; not stated as the next move"
+},
+{
+"id": "25w0mYsx_Lk#27",
+"round": "r4",
+"idea": "f4 is risky, because it weakens White's king side.",
+"fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+"said": [
+"You go f4, which opens up the center, challenging their pawn on e5.",
+"The choice hardly mattered here: f4, a4 and Re1 are about equally good.",
+"f4 gives up the e3 square for good: no pawn of yours can cover it again, and their knight on f6 can get there."
+],
+"computers": [
+"computeMoveFundamentals",
+"depthClauses",
+"whyNotMove"
+],
+"label": "partial:whyNotMove",
+"why": "names a lasting hole on e3 after f4, not the weakened kingside/king"
+},
+{
+"id": "25w0mYsx_Lk#36",
+"round": "r4",
+"idea": "fxe5 attacks the knight, but Black simply moves the knight back and opens the rook.",
+"fen": "r1b1qrk1/p1p2pb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 14",
+"said": [
+"You play fxe5: it wins a pawn \u2014 if \u2026Qxe5, Nxe5.",
+"fxe5 runs into \u2026Ng4, which hits your pawn on e5, so they gain a tempo.",
+"If Qf3 \u2026Nh5 fxe5, you win their pawn on e5."
+],
+"computers": [
+"moveAspects",
+"whyNotMove",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "knight answers fxe5 with tempo (Ng4); not the retreat opening the rook"
+},
+{
+"id": "25w0mYsx_Lk#42",
+"round": "r4",
+"idea": "The rook move would follow his rule of using the least valuable piece, but he rejects it because Black's Rd8 would pin.",
+"fen": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 15",
+"said": [
+"Qe2 takes the queen off the line, so \u2026Rd8 would no longer pin your bishop on d3.",
+"Qc2 takes the queen off the line, so \u2026Rd8 would no longer pin your bishop on d3.",
+"Qe1 takes the queen off the line, so \u2026Rd8 would no longer pin your bishop on d3."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "moving the queen off the line avoids the Rd8 pin; the rook alternative and its rejection missing"
+},
+{
+"id": "25w0mYsx_Lk#47",
+"round": "r4",
+"idea": "fxg5 attacks the knight, but Black will probably take back on g5.",
+"fen": "r3qrk1/pbp2pb1/1p3n1p/4N1p1/4PP1B/2PB4/PP2Q1PP/R4RK1 w - - 0 16",
+"said": [
+"You play fxg5: it half-opens the f-file for the rooks, and their f-pawn is isolated now \u2014 a target with no neighbor to defend it.",
+"If fxg5 \u2026hxg5, taking back with Bxg5 drops your knight on e5 to \u2026Qxe5.",
+"After fxg5, the pawn has left f4, so your rook on f1 can use that square."
+],
+"computers": [
+"buildReviewMoveTeachingFact",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "line with hxg5 recapture shown; not that fxg5 attacks the knight"
+},
+{
+"id": "25w0mYsx_Lk#70",
+"round": "r4",
+"idea": "Nxf7 is the only capture near the king side, and it opens the attack.",
+"fen": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+"said": [
+"You go Nxf7, which sets up a discovery.",
+"After Nxf7 \u2026Rxf7: your plan in the best line: Bc4 hits their rook on f7 and centralises on c4, Bxf7+ takes their rook on f7 and hits their queen on e8, then after \u2026Nf6, e5 hits their knight on f6 and pushes the passed pawn.",
+"After Nxf7 \u2026Rxf7 Bc4 \u2026Nf6 Bxf7+ \u2026Qxf7 e5: their plan in the best line: \u2026Re8 puts a rook on the half-open e-file and faces your queen on e2 down the file, ready for when it opens, \u2026Qd5 aims at your pawn on g2 in front of your king and centralises on d5, then after exf6, \u2026Rxe1 takes your rook on e1."
+],
+"computers": [
+"moveAspects",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Nxf7 then Bc4 attack shown; not as the one kingside capture opening the attack"
+},
+{
+"id": "25w0mYsx_Lk#71",
+"round": "r4",
+"idea": "The light-squared bishop can go to c4 and attack down the diagonal toward the king.",
+"fen": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+"said": [
+"After Nxd7 \u2026Qxd7: your plan in the best line: Bc4 centralises on c4, Bb3 heads for c2, then e5 takes f6 from their bishop.",
+"After Nxd7 \u2026Qxd7 Bc4: your plan in the best line: Bb3 heads for c2, e5 takes f6 from their bishop, then Bc2 gets more active.",
+"After Nxd7 \u2026Qxd7 Bc4: If they play \u2026Be6 to hit your bishop, it drops back to c2, aimed at their king on g8."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Bc4 then aims at the king from c2; not the c4 diagonal attack itself"
+},
+{
+"id": "25w0mYsx_Lk#81",
+"round": "r4",
+"idea": "Qf2 is good, because the knight cannot move, so White wins the queen or the knight.",
+"fen": "4r1k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP2Q1PP/4RRK1 w - - 1 23",
+"said": [
+"After Qf2 \u2026Bf8: your pawn on e5 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: \u2026Nd7 or \u2026Ng4 brings a knight onto it, and \u2026Qe6, \u2026Qd5 or \u2026Qe7 adds another attacker.",
+"After Qf2 \u2026Bf8: their plan in the best line: \u2026Bc5+ develops, then after Kh1, \u2026Bxg2+ takes your pawn on g2 and hits your rook on f1.",
+"Qf2 steps out of the pin, so your pawn on e5 is free to move."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Qf2 frees e5 from the pin; not that the knight is stuck so queen or knight falls"
+},
+{
+"id": "25w0mYsx_Lk#107",
+"round": "r4",
+"idea": "Lift the rook to g3, then play queen to g6 and crush him.",
+"fen": "5b2/p4q1k/1p3P2/4B1QP/8/2P2R2/r5P1/6K1 b - - 1 32",
+"said": [
+"Their Qg6 is aimed at your queen on g5.",
+"After \u2026Ra4 Kh2: In the best line, Rg3 swings your rook to the kingside, toward their king.",
+"After \u2026Ra1+ Kh2: In the best line, Rg3 swings your rook to the kingside, toward their king."
+],
+"computers": [
+"theirTarget",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Rg3 swing stated; Qg6 follow-up missing"
+},
+{
+"id": "25w0mYsx_Lk#110",
+"round": "r4",
+"idea": "Complete the rook lift to g3.",
+"fen": "7k/p4q2/1p3P1b/4BQ1P/8/2P2R2/r5P1/6K1 w - - 4 34",
+"said": [
+"The plan from here is to get your passed pawn on g3 promoting. It is five pushes from queening. Here's how: escort it with your pieces, and bring the king in once the queens come off. Push it one safe square at a time, and every push brings it closer to promotion.",
+"After Rg3 \u2026Ra1+: If you play Rg6 to hit their bishop, it drops back to e3, aimed at your king on h2.",
+"The plan from here is to get your passed pawn on g3 promoting. It is five pushes from queening. Here's how: escort it with your pieces, and bring the king in once the queens come off. Push it one safe square at a time, and every push brings it closer to promotion."
+],
+"computers": [
+"boardPlanFacts",
+"tryLines",
+"boardPlanFacts"
+],
+"label": "partial:tryLines",
+"why": "Rg3 appears in a line, not stated as the move"
+},
+{
+"id": "25w0mYsx_Lk#126",
+"round": "r4",
+"idea": "Accessing f5 at once puts a heavy burden on the bishop, taking it out of play.",
+"fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 w - - 0 13",
+"said": [
+"After \u2026g5 Bg3 \u2026Rd8 Bxe5 \u2026b5 Bxf6 \u2026Qxf6 Ne3, the knight is on e3, where it eyes f5, a hole no pawn can cover. Moving it also frees your bishop on d3.",
+"\u2026g5 gives up the f5 square for good: no pawn of theirs can cover it again, and your knight on c4 can get there."
+],
+"computers": [
+"tryLines",
+"whyNotMove"
+],
+"label": "partial:whyNotMove",
+"why": "g5 gives f5 to the knight; the burden on the bishop missing"
+},
+{
+"id": "25w0mYsx_Lk#127",
+"round": "r4",
+"idea": "f4 is the key move.",
+"fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 w - - 0 13",
+"said": [
+"You go f4, which opens up the center, challenging their pawn on e5.",
+"After a4 \u2026Rd8 f4 \u2026Ba6 fxe5, the pawn has left f4, so your rook on f1 can use that square.",
+"After a4 \u2026Rd8: your plan in the best line: f4 strikes at their pawn on e5 and stops their pawn coming to g5, then fxe5 takes their pawn on e5 and hits their knight on f6."
+],
+"computers": [
+"computeMoveFundamentals",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "f4 strikes at e5 in the plan; not called the key move"
+},
+{
+"id": "358seoKegqA#7",
+"round": "r4",
+"idea": "The Portuguese Gambit is mentioned, with d4 and Bg4 as its start.",
+"fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+"said": [
+"After Nf3 \u2026Nxd5: their last move only changes the move order: after d4 and \u2026Bg4 this is the Scandinavian Defense: Modern Variation, Gipslis Variation, so play it as the normal line.",
+"After Nf3 \u2026Nxd5: their last move only changes the move order: after d4 and \u2026Bg4 this is the Scandinavian Defense: Modern Variation, Gipslis Variation, so play it as the normal line.",
+"You go d4, which stakes a claim in the center and opens lines for the pieces."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"buildReviewMoveTeachingFact"
+],
+"label": "partial:tryLines",
+"why": "the d4/Bg4 setup is named, but as the Gipslis line, not the Portuguese Gambit"
+},
+{
+"id": "358seoKegqA#29",
+"round": "r4",
+"idea": "He has never seen c5 before and calls it a very sensible move.",
+"fen": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+"said": [
+"\u2026c5 is about as good as \u2026Bf5, and you stay a little better.",
+"c4 is about as good as dxc5, and you stay a little better.",
+"Nf3 is playable, a little below dxc5, and the game stays about level."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "c5 as good as the alternative; no 'sensible' framing"
+},
+{
+"id": "358seoKegqA#31",
+"round": "r4",
+"idea": "There are several ways to fight c5: ignore it and develop, or fight for the d4 pawn.",
+"fen": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+"said": [
+"\u2026c5 hits your pawn on d4: a pawn break against the chain.",
+"After \u2026c5 dxc5: your queenside majority, four pawns against two, is the plan. b5 and then c6 push for a passed pawn.",
+"After \u2026c5 dxc5: your plan in the best line: c4 hits their knight on d5 and takes b5 from their bishop, b4 opens b2 for your bishop on c1 and backs your pawn on c5, then a3 backs your pawn on b4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "c5 as a break against d4; the choice of ways to meet it missing"
+},
+{
+"id": "358seoKegqA#34",
+"round": "r4",
+"idea": "White should play c4 to counterattack.",
+"fen": "rn1qkb1r/pp1bpppp/8/2pn4/2PP4/8/PP2BPPP/RNBQK1NR b KQkq - 0 6",
+"said": [
+"After c4 \u2026Nf6: In the best line, Nc3 brings your knight on b1 back into play.",
+"After c4 \u2026Nf6: your plan in the best line: d5 takes c6 from their knight, Nc3 develops, then after \u2026exd5, cxd5 takes their pawn on d5.",
+"After c4 \u2026Nf6: the development plan: Na3 first, then Nc3, Nd2, Bd2, Be3, Bf4, Bg5, Nf3 and Nh3."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "c4 appears in lines but not as the counterattack"
+},
+{
+"id": "358seoKegqA#40",
+"round": "r4",
+"idea": "Be3 and Nf3 would complete White's minor piece development after dxc5.",
+"fen": "rn1qkb1r/pp1bpppp/5n2/2p5/2PP4/8/PP2BPPP/RNBQK1NR w KQkq - 1 7",
+"said": [
+"After Bf3 \u2026Nc6 Bxc6 \u2026bxc6 Nf3 \u2026cxd4 Qxd4 \u2026Bg4: your plan in the best line: Be3 develops, then after \u2026Qc7, Bf4 hits their queen on c7, gets more active and centralises on f4.",
+"After Bf3 \u2026Nc6 Bxc6 \u2026bxc6 Nf3 \u2026cxd4 Qxd4 \u2026Bg4: Next comes development: Be3.",
+"After dxc5 \u2026e5: the development plan: Be3 first, then Nc3."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Be3 development after dxc5 stated with Nc3, not Nf3"
+},
+{
+"id": "358seoKegqA#46",
+"round": "r4",
+"idea": "The more prudent approach is to take on e6.",
+"fen": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+"said": [
+"After dxe6 \u2026fxe6: In the best line, Nc3 brings your knight on b1 back into play.",
+"After dxe6 \u2026fxe6 Nf3: your plan in the best line: Nc3 develops, O-O puts your king in safety, then Re1 puts a rook on the half-open e-file.",
+"\u2026Bxe6 is playable, a little below \u2026fxe6, and you stay a little better."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "dxe6 lines shown, not recommended as the prudent choice"
+},
+{
+"id": "358seoKegqA#47",
+"round": "r4",
+"idea": "Taking on e6 is anticlimactic since it gives away the center, but concretely it makes sense.",
+"fen": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+"said": [
+"dxe6 is about as good as Bf4, and the game stays about level.",
+"\u2026Bxe6 is playable, a little below \u2026fxe6, and you stay a little better.",
+"\u2026fxe6 is the engine's own choice here, and the game stays about level."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "dxe6 rated equal; giving up the centre missing"
+},
+{
+"id": "358seoKegqA#71",
+"round": "r4",
+"idea": "He likes Bf4 because it is prophylactic and White will not have the pieces to contest a pawn push to e5.",
+"fen": "r2q1rk1/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 w - - 6 12",
+"said": [
+"The plan from here is to win their weak pawn on e6. Here's how: plant your knight on e5, in front of it, so it can never advance. Then stack your rooks and queen on its file and trade off the piece that guards it. Count it: you don't hit it yet and they guard it once \u2014 bring attackers until yours outnumber the guards.",
+"If Be3, it hits their pawn on c5 but threatens nothing serious, so they have time for \u2026e5.",
+"After Be3 \u2026e5: your plan in the best line: h3 takes g4 from their bishop, Re1 puts a rook on the half-open e-file, then Bd3 gets more active."
+],
+"computers": [
+"boardPlanFacts",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Be3 gives time for e5, implying Bf4 matters; prophylaxis not stated for Bf4"
+},
+{
+"id": "358seoKegqA#80",
+"round": "r4",
+"idea": "Bh4 is the typical retreating move.",
+"fen": "r2q1rk1/pp1bb1p1/2n1pn1p/2p5/2P4B/2N2N2/PP2BPPP/R2Q1RK1 b - - 1 13",
+"said": [
+"After Bh4 \u2026Nh5: Bg5 offers to trade their bishop on e7, the only piece guarding d6. With that bishop gone, your knight on c3 has a square on d6 no pawn can ever chase it from.",
+"After Bh4 \u2026Nh5: their knight has a central square to go to: \u2026Nf4, where no pawn of yours hits it. Put the pieces on central squares first.",
+"After Bh4 \u2026Nh5: In the best line, \u2026Nf4 swings their knight to the kingside, toward your king."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Bh4 appears in lines but not as the typical retreat"
+},
+{
+"id": "358seoKegqA#83",
+"round": "r4",
+"idea": "White can drop the bishop back to g3, a prospect people often forget.",
+"fen": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+"said": [
+"After Bg3 \u2026Be8: their plan in the best line: \u2026Nf4 brings more force toward your king, gets more active and centralises on f4, then after Bxf4, \u2026Rxf4 takes your bishop on f4.",
+"g3 has a drawback: f3 and h3 lose their pawn guard next to your king on g1, and their rook on f8 already eyes f3. Before every attacking pawn move, ask what it gives up.",
+"g3 has a drawback: f3 and h3 lose their pawn guard next to your king on g1, and their rook on f8 already eyes f3. Before every attacking pawn move, ask what it gives up."
+],
+"computers": [
+"tryLines",
+"habitMoments",
+"habitMoments"
+],
+"label": "partial:tryLines",
+"why": "Bg3 appears in a line, not as the overlooked retreat"
+},
+{
+"id": "358seoKegqA#86",
+"round": "r4",
+"idea": "The unstated battle in this position is for control of d4.",
+"fen": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+"said": [
+"After \u2026Be8 Qe1: your plan in the best line: Rd1 puts a rook on the open d-file and faces their queen on d8 down the file, ready for when it opens, Nb5 offers the trade of knights on d4, then after \u2026Nxe2+, Qxe2 takes their knight on e2.",
+"After Nd2 \u2026Bxh4: their plan in the best line: \u2026Nd4 centralises on d4, then \u2026Bf6 drops back.",
+"After Nd2 \u2026Bxh4 Bxh5 \u2026Nd4: your plan in the best line: Nf3 offers the trade of knights on d4, Bg4 drops back, then Nxd4 takes their knight on d4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "knights fight on d4 in the lines; not stated as the battle for d4"
+},
+{
+"id": "358seoKegqA#87",
+"round": "r4",
+"idea": "Black wants at least two things; the old idea of e5 followed by a knight to d4 is less scary now.",
+"fen": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15",
+"said": [
+"After Ne5, their knight on c6 can come to d4, where it would sit on an outpost no pawn can kick it from. The engine still rates it best, a little ahead of Ne4.",
+"After g3 \u2026Rad8: their plan in the best line: \u2026e5 takes d4 from your knight, then \u2026Nf6 gets more active.",
+"After Ne5, their knight on c6 can come to d4, where it would sit on an outpost no pawn can kick it from. The engine still rates it best, a little ahead of Ne4."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"whyNotMove"
+],
+"label": "partial:tryLines",
+"why": "e5 and Nd4 outpost appear; not that it is less scary"
+},
+{
+"id": "358seoKegqA#88",
+"round": "r4",
+"idea": "After e5, Nd5 can be met, giving White an outpost of its own.",
+"fen": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15",
+"said": [
+"After Ne5 \u2026Nxe5 Bxh5 \u2026Nxc4 Qe2: your plan in the best line: Bf3 drops back, Rad1 puts a rook on the open d-file, then Nd5 hits their queen on e7, gets more active and centralises on d5.",
+"After Ne5 \u2026Nxe5 Bxh5 \u2026Nxc4 Qe2: your plan in the best line: Bf3 drops back, Rad1 puts a rook on the open d-file, then Nd5 hits their queen on e7, gets more active and centralises on d5.",
+"After Ne5, their knight on c6 can come to d4, where it would sit on an outpost no pawn can kick it from. The engine still rates it best, a little ahead of Ne4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"whyNotMove"
+],
+"label": "partial:tryLines",
+"why": "Nd5 centralising appears; not as an outpost answer to e5"
+},
+{
+"id": "358seoKegqA#89",
+"round": "r4",
+"idea": "The scarier prospect for White is the knight going to f4.",
+"fen": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15",
+"said": [
+"\u2026Nf4 does nothing against the threat: their queen on d8 was already hanging, and Bxd8 takes it.",
+"Ne4 runs into \u2026Nf4, which hits your bishop on e2 and your pawn on g2 at once.",
+"After \u2026Qb6 Bxf8 \u2026Rxf8 Qxd7 \u2026Nf4, the knight is on f4, where it hits your bishop on e2 and eyes d3, a hole no pawn can cover."
+],
+"computers": [
+"whyNotMove",
+"whyNotMove",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "Nf4 shown hitting e2 and g2; not as the scarier plan"
+},
+{
+"id": "358seoKegqA#96",
+"round": "r4",
+"idea": "White is going to play more drastically here to land on f4.",
+"fen": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 w - - 1 16",
+"said": [
+"After Nd2 \u2026Be8: your plan in the best line: f4 takes e5 from their knight, Bf3 gets more active, then Nd5 hits their queen on e7, offers the trade of knights on f6 and centralises on d5.",
+"After Nd2 \u2026Be8: their plan in the best line: \u2026Nf6 gets more active, then after f4, \u2026e5 strikes at your pawn on f4.",
+"After Nd2 \u2026Be8 f4 \u2026Nf6, the knight is on f6, where it eyes e4, a hole no pawn can cover."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "f4 appears in the plan after Nd2; the drastic regrouping to f4 not stated"
+},
+{
+"id": "358seoKegqA#97",
+"round": "r4",
+"idea": "If White plays Nh4, Black can answer Nf4, a typical tactic in King's Indian positions.",
+"fen": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 w - - 1 16",
+"said": [
+"You play Nh4: it threatens Ng6 \u2014 forks the rook on f8 and queen on e7.",
+"You play Nh4 \u2014 it bears down on f5, keeping their rook off it.",
+"After \u2026Be8 Qe1: their plan in the best line: \u2026Nd4 centralises on d4, \u2026Nf4 brings more force toward your king, gets more active and centralises on f4, then after Bg4, \u2026Qxh4 takes your knight on h4 and hits your bishop on g4."
+],
+"computers": [
+"moveAspects",
+"buildReviewMoveTeachingFact",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "line has ...Nf4 then ...Qxh4 winning the knight, but not as the reply to Nh4"
+},
+{
+"id": "358seoKegqA#112",
+"round": "r4",
+"idea": "White should be better here somehow, but the weakness of d4 is what makes it a struggle.",
+"fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+"said": [
+"They are better, but there is no tactic for them yet: four quiet moves are about as good, \u2026Nd4 first. They will keep piling on the pressure until one comes.",
+"They are better, but there is no tactic for them yet: four quiet moves are about as good, \u2026Nd4 first. They will keep piling on the pressure until one comes.",
+"Qc1 lets their knight on c6 into d4, where it would sit on an outpost no pawn can kick it from."
+],
+"computers": [
+"planIdeas",
+"planIdeas",
+"whyNotMove"
+],
+"label": "partial:whyNotMove",
+"why": "Nd4 outpost weakness stated; but says Black is better rather than White"
+},
+{
+"id": "358seoKegqA#115",
+"round": "r4",
+"idea": "White chooses Bf1 to adopt a more defensive posture.",
+"fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+"said": [
+"After Qc1 \u2026e5: your plan in the best line: Bf1 heads for g2, Bg2 develops, then after \u2026Ng4, h3 hits their knight on g4.",
+"After Bf1 \u2026Be8: your plan in the best line: Qb1 heads for e4, after \u2026Ng4, Bh3 develops and hits their knight on g4, then Qe4 centralises on e4.",
+"After Bf1 \u2026Be8: the development plan: Be2 first, then Bd3, Bg2 and Bh3."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Bf1 toward g2 stated; defensive posture missing"
+},
+{
+"id": "358seoKegqA#116",
+"round": "r4",
+"idea": "He expects Black's bishop to go to e8.",
+"fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R2QRBK1 b - - 4 17",
+"said": [
+"After \u2026e5 Bg2: their minor pieces are out and their king is safe, so the rooks go to the centre. \u2026Rde8 backs their pawn on e5.",
+"After \u2026Qf7 Bg2 \u2026Be8 Qe2 \u2026Nd4, the knight is on d4, where it hits your knight on f3 and your queen on e2 and eyes c2, a hole no pawn can cover. Moving it also frees their bishop on e8.",
+"\u2026Qf7 is a viable alternative to \u2026Be8: a little less, and they stay a little better."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "implies Be8 is the main choice (Qf7 a little less); no expectation stated directly"
+},
+{
+"id": "358seoKegqA#118",
+"round": "r4",
+"idea": "Qc1 is White's choice instead.",
+"fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R2QRBK1 b - - 4 17",
+"said": [
+"After Qc1 \u2026e5: your plan in the best line: Bf1 heads for g2, Bg2 develops, then after \u2026Ng4, h3 hits their knight on g4.",
+"After Qc1 \u2026e5: In the best line, \u2026Ng4 swings their knight to the kingside, toward your king.",
+"Qc1 is about as good as Qc2, and they stay clearly better."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Qc1 equal to Qc2; not stated as the choice"
+},
+{
+"id": "358seoKegqA#136",
+"round": "r4",
+"idea": "Queen to d2 is White's idea.",
+"fen": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 w - - 2 22",
+"said": [
+"After Qd2 \u2026d3: their plan in the best line: \u2026Ne5 drops back and centralises on e5, \u2026Nf3+ hits your queen on d2 and brings more force toward your king, then after Bxf3, \u2026Rxf3 takes your bishop on f3.",
+"After Qd1 \u2026Ne5: their plan in the best line: \u2026d3 pushes the passed pawn, then after Qd2, \u2026Nf3+ hits your queen on d2 and brings more force toward your king.",
+"After h3 \u2026Ne5: their plan in the best line: \u2026Qf7 aims at your pawn on f2 in front of your king and brings more force toward your king, \u2026d3 pushes the passed pawn, then \u2026d2 hits your rook on e1 and pushes the passed pawn."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Qd2 appears in lines, not stated as White's idea"
+},
+{
+"id": "358seoKegqA#145",
+"round": "r4",
+"idea": "The opponent is probably calculating Bxe4.",
+"fen": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+"said": [
+"After \u2026Qf7 Qe2: After \u2026Bxe4, Qxf2 wins the material back.",
+"After \u2026Kh8 b3: After \u2026Bxe4, Rxd4 wins the material back.",
+"After \u2026Qf7 Qe2: After \u2026Bxe4, Qxf2 wins the material back."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Bxe4 considered with Qxf2 regaining; not the opponent calculating it"
+},
+{
+"id": "358seoKegqA#148",
+"round": "r4",
+"idea": "Black may go for Bxe4, Rxe4 and Rxf2, a line he is curious about, probably a sacrifice.",
+"fen": "3r1rk1/pp2q1p1/4p2p/8/2Ppb1n1/6P1/PP1Q1PBP/R3R1K1 w - - 0 23",
+"said": [
+"You go Bxe4, which bears down on d5, keeping their rook off it, and f5, keeping their rook off it.",
+"Their threats here are \u2026Bxf3 and \u2026Rxf2: each wins material against a move that does not meet it.",
+"\u2026Rxf2 is a safe grab: nothing in the line wins the pawn on f2 back."
+],
+"computers": [
+"buildReviewMoveTeachingFact",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Rxf2 and Bxf3 threats named; the full Bxe4 Rxe4 Rxf2 sacrifice line missing"
+},
+{
+"id": "358seoKegqA#155",
+"round": "r4",
+"idea": "They have to bail out with Rxc3 and then Qxe3, his line.",
+"fen": "3r2k1/pp2q1p1/4p2p/8/2P5/4Q1P1/PP4KP/R7 b - - 0 27",
+"said": [
+"Rd1 is a clear step down from Qxe3, and they stay a little better.",
+"After Qxe3 \u2026b5 cxb5 \u2026Qb7+ Kg1 \u2026Qxb5 b3: In the best line, \u2026Rf8 swings their rook to the kingside, toward your king.",
+"Qxe3 is the engine's own choice here, and the game stays about level."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Qxe3 is the engine choice; the Rxc3 bail-out missing"
+},
+{
+"id": "358seoKegqA#163",
+"round": "r4",
+"idea": "e5 is another very good move.",
+"fen": "3r2k1/pp4p1/5q1p/4p3/2P5/6P1/PP2Q1KP/R7 w - - 0 29",
+"said": [
+"\u2026e5 clears e6 for their queen. Qc6+ comes next, and from c6 it bears down on f3, beside your king.",
+"\u2026a5 is about as good as \u2026e5, and the game stays about level.",
+"\u2026Qg6 is about as good as \u2026e5, and the game stays about level."
+],
+"computers": [
+"purposeIdeas",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "e5 rated equal to alternatives; 'very good' missing"
+},
+{
+"id": "358seoKegqA#170",
+"round": "r4",
+"idea": "Black's Qe6 makes him feel like he is just getting crushed.",
+"fen": "3r2k1/pp4p1/2q4p/8/2P1p3/6PK/PP2Q2P/5R2 w - - 0 31",
+"said": [
+"c5 runs into \u2026Qe6+, a check that also hits your pawn on a2, which nothing guards. The engine prefers Re1.",
+"After \u2026Qe6+ Kg2 \u2026e4 Re1 \u2026Rd4 b3 \u2026Qd7 Qe3, the queen is on e3, where it hits their rook on d4.",
+"If b3 \u2026Qe6+, Qg4 hits their units on g7 and e6 at once."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "Qe6+ hitting a2 stated; the sense of White being crushed missing"
+},
+{
+"id": "358seoKegqA#187",
+"round": "r4",
+"idea": "Qf4 looks like a good defensive move from the queen on g4.",
+"fen": "3r2k1/pp4p1/7p/4qR2/2P1p1Q1/1P4PK/P6P/8 b - - 4 33",
+"said": [
+"After \u2026Qe7 Qf4: your plan in the best line: Qg4 aims at their pawn on g7 in front of their king and brings more force toward their king, Rf2 heads for e2, then Re2 puts a rook on the half-open e-file and faces their queen on e7 down the file, ready for when it opens.",
+"After Qf4 \u2026Qe6+: your plan in the best line: Qg4 aims at their pawn on g7 in front of their king and offers the trade of queens on e6.",
+"After \u2026Qe7 Qf4: your plan in the best line: Qg4 aims at their pawn on g7 in front of their king and brings more force toward their king, Rf2 heads for e2, then Re2 puts a rook on the half-open e-file and faces their queen on e7 down the file, ready for when it opens."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Qf4 appears in lines; not called a good defensive move"
+},
+{
+"id": "358seoKegqA#202",
+"round": "r4",
+"idea": "A check on e8 is possible, but after Rxc4 Black can play Qc6 and pin the rook against the king.",
+"fen": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+"said": [
+"After \u2026Rd3 Qxe4 \u2026Rd2+ Kf3 \u2026Qb6 Qe8+ \u2026Kh7 Qe3, the queen is on e3, where it hits their queen on b6 and their rook on d2.",
+"After \u2026Rd3 Qxe4 \u2026Rd2+ Kf3 \u2026Qb6 Qe8+ \u2026Kh7 Qe3, the queen is on e3, where it hits their queen on b6 and their rook on d2.",
+"After \u2026Ra1 Rxe4 \u2026Rxa2+ Kh3 \u2026Qf6 Qd3 \u2026Qc6, the queen is on c6, where it hits your rook on e4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Qc6 hitting the e4 rook appears; Qe8+ and the pin to the king not stated"
+},
+{
+"id": "358seoKegqA#218",
+"round": "r4",
+"idea": "He wants to activate the king and bring the rook to b6 to draw.",
+"fen": "4k3/1p4p1/3R3p/p1P5/5KP1/1P6/5r2/8 w - - 2 46",
+"said": [
+"After Ke5 \u2026Rc2 Ke4 \u2026Rxc5 Rb6: With the queens off, the plan is activity: Rd6 puts a rook on the open d-file.",
+"After \u2026Rf7 Rb6 \u2026Rd7, the rook is on d7, where it stands next to your king's file.",
+"After \u2026Rf7 Rb6: With the queens off, the plan is activity: Rd6 puts a rook on the open d-file."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "line has Ke5 and Rb6, but not the drawing purpose"
+},
+{
+"id": "358seoKegqA#222",
+"round": "r4",
+"idea": "Rd2 and Rb2 look bad, while Rd3 lets the rook step back and clear a square.",
+"fen": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/1r6/8 w - - 6 48",
+"said": [
+"After \u2026Rb2 Rd3 \u2026Rf2, the rook is on f2, where it stands next to your king's file.",
+"After \u2026Rb2 Rd3 \u2026Rf2 b4 \u2026axb4 Rb3 \u2026Re2+, the rook is on e2, where it stands next to your king's file.",
+"After \u2026Rb2 Rd3: your plan in the best line: b4 strikes at their pawn on a5 and backs your pawn on c5, then Rb3 puts a rook on the half-open b-file."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "shows Rd3 vs Rb2 but not why Rd2/Rb2 fail"
+},
+{
+"id": "358seoKegqA#226",
+"round": "r4",
+"idea": "Kd6 is his next try to save the game, and he thinks it may be drawable.",
+"fen": "4k3/1p4p1/7p/1PP1K3/p2R2P1/6r1/8/8 b - - 0 51",
+"said": [
+"After Kd6 \u2026a3: With the queens off, the plan is activity: Ke5 brings your king toward the centre.",
+"After b5 \u2026a3 Ke6 \u2026Re3+ Kd6: With the queens off, the plan is activity: Kd5 brings your king toward the centre.",
+"After b5 \u2026a3 Ke6 \u2026Re3+ Kd6: With the queens off, the plan is activity: \u2026Kf7 brings their king toward the centre."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Kd6 in a line, no saving verdict"
+},
+{
+"id": "358seoKegqA#228",
+"round": "r4",
+"idea": "The c6 pawn push may be the move here.",
+"fen": "3k4/1p4p1/3K3p/1PP5/3R2P1/p5r1/8/8 w - - 2 53",
+"said": [
+"After c6 \u2026Kc8 Ra4 \u2026Rd3+ Kc5 \u2026Rc3+ Kb4: With the queens off, the plan is activity: \u2026Kc7 brings their king toward the centre.",
+"c6 hits their pawn on b7: a pawn break against the chain.",
+"After \u2026bxc6 Ra4: their queenside majority, two pawns against one, is the plan. \u2026a2 pushes for a passed pawn."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "describes c6 as a break, not as the right move"
+},
+{
+"id": "358seoKegqA#231",
+"round": "r4",
+"idea": "c6 is the move he wants to try next.",
+"fen": "3k4/1p4p1/3K3p/1PP5/3R2P1/p5r1/8/8 w - - 2 53",
+"said": [
+"After c6 \u2026Kc8 Ra4 \u2026Rd3+ Kc5 \u2026Rc3+ Kb4: With the queens off, the plan is activity: \u2026Kc7 brings their king toward the centre.",
+"c6 hits their pawn on b7: a pawn break against the chain.",
+"After \u2026bxc6 Ra4: their queenside majority, two pawns against one, is the plan. \u2026a2 pushes for a passed pawn."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "describes c6 as a break, not as the move to play"
+},
+{
+"id": "358seoKegqA#233",
+"round": "r4",
+"idea": "Kb7 is an idea he goes on to consider.",
+"fen": "3k4/6p1/2K4p/1P6/R5P1/p2r4/8/8 b - - 0 55",
+"said": [
+"After Kxc6 \u2026Rc3+ Kb7 \u2026Rc7+ Kb6: their kingside majority, two pawns against one, is the plan. \u2026g6 and then \u2026h5 push for a passed pawn.",
+"After Kxc6 \u2026Rc3+ Kb7 \u2026Rc7+ Kb6: With the queens off, the plan is activity: \u2026Ke7 brings their king toward the centre.",
+"After \u2026Rg3 b6 \u2026Rc3+ Kb7 \u2026Rb3, the rook is on b3, where it stands next to your king's file."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Kb7 appears inside a line only"
+},
+{
+"id": "358seoKegqA#238",
+"round": "r4",
+"idea": "Stopping Black's checks on the a-file matters, and he plans Ka6.",
+"fen": "3k4/K1r3p1/7p/1P6/R5P1/p7/8/8 w - - 7 59",
+"said": [
+"After Ka6 \u2026Rc8: In the ending the king is a fighting piece: Kb7 brings your king toward the centre.",
+"After Ka6 \u2026Rc8: your plan in the best line: Rd4+ puts a rook on the open d-file, then after \u2026Ke7, Kb7 hits their rook on c8 and brings your king toward the centre.",
+"After Ka6 \u2026Rc8: their kingside majority, two pawns against one, is the plan. \u2026g6 and then \u2026h5 push for a passed pawn."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Ka6 in a line; nothing on stopping checks"
+},
+{
+"id": "358seoKegqA#240",
+"round": "r4",
+"idea": "b6 comes next, and if Kc8 then Ka7, and they are almost there.",
+"fen": "3k4/6p1/K6p/1P6/R5P1/p1r5/8/8 w - - 9 60",
+"said": [
+"After \u2026Rc3 b6 \u2026Kc8 Ka7 \u2026Rb3, the rook is on b3, where it stands next to your king's file.",
+"After \u2026Rc3 b6 \u2026Kc8 Ka7 \u2026Rb3, the rook is on b3, where it stands next to your king's file.",
+"After Ka7 \u2026Rc7+: In the ending the king is a fighting piece: Kb6 brings your king toward the centre."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "the b6 Kc8 Ka7 line, but not that it nearly wins"
+},
+{
+"id": "358seoKegqA#256",
+"round": "r4",
+"idea": "Rc1 loses, so it is not the move for Black.",
+"fen": "8/KP4p1/3k3p/8/2R3P1/1r6/p7/8 w - - 8 68",
+"said": [
+"Rc1 goes backwards, and it is still a good move. A retreat is not a bad move by itself.",
+"Rc1 goes backwards, and it is still a good move. A retreat is not a bad move by itself.",
+"Rc1 lets their rook on b3 into b4, where it would hit your pawn on g4."
+],
+"computers": [
+"evalWords",
+"evalWords",
+"whyNotMove"
+],
+"label": "partial:whyNotMove",
+"why": "gives a downside of Rc1, not that it loses"
+},
+{
+"id": "358seoKegqA#276",
+"round": "r4",
+"idea": "Black's c5 is the top engine move and the way to fight this line.",
+"fen": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+"said": [
+"After \u2026c5 dxc5: your queenside majority, four pawns against two, is the plan. b5 and then c6 push for a passed pawn.",
+"After \u2026c5 dxc5: your plan in the best line: c4 hits their knight on d5 and takes b5 from their bishop, b4 opens b2 for your bishop on c1 and backs your pawn on c5, then a3 backs your pawn on b4.",
+"After \u2026c5 dxc5: the development plan: Na3 first, then Nc3, Nd2, Bd2, Be3, Bf4, Bg5, Nf3 and Nh3."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "c5 starts a line, not called the top move"
+},
+{
+"id": "358seoKegqA#280",
+"round": "r4",
+"idea": "Knight to a3 and then c3 chases the knight away.",
+"fen": "rn1qkb1r/pp1b1ppp/4Pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 8",
+"said": [
+"After Bg5 \u2026h6: the development plan: Na3 first, then Nc3, Nd2, Nf3 and Nh3.",
+"After Bg5 \u2026h6: the development plan: Na3 first, then Nc3, Nd2, Nf3 and Nh3.",
+"After Bg5 \u2026h6: the development plan: Na3 first, then Nc3, Nd2, Nf3 and Nh3."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Na3 then Nc3, not c3 chasing the knight"
+},
+{
+"id": "358seoKegqA#292",
+"round": "r4",
+"idea": "White plans Be3 and queenside castling.",
+"fen": "r2q1rk1/pp1bb1pp/2n1pn2/2p3B1/2P5/2N2N2/PP2BPPP/R2Q1RK1 b - - 7 12",
+"said": [
+"After Re1 \u2026Qb6: the development plan: Bd2 first, then Be3, Bf4 and Bg5.",
+"After h3 \u2026Be8: your plan in the best line: Re1 puts a rook on the half-open e-file, Be3 develops, then after \u2026Qxd1, Raxd1 takes their queen on d1 and puts a rook on the open d-file.",
+"After h3 \u2026Be8: the development plan: Bd2 first, then Be3, Bf4 and Bg5."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Be3 named, no queenside castling"
+},
+{
+"id": "358seoKegqA#294",
+"round": "r4",
+"idea": "Black's h6 is a good move, and White struggles to equalize after Bg5.",
+"fen": "r2q1rk1/pp1bb1pp/2n1pn2/2p3B1/2P5/2N2N2/PP2BPPP/R2Q1RK1 b - - 7 12",
+"said": [
+"\u2026h6 gives up the g6 square for good: no pawn of theirs can cover it again, and your knight on f3 can get there.",
+"\u2026Nh5 is about as good as \u2026h6, and the game stays about level.",
+"\u2026e5 is about as good as \u2026h6, and the game stays about level."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "h6 about level; nothing on Bg5 trouble"
+},
+{
+"id": "358seoKegqA#306",
+"round": "r4",
+"idea": "Bc6 is one of the top moves and a good move.",
+"fen": "3rbrk1/pp2q1p1/4p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 b - - 1 21",
+"said": [
+"\u2026Bc6 is playable, a little below \u2026Qf7, and they stay a little better.",
+"\u2026Bc6 is playable, a little below \u2026Qf7, and they stay a little better.",
+"You go Bc6, which lets them play \u2026Bxc6, winning a bishop."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"allowedClause"
+],
+"label": "partial:tryLines",
+"why": "Bc6 playable just below top, not one of the top"
+},
+{
+"id": "358seoKegqA#309",
+"round": "r4",
+"idea": "The knight heading for f3 is very strong, since it removes the only king-side defender.",
+"fen": "3r1rk1/pp2q1p1/2b1p2p/4n3/2PpN3/6P1/PP1Q1PBP/R3R1K1 w - - 4 23",
+"said": [
+"Alongside that, aim to make that knight on e4 the boss of the board. Here's how: keep your pawn on f3 guarding it and refuse trades that give it up \u2014 from there it presses on everything around it.",
+"If \u2026Nxc4, Qd3 answers it: your queen steps from d2 to d3, and from d3 it hits their knight on c4. The engine prefers \u2026Nxf3+.",
+"After b3 \u2026Nf3+ Bxf3 \u2026Rxf3 Qe2: the f-file is already half-open toward your king on g1, with their rook on f3: no pawn storm is needed to get at it."
+],
+"computers": [
+"boardPlanFacts",
+"whyNotMove",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "engine prefers ...Nxf3+, but no defender-removal point"
+},
+{
+"id": "358seoKegqA#310",
+"round": "r4",
+"idea": "After b3 and Nf3+, the position is very nasty, worse than minus 0.7.",
+"fen": "3r1rk1/pp2q1p1/2b1p2p/4n3/2PpN3/6P1/PP1Q1PBP/R3R1K1 w - - 4 23",
+"said": [
+"b3 is about as good as Qd1, and they stay clearly better.",
+"b3 backs your pawn on c4 and takes a4 from their bishop: a fair plan. The engine prefers Qd1, a little better.",
+"b3 backs your pawn on c4 and takes a4 from their bishop: a fair plan. The engine prefers Qd1, a little better."
+],
+"computers": [
+"tryLines",
+"planIdeas",
+"planIdeas"
+],
+"label": "partial:tryLines",
+"why": "they stay clearly better after b3; no Nf3+ nastiness"
+},
+{
+"id": "358seoKegqA#323",
+"round": "r4",
+"idea": "If Black plays Rb2 and then Rb4, White wins the pawn while defending and attacking.",
+"fen": "8/pp3kp1/7p/2P5/4R1P1/1P4K1/r6P/8 b - - 0 42",
+"said": [
+"Kf4 does nothing against the threat: your pawn on b3 was already hanging, and \u2026Rxb3 takes it. The engine prefers Rb4.",
+"After \u2026Ra5 Rb4: their plan in the best line: \u2026Kf6 brings their king toward the centre, then \u2026Rxc5 takes your pawn on c5 and puts a rook on the open c-file.",
+"After \u2026Rc2 Rb4: After \u2026Rxc5, Rxb7+ wins the pawn back."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Rb4 then Rxb7+ wins a pawn back, different route"
+},
+{
+"id": "358seoKegqA#327",
+"round": "r4",
+"idea": "Rb2 is an inaccuracy, and Rc3 was the intuitive move.",
+"fen": "4k3/1p4p1/3R3p/p1P5/5KP1/1P6/5r2/8 w - - 2 46",
+"said": [
+"If \u2026Rb2, it hits your pawn on b3 but threatens nothing serious, so you have time for Rb6.",
+"After \u2026Rb2 Rb6 \u2026a4 Rxb7 \u2026axb3 Ke4: your pawn on c5 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: \u2026Rc2 adds another attacker.",
+"They play Rb2 \u2014 it hits your pawn on b3, and nothing guards it."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"buildReviewMoveTeachingFact"
+],
+"label": "partial:tryLines",
+"why": "Rb2 harmless; no Rc3 mention"
+},
+{
+"id": "358seoKegqA#329",
+"round": "r4",
+"idea": "He was planning Kd6 in that line.",
+"fen": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/1r6/8 w - - 6 48",
+"said": [
+"After Kd6 \u2026Rxb3: your plan in the best line: g5 strikes at their pawn on h6, after \u2026hxg5, Rxg5 takes their pawn on g5 and puts a rook on the half-open g-file, then Rg4 heads for f4.",
+"After Kd6 \u2026Rxb3: With the queens off, the plan is activity: Ke5 brings your king toward the centre.",
+"After Kd6 \u2026Rxb3: their queenside majority, two pawns against one, is the plan. \u2026a4 pushes for a passed pawn."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Kd6 in a line only"
+},
+{
+"id": "358seoKegqA#338",
+"round": "r4",
+"idea": "After Ra3 and Rb6, Rxb7 is a check, and that is the point of the line.",
+"fen": "4k3/1p4p1/7p/p1P5/3R2P1/1P4K1/r6P/8 w - - 2 44",
+"said": [
+"After \u2026Re2 Kf3: After \u2026Rxh2, Rxb7 wins the pawn back.",
+"Kf4 takes the king off the line, so \u2026Ra3 would no longer pin your pawn on b3.",
+"Rd6 \u2026Ra3 Kf4 \u2026Rxb3 c6 \u2026bxc6 wins your pawn on c6 for them. The engine still rates Rd6 fine: you get enough for it."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Rxb7 wins a pawn back, not a check point after Ra3 Rb6"
+},
+{
+"id": "358seoKegqA#341",
+"round": "r4",
+"idea": "Ke6 would be even worse, since Rb6 comes with tempo.",
+"fen": "8/1p3kp1/7p/p1P5/3R2P1/1P4K1/r6P/8 b - - 1 43",
+"said": [
+"They play Ke6: it marches up \u2014 in the endgame it stops hiding and becomes a fighting piece.",
+"\u2026Ke6 is playable, a little below \u2026Ke8, and the game stays about level.",
+"\u2026Ke6 brings their king toward the centre, then \u2026Ke5 brings their king toward the centre: a fair plan. The engine prefers \u2026Ke8, about half a pawn better."
+],
+"computers": [
+"buildReviewMoveTeachingFact",
+"tryLines",
+"planIdeas"
+],
+"label": "partial:tryLines",
+"why": "Ke6 a little worse, no Rb6 tempo"
+},
+{
+"id": "358seoKegqA#346",
+"round": "r4",
+"idea": "The one mistake was taking on e4 instead of the better move he names as 95.",
+"fen": "3rbrk1/pp2q1p1/4p2p/2p5/2PN2n1/2N3P1/PP3PBP/R1Q1R1K1 b - - 0 20",
+"said": [
+"Re4 lines up on their knight on d4, but that is no threat: the pawn on c5 guards it.",
+"If Re4 \u2026Nxf2 Kxf2, you win their knight on f2 and come out 2 pawns' worth up. Even so, the engine prefers Nxd4.",
+"After Re4 \u2026Nxf2: their plan in the best line: \u2026Bc6 hits your rook on e4, \u2026Qf7 brings more force toward your king and faces your king on f2 down the file, ready for when it opens, then after Ne4, \u2026Bxe4 takes your knight on e4."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "says engine prefers Nxd4 over Re4, not that it was the one mistake"
+},
+{
+"id": "3XUh57mV8a8#0",
+"round": "r4",
+"idea": "Black answers 1.e4 with the traditional e5 reply.",
+"fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+"said": [
+"After e4 \u2026e5: In the best line, Nf3 brings your knight on g1 back into play.",
+"After e4 \u2026e5: your plan in the best line: Nc3 develops, Nf3 develops, then d4 strikes at their pawn on e5 and takes c5 from their bishop.",
+"After e4 \u2026e5: In the best line, \u2026Nf6 brings their knight on g8 back into play."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "e4 e5 appears only as a line start"
+},
+{
+"id": "3XUh57mV8a8#4",
+"round": "r4",
+"idea": "After Nf3 he corrects himself: this is the Four Knights, not the Vienna.",
+"fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"said": [
+"They go Nf3, which is one of the main moves here, beside g3.",
+"After d4 \u2026exd4: your last move only changes the move order: after Nf3 and \u2026Nc6 this is the Four Knights Game: Scotch Variation Accepted, so play it as the normal line.",
+"After g3 \u2026d5 exd5 \u2026Nxd5 Bg2 \u2026Nxc3 bxc3 \u2026Bd6: their plan in the best line: Nf3 develops, then d3 stops your pawn coming to e4."
+],
+"computers": [
+"openingTheoryFacts",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "names Four Knights only after d4 exd4, no correction"
+},
+{
+"id": "3XUh57mV8a8#19",
+"round": "r4",
+"idea": "Recapturing with dxc6 is rejected because it allows a queen trade.",
+"fen": "r1bqk2r/pppp1ppp/2N2n2/2b5/4P3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 6",
+"said": [
+"If \u2026dxc6 Qxd8+ \u2026Kxd8, you win back their knight on c6.",
+"\u2026dxc6 is a safe grab: nothing in the line wins the knight on c6 back.",
+"\u2026dxc6 runs into Qxd8+, a check that also hits your pawn on c7, which nothing guards."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"whyNotMove"
+],
+"label": "partial:whyNotMove",
+"why": "dxc6 meets Qxd8+, but reason is c7, not the queen trade"
+},
+{
+"id": "3XUh57mV8a8#32",
+"round": "r4",
+"idea": "He likes throwing in h6 here, though in many cases it does not matter.",
+"fen": "r1bq1rk1/p1pp1ppp/2p2n2/2b3B1/4P3/2N5/PPP2PPP/R2QKB1R w KQ - 2 8",
+"said": [
+"Qd2 runs into \u2026h6, which hits their bishop on g5, so you gain a tempo. The engine still rates it best, a little ahead of Qf3.",
+"After \u2026Rb8 e5: your plan in the best line: \u2026Qe7 faces their king on e1 down the file, ready for when it opens, \u2026h6 hits their bishop on g5, then after Bh4, \u2026g5 hits their bishop on h4.",
+"After \u2026Qe7 Bd3: your plan in the best line: \u2026O-O puts your king in safety, \u2026h6 takes g5 from their bishop, then after Bh4, \u2026g5 hits their bishop on h4."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "h6 in plans; no 'does not matter' point"
+},
+{
+"id": "3XUh57mV8a8#33",
+"round": "r4",
+"idea": "He gives a specific reason for playing h6.",
+"fen": "r1bq1rk1/p1pp1ppp/2p2n2/2b3B1/4P3/2N5/PPP2PPP/R2QKB1R w KQ - 2 8",
+"said": [
+"Qd2 runs into \u2026h6, which hits their bishop on g5, so you gain a tempo. The engine still rates it best, a little ahead of Qf3.",
+"After \u2026Rb8 e5: your plan in the best line: \u2026Qe7 faces their king on e1 down the file, ready for when it opens, \u2026h6 hits their bishop on g5, then after Bh4, \u2026g5 hits their bishop on h4.",
+"After \u2026h6 Bh4 \u2026O-O Qd2 \u2026Re8 O-O-O \u2026Bb4 Qd4, the queen is on d4, where it hits your knight on f6 and your bishop on b4. Moving it also frees their rook on d1."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "h6 gains a tempo on g5; his reason not given"
+},
+{
+"id": "3XUh57mV8a8#37",
+"round": "r4",
+"idea": "Re8 is the traditional, old-school move.",
+"fen": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N5/PPP1BPPP/R2Q1RK1 w - - 2 11",
+"said": [
+"After \u2026Rb8 a3 \u2026Qe7 Kh1 \u2026Re8 b4 \u2026Qe5, the queen is on e5, where it hits their knight on c3. Moving it also frees your rook on e8.",
+"After \u2026Rb8 a3: your plan in the best line: \u2026Qe7 heads for e5, \u2026Re8 puts a rook on the half-open e-file, then \u2026Qe5 hits their knight on c3, aims at their pawn on h2 in front of their king, brings more force toward their king and centralises on e5.",
+"If \u2026Re8, it hits their pawn on e4 but threatens nothing serious, so they have time for a3."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Re8 hits e4; not called traditional"
+},
+{
+"id": "3XUh57mV8a8#40",
+"round": "r4",
+"idea": "Taking the e4 pawn is risky but very interesting.",
+"fen": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N2B2/PPP2PPP/R2Q1RK1 b - - 3 11",
+"said": [
+"After Rb1 \u2026g5 Bg3 \u2026Nxe4 Nxe4 \u2026Rxe4 Kh1: your plan in the best line: \u2026Bf5 develops, then \u2026Rd4 faces their queen on d1 down the file, ready for when it opens.",
+"They play Bf3 \u2014 it adds a second guard to their pawn on e4, which your rook on e8 attacks.",
+"They play Bf3 \u2014 it guards the pawn on e4, which your rook attacks."
+],
+"computers": [
+"tryLines",
+"moveJob",
+"buildReviewMoveTeachingFact"
+],
+"label": "partial:tryLines",
+"why": "line wins e4; no risk"
+},
+{
+"id": "3XUh57mV8a8#86",
+"round": "r4",
+"idea": "White's c3 would keep the bishop confined to its diagonal.",
+"fen": "8/p1p2pk1/2pp3p/2b5/8/6B1/PPP2P1P/4K3 b - - 0 23",
+"said": [
+"After \u2026Bb6 c3: In the ending the king is a fighting piece: \u2026Kf6 brings your king toward the centre.",
+"After Kg2 \u2026Bd4: their plan in the best line: c3 hits your bishop on d4, then h4 takes g5 from your bishop."
+],
+"computers": [
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "c3 hits the d4 bishop; not confinement"
+},
+{
+"id": "3XUh57mV8a8#88",
+"round": "r4",
+"idea": "Black has a chance to centralise the bishop now, before c3.",
+"fen": "8/p1p2pk1/2pp3p/2b5/8/6B1/PPP2P1P/4K3 b - - 0 23",
+"said": [
+"After Kg2 \u2026Bd4: their plan in the best line: c3 hits your bishop on d4, then h4 takes g5 from your bishop.",
+"After \u2026Bb6 c3: In the ending the king is a fighting piece: \u2026Kf6 brings your king toward the centre."
+],
+"computers": [
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Bd4 then c3 in line; no 'before c3' urgency"
+},
+{
+"id": "3XUh57mV8a8#92",
+"round": "r4",
+"idea": "If c3 happens, the bishop reroutes to the centre with Be5.",
+"fen": "8/p1p2pk1/2pp3p/2b5/8/6B1/PPP2P1P/4K3 b - - 0 23",
+"said": [
+"After Kg2 \u2026Bd4: their plan in the best line: c3 hits your bishop on d4, then h4 takes g5 from your bishop.",
+"After \u2026Bb6 c3: In the ending the king is a fighting piece: \u2026Kf6 brings your king toward the centre.",
+"After Kxe1 \u2026Bd4: your plan in the best line: \u2026Be5 offers the trade of bishops on g3 and drops back, then \u2026Bf6 gets more active."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Be5 appears in another line, not as answer to c3"
+},
+{
+"id": "3XUh57mV8a8#93",
+"round": "r4",
+"idea": "White can play f4 here as an option.",
+"fen": "8/p1p2pk1/2pp3p/4b3/8/2P3B1/PP3P1P/4K3 w - - 1 25",
+"said": [
+"After f4 \u2026Bf6: their plan in the best line: Ke2 brings their king toward the centre, then Kf3 brings their king toward the centre.",
+"After f4 \u2026Bf6: With the queens off, the plan is activity: Ke2 brings their king toward the centre.",
+"After Ke2 \u2026Kg6: their plan in the best line: f4 hits your bishop on e5, then Kf3 brings their king toward the centre."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "f4 in lines, not stated as an option"
+},
+{
+"id": "3XUh57mV8a8#103",
+"round": "r4",
+"idea": "Black can go c5, then d5 and d4.",
+"fen": "8/p1p2p2/2pp1k1p/8/8/2P2KP1/PP3P2/8 b - - 2 27",
+"said": [
+"After \u2026Kg5 b4 \u2026Kf5 g4+ \u2026Ke5: your plan in the best line: \u2026f5 strikes at their pawn on g4, \u2026c5 strikes at their pawn on b4, then after bxc5, \u2026dxc5 takes their pawn on c5.",
+"After Kf4 \u2026Ke6: With the queens off, the plan is activity: \u2026Kd5 brings your king toward the centre.",
+"Your plan from here: Ke6, c6 and then the d5 break. The break goes at their pawn on c4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"planSteps"
+],
+"label": "partial:tryLines",
+"why": "c5 break in a line; no d5-d4"
+},
+{
+"id": "3XUh57mV8a8#105",
+"round": "r4",
+"idea": "When White plays Kg4, Black plays c5 to start a passed pawn.",
+"fen": "8/p1p2p2/2pp3p/4k3/8/2P2KP1/PP3P2/8 w - - 3 28",
+"said": [
+"After Ke2 \u2026c5: In the ending the king is a fighting piece: Kd3 brings their king toward the centre.",
+"After Ke2 \u2026c5: their plan in the best line: Kd3 brings their king toward the centre, then after \u2026d5, c4 strikes at your pawn on d5.",
+"After a4 \u2026c5: In the ending the king is a fighting piece: Ke3 brings their king toward the centre."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "c5 after Ke2, not Kg4; no passed pawn"
+},
+{
+"id": "3XUh57mV8a8#106",
+"round": "r4",
+"idea": "Now Black goes with the c5 plan.",
+"fen": "8/p1p2p2/2pp3p/4k3/8/2P2KP1/PP3P2/8 w - - 3 28",
+"said": [
+"After \u2026Kg5 b4 \u2026Kf5 g4+ \u2026Ke5: your plan in the best line: \u2026f5 strikes at their pawn on g4, \u2026c5 strikes at their pawn on b4, then after bxc5, \u2026dxc5 takes their pawn on c5.",
+"After Ke2 \u2026c5: In the ending the king is a fighting piece: Kd3 brings their king toward the centre.",
+"After Ke2 \u2026c5: their plan in the best line: Kd3 brings their king toward the centre, then after \u2026d5, c4 strikes at your pawn on d5."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "c5 in line"
+},
+{
+"id": "3XUh57mV8a8#113",
+"round": "r4",
+"idea": "Black will push d4 next.",
+"fen": "8/p1p2p2/7p/2ppk2K/8/2P3P1/PP3P2/8 w - - 0 30",
+"said": [
+"After f3 \u2026d4 Kxh6 \u2026d3: With the queens off, the plan is activity: Kg7 brings their king toward the centre.",
+"After g4 \u2026d4 Kxh6 \u2026d3: their plan in the best line: Kg7 brings their king toward the centre, then Kxf7 takes your pawn on f7.",
+"After g4 \u2026d4 Kxh6 \u2026d3: With the queens off, the plan is activity: Kg7 brings their king toward the centre."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "d4 only in lines"
+},
+{
+"id": "3XUh57mV8a8#122",
+"round": "r4",
+"idea": "Both pawns are unstoppable, and f5 is clinical now.",
+"fen": "8/p1p3K1/8/5p2/3pkP2/6P1/PP6/8 w - - 0 34",
+"said": [
+"\u2026Kf5 is a viable alternative to \u2026f5: a little less, and you stay winning.",
+"\u2026d3 is a viable alternative to \u2026f5: a little less, and you stay winning.",
+"\u2026c5 is a viable alternative to \u2026f5: a little less, and you stay winning."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "f5 best; nothing on both pawns unstoppable"
+},
+{
+"id": "3XUh57mV8a8#136",
+"round": "r4",
+"idea": "This Bc5 line is a good one.",
+"fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+"said": [
+"You play Bc5 \u2014 it bears down on d4, attacking their knight there.",
+"\u2026Bc5 is playable, a little below \u2026Bb4, and the game stays about level.",
+"\u2026Bc5 develops: a fair plan. The engine prefers \u2026Bb4, about half a pawn better."
+],
+"computers": [
+"buildReviewMoveTeachingFact",
+"tryLines",
+"planIdeas"
+],
+"label": "partial:tryLines",
+"why": "Bc5 playable, below Bb4; not called good"
+},
+{
+"id": "3XUh57mV8a8#141",
+"round": "r4",
+"idea": "After Nxc6 bxc6, he turns to Bg5 to take stock.",
+"fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+"said": [
+"After Nxc6 \u2026bxc6: your plan in the best line: \u2026O-O puts your king in safety, \u2026d6 stops their pawn coming to e5, then after Bg5, \u2026h6 hits their bishop on g5.",
+"After Nxc6 \u2026bxc6 Bd3: their plan in the best line: O-O puts their king in safety, Bg5 develops, then Bh4 drops back.",
+"After Nxc6 \u2026bxc6: your plan in the best line: \u2026O-O puts your king in safety, \u2026d6 stops their pawn coming to e5, then after Bg5, \u2026h6 hits their bishop on g5."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Bg5 appears after Nxc6 bxc6 in a line"
+},
+{
+"id": "3XUh57mV8a8#142",
+"round": "r4",
+"idea": "Bg5 is again one of many possible moves.",
+"fen": "r1bqk2r/p1pp1ppp/2p2n2/2b3B1/4P3/2N5/PPP2PPP/R2QKB1R b KQkq - 1 7",
+"said": [
+"After Be2 \u2026d6: their plan in the best line: Bg5 develops, O-O puts their king in safety, then Bh4 drops back.",
+"After Be2 \u2026d6: your plan in the best line: \u2026O-O puts your king in safety, after Bg5, \u2026h6 hits their bishop on g5, then \u2026Re8 puts a rook on the half-open e-file.",
+"After Qf3 \u2026O-O: their plan in the best line: Bg5 develops, Bh4 drops back, then O-O-O puts their king in safety."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Bg5 develops in plans; not 'one of many'"
+},
+{
+"id": "3XUh57mV8a8#152",
+"round": "r4",
+"idea": "Black castles, and the bishop goes to e2 next.",
+"fen": "r1bq1rk1/p1pp1ppp/2p2n2/2b3B1/4P3/2N5/PPP2PPP/R2QKB1R b KQ - 5 9",
+"said": [
+"After \u2026h6 Bh4 \u2026d5 Be2 \u2026Re8 exd5, the pawn has left e4, so their knight on c3 can use that square.",
+"After \u2026h6 Bh4: their plan in the best line: Be2 develops, after \u2026d5, exd5 takes your pawn on d5, then Bg3 gets more active.",
+"After Bf4 \u2026Re8: their plan in the best line: e5 hits your knight on f6 and takes d6 from your bishop, then Be2 develops."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Be2 in a line; castling not linked"
+},
+{
+"id": "3XUh57mV8a8#153",
+"round": "r4",
+"idea": "Black throws in h6.",
+"fen": "r1bq1rk1/p1pp1ppp/2p2n2/2b3B1/4P3/2N5/PPP2PPP/R2QKB1R w KQ - 2 8",
+"said": [
+"Qd2 runs into \u2026h6, which hits their bishop on g5, so you gain a tempo. The engine still rates it best, a little ahead of Qf3.",
+"After \u2026Rb8 e5: your plan in the best line: \u2026Qe7 faces their king on e1 down the file, ready for when it opens, \u2026h6 hits their bishop on g5, then after Bh4, \u2026g5 hits their bishop on h4.",
+"After \u2026Qe7 Bd3: your plan in the best line: \u2026O-O puts your king in safety, \u2026h6 takes g5 from their bishop, then after Bh4, \u2026g5 hits their bishop on h4."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "h6 hitting g5 named, not as Black's throw-in"
+},
+{
+"id": "3XUh57mV8a8#163",
+"round": "r4",
+"idea": "Kh1 might be a grandmaster-level move; he suggests Bd3 instead.",
+"fen": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N5/PPP1BPPP/R2Q1RK1 w - - 2 11",
+"said": [
+"After Rb1 \u2026g5 Bg3 \u2026Nxe4 Nxe4 \u2026Rxe4 Kh1: their plan in the best line: Bd3 hits your rook on e4, then f4 strikes at your pawn on g5.",
+"After Rb1 \u2026g5 Bg3 \u2026Nxe4 Nxe4 \u2026Rxe4 Kh1: their plan in the best line: Bd3 hits your rook on e4, then f4 strikes at your pawn on g5.",
+"After Rb1 \u2026g5 Bg3 \u2026Nxe4 Nxe4 \u2026Rxe4 Kh1: their plan in the best line: Bd3 hits your rook on e4, then f4 strikes at your pawn on g5."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Bd3 follows Kh1 in a line; not instead of it"
+},
+{
+"id": "3XUh57mV8a8#173",
+"round": "r4",
+"idea": "After Be2, Black can play Nxd4.",
+"fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/6p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 0 13",
+"said": [
+"After Be2 \u2026Nxe4: their minor pieces are out and their king is safe, so the rooks go to the centre. Re1 takes the open e-file.",
+"After Be2 \u2026Nxe4: Ba6 offers to trade your bishop on c8, the only piece guarding f5. With that bishop gone, their knight on c3 has a square on f5 no pawn can ever chase it from.",
+"After Be2 \u2026Nxe4: a race: they need one move to finish developing, you need two moves, and they are on move, so they strike first: Nxe4 takes your knight on e4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Be2 Nxe4 line only"
+},
+{
+"id": "3XUh57mV8a8#177",
+"round": "r4",
+"idea": "Bf4 is quite annoying, but he would play Qf6 over the board.",
+"fen": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+"said": [
+"After \u2026g5 Bg3: In the best line, \u2026Qf6 swings your queen to the kingside, toward their king.",
+"After \u2026g5 Bg3 \u2026Bxc3 bxc3 \u2026Nxe4 Qh5: your plan in the best line: \u2026Qf6 aims at their pawn on f2 in front of their king and brings more force toward their king, \u2026Bf5 develops, then \u2026Nxg3 takes their bishop on g3 and hits their queen on h5.",
+"After Bg3 \u2026Bxc3 bxc3 \u2026Nxe4 Re1 \u2026Nxg3 fxg3 \u2026Rxe1+ Qxe1 \u2026Bd7: In the best line, \u2026Qf6 swings your queen to the kingside, toward their king."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Qf6 swing in best line; not against Bf4"
+},
+{
+"id": "3XUh57mV8a8#187",
+"round": "r4",
+"idea": "The king marches up to f6, then f5, and then the bishop goes to e5.",
+"fen": "8/p1p2pk1/2pp3p/4b3/8/2P3B1/PP3P1P/4K3 w - - 1 25",
+"said": [
+"After \u2026dxe5 Ke2: With the queens off, the plan is activity: \u2026Kf6 brings your king toward the centre.",
+"Alongside that, aim to keep your pawns off the dark squares, where their bishop on e5 can reach them. Here's how: your pawns on a7, c7, d6 and h6 stand on dark squares, the only ones their bishop can ever attack: move them to light squares when you can, and the bishop has nothing to bite.",
+"After f4 \u2026Bf6: their plan in the best line: Ke2 brings their king toward the centre, then Kf3 brings their king toward the centre."
+],
+"computers": [
+"tryLines",
+"boardPlanFacts",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Kf6 toward centre; no f5 or Be5"
+},
+{
+"id": "3XUh57mV8a8#201",
+"round": "r4",
+"idea": "Bd4 before trading the queens could be considered.",
+"fen": "r1b1r1k1/p1p2p2/2Qp1q1p/8/3b4/2N3B1/PPP2PPP/R4RK1 b - - 0 16",
+"said": [
+"After Nb5 \u2026Bxb2 Nxc7 \u2026Red8 Nxa8 \u2026Bxa1 Nc7: your plan in the best line: \u2026Bd4 gets more active and centralises on d4, \u2026Bxa2 takes their pawn on a2, then \u2026Rc8 hits their knight on c7 and puts a rook on the half-open c-file."
+],
+"computers": [
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Bd4 appears in a line, not before queen trade"
+},
+{
+"id": "3XUh57mV8a8#207",
+"round": "r4",
+"idea": "g5 followed by g4 is the best plan here.",
+"fen": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+"said": [
+"After \u2026Bxc3 bxc3 \u2026g5 Bg3 \u2026Nxe4 Re1 \u2026Nc5, the knight is on c5, where it hits their bishop on d3 and eyes a4, a hole no pawn can cover. Moving it also frees your rook on e8.",
+"After \u2026d5 exd5 \u2026g5 Bg3 \u2026cxd5 Nb5 \u2026Ba5 Nd4, the knight is on d4, where it eyes f5 and c6, holes no pawn can cover. Moving it also frees their bishop on d3.",
+"After \u2026d5 exd5 \u2026g5 Bg3 \u2026cxd5 Nb5: their knight has a central square to go to: Nd4, where no pawn of yours hits it. Put the pieces on central squares first."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "g5 in lines, no g4 follow-up"
+},
+{
+"id": "3XUh57mV8a8#209",
+"round": "r4",
+"idea": "e5 is bad, and Bb2 is the best move for White.",
+"fen": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+"said": [
+"e5 lets your knight on f6 into d5, where it would hit their knight on c3. The engine prefers Bg3.",
+"After e5 \u2026dxe5, the pawn has left d6, so your queen on d8 and your bishop on b4 can use that square.",
+"After e5 \u2026dxe5: your knight has a central square to go to: \u2026Nd5, where no pawn of theirs hits it. Put the pieces on central squares first."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "e5 is bad, but engine's pick given as Bg3 not Bb2"
+},
+{
+"id": "3nyxVHwDCTY#19",
+"round": "r4",
+"idea": "Knight to c6, knight to d7 and bishop to d7 are all acceptable.",
+"fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR b KQkq - 1 3",
+"said": [
+"After \u2026Nc6 Nge2: your plan in the best line: \u2026Nf6 develops, after d4, \u2026cxd4 takes their pawn on d4 and hits their knight on c3, then \u2026Bd7 develops.",
+"After \u2026Bd7 a4: your plan in the best line: \u2026Nc6 develops, \u2026Nf6 develops, then \u2026g6 opens g7 for your bishop on f8.",
+"After f4 \u2026Bd7: their plan in the best line: Nf3 develops, Bxc6 takes your knight on c6, then d4 strikes at your pawn on c5."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Nc6 and Bd7 appear in lines; not all called fine"
+},
+{
+"id": "3nyxVHwDCTY#26",
+"round": "r4",
+"idea": "He says a6 need not be rushed in this line.",
+"fen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+"said": [
+"After \u2026a6 Bxd7+ \u2026Bxd7 e5 \u2026dxe5 Nxe5 \u2026e6: their plan in the best line: O-O puts their king in safety, then Re1 puts a rook on the half-open e-file and faces your king on e8 down the file, ready for when it opens.",
+"After \u2026a6 Bxd7+ \u2026Bxd7 e5 \u2026dxe5 Nxe5 \u2026e6: your plan in the best line: \u2026Bd6 develops and hits their knight on e5, then \u2026O-O puts your king in safety.",
+"After \u2026e6 O-O: your plan in the best line: \u2026a6 hits their bishop on b5, after Bxd7+, \u2026Bxd7 takes their bishop on d7, then \u2026Be7 develops."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "a6 comes later in the plan; not said it can wait"
+},
+{
+"id": "3nyxVHwDCTY#28",
+"round": "r4",
+"idea": "Black need not rush a6, since the bishop on b5 is not really a bother.",
+"fen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+"said": [
+"After \u2026e6 O-O: your plan in the best line: \u2026a6 hits their bishop on b5, after Bxd7+, \u2026Bxd7 takes their bishop on d7, then \u2026Be7 develops.",
+"Your \u2026a6 hits their bishop on b5, but it can drop back to c4 or a4, aimed at your king on e8.",
+"Your \u2026a6 hits their bishop on b5, but it can drop back to c4 or a4, aimed at your king on e8."
+],
+"computers": [
+"tryLines",
+"planIdeas",
+"planIdeas"
+],
+"label": "partial:tryLines",
+"why": "a6 later in plan; other line implies the bishop matters"
+},
+{
+"id": "3nyxVHwDCTY#42",
+"round": "r4",
+"idea": "Qc7 is the more mature decision, because the queen is well placed there.",
+"fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/4P3/P1NP1N2/1PP2PPP/R1BQK2R b KQkq - 0 6",
+"said": [
+"After \u2026Qc7 Bxd7+: their plan in the best line: after \u2026Bxd7, O-O puts their king in safety, Re1 faces your king on e8 down the file, ready for when it opens, then d4 strikes at your pawn on c5.",
+"After \u2026Qc7 Bxd7+ \u2026Bxd7 O-O: their plan in the best line: Re1 faces your king on e8 down the file, ready for when it opens, d4 strikes at your pawn on c5, then after \u2026cxd4, Nxd4 takes your pawn on d4.",
+"After \u2026Qb6 e5 \u2026dxe5 Nxe5 \u2026a6 Bxd7+ \u2026Bxd7 O-O: your plan in the best line: \u2026Qc7 hits their knight on e5, then \u2026Bd6 develops."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Qc7 hits e5 in a line; no well-placed verdict"
+},
+{
+"id": "3nyxVHwDCTY#46",
+"round": "r4",
+"idea": "a6 is the move he picks here, to make White decide what to do with the bishop.",
+"fen": "r1b1kb1r/ppqn1ppp/3ppn2/1Bp5/4P3/P1NP1N2/1PPB1PPP/R2QK2R b KQkq - 2 7",
+"said": [
+"After \u2026b6 h3: your plan in the best line: \u2026a6 hits their bishop on b5, after Bxd7+, \u2026Nxd7 takes their bishop on d7, then \u2026Bb7 develops.",
+"After \u2026b6 h3 \u2026a6 Bxd7+ \u2026Nxd7 O-O: they improve their pieces, one by one: Bf4 gets more active and centralises on f4.",
+"After \u2026b6 h3 \u2026a6 Bxd7+ \u2026Nxd7 O-O: your plan in the best line: \u2026Bb7 develops, \u2026Be7 develops, then \u2026Bf6 gets more active."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "a6 hits the bishop, then Bxd7+; not forcing a decision"
+},
+{
+"id": "3nyxVHwDCTY#52",
+"round": "r4",
+"idea": "Black wants to stop White from opening the centre with d4.",
+"fen": "r3kb1r/1bqn1ppp/p2ppn2/1pp5/4P3/PBNP1N2/1PPB1PPP/R2QK2R w KQkq - 2 10",
+"said": [
+"Their d4 opens up the center, challenging your pawn on c5.",
+"If d4, \u2026c4 answers it: your pawn steps from c5 to c4, and from c4 it hits their bishop on b3.",
+"d4 leaves their pawn on e4 with no pawn to guard it."
+],
+"computers": [
+"computeMoveFundamentals",
+"whyNotMove",
+"whyNotMove"
+],
+"label": "partial:whyNotMove",
+"why": "answers d4 with ...c4; not about preventing it"
+},
+{
+"id": "3nyxVHwDCTY#73",
+"round": "r4",
+"idea": "He expects White to play e5 here, hitting the piece on the board.",
+"fen": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12",
+"said": [
+"Your queen on c7 is attacked, but the pawn to e5 neither moves it nor guards it \u2014 and their capture goes flat: taking it no longer works for them.",
+"\u2026Qd8 runs into e5, which hits your knight on f6, so they gain a tempo.",
+"\u2026e5 leaves your pawn on d5 with no pawn to guard it."
+],
+"computers": [
+"depthClauses",
+"whyNotMove",
+"whyNotMove"
+],
+"label": "partial:whyNotMove",
+"why": "e5 hits the f6 knight in a side line; not expected now"
+},
+{
+"id": "3nyxVHwDCTY#77",
+"round": "r4",
+"idea": "He plans c4 to shut the bishop out of the position.",
+"fen": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+"said": [
+"They go c4, which stops your pawn coming to c4, where it would hit their light-squared bishop.",
+"They go c4, which opens up the center, challenging your pawn on d5.",
+"If Be3, \u2026c4 answers it: your pawn steps from c5 to c4, and from c4 it hits their bishop on b3."
+],
+"computers": [
+"moveJob",
+"computeMoveFundamentals",
+"whyNotMove"
+],
+"label": "partial:whyNotMove",
+"why": "...c4 hits the b3 bishop; not shutting it out"
+},
+{
+"id": "3nyxVHwDCTY#80",
+"round": "r4",
+"idea": "Once the pawn moves away, the bishop on f4 would make contact with f7, which is a worry while Black has not castled.",
+"fen": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+"said": [
+"After Be3 \u2026c4: your plan in the best line: \u2026d4 hits their bishop on e3 and takes c3 from their knight, after Nfxd4, \u2026exd4 takes their knight on d4 and hits their bishop on e3, then \u2026Bd6 develops and offers the trade of bishops on f4.",
+"After \u2026dxe4 Ng5: After \u2026h6, Nxf7 wins the pawn back.",
+"After \u2026dxe4 Ng5 \u2026h6 Nxf7 \u2026Rh7: their plan in the best line: Bc4 centralises on c4, then after \u2026e3, fxe3 takes your pawn on e3."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "f7 attacked via Ng5, not the f4 bishop"
+},
+{
+"id": "3nyxVHwDCTY#81",
+"round": "r4",
+"idea": "Bg3 followed by dxc4 lets the knight reach g5, and then the pawn becomes hard to defend.",
+"fen": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+"said": [
+"After Bg5 \u2026c4 dxc4, the pawn has left d3, so their queen on d1 can use that square.",
+"After Bg5 \u2026c4: dxc4 changes the structure: after \u2026dxc4 takes back, your pawn on c4 has no pawn left that can guard it, so it becomes a target.",
+"After Bg5 \u2026c4 dxc4, the pawn has left d3, so their queen on d1 can use that square."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "c4 pawn becomes a target; no Ng5 route"
+},
+{
+"id": "3nyxVHwDCTY#82",
+"round": "r4",
+"idea": "c4 is simpler than it looks, and it is the move Black plays.",
+"fen": "r3kb1r/1bqn1ppp/p4n2/2ppp3/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R w KQkq - 0 13",
+"said": [
+"They go c4, which stops your pawn coming to c4, where it would hit their light-squared bishop.",
+"They go c4, which opens up the center, challenging your pawn on d5.",
+"If Be3, \u2026c4 answers it: your pawn steps from c5 to c4, and from c4 it hits their bishop on b3."
+],
+"computers": [
+"moveJob",
+"computeMoveFundamentals",
+"whyNotMove"
+],
+"label": "partial:whyNotMove",
+"why": "...c4 hits the bishop; not that it is played"
+},
+{
+"id": "3nyxVHwDCTY#83",
+"round": "r4",
+"idea": "After dxc4 the bishop will be pushed away, and then the knight can grab the pawn safely.",
+"fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+"said": [
+"They go dxc4, which half-opens the d-file for the rooks.",
+"If dxc4 \u2026dxc4, taking back with Bxc4 drops their bishop on c4 to \u2026Qxc4.",
+"After dxc4, the pawn has left d3, so their queen on d1 can use that square."
+],
+"computers": [
+"buildReviewMoveTeachingFact",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "dxc4 line; no knight grabbing after bishop leaves"
+},
+{
+"id": "3nyxVHwDCTY#84",
+"round": "r4",
+"idea": "The c5 square becomes available for the dark-squared bishop to develop well.",
+"fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+"said": [
+"After Nxe5 \u2026Nxe5: their plan in the best line: d4 hits your knight on e5 and takes c5 from your bishop, Rc1 faces your queen on c7 down the file, ready for when it opens, then dxe5 takes your knight on e5 and hits your knight on f6.",
+"After Nxe5 \u2026Nxe5 d4 \u2026cxb3 Rc1 \u2026dxe4 dxe5 \u2026Rd8: the development plan: \u2026Be7 first, then \u2026Bc5.",
+"After Ba2 \u2026b3: the development plan: \u2026Be7 first, then \u2026Bd6, \u2026Bc5 and \u2026Bb4+."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Bc5 in development plan; no c5 square point"
+},
+{
+"id": "3nyxVHwDCTY#87",
+"round": "r4",
+"idea": "If White drops the bishop back, the simple reply is the capture on c4, though he has an alternative.",
+"fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+"said": [
+"After dxc4 \u2026dxc4 Ba2 \u2026Nxe4 O-O: your plan in the best line: \u2026Be7 develops, then \u2026b3 hits their bishop on a2.",
+"After exd5 \u2026cxb3: their plan in the best line: c4 backs their pawn on d5, after \u2026bxc3, Nxc3 takes your pawn on c3, then O-O puts their king in safety.",
+"\u2026dxe4 gives up the c4 square for good: no pawn of yours can cover it again, and their bishop on b3 can get there. The engine still rates it best, a little ahead of \u2026dxc4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"whyNotMove"
+],
+"label": "partial:whyNotMove",
+"why": "both captures named; dxe4 rated slightly higher"
+},
+{
+"id": "3nyxVHwDCTY#88",
+"round": "r4",
+"idea": "His alternative line, with the bishop back to a2 and a knight capture on e4, would have won the game.",
+"fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+"said": [
+"dxc4 \u2026dxc4 Ba2 \u2026Nxe4 wins their pawn on e4 for you. The engine still rates dxc4 fine: they get enough for it.",
+"They go Ba2, which takes their bishop out of reach of your c-pawn.",
+"They go Ba2, which steps out of the pawn's reach, keeping the bishop rather than letting the pawn win it."
+],
+"computers": [
+"tryLines",
+"moveJob",
+"computeMoveFundamentals"
+],
+"label": "partial:tryLines",
+"why": "Ba2 Nxe4 wins a pawn; not a winning line"
+},
+{
+"id": "3nyxVHwDCTY#96",
+"round": "r4",
+"idea": "With the d-file cleared, a rook can reach d8.",
+"fen": "r3kb1r/1b3ppp/p4n2/4N3/Pp2q3/8/1PP1NPPP/R2QK2R w KQkq - 0 18",
+"said": [
+"After f4 \u2026Rd8: the development plan: \u2026Be7 first, then \u2026Bd6 and \u2026Bc5.",
+"After Qd4 \u2026Rd8: the development plan: \u2026Be7 first, then \u2026Bd6 and \u2026Bc5.",
+"After Qd4 \u2026Rd8 Qxe4 \u2026Nxe4 Ng3: With the queens off, the plan is activity: Ke2 brings their king toward the centre."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Rd8 in lines; no file-clearing point"
+},
+{
+"id": "3nyxVHwDCTY#98",
+"round": "r4",
+"idea": "Rook to d8 is where Black starts.",
+"fen": "r3kb1r/1b3ppp/p4n2/4N3/Pp2q3/8/1PP1NPPP/R2QK2R w KQkq - 0 18",
+"said": [
+"f4 runs into \u2026Rd8, which hits their queen on d1, so you gain a tempo.",
+"After f4 \u2026Rd8: a race: they need one move to finish developing, you need two moves, and they are on move, so they strike first: Qxd8+ takes your rook on d8.",
+"After f4 \u2026Rd8 Qxd8+ \u2026Kxd8 O-O-O+ \u2026Kc8: their minor pieces are out and their king is safe, so the rooks go to the centre. Rde1 takes the open e-file."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "...Rd8 hits the queen after f4"
+},
+{
+"id": "3nyxVHwDCTY#112",
+"round": "r4",
+"idea": "Fight for the file with the rook, aiming at e2.",
+"fen": "3rr3/2k2ppp/p4n2/8/Pp6/5P2/1PP4P/4R2K w - - 5 28",
+"said": [
+"After Rxe8 \u2026Rxe8: your plan in the best line: \u2026Re2 aims at their pawn on h2 in front of their king and brings more force toward their king, \u2026Kc6 brings your king toward the centre, then \u2026Rxc2 takes their pawn on c2 and puts a rook on the open c-file.",
+"After Rg1 \u2026g6: your plan in the best line: \u2026Re2 brings more force toward their king, then after Rg2, \u2026Rxg2 takes their rook on g2.",
+"After Rf1 \u2026Re2: Rc1 puts their rook behind their pawn on c2, backing the push to c3."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Re2 in plans; no fight for the file"
+},
+{
+"id": "3nyxVHwDCTY#142",
+"round": "r4",
+"idea": "His recommendation is the knight to f6, and the ideas are completely different when the knight sits on c3.",
+"fen": "r1bqkbnr/pp2pp1p/2np2p1/8/4P3/2N5/PPPQ1PPP/R1B1KBNR w KQkq - 0 6",
+"said": [
+"After a4 \u2026Bg7: In the best line, \u2026Nf6 brings your knight on g8 back into play.",
+"After \u2026Nf6 h3: In the best line, Ng5 swings their knight to the kingside, toward your king.",
+"After \u2026Nf6 h3: your plan in the best line: \u2026a6 takes b5 from their knight, \u2026Be6 develops, then \u2026Bh6 develops."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Nf6 in best line; no c3-knight contrast"
+},
+{
+"id": "3nyxVHwDCTY#143",
+"round": "r4",
+"idea": "After queen to d2, White can push the f-pawn and develop the dark-squared bishop.",
+"fen": "r1bqkbnr/pp2pp1p/2np2p1/8/4P3/2N5/PPPQ1PPP/R1B1KBNR w KQkq - 0 6",
+"said": [
+"After \u2026Bg4 Qf4: their development plan: Bd2 first, then Be3, Be2, Bd3, Bc4 and Bb5.",
+"After \u2026Bh6 Qd1: their development plan: Bd2 first, then Be3, Bf4, Bg5, Be2, Bd3, Bc4 and Bb5.",
+"A good plan for you: \u2026Bh6 develops and hits their queen on d2."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"planIdeas"
+],
+"label": "partial:tryLines",
+"why": "dark bishop development only; no f-pawn push"
+},
+{
+"id": "3nyxVHwDCTY#151",
+"round": "r4",
+"idea": "Black defends the pawn with bishop to e6, which also covers the e-file.",
+"fen": "r1bqkb1r/pp3ppp/2n2n2/3p4/8/1PN5/PBPQ1PPP/R3KBNR w KQkq - 0 9",
+"said": [
+"\u2026Bf5 runs into Bd3, which hits your bishop on f5, so they gain a tempo. The engine prefers \u2026Be6.",
+"\u2026Bb4 runs into a3, which hits your bishop on b4, so they gain a tempo. The engine prefers \u2026Be6.",
+"\u2026Bg4 runs into Be2, which hits your bishop on g4, so they gain a tempo. The engine prefers \u2026Be6."
+],
+"computers": [
+"whyNotMove",
+"whyNotMove",
+"whyNotMove"
+],
+"label": "partial:whyNotMove",
+"why": "engine prefers ...Be6; reasons not given"
+},
+{
+"id": "3nyxVHwDCTY#160",
+"round": "r4",
+"idea": "Bishop to g4 brings the other knight into play and makes things hard for White.",
+"fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+"said": [
+"Nge2 walks into a pin: your bishop on g4 pins their knight on e2 to their queen on d1. The engine prefers Qxg4.",
+"Nf3 walks into a pin: your bishop on g4 pins their knight on f3 to their queen on d1. The engine prefers Qxg4.",
+"f3 hits your bishop on g4, but \u2026Bd7 steps it to d7."
+],
+"computers": [
+"whyNotMove",
+"whyNotMove",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "Bg4 pins knights; no harder-for-White summary"
+},
+{
+"id": "3nyxVHwDCTY#167",
+"round": "r4",
+"idea": "Fianchetto the bishop and put the knight on e7 so it does not block the long diagonal, then control the dark squares and storm the queenside with pawns.",
+"fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 2 4",
+"said": [
+"After Bc4 \u2026a6: a good plan: \u2026Ne7 and then \u2026Nc6, the route for your knight.",
+"After Bc4 \u2026a6: your plan in the best line: \u2026e6 takes d5 from their bishop, then \u2026Ne7 develops.",
+"After a4 \u2026e6: your plan in the best line: \u2026Ne7 develops, \u2026a6 hits their bishop on b5, then \u2026g6 opens g7 for your bishop on f8."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Ne7 and g6/Bg7 in plan; no dark squares or storm"
+},
+{
+"id": "3nyxVHwDCTY#169",
+"round": "r4",
+"idea": "Playing d4 is not a move to punish the Sicilian; White's best try is d4, aiming to transpose into a Moscow-style position.",
+"fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 2 4",
+"said": [
+"If d4 \u2026cxd4 Qxd4 \u2026a6 Bxd7+ \u2026Bxd7, you win back their bishop on d7. The engine still rates d4 fine: they get enough for it.",
+"After d4 \u2026cxd4 Qxd4 \u2026a6 Bxd7+ \u2026Bxd7 Be3: your knight on g8 and bishop on f8 are still at home and your rooks are not connected: development is the priority.",
+"If \u2026Nf6 dxc5 \u2026dxc5 Bf4 \u2026a6 Bxd7+ \u2026Qxd7, you win back their bishop on d7. Even so, the engine prefers \u2026cxd4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "d4 rated fine; no Moscow transposition"
+},
+{
+"id": "3nyxVHwDCTY#177",
+"round": "r4",
+"idea": "After the opponent plays d3, Black has no problems with the setup of knight to f6, knight to f3, e6 and queen to c7.",
+"fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"said": [
+"After \u2026e6 d3: your plan in the best line: \u2026Nc6 develops, \u2026d5 strikes at their pawn on e4, then \u2026Nf6 develops.",
+"After \u2026e6 d3: the development plan: \u2026Nc6 first, then \u2026Nf6.",
+"After Nf3 \u2026Nc6: their plan in the best line: Nc3 develops, Bc4 develops, then d3 backs their pawn on e4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Nc6/d5/Nf6 plan after d3; no 'no problems' verdict"
+},
+{
+"id": "3nyxVHwDCTY#179",
+"round": "r4",
+"idea": "Allowing White's queenside expansion is a serious mistake, so White should take on d7.",
+"fen": "r1b1kb1r/1pqB1ppp/p2ppn2/2p5/4P3/P1NP1N2/1PPB1PPP/R2QK2R b KQkq - 0 8",
+"said": [
+"If \u2026Bxd7, you win back their bishop on d7.",
+"\u2026Bxd7 is a safe grab: nothing in the line wins the bishop on d7 back.",
+"If \u2026Qxd7, you win back their bishop on d7."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Bxd7 recapture shown; no queenside expansion point"
+},
+{
+"id": "3nyxVHwDCTY#181",
+"round": "r4",
+"idea": "White is slightly worse here, and castling followed by b5 is what Black can do.",
+"fen": "r3kb1r/1pqb1ppp/p2ppn2/2p5/4P3/P1NP1N2/1PPB1PPP/R2QK2R w KQkq - 0 9",
+"said": [
+"\u2026b5 gives up the c6 square for good: no pawn of yours can cover it again, and their knight on f3 can get there.",
+"\u2026b5 is about as good as \u2026Be7, and the game stays about level.",
+"If \u2026b5 Re1 \u2026Be7, e5 hits your units on d6 and f6 at once."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "b5 about as good; says level, not White worse"
+},
+{
+"id": "3nyxVHwDCTY#183",
+"round": "r4",
+"idea": "After dxc4, the knight jump to g5 is what he was pointing at, and the pawn on f7 is very hard to defend.",
+"fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+"said": [
+"After \u2026Rd8 Ba2: your plan in the best line: \u2026h6 hits their knight on g5, then after Nxf7, \u2026Kxf7 takes their knight on f7.",
+"Ng5 does nothing against the threat: their bishop on b3 was already hanging, and \u2026cxb3 takes it.",
+"After \u2026Rd8 Ba2 \u2026h6 Nxf7 \u2026Kxf7 O-O \u2026dxe4 Bxc4+ \u2026Kg6: a race: they need one move to finish developing, you need two moves, and they are on move, so they strike first: c3 strikes at your pawn on b4."
+],
+"computers": [
+"tryLines",
+"whyNotMove",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Nxf7 shown; other sentence says Ng5 does nothing"
+},
+{
+"id": "3nyxVHwDCTY#186",
+"round": "r4",
+"idea": "Bishop to d6 carries no threat, so White can take on d5 and Black's pawn chain collapses.",
+"fen": "r3kb1r/1bqn1ppp/p4n2/4p3/Ppp1p3/3P1NB1/BPP1NPPP/R2QK2R w KQkq - 0 15",
+"said": [
+"\u2026Bd6 does nothing against the threat: your pawn on c4 was already hanging, and Nxc4 takes it. The engine prefers \u2026Nxe5.",
+"If \u2026Bd6 Nxc4, taking back with \u2026Qxc4 drops your queen on c4 to dxc4.",
+"\u2026Bd6 guards your queen on c7, which nothing guarded before."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "Bd6 meets no threat, but c4 falls, not d5"
+},
+{
+"id": "3nyxVHwDCTY#192",
+"round": "r4",
+"idea": "If White takes on b3, Black takes the other pawn and goes after d3, and the real target is the e4 pawn, with a fork as the final prize.",
+"fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/P1p1P3/1P1P1NB1/BP2NPPP/R2QK2R b KQkq - 0 15",
+"said": [
+"After \u2026cxd3 Nc3 \u2026dxe4 Nd2: your plan in the best line: \u2026Bb4 develops, \u2026O-O puts your king in safety, then \u2026h6 takes g5 from their bishop.",
+"Bxb3 \u2026dxe4 dxe4 \u2026Bb4+ Nc3 \u2026Bxc3+ bxc3 \u2026Qxc3+ Nd2 \u2026Nxe4 wins their pawn on e4 for you.",
+"After Bxb3 \u2026dxe4: After dxe4, \u2026Bxc3+ wins the material back."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "line ends winning e4 with checks; no b3/d3 route or fork named"
+},
+{
+"id": "3nyxVHwDCTY#193",
+"round": "r4",
+"idea": "If White refuses to engage, Black can still take on c2, and White may recapture with the queen.",
+"fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/P1p1P3/3P1NB1/1Pp1NPPP/RB1QK2R w KQkq - 0 16",
+"said": [
+"After Bxc2 \u2026cxd3, the pawn has left c4, so your queen on c7 can use that square.",
+"After Bxc2 \u2026cxd3: your pawn on d3 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: Nc1 brings a knight onto it, and Ra3 adds another attacker.",
+"After Bxc2 \u2026cxd3 Bb3 \u2026dxe2 Kxe2 \u2026Bc5: their plan in the best line: Rc1 puts a rook on the open c-file and faces your queen on c7 down the file, ready for when it opens, then Bxd5 takes your pawn on d5."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "c2 taken but bishop recaptures, not queen"
+},
+{
+"id": "3nyxVHwDCTY#204",
+"round": "r4",
+"idea": "The top-tier replies to c3 are d5 and Nf6, with e6 also popular for players of the French.",
+"fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2",
+"said": [
+"After \u2026e6 d4: your plan in the best line: \u2026d5 strikes at their pawn on e4 and takes c4 from their bishop.",
+"\u2026e6 is playable, a little below \u2026d5, and they stay a little better.",
+"After \u2026e6 d4: your plan in the best line: \u2026d5 strikes at their pawn on e4 and takes c4 from their bishop."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...e6 a bit below ...d5; Nf6 not named"
+},
+{
+"id": "3nyxVHwDCTY#207",
+"round": "r4",
+"idea": "Pushing d4 is the move here, and it is the natural reply.",
+"fen": "rnbqkbnr/pp1ppp1p/6p1/2p5/3PP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+"said": [
+"e5 runs into \u2026Nc6, which hits their pawn on d4 and their pawn on e5 at once.",
+"After \u2026cxd4 cxd4, the pawn has left c3, so their knight on b1 can use that square.",
+"After \u2026cxd4 cxd4: their plan in the best line: e5 takes f6 from your knight, h3 takes g4 from your bishop, then Bb5 develops."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "d4 implied by cxd4 lines; not called natural"
+},
+{
+"id": "3nyxVHwDCTY#209",
+"round": "r4",
+"idea": "Black's e6 is a clear sign that the opponent is at a loss.",
+"fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"said": [
+"\u2026e6 is playable, a little below \u2026d5, and they stay a little better.",
+"After Nc3 \u2026d6: the development plan: \u2026Nd7 first, then \u2026Nc6, \u2026Na6, \u2026Bd7, \u2026Be6, \u2026Bg4, \u2026Nh6 and \u2026Nf6.",
+"After Be2 \u2026d6: the development plan: \u2026Nd7 first, then \u2026Nc6, \u2026Na6, \u2026Bd7, \u2026Be6, \u2026Bg4, \u2026Nh6 and \u2026Nf6."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "e6 a little below d5; nothing on opponent being lost"
+},
+{
+"id": "3nyxVHwDCTY#215",
+"round": "r4",
+"idea": "d5 is counterproductive for White",
+"fen": "rnbqkbnr/p2p1p1p/1p2p1p1/2p5/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+"said": [
+"If \u2026Bb7, it hits their pawn on d5 but threatens nothing serious, so they have time for Bg5.",
+"\u2026Nf6 would hit their units on d5 and e4 at once.",
+"If \u2026Nf6, it hits their pawn on d5 and their pawn on e4 but threatens nothing serious, so they have time for Bg5."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "d5 pawn gets hit; not called counterproductive"
+},
+{
+"id": "3nyxVHwDCTY#225",
+"round": "r4",
+"idea": "Bh6 appeals to some players because it stops Black castling, but Black can answer ...Ng4, and the bishop can only go to g7 and get trapped.",
+"fen": "rnbqk2r/p2pbp1p/1p2pnp1/2p5/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 4 7",
+"said": [
+"If Bh6, \u2026Ng4 hits their units on h6 and f2 at once.",
+"If Bh6, \u2026Ng4 hits their bishop on h6.",
+"After Bh6 \u2026Ng4: their plan in the best line: Bf4 drops back and centralises on f4, h3 hits your knight on g4, then dxc5 takes your pawn on c5."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Bh6 met by ...Ng4 hitting it; no trapped bishop"
+},
+{
+"id": "3nyxVHwDCTY#227",
+"round": "r4",
+"idea": "If Black plays ...Nf6 on move two, the answer is e5, a typical advance in this kind of Elephant structure.",
+"fen": "rnbqk2r/p2pbp1p/1p2pnp1/2p5/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 4 7",
+"said": [
+"After dxc5 \u2026Bxc5: their plan in the best line: e5 hits your knight on f6 and takes d6 from your bishop, Bh6 develops, then Re1 faces your king on e8 down the file, ready for when it opens.",
+"After dxc5 \u2026Bxc5 e5: their plan in the best line: Bh6 develops, Re1 faces your king on e8 down the file, ready for when it opens, then after \u2026Bf8, Bxf8 takes your bishop on f8.",
+"After Re1 \u2026Bb7: their plan in the best line: e5 hits your knight on f6 and takes d6 from your bishop, Bh6 develops, then after \u2026Bf8, Bxf8 takes your bishop on f8."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "e5 hits a knight on f6 in a later line"
+},
+{
+"id": "3nyxVHwDCTY#230",
+"round": "r4",
+"idea": "If Black plays ...Nf6 on move two, the answer is e5, a typical advance in this kind of Elephant structure.",
+"fen": "rnbqk2r/p2pbp1p/1p2pnp1/2p5/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 4 7",
+"said": [
+"After dxc5 \u2026Bxc5: their plan in the best line: e5 hits your knight on f6 and takes d6 from your bishop, Bh6 develops, then Re1 faces your king on e8 down the file, ready for when it opens.",
+"After dxc5 \u2026Bxc5 e5: their plan in the best line: Bh6 develops, Re1 faces your king on e8 down the file, ready for when it opens, then after \u2026Bf8, Bxf8 takes your bishop on f8.",
+"After Re1 \u2026Bb7: their plan in the best line: e5 hits your knight on f6 and takes d6 from your bishop, Bh6 develops, then after \u2026Bf8, Bxf8 takes your bishop on f8."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "e5 hits a knight on f6 in a later line"
+},
+{
+"id": "3nyxVHwDCTY#233",
+"round": "r4",
+"idea": "the streamer is not playing Bh6 at all",
+"fen": "rnbqk2r/p2pbp1p/1p2p1p1/2pnP3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 1 8",
+"said": [
+"Bh6 runs into \u2026Bf8, which hits their bishop on h6, so you gain a tempo.",
+"If Bh6 \u2026Bf8 Bxf8 \u2026Kxf8, you win back their bishop on f8.",
+"If Bh6, \u2026Bf8 hits their bishop on h6."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "Bh6 runs into ...Bf8; no 'not playing it' verdict"
+},
+{
+"id": "3nyxVHwDCTY#249",
+"round": "r4",
+"idea": "Qxd4 is not the best capture for White, because it lets the knight rejoin the game through c5.",
+"fen": "1rb1k2r/p2pqp1p/np2p1p1/2p1P3/2PnB3/P4N2/1P3PPP/RNBQ1RK1 w k - 0 14",
+"said": [
+"Qxd4 fails: you play cxd4, they answer Bg5 and you play Qc5 \u2014 you win a queen for a knight.",
+"If \u2026cxd4 Bg5, \u2026Qc5 hits their units on e5 and c4 at once.",
+"They go Qxd4, which lets you play \u2026cxd4, winning a queen for a knight."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"allowedClause"
+],
+"label": "partial:whyNotMove",
+"why": "Qxd4 bad, but for a queen loss, not the c5 knight"
+},
+{
+"id": "3nyxVHwDCTY#259",
+"round": "r4",
+"idea": "Taking on b7 is the juicier route for White.",
+"fen": "4k2r/pr1pqp1p/np2p1p1/2p1P3/2PnN3/P4N2/1P3PPP/R1BQ1RK1 b k - 1 16",
+"said": [
+"After Bg5 \u2026Nbc6 Nxd4 \u2026cxd4 Qf3: their plan in the best line: Qf6 brings more force toward your king, Nd6+ hits your rook on b7, then after \u2026Qxd6, exd6 takes your queen on d6.",
+"\u2026h6 runs into Nd6+, a check that also hits your rook on b7, which nothing guards.",
+"If \u2026h6, Nd6+ hits your units on b7 and f7 at once."
+],
+"computers": [
+"tryLines",
+"whyNotMove",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "Nd6+ hits b7; no 'juicier' choice"
+},
+{
+"id": "3nyxVHwDCTY#263",
+"round": "r4",
+"idea": "It is a good moment to take on d4.",
+"fen": "5rk1/pr1pqp1p/np2pNp1/2p1P3/2Pn4/P4N2/1P3PPP/R1BQ1RK1 b - - 3 17",
+"said": [
+"After Nxd4 \u2026Qxe5 Nf3: your minor pieces are out and your king is safe, so the rooks go to the centre. \u2026Rd8 backs your pawn on d7.",
+"After Nxd4 \u2026Qxe5 Nf3: their bishop on c1 is still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing.",
+"Nxd4 is a viable alternative to exf6: a little less, and they stay winning."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Nxd4 viable, a bit below exf6"
+},
+{
+"id": "3nyxVHwDCTY#292",
+"round": "r4",
+"idea": "Taking on d4 is the main line, and White recaptures with the pawn.",
+"fen": "rnbqkbnr/pp1ppp1p/6p1/8/3pP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+"said": [
+"They go cxd4, which opens the c-file, a road for the rooks from now on.",
+"After h4 \u2026d5 exd5 \u2026Qxd5 cxd4, the pawn has left c3, so their knight on b1 can use that square.",
+"After h4 \u2026d5 exd5 \u2026Qxd5 cxd4 \u2026Bg7: Nf3 brings their knight on g1 back into play."
+],
+"computers": [
+"moveAspects",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "cxd4 pawn recapture shown; not called main line"
+},
+{
+"id": "3nyxVHwDCTY#300",
+"round": "r4",
+"idea": "In a situation like this White wins by force: Qa4 check, then Bd7, which is the important move that makes the line work.",
+"fen": "r1bqk1nr/pp2ppbp/2n3p1/1B1pP3/3P4/8/PP3PPP/RNBQK1NR w KQkq - 3 7",
+"said": [
+"\u2026f6 does nothing against the threat: your knight on c6 was already hanging, and Bxc6+ takes it. The engine prefers \u2026Bd7.",
+"\u2026e6 does nothing against the threat: your knight on c6 was already hanging, and Bxc6+ takes it. The engine prefers \u2026Bd7.",
+"After \u2026Qb6 Nc3: your plan in the best line: \u2026e6 backs your pawn on d5, after Bxc6+, \u2026bxc6 takes their bishop on c6 and opens b7 for your bishop on c8, then \u2026Bd7 develops."
+],
+"computers": [
+"whyNotMove",
+"whyNotMove",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "engine prefers ...Bd7; no Qa4+ win"
+},
+{
+"id": "3nyxVHwDCTY#321",
+"round": "r4",
+"idea": "Queen to c8 and a bishop to h3 are potential ideas here.",
+"fen": "r2q1rk1/pppbppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/1RBQ1RK1 b - - 4 9",
+"said": [
+"After \u2026Bf5 Ra1 \u2026Qd7 Re1 \u2026Bh3, the bishop is on h3, where it hits their bishop on g2. Moving it also frees your queen on d7.",
+"After \u2026Na4 e4: their plan in the best line: e5 hits your knight on f6 and strikes at your pawn on d6, e6 hits your bishop on d7 and strikes at your pawn on f7, then after \u2026Ng4, h3 hits your knight on g4.",
+"After e4 \u2026c6 Re1 \u2026cxd5 cxd5 \u2026Ng4 h3 \u2026Ne5, the knight is on e5, where it hits their knight on f3 and eyes d3, a hole no pawn can cover. Moving it also frees your bishop on d7."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Bh3 appears (via Qd7), Qc8 not"
+},
+{
+"id": "3nyxVHwDCTY#322",
+"round": "r4",
+"idea": "Bf5 would force the rook back to a1 and so offer a draw, but the bishop on f5 would be misplaced, because e4 comes with tempo and the knight from f3 can jump to d4 to harass it.",
+"fen": "r2q1rk1/pppbppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/1RBQ1RK1 b - - 4 9",
+"said": [
+"After Bf5, e4 hits the bishop on f5, but Ra1 is better by about two pawns. A move is not good just because it comes with tempo \u2014 check the specifics.",
+"After Bf5, e4 hits the bishop on f5, but Ra1 is better by about two pawns. A move is not good just because it comes with tempo \u2014 check the specifics.",
+"\u2026Bf5 hits their rook on b1, but it does not trap it: it still has a1, and Ra1 goes there."
+],
+"computers": [
+"habitMoments",
+"habitMoments",
+"whyNotMove"
+],
+"label": "partial:whyNotMove",
+"why": "Bf5 sends rook to a1; nothing on misplaced bishop"
+},
+{
+"id": "3nyxVHwDCTY#331",
+"round": "r4",
+"idea": "Black pushes the a-pawn to a3, and the speech sets up a purpose it does not finish.",
+"fen": "r2q1rk1/1p1b1pbp/1npp1np1/3Pp3/1PP1P3/p4NP1/PB1N1PBP/1R1Q1RK1 w - - 0 14",
+"said": [
+"After \u2026a3 Ba1 \u2026cxd5 exd5 \u2026Na4, the knight is on a4, where it eyes b2 and c3, holes no pawn can cover. Moving it also frees your queen on d8.",
+"\u2026a3 hits their bishop on b2, but Ba1 steps it to a1.",
+"After \u2026a3 Ba1 \u2026cxd5, the pawn has left c6, so your bishop on d7 can use that square."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Says ...a3 hits the b2 bishop, which gives a purpose; the idea only notes the push."
+},
+{
+"id": "3nyxVHwDCTY#358",
+"round": "r4",
+"idea": "The c2 square looks very juicy for Black.",
+"fen": "r1r3k1/1p3p1p/1q1p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/4R1K1 b - - 2 24",
+"said": [
+"After Rb3 \u2026Qc7: your plan in the best line: \u2026Qc1 offers the trade of queens on b2, \u2026Rc2 hits their queen on b2, then after Qxc1, \u2026Rxc1 takes their queen on c1.",
+"After \u2026Qc7 Bh3: your plan in the best line: \u2026Qc2 offers the trade of queens on b2, then after Qb1, \u2026Qxb1 takes their queen on b1.",
+"After \u2026Qa6 Ra1 \u2026Qa3 Qxa3 \u2026Rxa3 Bf1 \u2026Bxf1 Kxf1 \u2026Bxd2 Nxd2 \u2026Rc2: In the ending the king is a fighting piece: Ke2 brings their king toward the centre."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Qc2 and ...Rc2 appear in plans, but c2 is never named as the key entry square."
+},
+{
+"id": "3nyxVHwDCTY#379",
+"round": "r4",
+"idea": "A capture on f3 is also possible, but Rc1 fits the idea better.",
+"fen": "2r3k1/1p3p1p/3p2pb/3Pp3/1P2P3/q4bP1/P2N1P1P/RQ4K1 w - - 0 29",
+"said": [
+"After \u2026Rxc8 Nxf3: your plan in the best line: \u2026Rc1+ hits their queen on b1, then after Qxc1, \u2026Bxc1 takes their queen on c1.",
+"After \u2026Kg7 Nxf3: their plan in the best line: Qb3 offers the trade of queens on a3, after \u2026Qxb3, axb3 takes your queen on b3, then Kg2 brings their king toward the centre.",
+"After \u2026Be3 Nxf3: their plan in the best line: Qb3 offers the trade of queens on a3, after \u2026Qxb3, axb3 takes your queen on b3, then Ng5 brings more force toward your king."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Names the ...Rc1+ follow-up, not the comparison with capturing on f3."
+},
+{
+"id": "3nyxVHwDCTY#387",
+"round": "r4",
+"idea": "His recommendation is to play c6 and then Bf5, which he will explain later.",
+"fen": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 2 7",
+"said": [
+"After \u2026Nc6 Nc3: the development plan: \u2026Bd7 first, then \u2026Be6, \u2026Bf5, \u2026Bg4 and \u2026Bh3.",
+"After \u2026c6 Nc3: your plan in the best line: \u2026d5 strikes at their pawn on c4 and takes e4 from their knight, \u2026Qb6 offers the trade of queens on b3, then \u2026Bf5 develops.",
+"After \u2026c6 Nc3: the development plan: \u2026Nbd7 first, then \u2026Na6, \u2026Bd7, \u2026Be6, \u2026Bf5, \u2026Bg4 and \u2026Bh3."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Plan has ...c6 with ...Bf5 later, but with ...d5 and ...Qb6 in between, not c6 then Bf5."
+},
+{
+"id": "3nyxVHwDCTY#413",
+"round": "r4",
+"idea": "Playing c6 straight away is slightly more accurate.",
+"fen": "r1bq1rk1/ppp1ppbp/1n1p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 w - - 1 8",
+"said": [
+"After \u2026c6 dxc6: their plan in the best line: Nd4 centralises on d4, then after \u2026bxc6, Nxc6 takes your pawn on c6 and hits your queen on d8.",
+"\u2026c6 is the engine's own choice here, and the game stays about level.",
+"After Nfd2 \u2026a5: your plan in the best line: \u2026Nfd7 heads for e5, \u2026Ne5 brings more force toward their king and centralises on e5, then \u2026c6 strikes at their pawn on d5 and takes b5 from their knight."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Says ...c6 is the engine's choice, but not that playing it at once is more accurate than the other order."
+},
+{
+"id": "3nyxVHwDCTY#414",
+"round": "r4",
+"idea": "If White plays Nd4 as well, Black answers with the bishop move.",
+"fen": "r1bq1rk1/ppp1ppbp/1n1p1np1/3P4/2P5/5NP1/PP2PPBP/RNBQ1RK1 w - - 1 8",
+"said": [
+"After Qd3 \u2026Bf5: If they play Nd4 to hit your bishop, it drops back to e4, aimed at their king on g1.",
+"Nd4 centralises on d4: a fair plan. The engine prefers Qb3, about half a pawn better.",
+"Nd4 takes the \u2026c6 break away from you. The pawn would just be lost there now."
+],
+"computers": [
+"tryLines",
+"planIdeas",
+"breakStopped"
+],
+"label": "partial:tryLines",
+"why": "A bishop answer to Nd4 appears (drop back to e4), but only in a line after Qd3 ...Bf5, not as the reply plan."
+},
+{
+"id": "3nyxVHwDCTY#419",
+"round": "r4",
+"idea": "If White plays b3, Black can blast open the centre.",
+"fen": "r1bq1rk1/pp2ppbp/1npp1np1/3P4/2P5/5NP1/PP1NPPBP/R1BQ1RK1 w - - 0 9",
+"said": [
+"Their b3 adds a second guard to their pawn on c4, which your knight on b6 attacks.",
+"b3 does nothing against the threat: their pawn on d5 was already hanging, and \u2026Nfxd5 takes it.",
+"After a4 \u2026cxd5 cxd5 \u2026Nbxd5 a5: their plan in the best line: after \u2026Nb4, Qa4 hits your knight on b4, then Qb3 aims at your pawn on f7 in front of your king."
+],
+"computers": [
+"moveJob",
+"whyNotMove",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "Says after b3 Black wins d5 with ...Nfxd5, a central gain but not blasting the centre open."
+},
+{
+"id": "3nyxVHwDCTY#467",
+"round": "r4",
+"idea": "The bishop joins the fight with Bh6.",
+"fen": "r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/pQ2RNP1/Pn1N1PBP/B5K1 w - - 3 22",
+"said": [
+"\u2026Bh6 hits their rook on e3, but it does not trap it: it still has e1 and c3, and Rc3 gets out.",
+"\u2026Ba4 lets their knight on d2 into c4, where it would hit your queen on b6. The engine still rates it best, a little ahead of \u2026Bh6.",
+"After \u2026Bh6 Rc3: your pawn on a3 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: Nc4 or Nb1 brings a knight onto it."
+],
+"computers": [
+"whyNotMove",
+"whyNotMove",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "Says ...Bh6 hits the e3 rook, not that it brings the bishop into the fight."
+},
+{
+"id": "AtNlFBWBWPw#31",
+"round": "r4",
+"idea": "The knight could jump to g4 and dislodge White's bishop on e3.",
+"fen": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 1 6",
+"said": [
+"After Qd2 \u2026d5 e5 \u2026Ng4, the knight is on g4, where it hits your pawn on e5 and your bishop on e3. Moving it also frees their bishop on g7.",
+"After Qd2 \u2026d5 e5 \u2026Ng4, the knight is on g4, where it hits your pawn on e5 and your bishop on e3. Moving it also frees their bishop on g7.",
+"\u2026Bxg4 runs into f3, which hits their bishop on g4, so you gain a tempo. The engine prefers \u2026Nxg4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"whyNotMove"
+],
+"label": "partial:tryLines",
+"why": "Ng4 hitting the e3 bishop is stated, but only after a specific line with ...d5 and e5."
+},
+{
+"id": "AtNlFBWBWPw#40",
+"round": "r4",
+"idea": "Queen to d2 is the first step, followed by bringing the bishop to h6.",
+"fen": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PPQ2PP/R3KBNR b KQ - 2 7",
+"said": [
+"Bxh6 clears the way for your queen on d2 to swing over to g5, toward their king.",
+"Bxh6 clears the way for your queen on d2 to swing over to g5, toward their king.",
+"After \u2026e5 h4 \u2026exd4 Bxd4 \u2026Be6: your plan in the best line: h5 strikes at their pawn on g6, Be3 heads for h6, then Bh6 offers the trade of bishops on g7."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Be3 to h6 for the trade appears, but not Qd2 as the first step."
+},
+{
+"id": "AtNlFBWBWPw#55",
+"round": "r4",
+"idea": "Recapturing with the knight on d4 centralises it, which is a good thing.",
+"fen": "rnbq1rk1/pp3pbp/2pp1np1/8/P2NP3/2N1BP2/1PPQ2PP/R3KB1R b KQ - 0 9",
+"said": [
+"If Qxd4, \u2026Ng4 answers it: their knight steps from f6 to g4, and from g4 it hits your bishop on e3.",
+"After Bxd4 \u2026d5 exd5, the pawn has left e4, so your knight on c3 can use that square.",
+"After Bxd4 \u2026d5: exd5 changes the structure: after \u2026cxd5 takes back, their pawn on d5 has no pawn left that can guard it, so it becomes a target."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "Argues against Qxd4, not that Nxd4 centralises the knight."
+},
+{
+"id": "AtNlFBWBWPw#64",
+"round": "r4",
+"idea": "Protecting e5 with a pawn allows Black to push c5, attacking the knight on d4.",
+"fen": "rnbq1rk1/pp1n1pbp/2p3p1/3pP3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 1 11",
+"said": [
+"After \u2026Nh5 g4 \u2026c5 O-O-O \u2026cxd4 Bxd4 \u2026Nc6, the knight is on c6, where it hits your pawn on e5 and your bishop on d4.",
+"After \u2026Nfd7 e6: their plan in the best line: \u2026Ne5 brings more force toward your king and centralises on e5, \u2026fxe6 takes your pawn on e6, then \u2026c5 hits your knight on d4.",
+"After f4 \u2026c5 Ndb5 \u2026a6 Nd6 \u2026d4 O-O-O \u2026Nc6, the knight is on c6, where it hits your pawn on e5."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "A line with f4 then ...c5 appears, but the point that f4 allows ...c5 hitting the d4 knight is not stated."
+},
+{
+"id": "AtNlFBWBWPw#67",
+"round": "r4",
+"idea": "White does not actually need to defend the e5 pawn.",
+"fen": "rnbq1rk1/pp1n1pbp/2p3p1/3pP3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 1 11",
+"said": [
+"Their Nfd7 is aimed at your pawn on e5.",
+"After \u2026Ne8 O-O-O \u2026Bxe5 h4: With the kings on opposite wings, your attacking plan is a pawn storm at their king on g8: g4, f4 and g5.",
+"After \u2026Ne8 O-O-O \u2026Bxe5 h4: your plan in the best line: h5 strikes at their pawn on g6, g4 opens g2 for your bishop on f1, backs your pawn on h5 and takes f5 from their bishop, then f4 hits their bishop on e5."
+],
+"computers": [
+"theirTarget",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "A line lets ...Bxe5 happen and White attacks anyway, but it never says e5 need not be defended."
+},
+{
+"id": "AtNlFBWBWPw#81",
+"round": "r4",
+"idea": "Black's Ne5 is another very good move.",
+"fen": "rnbq1rk1/pp3pbp/2p1P1p1/3pn3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 1 12",
+"said": [
+"They play Ne5 \u2014 it bears down on c4, keeping your bishop off it, and d3, keeping your queen off it.",
+"\u2026Nf6 is playable, a little below \u2026Ne5, and the game stays about level.",
+"\u2026Nc5 is a clear step down from \u2026Ne5, and you stay a little better."
+],
+"computers": [
+"buildReviewMoveTeachingFact",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Implies ...Ne5 is best by ranking alternatives below it, without calling it a very good move with a reason."
+},
+{
+"id": "AtNlFBWBWPw#91",
+"round": "r4",
+"idea": "The pawn on a4 is protected, so Black's queen to a5 does not threaten to take it.",
+"fen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+"said": [
+"Their \u2026a5 stops your b4: now a pawn pushed to b4 is simply taken.",
+"Their \u2026a5 stops your b4: now a pawn pushed to b4 is simply taken.",
+"\u2026Qa5 hits your knight on c3, but it is guarded: the pawn on b2 covers it."
+],
+"computers": [
+"kingSiege",
+"kingSiege",
+"whyNotMove"
+],
+"label": "partial:whyNotMove",
+"why": "Same shape (...Qa5 threatens nothing because the target is guarded), but names the c3 knight, not the a4 pawn."
+},
+{
+"id": "AtNlFBWBWPw#111",
+"round": "r4",
+"idea": "If Black does not play d4, White captures on d5, and the opened d-file becomes a problem for Black.",
+"fen": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+"said": [
+"After \u2026Nbc6 Bxc5: your plan in the best line: Be3 drops back, then Nd4 centralises on d4.",
+"\u2026Nbc6 is playable, a little below \u2026d4, and you stay clearly better.",
+"\u2026c4 is a clear step down from \u2026d4, and you stay clearly better."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Ranks ...d4 above alternatives, but not the reason (exd5 opening the d-file)."
+},
+{
+"id": "AtNlFBWBWPw#117",
+"round": "r4",
+"idea": "Moving the knight to a1 is reasonable, but it leaves the d5 pawn weak.",
+"fen": "rnbq2k1/pp3rbp/6p1/3pn3/P1p5/1NN1BP2/1PPQ2PP/2KR1B1R w - - 0 15",
+"said": [
+"After Na1 \u2026Rd7: their plan in the best line: \u2026b6 opens b7 for their bishop on c8 and takes c5 from your bishop, \u2026Bb7 develops, then after Nxd5, \u2026Bxd5 takes your knight on d5.",
+"After Na1 \u2026Rd7: a race: you need two moves to finish developing, they need two moves, and you are on move, so strike first: Nxd5 takes their pawn on d5.",
+"After Na1 \u2026Rd7 Nxd5 \u2026b6: a race: you need two moves to finish developing, they need two moves, and you are on move, so strike first: f4 hits their knight on e5."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Na1 still leads to Nxd5; nothing on the drawback the idea names."
+},
+{
+"id": "AtNlFBWBWPw#123",
+"round": "r4",
+"idea": "The knight on c5 keeps the pressure on the weak d5 pawn.",
+"fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+"said": [
+"After Na1 \u2026Rd7: their plan in the best line: \u2026b6 opens b7 for their bishop on c8 and takes c5 from your bishop, \u2026Bb7 develops, then after Nxd5, \u2026Bxd5 takes your knight on d5.",
+"After Nc5 \u2026Qe8: your plan in the best line: Be2 develops, Nxd5 takes their pawn on d5, then Bh6 offers the trade of bishops on g7.",
+"You could take on d5 right now, but the threat is stronger than carrying it out \u2014 the material will keep, so keep it hanging over them and improve first."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"depthClauses"
+],
+"label": "partial:tryLines",
+"why": "After Nc5 the plan takes on d5, but Nc5 is not said to keep the pressure."
+},
+{
+"id": "AtNlFBWBWPw#125",
+"round": "r4",
+"idea": "The knight could later centralise on e4, a square the d5 pawn seems to defend.",
+"fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+"said": [
+"After \u2026Nbc6 Qxd5: your plan in the best line: N3e4 brings more force toward their king and centralises on e4, after \u2026Qe8, Nd6 hits their queen on e8, then Nce4 brings more force toward their king and drops back.",
+"After \u2026Nbc6 Qxd5 \u2026Qe8: the kings are on opposite wings, but your pawn storm is slow here: the pawn on f3 needs two moves to reach f5 and touch the hook on g6. Attack with pieces instead: N3e4 is among the best moves.",
+"The plan from here is to win their weak pawn on d5. Here's how: plant your knight on d4, in front of it, so it can never advance. Then stack your rooks and queen on its file and trade off the piece that guards it. Count it: you hit it twice and they guard it once \u2014 more attackers than guards."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"boardPlanFacts"
+],
+"label": "partial:tryLines",
+"why": "N3e4 centralising appears after Qxd5, not as e4 being a square d5 only seems to cover."
+},
+{
+"id": "AtNlFBWBWPw#136",
+"round": "r4",
+"idea": "The knight will slide to e4, as planned.",
+"fen": "rnbq2k1/p4rbp/1p4p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 16",
+"said": [
+"After \u2026b6 N5e4: your plan in the best line: f4 hits their knight on e5, then after \u2026Nd3+, cxd3 takes their knight on d3.",
+"After \u2026b6 N5e4: their plan is development: \u2026Bb7.",
+"After \u2026Nbc6 Qxd5: your plan in the best line: N3e4 brings more force toward their king and centralises on e4, after \u2026Qe8, Nd6 hits their queen on e8, then Nce4 brings more force toward their king and drops back."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "N5e4 appears in the line, but not as the planned centralisation."
+},
+{
+"id": "AtNlFBWBWPw#139",
+"round": "r4",
+"idea": "Once the bishop on g7 is gone and the h-file is open, the queen can combine with the rook on h1 and threaten.",
+"fen": "rnbq2k1/p4rbp/1p4p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 16",
+"said": [
+"After Qxd5 \u2026Qxd5 Rxd5 \u2026bxc5 f4 \u2026Nec6 Rxc5 \u2026Bxc3 bxc3 \u2026Be6: With the queens off, the plan is activity: \u2026Kg7 brings their king toward the centre.",
+"After N5e4 \u2026Bb7 f4 \u2026Nd3+ Bxd3 \u2026cxd3 Qxd3 \u2026Na6: Improve your pieces, one by one: Ng5 hits their rook on f7 and brings more force toward their king, then Bd4 offers the trade of bishops on g7 and centralises on d4.",
+"After \u2026Rd7 Nxd5 \u2026Kh8: their king sits behind the fianchetto on g7, and your king is not on that wing, so the plan is a direct attack on it. Bh6 trades off their bishop on g7, the best defender of that king. The h-pawn goes from h2 to h5 to hit their pawn on g6 and open the h-file. Your pawn on f3 backs a g-pawn push."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Mentions the h-pawn opening the h-file after Bh6, but not the queen and h1 rook combining."
+},
+{
+"id": "AtNlFBWBWPw#141",
+"round": "r4",
+"idea": "White can take on d5, since by his count White has more attackers on the pawn than Black has defenders.",
+"fen": "rn1q2k1/p4rbp/1p2b1p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R w - - 2 17",
+"said": [
+"You go Nxd5, which opens the d-file, a road for the rooks from now on.",
+"Don't cash in on d5 yet. While the capture hangs over them they are tied up, so improve first and take it when it suits you.",
+"Nxd5 is a viable alternative to Ng5: a little less, and you stay clearly better."
+],
+"computers": [
+"moveAspects",
+"depthClauses",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Calls Nxd5 a viable option, but never counts attackers against defenders as the reason."
+},
+{
+"id": "AtNlFBWBWPw#148",
+"round": "r4",
+"idea": "Trading the knight for the bishop on e6 reduces Black's control of d5.",
+"fen": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+"said": [
+"After h4 \u2026Nd3+ cxd3 \u2026dxe4, the pawn has left d5, so their queen on d8 and their bishop on e6 can use that square.",
+"After Ng5 \u2026Qd7 Nxe6 \u2026Qxe6 Qxd5 \u2026Qxd5 Rxd5 \u2026Nbc6: your knight has a central square to go to: Ne4, where no pawn of theirs hits it. Put the pieces on central squares first.",
+"After Ng5 \u2026Qd7 Nxe6 \u2026Qxe6 Qxd5 \u2026Qxd5 Rxd5 \u2026Nbc6: With the queens off, the plan is activity: Kd2 brings your king toward the centre."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Nxe6 then Qxd5 appears in a line, but not that the trade weakens Black's hold on d5."
+},
+{
+"id": "AtNlFBWBWPw#153",
+"round": "r4",
+"idea": "Taking the bishop on e6 and then the pawn on d5 is the sequence he expects Black to allow.",
+"fen": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+"said": [
+"After h4 \u2026Nd3+ cxd3 \u2026dxe4, the pawn has left d5, so their queen on d8 and their bishop on e6 can use that square.",
+"After Ng5 \u2026Qd7 Nxe6 \u2026Qxe6 Qxd5 \u2026Qxd5 Rxd5 \u2026Nbc6: your knight has a central square to go to: Ne4, where no pawn of theirs hits it. Put the pieces on central squares first.",
+"After Ng5 \u2026Qd7 Nxe6 \u2026Qxe6 Qxd5 \u2026Qxd5 Rxd5 \u2026Nbc6: With the queens off, the plan is activity: Kd2 brings your king toward the centre."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "The line Nxe6 then Qxd5 appears, but not as the expected sequence Black allows."
+},
+{
+"id": "AtNlFBWBWPw#155",
+"round": "r4",
+"idea": "The move f4 forces the knight away, and then the bishop comes out to c4.",
+"fen": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+"said": [
+"After Nxd5 \u2026Qe8: your kingside majority, three pawns against two, is the plan. f4 pushes for a passed pawn.",
+"After Nxd5 \u2026Qe8 Kb1 \u2026Qxa4 Ndc3: With the kings on opposite wings, your attacking plan is a pawn storm at their king on g8: g4, h4 and f4.",
+"After Be2 \u2026Rd7: your plan in the best line: Ng5 hits their bishop on e6 and brings more force toward their king, f4 hits their knight on e5, then Nxe6 takes their bishop on e6."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Says f4 hits the e5 knight, but not that the bishop then comes to c4."
+},
+{
+"id": "AtNlFBWBWPw#165",
+"round": "r4",
+"idea": "Taking on d5 with the queen was also possible, and it would have forced a queen trade.",
+"fen": "rn1q2k1/p5bp/1p2r1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 19",
+"said": [
+"After Bg5 \u2026Qe8 Qxd5 \u2026Nbc6: your plan in the best line: f4 hits their knight on e5, then after \u2026Nb4, Qb5 hits their knight on b4 and offers the trade of queens on e8.",
+"Bg5 is a clear step down from Qxd5, and you stay clearly better.",
+"After Bf4 \u2026Nbc6: the kings are on opposite wings, but your pawn storm is slow here: the pawn on h2 needs two moves to reach h5 and touch the hook on g6. Attack with pieces instead: Qxd5 is among the best moves."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Rates Qxd5 above Bg5, but the forced queen trade is not stated."
+},
+{
+"id": "AtNlFBWBWPw#172",
+"round": "r4",
+"idea": "Black's knight check on d3 looks imposing, but it is not intimidating.",
+"fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+"said": [
+"cxd3 \u2026Qxd5 dxc4 \u2026Qxd2+ Bxd2 wins their pawn on c4 for you. Even so, the engine prefers Bxd3.",
+"After cxd3 \u2026Qxd5: After dxc4, \u2026Qxd2+ wins the material back.",
+"After Kb1 \u2026Qxd5 Re1 \u2026Nc6 cxd3 \u2026Rd8: your plan in the best line: d4 takes e5 from their bishop, then after \u2026b5, axb5 takes their pawn on b5 and hits their knight on c6."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Shows the check can be met and material regained, but never says the check is not intimidating."
+},
+{
+"id": "AtNlFBWBWPw#177",
+"round": "r4",
+"idea": "The check on d3 stops White defending the knight on d5, so Black can take it with the queen.",
+"fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+"said": [
+"cxd3 \u2026Qxd5 dxc4 \u2026Qxd2+ Bxd2 wins their pawn on c4 for you. Even so, the engine prefers Bxd3.",
+"After cxd3 \u2026Qxd5: After dxc4, \u2026Qxd2+ wins the material back.",
+"After cxd3 \u2026Qxd5 dxc4 \u2026Qxd2+ Bxd2 \u2026Na6: their minor pieces are out and their king is safe, so the rooks go to the centre. \u2026Rd8 takes the open d-file."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "The line cxd3 ...Qxd5 appears, but not that the check stops White defending d5."
+},
+{
+"id": "AtNlFBWBWPw#220",
+"round": "r4",
+"idea": "Nf4 is not good: Black takes the rook and attacks the queen at once.",
+"fen": "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+"said": [
+"After Nf4, their rook on e2 can come to e3, where it would come at your king on c1.",
+"If Rxe2 \u2026Qxe2, Nf4 hits their units on g6 and e2 at once.",
+"After Rxe2 \u2026Qxe2: your plan in the best line: Nf4 hits their queen on e2 and drops back, Qd5+ hits their rook on a8, then after \u2026Kh8, Qxa8 takes their rook on a8 and hits their knight on b8."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:whyNotMove",
+"why": "Says Nf4 is bad, but for a different reason (...Re3 at the king), not taking the rook with tempo on the queen."
+},
+{
+"id": "AtNlFBWBWPw#250",
+"round": "r4",
+"idea": "f4 looks tempting, but it attacks the knight and lets Black fork the knight and bishop.",
+"fen": "rnbqr1kb/pp2pp1p/2pp1npB/8/P2PP3/2N2P2/1PPQ2PP/R3KBNR w KQ - 5 9",
+"said": [
+"f4 lets their knight on f6 into g4, where it would hit your bishop on h6.",
+"Your f4 looks natural, but h4 was stronger by about two pawns. Look for the strongest move every time, not the first one that comes to mind \u2014 unless the clock is short.",
+"Your f4 looks natural, but h4 was stronger by about two pawns. Look for the strongest move every time, not the first one that comes to mind \u2014 unless the clock is short."
+],
+"computers": [
+"whyNotMove",
+"habitMoments",
+"habitMoments"
+],
+"label": "partial:whyNotMove",
+"why": "f4 lets the knight to g4 hitting the h6 bishop, but no fork of knight and bishop."
+},
+{
+"id": "AtNlFBWBWPw#255",
+"round": "r4",
+"idea": "The knight on e4 exploits the pin against the queen and brings the knight back into play.",
+"fen": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+"said": [
+"After Ndb5 \u2026d4 Ne4, the knight is on e4, where it hits their pawn on c5 and eyes f6 and d6, holes no pawn can cover. Moving it also frees your queen on d2.",
+"After Ndb5 \u2026d4: your knight has a central square to go to: Ne4, where no pawn of theirs hits it. Put the pieces on central squares first.",
+"After Nde2 \u2026d4 Ne4, the knight is on e4, where it hits their pawn on c5 and eyes f6 and d6, holes no pawn can cover. Moving it also frees your queen on d2."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Ne4 is central and active, but nothing on using a pin against the queen."
+},
+{
+"id": "AtNlFBWBWPw#256",
+"round": "r4",
+"idea": "Taking on d5 was available, but Be6 is the key defender and must go first.",
+"fen": "rn1q2k1/p4rbp/1p2b1p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R w - - 2 17",
+"said": [
+"You go Nxd5, which wins a pawn \u2014 if \u2026Bxd5, Qxd5.",
+"If Ng5 \u2026Qd7 Nxe6 \u2026Qxe6 Qxd5 \u2026Qxd5 Rxd5, you win their pawn on d5.",
+"Nxd5 works because the queen on d2 guards d5: taking back with the queen would lose it."
+],
+"computers": [
+"moveAspects",
+"tryLines",
+"lineTactics"
+],
+"label": "partial:tryLines",
+"why": "The line removes e6 before winning d5, but another sentence endorses Nxd5 at once."
+},
+{
+"id": "Dj_hLEdDpAg#19",
+"round": "r5",
+"idea": "Prefers Bg4 as the more ambitious of the two squares.",
+"fen": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+"said": [
+"After \u2026Bg4 Bb5: your plan in the best line: \u2026Qb6 hits their bishop on b5, then after Bxc6+, \u2026Qxc6 takes their bishop on c6.",
+"\u2026Bg4 is the engine's own choice here, and the game stays about level.",
+"After \u2026Qc7 d4: your plan in the best line: \u2026Bg4 develops, \u2026e6 backs your pawn on d5, then \u2026cxd4 takes their pawn on d4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Bg4 is the engine's choice, but not compared with ...Bf5 as more ambitious."
+},
+{
+"id": "Dj_hLEdDpAg#21",
+"round": "r5",
+"idea": "Says Bg4 challenges White the most.",
+"fen": "r2qkbnr/pp2pppp/2n5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+"said": [
+"After \u2026Bg4 Bb5: your plan in the best line: \u2026Qb6 hits their bishop on b5, then after Bxc6+, \u2026Qxc6 takes their bishop on c6.",
+"\u2026Bg4 is the engine's own choice here, and the game stays about level.",
+"After \u2026Qc7 d4: your plan in the best line: \u2026Bg4 develops, \u2026e6 backs your pawn on d5, then \u2026cxd4 takes their pawn on d4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Bg4 is best, not that it challenges White most."
+},
+{
+"id": "Dj_hLEdDpAg#22",
+"round": "r5",
+"idea": "If White plays d4, Black answers ...e6 for a French on steroids with the bishop outside the chain.",
+"fen": "r2qkbnr/pp2pppp/2n5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+"said": [
+"After d4 \u2026Bxf3: your plan in the best line: \u2026e6 backs your pawn on d5, then \u2026Nge7 develops.",
+"After d4 \u2026Bxf3 gxf3 \u2026e6: their development plan: Be3 first, then Bd3 and Na3.",
+"After d4 \u2026Bxf3 gxf3 \u2026e6: Next comes development: \u2026Nge7."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "After d4 the plan includes ...e6 with the bishop already out, but no French framing."
+},
+{
+"id": "Dj_hLEdDpAg#23",
+"round": "r5",
+"idea": "Calls Bb5 a good move that develops White's bishop.",
+"fen": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+"said": [
+"They go Bb5, which lines up on your king on e8 through c6: when that piece moves, the king is hit.",
+"d4 is a clear step down from Bb5, and you stay a little better.",
+"h3 is a clear step down from Bb5, and you stay a little better."
+],
+"computers": [
+"computeMoveFundamentals",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Rates Bb5 above alternatives, not that it develops the bishop well."
+},
+{
+"id": "Dj_hLEdDpAg#24",
+"round": "r5",
+"idea": "Says Bxc6 is technically not a real threat.",
+"fen": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+"said": [
+"\u2026Bh5 runs into Bxc6+, a check that also hits your pawn on b7, which nothing guards.",
+"If \u2026Bh5 Bxc6+ \u2026bxc6, you win back their bishop on c6.",
+"After \u2026Bh5 Bxc6+ \u2026bxc6, your pawns are doubled, but you get the bishop pair."
+],
+"computers": [
+"whyNotMove",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Shows Bxc6+ ...bxc6 regains the piece, but another sentence treats Bxc6+ as hitting b7."
+},
+{
+"id": "Dj_hLEdDpAg#41",
+"round": "r5",
+"idea": "Asks himself what about cxd4 in reply.",
+"fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+"said": [
+"After \u2026cxd4 Nxd4: their development plan: Na3 first, then Nd2, Bd2, Be3, Bf4 and Bg5.",
+"After \u2026cxd4 Nxd4 \u2026Bxd1 Nxc6 \u2026bxc6 Kxd1 \u2026e6: their plan in the best line: Kc2 brings their king toward the centre, then Nd2 develops.",
+"After \u2026cxd4 Nxd4 \u2026Bxd1 Nxc6 \u2026bxc6 Kxd1 \u2026e6: With the queens off, the plan is activity: Kc2 brings their king toward the centre."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Plays out ...cxd4, but gives no verdict on it."
+},
+{
+"id": "Dj_hLEdDpAg#42",
+"round": "r5",
+"idea": "The idea is cxd4 followed by Bxf3 for Black.",
+"fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+"said": [
+"\u2026Bxf3 Qxf3 \u2026cxd4 Bg5 \u2026dxc3 wins their pawn on c3 for you.",
+"\u2026Bxf3 Qxf3 \u2026cxd4 Bg5 \u2026dxc3 wins their pawn on c3 for you.",
+"\u2026Bxf3 Qxf3 \u2026cxd4 Bg5 \u2026dxc3 wins their pawn on c3 for you."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Shows ...Bxf3 Qxf3 ...cxd4 winning a pawn, in the other order from ...cxd4 then ...Bxf3."
+},
+{
+"id": "Dj_hLEdDpAg#56",
+"round": "r5",
+"idea": "In this case Black should play the knight to f5.",
+"fen": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 b kq - 3 9",
+"said": [
+"After \u2026c4 Nbd2: your plan in the best line: \u2026Bh5 drops back, then \u2026Nf5 brings more force toward their king, gets more active and centralises on f5.",
+"After \u2026Bxf3 Qxf3: your plan in the best line: \u2026Nf5 brings more force toward their king, gets more active and centralises on f5, then after dxc5, \u2026Bxc5 takes their pawn on c5.",
+"After \u2026Bxf3 Qxf3 \u2026Nf5 dxc5 \u2026Bxc5 Bxc5 \u2026Qxc5 Nd2: Next comes development: \u2026O-O, the king to safety and a rook toward the centre."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Nf5 is in the plan, but not stated as the move to play here."
+},
+{
+"id": "Dj_hLEdDpAg#63",
+"round": "r5",
+"idea": "The bishop can drop back to g6 after Ne7.",
+"fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+"said": [
+"You play g6 \u2014 it prepares to fianchetto the bishop to g7.",
+"After \u2026c4 h3: your plan in the best line: \u2026Bh5 drops back, \u2026Nxe3 takes their bishop on e3 and hits their queen on d1, then \u2026Bg6 gets more active.",
+"You played g6 \u2014 it prepares to fianchetto the bishop to g7."
+],
+"computers": [
+"computeMoveFundamentals",
+"tryLines",
+"computeMoveFundamentals"
+],
+"label": "partial:tryLines",
+"why": "...Bh5 then ...Bg6 appears in a plan, but not tied to the knight on e7."
+},
+{
+"id": "Dj_hLEdDpAg#70",
+"round": "r5",
+"idea": "Dislikes h3 followed by Bh5; there is no need to stack there.",
+"fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/R2Q1RK1 w kq - 1 12",
+"said": [
+"If \u2026Bh5 Bf4 \u2026g5, g4 hits your units on f5 and h5 at once.",
+"\u2026Bh5 drops back, then \u2026Bg6 gets more active: as good as the engine's \u2026Nxe3.",
+"\u2026Bh5 moves your bishop again after the pawn kicked it, and here that costs nothing: a lost move matters little when nothing can punish it."
+],
+"computers": [
+"tryLines",
+"planIdeas",
+"evalWords"
+],
+"label": "partial:tryLines",
+"why": "Shows g4 hitting the h5 bishop after ...Bh5, but other sentences call ...Bh5 fine."
+},
+{
+"id": "Dj_hLEdDpAg#74",
+"round": "r5",
+"idea": "The drawback of c4 is giving up the pressure on d4.",
+"fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+"said": [
+"After \u2026c4 Bf4: their plan in the best line: g4 hits your knight on f5, then gxh5 takes your bishop on h5.",
+"After \u2026c4 Bf4: your plan in the best line: \u2026g5 hits their bishop on f4 and takes h4 from their knight, \u2026gxf4 takes their bishop on f4, then \u2026O-O-O puts your king in safety.",
+"\u2026c4 is playable, a little below \u2026Nxe3, and you stay a little better."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Ranks ...c4 a little lower, without the reason (pressure on d4 dropped)."
+},
+{
+"id": "Dj_hLEdDpAg#84",
+"round": "r5",
+"idea": "b5 is the typical choice; winning material is possible but he doubts it is worth it.",
+"fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+"said": [
+"After \u2026Ba3 Rc2: your plan in the best line: \u2026b5 backs your pawn on c4, then after Bg5, \u2026h6 hits their bishop on g5.",
+"After \u2026cxb3 axb3 \u2026Nxe3 fxe3 \u2026O-O: your plan in the best line: \u2026b5 takes c4 from their knight, after c4, \u2026bxc4 takes their pawn on c4, then \u2026a5 pushes the passed pawn.",
+"After \u2026b5 Bf4: their plan in the best line: g4 hits your bishop on h5 and takes f5 from your knight, after \u2026Nh4, Nxh4 takes your knight on h4, then g5 takes f6 from your bishop."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...b5 appears in plans, but not as the typical choice over grabbing material."
+},
+{
+"id": "Dj_hLEdDpAg#86",
+"round": "r5",
+"idea": "If the rook goes to c2, the other bishop can drop back to g6.",
+"fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+"said": [
+"After \u2026Nxe3 fxe3: your plan in the best line: \u2026Bg6 hits their rook on c2, \u2026h6 takes g5 from their knight, then \u2026b5 backs your pawn on c4.",
+"After \u2026Ba3 Rc2: their plan in the best line: Bg5 gets more active, then Bf4 drops back.",
+"After \u2026Ba3 Rc2: your plan in the best line: \u2026b5 backs your pawn on c4, then after Bg5, \u2026h6 hits their bishop on g5."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Bg6 hitting the c2 rook appears, but after ...Nxe3, not as the reply to Rc2."
+},
+{
+"id": "Dj_hLEdDpAg#92",
+"round": "r5",
+"idea": "Says Black should just play a6.",
+"fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+"said": [
+"After \u2026a6 b4: your plan in the best line: \u2026a5 strikes at their pawn on b4, after axb5, \u2026Qxb5 takes their pawn on b5, then \u2026O-O puts your king in safety.",
+"After \u2026Bxf3 Qxf3: your plan in the best line: \u2026a6 backs your pawn on b5, then after axb5, \u2026axb5 takes their pawn on b5.",
+"After \u2026Bxf3 Qxf3 \u2026a6 axb5 \u2026axb5 bxc4 \u2026bxc4 Ra1: Next comes development: \u2026O-O, the king to safety and a rook toward the centre."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...a6 appears in a plan, not as the simple recommended move."
+},
+{
+"id": "Dj_hLEdDpAg#94",
+"round": "r5",
+"idea": "The move he has in mind is bxa4.",
+"fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+"said": [
+"After \u2026Nxe3 fxe3 \u2026bxa4 bxc4 \u2026dxc4 Ra1: your plan in the best line: \u2026a3 pushes the passed pawn, \u2026Bg6 gets more active, then \u2026O-O puts your king in safety.",
+"After bxa4 \u2026Nxe3: your plan in the best line: \u2026Bg6 gets more active, \u2026O-O puts your king in safety, then \u2026Rab8 puts a rook on the open b-file.",
+"After bxa4 \u2026Nxe3 fxe3 \u2026Bg6: your plan in the best line: \u2026O-O puts your king in safety, then \u2026Rab8 puts a rook on the open b-file."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...bxa4 appears inside a line, not as the move in mind."
+},
+{
+"id": "Dj_hLEdDpAg#110",
+"round": "r5",
+"idea": "Next move: Rab8.",
+"fen": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16",
+"said": [
+"After \u2026Ba3 Rb1 \u2026Nxe3 Rxe3 \u2026Bg6: your plan in the best line: after Ra1, \u2026Bb2 hits their rook on a1, then \u2026Rab8 puts a rook on the open b-file.",
+"After \u2026Rab8 Bf4: their plan in the best line: g4 hits your bishop on h5 and takes f5 from your knight, after \u2026Nxf3+, Qxf3 takes your knight on f3, then h4 takes g5 from your bishop.",
+"After \u2026Rab8 Bf4: your plan in the best line: \u2026Nh4 brings more force toward their king and offers the trade of knights on f3, \u2026Nxf3+ takes their knight on f3 and hits their rook on e1, then after Qxf3, \u2026Bg6 gets more active."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Rab8 appears in a plan, not as the next move."
+},
+{
+"id": "Dj_hLEdDpAg#119",
+"round": "r5",
+"idea": "If White plays Ra1, Bb2 comes with a fork.",
+"fen": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/b1P1BN1P/5PP1/2RQRNK1 w - - 5 18",
+"said": [
+"After Ra1 \u2026Bxf3: your plan in the best line: \u2026Bb2 hits their rook on a1, then \u2026Bxa1 takes their rook on a1.",
+"After Ra1 \u2026Bxf3: your plan in the best line: \u2026Bb2 hits their rook on a1, then \u2026Bxa1 takes their rook on a1.",
+"A good plan for you: \u2026Bb2 hits their rook on a1, then \u2026Bxa1 takes their rook on a1."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"planIdeas"
+],
+"label": "partial:tryLines",
+"why": "...Bb2 hits the a1 rook after Ra1, but with ...Bxf3 first and no fork."
+},
+{
+"id": "Dj_hLEdDpAg#135",
+"round": "r5",
+"idea": "Once that link is cut, Bxf3 can destroy White's pawn structure.",
+"fen": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/2b1BN1P/R3RPP1/3Q1NK1 b - - 1 20",
+"said": [
+"After \u2026Bxf3 gxf3: your plan in the best line: \u2026f6 strikes at their pawn on e5 and takes g5 from their bishop, after exf6, \u2026Rxf6 takes their pawn on f6 and lifts the rook, then \u2026Nh4 brings more force toward their king.",
+"\u2026Bxf3 pins their rook on e2 to their queen on d1.",
+"\u2026Bxf3 pins their rook on e2 to their queen on d1."
+],
+"computers": [
+"tryLines",
+"lineTactics",
+"lineTactics"
+],
+"label": "partial:tryLines",
+"why": "...Bxf3 gxf3 appears, but not that it wrecks White's structure once the link is cut."
+},
+{
+"id": "Dj_hLEdDpAg#141",
+"round": "r5",
+"idea": "Knight h4 is possible, and White can answer with Nh2.",
+"fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+"said": [
+"After \u2026Rb3 Ng3: your plan in the best line: \u2026Nh4 brings more force toward their king, \u2026Rfb8 puts a rook on the open b-file, then \u2026Rb1 hits their queen on d1.",
+"After \u2026Rb3 Ng3: \u2026Nh4 swings your knight to the kingside, toward their king.",
+"After \u2026Qb7 Rec2: your plan in the best line: \u2026Ba5 drops back, \u2026Qb1 offers the trade of queens on d1, then \u2026Nh4 brings more force toward their king."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Nh4 appears in plans, but no Nh2 answer."
+},
+{
+"id": "Dj_hLEdDpAg#143",
+"round": "r5",
+"idea": "Likes queen b6, but doubling on the b-file is an alternative.",
+"fen": "1r3rk1/p4ppp/2q1p3/3pPn2/P1pP4/2b1BP1P/R3RP2/3Q1NK1 b - - 0 21",
+"said": [
+"After \u2026Qb6 Ng3: your plan in the best line: \u2026Qb1 offers the trade of queens on d1, then after Qxb1, \u2026Rxb1+ takes their queen on b1.",
+"After \u2026Qb6 Ng3: In the best line, \u2026Nh4 swings your knight to the kingside, toward their king.",
+"After \u2026Qb6 Ng3 \u2026Qb1 Qxb1 \u2026Rxb1+ Kh2: their plan in the best line: f4 backs their pawn on e5, then f5 strikes at your pawn on e6 and takes g6 from your knight."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Qb6 lines are shown, but no comparison with doubling on the b-file."
+},
+{
+"id": "Dj_hLEdDpAg#151",
+"round": "r5",
+"idea": "Ng3 is a good move for White.",
+"fen": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 b - - 2 22",
+"said": [
+"Rac2 is about as good as Ng3, and you stay winning.",
+"After Kh2 \u2026Rfb8: their plan in the best line: Ng3 offers the trade of knights on f5 and gets more active, Rec2 puts a rook on the half-open c-file and faces your queen on c6 down the file, ready for when it opens, then Rc1 offers the trade of rooks on b1.",
+"Kh2 is playable, a little below Ng3, and you stay winning."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Rates Ng3 slightly above Kh2, but not called a good move with a reason."
+},
+{
+"id": "Dj_hLEdDpAg#155",
+"round": "r5",
+"idea": "Rb8 followed by Rb1 would be particularly devastating.",
+"fen": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RP2/3Q2K1 b - - 2 22",
+"said": [
+"After \u2026Nxg3 fxg3 \u2026Qb6: your plan in the best line: \u2026Rb8 puts a rook on the open b-file, \u2026Ba5 drops back, then \u2026Rb1 hits their queen on d1.",
+"After \u2026Nxg3 fxg3 \u2026Qb6: your plan in the best line: \u2026Rb8 puts a rook on the open b-file, \u2026Ba5 drops back, then \u2026Rb1 hits their queen on d1.",
+"After Re1 \u2026Rxd1 Rxd1 \u2026Nxg3 Rb1: your plan in the best line: \u2026Nf5 drops back and centralises on f5, \u2026Ba5 drops back, then \u2026Qxa4 takes their pawn on a4."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Rb8 then ...Rb1 hitting the queen is in the plan, not its devastating force."
+},
+{
+"id": "Dj_hLEdDpAg#174",
+"round": "r5",
+"idea": "Step one is taking on f3, then coming back to h4.",
+"fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+"said": [
+"After Bc1 \u2026Nxf3+ Kg2 \u2026Nh4+ Kh2: their development plan: Bb2 first, then Ba3, Bd2, Be3, Bf4 and Bg5.",
+"After \u2026Nxf3+ Kg2: your kingside majority, four pawns against three, is the plan. \u2026g6 pushes for a passed pawn.",
+"After \u2026Nxf3+ Kg2: In the best line, \u2026Nf3+ swings your knight to the kingside, toward their king."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Nxf3+ then ...Nh4+ appears inside a line, not stated as the plan."
+},
+{
+"id": "Dj_hLEdDpAg#180",
+"round": "r5",
+"idea": "Suggests going Rb2.",
+"fen": "1r4k1/p4ppp/2q1p3/3pP3/P1p4n/R3R1NP/2Q2P1K/1r6 b - - 0 29",
+"said": [
+"After Raxe3 \u2026Ra1: their plan in the best line: Qc3 hits your rook on a1, then Rb2 puts a rook on the open b-file and offers the trade of rooks on b1.",
+"After \u2026Qb7 Nh5: your plan in the best line: \u2026Rb2 hits their queen on c2, after Nf6+, \u2026gxf6 takes their knight on f6, then \u2026Ng6 drops back.",
+"After \u2026Qb7 Nh5 \u2026Rb2 Nf6+, the knight is on f6, where it eyes d7, a hole no pawn can cover."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Rb2 appears in a plan hitting the queen, not as the suggestion here."
+},
+{
+"id": "Dj_hLEdDpAg#223",
+"round": "r5",
+"idea": "e6 feels more natural than the alternatives.",
+"fen": "r3kbnr/pp2pppp/2q5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+"said": [
+"After \u2026e6 Be3: their plan in the best line: h3 hits your bishop on g4, then after \u2026Bxf3, Qxf3 takes your bishop on f3.",
+"After \u2026e6 Be3: your plan in the best line: \u2026Ne7 develops, then \u2026Bxf3 takes their knight on f3 and hits their queen on d1.",
+"\u2026e6 is playable, a little below \u2026Bxf3, and you stay a little better."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...e6 is playable but rated below ...Bxf3; not called the natural move."
+},
+{
+"id": "Dj_hLEdDpAg#253",
+"round": "r5",
+"idea": "Ba3 is a candidate worth considering, possibly winning a rook or the exchange.",
+"fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+"said": [
+"After \u2026Ba3 Rc2: their plan in the best line: Bg5 gets more active, then Bf4 drops back.",
+"After \u2026Ba3 Rc2: your plan in the best line: \u2026b5 backs your pawn on c4, then after Bg5, \u2026h6 hits their bishop on g5.",
+"\u2026Ba3 is about as good as \u2026Bg6, and you stay clearly better."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Rates ...Ba3 as fine, but not as winning a rook or the exchange."
+},
+{
+"id": "Dj_hLEdDpAg#271",
+"round": "r5",
+"idea": "He sees a mating idea: the queen is blocked by its own d-pawn, and a knight check on f3 can decide the game.",
+"fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb1P1n/4B1NP/R1Q1RP1K/1r6 b - - 0 26",
+"said": [
+"After \u2026R8b3 Qxb1: their plan in the best line: after \u2026Nf3+, Kg2 hits your knight on f3, then Bxd4 takes your bishop on d4.",
+"After \u2026R8b3 Qxb1: your plan in the best line: \u2026Nf3+ brings more force toward their king, then after Kg2, \u2026Rxb1 takes their queen on b1.",
+"After \u2026R8b3 Qxb1: you are material down, but their pawn on e5 can wait: it is guarded once and hit once, so \u2026Bxe5 now loses material. \u2026Nf3+ comes first and adds an attacker; win it back later."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Nf3+ comes first and is strong, but no mating idea with the blocked queen."
+},
+{
+"id": "Dj_hLEdDpAg#280",
+"round": "r5",
+"idea": "Rook to a3 is impossible here, because the other rook must keep guarding f3.",
+"fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+"said": [
+"Alongside that, aim to win their weak pawn on f3. Here's how: plant your knight on f4, in front of it, so it can never advance. Then it cannot be hit down the file, so bring your pieces at it from the side and trade off the piece that guards it. Count it: you hit it once and they guard it once \u2014 add attackers until yours outnumber the guards.",
+"Ne2 lets your rook on b1 into f1, where it would hit their pawn on f3. The engine prefers Nf1.",
+"Ra3 fails: you play c1=Q and Qxe1 a move later, and, two moves later, you play Qcxd2#."
+],
+"computers": [
+"boardPlanFacts",
+"whyNotMove",
+"whyNotMove"
+],
+"label": "partial:whyNotMove",
+"why": "Says Ra3 fails, but to a promotion mating line, not because the rook must guard f3."
+},
+{
+"id": "Dj_hLEdDpAg#281",
+"round": "r5",
+"idea": "Rook to b2 wins the queen, and if the queen moves, the rook takes f2 as mate.",
+"fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/5PNP/R1p4K/1r6 w - - 0 36",
+"said": [
+"After \u2026Rxb2 Ne2: your plan in the best line: \u2026c1=Q queens, then \u2026Rxe2 takes their knight on e2.",
+"\u2026Rxb2 is a safe grab: nothing in the line wins the rook on b2 back.",
+"After \u2026c1=Q Rb8+ \u2026Rxb8 Ne2: your plan in the best line: \u2026Qe1 brings more force toward their king, \u2026Qf2+ brings more force toward their king, then after Kh1, \u2026Qxf3+ takes their pawn on f3."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Rxb2 is a safe gain, but not winning the queen or the f2 mate."
+},
+{
+"id": "Dj_hLEdDpAg#292",
+"round": "r5",
+"idea": "Taking on a4 opens the b-file, and then the rook can come to that file.",
+"fen": "r3k2r/p3bppp/2q1p3/3pPn1b/p1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 w kq - 0 15",
+"said": [
+"After bxa4 \u2026Nxe3: your plan in the best line: \u2026Bg6 gets more active, \u2026O-O puts your king in safety, then \u2026Rab8 puts a rook on the open b-file.",
+"After bxa4 \u2026Nxe3 fxe3 \u2026Bg6: your plan in the best line: \u2026O-O puts your king in safety, then \u2026Rab8 puts a rook on the open b-file.",
+"After bxa4 \u2026Nxe3 fxe3 \u2026Bg6: Next comes development: \u2026O-O, the king to safety and a rook toward the centre."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "A rook reaches the open b-file after captures on a4, but not as the reason for taking."
+},
+{
+"id": "Dj_hLEdDpAg#298",
+"round": "r5",
+"idea": "After b3, taking on b3 is not scary; Black can simply capture and White is left with weak pawns.",
+"fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/2P1BN1P/PP1N1PP1/2RQ1RK1 w kq - 0 13",
+"said": [
+"If \u2026cxb3 axb3 \u2026Nxe3 fxe3, they win back your knight on e3. The engine still rates \u2026cxb3 fine: you get enough for it.",
+"If \u2026Nxe3 fxe3 \u2026cxb3 axb3, they win back your pawn on b3. The engine still rates \u2026Nxe3 fine: you get enough for it.",
+"Their threats here are axb3 and fxe3: each wins material against a move that does not meet it."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Says ...cxb3 is fine for Black, but not that White is left with weak pawns."
+},
+{
+"id": "HvrXmUORIcQ#6",
+"round": "r5",
+"idea": "He calls White's e3 a mouse slip.",
+"fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+"said": [
+"They go e3, which supports the center, guarding d4.",
+"They go e3, which bears down on f4, backing their f-pawn's push there.",
+"e3 is playable, a little below Nf3, and the game stays about level."
+],
+"computers": [
+"computeMoveFundamentals",
+"buildReviewMoveTeachingFact",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "Rates e3 a little below Nf3, not a slip."
+},
+{
+"id": "HvrXmUORIcQ#18",
+"round": "r5",
+"idea": "After b3, his plan is Bg7.",
+"fen": "rnbq1b1r/ppp1kp1p/4pnp1/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 0 6",
+"said": [
+"After Qb3 \u2026Ke8: the development plan: \u2026Nbd7 first, then \u2026Nc6, \u2026Na6, \u2026Bd7, \u2026Bg7, \u2026Bh6, \u2026Be7, \u2026Bd6 and \u2026Bb4.",
+"After b3 \u2026Ke8: the development plan: \u2026Bg7 first, then \u2026Nc6.",
+"After Qc2 \u2026Bg7: their plan in the best line: b3 opens b2 for their bishop on c1 and backs their pawn on c4, then Ba3 develops."
+],
+"computers": [
+"tryLines",
+"tryLines",
+"tryLines"
+],
+"label": "partial:tryLines",
+"why": "...Bg7 first after b3 appears, but only after an inserted ...Ke8."
+}
+]
