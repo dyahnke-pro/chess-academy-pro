@@ -113,7 +113,7 @@ export interface StandingColour {
   over: boolean;
 }
 
-const COLOUR_CRUSHING = 400; const COLOUR_DRIVER = 250; const COLOUR_PLEASANT = 100; const COLOUR_EDGE = 40;
+const COLOUR_CRUSHING = 350; const COLOUR_DRIVER = 250; const COLOUR_PLEASANT = 100; const COLOUR_EDGE = 40;
 
 function underFire(fen: string, side: Side): boolean {
   return mustDefendPieces(fen, side).length > 0 || hasMateThreat(fen, side);
