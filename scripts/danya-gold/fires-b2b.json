@@ -1149,5 +1149,71 @@
   "computer": "tryLines",
   "claim": "…Ne5 is the engine's own choice here",
   "video": "AtNlFBWBWPw"
+ },
+ {
+  "id": "AtNlFBWBWPw#136",
+  "round": "r4",
+  "idea": "The knight will slide to e4, as planned.",
+  "fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+  "san": "b6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…b6 hits your knight on c5, but N5e4 steps it to e4.",
+  "video": "AtNlFBWBWPw"
+ },
+ {
+  "id": "25w0mYsx_Lk#74",
+  "round": "r4",
+  "idea": "Black's rook on f7 is attacked from two places, and Black cannot cover the diagonal the bishop controls.",
+  "fen": "3rq1k1/pbpn1rb1/1p6/6p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 0 20",
+  "san": "Bc4",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Bc4 pins their rook on f7 to the king on g8: that is the idea of the move.",
+  "video": "25w0mYsx_Lk"
+ },
+ {
+  "id": "25w0mYsx_Lk#84",
+  "round": "r4",
+  "idea": "Ba6 is the correct move for Black, and it wins back the material while Black stays down.",
+  "fen": "4r1k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP3QPP/4RRK1 b - - 2 23",
+  "san": "Ba6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If …Ba6 exf6 …Bxf1 Rxf1 …Bh6 Bxc7, you come out 2 pawns' worth up.",
+  "video": "25w0mYsx_Lk"
+ },
+ {
+  "id": "25w0mYsx_Lk#124",
+  "round": "r4",
+  "idea": "The move g5 weakens the f5 square.",
+  "fen": "r1b2rk1/pppnqpb1/7p/4p1p1/2N1P3/2PB2B1/PP3PPP/R2Q1RK1 w - - 2 14",
+  "san": "Bc2",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After Bc2 …Re8 Ne3, the knight is on e3, where it eyes f5, a hole no pawn can cover.",
+  "video": "25w0mYsx_Lk"
+ },
+ {
+  "id": "358seoKegqA#5",
+  "round": "r4",
+  "idea": "Queen takes on d5 is more in the spirit of the Scandinavian.",
+  "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+  "san": "Qxd5",
+  "student": "w",
+  "computer": "openingEquivalence",
+  "claim": "They played Qxd5 — it transposes into the Scandinavian Defense: Mieses-Kotroc Variation.",
+  "video": "358seoKegqA"
+ },
+ {
+  "id": "358seoKegqA#14",
+  "round": "r4",
+  "idea": "Bd7 is a developing move that forces a piece onto d7.",
+  "fen": "rnbqkb1r/ppp1pppp/5n2/1B1P4/8/8/PPPP1PPP/RNBQK1NR b KQkq - 2 3",
+  "san": "Bd7",
+  "student": "w",
+  "computer": "habitMoments",
+  "claim": "Bd7 is one of the answers that hold, with Nbd7, while blocking with Qd7 costs about five pawns.",
+  "video": "358seoKegqA"
  }
 ]
