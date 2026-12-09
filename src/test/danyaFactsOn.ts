@@ -16,6 +16,9 @@ import type { IntentReads } from '../services/moveIntent';
 import { weighCandidateUcis, innerBoards } from '../services/weighedMoves';
 import { foldScore } from '../services/humanReply';
 import type { GameClock } from '../services/timeTroubleDetector';
+import { gameArcs } from '../services/lookaheadPlan';
+import { __setLocalDbForTests } from '../services/masterPlayLookup';
+import { __setExplorerBookForTests } from '../services/mastersContinuation';
 
 const DIR = process.env.DANYA_FACTS_DIR ?? 'data/danya-build-benchmark';
 const key = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
@@ -79,8 +82,49 @@ function candidates(fen: string, san: string | null): IntentReads['weigh'] {
   return fan.length >= 2 ? fan.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null })) : undefined;
 }
 
-export function factsOn(fen: string, san: string, student: 'w' | 'b'): ThoughtFact[] {
+// THE MASTERS' TABLES IN MEMORY, as the app holds them once loaded (the
+// opening-theory reads — `offMainRoad`, the book roads — read them
+// synchronously). Loaded once, when the files are there.
+let BOOKS = false;
+function loadBooks(): void {
+  if (BOOKS) return;
+  BOOKS = true;
+  try {
+    if (existsSync('public/data/openings-masters-db.json')) __setLocalDbForTests(JSON.parse(readFileSync('public/data/openings-masters-db.json', 'utf8')) as never);
+    if (existsSync('public/data/masters-explorer-book.json')) __setExplorerBookForTests(JSON.parse(readFileSync('public/data/masters-explorer-book.json', 'utf8')) as never);
+  } catch { /* no books */ }
+}
+
+// THE WHOLE GAME (`games.json` in the bench dir, per video): the review reads
+// the game across its moves (`gameArcSteps` — the plan arc and the move the
+// game turned on). The move read on `fen` is found in the video's game by its
+// board, and the arc's events at that move are its facts.
+let GAMES: Record<string, string[][]> | null = null;
+const ARCS = new Map<string, ReturnType<typeof gameArcs>>();
+function arcFacts(video: string, fen: string, san: string, student: 'w' | 'b'): ThoughtFact[] {
+  if (!GAMES) { const f = `${DIR}/games.json`; GAMES = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) as Record<string, string[][]> : {}; }
+  const out: ThoughtFact[] = [];
+  (GAMES[video] ?? []).forEach((sans, gi) => {
+    const c = new Chess();
+    for (let i = 0; i < sans.length; i += 1) {
+      const here = key(c.fen());
+      try { c.move(sans[i]); } catch { return; }
+      if (here !== key(fen) || sans[i] !== san) continue;
+      const k = `${video}#${gi}#${student}`;
+      if (!ARCS.has(k)) ARCS.set(k, gameArcs(sans, student === 'w' ? 'white' : 'black'));
+      for (const e of ARCS.get(k)!.get(i) ?? []) out.push({ computer: 'gameArcSteps', text: e.text, squares: e.squares } as unknown as ThoughtFact);
+      return;
+    }
+  });
+  return out;
+}
+
+/** `opts.history`: the game's moves to `fen` (the reads that need the game so
+ *  far). `opts.video`: the video whose game holds this move (the review's
+ *  whole-game reads). */
+export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { history?: readonly string[] | null; video?: string | null } = {}): ThoughtFact[] {
   load();
+  loadBooks();
   let fenAfter: string;
   try { const c = new Chess(fen); c.move(san); fenAfter = c.fen(); } catch { return []; }
   const mover = fen.split(' ')[1] as 'w' | 'b';
@@ -99,7 +143,7 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b'): ThoughtFa
   for (const reg of ['live', 'review'] as const) {
     const w = writerFor(reg === 'live' ? 'lesson' : 'review');
     const shown = { register: reg, namesPlayedMove: true, poolDepth: true, theory: true, story: true, namesOpening: true,
-      fenBefore: fen, san, clock: clockOf(fen, san), prev: NO_PREV_CAPTURE, moverIsStudent: mover === student, line, history: [], theirLast: null, reads, costCp } as const;
+      fenBefore: fen, san, clock: clockOf(fen, san), prev: NO_PREV_CAPTURE, moverIsStudent: mover === student, line, history: [...(opts.history ?? [])], theirLast: null, reads, costCp } as const;
     const input = { ...shown, tense: (reg === 'live' ? 'now' : w.tense), plainThreatsSeen: false, moveReads: w.moveReads, soundPlies: null, unpricedCredit: w.unpricedCredit } as const;
     const voice = newLessonVoice();
     voice.story.reach(plyOfFen(fen));
@@ -110,5 +154,6 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b'): ThoughtFa
       out.push(...studentMoveFacts(input as Parameters<typeof studentMoveFacts>[0]), ...lessonBoardFacts(input as Parameters<typeof lessonBoardFacts>[0]));
     } catch { /* a computer that throws fires nothing */ }
   }
+  if (opts.video) out.push(...arcFacts(opts.video, fen, san, student));
   return out;
 }

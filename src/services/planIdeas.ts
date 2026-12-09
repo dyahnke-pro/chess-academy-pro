@@ -2020,6 +2020,13 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   return out.filter((p) => EVENT_KINDS.has(p.kind) || (planIsNew(p, input.prior!, input.fen) && !was.some((w) => samePlan(w, p))));
 }
 
+/** THE DECISION KINDS (Builder C, 2026-12-08): read on the board BEFORE a
+ *  move, off the mover's own best lines, they say what the move in front of
+ *  the mover leads to — his "then White can regain the pawn" (line-regain)
+ *  and "if …Na5, the bishop drops to d3" (the kick as a try). A try counts as
+ *  about the move (firing rule 1); its stake is the decision. */
+export const DECISION_KINDS: ReadonlySet<PlanIdea['kind']> = new Set<PlanIdea['kind']>(['line-regain', 'if-kicked']);
+
 /** Kinds read off the move that reached the board, or gated as new already:
  *  each is new by construction. */
 const EVENT_KINDS: ReadonlySet<PlanIdea['kind']> = new Set<PlanIdea['kind']>([

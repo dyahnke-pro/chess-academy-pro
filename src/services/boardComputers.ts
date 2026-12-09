@@ -172,7 +172,7 @@ import { threatStoppedBy, playItAnyway } from './opponentMovePurpose';
 import { trickSidestepped } from './forkTrick';
 import { habitsOf, opponentHabits } from './thinkAloud';
 import { knownAttack } from './attackLibrary';
-import { planIdeas, planIdeaSquares, chainLeversOf } from './planIdeas';
+import { planIdeas, planIdeaSquares, chainLeversOf, DECISION_KINDS } from './planIdeas';
 import { lineTactics, newHitPins, takeBackDrops, newXrays, guardedCapture, dropsShifted, forkAnswered, shotsStopped } from './lineTactics';
 import { purposeIdeas, purposeSquares, type PurposeIdea } from './purposeIdeas';
 import { readTiming, timingClause } from './moveTiming';
@@ -1565,7 +1565,12 @@ export interface BoardContexts {
    *  guard, the pawn deep in your half, the fianchetto attack, the slow storm,
    *  the majority, the rooks to the centre, development next, the swing to
    *  the king, and what the move that reached `fen` changed. Both seats. */
-  planIdeas: { fen: string; prior: { fenBefore: string; san: string } | null; lines: readonly EngineLine[]; priorLines?: readonly EngineLine[]; student: Color };
+  planIdeas: { fen: string; prior: { fenBefore: string; san: string } | null; lines: readonly EngineLine[]; priorLines?: readonly EngineLine[]; student: Color;
+    /** The board BEFORE a move (the decision in front of the mover), read
+     *  with the mover's own lines: only the decision kinds speak
+     *  (`planIdeas.DECISION_KINDS`), and a kick try that IS the move played
+     *  (`decisionFor`, its SAN) is left to the board after it. */
+    decisionFor?: string };
   /** THE TACTIC IN A LINE (`lineTactics`): the shot the move played lands,
    *  the one the board's best line holds (or the move walked into), the one
    *  the mover's best move had, the tries of the side to move it punishes
@@ -7739,7 +7744,7 @@ export const BOARD_COMPUTERS = {
     // WHAT A MOVE IS FOR (transcript gold, move-purpose and threat-made,
     // 2026-12-06): the jobs read off the board and the line after it.
     read: ({ words: w, student, lines, reads }, fact) => safe(() => {
-      const ps = purposeIdeas({ fenBefore: w.fenBefore, san: w.san, lines, before: reads?.before ?? [], after: reads?.after ?? [], passAfter: reads?.passAfter ?? [] });
+      const ps = purposeIdeas({ fenBefore: w.fenBefore, san: w.san, lines, before: reads?.before ?? [], after: reads?.after ?? [], passAfter: reads?.passAfter ?? [], ...(reads?.weigh?.length ? { weigh: reads.weigh } : {}) });
       if (ps.length === 0) return null;
       const mover = sideToMove(w.fenBefore);
       const mine = mover === student;
@@ -7772,7 +7777,7 @@ export const BOARD_COMPUTERS = {
           : m.kind === 'open-centre' ? [m.king] : m.kind === 'king-walk' ? [m.king] : m.kind === 'assets' ? m.passers : m.kind === 'won-ending' ? m.passers : m.kind === 'defender-back' ? m.covers
           : m.kind === 'same-target' ? [m.target.square, ...m.took] : m.kind === 'their-next' ? m.attacked.map((u) => u.square) : m.kind === 'rim-for-centre' ? [m.rim.square, ...m.guards.map((u) => u.square)]
           : m.kind === 'key-issue' && m.threat ? [m.threat.by.square, m.threat.target.square] : m.kind === 'centre-piece' ? m.eyes : m.kind === 'save-or-play' ? [m.pawn] : m.kind === 'two-jobs' ? m.jobs.flatMap((j) => ('unit' in j ? [j.unit.square] : [])) : []);
-        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: m.kind === 'clock' ? [`habit:clock:${m.read.kind}`] : m.kind === 'think-budget' && m.band === 'won-many' ? [`habit:${m.kind}`, 'srr:any-move-fine'] : [`habit:${m.kind}`, ...(m.kind === 'centre-piece' ? [`centre-square:${m.square}`] : [])] });
+        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: m.kind === 'clock' ? [`habit:clock:${m.read.kind}`] : m.kind === 'check-answer' ? [`habit:check-answer:${m.bad ? 'weigh' : 'name'}`] : m.kind === 'think-budget' && m.band === 'won-many' ? [`habit:${m.kind}`, 'srr:any-move-fine'] : [`habit:${m.kind}`, ...(m.kind === 'centre-piece' ? [`centre-square:${m.square}`] : [])] });
         // The board's decision read names the moves weighed: equal ones, or the
         // runner-up a gap below the only move.
         if (f) out.push(m.kind === 'think-budget' ? { ...f, candidateWhy: m.band === 'only' ? 'close' : 'equal' } : f);
@@ -9462,7 +9467,9 @@ export const BOARD_COMPUTERS = {
   // and ordering where the plan names the next move.
   planIdeas: {
     read: (ctx, fact) => safe(() => {
-      const ps = planIdeas({ fen: ctx.fen, prior: ctx.prior, lines: ctx.lines, priorLines: ctx.priorLines ?? [] });
+      const all = planIdeas({ fen: ctx.fen, prior: ctx.prior, lines: ctx.lines, priorLines: ctx.priorLines ?? [] });
+      const ps = ctx.decisionFor === undefined ? all
+        : all.filter((p) => DECISION_KINDS.has(p.kind) && !(p.kind === 'if-kicked' && (p.played || p.their === ctx.decisionFor)));
       if (ps.length === 0) return null;
       return ps.map((p) => {
         const squares = planIdeaSquares(p);

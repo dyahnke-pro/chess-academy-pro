@@ -1325,11 +1325,14 @@ function roundFour(x: R4): HabitMoment[] {
     if (after.inCheck()) {
       const king = kingSquare(after, them) ?? '';
       const blocks = after.moves({ verbose: true }).filter((m) => m.piece !== 'k' && !m.captured && between(mv.to, king).includes(m.to)).map((m) => m.san);
+      // Two habits, said side by side (DqBi8Zt412s#151, …Qd4+ with Bd2 a
+      // losing block): name the threat and ask about the square in between,
+      // whenever a block exists; and, where the read shows a block that
+      // loses, weigh every answer. The second never crowds out the first.
+      if (blocks.length > 0) out.push({ kind: 'check-answer', checkedMine: them === i.student, given: true, king, hold: [], bad: null, played: null, blocks });
       if (i.after.length >= 2) {
         const w = weigh(fenAfter, i.after, them);
         if (w && w.bad) out.push({ kind: 'check-answer', checkedMine: them === i.student, given: true, king, hold: w.hold, bad: w.bad, played: null, blocks });
-      } else if (i.after.length === 0 && blocks.length > 0) {
-        out.push({ kind: 'check-answer', checkedMine: them === i.student, given: true, king, hold: [], bad: null, played: null, blocks });
       }
     }
     if (before.inCheck() && i.before.length >= 2) {
