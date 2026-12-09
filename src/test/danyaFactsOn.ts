@@ -50,6 +50,9 @@ function load(): void {
 // through `habitMoments`) fire on the bench as they do on a real game.
 type ClockGame = { timeControl: string | null; whiteElo: number | null; blackElo: number | null; moves: Array<{ ply: number; fen: string; san: string | null; clock: number | null }> };
 let CLOCKS: Map<string, GameClock> | null = null;
+/** The game's moves up to the board, by the same keys as CLOCKS: the history a
+ *  real game hands the reads (the opening the game is in, the story). */
+const HISTORY = new Map<string, string[]>();
 const CLOCK_VIDEOS = new Set<string>();
 // Keyed by video too: the start position (and any shared opening board) is in
 // every video's game, and a plain board key took the last video's clock and
@@ -71,6 +74,8 @@ function clockOf(fen: string, san: string, video?: string | null): GameClock | n
               const gc = { clockRemainingMs: ms, timeControl: g.timeControl, whiteElo: g.whiteElo, blackElo: g.blackElo, ply: k };
               CLOCKS.set(`${key(g.moves[k].fen)}|${next.san}`, gc);
               CLOCKS.set(`${vid}|${key(g.moves[k].fen)}|${next.san}`, gc);
+              const hist = g.moves.slice(1, k + 1).map((m) => m.san ?? '');
+              if (hist.every(Boolean)) HISTORY.set(`${vid}|${key(g.moves[k].fen)}|${next.san}`, hist);
             }
           }
         }
@@ -148,11 +153,15 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
   } : null;
   const costCp = before.length && after.length ? moverCost(mover, before[0], after[0]) : null;
   const line = (after[0]?.pv ?? []).length ? ((): string[] => { const c = new Chess(fenAfter); const o: string[] = []; for (const u of after[0].pv) { try { o.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } } return o; })().slice(0, BRIEFING_LINE_PLIES) : null;
+  // No history given: the video's own game supplies it, when the move is one
+  // of its moves (an analysis board has none — read from the board alone).
+  clockOf(fen, san, opts.video);
+  const history = opts.history ?? (opts.video ? HISTORY.get(`${opts.video}|${key(fen)}|${san}`) ?? [] : []);
   const out: ThoughtFact[] = [];
   for (const reg of ['live', 'review'] as const) {
     const w = writerFor(reg === 'live' ? 'lesson' : 'review');
     const shown = { register: reg, namesPlayedMove: true, poolDepth: true, theory: true, story: true, namesOpening: true,
-      fenBefore: fen, san, clock: clockOf(fen, san, opts.video), prev: NO_PREV_CAPTURE, moverIsStudent: mover === student, line, history: [...(opts.history ?? [])], theirLast: null, reads, costCp } as const;
+      fenBefore: fen, san, clock: clockOf(fen, san, opts.video), prev: NO_PREV_CAPTURE, moverIsStudent: mover === student, line, history: [...history], theirLast: null, reads, costCp } as const;
     const input = { ...shown, tense: (reg === 'live' ? 'now' : w.tense), plainThreatsSeen: false, moveReads: w.moveReads, soundPlies: null, unpricedCredit: w.unpricedCredit } as const;
     const voice = newLessonVoice();
     voice.story.reach(plyOfFen(fen));

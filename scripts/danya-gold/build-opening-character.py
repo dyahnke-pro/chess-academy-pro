@@ -71,4 +71,34 @@ for e in entries:
     side = max(set(sides), key=sides.count) if sides and sides.count(max(set(sides), key=sides.count)) * 2 > len(sides) else None
     table[board] = {'name': name, 'classes': keep, 'ply': k + 1, 'side': side}
     break
+# THE OPENINGS HE CHARACTERIZES THAT NO CURATED STYLE REACHES (Danya gold
+# r6, games 26-30: the Danish, the Blackmar, the Smith-Morra at 2.d4, the
+# Glek, the Alekhine at 1...Nf6). Their board is the OPENING DATABASE's own
+# position for the name (G3: the moves come from openings-lichess.json, never
+# typed here); the classes and the gist are what the opening gives and plays
+# for, in our words. A gist rides on a curated entry already on that board.
+EXTRA = [
+  {'name': 'Danish Gambit', 'classes': ['attacking'], 'side': 'w',
+   'gist': 'White gives up pawns for a lead in development and two bishops aimed at the king, and many players struggle to meet it over the board'},
+  {'name': 'Blackmar-Diemer Gambit', 'classes': ['attacking'], 'side': 'w',
+   'gist': 'White gives a pawn to open the f-file and get the pieces out fast, playing for a direct attack on the king'},
+  {'name': 'Sicilian Defense: Smith-Morra Gambit', 'classes': ['attacking'], 'side': 'w',
+   'gist': 'White offers a pawn against the Sicilian for fast development and open lines, a choice for players who want sharp, tactical games'},
+  {'name': 'Four Knights Game: Glek System', 'classes': ['positional'], 'side': 'w',
+   'gist': 'White fianchettoes the bishop and keeps the centre closed, and when Black is slow to react the game can be over quickly'},
+  {'name': 'Alekhine Defense', 'classes': ['dynamic'], 'side': 'b',
+   'gist': 'Black lets White build a big pawn centre to attack it later, so Black must be at home in cramped positions and know the theory well'},
+]
+for x in EXTRA:
+  cands = [o for o in json.load(open('src/data/openings-lichess.json')) if o['name'] == x['name']]
+  cands.sort(key=lambda o: len(o['pgn'].split()))
+  if not cands: raise SystemExit('no database line for ' + x['name'])
+  o = cands[0]  # the shortest line under the name: where the opening first stands
+  b = chess.Board(); n = 0
+  for s_ in o['pgn'].split():
+    if re.match(r'^\d+\.', s_): continue
+    b.push_san(s_); n += 1
+  k = key4(b.fen())
+  if k in table: table[k]['gist'] = x['gist']
+  else: table[k] = {'name': x['name'], 'classes': x['classes'], 'ply': n, 'side': x['side'], 'gist': x['gist']}
 print(json.dumps(dict(sorted(table.items())), indent=0, ensure_ascii=False))

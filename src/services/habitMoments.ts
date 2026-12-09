@@ -39,6 +39,8 @@ import { mastersMovesSync } from './masterPlayLookup';
 import { evalBand, type EvalBand } from './evalBand';
 import { loadedCaptures, decisionWeightOf } from './evalWords';
 import OPENING_CHARACTER from '../data/opening-character.json';
+import { rawFiring } from './firingSwitch';
+import { plyOfFen } from '../utils/plyOfFen';
 import { humanMoveProbabilities } from './humanMove';
 import CLUB_PRACTICE from '../data/club-practice.json';
 
@@ -90,7 +92,7 @@ export type HabitMoment =
   | { kind: 'save-or-play'; seat: 'student'; pawn: string; best: string; gapCp: number }
   | { kind: 'cash-in'; seat: 'student'; lead: number; plies: number }
   | { kind: 'castle-side'; seat: 'student'; wing: 'kingside' | 'queenside'; gap: string; healthy: boolean }
-  | { kind: 'opening-character'; name: string; classes: OpeningClass[]; mine: boolean | null; against: boolean }
+  | { kind: 'opening-character'; name: string; classes: OpeningClass[]; mine: boolean | null; against: boolean; gist: string | null; made: boolean }
   | { kind: 'out-of-book'; mine: boolean; total: number; games: number }
   | { kind: 'study-pointer'; theme: StudyTheme; squares: string[] }
   | { kind: 'reply-findable'; best: string; band: 'natural' | 'hard'; p1400: number; p2000: number; rank: number }
@@ -302,7 +304,28 @@ function closedCentre(c: Chess, locked: number): boolean {
 
 // ───────────── round 3 helpers ─────────────
 const key4 = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
-const CHARACTER = OPENING_CHARACTER as Record<string, { name: string; classes: OpeningClass[]; ply: number; side?: 'w' | 'b' | null }>;
+const CHARACTER = OPENING_CHARACTER as Record<string, { name: string; classes: OpeningClass[]; ply: number; side?: 'w' | 'b' | null; gist?: string }>;
+/** How long the game is still in its opening for the character's sake. */
+const CHARACTER_LAST_MOVE = 15;
+/** THE GAME'S OPENING, from its boards: the deepest character board the game
+ *  passed through (the history's boards and the board after the move). A
+ *  board's own ply is read off its FEN when no history is given, so the board
+ *  that makes the opening is known from the board alone. */
+function gameCharacter(history: readonly string[], fenBefore: string, fenAfter: string): { ch: (typeof CHARACTER)[string]; made: boolean } | null {
+  const here = CHARACTER[key4(fenAfter)];
+  if (here && plyOfFen(fenAfter) === here.ply) return { ch: here, made: true };
+  // The board before the move is the opening's own board: the game is in it
+  // (read off the board, when no history reaches it).
+  const was = CHARACTER[key4(fenBefore)];
+  let found: (typeof CHARACTER)[string] | null = was && plyOfFen(fenBefore) === was.ply ? was : null;
+  const c = new Chess();
+  for (const m of history) {
+    try { c.move(m); } catch { return found ? { ch: found, made: false } : null; }
+    const k = CHARACTER[key4(c.fen())];
+    if (k && c.history().length === k.ply) found = k;
+  }
+  return found ? { ch: found, made: false } : null;
+}
 /** The board after `moves` from the start, or null. */
 function boardAfter(moves: readonly string[]): Chess | null {
   const c = new Chess();
@@ -963,8 +986,15 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   }
 
   // THE OPENING'S CHARACTER, on the move that makes it (curated styles).
-  const ch = CHARACTER[key4(fenAfter)];
-  if (ch && i.history.length + 1 === ch.ply) out.push({ kind: 'opening-character', name: ch.name, classes: ch.classes, mine: ch.side == null ? null : ch.side === i.student, against: ch.side === 'w' && !ch.name.includes(':') && /Defen[cs]e$/.test(ch.name) });
+  // Said on the move that makes it; under the raw switch, on any move of the
+  // game while it is still in that opening.
+  {
+    const g = gameCharacter(i.history, i.fenBefore, fenAfter);
+    if (g && (g.made || (rawFiring() && fullmoveNo <= CHARACTER_LAST_MOVE))) {
+      const ch = g.ch;
+      out.push({ kind: 'opening-character', name: ch.name, classes: ch.classes, mine: ch.side == null ? null : ch.side === i.student, against: ch.side === 'w' && !ch.name.includes(':') && /Defen[cs]e$/.test(ch.name), gist: ch.gist ?? null, made: g.made });
+    }
+  }
 
   // OUT OF THE BOOK. The move no master game here has played.
   {

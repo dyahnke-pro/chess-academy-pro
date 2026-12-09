@@ -4287,7 +4287,17 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       // The style is the curated line's: White's system against a defence is
       // said as the line against it, never as the defence itself.
       const named = m.against ? `${m.mine === false ? 'their' : m.mine ? 'your' : 'White\'s'} line against ${openingInWords(m.name)}` : `${m.mine === false ? 'their ' : m.mine ? 'your ' : ''}${openingInWords(m.name).replace(/^the /, m.mine == null ? 'the ' : '')}`;
-      return `This is ${named}, a${/^[aeiou]/.test(what) ? 'n' : ''} ${what} ${m.against ? 'one' : 'opening'}: ${gloss}.`;
+      const an = `a${/^[aeiou]/.test(what) ? 'n' : ''} ${what} ${m.against ? 'one' : 'opening'}`;
+      // An opening he characterizes carries its gist: what it gives and what
+      // it plays for. Said as the game's frame while the game is in it.
+      if (m.gist) {
+        const cap = named.charAt(0).toUpperCase() + named.slice(1);
+        return rotateStem([
+          `${m.made ? 'This is' : 'The game is still in'} ${named}, ${an}: ${m.gist}.`,
+          `${cap} is ${an} — ${m.gist}.`,
+        ], stemKeyOf(key));
+      }
+      return `This is ${named}, ${an}: ${gloss}.`;
     }
     case 'out-of-book':
       return `${san} takes the game out of the book: ${m.games === 0 ? `none of the ${m.total} master games here played it` : `the master database follows none of its ${m.games} games past this move`}, so from now on both sides are on their own. After the game, look this position up in an opening explorer.`;
