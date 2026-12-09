@@ -130,7 +130,7 @@
   "computer": "tryLines",
   "claim": "-",
   "status": "not-built",
-  "why": "\"The bishop's square hardly matters\" is a flat-eval choice among bishop moves (Bd3/Be2/Bb3); it needs the try reads (wide multipv) which the r7 bench does not hold, and the decision family is owned by the try computers."
+  "why": "\"The bishop's square hardly matters\" is a flat-eval choice among bishop moves (Bd3/Be2/Bb3); it needs the try reads (wide multipv) which the r7 bench does not hold, and the decision family is owned by the try computers. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
  },
  {
   "video": "OE2pJpVVzYw",
@@ -176,7 +176,7 @@
   "computer": "tryLines",
   "claim": "-",
   "status": "not-built",
-  "why": "\"Bxf5 would also have decided the game\": both Rxf5 and Bxf5 win; a computer saying an alternative wins as surely as the move played needs the try reads, absent from the r7 bench."
+  "why": "\"Bxf5 would also have decided the game\": both Rxf5 and Bxf5 win; a computer saying an alternative wins as surely as the move played needs the try reads, absent from the r7 bench. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
  },
  {
   "video": "OE2pJpVVzYw",
@@ -687,7 +687,7 @@
   "computer": "tryLines",
   "claim": "-",
   "status": "not-built",
-  "why": "\"Many good moves here\": needs the try reads (several moves close to the best), absent from the r7 bench."
+  "why": "\"Many good moves here\": needs the try reads (several moves close to the best), absent from the r7 bench. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
  },
  {
   "video": "OMpuTbOzyoc",
@@ -997,7 +997,7 @@
   "computer": "tryLines",
   "claim": "-",
   "status": "not-built",
-  "why": "d7 against …Ng5, ranked above dxe7: needs the try reads; not built."
+  "why": "d7 against …Ng5, ranked above dxe7: needs the try reads; not built. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
  },
  {
   "video": "OMpuTbOzyoc",
@@ -1523,7 +1523,7 @@
   "computer": "tryLines",
   "claim": "-",
   "status": "not-built",
-  "why": "…Ne5 or …Nb4 as strong alternatives after d5: needs the try reads; not built."
+  "why": "…Ne5 or …Nb4 as strong alternatives after d5: needs the try reads; not built. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
  },
  {
   "video": "QVw89_6fh2Y",
@@ -1571,7 +1571,7 @@
   "computer": "tryLines",
   "claim": "-",
   "status": "not-built",
-  "why": "d3 against d4 (\"cowardly\" vs objectively better): needs the try reads of both; not built."
+  "why": "d3 against d4 (\"cowardly\" vs objectively better): needs the try reads of both; not built. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
  },
  {
   "video": "QVw89_6fh2Y",
@@ -1583,7 +1583,7 @@
   "computer": "tryLines",
   "claim": "-",
   "status": "not-built",
-  "why": "\"Which move hardly matters now\": needs the try reads (flat evals over several moves); absent."
+  "why": "\"Which move hardly matters now\": needs the try reads (flat evals over several moves); absent. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
  },
  {
   "video": "QVw89_6fh2Y",
@@ -1806,7 +1806,7 @@
   "computer": "tryLines",
   "claim": "-",
   "status": "not-built",
-  "why": "\"Black has many defensive options\": needs the try reads; absent."
+  "why": "\"Black has many defensive options\": needs the try reads; absent. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
  },
  {
   "video": "QVw89_6fh2Y",
