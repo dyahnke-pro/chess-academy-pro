@@ -126,9 +126,8 @@
   "san": "Qxf6",
   "student": "w",
   "computer": "tryLines",
-  "claim": "-",
-  "status": "not-built",
-  "why": "\"The bishop's square hardly matters\" is a flat-eval choice among bishop moves (Bd3/Be2/Bb3); it needs the try reads (wide multipv) which the r7 bench does not hold, and the decision family is owned by the try computers. UPDATE r2: the try reads for this board are now in the bench (try-reads-extra.jsonl, extra-reads.py); the full factsOn probe with them was not finished (CPU), so whether tryLines now says it is unmeasured. Open."
+  "claim": "Bb3 is about as good as Bd3",
+  "note": "Said by tryLines on the board after …Qxf6 (an inner try board, read by extra-reads.py): the bishop retreats rated alike."
  },
  {
   "video": "OE2pJpVVzYw",
@@ -1393,7 +1392,7 @@
   "computer": "tryLines",
   "claim": "-",
   "status": "not-built",
-  "why": "Rxc3 …Nxc3+ forking: the fork recapture is two plies inside a line after …Nxa2, not on the read; not built."
+  "why": "Open. The fork recapture (Rxc3 …Nxc3+, hitting the king on e2 and the queen on d1) stands two plies past the gold board, after …Nxa2, a board outside its pairs; the probe of the gold read (Rc1) says other forks (…Qxd3+, …Nc2+) but not this one. Needs the try read of the board after …Nxa2, read as a line from the gold board."
  },
  {
   "video": "QVw89_6fh2Y",
@@ -1525,7 +1524,7 @@
   "computer": "moveOrder",
   "claim": "-",
   "status": "depth-dependent",
-  "why": "Open. The move-order half needs the trick …Nxd5 cxd5 …Bxc3 read on the board after d5 (a try board one level down; its engine read is planned in extra-reads.py but the inner-board run was stopped at 49/434 for CPU) and the comparison with the game's earlier board where …Bxc3 came with check (White's king on e1): a cross-board comparison not built."
+  "why": "Open. After d5 the trick …Nxd5 cxd5 …Bxc3 Bxc3 …Qxc3 dxc6 loses a piece for Black; in the game (White's king on e1) …Bxc3+ came with check. Saying \"because the knight move is no longer check\" needs a comparison with the hypothetical uncastled board (the king put back on e1): a counterfactual-board computer, not built."
  },
  {
   "video": "QVw89_6fh2Y",
@@ -1645,7 +1644,7 @@
   "computer": "situationLesson",
   "claim": "-",
   "status": "not-built",
-  "why": "Partly said, so still open: h-pawn-sac says Qd2 builds the battery behind the e3 bishop and prepares the sacrifice on h6 (and that …Ng4 covers h6 if the bishop takes first). The first step he names, Bb3, has no computed job on this board: the a2 bishop already holds the a2–g8 diagonal, and no read (board or engine) gives Bb3 a purpose here. Open."
+  "why": "Open, partly said: h-pawn-sac says Qd2 builds the battery behind the e3 bishop and prepares the sacrifice on h6, and that …Ng4 covers h6 if the bishop takes first. Bb3 has no computed job here: a2 and b3 lie on the same a2–g8 diagonal, nothing attacks the bishop on a2 after …a5, and the engine lines after …a5 (Re1, Qd2, Nd2) never play Bb3. No board read gives the step a purpose, so it is not said."
  },
  {
   "video": "QVw89_6fh2Y",
