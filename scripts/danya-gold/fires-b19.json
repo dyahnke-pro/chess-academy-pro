@@ -909,5 +909,17 @@
     "student": "b",
     "computer": "evalWords",
     "claim": "does not really matter now"
+  },
+  {
+    "video": "OMpuTbOzyoc",
+    "id": "OMpuTbOzyoc#150",
+    "idea": "d5 would block the diagonal, which is also interesting.",
+    "fen": "2rqrnk1/1b3p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 b - - 0 22",
+    "san": "hxg5",
+    "student": "w",
+    "computer": "tryLines",
+    "claim": "shuts the diagonal of their bishop on b7",
+    "readFen": "2rqrnk1/1b3p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 w - - 1 22",
+    "note": "The gold fen is the board after hxg5 (game ply 43); his d5 is the alternative on the board before it, read there as a try."
   }
 ]

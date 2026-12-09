@@ -146,7 +146,10 @@ export type TryClaim =
    *  #120: "give up the queen instead"). `equal` — two or more moves of
    *  different pieces the engine has within a fifth of a pawn (OE2p #147). */
   | { kind: 'compare'; mode: 'mate'; better: string; mateIn: number; mateLine: string[]; giveUp: TryUnit | null; giveLine: string[] }
-  | { kind: 'compare'; mode: 'equal'; moves: string[]; spread: number };
+  | { kind: 'compare'; mode: 'equal'; moves: string[]; spread: number }
+  /** A pawn try that stands in the way of an enemy bishop or queen whose line, open up to the square,
+   *  ran on to the mover's king's side (a square next to the king) (OMpu #150: "d5 would block the diagonal"). */
+  | { kind: 'blocks-line'; slider: TryUnit; toward: Square };
 
 export interface TryLine {
   /** The try as a player names it ("…exd4"). */
@@ -686,6 +689,37 @@ function freesQueenRead(fen: string, m: Move): TryClaim | null {
   return { kind: 'frees-queen', queen: q.square, to: gained[gained.length - 1].to };
 }
 
+/** A pawn try onto the open line of an enemy bishop/queen that ran on to a square next to the mover's king. */
+function blocksLineRead(fen: string, m: Move): TryClaim | null {
+  if (m.piece !== 'p') return null;
+  const b = boardOf(fen);
+  if (!b) return null;
+  const mover = m.color; const foe = other(mover);
+  const king = units(b, mover).find((x) => x.piece === 'k');
+  if (!king) return null;
+  const f = (sq: string): number => FILES.indexOf(sq[0]); const r = (sq: string): number => +sq[1];
+  for (const s of units(b, foe)) {
+    if (s.piece !== 'b' && s.piece !== 'q') continue;
+    const df = Math.sign(f(m.to) - f(s.square)); const dr = Math.sign(r(m.to) - r(s.square));
+    if (Math.abs(f(m.to) - f(s.square)) !== Math.abs(r(m.to) - r(s.square)) || df === 0) continue;
+    // open from the slider up to the square
+    let x = f(s.square) + df; let y = r(s.square) + dr; let open = true;
+    while (x !== f(m.to)) { if (b.get(`${FILES[x]}${y}` as Square)) { open = false; break; } x += df; y += dr; }
+    if (!open || b.get(m.to as Square)) continue;
+    // on past the square: empty squares (or the mover's own pieces) to a square next to its king
+    x = f(m.to) + df; y = r(m.to) + dr; let steps = 0;
+    while (x >= 0 && x < 8 && y >= 1 && y <= 8) {
+      const sq = `${FILES[x]}${y}` as Square;
+      steps += 1;
+      if (Math.max(Math.abs(x - f(king.square)), Math.abs(y - r(king.square))) <= 1 && steps >= 2) return { kind: 'blocks-line', slider: s, toward: sq };
+      const occ = b.get(sq);
+      if (occ && occ.color === foe) break;
+      x += df; y += dr;
+    }
+  }
+  return null;
+}
+
 function openFileRead(fen: string, m: Move): TryClaim | null {
   if (m.piece !== 'r' || m.from[0] === m.to[0]) return null;
   const b = boardOf(fen);
@@ -1129,6 +1163,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'no-threat': return c.hits.map((h) => h.square);
     case 'loose-holds': return [c.pawn.square];
     case 'trades-level': return c.squares;
+    case 'blocks-line': return [c.slider.square, c.toward];
     default: return [];
   }
 }
@@ -1285,7 +1320,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (wins && wins.claim.kind === 'wins' && wins.claim.gainer !== mover && !wins.claim.back) {
       lossTries.push({ name: dotted(m.san, m.color), uci, lost: wins.claim.unit, line: read.moves.slice(0, wins.at + 1) });
     }
-    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w)].filter((x): x is TryClaim => !!x);
+    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
     const named = openingAtPosition(w.boards[1].fen());
     if (named && named.name !== rootOpening) push(m, { kind: 'opening', name: named.name }, null, 0, read);

@@ -3967,6 +3967,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       return closeSentence(parts.join(', '));
     }
     case 'frees-queen': return `${t.name} clears the way for ${t.mover === student ? 'your' : 'their'} queen on ${c.queen} to swing over to ${c.to}, toward ${t.mover === student ? 'their' : 'your'} king.`;
+    case 'blocks-line': return rotateStem([
+      `${t.name} would block the diagonal of ${tryUnit(c.slider, student)}, the line that runs on to ${c.toward} next to ${t.mover === student ? 'your' : 'their'} king.`,
+      `${t.name} shuts the diagonal of ${tryUnit(c.slider, student)}, which runs on toward ${c.toward}, next to ${t.mover === student ? 'your' : 'their'} king.`,
+    ], stem);
     case 'open-file': return `${t.name} puts the rook on the ${c.open ? 'open' : 'half-open'} ${c.file}-file.`;
     case 'break-reply': return `If ${t.name}, ${c.reply} strikes in the centre and hits ${tryUnit(c.target, student)}.`;
     case 'safe-grab': return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.`;
