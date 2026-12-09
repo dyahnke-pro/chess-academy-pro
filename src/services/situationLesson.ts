@@ -1117,7 +1117,10 @@ function gambitLesson(fenBefore: string, san: string, c: Chess): SituationLesson
   const pts = Math.abs(bal);
   if (pts < 1 || pts > 2) return null;
   const leader: Color = bal > 0 ? 'w' : 'b'; const g = other(leader);
-  const a = count(c, leader); const b = count(c, g);
+  // A piece capture that starts a trade (Lkxw 6…Bxf3): the pieces are even on the board before it.
+  const mv = new Chess(fenBefore).move(san);
+  const counted = mv && mv.captured && mv.captured !== 'p' && materialBalance(c.fen()) !== bal ? new Chess(fenBefore) : c;
+  const a = count(counted, leader); const b = count(counted, g);
   if (!(a.q === b.q && a.r === b.r && a.n + a.b === b.n + b.b && a.p > b.p)) return null;
   const home = (col: Color): PieceAt[] => pieces(c, col).filter((p) => (p.piece === 'n' || p.piece === 'b') && MINOR_HOME[col].includes(p.square));
   const leaderHome = home(leader); const gHome = home(g);
