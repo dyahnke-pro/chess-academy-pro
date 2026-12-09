@@ -4267,6 +4267,12 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         : m.band === 'respected' ? `${san} is a fully respected master line: ${m.pct}% of master games here choose it.`
         : m.games === 0 ? `${san} is a rare move here: none of the ${m.total} master games in the database tried it, so many opponents will not know it.`
         : `${san} is a rare move here: only ${m.games} of ${m.total} master games tried it, so many opponents will not know it.`;
+    case 'book-compare': {
+      const other = m.other;
+      return m.more
+        ? `${san} is far more common than ${other} here: ${m.pct}% of master games choose it, against ${m.otherPct}%.`
+        : `${other} is the usual move here (${m.otherPct}% of master games); ${san} is played in ${m.pct}%, acceptable but less common.`;
+    }
     case 'castling-opens':
       return m.mine
         ? (m.both
