@@ -163,5 +163,49 @@
   "claim": "-",
   "status": "not-built",
   "why": "Tried: the Danish Gambit (1.e4 e5 2.d4 exd4 3.c3) is not on this board or one reply away — Black played …Nf6, and no DB position named Danish is reachable; his \"going to attempt\" is an intention, not a board fact."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#232",
+  "idea": "A queen check on e3 would fork the king and the e5 pawn.",
+  "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+  "san": "Qc1",
+  "student": "w",
+  "computer": "moveStops",
+  "claim": "it stops …Qe3+, which would give check from e3 and win your pawn on e5"
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#109",
+  "idea": "The situation is dire for Black either way.",
+  "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+  "readFen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+  "san": "Nd5",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Their position is dire whatever they play"
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#117",
+  "idea": "Says a grandmaster down two pawns in an endgame is basically finished, though not yet over.",
+  "fen": "r1bk1b1r/ppp1pppp/5n2/1B6/4pB2/5P2/PPP3PP/R3K1NR b KQ - 0 8",
+  "san": "c6",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "the game is basically decided, though not over yet"
+ },
+ {
+  "video": "Lkxw7bVvnHs",
+  "id": "Lkxw7bVvnHs#146",
+  "idea": "Rg3 is a good move for sure.",
+  "fen": "r4r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 b - - 1 17",
+  "readFen": "r4r2/ppp3pk/7p/5p2/3n3q/4R3/PPP2P1P/R1BQ2K1 w - - 0 17",
+  "san": "Rg3",
+  "student": "b",
+  "computer": "-",
+  "claim": "-",
+  "status": "excluded",
+  "why": "Depth 18 on the board before Rg3: c3 -2.94, Bd2 -3.21, Rd3 -3.24, Rg3 -3.71 (-4.04 searched alone) — Rg3 gives up 0.8–1.1 pawns; our \"a clear step down from c3\" stands, \"good for sure\" is not borne out."
  }
 ]
