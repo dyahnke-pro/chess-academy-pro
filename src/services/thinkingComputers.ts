@@ -57,6 +57,7 @@ export const THINK_STEP: Record<ComputerName, ThinkAnswer> = {
   shieldAim: 'assess',
   castleDenied: 'assess',
   checkFirst: 'assess',
+  boxedPiece: 'assess',
   stopsBreak: 'assess',
   preparesBreakClause: 'assess',
   onlyMove: 'candidates',

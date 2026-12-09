@@ -6737,6 +6737,14 @@ export function renderShieldAim(x: import('./shieldAim').ShieldAim, student: 'w'
   return `${own === 'your' ? 'Your' : 'Their'} ${n(x.direct.piece)} on ${x.direct.square} and ${n(x.behind.piece)} on ${x.behind.square} are both aimed at the pawn on ${x.pawn} in front of ${other} king: the ${n(x.behind.piece)} through ${own} piece on ${x.behind.through}, so once that piece moves the pawn is hit twice.`;
 }
 
+/** THE PIECE A PAWN BOXES IN (`boxedPiece`), from the student's seat. */
+export function renderBoxedPiece(x: import('./boxedPiece').BoxedPiece, student: 'w' | 'b'): string {
+  const mine = x.mover === student;
+  const pc = x.piece === 'n' ? 'knight' : 'bishop';
+  const sq = x.exits.length === 2 ? `${x.exits[0]} and ${x.exits[1]}` : `${x.exits.slice(0, -1).join(', ')} and ${x.exits[x.exits.length - 1]}`;
+  return `${mine ? 'Your' : 'Their'} pawn on ${x.pawnTo} hits ${mine ? 'their' : 'your'} ${pc} on ${x.square}, and every square it can go to is covered: ${sq}. It is almost trapped.`;
+}
+
 /** THE CHECK THROWN IN FIRST (`checkFirst`), from the student's seat. */
 export function renderCheckFirst(x: import('./checkFirst').CheckFirst, student: 'w' | 'b'): string {
   const you = x.actor === student;

@@ -309,6 +309,7 @@ export const COMPUTER_CATALOG = {
   rookBlocksPasser: { file: 'services/rookBlocksPasser.ts', says: "a rook stands on its own passed pawn's file in front of it, in the pawn's path" },
   shieldAim: { file: 'services/shieldAim.ts', says: "two pieces aimed at a pawn beside the other king, one through the side's own piece (an x-ray that opens when it moves)" },
   checkFirst: { file: 'services/checkFirst.ts', says: 'a quiet check with one or two answers can be thrown in before the best move, which still comes as good' },
+  boxedPiece: { file: 'services/boxedPiece.ts', says: 'a pawn hits a knight or bishop and every square it can go to is covered, so it is almost trapped' },
   castleDenied: { file: 'services/castleDenied.ts', says: 'the moved piece now hits a square the other king must cross or land on to castle on a wing it still has the right to' },
   stopsBreak: { file: 'services/moveStops.ts', says: "the move makes the pawn break the other side plays in master games from here lose material, or takes it away" },
   preparesBreakClause: { file: 'services/mastersPlanRead.ts', says: "the move covers the square of its side's masters' break: it prepares the break, with how often masters push it from here" },
