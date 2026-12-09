@@ -538,7 +538,7 @@
     "computer": "situationLesson",
     "claim": "-",
     "status": "not-built",
-    "why": "Tried: \"replaced\" and \"a worse defender than the bishop was\" need the moves before this board. The gold board comes from chess.com game 5714790324 (ply 35), whose moves are not in the repo or the bench, so there is no history to read; the history-reading lessons (situationLesson now gets history) would say it given those moves."
+    "why": "Game moves not available. \"Replaced\" and \"a worse defender than the bishop was\" need the moves before this board (the bishop traded on f4). The gold board is ply 35 of chess.com game 5714790324: the bench holds that game only at plies 3…41 with gaps up to 7, the chess.com callback for it is behind Cloudflare from here, and no cached archive of it exists. With those moves the history-reading lessons (situationLesson gets history) would read it."
   },
   {
     "video": "QJ3YfBMrVls",
@@ -550,7 +550,7 @@
     "computer": "situationLesson",
     "claim": "-",
     "status": "not-built",
-    "why": "Tried: \"replaced\" and \"a worse defender than the bishop was\" need the moves before this board. The gold board comes from chess.com game 5714790324 (ply 35), whose moves are not in the repo or the bench, so there is no history to read; the history-reading lessons (situationLesson now gets history) would say it given those moves."
+    "why": "Game moves not available. \"Replaced\" and \"a worse defender than the bishop was\" need the moves before this board (the bishop traded on f4). The gold board is ply 35 of chess.com game 5714790324: the bench holds that game only at plies 3…41 with gaps up to 7, the chess.com callback for it is behind Cloudflare from here, and no cached archive of it exists. With those moves the history-reading lessons (situationLesson gets history) would read it."
   },
   {
     "video": "QJ3YfBMrVls",
