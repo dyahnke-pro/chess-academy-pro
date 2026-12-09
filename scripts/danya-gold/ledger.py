@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""THE NOTHING-LEFT-BEHIND LEDGER (David 2026-12-09). Over every round: each idea must end
+BUILT (a fire row), or with a STATUS row (board-doubt / excluded / depth-dependent / not-built + why),
+or be graded covered (exact/match), or be a labelled remark. Everything else is OPEN.
+  board ideas: open when graded missing/partial-less (missing) and no row
+  lesson ideas: open when labelled 'none' (or not yet labelled) and no row
+python3 -I scripts/danya-gold/ledger.py  -> audit-reports/danya-ledger.json"""
+import json, glob, os, collections
+ROOT = __file__.rsplit('/scripts/', 1)[0]
+LESSON = {'practical', 'principle', 'habit'}
+rows = collections.defaultdict(list)
+for f in glob.glob(f'{ROOT}/scripts/danya-gold/fires-*.json'):
+    for r in json.load(open(f)): rows[r['id']].append(r.get('status') or 'fire')
+out = {}; tot = collections.Counter()
+for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
+    rn = jp.split('-')[-1][:-5]
+    gp = f'{ROOT}/audit-reports/danya-grade-final-{rn}.json'
+    if not os.path.exists(gp): gp = f'{ROOT}/audit-reports/danya-grade-{rn}.json'
+    if not os.path.exists(gp): continue
+    grades = {x['id']: x for x in json.load(open(gp))}
+    labels = {}
+    lp = f'{ROOT}/audit-reports/danya-labels-{rn}.json'
+    if os.path.exists(lp): labels = {e['id']: e['label'] for e in json.load(open(lp))}
+    c = collections.Counter(); opn = []
+    for j in json.load(open(jp)):
+        i = j['id']; k = j.get('kind'); g = grades.get(i, {}).get('grade')
+        if rows.get(i):
+            c['built' if 'fire' in rows[i] else 'status:' + rows[i][0]] += 1; continue
+        if k in LESSON:
+            lab = labels.get(i)
+            if lab == 'remark': c['remark'] += 1
+            elif lab and lab != 'none': c['said'] += 1
+            elif lab == 'none': c['OPEN lesson'] += 1; opn.append(i)
+            else: c['OPEN lesson (unlabelled)'] += 1; opn.append(i)
+        elif k in ('history', 'other-game', 'other'): c['not a board idea'] += 1
+        elif g in ('exact', 'match', 'partial'): c[g] += 1
+        else: c['OPEN board'] += 1; opn.append(i)
+    out[rn] = {'counts': dict(c), 'open': opn, 'grade': os.path.basename(gp)}
+    tot.update(c)
+    print(rn, os.path.basename(gp), dict(sorted(c.items())))
+print('ALL OPEN:', sum(v for k, v in tot.items() if k.startswith('OPEN')))
+json.dump(out, open(f'{ROOT}/audit-reports/danya-ledger.json', 'w'), indent=1)
