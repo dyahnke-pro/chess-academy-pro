@@ -257,6 +257,10 @@ export type SituationLesson =
   | { id: 'check-gone'; event: 'blocked'; owner: Color; check: string; by: PieceAt; block: Square }
   /** The moved piece newly hits two enemy pawns at once, each loose or guarded only by the king (QJ3Y #147). */
   | { id: 'double-pawn-hit'; event: 'made'; owner: Color; piece: PieceAt; pawns: Square[] }
+  /** The side that just moved has a pawn move or piece move that would hit a piece of the other side (a threat it
+   *  could make next), but the other side answers it with a check that also hits the unit, loose, and wins it:
+   *  "not a threat, for a specific reason" (OMpu #33/#34). */
+  | { id: 'threat-check-answer'; event: 'if'; owner: Color; threat: string; hits: PieceAt; answer: string; unit: Square }
   | { id: 'prepare-sac'; event: 'prepare'; owner: Color; sac: string; square: Square; reply: string; prepare: string[]; retake: string; piece: PieceAt; king: Square };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
@@ -2291,8 +2295,36 @@ function doublePawnHitLesson(fenBefore: string, san: string, c: Chess): Situatio
   const owner = m.color; const foe = other(owner); const b0 = new Chess(fenBefore);
   const king = pieces(c, foe).find((p) => p.piece === 'k')?.square;
   const pawns = pieces(c, foe).filter((p) => p.piece === 'p' && c.attackers(p.square, owner).includes(m.to as Square) && !b0.attackers(p.square, owner).includes(m.from as Square))
-    .filter((p) => { const g = c.attackers(p.square, foe); return g.length === 0 || (g.length === 1 && g[0] === king); }).map((p) => p.square);
+    .filter((p) => { const g = c.attackers(p.square, foe); return g.length === 0 || (g.length === 1 && g[0] === king) || c.attackers(p.square, owner).length >= g.length; }).map((p) => p.square);
   return pawns.length >= 2 ? { id: 'double-pawn-hit', event: 'made', owner, piece: { square: m.to as Square, piece: m.piece }, pawns } : null;
+}
+
+/** The other side's threat-to-be, answered by a check that picks the unit up. */
+function threatCheckAnswerLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m || c.inCheck()) return null;
+  const threatener = m.color; const answerer = other(threatener);
+  const t = boardFor(c.fen(), threatener);
+  if (!t || t.inCheck()) return null;
+  for (const x of t.moves({ verbose: true })) {
+    if (x.captured || x.san.endsWith('+')) continue;
+    const d = new Chess(t.fen()); d.move(x.san);
+    const hit = pieces(d, answerer).find((p) => p.piece !== 'p' && p.piece !== 'k' && d.attackers(p.square, threatener).includes(x.to as Square)
+      && !new Chess(t.fen()).attackers(p.square, threatener).includes(x.from as Square));
+    if (!hit) continue;
+    for (const ch of d.moves({ verbose: true })) {
+      if (!ch.san.endsWith('+') || ch.captured) continue;
+      const e = new Chess(d.fen()); e.move(ch.san);
+      if (!e.attackers(x.to as Square, answerer).includes(ch.to as Square)) continue;
+      if (e.attackers(ch.to as Square, threatener).length > 0) continue;
+      // every answer to the check leaves the unit hit and unguarded
+      const ok = e.moves({ verbose: true }).every((r) => { const f = new Chess(e.fen()); f.move(r.san); const u = f.get(r.to === x.to ? r.to : x.to as Square);
+        return !!u && u.color === threatener && f.attackers(x.to as Square, answerer).length > 0 && f.attackers(x.to as Square, threatener).length === 0; });
+      if (!ok) continue;
+      return { id: 'threat-check-answer', event: 'if', owner: answerer, threat: x.san, hits: hit, answer: ch.san, unit: x.to as Square };
+    }
+  }
+  return null;
 }
 
 /** Every lesson the board after `san` teaches, in table order. */
@@ -2380,6 +2412,7 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => bishopReachLesson(fenBefore, san, c)));
   add(guard(() => checkGoneLesson(fenBefore, san, c)));
   add(guard(() => doublePawnHitLesson(fenBefore, san, c)));
+  add(guard(() => threatCheckAnswerLesson(fenBefore, san, c)));
   return out;
 }
 
@@ -2465,6 +2498,7 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'bishop-reach': return [l.piece.square];
     case 'check-gone': return [l.block];
     case 'double-pawn-hit': return [l.piece.square, ...l.pawns];
+    case 'threat-check-answer': return [l.unit, l.hits.square];
     case 'decoy': return [l.unit.square, l.guard.square, l.square, ...l.attackers.map((a) => a.square)];
   }
 }
