@@ -16,6 +16,7 @@
 //
 // Pure: chess.js, the material count and the engine's line after the move
 // (handed in — in the app the read after the move every surface already makes).
+import { kingCover, countKingAttack } from './kingSafety';
 import { Chess, type Color, type Square } from 'chess.js';
 import { materialBalance } from './pieceValues';
 import { seatCp, type LineScore } from './winChance';
@@ -112,33 +113,24 @@ export function engineJudgements(fenBefore: string, san: string, after: LineScor
     if ((cp >= 500 || (mate && cp > 0)) && !foeQueen) out.push({ kind: 'under-control', side, mate: mate && cp > 0 });
   }
 
-  // king-problem
+  // king-problem: the one cover count (`kingSafety.kingCover`).
   if (Math.abs(bal) < 1 && Math.abs(wCp) >= 200 && !mate) {
     const side: Color = wCp > 0 ? 'b' : 'w';
-    const king = c.board().flat().find((x) => x && x.color === side && x.type === 'k');
-    if (king) {
+    const cover = kingCover(c, side);
+    if (cover) {
       const home = side === 'w' ? 1 : 8;
-      const f = FILES.indexOf(king.square[0]);
-      if (Number(king.square[1]) === home && (f <= 2 || f >= 5)) {
-        const front = home + (side === 'w' ? 1 : -1);
-        const shield = [f - 1, f, f + 1].filter((x) => x >= 0 && x <= 7).map((x) => `${FILES[x]}${front}` as Square);
-        const pawns = shield.filter((s) => { const p = c.get(s); return !!p && p.type === 'p' && p.color === side; });
-        if (pawns.length <= 1) out.push({ kind: 'king-problem', side, king: king.square, shield: pawns });
-      }
+      const f = FILES.indexOf(cover.kingSquare[0]);
+      if (Number(cover.kingSquare[1]) === home && (f <= 2 || f >= 5) && cover.front.length <= 1) out.push({ kind: 'king-problem', side, king: cover.kingSquare as Square, shield: cover.front as Square[] });
     }
   }
-  // attack-no-mate
+  // attack-no-mate: the one king-attack count (`kingSafety.countKingAttack`), pieces only.
   if (!mate) {
     for (const side of ['w', 'b'] as Color[]) {
-      const foe = other(side);
-      const k = c.board().flat().find((x) => x && x.color === foe && x.type === 'k');
-      if (!k) continue;
-      const ring: Square[] = [];
-      const f0 = FILES.indexOf(k.square[0]); const r0 = Number(k.square[1]);
-      for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) { const f = f0 + df; const r = r0 + dr; if ((df || dr) && f >= 0 && f <= 7 && r >= 1 && r <= 8) ring.push(`${FILES[f]}${r}` as Square); }
-      const attackers = [...new Set(ring.flatMap((sq) => c.attackers(sq, side)).filter((a) => { const p = c.get(a); return !!p && p.type !== 'p' && p.type !== 'k'; }))];
+      const ka = countKingAttack(c, side);
+      if (!ka) continue;
+      const attackers = [...ka.attackers].filter((a) => c.get(a as Square)?.type !== 'p') as Square[];
       const hasQueen = attackers.some((a) => c.get(a)?.type === 'q');
-      if (attackers.length >= 2 && hasQueen && seatCp(after, side) <= 200) out.push({ kind: 'attack-no-mate', side, attackers, king: k.square });
+      if (attackers.length >= 2 && hasQueen && seatCp(after, side) <= 200) out.push({ kind: 'attack-no-mate', side, attackers, king: ka.king as Square });
     }
   }
   return out;

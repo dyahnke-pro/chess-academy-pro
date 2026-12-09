@@ -15,6 +15,7 @@
 //     the same expected score ("any of these"), read for a move already played
 //     or for the move in front of the side to move.
 // Pure: chess.js only.
+import { countKingAttack } from './kingSafety';
 import { Chess, type Square } from 'chess.js';
 import { evalBand, type EvalBand } from './evalBand';
 import { expectedScore, seatCp } from './winChance';
@@ -127,28 +128,14 @@ export function standingColourOf(fenAfter: string, st: Standing): StandingColour
     const calm = !underFire(fenAfter, 'w') && !underFire(fenAfter, 'b');
     return calm ? { favours: null, tier: 'level', attack: false, calm, over: false } : null;
   }
-  const f = st.favours; const foe: Side = f === 'w' ? 'b' : 'w';
+  const f = st.favours;
   const tier = st.mate || abs >= COLOUR_CRUSHING ? 'crushing' : abs >= COLOUR_DRIVER ? 'driver' : abs >= COLOUR_PLEASANT ? 'pleasant' : 'edge';
-  const king = c.board().flat().find((u) => u?.type === 'k' && u.color === foe)?.square;
-  let attack = false;
-  if (king) {
-    const ring: string[] = [];
-    // the ring around the king and the two ranks in front of it (its cover)
-    const fwd = foe === 'w' ? 1 : -1;
-    for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 2; dr += 1) {
-      const fl = king.charCodeAt(0) - 97 + df; const rk = Number(king[1]) - 1 + dr * fwd;
-      if (fl >= 0 && fl < 8 && rk >= 0 && rk < 8) ring.push(`${String.fromCharCode(97 + fl)}${rk + 1}`);
-    }
-    const hitters = new Set<string>();
-    let queen = false;
-    // pieces, and pawns already in the other half, count as attackers
-    for (const sq of ring) for (const a of c.attackers(sq as Parameters<Chess['attackers']>[0], f)) {
-      const u = c.get(a); if (!u || u.type === 'k') continue;
-      if (u.type === 'p' && (f === 'w' ? Number(a[1]) < 5 : Number(a[1]) > 4)) continue;
-      hitters.add(a); if (u.type === 'q') queen = true;
-    }
-    attack = queen && hitters.size >= 2;
-  }
+  // The one king-attack count (`kingSafety.countKingAttack`, the ring and the
+  // king's cover): the queen and another unit bearing there — a pawn only once
+  // it is in the other half.
+  const ka = countKingAttack(c, f, { withCover: true });
+  const hitters = ka ? [...ka.attackers].filter((a) => c.get(a as Square)?.type !== 'p' || (f === 'w' ? Number(a[1]) >= 5 : Number(a[1]) <= 4)) : [];
+  const attack = hitters.length >= 2 && hitters.some((a) => c.get(a as Square)?.type === 'q');
   const calm = !underFire(fenAfter, f);
   if (tier === 'edge' && !calm) return null;
   return { favours: f, tier, attack, calm, over: st.mate || abs >= 600 };

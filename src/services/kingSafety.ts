@@ -68,7 +68,7 @@ export function shelterSquares(kingSq: Sq, color: 'w' | 'b'): Sq[] | null {
  *  loss of cover — the f-file in front of the king had just opened).
  *  `castled` is the castled-shelter view `shieldCount` keeps. Null when there
  *  is no king. */
-export function kingCover(position: string | Chess, color: 'w' | 'b'): { kingSquare: Sq; present: number; of: number; castled: boolean } | null {
+export function kingCover(position: string | Chess, color: 'w' | 'b'): { kingSquare: Sq; present: number; of: number; castled: boolean; pawns: Sq[]; front: Sq[] } | null {
   let game: Chess;
   if (typeof position === 'string') {
     try { game = new Chess(position); } catch { return null; }
@@ -85,13 +85,19 @@ export function kingCover(position: string | Chess, color: 'w' | 'b'): { kingSqu
   };
   let present = 0;
   let of = 0;
+  const pawns: Sq[] = [];
+  // The pawns on the rank straight in front of the king (the shield proper;
+  // engineJudgements' king-problem reads it).
+  const front: Sq[] = [];
   for (const df of [-1, 0, 1]) {
     const nf = f + df;
     if (nf < 0 || nf > 7) continue;
     of += 1;
-    if (own(nf, kr) || own(nf, kr + step) || own(nf, kr + 2 * step)) present += 1;
+    const at = [kr, kr + step, kr + 2 * step].find((r) => own(nf, r));
+    if (at !== undefined) { present += 1; pawns.push(`${FILES[nf]}${at}` as Sq); }
+    if (own(nf, kr + step)) front.push(`${FILES[nf]}${kr + step}` as Sq);
   }
-  return { kingSquare: kingSq, present, of, castled: shelterSquares(kingSq, color) !== null };
+  return { kingSquare: kingSq, present, of, castled: shelterSquares(kingSq, color) !== null, pawns, front };
 }
 
 /** How many of the shelter pawns in front of a CASTLED king stand guard — a
@@ -342,16 +348,26 @@ export function bearsOnSquare(c: Chess, pieceSq: Square, targetSq: Square): bool
  * and its neighbours against the enemy pieces defending them, pin-aware (a
  * piece pinned to its own king counts only along its pin ray). Kings are not
  * counted. One counter for chat's "do I have an attack?" and the Learn
- * king-attack computer. Null when there is no enemy king.
+ * king-attack computer. Null when there is no enemy king. `withCover`: the
+ * ring widened by the two ranks in front of the king (its cover) — the
+ * standing colour's "the attack is still coming" (evalWords) reads that.
  */
-export function countKingAttack(c: Chess, me: 'w' | 'b'): { attackers: Set<string>; defenders: Set<string>; king: string } | null {
+export function countKingAttack(c: Chess, me: 'w' | 'b', opts: { withCover?: boolean } = {}): { attackers: Set<string>; defenders: Set<string>; king: string } | null {
   const them: 'w' | 'b' = me === 'w' ? 'b' : 'w';
   let ek: Square | null = null;
   for (const row of c.board()) for (const cell of row) if (cell && cell.type === 'k' && cell.color === them) ek = cell.square;
   if (!ek) return null;
   const attackers = new Set<string>();
   const defenders = new Set<string>();
-  for (const sq of kingRing(ek)) {
+  const squares: Square[] = [...kingRing(ek)];
+  if (opts.withCover) {
+    const fwd = them === 'w' ? 1 : -1;
+    for (let df = -1; df <= 1; df += 1) for (const dr of [2]) {
+      const fl = ek.charCodeAt(0) - 97 + df; const rk = Number(ek[1]) + dr * fwd;
+      if (fl >= 0 && fl < 8 && rk >= 1 && rk <= 8) squares.push(`${String.fromCharCode(97 + fl)}${rk}` as Square);
+    }
+  }
+  for (const sq of squares) {
     try {
       for (const a of c.attackers(sq, me)) { const p = c.get(a); if (p && p.type !== 'k' && bearsOnSquare(c, a, sq)) attackers.add(a); }
       for (const d of c.attackers(sq, them)) { const p = c.get(d); if (p && p.type !== 'k' && bearsOnSquare(c, d, sq)) defenders.add(d); }
