@@ -5094,9 +5094,11 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
   const named = (c: 'w' | 'b', ps: ReadonlyArray<{ square: string; piece: string }>): string => andList(ps.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`).map((x, i) => (i === 0 ? `${poss(c)} ${x}` : x)));
   switch (l.id) {
     case 'pawn-up-simple': {
-      const pawns = l.pawns === 1 ? 'a pawn' : 'two pawns';
+      const pawns = l.pawns === 1 ? 'a pawn' : `${countWord(l.pawns)} pawns`;
       const tally = `${countWord(l.ownPawns)} pawns against ${countWord(l.theirPawns)}`;
-      const home = l.undeveloped.length ? ` Finish development first: ${named(l.leader, l.undeveloped)} still ${l.undeveloped.length === 1 ? 'sits' : 'sit'} at home.` : ' Trade toward the ending, where the extra pawn counts most.';
+      // gaps-r4 (25w0mYsx_Lk#104): three or more pawns up, the ending itself is won.
+      const won = l.pawns >= 3 ? ` ${pawns[0].toUpperCase()}${pawns.slice(1)} up, every ending is won, so there is no need to complicate it.` : '';
+      const home = l.undeveloped.length ? ` Finish development first: ${named(l.leader, l.undeveloped)} still ${l.undeveloped.length === 1 ? 'sits' : 'sit'} at home.` : l.pawns >= 3 ? won : ' Trade toward the ending, where the extra pawn counts most.';
       return rotateStem([
         `${subjAre(l.leader)} ${pawns} up, ${tally}, so there is no need for anything fancy.${home}`,
         `With ${pawns} more (${tally}), ${poss(l.leader)} job is simple play: there is no need for anything fancy.${home}`,
@@ -5144,10 +5146,15 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const byColor = (c: 'w' | 'b'): string[] => l.loose.filter((p) => p.color === c).map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`);
       const parts = (['w', 'b'] as const).filter((c) => byColor(c).length).map((c) => `${poss(c)} ${andList(byColor(c))}`);
       const one = l.loose.length === 1;
+      // gaps-r4 (25w0mYsx_Lk#98): a loose piece beside a king stripped of its pawns.
+      const wk = l.weakKing ? rotateStem([
+        ` With ${poss(l.weakKing.owner)} king on ${l.weakKing.king} this bare, that is an alarm: a weak king invites double attacks, not only mate.`,
+        ` ${Poss(l.weakKing.owner)} king on ${l.weakKing.king} has almost no pawn cover too, and a weak king invites double attacks, a check that also hits the loose piece.`,
+      ], k) : '';
       return rotateStem([
-        `Loose pieces drop off: ${andList(parts)} ${one ? 'has' : 'have'} no defender and ${one ? 'is' : 'are'} attacked.`,
-        `${andList(parts).replace(/^./, (x) => x.toUpperCase())} ${one ? 'stands' : 'stand'} attacked with no guard, and loose pieces drop off.`,
-        `Nothing guards ${andList(parts)}, and ${one ? 'it is' : 'they are'} attacked: loose pieces drop off.`,
+        `Loose pieces drop off: ${andList(parts)} ${one ? 'has' : 'have'} no defender and ${one ? 'is' : 'are'} attacked.${wk}`,
+        `${andList(parts).replace(/^./, (x) => x.toUpperCase())} ${one ? 'stands' : 'stand'} attacked with no guard, and loose pieces drop off.${wk}`,
+        `Nothing guards ${andList(parts)}, and ${one ? 'it is' : 'they are'} attacked: loose pieces drop off.${wk}`,
       ], k);
     }
     case 'pin-breakable': {
@@ -5217,6 +5224,11 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       ], k);
     }
     case 'endgame-king': {
+      // gaps-r4 (3XUh57mV8a8#78/#82): the king walks toward the centre in an ending.
+      if (l.from) return rotateStem([
+        `${Poss(l.owner)} king steps from ${l.from} to ${l.king}, toward the centre: in an endgame, bringing the king up is the first improvement.`,
+        `In an endgame, bringing the king up is the first improvement, and ${poss(l.owner)} king does it, from ${l.from} to ${l.king}, closer to the centre.`,
+      ], k);
       const chk = l.checker ? `, in check from the ${PIECE_WORD[l.checker.piece]} on ${l.checker.square}` : '';
       return rotateStem([
         `In an endgame the king belongs as close to the centre as possible: ${poss(l.owner)} king on ${l.king} stands on its back rank${chk}, where mating nets are woven, and ${l.toward} is the way in.`,
@@ -5288,6 +5300,95 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       return rotateStem([
         `${Poss(l.owner)} ${PIECE_WORD[l.blocker.piece]} on ${l.blocker.square} blockades ${poss(foe)} backward pawn on ${l.pawn}, but winning it takes more than a blockade: ${att} against ${def}.`,
         `Blockading the backward pawn on ${l.pawn} with ${poss(l.owner)} ${PIECE_WORD[l.blocker.piece]} on ${l.blocker.square} is a start: winning it takes more than a blockade, and today it is ${att} against ${def}.`,
+      ], k);
+    }
+    // ── games 16–20 (gaps-r4-lessons) ──
+    case 'idle-pieces': {
+      const list = named(l.owner, l.idle);
+      const one = l.idle.length === 1;
+      const List = `${list[0].toUpperCase()}${list.slice(1)}`;
+      if (l.stage === 'opening') return rotateStem([
+        `${List} ${one ? 'is' : 'are'} still at home: finishing development is the plan, before anything else.`,
+        `Finishing development is the plan here: ${list} still ${one ? 'sits' : 'sit'} on the back rank.`,
+      ], k);
+      if (l.stage === 'endgame') return rotateStem([
+        `${List} ${one ? 'has' : 'have'} not moved from ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}: in an endgame every piece must be active, the extra one too.`,
+        `In an endgame every piece must be active, the extra one too, and ${list} still ${one ? 'stands' : 'stand'} where ${one ? 'it' : 'they'} started.`,
+      ], k);
+      const lead = l.theirIdle + 2 <= l.idle.length;
+      const leadBit = lead ? (l.owner === student ? ' They have a lead in development.' : ' You have a lead in development.') : '';
+      const wingBit = l.wing && l.openFile ? ` With the whole ${l.wing} still undeveloped, the open ${l.openFile} is hard for ${l.owner === student ? 'you' : 'them'} to hold.` : '';
+      return rotateStem([
+        `${List} ${one ? 'is' : 'are'} still on ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}, doing nothing: bring the idle pieces into the game.${leadBit}${wingBit}`,
+        `Bring the idle pieces into the game: ${list} ${one ? 'has' : 'have'} not left ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}.${leadBit}${wingBit}`,
+      ], k);
+    }
+    case 'king-blockade': {
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      return rotateStem([
+        `${Poss(l.owner)} king on ${l.king} blockades ${poss(foe)} passed pawn on ${l.pawn}, and the king is the worst blockader: tied to that square, it stands open to checks.`,
+        `The king is the worst blockader: ${poss(l.owner)} king on ${l.king} has to sit in front of the passed pawn on ${l.pawn}, where checks find it.`,
+      ], k);
+    }
+    case 'weak-king-tactics': {
+      const att = l.owner === 'w' ? 'b' : 'w';
+      const caps = orList(l.captures);
+      return rotateStem([
+        `${Poss(l.owner)} king on ${l.king} has almost no pawn cover. Against a weak king, look for tactics first, and start with the captures: ${caps}.`,
+        `Look for tactics first against a weak king, and start with the captures: ${poss(l.owner)} king on ${l.king} has almost no pawns in front of it, and ${poss(att)} captures are ${caps}.`,
+      ], k);
+    }
+    case 'king-pawn-push': {
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const bear = l.attackers.length ? `only ${poss(foe)} ${PIECE_WORD[l.attackers[0].piece]} on ${l.attackers[0].square} bears on the king's squares` : `none of ${poss(foe)} pieces bears on the king's squares`;
+      return rotateStem([
+        `${Poss(l.owner)} pawn goes to ${l.pawn}, in front of the king on ${l.king}, and that alone is no danger: ${bear}. A pawn pushed in front of the king is not danger by itself.`,
+        `A pawn pushed in front of the king is not danger by itself: ${poss(l.owner)} pawn on ${l.pawn} leaves the king on ${l.king} safe while ${bear}.`,
+      ], k);
+    }
+    case 'king-centre-open-file': {
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const files = andList([...l.files]);
+      const h = l.heavies.length ? `, and ${poss(foe)} ${andList(l.heavies.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`))} already ${l.heavies.length === 1 ? 'stands' : 'stand'} there` : '';
+      return rotateStem([
+        `${Poss(l.owner)} king is still in the centre on ${l.king} with the ${files} open${h}: expect sudden tactics down that line.`,
+        `A king in the centre with the ${files} open is a warning sign: ${poss(l.owner)} king on ${l.king} must expect sudden tactics${h}.`,
+      ], k);
+    }
+    case 'opposite-castling': {
+      const lg = l.short === 'w' ? 'b' : 'w';
+      const how = l.done ? `${poss(lg)} king castles queenside to ${l.long}` : `${poss(lg)} king on ${l.long} can castle queenside`;
+      return rotateStem([
+        `${Poss(l.short)} king is castled on ${l.king}, and ${how}: with kings on opposite wings both sides attack the other king, and the game fills with tactics.`,
+        `Kings on opposite wings: ${poss(l.short)} king sits on ${l.king} and ${how}. Both sides then attack the other king, so tactics come thick and fast.`,
+      ], k);
+    }
+    case 'centre-knight': {
+      const tg = andList(l.targets.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`));
+      return rotateStem([
+        `${Poss(l.owner)} knight on ${l.knight} stands in the centre, where it reaches the most squares, so look for forks: from ${l.to} it would hit the ${tg}.`,
+        `A centralised knight reaches the most squares, so look for forks: ${poss(l.owner)} knight on ${l.knight} can go to ${l.to}, hitting the ${tg}.`,
+      ], k);
+    }
+    case 'bishop-no-rival': {
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const sqs = orList([...l.squares]);
+      const blk = andList([...l.blockers]);
+      return rotateStem([
+        `${Poss(foe)} ${l.colour}-squared bishop is gone, so ${poss(l.owner)} ${l.colour}-squared bishop on ${l.bishop} has no rival: activate it, past the pawns on ${blk}${l.squares.length ? `, toward ${sqs}` : ''}.`,
+        `${Poss(l.owner)} bishop on ${l.bishop} has no rival on the ${l.colour} squares, since ${poss(foe)} bishop of that colour is gone: activate it${l.squares.length ? ` via ${sqs}` : ''}, out from behind ${blk}.`,
+      ], k);
+    }
+    case 'recapture-toward-centre': return rotateStem([
+      `${Poss(l.owner)} pawn takes on ${l.square} from ${l.from}, toward the centre, rather than the pawn from ${l.other}: capture toward the centre is the rule.`,
+      `Capture toward the centre: the pawn from ${l.from} takes on ${l.square}, not the one from ${l.other}, which would step away from the middle.`,
+    ], k);
+    case 'bishop-mobility': {
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const blk = l.blockers.length ? `, boxed in by its own pawns on ${andList([...l.blockers])}` : '';
+      return rotateStem([
+        `${Poss(l.owner)} bishop on ${l.bishop} has far more squares than ${poss(foe)} bishop on ${l.other}${blk}: in an ending, bishop mobility weighs a lot, more than it looks.`,
+        `Bishop mobility weighs a lot in an ending, and it is easy to miss: ${poss(l.owner)} bishop on ${l.bishop} roams, while ${poss(foe)} bishop on ${l.other} has few squares${blk}.`,
       ], k);
     }
   }
