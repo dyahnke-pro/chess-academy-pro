@@ -126,7 +126,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingsInOpen } from './kingInOpen';
@@ -405,6 +405,7 @@ import { moveOrder } from './moveOrder';
 import { outsideChain, roomMade } from './preparedOrder';
 import { guardThinned } from './guardThinned';
 import { nextInEveryLine } from './nextInEveryLine';
+import { replyTransposes, setupNamed } from './openingAhead';
 import { gambitIdea } from './gambitIdea';
 import { BLUNDER_CP } from './engineConstants';
 import { STORY_KEY } from './gameStory';
@@ -1306,7 +1307,7 @@ export interface BoardContexts {
   planEveryLine: { words: MoveWords; after: readonly AnalysisLine[] };
   desperadoMove: { words: MoveWords; bestUci: string | null };
   emptyCheckMove: { words: MoveWords; costCp: number | null; replyUci: string | null };
-  transposition: { words: MoveWords; history: readonly string[] };
+  transposition: { words: MoveWords; history: readonly string[]; /** The engine's lines on the board after the move (their replies), or none. */ after?: readonly AnalysisLine[] };
   mastersBreak: { words: MoveWords; history: readonly string[] };
   structureFormed: { words: MoveWords };
   moveCut: { words: MoveWords };
@@ -7484,7 +7485,7 @@ export const BOARD_COMPUTERS = {
     // TRANSPOSITION AND ANALOGY (gaps A7, A11): "this transposes into the
     // Exchange French"; "a reversed Sicilian". Every name is a real DB
     // position (the offline index).
-    read: ({ words: w, history }, fact) => safe(() => {
+    read: ({ words: w, history, after: replies }, fact) => safe(() => {
       const fenAfter = boardAfter(w.fenBefore, w.san);
       if (!fenAfter) return null;
       const after = [...history, w.san];
@@ -7497,6 +7498,19 @@ export const BOARD_COMPUTERS = {
       const eq = openingEquivalence(after, mine === (sideToMove(w.fenBefore) === 'w') ? 'w' : 'b');
       const e = eq ? moveIdeaFact(fact, w, { kind: 'equivalence', idea: 'theory', weight: 42, text: eq.text, alsoText: eq.text, squares: eq.squares, extraClaims: [eq.claim] }) : null;
       if (e) out.push(e);
+      // THE OPENING ONE REPLY AWAY and THE SETUP BY ITS NAME (danya b3r6).
+      const rt = replyTransposes(w.fenBefore, w.san, (replies ?? []).map((l) => l.moves));
+      if (rt && !into) {
+        const text = renderReplyTransposes(rt, mine ? 'your' : 'their');
+        const f = moveIdeaFact(fact, w, { kind: 'equivalence', idea: 'theory', weight: 42, text, alsoText: text, squares: [to], extraClaims: [`transposes-on:${rt.reply}:${rt.into}`] });
+        if (f) out.push(f);
+      }
+      const sn = setupNamed(w.fenBefore, w.san);
+      if (sn) {
+        const text = renderSetupNamed(sn, mine ? 'your' : 'their');
+        const f = moveIdeaFact(fact, w, { kind: 'equivalence', idea: 'theory', weight: 42, text, alsoText: text, squares: sn.squares, extraClaims: [`setup:${sn.system}`] });
+        if (f) out.push(f);
+      }
       return out;
     }),
     computer: 'openingEquivalence',

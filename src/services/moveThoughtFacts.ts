@@ -529,7 +529,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // Exchange French"; "a reversed Sicilian". THE MASTERS' BREAK THE MOVE
   // PREPARES (David 2026-10-27, "the a3 Sicilian"): the move's own job, read
   // in the composer like every other.
-  push(readBoardAll('transposition', { words, history: i.history }), 'openingTheory');
+  push(readBoardAll('transposition', { words, history: i.history, after: i.reads?.after ?? [] }), 'openingTheory');
   push(readBoardAll('mastersBreak', { words, history: i.history }), 'openingTheory');
 
   // THE STRUCTURE BY NAME, WITH ITS PLANS (gap D1): said when the move

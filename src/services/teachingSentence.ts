@@ -6342,3 +6342,13 @@ export function renderVerdictWord(v: import('./evalWords').VerdictWord, student:
       return `${v.san} threatens to take on ${v.target}, but it is not a scary threat: ${v.answer} meets it, and the score stays where it was.`;
   }
 }
+
+/** THE OPENING ONE REPLY AWAY (`openingAhead.replyTransposes`). */
+export function renderReplyTransposes(x: import('./openingAhead').ReplyTransposes, own: 'your' | 'their'): string {
+  const rep = x.mover === 'w' ? `…${x.reply}` : x.reply;
+  return `After ${own === 'your' ? 'your' : 'their'} move, ${rep} would transpose into the ${x.into}.`;
+}
+/** THE SETUP BY ITS NAME (`openingAhead.setupNamed`). */
+export function renderSetupNamed(x: import('./openingAhead').SetupNamed, own: 'your' | 'their'): string {
+  return `${own === 'your' ? 'Your' : 'Their'} setup is the ${x.system}${x.reversed ? ' with the colours reversed' : ''}.`;
+}

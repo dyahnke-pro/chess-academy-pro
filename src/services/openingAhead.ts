@@ -1,0 +1,55 @@
+// THE OPENING ONE REPLY AWAY, AND THE SETUP BY ITS NAME (danya b3r6):
+// · "After Nc3, …e5 would transpose into a Vienna" (Nd2NeAbF3k8#3): one of the
+//   other side's top replies (the engine's read of the board after the move)
+//   lands on a named DB position of another opening family.
+// · "This setup is like the London System" (Lkxw7bVvnHs#96): the mover's
+//   pieces and pawns stand in a named system's setup, either colour (a
+//   reversed system named as such).
+// Pure: the DB index (`openingAtPosition`) and chess.js.
+import { Chess, type Color } from 'chess.js';
+import { openingAtPosition } from './openingPositions';
+
+const family = (name: string): string => name.split(':')[0].trim();
+
+export interface ReplyTransposes { mover: Color; reply: string; into: string }
+export function replyTransposes(fenBefore: string, san: string, replies: readonly (readonly string[])[]): ReplyTransposes | null {
+  let c: Chess; let m;
+  try { c = new Chess(fenBefore); m = c.move(san); } catch { return null; }
+  const now = openingAtPosition(c.fen());
+  for (const r of replies) {
+    const u = r[0];
+    if (!u) continue;
+    const b = new Chess(c.fen());
+    let mv;
+    try { mv = b.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { continue; }
+    const at = openingAtPosition(b.fen());
+    if (!at) continue;
+    if (now && family(now.name) === family(at.name)) continue;
+    return { mover: m.color, reply: mv.san, into: family(at.name) };
+  }
+  return null;
+}
+
+/** Named systems by the side's own squares (White's view; Black's is the mirror). */
+const SYSTEMS: ReadonlyArray<{ name: string; has: Record<string, string> }> = [
+  { name: 'London System', has: { d4: 'p', e3: 'p', f4: 'b', f3: 'n' } },
+  { name: 'Stonewall', has: { d4: 'p', e3: 'p', f4: 'p', c3: 'p' } },
+  { name: "King's Indian Attack", has: { e4: 'p', d3: 'p', f3: 'n', g3: 'p', g2: 'b' } },
+  { name: 'Colle System', has: { d4: 'p', e3: 'p', f3: 'n', d3: 'b', c3: 'p' } },
+];
+const mirror = (sq: string): string => `${sq[0]}${9 - Number(sq[1])}`;
+
+export interface SetupNamed { mover: Color; system: string; reversed: boolean; squares: string[] }
+/** The mover's move completes a named setup (it was not complete before). */
+export function setupNamed(fenBefore: string, san: string): SetupNamed | null {
+  let before: Chess; let after: Chess; let m;
+  try { before = new Chess(fenBefore); after = new Chess(fenBefore); m = after.move(san); } catch { return null; }
+  const fits = (b: Chess, s: { has: Record<string, string> }, col: Color): boolean =>
+    Object.entries(s.has).every(([sq, t]) => { const p = b.get((col === 'w' ? sq : mirror(sq)) as never) as { type: string; color: Color } | undefined; return !!p && p.type === t && p.color === col; });
+  for (const s of SYSTEMS) {
+    if (fits(after, s, m.color) && !fits(before, s, m.color)) {
+      return { mover: m.color, system: s.name, reversed: m.color === 'b', squares: Object.keys(s.has).map((q) => (m.color === 'w' ? q : mirror(q))) };
+    }
+  }
+  return null;
+}

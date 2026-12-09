@@ -497,7 +497,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   planEveryLine: (b) => { const words = wordsOf(b); return words ? { words, after: analysisOf(b) } : null; },
   desperadoMove: (b) => { const words = wordsOf(b); return words ? { words, bestUci: b.priorLines?.[0]?.moves[0] ?? null } : null; },
   emptyCheckMove: (b) => { const words = wordsOf(b); return words ? { words, costCp: cpLossOf(b), replyUci: b.lines[0]?.moves[0] ?? null } : null; },
-  transposition: (b) => { const words = wordsOf(b); const before = sansBefore(b); return words && before ? { words, history: before } : null; },
+  transposition: (b) => { const words = wordsOf(b); const before = sansBefore(b); return words && before ? { words, history: before, after: analysisOf(b) } : null; },
   mastersBreak: (b) => { const words = wordsOf(b); const before = sansBefore(b); return words && before ? { words, history: before } : null; },
   structureFormed: (b) => { const words = wordsOf(b); return words ? { words } : null; },
   moveCut: (b) => { const words = wordsOf(b); return words ? { words } : null; },
