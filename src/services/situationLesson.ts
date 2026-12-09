@@ -27,6 +27,7 @@ import { safeSquaresOf } from './trappedPiece';
 import { guardCaptureOn } from './guardRemoval';
 import { decoyToKingZone } from './deflection';
 import { noPawnCanChallenge } from './outpost';
+import { bishopBeforeChain } from './preparedOrder';
 import { loadedDiscoveries } from './kingSiege';
 import { queenVsSeventh } from './queenVsPawn';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
@@ -1851,15 +1852,10 @@ function knightPinWaitLesson(fenBefore: string, san: string, c: Chess): Situatio
 /** The side to move's bishop on c8 (c1) still home, the e-pawn home, the d-pawn gone from d7 (d2) and the
  *  other bishop home: the e-pawn step it will need shuts the bishop in. */
 function bishopBeforePawnLesson(c: Chess): SituationLesson | null {
-  if (fullMove(c) > 12 || !hasQueen(c, 'w') || !hasQueen(c, 'b')) return null;
-  const owner = c.turn();
-  const [bishop, other_, pawn, dSq, shut] = (owner === 'b' ? ['c8', 'f8', 'e7', 'd7', 'e6'] : ['c1', 'f1', 'e2', 'd2', 'e3']) as Square[];
-  const is = (sq: Square, t: PieceSymbol): boolean => { const p = c.get(sq); return !!p && p.type === t && p.color === owner; };
-  if (!is(bishop, 'b') || !is(other_, 'b') || !is(pawn, 'p') || c.get(dSq) || c.get(shut)) return null;
-  // the bishop has a way out past the e-pawn's square (the long diagonal toward the kingside)
-  const out = c.moves({ verbose: true }).some((m) => m.from === bishop && rankOf(m.to) !== rankOf(dSq) && m.to !== shut);
-  if (!out) return null;
-  return { id: 'bishop-before-pawn', event: 'home', owner, bishop, pawn, shut };
+  // The read is preparedOrder's (`bishopBeforeChain`), the before-the-fact
+  // half of its outside-the-chain read; the lesson words it.
+  const x = bishopBeforeChain(c);
+  return x ? { id: 'bishop-before-pawn', event: 'home', ...x } : null;
 }
 
 function queenTradeDefenceLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {

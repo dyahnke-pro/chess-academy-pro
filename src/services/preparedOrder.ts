@@ -64,3 +64,22 @@ export function roomMade(fenBefore: string, san: string, history: readonly strin
   }
   return null;
 }
+
+/** THE SAME IDEA BEFORE THE FACT (folded in from situationLesson's
+ *  bishop-before-pawn, 2026-12-09): moves ≤ 12, queens on, the side to move
+ *  has both bishops home, its e-pawn home, d7 (d2) and e6 (e3) empty, and a
+ *  way out for the c8 (c1) bishop past that rank — get it out before …e6
+ *  (e3) shuts it in the chain. `outsideChain` is the after: the bishop
+ *  already out when the chain forms. */
+export function bishopBeforeChain(c: Chess): { owner: Color; bishop: Square; pawn: Square; shut: Square } | null {
+  if (c.moveNumber() > 12) return null;
+  const queens = c.board().flat().filter((p) => p && p.type === 'q');
+  if (!queens.some((p) => p!.color === 'w') || !queens.some((p) => p!.color === 'b')) return null;
+  const owner = c.turn();
+  const [bishop, other, pawn, dSq, shut] = (owner === 'b' ? ['c8', 'f8', 'e7', 'd7', 'e6'] : ['c1', 'f1', 'e2', 'd2', 'e3']) as Square[];
+  const is = (sq: Square, t: string): boolean => { const p = c.get(sq); return !!p && p.type === t && p.color === owner; };
+  if (!is(bishop, 'b') || !is(other, 'b') || !is(pawn, 'p') || c.get(dSq) || c.get(shut)) return null;
+  const out = c.moves({ verbose: true }).some((m) => m.from === bishop && m.to[1] !== dSq[1] && m.to !== shut);
+  if (!out) return null;
+  return { owner, bishop, pawn, shut };
+}
