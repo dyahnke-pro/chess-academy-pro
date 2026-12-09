@@ -32,7 +32,7 @@ import { detectTactics } from './tacticsDetector';
 import { findLoosePieces } from './loosePieces';
 import { unpin } from './purposeIdeas';
 import { isPassedPawnAt, pawnsOf } from './boardStructure';
-import { findWeakPawns, legalSeeGainFor, rookStandsBehindPasser } from './positionReadingService';
+import { findWeakPawns, legalSeeGainFor, rookStandsBehindPasser, pressureCount } from './positionReadingService';
 import { boardIdeaLessons, boardIdeaSquares, type BoardIdeaLesson } from './boardIdeaLessons';
 
 export interface PieceAt { square: Square; piece: PieceSymbol }
@@ -2369,19 +2369,13 @@ function mateRouteLesson(c: Chess, mover: Color): SituationLesson | null {
 
 /** Every lesson the board after `san` teaches, in table order. */
 /** `history`: the moves from the start to `fenBefore` (empty when unknown) — read only by the lessons that need what came before. */
-/** Every unit of `by` that bears on `sq`, batteries behind them counted: each layer is lifted off a copy and
- *  the next looked at. */
+/** Every unit of `by` that bears on `sq`, batteries behind them counted: the
+ *  one count, `positionReadingService.pressureCount({ layered })`. */
 function layeredAttackers(c: Chess, sq: Square, by: Color): PieceAt[] {
-  const out: PieceAt[] = [];
-  let b: Chess;
-  try { b = new Chess(c.fen()); } catch { return out; }
-  for (let k = 0; k < 6; k++) {
-    const layer = b.attackers(sq, by).map((s) => unitAt(b, s)).filter((x): x is PieceAt => !!x);
-    if (!layer.length) break;
-    out.push(...layer);
-    for (const u of layer) b.remove(u.square);
-  }
-  return out;
+  const pc = pressureCount(c.fen(), sq, { layered: true });
+  if (!pc) return [];
+  const squares = by === pc.color ? pc.defenderSquares : pc.attackerSquares;
+  return squares.map((s) => unitAt(c, s)).filter((x): x is PieceAt => !!x);
 }
 
 function countTakeLesson(fenBefore: string, san: string): SituationLesson | null {

@@ -1841,14 +1841,32 @@ export interface PressureCount {
  *  attacker and it falls" teaching frame (#5 in the coverage audit). Counts are
  *  pure chess.js geometry (G3); the `winnable` verdict is SEE-confirmed so the
  *  count heuristic never over-claims a win the exchange doesn't actually give. */
-export function pressureCount(fen: string, square: Square): PressureCount | null {
+/** Every unit of `by` bearing on `sq`, the batteries behind them counted:
+ *  each layer is lifted off a copy and the next looked at (the queen behind a
+ *  rook on a file counts). Kings included; read by `pressureCount({ layered })`. */
+function layeredBearers(chess: Chess, sq: Square, by: Color): Square[] {
+  const out: Square[] = [];
+  let b: Chess;
+  try { b = new Chess(chess.fen()); } catch { return out; }
+  for (let k = 0; k < 6; k++) {
+    const layer = b.attackers(sq, by);
+    if (!layer.length) break;
+    out.push(...layer);
+    for (const s of layer) b.remove(s);
+  }
+  return out;
+}
+
+export function pressureCount(fen: string, square: Square, opts: { layered?: boolean } = {}): PressureCount | null {
   let chess: Chess;
   try { chess = new Chess(fen); } catch { return null; }
   const piece = chess.get(square);
   if (!piece) return null;
   const enemy: Color = piece.color === 'w' ? 'b' : 'w';
-  const attackerSquares = chess.attackers(square, enemy);
-  const defenderSquares = chess.attackers(square, piece.color);
+  // `layered`: batteries counted (a queen behind its rook on the file) — the
+  // count situationLesson's count-take and guard-off read.
+  const attackerSquares = opts.layered ? layeredBearers(chess, square, enemy) : chess.attackers(square, enemy);
+  const defenderSquares = opts.layered ? layeredBearers(chess, square, piece.color) : chess.attackers(square, piece.color);
   const attackers = attackerSquares.length;
   const defenders = defenderSquares.length;
   // PIN/LEGALITY-AWARE verdict (2026-09-13 sweep follow-up). `attackers` /

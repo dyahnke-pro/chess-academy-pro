@@ -21,7 +21,7 @@ import { safeSquaresOf as sharedSafeSquares } from './trappedPiece';
 import { sideMaterial } from './pieceValues';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { seatCp, wcGap } from './winChance';
-import { legalSeeGainFor } from './positionReadingService';
+import { legalSeeGainFor, pressureCount } from './positionReadingService';
 import { weighedPicks, pawnLooseReason } from './whyNotMove';
 import { namedMovePrice } from './namedMovePrice';
 import type { CandidateWhy } from './coachFact';
@@ -1320,7 +1320,8 @@ function countRead(w: LineWalk): Array<{ claim: TryClaim; at: number }> {
   if (m0?.captured) {
     const b0 = w.boards[0]; const sq0 = m0.to as Square; const v = b0.get(sq0);
     if (v) {
-      const att = b0.attackers(sq0, m0.color).length; const def = b0.attackers(sq0, v.color).length;
+      const pc = pressureCount(b0.fen(), sq0);
+      const att = pc?.attackers ?? 0; const def = pc?.defenders ?? 0;
       if (def >= 2 && def >= att && legalSeeGainFor(b0.fen(), sq0, m0.color) <= 0) out.push({ claim: { kind: 'count', unit: { piece: v.type, square: sq0, color: v.color }, attackers: att, defenders: def, take: dotted(m0.san, m0.color) }, at: 0 });
     }
   }
@@ -1331,7 +1332,9 @@ function countRead(w: LineWalk): Array<{ claim: TryClaim; at: number }> {
   const b = w.boards[last + 1];
   const p = b.get(sq);
   if (!p || p.type === 'k') return out;
-  const att = b.attackers(sq, other(p.color)).length; const def = b.attackers(sq, p.color).length;
+  // The one attacker/defender count (`pressureCount`).
+  const pc = pressureCount(b.fen(), sq);
+  const att = pc?.attackers ?? 0; const def = pc?.defenders ?? 0;
   if (att < 2 || att !== def || legalSeeGainFor(b.fen(), sq, other(p.color)) > 0) return out;
   out.push({ claim: { kind: 'count', unit: { piece: p.type, square: sq, color: p.color }, attackers: att, defenders: def, take: null }, at: last });
   return out;
