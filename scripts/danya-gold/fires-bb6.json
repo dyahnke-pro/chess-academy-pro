@@ -849,5 +849,88 @@
   "student": "b",
   "computer": "kingSiege",
   "claim": "…Nxb5 Qxd8+ …Kxd8 pulls your king to d8 and costs you castling. That is fine: with both queens gone, nothing can mate it there."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#112",
+  "idea": "Even if Black castles kingside, his recommendation is still Na4 to collect the bishop pair.",
+  "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+  "san": "Nd5",
+  "readFen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+  "student": "w",
+  "computer": "-",
+  "claim": "-",
+  "status": "board-doubt",
+  "why": "On the read board Black has already castled long and no White knight can reach a4 (the knights stand on f6 and f3), so the Na4 recommendation belongs to an earlier board, before …O-O-O."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#124",
+  "idea": "Castling queenside is the proper way to continue here.",
+  "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+  "san": "Bd3",
+  "readFen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Qd2 clears the way, so you can castle next."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#128",
+  "idea": "Ne2 is a move he would consider.",
+  "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+  "san": "Bd3",
+  "readFen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Nge2 is about as good as Bd3, and you stay a little better."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#137",
+  "idea": "Black has not castled kingside.",
+  "fen": "r1bqk1nr/1p1n1pb1/2ppp1pp/p7/3PP2P/2N1BP2/PPPQ2P1/2KR1BNR w kq - 0 9",
+  "san": "g4",
+  "readFen": "r1bqk1nr/1p1n1pb1/2ppp1pp/p7/3PP2P/2N1BP2/PPPQ2P1/2KR1BNR w kq - 0 9",
+  "student": "w",
+  "computer": "evalReading",
+  "claim": "You're clearly better — their king is still in the middle."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#171",
+  "idea": "Black has many weak squares and weak pawns, so the position collapses on its own.",
+  "fen": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+  "san": "Bb5",
+  "readFen": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+  "student": "w",
+  "computer": "pictureLedger",
+  "claim": "Two of your weak spots are in their reach. The worst is the pawn on f4. Four of their weak spots are in your reach. The worst is the pawn on a4, held only by the rook on a8."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#235",
+  "idea": "The computer's top move is Ne4, which looks unfindable.",
+  "fen": "r1bqk2r/1p1n1pb1/2p2n1p/p3p2P/4P2R/2N1B3/PPPQ2P1/2KR1BN1 b kq - 3 14",
+  "san": "Nxe4",
+  "readFen": "r1bqk2r/1p1n1pb1/2p2n1p/p3p2P/4P2R/2N1B3/PPPQ2P1/2KR1BN1 b kq - 3 14",
+  "student": "w",
+  "computer": "-",
+  "claim": "-",
+  "status": "excluded",
+  "why": "Engine (depth 16) on the read board: …Nxe4 (the only Ne4 here; White's knight cannot reach e4 past its own pawn) is not among the top five — …b5 +1.26, …a4 +1.42, …Qe7 +1.59, …Qc7 +1.64, …Bf8 +1.85 (White-positive) — and the reads call it a blunder that drops a piece to Nxe4. It is not the computer's top move here."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#237",
+  "idea": "Once Ne4 is played, the follow-up is very findable.",
+  "fen": "r1bqk2r/1p1n1pb1/2p2n1p/p3p2P/4P2R/2N1B3/PPPQ2P1/2KR1BN1 b kq - 3 14",
+  "san": "Nxe4",
+  "readFen": "r1bqk2r/1p1n1pb1/2p2n1p/p3p2P/4P2R/2N1B3/PPPQ2P1/2KR1BN1 b kq - 3 14",
+  "student": "w",
+  "computer": "-",
+  "claim": "-",
+  "status": "excluded",
+  "why": "Same board as #235: …Nxe4 is not the engine's choice (…b5 +1.26 is; …Nxe4 drops the knight to Nxe4, +1 piece for White in the reads), so there is no top-engine Ne4 whose follow-up could be found."
  }
 ]
