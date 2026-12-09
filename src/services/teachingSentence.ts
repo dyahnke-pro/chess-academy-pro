@@ -4067,7 +4067,9 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'pair-now': return `${t.name} takes the bishop pair now. Given a move, ${tryUnit(c.bishop, student)} steps back to ${c.retreat}, out of the knight's reach.`;
     case 'ending-level': return 'With the queens off, the engine has this ending about level.';
     case 'opening': return `${t.name} would be the ${c.name}.`;
-    case 'recapture-loses': return c.then
+    case 'recapture-loses': return c.mate
+      ? `If ${t.name} ${c.reply}, taking back with ${c.recapture} walks into ${c.punish.replace(/#$/, "")}, mate.`
+      : c.then
       ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}: ${c.then.recapture} runs into ${c.then.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} lets ${c.punish} take ${tryUnit(c.lost, student)}, because ${c.then.recapture} walks into ${c.then.punish}, a discovered check.`], stem)
       : c.discovered
       ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} walks into ${c.punish}: the check uncovers an attack on ${tryUnit(c.lost, student)}.`], stem)
@@ -6903,6 +6905,15 @@ export function renderShieldAim(x: import('./shieldAim').ShieldAim, student: 'w'
   const other = x.attacker === student ? 'their' : 'your';
   const n = (p: string): string => PIECE_NAMES[p as keyof typeof PIECE_NAMES] ?? 'piece';
   return `${own === 'your' ? 'Your' : 'Their'} ${n(x.direct.piece)} on ${x.direct.square} and ${n(x.behind.piece)} on ${x.behind.square} are both aimed at the pawn on ${x.pawn} in front of ${other} king: the ${n(x.behind.piece)} through ${own} piece on ${x.behind.through}, so once that piece moves the pawn is hit twice.`;
+}
+
+/** THE GUARD THAT ONLY WORKS ON PAPER (`paperGuard`), from the student's seat. */
+export function renderPaperGuard(x: import('./paperGuard').PaperGuard, student: 'w' | 'b'): string {
+  const N: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+  const mine = x.mover === student;
+  const d = (side: 'w' | 'b', s: string): string => (side === 'b' ? `…${s}` : s);
+  const them = x.mover === 'w' ? 'b' : 'w';
+  return `${mine ? 'Your' : 'Their'} ${d(x.mover, x.san)} guards ${x.unit} only on paper: after ${d(them, x.capture)}, taking back with ${d(x.mover, x.retake)} drops ${mine ? 'your' : 'their'} ${N[x.lossPiece]} on ${x.loss} to ${d(them, x.punish)}.`;
 }
 
 /** THE PINNED PIECE THAT CANNOT TAKE (`pinnedCannotTake`), from the student's seat. */

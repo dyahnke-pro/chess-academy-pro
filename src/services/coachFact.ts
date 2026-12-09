@@ -313,6 +313,7 @@ export const COMPUTER_CATALOG = {
   kingAloneGuard: { file: 'services/kingAloneGuard.ts', says: 'the moved piece guarded an attacked unit of its side, and now only the king guards it' },
   replyPushStopped: { file: 'services/replyPushStopped.ts', says: 'a quiet pawn push of theirs that the engine lines play is safe before the move and loses material after it: the move is there to stop it' },
   pinnedCannotTake: { file: 'services/pinnedCannotTake.ts', says: 'the moved unit is attacked by a piece of theirs that cannot legally take it, because it is pinned to its king' },
+  paperGuard: { file: 'services/paperGuard.ts', says: 'the move adds a guard to an attacked unit, but taking back with it opens a line onto a piece of its own, which falls' },
   castleDenied: { file: 'services/castleDenied.ts', says: 'the moved piece now hits a square the other king must cross or land on to castle on a wing it still has the right to' },
   stopsBreak: { file: 'services/moveStops.ts', says: "the move makes the pawn break the other side plays in master games from here lose material, or takes it away" },
   preparesBreakClause: { file: 'services/mastersPlanRead.ts', says: "the move covers the square of its side's masters' break: it prepares the break, with how often masters push it from here" },

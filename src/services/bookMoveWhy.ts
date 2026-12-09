@@ -32,6 +32,7 @@ import type { MoveFundamentalId } from './moveFundamentals';
 import { openSentence } from '../utils/openSentence';
 import { andList } from '../utils/andList';
 import { checkAnswers } from './checkAnswers';
+import { paperGuard } from './paperGuard';
 
 const NAME: Record<PieceSymbol, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 const CENTER: readonly Square[] = ['d4', 'd5', 'e4', 'e5'];
@@ -859,7 +860,11 @@ export function moveJob(
   const them: Color = mover === 'w' ? 'b' : 'w';
   const pass = asIfTheirMove(before, them);
   if (!pass) return null;
-  const job = rankedMoveJob(fen, san, mv, before, pass, mover, w, prior, follow);
+  let job = rankedMoveJob(fen, san, mv, before, pass, mover, w, prior, follow);
+  // A GUARD ON PAPER IS NO JOB (6si_sctYAS0#30, "…a6 fails because axb5
+  // axb5 drops the a8 rook"): when taking back with the new guard drops a
+  // piece, the move does not really guard the unit — `paperGuard` says why.
+  if (job?.kind === 'guard' && paperGuard(fen, san)?.unit === job.squares[0]) job = null;
   // A CHECK IS ALWAYS SAID — it is what the move forces first.
   if (/\+$/.test(san)) {
     const check = (c: string): string => `it gives check and ${c.replace(/^it /, '')}`;
