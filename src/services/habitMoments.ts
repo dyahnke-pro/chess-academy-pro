@@ -682,7 +682,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       const other = hit === top ? ranked[1] : top;
       if (other && other.games >= 3 && pctOf(other.games) >= 5) {
         if (hit.games >= 2 * other.games) out.push({ kind: 'book-compare', mine, more: true, other: other.san, pct, otherPct: pctOf(other.games), total });
-        else if (other.games >= 2 * hit.games) out.push({ kind: 'book-compare', mine, more: false, other: other.san, pct, otherPct: pctOf(other.games), total });
+        else if (other.games >= 2 * hit.games && pct >= 1) out.push({ kind: 'book-compare', mine, more: false, other: other.san, pct, otherPct: pctOf(other.games), total });
       }
     }
   }
