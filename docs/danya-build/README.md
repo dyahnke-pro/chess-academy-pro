@@ -573,3 +573,19 @@ once, one compile, then the grade; no timers — the coordinator watches directl
 and survives a machine restart; before relaunching a run, kill EVERY worker of the old one
 (`pkill -f vitest`, check `ps aux | grep "conditions node"`) — orphan workers doubled the grading on 12-08 and
 cost an hour; facts not guesses in every claim.
+
+## THE PLAN FROM HERE (David 2026-12-08 21:19–21:20: "get the 40 done and then make the rules for when computers fire" → "solid plan")
+1. Build computers across all 40 videos with the firing rules OFF (`DANYA_RAW_FIRING=1`), 5 games at a time:
+   gold (flatten the board-checked ideas + name check) → grade-jobs → missing engine reads → grade (rules off) →
+   misses → 3 builders max (build only) → coordinator checks/fixes → merge → next 5. Grading runs continuously.
+2. Collect "when he speaks" per game move as we go (gold kinds per ply + engine features: swing, top-move gap,
+   check, capture, phase, material) — `/home/claude/fit/plies.py` is the first cut (games 1–5: 301 moves).
+3. After the 40: fit one firing rule per kind on those ~2,400 moves (the simplest condition that keeps his
+   ideas and brings the fire rate to his rate), test on the held-out videos, then write each rule into its
+   computer. First leads (games 1–5, thin): a swing of 80cp+ doubles tactic-found and decision-weight; an
+   only move (best 100cp+ clear) silences plans and move purpose; a check raises evaluation.
+4. Then train the decider and composer on what fires under the fitted rules.
+Grader caveat to fix before rules lean on it: it credits long facts that name many moves (tryLines took 77
+"best match" spots); credit a fact only for the claim the idea makes.
+Games 11–15: -FRuDd_oXz4, -Y5bZoD6TM0, 0ipLPOAN_m8, 1AMYr01rkHE, 1rcEbI44WqE (next non-held-out in GOLD-CHECKLIST).
+David's favorite 3Qw4AL8RDOw (Scandinavian Modern speedrun) is not board-checked yet — add it to the board session's list.
