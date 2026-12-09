@@ -54,6 +54,7 @@ import { namedMovePrice } from './namedMovePrice';
 export type PurposeIdea =
   | { kind: 'room'; vacated: Square; follow: { san: string; piece: PieceSymbol; from: Square; to: Square }; next: boolean; point: { kind: 'guards'; square: Square; piece: PieceSymbol } | { kind: 'king'; square: Square } }
   | { kind: 'heads'; piece: PieceSymbol; to: Square; square: Square }
+  | { kind: 'route'; piece: PieceSymbol; to: Square; target: { square: Square; piece: PieceSymbol } | null; outpost: boolean }
   | { kind: 'lineUp'; piece: PieceSymbol; target: { square: Square; piece: PieceSymbol }; between: ReadonlyArray<{ square: Square; piece: PieceSymbol; mine: boolean }> }
   | { kind: 'unpin'; piece: PieceSymbol; pinner: { square: Square; piece: PieceSymbol }; pinned: { square: Square; piece: PieceSymbol }; took?: boolean }
   | { kind: 'queenOut'; from: Square }
@@ -226,6 +227,73 @@ function guardsNow(before: Chess, after: Chess, at: Square, color: Color): { squ
     if (!best || MATERIAL_VALUE[c.type] > MATERIAL_VALUE[best.piece]) best = { square: c.square, piece: c.type };
   }
   return best;
+}
+
+// ── route (Danya purpose: "So the knight goes to a3" — on its way to c4) ──
+/** The move is a WAYPOINT: the same piece's next own move in the line (its
+ *  first or second, quiet, not chased, not answering a check) goes on to a
+ *  square it could not reach from where it started, and from there it hits an
+ *  enemy unit it did not hit before — loose, or worth more than the piece — or
+ *  sits on a central square no enemy pawn can ever kick it from. */
+const CENTRE_OUTPOSTS: readonly Square[] = ['c4', 'd4', 'e4', 'f4', 'c5', 'd5', 'e5', 'f5'];
+function pawnCanKick(board: Chess, at: Square, color: Color): boolean {
+  const them = other(color);
+  const f = at.charCodeAt(0); const r = Number(at[1]); const dir = them === 'w' ? 1 : -1;
+  for (const df of [-1, 1]) {
+    const file = String.fromCharCode(f + df);
+    if (file < 'a' || file > 'h') continue;
+    // An enemy pawn on that file still behind the square can come up to hit it.
+    for (let rr = r - dir; rr >= 1 && rr <= 8; rr -= dir) {
+      const c = board.get(`${file}${rr}` as Square);
+      if (c && c.type === 'p' && c.color === them) return true;
+    }
+  }
+  return false;
+}
+function route(m: Move, after: Chess, line: readonly string[]): PurposeIdea | null {
+  if (m.captured || m.piece === 'p' || m.piece === 'k' || after.inCheck()) return null;
+  let board = after;
+  for (let k = 1; k <= ROOM_MOVES; k += 1) {
+    const replySan = line[2 * k - 2]; const nextSan = line[2 * k - 1];
+    if (!replySan || !nextSan) return null;
+    const r = play(board.fen(), replySan);
+    if (!r || r.board.inCheck()) return null;
+    if (r.move.to === m.to || r.move.captured) return null;
+    const n = play(r.board.fen(), nextSan);
+    if (!n || n.move.color !== m.color) return null;
+    const nm = n.move;
+    if (nm.from !== m.to) { board = n.board; continue; }
+    // Chased away is not a plan; a capture or a check is the line's tactic.
+    if (r.board.attackers(m.to, r.move.color).length > 0 || nm.captured || n.board.inCheck()) return null;
+    // A square the piece could have gone to straight away is no route.
+    const direct = new Chess(asMoverFen(m.before, m.color));
+    if (direct.moves({ square: m.from, verbose: true }).some((x) => x.to === nm.to)) return null;
+    // Landing safe: the opponent wins nothing by taking it there.
+    if (legalSeeGainFor(n.board.fen(), nm.to, other(m.color)) > 0) return null;
+    const them = other(m.color);
+    const hitNow = (b: Chess, from: Square): Square[] => {
+      const probe = asMover(b.fen(), m.color);
+      return probe ? probe.moves({ square: from, verbose: true }).filter((x) => x.captured).map((x) => x.to as Square) : [];
+    };
+    const before = new Set(hitNow(r.board, m.to));
+    let target: { square: Square; piece: PieceSymbol } | null = null;
+    for (const sq of hitNow(n.board, nm.to)) {
+      if (before.has(sq)) continue;
+      const c = n.board.get(sq);
+      if (!c || c.color !== them || c.type === 'k') continue;
+      const loose = n.board.attackers(sq, them).length === 0;
+      if (!loose && MATERIAL_VALUE[c.type] <= MATERIAL_VALUE[nm.piece]) continue;
+      if (!target || MATERIAL_VALUE[c.type] > MATERIAL_VALUE[target.piece]) target = { square: sq, piece: c.type };
+    }
+    const outpost = (nm.piece === 'n' || nm.piece === 'b') && CENTRE_OUTPOSTS.includes(nm.to) && !pawnCanKick(n.board, nm.to, m.color);
+    if (!target && !outpost) return null;
+    return { kind: 'route', piece: nm.piece, to: nm.to, target, outpost };
+  }
+  return null;
+}
+function asMoverFen(fen: string, color: Color): string {
+  const p = fen.split(' ');
+  return p[1] === color ? fen : [p[0], color, p[2], '-', '0', p[5] ?? '1'].join(' ');
 }
 
 // ── aimsKing / clearsLine (Danya gold move-purpose) ──────────────────────
@@ -844,6 +912,18 @@ export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
   const out: PurposeIdea[] = [];
   const push = (x: PurposeIdea | null): void => { if (x && !out.some((o) => o.kind === x.kind)) out.push(x); };
   for (const l of i.lines) { push(roomOrHeads(i.fenBefore, m, after, l)); }
+  // THE ROUTE reads every engine line whose reply the opponent would really
+  // play (within half a pawn of their best), not the first line only: "the
+  // knight goes to a3" is on its way to c4 in the line where they let it.
+  {
+    const theirBest = i.after[0] ? valueFor(i.after[0], other(m.color)) : null;
+    const replyLines = i.after.slice(0, 3).filter((l) => theirBest !== null && valueFor(l, other(m.color)) >= theirBest - 50).flatMap((l) => {
+      const c = new Chess(after.fen()); const sans: string[] = [];
+      for (const u of l.moves.slice(0, 6)) { try { sans.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } }
+      return sans.length >= 2 ? [sans] : [];
+    });
+    for (const l of [...i.lines, ...replyLines]) push(route(m, after, l));
+  }
   push(roomAim(i.fenBefore, after, m));
   push(lineUp(after, m));
   push(unpin(before, after, m));
@@ -872,6 +952,7 @@ export function purposeSquares(x: PurposeIdea): string[] {
   switch (x.kind) {
     case 'room': return [x.vacated, x.follow.to, x.point.square];
     case 'heads': return [x.to, x.square];
+    case 'route': return [x.to, ...(x.target ? [x.target.square] : [])];
     case 'lineUp': return [x.target.square, ...x.between.map((b) => b.square)];
     case 'unpin': return [x.pinner.square, x.pinned.square];
     case 'queenOut': return [x.from];

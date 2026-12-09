@@ -3838,6 +3838,13 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
         `${Sub} heads for ${x.to}: from there ${own} ${P(x.piece)} bears down on ${x.square}, beside ${other} king.`,
         `${Sub} is on its way to ${x.to}, where ${own} ${P(x.piece)} eyes ${x.square} next to ${other} king.`,
       ], stemKeyOf(key));
+    case 'route':
+      return x.target
+        ? rotateStem([
+          `${Sub} is on its way to ${x.to}: from there ${own} ${P(x.piece)} hits ${other} ${P(x.target.piece)} on ${x.target.square}.`,
+          `${Sub} heads for ${x.to}, where ${own} ${P(x.piece)} goes after ${other} ${P(x.target.piece)} on ${x.target.square}.`,
+        ], stemKeyOf(key))
+        : `${Sub} is on its way to ${x.to}, a central square where no ${other === 'your' ? 'pawn of yours' : 'pawn of theirs'} can ever kick ${own} ${P(x.piece)} away.`;
     case 'lineUp': {
       // The pieces between are lit on the board; the sentence names them by
       // what they are, so it reads one square, not a list (human voice).
