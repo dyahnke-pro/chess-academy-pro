@@ -40,7 +40,7 @@ const SYSTEMS: ReadonlyArray<{ name: string; has: Record<string, string> }> = [
 ];
 const mirror = (sq: string): string => `${sq[0]}${9 - Number(sq[1])}`;
 
-export interface SetupNamed { mover: Color; system: string; reversed: boolean; squares: string[] }
+export interface SetupNamed { mover: Color; system: string; reversed: boolean; squares: string[]; /** Heading for it: the one move that completes it. */ next?: string }
 /** The mover's move completes a named setup (it was not complete before). */
 export function setupNamed(fenBefore: string, san: string, prevFen: string | null = null): SetupNamed | null {
   let before: Chess; let after: Chess; let m;
@@ -61,6 +61,18 @@ export function setupNamed(fenBefore: string, san: string, prevFen: string | nul
     if (fits(after, s, m.color) && !fits(before, s, m.color)) {
       return { mover: m.color, system: s.name, reversed: m.color === 'b', squares: Object.keys(s.has).map((q) => (m.color === 'w' ? q : mirror(q))) };
     }
+  }
+  // HEADING FOR IT (danya b3r6, "the setup Black will play"): the move puts all
+  // but one unit of a system in place, the move made one of them, and one
+  // legal move of the mover completes it.
+  const toward = new Chess([after.fen().split(' ')[0], m.color, '-', '-', '0', '1'].join(' '));
+  for (const s of SYSTEMS) {
+    const sqs = Object.entries(s.has).map(([sq, t]) => [m.color === 'w' ? sq : mirror(sq), t] as const);
+    const missing = sqs.filter(([sq, t]) => { const p = after.get(sq as never) as { type: string; color: Color } | undefined; return !(p && p.type === t && p.color === m.color); });
+    if (missing.length !== 1 || !sqs.some(([sq]) => sq === m.to)) continue;
+    const [sq, t] = missing[0];
+    const mv = toward.moves({ verbose: true }).find((x) => x.to === sq && x.piece === t && !x.captured);
+    if (mv) return { mover: m.color, system: s.name, reversed: m.color === 'b', squares: sqs.map(([q]) => q), next: mv.san };
   }
   return null;
 }

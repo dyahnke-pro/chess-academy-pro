@@ -6351,7 +6351,9 @@ export function renderReplyTransposes(x: import('./openingAhead').ReplyTranspose
 }
 /** THE SETUP BY ITS NAME (`openingAhead.setupNamed`). */
 export function renderSetupNamed(x: import('./openingAhead').SetupNamed, own: 'your' | 'their'): string {
-  return `${own === 'your' ? 'Your' : 'Their'} setup is the ${x.system}${x.reversed ? ' with the colours reversed' : ''}.`;
+  const sys = `the ${x.system}${x.reversed ? ' with the colours reversed' : ''}`;
+  if (x.next) return `${own === 'your' ? 'Your' : 'Their'} setup is heading for ${sys}: ${x.mover === 'b' ? '…' : ''}${x.next} completes it.`;
+  return `${own === 'your' ? 'Your' : 'Their'} setup is ${sys}.`;
 }
 
 /** THE ROOK IN ITS OWN PASSER'S PATH (`rookBlocksPasser`), from the student's seat. */
