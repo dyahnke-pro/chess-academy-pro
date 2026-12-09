@@ -672,3 +672,7 @@ Checks that keep it honest:
 ## Purpose before description (David 2026-12-09: "The purpose has been missing since day one … stop saying what the move did")
 
 Of the word grader's "matches", the labellers found most partials name his move (often inside a played-out `tryLines` line) without his POINT: why it is good, bad, a trick, or worth trying. The point is the idea; what the move did is not. Builders working partials build the PURPOSE (the reason it is played, or the reason it fails) and the composer must lead with it. A move played out in a line is never counted as saying his idea.
+
+## A row names its board (2026-12-09, found by the status-row engine check)
+
+The packets' `fen` is sometimes the board AFTER the move, or carries the wrong side to move: 7 of 34 excluded rows checked had numbers that only matched a rebuilt board. Every row is read on the idea's `pairs` (fenBefore, san) from `danya-grade-jobs-rN.json`, or the builder checks the side to move and the move's legality before writing it, and every `why` names the board its numbers come from. An excluded / depth-dependent row the engine check finds `wrong` or `unclear` reopens (the ledger reads `danya-status-*checked.json`); an unclear one goes to re-boarding.
