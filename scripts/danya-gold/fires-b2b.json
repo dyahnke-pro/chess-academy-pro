@@ -1083,5 +1083,27 @@
   "computer": "tryLines",
   "claim": "dxc4 …dxc4 Ba2 …Nxe4 wins their pawn on e4 for you",
   "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#167",
+  "round": "r4",
+  "idea": "Fianchetto the bishop and put the knight on e7 so it does not block the long diagonal, then control the dark squares and storm the queenside with pawns.",
+  "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 2 4",
+  "san": "a4",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Ne7 develops, …a6 hits their bishop on b5, then …g6 opens g7 for your bishop on f8",
+  "video": "3nyxVHwDCTY"
+ },
+ {
+  "id": "3nyxVHwDCTY#193",
+  "round": "r4",
+  "idea": "If White refuses to engage, Black can still take on c2, and White may recapture with the queen.",
+  "fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/P1p1P3/3P1NB1/1Pp1NPPP/RB1QK2R w KQkq - 0 16",
+  "san": "Qxc2",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "Qxc2 is the engine's own choice here",
+  "video": "3nyxVHwDCTY"
  }
 ]
