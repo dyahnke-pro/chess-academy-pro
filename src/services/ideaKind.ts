@@ -164,5 +164,9 @@ export function sameIdea(a: { idea: IdeaKind; squares: readonly string[] }, b: {
   // on c6"). Ba4 said both (round 3).
   if (a.idea === 'rescue') return true;
   if (a.squares.length === 0 || b.squares.length === 0) return true;
-  return sameClaim({ sq: a.squares, family: a.idea }, { sq: b.squares, family: b.idea }, 'one-move');
+  // A FACT ABOUT A WHOLE ARMY (five squares or more: "your pieces work
+  // together", Nd2 #107) is not the claim of a fact about one of its pieces
+  // that shares a square with it: the whole-board grain decides.
+  const wide = a.squares.length >= 5 || b.squares.length >= 5;
+  return sameClaim({ sq: a.squares, family: a.idea }, { sq: b.squares, family: b.idea }, wide ? 'geometry' : 'one-move');
 }

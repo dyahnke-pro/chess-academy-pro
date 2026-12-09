@@ -17,8 +17,9 @@ import { pieceWork } from './pieceWork';
 import { isMinorAtHome } from './development';
 import { type EngineLine, PIECE_NAME, lineScore, other, sortedLines } from './engineLineRead';
 import { andList } from '../utils/andList';
+import { rawFiring } from './firingSwitch';
 
-export interface CoordinationGap { side: Color; loose: Square[]; idle: Square[]; text: string; squares: Square[] }
+export interface CoordinationGap { side: Color; loose: Square[]; idle: Square[]; text: string; squares: Square[]; alone?: boolean }
 
 const IDLE_WORK = 4;
 
@@ -44,14 +45,28 @@ export function coordinationGap(fen: string, lines: readonly EngineLine[], stude
   try { c = new Chess(fen); } catch { return null; }
   // Out of the opening (move 15 on): rooks at home and minors not yet out
   // are development, not a scattered army.
-  if (c.inCheck() || Number(fen.split(' ')[5] ?? '0') < 15) return null;
+  // WHEN (danyaFiring): from move 15, the other army scattered and the engine
+  // a pawn's worth for the coordinated side. Under the raw switch the fact is
+  // read on every board: one army guarded and working (Nd2 #107/#142, "our
+  // pieces are still coordinated"), the other's state said when it is scattered.
+  const raw = rawFiring();
+  if (c.inCheck() || (!raw && Number(fen.split(' ')[5] ?? '0') < 15)) return null;
   for (const good of ['w', 'b'] as Color[]) {
     const bad = other(good);
     const g = army(c, good); const b = army(c, bad);
-    if (g.count < 3 || b.count < 3 || g.loose.length || g.idle.length > 1) continue;
-    if (b.loose.length + b.idle.length < 2) continue;
+    if (g.count < 3 || b.count < (raw ? 1 : 3) || g.loose.length || g.idle.length > 1) continue;
+    const scatteredBad = b.count >= 3 && b.loose.length + b.idle.length >= 2;
+    if (!scatteredBad && !raw) continue;
     const ls = sortedLines(lines, good);
-    if (!ls.length || lineScore(ls[0], good) < 80) continue;
+    if (!raw && (!ls.length || lineScore(ls[0], good) < 80)) continue;
+    if (!scatteredBad) {
+      const text = good === student
+        ? 'Your pieces work together: every one is guarded and in the game.'
+        : 'Their pieces work together: every one is guarded and in the game.';
+      // The squares are the army the fact is about.
+      const own = c.board().flat().filter((x) => x && x.color === good && 'nbrq'.includes(x.type)).map((x) => x!.square);
+      return { side: good, loose: [], idle: [], text, squares: own, alone: true };
+    }
     const whose = good === student ? 'the' : 'your';
     const name = (s: Square): string => `${whose} ${PIECE_NAME[c.get(s)?.type ?? 'p']} on ${s}`;
     const parts: string[] = [];

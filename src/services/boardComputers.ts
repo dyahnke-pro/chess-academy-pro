@@ -9737,7 +9737,7 @@ export const BOARD_COMPUTERS = {
     read: (ctx, fact) => safe(() => {
       const r = coordinationGap(ctx.fen, ctx.lines, ctx.student);
       if (!r) return null;
-      const key = `coordination:${r.side}`;
+      const key = `coordination:${r.side}${r.alone ? ':alone' : ''}`;
       return fact({ key, claims: [key], text: r.text, proof: squaresProof(r.text, [...r.squares]) ?? NO_PROOF.description, squares: [...r.squares], stakes: null,
         seat: (r.side === ctx.student ? 'student' : 'opponent'), namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen });
     }),

@@ -551,5 +551,16 @@
   "claim": "(not built)",
   "status": "excluded",
   "why": "not a claim: the idea is a cut-off sentence ('White castles kingside; the rest of the sentence is cut off'), with nothing to build or check"
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#107",
+  "idea": "White's pieces are well coordinated and nicely placed in the center.",
+  "fen": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+  "san": "Bf2",
+  "student": "w",
+  "computer": "coordinationGap",
+  "claim": "Your pieces work together: every one is guarded and in the game",
+  "note": "Board-none queue (evaluation): read on its pair r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14 / Bf2. Said under DANYA_RAW_FIRING=1 (coordinationGap: one army guarded and working, its WHEN gates moved to danyaFiring)."
  }
 ]

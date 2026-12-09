@@ -31,6 +31,7 @@ import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { sideToMoveAs, checkThenMateAgainst } from './threatOut';
 import { legalSeeGainFor } from './positionReadingService';
 import { isOutpost } from './outpost';
+import { rawFiring } from './firingSwitch';
 
 export interface IdeaPiece { square: Square; piece: PieceSymbol }
 
@@ -542,14 +543,18 @@ function mobility(c: Chess, col: Color): Array<{ p: IdeaPiece; moves: number }> 
 }
 
 function passiveSideLesson(c: Chess): BoardIdeaLesson | null {
-  if (fullMove(c.fen()) < 8 || !hasQueen(c, 'w') || !hasQueen(c, 'b') || c.inCheck()) return null;
+  // WHEN (danyaFiring): move 8 on, queens on, news for the side that just
+  // moved. Under the raw switch the fact is read on every board, queens off
+  // too and for the side to move (Nd2 #128, "Black is totally paralyzed").
+  const raw = rawFiring();
+  if (c.inCheck() || (!raw && (fullMove(c.fen()) < 8 || !hasQueen(c, 'w') || !hasQueen(c, 'b')))) return null;
   const w = mobility(c, 'w'); const b = mobility(c, 'b');
   if (!w || !b) return null;
   const sum = (a: Array<{ moves: number }>): number => a.reduce((t, x) => t + x.moves, 0);
   const [mw, mb] = [sum(w), sum(b)];
   const passive: Color | null = mw >= 1.35 * mb && mw - mb >= 9 ? 'b' : mb >= 1.35 * mw && mb - mw >= 9 ? 'w' : null;
   // News for the side that just moved: its move left it this passive.
-  if (!passive || passive === c.turn()) return null;
+  if (!passive || (!raw && passive === c.turn())) return null;
   const mine = passive === 'w' ? w : b;
   const theirs = passive === 'w' ? b : w;
   const stuck = mine.filter((x) => x.p.piece !== 'q' && x.moves <= 2).map((x) => x.p);
