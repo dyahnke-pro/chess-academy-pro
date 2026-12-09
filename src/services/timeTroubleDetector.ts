@@ -89,13 +89,16 @@ export type ClockRead =
   | { kind: 'clock-low'; mine: boolean; leftSec: number; otherSec: number }
   | { kind: 'clock-they-fast'; theirAvgSec: number; yourAvgSec: number; yourLeftSec: number; theirLeftSec: number }
   | { kind: 'clock-both-burning'; whiteSec: number; blackSec: number; move: number; baseSec: number }
-  | { kind: 'clock-they-burned'; spentSec: number; theirLeftSec: number; yourLeftSec: number; move: number }
+  | { kind: 'clock-they-burned'; spentSec: number; theirLeftSec: number; yourLeftSec: number; move: number; over: 1 | 2 }
+  | { kind: 'clock-long-game'; baseSec: number; yourLeftSec: number }
   | { kind: 'clock-instant'; spentSec: number; move: number; behindSec: number }
   | { kind: 'clock-fast-short'; theirLeftSec: number; theirAvgSec: number }
   | { kind: 'rating-gap'; theirs: number; yours: number };
 
-/** Low: under a tenth of the base time, and never more than two minutes. */
-const LOW_SHARE = 0.1;
+/** Low: under an eighth of the base time, and never more than two minutes.
+ *  Measured on his games' clocks: his first "entering time pressure" remark
+ *  came at 67s of a 600s game (11%); a tenth (60s) missed it. */
+const LOW_SHARE = 0.125;
 const LOW_CAP_SEC = 120;
 /** "Both burning": each side has used this share of the base by this move. */
 const BURN_SHARE = 0.45;
@@ -107,8 +110,17 @@ const BURN_MOVE_MIN_SEC = 60;
 const SHORT_SHARE = 0.3;
 /** A quick move, for the fast-while-short read. */
 const FAST_MOVE_SEC = 10;
-/** A fast mover: a move on average at most this share of the other side's. */
+/** A fast mover: a move on average at most this share of the other side's
+ *  (over the last five moves each, or over the whole game). */
 const FAST_RATIO = 0.6;
+/** ...and the student this share of the base behind on the clock. Measured:
+ *  in a 300s game he warned at 59s behind (a 60s floor missed it). */
+const BEHIND_SHARE = 0.1;
+/** A long game: from this base, past this move, with this share of the base
+ *  left, there is time to think a sharp move through. */
+const LONG_BASE_SEC = 900;
+const LONG_FROM_MOVE = 8;
+const LONG_LEFT_SHARE = 0.5;
 /** An instant reply, from this move on (book moves before it are fast anyway). */
 const INSTANT_SEC = 2;
 const INSTANT_FROM_MOVE = 6;
@@ -154,10 +166,11 @@ export function clockReads(g: GameClock, student: 'w' | 'b'): ClockRead[] {
   if (yourLeft == null || theirLeft == null) return out;
   const low = Math.min(tc.base * LOW_SHARE, LOW_CAP_SEC);
   const moveNo = Math.floor(last / 2) + 1;
-  // the mover of the read move is low
+  // the student is low (whoever moved: his remarks about his own clock come
+  // on the opponent's moves too); the opponent when they moved and are low
   const mover = sideOf(last);
-  const moverLeft = mover === student ? yourLeft : theirLeft;
-  if (moverLeft < low) out.push({ kind: 'clock-low', mine: mover === student, leftSec: Math.round(moverLeft), otherSec: Math.round(mover === student ? theirLeft : yourLeft) });
+  if (yourLeft < low) out.push({ kind: 'clock-low', mine: true, leftSec: Math.round(yourLeft), otherSec: Math.round(theirLeft) });
+  if (mover !== student && theirLeft < low) out.push({ kind: 'clock-low', mine: false, leftSec: Math.round(theirLeft), otherSec: Math.round(yourLeft) });
   // average time a move over each side's last five moves
   const avg = (side: 'w' | 'b'): number | null => {
     const xs: number[] = [];
@@ -166,27 +179,43 @@ export function clockReads(g: GameClock, student: 'w' | 'b'): ClockRead[] {
   };
   const them: 'w' | 'b' = student === 'w' ? 'b' : 'w';
   const ta = avg(them); const ya = avg(student);
-  if (ta != null && ya != null && ta <= ya * FAST_RATIO && theirLeft - yourLeft >= Math.max(60, tc.base * 0.07)) {
-    out.push({ kind: 'clock-they-fast', theirAvgSec: Math.round(ta), yourAvgSec: Math.round(ya), yourLeftSec: Math.round(yourLeft), theirLeftSec: Math.round(theirLeft) });
+  // the whole game so far: time used over moves played, each side
+  const movesOf = (side: 'w' | 'b'): number => { let n = 0; for (let i = last; i >= 0; i -= 1) if (sideOf(i) === side) n += 1; return n; };
+  const gameAvg = (side: 'w' | 'b', left: number): number | null => { const n = movesOf(side); return n >= 3 ? (tc.base + tc.inc * n - left) / n : null; };
+  const tg = gameAvg(them, theirLeft); const yg = gameAvg(student, yourLeft);
+  const behind = theirLeft - yourLeft >= tc.base * BEHIND_SHARE;
+  const recentFast = ta != null && ya != null && ta <= ya * FAST_RATIO;
+  // the whole game counts once the student is under half the base (in a
+  // 300s game he says it at 121s, his last five moves no slower than theirs)
+  const gameFast = yourLeft < tc.base * 0.5 && tg != null && yg != null && yg > 0 && tg <= yg * FAST_RATIO;
+  if (behind && (recentFast || gameFast)) {
+    const [t, y] = recentFast ? [ta!, ya!] : [tg!, yg!];
+    out.push({ kind: 'clock-they-fast', theirAvgSec: Math.round(t), yourAvgSec: Math.round(y), yourLeftSec: Math.round(yourLeft), theirLeftSec: Math.round(theirLeft) });
   }
   // short of time and moving fast: their last two moves quick, under a third of the base left
   const recent: number[] = [];
   for (let i = last; i >= 0 && recent.length < 2; i -= 1) if (sideOf(i) === them) { const x = spentAt(ms, i, tc.base, tc.inc); if (x != null) recent.push(x); }
   if (recent.length === 2 && theirLeft < tc.base * SHORT_SHARE && Math.max(...recent) <= FAST_MOVE_SEC) out.push({ kind: 'clock-fast-short', theirLeftSec: Math.round(theirLeft), theirAvgSec: Math.round((recent[0] + recent[1]) / 2) });
+  // a long game, time to think — never beside "speed up"
+  if (tc.base >= LONG_BASE_SEC && moveNo >= LONG_FROM_MOVE && yourLeft >= tc.base * LONG_LEFT_SHARE && !out.some((r) => r.kind === 'clock-they-fast')) out.push({ kind: 'clock-long-game', baseSec: tc.base, yourLeftSec: Math.round(yourLeft) });
   // both burning
   const used = (left: number): number => tc.base + tc.inc * moveNo - left;
   if (moveNo <= BURN_BY_MOVE && used(yourLeft) >= tc.base * BURN_SHARE && used(theirLeft) >= tc.base * BURN_SHARE) {
     out.push({ kind: 'clock-both-burning', whiteSec: Math.round(student === 'w' ? yourLeft : theirLeft), blackSec: Math.round(student === 'w' ? theirLeft : yourLeft), move: moveNo, baseSec: tc.base });
   }
-  // the opponent's last move: burned, or instant
-  for (let i = last; i >= 0; i -= 1) {
-    if (sideOf(i) !== them) continue;
-    const s = spentAt(ms, i, tc.base, tc.inc);
-    if (s == null) break;
-    const had = (i >= 2 ? ms[i - 2] / 1000 : tc.base) + tc.inc;
-    if (s >= Math.max(BURN_MOVE_MIN_SEC, had * BURN_MOVE_SHARE)) out.push({ kind: 'clock-they-burned', spentSec: Math.round(s), theirLeftSec: Math.round(theirLeft), yourLeftSec: Math.round(yourLeft), move: Math.floor(i / 2) + 1 });
-    else if (s <= INSTANT_SEC && Math.floor(i / 2) + 1 >= INSTANT_FROM_MOVE) out.push({ kind: 'clock-instant', spentSec: Math.round(s), move: Math.floor(i / 2) + 1, behindSec: Math.max(0, Math.round(theirLeft - yourLeft)) });
-    break;
+  // the opponent's last move: burned, or instant; else their last two moves
+  // together burned (measured: he calls a 116s think then a 12s move
+  // "burning clock", and a 119s then 50s pair a sign they are struggling)
+  const theirPlies: number[] = [];
+  for (let i = last; i >= 0 && theirPlies.length < 2; i -= 1) if (sideOf(i) === them) theirPlies.push(i);
+  const had = (i: number): number => (i >= 2 ? ms[i - 2] / 1000 : tc.base) + tc.inc;
+  const s1 = theirPlies.length ? spentAt(ms, theirPlies[0], tc.base, tc.inc) : null;
+  if (s1 != null) {
+    const i = theirPlies[0];
+    const s2 = theirPlies.length > 1 ? spentAt(ms, theirPlies[1], tc.base, tc.inc) : null;
+    if (s1 >= Math.max(BURN_MOVE_MIN_SEC, had(i) * BURN_MOVE_SHARE)) out.push({ kind: 'clock-they-burned', spentSec: Math.round(s1), theirLeftSec: Math.round(theirLeft), yourLeftSec: Math.round(yourLeft), move: Math.floor(i / 2) + 1, over: 1 });
+    else if (s1 <= INSTANT_SEC && Math.floor(i / 2) + 1 >= INSTANT_FROM_MOVE) out.push({ kind: 'clock-instant', spentSec: Math.round(s1), move: Math.floor(i / 2) + 1, behindSec: Math.max(0, Math.round(theirLeft - yourLeft)) });
+    else if (s2 != null && s1 + s2 >= Math.max(BURN_MOVE_MIN_SEC, had(theirPlies[1]) * BURN_MOVE_SHARE)) out.push({ kind: 'clock-they-burned', spentSec: Math.round(s1 + s2), theirLeftSec: Math.round(theirLeft), yourLeftSec: Math.round(yourLeft), move: Math.floor(i / 2) + 1, over: 2 });
   }
   return out;
 }
