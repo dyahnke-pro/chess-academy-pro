@@ -518,7 +518,8 @@ function passiveSideLesson(c: Chess): BoardIdeaLesson | null {
   const sum = (a: Array<{ moves: number }>): number => a.reduce((t, x) => t + x.moves, 0);
   const [mw, mb] = [sum(w), sum(b)];
   const passive: Color | null = mw >= 1.35 * mb && mw - mb >= 9 ? 'b' : mb >= 1.35 * mw && mb - mw >= 9 ? 'w' : null;
-  if (!passive) return null;
+  // News for the side that just moved: its move left it this passive.
+  if (!passive || passive === c.turn()) return null;
   const mine = passive === 'w' ? w : b;
   const theirs = passive === 'w' ? b : w;
   const stuck = mine.filter((x) => x.p.piece !== 'q' && x.moves <= 2).map((x) => x.p);
@@ -564,7 +565,8 @@ function knightRoadFor(c: Chess, owner: Color): BoardIdeaLesson | null {
       const hits = knightFrom(t).flatMap((h) => { const p = c.get(h); return p && p.color === foe && p.type !== 'k' ? [{ square: h, piece: p.type }] : []; });
       const covered = c.attackers(t, foe).flatMap((q) => { const p = at(c, q); return p && p.piece !== 'p' ? [p] : []; });
       const score = hits.length * 2 + (dist(t, king) <= 1 ? 1 : 0);
-      if (!hits.length || score <= bestScore) continue;
+      // It must reach the king: at least one unit it hits stands beside their king.
+      if (!hits.some((h) => dist(h.square, king) === 1) || score <= bestScore) continue;
       bestScore = score;
       best = { id: 'knight-road', event: 'road', owner, knight: n.square, via, to: t, hits, covered, king };
     }
@@ -592,7 +594,7 @@ function homeKnightRoadsFor(c: Chess, owner: Color): BoardIdeaLesson | null {
 
 function knightRoadLesson(c: Chess): BoardIdeaLesson | null {
   if (fullMove(c.fen()) < 6) return null;
-  return knightRoadFor(c, c.turn()) ?? knightRoadFor(c, other(c.turn()));
+  return knightRoadFor(c, c.turn());
 }
 
 // ── lessons read from the moves before (history) ──
