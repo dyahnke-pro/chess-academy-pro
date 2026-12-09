@@ -563,5 +563,18 @@
   "computer": "outOfReach",
   "claim": "Their bishop settles on e3, where no pawn of yours can kick it. On g5, f4 would have chased it.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "6si_sctYAS0",
+  "id": "6si_sctYAS0#30",
+  "round": "r1",
+  "idea": "...a6 fails because axb5 axb5 drops the a8 rook",
+  "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+  "readFen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+  "san": "a6",
+  "student": "w",
+  "computer": "paperGuard",
+  "claim": "Their …a6 guards b5 only on paper: after axb5, taking back with …axb5 drops their rook on a8 to Rxa8.",
+  "note": "said (spokenOn) on its own board"
  }
 ]

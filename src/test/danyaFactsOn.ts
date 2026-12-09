@@ -147,7 +147,7 @@ function arcFacts(video: string, fen: string, san: string, student: 'w' | 'b'): 
 /** `opts.history`: the game's moves to `fen` (the reads that need the game so
  *  far). `opts.video`: the video whose game holds this move (the review's
  *  whole-game reads). */
-export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { history?: readonly string[] | null; video?: string | null; spoken?: { live: ThoughtFact[]; review: ThoughtFact[] } } = {}): ThoughtFact[] {
+export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { history?: readonly string[] | null; video?: string | null; spoken?: { live: ThoughtFact[]; review: ThoughtFact[] }; held?: { live: Array<{ fact: ThoughtFact; why: string }>; review: Array<{ fact: ThoughtFact; why: string }> } } = {}): ThoughtFact[] {
   load();
   loadBooks();
   let fenAfter: string;
@@ -229,7 +229,7 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
     // SAID ON ITS OWN BOARD (David 2026-12-09: "In the position the computer was
     // made from, it needs to be 100% said"): what the surface's composer keeps.
     if (opts.spoken) {
-      try { opts.spoken[reg].push(...composeThought(reg_, reg === 'live' ? 'lesson' : 'review', voice, NOT_LED, null, moveSquaresOf(fen, san)).kept); } catch { /* nothing kept */ }
+      try { const t = composeThought(reg_, reg === 'live' ? 'lesson' : 'review', voice, NOT_LED, null, moveSquaresOf(fen, san)); opts.spoken[reg].push(...t.kept); opts.held?.[reg].push(...t.held); } catch { /* nothing kept */ }
     }
   }
   if (opts.video) out.push(...arcFacts(opts.video, fen, san, student));

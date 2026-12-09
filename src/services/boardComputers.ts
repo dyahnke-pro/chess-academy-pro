@@ -127,7 +127,8 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard, renderReplyPushStopped, renderPinnedCannotTake } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard, renderReplyPushStopped, renderPinnedCannotTake, renderPaperGuard } from './teachingSentence';
+import { paperGuard } from './paperGuard';
 import { pinnedCannotTake } from './pinnedCannotTake';
 import { replyPushStopped } from './replyPushStopped';
 import { kingAloneGuard } from './kingAloneGuard';
@@ -1319,6 +1320,8 @@ export interface BoardContexts {
   rookPasserPath: { words: MoveWords; student: Color };
   /** THE MOVE THAT TAKES AWAY CASTLING (`castleDenied`). */
   castleDeniedRead: { words: MoveWords; student: Color };
+  /** THE GUARD THAT ONLY WORKS ON PAPER (`paperGuard`). */
+  paperGuardRead: { words: MoveWords; student: Color };
   /** THE PINNED PIECE THAT CANNOT TAKE (`pinnedCannotTake`). */
   pinnedCannotTakeRead: { words: MoveWords; student: Color };
   /** THE PAWN PUSH THE MOVE STOPS (`replyPushStopped`). */
@@ -7606,6 +7609,20 @@ export const BOARD_COMPUTERS = {
       return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'tactic', weight: 64, text, alsoText: text, squares: [x.to, x.pinned, x.pinner, x.king], extraClaims: [`pinned-cannot-take:${x.pinned}`] });
     }),
     computer: 'pinnedCannotTake',
+    kind: 'plan-line',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  paperGuardRead: {
+    // THE GUARD THAT ONLY WORKS ON PAPER (danya b3 match): the new guard's
+    // take-back opens a line onto a piece of its own, which falls.
+    read: ({ words: w, student }, fact) => safe(() => {
+      const x = paperGuard(w.fenBefore, w.san);
+      if (!x) return null;
+      const text = renderPaperGuard(x, student);
+      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'tactic', weight: 66, text, alsoText: text, squares: [x.loss], extraClaims: [`paper-guard:${x.unit}`] });
+    }),
+    computer: 'paperGuard',
     kind: 'plan-line',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
