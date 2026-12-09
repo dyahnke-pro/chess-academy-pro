@@ -114,6 +114,8 @@ export type HabitMoment =
   | { kind: 'castle-pick'; pickerMine: boolean; king: string; best: string; wing: 'kingside' | 'queenside'; theirs: 'kingside' | 'queenside' | null }
   | { kind: 'win-objective'; seat: 'student'; cp: number; piece: PieceSymbol; to: string; targets: Unit[] }
   /** A minor kicked by a pawn can trade itself off or step back, and stepping back is as good (KwbA #66/#71). */
+  /** A knight leaves home toward the centre though its usual square is taken and the rim square was open (KwbA #61). */
+  | { kind: 'knight-not-rim'; mine: boolean; from: string; to: string; rim: string; usual: string }
   | { kind: 'retreat-or-trade'; mine: boolean; stage: 'kick' | 'retreat'; piece: PieceSymbol; from: string; retreat: string; trade: string; pawn: string }
 
 export type CheckAnswer = 'king' | 'block' | 'capture';
@@ -1255,6 +1257,20 @@ function roundFour(x: R4): HabitMoment[] {
     if (uniqBad.length > 0 && !uniqBad.includes(mv.to)) out.push({ kind: 'escape-squares', seat: 'student', piece: mv.piece, from: mv.from, to: mv.to, bad: uniqBad, safe });
   }
 
+  // KNIGHTS TOWARD THE CENTRE, NOT THE RIM (his "knights should not be
+  // developed to the rim", KwbA #61): a knight leaves b1/g1 (b8/g8) for a
+  // square off the rim while its usual square (c3/f3, c6/f6) holds a piece of
+  // its own side and the rim square (a3/h3, a6/h6) was open to it.
+  if (mv.piece === 'n' && ['b1', 'g1', 'b8', 'g8'].includes(mv.from) && !mv.captured && mv.to[0] !== 'a' && mv.to[0] !== 'h' && (playedCost == null || playedCost <= 50)) {
+    const r3 = mover === 'w' ? '3' : '6';
+    const usual = `${mv.from[0] === 'b' ? 'c' : 'f'}${r3}`;
+    const rim = `${mv.from[0] === 'b' ? 'a' : 'h'}${r3}`;
+    const b0 = boardOf(i.fenBefore)!;
+    const u = b0.get(usual as Square);
+    const rimOpen = b0.moves({ verbose: true }).some((m) => m.from === mv.from && m.to === rim && !m.captured);
+    if (u && u.color === mover && rimOpen && mv.to !== usual) out.push({ kind: 'knight-not-rim', mine, from: mv.from, to: mv.to, rim, usual });
+  }
+
   // A RETREAT IS NOT BAD BY ITSELF (his "retreating moves are not bad in
   // themselves", "beginners trade whenever they can"; KwbA #66/#71): a minor
   // hit by a pawn can trade itself off on an equal or bigger piece or step
@@ -1469,6 +1485,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'left-loose': return [m.unit.square, m.by.square];
     case 'escape-squares': return [m.to, ...m.bad];
     case 'retreat-or-trade': return [m.from, m.pawn];
+    case 'knight-not-rim': return [m.to, m.rim, m.usual];
     case 'queen-hunted': return [m.queen, m.by.square, ...m.safe];
     case 'push-drawback': return [...m.holes, ...m.eyed.map((e) => e.by.square)];
     case 'tempo-not-best': return m.target ? [m.target.square] : [];

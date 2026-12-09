@@ -4344,6 +4344,13 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         ? `${san} gives up your ${u} — their ${habitUnitWords(m.by)} can take it — and the engine still rates the move ${m.costCp != null && m.costCp <= 10 ? 'best' : 'about level with the best'}. Judge a sacrifice by the board, not because the move looks good.`
         : `${san} leaves your ${u} for their ${habitUnitWords(m.by)} to take, and the engine says it costs ${habitCpWords(m.costCp ?? 0)}. Don't give material away just because the move looks good — judge a sacrifice by the board.`;
     }
+    case 'knight-not-rim': {
+      // gaps-r6 (KwbA #61): with the usual square taken, the knight still heads for the centre.
+      return rotateStem([
+        `With ${m.usual} taken, ${yours(m.mine)} knight still develops toward the centre on ${m.to} rather than to ${m.rim}: a knight on the rim reaches only a few squares.`,
+        `${san} keeps ${yours(m.mine)} knight pointed at the centre. ${m.rim[0].toUpperCase()}${m.rim.slice(1)} was the other way out, but knights are rarely good on the edge of the board.`,
+      ], stemKeyOf(key));
+    }
     case 'retreat-or-trade': {
       // gaps-r6 (KwbA #66/#71): a retreat is judged by what it keeps, not its direction.
       const pc = PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES];
