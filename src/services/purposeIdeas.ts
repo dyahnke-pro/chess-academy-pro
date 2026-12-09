@@ -403,16 +403,18 @@ function twoThreats(before: Chess, after: Chess, mover: Color, reads: { after: r
   const base = valueFor(a0, mover);
   const again = asMover(after.fen(), mover);
   if (!again || again.inCheck()) return null;
-  const found: Array<{ san: string; gain: number; piece: Square; isNew: boolean }> = [];
+  const found: Array<{ san: string; gain: number; piece: Square; target: Square; isNew: boolean }> = [];
   for (const l of reads.passAfter) {
     const u = l.moves[0];
     if (!u) continue;
     const p = playUci(again.fen(), u);
     if (!p || !(p.move.captured || p.board.inCheck())) continue;
     const gain = valueFor(l, mover) - base;
-    if (gain < SECOND_THREAT_GAIN || found.some((x) => x.piece === p.move.from)) continue;
+    // Two threats are two TARGETS: both hitting one piece are met by moving
+    // it (fxe5: exf6 and Bxf6 both go after the knight on f6).
+    if (gain < SECOND_THREAT_GAIN || found.some((x) => x.piece === p.move.from || x.target === p.move.to)) continue;
     const isNew = !stood.has(`${p.move.from}${p.move.to}${p.move.captured ?? ''}${p.board.inCheck() ? '+' : ''}`);
-    found.push({ san: p.move.san, gain, piece: p.move.from, isNew });
+    found.push({ san: p.move.san, gain, piece: p.move.from, target: p.move.to, isNew });
   }
   if (!found.some((x) => x.isNew)) return null;
   if (found.length < 2 || Math.max(...found.map((x) => x.gain)) < THREAT_GAIN) return null;
