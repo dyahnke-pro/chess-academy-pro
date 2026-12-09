@@ -797,5 +797,49 @@
   "student": "w",
   "why": "The engine refutes the claim on the board (the move before …Qe6+): …Qe6+ evaluates -0.09 (Black slightly better), against the best …e4 -0.26 (depth 18) — the game is level, White is not getting crushed.",
   "video": "358seoKegqA"
+ },
+ {
+  "id": "26ZXZEiudhA#15",
+  "round": "r1",
+  "idea": "Be3 is a bit more passive but also playable",
+  "fen": "r1b1k2r/1pp1bppp/p1nqpn2/8/2BP4/2N2N1P/PPP2PP1/R1BQ1RK1 w kq - 2 9",
+  "san": "Be3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Be3 is playable, a little below Re1",
+  "video": "26ZXZEiudhA"
+ },
+ {
+  "id": "2Mys0GRUgM4#57",
+  "round": "r1",
+  "idea": "After winning the bishop, expect …Qb6 counterplay",
+  "fen": "2rq1rk1/3Q1p1p/2n2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR b - - 0 16",
+  "san": "Qb6",
+  "student": "w",
+  "computer": "moveIntent",
+  "claim": "They play …Qb6 first, so that …Rfd8 can hit your queen on d7",
+  "video": "2Mys0GRUgM4"
+ },
+ {
+  "id": "2Mys0GRUgM4#68",
+  "round": "r1",
+  "idea": "If …Nd4, simply take the knight; c4 is well defended",
+  "fen": "2rr2k1/5p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1PQ3PP/2KR1BNR b - - 4 18",
+  "san": "Nd4",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "…Nd4 hits your knight on b5, but it is guarded: the pawn on c4 covers it",
+  "video": "2Mys0GRUgM4"
+ },
+ {
+  "id": "475QvJRimkI#75",
+  "round": "r1",
+  "idea": "Plan: Raf1, provoke ...f6, take bishop, reroute",
+  "fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17",
+  "san": "Raf1",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "starting with Raf1 …f6: b4 takes c5 from their knight, then Nxd6 takes their bishop on d6",
+  "video": "475QvJRimkI"
  }
 ]
