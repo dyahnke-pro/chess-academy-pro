@@ -252,11 +252,21 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
     `${lead} is a pawn break: it ${verb} ${target}.`,
     `A pawn break: ${lead} ${verb} ${target}.`,
   ], stemKeyOf(fenBefore));
-  const text = line.length === 2
+  // A KING'S COVER PAWN (Builder b2, r4, his "removing one of the pawns that
+  // shields Black's king is a real benefit"): the struck pawn stands beside
+  // or in front of their king, which has left its home square (castled or
+  // walked), on that king's first three ranks.
+  const theirKingNow = before.findPiece({ type: 'k', color: them })[0];
+  const coverPawn = !!theirKingNow && theirKingNow !== (them === 'w' ? 'e1' : 'e8')
+    && Math.abs(theirKingNow.charCodeAt(0) - struck.charCodeAt(0)) <= 1
+    && Math.abs(Number(theirKingNow[1]) - Number(struck[1])) <= 2
+    && (them === 'w' ? Number(struck[1]) <= 3 : Number(struck[1]) >= 6);
+  const cover = coverPawn ? ` ${rotateStem([`The pawn on ${struck} is part of the cover in front of ${theirs} king on ${theirKingNow}.`, `The pawn on ${struck} shields ${theirs} king on ${theirKingNow}: break it and that king has one guard fewer.`], stemKeyOf(`${fenBefore}|cover`))}` : '';
+  const text = `${line.length === 2
     ? `${strike}${what ? ` If ${whose === 'your' ? 'they take' : 'you take'}, it ${what}.` : ''}`
     : mv.captured === 'p'
       ? `${lead} is a pawn break${took}${what ? `, and it ${what}` : ''}.`
-      : `${strike}${what ? ` It also ${what}.` : ''}`;
+      : `${strike}${what ? ` It also ${what}.` : ''}`}${cover}`;
   return {
     text: openSentence(text),
     squares: [...new Set([mv.from, mv.to, struck, ...opens.flatMap((o) => o.squares)])],
