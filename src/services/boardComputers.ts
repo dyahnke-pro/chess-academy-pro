@@ -129,7 +129,7 @@ import { ownThreat } from './ownThreat';
 import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
-import { kingInOpen } from './kingInOpen';
+import { kingsInOpen } from './kingInOpen';
 import { kingActivityGap } from './kingActivityGap';
 import { zugzwangIfPassed } from './zugzwangIfPassed';
 import { keySquaresOn, keySquareLine, keySquareSquares } from './keySquareRead';
@@ -9174,14 +9174,15 @@ export const BOARD_COMPUTERS = {
   kingInOpen: {
     // "With the king exposed, material equality doesn't matter": a king off its shelter with checks against it. Both seats.
     read: (ctx, fact) => safe(() => {
-      const r = kingInOpen(ctx.fen, ctx.lines, ctx.student);
-      if (!r) return null;
+      return kingsInOpen(ctx.fen, ctx.lines, ctx.student).flatMap((r) => {
       const key = `king-open:${r.king}`;
-      return fact({ key, claims: [key], text: r.text, proof: squaresProof(r.text, [...r.squares]) ?? NO_PROOF.description, squares: [...r.squares], stakes: null,
+      const f = fact({ key, claims: [key], text: r.text, proof: squaresProof(r.text, [...r.squares]) ?? NO_PROOF.description, squares: [...r.squares], stakes: null,
         seat: (r.side === ctx.student ? 'student' : 'opponent'), namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen,
         // The student's own king in the open: the record files the king's
         // safety held or broken on the move (both ways).
         ...(r.side === ctx.student ? { skill: 'weakened-king-safety' } : {}) });
+      return f ? [f] : [];
+      });
     }),
     computer: 'kingInOpen',
     kind: 'king-read',

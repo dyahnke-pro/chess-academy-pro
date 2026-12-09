@@ -42,10 +42,10 @@ function checkingPieces(fen: string, attacker: Color): { from: Square[]; checks:
 /** `lines` null: the record's read of the board the student moves on, which
  *  keeps no engine score — the question (your king in the open, their checks
  *  on it) is posed by the board alone. */
-export function kingInOpen(fen: string, lines: readonly EngineLine[] | null, student: Color): KingInOpen | null {
+export function kingInOpen(fen: string, lines: readonly EngineLine[] | null, student: Color, only?: Color): KingInOpen | null {
   let c: Chess;
   try { c = new Chess(fen); } catch { return null; }
-  for (const side of ['w', 'b'] as Color[]) {
+  for (const side of (only ? [only] : ['w', 'b']) as Color[]) {
     const attacker = other(side);
     if (!c.findPiece({ type: 'q', color: attacker }).length) continue;
     const cover = kingCover(c, side);
@@ -86,7 +86,9 @@ export function kingInOpen(fen: string, lines: readonly EngineLine[] | null, stu
     if (cover.present > 1) continue;
     const { from: checkers, checks } = checkingPieces(fen, attacker);
     // Two pieces that can check, or one (the queen) with three checks of its own.
-    if (checkers.length < 2 && checks < 3 && !(bare && checks >= 2)) continue;
+    // A castled king down to one cover pawn is out in the open with a single
+    // check against it (-FRuDd_oXz4#334: no f- or g-pawn, only h6, one check).
+    if (checkers.length < 2 && checks < 3 && !(bare && checks >= 1)) continue;
     if (lines) {
       const ls = sortedLines(lines, attacker);
       if (!ls.length || lineScore(ls[0], attacker) < 0) continue;
@@ -96,7 +98,7 @@ export function kingInOpen(fen: string, lines: readonly EngineLine[] | null, stu
     // Three squares in a sentence is a list nobody can hold: past two
     // checkers the pieces are named, and the board lights their squares.
     const names = checkers.map((s) => (checkers.length > 2 ? PIECE_NAME[c.get(s)?.type ?? 'p'] : `${PIECE_NAME[c.get(s)?.type ?? 'p']} on ${s}`));
-    const can = all ? `can ${all} give check` : `has ${checks} checks`;
+    const can = all ? `can ${all} give check` : `has ${checks === 1 ? 'a check' : `${checks} checks`}`;
     const coverWords = cover.present === 0 ? 'no pawn of its own in front of it' : 'only one pawn of its own near it';
     const text = mine
       ? `Your king on ${cover.kingSquare} is out in the open, with ${coverWords}. Their ${andList(names)} ${can}, so count that before you count pawns.`
@@ -104,4 +106,10 @@ export function kingInOpen(fen: string, lines: readonly EngineLine[] | null, stu
     return { side, king: cover.kingSquare as Square, cover: cover.present, checkers, text, squares: [cover.kingSquare as Square, ...checkers] };
   }
   return null;
+}
+
+/** Every king out in the open, each side read on its own (-FRuDd_oXz4#334:
+ *  both kings bare, and the one he names is the second found). */
+export function kingsInOpen(fen: string, lines: readonly EngineLine[] | null, student: Color): KingInOpen[] {
+  return (['w', 'b'] as Color[]).map((s) => kingInOpen(fen, lines, student, s)).filter((r): r is KingInOpen => r !== null);
 }
