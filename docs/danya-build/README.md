@@ -612,7 +612,9 @@ Skipped as games 21–25: -B2wrOqn5sQ (commentary on other players' game — no 
   gap lists: missing ideas, lessons = practical/principle/habit, board = every other kind but history/other-game.
 - Each round's rows live in their own fires file; check them with `/home/claude/fit/rowcheck.py <file> rN` (gold id and
   text, san in the idea's own pairs, seat, held-out, a why on status rows, duplicates) and on their own reads:
-  `DANYA_FIRES_FILES=<files> DANYA_FACTS_DIR=<bench dir> npx vitest run src/services/danyaGoldFires.test.ts`.
+  `DANYA_RAW_FIRING=1 DANYA_FIRES_FILES=<files> DANYA_FACTS_DIR=<bench dir> npx vitest run src/services/danyaGoldFires.test.ts`
+  (rules OFF, like the build and the grading: a row that fires only once the WHEN rules are lifted — Dj#209's
+  development plan — is still a computer that says his idea; the rules are fitted after the 40).
   Reads dirs: 1–5 `danya-build-benchmark`, 6–10 `-r2` (NOT -next: it has seats only), 11–15 `-r3`, 16–20 `-r4`.
 - Never launch 3 builders while 2 grading shards and a fires run share the 4 CPUs / 8 GB: the grading workers time
   out at startup (vitest-pool) and the compile is OOM-killed. Builders start once a round's gap lists exist.
