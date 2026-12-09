@@ -72,7 +72,7 @@ import type { FactKind } from './reviewFacetRank';
 import type { GamePhase, HeardVerdict } from '../types';
 import { packageForRegister } from './hintRegister';
 import { FUNDAMENTAL_TAG, type PrincipleAttribution, type FundamentalId } from './principleAttribution';
-import { castleByHandMove, kingFromCentre, keptHome, kingSquares } from './kingWalk';
+import { castleByHandMove, castleByHandStanding, kingFromCentre, keptHome, kingSquares } from './kingWalk';
 import { knownSlip, knownSlipIndexNow, knownSlipsAt, type KnownSlipContext } from './knownSlips';
 import { ifTheyPlay, treeSentence, sayable, baitBranch, baitSentence, everyTakeLoses, everyTakeSentence, type ReplyRead, type ReplyBranch, type TreeTense, landedSquare } from './ifTheyPlay';
 import { mateStakes } from './factStakes';
@@ -83,7 +83,7 @@ import { costStakes } from './factStakes';
 import { whyNotMove, whyNotName } from './whyNotMove';
 import { tryLines } from './tryLines';
 import { dotted } from '../utils/sanMark';
-import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing, renderLoadedGuard } from './teachingSentence';
+import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing, renderLoadedGuard, renderCastleByHandStanding } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
@@ -4099,7 +4099,19 @@ export const BOARD_COMPUTERS = {
       const mover = new Chess(fenBefore).turn();
       const mine = mover === student;
       const s = castleByHandMove(fenBefore, san, mine ? 'your' : 'their');
-      if (!s) return null;
+      if (!s) {
+        // The plan seen from across the board (Builder b2, r5): the other
+        // side's quiet move, and the side now to move walks its king by hand.
+        const st = castleByHandStanding(fenBefore, san);
+        if (!st) return null;
+        const stMine = st.side === student;
+        const fenS = boardAfter(fenBefore, san) ?? fenBefore;
+        const text = renderCastleByHandStanding({ mine: stMine, king: st.king, steps: st.steps }, `${fenS}|cbh`);
+        const sqs = [st.king, st.target];
+        return fact({ key: st.key, claims: [st.key], text, proof: squaresProof(text, sqs) ?? NO_PROOF.description, squares: sqs, stakes: null,
+          seat: stMine ? 'student' : 'opponent', namesStudentMove: stMine, thread: LOCAL_THREAD, fen: fenS,
+          ...(stMine ? { heldForm: { text: 'Your king has lost castling — walk it to safety by hand, a rook coming across behind it.', proof: NO_PROOF.method, squares: [] as string[] }, skill: 'king-stuck-center' } : {}) });
+      }
       const fen = boardAfter(fenBefore, san) ?? fenBefore;
       const held = mine && s.kind !== 'done'
         ? { text: s.kind === 'prep' ? 'That pawn move takes a square away from their knight, so your king can walk toward safety without a check.' : 'Your king has lost castling — walk it to safety by hand, a rook coming across behind it.', proof: NO_PROOF.method, squares: [] as string[] }

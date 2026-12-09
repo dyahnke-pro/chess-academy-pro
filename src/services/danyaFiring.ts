@@ -220,7 +220,7 @@ export const FIRING: Record<ComputerName, Firing> = {
   buildPlayCommentary: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   detectBehaviors: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   buildPositionalRead: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
-  castleByHandMove: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
+  castleByHandMove: { family: 'positional', constraint: 'family-only for the mover\'s own walk (its builder states the condition). Builder b2, r5: after the other side\'s quiet move (no capture, no check), the side to move has no castling right, its king on e/f of its first two ranks (e2/e7 walks back to f1/f8, its own bishop off that square first), g- and h-pawns as shelter and the enemy queen on: the plan said for that side, same key as its own plan (once a game).' },
   kingFromCentre: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   keptHome: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   kingSquares: { family: 'positional', constraint: 'family-only (its builder states the condition)' },

@@ -3975,6 +3975,16 @@ export function renderPassiveTurn(d: { mine: boolean; retreats: readonly string[
 }
 
 /** A capture of the pawn that offered tension, with no weak pawn left behind. */
+/** After the other side's quiet move: the king that lost castling, and the route to castle it by hand (kingWalk.castleByHandStanding). */
+export function renderCastleByHandStanding(d: { mine: boolean; king: string; steps: readonly string[] }, key: string): string {
+  const route = d.steps.length > 1 ? `${d.steps.slice(0, -1).join(', ')}, then ${d.steps[d.steps.length - 1]}` : (d.steps[0] ?? '');
+  const own = d.mine ? 'your' : 'their';
+  return rotateStem([
+    `${d.mine ? 'Your' : 'Their'} king on ${d.king} can't castle any more, so the way back to safety is castling by hand: ${route}.`,
+    `With castling gone, ${own} king on ${d.king} has to be tucked away by hand: ${route}. That is the repair job for ${d.mine ? 'you' : 'them'} now.`,
+  ], stemKeyOf(key));
+}
+
 /** One side's pawns ruined: doubled and isolated pawns, the other side's whole. */
 export function renderRuinedStructure(d: { mine: boolean; doubled: readonly string[]; isolated: readonly string[] }, key: string): string {
   const own = d.mine ? 'your' : 'their';

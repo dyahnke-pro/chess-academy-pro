@@ -114,11 +114,18 @@ export function castleByHand(fen: string, me: Color): CastleByHandPlan | null {
     // Route B: the king to f8 (f1), the g-pawn up, the king to g7 (g2).
     target = sq('g', second);
     const f1 = sq('f', home);
-    if (kRank !== home) return null;
+    // A king stepped up on the e-file (…Ke7 / Ke2) walks back to f8 (f1) in
+    // one step, its own bishop moved off that square first (Builder b2, r5,
+    // his "the ideal recovery is to castle by hand", HvrX#11).
+    const upOnE = kRank === second && kFile === 'e';
+    if (kRank !== home && !upOnE) return null;
+    const onF1 = at(b, f1);
+    if (upOnE && onF1 && !(onF1.color === me && onF1.type === 'b')) return null;
+    const bishopOff = upOnE && onF1 ? [`the bishop off ${f1}`] : [];
     const toF1 = king === f1 ? [] : [`the king to ${f1}`];
     const pawnUp = gPawn === 'home' ? [`the pawn to ${sq('g', third)}`] : [];
-    steps = [...toF1, ...pawnUp, `the king to ${target}`, ...knightStep, ...rookStep];
-    nextKingSquare = toF1.length ? f1 : pawnUp.length ? null : target;
+    steps = [...bishopOff, ...toF1, ...pawnUp, `the king to ${target}`, ...knightStep, ...rookStep];
+    nextKingSquare = bishopOff.length ? null : toF1.length ? f1 : pawnUp.length ? null : target;
   }
   const route = steps.length > 1 ? `${steps.slice(0, -1).join(', ')}, then ${steps[steps.length - 1]}` : steps[0];
   return {
@@ -241,6 +248,25 @@ export function castleByHandMove(fenBefore: string, san: string, who: 'your' | '
     return { kind: 'plan', key: key('plan'), text: `${Subject} king can't castle any more, so ${who} plan is to castle by hand: ${routeWords(after.steps)}.`, squares: [after.king, after.target] };
   }
   return null;
+}
+
+/**
+ * THE PLAN SEEN FROM ACROSS THE BOARD (Builder b2, r5, HvrX#11): after a quiet
+ * move of one side, the OTHER side — now to move — has a king that lost
+ * castling, still in the centre, with the castle-by-hand route live. The same
+ * plan key as the mover's own statement, so it is said once a game whichever
+ * side's move brings it up. Null on a check or a capture, or no live plan.
+ */
+export function castleByHandStanding(fenBefore: string, san: string): { side: Color; steps: string[]; king: string; target: string; key: string } | null {
+  const b = boardOf(fenBefore);
+  if (!b) return null;
+  let m: Move;
+  try { m = b.move(san); } catch { return null; }
+  if (m.captured || b.inCheck()) return null;
+  const side = b.turn();
+  const plan = castleByHand(b.fen(), side);
+  if (!plan) return null;
+  return { side, steps: plan.steps, king: plan.king, target: plan.target, key: `castle-by-hand:${side}:plan` };
 }
 
 // ── THE KING FAR FROM THE CENTRE ─────────────────────────────────────────────
