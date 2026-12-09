@@ -687,14 +687,18 @@ function idlePiecesLessons(fenBefore: string, c: Chess): SituationLesson[] {
   if (move <= 12) {
     // the opening: the side to move with two or more minors at home
     const owner = c.turn();
-    const minors = idle[owner].filter((p) => p.piece === 'n' || p.piece === 'b');
-    if (minors.length >= 2) out.push({ id: 'idle-pieces', owner, stage: 'opening', idle: minors, theirIdle: idle[other(owner)].length, wing: null, openFile: null });
+    const minorsOf = (col: Color): PieceAt[] => idle[col].filter((p) => p.piece === 'n' || p.piece === 'b');
+    const minors = minorsOf(owner);
+    // two or more minors at home, and behind the other side's development
+    if (move >= 4 && Number(c.fen().split(' ')[5]) >= 5 && minors.length >= 2 && minors.length > minorsOf(other(owner)).length) out.push({ id: 'idle-pieces', owner, stage: 'opening', idle: minors, theirIdle: idle[other(owner)].length, wing: null, openFile: null });
     return out;
   }
   // the middlegame: the side with more pieces never moved, two or more
   const owner: Color = idle.w.length >= idle.b.length ? 'w' : 'b';
   const mine = idle[owner];
   if (mine.length < 2 || mine.length === idle[other(owner)].length) return out;
+  // a queen and a corner rook at home is a normal middlegame; a minor never out, or three pieces, is idle
+  if (mine.length < 3 && !mine.some((p) => p.piece === 'n' || p.piece === 'b')) return out;
   const qs = mine.every((p) => fileOf(p.square) <= 3); const ks = mine.every((p) => fileOf(p.square) >= 4);
   const wing = mine.length >= 3 ? (qs ? 'queenside' : ks ? 'kingside' : null) : null;
   const allPawns = pieces(c, 'w').concat(pieces(c, 'b')).filter((p) => p.piece === 'p');
