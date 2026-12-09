@@ -711,5 +711,121 @@
   "claim": "-",
   "status": "excluded",
   "why": "About …exd6, played before the only pair: Black's pawn already stands on d6 with no e-pawn on the read board, and the read is White's Nc3."
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#157",
+  "idea": "Says Be3 attacks the knight, and the d-file becomes the main line of attack.",
+  "fen": "rnbq1b1r/pp1k1ppp/2pP4/2n5/2B5/2N1B3/PPP1QPPP/R3K1NR b KQ - 2 8",
+  "san": "Ne6",
+  "readFen": "rnbq1b1r/pp1k1ppp/2pP4/2n5/2B5/2N1B3/PPP1QPPP/R3K1NR b KQ - 2 8",
+  "student": "b",
+  "computer": "computeMoveFundamentals",
+  "claim": "You go Ne6, which saves the knight from their bishop on e3."
+ },
+ {
+  "video": "KAH-POAsnyE",
+  "id": "KAH-POAsnyE#171",
+  "idea": "Says after Bf2 check, Black's pieces are all hanging and mate is threatened.",
+  "fen": "rnbqk2r/pppp1ppp/8/3QP3/2B1n3/8/PPP2bPP/RNB1K1NR w KQkq - 0 6",
+  "san": "Kf1",
+  "readFen": "rnbqk2r/pppp1ppp/8/3QP3/2B1n3/8/PPP2bPP/RNB1K1NR w KQkq - 0 6",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "Mate on f7 is threatened by their queen on d5, with the bishop on c4 behind it in a battery. A mate threat has to be answered first, so everything else waits a move."
+ },
+ {
+  "video": "Lkxw7bVvnHs",
+  "id": "Lkxw7bVvnHs#183",
+  "idea": "He admits his own games skip the experience of playing bad positions and recovering, and that is a gap he does not cover.",
+  "fen": "r2q1rk1/p1p2ppb/2p1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+  "san": "Qg4",
+  "readFen": "r2q1rk1/p1p2ppb/2p1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+  "student": "b",
+  "computer": "-",
+  "claim": "-",
+  "status": "excluded",
+  "why": "Not chess teaching: he talks about what his own speedrun videos leave out (playing bad positions and recovering), not about this board."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#11",
+  "idea": "Black's Be6 does not change White's plan, so White castles.",
+  "fen": "r3k2r/pppq1ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 w kq - 3 8",
+  "san": "Qd7",
+  "readFen": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 b kq - 2 7",
+  "student": "w",
+  "computer": "-",
+  "claim": "-",
+  "status": "excluded",
+  "why": "About White castling, played before the only pairs: White's king already stands on g1 with the rook on f1 on the read board, and the reads are Black's …Qd7 and …O-O."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#27",
+  "idea": "Black's kingside pawn play is cut down, and things get much worse for Black.",
+  "fen": "r3k2r/pppq1p1p/2np1p2/2b1p3/4P3/2NP1NPb/PPP2PBP/R2Q1RK1 w kq - 0 14",
+  "san": "gxf6",
+  "readFen": "r3k2r/pppq1ppp/2np1B2/2b1p3/4P3/2NP1NPb/PPP2PBP/R2Q1RK1 b kq - 0 9",
+  "student": "w",
+  "computer": "harmlessWeakPawns",
+  "claim": "Their three pawns on the kingside, f6, f7 and h7, stand on only two files because of the doubled f-pawns. Against your three there, pushing them cannot make a passed pawn, so that wing gives them no pawn play."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#34",
+  "idea": "Nxf6 takes a free pawn.",
+  "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+  "san": "Qe6",
+  "readFen": "2kr3r/pppq1p1p/2np1N2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 0 11",
+  "student": "w",
+  "computer": "-",
+  "claim": "-",
+  "status": "excluded",
+  "why": "About Nxf6, played before the only pair: White's knight already stands on f6 on the read board, and the read is Black's …Qe6."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#41",
+  "idea": "Both of White's knights are hanging.",
+  "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+  "san": "Qe6",
+  "readFen": "2kr3r/pppq1p1p/2np1N2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 0 11",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Loose pieces drop off: your knight on f6 has no defender and is attacked."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#46",
+  "idea": "Black ignores the threats White has been creating.",
+  "fen": "2kr3r/ppp2p2/2npq3/2bNp2p/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 0 13",
+  "san": "h5",
+  "readFen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+  "student": "w",
+  "computer": "planIdeas",
+  "claim": "Your plan in the best line: Ng5 hits their queen on e6, then Nxe6 takes their queen on e6 and hits their rook on d8."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#86",
+  "idea": "The black bishop is very misplaced.",
+  "fen": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+  "san": "d4",
+  "readFen": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Nothing guards their bishop on c5 and knight on e5, and they are attacked: loose pieces drop off."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#56",
+  "idea": "After dxe5 Bxe5, White does not stop there and next castles.",
+  "fen": "r1bq1rk1/pppp1ppp/5n2/4b3/4P3/2N3P1/PPP2PBP/R1BQK2R w KQ - 0 9",
+  "san": "O-O",
+  "readFen": "r1bq1rk1/pppp1ppp/5n2/4b3/4P3/2N3P1/PPP2PBP/R1BQK2R w KQ - 0 9",
+  "student": "w",
+  "computer": "computeMoveFundamentals",
+  "claim": "You castle kingside — it tucks your king into safety and swings the rook toward the center."
  }
 ]
