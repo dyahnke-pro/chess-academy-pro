@@ -1380,6 +1380,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     if (i.reads && i.reads.before.length > 0) {
       push(readBoardAll('evalWords', { words, student, before: i.reads.before, after: i.reads.after, priorCostsCp: i.moverPriorCostsCp ?? null }), 'evalRead');
       // HIS PLAIN JUDGEMENTS (`engineJudgements`, Builder b19): their own computer.
+      push(readBoardAll('choiceWeights', { words, student, before: i.reads.before, after: i.reads.after }), 'evalRead');
       push(readBoardAll('engineJudgements', { words, student, before: i.reads.before, after: i.reads.after }), 'evalRead');
       push(readBoardAll('standingColour', { words, student, after: i.reads.after }), 'evalRead');
       // HIS RULES OF THUMB, TRIGGERED (`habitMoments`, Danya gold): material

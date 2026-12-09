@@ -939,9 +939,9 @@
   "readFen": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/PQ1N1PBP/R5K1 w - - 5 26",
   "san": "Qxa3",
   "student": "b",
-  "computer": "engineJudgements",
+  "computer": "choiceWeight",
   "claim": "Straightforward: Rxa3 is the clear win here; every other move lets it slip.",
-  "note": "said (spokenOn) on its own board"
+  "note": "said (spokenOn) on its own board; choice read split out of engineJudgements into evalWords.choiceWeightOf (catalog choiceWeight) (dedupe 2026-12-09)"
  },
  {
   "video": "AtNlFBWBWPw",

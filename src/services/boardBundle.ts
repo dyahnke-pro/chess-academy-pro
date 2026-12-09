@@ -519,6 +519,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   purposeIdeas: (b) => { const words = wordsOf(b); return words ? { words, student: b.student, lines: followOf(b), reads: null } : null; },
   habitMoments: (b) => { const words = wordsOf(b); const pre = priorAnalysis(b); return words && pre && pre.length > 0 ? { words, student: b.student, history: [], before: pre, after: analysisOf(b) } : null; },
   engineJudgements: (b) => { const words = wordsOf(b); const pre = priorAnalysis(b); return words && pre && pre.length > 0 ? { words, student: b.student, before: pre, after: analysisOf(b) } : null; },
+  choiceWeights: (b) => { const words = wordsOf(b); const pre = priorAnalysis(b); return words && pre && pre.length > 0 ? { words, student: b.student, before: pre, after: analysisOf(b) } : null; },
   standingColour: (b) => { const words = wordsOf(b); return words ? { words, student: b.student, after: analysisOf(b) } : null; },
   evalWords: (b) => { const words = wordsOf(b); const pre = priorAnalysis(b); return words && pre && pre.length > 0 ? { words, student: b.student, before: pre, after: analysisOf(b), priorCostsCp: null } : null; },
   movePurpose: { needs: ["reads.passBefore/passAfter: null-move engine reads around the move — made where an engine is at hand, `engineComputers.readEngineComputers`"] },

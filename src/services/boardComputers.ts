@@ -378,8 +378,8 @@ import type { FollowLines } from './exchangeLedger';
 import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
-import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab, verdictWords, standingColourOf, standingOf } from './evalWords';
-import { engineJudgements, choiceJudgement, type EngineJudgement } from './engineJudgements';
+import { choiceWeightOf, evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab, verdictWords, standingColourOf, standingOf } from './evalWords';
+import { engineJudgements, type EngineJudgement } from './engineJudgements';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
@@ -1353,6 +1353,8 @@ export interface BoardContexts {
    *  of defensive options, which move does not matter, a dicey spot, the
    *  straightforward win, a losing side that will not go quietly. */
   engineJudgements: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[] };
+  /** HOW MUCH THE CHOICE MATTERS (`evalWords.choiceWeightOf`). */
+  choiceWeights: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[] };
   /** SQUARE READS (`squareReads`): what the move's square does for its piece
    *  (guards, a square taken from an own knight, a square cleared for the next
    *  piece, a rim square, the knight's next hop), what a pawn move leaves (a
@@ -7955,15 +7957,13 @@ export const BOARD_COMPUTERS = {
   },
   engineJudgements: {
     // HIS PLAIN JUDGEMENTS (Builder b19 r3–r6): the engine's score against the
-    // material count, and the spread of its lines before and after the move.
-    read: ({ words: w, student, before, after }, fact) => safe(() => {
+    // material count (the spread of the lines is `choiceWeights`).
+    read: ({ words: w, student, after }, fact) => safe(() => {
       const out: CoachFact[] = [];
       const fenAfter = boardAfter(w.fenBefore, w.san);
       if (!fenAfter) return out;
-      const mover = sideToMove(w.fenBefore);
       const key4 = (f: string): string => f.split(' ').slice(0, 4).join(' ');
       const said: Array<{ j: EngineJudgement; on: string }> = [];
-      for (const j of [choiceJudgement(w.fenBefore, before), choiceJudgement(fenAfter, after)]) if (j) said.push({ j, on: j.side === mover ? w.fenBefore : fenAfter });
       for (const j of engineJudgements(w.fenBefore, w.san, after[0])) said.push({ j, on: fenAfter });
       for (const { j, on } of said) {
         const claim = `judge:${j.kind}:${'verdict' in j ? j.verdict : ''}:${j.side}`;
@@ -7974,6 +7974,31 @@ export const BOARD_COMPUTERS = {
       return out;
     }),
     computer: 'engineJudgements',
+    kind: 'quality',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  choiceWeights: {
+    // HOW MUCH THE CHOICE MATTERS (`evalWords.choiceWeightOf`, split out of
+    // engineJudgements 2026-12-09): the spread of the lines before and after
+    // the move, read for the side to move on each board.
+    read: ({ words: w, student, before, after }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const fenAfter = boardAfter(w.fenBefore, w.san);
+      if (!fenAfter) return out;
+      const mover = sideToMove(w.fenBefore);
+      const key4 = (f: string): string => f.split(' ').slice(0, 4).join(' ');
+      for (const j of [choiceWeightOf(w.fenBefore, before), choiceWeightOf(fenAfter, after)]) {
+        if (!j) continue;
+        const on = j.side === mover ? w.fenBefore : fenAfter;
+        const claim = `judge:${j.kind}:${'verdict' in j ? j.verdict : ''}:${j.side}`;
+        const text = renderEngineJudgement(j, student, key4(on));
+        out.push(placedAs(fact({ key: `judgement~eval~44~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
+          seat: j.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: on }), 'eval', null));
+      }
+      return out;
+    }),
+    computer: 'choiceWeight',
     kind: 'quality',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,

@@ -36,47 +36,9 @@ export type EngineJudgement =
    *  moves within 0.12 (QVw8 #165). `moves`: the moves, best first. */
   | { kind: 'choice'; verdict: 'many-good' | 'defend' | 'any-move' | 'dicey' | 'straightforward' | 'not-quietly' | 'both-captures'; side: Color; moves: string[] };
 
-interface ChoiceLine { evaluation: number; mate?: number | null; moves: readonly string[] }
-/** The choice judgement for the side to move on `fen`, off its MultiPV `lines` (best first). */
-export function choiceJudgement(fen: string, lines: readonly ChoiceLine[]): EngineJudgement | null {
-  let c: Chess;
-  try { c = new Chess(fen); } catch { return null; }
-  const side = c.turn();
-  const seen = new Set<string>();
-  const ls = lines.filter((l) => l.moves[0] && !seen.has(l.moves[0]) && (seen.add(l.moves[0]), true));
-  if (ls.length < 4 || ls.some((l) => l.mate != null)) return null;
-  const cps = ls.map((l) => seatCp(l, side)).sort((a, b) => b - a);
-  const sans = (n: number): string[] => ls.slice(0, n).map((l) => {
-    try { const d = new Chess(fen); return d.move({ from: l.moves[0].slice(0, 2), to: l.moves[0].slice(2, 4), promotion: l.moves[0][4] }).san; } catch { return ''; }
-  }).filter(Boolean);
-  const best = cps[0];
-  const king = (() => { for (const row of c.board()) for (const x of row) if (x && x.type === 'k' && x.color === side) return x.square; return null; })();
-  const queen = (() => { for (const row of c.board()) for (const x of row) if (x && x.type === 'q' && x.color !== side) return x.square; return null; })();
-  const dist = (a: Square, b: Square): number => Math.max(Math.abs(FILES.indexOf(a[0]) - FILES.indexOf(b[0])), Math.abs(+a[1] - +b[1]));
-  const near = cps.filter((x) => best - x <= 40).length;
-  if (king && queen && dist(king, queen) <= 3 && near >= 4 && cps[3] >= -100) return { kind: 'choice', verdict: 'defend', side, moves: sans(near) };
-  if (cps.length >= 5 && cps.every((x) => x >= 150) && best - cps[cps.length - 1] <= 250 && best < 500) {
-    const n = cps.length;
-    return { kind: 'choice', verdict: 'many-good', side, moves: sans(n) };
-  }
-  // both captures win: the two best moves are captures, both winning by three pawns or more and within 0.3 of
-  // each other, the third a pawn below them (Nd2 #139: "both recaptures are obviously winning")
-  {
-    const two = sans(2);
-    if (two.length === 2 && two.every((x) => x.includes('x')) && cps[1] >= 300 && best - cps[1] <= 30 && cps[2] <= best - 100) return { kind: 'choice', verdict: 'both-captures', side, moves: two };
-  }
-  // dicey: only one move keeps it close to level (the side a little worse or level, every other move a pawn worse)
-  if (best <= 20 && best >= -120 && cps[1] <= best - 100) return { kind: 'choice', verdict: 'dicey', side, moves: sans(1) };
-  // straightforward: the best move wins clearly and the rest do not
-  if (best >= 250 && cps[1] <= best - 200 && cps[1] < 150) return { kind: 'choice', verdict: 'straightforward', side, moves: sans(1) };
-  // not going quietly: the losing side's best three moves all strike (a check or a capture)
-  if (best <= -300) {
-    const top = sans(3);
-    if (top.length === 3 && top.every((x) => /[+x]/.test(x))) return { kind: 'choice', verdict: 'not-quietly', side, moves: top };
-  }
-  if (c.moveNumber() <= 15 && Math.abs(best) < 100 && cps.filter((x) => best - x <= 12).length >= 5) return { kind: 'choice', verdict: 'any-move', side, moves: sans(cps.filter((x) => best - x <= 12).length) };
-  return null;
-}
+// The choice read (how much the choice on a board matters, off its MultiPV)
+// is the decision-weight computer's: `evalWords.choiceWeightOf` (split out
+// 2026-12-09; one computer, one job).
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const FILES = 'abcdefgh';
