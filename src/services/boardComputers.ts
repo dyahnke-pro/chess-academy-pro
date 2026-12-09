@@ -377,7 +377,7 @@ import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefi
 import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab } from './evalWords';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
-import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
+import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { habitMoments, habitRoundFourSquares } from './habitMoments';
 import { renderHabitMoment } from './teachingSentence';
 import { renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget } from './teachingSentence';
@@ -7696,6 +7696,7 @@ export const BOARD_COMPUTERS = {
         const mine = j.passive.side === student;
         boardFact('judgement', 'pressure', 50, renderPassiveTurn({ mine, retreats: j.passive.retreats, back: j.passive.back, backTypes: j.passive.back.map(typeAt) }), j.passive.back, `passive:${j.passive.side}`, mine);
       }
+      if (j.ruined) boardFact('judgement', 'weakness', 48, renderRuinedStructure({ mine: j.ruined.side === student, doubled: j.ruined.doubled, isolated: j.ruined.isolated }, `${key}|ruined`), j.ruined.isolated, `ruined:${j.ruined.side}`, j.ruined.side === student);
       if (j.sound) moveFact('does', 'weakness', 48, renderSoundStructure({ mine: j.sound.side === student, pawn: j.sound.pawn, captured: j.sound.captured }, subject), [j.sound.pawn, j.sound.captured], `sound:${j.sound.captured}`);
       if (j.safe) {
         const mine = j.safe.side === student;

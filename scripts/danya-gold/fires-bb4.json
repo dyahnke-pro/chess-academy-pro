@@ -88,6 +88,17 @@
   "claim": "The pawn on f7 is part of the cover in front of their king on g8"
  },
  {
+  "video": "3XUh57mV8a8",
+  "id": "3XUh57mV8a8#98",
+  "idea": "Black's pawn structure is somewhat ruined here.",
+  "fen": "8/p1p2pk1/2pp3p/8/8/2P3P1/PP2KP2/8 b - - 0 26",
+  "san": "hxg3",
+  "readFen": "8/p1p2pk1/2pp3p/8/8/2P3b1/PP2KP1P/8 w - - 0 26",
+  "student": "b",
+  "computer": "boardJudgements",
+  "claim": "structure is ruined"
+ },
+ {
   "video": "AtNlFBWBWPw",
   "id": "AtNlFBWBWPw#50",
   "idea": "Ne2 develops the knight, though it is not the optimal square because it blocks the bishop.",

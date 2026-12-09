@@ -3975,6 +3975,19 @@ export function renderPassiveTurn(d: { mine: boolean; retreats: readonly string[
 }
 
 /** A capture of the pawn that offered tension, with no weak pawn left behind. */
+/** One side's pawns ruined: doubled and isolated pawns, the other side's whole. */
+export function renderRuinedStructure(d: { mine: boolean; doubled: readonly string[]; isolated: readonly string[] }, key: string): string {
+  const own = d.mine ? 'your' : 'their';
+  const parts = [
+    ...(d.doubled.length ? [`doubled ${andList(d.doubled.map((f) => `${f}-pawns`))}`] : []),
+    ...(d.isolated.length ? [`${d.isolated.length === 1 ? 'an isolated pawn' : 'isolated pawns'} on ${andList([...d.isolated])}`] : []),
+  ];
+  return rotateStem([
+    `${d.mine ? 'Your' : 'Their'} pawn structure is ruined: ${andList(parts)}, while ${d.mine ? 'theirs' : 'yours'} has no real weakness. In an ending every one of those pawns is a target.`,
+    `With the queens off, ${own} pawns are the problem: ${andList(parts)}. The structure is ruined, and ${d.mine ? 'theirs' : 'yours'} is whole.`,
+  ], stemKeyOf(key));
+}
+
 export function renderSoundStructure(d: { mine: boolean; pawn: string; captured: string }, subject: string): string {
   return `${subject} takes the pawn on ${d.captured} that hit ${sqOwner(d.mine)} pawn on ${d.pawn}. ${sqOwnerCap(d.mine)} pawns stay healthy, with nothing isolated, doubled or backward, so opening the position leaves no weak pawn of ${d.mine ? 'yours' : 'theirs'} to aim at.`;
 }
