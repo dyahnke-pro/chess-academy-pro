@@ -1215,5 +1215,38 @@
   "computer": "habitMoments",
   "claim": "Bd7 is one of the answers that hold, with Nbd7, while blocking with Qd7 costs about five pawns.",
   "video": "358seoKegqA"
+ },
+ {
+  "id": "358seoKegqA#181",
+  "round": "r4",
+  "idea": "Rf5 is a move he considers trying.",
+  "fen": "3r2k1/pp4p1/7p/4q3/2P1p1Q1/1P4PK/P6P/5R2 w - - 3 33",
+  "san": "Rf5",
+  "student": "w",
+  "computer": "engineJudgements",
+  "claim": "Rf4, Rf5, Qf4 and Qf5 all hold.",
+  "video": "358seoKegqA"
+ },
+ {
+  "id": "3XUh57mV8a8#74",
+  "round": "r4",
+  "idea": "Rae8 lets Black double rooks on e8 and keep control of the file.",
+  "fen": "r5k1/p1p2p2/2pp3p/2b5/4r3/6B1/PPP2P1P/R3R1K1 b - - 1 19",
+  "san": "Rae8",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Rae8 puts the rook on the open e-file.",
+  "video": "3XUh57mV8a8"
+ },
+ {
+  "id": "3XUh57mV8a8#161",
+  "round": "r4",
+  "idea": "e5 simply loses the pawn.",
+  "fen": "r1bq1rk1/p1pp1pp1/2p2n1p/2b3B1/4P3/2N5/PPP1BPPP/R2QK2R w KQ - 0 9",
+  "san": "e5",
+  "student": "b",
+  "computer": "pictureTarget",
+  "claim": "The target is the pawn on e5: six of your pieces and pawns can get at it, and only two of theirs can guard it.",
+  "video": "3XUh57mV8a8"
  }
 ]
