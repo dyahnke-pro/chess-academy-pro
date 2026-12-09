@@ -1057,5 +1057,55 @@
   "computer": "planIdeas",
   "claim": "a4, then a5 hits your queen on b6: a fair plan. The engine prefers Bf4, about half a pawn better.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "25w0mYsx_Lk",
+  "id": "25w0mYsx_Lk#58",
+  "round": "r4",
+  "idea": "Rf5 is a phenomenal move, and it brings the rooks into the game.",
+  "fen": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 w - - 2 18",
+  "status": "excluded",
+  "why": "Stockfish depth 18 on the board (mover's pov): Rf5 +1.60; best Rae1 +3.29, Bc2 +3.08, Bc4 +3.07. Rf5 is about 1.7 worse than the best, not phenomenal; our \"right idea, wrong order: first Bc2\" stands.",
+  "student": "w"
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#308",
+  "round": "r4",
+  "idea": "He says he is defending very well with Qd2.",
+  "fen": "3rbrk1/pp2q1p1/4p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 b - - 1 21",
+  "status": "excluded",
+  "why": "Stockfish depth 18 on the board (mover's pov): Qd2 -5.39; best Ne4 -1.17, Nd1 -1.36, Nd5 -1.57. Qd2 loses about four pawns more than Ne4; our blunder call stands.",
+  "student": "w"
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#351",
+  "round": "r4",
+  "idea": "b4 was an accurate defence, and he kept the draw.",
+  "fen": "4k3/1p4p1/7p/p1P1K3/6P1/1P1R4/1r6/8 b - - 7 48",
+  "status": "excluded",
+  "why": "Stockfish depth 18 on the board (mover's pov): b4 -3.85; best Rd3 -0.33, g5 -2.21, c6 -2.76. b4 is not the accurate defence on this board — Rd3 holds; our \"b4 fails\" stands.",
+  "student": "w"
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#283",
+  "round": "r4",
+  "idea": "The e6 move is obvious and very good.",
+  "fen": "rn1qkb1r/pp1bpppp/8/2pn4/2PP4/8/PP2BPPP/RNBQK1NR b KQkq - 0 6",
+  "status": "excluded",
+  "why": "Stockfish depth 18 on the board (mover's pov): e6 -4.42; best Nf6 -0.29, Nb6 -1.08, Nb4 -1.16. On this board …e6 loses about four pawns to …Nf6; our \"right idea, wrong order\" stands.",
+  "student": "w"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#175",
+  "round": "r5",
+  "idea": "The best move now is Rb2, winning material.",
+  "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+  "status": "excluded",
+  "why": "Stockfish depth 18 on the board (mover's pov): Rb2 -9.42; best f4 -5.64, Bxd4 -5.77, a5 -6.09. Rb2 is not the best move and wins nothing; it walks into …Nxf3+, as we say.",
+  "student": "b"
  }
 ]
