@@ -709,7 +709,7 @@ export type VerdictWord =
   | { kind: 'empty-threat'; san: string; target: string; answer: string };
 
 const GAME_DECIDED_CP = 500;
-const ENDING_DECIDED_CP = 250;
+const ENDING_DECIDED_CP = 200;
 const MARGINAL_CP = 40;
 const sanOf = (fen: string, uci: string | undefined): string | null => {
   if (!uci) return null;
@@ -739,7 +739,9 @@ export function verdictWords(fenBefore: string, san: string, before: readonly Ev
   {
     const loser = sideToMove(fenAfter);
     const vals = after.slice(0, 3).map((l) => seatCp(l, loser));
-    if (vals.length >= 2 && vals.every((v) => v <= -300) && vals[0] > -MATE_FOLD) {
+    // "Dire either way" (MMELgpZ4CeQ#109 at +1.75 to +2.6): every top answer
+    // leaves the side clearly worse, none holds.
+    if (vals.length >= 3 && vals.every((v) => v <= -DIRE_CP) && vals[0] > -MATE_FOLD) {
       const best = sanOf(fenAfter, after[0]?.moves[0]);
       if (best) out.push({ kind: 'dire', loser, bestSan: best, cp: vals[0] });
     }
@@ -779,4 +781,5 @@ export function verdictWords(fenBefore: string, san: string, before: readonly Ev
   return out;
 }
 const MATE_FOLD = 20_000;
+const DIRE_CP = 170;
 const sideToMove = (fen: string): Side => (fen.split(' ')[1] === 'b' ? 'b' : 'w');
