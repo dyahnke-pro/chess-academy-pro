@@ -7882,7 +7882,7 @@ export const BOARD_COMPUTERS = {
           : m.kind === 'open-centre' ? [m.king] : m.kind === 'king-walk' ? [m.king] : m.kind === 'assets' ? m.passers : m.kind === 'won-ending' ? m.passers : m.kind === 'defender-back' ? m.covers
           : m.kind === 'same-target' ? [m.target.square, ...m.took] : m.kind === 'their-next' ? m.attacked.map((u) => u.square) : m.kind === 'rim-for-centre' ? [m.rim.square, ...m.guards.map((u) => u.square)]
           : m.kind === 'key-issue' && m.threat ? [m.threat.by.square, m.threat.target.square] : m.kind === 'centre-piece' ? m.eyes : m.kind === 'save-or-play' ? [m.pawn] : m.kind === 'two-jobs' ? m.jobs.flatMap((j) => ('unit' in j ? [j.unit.square] : [])) : []);
-        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: m.kind === 'clock' ? [`habit:clock:${m.read.kind}`] : m.kind === 'check-answer' ? [`habit:check-answer:${m.bad ? 'weigh' : 'name'}`] : m.kind === 'think-budget' && m.band === 'won-many' ? [`habit:${m.kind}`, 'srr:any-move-fine'] : [`habit:${m.kind}`, ...(m.kind === 'centre-piece' ? [`centre-square:${m.square}`] : [])] });
+        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: m.kind === 'clock' ? [`habit:clock:${m.read.kind}`] : m.kind === 'check-answer' ? [`habit:check-answer:${m.bad ? 'weigh' : 'name'}`] : m.kind === 'think-budget' && m.band === 'won-many' ? [`habit:${m.kind}`, 'srr:any-move-fine'] : [`habit:${m.kind}`, ...(m.kind === 'centre-piece' ? [`centre-square:${m.square}`] : []), ...(m.kind === 'calm-threat' ? ['habit:calm-threat:begins'] : [])] });
         // The board's decision read names the moves weighed: equal ones, or the
         // runner-up a gap below the only move.
         if (f) out.push(m.kind === 'think-budget' ? { ...f, candidateWhy: m.band === 'only' ? 'close' : 'equal' } : f);
@@ -9036,7 +9036,9 @@ export const BOARD_COMPUTERS = {
         const squares = lessonSquares(l);
         const key = `situation:${l.id}:${squares.join('')}`;
         const seat = 'leader' in l ? l.leader : 'owner' in l ? l.owner : 'attacker' in l ? l.attacker : 'pinnerSide' in l ? (l.pinnerSide === 'w' ? 'b' : 'w') : student;
-        out.push(fact({ key, claims: [key, `situation:${l.id}`], text, proof: squaresProof(text, squares) ?? NO_PROOF.method, squares: [...squares], stakes: null,
+        // lessons-none-r7: a principle lesson names the event that made it live (broken / kept / begins / stands).
+        const event = 'event' in l ? [`situation:${l.id}:${l.event}`] : [];
+        out.push(fact({ key, claims: [key, `situation:${l.id}`, ...event], text, proof: squaresProof(text, squares) ?? NO_PROOF.method, squares: [...squares], stakes: null,
           seat: seat === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after }));
       }
       return out.length ? out : null;
