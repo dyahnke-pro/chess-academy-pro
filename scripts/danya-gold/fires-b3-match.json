@@ -589,5 +589,18 @@
   "computer": "tryLines",
   "claim": "If …Bxf6 Nd6+ …Kd8 Rxf6, taking back with …Nxf6 walks into Nf7, mate.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "2Mys0GRUgM4",
+  "id": "2Mys0GRUgM4#88",
+  "round": "r1",
+  "idea": "Take on g6, opening the king; then Qf5 or checks on f7/h7",
+  "fen": "1r4k1/7p/2q3p1/4PP2/p1Pp4/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 31",
+  "readFen": "1r4k1/7p/2q3p1/4P3/p1Pp1P2/Pr1Bb3/KPQ1N1P1/1R5R w - - 1 31",
+  "san": "f5",
+  "student": "w",
+  "computer": "pawnBreak",
+  "claim": "A pawn break: f5 attacks their pawn on g6. If they take, it opens the f-file for your rooks, toward their king. The pawn on g6 is part of the cover in front of their king on g8. Should you take on g6, they take back with the h-pawn.",
+  "note": "said (spokenOn) on its own board"
  }
 ]
