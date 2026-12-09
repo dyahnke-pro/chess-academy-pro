@@ -697,7 +697,7 @@ export type VerdictWord =
   | { kind: 'recaptures'; played: string; other: string; square: string; bothWin: boolean }
   | { kind: 'empty-threat'; san: string; target: string; answer: string };
 
-const DECIDED_CP = 500;
+const GAME_DECIDED_CP = 500;
 const ENDING_DECIDED_CP = 250;
 const MARGINAL_CP = 40;
 const sanOf = (fen: string, uci: string | undefined): string | null => {
@@ -715,7 +715,7 @@ export function verdictWords(fenBefore: string, san: string, before: readonly Ev
   // DECIDED: a big edge carried by material, or two pawns in an ending.
   if (st && st.favours && !st.mate) {
     const a = Math.abs(st.cp);
-    if ((a >= DECIDED_CP && st.materialEdge >= 2) || (st.endgame && a >= ENDING_DECIDED_CP && st.materialEdge >= 2)) {
+    if ((a >= GAME_DECIDED_CP && st.materialEdge >= 2) || (st.endgame && a >= ENDING_DECIDED_CP && st.materialEdge >= 2)) {
       // Easy: the winning side, when on move, keeps it with several moves.
       const toMove = sideToMove(fenAfter);
       const keep = toMove === st.favours ? after.filter((l) => seatCp(l, st.favours as Side) >= Math.max(ENDING_DECIDED_CP, a - 150)).length : 0;
