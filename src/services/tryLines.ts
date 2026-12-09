@@ -18,6 +18,7 @@
 // Data only: `teachingSentence.renderTryLine` writes the sentence. Pure:
 // chess.js and the engine reads handed in (no engine call).
 import { safeSquaresOf as sharedSafeSquares } from './trappedPiece';
+import { sideMaterial } from './pieceValues';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { seatCp, wcGap } from './winChance';
 import { legalSeeGainFor } from './positionReadingService';
@@ -1350,8 +1351,9 @@ function runEndsUpRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 }
 
 /** Material a side has on the board (pawn = 1). */
+/** One side's material: the one count (`pieceValues.sideMaterial`). */
 function materialOf(b: Chess, side: Color): number {
-  return units(b, side).reduce((n, x) => n + V[x.piece], 0);
+  return sideMaterial(b.fen(), side);
 }
 /** THE COMPARISON COMPUTER: two candidate moves on one board, both read by the
  *  engine, the better named and the concrete reason from the two lines. */
