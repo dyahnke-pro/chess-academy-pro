@@ -117,7 +117,11 @@ export function moveOrder(
 
   const vX = valueFor(xLine, mover);
   const vY = valueFor(yFirst, mover);
-  if (vX === null || vY === null || vX - vY < ORDER_COST_CP) return null;
+  // Any worse eval is a difference (work-b29, the coordinator: "the other
+  // order must cost a pawn" is a WHEN decision, left to FIRING and the fit;
+  // the cost rides as the fact's stakes). ORDER_COST_CP stays the old bar.
+  if (vX === null || vY === null || vX - vY <= 0) return null;
+  void ORDER_COST_CP;
 
   const rUci = yFirst.moves?.[0];
   if (!rUci) return null;
@@ -188,7 +192,13 @@ export function moveOrder(
       else if (names.length === 1) cost = `which hits ${names[0]}`;
     } catch { /* nothing named, nothing said */ }
   }
-  if (!cost) return null;
+  // Nothing on the board: the engine's difference itself, in pawns.
+  let evalOnly = false;
+  if (!cost) {
+    evalOnly = true;
+    const gap = vX - vY;
+    cost = gap >= MATE / 2 ? 'and it would have let the mate slip' : gap < 40 ? 'and the engine rates it a little worse' : gap < 80 ? 'and the engine rates it about half a pawn worse' : gap < 150 ? 'and the engine rates it about a pawn worse' : `and the engine rates it about ${Math.round(gap / 100)} pawns worse`;
+  }
 
   const dot = (san: string, side: 'w' | 'b'): string => (side === 'b' ? `…${san}` : san);
   const X = dot(x.san, mover); const Y = dot(y.san, mover); const R = dot(r.san, opp);
@@ -197,7 +207,7 @@ export function moveOrder(
   // Held: ONE sentence with its reason — the follow-up by its piece, the cost
   // without the square it lands on (the square would name the move). The
   // two-sentence stem lost its reason sentence on the live board.
-  const heldCost = mates ? 'would have run into mate' : drops && r.captured ? `${DROPPED} your ${NAME[r.captured] ?? 'piece'}` : tempoOnly ? 'would have handed them a move with gain of time' : 'would have cost material';
+  const heldCost = mates ? 'would have run into mate' : drops && r.captured ? `${DROPPED} your ${NAME[r.captured] ?? 'piece'}` : evalOnly ? 'would have been worse' : tempoOnly ? 'would have handed them a move with gain of time' : 'would have cost material';
   const text = held
     ? `${X} first, and the order matters: moving your ${NAME[y.piece] ?? 'piece'} straight away ${heldCost}.`
     : seat === 'student'
