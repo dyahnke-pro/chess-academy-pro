@@ -6260,6 +6260,15 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `${first} before ${then}: the other way round, ${guard} takes back with ${answer} and ${gain}.`,
       ], k);
     }
+    case 'kick-route': {
+      // QVw8 #200/#201: the kick sends the knight down its road toward the kicker's king.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const reach = orList([...l.reaches]);
+      return rotateStem([
+        `${mv(l.owner, l.pawn)} kicks ${poss(foe)} knight on ${l.knight}, and that helps it reach ${l.via}. From ${l.via} the knight gets access to ${reach}, close to ${poss(l.owner)} king on ${l.king}.`,
+        `${Poss(foe)} knight on ${l.knight} is kicked by ${mv(l.owner, l.pawn)} and heads for ${l.via}: from there it gets access to ${reach}, near ${poss(l.owner)} king on ${l.king}.`,
+      ], k);
+    }
     case 'unmask-bishop': {
       // OMpu #90, OE2p #185: the pawn push that opens the bishop onto the squares around their king.
       const foe = l.owner === 'w' ? 'b' : 'w';

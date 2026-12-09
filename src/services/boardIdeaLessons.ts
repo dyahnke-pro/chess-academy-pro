@@ -46,6 +46,7 @@ export type BoardIdeaLesson =
    *  take back and win material; with the guard taken first, the recapture is safe. Played (the move took the
    *  guard first) or available (the side to move has that order in front of it). */
   | { id: 'unmask-bishop'; event: 'played' | 'available' | 'when-free'; owner: Color; pawn: Square; push: Square; bishop: Square; sees: Square[]; king: Square; blocker: IdeaPiece | null }
+  | { id: 'kick-route'; event: 'played'; owner: Color; pawn: Square; knight: Square; via: Square; reaches: Square[]; king: Square }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
   | { id: 'stop-push'; event: 'played'; owner: Color; pawn: Square; stops: string; enemy: Square; target: Square; threatened: IdeaPiece };
@@ -446,6 +447,39 @@ function unmaskBishopLesson(fenBefore: string, san: string, c: Chess): BoardIdea
   return unmaskBishopFor(c, c.turn()) ?? unmaskBishopFor(c, other(c.turn()));
 }
 
+// ── kick-route ──
+
+const KNIGHT_STEPS = [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]] as const;
+const knightFrom = (s: string): Square[] => KNIGHT_STEPS.flatMap(([df, dr]) => { const t = sqAt(fileOf(s) + df, rankOf(s) + dr); return t ? [t] : []; });
+const dist = (a: string, b: string): number => Math.max(Math.abs(fileOf(a) - fileOf(b)), Math.abs(rankOf(a) - rankOf(b)));
+
+/** QVw8 #200/#201: a pawn push kicks a knight; its road from there — the retreat square from which it reaches
+ *  squares next door to the kicker's king (within two), safe from the kicker's pawns. Said as what the kick
+ *  sends the knight toward, so the kicker sees the road coming. */
+function kickRouteLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
+  const m = new Chess(fenBefore).move(san);
+  if (!m || m.piece !== 'p' || m.captured) return null;
+  const owner = m.color; const foe = other(owner);
+  const king = kingAt(c, owner);
+  if (!king) return null;
+  const hit = [fileOf(m.to) - 1, fileOf(m.to) + 1].map((f) => sqAt(f, rankOf(m.to) + fwd(owner))).filter((s): s is Square => !!s)
+    .find((s) => { const p = c.get(s); return !!p && p.type === 'n' && p.color === foe; });
+  if (!hit) return null;
+  const pawnHits = (b: Chess, s: Square): boolean => b.attackers(s, owner).some((q) => b.get(q)?.type === 'p');
+  const x = c.turn() === foe ? c : asSide(c.fen(), foe);
+  if (!x) return null;
+  let best: { via: Square; reaches: Square[] } | null = null;
+  for (const r of x.moves({ verbose: true })) {
+    if (r.from !== hit || r.captured) continue;
+    const d = new Chess(x.fen()); d.move(r.san);
+    if (pawnHits(d, r.to as Square) || legalSeeGainFor(d.fen(), r.to as Square, owner) > 0) continue;
+    const reaches = knightFrom(r.to).filter((t) => t !== hit && dist(t, king) <= 2 && !pawnHits(d, t) && (!d.get(t) || d.get(t)!.color === owner));
+    if (reaches.length && (!best || reaches.length > best.reaches.length)) best = { via: r.to as Square, reaches };
+  }
+  if (!best) return null;
+  return { id: 'kick-route', event: 'played', owner, pawn: m.to as Square, knight: hit, via: best.via, reaches: best.reaches, king };
+}
+
 /** Every board-idea lesson the board after `san` teaches. */
 export function boardIdeaLessons(fenBefore: string, san: string, c: Chess): BoardIdeaLesson[] {
   const out: BoardIdeaLesson[] = [];
@@ -458,6 +492,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess): Boar
   add(guard(() => stopPushLesson(fenBefore, san, c)));
   add(guard(() => guardFirstLesson(fenBefore, san, c)));
   add(guard(() => unmaskBishopLesson(fenBefore, san, c)));
+  add(guard(() => kickRouteLesson(fenBefore, san, c)));
   return out;
 }
 
@@ -470,6 +505,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'h-pawn-sac': return [l.pawn, l.guard, l.bishop, l.queen, l.king, ...l.via, ...l.cover.map((p) => p.piece.square)];
     case 'stop-push': return [l.pawn, l.target, l.enemy, l.threatened.square];
     case 'guard-first': return [l.guard.square, l.square];
+    case 'kick-route': return [l.pawn, l.knight, l.via, ...l.reaches, l.king];
     case 'unmask-bishop': return [l.bishop, l.pawn, l.push, ...l.sees, ...(l.blocker ? [l.blocker.square] : [])];
   }
 }
