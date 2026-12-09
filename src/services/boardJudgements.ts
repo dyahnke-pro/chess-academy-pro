@@ -604,7 +604,9 @@ export function fianchettoNoVeto(fenBefore: string, san: string, line: AnalysisL
       if (s && p.after.get(s)) blockers.push(s);
     }
     const guards = p.after.attackers(to, mover).sort();
-    return { side: mover, pawn: to, bishop, guards, blockers };
+    // said as "their own" pieces in the way: only when every blocker is theirs
+    const own = blockers.every((x) => p.after.get(x)?.color === them);
+    return { side: mover, pawn: to, bishop, guards, blockers: own ? blockers : [] };
   }
   return null;
 }
