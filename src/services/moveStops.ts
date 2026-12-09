@@ -53,15 +53,26 @@ function winningChecks(fen: string, me: Color): WinningCheck[] {
     b.move(m);
     let hit: WinningCheck['hit'] | null = null;
     if (legalSeeGainFor(b.fen(), m.to, me) <= 0) {
-      const again = sideToMoveAs(b.fen(), them);
-      if (again) {
-        try {
-          for (const x of new Chess(again).moves({ square: m.to, verbose: true })) {
+      // Every answer to the check leaves the checking piece a capture that
+      // wins (a fork of the king and a unit): read over the real replies — a
+      // board with them to move again while in check is no legal position
+      // (Nd2NeAbF3k8#232: …Qe3+ forks the king and the e5 pawn).
+      const replies = b.moves({ verbose: true });
+      let all = replies.length > 0;
+      for (const r of replies) {
+        b.move(r);
+        let got: WinningCheck['hit'] | null = null;
+        if (r.to !== m.to) {
+          for (const x of b.moves({ square: m.to, verbose: true })) {
             if (!x.captured || x.captured === 'k') continue;
-            if (legalSeeGainFor(b.fen(), x.to, them) > 0) { hit = { square: x.to, piece: x.captured }; break; }
+            if (legalSeeGainFor(b.fen(), x.to, them) > 0) { got = { square: x.to, piece: x.captured }; break; }
           }
-        } catch { /* no board with them to move again: no second hit */ }
+        }
+        b.undo();
+        if (!got) { all = false; break; }
+        hit ??= got;
       }
+      if (!all) hit = null;
     }
     b.undo();
     if (hit) out.push({ san: m.san, from: m.from, to: m.to, hit });
