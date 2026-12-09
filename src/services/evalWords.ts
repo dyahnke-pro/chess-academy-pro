@@ -299,6 +299,28 @@ function natureOf(fen: string, m: { from: string; to: string; piece: string; col
   return null;
 }
 
+/** The mover's piece on `sq` (not a pawn or king) has no legal move — pinned
+ *  or boxed in — and a pawn of theirs can step to hit it from a square no
+ *  piece of the mover takes for free. */
+function frozenUnderPawn(fenAfter: string, sq: Square, mover: Side): boolean {
+  const parts = fenAfter.split(' ');
+  const mine = new Chess([parts[0], mover, parts[2], '-', parts[4], parts[5]].join(' '));
+  const unit = mine.get(sq);
+  if (!unit || unit.color !== mover || unit.type === 'p' || unit.type === 'k') return false;
+  if (mine.moves({ square: sq }).length > 0) return false;
+  let theirs: Chess;
+  try { theirs = new Chess(fenAfter); } catch { return false; }
+  if (theirs.turn() === mover) return false;
+  for (const m of theirs.moves({ verbose: true })) {
+    if (m.piece !== 'p' || m.captured) continue;
+    const b = new Chess(theirs.fen());
+    b.move(m);
+    if (!b.attackers(sq, b.turn() === 'w' ? 'b' : 'w').includes(m.to as Square)) continue;
+    if (b.attackers(m.to as Square, mover).length === 0 || b.attackers(m.to as Square, m.color).length > 0) return true;
+  }
+  return false;
+}
+
 /**
  * The verdict on `san` played at `fenBefore`. `before` is the board's own read
  * (best first, MultiPV), `after` the read of the board the move made. Null
@@ -352,7 +374,14 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
   if (drop >= INACCURACY_ES && !sameBand) return { ...base, grade: 'inaccuracy', nature: null, turning: turned };
   // A master move here is the masters' choice, not a practical one the engine
   // beats (bc8: 1.c4 "half a pawn" worse than 1.e4 off a shallow read).
-  if (!isBest && bestSan && sameBand && drop >= SAME_CHOICE_ES && cost >= PRACTICAL_FLOOR_CP && !(cost < 100 && respectedMasterMove(fenBefore, move.san))) return { ...base, grade: 'practical', nature: null };
+  // A piece the move left frozen where a pawn hits it next is lost, whatever a
+  // shallow read prices: never "a good practical move" (OMpuTbOzyoc#223:
+  // …Nc6 into Qa4's pin, d5 wins it — +4.4 against …Nbd7's +2.4 at depth 20).
+  if (!isBest && bestSan && sameBand && drop >= SAME_CHOICE_ES && cost >= PRACTICAL_FLOOR_CP && !(cost < 100 && respectedMasterMove(fenBefore, move.san))) {
+    // The read's price is the shallow one, so no grade is said: the tactic
+    // computers say the piece is lost.
+    return frozenUnderPawn(fenAfter, move.to as Square, mover) ? null : { ...base, grade: 'practical', nature: null };
+  }
 
   // A capture that holds, beside the other capture on the same square that
   // was a touch better (his "in hindsight the other recapture").
