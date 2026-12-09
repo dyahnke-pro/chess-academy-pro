@@ -6277,7 +6277,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       return rotateStem([
         `${pc[0].toUpperCase()}${pc.slice(1)} can uncover check from the ${PIECE_WORD[l.checker.piece]} on ${l.checker.square} in ${countWord(l.moves.length)} ways: ${list}. Before playing a discovered check, look at every one of them.`,
         `There are ${countWord(l.moves.length)} discovered checks here (${list}), each moving ${pc} out of the line of the ${PIECE_WORD[l.checker.piece]} on ${l.checker.square}. List them all before choosing one.`,
-      ], k) + (l.queenAway ? ` They look alarming, but none of them wins a piece or hits ${l.owner === student ? 'their' : 'your'} queen on ${l.queenAway}: the queen only needs to be far enough away.` : '');
+      ], k) + (l.tail ? ` ${l.owner === student ? 'Their' : 'Your'} ${l.tail} hits the ${PIECE_WORD[l.checker.piece]} on ${l.checker.square}, the tail of the discovery: every one of those checks needs that ${PIECE_WORD[l.checker.piece]}.` : '') + (l.queenAway ? ` They look alarming, but none of them wins a piece or hits ${l.owner === student ? 'their' : 'your'} queen on ${l.queenAway}: the queen only needs to be far enough away.` : '');
     }
     case 'mate-square': {
       // Lkxw #157: the pawn guarded only by the king is the target; the queen squares that threaten mate on it.

@@ -27,13 +27,12 @@
     "id": "-FRuDd_oXz4#178",
     "idea": "The key move is a3, hitting the tail of the discovery.",
     "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
-    "san": "Rxe2",
+    "san": "a3",
     "student": "w",
-    "computer": "tryLines",
-    "claim": "-",
-    "readFen": "5R2/p1p5/3pR2p/2pP2k1/8/8/4rPK1/8 w - - 6 43",
-    "status": "board-doubt",
-    "why": "off-board: the moves it names (a3) play neither from the gold board (5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43) nor from its bank board (5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43), the board before it or one reply on (python-chess, nameCheck off-board); his analysis board for this idea is not in the record, so no computer can be built against it until the board session reads it."
+    "computer": "situationLesson",
+    "claim": "hits the bishop on b4, the tail of the discovery",
+    "readFen": "r1bqkr2/pppp1pQp/2n5/4N3/1b1P4/2n5/PPP2PPP/R1B1KB1R w KQq - 1 8",
+    "note": "Re-boarded (danya-work-reboarded): Four Knights 4.d4 Bb4 line off game ply 8 (5.Nxe5 Nxe4 6.Qg4 Nxc3), boards in the bench reads tree: a3 hits the b4 bishop, the tail of the c3-knight discovery; d12 a3 +0.21 top"
   },
   {
     "video": "-FRuDd_oXz4",
@@ -92,12 +91,12 @@
     "id": "-FRuDd_oXz4#196",
     "idea": "Black's main move is Qe7, answered by Qd3 to defend the position.",
     "fen": "r1b1k2r/ppppqppp/2n2n2/4N3/1b1PP3/2NQ4/PPP2PPP/R1B1KB1R b KQkq - 2 6",
-    "san": "Nxe5",
+    "san": "Qe7",
     "student": "w",
-    "computer": "planIdeas",
-    "claim": "-",
-    "status": "board-doubt",
-    "why": "off-board: the moves it names (Qe7, Qd3) play neither from the gold board (r1b1k2r/ppppqppp/2n2n2/4N3/1b1PP3/2NQ4/PPP2PPP/R1B1KB1R b KQkq - 2 6) nor from its bank board (5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43), the board before it or one reply on (python-chess, nameCheck off-board); his analysis board for this idea is not in the record, so no computer can be built against it until the board session reads it."
+    "computer": "openingTheoryFacts",
+    "claim": "The usual reply is Qd3. It adds a second guard to your knight on c3",
+    "readFen": "r1bqk2r/pppp1ppp/2n2n2/4N3/1b1PP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5",
+    "note": "Re-boarded (danya-work-reboarded): game ply 8 with 5.Nxe5: ...Qe7 then Qd3 reaches the gold board exactly"
   },
   {
     "video": "-FRuDd_oXz4",
