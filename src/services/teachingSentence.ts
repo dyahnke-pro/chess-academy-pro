@@ -5082,6 +5082,20 @@ export function renderKingTakesBack(v: { mine: boolean; square: string; line: st
     ], stemKeyOf(`king-takes-back|${v.square}|${v.line}|theirs`));
 }
 
+/** THE GUARD OF AN ENTRY SQUARE (`entryGuard`). `mine`: the rook or queen
+ *  waiting to come in is the student's. Pieces as words, the move marked. */
+export function renderEntryGuard(v: { mine: boolean; guard: string; guardSq: string; piece: string; to: string; san: string; target: string; targetSq: string }): string {
+  return v.mine
+    ? rotateStem([
+      `Their ${v.guard} on ${v.guardSq} is all that keeps your ${v.piece} off ${v.to}: once it moves, ${v.san} hits their ${v.target} on ${v.targetSq}.`,
+      `Watch their ${v.guard} on ${v.guardSq}: it alone guards ${v.to}. The moment it leaves, ${v.san} comes in against their ${v.target} on ${v.targetSq}.`,
+    ], stemKeyOf(`entry-guard|${v.guardSq}|${v.to}`))
+    : rotateStem([
+      `Your ${v.guard} on ${v.guardSq} is all that keeps their ${v.piece} off ${v.to}: if it moves, ${v.san} hits your ${v.target} on ${v.targetSq}.`,
+      `Keep your ${v.guard} on ${v.guardSq} where it is: it alone guards ${v.to}, and once it leaves, ${v.san} comes in against your ${v.target} on ${v.targetSq}.`,
+    ], stemKeyOf(`entry-guard|${v.guardSq}|${v.to}|theirs`));
+}
+
 /** THE QUEEN TRADE AND THE EXPOSED KING (`keepQueens`). `mine`: the exposed
  *  king is the student's. `trade`: the trading move, marked, or null when it
  *  may not be named. */

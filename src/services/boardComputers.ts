@@ -220,6 +220,7 @@ import { queenMeetsQueen } from './queenMeetsQueen';
 import { mutualTie } from './mutualTie';
 import { pushStopped } from './pushStopped';
 import { keepQueens, kingTakesBack } from './keepQueens';
+import { entryGuard } from './entryGuard';
 import { keepTheBishop } from './keepTheBishop';
 import { knightVsKnight } from './knightVsKnight';
 import { complexMoot } from './complexMoot';
@@ -230,7 +231,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
@@ -3973,6 +3974,21 @@ export const BOARD_COMPUTERS = {
             squares: [g.target.square, g.guard.square, g.slider.square, g.blocker], stakes: null,
             seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
         }
+      }
+      // The guard of an entry square (his "if the knight moves away, Rg4
+      // becomes possible"): both seats, the side to move first.
+      const toMove = fen.split(' ')[1] as Color;
+      for (const side of [toMove, toMove === 'w' ? 'b' : 'w'] as Color[]) {
+        const eg = entryGuard(fen, side);
+        if (!eg) continue;
+        const mine = side === student;
+        const san = side === 'b' ? `…${eg.san}` : eg.san;
+        const text = renderEntryGuard({ mine, guard: PIECE_NAMES[eg.guard.piece], guardSq: eg.guard.square, piece: PIECE_NAMES[eg.piece], to: eg.to, san,
+          target: PIECE_NAMES[eg.target.piece], targetSq: eg.target.square });
+        const key = `entry-guard:${eg.guard.square}:${eg.to}`;
+        out.push(fact({ key, claims: [key, `one-guard:${eg.to}`], text, proof: squaresProof(text, [eg.guard.square, eg.to, eg.target.square]) ?? NO_PROOF.description,
+          squares: [eg.guard.square, eg.from, eg.to, eg.target.square], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
       }
       return out.length ? out : null;
     }),

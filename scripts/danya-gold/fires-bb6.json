@@ -1035,5 +1035,79 @@
   "student": "w",
   "computer": "planIdeas",
   "claim": "A balanced structure: you have the queenside majority (three against two), they have the central one (five against four)."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#195",
+  "idea": "After dxe5, fxe5 follows.",
+  "fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+  "san": "Nc6",
+  "readFen": "rnbqkb1r/ppp1pppp/1n6/4P3/2PP4/8/PP4PP/RNBQKBNR b KQkq - 0 6",
+  "student": "w",
+  "computer": "-",
+  "claim": "-",
+  "status": "excluded",
+  "why": "About …dxe5 and fxe5, both played before the only pair: on the read board Black has no d-pawn, White's f-pawn has already taken on e5 (the pawns stand on c4, d4, e5), and the read is Black's …Nc6."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#200",
+  "idea": "Be3 is possible, and he does not think it loses.",
+  "fen": "r2qkb1r/ppp1pppp/1nn5/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R w KQkq - 5 9",
+  "san": "Nbd2",
+  "readFen": "r2qkb1r/ppp1pppp/1nn5/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R w KQkq - 5 9",
+  "student": "w",
+  "computer": "-",
+  "claim": "-",
+  "status": "excluded",
+  "why": "About Be3, played before the only pair: White's bishop already stands on e3 on the read board, and the read is White's Nbd2."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#204",
+  "idea": "White can play Be3 first instead.",
+  "fen": "r2qkb1r/ppp1pppp/1nn5/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R w KQkq - 5 9",
+  "san": "Nbd2",
+  "readFen": "r2qkb1r/ppp1pppp/1nn5/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R w KQkq - 5 9",
+  "student": "w",
+  "computer": "-",
+  "claim": "-",
+  "status": "excluded",
+  "why": "About Be3, played before the only pair: White's bishop already stands on e3 on the read board, and the read is White's Nbd2."
+ },
+ {
+  "video": "Nd2NeAbF3k8",
+  "id": "Nd2NeAbF3k8#211",
+  "idea": "Both sides are about to castle.",
+  "fen": "r2qkb1r/ppp2ppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP4PP/R2QKB1R b KQkq - 1 9",
+  "san": "Nf3",
+  "readFen": "r2qkb1r/ppp2ppp/1nn1p3/4Pb2/2PP4/2N1B3/PP4PP/R2QKBNR w KQkq - 0 9",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Be7 clears the way, so they can castle next."
+ },
+ {
+  "video": "Lkxw7bVvnHs",
+  "id": "Lkxw7bVvnHs#144",
+  "idea": "There is no discovered attack or check, because the queen can take the knight.",
+  "fen": "r2q1r2/ppp3pk/4R2p/5p2/3n3P/8/PPP2P1P/R1BQ2K1 w - - 0 16",
+  "san": "Qxd4",
+  "readFen": "r2q1r2/ppp3pk/4R2p/5p2/3n3P/8/PPP2P1P/R1BQ2K1 w - - 0 16",
+  "student": "b",
+  "computer": "-",
+  "claim": "-",
+  "status": "excluded",
+  "why": "Engine (depth 16) on the board after …Nxd4: the queen cannot take the knight — Qxd4 is met by …Qxd4 down the open d-file and loses the queen for a knight (not in the top five; Bg5 −1.47, Re3 −2.77, Re1 −2.91, White-positive). The discovery on the d-file is real, so his claim is refuted here."
+ },
+ {
+  "video": "MMELgpZ4CeQ",
+  "id": "MMELgpZ4CeQ#228",
+  "idea": "If the black knight moves away, Rg4 becomes possible.",
+  "fen": "r1bqk2r/1p1n1pb1/2p2n1p/p3p2P/4P2R/2N1B3/PPPQ2P1/2KR1BN1 b kq - 3 14",
+  "san": "Qe7",
+  "readFen": "r1bqk2r/1p1n1pb1/2p2n1p/p3p2P/4P2R/2N1B3/PPPQ2P1/2KR1BN1 b kq - 3 14",
+  "student": "w",
+  "computer": "guardRemovalConcept",
+  "claim": "Their knight on f6 is all that keeps your rook off g4: once it moves, Rg4 hits their bishop on g7."
  }
 ]
