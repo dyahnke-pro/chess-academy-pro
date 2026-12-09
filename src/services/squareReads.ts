@@ -189,6 +189,9 @@ export function squareSatOn(fen: string, side: Color): SquareSatOnRead | null {
     const now = knightRoom(b, home, side);
     if (now.length > 2) continue;
     for (const t of knightHops(home)) {
+      // The b-knight's d-square (…Bd7 before …Nbd7): the classic one. A
+      // g-knight with its bishop on e2 still has f3, its own square.
+      if (t[0] !== 'd') continue;
       const p = b.get(t);
       if (!p || p.color !== side || p.type !== 'b' || pawnGuards(b, t, other(side)).length > 0) continue;
       return { side, knight: home, square: t, bishop: t, left: now.sort() };
