@@ -50,3 +50,5 @@ Tick a line when it's done; never delete one.
 - [ ] Container restarts: every long run is resumable; if restarts get costly, move grading to David's Mac or a
       GitHub Actions job.
 - [ ] Never 3 builders + grading + a fires check at once (OOM kills).
+
+- PRIORITY (David 2026-12-09 9:47): move order first. Explaining why one move order beats another (X before Y, and what the other order allows) is the most important gap. Build it as one general move-order computer: try the swapped order on the board and with the engine, and say what it allows. Judgement words ("strong", "not dangerous") are minor and come last.
