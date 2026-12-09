@@ -160,7 +160,11 @@ export type TryClaim =
   /** THE TRAPPED PIECE (general): on a board of the line, a piece in the other half with no safe square
    *  (every move of it lost by the exchange count), and a move of the other side (`win`) that hits it and wins
    *  it, every escape still lost (QVw8 #153: "after Bxb3 the knight is trapped"). */
-  | { kind: 'trapped'; unit: TryUnit; win: string };
+  | { kind: 'trapped'; unit: TryUnit; win: string }
+  /** The try puts a piece on a square an enemy bishop, rook or queen guards from a distance, the line opens with
+   *  that guard taking it, and the line comes out worse for the mover: the guard is named (OMpu #144: "the
+   *  bishop on b7 guards that square"). */
+  | { kind: 'guarded-square'; square: Square; guard: TryUnit; take: string };
 
 export interface TryLine {
   /** The try as a player names it ("…exd4"). */
@@ -1177,6 +1181,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'blocks-line': return [c.slider.square, c.toward];
     case 'keeps-lead': return c.squares;
     case 'trapped': return [c.unit.square];
+    case 'guarded-square': return [c.square, c.guard.square];
     case 'compare': return c.mode === 'max-back' && c.lost ? [c.lost.square] : [];
     default: return [];
   }
@@ -1245,6 +1250,17 @@ function trappedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
     if (t) return { claim: { kind: 'trapped', unit: t.unit, win: t.win }, at: i - 1 };
   }
   return null;
+}
+
+/** The try's piece lands on a square a distant enemy slider guards, which takes it at once, and the line loses. */
+function guardedSquareRead(w: LineWalk, read: WeighRead, best: WeighRead): { claim: TryClaim; at: number } | null {
+  const a = w.moves[0]; const t = w.moves[1];
+  if (!a || !t || a.captured || a.piece === 'p' || a.piece === 'k' || t.to !== a.to) return null;
+  if (!'bqr'.includes(t.piece) || t.piece === a.piece) return null;
+  const dist = Math.max(Math.abs(FILES.indexOf(t.from[0]) - FILES.indexOf(t.to[0])), Math.abs(+t.from[1] - +t.to[1]));
+  if (dist < 2) return null;
+  if (seatCp(best, a.color) - seatCp(read, a.color) < 100) return null;
+  return { claim: { kind: 'guarded-square', square: a.to as Square, guard: { piece: t.piece, square: t.from as Square, color: t.color }, take: dotted(t.san, t.color) }, at: 1 };
 }
 
 /** Material a side has on the board (pawn = 1). */
@@ -1401,7 +1417,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), trappedRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), trappedRead(w), guardedSquareRead(w, read, best)].filter((x): x is { claim: TryClaim; at: number } => !!x);
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);
     const rl = lineFacts.find((f) => f.claim.kind === 'recapture-loses');

@@ -3967,6 +3967,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       return closeSentence(parts.join(', '));
     }
     case 'frees-queen': return `${t.name} clears the way for ${t.mover === student ? 'your' : 'their'} queen on ${c.queen} to swing over to ${c.to}, toward ${t.mover === student ? 'their' : 'your'} king.`;
+    case 'guarded-square': return rotateStem([
+      `${t.name} does not quite work, because ${tryUnit(c.guard, student)} guards ${c.square}: ${c.take} takes it at once.`,
+      `The trouble with ${t.name} is that ${tryUnit(c.guard, student)} guards ${c.square}, so ${c.take} comes at once and the idea does not quite work.`,
+    ], stem);
     case 'trapped': return rotateStem([
       `${lead}, ${tryUnit(c.unit, student)} is trapped: it has no safe square, and ${c.win} wins it.`,
       `${lead}, ${tryUnit(c.unit, student)} has no way out: every square it can go to loses it, and ${c.win} comes to take it.`,

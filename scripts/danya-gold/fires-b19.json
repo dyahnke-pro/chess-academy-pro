@@ -955,5 +955,17 @@
     "claim": "After …Nxd1+ Bxb3, your knight on d1",
     "readFen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/2B5/1qnKPN2/2R2PPP/3Q3R b - - 3 16",
     "note": "His \"take on d1\" is …Nxd1+ two moves on, in the game's own line (…Qxb3 Bc4 …Nc3+ Kd3, rebuilt by search from the gold board to the game board at move 17 in the bench reads); read on the board where the capture is played (try reads added for it by extra-reads.py), the trapped-piece read on the line."
+  },
+  {
+    "video": "OMpuTbOzyoc",
+    "id": "OMpuTbOzyoc#144",
+    "idea": "The idea doesn't quite work because the bishop on b7 guards that square.",
+    "fen": "2rqrnk1/1b3p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 b - - 0 22",
+    "san": "Ne4",
+    "student": "w",
+    "computer": "tryLines",
+    "claim": "because their bishop on b7 guards e4",
+    "readFen": "2r1rnk1/1b3p2/p3p2Q/1p4P1/3q4/P1NB4/1P3PP1/2R1R1K1 w - - 0 23",
+    "note": "His knight-lift idea is White's Ne4 once Black has taken on d4 (…Qxd4, the engine's best on the gold board); read on that board, with Ne4 as the move (reads and try reads added for it by extra-reads.py)."
   }
 ]
