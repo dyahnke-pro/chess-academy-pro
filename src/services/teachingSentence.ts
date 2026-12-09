@@ -6202,6 +6202,20 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const delay = l.delays.length ? ` ${orList(l.delays.map((x) => dot(foe, x.move)))} only ${l.delays.length > 1 ? 'delay' : 'delays'} it: ${dot(l.owner, l.delays[0].answer)} and the threat is back.` : '';
       return l.via ? `After ${dot(l.owner, l.via)}, ${core}${delay}` : `${core[0].toUpperCase()}${core.slice(1)}${delay}`;
     }
+    case 'forced-recapture': {
+      // work-b29 (OMpu #109): the capture forces the recapture.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dot = (x: string): string => `${foe === 'b' ? '…' : ''}${x}`;
+      const unit = l.capturer.piece === 'p' ? 'pawn' : PIECE_WORD[l.capturer.piece];
+      return `${Poss(l.owner)} ${unit} on ${l.capturer.square} now hits ${named(foe, l.hits)}, so ${Subj(foe).toLowerCase()} are forced to take back: ${orList(l.ways.map(dot))}.`;
+    }
+    case 'bishop-one-square': return `With the pawn on ${l.pawn}, ${poss(l.owner)} bishop on ${l.bishop} can only come out to ${l.to}: a serviceable square, but the only one it has.`;
+    case 'bishop-reach': return `${Poss(l.owner)} bishop on ${l.piece.square} controls a lot of squares: ${countWord(l.count)} of them from there.`;
+    case 'check-gone': {
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      return `${foe === 'b' ? '…' : ''}${l.check} is no longer check: ${poss(l.owner)} ${l.by.piece === 'p' ? 'pawn' : PIECE_WORD[l.by.piece]} on ${l.block} now stands in the way.`;
+    }
+    case 'double-pawn-hit': return `${Poss(l.owner)} ${PIECE_WORD[l.piece.piece]} on ${l.piece.square} forks two pawns: ${andList(l.pawns)}, with nothing but the king guarding them.`;
     case 'decoy': {
       // work-b29 (OMpu #132/#310/#312): the unit is a decoy — taking it pulls a guard off the king's squares.
       const foe = l.owner === 'w' ? 'b' : 'w';

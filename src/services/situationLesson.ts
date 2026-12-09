@@ -246,6 +246,17 @@ export type SituationLesson =
    *  pulls that guard away, and the mover then has more attackers on the square than it has defenders
    *  (OMpu #132/#299/#310/#312, OE2p #47). */
   | { id: 'decoy'; event: 'offer'; owner: Color; unit: PieceAt; guard: PieceAt; take: string; square: Square; attackers: PieceAt[]; king: Square }
+  /** The move captured, and the capturing unit now hits a piece worth more than itself (or a loose one): the other
+   *  side must take back, and these are its ways (OMpu #109). */
+  | { id: 'forced-recapture'; event: 'must'; owner: Color; capturer: PieceAt; hits: PieceAt[]; ways: string[] }
+  /** A pawn move leaves its own home bishop one square to come out to (OE2p #15). */
+  | { id: 'bishop-one-square'; event: 'made'; owner: Color; bishop: Square; to: Square; pawn: Square }
+  /** The moved bishop (or queen on a diagonal) sees nine or more squares from where it stands (OE2p #32). */
+  | { id: 'bishop-reach'; event: 'kept'; owner: Color; piece: PieceAt; count: number }
+  /** A check the other side had before the move is no longer check: the move blocked its line (OMpu #54). */
+  | { id: 'check-gone'; event: 'blocked'; owner: Color; check: string; by: PieceAt; block: Square }
+  /** The moved piece newly hits two enemy pawns at once, each loose or guarded only by the king (QJ3Y #147). */
+  | { id: 'double-pawn-hit'; event: 'made'; owner: Color; piece: PieceAt; pawns: Square[] }
   | { id: 'prepare-sac'; event: 'prepare'; owner: Color; sac: string; square: Square; reply: string; prepare: string[]; retake: string; piece: PieceAt; king: Square };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
@@ -2212,6 +2223,78 @@ function decoyLesson(fenBefore: string, san: string, c: Chess): SituationLesson 
   return null;
 }
 
+function forcedRecaptureLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m || !m.captured || c.inCheck()) return null;
+  const owner = m.color; const foe = other(owner);
+  const v = MATERIAL_VALUE[m.piece] ?? 0;
+  const hits = pieces(c, foe).filter((p) => p.piece !== 'k' && p.piece !== 'p' && c.attackers(p.square, owner).includes(m.to as Square)
+    && ((MATERIAL_VALUE[p.piece] ?? 0) > v || c.attackers(p.square, foe).length === 0));
+  if (!hits.length) return null;
+  const ways = c.moves({ verbose: true }).filter((x) => x.to === m.to && x.captured).map((x) => x.san);
+  if (!ways.length || ways.length > 3) return null;
+  return { id: 'forced-recapture', event: 'must', owner, capturer: { square: m.to as Square, piece: m.piece }, hits, ways };
+}
+
+const HOME_BISHOP: Record<Color, Square[]> = { w: ['c1', 'f1'], b: ['c8', 'f8'] };
+function bishopSquares(c: Chess, sq: Square, color: Color): Square[] {
+  const out: Square[] = [];
+  for (const [df, dr] of DIAGS) for (let f = fileOf(sq) + df, r = rankOf(sq) + dr, s = squareOf(f, r); s; f += df, r += dr, s = squareOf(f, r)) {
+    const u = c.get(s);
+    if (u) { if (u.color !== color) out.push(s); break; }
+    out.push(s);
+  }
+  return out;
+}
+function bishopOneSquareLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m || m.piece !== 'p') return null;
+  const owner = m.color; const b0 = new Chess(fenBefore);
+  for (const h of HOME_BISHOP[owner]) {
+    const u = c.get(h);
+    if (!u || u.type !== 'b' || u.color !== owner) continue;
+    const now = bishopSquares(c, h, owner); const was = bishopSquares(b0, h, owner);
+    if (now.length === 1 && was.length > 1) return { id: 'bishop-one-square', event: 'made', owner, bishop: h, to: now[0], pawn: m.to as Square };
+  }
+  return null;
+}
+function bishopReachLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m || m.piece !== 'b') return null;
+  const n = bishopSquares(c, m.to as Square, m.color).length;
+  return n >= 9 ? { id: 'bishop-reach', event: 'kept', owner: m.color, piece: { square: m.to as Square, piece: 'b' }, count: n } : null;
+}
+function checkGoneLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m || m.piece === 'k') return null;
+  const owner = m.color; const foe = other(owner);
+  const bF = boardFor(fenBefore, foe); if (!bF || bF.inCheck()) return null;
+  if (c.turn() !== foe) return null;
+  const was = bF.moves({ verbose: true }).filter((x) => x.san.endsWith('+') && (x.piece === 'q' || x.piece === 'b' || x.piece === 'r') && !x.captured);
+  for (const w of was) {
+    const now = c.moves({ verbose: true }).find((x) => x.from === w.from && x.to === w.to);
+    if (!now || now.san.endsWith('+')) continue;
+    // the moved unit stands on the line between the checking square and the king
+    const king = pieces(c, owner).find((p) => p.piece === 'k')!.square;
+    const line = lineKind(w.to, king); if (!line) continue;
+    const df = Math.sign(fileOf(king) - fileOf(w.to)); const dr = Math.sign(rankOf(king) - rankOf(w.to));
+    let onLine = false;
+    for (let f = fileOf(w.to) + df, r = rankOf(w.to) + dr, s = squareOf(f, r); s && s !== king; f += df, r += dr, s = squareOf(f, r)) if (s === m.to) onLine = true;
+    if (!onLine) continue;
+    return { id: 'check-gone', event: 'blocked', owner, check: w.san.replace(/\+$/, ''), by: { square: m.to as Square, piece: m.piece }, block: m.to as Square };
+  }
+  return null;
+}
+function doublePawnHitLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
+  const pre = new Chess(fenBefore); const m = pre.move(san);
+  if (!m || m.piece === 'p' || m.piece === 'k') return null;
+  const owner = m.color; const foe = other(owner); const b0 = new Chess(fenBefore);
+  const king = pieces(c, foe).find((p) => p.piece === 'k')?.square;
+  const pawns = pieces(c, foe).filter((p) => p.piece === 'p' && c.attackers(p.square, owner).includes(m.to as Square) && !b0.attackers(p.square, owner).includes(m.from as Square))
+    .filter((p) => { const g = c.attackers(p.square, foe); return g.length === 0 || (g.length === 1 && g[0] === king); }).map((p) => p.square);
+  return pawns.length >= 2 ? { id: 'double-pawn-hit', event: 'made', owner, piece: { square: m.to as Square, piece: m.piece }, pawns } : null;
+}
+
 /** Every lesson the board after `san` teaches, in table order. */
 export function situationLessons(fenBefore: string, san: string): SituationLesson[] {
   let c: Chess;
@@ -2292,6 +2375,11 @@ export function situationLessons(fenBefore: string, san: string): SituationLesso
   add(guard(() => breakQueenTradeLesson(fenBefore, san, c)));
   add(guard(() => prepareSacLesson(c)));
   add(guard(() => decoyLesson(fenBefore, san, c)));
+  add(guard(() => forcedRecaptureLesson(fenBefore, san, c)));
+  add(guard(() => bishopOneSquareLesson(fenBefore, san, c)));
+  add(guard(() => bishopReachLesson(fenBefore, san, c)));
+  add(guard(() => checkGoneLesson(fenBefore, san, c)));
+  add(guard(() => doublePawnHitLesson(fenBefore, san, c)));
   return out;
 }
 
@@ -2372,6 +2460,11 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'break-shield': return [l.pawn, l.target, l.king];
     case 'break-queen-trade': return l.queens;
     case 'prepare-sac': return [l.square, l.piece.square, l.king];
+    case 'forced-recapture': return [l.capturer.square, ...l.hits.map((h) => h.square)];
+    case 'bishop-one-square': return [l.bishop, l.to, l.pawn];
+    case 'bishop-reach': return [l.piece.square];
+    case 'check-gone': return [l.block];
+    case 'double-pawn-hit': return [l.piece.square, ...l.pawns];
     case 'decoy': return [l.unit.square, l.guard.square, l.square, ...l.attackers.map((a) => a.square)];
   }
 }
