@@ -303,5 +303,57 @@
   "computer": "moveJob",
   "claim": "You play Nxd4 — it wins a pawn, and nothing can take back.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#4",
+  "round": "r1",
+  "idea": "Black intends ...Bg4 to pin the f3 knight and add pressure on d4",
+  "fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
+  "readFen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
+  "san": "Bg4",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "A pin can often be broken: their bishop on g4 pins your knight on f3 to the queen on d1, yet the queen on d1 can step off the line for the price of one tempo.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#5",
+  "round": "r1",
+  "idea": "Pushing d5 is the principled try but the pawn may become hard to hold",
+  "fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
+  "readFen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+  "san": "d5",
+  "student": "w",
+  "computer": "pictureCounterplay",
+  "claim": "Their resource is the knight: from b4 it hits your pawn on d5. Nothing stops it in the best line.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#73",
+  "round": "r1",
+  "idea": "...f5 is not a threat now",
+  "fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17",
+  "readFen": "2k1rrn1/ppqn1ppp/2pb4/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 b - - 12 16",
+  "san": "f5",
+  "student": "w",
+  "computer": "habitMoments",
+  "claim": "Don't panic at f5: one pawn push is not a mating attack. Your king on g1 is fine — the engine has you about three pawns better — so carry on with your own plan.",
+  "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#61",
+  "round": "r1",
+  "idea": "Qg3 prevents ...exd4 because Nxd6+ wins the bishop",
+  "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+  "readFen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 w - - 9 15",
+  "san": "Qg3",
+  "student": "w",
+  "computer": "moveIntent",
+  "claim": "Your Qg3 stops …exd4, which would hit your pawn on c3.",
+  "note": "said (spokenOn) on its own board"
  }
 ]
