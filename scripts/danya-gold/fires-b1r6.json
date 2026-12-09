@@ -66,5 +66,15 @@
     "claim": "gxf3 and Bxe8 both win",
     "readFen": "r2br1k1/1p3ppp/n7/pB1NP3/4b3/P4N2/1P3BPP/2RR2K1 b - - 6 21",
     "note": "The gold fen is the board after …Bxf3 (game ply 42); read from the board before it, the choice judged on the board after."
+  },
+  {
+    "video": "Nd2NeAbF3k8",
+    "id": "Nd2NeAbF3k8#141",
+    "idea": "If we take the rook, they take the bishop, and we retake with our rook, we are still up a piece.",
+    "fen": "r2br1k1/1p3ppp/n7/pB1NP3/8/P4b2/1P3BPP/2RR2K1 w - - 0 22",
+    "san": "Bxe8",
+    "student": "w",
+    "computer": "tryLines",
+    "claim": "you are still a piece up"
   }
 ]

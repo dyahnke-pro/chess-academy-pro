@@ -157,6 +157,9 @@ export type TryClaim =
   /** A capture try answered by a capture that leaves the side ahead exactly as far ahead (a piece or more):
    *  the grab changes nothing (OE2p #71: "White takes Black's bishop and stays a piece up"). */
   | { kind: 'keeps-lead'; side: Color; lead: number; squares: Square[] }
+  /** A try that opens a run of three or more captures, after which the mover is a piece or more up
+   *  (Nd2 #141: "we take the rook, they take the bishop, we retake: still up a piece"). */
+  | { kind: 'run-ends-up'; lead: number; squares: Square[] }
   /** THE TRAPPED PIECE (general): on a board of the line, a piece in the other half with no safe square
    *  (every move of it lost by the exchange count), and a move of the other side (`win`) that hits it and wins
    *  it, every escape still lost (QVw8 #153: "after Bxb3 the knight is trapped"). */
@@ -1202,6 +1205,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'trades-level': return c.squares;
     case 'blocks-line': return [c.slider.square, c.toward];
     case 'keeps-lead': return c.squares;
+    case 'run-ends-up': return c.squares;
     case 'trapped': return [c.unit.square];
     case 'guarded-square': return [c.square, c.guard.square];
     case 'nearly-trapped': return [c.unit.square, c.out];
@@ -1336,6 +1340,19 @@ function countRead(w: LineWalk): Array<{ claim: TryClaim; at: number }> {
   if (att < 2 || att !== def || legalSeeGainFor(b.fen(), sq, other(p.color)) > 0) return out;
   out.push({ claim: { kind: 'count', unit: { piece: p.type, square: sq, color: p.color }, attackers: att, defenders: def, take: null }, at: last });
   return out;
+}
+
+/** The try's leading run of three or more captures leaves the mover a piece or more up. */
+function runEndsUpRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  if (!w.moves[0]?.captured) return null;
+  let at = 0;
+  while (at + 1 < w.moves.length && w.moves[at + 1].captured) at += 1;
+  if (at < 2) return null;
+  const mover = w.moves[0].color;
+  const end = w.boards[at + 1];
+  const lead = materialOf(end, mover) - materialOf(end, other(mover));
+  if (lead < 3) return null;
+  return { claim: { kind: 'run-ends-up', lead, squares: w.moves.slice(0, at + 1).map((m) => m.to as Square) }, at };
 }
 
 /** Material a side has on the board (pawn = 1). */
@@ -1492,7 +1509,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);
     const rl = lineFacts.find((f) => f.claim.kind === 'recapture-loses');

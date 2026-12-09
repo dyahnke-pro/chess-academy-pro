@@ -3991,6 +3991,13 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       `${lead}, ${tryUnit(c.unit, student)} is trapped: it has no safe square, and ${c.win} wins it.`,
       `${lead}, ${tryUnit(c.unit, student)} has no way out: every square it can go to loses it, and ${c.win} comes to take it.`,
     ], stem);
+    case 'run-ends-up': {
+      const lead = c.lead >= 9 ? 'a queen' : c.lead >= 5 ? 'a rook' : 'a piece';
+      return rotateStem([
+        `If ${line}, ${tryWho(t.mover, student)} are still ${lead} up.`,
+        `After ${line}, the trades are done and ${tryWho(t.mover, student)} are still ${lead} up.`,
+      ], stem);
+    }
     case 'keeps-lead': {
       const lead = c.lead >= 9 ? 'a queen' : c.lead >= 5 ? 'a rook' : c.lead >= 3 ? 'a piece' : `${c.lead} pawns`;
       return rotateStem([
