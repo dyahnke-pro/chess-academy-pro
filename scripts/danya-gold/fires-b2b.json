@@ -1457,5 +1457,49 @@
   "computer": "lineTactics",
   "claim": "…Nh4+ forks their king on g2 and their pawn on f3, and the pawn on f3 falls.",
   "video": "Dj_hLEdDpAg"
+ },
+ {
+  "id": "HvrXmUORIcQ#17",
+  "round": "r5",
+  "idea": "If White goes the other way, he plans to play g6.",
+  "fen": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQ - 4 5",
+  "san": "g6",
+  "student": "b",
+  "computer": "moveIntent",
+  "claim": "You play …g6 first, to free your bishop on f8 for …Bg7",
+  "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "HvrXmUORIcQ#19",
+  "round": "r5",
+  "idea": "He expects White's Ba3 as the answer, and then his bishop goes to g7.",
+  "fen": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQ - 4 5",
+  "san": "g6",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "After Qc2 …Bg7: their plan in the best line: b3 opens b2 for their bishop on c1 and backs their pawn on c4, then Ba3 develops.",
+  "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "HvrXmUORIcQ#39",
+  "round": "r5",
+  "idea": "Black should take on c4.",
+  "fen": "rnbqr1k1/pp3pbp/4pnp1/3pN2P/2PP1P2/2N5/PP2B1P1/R1BQ1RK1 b - - 0 12",
+  "san": "dxc4",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…dxc4 is the engine's own choice here, and the game stays about level.",
+  "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "HvrXmUORIcQ#59",
+  "round": "r5",
+  "idea": "He does not like Qc7, because it gives up the pressure on d4.",
+  "fen": "r1bqr1k1/pp3pb1/2n1pnp1/4N3/2BP1P2/8/PP2N1P1/R1BQ1RK1 b - - 2 15",
+  "san": "Qc7",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "…Qc7, then …Qd6 adds pressure on their pawn on d4: a fair plan. The engine prefers …Qd6, a little better.",
+  "video": "HvrXmUORIcQ"
  }
 ]
