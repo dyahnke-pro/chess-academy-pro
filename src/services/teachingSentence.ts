@@ -4288,8 +4288,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const own = m.mine ? 'your' : 'their';
       const foe = m.mine ? 'their' : 'your';
       return rotateStem([
-        `${san} has a drawback: ${andList(m.holes)} ${m.holes.length === 1 ? 'loses its' : 'lose their'} pawn guard next to ${own} king on ${m.king}, and ${foe} ${habitUnitWords(e.by)} already eyes ${e.hole}. Before every attacking pawn move, ask what it gives up.`,
-        `Every pawn move has a drawback, so ask what it is: after ${san}, no pawn guards ${andList(m.holes)} beside ${own} king, and ${foe} ${habitUnitWords(e.by)} is already looking at ${e.hole}.`,
+        // ONE OWNER PER CLAIM: the loosened cover itself is the move's
+        // aspect (`moveAspects`, "loosens your own king's cover"); the habit
+        // adds only what that lacks, the hole an enemy piece already eyes.
+        `${san} has a drawback: ${foe} ${habitUnitWords(e.by)} already eyes ${e.hole}, beside ${own} king, and no pawn guards it now. Before every attacking pawn move, ask what it gives up.`,
+        `Every pawn move has a drawback, so ask what it is: after ${san}, ${foe} ${habitUnitWords(e.by)} is already looking at ${e.hole}, a square by ${own} king no pawn guards now.`,
       ], stemKeyOf(key));
     }
     case 'tempo-not-best': {
