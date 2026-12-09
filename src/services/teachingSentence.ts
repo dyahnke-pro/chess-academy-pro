@@ -3959,6 +3959,50 @@ export function renderWingPressure(d: { mine: boolean; wing: string; attackers: 
   return `${sqOwnerCap(!d.mine)} ${d.wing} is under fire: ${sqOwner(d.mine)} ${pieceAt(d.attackers, d.attackerTypes)} hit ${sqOwner(!d.mine)} pawns on ${andList([...d.targets])}.`;
 }
 
+/** A wing a side may still castle to, with a square its king crosses covered
+ *  (DqBi8Zt412s#60). `mine`: the castling side is the student's. */
+export function renderCastleHard(d: { mine: boolean; wing: 'kingside' | 'queenside'; square: string; by: string; byPiece: string }): string {
+  return `${sqOwnerCap(d.mine)} castling ${d.wing === 'kingside' ? 'short' : 'long'} will be hard: ${sqOwner(!d.mine)} ${SQ_PIECE[d.byPiece] ?? 'piece'} on ${d.by} sees ${d.square}, a square ${sqOwner(d.mine)} king has to cross.`;
+}
+
+/** A king step that gives up castling for good with the queens on
+ *  (DqBi8Zt412s#61). `ahead`: the mover has the play. */
+export function renderKingLeftCentre(d: { mine: boolean; king: string; ahead: boolean }, subject: string): string {
+  const own = sqOwner(d.mine);
+  return d.ahead
+    ? `${subject} gives up castling for good. ${sqOwnerCap(d.mine)} king stays in the centre, and if ${own} attack does not land, ${own} king on ${d.king} will be weak.`
+    : `${subject} gives up castling for good: ${own} king on ${d.king} will be weak in the centre.`;
+}
+
+/** A castled king two or more enemy pieces already aim at, the engine with
+ *  them (91lZ8sfu-XU#63/#79/#151). `mine`: the king is the student's. */
+export function renderKingUnderFire(d: { mine: boolean; king: string; attackers: readonly string[]; attackerTypes: readonly string[]; locked: boolean }): string {
+  const lock = d.locked ? ' With the pawns on the other wing locked, the play is all on this king.' : '';
+  return `${sqOwnerCap(!d.mine)} ${pieceAt(d.attackers, d.attackerTypes)} already hit the squares around ${sqOwner(d.mine)} king on ${d.king}, and the engine favours ${d.mine ? 'them' : 'you'}: that king is under pressure.${lock}`;
+}
+
+/** A king in the centre that its own pieces keep safe (DqBi8Zt412s#118). */
+export function renderKingGuarded(d: { mine: boolean; king: string; guards: readonly string[]; guardTypes: readonly string[] }): string {
+  return `${sqOwnerCap(d.mine)} ${pieceAt(d.guards, d.guardTypes)} stand around ${sqOwner(d.mine)} king on ${d.king}, and no piece of ${d.mine ? 'theirs' : 'yours'} reaches a square next to it: that king is safe in the centre.`;
+}
+
+/** Castling to the wing where the other king already sits (91lZ8sfu-XU#34). */
+export function renderCastlesToo(d: { mine: boolean; wing: string }): string {
+  return `${d.mine ? 'You' : 'They'} castle as well: both kings now sit on the ${d.wing}.`;
+}
+
+/** The pawn trade on the board that would open a file (91lZ8sfu-XU#74).
+ *  `mine`: the side that can start it is the student's. */
+export function renderTensionOpensFile(d: { mine: boolean; capture: string; recapture: string; square: string; file: string }): string {
+  return `The pawn trade on ${d.square} (${d.capture}, then ${d.recapture}) is there for ${d.mine ? 'you' : 'them'} to take, and it would open the ${d.file}-file.`;
+}
+
+/** A fianchetto prepared against a guarded pawn on the long diagonal
+ *  (Mre1JH64oWs#13). `mine`: the bishop is the student's. */
+export function renderFianchettoBlunted(d: { mine: boolean; square: string; blocker: string; guards: readonly string[]; guardTypes: readonly string[] }, subject: string): string {
+  return `${subject} makes room for ${sqOwner(d.mine)} bishop on ${d.square}, but from there its long diagonal runs into ${sqOwner(!d.mine)} pawn on ${d.blocker}, guarded by ${sqOwner(!d.mine)} ${pieceAt(d.guards, d.guardTypes)}: the bishop would bite on it.`;
+}
+
 // ───────────── HABIT MOMENTS (`habitMoments`): his rules of thumb, said on
 // the move they belong to (Danya gold, principle / habit / practical).
 const habitUnitWords = (u: Unit): string => `${PIECE_NAMES[u.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${u.square}`;
@@ -4828,6 +4872,12 @@ export function renderPinStrain(t: { mine: boolean; pinner: string; pinnerPiece:
   const back = t.behindPiece === 'k' ? `${them} king on ${t.behind}` : `${them} ${PIECE_WORD[t.behindPiece]} on ${t.behind}`;
   const both = t.strained.length === 1 ? 'it' : t.strained.length === 2 ? 'both' : 'all of them';
   return `${own} ${PIECE_WORD[t.pinnerPiece]} on ${t.pinner} pins ${them} ${PIECE_WORD[t.pinnedPiece]} on ${t.pinned} to ${back}: it can't guard ${andList([...t.strained])}, and ${hitter} hit ${both}.`;
+}
+
+/** DqBi8Zt412s#33: a piece pinned to its own king with no legal move.
+ *  `mine`: the pinning side is the student's. */
+export function renderFrozenPin(t: { mine: boolean; pinner: string; pinnerPiece: string; pinned: string; pinnedPiece: string; king: string }): string {
+  return `${t.mine ? 'Their' : 'Your'} ${PIECE_WORD[t.pinnedPiece]} on ${t.pinned} cannot move: ${t.mine ? 'your' : 'their'} ${PIECE_WORD[t.pinnerPiece]} on ${t.pinner} pins it to ${t.mine ? 'their' : 'your'} king on ${t.king}.`;
 }
 
 /** 2Mys0GRUgM4#49: once the kicked piece moves, the pin comes. `names`: the

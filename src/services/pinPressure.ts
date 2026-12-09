@@ -426,3 +426,50 @@ export function pinComingAfter(fenBefore: string, san: string): PinComing | null
   }
   return null;
 }
+
+// ── THE FROZEN PIN (Danya gold DqBi8Zt412s#33) ───────────────────────────────
+// A piece pinned to its own king by a bishop, rook or queen of the other side
+// that has no legal move at all: it cannot move (the knight on c3 pinned by
+// the bishop on b4 to the king on e1). Read on the board as it stands, both
+// sides; a side in check is skipped (its moves are shaped by the check).
+export interface FrozenPin { holder: Color; pinner: Square; pinnerPiece: PieceSymbol; pinned: Square; pinnedPiece: PieceSymbol; king: Square }
+
+const KING_LINES: ReadonlyArray<readonly [number, number, 'diagonal' | 'straight']> = [
+  [1, 0, 'straight'], [-1, 0, 'straight'], [0, 1, 'straight'], [0, -1, 'straight'],
+  [1, 1, 'diagonal'], [1, -1, 'diagonal'], [-1, 1, 'diagonal'], [-1, -1, 'diagonal'],
+];
+
+export function frozenPins(fen: string): FrozenPin[] {
+  const out: FrozenPin[] = [];
+  for (const side of ['w', 'b'] as const) {
+    const f = withMover(fen, side);
+    if (!f) continue;
+    let c: Chess;
+    try { c = new Chess(f); } catch { continue; }
+    if (c.inCheck()) continue;
+    const king = c.board().flat().find((x) => x?.type === 'k' && x.color === side)?.square;
+    if (!king) continue;
+    for (const [df, dr, shape] of KING_LINES) {
+      let pinned: Square | null = null;
+      for (let g = king.charCodeAt(0) - 97 + df, r = Number(king[1]) + dr; g >= 0 && g < 8 && r >= 1 && r <= 8; g += df, r += dr) {
+        const s = `${String.fromCharCode(97 + g)}${r}` as Square;
+        const x = c.get(s);
+        if (!x) continue;
+        if (!pinned) {
+          if (x.color !== side) break;
+          pinned = s;
+          continue;
+        }
+        const slides = x.type === 'q' || (shape === 'diagonal' ? x.type === 'b' : x.type === 'r');
+        if (x.color !== side && slides) {
+          const piece = c.get(pinned)!;
+          if (piece.type !== 'p' && c.moves({ square: pinned, verbose: true }).length === 0) {
+            out.push({ holder: side === 'w' ? 'b' : 'w', pinner: s, pinnerPiece: x.type, pinned, pinnedPiece: piece.type, king });
+          }
+        }
+        break;
+      }
+    }
+  }
+  return out;
+}

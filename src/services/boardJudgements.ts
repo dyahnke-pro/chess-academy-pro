@@ -35,6 +35,7 @@
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { findWeakPawns } from './positionReadingService';
 import type { AnalysisLine } from '../types';
+import { castleCover } from './kingAttackReads';
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const fileOf = (s: string): number => s.charCodeAt(0) - 97;
@@ -372,6 +373,177 @@ export function wingPressure(fenBefore: string, san: string): WingPressureRead |
   return null;
 }
 
+// ─────────────────────────────── castleHard ──────────────────────────────────
+// (Danya gold DqBi8Zt412s#60) A side that still has the right to castle on a
+// wing whose crossing square a piece of the other side covers: castling there
+// will be hard, even with its own piece still in the way (the knight on g8).
+export interface CastleHardRead { side: Color; wing: 'kingside' | 'queenside'; square: Square; by: Square; byPiece: PieceSymbol }
+
+export function castleHard(fenBefore: string, san: string): CastleHardRead | null {
+  const p = played(fenBefore, san);
+  if (!p) return null;
+  for (const side of [other(p.m.color), p.m.color]) {
+    const c = castleCover(p.after.fen(), side)[0];
+    if (c) return { side, wing: c.wing === 'k' ? 'kingside' : 'queenside', square: c.square, by: c.by, byPiece: c.byPiece };
+  }
+  return null;
+}
+
+// ────────────────────────────── kingLeftCentre ───────────────────────────────
+// (Danya gold DqBi8Zt412s#61) A king step that gives up castling for good with
+// both queens on: the king stays in the centre, a weakness for later. `ahead`:
+// the engine has the mover level or better (so it is the side with the play).
+export interface KingLeftCentreRead { side: Color; king: Square; ahead: boolean }
+
+export function kingLeftCentre(fenBefore: string, san: string, after: AnalysisLine | undefined): KingLeftCentreRead | null {
+  const p = played(fenBefore, san);
+  if (!p || p.m.piece !== 'k' || p.m.flags.includes('k') || p.m.flags.includes('q')) return null;
+  const mover = p.m.color;
+  if (!canCastle(p.before, mover) || canCastle(p.after, mover)) return null;
+  if (!inMiddle(p.m.to as Square, mover)) return null;
+  if (!(['w', 'b'] as const).every((side) => cells(p.after).some((c) => c.type === 'q' && c.color === side))) return null;
+  const edge = scoreFor(after, mover);
+  return { side: mover, king: p.m.to as Square, ahead: edge !== null && edge >= 0 };
+}
+
+// ─────────────────────────────── kingUnderFire ───────────────────────────────
+// (Danya gold 91lZ8sfu-XU#63/#79/#151) A castled king two or more enemy pieces
+// already hit the squares around, with the engine favouring the attackers by
+// half a pawn: that king is under pressure. `locked`: two or more pawn pairs
+// stand head to head on the other wing, so the play is all on this one.
+export interface KingUnderFireRead { side: Color; king: Square; attackers: Square[]; locked: boolean }
+
+/** Half a pawn for the attackers: the pressure is the engine's, not a count. */
+export const UNDER_FIRE_CP = 50;
+
+export function kingUnderFire(fenBefore: string, san: string, after: AnalysisLine | undefined): KingUnderFireRead | null {
+  const p = played(fenBefore, san);
+  if (!p) return null;
+  let best: KingUnderFireRead | null = null;
+  for (const side of ['w', 'b'] as const) {
+    const king = kingOf(p.after, side);
+    if (!king || inMiddle(king, side) || relRank(king, side) > 2) continue;
+    const attackers = zoneAttackers(p.after, king, other(side));
+    if (attackers.length < 2) continue;
+    const edge = scoreFor(after, other(side));
+    if (edge === null || edge < UNDER_FIRE_CP) continue;
+    const kingWing = fileOf(king) >= 4 ? [4, 7] : [0, 3];
+    const otherWing = kingWing[0] === 4 ? [0, 3] : [4, 7];
+    let pairs = 0;
+    for (let f = otherWing[0]; f <= otherWing[1]; f += 1) {
+      for (let r = 2; r <= 7; r += 1) {
+        const lo = p.after.get(sq(f, r) as Square); const hi = p.after.get(sq(f, r + 1) as Square);
+        if (lo?.type === 'p' && hi?.type === 'p' && lo.color === 'w' && hi.color === 'b') pairs += 1;
+      }
+    }
+    if (!best || attackers.length > best.attackers.length) best = { side, king, attackers, locked: pairs >= 2 };
+  }
+  return best;
+}
+
+// ─────────────────────────────── kingGuarded ─────────────────────────────────
+// (Danya gold DqBi8Zt412s#118) A king that has given up castling and stays in
+// the centre, with three or more of its own pieces covering the squares
+// around it and no piece of the other side reaching them, the engine level or
+// better for it: the pieces stand around the king and keep it safe.
+export interface KingGuardedRead { side: Color; king: Square; guards: Square[] }
+
+export function kingGuarded(fenBefore: string, san: string, after: AnalysisLine | undefined): KingGuardedRead | null {
+  const p = played(fenBefore, san);
+  if (!p) return null;
+  for (const side of [p.m.color, other(p.m.color)]) {
+    const king = kingOf(p.after, side);
+    if (!king || !inMiddle(king, side) || canCastle(p.after, side)) continue;
+    // The other side still has the pieces to attack with: two or more.
+    if (cells(p.after).filter((c) => c.color !== side && c.type !== 'p' && c.type !== 'k').length < 2) continue;
+    if (zoneAttackers(p.after, king, other(side)).length > 0) continue;
+    const guards = new Set<Square>();
+    for (const s of zoneOf(king)) for (const a of p.after.attackers(s, side)) if (p.after.get(a)?.type !== 'k' && p.after.get(a)?.type !== 'p') guards.add(a);
+    if (guards.size < 3) continue;
+    const edge = scoreFor(after, side);
+    if (edge === null || edge < 0) continue;
+    return { side, king, guards: [...guards].sort() };
+  }
+  return null;
+}
+
+// ─────────────────────────────── castlesToo ──────────────────────────────────
+// (Danya gold 91lZ8sfu-XU#34) The move castles to the wing where the other
+// king already sits castled: both kings on the same wing.
+export interface CastlesTooRead { side: Color; wing: 'kingside' | 'queenside'; king: Square; theirKing: Square }
+
+export function castlesToo(fenBefore: string, san: string): CastlesTooRead | null {
+  const p = played(fenBefore, san);
+  if (!p || (!p.m.flags.includes('k') && !p.m.flags.includes('q'))) return null;
+  const mover = p.m.color;
+  const short = p.m.flags.includes('k');
+  const theirs = kingOf(p.after, other(mover));
+  if (!theirs || relRank(theirs, other(mover)) !== 1 || canCastle(p.after, other(mover))) return null;
+  if (short ? fileOf(theirs) < 6 : fileOf(theirs) > 2) return null;
+  return { side: mover, wing: short ? 'kingside' : 'queenside', king: p.m.to as Square, theirKing: theirs };
+}
+
+// ───────────────────────────── tensionOpensFile ──────────────────────────────
+// (Danya gold 91lZ8sfu-XU#74) The side to move can take a pawn with a pawn,
+// the other side takes back with a pawn from the capturer's own file, and that
+// file is left with no pawn on it: the trade on the board would open it.
+export interface TensionOpensFileRead { side: Color; capture: string; recapture: string; square: Square; file: string }
+
+const pawnsOnFile = (board: Chess, f: number): number => {
+  let n = 0;
+  for (let r = 1; r <= 8; r += 1) if (board.get(sq(f, r) as Square)?.type === 'p') n += 1;
+  return n;
+};
+
+export function tensionOpensFile(fenBefore: string, san: string): TensionOpensFileRead | null {
+  const p = played(fenBefore, san);
+  if (!p || p.after.isGameOver()) return null;
+  const side = p.after.turn();
+  for (const m of p.after.moves({ verbose: true })) {
+    if (m.piece !== 'p' || m.captured !== 'p' || m.flags.includes('e')) continue;
+    const t = new Chess(p.after.fen());
+    t.move(m.san);
+    const back = t.moves({ verbose: true }).find((r) => r.piece === 'p' && r.to === m.to && fileOf(r.from) === fileOf(m.from));
+    if (!back) continue;
+    t.move(back.san);
+    const f = fileOf(m.from);
+    if (pawnsOnFile(p.after, f) < 2 || pawnsOnFile(t, f) > 0) continue;
+    return { side, capture: m.san, recapture: back.san, square: m.to as Square, file: m.from[0] };
+  }
+  return null;
+}
+
+// ───────────────────────────── fianchettoBlunted ─────────────────────────────
+// (Danya gold Mre1JH64oWs#13) A knight-pawn step that empties the fianchetto
+// square for the bishop still at home, where the bishop's long diagonal from
+// that square first meets a pawn of the other side that is guarded: the
+// bishop would bite on it.
+export interface FianchettoBluntedRead { side: Color; bishop: Square; square: Square; blocker: Square; guards: Square[] }
+
+export function fianchettoBlunted(fenBefore: string, san: string): FianchettoBluntedRead | null {
+  const p = played(fenBefore, san);
+  if (!p || p.m.piece !== 'p' || p.m.captured) return null;
+  const mover = p.m.color;
+  const home = mover === 'w' ? 2 : 7;
+  if (rankOf(p.m.from) !== home || (p.m.from[0] !== 'b' && p.m.from[0] !== 'g')) return null;
+  const square = p.m.from as Square;
+  const bishop = sq(p.m.from[0] === 'b' ? 2 : 5, mover === 'w' ? 1 : 8) as Square;
+  const b = p.after.get(bishop);
+  if (!b || b.type !== 'b' || b.color !== mover || p.after.get(square)) return null;
+  const df = p.m.from[0] === 'b' ? 1 : -1;
+  const dr = mover === 'w' ? 1 : -1;
+  for (let f = fileOf(square) + df, r = rankOf(square) + dr; sq(f, r); f += df, r += dr) {
+    const s = sq(f, r) as Square;
+    const x = p.after.get(s);
+    if (!x) continue;
+    if (x.type !== 'p' || x.color === mover) return null;
+    const guards = p.after.attackers(s, other(mover)).sort();
+    if (guards.length === 0) return null;
+    return { side: mover, bishop, square, blocker: s, guards };
+  }
+  return null;
+}
+
 export interface BoardJudgements {
   lag: DevelopmentLagRead | null;
   wingHome: WingAtHomeRead | null;
@@ -380,17 +552,33 @@ export interface BoardJudgements {
   safe: KingSafeRead | null;
   threat: DecisiveThreatRead | null;
   pressure: WingPressureRead | null;
+  castleHard: CastleHardRead | null;
+  leftCentre: KingLeftCentreRead | null;
+  underFire: KingUnderFireRead | null;
+  guarded: KingGuardedRead | null;
+  castlesToo: CastlesTooRead | null;
+  opensFile: TensionOpensFileRead | null;
+  blunted: FianchettoBluntedRead | null;
 }
 
 export function boardJudgements(fenBefore: string, san: string, history: readonly string[], after: readonly AnalysisLine[] | null, passAfter: readonly AnalysisLine[] | null): BoardJudgements {
   const a = after ?? [];
+  const lag = developmentLag(fenBefore, san, a[0]);
   return {
-    lag: developmentLag(fenBefore, san, a[0]),
+    lag,
     wingHome: wingAtHome(fenBefore, san, a[0]),
     passive: passiveTurn(history, fenBefore, san),
     sound: soundStructure(fenBefore, san),
     safe: kingSafe(fenBefore, san, a),
     threat: decisiveThreat(fenBefore, san, a[0], passAfter?.[0]),
     pressure: wingPressure(fenBefore, san),
+    castleHard: castleHard(fenBefore, san),
+    // The king walk the lag already reads as "no time to develop" is said once.
+    leftCentre: lag?.kind === 'no-time' ? null : kingLeftCentre(fenBefore, san, a[0]),
+    underFire: kingUnderFire(fenBefore, san, a[0]),
+    guarded: kingGuarded(fenBefore, san, a[0]),
+    castlesToo: castlesToo(fenBefore, san),
+    opensFile: tensionOpensFile(fenBefore, san),
+    blunted: fianchettoBlunted(fenBefore, san),
   };
 }
