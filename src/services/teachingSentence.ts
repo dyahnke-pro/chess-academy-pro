@@ -3967,6 +3967,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       return closeSentence(parts.join(', '));
     }
     case 'frees-queen': return `${t.name} clears the way for ${t.mover === student ? 'your' : 'their'} queen on ${c.queen} to swing over to ${c.to}, toward ${t.mover === student ? 'their' : 'your'} king.`;
+    case 'trapped': return rotateStem([
+      `${lead}, ${tryUnit(c.unit, student)} is trapped: it has no safe square, and ${c.win} wins it.`,
+      `${lead}, ${tryUnit(c.unit, student)} has no way out: every square it can go to loses it, and ${c.win} comes to take it.`,
+    ], stem);
     case 'keeps-lead': {
       const lead = c.lead >= 9 ? 'a queen' : c.lead >= 5 ? 'a rook' : c.lead >= 3 ? 'a piece' : `${c.lead} pawns`;
       return rotateStem([
@@ -4009,6 +4013,14 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'no-threat': return `If ${t.name}, it hits ${andList(c.hits.map((h) => tryUnit(h, student)))} but threatens nothing serious, so ${t.mover === student ? 'they have' : 'you have'} time for ${c.reply}.`;
     case 'loose-holds': return `If ${t.name}, ${tryUnit(c.pawn, student)} has no pawn left to guard it, but nothing wins it at once: ${c.reply} comes instead.`;
     case 'compare': {
+      if (c.mode === 'max-back') {
+        const what = c.back === 1 ? 'a pawn' : 'two pawns';
+        const unit = c.lost ? ` for ${c.lost.color === student ? 'your' : 'their'} ${TRY_PIECE[c.lost.piece]}` : '';
+        return rotateStem([
+          `${tryWho(t.mover, student, true)} can get at most ${what}${unit}: the best is ${c.best}, and no line wins back more.`,
+          `However ${tryWho(t.mover, student)} play it, ${tryWho(t.mover, student)} can get at most ${what}${unit}; ${c.best} is the best of it.`,
+        ], stem);
+      }
       if (c.mode === 'equal') return rotateStem([
         `${andList(c.moves)} are about equal in strength: the engine has them within ${c.spread <= 10 ? 'a tenth' : 'a fifth'} of a pawn of each other.`,
         `In theory ${andList(c.moves)} come to the same: the engine cannot tell them apart.`,

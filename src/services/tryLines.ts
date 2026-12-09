@@ -147,12 +147,20 @@ export type TryClaim =
    *  different pieces the engine has within a fifth of a pawn (OE2p #147). */
   | { kind: 'compare'; mode: 'mate'; better: string; mateIn: number; mateLine: string[]; giveUp: TryUnit | null; giveLine: string[] }
   | { kind: 'compare'; mode: 'equal'; moves: string[]; spread: number }
+  /** `max-back`: the mover is a piece or more down with a unit hit by a pawn (`lost`);
+   *  over every move read, the most its line wins back at its quiet end is `back` pawns (OE2p #70: "Black can
+   *  get at most a pawn for the bishop"). */
+  | { kind: 'compare'; mode: 'max-back'; back: number; best: string; lost: TryUnit | null }
   /** A pawn try that stands in the way of an enemy bishop or queen whose line, open up to the square,
    *  ran on to the mover's king's side (a square next to the king) (OMpu #150: "d5 would block the diagonal"). */
   | { kind: 'blocks-line'; slider: TryUnit; toward: Square }
   /** A capture try answered by a capture that leaves the side ahead exactly as far ahead (a piece or more):
    *  the grab changes nothing (OE2p #71: "White takes Black's bishop and stays a piece up"). */
-  | { kind: 'keeps-lead'; side: Color; lead: number; squares: Square[] };
+  | { kind: 'keeps-lead'; side: Color; lead: number; squares: Square[] }
+  /** THE TRAPPED PIECE (general): on a board of the line, a piece in the other half with no safe square
+   *  (every move of it lost by the exchange count), and a move of the other side (`win`) that hits it and wins
+   *  it, every escape still lost (QVw8 #153: "after Bxb3 the knight is trapped"). */
+  | { kind: 'trapped'; unit: TryUnit; win: string };
 
 export interface TryLine {
   /** The try as a player names it ("…exd4"). */
@@ -1168,6 +1176,8 @@ function squaresOf(c: TryClaim): string[] {
     case 'trades-level': return c.squares;
     case 'blocks-line': return [c.slider.square, c.toward];
     case 'keeps-lead': return c.squares;
+    case 'trapped': return [c.unit.square];
+    case 'compare': return c.mode === 'max-back' && c.lost ? [c.lost.square] : [];
     default: return [];
   }
 }
@@ -1184,6 +1194,54 @@ function keepsLeadRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const l0 = bal(w.boards[0]); const l2 = bal(w.boards[2]);
   if (Math.abs(l0) < 3 || l0 !== l2) return null;
   return { claim: { kind: 'keeps-lead', side: l0 > 0 ? mover : other(mover), lead: Math.abs(l0), squares: [a.to as Square, b2.to as Square] }, at: 1 };
+}
+
+/** The trapped-piece read on one board: units with no safe square that the other side can then win. */
+export function trappedOn(b: Chess): Array<{ unit: TryUnit; win: string }> {
+  const out: Array<{ unit: TryUnit; win: string }> = [];
+  const safeCount = (x: Chess, sq: Square, col: Color): number => {
+    const pass = asTurn(x, col);
+    if (!pass) return 99;
+    return pass.moves({ square: sq, verbose: true }).filter((mv) => {
+      const c = new Chess(pass.fen()); c.move(mv.san);
+      return legalSeeGainFor(c.fen(), mv.to as Square, other(col)) <= 0;
+    }).length;
+  };
+  for (const col of ['w', 'b'] as Color[]) {
+    const enemyHalf = col === 'w' ? ['5', '6', '7', '8'] : ['1', '2', '3', '4'];
+    for (const u of units(b, col)) {
+      if (u.piece === 'p' || u.piece === 'k' || !enemyHalf.includes(u.square[1])) continue;
+      if (safeCount(b, u.square, col) !== 0) continue;
+      const att = asTurn(b, other(col));
+      if (!att) continue;
+      // already hit and lost: the capture itself wins it
+      if (att.attackers(u.square, other(col)).length) {
+        if (legalSeeGainFor(att.fen(), u.square, other(col)) < 2) continue;
+        const take = att.moves({ verbose: true }).filter((mv) => mv.to === u.square).sort((x, y) => V[x.piece] - V[y.piece])[0];
+        if (take) out.push({ unit: u, win: dotted(take.san, other(col)) });
+        continue;
+      }
+      for (const mv of att.moves({ verbose: true })) {
+        if (mv.captured || mv.from === u.square) continue;
+        const c = new Chess(att.fen()); c.move(mv.san);
+        if (!c.attackers(u.square, other(col)).length) continue;
+        if (legalSeeGainFor(c.fen(), u.square, other(col)) < 2) continue;
+        if (legalSeeGainFor(c.fen(), mv.to as Square, col) > 0) continue;
+        if (safeCount(c, u.square, col) !== 0) continue;
+        out.push({ unit: u, win: dotted(mv.san, other(col)) });
+        break;
+      }
+    }
+  }
+  return out;
+}
+function trappedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const q = quietIndex(w);
+  const at = q < 0 ? w.moves.length - 1 : q;
+  const b = w.boards[at + 1];
+  if (!b) return null;
+  const t = trappedOn(b).find((x) => !trappedOn(w.boards[0]).some((y) => y.unit.square === x.unit.square));
+  return t ? { claim: { kind: 'trapped', unit: t.unit, win: t.win }, at } : null;
 }
 
 /** Material a side has on the board (pawn = 1). */
@@ -1229,7 +1287,31 @@ export function compareReads(fen: string, played: string | null, ranked: readonl
       }
     }
   }
-  // 2. the moves the engine cannot tell apart: two or more pieces' moves within 20cp of the best, none mated, in the opening.
+  // 2. down a piece, with a unit hanging: the most any line gets back.
+  const b0 = boardOf(fen);
+  if (b0) {
+    const net = (x: Chess): number => materialOf(x, mover) - materialOf(x, other(mover));
+    const start = net(b0);
+    const lostU = units(b0, mover).find((u) => u.piece !== 'p' && u.piece !== 'k' && b0.attackers(u.square, other(mover)).some((a) => b0.get(a)?.type === 'p'));
+    if (start <= -3 && lostU) {
+      let top = -99; let topName = '';
+      for (const r of ranked) {
+        if (mated(r)) continue;
+        const w = walk(fen, r.moves, TRY_PLIES);
+        if (!w) continue;
+        const qi = quietIndex(w);
+        const end = w.boards[(qi < 0 ? w.moves.length - 1 : qi) + 1];
+        const g = net(end) - start;
+        if (g > top) { top = g; topName = dotted(w.moves[0].san, mover); }
+      }
+      // what the lost unit brings back: a pawn or two at most
+      if (top >= 1 && top <= 2) {
+        const m0 = legal.get(ranked[0].moves[0]);
+        if (m0) out.push({ move: m0, read: ranked[0], claim: { kind: 'compare', mode: 'max-back', back: top, best: topName, lost: lostU } });
+      }
+    }
+  }
+  // 3. the moves the engine cannot tell apart: two or more pieces' moves within 20cp of the best, none mated, in the opening.
   const b = boardOf(fen);
   if (b && b.moveNumber() <= 12 && ranked.length >= 2 && !mated(ranked[0])) {
     const best = seatCp(ranked[0], mover);
@@ -1316,7 +1398,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), trappedRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);
     const rl = lineFacts.find((f) => f.claim.kind === 'recapture-loses');

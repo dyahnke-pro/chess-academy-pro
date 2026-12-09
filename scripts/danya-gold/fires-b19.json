@@ -932,5 +932,28 @@
     "computer": "tryLines",
     "claim": "after …dxc4 fxe7, you are still a piece up",
     "note": "The gold fen is the board after exf6; his \"if Black takes the bishop\" is Black's …dxc4 on it, read as the move from that board (the capture try and its answer)."
+  },
+  {
+    "video": "OE2pJpVVzYw",
+    "id": "OE2pJpVVzYw#70",
+    "idea": "Black can get at most a pawn for the bishop.",
+    "fen": "r1bqk2r/p1p1bp1p/2p2Pp1/3p2B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 10",
+    "san": "Bxf6",
+    "student": "w",
+    "computer": "tryLines",
+    "claim": "can get at most a pawn for their bishop",
+    "note": "The gold fen is the board after exf6; read as Black's move from it (the comparison over every Black move read there)."
+  },
+  {
+    "video": "QVw89_6fh2Y",
+    "id": "QVw89_6fh2Y#153",
+    "idea": "Don't take on d1, because after Bxb3 the knight is trapped.",
+    "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n1R1KPPP/3Q3R b - - 1 14",
+    "san": "Qxb3",
+    "student": "b",
+    "computer": "tryLines",
+    "claim": "-",
+    "status": "not-built",
+    "why": "Tried: the general trapped-piece read (tryLines trapped / trappedOn: a piece in the other half with no safe square, and a move that hits and wins it) is built and finds the a2 knight's fate only in lines where Rxa2 simply takes it. His line cannot be put on this board: there is no capture on d1 for Black here and no bishop that can reach b3 (the d3 bishop does not see b3), so the line he names is not legal from the gold board and the board it belongs to is not in the bench or the game record."
   }
 ]
