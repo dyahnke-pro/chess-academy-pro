@@ -249,7 +249,7 @@ export function lastSaidOpening(history: readonly string[]): string | null {
 const SITUATION_IDEA: Readonly<Record<string, IdeaKind>> = {
   // work-b29 purpose: the count's capture and the guard taken first are a win of material.
   'count-take': 'win-material', 'guard-off': 'win-material',
-  'dislodge-guard': 'tactic', 'removes-defender': 'tactic',
+  'opens-king-diagonal': 'weakness', 'dislodge-guard': 'tactic', 'removes-defender': 'tactic',
   'discovered-checks': 'tactic', 'underpromote-mate': 'promote',
 };
 function situationIdea(claims: readonly string[]): IdeaKind {

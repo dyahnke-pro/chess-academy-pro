@@ -6522,6 +6522,15 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `With ${mv(l.owner, l.move)}, ${poss(l.owner)} bishop on ${l.bishop} has its diagonal open, all the way to ${l.reach}.`,
       ], k);
     }
+    case 'opens-king-diagonal': {
+      // 25w #139: the pawn left the diagonal in front of its own king.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const ch = orList(l.checks.map((x) => mv(foe, x)));
+      return rotateStem([
+        `${mv(l.owner, l.move)} creates a weakness on the diagonal to ${poss(l.owner)} king on ${l.king}: with the pawn gone from ${l.opened}, ${ch} now comes with check.`,
+        `With ${mv(l.owner, l.move)}, the pawn leaves ${l.opened}, and the diagonal to ${poss(l.owner)} king on ${l.king} is a weakness: ${ch} gives check.`,
+      ], k);
+    }
     case 'underpromote-mate': {
       const p = PIECE_WORD[l.piece];
       const also = l.queenToo ? ` A queen would mate too, but a queen is not always needed.` : ` Here a queen would not even mate: the ${p} is the only promotion that does.`;
@@ -6544,8 +6553,10 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
       const foe = l.owner === 'w' ? 'b' : 'w';
       const after = l.recapture ? ` Even after ${mv(foe, l.recapture)}, it is attacked more than it is defended.` : '';
       return rotateStem([
-        `This removes the defender of ${poss(foe)} ${PIECE_WORD[l.target.piece]} on ${l.target.square}: the ${PIECE_WORD[l.guard.piece]} on ${l.guard.square} was guarding it.${after}`,
-        `The ${PIECE_WORD[l.guard.piece]} on ${l.guard.square} was the defender of ${poss(foe)} ${PIECE_WORD[l.target.piece]} on ${l.target.square}; taking it removes the defender.${after}`,
+        // The guard is gone from the board the sentence is read on: named by
+        // what the move did to it, never as a piece standing on its square.
+        `Taking on ${l.guard.square} removes the defender of ${poss(foe)} ${PIECE_WORD[l.target.piece]} on ${l.target.square}: the ${PIECE_WORD[l.guard.piece]} it takes was its guard.${after}`,
+        `The ${PIECE_WORD[l.guard.piece]} taken on ${l.guard.square} was the defender of ${poss(foe)} ${PIECE_WORD[l.target.piece]} on ${l.target.square}, so the capture removes the defender.${after}`,
       ], k);
     }
     case 'gives-up-square': {
