@@ -301,5 +301,17 @@
     "san": "Bb5+",
     "computer": "tryLines",
     "claim": "-"
+  },
+  {
+    "video": "Lkxw7bVvnHs",
+    "id": "Lkxw7bVvnHs#76",
+    "idea": "After Bf5 and g4, two pieces are hanging.",
+    "fen": "rn1qkb1r/pp3ppp/4p3/3pP2n/2B5/2N2Q1P/PP3PP1/R1B2RK1 w kq - 0 11",
+    "student": "b",
+    "readFen": "rn1qkb1r/pp3ppp/3pp3/4Pb1n/2B5/2N2N1P/PP3PP1/R1BQ1RK1 w kq - 1 10",
+    "san": "g4",
+    "computer": "lineTactics",
+    "claim": "g4 forks your bishop on f5 and your knight on h5",
+    "note": "Re-boarded (danya-work-reboarded): (Smith-Morra analysis line, reconstructed from the gold boards; the recorded game is a 1.d4 d5 2.Nf3 g3 game, not this line) with the knight on h5 (as on gold), retreating ...Bf5 allows 10.g4 hitting "
   }
 ]
