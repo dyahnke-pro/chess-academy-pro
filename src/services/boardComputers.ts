@@ -126,7 +126,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingsInOpen } from './kingInOpen';
@@ -375,7 +375,7 @@ import type { FollowLines } from './exchangeLedger';
 import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
-import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab } from './evalWords';
+import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab, verdictWords } from './evalWords';
 import { engineJudgements, choiceJudgement, type EngineJudgement } from './engineJudgements';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
@@ -403,6 +403,13 @@ import { namedStructureFormed, namedStructureLine } from './namedStructure';
 import { stopsBreak } from './moveStops';
 import { pieceRoute } from './pieceRoute';
 import { moveOrder } from './moveOrder';
+import { outsideChain, roomMade } from './preparedOrder';
+import { guardThinned } from './guardThinned';
+import { nextInEveryLine } from './nextInEveryLine';
+import { replyTransposes, setupNamed } from './openingAhead';
+import { rookBlocksPasser } from './rookBlocksPasser';
+import { shieldAim } from './shieldAim';
+import { castleDenied } from './castleDenied';
 import { gambitIdea } from './gambitIdea';
 import { BLUNDER_CP } from './engineConstants';
 import { STORY_KEY } from './gameStory';
@@ -1294,9 +1301,23 @@ export interface BoardContexts {
   theirAim: { words: MoveWords; line: readonly string[] | null; plainSeen: boolean };
   outFirst: { words: MoveWords; line: readonly string[] };
   orderFirst: { words: MoveWords; line: readonly string[]; fan: readonly AnalysisLine[] };
+  /** THE ORDER THAT PREPARED THE MOVE (`preparedOrder`): the bishop out before
+   *  the pawn chain closed, or a square an own pawn left earlier (`history`:
+   *  the moves before `words.fenBefore`, from the start). */
+  orderPrepared: { words: MoveWords; history: readonly string[] };
+  /** A GUARD TAKEN AWAY (`guardThinned`): the pawn move leaves one of its own pieces with one guard or none. */
+  guardThin: { words: MoveWords };
+  /** THE ROOK IN ITS OWN PASSER'S PATH (`rookBlocksPasser`). */
+  rookPasserPath: { words: MoveWords; student: Color };
+  /** THE MOVE THAT TAKES AWAY CASTLING (`castleDenied`). */
+  castleDeniedRead: { words: MoveWords; student: Color };
+  /** TWO PIECES AIMED AT THE KING'S PAWN (`shieldAim`), read on the board before the move. */
+  shieldAimRead: { words: MoveWords; student: Color };
+  /** THE PLAN IN EVERY LINE (`nextInEveryLine`): `after`, the engine's lines on the board after the move (MultiPV, the other side to move). */
+  planEveryLine: { words: MoveWords; after: readonly AnalysisLine[] };
   desperadoMove: { words: MoveWords; bestUci: string | null };
   emptyCheckMove: { words: MoveWords; costCp: number | null; replyUci: string | null };
-  transposition: { words: MoveWords; history: readonly string[] };
+  transposition: { words: MoveWords; history: readonly string[]; /** The engine's lines on the board after the move (their replies), or none. */ after?: readonly AnalysisLine[] };
   mastersBreak: { words: MoveWords; history: readonly string[] };
   structureFormed: { words: MoveWords };
   moveCut: { words: MoveWords };
@@ -7400,6 +7421,101 @@ export const BOARD_COMPUTERS = {
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },
+  orderPrepared: {
+    // THE ORDER THAT PREPARED THE MOVE (danya b3r6): the bishop came out before
+    // the pawn reached the chain, so it stands outside it; or the square the
+    // piece goes to was made by an own pawn earlier in the game.
+    read: ({ words: w, history }, fact) => safe(() => {
+      const own = w.moverIsStudent !== false ? 'your' as const : 'their' as const;
+      const out: CoachFact[] = [];
+      const oc = outsideChain(w.fenBefore, w.san);
+      if (oc) {
+        const f = moveIdeaFact(fact, w, { kind: 'move-order', idea: 'order', weight: 54, text: renderPreparedOrder(oc, own), alsoText: renderPreparedOrder(oc, own), squares: [oc.bishop, oc.pawn, oc.chainWith], extraClaims: [`order-prepared:outside:${oc.bishop}${oc.pawn}`] });
+        if (f) out.push(f);
+      }
+      const rm = roomMade(w.fenBefore, w.san, history);
+      if (rm) {
+        const f = moveIdeaFact(fact, w, { kind: 'move-order', idea: 'order', weight: 54, text: renderPreparedOrder(rm, own), alsoText: renderPreparedOrder(rm, own), squares: [rm.pawnFrom, rm.to], extraClaims: [`order-prepared:room:${rm.to}`] });
+        if (f) out.push(f);
+      }
+      return out;
+    }),
+    computer: 'preparedOrder',
+    kind: 'move-order',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  guardThin: {
+    // A GUARD TAKEN AWAY (danya b3r6): the pawn's step leaves an own piece it
+    // guarded with one guard, or none — said as the piece grown looser.
+    read: ({ words: w }, fact) => safe(() => {
+      const g = guardThinned(w.fenBefore, w.san);
+      if (!g) return null;
+      const text = renderGuardThinned(g, w.moverIsStudent !== false ? 'your' : 'their');
+      return moveIdeaFact(fact, w, { kind: 'aspect-own-weakness', idea: 'weakness', weight: 46, text, alsoText: text, squares: [g.square, g.pawnFrom, ...g.left.map((u) => u.square)], extraClaims: [`guard-thin:${g.square}`] });
+    }),
+    computer: 'guardThinned',
+    kind: 'aspect-own-weakness',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  planEveryLine: {
+    // THE PLAN THAT LIVES ONLY INSIDE THE LINES (danya b3r6): the same move of
+    // the mover follows each of the other side's top answers — said as the
+    // plan on the board now, whatever they answer.
+    read: ({ words: w, after }, fact) => safe(() => {
+      const x = nextInEveryLine(w.fenBefore, w.san, after);
+      if (!x) return null;
+      const text = renderNextInEveryLine(x, w.moverIsStudent !== false ? 'your' : 'their');
+      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'plan', weight: 56, text, alsoText: text, squares: [x.uci.slice(0, 2), x.uci.slice(2, 4)], extraClaims: [`plan-every-line:${x.uci}`] });
+    }),
+    computer: 'nextInEveryLine',
+    kind: 'plan-line',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  rookPasserPath: {
+    // THE ROOK IN ITS OWN PASSER'S PATH (danya b3r6): said when the move put
+    // it there, or when the passer's side is to move.
+    read: ({ words: w, student }, fact) => safe(() => {
+      const x = rookBlocksPasser(w.fenBefore, w.san);
+      if (!x) return null;
+      const text = renderRookBlocksPasser(x, student);
+      return moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'passed-pawn', weight: 52, text, alsoText: text, squares: [x.rook, x.pawn], extraClaims: [`rook-passer-path:${x.rook}${x.pawn}`] });
+    }),
+    computer: 'rookBlocksPasser',
+    kind: 'structure-plan',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  shieldAimRead: {
+    // TWO PIECES AIMED AT THE KING'S PAWN (danya b3r7): one direct, one an
+    // x-ray through the mover's own piece — on the board in front of the mover.
+    read: ({ words: w, student }, fact) => safe(() => {
+      const x = shieldAim(w.fenBefore);
+      if (!x) return null;
+      const text = renderShieldAim(x, student);
+      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'attack-king', weight: 50, text, alsoText: text, squares: [x.pawn, x.direct.square, x.behind.square, x.behind.through], extraClaims: [`shield-aim:${x.pawn}`] });
+    }),
+    computer: 'shieldAim',
+    kind: 'plan-line',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  castleDeniedRead: {
+    // THE MOVE THAT TAKES AWAY CASTLING (danya b3r6): the moved piece now hits
+    // a square the other king must cross or land on to castle.
+    read: ({ words: w, student }, fact) => safe(() => {
+      const x = castleDenied(w.fenBefore, w.san);
+      if (!x) return null;
+      const text = renderCastleDenied(x, student);
+      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'king-safety', weight: 52, text, alsoText: text, squares: [x.square], extraClaims: [`castle-denied:${x.square}`] });
+    }),
+    computer: 'castleDenied',
+    kind: 'plan-line',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
   desperadoMove: {
     // TWO PIECES HANGING: SELL THE ONE YOU CANNOT SAVE (desperado, Danya
     // 1Rejj): the engine's best move is a capture by one of two hanging pieces.
@@ -7430,7 +7546,7 @@ export const BOARD_COMPUTERS = {
     // TRANSPOSITION AND ANALOGY (gaps A7, A11): "this transposes into the
     // Exchange French"; "a reversed Sicilian". Every name is a real DB
     // position (the offline index).
-    read: ({ words: w, history }, fact) => safe(() => {
+    read: ({ words: w, history, after: replies }, fact) => safe(() => {
       const fenAfter = boardAfter(w.fenBefore, w.san);
       if (!fenAfter) return null;
       const after = [...history, w.san];
@@ -7443,6 +7559,21 @@ export const BOARD_COMPUTERS = {
       const eq = openingEquivalence(after, mine === (sideToMove(w.fenBefore) === 'w') ? 'w' : 'b');
       const e = eq ? moveIdeaFact(fact, w, { kind: 'equivalence', idea: 'theory', weight: 42, text: eq.text, alsoText: eq.text, squares: eq.squares, extraClaims: [eq.claim] }) : null;
       if (e) out.push(e);
+      // THE OPENING ONE REPLY AWAY and THE SETUP BY ITS NAME (danya b3r6).
+      const rt = replyTransposes(w.fenBefore, w.san, (replies ?? []).map((l) => l.moves), detectOpeningByOrder([...history])?.name ?? null);
+      if (rt && !into) {
+        const text = renderReplyTransposes(rt, mine ? 'your' : 'their');
+        const f = moveIdeaFact(fact, w, { kind: 'equivalence', idea: 'theory', weight: 42, text, alsoText: text, squares: [to], extraClaims: [`transposes-on:${rt.reply}:${rt.into}`] });
+        if (f) out.push(f);
+      }
+      const prevFen = (() => { if (history.length === 0) return null; try { const g = new Chess(); for (const h of history.slice(0, -1)) g.move(h); return g.fen(); } catch { return null; } })();
+      const sn = setupNamed(w.fenBefore, w.san, prevFen);
+      if (sn) {
+        const moverSide = sideToMove(w.fenBefore);
+        const text = renderSetupNamed(sn, (sn.mover === moverSide) === mine ? 'your' : 'their');
+        const f = moveIdeaFact(fact, w, { kind: 'equivalence', idea: 'theory', weight: 42, text, alsoText: text, squares: sn.squares, extraClaims: [`setup:${sn.system}`] });
+        if (f) out.push(f);
+      }
       return out;
     }),
     computer: 'openingEquivalence',
@@ -7658,6 +7789,15 @@ export const BOARD_COMPUTERS = {
         const claim = `standing:${signedBand(studentCp)}`;
         out.push(placedAs(fact({ key: `standing~eval~42~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
+      }
+      // HIS VERDICT WORDS (danya b3r6): decided / an easy conversion, dire
+      // whatever they play, both recaptures win (marginal difference), a
+      // threat that is not scary — off the same reads.
+      for (const vw of verdictWords(w.fenBefore, w.san, before, after)) {
+        const text = renderVerdictWord(vw, student);
+        const sq = vw.kind === 'recaptures' ? [vw.square] : vw.kind === 'empty-threat' ? [vw.target] : [];
+        const f = moveIdeaFact(fact, w, { kind: vw.kind === 'recaptures' ? 'contrast' : 'quality', idea: vw.kind === 'recaptures' ? 'choice' : 'eval', weight: 48, text, alsoText: text, squares: sq, extraClaims: [`verdict-word:${vw.kind}`] });
+        if (f) out.push(f);
       }
       // DEVELOPMENT BEFORE THE PAWN (his "prioritize development over
       // grabbing pawns", "keeps developing as if no pressure exists").

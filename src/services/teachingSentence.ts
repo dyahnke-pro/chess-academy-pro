@@ -2901,7 +2901,7 @@ export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean
 
 /** The move's grade. `subject` names the move ("Nc6", "Your move"), `owner`
  *  says whose pieces ("your" / "their"). */
-export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder' | 'practical' | 'hastens'; nature: 'retreat' | 'again' | 'develop' | 'grab' | 'castle' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null; main: boolean; turning?: { before: 'level' | 'better'; now: 'level' | 'slightly' | 'clearly' | 'decisive' } | null }, subject: string, owner: 'your' | 'their', key: string): string {
+export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder' | 'practical' | 'hastens'; nature: 'retreat' | 'again' | 'develop' | 'grab' | 'castle' | 'odd' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null; main: boolean; turning?: { before: 'level' | 'better'; now: 'level' | 'slightly' | 'clearly' | 'decisive' } | null }, subject: string, owner: 'your' | 'their', key: string): string {
   const k = stemKeyOf(key);
   const piece = PIECE_WORD[v.piece] ?? 'piece';
   // WHERE THE GAME TURNED: the error that took a level (or better) board to a
@@ -2942,6 +2942,7 @@ export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest'
       if (v.nature === 'develop') return `${subject} brings out ${owner} ${piece}, and it is the natural, best move here.`;
       if (v.nature === 'castle') return `Castling is the natural move here: ${subject} gets ${owner} king safe.`;
       if (v.nature === 'grab') return rotateStem([`${subject} takes the pawn, and the grab is sound: it costs nothing.`, `${subject} grabs a pawn, and it holds.`], k);
+      if (v.nature === 'odd') return rotateStem([`${subject} may look odd, but nothing is wrong with it: it is as good as the engine's best here.`, `${subject} is a perfectly good move here, whatever it looks like: it costs nothing.`], k);
       return `${subject} is a good move.`;
   }
 }
@@ -6588,6 +6589,7 @@ export function renderLeverShut(l: { side: 'w' | 'b'; pawn: string; square: stri
   ], stem);
 }
 
+<<<<<<< HEAD
 /** HIS PLAIN JUDGEMENT WORDS from the engine's numbers (`engineJudgements`, Builder b19 r3). */
 export function renderEngineJudgement(j: import('./engineJudgements').EngineJudgement, student: 'w' | 'b', boardKey: string): string {
   const k = stemKeyOf(`${boardKey}|judge|${j.kind}`);
@@ -6655,3 +6657,92 @@ export function renderEngineJudgement(j: import('./engineJudgements').EngineJudg
     }
   }
 }
+=======
+/** THE ORDER THAT PREPARED THE MOVE (`preparedOrder`), from the mover's seat
+ *  (`own`: 'your' | 'their'). */
+export function renderPreparedOrder(x: import('./preparedOrder').PreparedOrder, own: 'your' | 'their'): string {
+  const dot = (san: string): string => (x.mover === 'b' ? `…${san}` : san);
+  if (x.kind === 'outside-chain') {
+    return `${own === 'your' ? 'Your' : 'Their'} bishop came out to ${x.bishop} before the pawn reached ${x.pawn}, so it stands outside the pawn chain (${x.chainWith} and ${x.pawn}) instead of being shut in behind it.`;
+  }
+  const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+  return `${dot(x.pawnSan)} earlier made room for this: ${own} ${pc} drops back to ${x.to}, the square the pawn left.`;
+}
+
+/** A GUARD TAKEN AWAY (`guardThinned`), from the mover's seat. */
+export function renderGuardThinned(x: import('./guardThinned').GuardThinned, own: 'your' | 'their'): string {
+  const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+  const who = (u: { piece: string; square: string }): string => `the ${u.piece === 'p' ? 'pawn' : PIECE_NAMES[u.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${u.square}`;
+  const left = x.left.length === 0 ? 'nothing guards it now' : `only ${who(x.left[0])} guards it now`;
+  return `The pawn leaving ${x.pawnFrom} takes a guard away from ${own} ${pc} on ${x.square}, so it is a little looser: ${left}.`;
+}
+
+/** THE PLAN IN EVERY LINE (`nextInEveryLine`), from the mover's seat. */
+export function renderNextInEveryLine(x: import('./nextInEveryLine').NextInEveryLine, own: 'your' | 'their'): string {
+  const mv = x.mover === 'b' ? `…${x.san}` : x.san;
+  const rep = x.replies.map((r) => (x.mover === 'b' ? r : `…${r}`));
+  const whose = own === 'your' ? 'they' : 'you';
+  return x.soon
+    ? `Whatever ${whose} answer, ${mv} comes next: the engine plays it after ${orList(rep)}.`
+    : `${mv} is the plan whatever ${whose} answer: it comes within two moves after ${orList(rep)}.`;
+}
+
+/** HIS VERDICT WORDS (`evalWords.verdictWords`), from the student's seat. */
+export function renderVerdictWord(v: import('./evalWords').VerdictWord, student: 'w' | 'b'): string {
+  const who = (s: 'w' | 'b'): string => (s === student ? 'you' : 'they');
+  const are = (s: 'w' | 'b'): string => (s === student ? 'You are' : 'They are');
+  const dot = (san: string, s: 'w' | 'b'): string => (s === 'b' ? `…${san}` : san);
+  switch (v.kind) {
+    case 'decided': {
+      const up = v.edge === 1 ? 'a pawn' : v.edge >= 3 ? `${countWord(Math.round(v.edge))} pawns' worth` : `${countWord(Math.round(v.edge))} pawns`;
+      const rest = v.easy ? ` It is an easy conversion now: several moves keep it, so ${who(v.favours)} can pick the simple ones.` : ' The rest is technique.';
+      return v.endgame
+        ? `${are(v.favours)} ${up} up in an ending: the game is basically decided, though not over yet.${rest}`
+        : `${are(v.favours)} ${up} up: the game is effectively decided.${rest}`;
+    }
+    case 'dire':
+      return `${v.loser === student ? 'Your' : 'Their'} position is dire whatever ${who(v.loser)} play: even the best try, ${dot(v.bestSan, v.loser)}, leaves ${v.loser === student ? 'you' : 'them'} ${v.cp <= -300 ? 'clearly lost' : 'clearly worse'}.`;
+    case 'recaptures':
+      return v.bothWin
+        ? `Both recaptures win: ${v.played} and ${v.other} on ${v.square} are within a hair of each other, and neither gives the win away.`
+        : `The difference between the two recaptures on ${v.square} is marginal: ${v.other} is about as good as ${v.played}.`;
+    case 'empty-threat':
+      return `${v.san} threatens to take on ${v.target}, but it is not a scary threat: ${v.answer} meets it, and the score stays where it was.`;
+  }
+}
+
+/** THE OPENING ONE REPLY AWAY (`openingAhead.replyTransposes`). */
+export function renderReplyTransposes(x: import('./openingAhead').ReplyTransposes, own: 'your' | 'their'): string {
+  const rep = x.mover === 'w' ? `…${x.reply}` : x.reply;
+  return `After ${own === 'your' ? 'your' : 'their'} move, ${rep} would transpose into the ${x.into}.`;
+}
+/** THE SETUP BY ITS NAME (`openingAhead.setupNamed`). */
+export function renderSetupNamed(x: import('./openingAhead').SetupNamed, own: 'your' | 'their'): string {
+  const sys = `the ${x.system}${x.reversed ? ' with the colours reversed' : ''}`;
+  if (x.next) return `${own === 'your' ? 'Your' : 'Their'} setup is heading for ${sys}: ${x.mover === 'b' ? '…' : ''}${x.next} completes it.`;
+  return `${own === 'your' ? 'Your' : 'Their'} setup is ${sys}.`;
+}
+
+/** THE ROOK IN ITS OWN PASSER'S PATH (`rookBlocksPasser`), from the student's seat. */
+export function renderRookBlocksPasser(x: import('./rookBlocksPasser').RookBlocksPasser, student: 'w' | 'b'): string {
+  const own = x.side === student ? 'your' : 'their';
+  const Own = own === 'your' ? 'Your' : 'Their';
+  return `${Own} rook on ${x.rook} stands in front of ${own} passed pawn on ${x.pawn}, in its path: the rook has to get off the ${x.pawn[0]}-file before the pawn can run.`;
+}
+
+/** TWO PIECES AIMED AT THE KING'S PAWN (`shieldAim`), from the student's seat. */
+export function renderShieldAim(x: import('./shieldAim').ShieldAim, student: 'w' | 'b'): string {
+  const own = x.attacker === student ? 'your' : 'their';
+  const other = x.attacker === student ? 'their' : 'your';
+  const n = (p: string): string => PIECE_NAMES[p as keyof typeof PIECE_NAMES] ?? 'piece';
+  return `${own === 'your' ? 'Your' : 'Their'} ${n(x.direct.piece)} on ${x.direct.square} and ${n(x.behind.piece)} on ${x.behind.square} are both aimed at the pawn on ${x.pawn} in front of ${other} king: the ${n(x.behind.piece)} through ${own} piece on ${x.behind.through}, so once that piece moves the pawn is hit twice.`;
+}
+
+/** THE MOVE THAT TAKES AWAY CASTLING (`castleDenied`), from the student's seat. */
+export function renderCastleDenied(x: import('./castleDenied').CastleDenied, student: 'w' | 'b'): string {
+  const own = x.mover === student ? 'your' : 'their';
+  const other = x.mover === student ? 'they' : 'you';
+  const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+  return `${own === 'your' ? 'Your' : 'Their'} ${pc} on ${x.to} covers ${x.square}, so ${other} cannot castle ${x.wing} while it stays there.`;
+}
+>>>>>>> danya-build-b3

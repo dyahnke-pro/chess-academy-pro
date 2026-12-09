@@ -530,12 +530,22 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // Exchange French"; "a reversed Sicilian". THE MASTERS' BREAK THE MOVE
   // PREPARES (David 2026-10-27, "the a3 Sicilian"): the move's own job, read
   // in the composer like every other.
-  push(readBoardAll('transposition', { words, history: i.history }), 'openingTheory');
+  push(readBoardAll('transposition', { words, history: i.history, after: i.reads?.after ?? [] }), 'openingTheory');
   push(readBoardAll('mastersBreak', { words, history: i.history }), 'openingTheory');
 
   // THE STRUCTURE BY NAME, WITH ITS PLANS (gap D1): said when the move
   // creates it, from the student's seat.
   push(readBoardAll('structureFormed', { words }), 'structureLines');
+  // THE ORDER THAT PREPARED THE MOVE (danya b3r6): the bishop out before the
+  // chain closed, the retreat square an own pawn made earlier.
+  push(readBoardAll('orderPrepared', { words, history: i.history }), 'moveOrder');
+  // A GUARD TAKEN AWAY (danya b3r6): the pawn's step leaves an own piece looser.
+  push(readBoardAll('guardThin', { words }), 'studentMove');
+  // THE PLAN IN EVERY LINE (danya b3r6): the same follow-up after each of their top answers.
+  if (i.reads) push(readBoardAll('planEveryLine', { words, after: i.reads.after }), 'planChoice');
+  push(readBoardAll('rookPasserPath', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
+  push(readBoardAll('shieldAimRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
+  push(readBoardAll('castleDeniedRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
 
   // THE OPENING'S STORY in the lesson (infrastructure item 2, 2026-11-12):
   // the fork ahead, the road chosen and its price, their setup, the coming

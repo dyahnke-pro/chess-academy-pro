@@ -1230,6 +1230,17 @@ export function pawnLooseReason(fen: string, m: Move, line: readonly string[] = 
   return null;
 }
 
+/** The piece on `sq` (its side to move on `b`) has a move to a square `them`
+ *  does not attack. */
+function steps(b: Chess, sq: Square, them: Color): boolean {
+  for (const x of b.moves({ square: sq, verbose: true })) {
+    const c = new Chess(b.fen());
+    try { c.move(x.san); } catch { continue; }
+    if (c.attackers(x.to, them).length === 0) return true;
+  }
+  return false;
+}
+
 function exposedReason(fen: string, m: Move): WhyNotReason | null {
   if (m.piece === 'p' || m.piece === 'k' || m.captured) return null;
   const after = boardOf(fen);
@@ -1248,6 +1259,16 @@ function exposedReason(fen: string, m: Move): WhyNotReason | null {
     // The hit that does most: one that hits more of the mover's units at
     // once (a double attack) first, then the smallest hitter.
     const hits = attacks(c, r.to).filter((t) => c.get(t)?.color === m.color && c.get(t)?.type !== 'k' && !attacks(after, r.from).includes(t)).length;
+    // A hit on the lone piece that simply steps away wins nothing
+    // (OMpuTbOzyoc#229: …Nc6 and d5 — …Ne5, …Nc6 level with …Nbd7 and d5
+    // half a pawn worse than O-O at depth 20): only a double attack, or a
+    // piece with no safe square, makes the loose piece a reason.
+    // The other units it hits count only when they are loose or worth more
+    // than the hitter (QVw89_6fh2Y#24: Qf3 against …Ne4 also hits f7, which
+    // the rook and king guard).
+    const real = attacks(c, r.to).filter((t) => t !== m.to && c.get(t)?.color === m.color && c.get(t)?.type !== 'k' && !attacks(after, r.from).includes(t)
+      && (c.attackers(t, m.color).length === 0 || value(c.get(t)!.type) > value(r.piece))).length;
+    if (real === 0 && steps(c, m.to, them)) continue;
     const v = value(r.piece) - hits * 100;
     if (!best || v < best.v) best = { san: dotted(r.san, them), v };
   }

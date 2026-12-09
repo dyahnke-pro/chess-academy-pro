@@ -1,0 +1,1793 @@
+[
+{
+"id": "OE2pJpVVzYw#24",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call Bb5 the main move and the engine's own choice; his dislike (the pin is empty after \u2026Bd7) is only in pin-breakable facts",
+"idea": "He likes Bb5 less than other moves.",
+"fen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+"moves": [
+"Bb5",
+"Nf6"
+],
+"ourFacts": [
+"You go Bb5, which lands a pin.",
+"You go Bb5, which joins your knight on d4 against their knight on c6.",
+"You go Bb5, which develops into the game.",
+"You go Bb5, which lines up on their king on e8 through c6: when that piece moves, the king is hit.",
+"You go Bb5, which aims at their knight on c6.",
+"You go Bb5, which is the main move here.",
+"The key decision: Bb5. Be2 is the other road. It brings your bishop out.",
+"After Bf4 \u2026Be7: the development plan: Be2 first, then Bd3, Bc4 and Bb5.",
+"Bf4 is about as good as Bb5, and you stay a little better.",
+"After Be3 \u2026Be7: the development plan: Be2 first, then Bd3, Bc4 and Bb5.",
+"Be3 is about as good as Bb5, and you stay a little better.",
+"After Bg5 \u2026Be7 Bb5 \u2026Bd7 Bxc6 \u2026bxc6, they get the bishop pair: Bxc6 gives a bishop for a knight."
+]
+},
+{
+"id": "OE2pJpVVzYw#85",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: no fact offers opening the kingside; story:character says with both kings there a pawn storm only weakens your own king",
+"idea": "Opening up the king's side is another option.",
+"fen": "r1b2rk1/p1p2p1p/2p3p1/3p2q1/8/2NB4/PPP2PPP/R2Q1RK1 w - - 4 14",
+"moves": [
+"Qg5"
+],
+"ourFacts": [
+"The game is still in your Scotch Game, a dynamic and attacking opening: it is played for the initiative, so play it in that spirit: develop fast and go after the king.",
+"They go Qg5, which lines up on your king on g1 through g2: when that piece moves, the king is hit.",
+"The plan from here is to win their weak pawn on c6. Here's how: plant your knight on c5, in front of it, so it can never advance. Then it cannot be hit down the file, so bring your pieces at it from the side. Count it: nothing of theirs guards it \u2014 the first attacker you bring wins it.",
+"Both kings are on the kingside, so there is no pawn race. Pushing the pawns in front of your own king only weakens it. The fight is in the centre and on the other wing.",
+"\u2026Qg5 aims their queen at your king: it bears on the pawn on g2, the king's cover on g1.",
+"After Qc1 \u2026Qxc1 Raxc1 \u2026Re8: With the queens off, the plan is activity: \u2026Kg7 brings their king toward the centre and \u2026Rb8 puts a rook on the half-open b-file.",
+"After Re1 \u2026Rb8: their plan in the best line: \u2026Qf6 hits your knight on c3 and aims at your pawn on f2 in front of your king.",
+"A piece (for a pawn) ahead, your way to win is to convert by trading pieces or by attack, not by grabbing more: their queen on g5, rook on a8, rook on f8 and bishop on c8 are the pieces to trade off. Trading is not the only way, though: the extra piece can also join the attack on their king. And tra",
+"Your minor pieces are out and your king is safe, so the rooks go to the centre. Re1 takes the open e-file.",
+"A good plan for them: \u2026Rb8 puts a rook on the half-open b-file, then \u2026Qf6 hits your knight on c3 and aims at your pawn on f2 in front of your king.",
+"Your king has no flight square off the back rank, so the last safety step is luft. h3 gives it h2.",
+"They went for Qg5, which lines up on your king on g1 through g2: when that piece moves, the king is hit."
+]
+},
+{
+"id": "OE2pJpVVzYw#88",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: no fact says files must be opened around their king; story:character points the fight to the centre instead",
+"idea": "To attack Black's king, White needs to open up some files around it.",
+"fen": "r1b2rk1/p1p2p1p/2p3p1/3p2q1/8/2NB4/PPP2PPP/R2Q1RK1 w - - 4 14",
+"moves": [
+"Qg5"
+],
+"ourFacts": [
+"After Qc1 \u2026Qxc1 Raxc1 \u2026Re8: With the queens off, the plan is activity: \u2026Kg7 brings their king toward the centre and \u2026Rb8 puts a rook on the half-open b-file.",
+"A piece (for a pawn) ahead, your way to win is to convert by trading pieces or by attack, not by grabbing more: their queen on g5, rook on a8, rook on f8 and bishop on c8 are the pieces to trade off. Trading is not the only way, though: the extra piece can also join the attack on their king. And tra",
+"Your minor pieces are out and your king is safe, so the rooks go to the centre. Re1 takes the open e-file.",
+"A good plan for them: \u2026Rb8 puts a rook on the half-open b-file, then \u2026Qf6 hits your knight on c3 and aims at your pawn on f2 in front of your king.",
+"They go Qg5, which lines up on your king on g1 through g2: when that piece moves, the king is hit.",
+"Alongside that, aim to seize the open e-file. Here's how: put a rook on it now, before they contest it: one of yours gets there in a single move. Then double your rooks on it, so nothing can challenge them, and aim for the seventh rank, where a rook attacks their pawns from behind.",
+"Both kings are on the kingside, so there is no pawn race. Pushing the pawns in front of your own king only weakens it. The fight is in the centre and on the other wing.",
+"\u2026Qg5 aims their queen at your king: it bears on the pawn on g2, the king's cover on g1.",
+"\u2026Rb8 puts the rook on the half-open b-file.",
+"After Qc1 \u2026Qxc1 Raxc1 \u2026Re8: With the queens off, the plan is activity: Rcd1 puts a rook on the half-open d-file.",
+"After Re1 \u2026Rb8: their plan in the best line: \u2026Qf6 hits your knight on c3 and aims at your pawn on f2 in front of your king.",
+"Re1 puts the rook on the open e-file."
+]
+},
+{
+"id": "OE2pJpVVzYw#169",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts give Qh4 as a safe retreat (and the g-pawn kick fails), so the queen does escape",
+"idea": "The queen cannot hide.",
+"fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
+"moves": [
+"Nd5"
+],
+"ourFacts": [
+"They play Nd5 \u2014 it guards the pawn on c7, which your queen attacks.",
+"Alongside that, aim to win their weak pawn on c7. Here's how: it cannot be hit down the file, so bring your pieces at it from the side and trade off the piece that guards it. Count it: you hit it once and they guard it once \u2014 add attackers until yours outnumber the guards.",
+"After Qh4, \u2026Be7 hits your queen on h4, and they gain a tempo. The engine still rates it best, a little ahead of O-O.",
+"Qxd5+ looks dangerous, but \u2026cxd5 just takes the queen. The engine prefers Qh4.",
+"Qxf8+ is a check at the king, yet \u2026Rxf8 simply removes the queen. The engine prefers Qh4.",
+"Qe8+ looks dangerous, but \u2026Kxe8 just takes the queen. The engine prefers Qh4.",
+"Qe7+ is a check at the king, yet \u2026Bxe7 simply removes the queen. The engine prefers Qh4.",
+"Qf6+ is a check at the king, yet \u2026Nxf6 simply removes the queen. The engine prefers Qh4.",
+"Qd7+ looks dangerous, but \u2026Bxd7 just takes the queen. The engine prefers Qh4.",
+"\u2026Bb4 hits your knight on c3, and it clears the way for their rook on h8, and it pins your knight on c3 to the king, and it opens the line for their rook on h8 to hit your queen on d8.",
+"After \u2026Be7 Qxc7 \u2026a5: their plan in the best line: \u2026Bf5 develops, then \u2026Rhc8 hits your queen on c7.",
+"\u2026Be7 hits your queen on d8, and it clears the way for their rook on h8, and it opens the line for their rook on h8 to hit your queen on d8."
+]
+},
+{
+"id": "OMpuTbOzyoc#37",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call \u2026Nc6 only a mild inaccuracy (about half a pawn), not a losing move",
+"idea": "Black's Nc6 loses the game there too.",
+"fen": "rn1qkb1r/1b2pppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 b kq - 3 8",
+"moves": [
+"Nc6",
+"O-O"
+],
+"ourFacts": [
+"They go Nc6, which prepares e5: after it, their pawn can come to e5 and hold there.",
+"They go Nc6, which develops into the game.",
+"They go Nc6, which aims at your pawn on d4.",
+"They go Nc6, which cuts their bishop off from d5.",
+"After \u2026Nfd7 a4: their plan is development: \u2026Nc6.",
+"After \u2026g6 e5: their development plan: \u2026Nbd7 first, then \u2026Nc6, \u2026Bg7 and \u2026Bh6.",
+"After \u2026g6 e5 \u2026dxe5 dxe5 \u2026Nfd7 e6 \u2026fxe6 Be4: \u2026Nc6 brings their knight on b8 back into play.",
+"If \u2026Nc6, e5 hits their units on d6 and f6 at once.",
+"After \u2026Nc6 e5 \u2026dxe5 dxe5 \u2026Nb4, the knight is on b4, where it hits your bishop on d3 and eyes c2, a hole no pawn can cover. Moving it also frees their bishop on b7.",
+"If \u2026Nc6, e5 strikes in the centre and hits their pawn on d6.",
+"If \u2026Nc6 e5 \u2026dxe5 dxe5, taking back with \u2026Nxe5 drops their knight on e5 to Nxe5.",
+"After \u2026Nc6 e5 \u2026dxe5, the pawn has left d6, so their queen on d8 can use that square."
+]
+},
+{
+"id": "OMpuTbOzyoc#38",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts rate \u2026Nc6 a mild inaccuracy; no pretty tactical sequence against it is computed",
+"idea": "Nc6 runs into a very pretty tactical sequence.",
+"fen": "rn1qkb1r/1b2pppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 b kq - 3 8",
+"moves": [
+"Nc6",
+"O-O"
+],
+"ourFacts": [
+"They go Nc6, which prepares e5: after it, their pawn can come to e5 and hold there.",
+"They go Nc6, which develops into the game.",
+"They go Nc6, which aims at your pawn on d4.",
+"They go Nc6, which cuts their bishop off from d5.",
+"After \u2026Nfd7 a4: their plan is development: \u2026Nc6.",
+"After \u2026g6 e5: their development plan: \u2026Nbd7 first, then \u2026Nc6, \u2026Bg7 and \u2026Bh6.",
+"After \u2026g6 e5 \u2026dxe5 dxe5 \u2026Nfd7 e6 \u2026fxe6 Be4: \u2026Nc6 brings their knight on b8 back into play.",
+"If \u2026Nc6, e5 hits their units on d6 and f6 at once.",
+"After \u2026Nc6 e5 \u2026dxe5 dxe5 \u2026Nb4, the knight is on b4, where it hits your bishop on d3 and eyes c2, a hole no pawn can cover. Moving it also frees their bishop on b7.",
+"If \u2026Nc6, e5 strikes in the centre and hits their pawn on d6.",
+"If \u2026Nc6 e5 \u2026dxe5 dxe5, taking back with \u2026Nxe5 drops their knight on e5 to Nxe5.",
+"After \u2026Nc6 e5 \u2026dxe5, the pawn has left d6, so their queen on d8 can use that square."
+]
+},
+{
+"id": "OMpuTbOzyoc#74",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts rate \u2026h6 about as good as the engine's \u2026Nb6, not a mistake",
+"idea": "h6 is a mistake for Black.",
+"fen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+"moves": [
+"h6"
+],
+"ourFacts": [
+"They play h6 \u2014 it takes the g5 square away from your bishop.",
+"They play h6 \u2014 it makes luft, a breathing hole for the king, so a back-rank check can never turn into mate.",
+"They play h6 \u2014 it takes g5 from your knight on f3, where it would come at their king on g8.",
+"After \u2026h6 Be3: your pawn on e4 has no pawn guarding it, and their pieces hit it twice. A pawn is the steadiest guard: once your knight on f3 moves, f3 gives it one.",
+"\u2026h6 is about as good as \u2026Nb6, and you stay a little better.",
+"Their pawn goes to h6, in front of the king on g8, and that alone is no danger: none of your pieces bears on the king's squares. A pawn pushed in front of the king is not danger by itself.",
+"\u2026h6 takes g5 from your bishop: as good as the engine's \u2026Nb6.",
+"They played h6 \u2014 it takes the g5 square away from your bishop.",
+"They played h6 \u2014 it makes luft, a breathing hole for the king, so a back-rank check can never turn into mate.",
+"They played h6 \u2014 it takes g5 from your knight on f3, where it would come at their king on g8.",
+"This is where the opponent has to find something \u2014 the position is sharp for them.",
+"Here's the plan: break with e5 to hit their pawn on d6."
+]
+},
+{
+"id": "OMpuTbOzyoc#94",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts have Black a piece (for a pawn) up after the sacrifice (far-ahead-convert from their side); no crushing attack is computed",
+"idea": "The attack would be totally crushing.",
+"fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+"moves": [
+"e5"
+],
+"ourFacts": [
+"That's the price of e5: no pawn of yours can cover d5 again. Their knight on f6 is one move from it. From there it would hit your knight on c3. Keeping that square guarded is part of this structure from here.",
+"Both kings live on the kingside. A pawn storm there would only weaken your own king, so the fight is in the centre and on the other wing.",
+"Qxh6 takes the queen off the line, so \u2026Qa5 would no longer pin your knight on c3.",
+"Qe3 takes the queen off the line, so \u2026Qa5 would no longer pin your knight on c3.",
+"Qf4 takes the queen off the line, so \u2026Qa5 would no longer pin your knight on c3.",
+"e5 would hit their units on d6 and f6 at once.",
+"They are a piece (for a pawn) up: convert by trading pieces or by attack. Every trade of your queen on d2, rook on c1, rook on e1, knight on c3, bishop on d3 and knight on f3 brings the win closer and takes the risk out. Trading is not the only way, though: an extra piece is one more attacker agains",
+"The pawn trade on e5 (dxe5, then dxe5) is there for them to take, and it would open the d-file.",
+"You go e5, which attacks their knight on f6.",
+"You go e5, which kicks their knight off f6, gaining time.",
+"You go e5, which opens up the center, challenging their pawn on d6.",
+"You go e5, which strikes at their pawn on d6 \u2014 the break in the center."
+]
+},
+{
+"id": "OMpuTbOzyoc#108",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts prefer d5 and say exd6 doubles your d-pawns (and, a move later, releases the tension too early)",
+"idea": "Taking on d6 is how to deal with the idea.",
+"fen": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+"moves": [
+"exd6",
+"Ndf8"
+],
+"ourFacts": [
+"You go exd6, which trades pawns.",
+"You go exd6, which half-opens the e-file for the rooks.",
+"keep an eye on the opponent's \u2026Bxd6 \u2014 that's their strongest try here.",
+"Your passed pawn on d6 can't advance yet: their queen on d8 covers d7. For now it needs guarding, not pushing.",
+"exd6 doubles your pawns on the d-file.",
+"\u2026Qxd6 runs into Be4, which hits their bishop on b7, so you gain a tempo. The engine prefers \u2026Bxd6.",
+"\u2026Bxf3 fails: you play dxe7 and, two moves later, you play gxf3 \u2014 you win a bishop for a pawn. The engine prefers \u2026Bxd6.",
+"\u2026Bxd6 lets your knight on f3 into h4, where it would sit on an outpost no pawn can kick it from. The engine still rates it best, a little ahead of \u2026Qxd6.",
+"\u2026Ng5 does nothing against the threat: their bishop on e7 was already hanging, and dxe7 takes it. The engine prefers \u2026Bxd6.",
+"After Qh5 \u2026Bxf3 Qxf3 \u2026dxe5, the pawn has left d6, so their queen on d8 and their bishop on e7 can use that square.",
+"If d5 \u2026Bg5 Bxh7+ \u2026Nxh7 Nxg5 \u2026Qxg5 Qxg5+ \u2026Nxg5 exd6, you win back their pawn on d6.",
+"After d5 \u2026Bg5 Bxh7+ \u2026Nxh7 Nxg5 \u2026Qxg5 Qxg5+ \u2026Nxg5 exd6 \u2026Rcd8: your queenside majority, four pawns against two, is the plan. d7 pushes for a passed pawn."
+]
+},
+{
+"id": "OMpuTbOzyoc#131",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call Re3 (leaving the pawn on d6) the engine's best and say d7 just drops the pawn to \u2026Nxd7; he says leaving it on d6 is a big mistake.",
+"idea": "Leaving the pawn on d6 is going to be a pretty big mistake.",
+"fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+"moves": [
+"d7"
+],
+"ourFacts": [
+"d5? Then they play f6, you answer Re3 and they play Qxd6 \u2014 they win a pawn.",
+"d5 doesn't work: they play f6, you answer Re3 and they play Qxd6 \u2014 they win a pawn. The engine prefers Re3.",
+"After d5 \u2026f6: your pawn on d6 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: \u2026Nf7 brings a knight onto it.",
+"After Re5 \u2026f5 Re3 \u2026f4 Re5 \u2026Nf7, the knight is on f7, where it hits your pawn on d6, your queen on h6 and your rook on e5. Moving it also frees their queen on d8.",
+"After Re5 \u2026f5: your pawn on d6 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: \u2026Nf7 brings a knight onto it, and \u2026Rc6 adds another attacker.",
+"After Re3 \u2026f5: your pawn on d6 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: \u2026Nf7 brings a knight onto it, and \u2026Rc6 adds another attacker.",
+"Their queen on d8 hits your pawn on d6. The first question is whether to react at all: the engine's best, Re3, leaves it there. d7 runs with the pawn instead.",
+"You go d7, which trains on their rook on c8, worth more than the pawn, so it has to move or be guarded.",
+"Your bishop on d3 is all that keeps their rook off c4: if it moves, \u2026Rc4 hits your pawn on d4.",
+"After their pawn to d7, exactly one move keeps the win. Slow down.",
+"Your passed pawn on d7 is a trump, but their queen blockades it \u2014 challenge or dislodge that blockader before it can run.",
+"The plan from here: plant a knight in one of the holes in their camp. Then bring your rook on c1 to e2, on the e-file, with no pawn of its own in the way."
+]
+},
+{
+"id": "OMpuTbOzyoc#140",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call \u2026Nf8 a mistake costing about a pawn and a half; he says it would not be bad.",
+"idea": "Nf8 would not be a bad move for Black either.",
+"fen": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 b - - 0 21",
+"moves": [
+"Nf8",
+"h4"
+],
+"ourFacts": [
+"They play Nf8 \u2014 it unmasks their queen on d8, which now looks straight down the d-file, bearing on your d-pawn.",
+"They play Nf8 \u2014 it stops f4, which would hit their knight on g5.",
+"\u2026Nf8 adds a guard to their pawn on e6, which your queen attacks. So their knight is free to go to f3.",
+"\u2026Nf8 lets your rook on e1 into e5, where it would hit their knight on g5.",
+"After \u2026f5 Qxg5+ \u2026Qxg5 hxg5 \u2026Nf8: Take their pawn chain apart with your own pawns. a4 hits their pawn on b5. f3 prepares g4, which hits their pawn on f5. a4 comes first: after g4, their pawn on f5 steps on to f4 and g4 hits nothing.",
+"After \u2026f5 Qxg5+ \u2026Qxg5 hxg5 \u2026Nf8: With the queens off, the plan is activity: \u2026Kg7 brings their king toward the centre and \u2026Red8 puts a rook on the half-open d-file.",
+"\u2026Nf8 Re3 \u2026Nf3+ gxf3 wins their knight on f3 for you.",
+"If \u2026Nf8 Re3, \u2026Nf3+ hits your units on d4 and h4 at once.",
+"After \u2026Nf8 Re3 \u2026Nf3+, the knight is on f3, where it hits your pawn on d4 and eyes h2 and d2, holes no pawn can cover.",
+"If \u2026Nf8 Re3 \u2026Nf3+ gxf3, taking back with \u2026Bxf3 drops their bishop on f3 to Rxf3.",
+"After \u2026Nf8 Re3: your minor pieces are out and your king is safe, so the rooks go to the centre. Rd1 backs your pawn on d4.",
+"After \u2026Nf8 Re3 \u2026Nf3+ gxf3 \u2026f5: their pawn chain is the target, and your pawns are the tool. a4 hits their pawn on b5."
+]
+},
+{
+"id": "OMpuTbOzyoc#158",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call Nf6+ a slip and say Rxc7 was about two pawns stronger; he calls Nf6 the move to play.",
+"idea": "The move to play is Nf6.",
+"fen": "3qr1k1/2r2p1n/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 w - - 1 25",
+"moves": [
+"Nf6+",
+"Nh7"
+],
+"ourFacts": [
+"You go Nf6+, which checks the king, forcing a reply.",
+"You go Nf6+, which plants an outpost on f6 that no pawn can challenge.",
+"You go Nf6+, which gives check and attacks their rook on e8 and their knight on h7 at once.",
+"You play Nf6+ \u2014 it unmasks your rook on e1, which now looks straight down the e-file, bearing on their e-pawn.",
+"You go Nf6+, which takes aim at the center, hitting d5, backing the d-pawn's push there.",
+"You go Nf6+, which forces the king to react, seizing the initiative for a move.",
+"Nf6+ would hit their units on e8 and h7 at once.",
+"Nf6+ hits their rook on e8.",
+"Nf6+ is a viable alternative to Rxc7: a little less, and you stay winning.",
+"Nf6+ forks their king on g8, their rook on e8 and their knight on h7.",
+"Nf6+ is a slip: Nxf6 punishes it. A hallucination like this happens to strong players too \u2014 don't dwell on it, keep playing the position in front of you.",
+"Your Nf6+ looks natural, but Rxc7 was stronger by about two pawns. Look for the strongest move every time, not the first one that comes to mind \u2014 unless the clock is short."
+]
+},
+{
+"id": "OMpuTbOzyoc#159",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call Nf6+ a slip, with Rxc7 about two pawns stronger (tryLines only rates it a viable alternative); he calls it the move.",
+"idea": "Nf6 is the move to play.",
+"fen": "3qr1k1/2r2p1n/p3pN1Q/1p4P1/3P4/P7/1P3PP1/2R1R1K1 b - - 2 25",
+"moves": [
+"Nxf6",
+"Nf6+"
+],
+"ourFacts": [
+"You go Nf6+, which checks the king, forcing a reply.",
+"You go Nf6+, which plants an outpost on f6 that no pawn can challenge.",
+"You go Nf6+, which gives check and attacks their rook on e8 and their knight on h7 at once.",
+"You play Nf6+ \u2014 it unmasks your rook on e1, which now looks straight down the e-file, bearing on their e-pawn.",
+"You go Nf6+, which takes aim at the center, hitting d5, backing the d-pawn's push there.",
+"You go Nf6+, which forces the king to react, seizing the initiative for a move.",
+"Nf6+ would hit their units on e8 and h7 at once.",
+"Nf6+ hits their rook on e8.",
+"Nf6+ is a viable alternative to Rxc7: a little less, and you stay winning.",
+"Nf6+ forks their king on g8, their rook on e8 and their knight on h7.",
+"Nf6+ is a slip: Nxf6 punishes it. A hallucination like this happens to strong players too \u2014 don't dwell on it, keep playing the position in front of you.",
+"Your Nf6+ looks natural, but Rxc7 was stronger by about two pawns. Look for the strongest move every time, not the first one that comes to mind \u2014 unless the clock is short."
+]
+},
+{
+"id": "OMpuTbOzyoc#170",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call d5 a slip that \u2026Rc5 punishes; and no fact says d5 opens the e-file.",
+"idea": "d5 is good, because it opens the e-file.",
+"fen": "6k1/2r2p2/p3pQ2/1p6/3P4/P7/1P3PP1/4R1K1 w - - 0 29",
+"moves": [
+"d5",
+"Rxc7"
+],
+"ourFacts": [
+"Your d5 adds a third attacker on their pawn on e6.",
+"Your d5 strikes at their pawn on e6 \u2014 the break in the center.",
+"After d5, \u2026Rc5 hits your pawn on d5, and they gain a tempo.",
+"After Re5 \u2026Rc1+ Kh2 \u2026Kf8 Rxe6 \u2026Rh1+ Kxh1 \u2026Kg8 Re8+ \u2026Kh7: your queenside majority, three pawns against two, is the plan. d5 pushes for a passed pawn.",
+"After Re4 \u2026Rc1+ Kh2 \u2026Kf8 Rxe6 \u2026Rh1+ Kxh1 \u2026Kg8 Re8+ \u2026Kh7: your queenside majority, three pawns against two, is the plan. d5 pushes for a passed pawn.",
+"A pawn break: d5 attacks their pawn on e6. If they take, it half-opens the d-file for your rook. Should you take on e6, they take back with the f-pawn.",
+"You want to keep the pieces on and play actively: the pawn on d5 gives your pieces the squares beside it, and every trade makes it weaker.",
+"You are a queen and a pawn up, so a pawn given back is fine: winning material back is their goal, not yours. Your pawn on d5 can go if that buys something important.",
+"Your minor pieces are out and your king is safe, so the rooks go to the centre. Rc1 takes the open c-file. Rd1 backs your pawn on d5.",
+"Your pawn on d5 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: \u2026Rd7 or \u2026Rc5 adds another attacker.",
+"d5 is a slip: Rc5 punishes it. A hallucination like this happens to strong players too \u2014 don't dwell on it, keep playing the position in front of you.",
+"d5 hits their pawn on e6, so the next move needs care: Rc5 and a5 hold, while e5 gives up about twelve pawns."
+]
+},
+{
+"id": "OMpuTbOzyoc#171",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call d5 a slip that \u2026Rc5 punishes, where he calls it very good.",
+"idea": "d5 is very good.",
+"fen": "3Q2k1/2r2p2/p3p3/1p6/3P4/P7/1P3PP1/4R1K1 b - - 1 29",
+"moves": [
+"Qd8+",
+"d5"
+],
+"ourFacts": [
+"After Re5 \u2026Rc1+ Kh2 \u2026Kf8 Rxe6 \u2026Rh1+ Kxh1 \u2026Kg8 Re8+ \u2026Kh7: your queenside majority, three pawns against two, is the plan. d5 pushes for a passed pawn.",
+"After Re4 \u2026Rc1+ Kh2 \u2026Kf8 Rxe6 \u2026Rh1+ Kxh1 \u2026Kg8 Re8+ \u2026Kh7: your queenside majority, three pawns against two, is the plan. d5 pushes for a passed pawn.",
+"After \u2026Kg7 Qxc7 \u2026e5 Qxe5+ \u2026f6: your queenside majority, three pawns against two, is the plan. d5 pushes for a passed pawn.",
+"Your d5 adds a third attacker on their pawn on e6.",
+"Your d5 strikes at their pawn on e6 \u2014 the break in the center.",
+"After d5, \u2026Rc5 hits your pawn on d5, and they gain a tempo.",
+"A pawn break: d5 attacks their pawn on e6. If they take, it half-opens the d-file for your rook. Should you take on e6, they take back with the f-pawn.",
+"You want to keep the pieces on and play actively: the pawn on d5 gives your pieces the squares beside it, and every trade makes it weaker.",
+"You are a queen and a pawn up, so a pawn given back is fine: winning material back is their goal, not yours. Your pawn on d5 can go if that buys something important.",
+"Your minor pieces are out and your king is safe, so the rooks go to the centre. Rc1 takes the open c-file. Rd1 backs your pawn on d5.",
+"Your pawn on d5 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: \u2026Rd7 or \u2026Rc5 adds another attacker.",
+"d5 is a slip: Rc5 punishes it. A hallucination like this happens to strong players too \u2014 don't dwell on it, keep playing the position in front of you."
+]
+},
+{
+"id": "OMpuTbOzyoc#210",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our lineCut fact says Bd3 cuts the queen off from the d4 pawn, so it does not support d4; the bishop guards e4 (moveJob).",
+"idea": "The bishop comes out to support the d4 pawn.",
+"fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 2 6",
+"moves": [
+"Bd3",
+"Nf6"
+],
+"ourFacts": [
+"You go Bd3, which cuts your queen off from your pawn on d4.",
+"If \u2026Nc6, d5 answers it: your pawn steps from d4 to d5, and from d5 it hits their knight on c6.",
+"After Bd3 \u2026e5 Nf3 \u2026exd4 Nxd4 \u2026Be7 Be3 \u2026Nc6, the knight is on c6, where it hits your knight on d4.",
+"If Bd3, \u2026e5 strikes in the centre and hits your pawn on d4.",
+"After Bd3 \u2026e5 Nf3 \u2026exd4 Nxd4 \u2026Be7: your plan in the best line: Be3 develops, h3 takes g4 from their bishop, then O-O puts your king in safety.",
+"After Bd3 \u2026e5 Nf3 \u2026exd4 Nxd4 \u2026Be7: the development plan: Be3 first, then O-O.",
+"After Bd3 \u2026e5 Nf3 \u2026exd4 Nxd4 \u2026Be7: their plan in the best line: \u2026Nc6 develops and offers the trade of knights on d4, \u2026O-O puts their king in safety, then \u2026Nxd4 takes your knight on d4.",
+"After Bd3 \u2026e5 Nf3 \u2026exd4 Nxd4 \u2026Be7: their development plan: \u2026Nc6 first, then \u2026O-O.",
+"After Bd3 \u2026e5 Nf3 \u2026exd4 Nxd4 \u2026Be7: their knight on b8 and bishop on c8 are still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing.",
+"If \u2026e5, it hits your pawn on d4 but threatens nothing serious, so you have time for Nf3.",
+"\u2026e5 hits your pawn on d4: a pawn break against the chain.",
+"If \u2026Nc6, it hits your pawn on d4 but threatens nothing serious, so you have time for d5."
+]
+},
+{
+"id": "OMpuTbOzyoc#212",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts rate e5 as White's strongest move here (a4, O-O, Qb3 all a little below e5) and White stays clearly better after \u2026dxe5; he says e5 does not do much.",
+"idea": "Pushing e5 is not the move, because it doesn't do all that much.",
+"fen": "rn1qkb1r/1b2pppp/p2p1n2/1p2P3/3P4/2NB1N2/PP3PPP/R1BQK2R b KQkq - 0 8",
+"moves": [
+"dxe5"
+],
+"ourFacts": [
+"They play dxe5 \u2014 it trades pawns.",
+"They play dxe5 \u2014 it half-opens the d-file for the rooks.",
+"Before you take on e5, look past the trade: your light-squared bishop would stand between their queen and your queen, all on one file \u2014 a pin.",
+"\u2026dxe5 gives up the c5 square for good: no pawn of theirs can cover it again, and your knight on c3 can get there.",
+"Qe2 does nothing against the threat: your pawn on d4 was already hanging, and \u2026exd4 takes it. The engine prefers dxe5.",
+"\u2026Nd5 is about as good as \u2026dxe5, and you stay clearly better.",
+"After \u2026b4 exf6, the pawn has left e5, so your knight on f3 can use that square.",
+"\u2026b4 is a clear step down from \u2026dxe5, and you stay clearly better.",
+"After \u2026Nh5 g4 \u2026dxe5 dxe5 \u2026Nc6, the knight is on c6, where it hits your pawn on e5 and eyes d4, a hole no pawn can cover. Moving it also frees their rook on a8.",
+"After \u2026Nh5 g4 \u2026dxe5 dxe5 \u2026Nc6 Qe2 \u2026Nd4, the knight is on d4, where it hits your knight on f3 and your queen on e2 and eyes c2, a hole no pawn can cover. Moving it also frees their bishop on b7.",
+"After \u2026Nh5 g4 \u2026dxe5, the pawn has left d6, so their queen on d8 can use that square.",
+"After \u2026Nh5 g4 \u2026dxe5 dxe5 \u2026Nc6: your plan in the best line: Qe2 faces their king on e8 down the file, ready for when it opens, then after \u2026Nd4, Nxd4 takes their knight on d4."
+]
+},
+{
+"id": "OMpuTbOzyoc#219",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call e6 the engine's own choice, about half a pawn better than Nxd5; he found it a little over the top.",
+"idea": "He felt e6 was a little over the top.",
+"fen": "rn1qkb1r/1b2pppp/p3P3/1p1n4/8/2NB1N2/PP3PPP/R1BQK2R b KQkq - 0 10",
+"moves": [
+"fxe6"
+],
+"ourFacts": [
+"They go fxe6, which makes d5 an outpost for the knight that no pawn can challenge.",
+"They go fxe6, which concedes an isolated pawn on the e-file of their own.",
+"They go fxe6, which supports the center, guarding d5.",
+"They go fxe6, which makes d7 safe for their knight on b8: it can develop there next.",
+"They go fxe6, which half-opens the f-file for the rooks.",
+"After \u2026f5, no pawn of theirs can ever cover e6 again, a hole for your knight on f3.",
+"\u2026f6 gives up the e6 square for good: no pawn of theirs can cover it again, and your knight on f3 can get there.",
+"\u2026f5 is playable, a little below \u2026fxe6, and you stay clearly better.",
+"\u2026f6 is a clear step down from \u2026fxe6, and you stay clearly better.",
+"\u2026Qd6 would hit your units on e6 and h2 at once.",
+"\u2026Qd6 is a real mistake: the engine prefers \u2026fxe6.",
+"If \u2026fxe6, they win your pawn on e6."
+]
+},
+{
+"id": "OMpuTbOzyoc#230",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our fact says \u2026e6 does nothing against the threat on b4 (Qxb4 takes it) and the engine prefers \u2026bxc3; he calls \u2026e6 a good move here.",
+"idea": "e6 is a good move now, and Black can still play b4 here.",
+"fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+"moves": [
+"Qb3"
+],
+"ourFacts": [
+"You play Qb3 \u2014 it attacks their pawn on b4, and adds a second guard to your knight on c3, which their b-pawn attacks.",
+"You play Qb3 \u2014 it hits their pawn on b4, and nothing guards it.",
+"\u2026e6 does nothing against the threat: their pawn on b4 was already hanging, and Qxb4 takes it. The engine prefers \u2026bxc3.",
+"\u2026Rb8 does nothing against the threat: their pawn on b4 was already hanging, and Qxb4 takes it. The engine prefers \u2026bxc3.",
+"\u2026Qc7 does nothing against the threat: their pawn on b4 was already hanging, and Qxb4 takes it. The engine prefers \u2026bxc3.",
+"After Na4 \u2026e6 Bd2 \u2026d5 e5 \u2026Ne4 Bxe4 \u2026dxe4, their pawns are doubled, but they get the bishop pair.",
+"After Na4 \u2026e6 Bd2 \u2026d5 e5 \u2026Ne4, the knight is on e4, where it hits your bishop on d2. Moving it also frees their queen on d8.",
+"After Na4 \u2026e6: your plan in the best line: Bd2 develops, e5 hits their knight on f6 and takes d6 from their bishop, then after \u2026Ne4, Bxe4 takes their knight on e4.",
+"After Na4 \u2026e6: Next comes development: Bd2.",
+"After Na4 \u2026e6: their plan in the best line: \u2026d5 strikes at your pawn on e4 and takes c4 from your bishop, \u2026Ne4 brings more force toward your king, gets more active and centralises on e4, then after Bxe4, \u2026dxe4 takes your bishop on e4 and hits your knight on f3.",
+"After Na4 \u2026e6: their plan is development: \u2026Be7.",
+"After Na4 \u2026e6: their \u2026e6 changes the plan: their pawn on d6 has no pawn left that can guard it, so it is a new target. It is also the pawn in front of their king on e8."
+]
+},
+{
+"id": "OMpuTbOzyoc#245",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts keep the game about level here (\u2026Qb6 / \u2026Nf6 hold); he calls it crushing and overwhelming.",
+"idea": "It is crushing and totally overwhelming, even without analysing anything.",
+"fen": "r2qkb1r/3npppp/p2p4/3b2N1/1p1P4/3B4/PP3PPP/R1BQR1K1 b kq - 1 12",
+"moves": [
+"Nf6"
+],
+"ourFacts": [
+"If a3 \u2026h6 Ne4 \u2026Nxe4 Bxe4 \u2026Bxe4 Rxe4, you win back their bishop on e4. Even so, the engine prefers Bc2.",
+"If Bd2 \u2026g6 Ne4 \u2026Nxe4 Bxe4 \u2026Bxe4 Rxe4, you win back their bishop on e4. Even so, the engine prefers Bc2.",
+"They are a pawn up, seven pawns against six, so there is no need for anything fancy. Finish development first: their bishop on f8 still sits at home. A pawn won is no time to relax: keep checking each move before playing it.",
+"They play Nf6 \u2014 it adds a second guard to their pawn on h7, which your knight attacks.",
+"They play Nf6 \u2014 it guards the pawn on h7, which your knight attacks.",
+"Watch their bishop on d5: it alone guards b3. The moment it leaves, Qb3 comes in against their pawn on b4.",
+"This is where the opponent has to find something \u2014 the position is sharp for them.",
+"An uncastled king on e8 is a target: checks first \u2014 Qa4+.",
+"You're playing with the isolated pawn on d4 \u2014 keep pieces on and use the open lines for activity. Don't drift into the endgame where it's a target.",
+"The plan from here is to seize the open c-file. Here's how: none of your rooks reaches it in one move yet, so clear a path for one before they contest it. Then double your rooks on it, so nothing can challenge them, and aim for the seventh rank, where a rook attacks their pawns from behind.",
+"Here's the plan: break with a3 to hit their pawn on b4.",
+"\u2026Nf6 and \u2026Qb6 both hold here, and what separates them is that \u2026Nf6 guards their pawn on h7, and \u2026Qb6 leaves it hanging."
+]
+},
+{
+"id": "OMpuTbOzyoc#258",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: on this board our fact says \u2026Nd5 does not work (Nxd5 and exd6 win a pawn); the d5 hole we name after e5 is for Black's bishop, on the earlier board.",
+"idea": "Pushing e5 gives Black a very nice square on d5 for a knight.",
+"fen": "2rqr1k1/1b1nbppp/p2ppn2/1p2P3/3P1B2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 14",
+"moves": [
+"d5"
+],
+"ourFacts": [
+"They play d5 \u2014 it takes their pawn out of reach of your e-pawn, and gives their knight an anchor on e4, a square no pawn of yours can hit.",
+"They play d5 \u2014 it cuts their bishop off from your knight on f3.",
+"\u2026Nh5 hits your bishop on f4, but Be3 just steps back to e3 and nothing is won: \u2026Nh5 does not run away, so there is no need to rush it. The engine prefers \u2026dxe5.",
+"\u2026Nd5 doesn't work: you play Nxd5 and, two moves later, you play exd6 \u2014 you win a pawn. The engine prefers \u2026dxe5.",
+"\u2026dxe5 gives up the c5 square for good: no pawn of theirs can cover it again, and your knight on c3 can get there. The engine still rates it best, a little ahead of \u2026Nh5.",
+"\u2026d5 does nothing against the threat: their knight on f6 was already hanging, and exf6 takes it.",
+"After \u2026d5, no pawn of theirs can ever cover c5 again, a hole for your knight on c3.",
+"After \u2026Nh5 Be3 \u2026dxe5 dxe5 \u2026Nc5, the knight is on c5, where it hits your bishop on d3 and eyes b3, a hole no pawn can cover. Moving it also frees their queen on d8.",
+"If \u2026Nh5 Be3 \u2026dxe5 dxe5, taking back with \u2026Nxe5 drops their knight on e5 to Nxe5.",
+"After \u2026Nh5 Be3 \u2026dxe5, the pawn has left d6, so their bishop on e7 can use that square.",
+"After \u2026Nh5 Be3 \u2026dxe5 dxe5 \u2026Nc5: their \u2026Nc5 hits your bishop on d3, but it can drop back to c2 or b1, aimed at their king on g8.",
+"\u2026Nh5 is playable, a little below \u2026dxe5, and you stay a little better."
+]
+},
+{
+"id": "OMpuTbOzyoc#277",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call gxf3 the autopilot move, about a pawn worse than Qxh6; he would play gxf3.",
+"idea": "He would play gxf3 here.",
+"fen": "2rqr1k1/3nbp2/p3pn1p/1p2P3/8/P1NB1b1P/1P1Q1PP1/2R1R1K1 w - - 0 18",
+"moves": [
+"gxf3"
+],
+"ourFacts": [
+"You play gxf3 \u2014 it wins a bishop back.",
+"You play gxf3 \u2014 it opens the g-file, a road for the rooks from now on.",
+"You play gxf3 \u2014 it concedes an isolated pawn on the h-file of your own.",
+"You play gxf3 \u2014 it loosens your own king's cover, and a pawn never moves back.",
+"You play gxf3 \u2014 it supports the center, guarding e4.",
+"You play gxf3 \u2014 it bears down on e4, keeping their knight off it.",
+"gxf3 opens the g-file in front of your king on g1.",
+"If exf6 \u2026Bxf6 gxf3, \u2026Ne5 hits your units on d3 and f3 at once.",
+"After exf6 \u2026Bxf6 gxf3 \u2026Ne5, the knight is on e5, where it hits your bishop on d3 and your pawn on f3. Moving it also frees their queen on d8.",
+"After gxf3 \u2026Nc5, the knight is on c5, where it hits your bishop on d3 and eyes b3, a hole no pawn can cover. Moving it also frees their queen on d8.",
+"After gxf3 \u2026Nc5 Qxh6 \u2026Qxd3 exf6 \u2026Bf8 Qg5+, the queen is on g5, where it hits their knight on c5.",
+"After gxf3 \u2026Nc5 Qxh6 \u2026Qxd3 exf6 \u2026Bf8 Qg5+ \u2026Qg6, the queen is on g6, where it hits your queen on g5."
+]
+},
+{
+"id": "OMpuTbOzyoc#279",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts say \u2026Bf8 fails to exf6 and is a real mistake costing two pawns; he calls it simple and very good.",
+"idea": "Bf8 is a simple move that is very good for Black, with the idea of rerouting the bishop.",
+"fen": "2rqr1k1/3nbp2/p3pn1p/1p2P3/8/P1NB1P1P/1P1Q1P2/2R1R1K1 b - - 0 18",
+"moves": [
+"Bf8"
+],
+"ourFacts": [
+"They play Bf8 \u2014 it lets you play exf6, winning a knight for a pawn.",
+"They play Bf8 \u2014 it adds one guard to their pawn on h6, which your queen attacks.",
+"They play Bf8 \u2014 it guards the pawn on h6, which your queen attacks.",
+"\u2026Bf8 fails: you play exf6 and they answer Nxf6 \u2014 you win a knight for a pawn.",
+"After \u2026Nxe5 Rxe5 \u2026Bf8 Qe3 \u2026Bg7 Rd1 \u2026Nd5, the knight is on d5, where it hits your knight on c3 and your queen on e3 and eyes f4, a hole no pawn can cover. Moving it also frees their bishop on g7.",
+"After \u2026Nxe5 Rxe5: their plan in the best line: \u2026Bf8 heads for g7, \u2026Bg7 develops, then after Qe3, \u2026Nd5 hits your queen on e3, offers the trade of knights on c3 and centralises on d5.",
+"After \u2026Nxe5 Rxe5 \u2026Bf8: their knight has a central square to go to: \u2026Nd5, where no pawn of yours hits it. Put the pieces on central squares first.",
+"After \u2026Nxe5 Rxe5 \u2026Bf8: their plan in the best line: \u2026Bg7 develops, after Qe3, \u2026Nd5 hits your queen on e3, offers the trade of knights on c3 and centralises on d5, then \u2026Bxe5 takes your rook on e5.",
+"After \u2026Nxe5 Rxe5 \u2026Bf8: their plan is development: \u2026Bg7.",
+"After \u2026Nxe5 Rxe5 \u2026Bf8: their bishop on f8 is still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing.",
+"If \u2026Bf8 exf6, you win back their knight on f6.",
+"After \u2026Bf8 exf6, the pawn has left e5, so your rook on e1 can use that square."
+]
+},
+{
+"id": "OMpuTbOzyoc#286",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our fact says \u2026Nc5 hits the d3 bishop but it is already guarded by the queen on d2, so there is no threat White must answer.",
+"idea": "After Nc5 attacks the bishop on d3, White has to defend it.",
+"fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+"moves": [
+"Nc5",
+"e5"
+],
+"ourFacts": [
+"They play Nc5: it threatens Nb3 \u2014 forks the queen on d2 and rook on c1.",
+"They play Nc5 \u2014 it lets you play exf6.",
+"They play Nc5 \u2014 it cuts their rook off from your knight on c3.",
+"\u2026Nc5 does nothing against the threat: their knight on f6 was already hanging, and exf6 takes it.",
+"\u2026Nc5 hits your bishop on d3, but it is guarded: the queen on d2 covers it.",
+"After \u2026Bxf3 gxf3 \u2026dxe5 dxe5 \u2026Bf8 exf6 \u2026Nc5, the knight is on c5, where it hits your bishop on d3 and eyes b3, a hole no pawn can cover. Moving it also frees their queen on d8.",
+"After \u2026Bxf3 gxf3 \u2026dxe5 dxe5 \u2026Bf8 exf6 \u2026Nc5 Rcd1 \u2026Qxf6 Bb1: your minor pieces are out and your king is safe, so the rooks go to the centre. Rc1 takes the open c-file.",
+"After \u2026Bxf3 gxf3 \u2026dxe5 dxe5 \u2026Bf8 exf6 \u2026Nc5 Rcd1 \u2026Qxf6 Bb1: they improve their pieces, one by one: \u2026Qh4 aims at your pawn on f2 in front of your king and brings more force toward your king.",
+"After \u2026Bxf3 gxf3 \u2026dxe5 dxe5 \u2026Bf8 exf6 \u2026Nc5 Rcd1 \u2026Qxf6 Bb1: their development plan: \u2026Bg7 first, then \u2026Be7 and \u2026Bd6.",
+"After \u2026Bxf3 gxf3 \u2026dxe5 dxe5 \u2026Bf8 exf6 \u2026Nc5 Rcd1 \u2026Qxf6 Bb1: \u2026Qh4 swings their queen to the kingside, toward your king.",
+"After \u2026Nc5 exf6, the pawn has left e5, so your knight on f3 and your rook on e1 can use that square.",
+"After \u2026Nc5 exf6: you are a pawn up, so opening lines with exf6 suits you: the e-file has no pawn of yours on it now."
+]
+},
+{
+"id": "OMpuTbOzyoc#289",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our tryLines has his line (\u2026Nh7 Qxh6, then \u2026Ndf8) but rates \u2026Nh7 fine \u2014 Black gets enough for the pawn; he calls \u2026Nh7 a mistake.",
+"idea": "Nh7 is a mistake: Qxh6 follows, and then the knight goes to f8.",
+"fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+"moves": [
+"Nh7",
+"Nf8",
+"e5",
+"Qxh6"
+],
+"ourFacts": [
+"They go Nh7, which takes their knight out of reach of your e-pawn.",
+"They go Nh7, which steps out of the pawn's reach, keeping the knight rather than letting the pawn win it.",
+"\u2026Bf8 does nothing against the threat: their knight on f6 was already hanging, and exf6 takes it. The engine prefers \u2026dxe5.",
+"d5 leaves your pawn on e5 with no pawn to guard it. The engine prefers Qxh6.",
+"Qf4 runs into \u2026Ng5, which hits your knight on f3 and your pawn on h3 at once. The engine prefers Qxh6.",
+"If exd6, \u2026Bg5 answers it: their bishop steps from e7 to g5, and from g5 it hits your queen on d2. The engine prefers Qxh6.",
+"If \u2026Bxf3 gxf3 \u2026dxe5 dxe5 \u2026Bf8 exf6, you win back their knight on f6. The engine still rates \u2026Bxf3 fine: they get enough for it.",
+"After \u2026Bxf3 gxf3 \u2026dxe5 dxe5 \u2026Bf8 exf6 \u2026Nc5, the knight is on c5, where it hits your bishop on d3 and eyes b3, a hole no pawn can cover. Moving it also frees their queen on d8.",
+"After \u2026Bxf3 gxf3 \u2026dxe5 dxe5 \u2026Bf8 exf6 \u2026Nc5 Rcd1 \u2026Qxf6 Bb1: your minor pieces are out and your king is safe, so the rooks go to the centre. Rc1 takes the open c-file.",
+"After \u2026Bxf3 gxf3 \u2026dxe5 dxe5 \u2026Bf8 exf6 \u2026Nc5 Rcd1 \u2026Qxf6 Bb1: they improve their pieces, one by one: \u2026Qh4 aims at your pawn on f2 in front of your king and brings more force toward your king.",
+"After \u2026Bxf3 gxf3 \u2026dxe5 dxe5 \u2026Bf8 exf6 \u2026Nc5 Rcd1 \u2026Qxf6 Bb1: their development plan: \u2026Bg7 first, then \u2026Be7 and \u2026Bd6.",
+"After \u2026Bxf3 gxf3 \u2026dxe5 dxe5 \u2026Bf8 exf6 \u2026Nc5 Rcd1 \u2026Qxf6 Bb1: \u2026Qh4 swings their queen to the kingside, toward your king."
+]
+},
+{
+"id": "OMpuTbOzyoc#290",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our verdict keeps Black a little better after the \u2026Nh7 setup; he says it does not pass muster.",
+"idea": "The defensive setup is interesting, but does not quite pass muster.",
+"fen": "2rqr1k1/1b1nbp1n/p2pp2p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 1 17",
+"moves": [
+"Nh7"
+],
+"ourFacts": [
+"\u2026Bf8 does nothing against the threat: their knight on f6 was already hanging, and exf6 takes it. The engine prefers \u2026dxe5.",
+"Your threats here are gxf3, Qxh6 and exf6: each wins material against a move that does not meet it.",
+"They go Nh7, which takes their knight out of reach of your e-pawn.",
+"They go Nh7, which steps out of the pawn's reach, keeping the knight rather than letting the pawn win it.",
+"This is where the opponent has to find something \u2014 the position is sharp for them.",
+"The plan from here is to win their weak pawn on h6. Here's how: plant your bishop on h5, in front of it, so it can never advance. Then it cannot be hit down the file, so bring your pieces at it from the side. Count it: you hit it once and nothing of theirs guards it.",
+"Here's the plan: break with a4 to hit their pawn on b5.",
+"That's the price of e5: no pawn of yours can cover d5 again. Their knight on d7 is two moves from it. From there it would hit your knight on c3. Keeping that square guarded is part of this structure from here.",
+"Both kings are on the kingside, so there is no pawn race. Pushing the pawns in front of your own king only weakens it. The fight is in the centre and on the other wing.",
+"The other squares for their knight are worse: on d5 it would block their light-squared bishop and on h5 it would be kicked by your g-pawn.",
+"\u2026dxe5 gives up the c5 square for good: no pawn of theirs can cover it again, and your knight on c3 can get there. The engine still rates it best, a little ahead of \u2026Bxf3.",
+"d5 leaves your pawn on e5 with no pawn to guard it. The engine prefers Qxh6."
+]
+},
+{
+"id": "OMpuTbOzyoc#291",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our fact still has \u2026Qg5 hitting the h6 queen (after Ne5), so no fact says the queen is now safe from \u2026Qg5/\u2026Bg5.",
+"idea": "After exd6, Black no longer threatens Qg5 or Bg5, so the queen on h6 is safer.",
+"fen": "2rqrnk1/1b3p1n/p2bp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 0 19",
+"moves": [
+"Qg5+"
+],
+"ourFacts": [
+"You play Qg5+ \u2014 it checks the king, forcing a reply.",
+"You play Qg5+ \u2014 it lets them play \u2026Nxg5, winning a queen.",
+"You play Qg5+ \u2014 it gives check and adds a third attacker on their pawn on b5.",
+"Ne5 runs into \u2026Qg5, which hits your queen on h6, so they gain a tempo. The engine prefers Be4.",
+"Qg5+ doesn't work: they play Nxg5 \u2014 they win a queen.",
+"Qg5+ \u2026Nxg5 wins your queen on g5 for them.",
+"After Qg5+ \u2026Nxg5 Be2 \u2026Ng6 Rcd1 \u2026Nf4, the knight is on f4, where it hits your bishop on e2 and eyes d3, a hole no pawn can cover.",
+"If Qg5+ \u2026Nxg5, taking back with Nxg5 drops your knight on g5 to \u2026Qxg5.",
+"After Qg5+ \u2026Nxg5: Rcd1 puts your rook behind your pawn on d4, backing the push to d5.",
+"After Qg5+ \u2026Nxg5: \u2026Ng6 and then \u2026Nf4, the route for their knight.",
+"After Qg5+ \u2026Nxg5: their plan in the best line: \u2026Ng6 gets more active, \u2026Nf4 brings more force toward your king and centralises on f4, then after Nxg5, \u2026Qxg5 takes your knight on g5.",
+"After Qg5+ \u2026Nxg5: In the best line, \u2026Nf4 swings their knight to the kingside, toward your king."
+]
+},
+{
+"id": "OMpuTbOzyoc#295",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our verdict says Black stays clearly better after \u2026Bxd6, not that the position is unclear.",
+"idea": "The position is quite unclear here.",
+"fen": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
+"moves": [
+"exd6"
+],
+"ourFacts": [
+"keep an eye on the opponent's \u2026Bxd6 \u2014 that's their strongest try here.",
+"d5 is the engine's own choice here, and they stay a little better.",
+"\u2026Bxd6 is the engine's own choice here, and they stay clearly better.",
+"The position is dynamic: twelve captures are on the board for the two sides, so what was true a move ago can change with every move. Re-check the threats each turn.",
+"You go exd6, which trades pawns.",
+"You go exd6, which half-opens the e-file for the rooks.",
+"Your passed pawn on d6 can't advance yet: their queen on d8 covers d7. For now it needs guarding, not pushing.",
+"The plan: plant a knight on c5. Then bring your rook on c1 to e2, on the e-file, with no pawn of its own in the way.",
+"Both kings live on the kingside. A pawn storm there would only weaken your own king, so the fight is in the centre and on the other wing.",
+"d5 leaves your pawn on e5 with no pawn to guard it. The engine still rates it best, a little ahead of Re3.",
+"Qxf8+ is a check at the king, yet \u2026Bxf8 simply removes the queen. The engine prefers d5.",
+"Qxh7+ looks dangerous, but \u2026Nxh7 just takes the queen. The engine prefers d5."
+]
+},
+{
+"id": "OMpuTbOzyoc#308",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call \u2026Bg5 the autopilot move and the turning point, with \u2026Bxd6 about six pawns better; he calls \u2026Bg5 the move.",
+"idea": "Bg5 is the move.",
+"fen": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
+"moves": [
+"Bg5",
+"exd6"
+],
+"ourFacts": [
+"They play Bg5 \u2014 it attacks your queen on h6 and your rook on c1 at once.",
+"Their Bg5 is aimed at your queen on h6.",
+"They play Bg5 \u2014 it cuts your queen on h6 off from your rook on c1, which can now be won.",
+"After \u2026Qxd6 Be4 \u2026Qb8 Ne5 \u2026Bg5 Bxh7+ \u2026Nxh7, they keep the bishop pair: \u2026Nxh7 takes the bishop with a knight.",
+"If \u2026Qxd6 Be4 \u2026Qb8 Ne5, \u2026Bg5 hits your units on h6 and c1 at once.",
+"After \u2026Bg5 Bxh7+ \u2026Nxh7, they keep the bishop pair: \u2026Nxh7 takes the bishop with a knight.",
+"\u2026Bg5 would hit your units on h6 and c1 at once.",
+"\u2026Bg5 hits your queen on h6 and your rook on c1, and it clears the way for their queen on d8.",
+"\u2026Bg5 is a real mistake: the engine prefers \u2026Bxd6.",
+"After Bg5 Bxh7+ Nxh7 Nxg5 Nxg5 d7 Qxd7, they give up a knight for a pawn. Bxd6 keeps it.",
+"\u2026Bg5 hits your queen on h6, which is nearly trapped: only h5 is left for it.",
+"\u2026Bg5 is the turning point: before it they were better; after it they are losing. It gives up more than a piece."
+]
+},
+{
+"id": "OMpuTbOzyoc#313",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call h4 a blunder here, with the best line Re3, Rg3 and only then h4 \u2014 the move order matters, but in the other direction from his h4.",
+"idea": "He would have played h4, and the move order matters here.",
+"fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+"moves": [
+"h4",
+"Nxg5"
+],
+"ourFacts": [
+"You play h4 \u2014 it loosens your own king's cover, and a pawn never moves back.",
+"You play h4 \u2014 it joins your queen against their knight on g5.",
+"After their pawn to h4, only one move keeps the win. Slow down.",
+"After d5 \u2026f6: your plan in the best line: Re3 lifts the rook, then h4 hits their knight on g5 and pushes the passed pawn.",
+"If d7 \u2026Nxd7 h4 \u2026Nf3+ gxf3 \u2026Qf6 Qxf6, you come out 2 pawns' worth up. Even so, the engine prefers Re3.",
+"After d7 \u2026Nxd7 h4 \u2026Nf3+, the knight is on f3, where it hits your pawn on d4 and your rook on e1 and eyes h2 and d2, holes no pawn can cover.",
+"After d7 \u2026Nxd7 h4 \u2026Nf3+ gxf3 \u2026Qf6, the queen is on f6, where it hits your queen on h6, your pawn on d4 and your pawn on f3.",
+"After d7 \u2026Nxd7: your kingside majority, three pawns against two, is the plan. h4 pushes for a passed pawn.",
+"After d7 \u2026Nxd7: your plan in the best line: h4 hits their knight on g5 and pushes the passed pawn, then after \u2026Nf3+, gxf3 takes their knight on f3.",
+"After d7 \u2026Nxd7 h4 \u2026Nf3+ gxf3 \u2026Qf6 Qxf6 \u2026Nxf6 Ne4: With the queens off, the plan is activity: Kg2 brings your king toward the centre.",
+"After d7 \u2026Nxd7 h4 \u2026Nf3+ gxf3 \u2026Qf6 Qxf6 \u2026Nxf6 Ne4: their plan in the best line: \u2026Nh5 brings more force toward your king, then \u2026Rxc1 takes your rook on c1 and hits your rook on e1.",
+"After d7 \u2026Nxd7 h4 \u2026Nf3+ gxf3 \u2026Qf6 Qxf6 \u2026Nxf6 Ne4: With the queens off, the plan is activity: \u2026Kg7 brings their king toward the centre and \u2026Red8 puts a rook on the half-open d-file."
+]
+},
+{
+"id": "OMpuTbOzyoc#315",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our fact says \u2026Qxd7 fails to Qxg5+; nothing supports a queen capture on d7 being possible now.",
+"idea": "Queen takes d7 is possible now, because Black's queen makes it possible.",
+"fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+"moves": [
+"d7",
+"Nxg5",
+"Qd7"
+],
+"ourFacts": [
+"You go d7, which lands an overloaded defender.",
+"You go d7, which attacks their rook on c8 and their rook on e8 at once.",
+"You go d7, which trains on their rook on c8, worth more than the pawn, so it has to move or be guarded.",
+"keep an eye on the opponent's \u2026Nxd7 \u2014 that's their strongest try here.",
+"After their pawn to d7, exactly one move keeps the win. Slow down.",
+"Your passed pawn on d7 is a trump, but their queen blockades it \u2014 challenge or dislodge that blockader before it can run.",
+"d7 drops your pawn: \u2026Nxd7 takes it.",
+"\u2026Nf3+ fails: you play gxf3 and they answer Qxd7 \u2014 you win a knight for a pawn. The engine prefers \u2026Nxd7.",
+"\u2026Qxd7 fails: you play Qxg5+ \u2014 you win a knight for a pawn. The engine prefers \u2026Nxd7.",
+"d7 would hit their units on c8 and e8 at once.",
+"After d7 \u2026Nxd7 h4 \u2026Nf3+, the knight is on f3, where it hits your pawn on d4 and your rook on e1 and eyes h2 and d2, holes no pawn can cover.",
+"After d7 \u2026Nxd7 h4 \u2026Nf3+ gxf3 \u2026Qf6, the queen is on f6, where it hits your queen on h6, your pawn on d4 and your pawn on f3."
+]
+},
+{
+"id": "QJ3YfBMrVls#2",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call g3 a real mistake (out of book, c3 about a pawn better); he gives g3 then castling as the simple plan.",
+"idea": "Simple plan: g3 next, then castle short to support the position.",
+"fen": "r1bqkb1r/pppp1pp1/2n2n1p/4p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 1 5",
+"moves": [
+"O-O",
+"g3"
+],
+"ourFacts": [
+"You go g3, which leaves the masters' moves \u2014 O-O is the main move here.",
+"If g3, \u2026d5 hits your units on c4 and e4 at once.",
+"If g3, \u2026d5 strikes in the centre and hits your bishop on c4.",
+"If g3 \u2026d5 exd5 \u2026Nxd5, taking back with Bxd5 drops your bishop on d5 to \u2026Qxd5.",
+"After g3 \u2026d5: the development plan: Na3 first, then Nc3, Nbd2, Bd2 and Be3.",
+"After g3 \u2026d5: their pawn on d5 has no pawn guarding it, and your pieces hit it twice. A pawn is the steadiest guard: once their knight on c6 moves, \u2026c6 gives it one.",
+"After g3 \u2026d5: their development plan: \u2026Bd7 first, then \u2026Be6, \u2026Bg4, \u2026Bh3, \u2026Be7, \u2026Bd6, \u2026Bc5 and \u2026Bb4+.",
+"After g3 \u2026d5 exd5 \u2026Nxd5 O-O: your plan in the best line: c3 takes d4 from their knight, then Re1 puts a rook on the half-open e-file and faces their king on e8 down the file, ready for when it opens.",
+"After g3 \u2026d5 exd5 \u2026Nxd5 O-O: their development plan: \u2026Bc5 first, then \u2026Bg4 and \u2026O-O.",
+"g3 is a clear step down from c3, and they stay a little better.",
+"g3 is a real mistake. It gives up about a pawn.",
+"g3 takes the game out of the book: none of the 2709 master games here played it, so from now on both sides are on their own. After the game, look this position up in an opening explorer."
+]
+},
+{
+"id": "QJ3YfBMrVls#11",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call d4 playable now (about as good as Re1), not something White cannot yet play.",
+"idea": "c3 is there to prepare d4, which he cannot play yet.",
+"fen": "r1bq1rk1/2pp1pp1/p1n2n1p/1pb1p3/4P3/1BPP1N2/PP1N1PPP/R1BQ1RK1 w - - 0 9",
+"moves": [
+"d4",
+"b5"
+],
+"ourFacts": [
+"You go d4, which attacks their bishop on c5 and their pawn on e5 at once.",
+"You go d4, which strikes at their pawn on e5 \u2014 the break in the center: if they take, your c-pawn takes back and you keep two pawns in the center.",
+"d4 was not a big decision: Re1 or Nxe5 were about equally good.",
+"keep an eye on the opponent's \u2026exd4 \u2014 that's their strongest try here.",
+"d4 leaves your pawn on e4 with no pawn to guard it.",
+"\u2026Bb6 does nothing against the threat: their pawn on e5 was already hanging, and Nxe5 takes it. The engine prefers \u2026exd4.",
+"\u2026Ba7 does nothing against the threat: their pawn on e5 was already hanging, and Nxe5 takes it. The engine prefers \u2026exd4.",
+"\u2026Be7 does nothing against the threat: their pawn on e5 was already hanging, and Nxe5 takes it. The engine prefers \u2026exd4.",
+"Re1 is about as good as d4, and you stay a little better.",
+"If Nxe5 \u2026Nxe5 d4 \u2026d6 dxc5, you win back their bishop on c5.",
+"If Nxe5 \u2026Nxe5, d4 hits their units on c5 and e5 at once. \u2026d6 guards both.",
+"After Nxe5 \u2026Nxe5 d4 \u2026d6 dxc5 \u2026dxc5 Nf3, the knight is on f3, where it hits their knight on e5. Moving it also frees your bishop on c1."
+]
+},
+{
+"id": "QJ3YfBMrVls#20",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts say d4 is clearly best and h3 now is the right idea in the wrong order (a blunder); he calls the move useless and h3 more productive.",
+"idea": "The move under discussion is useless; h3 would be more productive.",
+"fen": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/3PP1n1/1BP2N2/PP3PPP/R1BQRNK1 b - - 0 11",
+"moves": [
+"d4",
+"h3"
+],
+"ourFacts": [
+"After \u2026Ba7, h3 hits their knight on g4, and you gain a tempo.",
+"After d4 \u2026Bb6: a race: you need two moves to finish developing, they need two moves, and you are on move, so strike first: h3 hits their knight on g4.",
+"After \u2026Ba7 h3: the development plan: Ng3 first, then Be3.",
+"After \u2026Ba7 h3: the best move is a retreat: \u2026Nf6 drops their knight back from g4.",
+"After \u2026exd4 cxd4 \u2026Bb6: a race: you need two moves to finish developing, they need two moves, and you are on move, so strike first: h3 hits their knight on g4.",
+"After \u2026Bb6 h3: Next comes development: Ng3.",
+"After \u2026Bb6 h3: the best move is a retreat: \u2026Nf6 drops their knight back from g4.",
+"If \u2026Nxd4 cxd4 \u2026exd4 h3 \u2026Ne5 Nxd4, you win their pawn on d4.",
+"After \u2026Nxd4 cxd4 \u2026exd4 h3 \u2026Ne5, the knight is on e5, where it hits your knight on f3 and eyes d3, a hole no pawn can cover. Moving it also frees their bishop on c8.",
+"After \u2026Nxd4 cxd4: your plan in the best line: h3 hits their knight on g4, then after \u2026exd4, Nxd4 takes their pawn on d4.",
+"After \u2026Nxd4 cxd4 \u2026exd4 h3 \u2026Ne5 Nxd4 \u2026Bxh3 Nh2: the development plan: Bd2 first, then Be3 and Bf4.",
+"After \u2026Nxd4 cxd4 \u2026exd4 h3 \u2026Ne5 Nxd4 \u2026Bxh3 Nh2: the best move is a retreat: \u2026Bd7 drops their bishop back from h3."
+]
+},
+{
+"id": "QJ3YfBMrVls#36",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call Qd2 clearly best but Nf5 a blunder costing about three pawns; he says Nf5 would also be fine.",
+"idea": "Qd2 is played; Nf5 would also be fine.",
+"fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
+"moves": [
+"Qd2",
+"Nf5"
+],
+"ourFacts": [
+"You go Qd2, which lands a battery.",
+"You go Qd2, which sets up a battery.",
+"You go Qd2, which lines up on their queen on d8 through d4 and d6: when those pieces move, the queen is hit.",
+"You go Qd2, which takes a5 away from their knight on c6.",
+"Qd2 brings your queen off its home square and into play.",
+"a4 is a viable alternative to Qd2: a little less, and you stay clearly better.",
+"If Qd2, \u2026d5 strikes in the centre and hits your pawn on e4.",
+"After Qd2 \u2026d5 exd5, the pawn has left e4, so your knight on g3 and your rook on e1 can use that square.",
+"After Qd2 \u2026d5: your minor pieces are out and your king is safe, so the rooks go to the centre. Rad1 backs your pawn on d4.",
+"After Qd2 \u2026d5: their pawn on d5 has no pawn guarding it, and your pieces hit it twice. A pawn is the steadiest guard: once their knight on c6 moves, \u2026c6 gives it one.",
+"After Qd2 \u2026d5: their minor pieces are out and their king is safe, so the rooks go to the centre. \u2026Rc8 backs their pawn on c7.",
+"After Qd2 \u2026d5: After exd5, \u2026Rxe1+ wins the material back."
+]
+},
+{
+"id": "QJ3YfBMrVls#37",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: no fact says giving up e4 is acceptable, and on this board our Bxh6 fact says the bishop is simply lost to \u2026gxh6.",
+"idea": "Giving up e4 is acceptable, and taking on h6 is good.",
+"fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP1Q1PP1/R3R1K1 b - - 6 16",
+"moves": [
+"Qd2",
+"Bxh6"
+],
+"ourFacts": [
+"If Qd2, \u2026d5 strikes in the centre and hits your pawn on e4.",
+"After Qd2 \u2026d5 exd5, the pawn has left e4, so your knight on g3 and your rook on e1 can use that square.",
+"After \u2026Kh8 Bxf7 \u2026Rf8 Be6 \u2026d5 Nh4 \u2026dxe4 Ng6+, the knight is on g6, where it hits their rook on f8 and eyes e7 and e5, holes no pawn can cover.",
+"After \u2026Kh8 Bxf7: their plan in the best line: \u2026Rf8 hits your bishop on f7 and puts a rook on the half-open f-file, \u2026d5 strikes at your pawn on e4 and takes c4 from your bishop, then \u2026dxe4 takes your pawn on e4.",
+"After \u2026Kh8 Bxf7 \u2026Rf8: their plan in the best line: \u2026d5 strikes at your pawn on e4 and takes c4 from your bishop, \u2026dxe4 takes your pawn on e4, then after Ng6+, \u2026Kh7 hits your knight on g6.",
+"After \u2026Kh8 Bxf7 \u2026Rf8: After Be6, \u2026dxe4 wins the pawn back.",
+"After \u2026Qd7 Bxh6 \u2026Nxd4 Nxd4 \u2026gxh6 Ndf5, the knight is on f5, where it hits their pawn on h6 and eyes g7 and e7, holes no pawn can cover. Moving it also frees your queen on d2.",
+"If \u2026Qd7 Bxh6 \u2026Nxd4 Nxd4, taking back with \u2026Bxd4 drops their bishop on d4 to Qxd4.",
+"After \u2026Qd7 Bxh6: your kingside majority, four pawns against two, is the plan. e5 pushes for a passed pawn.",
+"After \u2026Qd7 Bxh6: In the best line, Ndf5 swings your knight to the kingside, toward their king.",
+"If \u2026Nh7 Nh5, \u2026Nf6 hits your units on h5 and e4 at once.",
+"Your pawn on e4 has no pawn guarding it, and their pieces hit it twice. A pawn is the steadiest guard: once your knight on f3 moves, f3 gives it one."
+]
+},
+{
+"id": "QJ3YfBMrVls#103",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: our facts call the position simply balanced (\u2026d4 is the engine's choice, a level game); he calls Black's position great.",
+"idea": "Black has a great position here, so normal development is enough.",
+"fen": "r1bqk2r/pp2bppp/2n2n2/2pp4/8/P1N2N2/BPPP1PPP/R1BQ1RK1 b kq - 5 8",
+"moves": [
+"d4"
+],
+"ourFacts": [
+"Here's the plan: bring your dark-squared bishop into the game, since development comes first.",
+"This is where the opponent has to find something \u2014 the position is sharp for them.",
+"After \u2026O-O h3: their development plan: \u2026Bd7 first, then \u2026Be6 and \u2026Bf5.",
+"After \u2026a6 d3: the development plan: Bd2 first, then Be3, Bf4 and Bg5.",
+"After \u2026d4 Ne2: their plan is development: \u2026Bg4.",
+"\u2026d4 is the engine's own choice here, and they stay a little better.",
+"After \u2026Bf5 h3: your bishop on c1 is still at home and your rooks are not connected: development is the priority.",
+"After Nb1 \u2026d3: Next comes development: Nc3.",
+"After Ng5 \u2026dxc3: their development plan: \u2026Bd7 first, then \u2026Be6, \u2026Bf5 and \u2026Bg4.",
+"After Na4 \u2026b5: their development plan: \u2026Bd7 first, then \u2026Be6, \u2026Bf5, \u2026Bg4, \u2026Bb7 and \u2026Ba6.",
+"After Na4 \u2026b5 Nxc5 \u2026Bxc5 Qe2+ \u2026Be7 Qxb5 \u2026Bd7: their plan is development: \u2026O-O, the king to safety and a rook toward the centre.",
+"After Na4 \u2026b5 Nxc5 \u2026Bxc5 Qe2+ \u2026Be7 Qxb5 \u2026Bd7: your bishop on c1 is still at home and your rooks are not connected: development is the priority."
+]
+},
+{
+"id": "QJ3YfBMrVls#151",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he calls the side's position horrendous and theory-heavy; our opening-character fact calls the Philidor solid and low-risk.",
+"idea": "He calls this a horrendous position for the side in it, and says the opening needs deep theory.",
+"fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"moves": [
+"d4"
+],
+"ourFacts": [
+"Theory continues \u2026exd4, Nxd4, \u2026Nf6.",
+"This is their Philidor Defense, a solid opening: its structure is sound and its risks are few \u2014 a good base to learn before sharper openings.",
+"You go d4, which joins your knight on f3 against their pawn on e5.",
+"You go d4, which opens up the center, challenging their pawn on e5.",
+"You go d4, which strikes at their pawn on e5 \u2014 the break in the center.",
+"You go d4, which is the main move here.",
+"Masters usually answer with \u2026exd4.",
+"The bishop check can wait: once their knight comes to c6, the bishop pins it there, and the capture would double their pawns.",
+"Keep your knight on f3 where it is: it alone guards h4, and once it leaves, \u2026Qh4 comes in against your pawn on e4.",
+"keep an eye on the opponent's \u2026exd4 \u2014 that's their strongest try here.",
+"The plan from here: bring your other knight and both bishops into the game, since development comes first.",
+"A known mistake here: \u2026f5, and after Bc4 you have the better game."
+]
+},
+{
+"id": "QVw89_6fh2Y#22",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he now prefers \u2026c5 after Nc3; our fact prefers \u2026e5.",
+"idea": "After White's Nc3 he now prefers c5 to e5.",
+"fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1PN1P3/PB3PPP/R2QKBNR b KQ - 1 6",
+"moves": [
+"c5",
+"e5",
+"Nc3",
+"c5"
+],
+"ourFacts": [
+"Your c5 opens up the center, challenging their pawn on d4.",
+"Your c5 strikes at their pawn on d4 from the flank \u2014 a central pawn you can trade off or make them defend.",
+"After \u2026c5 Nf3 \u2026d5 Rc1 \u2026Qa5, the queen is on a5, where it hits their knight on c3.",
+"After \u2026c5 Nf3 \u2026d5 Rc1 \u2026Qa5 dxc5, the pawn has left d4, so their knight on f3 and their queen on d1 can use that square.",
+"If \u2026c5, it hits their pawn on d4 but threatens nothing serious, so they have time for Nf3.",
+"After \u2026c5 Nf3: their development plan: Be2 first, then Bd3.",
+"After \u2026c5 Nf3: Take their pawn chain apart with your own pawns. \u2026a6 prepares \u2026b5, which hits their pawn on c4.",
+"After \u2026c5 Nf3: \u2026cxd4 changes the structure: after exd4 takes back, their pawn on d4 has no pawn left that can guard it, so it becomes a target.",
+"After \u2026c5 Nf3: your plan in the best line: \u2026d5 strikes at their pawn on c4 and takes e4 from their knight.",
+"After \u2026c5 Nf3: the development plan: \u2026Nbd7 first, then \u2026Nc6, \u2026Na6, \u2026Bd7, \u2026Be6, \u2026Bf5 and \u2026Bg4.",
+"\u2026c5 hits their pawn on d4: a pawn break against the chain.",
+"\u2026c5 is about as good as \u2026e5, and the game stays about level."
+]
+},
+{
+"id": "QVw89_6fh2Y#24",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: after d5 he sees a tactical knight jump (\u2026Ne4, exposing b2); our fact dismisses \u2026Ne4 as a loose knight.",
+"idea": "After White's d5 there is a tactical idea to jump in.",
+"fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+"moves": [
+"d5",
+"c5",
+"d5"
+],
+"ourFacts": [
+"They play d5 \u2014 it stakes out the center and grabs space.",
+"They play d5 \u2014 it takes c6 away from your knight on b8.",
+"After Nge2 \u2026Qa5: your plan in the best line: \u2026Nc6 develops, \u2026e6 takes d5 from their knight, then after d5, \u2026exd5 takes their pawn on d5.",
+"After Be2 \u2026cxd4 exd4 \u2026e5 Nf3 \u2026Nc6 d5 \u2026Ne7, the knight is on e7, where it hits their pawn on d5.",
+"After Be2 \u2026cxd4 exd4 \u2026e5: their plan in the best line: Nf3 develops, after \u2026Nc6, d5 hits your knight on c6 and takes e6 from your bishop, then O-O puts their king in safety.",
+"If d5, \u2026e6 strikes in the centre and hits their pawn on d5.",
+"If d5 \u2026e6 Qd2 \u2026exd5, taking back with Qxd5 drops their queen on d5 to \u2026Nxd5.",
+"After d5 \u2026e6 Qd2 \u2026exd5, the pawn has left e6, so your bishop on c8 can use that square.",
+"After d5 \u2026e6: their development plan: Be2 first, then Bd3, Nge2, Nf3 and Nh3.",
+"After d5 \u2026e6: In the best line, \u2026Nc6 brings your knight on b8 back into play.",
+"After d5 \u2026e6: the development plan: \u2026Nbd7 first, then \u2026Na6 and \u2026Bd7.",
+"After d5 \u2026e6: your \u2026e6 changes the plan: your pawn on d6 has no pawn left that can guard it, so it is a new target."
+]
+},
+{
+"id": "QVw89_6fh2Y#26",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he says \u2026Ne4 can expose b2 and win the bishop pair; our facts say \u2026Ne4 here just loses a knight.",
+"idea": "Knight to e4 can expose the bishop on b2 and potentially win the bishop pair.",
+"fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R b KQ - 1 7",
+"moves": [
+"Ne4",
+"Nf3",
+"e4",
+"Ne4"
+],
+"ourFacts": [
+"You go Ne4, which lets them play Nxe4, winning a knight.",
+"You go Ne4, which challenges their knight on c3.",
+"keep an eye on the opponent's Nxe4 \u2014 that's their strongest try here.",
+"\u2026Qa5 lines up on their knight on c3, but that is no threat: the bishop on b2 guards it.",
+"\u2026Ne4 doesn't work: they play Nxe4 \u2014 they win a knight.",
+"\u2026Ne4 hits their knight on c3, but it is guarded: the bishop on b2 covers it.",
+"After \u2026cxd4 Nxd4: your plan in the best line: \u2026d5 strikes at their pawn on c4 and takes e4 from their knight, \u2026Nc6 develops and offers the trade of knights on d4, then after Nxc6, \u2026bxc6 takes their knight on c6 and opens b7 for your bishop on c8.",
+"After \u2026cxd4 Nxd4 \u2026d5: your plan in the best line: \u2026Nc6 develops and offers the trade of knights on d4, after Nxc6, \u2026bxc6 takes their knight on c6 and opens b7 for your bishop on c8, then \u2026Ne4 brings more force toward their king, offers the trade of knights on c3, gets more active and centralises on ",
+"If \u2026Ne4 Nxe4 \u2026Nc6 Nc3 \u2026cxd4 Nxd4 \u2026Nxd4 exd4 \u2026d5 cxd5, they come out 4 pawns' worth up.",
+"After \u2026Ne4 Nxe4: their development plan: Be2 first, then Bd3.",
+"After \u2026Ne4 Nxe4: \u2026Nc6 brings your knight on b8 back into play.",
+"After \u2026Ne4 Nxe4: your plan in the best line: \u2026Nc6 develops, then after Nc3, \u2026cxd4 takes their pawn on d4 and hits their knight on c3."
+]
+},
+{
+"id": "QVw89_6fh2Y#31",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he says Qa5 prepares the standard \u2026Ne4; our fact says \u2026Ne4 loses a knight. No fact links Qa5 to preparing \u2026Ne4.",
+"idea": "Qa5 prepares the standard Ne4 idea while Black plays on the queenside.",
+"fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R w KQ - 2 8",
+"moves": [
+"Qa5",
+"Ne4"
+],
+"ourFacts": [
+"You go Qa5, which lands a pin.",
+"You play Qa5 \u2014 it adds a second guard to your pawn on c5, which their d-pawn attacks.",
+"You go Qa5, which lines up on their king on e1 through c3: when that piece moves, the king is hit.",
+"You go Qa5, which takes a3 away from their bishop on b2.",
+"You play Qa5 \u2014 it takes a3 from their bishop on b2, which has only c1 left.",
+"You go Qa5, which takes a3 from their bishop on b2, where it would hit your pawn on c5.",
+"\u2026Qa5 keeps your pawn on d6, where it guards your pawn on c5 against their pawn.",
+"\u2026Qa5 hits their knight on c3, but it is guarded: the bishop on b2 covers it.",
+"After \u2026Qa5 Be2 \u2026d5 O-O \u2026cxd4, the pawn has left c5, so your queen on a5 can use that square.",
+"If \u2026Qa5, it hits their knight on c3 and their pawn on a2 but threatens nothing serious, so they have time for Be2.",
+"After \u2026Qa5 Be2: their plan is development: O-O, the king to safety and a rook toward the centre.",
+"\u2026Qa5 hits their knight on c3, and it clears the way for your rook on f8, and it pins their knight on c3 to the king."
+]
+},
+{
+"id": "QVw89_6fh2Y#34",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he says Bg4 is not right now; our facts call \u2026Bg4 the natural best move.",
+"idea": "Bg4 is not right now, because Qa5 was played for another reason.",
+"fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R b KQ - 3 8",
+"moves": [
+"Bg4",
+"Bd3"
+],
+"ourFacts": [
+"You go Bg4, which lands a pin.",
+"You go Bg4, which brings your bishop out.",
+"You go Bg4, which develops into the game.",
+"You go Bg4, which lines up on their queen on d1 through f3: when that piece moves, the queen is hit.",
+"You go Bg4, which bears down on f5, keeping their bishop off it.",
+"\u2026Bg4 was not a big decision: \u2026cxd4 or \u2026d5 were about equally good.",
+"\u2026Bg4 hits their knight on f3, but it is guarded: the pawn on g2 covers it.",
+"After \u2026cxd4 Nxd4: the development plan: \u2026Nbd7 first, then \u2026Nc6, \u2026Na6, \u2026Bd7, \u2026Be6, \u2026Bf5 and \u2026Bg4.",
+"\u2026cxd4 is about as good as \u2026Bg4, and the game stays about level.",
+"After \u2026d5 O-O: the development plan: \u2026Nbd7 first, then \u2026Nc6, \u2026Na6, \u2026Bd7, \u2026Be6, \u2026Bf5 and \u2026Bg4.",
+"\u2026d5 is about as good as \u2026Bg4, and the game stays about level.",
+"After \u2026Nc6 O-O: your plan in the best line: \u2026Bg4 develops, \u2026e6 takes d5 from their knight, then \u2026Rad8 faces their queen on d1 down the file, ready for when it opens."
+]
+},
+{
+"id": "QVw89_6fh2Y#55",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he calls the b4 knight stable and White lost; our fact says a3 hits it and wins material, and the verdict is only 'clearly better'.",
+"idea": "The knight on b4 is stable, and White is lost.",
+"fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/R2Q3R w - - 2 13",
+"moves": [
+"Nb4"
+],
+"ourFacts": [
+"You play Nb4 \u2014 it attacks their pawn on d5.",
+"You play Nb4 \u2014 it eyes their bishop on d3, which no pawn of theirs can guard.",
+"You play Nb4 \u2014 it steps out of the pawn's reach, keeping the knight rather than letting the pawn win it.",
+"You play Nb4 \u2014 it hits their pawn on d5, and nothing guards it.",
+"You play Nb4 \u2014 it stops Qc2, which would hit your queen on c3.",
+"\u2026Nb4 adds a second attacker on their bishop on d3. Now it is hit as often as it is guarded, so no guard can leave it.",
+"\u2026Nb4 hits their bishop on d3, but it is guarded: the queen on d1 covers it.",
+"After Bc4, your knight on b4 can come to c2, where it would hit their rook on a1. The engine still rates it best, a little ahead of h4.",
+"\u2026Ne5 is about as good as \u2026Nb4, and you stay clearly better.",
+"\u2026Qb2+ is a viable alternative to \u2026Nb4: a little less, and you stay clearly better.",
+"\u2026Nb4 would hit their units on d5 and d3 at once.",
+"After \u2026Nb4 Bc4 \u2026Bd7 a3 \u2026b5 axb4 \u2026bxc4 Qd2, the queen is on d2, where it hits your queen on c3. Moving it also frees their rook on a1."
+]
+},
+{
+"id": "QVw89_6fh2Y#83",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he plans \u2026a2 then \u2026Rb4/\u2026Rb2; our fact says \u2026a2 now just loses the pawn.",
+"idea": "Push the pawn to a2, then Rb4 or Rb2.",
+"fen": "rr4k1/4pp1p/3p2p1/2pP4/2B5/p3PK2/5PPP/R7 b - - 1 25",
+"moves": [
+"a2",
+"Rb4",
+"Rb2",
+"Kf3"
+],
+"ourFacts": [
+"You play a2 \u2014 it lets them play Rxa2, winning a pawn.",
+"You play a2 \u2014 it takes b1 away from their rook on a1.",
+"keep an eye on the opponent's Rxa2 \u2014 that's their strongest try here.",
+"Your passed pawn on a2 is a trump, but their rook blockades it \u2014 challenge or dislodge that blockader before it can run.",
+"Alongside that, aim to keep your pawns off the light squares, where their bishop on c4 can reach them. Here's how: your pawns on a2, f7, g6 and h7 stand on light squares, the only ones their bishop can ever attack: move them to dark squares when you can, and the bishop has nothing to bite.",
+"\u2026a2 clears a3 for your rook: Ra3 can follow, and from a3 it bears down on e3, beside their king.",
+"After \u2026f5, e4 hits your pawn on f5, and they gain a tempo. The engine prefers \u2026Rb2.",
+"\u2026a2 fails: they play Rxa2, you answer Rxa2 and they play Bxa2 \u2014 they win a pawn.",
+"If \u2026Rb4 Ke2 \u2026Rxc4, you win their bishop on c4.",
+"After \u2026Rb4 Ke2 \u2026Rxc4 Kd3 \u2026Rh4, the rook is on h4, where it hits their pawn on h2.",
+"After \u2026Rb4 Ke2: With the queens off, the plan is activity: Kd3 brings their king toward the centre.",
+"After \u2026Rb4 Ke2: With the queens off, the plan is activity: \u2026Kg7 brings your king toward the centre and \u2026Rab8 puts a rook on the open b-file."
+]
+},
+{
+"id": "QVw89_6fh2Y#91",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he says \u2026Rb1 trades pieces and only gives up the a-pawn (slower win); our facts call \u2026Rb1 the turning point that loses a rook.",
+"idea": "Playing Rb1 to trade pieces gives up the a-pawn, which takes longer to convert.",
+"fen": "r5k1/4pp1p/3p2p1/2pP4/2B5/4PK2/pr3PPP/R7 w - - 0 28",
+"moves": [
+"Rb1",
+"a2",
+"Rb1"
+],
+"ourFacts": [
+"They go Rb1, which lets you play \u2026axb1=N, winning a rook, and a pawn promoted to a knight.",
+"They go Rb1, which attacks your rook on b2.",
+"Their Rb1 is aimed at your rook on b2.",
+"Rb1 doesn't work: you play axb1=N \u2014 you win a rook.",
+"After Rb1 \u2026axb1=N Bd3 \u2026Nd2+, the knight is on d2, where it eyes c4 and b3, holes no pawn can cover.",
+"After Rb1 \u2026axb1=N Bd3 \u2026Nd2+ Ke2 \u2026Nc4+, the knight is on c4, where it eyes d2 and a3, holes no pawn can cover.",
+"After Rb1 \u2026axb1=N Bd3 \u2026Nd2+ Ke2 \u2026Nc4+ Kf3 \u2026Ne5+, the knight is on e5, where it hits their bishop on d3 and eyes c4, a hole no pawn can cover.",
+"After Rb1 \u2026axb1=N: In the ending the king is a fighting piece: Kf3 brings their king toward the centre.",
+"After Rb1 \u2026axb1=N: \u2026Nd2+ and then \u2026Nc4+, the route for your knight.",
+"After Rb1 \u2026axb1=N: a piece up, your king need not march to the centre: your extra piece and the pawns do that work, so the usual endgame rule matters less here.",
+"After Rb1 \u2026axb1=N: you are four pawns up, so opening lines with \u2026axb1=N suits you: the a-file has no pawn of yours on it now.",
+"Rb1 hits your rook on b2."
+]
+},
+{
+"id": "QVw89_6fh2Y#92",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he says there is no reason to give up the a-pawn; our fact says it can go.",
+"idea": "Giving up the a-pawn takes longer to convert, so there is no reason to give it up.",
+"fen": "r5k1/4pp1p/3p2p1/2pP4/2B3P1/4PK2/pr3P1P/R7 b - - 0 28",
+"moves": [
+"g4"
+],
+"ourFacts": [
+"This far ahead (4 points of material), there is no need to hold every pawn: a pawn given back is fine when it buys activity or safety. Your pawn on a2 can go if that buys something important.",
+"Their bishop on c4 has no rival \u2014 you have no light-squared bishop \u2014 and from there it reaches seven squares.",
+"Your passed pawn on a2 is a trump, but their rook blockades it \u2014 challenge or dislodge that blockader before it can run.",
+"The plan from here is to convert your extra material. Here's how: trade pieces, keep the pawns, and keep it simple \u2014 every trade makes the exchange count for more.",
+"The plan from here: break with h5 to hit their pawn on g4. Then bring your rook on a8 to b8, on the b-file, with no pawn of its own in the way.",
+"\u2026Rc2 lets their bishop on c4 into b5, where it would sit on an outpost no pawn can kick it from.",
+"After \u2026Rd2, their bishop on c4 can come to b5, where it would sit on an outpost no pawn can kick it from.",
+"After Bxa2 \u2026Kh8: your queenside majority, two pawns against one, is the plan. \u2026c4 pushes for a passed pawn.",
+"After g3 \u2026Ra4 Rxa2 \u2026Rbxa2 Bxa2 \u2026Rxa2 Ke4: your queenside majority, two pawns against one, is the plan. \u2026c4 pushes for a passed pawn.",
+"If h3 \u2026Kh8 Bxa2, they win back your pawn on a2.",
+"After h3 \u2026Kh8 Bxa2 \u2026Rbb8: your queenside majority, two pawns against one, is the plan. \u2026c4 pushes for a passed pawn.",
+"After Rxa2 \u2026Raxa2 Bxa2 \u2026Rxa2 Ke4: your queenside majority, two pawns against one, is the plan. \u2026c4 pushes for a passed pawn."
+]
+},
+{
+"id": "QVw89_6fh2Y#117",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he says the engine likes the \u2026e5 pawn sac and it is playable; our fact presents \u2026e5 as simply dropping the pawn.",
+"idea": "The engine likes this line, and sacking the pawn on e5 can be playable.",
+"fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+"moves": [
+"e5"
+],
+"ourFacts": [
+"You go e5, which stops their pawn coming to e5, where it would hit your knight on f6.",
+"You go e5, which strikes at their pawn on d4 \u2014 the break in the center.",
+"You go e5, which leaves the masters' moves \u2014 \u2026d6 is the main move here.",
+"Masters also play \u2026d6 here, which prepares e5: after it, your pawn can come to e5 and hold there.",
+"keep an eye on the opponent's dxe5 \u2014 that's their strongest try here.",
+"After \u2026c6, e5 hits your knight on f6, and they gain a tempo. The engine prefers \u2026O-O.",
+"\u2026e5 leaves your pawn on e5 to be taken: dxe5 wins it.",
+"Nge2 blocks their bishop on f1, which then has no square to go to. The engine prefers dxe5.",
+"After \u2026c5 d5: your plan in the best line: \u2026d6 backs your pawn on c5 and stops their pawn coming to e5, \u2026O-O puts your king in safety, then \u2026e6 strikes at their pawn on d5.",
+"If \u2026c6, e5 strikes in the centre and hits your knight on f6.",
+"After \u2026c6 e5: their plan in the best line: f4 backs their pawn on e5, Nf3 develops, then h3 takes g4 from your bishop.",
+"After \u2026c6 e5: their development plan: Bd2 first, then Be3, Bf4, Bg5, Bh6, Be2, Bd3, Nge2, Nf3 and Nh3."
+]
+},
+{
+"id": "QVw89_6fh2Y#120",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he prepares \u2026e5 with \u2026c6 and \u2026Qc7; our fact says \u2026c6 now runs into e5 with tempo.",
+"idea": "e5 can be prepared conventionally with c6 and then Qc7, without tactical tricks.",
+"fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+"moves": [
+"e5",
+"c6"
+],
+"ourFacts": [
+"You go e5, which stops their pawn coming to e5, where it would hit your knight on f6.",
+"You go e5, which strikes at their pawn on d4 \u2014 the break in the center.",
+"You go e5, which leaves the masters' moves \u2014 \u2026d6 is the main move here.",
+"Masters also play \u2026d6 here, which prepares e5: after it, your pawn can come to e5 and hold there.",
+"keep an eye on the opponent's dxe5 \u2014 that's their strongest try here.",
+"After \u2026c6, e5 hits your knight on f6, and they gain a tempo. The engine prefers \u2026O-O.",
+"\u2026e5 leaves your pawn on e5 to be taken: dxe5 wins it.",
+"Nge2 blocks their bishop on f1, which then has no square to go to. The engine prefers dxe5.",
+"After \u2026c5 d5: your plan in the best line: \u2026d6 backs your pawn on c5 and stops their pawn coming to e5, \u2026O-O puts your king in safety, then \u2026e6 strikes at their pawn on d5.",
+"If \u2026c6, e5 strikes in the centre and hits your knight on f6.",
+"After \u2026c6 e5: their plan in the best line: f4 backs their pawn on e5, Nf3 develops, then h3 takes g4 from your bishop.",
+"After \u2026c6 e5: their development plan: Bd2 first, then Be3, Bf4, Bg5, Bh6, Be2, Bd3, Nge2, Nf3 and Nh3."
+]
+},
+{
+"id": "QVw89_6fh2Y#125",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he calls \u2026c5 a really good move; our facts call it a mild inaccuracy whose pawn offer 'does not pay'.",
+"idea": "c5 is now a really good move.",
+"fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+"moves": [
+"c5"
+],
+"ourFacts": [
+"Your c5 strikes at their pawn on d4 from the flank \u2014 a central pawn you can trade off or make them defend.",
+"Your c5 is a sideline \u2014 masters rarely play it, and \u2026Bg7 is the main move.",
+"keep an eye on the opponent's dxc5 \u2014 that's their strongest try here.",
+"\u2026c5 leaves your pawn on c5 to be taken: dxc5 wins it.",
+"Bg5 lines up on your knight on f6, but that is no threat: the pawn on e7 guards it. The engine prefers dxc5.",
+"After \u2026d5 cxd5 \u2026Nxd5 e4 \u2026Nxc3 bxc3 \u2026c5: Nf3 brings their knight on g1 back into play.",
+"After \u2026d5 cxd5 \u2026Nxd5 e4 \u2026Nxc3 bxc3 \u2026c5: their development plan: Nf3 first, then Be2.",
+"After \u2026d5 cxd5 \u2026Nxd5 e4 \u2026Nxc3 bxc3 \u2026c5: Next comes development: \u2026Bg7.",
+"If \u2026c5 dxc5, they win your pawn on c5.",
+"If \u2026c5 dxc5 \u2026Bg7 e4, \u2026Qa5 hits their units on c5 and c3 at once.",
+"After \u2026c5 dxc5 \u2026Bg7 e4 \u2026Qa5, the queen is on a5, where it hits their pawn on c5 and their knight on c3.",
+"After \u2026c5 dxc5, the pawn has left d4, so their queen on d1 can use that square."
+]
+},
+{
+"id": "QVw89_6fh2Y#137",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he gives \u2026Nxe4 (knight jump) winning a pawn and then \u2026Bxb2; our fact says \u2026Ne4 here loses a knight.",
+"idea": "Black plays Nxe4, winning a pawn, and then Bxb2.",
+"fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1P3/PB3PPP/R2QKBNR w KQ - 0 7",
+"moves": [
+"Ne4",
+"c5",
+"Ne4"
+],
+"ourFacts": [
+"They go Ne4, which lets you play \u2026Nxe4, winning a knight.",
+"Ne4 doesn't work: you play Nxe4 \u2014 you win a knight.",
+"\u2026Nbd7 blocks your bishop on c8, which then has no square to go to. The engine prefers \u2026Nxe4.",
+"If Ne4 \u2026Nxe4, you win their knight on e4.",
+"After Ne4 \u2026Nxe4: their plan in the best line: Bd3 develops and hits your knight on e4, d5 takes c6 from your knight, then Ne2 develops.",
+"After Ne4 \u2026Nxe4: their development plan: Bd3 first, then Ne2.",
+"After Ne4 \u2026Nxe4: your plan in the best line: \u2026Nf6 drops back, then after d5, \u2026e6 strikes at their pawn on d5 and takes f5 from their bishop.",
+"After Ne4 \u2026Nxe4 Bd3: their plan in the best line: d5 takes c6 from your knight, then Ne2 develops.",
+"After Ne4 \u2026Nxe4 Bd3: their development plan: Ne2 first, then Nf3 and Nh3.",
+"After Ne4 \u2026Nxe4 Bd3: \u2026cxd4 changes the structure: after exd4 takes back, their pawn on d4 has no pawn left that can guard it, so it becomes a target.",
+"After Ne4 \u2026Nxe4 Bd3: the best move is a retreat: \u2026Nf6 drops your knight back from e4.",
+"If \u2026Nc6 Nxf6+ \u2026Bxf6, you win back their knight on f6. Even so, the engine prefers \u2026Nxe4."
+]
+},
+{
+"id": "QVw89_6fh2Y#191",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he says taking on e5 would be a blunder; our facts make Nxe5 White's best (and the e5 pawn simply loose).",
+"idea": "He says taking on e5 would be a blunder.",
+"fen": "r1q2r2/1p2b1pk/p1pp1n1p/2B1p3/P3P3/2NP1N1P/1PPQ1PP1/R4RK1 b - - 0 15",
+"moves": [
+"dxc5"
+],
+"ourFacts": [
+"keep an eye on the opponent's Nxe5 \u2014 that's their strongest try here.",
+"You're playing with the isolated pawn on e5 \u2014 keep pieces on and use the open lines for activity. Don't drift into the endgame where it's a target.",
+"Qxh6+ looks dangerous, but \u2026gxh6 just takes the queen. The engine prefers Nxe5.",
+"If \u2026Nh5 Nxe5 \u2026dxc5, you win back their bishop on c5.",
+"After \u2026Nh5 Nxe5 \u2026dxc5 Ne2 \u2026Qe6, the queen is on e6, where it hits their knight on e5. Moving it also frees your rook on a8.",
+"After \u2026Nh5 Nxe5 \u2026dxc5 Ne2 \u2026Qe6 Ng4, the knight is on g4, where it eyes e5, a hole no pawn can cover.",
+"If \u2026Nh5 Nxe5, taking back with \u2026dxe5 drops your bishop on e7 to Bxe7.",
+"After \u2026Nh5 Nxe5 \u2026dxc5, the pawn has left d6, so your bishop on e7 can use that square.",
+"After \u2026Nh5 Nxe5 \u2026dxc5 Ne2: their plan in the best line: Ng4 drops back, e5 pushes the passed pawn and takes f6 from your bishop, then d4 backs their pawn on e5 and takes c5 from your bishop.",
+"After \u2026Nh5 Nxe5 \u2026dxc5 Ne2: your plan in the best line: \u2026Qe6 hits their knight on e5, \u2026c4 strikes at their pawn on d3, then \u2026Rad8 puts a rook on the half-open d-file and faces their queen on d2 down the file, ready for when it opens.",
+"After \u2026Ng8 Qe2 \u2026dxc5 Nxe5 \u2026Qe6, the queen is on e6, where it hits their knight on e5. Moving it also frees your rook on a8.",
+"After \u2026Ng8 Qe2 \u2026dxc5 Nxe5 \u2026Qe6 Nc4, the knight is on c4, where it eyes d6, e5 and b6, holes no pawn can cover."
+]
+},
+{
+"id": "QVw89_6fh2Y#205",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he says White has no moves and is stuck; our fact says White is better with several decent quiet moves.",
+"idea": "The opponent has no moves; they are stuck.",
+"fen": "3r1r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PP1QPP1/R4RK1 b - - 4 18",
+"moves": [
+"b5"
+],
+"ourFacts": [
+"keep an eye on the opponent's Nd2 \u2014 that's their strongest try here.",
+"They are better, but there is no tactic for them yet: three quiet moves are about as good, Nd2 first. They will keep piling on the pressure until one comes.",
+"Your b5 joins your queen against their knight on c4.",
+"Your b5 kicks their knight off c4, gaining time.",
+"Your b5 grabs space on the queenside.",
+"The break is ready now \u2014 the pawn to b5. No need to prepare it first: every preparing move is a move they get to use too.",
+"Their passed pawn on e4 is the danger \u2014 get a piece in front of it and blockade before it runs.",
+"The plan from here: put a rook on the e file to hit their pawn on e4.",
+"Your b5 stops e5, which would hit your knight.",
+"After \u2026Nd7, their queen on e2 can come to g4, where it would hit your queen on e6.",
+"\u2026Rd4 lines up on their knight on c4, but that is no threat: the pawn on d3 guards it.",
+"\u2026g5 runs into a5 and then f4, which strikes at your pawn on g5."
+]
+},
+{
+"id": "QVw89_6fh2Y#224",
+"round": "r7",
+"label": "none",
+"why": "DISAGREES: he says \u2026Re8 should be followed by \u2026Nf8; our fact says \u2026Nf8 here runs into Bb6 with tempo.",
+"idea": "Re8 is acceptable, but Black should have followed it with Nf8.",
+"fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+"moves": [
+"a5"
+],
+"ourFacts": [
+"\u2026Nf8 runs into Bb6, which hits your queen on d8, so they gain a tempo.",
+"After Qe2 \u2026Nf8: their plan in the best line: d4 strikes at your pawn on e5, after \u2026exd4, Nxd4 takes your pawn on d4, then Rfd1 puts a rook on the half-open d-file.",
+"After Qe2 \u2026Nf8: the development plan: \u2026Bd7 first, then \u2026Be6, \u2026N8h7, \u2026Ng6, \u2026Ne6 and \u2026N8d7.",
+"After Qe2 \u2026Nf8 d4 \u2026exd4 Nxd4 \u2026Qc7: their minor pieces are out and their king is safe, so the rooks go to the centre. Rae1 backs their pawn on e4.",
+"After Qe2 \u2026Nf8 d4 \u2026exd4 Nxd4 \u2026Qc7: \u2026Ng6 brings your knight on f8 back into play.",
+"After Qe2 \u2026Nf8 d4 \u2026exd4 Nxd4 \u2026Qc7: your bishop on c8 is still at home and your rooks are not connected: development is the priority.",
+"After Qd2 \u2026Nf8 d4 \u2026Be6 Bxe6 \u2026Nxe6 dxe5 \u2026dxe5 Qxd8 \u2026Nxd8, the queens are off and the engine has the ending about level.",
+"After Qd2 \u2026Nf8: their plan in the best line: d4 strikes at your pawn on e5, then after \u2026Be6, Bxe6 takes your bishop on e6.",
+"After Qd2 \u2026Nf8: your plan in the best line: \u2026Be6 develops and offers the trade of bishops on a2, then after Bxe6, \u2026Nxe6 takes their bishop on e6.",
+"After Qd2 \u2026Nf8: Next comes development: \u2026Be6.",
+"After Qd2 \u2026Nf8: your bishop on c8 is still at home and your rooks are not connected: development is the priority.",
+"After \u2026Nf8 Bb6: their plan in the best line: d4 strikes at your pawn on e5, then after \u2026exd4, Bxd4 takes your pawn on d4."
+]
+},
+{
+"id": "KAH-POAsnyE#87",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: every fact says Black has a forced mate (\u2026Qh1#); none gives White resources",
+"idea": "Says White still has plenty of resources in this position.",
+"fen": "2k5/ppp5/2P1p3/1P3p2/P7/5P1K/5b2/6q1 b - - 0 35",
+"moves": [
+"c6"
+],
+"ourFacts": [
+"This is where the opponent has to find something \u2014 the position is sharp for them.",
+"Checking gets you nowhere here: Qf1+ Kh2 Qg1+ Kh3 is the same position again. You need a new idea, not another check.",
+"They play c6 \u2014 it takes their pawn out of reach of your bishop.",
+"They play c6 \u2014 it aims at your pawn on b7.",
+"Your bishop on f2 is uncontested: they have no dark-squared bishop to trade it off, and it sweeps seven squares.",
+"The plan: post a bishop in one of the holes in their camp.",
+"c6 keeps their pawn on b5, where it guards their pawn on c6 against your pawn.",
+"a5 runs into \u2026Qh1#, a check that also hits their pawn on f3, which nothing guards.",
+"b6 runs into \u2026Qh1#, a check that also hits their pawn on f3, which nothing guards.",
+"\u2026b6 makes a hook in front of your king: their pawn on a4 can march to a5 and hit your pawn on b6, prying a file open.",
+"\u2026Qg2+ looks dangerous, but Kxg2 just takes the queen. The engine prefers \u2026Qh1#.",
+"\u2026Qg4+ looks dangerous, but fxg4 just takes the queen. The engine prefers \u2026Qh1#."
+]
+},
+{
+"id": "KAH-POAsnyE#168",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: the engine verdicts here leave White only a little better after Bxf7+, not Black in very big trouble",
+"idea": "Says Black is already in very big trouble, maybe.",
+"fen": "rnbqk2r/pppp1ppp/8/2b1P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 2 5",
+"moves": [
+"Bxf7+"
+],
+"ourFacts": [
+"They play Bxf7+ \u2014 it checks the king, forcing a reply.",
+"They play Bxf7+ \u2014 it gives check.",
+"They play Bxf7+ \u2014 it forces the king to react, seizing the initiative for a move.",
+"This is where the opponent has to find something \u2014 the position is sharp for them.",
+"The plan: bring your other knight and your light-squared bishop into the game, since development comes first. Then put a rook on the e or f file to hit their pawns on e5 and f2.",
+"Qd5 takes their queen away from their king: after \u2026Qh4 g3, \u2026Bxf2+ comes with check.",
+"After Nf3, \u2026d5 hits their bishop on c4, and you gain a tempo.",
+"Qxd7+ looks dangerous, but \u2026Nxd7 just takes the queen.",
+"Qf3 lets your bishop on c5 into d4, where it would hit their pawn on e5.",
+"After \u2026Kf8, Bd5 hits your knight on e4, and they gain a tempo. The engine prefers \u2026Kxf7.",
+"Qd5 would hit your units on b7 and f7 at once.",
+"After Qd5 \u2026Qh4 g3 \u2026Bxf2+ Kf1 \u2026Bxg3 Nc3, the knight is on c3, where it hits your knight on e4."
+]
+},
+{
+"id": "KwbAHRLJ1RY#45",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: boardPlanFacts plan:bishop-pair tells Black to trade pawns and open the board; no fact says keep the centre closed or notes the exchanged developed piece",
+"idea": "He says Black's one developed piece has been exchanged, so the centre should stay closed.",
+"fen": "r1bqkbnr/1pp3pp/p1p2p2/4p3/3PP3/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+"moves": [
+"d4"
+],
+"ourFacts": [
+"The kingside is closed and quiet even with their king on g1 there: every file is blocked, no pawns touch and nothing there is attacked. The play is in the centre, where your targets are d4.",
+"a3 is playable, a little below d4, and you stay a little better.",
+"Nc3 is playable, a little below d4, and you stay a little better.",
+"\u2026Qe7 is playable, a little below \u2026exd4, and they stay a little better.",
+"\u2026Qd6 is a clear step down from \u2026exd4, and they stay a little better.",
+"d4 is a pawn break: it attacks your pawn on e5 in the centre. If you take, it half-opens the d-file for their rooks. If dxe5, you take back with the f-pawn.",
+"The game is still in their Morphy Defense of the Ruy Lopez, a positional and dynamic opening: its games are won by structure and piece placement more than by early tactics.",
+"Their d4 joins their knight on f3 against your pawn on e5.",
+"Their d4 opens up the center, challenging your pawn on e5.",
+"Their d4 strikes at your pawn on e5 \u2014 the break in the center.",
+"Their pawn on d4 is aimed at your pawn on e5.",
+"Their d4 is the main move here."
+]
+},
+{
+"id": "KwbAHRLJ1RY#77",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: evalWords says dxe5 is clearly the best move here; nothing says it helps Black",
+"idea": "White's dxe5 plays into Black's hands.",
+"fen": "r2qk2r/1pp1n1pp/p1pb1p2/4P2b/4P3/2P2N1P/PP1N1PP1/R1BQ1RK1 b kq - 0 10",
+"moves": [
+"dxe5"
+],
+"ourFacts": [
+"They play dxe5 \u2014 it trades pawns.",
+"They play dxe5 \u2014 it opens the d-file, a road for the rooks from now on.",
+"Qb3 is playable, a little below dxe5, and the game stays about level.",
+"Nc4 is playable, a little below dxe5, and the game stays about level.",
+"Re1 is a clear step down from dxe5, and the game stays about level.",
+"After dxe5 \u2026fxe5 Nc4, the knight is on c4, where it hits your bishop on d6. Moving it also frees their bishop on c1.",
+"After dxe5 \u2026fxe5 Nc4 \u2026O-O Qb3 \u2026Bf7 Ng5, the knight is on g5, where it hits your bishop on f7 and eyes e6, a hole no pawn can cover.",
+"If dxe5 \u2026fxe5, taking back with Nxe5 drops their queen on d1 to \u2026Bxd1.",
+"After dxe5, the pawn has left d4, so their knight on f3 can use that square.",
+"After dxe5 \u2026fxe5: they improve their pieces, one by one: Nc4 gets more active and centralises on c4.",
+"After dxe5 \u2026fxe5: In the best line, Ng5 swings their knight to the kingside, toward your king.",
+"After dxe5 \u2026fxe5: Next comes development: \u2026O-O, the king to safety and a rook toward the centre."
+]
+},
+{
+"id": "KwbAHRLJ1RY#164",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: verdicts here say the game stays about level, not that Black is definitely worse",
+"idea": "Black is definitely worse here and must be careful.",
+"fen": "3r4/3rn1pp/3pk3/1p2p3/1B2P3/1P5P/5PP1/2RR2K1 b - - 3 26",
+"moves": [
+"Bb4"
+],
+"ourFacts": [
+"The plan from here is to win their weak pawn on b3. Here's how: it cannot be hit down the file, so bring your pieces at it from the side. Count it: nothing of theirs guards it \u2014 the first attacker you bring wins it.",
+"Alongside that, aim to seize the open a-file. Here's how: one of your rooks gets there in a single move, so take the file before they contest it. Then double your rooks on it, so nothing can challenge them, and aim for the seventh rank, where a rook attacks their pawns from behind.",
+"On top of that, work to keep your pawns off the dark squares, where their bishop on b4 can reach them. Here's how: your pawns on d6, e5 and g7 stand on dark squares, the only ones their bishop can ever attack: move them to light squares when you can, and the bishop has nothing to bite.",
+"Rc3 is the engine's own choice here, and the game stays about level.",
+"\u2026Rc8 is the engine's own choice here, and the game stays about level.",
+"Several moves are as good as each other here, so pick the one that asks them questions: d5 hits their loose pawn on e4, and now they have to calculate.",
+"They play Bb4 \u2014 it aims at your pawn on d6.",
+"This is where the opponent has to find something \u2014 the position is sharp for them.",
+"Their bishop on b4 is uncontested: you have no dark-squared bishop to trade it off, and it sweeps seven squares.",
+"The plan: break with d5 to hit their pawn on e4. Then put a rook on the f file to hit their pawn on f2.",
+"Rd3 runs into \u2026Ra8, which hits their bishop on a3, so you gain a tempo.",
+"After Rd2, \u2026Ra8 hits their bishop on a3, and you gain a tempo."
+]
+},
+{
+"id": "KwbAHRLJ1RY#208",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: endgameVerdict says nothing can be forced for White and verdicts are level; no fact on Black's disjointed structure favouring White",
+"idea": "Black's pawn structure is a bit disjointed, which slightly favours White.",
+"fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+"moves": [
+"Rc7"
+],
+"ourFacts": [
+"You play Rc7, heading on to c2, where it hits their pawn on g2.",
+"Here's the plan: put a rook on the f file to hit their pawn on f3.",
+"\u2026Ra2 lets their rook on b4 into b7, where it would hit your pawn on g7. The engine still rates it best, a little ahead of \u2026h6.",
+"\u2026Rf7 lets their rook on b4 into a4, where it would sit on an outpost no pawn can kick it from.",
+"After Rb3, your rook on c7 can come to c4, where it would sit on an outpost no pawn can kick it from.",
+"Rb2 lets your rook on c7 into c4, where it would sit on an outpost no pawn can kick it from.",
+"After \u2026h6 Rb2: \u2026Rd7 puts your rook behind your pawn on d6, backing the push to d5.",
+"If \u2026Rf7, it hits their pawn on f3 but threatens nothing serious, so they have time for Rb6.",
+"After \u2026Rf7 Rb6: the f-file is already half-open toward their king on g3, with your rook on f7: no pawn storm is needed to get at it.",
+"If \u2026Ra2, it hits their pawn on g2 but threatens nothing serious, so they have time for h4.",
+"\u2026Ra2 hits their pawn on g2.",
+"After Rb2 \u2026Kf6 Kg4 \u2026g6 Kg3 \u2026Rc6 Rb7, the rook is on b7, where it hits your pawn on h7."
+]
+},
+{
+"id": "Lkxw7bVvnHs#63",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: verdicts say White stays clearly better (Qa4+ keeps the edge), not that Black is doing great",
+"idea": "He thinks Black is doing great here.",
+"fen": "rn1qkb1r/pp3ppp/4pn2/4p3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 0 9",
+"moves": [
+"Qa4+"
+],
+"ourFacts": [
+"They're on a knife-edge here \u2014 only one move keeps them on top.",
+"The right move here is hard to find: only Qa4+ keeps the edge, and a 400 player misses Qa4+ about 72% of the time. The natural Qxd8+ gives up about a pawn.",
+"The plan from here is to seize the open c-file. Here's how: none of your rooks reaches it in one move yet, so clear a path for one before they contest it. Then double your rooks on it, so nothing can challenge them, and aim for the seventh rank, where a rook attacks their pawns from behind.",
+"Alongside that, aim to convert your extra material. Here's how: trade pieces, keep the pawns, and keep it simple \u2014 every trade makes your extra pawns count for more.",
+"Here's the plan: bring your other knight and your dark-squared bishop into the game, since development comes first.",
+"Qa4+ is the engine's own choice here, and they stay clearly better.",
+"\u2026Nbd7 is the engine's own choice here, and they stay clearly better.",
+"Their threats here are Nxe5 and Bb5: each wins material against a move that does not meet it.",
+"Finishing development is the plan here: your knight on b8 and bishop on f8 still sit on the back rank.",
+"Qa4+ is clearly the best move here. The next best, Qxd8+, gives up about a pawn and a half.",
+"They go Qa4+, which checks the king, forcing a reply.",
+"They go Qa4+, which gives check and keeps your bishop off h5, where it would pin their knight on f3."
+]
+},
+{
+"id": "Lkxw7bVvnHs#142",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: habitMoments says after Rxe6 Black's knight can take d4 now and the engine prefers \u2026Nxd4; nothing says the undefended queen stops the capture",
+"idea": "White's queen is undefended, so Black cannot take the pawn.",
+"fen": "r2q1r2/ppp3pk/2n1R2p/5p2/3P3P/8/PPP2P1P/R1BQ2K1 b - - 0 15",
+"moves": [
+"Rxe6"
+],
+"ourFacts": [
+"Rxe6 takes away the guard of their pawn on d4: your knight on c6 can take it now. Never assume a piece cannot capture \u2014 check whether it can.",
+"Before you take on d4, look past the trade: your knight would stand between their queen and your queen, all on one file \u2014 a pin.",
+"The plan from here is to win their weak pawn on f2. Here's how: plant your knight on f3, in front of it, so it can never advance. Then it cannot be hit down the file, so bring your pieces at it from the side. Count it: you don't hit it yet and they guard it once \u2014 bring attackers until yours outnumb",
+"Their three pawns on the kingside, f2, h2 and h4, stand on only two files because of the doubled h-pawns. Against your three there, pushing them cannot make a passed pawn, so that wing gives them no pawn play.",
+"The game is still in the Zukertort Variation of the Queen's Pawn Game, a positional and solid opening: its games are won slowly, by structure and piece placement, which makes it a sound base to learn before sharper openings.",
+"The plan: break with g5 to hit their pawn on h4. Then put a rook on the d file to hit their pawn on d4.",
+"Both kings live on the kingside. A pawn storm there would only weaken your own king, so the fight is in the centre and on the other wing.",
+"Re2 was the obvious try for them, but it doesn't hold up: you play Qxd4 \u2014 you win a pawn.",
+"\u2026Qxd4 runs into Qh5, which hits your pawn on f5 and your pawn on h6 at once. The engine prefers \u2026Nxd4.",
+"Re3 \u2026Qxd4 Qxd4 \u2026Nxd4 wins their pawn on d4 for you. The engine still rates Re3 fine: they get enough for it.",
+"After Re3 \u2026Qxd4: your kingside majority, four pawns against three, is the plan. \u2026e5 pushes for a passed pawn.",
+"After Re1 \u2026Qxd4: your kingside majority, four pawns against three, is the plan. \u2026e5 pushes for a passed pawn."
+]
+},
+{
+"id": "Lkxw7bVvnHs#164",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: boardJudgements king-under-fire says Black's rook and queen hit the squares around White's king on g2 and the engine favours Black; nothing says the king controls the position",
+"idea": "The king on g2 is controlling the position.",
+"fen": "5r2/pQp3pk/7p/5p2/7q/4B1R1/PPn2PKP/3r4 w - - 0 22",
+"moves": [
+"Nxc2"
+],
+"ourFacts": [
+"After \u2026Qe4+ Qxe4 \u2026fxe4 Bc5: the f-file is already half-open toward their king on g2, with your rook on f8: no pawn storm is needed to get at it.",
+"Taking on g3 only looks tempting: the king on g2 guards the rook, so it is NOT free, and Qxg3+ just trades your queen for a rook.",
+"A pawn can be given up when the enemy king is really in danger: their king on g2 has lost castling, so Qc4 ignores the hit on your pawn on a7.",
+"Your rook on d1 and queen on h4 already hit the squares around their king on g2, and the engine favours you: that king is under pressure.",
+"Both kings are on the kingside, so there is no pawn race. Pushing the pawns in front of your own king only weakens it. The fight is in the centre and on the other wing.",
+"\u2026Qxg3+ is a check at the king, yet fxg3 simply removes the queen. The engine prefers \u2026Qc4.",
+"\u2026Qxh2+ is a check at the king, yet Kxh2 simply removes the queen. The engine prefers \u2026Qc4.",
+"After \u2026Nxc2 Qxc7 \u2026Nxe3+ fxe3 \u2026Rd2+ Kf1: your plan in the best line: \u2026Qf6 faces their king on f1 down the file, ready for when it opens and drops back, after Qc3, \u2026Qxc3 takes their queen on c3, then \u2026Rf6 lifts the rook.",
+"After \u2026Rf7 Qf3 \u2026Qe4 Qxe4 \u2026fxe4 Bxa7 \u2026Nxc2 Kh3: With the queens off, the plan is activity: Kg4 brings their king toward the centre.",
+"After \u2026Qc4 Kh3: their plan in the best line: Qf3 hits your rook on d1, brings more force toward your king and drops back, then after \u2026fxg3, Qxf8 takes your rook on f8.",
+"After b3 \u2026Nxe3+ Rxe3 \u2026Qd4: they improve their pieces, one by one: Rg3 puts a rook on the half-open g-file and brings more force toward your king, then Qf3 brings more force toward your king and drops back.",
+"After h3 \u2026Nxe3+ Rxe3 \u2026Rd2: they improve their pieces, one by one: Qf3 brings more force toward your king and drops back."
+]
+},
+{
+"id": "MMELgpZ4CeQ#53",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: our facts call the position level/only a little better for White (Nxe5 'no mistake... simply balanced', Bxf2+ 'you stay a little better'), not much worse for Black.",
+"idea": "Black makes common-sense developing moves but is just much worse.",
+"fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1N3/4P3/2N3P1/PPPP1PBP/R1BQK2R b KQ - 0 6",
+"moves": [
+"Nxe5"
+],
+"ourFacts": [
+"After \u2026d5 Nxc6: a race: they need two moves to finish developing, you need two moves, and they are on move, so they strike first: \u2026bxc6 takes your knight on c6.",
+"After \u2026Nxe5 d4: a race: they need two moves to finish developing, you need two moves, and they are on move, so they strike first: \u2026d5 strikes at your pawn on e4.",
+"After O-O \u2026Bd4: a race: you need two moves to finish developing, they need two moves, and you are on move, so strike first: Ne2 hits their bishop on d4.",
+"After d4 \u2026Bd6: a race: you need two moves to finish developing, they need two moves, and you are on move, so strike first: dxe5 takes their knight on e5 and hits their bishop on d6.",
+"A race: you need two moves to finish developing, they need two moves, and you are on move, so strike first: d4 hits their bishop on c5.",
+"Their knight on f6 is all that keeps your queen off h5: once it moves, Qh5 hits their knight on e5.",
+"O-O is the obvious try, but \u2026Bd4 is the answer. \u2026Bd4 is a pin: it hits your f-pawn and your king. O-O leaves you clearly worse.",
+"They play Nxe5 \u2014 it takes g4 away from your queen on d1.",
+"This is where the opponent has to find something \u2014 the position is sharp for them.",
+"Your bishop on g2 rakes the long diagonal \u2014 that is the piece this whole setup is built around.",
+"Here's the plan: bring your dark-squared bishop into the game, since development comes first.",
+"\u2026Nd4 runs into Nd3, which hits their bishop on c5, so you gain a tempo."
+]
+},
+{
+"id": "MMELgpZ4CeQ#123",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: situationLesson tells White to develop the kingside so the king can castle; no fact says f3 rules out kingside castling for now.",
+"idea": "F3 dictates the setup, so he would not castle kingside yet.",
+"fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+"moves": [
+"Bd3"
+],
+"ourFacts": [
+"Your knight on g1 is still at home: develop the kingside so the king on e1 can castle.",
+"They are unlikely to play \u2026d5 or \u2026e5 soon: it would open the centre with their own king still on e8.",
+"Why that square for your bishop? On c4 it would be kicked by their b-pawn.",
+"After f4 \u2026d5: In the best line, Qg4 swings your queen to the kingside, toward their king.",
+"Qd2 clears the way, so you can castle next.",
+"That move keeps your light-squared bishop free, where Nge2 would have shut it in.",
+"You are better, but there is no tactic to cash in yet: two quiet moves are about as good, d5 first. Keep piling on the pressure; the tactic grows out of it.",
+"Bd3 stops their \u2026f5 break before it comes. The pawn would just be lost there now.",
+"You go Bd3, which brings your bishop out.",
+"You go Bd3, which develops into the game.",
+"You go Bd3, which develops to d3, joining the game.",
+"Their pawn on a7 has one guard, the rook on a8, and your bishop on e3 already aims at it from behind your pawn on d4. Once that pawn moves, the rook cannot leave without dropping the pawn."
+]
+},
+{
+"id": "MMELgpZ4CeQ#151",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: habit fact says d5, Kb1, Bd3 and g4 all keep the edge and to pick the simplest, not that it is time to strike now.",
+"idea": "He thinks it is time to strike now rather than wait.",
+"fen": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
+"moves": [
+"d5"
+],
+"ourFacts": [
+"You are well ahead, and d5, Kb1, Bd3 and g4 all keep it: pick the safest, simplest one rather than calculating the sharpest.",
+"After Kb1 \u2026g4: their knight on g8 and bishop on c8 are still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing.",
+"After Bd3 \u2026gxf4 Bxf4 \u2026e5: their knight on g8 and bishop on c8 are still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing.",
+"Bd3 clears the line, so your rook on d1 now guards your rook on h1.",
+"After d5 \u2026gxf4 Bxf4 \u2026e5: their knight on g8 and bishop on c8 are still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing.",
+"After fxg5 \u2026fxg5: their knight on g8 and bishop on c8 are still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing.",
+"After \u2026gxf4 Bxf4 \u2026cxd5 Be3: their knight on g8 and bishop on c8 are still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing.",
+"After \u2026g4 dxe6: you are a pawn up, so opening lines with dxe6 suits you: the d-file has no pawn of yours on it now.",
+"After \u2026e5 dxc6: you are a pawn up, so opening lines with dxc6 suits you: the d-file has no pawn of yours on it now.",
+"Their queen on d8 is tied down now: you hit the knight on b6 once and it is guarded once \u2014 the queen is the guard that holds it. That is what pressure buys \u2014 a piece that cannot leave.",
+"Your pawn got there first, so their d-pawn can never reach it now: the square is yours.",
+"Your d5 opens up the center, challenging their pawn on c6 and e6."
+]
+},
+{
+"id": "MMELgpZ4CeQ#169",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: our facts rate Bb5 a pawn better than fxg5 and say fxg5 hands them a passed e5 pawn and the e5 hole; no fact contrasts fxg5 with a knight capture on e5.",
+"idea": "The f-pawn capture on g5 is the detail to play, not a knight capture on e5.",
+"fen": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+"moves": [
+"fxg5"
+],
+"ourFacts": [
+"You play fxg5 \u2014 it trades pawns.",
+"You play fxg5 \u2014 it hands them a passed pawn on e5.",
+"You play fxg5 \u2014 it half-opens the f-file for the rooks.",
+"Don't take on e5 yet \u2014 your pawn on f4 and theirs stare at each other, and releasing that tension helps them.",
+"keep an eye on the opponent's \u2026fxg5 \u2014 that's their strongest try here.",
+"Their passed pawn on e5 is the danger \u2014 get a piece in front of it and blockade before it runs.",
+"Here's the plan: put a rook on the e file to hit their pawn on e5. Then plant a knight in one of the holes in their camp.",
+"fxg5 doubles your pawns on the g-file.",
+"fxg5 gives up the e5 square for good: no pawn of yours can cover it again, and their knight on d7 can get there.",
+"After \u2026b6, no pawn of theirs can ever cover c6 again, a hole for your knight on f3. The engine prefers \u2026fxg5.",
+"g3 \u2026Ne7 fxg5 \u2026Nf5 gxh6 wins their pawn on h6 for you. Even so, the engine prefers Bb5.",
+"After g3 \u2026Ne7 fxg5 \u2026Nf5, the knight is on f5, where it hits your bishop on e3."
+]
+},
+{
+"id": "MMELgpZ4CeQ#217",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: our eval reads White only slightly better here, not Black very, very bad.",
+"idea": "Black is still very, very bad in this position.",
+"fen": "r1bqk1nr/1p1n1pb1/2ppp2p/p6P/3PPB2/2N5/PPPQ2P1/2KR1BNR b kq - 0 11",
+"moves": [
+"e5"
+],
+"ourFacts": [
+"This is where the opponent has to find something \u2014 the position is sharp for them.",
+"After \u2026e5 dxe5 \u2026dxe5 Be3, your bishop on f1 is a bad bishop: your own pawns on e4 and c2 stand on its colour and block it.",
+"After Be3 \u2026Ngf6: your knight on g1 and bishop on f1 are still at home and your rooks are not connected: development is the priority.",
+"After g3 \u2026exf4 gxf4 \u2026Ne7: your knight on g1 and bishop on f1 are still at home and your rooks are not connected: development is the priority.",
+"After dxe5 \u2026dxe5 Be3, your bishop on f1 is a bad bishop: your own pawns on e4 and c2 stand on its colour and block it.",
+"Their bishop on g7 is a bad piece \u2014 hemmed in behind its own pawns on the same colour, with almost nowhere to go. A walled-in bishop bites rock.",
+"Develop the kingside first: their knight on g8 still sits on the back rank, and the king on e8 castles once it is out.",
+"You're slightly better \u2014 their bishop on c8 has no safe square and their knight on g8 has only two safe squares, their king is still in the middle.",
+"Their king is still in the middle and cannot castle until the knight on g8 gets out of the way. Their rook on a8, bishop on c8, knight on g8 and rook on h8 have not moved yet.",
+"Their e5 attacks your bishop on f4.",
+"Their e5 kicks your bishop off f4, gaining time.",
+"Their e5 opens up the center, challenging your pawn on d4."
+]
+},
+{
+"id": "Nd2NeAbF3k8#160",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: our facts say their c7 knight can still move with tempo (\u2026Ne6/\u2026Na6 hitting the c5 bishop), so Black is not paralysed.",
+"idea": "After that cute move, Black would be completely paralyzed.",
+"fen": "r2b2k1/1pnB1ppp/1N6/p1B1P3/8/P7/1P4PP/3R2K1 b - - 6 26",
+"moves": [
+"Nb6"
+],
+"ourFacts": [
+"After \u2026Na6, your bishop on d7 can come to e8, where it would come at their king on g8. The engine still rates it best, a little ahead of \u2026Ra7.",
+"After Nxc7 \u2026Bxc7 e6 \u2026fxe6 Kh1 \u2026Kf7 Rf1+ \u2026Kg6: the best move is a retreat: Bg1 drops your bishop back from c5.",
+"After Kh1 \u2026Nxd5 Rxd5 \u2026Ra6: the best move is a retreat: Bg1 drops your bishop back from c5.",
+"After Nc3 \u2026Na6: the best move is a retreat: Bf2 drops your bishop back from c5.",
+"Their knight on c7 can move with tempo: Ne6 or Na6 each hits your bishop on c5, and you would have to answer it.",
+"You sit three pawns up. The moves right after winning material are where most players slip, so before you relax, ask what is loose and what they threaten. Nothing of yours is loose right now, so the simple, sound move is enough. With a lead like this you need sound moves, not brilliant calculation.",
+"You play Nb6 \u2014 it trains on their rook on a8, worth more than the knight, so it has to move or be guarded.",
+"Both kings live on the kingside. A pawn storm there would only weaken your own king, so the fight is in the centre and on the other wing.",
+"Why that square for your knight? On f4 it would be kicked by their g-pawn.",
+"After Nxc7 \u2026Bxc7: your minor pieces are out and your king is safe, so the rooks go to the centre. Rc1 takes the open c-file. Re1 backs your pawn on e5.",
+"After Nxc7 \u2026Bxc7: In the best line, Rf1+ swings your rook to the kingside, toward their king.",
+"After Nxc7 \u2026Bxc7: their minor pieces are out and their king is safe, so the rooks go to the centre. \u2026Rd8 takes the open d-file."
+]
+},
+{
+"id": "Nd2NeAbF3k8#185",
+"round": "r6",
+"label": "none",
+"why": "DISAGREES: our eval says White is clearly better after Nxf7 (initiative, a pawn up in the best line), not a likely draw.",
+"idea": "He thinks the line might be a draw.",
+"fen": "r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+"moves": [
+"Nxf7"
+],
+"ourFacts": [
+"After Nf3 \u2026e6: In the best line, Nc3 brings your knight on b1 back into play.",
+"After Be2 \u2026Nxe5 dxe5 \u2026Nb4: In the best line, Nc3 brings your knight on b1 back into play.",
+"After Be2 \u2026Nxe5 dxe5 \u2026Nb4: your plan in the best line: Bd2 develops and hits their knight on b4, then Nc3 develops.",
+"After c4 \u2026Nxe5: their plan in the best line: \u2026Nb4 heads for c6, then \u2026Nc6 drops back.",
+"After c4 \u2026Nxe5 dxe5 \u2026Nb4 Qa4+ \u2026Nc6: In the best line, Nc3 brings your knight on b1 back into play.",
+"After Nxf7 \u2026Kxf7: your plan in the best line: Qh5+ hits their knight on d5 and brings more force toward their king, after \u2026Ke6, c4 hits their knight on d5, then cxd5+ takes their knight on d5.",
+"After Nxf7 \u2026Kxf7 Qh5+ \u2026Ke6: your plan in the best line: c4 hits their knight on d5, then cxd5+ takes their knight on d5.",
+"After Nxf7 \u2026Kxf7 Qh5+ \u2026Ke6: their plan in the best line: \u2026N7f6 hits your queen on h5, then after cxd5+, \u2026Qxd5 takes your pawn on d5 and hits your queen on h5.",
+"After Nxd7 \u2026Bxd7: your plan in the best line: Be2 develops, c4 hits their knight on d5 and takes b5 from their bishop, then Nc3 develops.",
+"After Nxd7 \u2026Bxd7: In the best line, \u2026Nf5 swings their knight to the kingside, toward your king.",
+"After Nxd7 \u2026Bxd7 Be2: In the best line, Nc3 brings your knight on b1 back into play.",
+"After Nxd7 \u2026Bxd7 Be2: your plan in the best line: c4 hits their knight on d5 and takes b5 from their bishop, Nc3 develops, then O-O puts your king in safety."
+]
+}
+]

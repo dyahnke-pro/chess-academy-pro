@@ -37,6 +37,7 @@ import { lockedPawnPairs, isPassedPawnAt } from './boardStructure';
 import type { AnalysisLine } from '../types';
 import { mastersMovesSync, respectedMasterMove } from './masterPlayLookup';
 import { evalBand, type EvalBand } from './evalBand';
+import { wcGap } from './winChance';
 import { loadedCaptures, decisionWeightOf } from './evalWords';
 import OPENING_CHARACTER from '../data/opening-character.json';
 import { rawFiring } from './firingSwitch';
@@ -301,6 +302,25 @@ export interface HabitInput {
 const LEAD = 2;
 /** The stretch "right after" winning it, in plies. */
 const JUST_WON_PLIES = 12;
+/** The mover, given a free move on `fen`, has a mate in one. */
+function threatensMate(fen: string, mover: Color): boolean {
+  const probe = boardOf(asIfToMove(fen, mover));
+  if (!probe) return false;
+  for (const m of probe.moves({ verbose: true })) {
+    const b = new Chess(probe.fen());
+    b.move(m);
+    if (b.isCheckmate()) return true;
+  }
+  return false;
+}
+/** The least a move must give up in expected score (`winChance.wcGap`) to be
+ *  called a slip (a pawn and a half from +5 is ~0.1, two pawns from level
+ *  ~0.17; two pawns at +8 is ~0.05) and an autopilot move (40 centipawns from
+ *  level is ~0.037). */
+const SLIP_STAKES = 0.08;
+/** A board the engine already calls decided (ten pawns, or a mate). */
+const DECIDED_CP = 1000;
+const AUTOPILOT_STAKES = 0.03;
 const WINNING_CP = 300;
 const SOUND_CP = 30;
 
@@ -674,6 +694,11 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   const moverLines = i.before.map((l) => ({ l, cp: cpFor(l, mover), san: sanOf(i.fenBefore, l.moves[0]) }));
   const playedCp = playedLine ? cpFor(playedLine, mover) : (moverAfter != null ? moverAfter : null);
   const playedCost = moverBefore != null && playedCp != null ? Math.max(0, moverBefore - playedCp) : null;
+  // WHAT THE COST WEIGHS, in expected score (`wcGap`): two pawns given back at
+  // +10 or inside a forced mate is no slip (OMpuTbOzyoc#158 Nf6+ at +9.6 next
+  // to Rxc7's +10.2, #170 d5 still mating, depth 18) — the same centipawns
+  // that decide a level game weigh almost nothing once the game is decided.
+  const playedStakes = moverBefore != null && playedCp != null ? wcGap(moverBefore, playedCp) : null;
 
   // A PAWN GRAB THAT BRINGS COMPLICATIONS. The student's piece takes a pawn
   // near the engine's best, but stands attacked where it landed, and a
@@ -899,7 +924,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   }
 
   // A SLIP HAPPENS — KEEP GOING. The student's move costs a lot.
-  if (mine && playedCost != null && playedCost >= 200 && moverBefore != null && moverBefore > -500) {
+  if (mine && playedCost != null && playedCost >= 200 && moverBefore != null && moverBefore > -500 && playedStakes != null && playedStakes >= SLIP_STAKES) {
     const reply = lineSans(fenAfter, i.after[0]?.moves ?? [], 1)[0] ?? null;
     out.push({ kind: 'keep-going', seat: 'student', reply, costCp: playedCost });
   }
@@ -1102,7 +1127,13 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // quiet move (no capture, no check) newly aims the moved piece at a square
   // next to the other king, and the engine says it gained nothing — the side
   // under it is not losing. Event `begins`: the aim is new with this move.
-  if (!mv.captured && !after.inCheck() && moverBefore != null && moverAfter != null && moverAfter - moverBefore <= 30) {
+  // "Nothing falls there yet" is false when the aim square is a mate threat
+  // (QJ3YfBMrVls#45: Nf5 next to the queen on h6 threatens Qg7#, +12 at depth
+  // 20) or when the board was already decided before it (a mate on the board):
+  // "gained nothing" is then read against a won board, not against nothing.
+  // Nor a move that drops material (QVw89_6fh2Y#26 …Ne4, a knight lost to
+  // Nxe4): its lesson is the slip, not a calm one-move threat.
+  if (!mv.captured && !after.inCheck() && moverBefore != null && moverAfter != null && moverAfter - moverBefore <= 30 && moverBefore - moverAfter < 100 && moverBefore < DECIDED_CP && !threatensMate(fenAfter, mover)) {
     const them2 = other(mover);
     const king = kingSquare(after, them2);
     if (king) {
@@ -1370,7 +1401,7 @@ function roundFour(x: R4): HabitMoment[] {
   // NOT ON AUTOPILOT (his "look for the strongest move", "always look for a
   // better move unless you are short of time"): the move played is not the
   // engine's first choice and costs real value.
-  if (!isBest && playedCost != null && playedCost >= 40 && playedCost <= 700 && moverLines[0]?.san && moverBefore != null && Math.abs(moverBefore) < 5000 && !(playedCost < 100 && respectedMasterMove(i.fenBefore, mv.san))) {
+  if (!isBest && playedCost != null && playedCost >= 40 && playedCost <= 700 && playedStakes != null && playedStakes >= AUTOPILOT_STAKES && moverLines[0]?.san && moverBefore != null && Math.abs(moverBefore) < 5000 && !(playedCost < 100 && respectedMasterMove(i.fenBefore, mv.san))) {
     out.push({ kind: 'autopilot', mine, best: moverLines[0].san, costCp: playedCost });
   }
 

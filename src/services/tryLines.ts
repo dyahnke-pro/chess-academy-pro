@@ -18,7 +18,7 @@
 // Data only: `teachingSentence.renderTryLine` writes the sentence. Pure:
 // chess.js and the engine reads handed in (no engine call).
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
-import { seatCp } from './winChance';
+import { seatCp, wcGap } from './winChance';
 import { legalSeeGainFor } from './positionReadingService';
 import { weighedPicks, pawnLooseReason } from './whyNotMove';
 import { namedMovePrice } from './namedMovePrice';
@@ -1129,8 +1129,15 @@ function freesSquareRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 /** `sameStanding`: the try leaves the mover ahead in the same standing as
  *  the best does (both clearly better, both winning): then a try below the
  *  playable bar is still viable (his "Qxh7 was a viable alternative"). */
-function verdictBand(cost: number, isBest: boolean, sameStanding = false): 'best' | 'close' | 'playable' | 'viable' | 'worse' | 'bad' {
+/** The expected-score gap (`winChance.wcGap`) under which two winning moves
+ *  are one standing: +7.4 against a mate (a bench read of QJ3YfBMrVls#45's
+ *  Nf5) is ~0.06, +3.5 against +20 ~0.2, +5 against a mate ~0.14. */
+const DECIDED_GAP = 0.07;
+/** Both moves leave the mover winning by the standing ladder's own bar. */
+const DECIDED_FLOOR_CP = 300;
+function verdictBand(cost: number, isBest: boolean, sameStanding = false, decided = false): 'best' | 'close' | 'playable' | 'viable' | 'worse' | 'bad' {
   if (isBest) return 'best';
+  if (decided && cost >= PLAYABLE_CP) return 'viable';
   if (cost < CLOSE_CP) return 'close';
   if (cost < PLAYABLE_CP) return 'playable';
   if (cost < WORSE_CP) return sameStanding ? 'viable' : 'worse';
@@ -1449,8 +1456,17 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     const bestPrice = namedMovePrice(args.fen, bestMove.san, [uniq]);
     const st = (pp: typeof tryPrice): ReturnType<typeof tryStandingOf> => (pp ? tryStandingOf(pp.mate === null ? pp.moverCp * (mover === 'w' ? 1 : -1) : null, pp.mate, mover) : null);
     const ts = st(tryPrice); const bs = st(bestPrice);
-    const sameStanding = !!ts && !!bs && ts.ahead && bs.ahead && ts.band === bs.band && ts.band !== 'level';
-    if (own.length || lineFacts.length || cost < PLAYABLE_CP) push(m, { kind: 'verdict', band: verdictBand(cost, isBest, sameStanding), cp: read.mate === null ? read.evaluation : null, mate: read.mate }, null, 0, read);
+    // DECIDED EITHER WAY: the try and the best both leave the mover winning and
+    // the gap weighs almost nothing in expected score (QJ3YfBMrVls#45: Nf5 at
+    // +12 next to Nh5's mate, depth 20) — a winning try is no "real mistake"
+    // because the best mates sooner.
+    // Read off the try's own line and the best's (a mate is ±MATE_CP), so a
+    // try the price pool does not hold is weighed too.
+    const tryCp = seatCp(read, mover);
+    const bestCp = seatCp(best, mover);
+    const decided = tryCp >= DECIDED_FLOOR_CP && bestCp >= DECIDED_FLOOR_CP && wcGap(bestCp, tryCp) < DECIDED_GAP;
+    const sameStanding = decided || (!!ts && !!bs && ts.ahead && bs.ahead && ts.band === bs.band && ts.band !== 'level');
+    if (own.length || lineFacts.length || cost < PLAYABLE_CP) push(m, { kind: 'verdict', band: verdictBand(cost, isBest, sameStanding, decided), cp: read.mate === null ? read.evaluation : null, mate: read.mate }, null, 0, read);
     // THE HOLE THAT DOES NOT MATTER: the engine's own pawn try (or one a
     // fifth of a pawn off it), the mover winning, gives up a square for good
     // that a minor of theirs can take at once.

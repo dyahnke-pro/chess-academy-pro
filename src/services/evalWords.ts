@@ -240,7 +240,7 @@ export type MoveGrade =
   // A lost game made lost faster: the best move would have held out longer.
   | 'hastens';
 
-export type MoveNature = 'retreat' | 'again' | 'develop' | 'grab' | 'castle' | null;
+export type MoveNature = 'retreat' | 'again' | 'develop' | 'grab' | 'castle' | 'odd' | null;
 
 export interface MoveVerdict {
   san: string;
@@ -299,6 +299,28 @@ function natureOf(fen: string, m: { from: string; to: string; piece: string; col
   return null;
 }
 
+/** The mover's piece on `sq` (not a pawn or king) has no legal move — pinned
+ *  or boxed in — and a pawn of theirs can step to hit it from a square no
+ *  piece of the mover takes for free. */
+function frozenUnderPawn(fenAfter: string, sq: Square, mover: Side): boolean {
+  const parts = fenAfter.split(' ');
+  const mine = new Chess([parts[0], mover, parts[2], '-', parts[4], parts[5]].join(' '));
+  const unit = mine.get(sq);
+  if (!unit || unit.color !== mover || unit.type === 'p' || unit.type === 'k') return false;
+  if (mine.moves({ square: sq }).length > 0) return false;
+  let theirs: Chess;
+  try { theirs = new Chess(fenAfter); } catch { return false; }
+  if (theirs.turn() === mover) return false;
+  for (const m of theirs.moves({ verbose: true })) {
+    if (m.piece !== 'p' || m.captured) continue;
+    const b = new Chess(theirs.fen());
+    b.move(m);
+    if (!b.attackers(sq, b.turn() === 'w' ? 'b' : 'w').includes(m.to as Square)) continue;
+    if (b.attackers(m.to as Square, mover).length === 0 || b.attackers(m.to as Square, m.color).length > 0) return true;
+  }
+  return false;
+}
+
 /**
  * The verdict on `san` played at `fenBefore`. `before` is the board's own read
  * (best first, MultiPV), `after` the read of the board the move made. Null
@@ -352,7 +374,14 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
   if (drop >= INACCURACY_ES && !sameBand) return { ...base, grade: 'inaccuracy', nature: null, turning: turned };
   // A master move here is the masters' choice, not a practical one the engine
   // beats (bc8: 1.c4 "half a pawn" worse than 1.e4 off a shallow read).
-  if (!isBest && bestSan && sameBand && drop >= SAME_CHOICE_ES && cost >= PRACTICAL_FLOOR_CP && !(cost < 100 && respectedMasterMove(fenBefore, move.san))) return { ...base, grade: 'practical', nature: null };
+  // A piece the move left frozen where a pawn hits it next is lost, whatever a
+  // shallow read prices: never "a good practical move" (OMpuTbOzyoc#223:
+  // …Nc6 into Qa4's pin, d5 wins it — +4.4 against …Nbd7's +2.4 at depth 20).
+  if (!isBest && bestSan && sameBand && drop >= SAME_CHOICE_ES && cost >= PRACTICAL_FLOOR_CP && !(cost < 100 && respectedMasterMove(fenBefore, move.san))) {
+    // The read's price is the shallow one, so no grade is said: the tactic
+    // computers say the piece is lost.
+    return frozenUnderPawn(fenAfter, move.to as Square, mover) ? null : { ...base, grade: 'practical', nature: null };
+  }
 
   // A capture that holds, beside the other capture on the same square that
   // was a touch better (his "in hindsight the other recapture").
@@ -372,9 +401,20 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
   // A good move speaks only for what it is — the retreat that is still good,
   // the second move of a piece that costs nothing, the developing move that is
   // the best, the pawn grab that holds.
-  const nature = cost <= 15 ? natureOf(fenBefore, move as never) : null;
+  const nature = cost <= 15 ? natureOf(fenBefore, move as never) ?? (oddLooking(fenBefore, move as never) ? 'odd' as const : null) : null;
   if (!nature) return null;
   return { ...base, grade: 'good', nature };
+}
+
+/** A sound move a player might doubt (danya b3r6: "nothing is wrong with f3",
+ *  "Rg3 is a good move for sure"): a quiet f-, g- or h-pawn step, or a rook
+ *  lifted to the third (sixth) rank. */
+function oddLooking(fen: string, m: { piece: string; from: string; to: string; color: string; captured?: string; san: string }): boolean {
+  if (m.captured || /[+#]/.test(m.san)) return false;
+  if (m.piece === 'p') return ['f', 'g', 'h'].includes(m.from[0]) && (m.color === 'w' ? m.to[1] === '3' || m.to[1] === '4' : m.to[1] === '6' || m.to[1] === '5');
+  // A lift off the back ranks, or a swing along the third rank to the king's wing.
+  if (m.piece === 'r') { const third = m.color === 'w' ? '3' : '6'; return m.to[1] === third && (m.from[1] !== third || ['f', 'g', 'h'].includes(m.to[0])); }
+  return false;
 }
 
 // ───────────────────────── develop before grabbing ─────────────────────────
@@ -655,3 +695,91 @@ export function evalWords(fenBefore: string, san: string, fenAfter: string, befo
     standing: standingOf(fenAfter, after),
   };
 }
+
+// ───────────────── his verdict words, banded (danya b3r6) ─────────────────
+// "The game is effectively decided", "an easy conversion", "Black's position
+// is dire whatever they do", "both recaptures win — the difference is
+// marginal", "a threat, but not a scary one". Each read off the same engine
+// reads the grade uses; worded by the renderer (`renderVerdictWord`).
+
+export type VerdictWord =
+  | { kind: 'decided'; favours: Side; edge: number; endgame: boolean; easy: boolean }
+  | { kind: 'dire'; loser: Side; bestSan: string; cp: number }
+  | { kind: 'recaptures'; played: string; other: string; square: string; bothWin: boolean }
+  | { kind: 'empty-threat'; san: string; target: string; answer: string };
+
+const GAME_DECIDED_CP = 500;
+const ENDING_DECIDED_CP = 200;
+const MARGINAL_CP = 40;
+const sanOf = (fen: string, uci: string | undefined): string | null => {
+  if (!uci) return null;
+  try { return new Chess(fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san; } catch { return null; }
+};
+
+export function verdictWords(fenBefore: string, san: string, before: readonly EvalLine[], after: readonly EvalLine[]): VerdictWord[] {
+  const out: VerdictWord[] = [];
+  let c: Chess; let m;
+  try { c = new Chess(fenBefore); m = c.move(san); } catch { return out; }
+  const fenAfter = c.fen();
+  const mover = m.color as Side;
+  const st = standingOf(fenAfter, after);
+  // DECIDED: a big edge carried by material, or two pawns in an ending.
+  if (st && st.favours && !st.mate) {
+    const a = Math.abs(st.cp);
+    if ((a >= GAME_DECIDED_CP && st.materialEdge >= 2) || (st.endgame && a >= ENDING_DECIDED_CP && st.materialEdge >= 2)) {
+      // Easy: the winning side, when on move, keeps it with several moves.
+      // Read on the mover's own choice (the board's read before the move) when
+      // the mover is the side ahead, else on the board after.
+      const pool = mover === st.favours ? before : sideToMove(fenAfter) === st.favours ? after : [];
+      const keep = pool.filter((l) => seatCp(l, st.favours as Side) >= Math.max(ENDING_DECIDED_CP, a - 150)).length;
+      out.push({ kind: 'decided', favours: st.favours, edge: st.materialEdge, endgame: st.endgame, easy: keep >= 3 });
+    }
+  }
+  // DIRE: the side to move after the move is clearly lost in every top line.
+  {
+    const loser = sideToMove(fenAfter);
+    const vals = after.slice(0, 3).map((l) => seatCp(l, loser));
+    // "Dire either way" (MMELgpZ4CeQ#109 at +1.75 to +2.6): every top answer
+    // leaves the side clearly worse, none holds.
+    if (vals.length >= 3 && vals.every((v) => v <= -DIRE_CP) && vals[0] > -MATE_FOLD) {
+      const best = sanOf(fenAfter, after[0]?.moves[0]);
+      if (best) out.push({ kind: 'dire', loser, bestSan: best, cp: vals[0] });
+    }
+  }
+  // RECAPTURES: the move takes back, and another take-back on that square in
+  // the board's read is within a hair of it.
+  if (m.captured) {
+    const own = before.find((l) => l.moves[0] === `${m.from}${m.to}${m.promotion ?? ''}`);
+    for (const l of before) {
+      const u = l.moves[0];
+      if (!u || u.slice(2, 4) !== m.to || u.slice(0, 2) === m.from || !own) continue;
+      const other = sanOf(fenBefore, u);
+      if (!other || !other.includes('x')) continue;
+      const a = seatCp(own, mover); const b = seatCp(l, mover);
+      if (Math.abs(a - b) <= MARGINAL_CP) out.push({ kind: 'recaptures', played: m.san, other, square: m.to, bothWin: Math.min(a, b) >= 300 });
+      break;
+    }
+  }
+  // A THREAT THAT IS NOT SCARY: the move hits a unit it could take for free
+  // next, but their best answer leaves the score where the board had it.
+  {
+    const probe = new Chess([fenAfter.split(' ')[0], mover, fenAfter.split(' ')[2], '-', '0', '1'].join(' '));
+    // A piece hit (not a pawn), by a mover's piece that is not itself en prise
+    // to it — an offered trade is no threat.
+    const offered = c.attackers(m.to as Square, mover === 'w' ? 'b' : 'w').length > 0;
+    const hit = offered ? undefined : probe.moves({ verbose: true }).find((x) => x.from === m.to && x.captured && x.captured !== 'k' && x.captured !== 'p'
+      && (probe.attackers(x.to as Square, x.color === 'w' ? 'b' : 'w').length === 0 || (UNIT_VALUE[x.captured] ?? 0) > (UNIT_VALUE[x.piece] ?? 0)));
+    const best = before[0]; const ans = after[0];
+    if (hit && best && ans && !c.inCheck()) {
+      const kept = seatCp(ans, mover);
+      const had = seatCp(best, mover);
+      const answer = sanOf(fenAfter, ans.moves[0]);
+      // Their answer takes the threat away: the mover gains nothing over what the board held.
+      if (answer && kept <= had + 30 && had - kept <= 60 && Math.abs(kept) < 300) out.push({ kind: 'empty-threat', san: m.san, target: hit.to, answer });
+    }
+  }
+  return out;
+}
+const MATE_FOLD = 20_000;
+const DIRE_CP = 170;
+const sideToMove = (fen: string): Side => (fen.split(' ')[1] === 'b' ? 'b' : 'w');

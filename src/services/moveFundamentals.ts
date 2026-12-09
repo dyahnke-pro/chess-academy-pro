@@ -924,7 +924,7 @@ export function computeMoveFundamentals(
         weight: phase === 'endgame' ? 60 : 72,
         // A file is where a ROOK belongs; a queen merely uses it.
         led: mv.piece === 'r'
-          ? (doubleWords ? (doubled?.line === 'file' ? `doubles your rooks on the ${openness} ${fileName}` : `${take} the ${openness} ${fileName}, and doubles your rooks on ${doubleWords}`) : `${take} the ${openness} ${fileName}${fileTarget(after, mv.to, mover) ?? ', where the rook belongs'}`)
+          ? (doubleWords ? (doubled?.line === 'file' ? `doubles your rooks on the ${openness} ${fileName}` : `${take} the ${openness} ${fileName}, and doubles your rooks on ${doubleWords}`) : `${take} the ${openness} ${fileName}${fileTarget(after, mv.to, mover) ?? (developmentDone(after, mover) ? ' — your minor pieces are out and your king is castled, so the rooks come to the open files next' : ', where the rook belongs')}`)
           : `${take} the ${openness} ${fileName}`,
         selfContained: `brings the ${name} to the ${openness} ${fileName}`,
         imperative: mv.piece === 'r' ? `take the ${openness} ${fileName}, where the rook belongs` : `take the ${openness} ${fileName} with the queen`,
@@ -2490,6 +2490,15 @@ function doubledWith(board: Chess, sq: string, color: 'w' | 'b'): { line: 'file'
  *  the file, said as a clause (", pressing their pawn on d6"), or null. The
  *  file said with what it reaches (Danya have-check 2026-11-19: "takes the
  *  open c-file, where the rook belongs" named the file and nothing on it). */
+/** Development is done: no minor piece of the mover's on its home square and
+ *  the king castled off the e-file (MMELgpZ4CeQ#180). */
+function developmentDone(after: Chess, mover: 'w' | 'b'): boolean {
+  if (homeMinorCount(after, mover) > 0) return false;
+  const king = after.board().flat().find((p) => p?.type === 'k' && p.color === mover);
+  const home = mover === 'w' ? '1' : '8';
+  return !!king && king.square[1] === home && (king.square[0] === 'g' || king.square[0] === 'c' || king.square[0] === 'b' || king.square[0] === 'h');
+}
+
 function fileTarget(after: Chess, at: string, mover: 'w' | 'b'): string | null {
   const step = mover === 'w' ? 1 : -1;
   for (let r = Number(at[1]) + step; r >= 1 && r <= 8; r += step) {
