@@ -53,6 +53,9 @@ export type BoardIdeaLesson =
   | { id: 'passive-side'; event: 'stands'; owner: Color; stuck: IdeaPiece[]; clumped: boolean; theirMoves: number; ownMoves: number }
   /** The move just played leaves the side to move a check after which every answer allows mate in one (OE2p #118). */
   | { id: 'allows-mate'; event: 'two'; owner: Color; check: string; checkFrom: Square; reply: string; mate: string; mateOn: Square }
+  /** A knight still on its own back two ranks with a two-move road to a square in the other half by the other
+   *  king that no enemy pawn hits: the road, what it hits there, and what covers the square for now (QJ3Y #15/#16). */
+  | { id: 'knight-road'; event: 'road'; owner: Color; knight: Square; via: Square[]; to: Square; hits: IdeaPiece[]; covered: IdeaPiece[]; king: Square }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
   | { id: 'stop-push'; event: 'played'; owner: Color; pawn: Square; stops: string; enemy: Square; target: Square; threatened: IdeaPiece };
@@ -525,6 +528,44 @@ function allowsMateLesson(c: Chess): BoardIdeaLesson | null {
   return { id: 'allows-mate', event: 'two', owner, check: r.check.san, checkFrom: r.check.from as Square, reply: r.reply, mate: r.mate.san, mateOn: r.mate.to as Square };
 }
 
+// ── knight-road ──
+
+function knightRoadFor(c: Chess, owner: Color): BoardIdeaLesson | null {
+  const foe = other(owner);
+  const king = kingAt(c, foe);
+  if (!king) return null;
+  const pawnHit = (s: Square): boolean => c.attackers(s, foe).some((q) => c.get(q)?.type === 'p');
+  let best: BoardIdeaLesson | null = null; let bestScore = -1;
+  for (const n of pieces(c, owner).filter((p) => p.piece === 'n' && relRank(owner, p.square) <= 1)) {
+    const one = new Set(knightFrom(n.square));
+    const roads = new Map<Square, Square[]>();
+    for (const i of one) {
+      const at1 = c.get(i);
+      if ((at1 && at1.color === owner) || pawnHit(i)) continue;
+      for (const t of knightFrom(i)) {
+        if (t === n.square || one.has(t) || relRank(owner, t) < 4 || dist(t, king) > 3) continue;
+        const at2 = c.get(t);
+        if ((at2 && at2.color === owner) || pawnHit(t)) continue;
+        roads.set(t, [...(roads.get(t) ?? []), i]);
+      }
+    }
+    for (const [t, via] of roads) {
+      const hits = knightFrom(t).flatMap((h) => { const p = c.get(h); return p && p.color === foe && p.type !== 'k' ? [{ square: h, piece: p.type }] : []; });
+      const covered = c.attackers(t, foe).flatMap((q) => { const p = at(c, q); return p && p.piece !== 'p' ? [p] : []; });
+      const score = hits.length * 2 + (dist(t, king) <= 1 ? 1 : 0);
+      if (!hits.length || score <= bestScore) continue;
+      bestScore = score;
+      best = { id: 'knight-road', event: 'road', owner, knight: n.square, via, to: t, hits, covered, king };
+    }
+  }
+  return best;
+}
+
+function knightRoadLesson(c: Chess): BoardIdeaLesson | null {
+  if (fullMove(c.fen()) < 6) return null;
+  return knightRoadFor(c, c.turn()) ?? knightRoadFor(c, other(c.turn()));
+}
+
 /** Every board-idea lesson the board after `san` teaches. */
 export function boardIdeaLessons(fenBefore: string, san: string, c: Chess): BoardIdeaLesson[] {
   const out: BoardIdeaLesson[] = [];
@@ -540,6 +581,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess): Boar
   add(guard(() => kickRouteLesson(fenBefore, san, c)));
   add(guard(() => passiveSideLesson(c)));
   add(guard(() => allowsMateLesson(c)));
+  add(guard(() => knightRoadLesson(c)));
   return out;
 }
 
@@ -552,6 +594,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'h-pawn-sac': return [l.pawn, l.guard, l.bishop, l.queen, l.king, ...l.via, ...l.cover.map((p) => p.piece.square)];
     case 'stop-push': return [l.pawn, l.target, l.enemy, l.threatened.square];
     case 'guard-first': return [l.guard.square, l.square];
+    case 'knight-road': return [l.knight, ...l.via, l.to, ...l.hits.map((p) => p.square), ...l.covered.map((p) => p.square)];
     case 'allows-mate': return [l.checkFrom, l.mateOn];
     case 'passive-side': return l.stuck.map((p) => p.square);
     case 'kick-route': return [l.pawn, l.knight, l.via, ...l.reaches, l.king];

@@ -135,7 +135,11 @@ export type TryClaim =
   /** A pawn try leaves another pawn of the mover's with no pawn to guard it
    *  (`whyNotMove`'s pawn-loose read), but the line does not win it: the reply
    *  is a quiet move (his "had …f6 come earlier, e6 couldn't be won at once"). */
-  | { kind: 'loose-holds'; pawn: TryUnit; reply: string };
+  | { kind: 'loose-holds'; pawn: TryUnit; reply: string }
+  /** A capture try whose line runs on as captures only (three or more), and when
+   *  the run stops the material is back where it was: the trades leave it level
+   *  (OE2p #68: "Bxf6 leads to equal material after Black recaptures twice"). */
+  | { kind: 'trades-level'; captures: number; squares: Square[] };
 
 export interface TryLine {
   /** The try as a player names it ("…exd4"). */
@@ -198,6 +202,22 @@ function inDanger(b: Chess, u: TryUnit, hitterValue: number): boolean {
 }
 
 interface LineWalk { boards: Chess[]; moves: Move[] }
+const LEDGER_VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+/** The try's leading run of captures: at its end, is the material back where it started? */
+function tradesLevelRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  if (!w.moves[0]?.captured) return null;
+  let net = 0; let at = -1;
+  const mover = w.moves[0].color;
+  for (let i = 0; i < w.moves.length; i += 1) {
+    const m = w.moves[i];
+    if (!m.captured) break;
+    net += (m.color === mover ? 1 : -1) * (LEDGER_VALUE[m.captured] ?? 0);
+    at = i;
+  }
+  if (at < 2 || net !== 0) return null;
+  return { claim: { kind: 'trades-level', captures: at + 1, squares: [...new Set(w.moves.slice(0, at + 1).map((m) => m.to as Square))] }, at };
+}
+
 function walk(fen: string, uci: readonly string[], n: number): LineWalk | null {
   const b = boardOf(fen);
   if (!b) return null;
@@ -1101,6 +1121,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'frees-square': return [c.square, ...c.pieces.map((p) => p.square)];
     case 'no-threat': return c.hits.map((h) => h.square);
     case 'loose-holds': return [c.pawn.square];
+    case 'trades-level': return c.squares;
     default: return [];
   }
 }
@@ -1181,7 +1202,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);
     const rl = lineFacts.find((f) => f.claim.kind === 'recapture-loses');

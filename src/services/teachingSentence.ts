@@ -3997,6 +3997,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     }
     case 'no-threat': return `If ${t.name}, it hits ${andList(c.hits.map((h) => tryUnit(h, student)))} but threatens nothing serious, so ${t.mover === student ? 'they have' : 'you have'} time for ${c.reply}.`;
     case 'loose-holds': return `If ${t.name}, ${tryUnit(c.pawn, student)} has no pawn left to guard it, but nothing wins it at once: ${c.reply} comes instead.`;
+    case 'trades-level': return rotateStem([
+      `${t.name} leads to equal material: after ${line}, every capture has been answered and nobody is ahead.`,
+      `If ${line}, the material is equal again: the trades leave nobody ahead.`,
+    ], stem);
     case 'setup-holds': return `If ${c.side === student ? 'you play' : 'they play'} ${andList(c.moves)}, ${c.side === student ? 'you hold' : 'they hold'}: none of the best lines wins anything.`;
     case 'outpost-if-falls': return `If ${tryUnit(c.pawn, student)} falls (${t.name}), no pawn can ever kick a knight from ${c.square}: a perfect square for ${c.pawn.color === student ? 'their' : 'your'} knight.`;
     case 'harmless-hole': return rotateStem([
@@ -6258,6 +6262,17 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
       return rotateStem([
         `Mind the move order: take ${guard} first with ${first}, then ${then}. ${then} at once runs into ${answer}, which ${gain}.`,
         `${first} before ${then}: the other way round, ${guard} takes back with ${answer} and ${gain}.`,
+      ], k);
+    }
+    case 'knight-road': {
+      // QJ3Y #15/#16: a strong square for the knight, two moves away, and what covers it for now.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const via = orList([...l.via]);
+      const hits = andList(l.hits.map((p) => `${poss(foe)} ${piece(p)}`));
+      const cover = l.covered.length ? ` For now ${andList(l.covered.map((p) => `the ${piece(p)}`))} ${l.covered.length === 1 ? 'covers' : 'cover'} ${l.to}, so it is not there yet.` : '';
+      return rotateStem([
+        `${l.to} is a strong square for ${poss(l.owner)} knight on ${l.knight}, though not immediately: via ${via} it gets there in two moves, and from ${l.to} it hits ${hits}, by the king on ${l.king}.${cover}`,
+        `${Poss(l.owner)} knight on ${l.knight} has a road to ${l.to} through ${via}: no pawn can hit it there, and it would hit ${hits}, near the king on ${l.king}.${cover}`,
       ], k);
     }
     case 'allows-mate': {
