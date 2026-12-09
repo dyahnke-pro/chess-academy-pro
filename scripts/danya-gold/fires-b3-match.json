@@ -37,5 +37,115 @@
   "computer": "moveStops",
   "claim": "It also takes e4 from their knight on c3, where it would come at your king on g8.",
   "note": "said (spokenOn) on its own board"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#70",
+  "round": "r1",
+  "idea": "Retreating moves like Ne2 can be perfectly good; avoid superficial judgement",
+  "fen": "r1b2rk1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 b - - 0 10",
+  "status": "excluded",
+  "why": "Stockfish depth 18 on the board: Ne2 0.00 against Re1 +0.55 and Qd2 +0.52 (White pov) — about half a pawn worse, so our \"mild inaccuracy\" stands; his line is general advice, not this board.",
+  "student": "w"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#119",
+  "round": "r1",
+  "idea": "...Re7 is a tactical slip that hands White a winning chance",
+  "fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 b - - 1 18",
+  "status": "excluded",
+  "why": "Depth 18: …Re7 −2.82 against …h5 −2.21 (Black pov), about 0.6 worse — not the slip that hands White a winning chance; White was already winning before it.",
+  "student": "w"
+ },
+ {
+  "video": "25w0mYsx_Lk",
+  "id": "25w0mYsx_Lk#119",
+  "round": "r4",
+  "idea": "Qh7 is just checking, and White needs to look at the whole board.",
+  "fen": "7k/p4qR1/1p3P1b/4rQ1P/8/2P5/6P1/6K1 w - - 0 36",
+  "status": "excluded",
+  "why": "Depth 18 on this board: Qh7 is mate (Qh7#), so \"just checking\" is not true here; his remark is about another move.",
+  "student": "w"
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#54",
+  "round": "r4",
+  "idea": "fxe6 is a very bad move, and the opponent is not in preparation.",
+  "fen": "rn1qkb1r/pp1b2pp/4pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 9",
+  "status": "excluded",
+  "why": "Depth 18: …fxe6 −0.24 is the engine's first choice (…Bxe6 −0.53, …Bc6 −2.45, Black pov): fxe6 is not a very bad move on this board.",
+  "student": "w"
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#199",
+  "round": "r4",
+  "idea": "a4 is risky because a rook check on the second rank can leave the king very easily mated.",
+  "fen": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+  "status": "excluded",
+  "why": "Depth 18: a4 0.00, level with Rxe4 0.00 and Kg3 0.00 (best): a4 holds the draw; not risky by the engine.",
+  "student": "w"
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#246",
+  "round": "r4",
+  "idea": "Rc1 and Ra2 do not work here.",
+  "fen": "8/K2k2p1/1P5p/8/2R3P1/pr6/8/8 w - - 5 63",
+  "status": "excluded",
+  "why": "Depth 18: Rc1 0.00, level with the best Rc7+ 0.00: Rc1 holds the draw here, so \"does not work\" is not true on this board.",
+  "student": "w"
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#426",
+  "round": "r4",
+  "idea": "Bf5 would be much stronger now, because the rook is trapped.",
+  "fen": "r2q1rk1/pppbppbp/1n1p1np1/3P4/2P5/5NP1/PP1NPPBP/1RBQ1RK1 b - - 4 9",
+  "status": "excluded",
+  "why": "Depth 18: …Bf5 +0.08 against …c6 +0.07 (Black pov) — level, not much stronger; no rook is trapped on this board.",
+  "student": "b"
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#460",
+  "round": "r4",
+  "idea": "Bh6 is the best move and it is winning.",
+  "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+  "status": "excluded",
+  "why": "Board mismatch: on the only board where Bh6 is legal (move 6, Black) it is …Bh6 −6.94 against …c5 −0.39 at depth 18; his \"best and winning\" Bh6 is a later White move on a board the packet does not carry.",
+  "student": "b"
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#480",
+  "round": "r4",
+  "idea": "Bh3 is played with simple tactics to trade off the bishops.",
+  "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6",
+  "status": "excluded",
+  "why": "Board mismatch: on the packet's board …Bh3 is −5.77 against …c6 −0.39 at depth 18 (Bxh3 wins it); his tactical Bh3 trade belongs to a later board not in the packet.",
+  "student": "b"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#125",
+  "round": "r5",
+  "idea": "Other moves such as Rb2 are probably also sufficient.",
+  "fen": "1r3rk1/p4ppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/1b3PP1/R2QRNK1 w - - 7 19",
+  "status": "excluded",
+  "why": "Depth 18: …Rb2 −2.96 against …Bb2 +2.92 and …Bxf3 +2.71 (Black pov): Rb2 is not sufficient here — our turning-point call stands.",
+  "student": "b"
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#147",
+  "round": "r5",
+  "idea": "Black might not need to win d4; Rb8 and Rb1 could let the problems solve themselves.",
+  "fen": "5rk1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BP1P/R3RP2/3Q1NK1 w - - 1 22",
+  "status": "excluded",
+  "why": "Depth 18: …Rb1 −1.25 against …Qb6 +4.95 and …Rb3 +4.00 (Black pov): letting the problems solve themselves with Rb1 throws the win; our \"win d4\" read stands.",
+  "student": "b"
  }
 ]
