@@ -273,7 +273,7 @@ export const FIRING: Record<ComputerName, Firing> = {
   deepCombination: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   kingSacrifice: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   minorMatchup: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
-  desperadoAt: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
+  desperadoAt: { family: 'positional', constraint: 'The sale (a hanging piece the engine\'s best move spends on a capture), and (work-b29) takes or checks first: the engine\'s best is a capture or check by a non-pawn piece that would be lost by the exchange where it stands, ahead of that piece\'s best quiet retreat in the lines by 30cp or more (a lower bound when no retreat is among them); a pawn recapture that doubles pawns named.' },
   pawnCutsGuard: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   chainBase: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   pinnedPawnGuard: { family: 'tactical', constraint: 'family-only (its builder states the condition)' },

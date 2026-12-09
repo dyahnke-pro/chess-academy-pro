@@ -34,14 +34,63 @@ export interface Desperado {
   survives: boolean;
   /** The move played was the sale. */
   found: boolean;
+  /** TAKES OR CHECKS FIRST (work-b29, QVw8 #154, OMpu #137): the attacked
+   *  piece is not lost — it has a retreat — but the engine's best is its
+   *  capture or check, ahead of its best retreat by this much (cp, the
+   *  mover's seat; a lower bound when no retreat is among the lines). Null on
+   *  the other forms. */
+  first?: { gapCp: number; check: boolean; doubled: string | null } | null;
 }
 
 const NAME = PIECE_NAMES as Readonly<Record<PieceSymbol, string>>;
 
 /** The sale on `fenBefore` (mover to move), against the move played `san`.
  *  `bestUci`: the engine's best move there; null where the surface has none. */
-export function desperadoAt(fenBefore: string, san: string, bestUci: string | null): Desperado | null {
+export function desperadoAt(fenBefore: string, san: string, bestUci: string | null, lines: ReadonlyArray<{ evaluation: number; mate?: number | null; moves: readonly string[] }> = []): Desperado | null {
   if (!bestUci) return null;
+  const sale = saleAt(fenBefore, san, bestUci);
+  if (sale) return sale;
+  return firstAt(fenBefore, san, bestUci, lines);
+}
+
+const lineCp = (l: { evaluation: number; mate?: number | null }, me: 'w' | 'b'): number => {
+  const v = l.mate !== null && l.mate !== undefined ? (l.mate > 0 ? 100_000 : -100_000) : l.evaluation;
+  return me === 'w' ? v : -v;
+};
+
+/** The attacked piece takes or checks first instead of retreating. */
+function firstAt(fenBefore: string, san: string, bestUci: string, lines: ReadonlyArray<{ evaluation: number; mate?: number | null; moves: readonly string[] }>): Desperado | null {
+  if (lines.length < 2) return null;
+  let c: Chess;
+  try { c = new Chess(fenBefore); } catch { return null; }
+  const me = c.turn(); const them = me === 'w' ? 'b' : 'w';
+  let best;
+  try { best = new Chess(fenBefore).move({ from: bestUci.slice(0, 2), to: bestUci.slice(2, 4), promotion: bestUci[4] }); } catch { return null; }
+  if (best.piece === 'p' || best.piece === 'k') return null;
+  // the piece stands attacked and would be lost staying put
+  if (legalSeeGainFor(fenBefore.replace(/ [wb] /, ` ${them} `).replace(/ [a-h][36] /, ' - '), best.from, them) <= 0) return null;
+  const check = /[+#]$/.test(best.san);
+  if (!best.captured && !check) return null;
+  // its best retreat (a quiet move of the same piece) in the lines, or none
+  const retreats = lines.slice(1).filter((l) => { const u = l.moves[0]; if (!u || u.slice(0, 2) !== best.from) return false; try { const m = new Chess(fenBefore).move({ from: u.slice(0, 2), to: u.slice(2, 4) }); return !m.captured && !/[+#]$/.test(m.san); } catch { return false; } });
+  const top = lineCp(lines[0], me);
+  const floor = retreats.length ? lineCp(retreats[0], me) : lineCp(lines[lines.length - 1], me);
+  const gapCp = top - floor;
+  if (gapCp < 30) return null;
+  // the reply in the best line doubles their pawns (gxf3)
+  let doubled: string | null = null;
+  try {
+    const d = new Chess(fenBefore); d.move(best);
+    const ru = lines[0].moves[1];
+    if (ru) { const r = d.move({ from: ru.slice(0, 2), to: ru.slice(2, 4), promotion: ru[4] }); if (r && r.piece === 'p' && r.captured && r.to === best.to) { const file = r.to[0]; const n = d.board().flat().filter((u) => u && u.type === 'p' && u.color === them && u.square[0] === file).length; if (n >= 2) doubled = r.san; } }
+  } catch { doubled = null; }
+  let played;
+  try { played = new Chess(fenBefore).move(san); } catch { return null; }
+  return { san: best.san, from: best.from, to: best.to, piece: best.piece, captured: (best.captured ?? 'p') as PieceSymbol, other: null, survives: true,
+    found: played.from === best.from && played.to === best.to, first: { gapCp, check, doubled } };
+}
+
+function saleAt(fenBefore: string, san: string, bestUci: string): Desperado | null {
   let c: Chess;
   try { c = new Chess(fenBefore); } catch { return null; }
   const me = c.turn();
@@ -103,6 +152,13 @@ function lostAnyway(fen: string, sq: Square): boolean {
  *  one idea a sentence, three phrasings rotated on the board (`rotateStem`). */
 export function desperadoLine(d: Desperado, own: 'your' | 'their', fen: string): string {
   const p = NAME[d.piece];
+  if (d.first) {
+    const Own = own === 'your' ? 'Your' : 'Their';
+    const pawns = d.first.gapCp >= 150 ? `about ${Math.round(d.first.gapCp / 100)} pawns` : d.first.gapCp >= 80 ? 'about a pawn' : 'a little';
+    const how = d.first.check ? 'gives check first' : `takes ${withArticle(NAME[d.captured])} first`;
+    const dbl = d.first.doubled ? ` Taking it back with ${d.first.doubled} doubles ${own === 'your' ? 'their' : 'your'} pawns.` : '';
+    return `${Own} ${p} on ${d.from} is attacked, but instead of simply retreating it ${how}: ${d.san}. A piece that has to go spends itself on the way, and the engine rates that ${pawns} above any retreat.${dbl}`;
+  }
   const took = withArticle(NAME[d.captured]);
   const key = stemKeyOf(`${fen}|${d.san}`);
   if (!d.other) {

@@ -1296,7 +1296,7 @@ export interface BoardContexts {
   theirAim: { words: MoveWords; line: readonly string[] | null; plainSeen: boolean };
   outFirst: { words: MoveWords; line: readonly string[] };
   orderFirst: { words: MoveWords; line: readonly string[]; fan: readonly AnalysisLine[] };
-  desperadoMove: { words: MoveWords; bestUci: string | null };
+  desperadoMove: { words: MoveWords; bestUci: string | null; lines?: readonly AnalysisLine[] };
   emptyCheckMove: { words: MoveWords; costCp: number | null; replyUci: string | null };
   transposition: { words: MoveWords; history: readonly string[] };
   mastersBreak: { words: MoveWords; history: readonly string[] };
@@ -7416,8 +7416,8 @@ export const BOARD_COMPUTERS = {
   desperadoMove: {
     // TWO PIECES HANGING: SELL THE ONE YOU CANNOT SAVE (desperado, Danya
     // 1Rejj): the engine's best move is a capture by one of two hanging pieces.
-    read: ({ words: w, bestUci }, fact) => safe(() => {
-      const d = desperadoAt(w.fenBefore, w.san, bestUci);
+    read: ({ words: w, bestUci, lines }, fact) => safe(() => {
+      const d = desperadoAt(w.fenBefore, w.san, bestUci, lines ?? []);
       if (!d) return null;
       return moveIdeaFact(fact, w, { kind: 'defence-idea', idea: 'rescue', weight: 66, text: desperadoLine(d, w.moverIsStudent !== false ? 'your' : 'their', w.fenBefore), squares: [d.from, d.to, ...(d.other ? [d.other.square] : [])], extraClaims: [`desperado:${d.from}${d.to}`] });
     }),

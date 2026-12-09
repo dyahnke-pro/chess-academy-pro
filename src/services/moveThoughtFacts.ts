@@ -481,7 +481,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
 
   // TWO PIECES HANGING: SELL THE ONE YOU CANNOT SAVE (desperado), and A CHECK
   // THAT GOES NOWHERE.
-  push(readBoardAll('desperadoMove', { words, bestUci: i.reads?.before[0]?.moves[0] ?? null }), 'desperado');
+  push(readBoardAll('desperadoMove', { words, bestUci: i.reads?.before[0]?.moves[0] ?? null, lines: i.reads?.before ?? [] }), 'desperado');
   push(readBoardAll('emptyCheckMove', { words, costCp: i.costCp, replyUci: i.reads?.after[0]?.moves[0] ?? null }), 'emptyCheck');
 
   // THE TRADES (Danya speedruns, S4): the even trade offered while ahead, the
