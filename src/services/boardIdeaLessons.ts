@@ -308,7 +308,7 @@ function hPawnSacLesson(c: Chess): BoardIdeaLesson | null {
 // ── stop-push ──
 
 function stopPushLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
-  let m;
+  let m: ReturnType<Chess['move']> | null;
   try { m = new Chess(fenBefore).move(san); } catch { return null; }
   if (!m || m.piece !== 'p' || m.captured || m.promotion) return null;
   const owner = m.color; const foe = other(owner);
