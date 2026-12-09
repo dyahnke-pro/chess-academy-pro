@@ -9,9 +9,9 @@ const [SI, SN] = (process.env.SHARD ?? '0/1').split('/').map(Number);
 const cache = new Map<string, string[]>();
 let gi = -1;
 for (const g of gaps) {
+  if (only && !only.has(g.id)) continue;
   gi += 1;
   if (gi % SN !== SI) continue;
-  if (only && !only.has(g.id)) continue;
   const v = g.id.split('#')[0]; const n = +g.id.split('#')[1];
   const gold = (JSON.parse(readFileSync(`data/danya-gold-r4/${v}.json`, 'utf8')).ideas as any[])[n];
   const legal = (fen: string, m: string) => { try { new Chess(fen).move(m); return true; } catch { return false; } };

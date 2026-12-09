@@ -5247,6 +5247,25 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `The ideal endgame post for a rook is the seventh rank, and ${poss(l.owner)} rook on ${l.rook} is there: ${andList(bits)}.`,
       ], k);
     }
+    case 'queen-vs-pawn': {
+      const pawnWords = `${l.fileWord === 'centre' ? 'a centre' : `a ${l.fileWord}`} pawn`;
+      if (!l.alone) {
+        return l.expect === 'draw'
+          ? rotateStem([
+            `A queen against ${pawnWords} on the seventh is usually a draw: the king hides in the corner, and taking the pawn on ${l.pawn} would be stalemate, unless the queen's king is close enough to help.`,
+            `Queen against ${pawnWords} on ${l.pawn}, one step from queening, is usually only a draw: the king runs into the corner, and taking the pawn is stalemate.`,
+          ], k)
+          : rotateStem([
+            `A queen against ${pawnWords} on the seventh wins: check, then pin or block, force the king in front of its own pawn on ${l.pawn}, and every tempo that buys brings the queen's king one step closer.`,
+            `Queen against ${pawnWords} on ${l.pawn} wins: drive the king in front of its own pawn with checks, and each time it blocks, the queen's king steps closer.`,
+          ], k);
+      }
+      const noWorry = l.movers.length ? ` Here stalemate is no worry, since the pawns on ${andList(l.movers)} can still move.` : '';
+      return rotateStem([
+        `Against the ${l.fileWord} pawn on ${l.pawn} alone, a queen would only draw: the king hides in the corner, and taking the pawn is stalemate.${noWorry}`,
+        `With nothing else on the board, a queen against ${pawnWords} on ${l.pawn} would only draw, because taking it ends in stalemate.${noWorry}`,
+      ], k);
+    }
     case 'endgame-king': {
       const chk = l.checker ? `, in check from the ${PIECE_WORD[l.checker.piece]} on ${l.checker.square}` : '';
       return rotateStem([
