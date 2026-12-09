@@ -34,7 +34,7 @@
   "fen": "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
   "san": "Bb5",
   "computer": "moveStops",
-  "claim": "stops \u2026fxe5, which would win your pawn on e5"
+  "claim": "stops …fxe5, which would win your pawn on e5"
  },
  {
   "video": "475QvJRimkI",
@@ -60,7 +60,9 @@
   "idea": "Finish development before going after c4",
   "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
   "computer": "planIdeas",
-  "claim": "Finish development before going after their pawn on c4"
+  "claim": "Finish development before going after their pawn on c4",
+  "readFen": "r3kbnr/p4ppp/1qn1p3/3pP3/2BP4/5N2/2P2PPP/RNBQK2R b KQkq - 0 11",
+  "san": "dxc4"
  },
  {
   "video": "6si_sctYAS0",
@@ -68,7 +70,8 @@
   "idea": "Then White can regain the pawn",
   "fen": "r1bqk2r/pp3ppp/1bn1p1B1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b kq - 0 12",
   "computer": "planIdeas",
-  "claim": "wins the pawn back"
+  "claim": "wins the pawn back",
+  "san": "fxg6"
  },
  {
   "video": "26ZXZEiudhA",
@@ -85,7 +88,8 @@
   "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 12",
   "computer": "planIdeas",
   "claim": "it drops back to d3, aimed at",
-  "id": "26ZXZEiudhA#28"
+  "id": "26ZXZEiudhA#28",
+  "san": "Na5"
  },
  {
   "video": "26ZXZEiudhA",
@@ -93,7 +97,7 @@
   "fen": "rnbq2k1/ppp1prb1/3p2pp/8/3PN3/5N1P/PPP2PP1/R1BQK2R w KQ - 0 9",
   "san": "c3",
   "computer": "purposeIdeas",
-  "claim": "takes c3 from your knight on e4: after \u2026d5 kicks it",
+  "claim": "takes c3 from your knight on e4: after …d5 kicks it",
   "id": "26ZXZEiudhA#144"
  },
  {
@@ -117,7 +121,9 @@
   "game": "475QvJRimkI",
   "computer": "gameArcSteps",
   "claim": "The breakthrough came on the f-file, on the kingside, with Rxf6",
-  "id": "475QvJRimkI#250"
+  "id": "475QvJRimkI#250",
+  "readFen": "3kr3/ppqnn2p/2pNQbp1/8/4P3/2PB4/PP4P1/5R1K w - - 2 26",
+  "san": "Rxf6"
  },
  {
   "video": "475QvJRimkI",
@@ -125,7 +131,9 @@
   "fen": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
   "computer": "planIdeas",
   "claim": "Their hope is a pawn storm at your king on h1",
-  "id": "475QvJRimkI#200"
+  "id": "475QvJRimkI#200",
+  "readFen": "2k2rn1/ppqnB2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K b - - 0 22",
+  "san": "Nxe7"
  },
  {
   "video": "26ZXZEiudhA",
@@ -134,7 +142,9 @@
   "game": "26ZXZEiudhA",
   "computer": "gameArcSteps",
   "claim": "The breakthrough came on the e-file, in the centre, with Rxe6",
-  "id": "26ZXZEiudhA#53"
+  "id": "26ZXZEiudhA#53",
+  "readFen": "r2rb1k1/2p1n1pp/pp2pp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2QR1K1 w - - 2 22",
+  "san": "Rxe6"
  },
  {
   "video": "2Mys0GRUgM4",
@@ -157,9 +167,9 @@
   "idea": "...Qd6 also prepares ...e5, dissolving the weakness",
   "fen": "r1b3k1/ppp1prb1/2nq2pp/3p4/3P1B2/2PN1N1P/PP3PP1/R2QK2R b KQ - 5 12",
   "computer": "breakPrep",
-  "claim": "This gets the \u2026e5 break ready",
+  "claim": "This gets the …e5 break ready",
   "status": "board-doubt",
-  "why": "\u2026e5 loses a pawn on this board as it stands: the legal exchange on e5 is +1 for White (d4, Nd3, Bf4, Nf3 against Qd6, Nc6, Bg7); the engine's best is \u2026Rxf4 (\u22122.97). It was true on the \u2026Qd6 board two plies earlier, where breakPrep backs-square fires."
+  "why": "…e5 loses a pawn on this board as it stands: the legal exchange on e5 is +1 for White (d4, Nd3, Bf4, Nf3 against Qd6, Nc6, Bg7); the engine's best is …Rxf4 (−2.97). It was true on the …Qd6 board two plies earlier, where breakPrep backs-square fires."
  },
  {
   "video": "6si_sctYAS0",
@@ -211,7 +221,7 @@
   "computer": "purposeIdeas",
   "claim": "",
   "status": "depth-dependent",
-  "why": "\u2026Be7 is not in the five engine lines on the board before \u2026Rde8 (h6 145, Rfe8 148, Rde8 160, Kb8 174, Rh8 184), so it has no price. On the board, \u2026Be7 leaves e5 with the same number of guards (Bd6 leaves, and Qc7 guards e5 through d6). No computer can say 'loosens central control' truthfully from this board. It needs a deeper multipv read that includes \u2026Be7."
+  "why": "…Be7 is not in the five engine lines on the board before …Rde8 (h6 145, Rfe8 148, Rde8 160, Kb8 174, Rh8 184), so it has no price. On the board, …Be7 leaves e5 with the same number of guards (Bd6 leaves, and Qc7 guards e5 through d6). No computer can say 'loosens central control' truthfully from this board. It needs a deeper multipv read that includes …Be7."
  },
  {
   "video": "475QvJRimkI",
