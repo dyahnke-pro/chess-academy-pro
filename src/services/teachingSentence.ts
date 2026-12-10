@@ -7016,3 +7016,18 @@ export function renderForkDefused(v: { mine: boolean; moveSan: string; square: s
       `Their ${v.moveSan} covers ${v.square}, the square your knight on ${v.knight} wanted, from where it would fork their ${v.targets}.`,
     ], stemKeyOf(`${v.moveSan}|${v.square}`));
 }
+
+/** THE KICK THAT SETS UP A FORK (`harmlessCheck.kickFork`). `mine`: the
+ *  kicked piece is the student's. Moves come marked. `hits`: "your knight on c3
+ *  and your bishop on e3". */
+export function renderKickFork(v: { mine: boolean; moveSan: string; target: string; targetPiece: string; step: string; fork: string; hits: string }): string {
+  return v.mine
+    ? rotateStem([
+      `Their ${v.moveSan} kicks your ${v.targetPiece} on ${v.target}, and the retreat walks into a fork: after ${v.step}, ${v.fork} hits ${v.hits}.`,
+      `${v.moveSan} is more than a kick: wherever your ${v.targetPiece} on ${v.target} goes, a fork follows — after ${v.step}, ${v.fork} hits ${v.hits}.`,
+    ], stemKeyOf(`${v.moveSan}|${v.fork}`))
+    : rotateStem([
+      `Your ${v.moveSan} kicks their ${v.targetPiece} on ${v.target}, and the retreat walks into a fork: after ${v.step}, ${v.fork} hits ${v.hits}.`,
+      `${v.moveSan} is more than a kick: wherever their ${v.targetPiece} on ${v.target} goes, a fork follows — after ${v.step}, ${v.fork} hits ${v.hits}.`,
+    ], stemKeyOf(`${v.moveSan}|${v.fork}`));
+}

@@ -216,7 +216,7 @@ import { queenChased, queenChasedLine } from './queenChased';
 import { practicalRead } from './practicalRead';
 import { sideStuck } from './sideStuck';
 import { castleFirst, kingTuck, uncastledTarget } from './castleFirst';
-import { harmlessCheck, harmlessAttack } from './harmlessCheck';
+import { harmlessCheck, harmlessAttack, kickFork } from './harmlessCheck';
 import { pawnShutsKing } from './pawnShutsKing';
 import { retreatMade } from './retreatMade';
 import { repeatForTime } from './repeatForTime';
@@ -236,7 +236,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderSiegeBalance, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
@@ -5133,6 +5133,25 @@ export const BOARD_COMPUTERS = {
         const key = `harmless-attack:${ha.target}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [ha.attacker, ha.target], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: !mine, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
+      // THE KICK THAT SETS UP A FORK: every safe retreat of the hit piece
+      // runs into a pawn or knight fork next move (his "after …c5 and a
+      // knight move, the pawn push wins a piece to a fork").
+      const kf = kickFork(fenBefore, san);
+      if (kf) {
+        const mine = kf.defender === student;
+        let moveSan = san;
+        try { moveSan = new Chess(fenBefore).move(san).san; } catch { /* keep */ }
+        const NAMES: Record<string, string> = { n: 'knight', b: 'bishop', r: 'rook', q: 'queen', p: 'pawn', k: 'king' };
+        const own = mine ? 'your' : 'their';
+        const hits = listAnd(kf.hits.map((h) => `${own} ${NAMES[h.piece] ?? 'piece'} on ${h.square}`));
+        const moverIsBlack = kf.defender === 'w';
+        const mark = (x: string, black: boolean): string => (black ? `…${x}` : x);
+        const text = renderKickFork({ mine, moveSan: mark(moveSan, moverIsBlack), target: kf.target, targetPiece: NAMES[kf.targetType] ?? 'piece',
+          step: mark(kf.step, !moverIsBlack), fork: mark(kf.fork, moverIsBlack), hits });
+        const key = `kick-fork:${kf.target}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [kf.attacker, kf.target, ...kf.hits.map((h) => h.square)], stakes: null,
+          seat: mine ? 'opponent' : 'student', namesStudentMove: !mine, thread: LOCAL_THREAD, fen: fenAfter }));
       }
       // THE FORK SQUARE TAKEN AWAY: the move covers the square the other
       // side's knight was heading for to fork (his "the point of …Nf4 is to

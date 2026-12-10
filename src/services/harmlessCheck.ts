@@ -81,20 +81,50 @@ export interface HarmlessAttack {
   steps: string[];
 }
 
-export function harmlessAttack(fenBefore: string, san: string): HarmlessAttack | null {
+/** A pawn or knight move of `mover` on `b` (mover to move) after which two or
+ *  more units of `defender` stand where the legal exchange wins them: the move
+ *  and the units it hits. */
+function forkNext(b: Chess, defender: Color, mover: Color): { san: string; hits: Array<{ square: string; piece: string }> } | null {
+  for (const q of b.moves({ verbose: true })) {
+    if (q.piece !== 'p' && q.piece !== 'n') continue;
+    const nb = new Chess(b.fen());
+    try { nb.move(q.san); } catch { continue; }
+    if (nb.inCheck()) continue;
+    const fen = nb.fen();
+    const hits: Array<{ square: string; piece: string }> = [];
+    for (const x of nb.board().flat()) {
+      if (!x || x.color !== defender || x.type === 'k' || x.type === 'p') continue;
+      if (!nb.attackers(x.square, mover).includes(q.to as Square)) continue;
+      if (legalSeeGainFor(fen, x.square, mover) > 0) hits.push({ square: x.square, piece: x.type });
+    }
+    if (hits.length >= 2) return { san: q.san, hits };
+  }
+  return null;
+}
+
+interface KickRead {
+  defender: Color; mover: Color; attacker: string; attackerType: string; target: string; targetType: string;
+  steps: string[];
+  /** Steps safe but for a pawn or knight fork next move: the step and the fork. */
+  forked: Array<{ step: string; fork: { san: string; hits: Array<{ square: string; piece: string }> } }>;
+}
+
+/** The move's new attacks on pieces it would win left there, each with the
+ *  hit piece's safe steps and the steps a fork next move refutes. */
+function kickReads(fenBefore: string, san: string): KickRead[] {
   let c: Chess;
   let m;
-  try { c = new Chess(fenBefore); m = c.move(san); } catch { return null; }
+  try { c = new Chess(fenBefore); m = c.move(san); } catch { return []; }
   // A capture already took something: the attack is not "all" it did.
-  if (m.captured || c.inCheck() || c.isGameOver()) return null;
+  if (m.captured || c.inCheck() || c.isGameOver()) return [];
   const fen = c.fen();
   const mover = m.color;
   const defender: Color = mover === 'w' ? 'b' : 'w';
-  // The squares the moved piece hits now and did not hit before (a pawn's
-  // captures, a piece's lines): the move's new targets.
+  // The squares the moved piece hit before: only its new targets count.
   const before = new Chess(fenBefore);
   const hitBefore = new Set(before.board().flat().filter((x) => x && x.color === defender && x.type !== 'k')
     .filter((x) => before.attackers(x!.square, mover).includes(m.from as Square)).map((x) => x!.square));
+  const out: KickRead[] = [];
   for (const x of c.board().flat()) {
     if (!x || x.color !== defender || x.type === 'k' || x.type === 'p') continue;
     if (!c.attackers(x.square, mover).includes(m.to as Square)) continue;
@@ -102,6 +132,7 @@ export function harmlessAttack(fenBefore: string, san: string): HarmlessAttack |
     // A real threat: left where it is, the attacker wins it.
     if (legalSeeGainFor(fen, x.square, mover) <= 0) continue;
     const steps: string[] = [];
+    const forked: KickRead['forked'] = [];
     for (const r of c.moves({ square: x.square, verbose: true })) {
       if (r.captured) continue;
       const after = new Chess(fen);
@@ -112,10 +143,31 @@ export function harmlessAttack(fenBefore: string, san: string): HarmlessAttack |
       // The attacker to move after the step: a mate in one means the move
       // threatened more than the piece (25w #157, Rg7 with Qh7# behind it).
       if (after.moves().some((q) => q.endsWith('#'))) continue;
+      // …or a pawn or knight move that then hits two units it would win
+      // (AtNl #66: …c5 Nde2 …d4 forks the knight and the bishop).
+      const fork = forkNext(after, defender, mover);
+      if (fork) { forked.push({ step: r.san, fork }); continue; }
       steps.push(r.san);
     }
-    if (steps.length === 0) continue;
-    return { defender, attacker: m.to, attackerType: m.piece, target: x.square, targetType: x.type, steps };
+    out.push({ defender, mover, attacker: m.to, attackerType: m.piece, target: x.square, targetType: x.type, steps, forked });
   }
-  return null;
+  return out;
+}
+
+export function harmlessAttack(fenBefore: string, san: string): HarmlessAttack | null {
+  const k = kickReads(fenBefore, san).find((r) => r.steps.length > 0);
+  return k ? { defender: k.defender, attacker: k.attacker, attackerType: k.attackerType, target: k.target, targetType: k.targetType, steps: k.steps } : null;
+}
+
+/** THE KICK THAT SETS UP A FORK (his "after …c5 and a knight move, the pawn
+ *  push wins a piece to a fork"): the move hits a piece it would win, and every
+ *  square the piece could otherwise step to safely runs into a pawn or knight
+ *  fork next move. `step` / `fork` are one such answer and its fork. */
+export interface KickFork { defender: Color; attacker: string; target: string; targetType: string; step: string; fork: string; hits: Array<{ square: string; piece: string }> }
+
+export function kickFork(fenBefore: string, san: string): KickFork | null {
+  const k = kickReads(fenBefore, san).find((r) => r.steps.length === 0 && r.forked.length > 0);
+  if (!k) return null;
+  const f = k.forked[0];
+  return { defender: k.defender, attacker: k.attacker, target: k.target, targetType: k.targetType, step: f.step, fork: f.fork.san, hits: f.fork.hits };
 }
