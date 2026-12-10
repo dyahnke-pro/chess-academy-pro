@@ -250,7 +250,7 @@
     "readFen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "a lone defender can be dislodged",
+    "claim": "a lone defender can be chased off, hit, deflected or lured away",
     "note": "Re-boarded (danya-work-reboarded): after 25...Kf6 (ply 50) the e7 bishop is guarded only by the king; 26.Nd7+ drives the king off and wins it; d12 Nd7+ +15.3 top"
   },
   {

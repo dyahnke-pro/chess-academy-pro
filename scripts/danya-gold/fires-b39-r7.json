@@ -162,7 +162,7 @@
   "san": "d5",
   "student": "w",
   "computer": "pawnBreak",
-  "claim": "A pawn break: d5 attacks their pawn on e6",
+  "claim": "opens the e-file for your rook already on it",
   "why": "Settled at depth 18–20: habitMoments no longer calls d5 a slip that …Rc5 punishes: d5 still mates at depth 18 (29.d5 Rc8 30.dxe6 fxe6 31.Rxe6, mate-in score)"
  },
  {

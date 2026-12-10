@@ -5662,7 +5662,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       // and the place many players let the win slip (Danya gold r4, AtNl #231/#233).
       const slip = l.ending
         ? rotateStem([
-          ` On paper the rest is easy, but a won ending still has to be won: many players do not know how to convert one, and the win slips away one careless move at a time.`,
+          ` On paper the rest is easy, but converting a won ending is a skill of its own: many players do not know how, and the win slips away one careless move at a time.`,
           ` The rest looks easy, yet converting a won ending is a skill of its own, and it is exactly where many players let the win slip: check every move before you play it.`,
         ], k)
         : '';
@@ -6172,8 +6172,8 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         const foe = l.owner === 'w' ? 'b' : 'w';
         const both = l.breaks.length === 1 ? 'both' : 'all';
         return rotateStem([
-          `${l.played} is one pawn break; ${andList([...l.breaks])} ${l.breaks.length === 1 ? 'is' : 'are'} the other, and ${both} strike at ${poss(foe)} pawn on ${l.target}. The plan is to bring them in turn, adding pressure on that pawn, choosing the order by what the other side has set up.`,
-          `${l.played} hits ${poss(foe)} pawn on ${l.target}, and ${andList([...l.breaks])} can hit it again later: ${both} the breaks aim at the same pawn, so the pressure on it can keep growing. Stay flexible about the order.`,
+          `${l.played} is one pawn break; ${andList([...l.breaks])} ${l.breaks.length === 1 ? 'is' : 'are'} the other, and ${both} aim at the same pawn, ${poss(foe)} pawn on ${l.target}. The plan is to bring them in turn, adding pressure on that pawn, choosing the order by what the other side has set up.`,
+          `${l.played} hits ${poss(foe)} pawn on ${l.target}, and ${andList([...l.breaks])} can hit it again later: ${both} aim at the same pawn, so the pressure on it can keep growing. Stay flexible about the order.`,
         ], k);
       }
       if (l.event === 'kept') {
