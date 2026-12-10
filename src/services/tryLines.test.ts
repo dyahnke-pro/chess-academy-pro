@@ -105,3 +105,28 @@ describe('tryLines: a capture the other side takes straight back wins nothing', 
     expect(ts.map((t) => renderTryLine(t, 'w', 0)).some((x) => /wins your pawn on d4|win your pawn on d4/.test(x))).toBe(false);
   });
 });
+
+describe('tryLines: a win back lost again at once, and en passant squares', () => {
+  it('…Nxd5 cxd5 …Bxa1 wins nothing while bxa5 takes the knight', () => {
+    // 0ipLPOAN_m8: Black's knight on a5 is hit by b4; …Bxa1 regains the rook
+    // but bxa5 wins the knight back at once (depth 18: −231 for Black).
+    const fen = 'r1bq1rk1/ppp1ppbp/3p1np1/n2P4/2P5/N4NP1/PP2PPBP/R1BQ1RK1 b - - 2 8';
+    const reads: WeighRead[] = [
+      { evaluation: 30, mate: null, moves: ['c7c6', 'd5c6', 'b7c6', 'f1d1', 'c8e6', 'c1d2'], earlier: null },
+      { evaluation: 230, mate: null, moves: ['c8g4', 'b2b4', 'f6d5', 'c4d5', 'g7a1', 'c1g5', 'f8e8', 'd1d2'], earlier: null },
+    ];
+    const ts = tryLines({ fen, reads, rating: 1500, played: null }).filter((t) => t.uci === 'c8g4');
+    expect(ts.some((t) => t.claim.kind === 'wins' && t.claim.gainer === 'b')).toBe(false);
+  });
+  it('an en passant capture names the square the pawn stood on', () => {
+    // …f5 exf6: the pawn taken stood on f5, never f6.
+    const fen = 'rnbqk2r/pppp1p1p/8/4P3/8/5Q2/PPPP1PPP/RNB1KBNR b KQkq - 0 5';
+    const reads: WeighRead[] = [
+      { evaluation: 300, mate: null, moves: ['f7f5', 'e5f6', 'd7d6', 'f1b5', 'c7c6', 'b5d3', 'b8d7'], earlier: null },
+      { evaluation: 200, mate: null, moves: ['d7d6', 'e5d6', 'c7d6', 'f1b5', 'b8c6', 'g1e2'], earlier: null },
+    ];
+    const won = tryLines({ fen, reads, rating: 1500, played: null }).filter((t) => t.uci === 'f7f5' && (t.claim.kind === 'wins' || t.claim.kind === 'safe-grab'));
+    expect(won.length).toBeGreaterThan(0);
+    for (const t of won) if (t.claim.kind === 'wins' || t.claim.kind === 'safe-grab') expect(t.claim.unit.square).toBe('f5');
+  });
+});
