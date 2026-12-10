@@ -227,14 +227,14 @@ import { entryGuard } from './entryGuard';
 import { keepTheBishop } from './keepTheBishop';
 import { knightVsKnight } from './knightVsKnight';
 import { complexMoot } from './complexMoot';
-import { rookBlocked, fileOpener } from './fileReads';
+import { rookBlocked, fileOpener, fileLocked } from './fileReads';
 import { breakWaits } from './breakWaits';
 import { goodForBad } from './goodForBad';
 import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileLocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures, guardOnPaper } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
@@ -4978,6 +4978,15 @@ export const BOARD_COMPUTERS = {
         const key = `rook-blocked:${rb.rook}`;
         out.push(fact({ key, claims: [key], text: renderRookBlocked({ mine, rook: rb.rook, pawn: rb.pawn }), proof: NO_PROOF.description, squares: [rb.rook, rb.pawn], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
+      const fl = fileLocked(fenBefore, san);
+      if (fl) {
+        const mine = fl.mover === student;
+        let moveSan = san;
+        try { moveSan = new Chess(fenBefore).move(san).san; } catch { /* keep */ }
+        const key = `file-locked:${fl.rook}`;
+        out.push(fact({ key, claims: [key], text: renderFileLocked({ mine, moveSan: fl.mover === 'b' ? `…${moveSan}` : moveSan, pawn: fl.pawn, blocked: fl.blocked, rook: fl.rook, file: fl.file }), proof: NO_PROOF.description, squares: [fl.pawn, fl.blocked, fl.rook], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenAfter }));
       }
       const fo = fileOpener(fenBefore, san);
       if (fo) {

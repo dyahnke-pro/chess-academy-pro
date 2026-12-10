@@ -1049,7 +1049,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
         // The harmless attack is the answer to a kick (the piece steps to a
         // safe square): a rescue, not an attack on the king.
         const k0 = f.claims[0] ?? '';
-        const idea: IdeaKind = k0.startsWith('harmless-attack:') ? 'rescue' : k0.startsWith('fork-defused:') ? 'prevent' : k0.startsWith('kick-fork:') ? 'tactic' : 'attack-king';
+        const idea: IdeaKind = k0.startsWith('harmless-attack:') ? 'rescue' : k0.startsWith('fork-defused:') ? 'prevent' : k0.startsWith('kick-fork:') ? 'tactic' : k0.startsWith('file-locked:') ? 'file' : 'attack-king';
         facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea, weight: 64 });
       }
       for (const f of readBoardAll('backRankWeakness', { fenBefore: i.fenBefore, san: i.san, student })) {

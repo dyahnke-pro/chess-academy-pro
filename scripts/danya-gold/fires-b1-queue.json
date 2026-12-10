@@ -1760,5 +1760,115 @@
   "computer": "situationLesson",
   "claim": "The queen takes back on c6 and keeps the pawn structure intact, where the pawn from b7 would have left doubled pawns.",
   "note": "Board-none queue (move-purpose): read on its pair r3kbnr/ppq1pppp/2B5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 6 / Qxc6."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#34",
+  "idea": "The point of the setup is recapturing on c6 with the queen.",
+  "fen": "r3kbnr/ppq1pppp/2B5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 6",
+  "san": "Qxc6",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "The queen takes back on c6 and keeps the pawn structure intact, where the pawn from b7 would have left doubled pawns.",
+  "note": "Board-none queue (move-purpose): read on its pair r3kbnr/ppq1pppp/2B5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 6 / Qxc6."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#64",
+  "idea": "After that, White ends up tremendously weakened.",
+  "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 w kq - 4 10",
+  "san": "Nbd2",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "Their pawn chain is the target, and your pawns are the tool.",
+  "note": "Board-none queue (weakness): read on its pair r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 w kq - 4 10 / Nbd2."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#85",
+  "idea": "Bishop to a3 is a common idea when White plays b3 in these positions.",
+  "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/2P1BN1P/PP1N1PP1/2RQ1RK1 w kq - 0 13",
+  "san": "b3",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "…Ba3 hits their rook on c1 with tempo: the rook has to move (Rc2), and you gain a move.",
+  "note": "Board-none queue (plan): read on its pair r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/2P1BN1P/PP1N1PP1/2RQ1RK1 w kq - 0 13 / b3."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#107",
+  "idea": "No need to play h6, which does nothing.",
+  "fen": "r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16",
+  "san": "h6",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…h6 is a sound practical choice, though the engine prefers …Nxe3 by about half a pawn.",
+  "note": "Board-none queue (why-not-move): read on its pair r4rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/3N1PP1/2RQR1K1 b - - 2 16 / h6."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#117",
+  "idea": "Prefers to revert to the old idea and play Ba3.",
+  "fen": "1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/5PP1/2RQRNK1 b - - 4 17",
+  "san": "Ba3",
+  "student": "b",
+  "computer": "purposeIdeas",
+  "claim": "…Ba3 makes two threats at once: Nxe3 and Bxc1. One move cannot meet both.",
+  "note": "Board-none queue (plan): read on its pair 1r3rk1/p3bppp/2q1p3/3pPn1b/P1pP4/2P1BN1P/5PP1/2RQRNK1 b - - 4 17 / Ba3."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#163",
+  "idea": "Prefers Rb1 first, calling it maximally flexible.",
+  "fen": "1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RPK1/3Q4 b - - 4 23",
+  "san": "Rb1",
+  "student": "b",
+  "computer": "moveOrder",
+  "claim": "…Rb1 first — …Nh4+ straight away would have run into Kh1, and the engine rates it about a pawn worse.",
+  "note": "Board-none queue (decision-weight): read on its pair 1r4k1/p4ppp/2q1p3/3pPn2/P1pP4/1rb1BPNP/R3RPK1/3Q4 b - - 4 23 / Rb1."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#164",
+  "idea": "After Qc2 there is a cute move, not simply Nxf3 check.",
+  "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/2b1BPNP/R3RP1K/1r1Q4 w - - 7 25",
+  "san": "Qc2",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "A good plan for them: Nh5 brings more force toward your king, then after …Nxf3+, Kg2 hits your knight on f3.",
+  "note": "Board-none queue (tactic-found): read on its pair 1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/2b1BPNP/R3RP1K/1r1Q4 w - - 7 25 / Qc2."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#165",
+  "idea": "Play Bxd4 first; if Bxd4 then Nxf3 and take on d4 with another fork.",
+  "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/2b1BPNP/R1Q1RP1K/1r6 b - - 8 25",
+  "san": "Bxd4",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "After Bxd4, …Nxf3+ forks their king on h2 and their bishop on d4, and the bishop on d4 falls.",
+  "note": "Board-none queue (tactic-found): read on its pair 1r4k1/p4ppp/2q1p3/3pP3/P1pP3n/2b1BPNP/R1Q1RP1K/1r6 b - - 8 25 / Bxd4."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#172",
+  "idea": "Rook to a3 might work.",
+  "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26",
+  "san": "Ra3",
+  "student": "b",
+  "computer": "moveJob",
+  "claim": "It also adds a third guard to their bishop on e3, which your bishop attacks.",
+  "note": "Board-none queue (plan): read on its pair 1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/4BPNP/R1Q1RP1K/1r6 w - - 0 26 / Ra3."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#177",
+  "idea": "Says the rook-to-a3 idea is not really going to work.",
+  "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/R3B1NP/2Q1RP1K/1r6 b - - 3 28",
+  "san": "Bxe3",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…Bxe3 is not the engine's first choice, but it is the simplest: the capture keeps the game won.",
+  "note": "Board-none queue (why-not-move): read on its pair 1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/R3B1NP/2Q1RP1K/1r6 b - - 3 28 / Bxe3."
  }
 ]

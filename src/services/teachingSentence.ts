@@ -4992,6 +4992,15 @@ export function renderRookBlocked(v: { mine: boolean; rook: string; pawn: string
   ], stemKeyOf(`${v.rook}|${v.pawn}`));
 }
 
+/** THE FILE LOCKED ON A ROOK (`fileReads.fileLocked`). `mine`: the student moved the pawn. */
+export function renderFileLocked(v: { mine: boolean; moveSan: string; pawn: string; blocked: string; rook: string; file: string }): string {
+  const owner = v.mine ? 'their' : 'your';
+  return rotateStem([
+    `${v.moveSan} locks the ${v.file}-file: ${owner} pawn on ${v.blocked} can no longer move, so ${owner} rook on ${v.rook} looks at a shut file.`,
+    `After ${v.moveSan}, ${owner} rook on ${v.rook} does little: ${owner} pawn on ${v.blocked} is blocked for good, and the ${v.file}-file stays shut.`,
+  ], stemKeyOf(`${v.rook}|${v.blocked}`));
+}
+
 /** THE PAWN THAT OPENS A FILE (`fileReads.fileOpener`). `mine`: the student's pawn. */
 export function renderFileOpener(v: { mine: boolean; pawn: string; file: string; rook: string; target: string; king: string }): string {
   const owner = v.mine ? 'your' : 'their';
