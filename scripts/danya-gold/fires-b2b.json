@@ -4653,5 +4653,82 @@
   "computer": "tryLines",
   "claim": "…Nf4 is the engine's own choice here, and they stay a little better.",
   "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#255",
+  "round": "r3",
+  "idea": "He explains why he chose Bxc5 over the other option.",
+  "fen": "r1b2rk1/p1p2ppp/1p1p4/2nP3P/2P1Pp1q/3BB3/P1P2PK1/R2Q1RN1 w - - 0 19",
+  "san": "Bxc5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Bxc5 is the engine's own choice here, and the game stays about level.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#259",
+  "round": "r3",
+  "idea": "Black's checks are strong and easy to overlook; the king cannot run and must go back toward the h-file.",
+  "fen": "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1Pn2/3B2P1/P1P2P1K/R2Q1RN1 w - - 0 18",
+  "san": "gxf4",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If gxf4, …Qh4+ hits your units on h5 and f4 at once.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#267",
+  "round": "r3",
+  "idea": "Black's f5 is the biggest culprit; it offers a bishop trade.",
+  "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+  "san": "f5",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "…f5 fails: you play exf5 and Bxf5 a move later, and they answer Bxf5 — you win the exchange.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#273",
+  "round": "r3",
+  "idea": "If Black checks twice, Nh3 follows and the queen on f3 is still a factor.",
+  "fen": "r1b2rk1/p1p2ppp/3p4/2pP2qP/2P1Pp2/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+  "san": "Kh2",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After Kh2 …Qh4+ Nh3, the knight is on h3",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#281",
+  "round": "r3",
+  "idea": "Lifting the rook to g5 threatens checkmate, so White has to run.",
+  "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+  "san": "Rfb1",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Rg5 swings their rook to the kingside, toward your king.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#291",
+  "round": "r3",
+  "idea": "With the rook on e1, the correct move is Re5, which he will explain.",
+  "fen": "r1b3k1/p1p2ppp/3p4/2pP2rP/2P1Pp1q/3B1Q2/P1P2P2/R1R2KN1 b - - 7 23",
+  "san": "Re5",
+  "student": "w",
+  "computer": "moveJob",
+  "claim": "They played Re5 — it joins their queen against your pawn on h5.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#335",
+  "round": "r3",
+  "idea": "The idea is a rook to g6, which is reachable with check because g6 is accessible.",
+  "fen": "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27",
+  "san": "Re6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After …a5 Rg6+ …Kh7 Nxg5+",
+  "video": "-FRuDd_oXz4"
  }
 ]
