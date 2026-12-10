@@ -2787,9 +2787,12 @@ function* reviewSegmentSteps(
           // usual reply) are the Theory button's (option B, David 2026-11-12);
           // the other main tries and their aims are theory the walk teaches.
           !(f.kind === 'book-standing' || f.kind === 'book-score' || f.kind === 'book-reply')
-          // The teaching moves' new computers: Review says them through its
-          // own facets (the registry's reads, both seats).
-          && f.source !== 'teachingMove'
+          // A computer Review's own facets already read on this move says it
+          // there (the registry's reads, both seats); every other computer's
+          // fact reaches the walk through the thought — situationLesson,
+          // the habits, the tries were excluded wholesale as "teaching
+          // moves" and so were never said in Review (danya b3, the real walk).
+          && !facets.some((x) => x.computer === f.computer)
           // The trip reads the line ahead as a plan; in a game the moves that
           // followed were answers to the board ("Qc3 sends the queen on to e4,
           // by way of b3 and f3" — hindsight), so Review leaves it to lessons.
