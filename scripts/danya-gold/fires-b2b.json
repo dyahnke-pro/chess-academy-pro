@@ -2365,5 +2365,49 @@
   "computer": "tryLines",
   "claim": "…Kf7 and …Ke6 bring your king toward the centre.",
   "video": "KwbAHRLJ1RY"
+ },
+ {
+  "id": "KwbAHRLJ1RY#160",
+  "round": "r6",
+  "idea": "If White plays Bb4, Black has a reply ready.",
+  "fen": "3r4/3rnkpp/3p4/1p2p3/4P3/BP5P/5PP1/R2R2K1 w - - 0 25",
+  "san": "Bb4",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "If Bb4, …Nc6 hits their bishop on b4.",
+  "video": "KwbAHRLJ1RY"
+ },
+ {
+  "id": "KwbAHRLJ1RY#173",
+  "round": "r6",
+  "idea": "White's h3 and Kh2 look harmless to him, so he keeps to his own plan.",
+  "fen": "8/3rn1pp/r2pk3/1p2p3/1B2P3/1P3P1P/6P1/2RR2K1 w - - 1 28",
+  "san": "Kh2",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "If Kh2 …Nc6 Be1, …Nd4 hits their units on b3 and f3 at once.",
+  "video": "KwbAHRLJ1RY"
+ },
+ {
+  "id": "KwbAHRLJ1RY#191",
+  "round": "r6",
+  "idea": "If White is careful, he should be able to make the draw without problems.",
+  "fen": "8/3r2pp/3pk3/1p2p3/1r2P3/5PKP/6P1/2RR4 w - - 0 33",
+  "san": "Rd5",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "With the queens off, the engine has this ending about level.",
+  "video": "KwbAHRLJ1RY"
+ },
+ {
+  "id": "Lkxw7bVvnHs#38",
+  "round": "r6",
+  "idea": "h3 attacks the bishop on g4, which has nowhere to go.",
+  "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N1P/PP3PP1/R1BQ1RK1 b kq - 0 9",
+  "san": "Bf5",
+  "student": "b",
+  "computer": "computeMustDefend",
+  "claim": "Had you passed, their pawn would have taken your bishop on g4.",
+  "video": "Lkxw7bVvnHs"
  }
 ]
