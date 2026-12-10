@@ -8259,7 +8259,7 @@ export const BOARD_COMPUTERS = {
           : m.kind === 'open-centre' ? [m.king] : m.kind === 'king-walk' ? [m.king] : m.kind === 'assets' ? m.passers : m.kind === 'won-ending' ? m.passers : m.kind === 'defender-back' ? m.covers
           : m.kind === 'same-target' ? [m.target.square, ...m.took] : m.kind === 'their-next' ? m.attacked.map((u) => u.square) : m.kind === 'rim-for-centre' ? [m.rim.square, ...m.guards.map((u) => u.square)]
           : m.kind === 'key-issue' && m.threat ? [m.threat.by.square, m.threat.target.square] : m.kind === 'centre-piece' ? m.eyes : m.kind === 'squeeze' ? m.squares : m.kind === 'save-or-play' ? [m.pawn] : m.kind === 'two-jobs' ? m.jobs.flatMap((j) => ('unit' in j ? [j.unit.square] : [])) : []);
-        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' || m.kind === 'squeeze' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: m.kind === 'clock' ? [`habit:clock:${m.read.kind}`] : m.kind === 'check-answer' ? [`habit:check-answer:${m.bad ? 'weigh' : 'name'}`] : m.kind === 'think-budget' && m.band === 'won-many' ? [`habit:${m.kind}`, 'srr:any-move-fine'] : [`habit:${m.kind}`, ...(m.kind === 'centre-piece' ? [`centre-square:${m.square}`] : []), ...(m.kind === 'calm-threat' ? ['habit:calm-threat:begins'] : [])] });
+        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' || m.kind === 'squeeze' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: m.kind === 'clock' ? [`habit:clock:${m.read.kind}`] : m.kind === 'check-answer' ? [`habit:check-answer:${m.bad ? 'weigh' : 'name'}`] : m.kind === 'think-budget' && m.band === 'won-many' ? [`habit:${m.kind}`, 'srr:any-move-fine'] : [`habit:${m.kind}${m.kind === 'undefended' ? `:${m.how}` : ''}`, ...(m.kind === 'centre-piece' ? [`centre-square:${m.square}`] : []), ...(m.kind === 'calm-threat' ? ['habit:calm-threat:begins'] : [])] });
         // The board's decision read names the moves weighed: equal ones, or the
         // runner-up a gap below the only move.
         if (f) out.push(m.kind === 'think-budget' ? { ...f, candidateWhy: m.band === 'only' ? 'close' : 'equal' } : f);
@@ -9419,8 +9419,15 @@ export const BOARD_COMPUTERS = {
         // the count's capture, the guard taken first), so the decider weighs it
         // against the plain "it hits the bishop" facts on the same squares.
         const gain = 'gainPawns' in l && typeof l.gainPawns === 'number' && l.gainPawns > 0 ? { points: l.gainPawns, plies: 2 } : null;
+        // A LESSON ABOUT A MOVE STILL TO COME (a capture, a pin one move away)
+        // speaks of the board that move leaves ("exf6 clears the e-file"): it carries that board
+        // beside its own, so the voice checks the claim where it is true
+        // (danya b3, the held dump: OE2pJpVVzYw#54 was refused, "board lacks
+        // open file", read on the board before exf6).
+        const alt = 'atFen' in l && typeof l.atFen === 'string' ? l.atFen
+          : 'capture' in l && typeof l.capture === 'string' ? boardAfter(after, l.capture) : null;
         out.push(fact({ key, claims: [key, `situation:${l.id}`, ...event], text, proof: squaresProof(text, squares) ?? NO_PROOF.method, squares: [...squares], stakes: gain,
-          seat: seat === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after }));
+          seat: seat === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after, ...(alt ? { altFen: alt } : {}) }));
       }
       return out.length ? out : null;
     }),
@@ -10029,7 +10036,12 @@ export const BOARD_COMPUTERS = {
         // A try's tactic is that try's one claim (`try:<uci>`, shared with
         // `whyNotMove`): one try, one computer says it.
         const made = fact({ key, claims: r.tryFirst ? [key, `try:${r.tryFirst}`] : [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
-          seat: s.seat === ctx.student ? 'student' : 'opponent', namesStudentMove: s.seat === ctx.student && r.role !== 'played', thread: LOCAL_THREAD, fen: ctx.fen });
+          seat: s.seat === ctx.student ? 'student' : 'opponent', namesStudentMove: s.seat === ctx.student && r.role !== 'played', thread: LOCAL_THREAD, fen: ctx.fen,
+          // THE LINE IT SAYS, from the board it starts on (to the shot): the
+          // voice checks "your queen on c7" on the board the line reaches, and
+          // the board draws its moves (danya b3: the standing self-pin was
+          // refused on the board before Qxc7+).
+          ...(s.sans.length > 0 ? { lines: [{ fen: r.fen, sans: s.sans.slice(0, s.at + 1) }] } : {}) });
         out.push(r.candidateWhy ? { ...made, candidateWhy: r.candidateWhy } : made);
       }
       if (ctx.triesOnly) return out.length > 0 ? out : null;

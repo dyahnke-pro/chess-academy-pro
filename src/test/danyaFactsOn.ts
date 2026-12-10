@@ -5,7 +5,8 @@
 // tries — in both registers. Used by the gold-fires gate.
 import { existsSync, readFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
-import { linesOf, moverCost, type EngineRead } from './replayGame';
+import { linesOf, moverCost, evalOf, type EngineRead } from './replayGame';
+import { classifyMove } from '../services/moveRating';
 import { newLessonVoice, BRIEFING_LINE_PLIES } from '../services/reviewMoveBriefing';
 import { type ThoughtFact, composeThought, NOT_LED } from '../services/thoughtComposer';
 import { moveThoughtFacts, moveSquaresOf, purposeFact, studentMoveFacts, lessonBoardFacts } from '../services/moveThoughtFacts';
@@ -19,6 +20,10 @@ import type { GameClock } from '../services/timeTroubleDetector';
 import { gameArcs } from '../services/lookaheadPlan';
 import { __setLocalDbForTests } from '../services/masterPlayLookup';
 import { __setExplorerBookForTests } from '../services/mastersContinuation';
+import { buildReviewSegmentsForTests, type ReviewMoveInput } from '../services/coachFeatureService';
+import { isReviewUncapped } from '../services/reviewNarrationBuild';
+import { onEverything } from '../services/everythingEvents';
+import { DEFAULT_STUDENT_RATING } from '../services/ratingBands';
 
 const DIR = process.env.DANYA_FACTS_DIR ?? 'data/danya-build-benchmark';
 const key = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
@@ -63,6 +68,8 @@ const HISTORY = new Map<string, string[]>();
 /** The mover's next move in the video's game after this one (the review holds the whole game). */
 const NEXT_OWN = new Map<string, string>();
 const CLOCK_VIDEOS = new Set<string>();
+/** Each video's games as their moves, from the start (the Review walk's game). */
+const GAME_PLIES = new Map<string, Array<Array<{ fen: string; san: string }>>>();
 // Keyed by video too: the start position (and any shared opening board) is in
 // every video's game, and a plain board key took the last video's clock and
 // ratings for all of them (gaps-r5: Dj's first move read J4Wz's ratings).
@@ -76,6 +83,8 @@ function clockOf(fen: string, san: string, video?: string | null): GameClock | n
         for (const [vid, games] of Object.entries(byVideo)) {
           CLOCK_VIDEOS.add(vid);
           for (const g of games) {
+            const plies = g.moves.slice(0, -1).map((m, k) => ({ fen: m.fen, san: g.moves[k + 1].san ?? '' }));
+            if (plies.length && plies.every((p) => p.san)) GAME_PLIES.set(vid, [...(GAME_PLIES.get(vid) ?? []), plies]);
             const ms = g.moves.slice(1).map((m) => (m.clock == null ? null : Math.round(m.clock * 1000))) as unknown as number[];
             for (let k = 0; k + 1 < g.moves.length; k += 1) {
               const next = g.moves[k + 1];
@@ -233,12 +242,127 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
     }
   }
   if (opts.video) out.push(...arcFacts(opts.video, fen, san, student));
+  // WHAT REVIEW SAYS IS WHAT THE REVIEW WALK SAYS (coordinator 2026-12-10:
+  // the check measures what Review actually speaks): the move run through the
+  // app's own walk (`buildReviewSegmentsForTests` → `reviewSegmentSteps`), its
+  // facets and its thought, read off the doors that decide them (the review
+  // composer and the moment door) — never a second copy of Review's list here.
+  if (opts.spoken) {
+    const w = reviewWalkOn(fen, san, student, fenAfter, opts.video ?? null);
+    opts.spoken.review = w.said;
+    if (opts.held) opts.held.review = w.held;
+  }
   return out;
+}
+
+/** One ply of the Review walk as the walk's doors decided it. */
+type WalkPly = { said: ThoughtFact[]; held: Array<{ fact: ThoughtFact; why: string }> };
+/** A board's record reads as the stored annotation carries them. */
+function plyInput(ply: number, fen: string, san: string, first: boolean, video: string | null = null): ReviewMoveInput | null {
+  let fenAfter: string; let mover: 'w' | 'b'; let uci: string;
+  try { const c = new Chess(fen); const m = c.move(san); fenAfter = c.fen(); mover = m.color; uci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
+  const before = READS!.get(key(fen)) ?? [];
+  const after = READS!.get(key(fenAfter)) ?? [];
+  const top = before[0];
+  const evalBefore = top ? evalOf(top) : null;
+  const evalAfter = after[0] ? evalOf(after[0]) : null;
+  const weigh = candidates(fen, san);
+  // The grade the record carries (`gameAnalysisService` through the one classifier).
+  const q = evalBefore !== null && evalAfter !== null
+    ? classifyMove({ wasBest: top?.pv?.[0] === uci, cpLoss: Math.max(0, mover === 'w' ? evalBefore - evalAfter : evalAfter - evalBefore), missedMate: null, allowedMate: null, evalBefore, evalAfter, isWhiteMove: mover === 'w' })
+    : null;
+  const classification: ReviewMoveInput['classification'] = q === 'inaccuracy' || q === 'mistake' || q === 'blunder' ? q : q ? 'good' : null;
+  return {
+    ply, san, isCoachMove: false, classification, fenAfter, ...(first ? { fenBefore: fen } : {}),
+    // The game record's clocks, as the app's Review has them (the clock habits).
+    ...((): { clock?: GameClock } => { const clk = clockOf(fen, san, video); return clk ? { clock: clk } : {}; })(),
+    evaluation: evalAfter ?? evalBefore, preMoveEval: evalBefore,
+    bestMove: top?.pv?.[0] ?? null, ...(evalBefore !== null ? { bestMoveEval: evalBefore } : {}),
+    pv: {
+      afterBest: (top?.pv ?? []).slice(1), afterPlayed: after[0]?.pv ?? [], depth: 14,
+      ...(top?.earlier?.length ? { earlierBest: [...top.earlier] } : {}),
+      ...(after[0]?.earlier?.length ? { earlierPlayed: [...after[0].earlier] } : {}),
+    },
+    ...(weigh ? { weighed: { depth: 14, reads: weigh.map((r) => ({ moves: [...r.moves], evaluation: r.evaluation, mate: r.mate })) } } : {}),
+  };
+}
+/** The walk over a run of moves: each ply's said and held, by the board after it. */
+function walk(start: string, sans: readonly string[], student: 'w' | 'b', video: string | null = null): Map<string, WalkPly> {
+  const inputs: ReviewMoveInput[] = [];
+  const c = new Chess(start);
+  const ply0 = plyOfFen(start);
+  for (let k = 0; k < sans.length; k += 1) {
+    const inp = plyInput(ply0 + k + 1, c.fen(), sans[k], k === 0, video);
+    if (!inp) break;
+    inputs.push(inp);
+    c.move(sans[k]);
+  }
+  const byBoard = new Map<string, WalkPly>();
+  const afters = new Set(inputs.map((x) => key(x.fenAfter)));
+  // The walk builds each move's facets, then its thought (the review
+  // composer), then decides the moment: a thought's lines belong to the move
+  // whose moment row comes next.
+  let pending: WalkPly = { said: [], held: [] };
+  const take = (into: WalkPly, lines: ReadonlyArray<{ computer: string; text: string; kind: string | null; said: boolean; why: string | null }>): void => {
+    for (const l of lines) {
+      const f = { computer: l.computer.replace(/ \(.*\)$/, ''), text: l.text, kind: l.kind } as unknown as ThoughtFact;
+      if (l.said) into.said.push(f); else into.held.push({ fact: f, why: l.why ?? 'quiet' });
+    }
+  };
+  const off = onEverything((row) => {
+    if (row.door === 'composer' && row.surface === 'review') { take(pending, row.lines); return; }
+    if (row.door === 'facet') {
+      // A facet the facet layer held (a say-once memory, a plan rule): held
+      // on its own move with the layer's reason.
+      const k = row.at ? key(row.at.fen) : null;
+      if (k && afters.has(k)) { const here = byBoard.get(k) ?? { said: [], held: [] }; take(here, row.lines); byBoard.set(k, here); }
+      return;
+    }
+    if (row.door !== 'moment') return;
+    const at = row.lines.map((l) => (l.fen ? key(l.fen) : null)).find((k) => k !== null && afters.has(k));
+    if (!at) return;
+    const here = byBoard.get(at) ?? { said: [], held: [] };
+    // The thought reaches the walk as one facet (`moveThoughtFacts`): its
+    // kept lines are said only when the moment door says that facet.
+    const thought = row.lines.find((l) => l.computer === 'moveThoughtFacts');
+    if (!thought || thought.said) here.said.push(...pending.said);
+    else here.held.push(...pending.said.map((fact) => ({ fact, why: `thought held at the moment door: ${thought.why ?? 'quiet'}` })));
+    here.held.push(...pending.held);
+    pending = { said: [], held: [] };
+    take(here, row.lines);
+    byBoard.set(at, here);
+  });
+  try { buildReviewSegmentsForTests(inputs, student === 'w' ? 'white' : 'black', null, isReviewUncapped(), DEFAULT_STUDENT_RATING); } catch { /* a walk that throws says nothing */ } finally { off(); }
+  return byBoard;
+}
+const WALKS = new Map<string, Map<string, WalkPly>>();
+/** The move as Review says it: the game's own walk when the move is one of
+ *  the video's game moves (its story, its need, the moves before it), else the
+ *  move walked from its own board. */
+function reviewWalkOn(fen: string, san: string, student: 'w' | 'b', fenAfter: string, video: string | null): WalkPly {
+  const game = video ? GAME_PLIES.get(video)?.find((g) => g.some((p) => key(p.fen) === key(fen) && p.san === san)) : undefined;
+  if (game) {
+    const id = `${video}|${student}|${GAME_PLIES.get(video!)!.indexOf(game)}`;
+    if (!WALKS.has(id)) WALKS.set(id, walk(game[0].fen, game.map((p) => p.san), student, video));
+    return WALKS.get(id)!.get(key(fenAfter)) ?? { said: [], held: [] };
+  }
+  return walk(fen, [san], student, video).get(key(fenAfter)) ?? { said: [], held: [] };
 }
 
 /** What the composers actually SAY on this board: the facts the lesson (live)
  *  and the Review composer keep. A computer counts as built only when its idea
  *  is in one of these on the board it was built from (README: what built means). */
+/** The game moves of `video` played FROM `fen` and played ONTO it — the move a
+ *  fire row's read board belongs to (`readFen`). */
+export function gameMovesAround(video: string, fen: string): Array<{ fen: string; san: string }> {
+  const out: Array<{ fen: string; san: string }> = [];
+  for (const g of GAME_PLIES.get(video) ?? []) g.forEach((p, i) => {
+    if (key(p.fen) === key(fen)) out.push(p);
+    if (g[i + 1] && key(g[i + 1].fen) === key(fen)) out.push(p);
+  });
+  return out;
+}
+
 export function spokenOn(fen: string, san: string, student: 'w' | 'b', opts: { history?: readonly string[] | null; video?: string | null } = {}): { live: ThoughtFact[]; review: ThoughtFact[] } {
   const spoken = { live: [] as ThoughtFact[], review: [] as ThoughtFact[] };
   factsOn(fen, san, student, { ...opts, spoken });

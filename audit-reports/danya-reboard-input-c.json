@@ -79,5 +79,14 @@
   "fen": "3rbrk1/pp2q1p1/4p2p/8/2Pp2n1/2N3P1/PP3PBP/R1Q1R1K1 w - - 0 21",
   "san": "Qd2",
   "why": "Board unclear — the packet board is a move off or the wrong side to move. Engine check: The why's numbers fit the PRIOR board (Nc3, White to move): Qd2 -5.72 (dxc3), Ne4 -1.08 - confirmed. But the game went Ne4; on the packet board (knight on e4) with White to move Qd2 is -1.07 vs Qd1 -0.21 - only an inaccuracy. Which board he praised Qd2 on decides it."
+ },
+ {
+  "id": "KwbAHRLJ1RY#17",
+  "file": "scripts/danya-gold/work-b3r6-none.json",
+  "round": "r6",
+  "idea": "A player may fear the knight grab on e5 is a blunder, but he will show it is not.",
+  "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+  "san": "Nxe5",
+  "why": "On this board (white to move, bishop on b5 hit by …a6) Nxe5 is −4.24 at depth 18 (…axb5 wins the bishop; best Ba4 +0.14), so here it IS a blunder. His grab is the one after Bxc6 dxc6 (his next ideas #18–#27: Qd4 takes the sting out of Nxe5); that board is needed."
  }
 ]

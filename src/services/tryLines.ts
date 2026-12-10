@@ -1498,7 +1498,11 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     const key = `try:${uciOf(m)}:${claim.kind}:${squaresOf(claim).join(',')}`;
     if (out.some((x) => x.key === key)) return;
     const rank = ranked.findIndex((r) => r.moves[0] === uciOf(m));
-    out.push({ name: dotted(m.san, m.color), uci: uciOf(m), piece: m.piece, mover, path, pathUci, claim, costCp: cost, bestName: isBest ? null : dotted(bestMove.san, mover), squares: [...new Set(sqs)], key, claims: [key, `try:${claim.kind}:${squaresOf(claim).join(',')}`], candidateWhy: tryWhy(m, cost, rank) });
+    // The claim without the move is the finding on its squares, said once
+    // whatever try reaches it; a finding with no square (a try's verdict) has
+    // no such claim — "try:verdict:" made every try's verdict one claim, so
+    // the first silenced the rest (danya b3, computed-not-said OE2pJpVVzYw#75).
+    out.push({ name: dotted(m.san, m.color), uci: uciOf(m), piece: m.piece, mover, path, pathUci, claim, costCp: cost, bestName: isBest ? null : dotted(bestMove.san, mover), squares: [...new Set(sqs)], key, claims: [key, ...(squaresOf(claim).length > 0 ? [`try:${claim.kind}:${squaresOf(claim).join(',')}`] : [])], candidateWhy: tryWhy(m, cost, rank) });
   };
   for (const uci of picks) {
     const m = legal.get(uci);

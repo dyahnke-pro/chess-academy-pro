@@ -15,6 +15,7 @@ import { useAppStore } from '../stores/appStore';
 import { resolveCoachNarration, applyBriefVoiceCap } from '../utils/coachNarration';
 import { localizeSpokenText, spokenLanguageName } from './spokenLanguage';
 import { dnaPass } from './dnaRules';
+import { isHisIdeaText, voiceExemptRoute } from './danyaIdeas';
 import { SAN_MOVE_RE, PAWN_CAPTURE_RE, PROMOTION_RE, CASTLE_KING_RE, CASTLE_QUEEN_RE, SAN_SUFFIX_RE, spokenMark } from '../utils/spokenWords';
 import { openSentence } from '../utils/openSentence';
 import { withArticle } from '../utils/andList';
@@ -1426,8 +1427,10 @@ class VoiceService {
     // picked "brief" — David 2026-09-12 chose the full grounded why on solve. It
     // still honors the SILENT gate (silent = no in-game voice, the hard G5
     // contract), which speakInternal enforces regardless.
+    // A chat answer: any computer may answer a question (David 22:50), so the
+    // his-ideas gate does not apply.
     return this.speakInternal(sanitizeForTTS(grounded), opts?.force ?? false, {
-      bypassBriefCap: opts?.bypassBriefCap,
+      bypassBriefCap: opts?.bypassBriefCap, answer: true,
     });
   }
 
@@ -1475,7 +1478,7 @@ class VoiceService {
   private async speakInternal(
     rawText: string,
     force: boolean,
-    opts?: { useSecondary?: boolean; noFallback?: boolean; bypassBriefCap?: boolean; bypassVerbosity?: boolean; prosodySpike?: boolean; prosodyCritical?: boolean; sentenceFirst?: boolean; verbatim?: boolean; repeatOnPurpose?: boolean },
+    opts?: { useSecondary?: boolean; noFallback?: boolean; bypassBriefCap?: boolean; bypassVerbosity?: boolean; prosodySpike?: boolean; prosodyCritical?: boolean; sentenceFirst?: boolean; verbatim?: boolean; repeatOnPurpose?: boolean; answer?: boolean },
   ): Promise<void> {
     this.utterancesInFlight += 1;
     try {
@@ -1488,7 +1491,7 @@ class VoiceService {
   private async speakInternalTracked(
     rawText: string,
     force: boolean,
-    opts?: { useSecondary?: boolean; noFallback?: boolean; bypassBriefCap?: boolean; bypassVerbosity?: boolean; prosodySpike?: boolean; prosodyCritical?: boolean; sentenceFirst?: boolean; verbatim?: boolean; repeatOnPurpose?: boolean },
+    opts?: { useSecondary?: boolean; noFallback?: boolean; bypassBriefCap?: boolean; bypassVerbosity?: boolean; prosodySpike?: boolean; prosodyCritical?: boolean; sentenceFirst?: boolean; verbatim?: boolean; repeatOnPurpose?: boolean; answer?: boolean },
   ): Promise<void> {
     // A real stop() while this line waits (below) cancels it — see cancelEpoch.
     const epochAtEntry = this.cancelEpoch;
@@ -1515,6 +1518,29 @@ class VoiceService {
     // need to know what a lesson already said and stay at the surface doors.
     // Kids keep milestone praise and tap instructions (their contract); a book
     // passage the student asked to hear is read as written.
+    // ── ONLY HIS IDEAS ARE SPOKEN, AT THE ONE VOICE DOOR (David 2026-12-09
+    // 22:48/22:52: "Any place the coach narrates needs to speak his ideas.
+    // Except the opening tab"). The composer, the moment door and Learn's
+    // turn door hold a fact that is not his by its computer (`hisVoice`); a
+    // line handed straight to the voice — the puzzles, My Mistakes, the
+    // trainers, any surface built later — is held here, sentence by sentence,
+    // unless its words carry one of his idea shapes (`danyaIdeas`, the one
+    // table). Exempt: a question answered (chat, `answer`), a passage the
+    // student asked to hear (`bypassVerbosity`/`verbatim`), the Openings tab
+    // and the kids' section (`voiceExemptRoute`).
+    if (!opts?.answer && !opts?.bypassVerbosity && !opts?.verbatim
+      && !voiceExemptRoute(typeof window !== 'undefined' ? window.location?.pathname : null)) {
+      const parts = text.split(/(?<=[.!?])\s+/).filter((x) => x.trim());
+      const kept = parts.filter((x) => isHisIdeaText(x));
+      if (kept.length < parts.length) {
+        const held = parts.filter((x) => !kept.includes(x));
+        void import('./appAuditor').then(({ logAppAudit }) => {
+          void logAppAudit({ kind: 'voice-speak-invoked', category: 'subsystem', source: 'voiceService.speakInternal.notHisIdea', summary: `held ${held.length} sentence(s) not his idea`, narrationText: held.join(' ') });
+        });
+      }
+      if (kept.length === 0) return;
+      text = kept.join(' ');
+    }
     {
       const kid = typeof window !== 'undefined' && window.location?.pathname?.startsWith('/kid');
       const dna = dnaPass(text, { kid, verbatim: opts?.verbatim });

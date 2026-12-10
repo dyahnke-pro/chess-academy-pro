@@ -30,15 +30,15 @@ import { countWord, lineShape, lineWinnerFor, withArticle } from '../utils/andLi
 import { BRIEFING_LINE_PLIES, buildReviewMoveBriefing } from './reviewMoveBriefing';
 import { moveThoughtFacts, moveSquaresOf } from './moveThoughtFacts';
 import { criticalityFromCandidates } from './criticalityScan';
-import { composeThought, speaksBehindLead, NOT_LED, type ThoughtStep, type ThoughtRecord } from './thoughtComposer';
-import { FUNDAMENTAL_IDEA, claimsFile, type IdeaKind } from './ideaKind';
+import { composeThought, NOT_LED, ownClaims, type ThoughtStep, type ThoughtRecord } from './thoughtComposer';
+import type { IdeaKind } from './ideaKind';
 import { explainEvalByPieceQuality, worstPieceMobility, phraseBadPiece, type PieceQualityResult } from './pieceQuality';
 import { compareTwoMoves, type Evaluate } from './moveComparison';
 import { detectConcept } from './reviewConcepts';
 // (removed spokenTacticNote / generalizedTeaching — review no longer voices a
 // floating tactic-pattern note; that teaching lives on the tactics drill.)
 import { getHisPlayDb } from './hisPlayLookup';
-import { ensureMastersDbLoaded, mastersMovesSync, masterMovesCachedSync } from './masterPlayLookup';
+import { ensureMastersDbLoaded, mastersMovesSync } from './masterPlayLookup';
 import { moveJob, MINE, THEIRS, JOB_RESTATED_BY_RULE, type BookJobKind, type PriorCapture } from './bookMoveWhy';
 import { refutedAlternative, candidatesForPosition, SINGLETON_SCORER, type RefutedAlternative } from './refutedAlternative';
 import { loadKnownSlipIndex, type KnownSlipIndex } from './knownSlips';
@@ -105,7 +105,7 @@ import { DEFAULT_STUDENT_RATING } from './ratingBands';
 import { costWords, describeEvalCp, isMateEval, storedMate, moverGaveUpMate, COST_REASON_DEPTH } from './engineConstants';
 import { isContested } from './narrationImportance';
 import { mateDescription } from './matePatterns';
-import { buildVoicePackage, heardSentenceKeys, spokenSentenceKeys, withoutHeard, type SpokenLine } from './voicePackage';
+import { buildVoicePackage, claimKey, heardSentenceKeys, spokenSentenceKeys, withoutHeard, type SpokenLine } from './voicePackage';
 import { extractMentionedSans, squaresNamedNotMoves } from './arrowEngine';
 import { cutMarksWithWords, markItems } from './markAnchors';
 import type { PacedMark } from './markPacing';
@@ -600,6 +600,9 @@ const KNOWN_SLIP_HINT = 'hint:known-slip:';
  *  ledger the walk keeps is the game story's one claim map under its own
  *  prefix (`storyLedger`) — the prefixes the seeded key list used, so one
  *  vocabulary names a memory in the story, a checkpoint and a test. */
+/** How far back the move's thought remembers a claim (README rule 3). */
+const THOUGHT_SAY_ONCE_PLIES = 6;
+
 const REVIEW_SAID = {
   hint: 'h:', formula: 'f:', refuted: 'r:', principle: 'p:', loose: 'l:', motif: 'm:',
   fundamental: 'fu:', conversionStep: 'cv:', decoy: 'dc:', trapped: 'tr:', threat: 'th:', lastHere: 'rc:',
@@ -1512,29 +1515,6 @@ export function frameTeachingForOpponent(sentence: string): string {
 /** A line the student has played this many times without leaving book is
  *  proven: the story says what the opening is and stops there. */
 export const STORY_PROVEN_GAMES = 5;
-/** A move is book here when masters played it at least this often. */
-/** The briefing aspects Review says through its own producers — the threat
- *  ([threat]), the tactic ([tactic]), the trade and the material ([trade]),
- *  the outpost (the plan arc's arrival, the outpost rule) and the passed pawn
- *  ([passer], the passer plan) — so the move's thought from the one composer
- *  leaves them to those lines (one claim, one producer; Review prod audit
- *  2026-10-30: Nd5 "plants an outpost on d5" beside "There it is — your knight
- *  on d5. That was your plan: the outpost on d5"). */
-const REVIEW_OWNS_IDEA: ReadonlySet<IdeaKind> = new Set<IdeaKind>(['threat', 'mate', 'tactic', 'win-material', 'trade', 'recapture', 'outpost', 'passed-pawn']);
-/** The idea a teaching-move facet on this move teaches that the composer's
- *  briefing also reads — said by the facet with what it is for, so the move's
- *  composed thought leaves that idea to it, as it leaves a [rule]'s principle
- *  (`ruleIdeas`): the pawn break says the file its trade opens ("…cxb4 is a
- *  pawn break: … opens the c-file for your rooks" was followed by "It also
- *  opens the c-file"). */
-const FACET_TEACHES_IDEA: Partial<Record<FacetTag, IdeaKind>> = { 'pawn-break': 'file' };
-/** …and the readers that reach Review under a generic tag (`rule`) but teach
- *  one idea of the composer's: the king attack's "one of the pawns in front of
- *  their king is gone — the cover is coming apart" is the briefing's "prises
- *  open their king's cover" (prod Review audit 2026-11-08, Carlsen–Caruana
- *  34.gxf7+: both on one move). */
-const COMPUTER_TEACHES_IDEA: Partial<Record<ComputerName, IdeaKind>> = { kingAttack: 'attack-king' };
-const BOOK_JOB_MIN_GAMES = 20;
 /** The description and teaching lanes whose reason formula speaks once a game
  *  (`reasonFormula`); the verdict lanes are per-move facts and repeat. */
 const FORMULA_ONCE: ReadonlySet<string> = new Set<FacetTag>([
@@ -1800,6 +1780,19 @@ function* reviewSegmentSteps(
   // the ply the story is at — so the checkpoint, a seed and the walk's own
   // past are one state, never a key list stamped beside it.
   const ledger = <K extends string = string>(prefix: string): SaidSet<K> => storyLedger<K>(story, prefix);
+  /** A say-once memory that holds a key only while it was said in the last
+   *  `THOUGHT_SAY_ONCE_PLIES` (README rule 3, all families): a principle, a
+   *  habit, a one-shot tag or a static facet said further back is a new
+   *  moment's finding and speaks again. */
+  const nearLedger = <K extends string = string>(prefix: string): SaidSet<K> => {
+    const base = storyLedger<K>(story, prefix);
+    const last = new Map<string, number>();
+    for (const [k, at] of story.current().said) if (k.startsWith(prefix)) last.set(k.slice(prefix.length), at);
+    return Object.assign(Object.create(base) as SaidSet<K>, {
+      has: (k: K): boolean => base.has(k) && story.current().ply - (last.get(k) ?? -Infinity) <= THOUGHT_SAY_ONCE_PLIES,
+      add: (k: K): void => { last.set(k, story.current().ply); base.add(k); },
+    });
+  };
   /** The walk's once-a-game beats (`ReviewFlag`). */
   const flags = ledger<ReviewFlag>(REVIEW_SAID.flag);
   /** Fundamentals already spoken in full this game — repeats get the short stem. */
@@ -1815,7 +1808,7 @@ function* reviewSegmentSteps(
   const motifKeys = ledger(REVIEW_SAID.motif);
   /** S2: opening principles SPOKEN this game — committed after the door. The
    *  ply each was first said is the story's (the coverage marker reads it). */
-  const principlesTaught = ledger(REVIEW_SAID.principle);
+  const principlesTaught = nearLedger(REVIEW_SAID.principle);
   // The plies the grader called sound — the habit reader never counts one as
   // "a piece left loose" (a sacrifice that holds).
   const FAULT = new Set(['inaccuracy', 'mistake', 'blunder', 'miss']);
@@ -1864,7 +1857,7 @@ function* reviewSegmentSteps(
   // pure noise. Emit each identical line ONCE; every DYNAMIC per-move facet
   // (move/quality/tactic/loose/verdict/structure/king/sac/consequence) always
   // fires (David 2026-07-20 diagnostic: "Philidor Defense" was said 33 times).
-  const emittedStaticFacets = ledger(REVIEW_SAID.staticFacet);
+  const emittedStaticFacets = nearLedger(REVIEW_SAID.staticFacet);
   // ── SAY-ONCE LEDGER (David 2026-07-23: "Drop repeats, drop repeats, and make
   // every one add something new") ─────────────────────────────────────────────
   // The standing-state family: a live tactic, an undefended piece, an
@@ -1911,26 +1904,6 @@ function* reviewSegmentSteps(
   // play cleanly gets a line"). Full story unless the record PROVES the line:
   // five or more games in this opening, no departure of theirs anywhere on this
   // game's line. A grey record (few games) gets the whole story (grey teaches).
-  // WHERE THE OPENING'S STORY ENDS (BACKLOG §6). The masters' file runs out
-  // before most openings are over (the Fried Liver's book ends at ply 17,
-  // mid-attack), so the move jobs keep going past it — read off the board,
-  // claiming no theory — until the game's first flagged move, where the
-  // game's own story (the error lane) takes over. Within the opening phase
-  // they always run.
-  const lastBookIdx = ((): number => {
-    let last = -1;
-    for (let k = 0; k < moves.length; k += 1) {
-      const known = masterMovesCachedSync(fenChain[k].fenBefore);
-      if (!known || !known.some((x) => x.san === moves[k].san && x.games >= BOOK_JOB_MIN_GAMES)) break;
-      last = k;
-    }
-    return last;
-  })();
-  const isFlagged = (c: ReviewMoveInput['classification']): boolean => c === 'inaccuracy' || c === 'mistake' || c === 'blunder' || c === 'miss';
-  const storyTailEnd = ((): number => {
-    for (let k = Math.max(0, lastBookIdx + 1); k < moves.length; k += 1) if (isFlagged(moves[k].classification)) return k;
-    return moves.length;
-  })();
   // SAID ONCE (lead 2026-10-20: a formula said every move is the why
   // standard's measure 3): a guard's context ("which their bishop on c4
   // pins") once per pin. The book standing (main line / side road / the last
@@ -1941,12 +1914,25 @@ function* reviewSegmentSteps(
    *  each phrase was said (a job's words rotate on it, a guard's context is
    *  said once). Committed only when the line speaks. */
   const thoughtKeys = ledger(REVIEW_SAID.thought);
+  /** SAY-ONCE IS THE LAST FEW MOVES (docs/danya-build/README.md, "When a
+   *  computer fires" rule 3: NEW — not the same claim said in the last few
+   *  moves). The move's thought holds a claim only while it was said within
+   *  `THOUGHT_SAY_ONCE_PLIES`; a claim said further back is new again, so a
+   *  lesson that comes back twenty moves later is said, not held as
+   *  already-said for the rest of the game. The ledger keeps the first ply
+   *  (the story's checkpoint); this keeps the last. */
+  const thoughtLastSaid = new Map<string, number>();
+  for (const [k, at] of story.current().said) if (k.startsWith(REVIEW_SAID.thought)) thoughtLastSaid.set(k.slice(REVIEW_SAID.thought.length), at);
+  const thoughtKeysNear = (ply: number): Set<string> => new Set([...thoughtLastSaid].filter(([, at]) => ply - at <= THOUGHT_SAY_ONCE_PLIES).map(([k]) => k));
   const thoughtPhrases = newPhraseMemory();
   // The story lines the walk has SPOKEN: a move job one of them already
   // claimed ("it invites Ng5, which joins their bishop on c4 against your
   // pawn on f7") is not said again when the move lands.
   const storySaid = ledger(REVIEW_SAID.storyLine);
   const formulasSaid = ledger(REVIEW_SAID.formula);
+  /** The ply each formula was last said (the ledger keeps the first). */
+  const formulaLastSaid = new Map<string, number>();
+  for (const [k, at] of story.current().said) if (k.startsWith(REVIEW_SAID.formula)) formulaLastSaid.set(k.slice(REVIEW_SAID.formula.length), at);
   const storyAll: boolean | null = ((): boolean | null => {
     if (!studentNeed) return true;
     const keys = studentNeed.lineFenKeys ? new Set(studentNeed.lineFenKeys) : null;
@@ -2045,7 +2031,7 @@ function* reviewSegmentSteps(
   // instead of the same lecture. This is what lets the method BAR be need-driven
   // (methodBeat.ts) without the ten-plies-in-a-row drumbeat coming back — a bar
   // tuned to suppress repetition suppresses teaching too.
-  const spokenHabits = ledger<MethodHabit>(REVIEW_SAID.habit);
+  const spokenHabits = nearLedger<MethodHabit>(REVIEW_SAID.habit);
   // WHICH HABITS THIS STUDENT STILL OWES, read off the spine ONCE per game —
   // it is a property of the student, not of the ply, so computing it per move
   // would be the same answer N times.
@@ -2067,7 +2053,7 @@ function* reviewSegmentSteps(
   // developing after the first mention". One-shot by TAG, not by string (the
   // set of undeveloped pieces shrinks, so exact-string dedup let each
   // variant through).
-  const oneShotTags = ledger(REVIEW_SAID.oneShot);
+  const oneShotTags = nearLedger(REVIEW_SAID.oneShot);
   // Opponent-commentary dedup — name each target square at most once, and cap
   // the total so the lighter developing reads never spam (Danya comments the
   // opponent ~50-60% of moves, not every one).
@@ -2641,16 +2627,12 @@ function* reviewSegmentSteps(
       // job is still read off the board and no theory is claimed. A flagged
       // move is the error lane's; a bare "brings your knight out" restates the
       // board (rule 3) and stays quiet.
-      // PAST THE OPENING THE NEED SCORE DECIDES (lead 2026-10-20: move jobs
-      // spoke on 25 middlegame plies the need score had marked silent — a
-      // game with no slip after the book ran the story tail to the last move).
-      // …EXCEPT THE STUDENT'S OWN MOVE (lead 2026-10-20, the WHY standard in
-      // Review): every student move out of book is owed its own reason, so
-      // its job speaks wherever the board shows one. Their moves past the
-      // opening stay with the need score.
       const openingPly = classifyPhase(fenPair.fenBefore, { ply: m.ply - 1 }) === 'opening';
-      const inStory = openingPly || moverColor === playerColor || (lastBookIdx >= 0 && i < storyTailEnd && needHere?.speak === true);
-      if (storyAll && studentColorWB && !isFlagged(m.classification) && inStory) {
+      // 🔴 EVERY MOVE GETS ITS THOUGHT, BOTH SEATS, GRADED MOVES TOO (David
+      // 2026-12-09 22:48, plan step 2): only his ideas speak (`hisVoice`), so
+      // every idea of his can be said on its own board. The need gate and the
+      // flagged-move skip that stood here are gone from the thought.
+      if (storyAll && studentColorWB) {
         const mine = moverColor === playerColor;
         const prevSan = i > 0 ? moves[i - 1].san : null;
         let prior: PriorCapture | null = null;
@@ -2752,12 +2734,6 @@ function* reviewSegmentSteps(
         // (Nf3's "develops into the game, fighting for the center…" was said
         // by both).
         const skipJob = told || heard || plainAttackAsksNothing || doesSaysJob;
-        const ruleIdeas = new Set(facets.map((f) => ruleIdOf(f.identity)).filter((r): r is MoveFundamentalId => r !== null).map((r) => FUNDAMENTAL_IDEA[r]));
-        for (const f of facets) { const idea = FACET_TEACHES_IDEA[f.tag] ?? COMPUTER_TEACHES_IDEA[f.computer]; if (idea) ruleIdeas.add(idea); }
-        // A facet that says a file the move opens (the king attack's "rips open the
-        // h-file", the recapture's "opens the c-file for your rook") leaves the
-        // file to itself (prod Review 2026-11-21: the h-file said twice).
-        for (const f of facets) if (claimsFile(f.claims)) ruleIdeas.add('file');
         // A line that already teaches this move ([rule], [point]…) leads its
         // step: the composer adds only a second job — a new claim that clears
         // the policy's floor (…Nxd5's rule said the recapture; "adds its
@@ -2768,16 +2744,20 @@ function* reviewSegmentSteps(
         // 2026-11-12, 2…c6: "In master games their break is …d5" silenced "c6
         // prepares d5 — when the d-pawn goes forward, it will be supported").
         const stepLeads = facets.filter((f) => FACET_ROLE[f.tag] === 'teach' && !(f.identity ?? '').startsWith('hint:story:') && (stepOf(f.tag, 'student') === 'yours' || stepOf(f.tag, 'student') === 'theirs'));
-        const leadSquares = new Set(stepLeads.flatMap((f) => [...f.squares]));
         const phrasesHere = new Map(thoughtPhrases);
         // What Review's own lines on this move already say, held by the
         // composer as said (one idea once): the move's job when a line already
-        // says it (skipJob), the briefing's ideas Review's facets own
-        // (REVIEW_OWNS_IDEA), a principle a [rule] line teaches (ruleIdeas).
-        const memoryHere = { keys: new Set(thoughtKeys), alsoSaid: {
-          ideas: ruleIdeas,
+        // says it (skipJob).
+        // A fact another Review line on this move says is known by its CLAIM
+        // (README: claims match only by claim), never its idea category
+        // (ruleIdeas / REVIEW_OWNS_IDEA held every thought fact of the same
+        // coarse idea; b3, the 256): the facet that says the thought's claim
+        // steps aside below.
+        const nearKeys = thoughtKeysNear(m.ply);
+        const memoryHere = { keys: new Set(nearKeys), alsoSaid: {
+          ideas: new Set<IdeaKind>(),
           sources: new Set<string>(skipJob ? ['moveJob'] : []),
-          sourceIdeas: [{ source: 'briefing', ideas: REVIEW_OWNS_IDEA }],
+          sourceIdeas: [],
         } };
         const thoughtFacts = moveThoughtFacts({ poolDepth: REVIEW_WRITER.poolDepth, namesPlayedMove: REVIEW_WRITER.namesPlayedMove, theory: REVIEW_WALK_TEACHES_THEORY, story: REVIEW_WRITER.story, namesOpening: REVIEW_WRITER.namesOpening, moveReads: REVIEW_WRITER.moveReads, register: REVIEW_WRITER.register, unpricedCredit: REVIEW_WRITER.unpricedCredit, tense: REVIEW_WRITER.tense,
           plainThreatsSeen: plainThreatsSeenFor(REVIEW_WRITER, seesPlainThreats(reviewRecord.plainThreats)),
@@ -2807,20 +2787,19 @@ function* reviewSegmentSteps(
         // THE OPENING, NAMED ON ITS MOVE (David 2026-12-05, his speedruns: "the
         // Sicilian" on c5, "the Alapin — positionally healthy" on c3): the
         // story's name, road and plan ride the walk; its statistics stay behind
-        // the Theory button (filtered just below).
-        }).filter((f) => (f.step === 'yours' || f.step === 'theirs' || f.step === 'notYet' || (f.step === 'board' && f.source === 'structureLines') || f.source === 'picture' || f.group === 'story' || f.step === 'name')
-          // The book's statistics (main move or sideline, how it scores, the
-          // usual reply) are the Theory button's (option B, David 2026-11-12);
-          // the other main tries and their aims are theory the walk teaches.
-          && !(f.kind === 'book-standing' || f.kind === 'book-score' || f.kind === 'book-reply')
-          // The teaching moves' new computers: Review says them through its
-          // own facets (the registry's reads, both seats).
-          && f.source !== 'teachingMove'
-          // The trip reads the line ahead as a plan; in a game the moves that
-          // followed were answers to the board ("Qc3 sends the queen on to e4,
-          // by way of b3 and f3" — hindsight), so Review leaves it to lessons.
-          && f.source !== 'pieceRoute'
-          && (stepLeads.length === 0 || speaksBehindLead(f, leadSquares)));
+        // the Theory button; the played line's own theory rides the thought.
+        }).filter((f) =>
+          // THE PLAYED LINE'S THEORY IS SAID (David 2026-12-10 00:29): the
+          // usual reply, the main move, how often masters play it — for the
+          // move played. The Theory button stays the deep dive into every
+          // popular line that could be played.
+          // A fact Review's own facets already say on this move — the same
+          // claim, or the same words — is said there. Dedupe is by CLAIM,
+          // never by computer: a second lesson of situationLesson, a second
+          // pawn break, is a different idea and reaches the walk through the
+          // thought (b3, the 256 built-but-not-said).
+          !facets.some((x) => x.computer === f.computer && (x.text === f.text || (x.claims ?? []).some((c) => f.claims.includes(c))))
+          && f.source !== 'pieceRoute');
         // Behind a line that already teaches this move, the composer's first
         // fact is the move's second job and nothing follows it (two jobs a
         // move at most, M-TWO-JOBS).
@@ -2832,6 +2811,15 @@ function* reviewSegmentSteps(
         const toldFacts = studentColorWB ? tellPictureFacts(thoughtFacts, story.current(), studentColorWB) : thoughtFacts;
         const thought = composeThought(toldFacts, 'review', memoryHere, led, thoughtRecord, moveSquaresOf(fenPair.fenBefore, m.san));
         if (thought.spoken && !hintsSaid.has(id)) {
+          // ONE PRODUCER PER CLAIM: a facet whose own claims the thought now
+          // says steps aside, so the claim is said once and by the line that
+          // speaks (holding the thought's fact for a facet the moment door
+          // then quieted left the claim unsaid — 1671V8LrEwk#65's luft).
+          const thoughtSays = new Set(thought.kept.flatMap((f) => ownClaims(f).map((c) => claimKey(c))));
+          for (let k = facets.length - 1; k >= 0; k -= 1) {
+            const own = ownClaims({ claims: facets[k].claims ?? [] });
+            if (own.length > 0 && own.every((c) => thoughtSays.has(claimKey(c)))) facets.splice(k, 1);
+          }
           const named = new Set(thought.kept.flatMap((f) => [...f.squares]));
           // The job's attack said here is the teaching statement of the
           // influence line's: the description steps aside.
@@ -2906,7 +2894,7 @@ function* reviewSegmentSteps(
           if (carriedLoose) raw.claims = [...(raw.claims ?? []), `loose:${carriedLoose}`];
           facets.push(raw);
           facetCommits.set(raw, () => {
-            for (const k of memoryHere.keys) thoughtKeys.add(k);
+            for (const k of memoryHere.keys) { thoughtKeys.add(k); if (!nearKeys.has(k)) thoughtLastSaid.set(k, m.ply); }
             for (const [k, n] of phrasesHere) thoughtPhrases.set(k, n);
             // A kept fact on a plan thread (a passer made, an outpost
             // planted) is a step the story follows.
@@ -2973,12 +2961,21 @@ function* reviewSegmentSteps(
       // your …", "stand a knight's jump apart" — the second time on a new board
       // is the same lesson again. The verdict lanes (quality, tactic, threat,
       // the principle and its method) are per-move facts and stay.
+      // EVERY DROP IN THE FACET LAYER IS A HELD ROW WITH ITS REASON: a facet
+      // a say-once memory or a plan rule takes out never vanishes silently
+      // (the game-long ledgers did, and hid the built-but-not-said cause).
+      const heldFacet = (raw: ReviewFacet, why: string): void => {
+        emitEverything({ surface: 'review', door: 'facet', at: { fen: fenPair.fenAfter, ply: m.ply, san: m.san }, lines: [{ computer: raw.computer, kind: raw.tag, text: raw.text, said: false, claims: raw.claims, why: `facet:${why}`, fen: fenPair.fenAfter }] });
+      };
       const keep = (raw: ReviewFacet, commit?: () => void, key: ReviewFacet = raw): void => {
         const formula = FORMULA_ONCE.has(raw.tag) ? reasonFormula(raw.text) : null;
-        if (formula && formulasSaid.has(formula)) return;
+        // Only within the last few moves (README rule 3): a formula last said
+        // further back is a new board's finding and speaks (OE2p#95: a second
+        // pawn break, held for the whole game behind the first).
+        if (formula && formulasSaid.has(formula) && m.ply - (formulaLastSaid.get(formula) ?? -Infinity) <= THOUGHT_SAY_ONCE_PLIES) { heldFacet(raw, 'formula-once'); return; }
         keptRaw.push(raw);
         keptKey.push(key);
-        if (commit || formula) commitByRaw.set(raw, () => { commit?.(); if (formula) formulasSaid.add(formula); });
+        if (commit || formula) commitByRaw.set(raw, () => { commit?.(); if (formula) { formulasSaid.add(formula); formulaLastSaid.set(formula, m.ply); } });
       };
       let verdictWordThisPly: string | null = null;
       // THE ONE PLAN THREAD — the same `planThreadTurn` Learn runs, on their
@@ -3047,7 +3044,7 @@ function* reviewSegmentSteps(
           const owner0 = f0.tag === 'your-habit' ? 'your' : f0.tag === 'their-habit' ? 'their' : null;
           if (owner0 && f0.identity === `${owner0}-habit:loose`) {
             const owner = owner0;
-            if (looseCount(owner) >= 2) continue;
+            if (looseCount(owner) >= 2) { heldFacet(f0, 'loose-habit-twice'); continue; }
             keep(f0, () => { looseSaid.add(`${owner}#1`); looseSaid.add(`${owner}#2`); });
             continue;
           }
@@ -3062,7 +3059,7 @@ function* reviewSegmentSteps(
             // is offensive), whoever moved.
             const owner: 'your' | 'their' = f0.tag === 'count' || moverColor === playerColor ? 'their' : 'your';
             const n = looseCount(owner);
-            if (n >= 2) continue;
+            if (n >= 2) { heldFacet(f0, 'habit-twice'); continue; }
             // A move the grader called sound is never a habit's evidence
             // (`soundPlies`, the habit computer's own rule): a piece left
             // loose by a sacrifice that holds is a fact, not a habit — it is
@@ -3082,9 +3079,9 @@ function* reviewSegmentSteps(
           }
         }
         // A refuted alternative is said once per game (identity `refuted:<move>`).
-        { const id = f.identity; if (id?.startsWith('refuted:') && (refutedSaid.has(id) || !claim(id))) continue; }
+        { const id = f.identity; if (id?.startsWith('refuted:') && (refutedSaid.has(id) || !claim(id))) { heldFacet(f0, 'refuted-once'); continue; } }
         // `once:` — a batch-1 fact said once per game (the opening this board is).
-        { const id = f.identity; if ((id?.startsWith('hint:') || id?.startsWith('once:')) && (hintsSaid.has(id) || !claim(id))) continue; }
+        { const id = f.identity; if ((id?.startsWith('hint:') || id?.startsWith('once:')) && (hintsSaid.has(id) || !claim(id))) { heldFacet(f0, 'hint-once'); continue; } }
         // Positional VERDICT — atom-diffed. Speak the verdict WORD when it
         // changes, and only the REASONS not yet stated, so a growing edge adds
         // the new asset instead of re-reciting the pile every ply.
@@ -3094,7 +3091,7 @@ function* reviewSegmentSteps(
           const reasons = f.verdict.reasons.map((r) => r.trim()).filter(Boolean);
           const freshReasons = reasons.filter((r) => !verdictReasonsSeen.has(r.toLowerCase()) && !claimedThisPly.has(`verdict-reason:${r.toLowerCase()}`));
           const wordChanged = word.toLowerCase() !== (verdictWordThisPly ?? lastVerdict(story.current()));
-          if (!wordChanged && freshReasons.length === 0) continue; // nothing new
+          if (!wordChanged && freshReasons.length === 0) { heldFacet(f0, 'verdict-nothing-new'); continue; } // nothing new
           freshReasons.forEach((r) => claimedThisPly.add(`verdict-reason:${r.toLowerCase()}`));
           verdictWordThisPly = word.toLowerCase();
           keep(reworded(f, positionalVerdictLine(word, freshReasons)), () => {
@@ -3111,7 +3108,7 @@ function* reviewSegmentSteps(
           // A SIDE, above).
           const followed = { key: threadKey(f.seat === 'opponent' ? 'opponent' : 'student', PLAN_GOAL.arc), kind: 'stated' as const };
           if (role === 'plan-thread:plan') {
-            if (planLineHeld) continue;
+            if (planLineHeld) { heldFacet(f0, 'plan-line-held'); continue; }
             keep(f, () => {
               adoptPlanThread();
               story.commitThreads(m.ply, [followed]);
@@ -3133,14 +3130,14 @@ function* reviewSegmentSteps(
         // The RACE — once, then only when the verdict FLIPS (the race thread).
         if (f.tag === 'plan-race') {
           const verdict = /they get there first|they got there first|they would get there first/i.test(f.text) ? 'them' : 'you';
-          if (threadVariant(story.current(), RACE_THREAD) === verdict || !claim(`race:${verdict}`)) continue;
+          if (threadVariant(story.current(), RACE_THREAD) === verdict || !claim(`race:${verdict}`)) { heldFacet(f0, 'race-once'); continue; }
           keep(f, () => { story.commitThreads(m.ply, [{ key: RACE_THREAD, kind: 'stated', variant: verdict }]); });
           continue;
         }
         // STANDING teaching read (live tactic / undefended piece / count /
         // royal-fork target / rook-on-7th) — taught ONCE per game by signature.
         if (conversionFacets.has(f)) {
-          if (convertTaughtAt() !== null || !claim('convert')) continue;
+          if (convertTaughtAt() !== null || !claim('convert')) { heldFacet(f0, 'convert-once'); continue; }
           keep(f, () => { story.commitThreads(m.ply, [{ key: CONVERT_THREAD, kind: 'stated' }]); });
           continue;
         }
@@ -3150,7 +3147,7 @@ function* reviewSegmentSteps(
           if (pf) {
             // The full plan outranks the one-line note and the arc for the same
             // pawn: when it is on this ply, they defer to it.
-            if (passerTaught(pf) || planNowPasserFiles.has(pf) || !claim(`passer:${pf}`)) continue;
+            if (passerTaught(pf) || planNowPasserFiles.has(pf) || !claim(`passer:${pf}`)) { heldFacet(f0, 'passer-once'); continue; }
             keep(f, () => story.commitThreads(m.ply, [{ key: passerThread(pf), kind: 'stated' }, { key: threadKey(f.seat === 'opponent' ? 'opponent' : 'student', PLAN_GOAL.arc), kind: 'stated' }]));
             continue;
           }
@@ -3167,7 +3164,7 @@ function* reviewSegmentSteps(
           // …and by its GEOMETRY: a battery and a discovery in waiting on the
           // same three squares are one line (`tacticGeometryKey`).
           const geo = f.tag === 'tactic' ? tacticGeometryKey(f.squares) : null;
-          if (standingSpoken.has(sig) || (geo && standingSpoken.has(geo)) || !claim(`standing:${sig}`) || (geo && !claim(geo))) continue;
+          if (standingSpoken.has(sig) || (geo && standingSpoken.has(geo)) || !claim(`standing:${sig}`) || (geo && !claim(geo))) { heldFacet(f0, 'standing-once'); continue; }
           keep(f, () => { standingSpoken.add(sig); if (geo) standingSpoken.add(geo); });
           continue;
         }
@@ -3185,12 +3182,13 @@ function* reviewSegmentSteps(
           );
           const fresh = freshStructureFacet(f.text, outpostSquaresAlreadySaid, claimedThisPly);
           if (fresh) keep(reworded(f, fresh.text), () => { for (const a of fresh.atoms) structAtomsSeen.add(a); });
+          else heldFacet(f0, 'structure-atoms-said');
           continue;
         }
         // "Their king is stuck in the centre" is taught at most ONCE per game —
         // it's a standing observation, robotic to repeat every ply it holds.
         if (f.tag === 'king') {
-          if (flags.has('kingCenterTaught') || !claim('king')) continue;
+          if (flags.has('kingCenterTaught') || !claim('king')) { heldFacet(f0, 'king-centre-once'); continue; }
           keep(f, () => { flags.add('kingCenterTaught'); });
           continue;
         }
@@ -3199,14 +3197,14 @@ function* reviewSegmentSteps(
         // their own [sac-why] mechanism facet, which is dynamic per move.
         if (f.tag === 'sac') {
           const sig = standingSig(f);
-          if (sacSpoken.has(sig) || !claim(`sac:${sig}`)) continue;
+          if (sacSpoken.has(sig) || !claim(`sac:${sig}`)) { heldFacet(f0, 'sac-once'); continue; }
           keep(f, () => sacSpoken.add(sig));
           continue;
         }
         // Development nags: once per review by TAG (David 2026-07-22).
         if (f.tag === 'opp-dev') {
           const tag = f.tag;
-          if (oneShotTags.has(tag) || !claim(`oneshot:${tag}`)) continue;
+          if (oneShotTags.has(tag) || !claim(`oneshot:${tag}`)) { heldFacet(f0, 'one-shot-once'); continue; }
           keep(f, () => oneShotTags.add(tag));
           continue;
         }
@@ -3216,7 +3214,7 @@ function* reviewSegmentSteps(
         // (rook ending → king-and-pawn ending).
         if (STATIC_TAGS.has(f.tag)) {
           const key = staticKey(f);
-          if (emittedStaticFacets.has(key) || !claim(`static:${key}`)) continue;
+          if (emittedStaticFacets.has(key) || !claim(`static:${key}`)) { heldFacet(f0, 'static-once'); continue; }
           keep(f, () => emittedStaticFacets.add(key));
           continue;
         }

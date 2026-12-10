@@ -28,7 +28,7 @@
 // read; the order and the choice are this file's.
 import { Chess } from 'chess.js';
 import { rawFiring } from './firingSwitch';
-import { composerSelect, danyaPick, lastMoveOf, rememberMove, type SelectSurface } from './danyaSelect';
+import { composerSelect } from './danyaSelect';
 import { shortenLevel } from './recordShortening';
 import { fadeText, type FadeLevels } from './fadeText';
 import { stripThink } from '../utils/thinkPause';
@@ -186,6 +186,16 @@ export interface AlsoSaid {
 }
 
 /** Does another line on this move already say this fact's idea? */
+/** A fact's OWN claims: those that are not a family prefix of another of its
+ *  claims ("situation:pin-breakable" beside "situation:pin-breakable:g5f6d8").
+ *  Say-once matches these only (README rule 3: not the same CLAIM said in the
+ *  last few moves): a family key is a category, and a second pin, a second
+ *  open file, is a new claim (b3, the 256: five situationLesson and habit
+ *  facts held already-said on another instance of their family). */
+export function ownClaims(f: Pick<ThoughtFact, 'claims'>): string[] {
+  return f.claims.filter((c) => !f.claims.some((o) => o !== c && o.startsWith(`${c}:`)));
+}
+
 export function saidElsewhere(f: Pick<ThoughtFact, 'idea' | 'source'>, a: AlsoSaid | undefined): boolean {
   if (!a) return false;
   return a.ideas.has(f.idea) || a.sources.has(f.source) || a.sourceIdeas.some((x) => x.source === f.source && x.ideas.has(f.idea));
@@ -197,7 +207,7 @@ export interface ComposedThought {
   /** The facts that spoke, in spoken order. */
   kept: ThoughtFact[];
   /** Facts that did not speak, and why — so a quiet move is diagnosable. */
-  held: Array<{ fact: ThoughtFact; why: 'step-not-asked' | 'same-idea' | 'by-product' | 'restates' | 'already-said' | 'refused' | 'record-green' | 'not-his-idea' }>;
+  held: Array<{ fact: ThoughtFact; why: 'step-not-asked' | 'same-idea' | 'by-product' | 'restates' | 'already-said' | 'refused' | 'record-green' | 'not-his-idea' | 'try-cap' | 'idea-owned-by-line' }>;
 }
 
 /** THE STEPS ANOTHER LINE ON THIS MOVE ALREADY LEADS (Review's rule or point
@@ -529,10 +539,33 @@ export function mateProven(f: ThoughtFact): boolean {
   } catch { return false; }
 }
 
+/** The family of an eval fact's claim: `standing:` and `standing-colour:`
+ *  are one claim (the colour is the band said finer); `move:` claims say
+ *  which move, not what is found. */
+function evalFamily(claim: string): string | null {
+  if (claim.startsWith('move:')) return null;
+  const head = claim.split(':')[0];
+  return head === 'standing-colour' ? 'standing' : head;
+}
+
 /** Same computer, different claims: two findings, not one idea said twice.
  *  Across computers the square rule stands ("keeps their bishop off g4" and
  *  "takes the g4 square away" are one idea). */
 function claimsMatchWithin(a: ThoughtFact, b: ThoughtFact): boolean {
+  // THE BOARD'S GRADE, ITS STANDING AND ITS REASON ARE THREE FINDINGS (danya
+  // b3, the held dump: "material is level, yet your king on g1 is the problem"
+  // and "under no immediate duress" were held behind a bare "They are clearly
+  // better", the one claim they share being the kind `eval`). An eval fact
+  // names few squares or none, so the square rule cannot tell them apart:
+  // across computers its claim family does — the move's grade, the standing
+  // (band or finer colour, one claim), a judgement, what the line comes to.
+  if (a.idea === 'eval' && b.idea === 'eval' && a.computer !== b.computer) {
+    const fa = a.claims.map(evalFamily).filter((x): x is string => x !== null);
+    const fb = b.claims.map(evalFamily).filter((x): x is string => x !== null);
+    // Different families are different findings; one family (two
+    // judgements, a band and its colour) goes on to the claim rule below.
+    if (fa.length > 0 && fb.length > 0 && !fa.some((c) => fb.includes(c))) return false;
+  }
   const own = (f: ThoughtFact): string[] => f.claims.filter((c) => !c.startsWith('move:'));
   const ca = own(a); const cb = own(b);
   if (ca.length === 0 || cb.length === 0) return true;
@@ -546,6 +579,49 @@ function claimsMatchWithin(a: ThoughtFact, b: ThoughtFact): boolean {
     if (!ca.some((c) => cb.some((d) => ns(c) === ns(d)))) return true;
   }
   return ca.some((c) => cb.includes(c));
+}
+
+/** THE TRIES ARE CAPPED AT THE DECIDER (README "When a computer fires",
+ *  rule 2: tries are the noisiest family; on his 350 gold boards he discusses
+ *  tries on half, and there usually ONE). Every try fact carries why it is a
+ *  candidate (`candidateWhy`); the tries are ranked by that reason — the
+ *  tempting move that fails, the close alternative, the natural move at the
+ *  level, a move played before, an equal option — then by what is at stake,
+ *  and the top try is said, a second only when it is close in value (the same
+ *  reason, or within half a pawn). A try is one move: every fact about it
+ *  stays with it. The move played is not a try. Held as `try-cap`, still
+ *  computed. */
+const WHY_RANK: Record<NonNullable<ThoughtFact['candidateWhy']>, number> = { tempting: 0, close: 1, natural: 2, 'played-before': 3, equal: 4 };
+const CLOSE_TRY_CP = 50;
+function tryOf(f: ThoughtFact): string | null {
+  for (const c of f.claims) { const m = /^try:([a-h][1-8][a-h][1-8][qrbn]?)(?::|$)/.exec(c); if (m) return m[1]; }
+  return f.candidateWhy ? `fact:${f.id}` : null;
+}
+export function capTries(facts: readonly ThoughtFact[], moveSquares: ReadonlySet<string> | null): { facts: ThoughtFact[]; held: ComposedThought['held'] } {
+  const played = (uci: string): boolean => !!moveSquares && moveSquares.has(uci.slice(0, 2)) && moveSquares.has(uci.slice(2, 4));
+  const groups = new Map<string, ThoughtFact[]>();
+  for (const f of facts) {
+    const t = tryOf(f);
+    if (!t || !f.candidateWhy || (!t.startsWith('fact:') && played(t))) continue;
+    groups.set(t, [...(groups.get(t) ?? []), f]);
+  }
+  if (groups.size <= 1) return { facts: [...facts], held: [] };
+  const rankOf = (g: ThoughtFact[]): number => Math.min(...g.map((f) => WHY_RANK[f.candidateWhy!]));
+  const valOf = (g: ThoughtFact[]): number | null => { const v = g.map((f) => stakeValue(f.stakes)).filter((x): x is number => x != null); return v.length ? Math.max(...v) : null; };
+  const order = [...groups.entries()].sort((a, b) => rankOf(a[1]) - rankOf(b[1]) || (valOf(b[1]) ?? -Infinity) - (valOf(a[1]) ?? -Infinity));
+  const [top, second] = order;
+  const keep = new Set<string>([top[0]]);
+  if (second) {
+    const tv = valOf(top[1]); const sv = valOf(second[1]);
+    const close = tv != null && sv != null ? tv - sv <= CLOSE_TRY_CP : rankOf(second[1]) === rankOf(top[1]);
+    if (close) keep.add(second[0]);
+  }
+  const out: ThoughtFact[] = []; const held: ComposedThought['held'] = [];
+  for (const f of facts) {
+    const t = tryOf(f);
+    if (t && groups.has(t) && !keep.has(t)) held.push({ fact: f, why: 'try-cap' }); else out.push(f);
+  }
+  return { facts: out, held };
 }
 
 export function handedToVoice(
@@ -563,28 +639,6 @@ export function handedToVoice(
   return { facts: kept, held };
 }
 
-/** THE FITTED SELECTOR's handover (`danyaSelect.danyaPick`): the move's best
- *  facts by what he says at a move like this one; the rest held as
- *  `not-his-idea`, never deleted. It remembers what this move said, so the
- *  next move can tell a new fact from a standing one. */
-export function selectedByDanya(
-  facts: readonly ThoughtFact[],
-  memory: ThoughtMemory | null,
-  moveSquares: ReadonlySet<string> | null,
-  surface: SelectSurface = 'lesson',
-): { facts: ThoughtFact[]; held: ComposedThought['held'] } {
-  const live = facts.filter((f) => f.text.trim().length > 0);
-  // THE LOCKED EXEMPTIONS hold here as they hold at the kind bar (CLAUDE.md
-  // "AND ONLY THE IDEAS HE WOULD SAY ARE HANDED OVER"): the move's top-staked
-  // fact, the opening's name and the danger step are said whatever they score.
-  // The selector chooses among the rest.
-  const topStake = live.reduce((m, f) => Math.max(m, stakeValue(f.stakes) ?? 0), 0);
-  const exempt = new Set(live.filter((f) => BAR_EXEMPT_STEPS.has(f.step) || mateProven(f) || ((stakeValue(f.stakes) ?? 0) >= GATE.stakeClearsCp && (stakeValue(f.stakes) ?? 0) >= topStake)));
-  const { kept } = danyaPick(live.filter((f) => !exempt.has(f)), moveSquares, lastMoveOf(memory), surface);
-  const chosen = new Set<ThoughtFact>([...exempt, ...kept]);
-  rememberMove(memory, live);
-  return { facts: live.filter((f) => chosen.has(f)), held: live.filter((f) => !chosen.has(f)).map((fact) => ({ fact, why: 'not-his-idea' as const })) };
-}
 
 /** HIS VOICE (`hisVoice.ts`, one table for every door): a fact a computer of
  *  pure noise made is held as `not-his-idea` on every surface but chat. */
@@ -718,17 +772,36 @@ export function composeThought(
   // fact as not-his-idea — neither the fitted selector nor the kind bar runs
   // there. Only a noise computer's line stays out (his voice, as on every
   // surface but chat).
-  const handed = surface === 'lesson' && composerSelect() === 'danya'
-    ? selectedByDanya(given2, memory, moveSquares, 'lesson')
-    : surface === 'review'
-    ? handedToVoice(given2, Number.NEGATIVE_INFINITY, true)
-    : handedToVoice(given2, GATE.bar, surface !== 'chat');
+  // 🔴 ONLY HIS IDEAS ARE SPOKEN (David 2026-12-09 22:48) — this REPLACES the
+  // fitted bar, the noise-computer voice filter and their exemptions (the
+  // move's top fact, the opening's name, the danger step) on the lesson and
+  // Review: a fact is spoken only when its computer and claim shape are one of
+  // his built ideas (`danyaIdeas.isHisIdea`, the one table). The rest is held
+  // as not-his-idea — computed, recorded, never said. Chat answers anything
+  // (David 22:50): it keeps its own handover.
+  const handed = surface === 'chat'
+    ? handedToVoice(given2, GATE.bar, false)
+    : ((): { facts: ThoughtFact[]; held: ComposedThought['held'] } => {
+      const his = given2.filter((f) => hisVoiceOf(f));
+      const notHis = given2.filter((f) => !his.includes(f)).map((f) => ({ fact: f, why: 'not-his-idea' as const }));
+      // EVERY BUILT IDEA OF HIS IS HANDED TO THE VOICE: nothing fitted may
+      // veto it (the fitted selector held built rows as not-his-idea — Fixer
+      // D, 1671V8LrEwk#65, 26ZXZEiudhA#11).
+      return { facts: his, held: notHis };
+    })();
   // ONE REASON A MOVE was the old door's proxy for "what he would say": with
   // the selector picking, the move's facts it kept are his, and only the
   // same-claim, already-said and refused holds still apply.
   const voiceOnly = surface === 'lesson' && composerSelect() !== 'danya';
-  const facts = handed.facts;
-  const held: ComposedThought['held'] = [...handed.held];
+  // ON REVIEW A FACT THAT NAMES A SQUARE THE PICKED ONE DOES NOT IS A SECOND
+  // FINDING (danya b3, the held dump: "their bishop on f8 can only come out to
+  // e7" was held behind "…d6 shuts in their bishop on f8" — the same squares
+  // plus the one that is the point). Only a fact that adds no square beyond
+  // the picked one and the move is that claim said again.
+  const addsSquare = (p: ThoughtFact, f: ThoughtFact): boolean => f.squares.some((sq) => !p.squares.includes(sq) && !(moveSquares?.has(sq) ?? false));
+  const capped = surface === 'chat' ? { facts: handed.facts, held: [] as ComposedThought['held'] } : capTries(handed.facts, moveSquares);
+  const facts = capped.facts;
+  const held: ComposedThought['held'] = [...handed.held, ...capped.held];
   // ONE CLAIM, THE WORDS THAT SAY MORE: a fact whose idea another fact on the
   // same squares contains ("attacks your bishop on b5" inside "kicks your
   // bishop off b5, gaining time") is that fact said with less, whatever their
@@ -740,7 +813,12 @@ export function composeThought(
     && (factDepth(g) === 'hidden') === (factDepth(f) === 'hidden') && sameClaim({ sq: g.squares, family: null }, { sq: f.squares, family: null }, 'one-move');
   const staked = (f: ThoughtFact): number => stakeValue(f.stakes) ?? 0;
   /** The fact that says THIS fact's claim with more, when there is one. */
-  const dominatorOf = (f: ThoughtFact): ThoughtFact | null => (!MOVE_STEPS.has(f.step) ? null
+  // THE STANDING SAID FINER: "firmly in the driver's seat" is "clearly
+  // better" with more (one `standingOf` read, one board), so the bare band
+  // waits behind its colour.
+  const colourOf = (f: ThoughtFact): ThoughtFact | null => (!f.claims.some((c) => c.startsWith('standing:')) ? null
+    : facts.find((g) => g !== f && g.fen === f.fen && g.claims.some((c) => c.startsWith('standing-colour:'))) ?? null);
+  const dominatorOf = (f: ThoughtFact): ThoughtFact | null => colourOf(f) ?? (!MOVE_STEPS.has(f.step) ? null
     : facts.find((g) => g !== f && oneClaim(f, g)
       && ((SAYS_MORE[g.idea] ?? []).includes(f.idea) || (g.idea === f.idea && staked(g) > staked(f)))) ?? null);
   // WHICH fact each one was held for — not just that it was. The hold is
@@ -770,7 +848,7 @@ export function composeThought(
   // voice package is asked at pick time, against what is already picked.
   const pickedSaid = new Set<string>(memory?.keys ?? []);
   const voiceRefuses = (f: ThoughtFact): ComposedThought['held'][number]['why'] | null => {
-    const pkg = buildVoicePackage([{ kind: 'computed', text: f.text, fen: f.fen, altFen: f.altFen, squares: f.squares, claims: f.claims, lines: f.lines, proof: f.proof }], undefined, pickedSaid);
+    const pkg = buildVoicePackage([{ kind: 'computed', text: f.text, fen: f.fen, altFen: f.altFen, squares: f.squares, claims: ownClaims(f), lines: f.lines, proof: f.proof }], undefined, pickedSaid);
     if (pkg.kept.length > 0) return null;
     return pkg.dropped[0]?.said ? 'already-said' : 'refused';
   };
@@ -792,20 +870,24 @@ export function composeThought(
     if (!reg.steps.has(f.step)) { held.push({ fact: f, why: 'step-not-asked' }); continue; }
     // ALREADY SAID in this lesson, review or game: it never takes a step's
     // lead, so the next fact of the step can say something new.
-    if (memory && (f.claims.some((c) => memory.keys.has(claimKey(c))) || saidElsewhere(f, memory.alsoSaid))) { held.push({ fact: f, why: 'already-said' }); continue; }
+    if (memory && ownClaims(f).some((c) => memory.keys.has(claimKey(c)))) { held.push({ fact: f, why: 'already-said' }); continue; }
+    // Held because another line on this move owns the fact's IDEA (not its
+    // claim): named apart from already-said so the two causes count apart.
+    if (memory && saidElsewhere(f, memory.alsoSaid)) { held.push({ fact: f, why: 'idea-owned-by-line' }); continue; }
     // ONE IDEA IS SAID ONCE, by the computer that leads it: "keeps their bishop
     // off g4" and "takes the g4 square away from their bishop" are one idea.
     // ON REVIEW, TWO FINDINGS OF ONE COMPUTER ARE ONE IDEA ONLY WHEN THEIR
     // CLAIMS MATCH (David 2026-12-09: computed and not said is open; Review is
     // the deep dive): two tries share squares and still say different things.
     // Learn keeps its one reason a move.
-    if (picked.some((p) => p.step === f.step && sameIdea(p, f) && (surface !== 'review' || claimsMatchWithin(p, f)))) { held.push({ fact: f, why: 'same-idea' }); continue; }
+    if (picked.some((p) => p.step === f.step && sameIdea(p, f) && (surface !== 'review' || (claimsMatchWithin(p, f) && !addsSquare(p, f))))) { held.push({ fact: f, why: 'same-idea' }); continue; }
     // THE RECORD PROVES IT: a skill the student holds (green) is not taught
     // again — unless it is a danger now, or a consequence the board hides
     // (one rule with Learn's threat voice: green and hidden still speaks).
     // THE ONE SHORTENER (`recordShortening`): the fact's skill, else its
     // kind's layer. Silent is held; a danger or a hidden consequence still
     // says its short form; short says the point alone.
+    if (process.env.DANYA_IDEA_DEBUG && !(f.idea in IDEA_SKILL)) console.log('IDEALESS', f.computer, f.source, String(f.idea), f.kind, f.text.slice(0, 80));
     const level = record ? shortenLevel(record.levels, IDEA_SKILL[f.idea][f.seat] ?? f.skill ?? null, f.kind) : null;
     const keepsPoint = f.step === 'danger' || factDepth(f) === 'hidden';
     if (level === 'silent' && !keepsPoint) { held.push({ fact: f, why: 'record-green' }); continue; }
@@ -822,7 +904,7 @@ export function composeThought(
       // at the grain of one move's own job: a fact on the squares a picked fact
       // of this step names is that claim in other words.
       const oneOf = picked.some((p) => p.step === f.step && (factDepth(p) === 'hidden') === (depth === 'hidden')
-        && sameClaim({ sq: p.squares, family: null }, { sq: f.squares, family: null }, 'one-move') && (surface !== 'review' || claimsMatchWithin(p, f)));
+        && sameClaim({ sq: p.squares, family: null }, { sq: f.squares, family: null }, 'one-move') && (surface !== 'review' || (claimsMatchWithin(p, f) && !addsSquare(p, f))));
       if (oneOf) { held.push({ fact: f, why: 'same-idea' }); continue; }
       const job = !isCost(f);
       const jobs = picked.filter((p) => p.step === f.step && !isCost(p));
@@ -964,11 +1046,17 @@ export function composeThought(
     // THE FULL NAME ONCE (voice rule 3): a description that names only squares
     // this thought has already said twice adds nothing a student can look at —
     // a third "g8" in one turn is the robotic line, not a new fact.
-    if (!isStaked(f.stakes) && f.squares.length > 0 && f.squares.every((sq) => (named.get(sq) ?? 0) >= 2)) {
+    // A habit says what to do about the squares, not what stands there; and
+    // Review is the deep dive (every job of the move, its verdict and its
+    // reason), where a square named by several findings is several findings
+    // (danya b3, the computed-not-said list: habits, "your king on g1 is the
+    // problem", "Bb3 is about as good as Bd3" were each held for naming
+    // squares already named). The rule holds on the lesson and chat.
+    if (surface !== 'review' && f.kind !== 'method' && !isStaked(f.stakes) && f.squares.length > 0 && f.squares.every((sq) => (named.get(sq) ?? 0) >= 2)) {
       held.push({ fact: f, why: 'already-said' });
       continue;
     }
-    const pkg = buildVoicePackage([{ kind: 'computed', text: f.text, fen: f.fen, altFen: f.altFen, squares: f.squares, claims: f.claims, lines: f.lines, proof: f.proof }], undefined, said);
+    const pkg = buildVoicePackage([{ kind: 'computed', text: f.text, fen: f.fen, altFen: f.altFen, squares: f.squares, claims: ownClaims(f), lines: f.lines, proof: f.proof }], undefined, said);
     if (pkg.kept.length === 0) {
       held.push({ fact: f, why: pkg.dropped[0]?.said ? 'already-said' : 'refused' });
       continue;

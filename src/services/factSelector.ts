@@ -56,7 +56,7 @@ export type QuietReason = 'subsumed' | 'below-bar' | 'said-already' | 'importanc
    *  flux, or anything beside a mate but the mate. */
   | 'in-flux' | 'beside-mate'
   /** Not his voice (`hisVoice.ts`): a noise computer's line, held. */
-  | 'not-his-voice';
+  | 'not-his-idea';
 
 export interface QuietFact {
   text: string;

@@ -43,27 +43,31 @@
 // What the student ASKED — a chat question, a tapped read — is answered in
 // full and does not read this table.
 
-/** The computers whose lines are not his voice, each with why. */
-export const NOT_HIS_VOICE: Readonly<Record<string, string>> = {
-  // The engine's top move for them with no reason — "keep an eye on X, their
-  // strongest try". He says what they WANT and why, never the bare move.
-  buildOpponentIntent: 'the engine top move with no reason',
-  // "The plan from here: bring your other knight and both bishops into the
-  // game" on every move. A CONCRETE plan with its moves and target ("your plan
-  // is to kick their knight off e3: d5, then d4") is his, and speaks.
-  boardPlanFacts: 'a generic plan said on every move',
-  // NOT the picture's plan line ("So the quiet …O-O instead", "So first …d5"):
-  // on the hand-labelled gold set (data/danya-gold, 2026-12-06) it carried his
-  // idea in 3 of the 9 notes it was read on — above every computer's average
-  // — so it speaks. The ledger it rides with is held by Learn's shape table.
-  // Where a piece came from: history, not why.
-  itineraryAt: 'where a piece came from',
-};
+// 🔴 ONLY HIS IDEAS ARE SPOKEN (David 2026-12-09 22:48: "I only want Danya's
+// ideas spoken. The other facts/computers are only there to help compute what
+// he would say") — this REPLACES the noise table that stood here
+// (`NOT_HIS_VOICE`: three computers held, everything else spoken) and its
+// exemptions (the opening's name, the danger step), deleted rather than
+// annotated: a fact speaks only when its computer and claim shape are one of
+// his built ideas (`danyaIdeas.isHisIdea`, the one table built from the fire
+// rows). Every door reads this one function — the composer's lessons and
+// Review's thought, Review's own lines and the live reads (`coachDecider`) and
+// Learn's turn (`learnTurnDoor`) — so a new narrating surface is gated by
+// default. What the student ASKED (a chat question, a tapped read) is answered
+// in full and does not read it (David 22:50); the Openings tab keeps its own
+// narration (22:52) and never reaches these doors.
+import { isHisIdeaText } from './danyaIdeas';
 
-/** Does this fact speak in his voice? The opening's NAME always does ("Plz
- *  keep naming the opening"), and so does what is attacked on the board right
- *  now (the danger step). */
-export function inHisVoice(f: { computer: string; step?: string }): boolean {
-  if (f.step === 'name' || f.step === 'danger') return true;
-  return !(f.computer in NOT_HIS_VOICE);
+/** The composed thought, handed on as one line (Review's `moveThoughtFacts`
+ *  facet), was gated fact by fact before it was composed. */
+const ALREADY_GATED = new Set<string>(['moveThoughtFacts']);
+
+/** Is this one of his ideas, and so spoken? */
+export function inHisVoice(f: { computer: string; text: string }): boolean {
+  // HIS IDEA IS ITS CLAIM SHAPE, WHICHEVER COMPUTER VOICES IT: two computers
+  // can word one idea (readTrade and tradeJudgement both say "trades pieces
+  // while you're ahead"); the say-once keeps one of them, and the gate must
+  // not then hold the survivor for not being the computer the row named
+  // (OE2pJpVVzYw#72, b3).
+  return ALREADY_GATED.has(f.computer) || isHisIdeaText(f.text);
 }

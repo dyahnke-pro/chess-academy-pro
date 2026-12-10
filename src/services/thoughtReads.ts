@@ -112,7 +112,12 @@ export function moveIdeaFact(make: (p: ThoughtParts) => CoachFact, w: MoveWords,
     key: `${m.kind}~${m.idea}~${m.weight}~${m.restates ? 1 : 0}~${sq.join(',')}~${m.tag ?? ''}`,
     // A TEMPO is a claim about the piece it hits, whoever says it: the count
     // that says that piece has to move is the same claim (composerSaysOnce).
-    claims: [`move:${from}${to}:${ideaClaim(m.idea, sq)}`, ...(m.idea === 'tempo' ? [ideaClaim('tempo', sq)] : []), ...(m.extraClaims ?? [])],
+    // A HABIT IS NOT THE MOVE'S IDEA (danya b3, the computed-not-said list:
+    // 81 habitMoments rows held "already said" because every squareless
+    // habit of one move carried the one claim `move:<uci>:plan:` — the clock
+    // line silenced the calm-threat line). A method fact with its own claim
+    // is known by that claim alone.
+    claims: [...(m.kind === 'method' && (m.extraClaims?.length ?? 0) > 0 ? [] : [`move:${from}${to}:${ideaClaim(m.idea, sq)}`]), ...(m.idea === 'tempo' ? [ideaClaim('tempo', sq)] : []), ...(m.extraClaims ?? [])],
     text: said, alsoText: m.alsoText ? closeSentence(m.alsoText) : undefined, squares: sq,
     stakes: null, thread: threadFor(m.kind, seat, m.squares),
     proof: squaresProof(said, [...new Set([to, ...m.squares])]) ?? NO_PROOF.description,
