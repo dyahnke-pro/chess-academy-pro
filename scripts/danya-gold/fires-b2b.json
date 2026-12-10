@@ -2596,5 +2596,38 @@
   "computer": "lineTactics",
   "claim": "If …Kd7, Bf5+ …Qe6 dxe6+ …Ke8 Bg6# is mate in 3.",
   "video": "MMELgpZ4CeQ"
+ },
+ {
+  "id": "Nd2NeAbF3k8#29",
+  "round": "r6",
+  "idea": "Nf3 is rejected: we defend the e5 pawn instead.",
+  "fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+  "san": "Nf3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Nf3 is playable, a little below Be3, and the game stays about level.",
+  "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#33",
+  "round": "r6",
+  "idea": "Be3 is the only viable defensive approach.",
+  "fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+  "san": "Be3",
+  "student": "w",
+  "computer": "picturePlan",
+  "claim": "So first Be3. On e3 the bishop guards your d-pawn",
+  "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#51",
+  "round": "r6",
+  "idea": "In this line Black usually castles and then plays f6.",
+  "fen": "r2qk2r/ppp1bppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP2B1PP/R2QK2R b KQkq - 3 10",
+  "san": "f6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…f6 is about as good as …O-O, and you stay a little better.",
+  "video": "Nd2NeAbF3k8"
  }
 ]
