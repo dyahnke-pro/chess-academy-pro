@@ -2211,5 +2211,27 @@
   "computer": "whyNotMove",
   "claim": "…d5 doesn't work: they play Bxd5 — they win a pawn.",
   "video": "KAH-POAsnyE"
+ },
+ {
+  "id": "KAH-POAsnyE#137",
+  "round": "r6",
+  "idea": "Says c6 is a very good move; it prepares d5 and stops Qd5.",
+  "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+  "san": "Qd5",
+  "student": "b",
+  "computer": "whyNotMove",
+  "claim": "Qd5 fails: you play cxd5 and they answer Bd3 — you win a queen.",
+  "video": "KAH-POAsnyE"
+ },
+ {
+  "id": "KAH-POAsnyE#138",
+  "round": "r6",
+  "idea": "Says attacking the knight with Qe2 is a really good idea.",
+  "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+  "san": "Qe2",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "Qe2 is the engine's own choice here, and they stay a little better.",
+  "video": "KAH-POAsnyE"
  }
 ]
