@@ -1,0 +1,4277 @@
+[
+ {
+  "id": "1671V8LrEwk#3",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "1671V8LrEwk#19",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "1671V8LrEwk#24",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "1671V8LrEwk#25",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "1671V8LrEwk#31",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "1671V8LrEwk#39",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "1671V8LrEwk#60",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "1671V8LrEwk#65",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "1671V8LrEwk#68",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "1671V8LrEwk#77",
+  "round": "r1",
+  "status": "OPEN (built: says something else)"
+ },
+ {
+  "id": "1671V8LrEwk#86",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "26ZXZEiudhA#4",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "26ZXZEiudhA#8",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "26ZXZEiudhA#9",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "26ZXZEiudhA#11",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "26ZXZEiudhA#15",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "26ZXZEiudhA#37",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "26ZXZEiudhA#43",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "26ZXZEiudhA#52",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "26ZXZEiudhA#53",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "26ZXZEiudhA#54",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "26ZXZEiudhA#68",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "26ZXZEiudhA#133",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "26ZXZEiudhA#145",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "26ZXZEiudhA#175",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "26ZXZEiudhA#180",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "26ZXZEiudhA#182",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "2Mys0GRUgM4#7",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "2Mys0GRUgM4#43",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "2Mys0GRUgM4#49",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "2Mys0GRUgM4#56",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "2Mys0GRUgM4#57",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "2Mys0GRUgM4#61",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "2Mys0GRUgM4#67",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "2Mys0GRUgM4#68",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "2Mys0GRUgM4#88",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "2Mys0GRUgM4#89",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "2Mys0GRUgM4#93",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "2Mys0GRUgM4#109",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "2Mys0GRUgM4#116",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "475QvJRimkI#32",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "475QvJRimkI#61",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "475QvJRimkI#73",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "475QvJRimkI#75",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "475QvJRimkI#79",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "475QvJRimkI#107",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "475QvJRimkI#110",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "475QvJRimkI#112",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "475QvJRimkI#118",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "475QvJRimkI#127",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "475QvJRimkI#130",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "475QvJRimkI#143",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "475QvJRimkI#147",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "475QvJRimkI#148",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "475QvJRimkI#169",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "475QvJRimkI#173",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "475QvJRimkI#185",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "475QvJRimkI#190",
+  "round": "r1",
+  "status": "OPEN (built: says something else)"
+ },
+ {
+  "id": "475QvJRimkI#191",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "475QvJRimkI#200",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "475QvJRimkI#203",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "475QvJRimkI#221",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "475QvJRimkI#250",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "475QvJRimkI#261",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "6si_sctYAS0#11",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "6si_sctYAS0#32",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "6si_sctYAS0#33",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "6si_sctYAS0#79",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "6si_sctYAS0#100",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "6si_sctYAS0#109",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "6si_sctYAS0#116",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "6si_sctYAS0#128",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "6si_sctYAS0#130",
+  "round": "r1",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "6si_sctYAS0#138",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "6si_sctYAS0#154",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "8O4UG9NtUoM#8",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "8O4UG9NtUoM#18",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "8O4UG9NtUoM#23",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "8O4UG9NtUoM#24",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "8O4UG9NtUoM#33",
+  "round": "r2",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "8O4UG9NtUoM#46",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "8O4UG9NtUoM#60",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "8O4UG9NtUoM#71",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "8O4UG9NtUoM#84",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "8O4UG9NtUoM#85",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "8O4UG9NtUoM#98",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "8O4UG9NtUoM#106",
+  "round": "r2",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "8O4UG9NtUoM#107",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "8O4UG9NtUoM#116",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "8O4UG9NtUoM#129",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "8O4UG9NtUoM#135",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "8O4UG9NtUoM#147",
+  "round": "r2",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "91lZ8sfu-XU#6",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#9",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#16",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#24",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "91lZ8sfu-XU#26",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#32",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#35",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#45",
+  "round": "r2",
+  "status": "OPEN (built: says something else)"
+ },
+ {
+  "id": "91lZ8sfu-XU#46",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#47",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#48",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#59",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#64",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#65",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#74",
+  "round": "r2",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "91lZ8sfu-XU#81",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "91lZ8sfu-XU#83",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#85",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#86",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "91lZ8sfu-XU#88",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#101",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "91lZ8sfu-XU#108",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#109",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#114",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#125",
+  "round": "r2",
+  "status": "OPEN (built: says something else)"
+ },
+ {
+  "id": "91lZ8sfu-XU#127",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#144",
+  "round": "r2",
+  "status": "OPEN (built: says something else)"
+ },
+ {
+  "id": "91lZ8sfu-XU#146",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "91lZ8sfu-XU#163",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#2",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#31",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "D7sbbap9lIc#38",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#47",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#50",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#55",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "D7sbbap9lIc#56",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#67",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#75",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#76",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#103",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "D7sbbap9lIc#104",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "D7sbbap9lIc#109",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#119",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#122",
+  "round": "r2",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "D7sbbap9lIc#127",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#130",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#131",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "D7sbbap9lIc#134",
+  "round": "r2",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "D7sbbap9lIc#136",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "D7sbbap9lIc#149",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#153",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "D7sbbap9lIc#158",
+  "round": "r2",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "D7sbbap9lIc#186",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#14",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#33",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "DqBi8Zt412s#50",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#54",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "DqBi8Zt412s#67",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#74",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "DqBi8Zt412s#81",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#88",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#92",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#96",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "DqBi8Zt412s#102",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#122",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#131",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#149",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#150",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#151",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "DqBi8Zt412s#153",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#158",
+  "round": "r2",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "DqBi8Zt412s#171",
+  "round": "r2",
+  "status": "OPEN (built: says something else)"
+ },
+ {
+  "id": "DqBi8Zt412s#180",
+  "round": "r2",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "DqBi8Zt412s#181",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "DqBi8Zt412s#185",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#197",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "DqBi8Zt412s#212",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Mre1JH64oWs#8",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Mre1JH64oWs#11",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Mre1JH64oWs#13",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Mre1JH64oWs#31",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Mre1JH64oWs#33",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Mre1JH64oWs#36",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Mre1JH64oWs#49",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Mre1JH64oWs#50",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Mre1JH64oWs#56",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Mre1JH64oWs#58",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Mre1JH64oWs#83",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Mre1JH64oWs#84",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Mre1JH64oWs#117",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#3",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#9",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#28",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#34",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#36",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#41",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#47",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#62",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#67",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#86",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#91",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#95",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#100",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#105",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#110",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#113",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#115",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "-FRuDd_oXz4#118",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#126",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#132",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "-FRuDd_oXz4#134",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#141",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#146",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "-FRuDd_oXz4#147",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#154",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "-FRuDd_oXz4#160",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "-FRuDd_oXz4#165",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "-FRuDd_oXz4#187",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#255",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#258",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "-FRuDd_oXz4#259",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#266",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "-FRuDd_oXz4#267",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#273",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#281",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#291",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#299",
+  "round": "r3",
+  "status": "OPEN (built: says something else)"
+ },
+ {
+  "id": "-FRuDd_oXz4#335",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "-FRuDd_oXz4#361",
+  "round": "r3",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "-Y5bZoD6TM0#2",
+  "round": "r3",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "-Y5bZoD6TM0#255",
+  "round": "r3",
+  "status": "OPEN (built: says something else)"
+ },
+ {
+  "id": "-Y5bZoD6TM0#317",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "0ipLPOAN_m8#33",
+  "round": "r3",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "0ipLPOAN_m8#78",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "0ipLPOAN_m8#130",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "0ipLPOAN_m8#139",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "0ipLPOAN_m8#151",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "0ipLPOAN_m8#153",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "0ipLPOAN_m8#161",
+  "round": "r3",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "0ipLPOAN_m8#335",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "0ipLPOAN_m8#423",
+  "round": "r3",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "1AMYr01rkHE#27",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "1AMYr01rkHE#50",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "1AMYr01rkHE#51",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "1AMYr01rkHE#56",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "1AMYr01rkHE#230",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "1rcEbI44WqE#13",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "1rcEbI44WqE#94",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "25w0mYsx_Lk#3",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "25w0mYsx_Lk#4",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "25w0mYsx_Lk#14",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "25w0mYsx_Lk#21",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "25w0mYsx_Lk#28",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "25w0mYsx_Lk#31",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "25w0mYsx_Lk#42",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "25w0mYsx_Lk#44",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "25w0mYsx_Lk#47",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "25w0mYsx_Lk#50",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "25w0mYsx_Lk#63",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "25w0mYsx_Lk#65",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "25w0mYsx_Lk#70",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "25w0mYsx_Lk#74",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "25w0mYsx_Lk#84",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "25w0mYsx_Lk#91",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "25w0mYsx_Lk#94",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "25w0mYsx_Lk#100",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "25w0mYsx_Lk#110",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "25w0mYsx_Lk#155",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "358seoKegqA#5",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#14",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#21",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#27",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "358seoKegqA#44",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#55",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "358seoKegqA#58",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "358seoKegqA#67",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#70",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "358seoKegqA#82",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "358seoKegqA#83",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#98",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "358seoKegqA#100",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#110",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#111",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#116",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#118",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#119",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#123",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "358seoKegqA#124",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "358seoKegqA#128",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#131",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "358seoKegqA#136",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "358seoKegqA#137",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "358seoKegqA#141",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "358seoKegqA#145",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#148",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#155",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#171",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#179",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "358seoKegqA#187",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#188",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#189",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#195",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "358seoKegqA#198",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#203",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#222",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#226",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#247",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "358seoKegqA#287",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "358seoKegqA#309",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "358seoKegqA#313",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "358seoKegqA#321",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "358seoKegqA#327",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#12",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#25",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#27",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#28",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#32",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3XUh57mV8a8#33",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#34",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#37",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#45",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#49",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#55",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#64",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#71",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#74",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3XUh57mV8a8#82",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "3XUh57mV8a8#83",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#93",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3XUh57mV8a8#97",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3XUh57mV8a8#103",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#106",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "3XUh57mV8a8#111",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#113",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3XUh57mV8a8#142",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3XUh57mV8a8#147",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#150",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#151",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#163",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#171",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#179",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "3XUh57mV8a8#187",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3XUh57mV8a8#188",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "3nyxVHwDCTY#4",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "3nyxVHwDCTY#19",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3nyxVHwDCTY#26",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#46",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3nyxVHwDCTY#64",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#74",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#76",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#80",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#83",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#85",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3nyxVHwDCTY#94",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3nyxVHwDCTY#96",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#98",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#146",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#167",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#193",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#204",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "3nyxVHwDCTY#206",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#225",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#227",
+  "round": "r4",
+  "status": "OPEN (built: says something else)"
+ },
+ {
+  "id": "3nyxVHwDCTY#230",
+  "round": "r4",
+  "status": "OPEN (built: says something else)"
+ },
+ {
+  "id": "3nyxVHwDCTY#233",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#237",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3nyxVHwDCTY#241",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#243",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#252",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "3nyxVHwDCTY#269",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3nyxVHwDCTY#301",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3nyxVHwDCTY#313",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#324",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "3nyxVHwDCTY#345",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#358",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#364",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3nyxVHwDCTY#370",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#371",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#372",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#375",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#377",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#409",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3nyxVHwDCTY#430",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3nyxVHwDCTY#435",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "3nyxVHwDCTY#453",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "3nyxVHwDCTY#464",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "3nyxVHwDCTY#472",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#8",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "AtNlFBWBWPw#26",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#27",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "AtNlFBWBWPw#32",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#38",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "AtNlFBWBWPw#42",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "AtNlFBWBWPw#49",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#50",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "AtNlFBWBWPw#58",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "AtNlFBWBWPw#67",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#70",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#79",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "AtNlFBWBWPw#85",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "AtNlFBWBWPw#86",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "AtNlFBWBWPw#88",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "AtNlFBWBWPw#98",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "AtNlFBWBWPw#103",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#107",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#115",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "AtNlFBWBWPw#121",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#122",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#132",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#136",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#158",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "AtNlFBWBWPw#159",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "AtNlFBWBWPw#163",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#167",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "AtNlFBWBWPw#172",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#176",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#179",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#182",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#190",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#196",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#200",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#212",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "AtNlFBWBWPw#215",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#222",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#231",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "AtNlFBWBWPw#233",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "AtNlFBWBWPw#246",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "AtNlFBWBWPw#256",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "AtNlFBWBWPw#262",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "AtNlFBWBWPw#267",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "AtNlFBWBWPw#275",
+  "round": "r4",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#1",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#4",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#8",
+  "round": "r5",
+  "status": "OPEN (built: says something else)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#18",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#20",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#26",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#27",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#28",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#31",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#33",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#34",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#41",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#63",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#64",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#68",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#73",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#77",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#85",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#86",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#92",
+  "round": "r5",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#93",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#107",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#110",
+  "round": "r5",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#117",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#145",
+  "round": "r5",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#153",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#154",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#155",
+  "round": "r5",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#161",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#162",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#163",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#164",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#165",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#172",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#177",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#205",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#209",
+  "round": "r5",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#214",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#223",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#234",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#238",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#256",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#264",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#265",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#291",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Dj_hLEdDpAg#296",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "HvrXmUORIcQ#11",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "HvrXmUORIcQ#17",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#18",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#19",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#28",
+  "round": "r5",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "HvrXmUORIcQ#34",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#39",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#52",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#56",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#59",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#65",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#71",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#75",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#76",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#81",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#82",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#83",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#86",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#88",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#102",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#106",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#110",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#120",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#126",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#129",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#131",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "HvrXmUORIcQ#133",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#140",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "HvrXmUORIcQ#149",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "HvrXmUORIcQ#158",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#13",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#14",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#24",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#25",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#28",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#33",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#40",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#45",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#47",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#51",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#52",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#62",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#86",
+  "round": "r5",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "INCkZzSMk98#88",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#94",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#118",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#122",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#125",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#127",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#135",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#142",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "INCkZzSMk98#148",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#152",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "INCkZzSMk98#153",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "INCkZzSMk98#154",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "INCkZzSMk98#160",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#161",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#163",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#167",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#175",
+  "round": "r5",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "INCkZzSMk98#176",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#181",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#187",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#196",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#201",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#202",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#204",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#208",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#215",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#221",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "INCkZzSMk98#222",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#228",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#230",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#231",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "INCkZzSMk98#234",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "INCkZzSMk98#264",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#265",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "INCkZzSMk98#268",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#271",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#277",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#278",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "INCkZzSMk98#289",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#10",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#14",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#23",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#29",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#31",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "J4WzTSR3hmo#34",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#35",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "J4WzTSR3hmo#38",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#41",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "J4WzTSR3hmo#42",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#44",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#46",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#48",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "J4WzTSR3hmo#51",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#59",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#62",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "J4WzTSR3hmo#65",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#79",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#82",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#84",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#90",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#92",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#93",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#103",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#112",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#115",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "J4WzTSR3hmo#116",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "J4WzTSR3hmo#117",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "J4WzTSR3hmo#124",
+  "round": "r5",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "J4WzTSR3hmo#129",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "J4WzTSR3hmo#138",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KAH-POAsnyE#13",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "KAH-POAsnyE#29",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KAH-POAsnyE#31",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KAH-POAsnyE#35",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KAH-POAsnyE#43",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KAH-POAsnyE#44",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KAH-POAsnyE#45",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KAH-POAsnyE#48",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KAH-POAsnyE#53",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KAH-POAsnyE#78",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KAH-POAsnyE#79",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KAH-POAsnyE#82",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KAH-POAsnyE#83",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KAH-POAsnyE#89",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KAH-POAsnyE#95",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "KAH-POAsnyE#106",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KAH-POAsnyE#108",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KAH-POAsnyE#109",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "KAH-POAsnyE#130",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KAH-POAsnyE#133",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KAH-POAsnyE#137",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KAH-POAsnyE#138",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KAH-POAsnyE#147",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KAH-POAsnyE#149",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KAH-POAsnyE#150",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KAH-POAsnyE#157",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KAH-POAsnyE#164",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KAH-POAsnyE#183",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#18",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#19",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#20",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#24",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#27",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#35",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#42",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#66",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#89",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#90",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#99",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#101",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#118",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#123",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#135",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#136",
+  "round": "r6",
+  "status": "OPEN (built: not yet checked spoken on its board)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#137",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#138",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#149",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#160",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#161",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#183",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#189",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#193",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#194",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#195",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#196",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#214",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#219",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#227",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#4",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#19",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#21",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#33",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#38",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#62",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#76",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#95",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#121",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#122",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#129",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#133",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#135",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#139",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#143",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#155",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#177",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#29",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#36",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#39",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#41",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#46",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#51",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#54",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#56",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#60",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#86",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#102",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#112",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#116",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#128",
+  "round": "r6",
+  "status": "OPEN (built: not yet checked spoken on its board)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#137",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#140",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#145",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#150",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#151",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#157",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#164",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#165",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#167",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#168",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#169",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#171",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#173",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#179",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#189",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#190",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#201",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#222",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#228",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#229",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#256",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#258",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#277",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "MMELgpZ4CeQ#278",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#5",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#26",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#29",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#33",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#51",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#53",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#70",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#78",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#81",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#94",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#95",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#98",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#120",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#121",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#124",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#127",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#131",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#133",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#138",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#139",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#148",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#152",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#163",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#164",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#171",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#179",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#180",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#194",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#201",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#210",
+  "round": "r6",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#211",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#213",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#230",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#232",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#236",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#245",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "Nd2NeAbF3k8#247",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OE2pJpVVzYw#8",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OE2pJpVVzYw#15",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OE2pJpVVzYw#25",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OE2pJpVVzYw#30",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OE2pJpVVzYw#32",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OE2pJpVVzYw#46",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OE2pJpVVzYw#47",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OE2pJpVVzYw#49",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OE2pJpVVzYw#54",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OE2pJpVVzYw#55",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OE2pJpVVzYw#65",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OE2pJpVVzYw#67",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OE2pJpVVzYw#72",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OE2pJpVVzYw#75",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OE2pJpVVzYw#95",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OE2pJpVVzYw#98",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OE2pJpVVzYw#102",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OE2pJpVVzYw#106",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OE2pJpVVzYw#112",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OE2pJpVVzYw#114",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OE2pJpVVzYw#136",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OE2pJpVVzYw#145",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OE2pJpVVzYw#160",
+  "round": "r7",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "OE2pJpVVzYw#161",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OE2pJpVVzYw#185",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#22",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OMpuTbOzyoc#25",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#27",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#32",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#36",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OMpuTbOzyoc#45",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#46",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#64",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OMpuTbOzyoc#85",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OMpuTbOzyoc#89",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#90",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#91",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#93",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#109",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OMpuTbOzyoc#127",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#141",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OMpuTbOzyoc#149",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#152",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#158",
+  "round": "r7",
+  "status": "OPEN (built: says something else)"
+ },
+ {
+  "id": "OMpuTbOzyoc#159",
+  "round": "r7",
+  "status": "OPEN (built: says something else)"
+ },
+ {
+  "id": "OMpuTbOzyoc#162",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#166",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#170",
+  "round": "r7",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "OMpuTbOzyoc#171",
+  "round": "r7",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "OMpuTbOzyoc#209",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#236",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#239",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OMpuTbOzyoc#246",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OMpuTbOzyoc#248",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#250",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OMpuTbOzyoc#253",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#254",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#258",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#265",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "OMpuTbOzyoc#270",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#278",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#292",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#298",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#301",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#305",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#311",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#312",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#314",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "OMpuTbOzyoc#316",
+  "round": "r7",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "QJ3YfBMrVls#1",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QJ3YfBMrVls#12",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QJ3YfBMrVls#24",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QJ3YfBMrVls#28",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QJ3YfBMrVls#29",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QJ3YfBMrVls#35",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QJ3YfBMrVls#40",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QJ3YfBMrVls#51",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QJ3YfBMrVls#64",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QJ3YfBMrVls#65",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QJ3YfBMrVls#66",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QJ3YfBMrVls#76",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QJ3YfBMrVls#105",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QJ3YfBMrVls#106",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QJ3YfBMrVls#115",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QJ3YfBMrVls#123",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QJ3YfBMrVls#126",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QJ3YfBMrVls#127",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QJ3YfBMrVls#139",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QJ3YfBMrVls#156",
+  "round": "r7",
+  "status": "OPEN (built: says something else)"
+ },
+ {
+  "id": "QVw89_6fh2Y#8",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#14",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#31",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QVw89_6fh2Y#33",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#36",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#39",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#51",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QVw89_6fh2Y#53",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#61",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QVw89_6fh2Y#66",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#68",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#74",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#77",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#80",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#90",
+  "round": "r7",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "QVw89_6fh2Y#95",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#113",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QVw89_6fh2Y#126",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#147",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QVw89_6fh2Y#171",
+  "round": "r7",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "QVw89_6fh2Y#182",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#183",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QVw89_6fh2Y#188",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QVw89_6fh2Y#208",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QVw89_6fh2Y#211",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#216",
+  "round": "r7",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "QVw89_6fh2Y#224",
+  "round": "r7",
+  "status": "OPEN (built: says only part)"
+ },
+ {
+  "id": "QVw89_6fh2Y#227",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#231",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QVw89_6fh2Y#234",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QVw89_6fh2Y#240",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QVw89_6fh2Y#241",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)"
+ },
+ {
+  "id": "QVw89_6fh2Y#257",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ },
+ {
+  "id": "QVw89_6fh2Y#259",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)"
+ }
+]
