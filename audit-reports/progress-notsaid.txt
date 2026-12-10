@@ -1,3 +1,6 @@
 00:50 started held-reason dump of the 256 (267 rows) on the real walk, raw firing, head bb1c0b7c
 01:10 restarted the dump: the first pass ran rows on their gold board only, so 14 of 18 came back not-fired. It now also tries the game move the row's readFen belongs to.
 01:47 sample 11/57 done (all OE2p r7): KEPT 5 (fixed by the head since the cloud check), not-fired on any board 3, fired but never reached the review composer 2, already-said 1
+01:54 thought filter fixed (dedupe by claim, played-line theory) da8cbf38; sample dump re-running on it
+02:14 #161/#95-pawnBreak still not reaching the composer after the filter fix; harness now attributes each thought to its own move's board (b4d?), r6+ runs on it
+02:24 17/57: KEPT 6, already-said 5, not-fired 3, not-in-composer 3; split the idea-owned hold out of already-said
