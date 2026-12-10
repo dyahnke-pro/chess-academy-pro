@@ -1937,5 +1937,82 @@
   "claim": "(not built)",
   "status": "excluded",
   "why": "Refuted by the engine at depth 18 on r3k2r/pp3ppp/2q1p3/3pPn1b/2pP4/bPP1BN1P/P2N1PP1/1R1Q1RK1 b: …a6 is -31 (White's view) after bxc4 dxc4 Rxb7, against -160 for …Bg6 or …b5 — it gives up 1.3 pawns, so 'would not have been bad' is false."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#291",
+  "idea": "After c4, White has wasted a move, so capturing on a4 is preferred over the automatic a6.",
+  "fen": "r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 b kq - 3 9",
+  "san": "a6",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…a6 is a mistake: it costs about a pawn and a half.",
+  "note": "Board-none queue (why-not-move): read on its pair r3kb1r/pp2nppp/2q1p3/2ppP3/3P2b1/2P1BN2/PP3PPP/RN1Q1RK1 b kq - 3 9 / a6."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#34",
+  "idea": "White's h5 is not dangerous.",
+  "fen": "rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 10",
+  "san": "c5",
+  "student": "b",
+  "computer": "moveOrder",
+  "claim": "They get the order right: g4 before h5, because h5 at once would walk into your …cxd4, and the pawn on d4 would simply drop.",
+  "note": "Board-none queue (threat-answered): read on its pair rnbqr1k1/ppp2pbp/4pnp1/3pN3/2PP1P1P/2N1P3/PP2B1P1/R1BQ1RK1 b - - 0 10 / c5."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#52",
+  "idea": "He calls b6 a bad move.",
+  "fen": "rnbqr1k1/pp3pb1/4pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 b - - 0 14",
+  "san": "b6",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…b6 is a mild inaccuracy, about a pawn worse than the best.",
+  "note": "Board-none queue (why-not-move): read on its pair rnbqr1k1/pp3pb1/4pnp1/4N3/2BP1P2/2N5/PP4P1/R1BQ1RK1 b - - 0 14 / b6."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#56",
+  "idea": "To prepare b6, the knight on c6 needs a defender.",
+  "fen": "r1bqr1k1/pp3pb1/2n1pnp1/4N3/2BP1P2/8/PP2N1P1/R1BQ1RK1 b - - 2 15",
+  "san": "b6",
+  "student": "b",
+  "computer": "allowedClause",
+  "claim": "It lets them play Nxc6, winning a knight.",
+  "note": "Board-none queue (plan): read on its pair r1bqr1k1/pp3pb1/2n1pnp1/4N3/2BP1P2/8/PP2N1P1/R1BQ1RK1 b - - 2 15 / b6."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#65",
+  "idea": "The knight goes to b4 first, to move the queen away, and then b6 comes.",
+  "fen": "r1b1r1k1/pp3pb1/2nqpnp1/4N3/2BP1P2/3Q4/PP2N1P1/R1B2RK1 b - - 4 16",
+  "san": "Nb4",
+  "student": "b",
+  "computer": "moveThreat",
+  "claim": "It also threatens to win a queen for a knight: you play Nxd3 and they answer Bxd3.",
+  "note": "Board-none queue (plan): read on its pair r1b1r1k1/pp3pb1/2nqpnp1/4N3/2BP1P2/3Q4/PP2N1P1/R1B2RK1 b - - 4 16 / Nb4."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#71",
+  "idea": "Nb4 comes first so that b6 can follow.",
+  "fen": "r1b1r1k1/pp3pb1/2nqpnp1/4N3/2BP1P2/3Q4/PP2N1P1/R1B2RK1 b - - 4 16",
+  "san": "b6",
+  "student": "b",
+  "computer": "squareReads",
+  "claim": "b6 takes the pawn guard away from your knight on c6, where they already hit it.",
+  "note": "Board-none queue (plan): read on its pair r1b1r1k1/pp3pb1/2nqpnp1/4N3/2BP1P2/3Q4/PP2N1P1/R1B2RK1 b - - 4 16 / b6."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#76",
+  "idea": "Do not play b6 automatically.",
+  "fen": "r1b1r1k1/pp3pb1/3qpnp1/4N3/1nBP1P2/5Q2/PP2N1P1/R1B2RK1 b - - 6 17",
+  "san": "b6",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…b6 is where the game turned: the game was level, and now you are losing.",
+  "note": "Board-none queue (decision-weight): read on its pair r1b1r1k1/pp3pb1/3qpnp1/4N3/1nBP1P2/5Q2/PP2N1P1/R1B2RK1 b - - 6 17 / b6."
  }
 ]
