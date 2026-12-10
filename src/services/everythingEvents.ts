@@ -49,7 +49,7 @@ export interface EverythingAt {
 }
 
 /** Which deciding place reported. */
-export type EverythingDoor = 'moment' | 'learn-turn' | 'composer' | 'review-walk' | 'voice-owner';
+export type EverythingDoor = 'moment' | 'learn-turn' | 'composer' | 'review-walk' | 'voice-owner' | 'facet';
 
 export interface EverythingRow {
   /** The surface that asked (Learn, Review, a lesson, chat, a live board…). */

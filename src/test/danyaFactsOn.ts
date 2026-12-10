@@ -309,6 +309,13 @@ function walk(start: string, sans: readonly string[], student: 'w' | 'b'): Map<s
   };
   const off = onEverything((row) => {
     if (row.door === 'composer' && row.surface === 'review') { take(pending, row.lines); return; }
+    if (row.door === 'facet') {
+      // A facet the facet layer held (a say-once memory, a plan rule): held
+      // on its own move with the layer's reason.
+      const k = row.at ? key(row.at.fen) : null;
+      if (k && afters.has(k)) { const here = byBoard.get(k) ?? { said: [], held: [] }; take(here, row.lines); byBoard.set(k, here); }
+      return;
+    }
     if (row.door !== 'moment') return;
     const at = row.lines.map((l) => (l.fen ? key(l.fen) : null)).find((k) => k !== null && afters.has(k));
     if (!at) return;

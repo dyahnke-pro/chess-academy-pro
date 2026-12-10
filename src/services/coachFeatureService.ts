@@ -2961,12 +2961,18 @@ function* reviewSegmentSteps(
       // your …", "stand a knight's jump apart" — the second time on a new board
       // is the same lesson again. The verdict lanes (quality, tactic, threat,
       // the principle and its method) are per-move facts and stay.
+      // EVERY DROP IN THE FACET LAYER IS A HELD ROW WITH ITS REASON: a facet
+      // a say-once memory or a plan rule takes out never vanishes silently
+      // (the game-long ledgers did, and hid the built-but-not-said cause).
+      const heldFacet = (raw: ReviewFacet, why: string): void => {
+        emitEverything({ surface: 'review', door: 'facet', at: { fen: fenPair.fenAfter, ply: m.ply, san: m.san }, lines: [{ computer: raw.computer, kind: raw.tag, text: raw.text, said: false, claims: raw.claims, why: `facet:${why}`, fen: fenPair.fenAfter }] });
+      };
       const keep = (raw: ReviewFacet, commit?: () => void, key: ReviewFacet = raw): void => {
         const formula = FORMULA_ONCE.has(raw.tag) ? reasonFormula(raw.text) : null;
         // Only within the last few moves (README rule 3): a formula last said
         // further back is a new board's finding and speaks (OE2p#95: a second
         // pawn break, held for the whole game behind the first).
-        if (formula && formulasSaid.has(formula) && m.ply - (formulaLastSaid.get(formula) ?? -Infinity) <= THOUGHT_SAY_ONCE_PLIES) return;
+        if (formula && formulasSaid.has(formula) && m.ply - (formulaLastSaid.get(formula) ?? -Infinity) <= THOUGHT_SAY_ONCE_PLIES) { heldFacet(raw, 'formula-once'); return; }
         keptRaw.push(raw);
         keptKey.push(key);
         if (commit || formula) commitByRaw.set(raw, () => { commit?.(); if (formula) { formulasSaid.add(formula); formulaLastSaid.set(formula, m.ply); } });
@@ -3038,7 +3044,7 @@ function* reviewSegmentSteps(
           const owner0 = f0.tag === 'your-habit' ? 'your' : f0.tag === 'their-habit' ? 'their' : null;
           if (owner0 && f0.identity === `${owner0}-habit:loose`) {
             const owner = owner0;
-            if (looseCount(owner) >= 2) continue;
+            if (looseCount(owner) >= 2) { heldFacet(f0, 'loose-habit-twice'); continue; }
             keep(f0, () => { looseSaid.add(`${owner}#1`); looseSaid.add(`${owner}#2`); });
             continue;
           }
@@ -3053,7 +3059,7 @@ function* reviewSegmentSteps(
             // is offensive), whoever moved.
             const owner: 'your' | 'their' = f0.tag === 'count' || moverColor === playerColor ? 'their' : 'your';
             const n = looseCount(owner);
-            if (n >= 2) continue;
+            if (n >= 2) { heldFacet(f0, 'habit-twice'); continue; }
             // A move the grader called sound is never a habit's evidence
             // (`soundPlies`, the habit computer's own rule): a piece left
             // loose by a sacrifice that holds is a fact, not a habit — it is
@@ -3073,9 +3079,9 @@ function* reviewSegmentSteps(
           }
         }
         // A refuted alternative is said once per game (identity `refuted:<move>`).
-        { const id = f.identity; if (id?.startsWith('refuted:') && (refutedSaid.has(id) || !claim(id))) continue; }
+        { const id = f.identity; if (id?.startsWith('refuted:') && (refutedSaid.has(id) || !claim(id))) { heldFacet(f0, 'refuted-once'); continue; } }
         // `once:` — a batch-1 fact said once per game (the opening this board is).
-        { const id = f.identity; if ((id?.startsWith('hint:') || id?.startsWith('once:')) && (hintsSaid.has(id) || !claim(id))) continue; }
+        { const id = f.identity; if ((id?.startsWith('hint:') || id?.startsWith('once:')) && (hintsSaid.has(id) || !claim(id))) { heldFacet(f0, 'hint-once'); continue; } }
         // Positional VERDICT — atom-diffed. Speak the verdict WORD when it
         // changes, and only the REASONS not yet stated, so a growing edge adds
         // the new asset instead of re-reciting the pile every ply.
@@ -3085,7 +3091,7 @@ function* reviewSegmentSteps(
           const reasons = f.verdict.reasons.map((r) => r.trim()).filter(Boolean);
           const freshReasons = reasons.filter((r) => !verdictReasonsSeen.has(r.toLowerCase()) && !claimedThisPly.has(`verdict-reason:${r.toLowerCase()}`));
           const wordChanged = word.toLowerCase() !== (verdictWordThisPly ?? lastVerdict(story.current()));
-          if (!wordChanged && freshReasons.length === 0) continue; // nothing new
+          if (!wordChanged && freshReasons.length === 0) { heldFacet(f0, 'verdict-nothing-new'); continue; } // nothing new
           freshReasons.forEach((r) => claimedThisPly.add(`verdict-reason:${r.toLowerCase()}`));
           verdictWordThisPly = word.toLowerCase();
           keep(reworded(f, positionalVerdictLine(word, freshReasons)), () => {
@@ -3102,7 +3108,7 @@ function* reviewSegmentSteps(
           // A SIDE, above).
           const followed = { key: threadKey(f.seat === 'opponent' ? 'opponent' : 'student', PLAN_GOAL.arc), kind: 'stated' as const };
           if (role === 'plan-thread:plan') {
-            if (planLineHeld) continue;
+            if (planLineHeld) { heldFacet(f0, 'plan-line-held'); continue; }
             keep(f, () => {
               adoptPlanThread();
               story.commitThreads(m.ply, [followed]);
@@ -3124,14 +3130,14 @@ function* reviewSegmentSteps(
         // The RACE — once, then only when the verdict FLIPS (the race thread).
         if (f.tag === 'plan-race') {
           const verdict = /they get there first|they got there first|they would get there first/i.test(f.text) ? 'them' : 'you';
-          if (threadVariant(story.current(), RACE_THREAD) === verdict || !claim(`race:${verdict}`)) continue;
+          if (threadVariant(story.current(), RACE_THREAD) === verdict || !claim(`race:${verdict}`)) { heldFacet(f0, 'race-once'); continue; }
           keep(f, () => { story.commitThreads(m.ply, [{ key: RACE_THREAD, kind: 'stated', variant: verdict }]); });
           continue;
         }
         // STANDING teaching read (live tactic / undefended piece / count /
         // royal-fork target / rook-on-7th) — taught ONCE per game by signature.
         if (conversionFacets.has(f)) {
-          if (convertTaughtAt() !== null || !claim('convert')) continue;
+          if (convertTaughtAt() !== null || !claim('convert')) { heldFacet(f0, 'convert-once'); continue; }
           keep(f, () => { story.commitThreads(m.ply, [{ key: CONVERT_THREAD, kind: 'stated' }]); });
           continue;
         }
@@ -3141,7 +3147,7 @@ function* reviewSegmentSteps(
           if (pf) {
             // The full plan outranks the one-line note and the arc for the same
             // pawn: when it is on this ply, they defer to it.
-            if (passerTaught(pf) || planNowPasserFiles.has(pf) || !claim(`passer:${pf}`)) continue;
+            if (passerTaught(pf) || planNowPasserFiles.has(pf) || !claim(`passer:${pf}`)) { heldFacet(f0, 'passer-once'); continue; }
             keep(f, () => story.commitThreads(m.ply, [{ key: passerThread(pf), kind: 'stated' }, { key: threadKey(f.seat === 'opponent' ? 'opponent' : 'student', PLAN_GOAL.arc), kind: 'stated' }]));
             continue;
           }
@@ -3158,7 +3164,7 @@ function* reviewSegmentSteps(
           // …and by its GEOMETRY: a battery and a discovery in waiting on the
           // same three squares are one line (`tacticGeometryKey`).
           const geo = f.tag === 'tactic' ? tacticGeometryKey(f.squares) : null;
-          if (standingSpoken.has(sig) || (geo && standingSpoken.has(geo)) || !claim(`standing:${sig}`) || (geo && !claim(geo))) continue;
+          if (standingSpoken.has(sig) || (geo && standingSpoken.has(geo)) || !claim(`standing:${sig}`) || (geo && !claim(geo))) { heldFacet(f0, 'standing-once'); continue; }
           keep(f, () => { standingSpoken.add(sig); if (geo) standingSpoken.add(geo); });
           continue;
         }
@@ -3176,12 +3182,13 @@ function* reviewSegmentSteps(
           );
           const fresh = freshStructureFacet(f.text, outpostSquaresAlreadySaid, claimedThisPly);
           if (fresh) keep(reworded(f, fresh.text), () => { for (const a of fresh.atoms) structAtomsSeen.add(a); });
+          else heldFacet(f0, 'structure-atoms-said');
           continue;
         }
         // "Their king is stuck in the centre" is taught at most ONCE per game —
         // it's a standing observation, robotic to repeat every ply it holds.
         if (f.tag === 'king') {
-          if (flags.has('kingCenterTaught') || !claim('king')) continue;
+          if (flags.has('kingCenterTaught') || !claim('king')) { heldFacet(f0, 'king-centre-once'); continue; }
           keep(f, () => { flags.add('kingCenterTaught'); });
           continue;
         }
@@ -3190,14 +3197,14 @@ function* reviewSegmentSteps(
         // their own [sac-why] mechanism facet, which is dynamic per move.
         if (f.tag === 'sac') {
           const sig = standingSig(f);
-          if (sacSpoken.has(sig) || !claim(`sac:${sig}`)) continue;
+          if (sacSpoken.has(sig) || !claim(`sac:${sig}`)) { heldFacet(f0, 'sac-once'); continue; }
           keep(f, () => sacSpoken.add(sig));
           continue;
         }
         // Development nags: once per review by TAG (David 2026-07-22).
         if (f.tag === 'opp-dev') {
           const tag = f.tag;
-          if (oneShotTags.has(tag) || !claim(`oneshot:${tag}`)) continue;
+          if (oneShotTags.has(tag) || !claim(`oneshot:${tag}`)) { heldFacet(f0, 'one-shot-once'); continue; }
           keep(f, () => oneShotTags.add(tag));
           continue;
         }
@@ -3207,7 +3214,7 @@ function* reviewSegmentSteps(
         // (rook ending → king-and-pawn ending).
         if (STATIC_TAGS.has(f.tag)) {
           const key = staticKey(f);
-          if (emittedStaticFacets.has(key) || !claim(`static:${key}`)) continue;
+          if (emittedStaticFacets.has(key) || !claim(`static:${key}`)) { heldFacet(f0, 'static-once'); continue; }
           keep(f, () => emittedStaticFacets.add(key));
           continue;
         }
