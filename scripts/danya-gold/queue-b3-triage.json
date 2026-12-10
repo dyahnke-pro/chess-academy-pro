@@ -1,0 +1,7234 @@
+[
+{
+"id": "OE2pJpVVzYw#15",
+"triage": "not-said",
+"why": "after …d6 the f8 bishop has e7 as its one square: no computer counts a bishop's squares once a pawn move shuts its diagonal",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#15",
+"top": [
+[
+"Nf6",
+12
+],
+[
+"Bb4+",
+19
+],
+[
+"Bc5",
+38
+]
+],
+"fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+"san": "d6",
+"tomove": "b",
+"played": 62,
+"pv": "5. Nc3 Nf6 6. Bf4 Be7 7. Qd2 O-O 8. O-O-O Re8"
+}
+},
+{
+"id": "OE2pJpVVzYw#22",
+"triage": "not-said",
+"why": "the development plan lists Bc4 and Bb5 among four squares; nothing says these two are the real choice",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#22",
+"top": [
+[
+"Nf6",
+61
+],
+[
+"Be7",
+70
+],
+[
+"h6",
+97
+]
+],
+"fen": "r1bqkbnr/ppp2ppp/2np4/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 1 5",
+"san": "b5",
+"tomove": "b",
+"played": 738,
+"pv": "6. Nxc6 Qh4 7. g3 Qg4 8. f3 Qh5 9. Nxb5 d5"
+}
+},
+{
+"id": "OE2pJpVVzYw#25",
+"triage": "not-board",
+"why": "a general remark about pins, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#25",
+"top": [
+[
+"Be7",
+53
+],
+[
+"Nf6",
+65
+],
+[
+"h6",
+95
+]
+],
+"fen": "r1bqkbnr/ppp2ppp/2np4/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 1 5",
+"san": "Nf6",
+"tomove": "b",
+"played": 69,
+"pv": "6. Bf4 Be7 7. Qd2 O-O 8. O-O-O Nxd4 9. Qxd4 Re8"
+}
+},
+{
+"id": "OE2pJpVVzYw#29",
+"triage": "not-said",
+"why": "we say Bc4 bears on f7, which only the king guards, but not that Bxf7+ is no threat yet",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#29",
+"top": [
+[
+"h3",
+72
+],
+[
+"Bf4",
+67
+],
+[
+"Bb5",
+63
+]
+],
+"fen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+"san": "Bc4",
+"tomove": "w",
+"played": 41,
+"pv": "6... Be7 7. O-O O-O 8. a4 Nxd4 9. Qxd4 Be6 10. Rd1"
+}
+},
+{
+"id": "OE2pJpVVzYw#30",
+"triage": "not-board",
+"why": "a general principle about development",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#30",
+"top": [
+[
+"Bb5",
+74
+],
+[
+"h3",
+67
+],
+[
+"Bf4",
+66
+]
+],
+"fen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+"san": "Bc4",
+"tomove": "w",
+"played": 46,
+"pv": "6... Be7 7. O-O O-O 8. a4 Re8 9. a5 Nxd4 10. Qxd4"
+}
+},
+{
+"id": "OE2pJpVVzYw#32",
+"triage": "F",
+"why": null,
+"candidate": "You go Bc4, which develops into the game, fighting for the center on d5, holding back the d-pawn, aiming at e6 — f7 sits right beside their king.",
+"depth18": {
+"id": "OE2pJpVVzYw#32",
+"top": [
+[
+"Bb5",
+77
+],
+[
+"Bf4",
+60
+],
+[
+"h3",
+56
+]
+],
+"fen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+"san": "Bc4",
+"tomove": "w",
+"played": 43,
+"pv": "6... Be7 7. O-O O-O 8. a4 Re8 9. a5 h6 10. Re1"
+}
+},
+{
+"id": "OE2pJpVVzYw#37",
+"triage": "not-board",
+"why": "a definition (standoff)",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#37",
+"top": [
+[
+"Be7",
+41
+],
+[
+"Nxd4",
+59
+],
+[
+"Bd7",
+67
+]
+],
+"fen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+"san": "g6",
+"tomove": "b",
+"played": 107,
+"pv": "7. Bg5 Bg7 8. Nxc6 bxc6 9. e5 Qe7 10. O-O dxe5"
+}
+},
+{
+"id": "OE2pJpVVzYw#38",
+"triage": "not-board",
+"why": "a definition (x-ray)",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#38",
+"top": [
+[
+"Be7",
+37
+],
+[
+"Bd7",
+68
+],
+[
+"Nxd4",
+78
+]
+],
+"fen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+"san": "g6",
+"tomove": "b",
+"played": 120,
+"pv": "7. Bg5 Bg7 8. Nxc6 bxc6 9. e5 Qe7 10. O-O dxe5"
+}
+},
+{
+"id": "OE2pJpVVzYw#39",
+"triage": "not-board",
+"why": "a general remark about standoffs",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#39",
+"top": [
+[
+"Be7",
+41
+],
+[
+"Bd7",
+62
+],
+[
+"Nxd4",
+63
+]
+],
+"fen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+"san": "g6",
+"tomove": "b",
+"played": 102,
+"pv": "7. Bg5 Bg7 8. Nxc6 bxc6 9. e5 Qe7 10. O-O dxe5"
+}
+},
+{
+"id": "OE2pJpVVzYw#41",
+"triage": "not-said",
+"why": "no computer counts a queen's defenders as a fact on its own",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#41",
+"top": [
+[
+"Be7",
+47
+],
+[
+"Bd7",
+60
+],
+[
+"Nxd4",
+64
+]
+],
+"fen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+"san": "g6",
+"tomove": "b",
+"played": 100,
+"pv": "7. Bg5 Bg7 8. Nxc6 bxc6 9. e5 Qe7 10. O-O dxe5"
+}
+},
+{
+"id": "OE2pJpVVzYw#42",
+"triage": "not-said",
+"why": "the decoy-the-king idea is not computed; our line says Nxc6 hits the queen on d8",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#42",
+"top": [
+[
+"Be7",
+36
+],
+[
+"Nxd4",
+72
+],
+[
+"Bd7",
+75
+]
+],
+"fen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+"san": "g6",
+"tomove": "b",
+"played": 94,
+"pv": "7. Bg5 Bg7 8. Nxc6 bxc6 9. e5 Qe7 10. O-O dxe5"
+}
+},
+{
+"id": "OE2pJpVVzYw#43",
+"triage": "not-said",
+"why": "the decoy-the-king plan is not computed",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#43",
+"top": [
+[
+"Be7",
+42
+],
+[
+"Bd7",
+67
+],
+[
+"Nxd4",
+79
+]
+],
+"fen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+"san": "g6",
+"tomove": "b",
+"played": 88,
+"pv": "7. Bg5 Bg7 8. Nxc6 bxc6 9. e5 Qe7 10. O-O dxe5"
+}
+},
+{
+"id": "OE2pJpVVzYw#44",
+"triage": "not-said",
+"why": "the decoy-the-king plan is not computed",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#44",
+"top": [
+[
+"Be7",
+47
+],
+[
+"Bd7",
+66
+],
+[
+"Nxd4",
+71
+]
+],
+"fen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+"san": "g6",
+"tomove": "b",
+"played": 96,
+"pv": "7. Bg5 Bg7 8. Nxc6 bxc6 9. e5 Qe7 10. O-O dxe5"
+}
+},
+{
+"id": "OE2pJpVVzYw#45",
+"triage": "F",
+"why": null,
+"candidate": "Nxc6 removes their knight before it can come e5 and g4, next to your king on e1.",
+"depth18": {
+"id": "OE2pJpVVzYw#45",
+"top": [
+[
+"Nxc6",
+91
+],
+[
+"Bg5",
+91
+],
+[
+"f3",
+65
+]
+],
+"fen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+"san": "Nxc6",
+"tomove": "w",
+"played": 93,
+"pv": "7... bxc6 8. e5 Qe7 9. O-O dxe5 10. Bg5 Bg7 11. Qf3"
+}
+},
+{
+"id": "OE2pJpVVzYw#54",
+"triage": "not-said",
+"why": "nothing says taking opens the position here",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#54",
+"top": [
+[
+"Qe7",
+93
+],
+[
+"Ng4",
+104
+],
+[
+"Nd7",
+106
+]
+],
+"fen": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+"san": "d5",
+"tomove": "b",
+"played": 396,
+"pv": "9. Bg5 Be7 10. exf6 Bxf6 11. Bxf6 Qxf6 12. Bd3 Rb8"
+}
+},
+{
+"id": "OE2pJpVVzYw#62",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#62",
+"top": [
+[
+"Bg5",
+416
+],
+[
+"exf6",
+266
+],
+[
+"O-O",
+97
+]
+],
+"fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+"san": "Bg5",
+"tomove": "w",
+"played": 426,
+"pv": "9... Bg7 10. exf6 Bxf6 11. Bxf6 Qxf6 12. Qe2+ Be6 13. Bb3"
+}
+},
+{
+"id": "OE2pJpVVzYw#65",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#65",
+"top": [
+[
+"Be7",
+415
+],
+[
+"Bg7",
+435
+],
+[
+"Rg8",
+508
+]
+],
+"fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 1 9",
+"san": "Be7",
+"tomove": "b",
+"played": 405,
+"pv": "10. exf6 Bb4 11. Bd3 d4 12. a3 dxc3 13. axb4 cxb2"
+}
+},
+{
+"id": "OE2pJpVVzYw#68",
+"triage": "not-said",
+"why": "our try line for Bxf6 follows a different recapture order",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#68",
+"top": [
+[
+"exf6",
+403
+],
+[
+"Bxf6",
+312
+],
+[
+"Bb3",
+32
+]
+],
+"fen": "r1bqk2r/p1p1bp1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 2 10",
+"san": "Bxf6",
+"tomove": "w",
+"played": 324,
+"pv": "10... Bxf6 11. exf6 dxc4 12. Qxd8+ Kxd8 13. O-O-O+ Bd7 14. Ne4"
+}
+},
+{
+"id": "OE2pJpVVzYw#70",
+"triage": "not-said",
+"why": "nothing prices what Black gets for the bishop",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#70",
+"top": [
+[
+"exf6",
+425
+],
+[
+"Bxf6",
+305
+],
+[
+"Qd4",
+47
+]
+],
+"fen": "r1bqk2r/p1p1bp1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 2 10",
+"san": "exf6",
+"tomove": "w",
+"played": 425,
+"pv": "10... Bb4 11. Bd3 d4 12. a3 dxc3 13. axb4 cxb2 14. Rb1"
+}
+},
+{
+"id": "OE2pJpVVzYw#71",
+"triage": "not-said",
+"why": "we say exf6 wins a knight for a pawn, not the bishop-take reply",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#71",
+"top": [
+[
+"exf6",
+404
+],
+[
+"Bxf6",
+352
+],
+[
+"Bb5",
+38
+]
+],
+"fen": "r1bqk2r/p1p1bp1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 2 10",
+"san": "exf6",
+"tomove": "w",
+"played": 421,
+"pv": "10... Bxf6 11. Bxf6 Qxf6 12. Qe2+ Kf8 13. Bb3 Kg7 14. O-O-O"
+}
+},
+{
+"id": "OE2pJpVVzYw#72",
+"triage": "not-said",
+"why": "no trade advice on this board",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#72",
+"top": [
+[
+"Qe2+",
+417
+],
+[
+"Bxf6",
+401
+],
+[
+"h4",
+151
+]
+],
+"fen": "r1bqk2r/p1p2p1p/2p2bp1/3p2B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 0 11",
+"san": "Bxf6",
+"tomove": "w",
+"played": 414,
+"pv": "11... Qxf6 12. Qe2+ Be6 13. Bb3 a5 14. O-O O-O 15. Qd2"
+}
+},
+{
+"id": "OE2pJpVVzYw#75",
+"triage": "not-said",
+"why": "no \"the square does not matter\" verdict for the bishop",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#75",
+"top": [
+[
+"Qxf6",
+398
+],
+[
+"Qd6",
+718
+],
+[
+"O-O",
+790
+]
+],
+"fen": "r1bqk2r/p1p2p1p/2p2Bp1/3p4/2B5/2N5/PPP2PPP/R2QK2R b KQkq - 0 11",
+"san": "Qxf6",
+"tomove": "b",
+"played": 407,
+"pv": "12. Qe2+ Be6 13. Bb3 O-O 14. O-O a5 15. Qd2 Bd7"
+}
+},
+{
+"id": "OE2pJpVVzYw#77",
+"triage": "not-said",
+"why": "castling not named on this board",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#77",
+"top": [
+[
+"Bb3",
+402
+],
+[
+"Qe2+",
+400
+],
+[
+"Bd3",
+389
+]
+],
+"fen": "r1b1k2r/p1p2p1p/2p2qp1/3p4/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 0 12",
+"san": "Bd3",
+"tomove": "w",
+"played": 393,
+"pv": "12... O-O 13. O-O Rb8 14. Na4 Rb4 15. c3 Rh4 16. f4"
+}
+},
+{
+"id": "OE2pJpVVzYw#81",
+"triage": "not-board",
+"why": "a general method",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#81",
+"top": [
+[
+"Rb8",
+402
+],
+[
+"a5",
+421
+],
+[
+"Rd8",
+447
+]
+],
+"fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+"san": "Qg5",
+"tomove": "b",
+"played": 477,
+"pv": "14. b3 Rb8 15. Qc1 Qf6 16. Qd2 Rd8 17. Na4 Qd6"
+}
+},
+{
+"id": "OE2pJpVVzYw#82",
+"triage": "not-board",
+"why": "a general method",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#82",
+"top": [
+[
+"Rd8",
+421
+],
+[
+"Rb8",
+422
+],
+[
+"a5",
+431
+]
+],
+"fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+"san": "Qg5",
+"tomove": "b",
+"played": 457,
+"pv": "14. b3 h5 15. Qc1 Qf6 16. Ne2 c5 17. Qf4 Qxf4"
+}
+},
+{
+"id": "OE2pJpVVzYw#83",
+"triage": "not-board",
+"why": "a general method",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#83",
+"top": [
+[
+"Rd8",
+406
+],
+[
+"Rb8",
+419
+],
+[
+"Bb7",
+424
+]
+],
+"fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+"san": "Qg5",
+"tomove": "b",
+"played": 484,
+"pv": "14. b3 h5 15. Qc1 Qf6 16. Qd2 Re8 17. Rae1 Bf5"
+}
+},
+{
+"id": "OE2pJpVVzYw#86",
+"triage": "not-board",
+"why": "about coaching",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#86",
+"top": [
+[
+"Rb8",
+400
+],
+[
+"Bb7",
+424
+],
+[
+"Rd8",
+426
+]
+],
+"fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+"san": "Qg5",
+"tomove": "b",
+"played": 472,
+"pv": "14. Re1 Bh3 15. Bf1 Bf5 16. g3 Rfe8 17. Qd4 Rxe1"
+}
+},
+{
+"id": "OE2pJpVVzYw#87",
+"triage": "not-board",
+"why": "about players in general",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#87",
+"top": [
+[
+"Bb7",
+414
+],
+[
+"Rb8",
+414
+],
+[
+"Rd8",
+421
+]
+],
+"fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+"san": "Qg5",
+"tomove": "b",
+"played": 470,
+"pv": "14. b3 h5 15. Qc1 Qf6 16. Qd2 h4 17. h3 Re8"
+}
+},
+{
+"id": "OE2pJpVVzYw#92",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#92",
+"top": [
+[
+"Qf3",
+477
+],
+[
+"b3",
+476
+],
+[
+"Re1",
+464
+]
+],
+"fen": "r1b2rk1/p1p2p1p/2p3p1/3p2q1/8/2NB4/PPP2PPP/R2Q1RK1 w - - 4 14",
+"san": "f4",
+"tomove": "w",
+"played": 462,
+"pv": "14... Qf6 15. Qd2 Rb8 16. b3 c5 17. Kh1 c6 18. Rae1"
+}
+},
+{
+"id": "OE2pJpVVzYw#90",
+"triage": "not-said",
+"why": "the f4-f5 file-opening plan is not in our plan lines here",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#90",
+"top": [
+[
+"Qd8",
+449
+],
+[
+"Qf6",
+450
+],
+[
+"Qe7",
+459
+]
+],
+"fen": "r1b2rk1/p1p2p1p/2p3p1/3p2q1/5P2/2NB4/PPP3PP/R2Q1RK1 b - - 0 14",
+"san": "f5",
+"tomove": "b",
+"played": 843,
+"pv": "15. fxg5 f4 16. Be2 f3 17. Bxf3 Ba6 18. Rf2 Rab8"
+}
+},
+{
+"id": "OE2pJpVVzYw#94",
+"triage": "not-said",
+"why": "f5 as an offered pawn is not said",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#94",
+"top": [
+[
+"Qf6",
+456
+],
+[
+"Qd8",
+457
+],
+[
+"Qe7",
+470
+]
+],
+"fen": "r1b2rk1/p1p2p1p/2p3p1/3p2q1/5P2/2NB4/PPP3PP/R2Q1RK1 b - - 0 14",
+"san": "f5",
+"tomove": "b",
+"played": 838,
+"pv": "15. fxg5 Re8 16. Qd2 a5 17. Qf4 Ba6 18. Bxa6 Rxa6"
+}
+},
+{
+"id": "OE2pJpVVzYw#95",
+"triage": "not-said",
+"why": "what …gxf5 does to their king's pawns is not said",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#95",
+"top": [
+[
+"Kh1",
+455
+],
+[
+"Qd2",
+451
+],
+[
+"f5",
+430
+]
+],
+"fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/5P2/2NB4/PPP3PP/R2Q1RK1 w - - 1 15",
+"san": "f5",
+"tomove": "w",
+"played": 450,
+"pv": "15... Qd4+ 16. Kh1 c5 17. fxg6 hxg6 18. Qf3 Be6 19. Nb5"
+}
+},
+{
+"id": "OE2pJpVVzYw#98",
+"triage": "not-board",
+"why": "a habit",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#98",
+"top": [
+[
+"Rb8",
+439
+],
+[
+"Qd4+",
+445
+],
+[
+"c5",
+472
+]
+],
+"fen": "r1b2rk1/p1p2p1p/2p2qp1/3p1P2/8/2NB4/PPP3PP/R2Q1RK1 b - - 0 15",
+"san": "g5",
+"tomove": "b",
+"played": 518,
+"pv": "16. Qd2 Rb8 17. b3 Re8 18. Na4 h5 19. Kh1 g4"
+}
+},
+{
+"id": "OE2pJpVVzYw#102",
+"triage": "not-board",
+"why": "his clock",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#102",
+"top": [
+[
+"Qd2",
+488
+],
+[
+"Kh1",
+483
+],
+[
+"Qe1",
+454
+]
+],
+"fen": "r1b2rk1/p1p2p1p/2p2q2/3p1Pp1/8/2NB4/PPP3PP/R2Q1RK1 w - - 0 16",
+"san": "Qh5",
+"tomove": "w",
+"played": 419,
+"pv": "16... Rb8 17. a3 Re8 18. Na4 c5 19. Nxc5 Rxb2 20. Kh1"
+}
+},
+{
+"id": "OE2pJpVVzYw#106",
+"triage": "F",
+"why": null,
+"candidate": "Rxf5 or Bxf5 — both keep the win, so take your pick.",
+"depth18": {
+"id": "OE2pJpVVzYw#106",
+"top": [
+[
+"Rxf5",
+752
+],
+[
+"Bxf5",
+658
+],
+[
+"Nxd5",
+572
+]
+],
+"fen": "r4rk1/p1p2p1p/2p2q2/3p1bpQ/8/2NB4/PPP3PP/R4RK1 w - - 0 17",
+"san": "Rxf5",
+"tomove": "w",
+"played": 790,
+"pv": "17... Qd4+ 18. Kh1 Kh8 19. Rxg5 Qxd3 20. cxd3 f6 21. Rg4"
+}
+},
+{
+"id": "OE2pJpVVzYw#114",
+"triage": "not-said",
+"why": "the battery on h7 is not named; we say the mate on h7 instead",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#114",
+"top": [
+[
+"Kh8",
+813
+],
+[
+"Qg7",
+832
+],
+[
+"Rfe8",
+99982
+]
+],
+"fen": "r4rk1/p1p2p1p/2p5/3p1RpQ/3q4/2NB4/PPP3PP/R6K b - - 2 18",
+"san": "f6",
+"tomove": "b",
+"played": 99998,
+"pv": "19. Rxg5+ fxg5 20. Qxh7#"
+}
+},
+{
+"id": "OE2pJpVVzYw#115",
+"triage": "F",
+"why": null,
+"candidate": "Rxg5+ leaves the king …Kh8 or …fxg5, and Qxh7# mates after both: no square around the king is left.",
+"depth18": {
+"id": "OE2pJpVVzYw#115",
+"top": [
+[
+"Rxg5+",
+99998
+],
+[
+"Rxd5",
+750
+],
+[
+"Nxd5",
+740
+]
+],
+"fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+"san": "Qxh7+",
+"tomove": "w",
+"played": 482,
+"pv": "19... Kxh7 20. Rxd5+ Qxd3 21. Rxd3 Kg6 22. Re1 Rab8 23. Kg1"
+}
+},
+{
+"id": "OE2pJpVVzYw#116",
+"triage": "F",
+"why": null,
+"candidate": "Rxg5+ leaves the king …Kh8 or …fxg5, and Qxh7# mates after both: no square around the king is left.",
+"depth18": {
+"id": "OE2pJpVVzYw#116",
+"top": [
+[
+"Qg7",
+847
+],
+[
+"Kh8",
+882
+],
+[
+"Rfe8",
+99982
+]
+],
+"fen": "r4rk1/p1p2p1p/2p5/3p1RpQ/3q4/2NB4/PPP3PP/R6K b - - 2 18",
+"san": "f6",
+"tomove": "b",
+"played": 99998,
+"pv": "19. Rxg5+ fxg5 20. Qxh7#"
+}
+},
+{
+"id": "OE2pJpVVzYw#118",
+"triage": "F",
+"why": null,
+"candidate": "Rxg5+ leaves the king …Kh8 or …fxg5, and Qxh7# mates after both: no square around the king is left.",
+"depth18": {
+"id": "OE2pJpVVzYw#118",
+"top": [
+[
+"Kh8",
+875
+],
+[
+"Qg7",
+896
+],
+[
+"Rfe8",
+99982
+]
+],
+"fen": "r4rk1/p1p2p1p/2p5/3p1RpQ/3q4/2NB4/PPP3PP/R6K b - - 2 18",
+"san": "f6",
+"tomove": "b",
+"played": 99998,
+"pv": "19. Rxg5+ fxg5 20. Qxh7#"
+}
+},
+{
+"id": "OE2pJpVVzYw#120",
+"triage": "not-said",
+"why": "the queen-give-up defence is not said",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#120",
+"top": [
+[
+"Rxg5+",
+99998
+],
+[
+"Rxd5",
+742
+],
+[
+"Nxd5",
+733
+]
+],
+"fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+"san": "Rxg5+",
+"tomove": "w",
+"played": 99999,
+"pv": "19... fxg5 20. Qxh7#"
+}
+},
+{
+"id": "OE2pJpVVzYw#136",
+"triage": "not-said",
+"why": "what d4 opens for the bishop is not said",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#136",
+"top": [
+[
+"Nxd4",
+33
+],
+[
+"Bc4",
+19
+],
+[
+"c3",
+-12
+]
+],
+"fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+"san": "Nxd4",
+"tomove": "w",
+"played": 38,
+"pv": "4... Nf6 5. Nxc6 bxc6 6. e5 Qe7 7. Qe2 Nd5 8. g3"
+}
+},
+{
+"id": "OE2pJpVVzYw#145",
+"triage": "not-said",
+"why": "not said as a choice",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#145",
+"top": [
+[
+"Nxd4",
+25
+],
+[
+"Bc4",
+8
+],
+[
+"c3",
+-11
+]
+],
+"fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+"san": "Nxd4",
+"tomove": "w",
+"played": 9,
+"pv": "4... Nf6 5. Nxc6 bxc6 6. e5 Qe7 7. Qe2 Nd5 8. g3"
+}
+},
+{
+"id": "OE2pJpVVzYw#146",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#146",
+"top": [
+[
+"Nxd4",
+15
+],
+[
+"Bc4",
+0
+],
+[
+"c3",
+-22
+]
+],
+"fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+"san": "Nxd4",
+"tomove": "w",
+"played": 17,
+"pv": "4... Nf6 5. Nxc6 bxc6 6. e5 Qe7 7. f4 d5 8. Qf3"
+}
+},
+{
+"id": "OE2pJpVVzYw#147",
+"triage": "F",
+"why": null,
+"candidate": "Bc4 is playable, a little below Nxd4, and the game stays about level.",
+"depth18": {
+"id": "OE2pJpVVzYw#147",
+"top": [
+[
+"Nxd4",
+14
+],
+[
+"Bc4",
+0
+],
+[
+"c3",
+-22
+]
+],
+"fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+"san": "Nxd4",
+"tomove": "w",
+"played": 10,
+"pv": "4... Nf6 5. Nxc6 bxc6 6. Bd3 d5 7. Nc3 Bb4 8. exd5"
+}
+},
+{
+"id": "OE2pJpVVzYw#149",
+"triage": "not-board",
+"why": "a general remark",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#149",
+"top": [
+[
+"Qf3",
+26
+],
+[
+"Qd2",
+17
+],
+[
+"Qe2",
+12
+]
+],
+"fen": "r1b1k1nr/pppp1ppp/2N2q2/2b5/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+"san": "Nc3",
+"tomove": "w",
+"played": -99999,
+"pv": "6... Qxf2#"
+}
+},
+{
+"id": "OE2pJpVVzYw#160",
+"triage": "not-said",
+"why": "the comparison with the earlier moment is not computed",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#160",
+"top": [
+[
+"Nd5",
+643
+],
+[
+"Bb4",
+648
+],
+[
+"Bd6",
+659
+]
+],
+"fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
+"san": "Nd5",
+"tomove": "b",
+"played": 625,
+"pv": "11. Bd2 Bg7 12. Qh4 e4 13. O-O Bf5 14. Nxe4 h6"
+}
+},
+{
+"id": "OE2pJpVVzYw#161",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#161",
+"top": [
+[
+"Nd5",
+629
+],
+[
+"Bb4",
+645
+],
+[
+"Be7",
+660
+]
+],
+"fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
+"san": "Nd5",
+"tomove": "b",
+"played": 630,
+"pv": "11. O-O Bg7 12. Qh4 Nxc3 13. bxc3 Re8 14. Re1 e4"
+}
+},
+{
+"id": "OE2pJpVVzYw#162",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#162",
+"top": [
+[
+"Nd5",
+630
+],
+[
+"Bb4",
+638
+],
+[
+"Be7",
+658
+]
+],
+"fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
+"san": "Nd5",
+"tomove": "b",
+"played": 621,
+"pv": "11. Bd2 Bg7 12. Qh4 Re8 13. O-O Kg8 14. Nxd5 cxd5"
+}
+},
+{
+"id": "OE2pJpVVzYw#166",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#166",
+"top": [
+[
+"Nd5",
+628
+],
+[
+"Be7",
+655
+],
+[
+"Bb4",
+665
+]
+],
+"fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
+"san": "Nd5",
+"tomove": "b",
+"played": 632,
+"pv": "11. O-O Bg7 12. Qh4 Nxc3 13. bxc3 Re8 14. Re1 e4"
+}
+},
+{
+"id": "OE2pJpVVzYw#178",
+"triage": "not-said",
+"why": "what f4 opens is not said",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#178",
+"top": [
+[
+"O-O",
+405
+],
+[
+"Qf3",
+338
+],
+[
+"Qe2",
+317
+]
+],
+"fen": "r1b2rk1/p1p2p1p/2p2qp1/3p4/8/2NB4/PPP2PPP/R2QK2R w KQ - 2 13",
+"san": "O-O",
+"tomove": "w",
+"played": 440,
+"pv": "13... Rb8 14. Na4 c5 15. Nxc5 Rxb2 16. Qd2 Qb6 17. Na4"
+}
+},
+{
+"id": "OE2pJpVVzYw#184",
+"triage": "F",
+"why": null,
+"candidate": "h4 is about as good as Kh1, and you stay winning.",
+"depth18": {
+"id": "OE2pJpVVzYw#184",
+"top": [
+[
+"h4",
+476
+],
+[
+"Kh1",
+460
+],
+[
+"Rae1",
+450
+]
+],
+"fen": "r4rk1/p1pb1p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 w - - 2 17",
+"san": "Kh1",
+"tomove": "w",
+"played": 433,
+"pv": "17... Rae8 18. Qf3 Re5 19. Nd1 Qd6 20. Nf2 f6 21. Qh5"
+}
+},
+{
+"id": "OE2pJpVVzYw#186",
+"triage": "F",
+"why": null,
+"candidate": "h4 is about as good as Kh1, and you stay winning.",
+"depth18": {
+"id": "OE2pJpVVzYw#186",
+"top": [
+[
+"h4",
+468
+],
+[
+"Kh1",
+457
+],
+[
+"Rae1",
+443
+]
+],
+"fen": "r4rk1/p1pb1p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 w - - 2 17",
+"san": "Kh1",
+"tomove": "w",
+"played": 452,
+"pv": "17... Rae8 18. Qf3 Qd4 19. Qg3 f6 20. Qxc7 Rf7 21. Ne2"
+}
+},
+{
+"id": "OE2pJpVVzYw#185",
+"triage": "not-said",
+"why": "the f6 discovery after the queen moves is not said",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#185",
+"top": [
+[
+"Kh1",
+471
+],
+[
+"Rae1",
+452
+],
+[
+"Qe2",
+446
+]
+],
+"fen": "r4rk1/p1pb1p1p/2p2q2/3p1PpQ/8/2NB4/PPP3PP/R4RK1 w - - 2 17",
+"san": "Kh1",
+"tomove": "w",
+"played": 445,
+"pv": "17... Rae8 18. Qf3 Re5 19. Nd1 Qd6 20. f6 g4 21. Qf4"
+}
+},
+{
+"id": "OMpuTbOzyoc#22",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#22",
+"top": [
+[
+"Nc6",
+88
+],
+[
+"e6",
+96
+],
+[
+"g6",
+100
+]
+],
+"fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 3 6",
+"san": "b5",
+"tomove": "b",
+"played": 112,
+"pv": "7. Bd3 e6 8. O-O Be7 9. e5 dxe5 10. dxe5 Nfd7"
+}
+},
+{
+"id": "OMpuTbOzyoc#36",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#36",
+"top": [
+[
+"e5",
+178
+],
+[
+"O-O",
+135
+],
+[
+"Qb3",
+101
+]
+],
+"fen": "rn1qkb1r/1b2pppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+"san": "O-O",
+"tomove": "w",
+"played": 138,
+"pv": "8... e6 9. d5 exd5 10. Nxd5 Nxd5 11. exd5 Be7 12. Nd4"
+}
+},
+{
+"id": "OMpuTbOzyoc#53",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#53",
+"top": [
+[
+"h6",
+148
+],
+[
+"e6",
+152
+],
+[
+"g6",
+158
+]
+],
+"fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+"san": "e6",
+"tomove": "b",
+"played": 160,
+"pv": "10. d5 Ne5 11. dxe6 fxe6 12. Bc2 Qd7 13. Nd4 Rc8"
+}
+},
+{
+"id": "OMpuTbOzyoc#58",
+"triage": "F",
+"why": null,
+"candidate": "Qb3 is a clear step down from d5, and you stay a little better.",
+"depth18": {
+"id": "OMpuTbOzyoc#58",
+"top": [
+[
+"d5",
+163
+],
+[
+"Bf4",
+70
+],
+[
+"Qe2",
+64
+]
+],
+"fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+"san": "a3",
+"tomove": "w",
+"played": 46,
+"pv": "10... Be7 11. Bd2 O-O 12. h3 Re8 13. Qe2 Rc8 14. Nb1"
+}
+},
+{
+"id": "OMpuTbOzyoc#64",
+"triage": "not-said",
+"why": "Bf4 against d6 is not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#64",
+"top": [
+[
+"O-O",
+50
+],
+[
+"Rc8",
+56
+],
+[
+"Nb6",
+60
+]
+],
+"fen": "r2qk2r/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/R2QR1K1 b kq - 2 11",
+"san": "O-O",
+"tomove": "b",
+"played": 52,
+"pv": "12. Qe2 Rc8 13. Rad1 Qc7 14. h3 Nb6 15. Nd2 Rfe8"
+}
+},
+{
+"id": "OMpuTbOzyoc#75",
+"triage": "not-said",
+"why": "passivity is not computed",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#75",
+"top": [
+[
+"Nb6",
+41
+],
+[
+"Re8",
+45
+],
+[
+"h6",
+48
+]
+],
+"fen": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+"san": "h6",
+"tomove": "b",
+"played": 53,
+"pv": "14. Bb1 Re8 15. Qe2 Nf8 16. Be3 Ng6 17. Red1 Qd7"
+}
+},
+{
+"id": "OMpuTbOzyoc#78",
+"triage": "not-said",
+"why": "the bishop on f4 against h6 is not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#78",
+"top": [
+[
+"Nb6",
+40
+],
+[
+"Re8",
+41
+],
+[
+"Rc7",
+50
+]
+],
+"fen": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+"san": "h6",
+"tomove": "b",
+"played": 51,
+"pv": "14. Qe2 Re8 15. Bb1 Nf8 16. Red1 Ng6 17. Be3 Qd7"
+}
+},
+{
+"id": "OMpuTbOzyoc#79",
+"triage": "not-board",
+"why": "a habit",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#79",
+"top": [
+[
+"Nb6",
+36
+],
+[
+"Re8",
+40
+],
+[
+"h6",
+49
+]
+],
+"fen": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+"san": "h6",
+"tomove": "b",
+"played": 51,
+"pv": "14. Qe2 Re8 15. Bb1 Nf8 16. Red1 N6d7 17. Be3 Ng6"
+}
+},
+{
+"id": "OMpuTbOzyoc#81",
+"triage": "not-said",
+"why": "the h6 sacrifice plan is not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#81",
+"top": [
+[
+"Nb6",
+38
+],
+[
+"Re8",
+43
+],
+[
+"h6",
+50
+]
+],
+"fen": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+"san": "h6",
+"tomove": "b",
+"played": 49,
+"pv": "14. Qe2 Nb6 15. Nh2 Nfd7 16. Rcd1 e5 17. dxe5 dxe5"
+}
+},
+{
+"id": "OMpuTbOzyoc#83",
+"triage": "not-said",
+"why": "the battery for the h6 sacrifice is not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#83",
+"top": [
+[
+"Re8",
+24
+],
+[
+"Nh7",
+47
+],
+[
+"d5",
+49
+]
+],
+"fen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 1 14",
+"san": "Re8",
+"tomove": "b",
+"played": 21,
+"pv": "15. Rcd1 Nb6 16. Qe2 Nc4 17. a4 b4 18. Bxc4 bxc3"
+}
+},
+{
+"id": "OMpuTbOzyoc#85",
+"triage": "not-board",
+"why": "his clock",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#85",
+"top": [
+[
+"Re8",
+20
+],
+[
+"d5",
+42
+],
+[
+"Nh7",
+49
+]
+],
+"fen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 1 14",
+"san": "Re8",
+"tomove": "b",
+"played": 27,
+"pv": "15. Bb1 Nb6 16. Qc2 Nh7 17. Qe2 Nf8 18. Bg3 Nc4"
+}
+},
+{
+"id": "OMpuTbOzyoc#90",
+"triage": "not-said",
+"why": "Bd3 preparing e5 is not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#90",
+"top": [
+[
+"Qxh6",
+-142
+],
+[
+"e5",
+-175
+],
+[
+"Rcd1",
+-252
+]
+],
+"fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+"san": "e5",
+"tomove": "w",
+"played": -159,
+"pv": "16... dxe5 17. dxe5 Nc5 18. exf6 Bxf6 19. Rcd1 Qxd3 20. Qxd3"
+}
+},
+{
+"id": "OMpuTbOzyoc#95",
+"triage": "not-said",
+"why": "no verdict on the sacrifice",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#95",
+"top": [
+[
+"Qxh6",
+-147
+],
+[
+"e5",
+-159
+],
+[
+"Rcd1",
+-251
+]
+],
+"fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+"san": "e5",
+"tomove": "w",
+"played": -172,
+"pv": "16... dxe5 17. dxe5 Nc5 18. exf6 Bxf6 19. Rcd1 Qxd3 20. Qxd3"
+}
+},
+{
+"id": "OMpuTbOzyoc#100",
+"triage": "not-said",
+"why": "no verdict on the idea",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#100",
+"top": [
+[
+"Qxh6",
+-139
+],
+[
+"e5",
+-160
+],
+[
+"Rcd1",
+-264
+]
+],
+"fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+"san": "e5",
+"tomove": "w",
+"played": -166,
+"pv": "16... dxe5 17. dxe5 Nc5 18. exf6 Bxf6 19. Rcd1 Qxd3 20. Qxd3"
+}
+},
+{
+"id": "OMpuTbOzyoc#105",
+"triage": "not-board",
+"why": "a habit",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#105",
+"top": [
+[
+"Ndf8",
+-53
+],
+[
+"Nhf8",
+65
+],
+[
+"Ng5",
+230
+]
+],
+"fen": "2rqr1k1/1b1nbp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 17",
+"san": "Ndf8",
+"tomove": "b",
+"played": -71,
+"pv": "18. d5 Bg5 19. Bxh7+ Nxh7 20. Nxg5 Qxg5 21. Qxg5+ Nxg5"
+}
+},
+{
+"id": "OMpuTbOzyoc#109",
+"triage": "F",
+"why": null,
+"candidate": "…Ng5 does nothing against the threat: their bishop on e7 was already hanging, and dxe7 takes it. The engine prefers …Bxd6.",
+"depth18": {
+"id": "OMpuTbOzyoc#109",
+"top": [
+[
+"Be4",
+-63
+],
+[
+"d5",
+-67
+],
+[
+"Qh5",
+-102
+]
+],
+"fen": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+"san": "exd6",
+"tomove": "w",
+"played": -121,
+"pv": "18... Bxd6 19. Be4 Bxe4 20. Nxe4 Rxc1 21. Qxc1 Qc7 22. Nxd6"
+}
+},
+{
+"id": "OMpuTbOzyoc#119",
+"triage": "not-said",
+"why": "we say only one move limits the damage",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#119",
+"top": [
+[
+"Nxg5",
+492
+],
+[
+"Qxg5",
+543
+],
+[
+"f5",
+704
+]
+],
+"fen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+"san": "Nxg5",
+"tomove": "b",
+"played": 456,
+"pv": "20. Re3 f5 21. Rg3 Nh7 22. h4 Qd7 23. Rd1 Rc6"
+}
+},
+{
+"id": "OMpuTbOzyoc#120",
+"triage": "not-board",
+"why": "a habit",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#120",
+"top": [
+[
+"Nxg5",
+486
+],
+[
+"Qxg5",
+564
+],
+[
+"f5",
+718
+]
+],
+"fen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+"san": "Nxg5",
+"tomove": "b",
+"played": 491,
+"pv": "20. Re3 Ne4 21. Bxe4 Bxe4 22. Rxe4 Qxd6 23. Rg4+ Ng6"
+}
+},
+{
+"id": "OMpuTbOzyoc#132",
+"triage": "not-said",
+"why": "the decoy idea is not computed",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#132",
+"top": [
+[
+"Re3",
+503
+],
+[
+"d5",
+285
+],
+[
+"Qh5",
+174
+]
+],
+"fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+"san": "d7",
+"tomove": "w",
+"played": 241,
+"pv": "20... Nxd7 21. h4 Nh3+ 22. Kh2 Qf6 23. Qxf6 Nxf6 24. Kxh3"
+}
+},
+{
+"id": "OMpuTbOzyoc#137",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#137",
+"top": [
+[
+"h4",
+240
+],
+[
+"f4",
+124
+],
+[
+"Re3",
+77
+]
+],
+"fen": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 21",
+"san": "h4",
+"tomove": "w",
+"played": 268,
+"pv": "21... Nf3+ 22. gxf3 Qf6 23. Qh7+ Kf8 24. Be4 Bxe4 25. Nxe4"
+}
+},
+{
+"id": "OMpuTbOzyoc#141",
+"triage": "not-board",
+"why": "a remark that a move was found",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#141",
+"top": [
+[
+"h4",
+268
+],
+[
+"f4",
+115
+],
+[
+"Re3",
+71
+]
+],
+"fen": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 21",
+"san": "h4",
+"tomove": "w",
+"played": 249,
+"pv": "21... Nf3+ 22. gxf3 Qf6 23. Bh7+ Kh8 24. Bg6+ Kg8 25. Qh7+"
+}
+},
+{
+"id": "OMpuTbOzyoc#144",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#144",
+"top": [
+[
+"Re3",
+347
+],
+[
+"hxg5",
+252
+],
+[
+"Qxg5+",
+238
+]
+],
+"fen": "2rqrnk1/1b3p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 w - - 1 22",
+"san": "hxg5",
+"tomove": "w",
+"played": 244,
+"pv": "22... Qxd4 23. Be4 Bxe4 24. Nxe4 Qxe4 25. Rxe4 Rxc1+ 26. Kh2"
+}
+},
+{
+"id": "OMpuTbOzyoc#150",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#150",
+"top": [
+[
+"Re3",
+330
+],
+[
+"hxg5",
+261
+],
+[
+"Qxg5+",
+243
+]
+],
+"fen": "2rqrnk1/1b3p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 w - - 1 22",
+"san": "hxg5",
+"tomove": "w",
+"played": 228,
+"pv": "22... Qxd4 23. Be4 Bxe4 24. Nxe4 Qxe4 25. Rxe4 Rxc1+ 26. Kh2"
+}
+},
+{
+"id": "OMpuTbOzyoc#160",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#160",
+"top": [
+[
+"Qxf6",
+3447
+],
+[
+"Nxf6",
+3447
+],
+[
+"Kh8",
+99999
+]
+],
+"fen": "3qr1k1/2r2p1n/p3pN1Q/1p4P1/3P4/P7/1P3PP1/2R1R1K1 b - - 2 25",
+"san": "Nxf6",
+"tomove": "b",
+"played": 3447,
+"pv": "26. gxf6 Qxf6 27. Qxf6 Rcc8 28. Rcd1 e5 29. Re3 Re6"
+}
+},
+{
+"id": "OMpuTbOzyoc#161",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#161",
+"top": [
+[
+"gxf6",
+3447
+],
+[
+"Rxc7",
+325
+],
+[
+"Rc3",
+94
+]
+],
+"fen": "3qr1k1/2r2p2/p3pn1Q/1p4P1/3P4/P7/1P3PP1/2R1R1K1 w - - 0 26",
+"san": "gxf6",
+"tomove": "w",
+"played": 4227,
+"pv": "26... Qxf6 27. Qxf6 Rc4 28. Rcd1 Kf8 29. Re3 Ra8 30. Rh3"
+}
+},
+{
+"id": "OMpuTbOzyoc#167",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#167",
+"top": [
+[
+"f5",
+921
+],
+[
+"f6",
+1207
+],
+[
+"Rxc1",
+1244
+]
+],
+"fen": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+"san": "f6",
+"tomove": "b",
+"played": 1349,
+"pv": "25. Rxc7 Re7 26. Nxf6+ Kf7 27. Qh5+ Kg7 28. Rc3 Qa8"
+}
+},
+{
+"id": "OMpuTbOzyoc#172",
+"triage": "F",
+"why": null,
+"candidate": "…Kg7 is the engine's own choice here, and you stay winning.",
+"depth18": {
+"id": "OMpuTbOzyoc#172",
+"top": [
+[
+"Re3",
+99994
+],
+[
+"Qd8+",
+99992
+],
+[
+"d5",
+99992
+]
+],
+"fen": "6k1/2r2p2/p3pQ2/1p6/3P4/P7/1P3PP1/4R1K1 w - - 0 29",
+"san": "Qd8+",
+"tomove": "w",
+"played": 99993,
+"pv": "29... Kg7 30. Qxc7 e5 31. Qxe5+ Kg6 32. Re3 f6 33. Qe6"
+}
+},
+{
+"id": "OMpuTbOzyoc#201",
+"triage": "F",
+"why": null,
+"candidate": "…a6 is about as good as …g6, and you stay a little better.",
+"depth18": {
+"id": "OMpuTbOzyoc#201",
+"top": [
+[
+"d5",
+67
+],
+[
+"Nf6",
+81
+],
+[
+"g6",
+88
+]
+],
+"fen": "rnbqkbnr/pp2pppp/3p4/8/3PP3/8/PP3PPP/RNBQKBNR b KQkq - 0 4",
+"san": "a6",
+"tomove": "b",
+"played": 96,
+"pv": "5. Nf3 Nf6 6. Nc3 g6 7. h3 Bg7 8. Bd3 O-O"
+}
+},
+{
+"id": "OMpuTbOzyoc#214",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#214",
+"top": [
+[
+"Nd5",
+221
+],
+[
+"Ng4",
+277
+],
+[
+"Nfd7",
+281
+]
+],
+"fen": "rn1qkb1r/1b2pppp/p4n2/1p2P3/8/2NB1N2/PP3PPP/R1BQK2R b KQkq - 0 9",
+"san": "Nd5",
+"tomove": "b",
+"played": 230,
+"pv": "10. e6 f5 11. Qb3 g6 12. O-O Nc7 13. Rd1 Qc8"
+}
+},
+{
+"id": "OMpuTbOzyoc#215",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#215",
+"top": [
+[
+"e6",
+203
+],
+[
+"Be4",
+106
+],
+[
+"a4",
+91
+]
+],
+"fen": "rn1qkb1r/1b2pppp/p7/1p1nP3/8/2NB1N2/PP3PPP/R1BQK2R w KQkq - 1 10",
+"san": "Nxd5",
+"tomove": "w",
+"played": 55,
+"pv": "10... Qxd5 11. a4 e6 12. O-O Be7 13. Qc2 Nc6 14. Be4"
+}
+},
+{
+"id": "OMpuTbOzyoc#216",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#216",
+"top": [
+[
+"e6",
+230
+],
+[
+"Be4",
+104
+],
+[
+"a4",
+89
+]
+],
+"fen": "rn1qkb1r/1b2pppp/p7/1p1nP3/8/2NB1N2/PP3PPP/R1BQK2R w KQkq - 1 10",
+"san": "e6",
+"tomove": "w",
+"played": 225,
+"pv": "10... f5 11. Qb3 Nxc3 12. Qxc3 Qd5 13. O-O Qxe6 14. Re1"
+}
+},
+{
+"id": "OMpuTbOzyoc#233",
+"triage": "F",
+"why": null,
+"candidate": "…e5 is a clear step down from …e6, and you stay clearly better.",
+"depth18": {
+"id": "OMpuTbOzyoc#233",
+"top": [
+[
+"e6",
+71
+],
+[
+"e5",
+136
+],
+[
+"g6",
+151
+]
+],
+"fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQR1K1 b kq - 1 10",
+"san": "e6",
+"tomove": "b",
+"played": 77,
+"pv": "11. a3 bxa3 12. bxa3 Be7 13. a4 O-O 14. h3 d5"
+}
+},
+{
+"id": "OMpuTbOzyoc#238",
+"triage": "not-said",
+"why": "the knight's routes are not listed",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#238",
+"top": [
+[
+"e6",
+76
+],
+[
+"e5",
+129
+],
+[
+"Rc8",
+137
+]
+],
+"fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQR1K1 b kq - 1 10",
+"san": "b3",
+"tomove": "b",
+"played": 228,
+"pv": "11. Qxb3 Rb8 12. Nc3 e6 13. Qc2 Be7 14. Qe2 a5"
+}
+},
+{
+"id": "OMpuTbOzyoc#239",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#239",
+"top": [
+[
+"e6",
+72
+],
+[
+"Rc8",
+143
+],
+[
+"e5",
+153
+]
+],
+"fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQR1K1 b kq - 1 10",
+"san": "e6",
+"tomove": "b",
+"played": 74,
+"pv": "11. a3 bxa3 12. bxa3 Be7 13. Nc3 O-O 14. Bd2 Rb8"
+}
+},
+{
+"id": "OMpuTbOzyoc#242",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#242",
+"top": [
+[
+"Ng5",
+67
+],
+[
+"a3",
+25
+],
+[
+"Bf4",
+0
+]
+],
+"fen": "r2qkb1r/3npppp/p2p4/3b4/1p1P4/3B1N2/PP3PPP/R1BQR1K1 w kq - 0 12",
+"san": "Ng5",
+"tomove": "w",
+"played": 57,
+"pv": "12... h6 13. Ne6 Bxe6 14. Rxe6 g5 15. Re2 Bg7 16. h4"
+}
+},
+{
+"id": "OMpuTbOzyoc#250",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#250",
+"top": [
+[
+"e5",
+0
+],
+[
+"Nb6",
+28
+],
+[
+"Rc7",
+35
+]
+],
+"fen": "2rqr1k1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR2K b - - 2 14",
+"san": "e5",
+"tomove": "b",
+"played": 0,
+"pv": "15. Bh2 Qb6 16. Bb1 a5 17. dxe5 Nxe5 18. Nxe5 dxe5"
+}
+},
+{
+"id": "OMpuTbOzyoc#264",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#264",
+"top": [
+[
+"Nb6",
+37
+],
+[
+"Nf8",
+48
+],
+[
+"Ba8",
+48
+]
+],
+"fen": "2rqr1k1/1b1nbppp/p2ppn2/1p6/3PPB2/P1N2N1P/1P3PP1/1BRQR1K1 b - - 2 14",
+"san": "h6",
+"tomove": "b",
+"played": 49,
+"pv": "15. Qe2 Nf8 16. Be3 Ng6 17. Nd2 Nd7 18. Qg4 Nf6"
+}
+},
+{
+"id": "OMpuTbOzyoc#265",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#265",
+"top": [
+[
+"Bg7",
+-140
+],
+[
+"Kh8",
+-39
+],
+[
+"Kh7",
+263
+]
+],
+"fen": "2rqrbk1/1b1n1p2/p2ppn2/1p4Q1/3PP3/P1NB1N1P/1P3PP1/2R1R1K1 b - - 2 17",
+"san": "Bg7",
+"tomove": "b",
+"played": -145,
+"pv": "18. Qg3 Nh7 19. Rcd1 Qe7 20. e5 Bxf3 21. exd6 Qf6"
+}
+},
+{
+"id": "OMpuTbOzyoc#269",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#269",
+"top": [
+[
+"Bxf3",
+-275
+],
+[
+"Nc5",
+-165
+],
+[
+"Bf8",
+-77
+]
+],
+"fen": "2rqr1k1/1b1nbp2/p3pn1p/1p2P3/8/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 17",
+"san": "Nc5",
+"tomove": "b",
+"played": -181,
+"pv": "18. exf6 Bxf6 19. Rcd1 Bxf3 20. gxf3 Nxd3 21. Qxd3 Bxc3"
+}
+},
+{
+"id": "OMpuTbOzyoc#272",
+"triage": "F",
+"why": null,
+"candidate": "…Nc5 is a viable alternative to …Ne5: a little less, and they stay clearly better.",
+"depth18": {
+"id": "OMpuTbOzyoc#272",
+"top": [
+[
+"Ne5",
+-316
+],
+[
+"Nc5",
+-139
+],
+[
+"Bg5",
+-110
+]
+],
+"fen": "2rqr1k1/3n1p2/p3pb1p/1p6/8/P1NB1P1P/1P1Q1P2/2R1R1K1 b - - 0 19",
+"san": "Ne5",
+"tomove": "b",
+"played": -379,
+"pv": "20. Qxh6 Nxd3 21. Re4 Ne5 22. Qe3 Ng6 23. Rd1 Qe7"
+}
+},
+{
+"id": "OMpuTbOzyoc#287",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#287",
+"top": [
+[
+"dxe5",
+-244
+],
+[
+"Bxf3",
+-159
+],
+[
+"Bf8",
+-50
+]
+],
+"fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+"san": "Nh7",
+"tomove": "b",
+"played": -78,
+"pv": "17. Qxh6 Ndf8 18. d5 exd5 19. Bxh7+ Nxh7 20. e6 fxe6"
+}
+},
+{
+"id": "OMpuTbOzyoc#288",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#288",
+"top": [
+[
+"dxe5",
+-249
+],
+[
+"Bxf3",
+-157
+],
+[
+"Nh7",
+-50
+]
+],
+"fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+"san": "Nh7",
+"tomove": "b",
+"played": -57,
+"pv": "17. Qxh6 Ndf8 18. d5 exd5 19. Bf5 dxe5 20. Bxc8 Bxc8"
+}
+},
+{
+"id": "OMpuTbOzyoc#296",
+"triage": "F",
+"why": null,
+"candidate": "Re3 is about as good as d5, and they stay a little better.",
+"depth18": {
+"id": "OMpuTbOzyoc#296",
+"top": [
+[
+"d5",
+-50
+],
+[
+"Be4",
+-72
+],
+[
+"Rcd1",
+-75
+]
+],
+"fen": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+"san": "exd6",
+"tomove": "w",
+"played": -124,
+"pv": "18... Bxd6 19. Be4 Re7 20. Rcd1 Bxe4 21. Nxe4 Bb8 22. Nc5"
+}
+},
+{
+"id": "OMpuTbOzyoc#310",
+"triage": "not-said",
+"why": "the decoy of the h7 guard is not computed",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#310",
+"top": [
+[
+"Re3",
+462
+],
+[
+"d7",
+243
+],
+[
+"d5",
+216
+]
+],
+"fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+"san": "d7",
+"tomove": "w",
+"played": 263,
+"pv": "20... Nxd7 21. h4 Nf3+ 22. gxf3 Qf6 23. Bh7+ Kh8 24. Bg6+"
+}
+},
+{
+"id": "OMpuTbOzyoc#316",
+"triage": "not-board",
+"why": "a definition",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#316",
+"top": [
+[
+"Nxg5",
+493
+],
+[
+"Qxg5",
+567
+],
+[
+"f5",
+713
+]
+],
+"fen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+"san": "Nxg5",
+"tomove": "b",
+"played": 471,
+"pv": "20. Re3 f5 21. Rg3 Nh7 22. h4 Qd7 23. Re1 Rcd8"
+}
+},
+{
+"id": "OMpuTbOzyoc#318",
+"triage": "not-board",
+"why": "a definition",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#318",
+"top": [
+[
+"Nxg5",
+512
+],
+[
+"Qxg5",
+555
+],
+[
+"f5",
+739
+]
+],
+"fen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+"san": "Nxg5",
+"tomove": "b",
+"played": 529,
+"pv": "20. Re3 f5 21. Rg3 Nh7 22. h4 Qd7 23. Re1 Bc6"
+}
+},
+{
+"id": "OMpuTbOzyoc#323",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#323",
+"top": [
+[
+"Qxf6",
+277
+],
+[
+"hxg5",
+271
+],
+[
+"Qxg5+",
+216
+]
+],
+"fen": "2r1r1k1/1b1n1p2/p3pq1Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 w - - 1 22",
+"san": "Qxf6",
+"tomove": "w",
+"played": 264,
+"pv": "22... Nh3+ 23. Kh2 Nxf6 24. Kxh3 Kf8 25. Red1 Rcd8 26. Bc2"
+}
+},
+{
+"id": "QJ3YfBMrVls#1",
+"triage": "not-said",
+"why": "the Fried Liver is not named here",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#1",
+"top": [
+[
+"Nf6",
+15
+],
+[
+"Bc5",
+17
+],
+[
+"d6",
+37
+]
+],
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+"san": "Nf6",
+"tomove": "b",
+"played": 28,
+"pv": "4. d3 Bc5 5. c3 d6 6. Nbd2 a6 7. Bb3 Ba7"
+}
+},
+{
+"id": "QJ3YfBMrVls#15",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#15",
+"top": [
+[
+"Bb6",
+32
+],
+[
+"Be6",
+36
+],
+[
+"Re8",
+46
+]
+],
+"fen": "r1bq1rk1/2p2pp1/p1np1n1p/1pb1p3/4P3/1BPP1N2/PP3PPP/R1BQRNK1 b - - 1 10",
+"san": "Ng4",
+"tomove": "b",
+"played": 108,
+"pv": "11. d4 Bb6 12. h3 Nf6 13. Ng3 a5 14. a4 b4"
+}
+},
+{
+"id": "QJ3YfBMrVls#16",
+"triage": "not-said",
+"why": "we say the c8 bishop guards g4, not f5",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#16",
+"top": [
+[
+"Be6",
+32
+],
+[
+"Bb6",
+32
+],
+[
+"a5",
+57
+]
+],
+"fen": "r1bq1rk1/2p2pp1/p1np1n1p/1pb1p3/4P3/1BPP1N2/PP3PPP/R1BQRNK1 b - - 1 10",
+"san": "Ng4",
+"tomove": "b",
+"played": 111,
+"pv": "11. d4 Bb6 12. h3 Nf6 13. Ng3 Bd7 14. Be3 Re8"
+}
+},
+{
+"id": "QJ3YfBMrVls#21",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#21",
+"top": [
+[
+"cxd4",
+139
+],
+[
+"h3",
+47
+],
+[
+"Bd5",
+0
+]
+],
+"fen": "r1bq1rk1/2p2pp1/p1np3p/1pb5/3pP1n1/1BP2N2/PP3PPP/R1BQRNK1 w - - 0 12",
+"san": "cxd4",
+"tomove": "w",
+"played": 138,
+"pv": "12... Bb6 13. h3 Nf6 14. Ng3 Ne7 15. a4 Ba5 16. Bd2"
+}
+},
+{
+"id": "QJ3YfBMrVls#31",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#31",
+"top": [
+[
+"Bb6",
+162
+],
+[
+"Na5",
+215
+],
+[
+"a5",
+219
+]
+],
+"fen": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 b - - 4 15",
+"san": "Bb7",
+"tomove": "b",
+"played": 252,
+"pv": "16. Qd2 Nd7 17. a4 Qf6 18. Be3 bxa4 19. Bxa4 Nb6"
+}
+},
+{
+"id": "QJ3YfBMrVls#32",
+"triage": "F",
+"why": null,
+"candidate": "You play Bxh6 — it prises open their king's cover.",
+"depth18": {
+"id": "QJ3YfBMrVls#32",
+"top": [
+[
+"Qd2",
+242
+],
+[
+"a4",
+173
+],
+[
+"Qd3",
+155
+]
+],
+"fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+"san": "Bxh6",
+"tomove": "w",
+"played": 65,
+"pv": "16... gxh6 17. Rc1 Bb6 18. Qd2 Nh7 19. Nh5 Kh8 20. Qxh6"
+}
+},
+{
+"id": "QJ3YfBMrVls#33",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#33",
+"top": [
+[
+"Bb6",
+161
+],
+[
+"a5",
+223
+],
+[
+"Na5",
+239
+]
+],
+"fen": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 b - - 4 15",
+"san": "Bb7",
+"tomove": "b",
+"played": 262,
+"pv": "16. Qd2 Nd7 17. a4 Qf6 18. Be3 Rab8 19. a5 Nf8"
+}
+},
+{
+"id": "QJ3YfBMrVls#34",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#34",
+"top": [
+[
+"Qd2",
+274
+],
+[
+"Qd3",
+183
+],
+[
+"a4",
+178
+]
+],
+"fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+"san": "Bxh6",
+"tomove": "w",
+"played": 59,
+"pv": "16... gxh6 17. Rc1 Bb6 18. Qd2 Nh7 19. Nh5 Kh8 20. Qxh6"
+}
+},
+{
+"id": "QJ3YfBMrVls#38",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#38",
+"top": [
+[
+"Qd2",
+272
+],
+[
+"a4",
+178
+],
+[
+"Qd3",
+162
+]
+],
+"fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+"san": "Qd2",
+"tomove": "w",
+"played": 266,
+"pv": "16... Nh7 17. a4 Qf6 18. e5 dxe5 19. dxe5 Qd8 20. Bd5"
+}
+},
+{
+"id": "QJ3YfBMrVls#39",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#39",
+"top": [
+[
+"Qd2",
+260
+],
+[
+"Qd3",
+185
+],
+[
+"a4",
+180
+]
+],
+"fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+"san": "Qd2",
+"tomove": "w",
+"played": 255,
+"pv": "16... Nh7 17. a4 Qf6 18. Be3 Qd8 19. Bc2 Qf6 20. axb5"
+}
+},
+{
+"id": "QJ3YfBMrVls#40",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#40",
+"top": [
+[
+"Qd2",
+260
+],
+[
+"Qd3",
+189
+],
+[
+"a4",
+172
+]
+],
+"fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+"san": "Qd2",
+"tomove": "w",
+"played": 262,
+"pv": "16... Nh7 17. a4 Qf6 18. Be3 Qd8 19. a5 Nb8 20. Nh5"
+}
+},
+{
+"id": "QJ3YfBMrVls#46",
+"triage": "not-said",
+"why": "we name …Qxf5 as the engine's choice but not why",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#46",
+"top": [
+[
+"Nh5",
+99996
+],
+[
+"Ng5",
+834
+],
+[
+"Nf5",
+807
+]
+],
+"fen": "r3r1k1/bbpq1p1n/p1np3Q/1p6/3PP3/1B3NNP/PP3PP1/R3R1K1 w - - 1 19",
+"san": "Nf5",
+"tomove": "w",
+"played": 1229,
+"pv": "19... Qxf5 20. exf5 Re7 21. Ng5 Nxg5 22. Qxg5+ Kf8 23. f6"
+}
+},
+{
+"id": "QJ3YfBMrVls#47",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#47",
+"top": [
+[
+"Nh5",
+99996
+],
+[
+"Nf5",
+1289
+],
+[
+"Ng5",
+847
+]
+],
+"fen": "r3r1k1/bbpq1p1n/p1np3Q/1p6/3PP3/1B3NNP/PP3PP1/R3R1K1 w - - 1 19",
+"san": "Nf5",
+"tomove": "w",
+"played": 1513,
+"pv": "19... Qxf5 20. exf5 Ne5 21. Ng5 Nxg5 22. Qxg5+ Kf8 23. f6"
+}
+},
+{
+"id": "QJ3YfBMrVls#64",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#64",
+"top": [
+[
+"Qxf3",
+147
+],
+[
+"gxf3",
+103
+],
+[
+"Bb5+",
+-254
+]
+],
+"fen": "rn1qkbnr/ppp2ppp/3p4/4P3/4P3/5b2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+"san": "Qxf3",
+"tomove": "w",
+"played": 134,
+"pv": "5... dxe5 6. Qb3 Nd7 7. Qxb7 Ngf6 8. Qa6 Bb4+ 9. c3"
+}
+},
+{
+"id": "QJ3YfBMrVls#65",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#65",
+"top": [
+[
+"dxe5",
+129
+],
+[
+"Nd7",
+176
+],
+[
+"Nc6",
+206
+]
+],
+"fen": "rn1qkbnr/ppp2ppp/3p4/4P3/4P3/5Q2/PPP2PPP/RNB1KB1R b KQkq - 0 5",
+"san": "Nc6",
+"tomove": "b",
+"played": 221,
+"pv": "6. Qb3 Qd7 7. Qxb7 Rb8 8. Qa6 dxe5 9. c3 Nf6"
+}
+},
+{
+"id": "QJ3YfBMrVls#66",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#66",
+"top": [
+[
+"Qb3",
+131
+],
+[
+"Bc4",
+131
+],
+[
+"Nd2",
+95
+]
+],
+"fen": "rn1qkbnr/ppp2ppp/8/4p3/4P3/5Q2/PPP2PPP/RNB1KB1R w KQkq - 0 6",
+"san": "Qb3",
+"tomove": "w",
+"played": 136,
+"pv": "6... Nd7 7. Qxb7 Ngf6 8. Nc3 Bd6 9. Qc6 O-O 10. Bc4"
+}
+},
+{
+"id": "QJ3YfBMrVls#76",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#76",
+"top": [
+[
+"Rd1",
+155
+],
+[
+"Nd1",
+154
+],
+[
+"a4",
+149
+]
+],
+"fen": "rn2kbnr/pp2qpp1/2p4p/4p3/2B1P3/2N2Q2/PPP2PPP/R1B2RK1 w kq - 0 9",
+"san": "a4",
+"tomove": "w",
+"played": 159,
+"pv": "9... a5 10. Be3 Nf6 11. Rad1 Nbd7 12. h3 O-O-O 13. Ne2"
+}
+},
+{
+"id": "QJ3YfBMrVls#85",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#85",
+"top": [
+[
+"Qe7",
+162
+],
+[
+"Bc5",
+287
+],
+[
+"Bb4",
+311
+]
+],
+"fen": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2NQ4/PPP2PPP/R1BR2K1 b kq - 3 10",
+"san": "Qe7",
+"tomove": "b",
+"played": 157,
+"pv": "11. b4 Nf6 12. b5 Qc7 13. a4 a5 14. bxa6 Nxa6"
+}
+},
+{
+"id": "QJ3YfBMrVls#87",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#87",
+"top": [
+[
+"Qe7",
+157
+],
+[
+"Bc5",
+287
+],
+[
+"Bb4",
+326
+]
+],
+"fen": "rn2kbnr/pp3pp1/2p2q1p/4p3/2B1P3/2NQ4/PPP2PPP/R1BR2K1 b kq - 3 10",
+"san": "Qe7",
+"tomove": "b",
+"played": 172,
+"pv": "11. a4 Nf6 12. a5 Qc7 13. Ba2 Na6 14. Qg3 Nc5"
+}
+},
+{
+"id": "QJ3YfBMrVls#104",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#104",
+"top": [
+[
+"d4",
+-44
+],
+[
+"h6",
+-38
+],
+[
+"Bg4",
+-34
+]
+],
+"fen": "r1bq1rk1/pp2bppp/2n2n2/2pp4/8/P1NP1N2/BPP2PPP/R1BQ1RK1 b - - 0 9",
+"san": "Re8",
+"tomove": "b",
+"played": -43,
+"pv": "10. Re1 h6 11. h3 Be6 12. Ne2 Bf5 13. Ng3 Bh7"
+}
+},
+{
+"id": "QJ3YfBMrVls#108",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#108",
+"top": [
+[
+"Bd6",
+-180
+],
+[
+"Nd4",
+-170
+],
+[
+"a5",
+-102
+]
+],
+"fen": "r2q1rk1/pp2bppp/2n5/2pp4/5Bb1/P1NP1N2/BPP2P2/R2Q1RK1 b - - 1 13",
+"san": "Bd6",
+"tomove": "b",
+"played": -153,
+"pv": "14. Bg3 Nd4 15. Bxd5 Qf6 16. Kg2 Rae8 17. Rh1 Bxg3"
+}
+},
+{
+"id": "QJ3YfBMrVls#115",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#115",
+"top": [
+[
+"Bd6",
+-534
+],
+[
+"c4",
+-532
+],
+[
+"Bg5",
+-495
+]
+],
+"fen": "r2q1rk1/pp2bppp/8/2pp4/5B2/P1NP1K2/BPP2P2/R4R2 b - - 0 16",
+"san": "Bd6",
+"tomove": "b",
+"played": -549,
+"pv": "17. Bxd6 Qxd6 18. Bxd5 Qf6+ 19. Kg2 Qg6+ 20. Kf3 Qf5+"
+}
+},
+{
+"id": "QJ3YfBMrVls#117",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#117",
+"top": [
+[
+"Kxf4",
+-565
+],
+[
+"Nxf4",
+-580
+],
+[
+"Rh1",
+-619
+]
+],
+"fen": "r2q1rk1/pp3ppp/8/2pN4/5b2/P2P1K2/BPP2P2/R4R2 w - - 0 18",
+"san": "Nxf4",
+"tomove": "w",
+"played": -592,
+"pv": "18... Qf6 19. Rfe1 g5 20. Re4 gxf4 21. Rg1+ Kh8 22. Rxf4"
+}
+},
+{
+"id": "QJ3YfBMrVls#122",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#122",
+"top": [
+[
+"Rfe8+",
+-715
+],
+[
+"Rae8+",
+-706
+],
+[
+"Rad8",
+-701
+]
+],
+"fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+"san": "Rae8+",
+"tomove": "b",
+"played": -706,
+"pv": "22. Kf1 h5 23. Rg2 g4 24. Bd5 Re5 25. Be4 f5"
+}
+},
+{
+"id": "QJ3YfBMrVls#132",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#132",
+"top": [
+[
+"Nf1",
+32
+],
+[
+"h3",
+30
+],
+[
+"a4",
+18
+]
+],
+"fen": "r1bq1rk1/2p2pp1/p1np1n1p/1pb1p3/4P3/1BPP1N2/PP1N1PPP/R1BQR1K1 w - - 0 10",
+"san": "Nf1",
+"tomove": "w",
+"played": 36,
+"pv": "10... Be6 11. Ng3 Bb6 12. h3 Bxb3 13. axb3 d5 14. Qe2"
+}
+},
+{
+"id": "QJ3YfBMrVls#147",
+"triage": "not-said",
+"why": "we say Qb3 hits b7, not both pawns",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#147",
+"top": [
+[
+"Bg5",
+165
+],
+[
+"Be3",
+165
+],
+[
+"Nc3",
+145
+]
+],
+"fen": "rn2kbnr/ppp1qppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
+"san": "Qb3",
+"tomove": "w",
+"played": 104,
+"pv": "7... Qb4+ 8. c3 Qxb3 9. axb3 Nd7 10. b4 Nb6 11. Ba2"
+}
+},
+{
+"id": "QJ3YfBMrVls#156",
+"triage": "not-said",
+"why": "the name is not given",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#156",
+"top": [
+[
+"Nc6",
+0
+],
+[
+"Nf6",
+0
+],
+[
+"e6",
+0
+]
+],
+"fen": "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+"san": "Nc6",
+"tomove": "b",
+"played": 0,
+"pv": "3. Nf3 Nf6 4. Nc3 e6 5. d4 d5 6. exd5 exd5"
+}
+},
+{
+"id": "QVw89_6fh2Y#7",
+"triage": "F",
+"why": null,
+"candidate": "You castle kingside — it tucks your king into safety and swings the rook toward the center.",
+"depth18": {
+"id": "QVw89_6fh2Y#7",
+"top": [
+[
+"c5",
+-32
+],
+[
+"d5",
+-10
+],
+[
+"O-O",
+-10
+]
+],
+"fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/1P2P3/P4PPP/RNBQKBNR b KQkq - 0 4",
+"san": "O-O",
+"tomove": "b",
+"played": 0,
+"pv": "5. Bb2 d5 6. Nd2 c5 7. dxc5 Na6 8. cxd5 Nxc5"
+}
+},
+{
+"id": "QVw89_6fh2Y#13",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#13",
+"top": [
+[
+"Bb2",
+0
+],
+[
+"Be2",
+-23
+],
+[
+"Ba3",
+-27
+]
+],
+"fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/P4PPP/RNBQKBNR w KQ - 1 5",
+"san": "Bb2",
+"tomove": "w",
+"played": 3,
+"pv": "5... d5 6. Nf3 c5 7. dxc5 Na6 8. cxd5 Nxc5 9. Be2"
+}
+},
+{
+"id": "QVw89_6fh2Y#21",
+"triage": "not-said",
+"why": "the queen trade after …e5 is not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#21",
+"top": [
+[
+"e5",
+-6
+],
+[
+"Na6",
+1
+],
+[
+"Nbd7",
+13
+]
+],
+"fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1PN1P3/PB3PPP/R2QKBNR b KQ - 1 6",
+"san": "e5",
+"tomove": "b",
+"played": -4,
+"pv": "7. Nf3 exd4 8. Qxd4 Nbd7 9. Qd2 Re8 10. Rd1 Nc5"
+}
+},
+{
+"id": "QVw89_6fh2Y#49",
+"triage": "not-board",
+"why": "a habit",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#49",
+"top": [
+[
+"Kf1",
+-228
+],
+[
+"Ke2",
+-229
+],
+[
+"Nd2",
+-385
+]
+],
+"fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P4PPP/R2QK2R w KQ - 0 12",
+"san": "Ke2",
+"tomove": "w",
+"played": -246,
+"pv": "12... Nb4 13. Bc4 Rb8 14. a4 Qf6 15. Qd2 Bf5 16. h4"
+}
+},
+{
+"id": "QVw89_6fh2Y#51",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#51",
+"top": [
+[
+"Kf1",
+-246
+],
+[
+"Ke2",
+-264
+],
+[
+"Nd2",
+-400
+]
+],
+"fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P4PPP/R2QK2R w KQ - 0 12",
+"san": "Ke2",
+"tomove": "w",
+"played": -262,
+"pv": "12... Nb4 13. Bc4 Rb8 14. a4 Bf5 15. Qd2 Qf6 16. h4"
+}
+},
+{
+"id": "QVw89_6fh2Y#61",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#61",
+"top": [
+[
+"Nxc3+",
+-544
+],
+[
+"b5",
+489
+],
+[
+"Bf5",
+503
+]
+],
+"fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PRBPN2/n3KPPP/3Q3R b - - 0 14",
+"san": "Nxc3+",
+"tomove": "b",
+"played": -542,
+"pv": "15. Ke1 Nxd1 16. Kxd1 a5 17. e4 a4 18. bxa4 Rxa4"
+}
+},
+{
+"id": "QVw89_6fh2Y#69",
+"triage": "not-said",
+"why": "we say b5 drops a pawn to Bxb5",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#69",
+"top": [
+[
+"Bd7",
+-526
+],
+[
+"Rd8",
+-526
+],
+[
+"Bg4",
+-511
+]
+],
+"fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1P1BPN2/3K1PPP/3R4 b - - 0 16",
+"san": "b5",
+"tomove": "b",
+"played": -405,
+"pv": "17. Bxb5 Rb8 18. Bc4 Bd7 19. Ra1 a5 20. Rxa5 Ra8"
+}
+},
+{
+"id": "QVw89_6fh2Y#76",
+"triage": "F",
+"why": null,
+"candidate": "After …b5 Bd3: your queenside majority, four pawns against two, is the plan. …a4 pushes for a passed pawn.",
+"depth18": {
+"id": "QVw89_6fh2Y#76",
+"top": [
+[
+"Rfc8",
+-555
+],
+[
+"b5",
+-552
+],
+[
+"Rfb8",
+-548
+]
+],
+"fen": "r4rk1/1p1bpp1p/3p2p1/p1pP4/8/1P2PN2/2BK1PPP/R7 b - - 1 18",
+"san": "b5",
+"tomove": "b",
+"played": -551,
+"pv": "19. e4 f6 20. Kc3 Kg7 21. h4 a4 22. bxa4 bxa4"
+}
+},
+{
+"id": "QVw89_6fh2Y#81",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#81",
+"top": [
+[
+"Bb5",
+-600
+],
+[
+"Rb4",
+-592
+],
+[
+"Be8",
+-566
+]
+],
+"fen": "rr4k1/3bpp1p/3p2p1/2pP4/p1N5/4P3/2B1KPPP/R7 b - - 3 22",
+"san": "Bb5",
+"tomove": "b",
+"played": -599,
+"pv": "23. Kd3 a3 24. Bb3 Bxc4+ 25. Kxc4 h5 26. Kc3 Kg7"
+}
+},
+{
+"id": "QVw89_6fh2Y#88",
+"triage": "F",
+"why": null,
+"candidate": "After …Rb2 Bc4: your queenside majority, three pawns against one, is the plan. …a2 pushes for a passed pawn.",
+"depth18": {
+"id": "QVw89_6fh2Y#88",
+"top": [
+[
+"Bf1",
+-641
+],
+[
+"Rc1",
+-648
+],
+[
+"Bd3",
+-651
+]
+],
+"fen": "r5k1/4pp1p/3p2p1/2pP4/1rB5/p3PK2/5PPP/R7 w - - 2 26",
+"san": "Ba2",
+"tomove": "w",
+"played": -634,
+"pv": "26... Rb2 27. Bc4 Rb4 28. Ba2 c4 29. Ke2 Rb2+ 30. Ke1"
+}
+},
+{
+"id": "QVw89_6fh2Y#90",
+"triage": "not-board",
+"why": "about how players are taught",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#90",
+"top": [
+[
+"g5",
+-653
+],
+[
+"Rb4",
+-648
+],
+[
+"Kh8",
+-648
+]
+],
+"fen": "r5k1/4pp1p/3p2p1/2pP4/2B5/p3PK2/1r3PPP/R7 b - - 5 27",
+"san": "a2",
+"tomove": "b",
+"played": -584,
+"pv": "28. Rxa2 Rbxa2 29. Bxa2 Rxa2 30. e4 c4 31. Ke3 c3"
+}
+},
+{
+"id": "QVw89_6fh2Y#121",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#121",
+"top": [
+[
+"O-O",
+55
+],
+[
+"d6",
+57
+],
+[
+"c5",
+73
+]
+],
+"fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+"san": "e5",
+"tomove": "b",
+"played": 222,
+"pv": "5. dxe5 Ng8 6. Nf3 h6 7. Be3 Nc6 8. Qd2 Nxe5"
+}
+},
+{
+"id": "QVw89_6fh2Y#123",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#123",
+"top": [
+[
+"e5",
+0
+],
+[
+"Na6",
+0
+],
+[
+"Re8",
+10
+]
+],
+"fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1PN1P3/PB3PPP/R2QKBNR b KQ - 1 6",
+"san": "c5",
+"tomove": "b",
+"played": 12,
+"pv": "7. Nf3 cxd4 8. Nxd4 d5 9. Be2 dxc4 10. bxc4 Nc6"
+}
+},
+{
+"id": "QVw89_6fh2Y#143",
+"triage": "F",
+"why": null,
+"candidate": "If …Nc6, d5 answers it: their pawn steps from d4 to d5, and from d5 it hits your knight on c6.",
+"depth18": {
+"id": "QVw89_6fh2Y#143",
+"top": [
+[
+"Be2",
+19
+],
+[
+"Qd2",
+10
+],
+[
+"h3",
+3
+]
+],
+"fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R w KQ - 2 8",
+"san": "d5",
+"tomove": "w",
+"played": -148,
+"pv": "8... Nxd5 9. cxd5 Bxc3+ 10. Bxc3 Qxc3+ 11. Nd2 Nd7 12. Bc4"
+}
+},
+{
+"id": "QVw89_6fh2Y#147",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#147",
+"top": [
+[
+"Be2",
+9
+],
+[
+"dxc5",
+-6
+],
+[
+"d5",
+-13
+]
+],
+"fen": "r4rk1/pp2ppbp/2np1np1/q1p5/2PP2b1/1PNBPN2/PB3PPP/R2Q1RK1 w - - 6 10",
+"san": "d5",
+"tomove": "w",
+"played": -2,
+"pv": "10... Ne5 11. Be2 Nxf3+ 12. Bxf3 Ne4 13. Bxg4 Bxc3 14. Bxc3"
+}
+},
+{
+"id": "QVw89_6fh2Y#153",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#153",
+"top": [
+[
+"Qxb3",
+-506
+],
+[
+"Bh3",
+72
+],
+[
+"e6",
+202
+]
+],
+"fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n1R1KPPP/3Q3R b - - 1 14",
+"san": "Qxb3",
+"tomove": "b",
+"played": -504,
+"pv": "15. h4 h5 16. Qd2 Nb4 17. Rc3 Qxd5 18. e4 Qa2"
+}
+},
+{
+"id": "QVw89_6fh2Y#154",
+"triage": "F",
+"why": null,
+"candidate": "You play Qxb3: it threatens Nc3+ — forks the king and queen on d1.",
+"depth18": {
+"id": "QVw89_6fh2Y#154",
+"top": [
+[
+"Qxb3",
+-507
+],
+[
+"Bh3",
+70
+],
+[
+"e6",
+171
+]
+],
+"fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n1R1KPPP/3Q3R b - - 1 14",
+"san": "Qxb3",
+"tomove": "b",
+"played": -501,
+"pv": "15. h4 Nc3+ 16. Rxc3 Qxc3 17. h5 Bg4 18. Rh4 gxh5"
+}
+},
+{
+"id": "QVw89_6fh2Y#157",
+"triage": "not-said",
+"why": "the Philidor is not named on this board",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#157",
+"top": [
+[
+"d4",
+44
+],
+[
+"Nc3",
+29
+],
+[
+"O-O",
+29
+]
+],
+"fen": "rnbqk1nr/ppp1bppp/3p4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+"san": "d4",
+"tomove": "w",
+"played": 41,
+"pv": "4... exd4 5. Nxd4 Nf6 6. Nc3 O-O 7. O-O c6 8. Re1"
+}
+},
+{
+"id": "QVw89_6fh2Y#165",
+"triage": "F",
+"why": null,
+"candidate": "a4 is about as good as O-O, and the game stays about level.",
+"depth18": {
+"id": "QVw89_6fh2Y#165",
+"top": [
+[
+"h3",
+21
+],
+[
+"a3",
+16
+],
+[
+"a4",
+14
+]
+],
+"fen": "rnbq1rk1/ppp1bppp/3p1n2/4p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQ - 1 6",
+"san": "O-O",
+"tomove": "w",
+"played": 4,
+"pv": "6... Be6 7. h3 Bxc4 8. dxc4 Nbd7 9. Be3 c6 10. a4"
+}
+},
+{
+"id": "QVw89_6fh2Y#167",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#167",
+"top": [
+[
+"Be6",
+17
+],
+[
+"c5",
+23
+],
+[
+"h6",
+33
+]
+],
+"fen": "rnbq1rk1/1pp1bppp/p2p1n2/4p3/P1B1P3/2NP1N2/1PP2PPP/R1BQ1RK1 b - - 0 7",
+"san": "Be6",
+"tomove": "b",
+"played": 16,
+"pv": "8. h3 h6 9. Re1 Bxc4 10. dxc4 a5 11. c5 Nc6"
+}
+},
+{
+"id": "QVw89_6fh2Y#181",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#181",
+"top": [
+[
+"Nf8",
+29
+],
+[
+"Qc7",
+38
+],
+[
+"Bf8",
+38
+]
+],
+"fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11",
+"san": "Nf8",
+"tomove": "b",
+"played": 34,
+"pv": "12. d4 Be6 13. dxe5 dxe5 14. Bxe6 Nxe6 15. Qxd8 Raxd8"
+}
+},
+{
+"id": "QVw89_6fh2Y#183",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#183",
+"top": [
+[
+"Nf8",
+22
+],
+[
+"Bf8",
+26
+],
+[
+"Qc7",
+42
+]
+],
+"fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11",
+"san": "Nf8",
+"tomove": "b",
+"played": 24,
+"pv": "12. d4 Be6 13. Bxe6 Nxe6 14. dxe5 dxe5 15. Qxd8 Raxd8"
+}
+},
+{
+"id": "QVw89_6fh2Y#186",
+"triage": "not-board",
+"why": "a habit",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#186",
+"top": [
+[
+"Be6",
+183
+],
+[
+"Ba2",
+140
+],
+[
+"Bc4",
+126
+]
+],
+"fen": "r1bq1r2/1p1nbBpk/p1pp1n1p/4p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 w - - 1 13",
+"san": "Be6",
+"tomove": "w",
+"played": 178,
+"pv": "13... Nb6 14. Ba2 Nh5 15. Nh2 Nf4 16. a5 Nd7 17. Ne2"
+}
+},
+{
+"id": "QVw89_6fh2Y#188",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#188",
+"top": [
+[
+"Bxc5",
+288
+],
+[
+"Qd1",
+165
+],
+[
+"Rae1",
+154
+]
+],
+"fen": "r1q2r2/1p2b1pk/p1pp1n1p/2n1p3/P3P3/2NPBN1P/1PPQ1PP1/R4RK1 w - - 0 15",
+"san": "Bxc5",
+"tomove": "w",
+"played": 259,
+"pv": "15... dxc5 16. Nxe5 Qc7 17. Nc4 b5 18. axb5 axb5 19. Rxa8"
+}
+},
+{
+"id": "QVw89_6fh2Y#192",
+"triage": "not-board",
+"why": "a habit",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#192",
+"top": [
+[
+"Qc7",
+271
+],
+[
+"Nh5",
+292
+],
+[
+"g5",
+322
+]
+],
+"fen": "r1q2r2/1p2b1pk/p1p2n1p/2p1N3/P3P3/2NP3P/1PPQ1PP1/R4RK1 b - - 0 16",
+"san": "g5",
+"tomove": "b",
+"played": 304,
+"pv": "17. Qe2 Qe6 18. Nc4 b5 19. Ne3 Bd6 20. Qf3 Nd7"
+}
+},
+{
+"id": "QVw89_6fh2Y#200",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#200",
+"top": [
+[
+"b5",
+215
+],
+[
+"Nh5",
+239
+],
+[
+"Rad8",
+263
+]
+],
+"fen": "r4r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PPQ1PP1/R4RK1 b - - 2 17",
+"san": "b5",
+"tomove": "b",
+"played": 246,
+"pv": "18. axb5 axb5 19. Rxa8 Rxa8 20. Ne3 c4 21. Ne2 Bc5"
+}
+},
+{
+"id": "QVw89_6fh2Y#201",
+"triage": "F",
+"why": null,
+"candidate": "After …b5 axb5: their plan in the best line: Ne3 heads for f5, Nf5 brings more force toward your king, gets more active and centralises on f5, then after …Rxa1, Rxa1 takes your rook on a1.",
+"depth18": {
+"id": "QVw89_6fh2Y#201",
+"top": [
+[
+"b5",
+229
+],
+[
+"Nh5",
+232
+],
+[
+"Rad8",
+259
+]
+],
+"fen": "r4r2/1p2b1pk/p1p1qn1p/2p5/P1N1P3/2NP3P/1PPQ1PP1/R4RK1 b - - 2 17",
+"san": "Rad8",
+"tomove": "b",
+"played": 287,
+"pv": "18. Qe3 Nh5 19. Ne2 b5 20. Na5 c4 21. Nb7 Rde8"
+}
+},
+{
+"id": "QVw89_6fh2Y#210",
+"triage": "not-board",
+"why": "a habit",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#210",
+"top": [
+[
+"dxc4",
+286
+],
+[
+"Rad1",
+213
+],
+[
+"Rfd1",
+204
+]
+],
+"fen": "3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w - - 0 21",
+"san": "dxc4",
+"tomove": "w",
+"played": 313,
+"pv": "21... b4 22. Ncd5 Bc5 23. Nxf6+ Qxf6 24. b3 Rd4 25. Nf5"
+}
+},
+{
+"id": "QVw89_6fh2Y#216",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#216",
+"top": [
+[
+"Qxc4",
+316
+],
+[
+"Qe5",
+371
+],
+[
+"Rd6",
+424
+]
+],
+"fen": "3r1r2/4b1pk/p3qn1p/8/2Q1P3/2N1N2P/1PP2PP1/R4RK1 b - - 0 22",
+"san": "Qxc4",
+"tomove": "b",
+"played": 334,
+"pv": "23. Nxc4 Rd4 24. Ne3 Nxe4 25. Nxe4 Rxe4 26. Rxa6 Bg5"
+}
+},
+{
+"id": "QVw89_6fh2Y#231",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#231",
+"top": [
+[
+"Qh5",
+-189
+],
+[
+"Ng3",
+-207
+],
+[
+"Nh2",
+-210
+]
+],
+"fen": "r1bqrnk1/1p3p1n/p1pp1b1Q/4p3/P3P3/3P1N1P/BPP1NPP1/R4RK1 w - - 3 15",
+"san": "Qh5",
+"tomove": "w",
+"played": -176,
+"pv": "15... Be6 16. Ng3 Bg7 17. Bxe6 fxe6 18. Rad1 c5 19. c3"
+}
+},
+{
+"id": "QVw89_6fh2Y#234",
+"triage": "not-board",
+"why": "a habit",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#234",
+"top": [
+[
+"Qh5",
+-178
+],
+[
+"Ng3",
+-214
+],
+[
+"Nh2",
+-217
+]
+],
+"fen": "r1bqrnk1/1p3p1n/p1pp1b1Q/4p3/P3P3/3P1N1P/BPP1NPP1/R4RK1 w - - 3 15",
+"san": "Qh5",
+"tomove": "w",
+"played": -176,
+"pv": "15... Be6 16. Ng3 Bg7 17. Bxe6 fxe6 18. Rad1 c5 19. c3"
+}
+},
+{
+"id": "QVw89_6fh2Y#238",
+"triage": "F",
+"why": null,
+"candidate": "After …c6 a4: their plan in the best line: O-O puts their king in safety, after …Be6, Bxe6 takes your bishop on e6, then d4 strikes at your pawn on e5.",
+"depth18": {
+"id": "QVw89_6fh2Y#238",
+"top": [
+[
+"Be6",
+16
+],
+[
+"O-O",
+19
+],
+[
+"h6",
+28
+]
+],
+"fen": "rnbqk2r/ppp1bppp/3p1n2/4p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 0 5",
+"san": "Be6",
+"tomove": "b",
+"played": 20,
+"pv": "6. a4 O-O 7. a5 c6 8. Bxe6 fxe6 9. d4 exd4"
+}
+},
+{
+"id": "QVw89_6fh2Y#240",
+"triage": "F",
+"why": null,
+"candidate": "After d4 …d5: their plan in the best line: c4 strikes at your pawn on d5, Nf3 develops, then Nc3 develops.",
+"depth18": {
+"id": "QVw89_6fh2Y#240",
+"top": [
+[
+"d4",
+27
+],
+[
+"e4",
+25
+],
+[
+"Nf3",
+24
+]
+],
+"fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+"san": "d4",
+"tomove": "w",
+"played": 26,
+"pv": "1... d5 2. c4 e6 3. Nf3 Nf6 4. Bg5 dxc4 5. Nc3"
+}
+},
+{
+"id": "QVw89_6fh2Y#249",
+"triage": "not-board",
+"why": "a habit",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#249",
+"top": [
+[
+"d4",
+36
+],
+[
+"a5",
+14
+],
+[
+"Rfe1",
+13
+]
+],
+"fen": "r1bqrnk1/1p2bpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 w - - 4 12",
+"san": "d4",
+"tomove": "w",
+"played": 35,
+"pv": "12... Be6 13. Bxe6 Nxe6 14. dxe5 dxe5 15. Qxd8 Raxd8 16. Nxe5"
+}
+},
+{
+"id": "QVw89_6fh2Y#250",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#250",
+"top": [
+[
+"d4",
+26
+],
+[
+"a5",
+17
+],
+[
+"Rfe1",
+14
+]
+],
+"fen": "r1bqrnk1/1p2bpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 w - - 4 12",
+"san": "d4",
+"tomove": "w",
+"played": 36,
+"pv": "12... Be6 13. dxe5 dxe5 14. Bxe6 Nxe6 15. Qxd8 Raxd8 16. Nxe5"
+}
+},
+{
+"id": "QVw89_6fh2Y#257",
+"triage": "not-board",
+"why": "a habit",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#257",
+"top": [
+[
+"Ng4",
+324
+],
+[
+"Nc4",
+167
+],
+[
+"Ne2",
+113
+]
+],
+"fen": "r4r2/1p2b1pk/p1p1q2p/2p1N2n/P3PP2/2NP3P/1PPQ2P1/R4RK1 w - - 1 18",
+"san": "Ng4",
+"tomove": "w",
+"played": 310,
+"pv": "18... c4 19. d4 Rxf4 20. Rxf4 Bg5 21. Ne2 Rf8 22. Raf1"
+}
+},
+{
+"id": "QVw89_6fh2Y#259",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#259",
+"top": [
+[
+"Rad8",
+271
+],
+[
+"Rae8",
+319
+],
+[
+"c4",
+350
+]
+],
+"fen": "r4r2/4b1pk/p1p1qn1p/2p5/Pp2P3/3PN2P/1PPQNPP1/R4RK1 b - - 1 19",
+"san": "Rad8",
+"tomove": "b",
+"played": 254,
+"pv": "20. Qe1 Nh5 21. f4 b3 22. Qc3 Bf6 23. e5 Nxf4"
+}
+},
+{
+"id": "KAH-POAsnyE#23",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "KAH-POAsnyE#23",
+"top": [
+[
+"Bf5",
+-114
+],
+[
+"e6",
+-89
+],
+[
+"Nxd4",
+-84
+]
+],
+"fen": "r1bqkb1r/ppp1pppp/2n2n2/8/3PpB2/2N2P2/PPP3PP/R2QKBNR b KQkq - 2 5",
+"san": "Nxd4",
+"tomove": "b",
+"played": -96,
+"pv": "6. fxe4 c6 7. Qd2 Ne6 8. Nf3 g6 9. Qxd8+ Kxd8"
+}
+},
+{
+"id": "KAH-POAsnyE#25",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "KAH-POAsnyE#25",
+"top": [
+[
+"fxe4",
+-99
+],
+[
+"Qd2",
+-126
+],
+[
+"Be5",
+-156
+]
+],
+"fen": "r1bqkb1r/ppp1pppp/5n2/8/3npB2/2N2P2/PPP3PP/R2QKBNR w KQkq - 0 6",
+"san": "Nb5",
+"tomove": "w",
+"played": -232,
+"pv": "6... Nxb5 7. Bxb5+ c6 8. Qxd8+ Kxd8 9. Bc4 Ke8 10. fxe4"
+}
+},
+{
+"id": "KAH-POAsnyE#58",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "KAH-POAsnyE#58",
+"top": [
+[
+"Ke8",
+-642
+],
+[
+"Be7",
+-637
+],
+[
+"Nd5",
+-628
+]
+],
+"fen": "r4b1r/pppk1pp1/3npn1p/8/5B2/5P1N/PPP1R2P/2KR4 b - - 1 14",
+"san": "Be7",
+"tomove": "b",
+"played": -641,
+"pv": "15. Be5 Ke8 16. Nf4 h5 17. Bxf6 Bxf6 18. Nd5 Bd8"
+}
+},
+{
+"id": "KAH-POAsnyE#60",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "KAH-POAsnyE#60",
+"top": [
+[
+"Kc8",
+-637
+],
+[
+"Nxe4",
+-623
+],
+[
+"Ke8",
+-618
+]
+],
+"fen": "3r3r/pppkbpp1/3npn1p/8/4NB2/5P2/PPP1R2P/2KR4 b - - 5 16",
+"san": "Nxe4",
+"tomove": "b",
+"played": -621,
+"pv": "17. fxe4 Kc8 18. Bxd6 Bxd6 19. e5 Be7 20. Rxd8+ Rxd8"
+}
+},
+{
+"id": "KAH-POAsnyE#166",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "KAH-POAsnyE#166",
+"top": [
+[
+"Bxc5+",
+812
+],
+[
+"Rxd6",
+776
+],
+[
+"Bg5+",
+738
+]
+],
+"fen": "rnbqk2r/pp3ppp/2pb4/2n5/2B5/2N1B3/PPP1QPPP/2KR2NR w - - 2 10",
+"san": "Bxc5+",
+"tomove": "w",
+"played": 817,
+"pv": "10... Qe7 11. Bxd6 Qxe2 12. Ngxe2 Be6 13. Bxe6 fxe6 14. Rhe1"
+}
+},
+{
+"id": "KAH-POAsnyE#172",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "KAH-POAsnyE#172",
+"top": [
+[
+"Kf1",
+305
+],
+[
+"Ke2",
+294
+],
+[
+"Kd1",
+67
+]
+],
+"fen": "rnbqk2r/pppp1ppp/8/3QP3/2B1n3/8/PPP2bPP/RNB1K1NR w KQkq - 0 6",
+"san": "Kf1",
+"tomove": "w",
+"played": 303,
+"pv": "6... O-O 7. Nf3 Nc5 8. Kxf2 d6 9. Bg5 Qe8 10. exd6"
+}
+},
+{
+"id": "KAH-POAsnyE#178",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "KAH-POAsnyE#178",
+"top": [
+[
+"Qe2",
+89
+],
+[
+"Nd2",
+80
+],
+[
+"Qf3",
+28
+]
+],
+"fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+"san": "Qe2",
+"tomove": "w",
+"played": 87,
+"pv": "5... Nc5 6. a3 Be7 7. Nf3 O-O 8. Be3 d5 9. exd6"
+}
+},
+{
+"id": "KwbAHRLJ1RY#10",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "KwbAHRLJ1RY#10",
+"top": [
+[
+"Bb5",
+29
+],
+[
+"d4",
+27
+],
+[
+"Nc3",
+14
+]
+],
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"san": "Bb5",
+"tomove": "w",
+"played": 40,
+"pv": "3... a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3"
+}
+},
+{
+"id": "KwbAHRLJ1RY#29",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "KwbAHRLJ1RY#29",
+"top": [
+[
+"O-O",
+-12
+],
+[
+"d3",
+-17
+],
+[
+"Nc3",
+-24
+]
+],
+"fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+"san": "O-O",
+"tomove": "w",
+"played": -24,
+"pv": "5... Bg4 6. h3 h5 7. Qe2 Qf6 8. d3 Bd6 9. Nbd2"
+}
+},
+{
+"id": "Lkxw7bVvnHs#29",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "Lkxw7bVvnHs#29",
+"top": [
+[
+"Nfd7",
+162
+],
+[
+"dxe5",
+164
+],
+[
+"Bxf3",
+173
+]
+],
+"fen": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+"san": "Bxf3",
+"tomove": "b",
+"played": 163,
+"pv": "9. Qxf3 dxe5 10. Bb5+ Nbd7 11. Rd1 a6 12. Bxd7+ Nxd7"
+}
+},
+{
+"id": "Lkxw7bVvnHs#51",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "Lkxw7bVvnHs#51",
+"top": [
+[
+"Bxd5",
+568
+],
+[
+"Rd1",
+421
+],
+[
+"e6",
+411
+]
+],
+"fen": "rn1qkb1r/pp3ppp/8/3pP2n/2B5/5Q1P/PP3PP1/R1B2RK1 w kq - 0 12",
+"san": "Bxd5",
+"tomove": "w",
+"played": 585,
+"pv": "12... Qc7 13. Bxb7 Qxe5 14. Bd2 Bd6 15. Rae1 Nd7 16. Bxa8"
+}
+},
+{
+"id": "Lkxw7bVvnHs#78",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "Lkxw7bVvnHs#78",
+"top": [
+[
+"Rd1",
+433
+],
+[
+"Bb5+",
+432
+],
+[
+"Nxd5",
+430
+]
+],
+"fen": "rn1qkb1r/pp3ppp/4p3/3pP2n/2B5/2N2Q1P/PP3PP1/R1B2RK1 w kq - 0 11",
+"san": "Bb5+",
+"tomove": "w",
+"played": 429,
+"pv": "11... Nc6 12. Qxh5 Qc7 13. Qg5 g6 14. Qf6 Rg8 15. Qf3"
+}
+},
+{
+"id": "Lkxw7bVvnHs#86",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "Lkxw7bVvnHs#86",
+"top": [
+[
+"Bxf3",
+141
+],
+[
+"dxe5",
+166
+],
+[
+"d5",
+184
+]
+],
+"fen": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+"san": "Bxf3",
+"tomove": "b",
+"played": 153,
+"pv": "9. Qxf3 dxe5 10. Bb5+ Nbd7 11. Rd1 a6 12. Bxd7+ Nxd7"
+}
+},
+{
+"id": "Lkxw7bVvnHs#172",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "Lkxw7bVvnHs#172",
+"top": [
+[
+"Qe4#",
+-99999
+],
+[
+"Rf7",
+-515
+],
+[
+"Qh5+",
+-397
+]
+],
+"err": "'pv'"
+}
+},
+{
+"id": "Lkxw7bVvnHs#179",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "Lkxw7bVvnHs#179",
+"top": [
+[
+"Qg4",
+-80
+],
+[
+"Bf4",
+-116
+],
+[
+"c3",
+-124
+]
+],
+"fen": "r2q1rk1/p1p2ppb/2p1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+"san": "Qg4",
+"tomove": "w",
+"played": -74,
+"pv": "14... Kh8 15. c3 Bf5 16. Qg3 c5 17. dxc5 Qe7 18. Be3"
+}
+},
+{
+"id": "Lkxw7bVvnHs#181",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "Lkxw7bVvnHs#181",
+"top": [
+[
+"Qg4",
+-72
+],
+[
+"Bf4",
+-108
+],
+[
+"c3",
+-137
+]
+],
+"fen": "r2q1rk1/p1p2ppb/2p1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+"san": "Qg4",
+"tomove": "w",
+"played": -76,
+"pv": "14... Bf5 15. Qg3 Kh7 16. c3 c5 17. dxc5 Qe7 18. Be3"
+}
+},
+{
+"id": "Lkxw7bVvnHs#182",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "Lkxw7bVvnHs#182",
+"top": [
+[
+"Qg4",
+-84
+],
+[
+"Bf4",
+-109
+],
+[
+"c3",
+-119
+]
+],
+"fen": "r2q1rk1/p1p2ppb/2p1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+"san": "Qg4",
+"tomove": "w",
+"played": -72,
+"pv": "14... Bf5 15. Qg3 Kh8 16. c3 c5 17. dxc5 Qe7 18. Be3"
+}
+},
+{
+"id": "MMELgpZ4CeQ#44",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#44",
+"top": [
+[
+"Qe6",
+190
+],
+[
+"Bxg2",
+523
+],
+[
+"Nd4",
+615
+]
+],
+"fen": "2kr3r/pppq1p1p/2np1N2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 0 11",
+"san": "Qe6",
+"tomove": "b",
+"played": 188,
+"pv": "12. Bxh3 Qxh3 13. Nh4 Ne7 14. Qh5 Qe6 15. Ng4 h6"
+}
+},
+{
+"id": "MMELgpZ4CeQ#120",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#120",
+"top": [
+[
+"Nge2",
+69
+],
+[
+"Qd2",
+62
+],
+[
+"f4",
+60
+]
+],
+"fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+"san": "Bd3",
+"tomove": "w",
+"played": 48,
+"pv": "6... b5 7. f4 b4 8. Na4 Ngf6 9. Nf3 Be7 10. c4"
+}
+},
+{
+"id": "MMELgpZ4CeQ#177",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#177",
+"top": [
+[
+"Ne7",
+257
+],
+[
+"a4",
+291
+],
+[
+"Nb6",
+294
+]
+],
+"fen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+"san": "Ne7",
+"tomove": "b",
+"played": 278,
+"pv": "12. Kb1 a4 13. a3 Qa5 14. fxg5 fxg5 15. Be2 b5"
+}
+},
+{
+"id": "MMELgpZ4CeQ#207",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#207",
+"top": [
+[
+"Qe6",
+99998
+],
+[
+"Kd8",
+99998
+]
+],
+"fen": "r6r/3k2b1/3q1n1p/1PQPRBpP/p7/P7/1P4P1/2KR4 b - - 2 27",
+"san": "Qe6",
+"tomove": "b",
+"played": 99998,
+"pv": "28. dxe6+ Ke8 29. Bg6#"
+}
+},
+{
+"id": "MMELgpZ4CeQ#208",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#208",
+"top": [
+[
+"Qe6",
+99998
+],
+[
+"Kd8",
+99998
+]
+],
+"fen": "r6r/3k2b1/3q1n1p/1PQPRBpP/p7/P7/1P4P1/2KR4 b - - 2 27",
+"san": "Qe6",
+"tomove": "b",
+"played": 99998,
+"pv": "28. dxe6+ Ke8 29. Bg6#"
+}
+},
+{
+"id": "MMELgpZ4CeQ#209",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#209",
+"top": [
+[
+"Ne7",
+290
+],
+[
+"a4",
+297
+],
+[
+"e5",
+318
+]
+],
+"fen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+"san": "Ne7",
+"tomove": "b",
+"played": 276,
+"pv": "12. Kb1 a4 13. a3 Qa5 14. fxg5 fxg5 15. Be2 e5"
+}
+},
+{
+"id": "MMELgpZ4CeQ#234",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#234",
+"top": [
+[
+"a4",
+291
+],
+[
+"Ne7",
+291
+],
+[
+"e5",
+324
+]
+],
+"fen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+"san": "Ne7",
+"tomove": "b",
+"played": 296,
+"pv": "12. Kb1 a4 13. a3 Qc7 14. Bd3 gxf4 15. Bxf4 e5"
+}
+},
+{
+"id": "MMELgpZ4CeQ#257",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#257",
+"top": [
+[
+"Ra6",
+311
+],
+[
+"Ke7",
+328
+],
+[
+"Ndf6",
+493
+]
+],
+"fen": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+"san": "Ke7",
+"tomove": "b",
+"played": 341,
+"pv": "18. Nd2 Ngf6 19. Nc4 Ra6 20. Bd3 Ne8 21. Qe1 Nb6"
+}
+},
+{
+"id": "MMELgpZ4CeQ#266",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#266",
+"top": [
+[
+"Nd7",
+99999
+]
+],
+"fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+"san": "Nd7",
+"tomove": "b",
+"played": 99999,
+"pv": "29. Qxd7#"
+}
+},
+{
+"id": "MMELgpZ4CeQ#283",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#283",
+"top": [
+[
+"Nd7",
+99999
+]
+],
+"fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+"san": "Nd7",
+"tomove": "b",
+"played": 99999,
+"pv": "29. Qxd7#"
+}
+},
+{
+"id": "MMELgpZ4CeQ#284",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#284",
+"top": [
+[
+"Nd7",
+99999
+]
+],
+"fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+"san": "Nd7",
+"tomove": "b",
+"played": 99999,
+"pv": "29. Qxd7#"
+}
+},
+{
+"id": "MMELgpZ4CeQ#285",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#285",
+"top": [
+[
+"Ng4",
+534
+],
+[
+"Rc8",
+544
+],
+[
+"bxc5",
+664
+]
+],
+"fen": "r2q3r/4k1b1/1p1p1nBp/1PBPp1pP/p7/P4N2/1P3QP1/2KRR3 b - - 0 23",
+"san": "Rc8",
+"tomove": "b",
+"played": 559,
+"pv": "24. Rxe5+ Kd7 25. Bf5+ Kc7 26. Bxb6+ Kb7+ 27. Kb1 Qxb6"
+}
+},
+{
+"id": "MMELgpZ4CeQ#286",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#286",
+"top": [
+[
+"Ng4",
+538
+],
+[
+"Rc8",
+583
+],
+[
+"bxc5",
+649
+]
+],
+"fen": "r2q3r/4k1b1/1p1p1nBp/1PBPp1pP/p7/P4N2/1P3QP1/2KRR3 b - - 0 23",
+"san": "Rc8",
+"tomove": "b",
+"played": 621,
+"pv": "24. Rxe5+ Kd7 25. Bf5+ Kc7 26. Nd4 Ng4 27. Bxg4 Bxe5"
+}
+},
+{
+"id": "Nd2NeAbF3k8#146",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "Nd2NeAbF3k8#146",
+"top": [
+[
+"Nc7",
+530
+],
+[
+"h5",
+553
+],
+[
+"Rc8",
+560
+]
+],
+"fen": "r2bB1k1/1p3ppp/n7/p2NP3/8/P7/1P3BPP/3R2K1 b - - 0 23",
+"san": "Kf8",
+"tomove": "b",
+"played": 568,
+"pv": "24. Bd7 Bg5 25. Bg4 Rd8 26. Bb6 Re8 27. Bf3 Rxe5"
+}
+},
+{
+"id": "Nd2NeAbF3k8#166",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "Nd2NeAbF3k8#166",
+"top": [
+[
+"e5",
+24
+],
+[
+"e6",
+31
+],
+[
+"c5",
+42
+]
+],
+"fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+"san": "Nf6",
+"tomove": "b",
+"played": 71,
+"pv": "2. e5 Nd5 3. d4 d6 4. c4 Nb6 5. f4 dxe5"
+}
+},
+{
+"id": "Nd2NeAbF3k8#168",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "Nd2NeAbF3k8#168",
+"top": [
+[
+"e5",
+26
+],
+[
+"c5",
+38
+],
+[
+"e6",
+41
+]
+],
+"fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+"san": "Nf6",
+"tomove": "b",
+"played": 71,
+"pv": "2. e5 Nd5 3. c4 Nb6 4. d4 d6 5. f4 dxe5"
+}
+},
+{
+"id": "Nd2NeAbF3k8#169",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "Nd2NeAbF3k8#169",
+"top": [
+[
+"e5",
+20
+],
+[
+"c5",
+38
+],
+[
+"c6",
+39
+]
+],
+"fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+"san": "Nf6",
+"tomove": "b",
+"played": 73,
+"pv": "2. e5 Nd5 3. d4 d6 4. c4 Nb6 5. f4 dxe5"
+}
+},
+{
+"id": "Nd2NeAbF3k8#170",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "Nd2NeAbF3k8#170",
+"top": [
+[
+"e5",
+28
+],
+[
+"c6",
+30
+],
+[
+"c5",
+39
+]
+],
+"fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+"san": "Nf6",
+"tomove": "b",
+"played": 78,
+"pv": "2. e5 Nd5 3. c4 Nb6 4. d4 d6 5. f4 Bf5"
+}
+},
+{
+"id": "Nd2NeAbF3k8#240",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "Nd2NeAbF3k8#240",
+"top": [
+[
+"Qc1",
+121
+],
+[
+"Qe1",
+0
+],
+[
+"a3",
+-38
+]
+],
+"fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+"san": "Qc1",
+"tomove": "w",
+"played": 109,
+"pv": "16... Qxc1 17. Raxc1 Bd3 18. Rce1 Bxe2 19. Rxe2 a4 20. g4"
+}
+},
+{
+"id": "OE2pJpVVzYw#167",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#167",
+"top": [
+[
+"Nd5",
+621
+],
+[
+"Bb4",
+646
+],
+[
+"h6",
+660
+]
+],
+"fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
+"san": "Nd5",
+"tomove": "b",
+"played": 634,
+"pv": "11. O-O Bg7 12. Qh4 Nxc3 13. bxc3 Re8 14. Re1 e4"
+}
+},
+{
+"id": "OE2pJpVVzYw#168",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "OE2pJpVVzYw#168",
+"top": [
+[
+"Nd5",
+628
+],
+[
+"Bb4",
+636
+],
+[
+"Bd6",
+685
+]
+],
+"fen": "r1bQ1b1r/p1p2k1p/2p2np1/4p3/8/2N5/PPP2PPP/R1B1K2R b KQ - 0 10",
+"san": "Nd5",
+"tomove": "b",
+"played": 614,
+"pv": "11. O-O Bg7 12. Qh4 Nxc3 13. bxc3 Re8 14. Qa4 Be6"
+}
+},
+{
+"id": "OMpuTbOzyoc#52",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#52",
+"top": [
+[
+"e5",
+135
+],
+[
+"e6",
+146
+],
+[
+"g6",
+165
+]
+],
+"fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+"san": "e6",
+"tomove": "b",
+"played": 146,
+"pv": "10. d5 Ne5 11. Nxe5 dxe5 12. Nxb5 exd5 13. exd5 Nxd5"
+}
+},
+{
+"id": "OMpuTbOzyoc#66",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#66",
+"top": [
+[
+"Rc8",
+43
+],
+[
+"O-O",
+52
+],
+[
+"Nb6",
+70
+]
+],
+"fen": "r2qk2r/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/R2QR1K1 b kq - 2 11",
+"san": "O-O",
+"tomove": "b",
+"played": 50,
+"pv": "12. Qe2 Rc8 13. Rad1 Re8 14. h4 Qc7 15. e5 dxe5"
+}
+},
+{
+"id": "OMpuTbOzyoc#147",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#147",
+"top": [
+[
+"Re3",
+319
+],
+[
+"Qxg5+",
+255
+],
+[
+"hxg5",
+207
+]
+],
+"fen": "2rqrnk1/1b3p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 w - - 1 22",
+"san": "hxg5",
+"tomove": "w",
+"played": 227,
+"pv": "22... Qxd4 23. Be4 Bxe4 24. Nxe4 Qxe4 25. Rxe4 Rxc1+ 26. Kh2"
+}
+},
+{
+"id": "OMpuTbOzyoc#249",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#249",
+"top": [
+[
+"d5",
+156
+],
+[
+"a4",
+75
+],
+[
+"Qe2",
+63
+]
+],
+"fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+"san": "a3",
+"tomove": "w",
+"played": 52,
+"pv": "10... Be7 11. Bf4 O-O 12. Qe2 Rc8 13. Rad1 Re8 14. Bb1"
+}
+},
+{
+"id": "OMpuTbOzyoc#261",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#261",
+"top": [
+[
+"Nb6",
+36
+],
+[
+"Nh5",
+44
+],
+[
+"Nf8",
+47
+]
+],
+"fen": "2rqr1k1/1b1nbppp/p2ppn2/1p6/3PPB2/P1N2N1P/1P3PP1/1BRQR1K1 b - - 2 14",
+"san": "Nb6",
+"tomove": "b",
+"played": 35,
+"pv": "15. Nd2 Nfd7 16. Qg4 e5 17. Bh6 g6 18. d5 Nf6"
+}
+},
+{
+"id": "OMpuTbOzyoc#321",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "OMpuTbOzyoc#321",
+"top": [
+[
+"Nxg5",
+472
+],
+[
+"Qxg5",
+550
+],
+[
+"f5",
+697
+]
+],
+"fen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+"san": "Nxg5",
+"tomove": "b",
+"played": 501,
+"pv": "20. Re3 f5 21. Rg3 Nh7 22. h4 Qd7 23. Qg6+ Kh8"
+}
+},
+{
+"id": "QJ3YfBMrVls#77",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#77",
+"top": [
+[
+"a4",
+172
+],
+[
+"Rd1",
+163
+],
+[
+"Be3",
+156
+]
+],
+"fen": "rn2kbnr/pp2qpp1/2p4p/4p3/2B1P3/2N2Q2/PPP2PPP/R1B2RK1 w kq - 0 9",
+"san": "a4",
+"tomove": "w",
+"played": 158,
+"pv": "9... a5 10. Rd1 Nf6 11. h4 Nbd7 12. Be3 O-O-O 13. Na2"
+}
+},
+{
+"id": "QJ3YfBMrVls#152",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#152",
+"top": [
+[
+"d4",
+62
+],
+[
+"Bc4",
+41
+],
+[
+"Nc3",
+26
+]
+],
+"fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"san": "d4",
+"tomove": "w",
+"played": 52,
+"pv": "3... exd4 4. Nxd4 Nf6 5. Nc3 Be7 6. Bf4 O-O 7. Qd3"
+}
+},
+{
+"id": "QVw89_6fh2Y#2",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#2",
+"top": [
+[
+"Bg7",
+19
+],
+[
+"d6",
+27
+],
+[
+"c5",
+43
+]
+],
+"fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+"san": "Bg7",
+"tomove": "b",
+"played": 28,
+"pv": "4. Nf3 O-O 5. Be2 d6 6. Nc3 e5 7. O-O Nbd7"
+}
+},
+{
+"id": "QVw89_6fh2Y#5",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#5",
+"top": [
+[
+"e6",
+26
+],
+[
+"c6",
+43
+],
+[
+"g6",
+51
+]
+],
+"fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+"san": "g6",
+"tomove": "b",
+"played": 32,
+"pv": "3. Nf3 Bg7 4. e3 c5 5. d5 e6 6. Nc3 d6"
+}
+},
+{
+"id": "QVw89_6fh2Y#128",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#128",
+"top": [
+[
+"d5",
+33
+],
+[
+"d6",
+53
+],
+[
+"Bg7",
+58
+]
+],
+"fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+"san": "d5",
+"tomove": "b",
+"played": 27,
+"pv": "4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 c5 7. Rb1 Bg7"
+}
+},
+{
+"id": "QVw89_6fh2Y#134",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#134",
+"top": [
+[
+"Nxe4",
+-31
+],
+[
+"b4",
+-215
+],
+[
+"Qc2",
+-388
+]
+],
+"fen": "rnb2rk1/pp2ppbp/3p2p1/q1pP4/2P1n3/1PN1P3/PB1Q1PPP/R3KBNR w KQ - 3 9",
+"san": "Nxe4",
+"tomove": "w",
+"played": -26,
+"pv": "9... Qxd2+ 10. Kxd2 Bxb2 11. Rb1 Ba3 12. Bd3 Bb4+ 13. Ke2"
+}
+},
+{
+"id": "QVw89_6fh2Y#166",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#166",
+"top": [
+[
+"a4",
+28
+],
+[
+"Nd5",
+25
+],
+[
+"h3",
+23
+]
+],
+"fen": "rnbq1rk1/1pp1bppp/p2p1n2/4p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
+"san": "a4",
+"tomove": "w",
+"played": 26,
+"pv": "7... Be6 8. h3 Bxc4 9. dxc4 a5 10. c5 Nbd7 11. cxd6"
+}
+},
+{
+"id": "QVw89_6fh2Y#221",
+"triage": "not-board",
+"why": "a general principle, habit or practical remark, not a claim about this board",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#221",
+"top": [
+[
+"a5",
+64
+],
+[
+"Re1",
+57
+],
+[
+"Kh1",
+42
+]
+],
+"fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 w - - 2 11",
+"san": "a5",
+"tomove": "w",
+"played": 60,
+"pv": "11... b5 12. axb6 Nxb6 13. d4 exd4 14. Qxd4 c5 15. Qd3"
+}
+},
+{
+"id": "QVw89_6fh2Y#261",
+"triage": "not-said",
+"why": "light-square weakness is not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#261",
+"top": [
+[
+"Rad8",
+295
+],
+[
+"Rae8",
+347
+],
+[
+"c4",
+354
+]
+],
+"fen": "r4r2/4b1pk/p1p1qn1p/2p5/Pp2P3/3PN2P/1PPQNPP1/R4RK1 b - - 1 19",
+"san": "Rad8",
+"tomove": "b",
+"played": 295,
+"pv": "20. Qc1 Nh5 21. f4 b3 22. Nc4 Qg8 23. Rf3 g5"
+}
+},
+{
+"id": "QVw89_6fh2Y#262",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#262",
+"top": [
+[
+"Rad8",
+287
+],
+[
+"Rae8",
+333
+],
+[
+"g6",
+342
+]
+],
+"fen": "r4r2/4b1pk/p1p1qn1p/2p5/Pp2P3/3PN2P/1PPQNPP1/R4RK1 b - - 1 19",
+"san": "Rad8",
+"tomove": "b",
+"played": 305,
+"pv": "20. Qc1 Bd6 21. f4 Bb8 22. b3 Qe7 23. Nc4 g5"
+}
+},
+{
+"id": "KAH-POAsnyE#102",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "KAH-POAsnyE#102",
+"top": [
+[
+"Nc6",
+-60
+],
+[
+"e5",
+-54
+],
+[
+"Nb6",
+-42
+]
+],
+"fen": "rn1qkb1r/ppp1pppp/6b1/3n2P1/3PN3/5P2/PPP4P/R1BQKBNR b KQkq - 0 7",
+"san": "Nb6",
+"tomove": "b",
+"played": -23,
+"pv": "8. h4 Nc6 9. Bb5 e5 10. Bxc6+ bxc6 11. dxe5 Qxd1+"
+}
+},
+{
+"id": "Lkxw7bVvnHs#24",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "Lkxw7bVvnHs#24",
+"top": [
+[
+"e5",
+151
+],
+[
+"Qb3",
+0
+],
+[
+"Be3",
+0
+]
+],
+"fen": "rn1qkb1r/pp3ppp/3ppn2/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 2 8",
+"san": "e5",
+"tomove": "w",
+"played": 144,
+"pv": "8... Bxf3 9. Qxf3 dxe5 10. Bb5+ Nbd7 11. Rd1 a6 12. Bxd7+"
+}
+},
+{
+"id": "MMELgpZ4CeQ#80",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#80",
+"top": [
+[
+"d4",
+24
+],
+[
+"O-O",
+-296
+],
+[
+"a4",
+-300
+]
+],
+"fen": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+"san": "d4",
+"tomove": "w",
+"played": 16,
+"pv": "7... Bd6 8. dxe5 Bxe5 9. O-O Bxc3 10. bxc3 d6 11. Qd4"
+}
+},
+{
+"id": "MMELgpZ4CeQ#95",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#95",
+"top": [
+[
+"Ng4",
+-5
+],
+[
+"Ng8",
+22
+],
+[
+"O-O-O",
+60
+]
+],
+"fen": "r3k2r/pppq1ppp/2npbn2/2b1p1B1/4P3/2NP1NP1/PPP2PBP/R2Q1RK1 b kq - 4 8",
+"san": "O-O-O",
+"tomove": "b",
+"played": 60,
+"pv": "9. Bxf6 gxf6 10. Nd5 f5 11. c3 a5 12. Rb1 Ba7"
+}
+},
+{
+"id": "MMELgpZ4CeQ#103",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#103",
+"top": [
+[
+"Nd5",
+195
+],
+[
+"Bxh3",
+188
+],
+[
+"Ng5",
+139
+]
+],
+"fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+"san": "Nd5",
+"tomove": "w",
+"played": 187,
+"pv": "12... Bg4 13. c3 a5 14. h3 Bh5 15. Kh2 f5 16. Rb1"
+}
+},
+{
+"id": "MMELgpZ4CeQ#205",
+"triage": "not-said",
+"why": "no verdict on the e5 sacrifice",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#205",
+"top": [
+[
+"Qe6",
+99998
+],
+[
+"Kd8",
+99998
+]
+],
+"fen": "r6r/3k2b1/3q1n1p/1PQPRBpP/p7/P7/1P4P1/2KR4 b - - 2 27",
+"san": "Qe6",
+"tomove": "b",
+"played": 99998,
+"pv": "28. dxe6+ Ke8 29. Bg6#"
+}
+},
+{
+"id": "MMELgpZ4CeQ#253",
+"triage": "not-said",
+"why": "why d5 is better is not said",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#253",
+"top": [
+[
+"Nd7",
+99999
+]
+],
+"fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+"san": "Nd7",
+"tomove": "b",
+"played": 99999,
+"pv": "29. Qxd7#"
+}
+},
+{
+"id": "Nd2NeAbF3k8#249",
+"triage": "not-said",
+"why": "the queen trade is not tied to the e5 pawn",
+"candidate": null,
+"depth18": {
+"id": "Nd2NeAbF3k8#249",
+"top": [
+[
+"cxb6",
+115
+],
+[
+"exd5",
+413
+],
+[
+"Bc2",
+478
+]
+],
+"fen": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+"san": "Bg6",
+"tomove": "b",
+"played": 548,
+"pv": "14. Bf2 f6 15. Nd4 exd5 16. Ne6 Qc8 17. cxd5 fxe5"
+}
+},
+{
+"id": "QJ3YfBMrVls#92",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#92",
+"top": [
+[
+"e6",
+-3
+],
+[
+"Nf6",
+-2
+],
+[
+"Nc6",
+8
+]
+],
+"fen": "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+"san": "Nc6",
+"tomove": "b",
+"played": 1,
+"pv": "3. Nf3 e6 4. O-O d5 5. exd5 exd5 6. Re1+ Be6"
+}
+},
+{
+"id": "QJ3YfBMrVls#93",
+"triage": "not-said",
+"why": "the Italian transposition is not named",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#93",
+"top": [
+[
+"Nf6",
+-9
+],
+[
+"Nc6",
+0
+],
+[
+"e6",
+1
+]
+],
+"fen": "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+"san": "Nc6",
+"tomove": "b",
+"played": 0,
+"pv": "3. Nf3 e6 4. Qe2 Nf6 5. e5 Nd5 6. d4 cxd4"
+}
+},
+{
+"id": "QJ3YfBMrVls#118",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#118",
+"top": [
+[
+"Qf6",
+-578
+],
+[
+"c4",
+-529
+],
+[
+"Qd4",
+-524
+]
+],
+"fen": "r2q1rk1/pp3ppp/8/2p5/5N2/P2P1K2/BPP2P2/R4R2 b - - 0 18",
+"san": "Qf6",
+"tomove": "b",
+"played": -573,
+"pv": "19. Kg3 Rad8 20. Rfe1 b5 21. Re4 Rfe8 22. Rae1 Rxe4"
+}
+},
+{
+"id": "QJ3YfBMrVls#119",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QJ3YfBMrVls#119",
+"top": [
+[
+"Qf6",
+-589
+],
+[
+"c4",
+-542
+],
+[
+"Qd4",
+-521
+]
+],
+"fen": "r2q1rk1/pp3ppp/8/2p5/5N2/P2P1K2/BPP2P2/R4R2 b - - 0 18",
+"san": "Qf6",
+"tomove": "b",
+"played": -592,
+"pv": "19. Kg3 Rad8 20. Rfe1 b5 21. Re4 Qxb2 22. Rh1 Qxa2"
+}
+},
+{
+"id": "QVw89_6fh2Y#59",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#59",
+"top": [
+[
+"Bc4",
+-233
+],
+[
+"Re1",
+-308
+],
+[
+"h4",
+-313
+]
+],
+"fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/1n6/1PqBPN2/P3KPPP/R2Q3R w - - 2 13",
+"san": "Rc1",
+"tomove": "w",
+"played": -471,
+"pv": "13... Nxa2 14. Rc2 Qxb3 15. h4 Nc3+ 16. Rxc3 Qxc3 17. h5"
+}
+},
+{
+"id": "QVw89_6fh2Y#107",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#107",
+"top": [
+[
+"c5",
+-34
+],
+[
+"O-O",
+-5
+],
+[
+"d5",
+2
+]
+],
+"fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/1P2P3/P4PPP/RNBQKBNR b KQkq - 0 4",
+"san": "d6",
+"tomove": "b",
+"played": 10,
+"pv": "5. Nf3 O-O 6. Nc3 c5 7. Be2 d5 8. O-O Nc6"
+}
+},
+{
+"id": "QVw89_6fh2Y#111",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#111",
+"top": [
+[
+"dxe5",
+-5
+],
+[
+"Nfd7",
+4
+],
+[
+"Ng4",
+45
+]
+],
+"fen": "rnbq1rk1/ppp2pbp/3p1np1/4P3/2P5/1P2PN2/PB3PPP/RN1QKB1R b KQ - 0 7",
+"san": "Nfd7",
+"tomove": "b",
+"played": 11,
+"pv": "8. Nc3 dxe5 9. Be2 Na6 10. a3 e4 11. Nd4 Nac5"
+}
+},
+{
+"id": "QVw89_6fh2Y#124",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#124",
+"top": [
+[
+"e5",
+-9
+],
+[
+"Na6",
+-4
+],
+[
+"c6",
+10
+]
+],
+"fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1PN1P3/PB3PPP/R2QKBNR b KQ - 1 6",
+"san": "c5",
+"tomove": "b",
+"played": 20,
+"pv": "7. Nf3 cxd4 8. Nxd4 d5 9. Be2 dxc4 10. bxc4 Bd7"
+}
+},
+{
+"id": "QVw89_6fh2Y#162",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#162",
+"top": [
+[
+"d4",
+46
+],
+[
+"a3",
+27
+],
+[
+"O-O",
+26
+]
+],
+"fen": "rnbqk2r/ppp1bppp/3p1n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 4 5",
+"san": "d4",
+"tomove": "w",
+"played": 41,
+"pv": "5... exd4 6. Nxd4 O-O 7. Bf4 Nc6 8. O-O Nxd4 9. Qxd4"
+}
+},
+{
+"id": "QVw89_6fh2Y#177",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "QVw89_6fh2Y#177",
+"top": [
+[
+"Kh7",
+62
+],
+[
+"a5",
+66
+],
+[
+"Re8",
+71
+]
+],
+"fen": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10",
+"san": "a5",
+"tomove": "b",
+"played": 59,
+"pv": "11. d4 Re8 12. d5 cxd5 13. Bxd5 Nxd5 14. Nxd5 Ra6"
+}
+},
+{
+"id": "KwbAHRLJ1RY#181",
+"triage": "F",
+"why": null,
+"candidate": "b4 and Be1 both hold here, and what separates them is that b4 steps their pawn off b3, and Be1 leaves it hanging.",
+"depth18": {
+"id": "KwbAHRLJ1RY#181",
+"top": [
+[
+"Be1",
+-7
+],
+[
+"Bb2",
+-9
+],
+[
+"Rb1",
+-29
+]
+],
+"fen": "8/3r2pp/2npk3/1p2p3/4P3/rPB2P1P/6PK/2RR4 w - - 5 30",
+"san": "b4",
+"tomove": "w",
+"played": -65,
+"pv": "30... Rb3 31. Rd5 Rb7 32. Be1 Nxb4 33. Bxb4 Rxb4 34. Rc6"
+}
+},
+{
+"id": "OMpuTbOzyoc#10",
+"triage": "F",
+"why": null,
+"candidate": "They play Nf6 — it is the main move here.",
+"depth18": {
+"id": "OMpuTbOzyoc#10",
+"top": [
+[
+"d5",
+70
+],
+[
+"Nf6",
+75
+],
+[
+"g6",
+82
+]
+],
+"fen": "rnbqkbnr/pp2pppp/3p4/8/3PP3/8/PP3PPP/RNBQKBNR b KQkq - 0 4",
+"san": "Nf6",
+"tomove": "b",
+"played": 71,
+"pv": "5. Nc3 g6 6. h3 Bg7 7. Nf3 O-O 8. Be3 a6"
+}
+},
+{
+"id": "OMpuTbOzyoc#193",
+"triage": "F",
+"why": null,
+"candidate": "Qxd4 is about as good as Nf3, and the game stays about level.",
+"depth18": {
+"id": "OMpuTbOzyoc#193",
+"top": [
+[
+"Nf3",
+11
+],
+[
+"Qxd4",
+-2
+],
+[
+"c3",
+-28
+]
+],
+"fen": "rnbqkbnr/pp1ppppp/8/8/3pP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+"san": "c3",
+"tomove": "w",
+"played": -25,
+"pv": "3... dxc3 4. Nxc3 Nc6 5. Nf3 e6 6. Bf4 Bb4 7. Bd6"
+}
+},
+{
+"id": "QVw89_6fh2Y#155",
+"triage": "F",
+"why": null,
+"candidate": "Kd3 runs into …Bf5+, a check that skewers their king to their rook on c2.",
+"depth18": {
+"id": "QVw89_6fh2Y#155",
+"top": [
+[
+"Ke1",
+-554
+],
+[
+"Rxc3",
+-605
+],
+[
+"Kd2",
+-611
+]
+],
+"fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/2B5/1qn1PN2/2R1KPPP/3Q3R w - - 2 16",
+"san": "Kd3",
+"tomove": "w",
+"played": -666,
+"pv": "16... Bf5+ 17. Kd2 Qxc4 18. Rxc3 Qxd5+ 19. Ke2 Qxd1+ 20. Kxd1"
+}
+},
+{
+"id": "KAH-POAsnyE#109",
+"triage": "not-board",
+"why": "a practical remark about Blackmar players",
+"candidate": null,
+"depth18": {
+"id": "KAH-POAsnyE#109",
+"top": [
+[
+"d5",
+-19
+],
+[
+"Bb5",
+-22
+],
+[
+"Be3",
+-78
+]
+],
+"fen": "r1bqkb1r/ppp1pppp/2n2n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR w KQkq - 1 5",
+"san": "Bf4",
+"tomove": "w",
+"played": -124,
+"pv": "5... Bf5 6. g4 Bg6 7. h4 h5 8. d5 Nb4 9. Bb5+"
+}
+},
+{
+"id": "KwbAHRLJ1RY#37",
+"triage": "not-said",
+"why": "we praise f6 for guarding e5; that it breaks development rules is not said",
+"candidate": null,
+"depth18": {
+"id": "KwbAHRLJ1RY#37",
+"top": [
+[
+"Bg4",
+-3
+],
+[
+"Qd6",
+0
+],
+[
+"Qf6",
+10
+]
+],
+"fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 1 5",
+"san": "f6",
+"tomove": "b",
+"played": 20,
+"pv": "6. d4 exd4 7. Nxd4 c5 8. Nb3 Qxd1 9. Rxd1 Be6"
+}
+},
+{
+"id": "KwbAHRLJ1RY#46",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "KwbAHRLJ1RY#46",
+"top": [
+[
+"d4",
+27
+],
+[
+"d3",
+-23
+],
+[
+"Re1",
+-41
+]
+],
+"fen": "r1bqkbnr/1pp3pp/p1p2p2/4p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6",
+"san": "d4",
+"tomove": "w",
+"played": 6,
+"pv": "6... exd4 7. Nxd4 c5 8. Nb3 Qxd1 9. Rxd1 Be6 10. Bf4"
+}
+},
+{
+"id": "KwbAHRLJ1RY#110",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "KwbAHRLJ1RY#110",
+"top": [
+[
+"Nxd6",
+90
+],
+[
+"Na5",
+69
+],
+[
+"Ne3",
+55
+]
+],
+"fen": "r2q2k1/2p1nrpp/p1pb4/1p2p3/2N1P3/1QP4P/PP3PP1/R1B2RK1 w - - 0 15",
+"san": "Nxd6",
+"tomove": "w",
+"played": 115,
+"pv": "15... cxd6 16. a4 Rb8 17. Rd1 Nc8 18. Be3 Qe8 19. Qa2"
+}
+},
+{
+"id": "Lkxw7bVvnHs#4",
+"triage": "not-board",
+"why": "about the opening's reputation",
+"candidate": null,
+"depth18": {
+"id": "Lkxw7bVvnHs#4",
+"top": [
+[
+"cxd4",
+26
+],
+[
+"e6",
+61
+],
+[
+"a6",
+73
+]
+],
+"fen": "rnbqkbnr/pp1ppppp/8/2p5/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+"san": "cxd4",
+"tomove": "b",
+"played": 30,
+"pv": "3. Nf3 Nc6 4. Nxd4 e5 5. Nb3 Be7 6. Nc3 d6"
+}
+},
+{
+"id": "Lkxw7bVvnHs#33",
+"triage": "not-said",
+"why": "no queen-trade verdict",
+"candidate": null,
+"depth18": {
+"id": "Lkxw7bVvnHs#33",
+"top": [
+[
+"h3",
+421
+],
+[
+"Bb5+",
+418
+],
+[
+"Be2",
+279
+]
+],
+"fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+"san": "Bb5+",
+"tomove": "w",
+"played": 407,
+"pv": "9... Nd7 10. h3 Bf5 11. g4 Bg6 12. gxh5 Bxh5 13. exd6"
+}
+},
+{
+"id": "Lkxw7bVvnHs#115",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "Lkxw7bVvnHs#115",
+"top": [
+[
+"e4",
+-110
+],
+[
+"Nf3",
+-118
+],
+[
+"e3",
+-136
+]
+],
+"fen": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3P3N/2N3P1/PPP1PPBP/R1BQR1K1 w - - 6 9",
+"san": "e4",
+"tomove": "w",
+"played": -113,
+"pv": "9... Nxe4 10. Nxe4 Bxh4 11. Nc5 b6 12. Nxe6 fxe6 13. gxh4"
+}
+},
+{
+"id": "Lkxw7bVvnHs#128",
+"triage": "not-board",
+"why": "a general principle",
+"candidate": null,
+"depth18": {
+"id": "Lkxw7bVvnHs#128",
+"top": [
+[
+"Bxe4",
+-128
+],
+[
+"Nc6",
+-95
+],
+[
+"c6",
+-57
+]
+],
+"fen": "rn1q1rk1/ppp2ppb/4p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 b - - 0 12",
+"san": "Nc6",
+"tomove": "b",
+"played": -79,
+"pv": "13. Bxc6 bxc6 14. Qg4 Bf5 15. Qg3 Kh7 16. c3 c5"
+}
+},
+{
+"id": "Lkxw7bVvnHs#157",
+"triage": "not-said",
+"why": "the g7 target is not said",
+"candidate": null,
+"depth18": {
+"id": "Lkxw7bVvnHs#157",
+"top": [
+[
+"Nb3",
+-480
+],
+[
+"Ne6",
+-375
+],
+[
+"Nc6",
+-317
+]
+],
+"fen": "3r1r2/ppp3pk/7p/5p2/3n3q/4B1R1/PPP2P1P/R2Q2K1 b - - 3 18",
+"san": "Nb3",
+"tomove": "b",
+"played": -504,
+"pv": "19. axb3 Rxd1+ 20. Rxd1 f4 21. Rd4 g5 22. Rd7+ Kg6"
+}
+},
+{
+"id": "MMELgpZ4CeQ#17",
+"triage": "not-said",
+"why": "we say Na4 hits c5, not the a-pawn condition",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#17",
+"top": [
+[
+"Bg5",
+0
+],
+[
+"Na4",
+-4
+],
+[
+"Qe1",
+-17
+]
+],
+"fen": "r3k2r/pppq1ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 w kq - 3 8",
+"san": "Na4",
+"tomove": "w",
+"played": -3,
+"pv": "8... Bg4 9. c3 a6 10. Nxc5 dxc5 11. Be3 O-O-O 12. Bxc5"
+}
+},
+{
+"id": "MMELgpZ4CeQ#51",
+"triage": "not-board",
+"why": "about the opening's character",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#51",
+"top": [
+[
+"Bg5",
+0
+],
+[
+"Na4",
+0
+],
+[
+"Qe1",
+-5
+]
+],
+"fen": "r3k2r/pppq1ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 w kq - 3 8",
+"san": "Bg5",
+"tomove": "w",
+"played": 0,
+"pv": "8... Ng4 9. Bd2 Nf6 10. Bg5"
+}
+},
+{
+"id": "MMELgpZ4CeQ#133",
+"triage": "not-said",
+"why": "h4 against the fianchetto is not said",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#133",
+"top": [
+[
+"f4",
+114
+],
+[
+"Kb1",
+113
+],
+[
+"h4",
+112
+]
+],
+"fen": "r1bqk1nr/pp1n1pb1/2ppp1pp/8/3PP3/2N1BP2/PPPQ2PP/2KR1BNR w kq - 2 8",
+"san": "h4",
+"tomove": "w",
+"played": 115,
+"pv": "8... Ne7 9. Kb1 b5 10. Nh3 a5 11. h5 g5 12. Nxg5"
+}
+},
+{
+"id": "MMELgpZ4CeQ#171",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#171",
+"top": [
+[
+"Bb5",
+467
+],
+[
+"Ne4",
+409
+],
+[
+"g3",
+403
+]
+],
+"fen": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+"san": "Bb5",
+"tomove": "w",
+"played": 469,
+"pv": "16... Ra6 17. g3 Qc7 18. Rhf1 Kd8 19. Nd2 exf4 20. gxf4"
+}
+},
+{
+"id": "MMELgpZ4CeQ#277",
+"triage": "not-said",
+"why": "the x-ray on the f-file is not said",
+"candidate": null,
+"depth18": {
+"id": "MMELgpZ4CeQ#277",
+"top": [
+[
+"Qb8",
+285
+],
+[
+"Qc8+",
+291
+],
+[
+"Ng4",
+293
+]
+],
+"fen": "r2q3r/3nk1b1/1p1p1nBp/1P1Pp1pP/p7/P3BN2/1P3QP1/2KRR3 b - - 0 22",
+"san": "Qc7+",
+"tomove": "b",
+"played": 331,
+"pv": "23. Kb1 Qc4 24. Nd4 exd4 25. Bxd4+ Kd8 26. Qg3 Qc7"
+}
+},
+{
+"id": "Nd2NeAbF3k8#26",
+"triage": "not-board",
+"why": "a general remark",
+"candidate": null,
+"depth18": {
+"id": "Nd2NeAbF3k8#26",
+"top": [
+[
+"Nc6",
+65
+],
+[
+"Bf5",
+73
+],
+[
+"g6",
+107
+]
+],
+"fen": "rnbqkb1r/ppp1pppp/1n6/4P3/2PP4/8/PP4PP/RNBQKBNR b KQkq - 0 6",
+"san": "Nc6",
+"tomove": "b",
+"played": 67,
+"pv": "7. Be3 Bf5 8. Nc3 e6 9. Be2 Na5 10. Nf3 Bb4"
+}
+},
+{
+"id": "Nd2NeAbF3k8#42",
+"triage": "not-board",
+"why": "about how people play Bg4",
+"candidate": null,
+"depth18": {
+"id": "Nd2NeAbF3k8#42",
+"top": [
+[
+"Bb4",
+57
+],
+[
+"Bg4",
+76
+],
+[
+"Qd7",
+82
+]
+],
+"fen": "r2qkb1r/ppp2ppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP4PP/R2QKB1R b KQkq - 1 9",
+"san": "Bg4",
+"tomove": "b",
+"played": 78,
+"pv": "10. Be2 Bxf3 11. gxf3 Qh4+ 12. Bf2 Qh6 13. c5 Nd5"
+}
+},
+{
+"id": "Nd2NeAbF3k8#167",
+"triage": "not-said",
+"why": "we say White stays a little better, not quite dubious",
+"candidate": null,
+"depth18": {
+"id": "Nd2NeAbF3k8#167",
+"top": [
+[
+"e5",
+11
+],
+[
+"e6",
+31
+],
+[
+"c5",
+31
+]
+],
+"fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+"san": "Nf6",
+"tomove": "b",
+"played": 64,
+"pv": "2. e5 Nd5 3. c4 Nb6 4. d4 d6 5. f4 dxe5"
+}
+},
+{
+"id": "Nd2NeAbF3k8#171",
+"triage": "not-board",
+"why": "a practical remark",
+"candidate": null,
+"depth18": {
+"id": "Nd2NeAbF3k8#171",
+"top": [
+[
+"e5",
+26
+],
+[
+"e6",
+31
+],
+[
+"c5",
+37
+]
+],
+"fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+"san": "Nf6",
+"tomove": "b",
+"played": 77,
+"pv": "2. e5 Nd5 3. c4 Nb6 4. d4 d6 5. f4 Bf5"
+}
+},
+{
+"id": "Nd2NeAbF3k8#205",
+"triage": "not-said",
+"why": "not said",
+"candidate": null,
+"depth18": {
+"id": "Nd2NeAbF3k8#205",
+"top": [
+[
+"Be3",
+61
+],
+[
+"c5",
+57
+],
+[
+"Nf3",
+20
+]
+],
+"fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+"san": "Be3",
+"tomove": "w",
+"played": 67,
+"pv": "7... Bf5 8. Nc3 e6 9. Nf3 Bb4 10. Be2 Na5 11. c5"
+}
+},
+{
+"id": "Nd2NeAbF3k8#209",
+"triage": "not-said",
+"why": "we give a different reason against Nf3",
+"candidate": null,
+"depth18": {
+"id": "Nd2NeAbF3k8#209",
+"top": [
+[
+"e6",
+-52
+],
+[
+"Nb4",
+-48
+],
+[
+"Qd7",
+-5
+]
+],
+"fen": "r2qkb1r/ppp1pppp/1nn5/4Pb2/2PP4/4B3/PP4PP/RN1QKBNR b KQkq - 6 9",
+"san": "Nb4",
+"tomove": "b",
+"played": -21,
+"pv": "10. Na3 e6 11. Nf3 c5 12. Be2 Bg6 13. h4 cxd4"
+}
+}
+]
