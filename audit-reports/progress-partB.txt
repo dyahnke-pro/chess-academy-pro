@@ -1,1 +1,1 @@
-01:34 CT r4+r5 triaged; fixes: opening kin, won-ending slip, break target, their idle pieces + king away, minor-at-home truth fix, lone-defender ways. waiting r6/r7 triage. fixed ~8 / checked 22 / left 26
+01:43 CT r6 half triaged; + count grammar fix (hit once/not guarded at all). fixed ~9 / checked 32 / left 16
