@@ -1,4 +1,4 @@
-worker6 fires summary — branch danya-build-dedupe2 (head ba65128e), no compile fixes needed — 2026-12-10T02:10:10.439Z
+worker6 fires summary — branch danya-build-dedupe2 (head ba65128e), no compile fixes needed — 2026-12-10T02:10:27.541Z
 
 == r1: 182 passed, 89 failed of 271 tests | fired 135, excluded 35, board-doubt 6, depth-dependent 5, not-built 0 (of 270)
   FAIL lineTactics · 25w0mYsx_Lk#81 · Qf2 is good, because the knight cannot move, so White wins the queen or the knight.
@@ -19,9 +19,9 @@ worker6 fires summary — branch danya-build-dedupe2 (head ba65128e), no compile
   FAIL habitMoments · 3nyxVHwDCTY#292 · Taking on d4 is the main line, and White recaptures with the pawn.
        wanted: cxd4 is the main road: 97% of master games here go this way
        said instead: nothing
-  FAIL planIdeas · 3nyxVHwDCTY#96 · With the d-file cleared, a rook can reach d8
-       wanted: .
-       said instead: (no "It said")
+  FAIL planIdeas · 3nyxVHwDCTY#96 · With the d-file cleared, a rook can reach d8.
+       wanted: …Rd8 hits their queen on d4 and puts a rook on the open d-file
+       said instead: nothing (vitest grouped this row with the next one: same error)
   FAIL planIdeas · 3nyxVHwDCTY#98 · Rook to d8 is where Black starts.
        wanted: …Rd8 hits their queen on d4 and puts a rook on the open d-file
        said instead: nothing
@@ -58,12 +58,12 @@ worker6 fires summary — branch danya-build-dedupe2 (head ba65128e), no compile
   FAIL boardJudgements · 25w0mYsx_Lk#47 · fxg5 attacks the knight, but Black will probably take back on g5.
        wanted: fxg5 threatens gxf6
        said instead: nothing
-  FAIL purposeIdeas · 25w0mYsx_Lk#17 · So the knight goes to a3
-       wanted: .
-       said instead: (no "It said")
-  FAIL purposeIdeas · 25w0mYsx_Lk#18 · The knight is heading to c4, which is the ideal square because it attacks
-       wanted: .
-       said instead: (no "It said")
+  FAIL purposeIdeas · 25w0mYsx_Lk#17 · So the knight goes to a3.
+       wanted: Na3 is on its way to c4: from there your knight hits their pawn on e5
+       said instead: nothing (vitest grouped this row with the next one: same error)
+  FAIL purposeIdeas · 25w0mYsx_Lk#18 · The knight is heading to c4, which is the ideal square because it attacks.
+       wanted: Na3 is on its way to c4: from there your knight hits their pawn on e5
+       said instead: nothing (vitest grouped this row with the next one: same error)
   FAIL purposeIdeas · 25w0mYsx_Lk#19 · The knight on a3 looks bad, but it is only in transit.
        wanted: Na3 is on its way to c4: from there your knight hits their pawn on e5
        said instead: nothing
@@ -169,9 +169,9 @@ worker6 fires summary — branch danya-build-dedupe2 (head ba65128e), no compile
   FAIL lineTactics · Dj_hLEdDpAg#160 · White's Kg2 loses immediately; the opponent does not even take the knight.
        wanted: Kg2 walks into …Nh4+, which forks their king on g2 and their pawn on f3, and the pawn on f3 falls.
        said instead: nothing
-  FAIL habitMoments · Dj_hLEdDpAg#231 · Says dxc5 is often not that scary in these positions
-       wanted: .
-       said instead: (no "It said")
+  FAIL habitMoments · Dj_hLEdDpAg#231 · Says dxc5 is often not that scary in these positions.
+       wanted: dxc5 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced.
+       said instead: nothing (vitest grouped this row with the next one: same error)
   FAIL habitMoments · Dj_hLEdDpAg#225 · dxc5 is almost never scary in these positions, though Black should not have allowed it.
        wanted: dxc5 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced.
        said instead: nothing
@@ -301,9 +301,9 @@ worker6 fires summary — branch danya-build-dedupe2 (head ba65128e), no compile
   FAIL moveJob · 0ipLPOAN_m8#130 · Says the next move is always c5, to stop b4.
        wanted: It also stops their pawn coming to b4, where it would hit your knight on a5
        said instead: Your c5 stops their pawn coming to b4, where it would hit your knight on a5. | You played c5 — it stops their pawn coming to b4, where it would hit your knight on a5.
-  FAIL moveAspects · 0ipLPOAN_m8#151 · Asks the viewer why Black did not play g5 here, and calls it a test of your sense of danger
-       wanted: .
-       said instead: (no "It said")
+  FAIL moveAspects · 0ipLPOAN_m8#151 · Asks the viewer why Black did not play g5 here, and calls it a test of your sense of danger.
+       wanted: It also loosens your own king's cover, and a pawn never moves back
+       said instead: You play g5 — it loosens your own king's cover, and a pawn never moves back. | You played g5 — it loosens your own king's cover, and a pawn never moves back. (vitest grouped this row with the next one: same error)
   FAIL moveAspects · 0ipLPOAN_m8#153 · Says g5 is bad from a human standpoint, even if the engine does not care.
        wanted: It also loosens your own king's cover, and a pawn never moves back
        said instead: You play g5 — it loosens your own king's cover, and a pawn never moves back. | You played g5 — it loosens your own king's cover, and a pawn never moves back.
@@ -325,9 +325,9 @@ worker6 fires summary — branch danya-build-dedupe2 (head ba65128e), no compile
   FAIL lineTactics · 2Mys0GRUgM4#56 · Point of Bg5: take on f6 and the d7 bishop falls
        wanted: If …Qxf6, Qxf6 uncovers your rook on d1 onto their bishop on d7
        said instead: nothing
-  FAIL planIdeas · 3nyxVHwDCTY#96 · With the d-file cleared, a rook can reach d8
-       wanted: .
-       said instead: (no "It said")
+  FAIL planIdeas · 3nyxVHwDCTY#96 · With the d-file cleared, a rook can reach d8.
+       wanted: …Rd8 hits their queen on d4 and puts a rook on the open d-file
+       said instead: A good plan for them: f3 hits your queen on e4 and takes g4 from your knight, after …Qxd4, Nxd4 takes your queen on d4, then O-O-O puts their king in safety. | A good plan for you: …Rd8 hits their queen on d4, puts a rook on the open d-file and adds pressure on their queen on d4, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | A good plan for you: …Rc8 puts a rook on the half-open c-file and adds pressure on their pawn on c2, …Qxd4 takes their queen on d4, then …g6 opens g7 for your bishop on f8 and takes f5 from their knight. | A good plan for you: …b3 strikes at their pawn on c2, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | The development plan: …Be7 first, then …Bd6 and …Bc5. | Your bishop on f8 is still at home and your rooks are not connected: development is the priority. | A good plan for them: f3 hits your queen on e4 and takes g4 from your knight, after …Qxd4, Nxd4 takes your queen on d4, then O-O-O puts their king in safety. | A good plan for you: …Rd8 hits their queen on d4, puts a rook on the open d-file and adds pressure on their queen on d4, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | A good plan for you: …Rc8 puts a rook on the half-open c-file and adds pressure on their pawn on c2, …Qxd4 takes their queen on d4, then …g6 opens g7 for your bishop on f8 and takes f5 from their knight. | A good plan for you: …b3 strikes at their pawn on c2, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | The development plan: …Be7 first, then …Bd6 and …Bc5. | Your bishop on f8 is still at home and your rooks are not connected: development is the priority. (vitest grouped this row with the next one: same error)
   FAIL planIdeas · 3nyxVHwDCTY#98 · Rook to d8 is where Black starts.
        wanted: …Rd8 hits their queen on d4 and puts a rook on the open d-file
        said instead: A good plan for them: f3 hits your queen on e4 and takes g4 from your knight, after …Qxd4, Nxd4 takes your queen on d4, then O-O-O puts their king in safety. | A good plan for you: …Rd8 hits their queen on d4, puts a rook on the open d-file and adds pressure on their queen on d4, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | A good plan for you: …Rc8 puts a rook on the half-open c-file and adds pressure on their pawn on c2, …Qxd4 takes their queen on d4, then …g6 opens g7 for your bishop on f8 and takes f5 from their knight. | A good plan for you: …b3 strikes at their pawn on c2, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | The development plan: …Be7 first, then …Bd6 and …Bc5. | Your bishop on f8 is still at home and your rooks are not connected: development is the priority. | A good plan for them: f3 hits your queen on e4 and takes g4 from your knight, after …Qxd4, Nxd4 takes your queen on d4, then O-O-O puts their king in safety. | A good plan for you: …Rd8 hits their queen on d4, puts a rook on the open d-file and adds pressure on their queen on d4, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | A good plan for you: …Rc8 puts a rook on the half-open c-file and adds pressure on their pawn on c2, …Qxd4 takes their queen on d4, then …g6 opens g7 for your bishop on f8 and takes f5 from their knight. | A good plan for you: …b3 strikes at their pawn on c2, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | The development plan: …Be7 first, then …Bd6 and …Bc5. | Your bishop on f8 is still at home and your rooks are not connected: development is the priority.
@@ -397,9 +397,9 @@ worker6 fires summary — branch danya-build-dedupe2 (head ba65128e), no compile
   FAIL lineTactics · 475QvJRimkI#124 · Bc5 is safe: the pinned d7 knight cannot capture it
        wanted: Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your bishop on c5.
        said instead: nothing
-  FAIL lineTactics · 475QvJRimkI#121 · After dxe5, ...Nxe5 is illegal: the d7 knight is pinned to c
-       wanted: 8
-       said instead: (no "It said")
+  FAIL lineTactics · 475QvJRimkI#121 · After dxe5, ...Nxe5 is illegal: the d7 knight is pinned to c8
+       wanted: Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your pawn on e5.
+       said instead: nothing (vitest grouped this row with the next one: same error)
   FAIL lineTactics · 475QvJRimkI#120 · Before, dxe5 only gave Black the e5 outpost; with Nd7 pinned it now works
        wanted: Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your pawn on e5.
        said instead: nothing
@@ -454,9 +454,9 @@ worker6 fires summary — branch danya-build-dedupe2 (head ba65128e), no compile
   FAIL lineTactics · Dj_hLEdDpAg#160 · White's Kg2 loses immediately; the opponent does not even take the knight.
        wanted: Kg2 walks into …Nh4+, which forks their king on g2 and their pawn on f3, and the pawn on f3 falls.
        said instead: nothing
-  FAIL habitMoments · Dj_hLEdDpAg#231 · Says dxc5 is often not that scary in these positions
-       wanted: .
-       said instead: (no "It said")
+  FAIL habitMoments · Dj_hLEdDpAg#231 · Says dxc5 is often not that scary in these positions.
+       wanted: dxc5 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced.
+       said instead: nothing (vitest grouped this row with the next one: same error)
   FAIL habitMoments · Dj_hLEdDpAg#225 · dxc5 is almost never scary in these positions, though Black should not have allowed it.
        wanted: dxc5 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced.
        said instead: nothing
@@ -540,9 +540,9 @@ worker6 fires summary — branch danya-build-dedupe2 (head ba65128e), no compile
   FAIL habitMoments · 3nyxVHwDCTY#292 · Taking on d4 is the main line, and White recaptures with the pawn.
        wanted: cxd4 is the main road: 97% of master games here go this way
        said instead: nothing
-  FAIL planIdeas · 3nyxVHwDCTY#96 · With the d-file cleared, a rook can reach d8
-       wanted: .
-       said instead: (no "It said")
+  FAIL planIdeas · 3nyxVHwDCTY#96 · With the d-file cleared, a rook can reach d8.
+       wanted: …Rd8 hits their queen on d4 and puts a rook on the open d-file
+       said instead: nothing (vitest grouped this row with the next one: same error)
   FAIL planIdeas · 3nyxVHwDCTY#98 · Rook to d8 is where Black starts.
        wanted: …Rd8 hits their queen on d4 and puts a rook on the open d-file
        said instead: nothing
@@ -582,12 +582,12 @@ worker6 fires summary — branch danya-build-dedupe2 (head ba65128e), no compile
   FAIL moveOrder · 475QvJRimkI#81 · Qh3 first was possible, maybe better
        wanted: Qh3 first — dxe5 straight away would have run into …Nxe5
        said instead: nothing
-  FAIL purposeIdeas · 25w0mYsx_Lk#17 · So the knight goes to a3
-       wanted: .
-       said instead: (no "It said")
-  FAIL purposeIdeas · 25w0mYsx_Lk#18 · The knight is heading to c4, which is the ideal square because it attacks
-       wanted: .
-       said instead: (no "It said")
+  FAIL purposeIdeas · 25w0mYsx_Lk#17 · So the knight goes to a3.
+       wanted: Na3 is on its way to c4: from there your knight hits their pawn on e5
+       said instead: nothing (vitest grouped this row with the next one: same error)
+  FAIL purposeIdeas · 25w0mYsx_Lk#18 · The knight is heading to c4, which is the ideal square because it attacks.
+       wanted: Na3 is on its way to c4: from there your knight hits their pawn on e5
+       said instead: nothing (vitest grouped this row with the next one: same error)
   FAIL purposeIdeas · 25w0mYsx_Lk#19 · The knight on a3 looks bad, but it is only in transit.
        wanted: Na3 is on its way to c4: from there your knight hits their pawn on e5
        said instead: nothing
@@ -657,9 +657,9 @@ worker6 fires summary — branch danya-build-dedupe2 (head ba65128e), no compile
   FAIL lineTactics · 475QvJRimkI#124 · Bc5 is safe: the pinned d7 knight cannot capture it
        wanted: Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your bishop on c5.
        said instead: nothing
-  FAIL lineTactics · 475QvJRimkI#121 · After dxe5, ...Nxe5 is illegal: the d7 knight is pinned to c
-       wanted: 8
-       said instead: (no "It said")
+  FAIL lineTactics · 475QvJRimkI#121 · After dxe5, ...Nxe5 is illegal: the d7 knight is pinned to c8
+       wanted: Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your pawn on e5.
+       said instead: nothing (vitest grouped this row with the next one: same error)
   FAIL lineTactics · 475QvJRimkI#120 · Before, dxe5 only gave Black the e5 outpost; with Nd7 pinned it now works
        wanted: Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your pawn on e5.
        said instead: nothing
@@ -834,9 +834,9 @@ worker6 fires summary — branch danya-build-dedupe2 (head ba65128e), no compile
   FAIL evalWords · OE2pJpVVzYw#142 · In that position Be3 is the best move, and that is theory.
        wanted: Be3 brings out your bishop, and it is the natural, best move here
        said instead: nothing
-  FAIL knownSlip · OMpuTbOzyoc#6 · Black's d6 is a bad move
-       wanted: .
-       said instead: (no "It said")
+  FAIL knownSlip · OMpuTbOzyoc#6 · Black's d6 is a bad move.
+       wanted: Club players go wrong with …d6 here — a known mistake: after cxd4 you win two pawns
+       said instead: That was a known mistake at club level, and after cxd4 you win two pawns. (vitest grouped this row with the next one: same error)
   FAIL knownSlip · OMpuTbOzyoc#7 · After d6, his choice of the Smith is immediately justified.
        wanted: Club players go wrong with …d6 here — a known mistake: after cxd4 you win two pawns
        said instead: That was a known mistake at club level, and after cxd4 you win two pawns.
