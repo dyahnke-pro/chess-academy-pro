@@ -975,5 +975,71 @@
   "computer": "planIdeas",
   "claim": "A good plan for you: b4 takes c5 from their bishop, then Qxg5+ takes their pawn on g5.",
   "note": "Board-none queue (move-purpose): read on its pair 6k1/p1B2q2/1p3P1b/5Qp1/8/2P5/PP2r1PP/5RK1 w - - 1 28 / h4."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#21",
+  "idea": "White drops the bishop back to e2.",
+  "fen": "rn1qkb1r/pppbpppp/5n2/1B1P4/8/8/PPPP1PPP/RNBQK1NR w KQkq - 3 4",
+  "san": "Be2",
+  "student": "w",
+  "computer": "planIdeas",
+  "claim": "Be2 drops back: as good as the engine's Bc4.",
+  "note": "Board-none queue (move-purpose): read on its pair rn1qkb1r/pppbpppp/5n2/1B1P4/8/8/PPPP1PPP/RNBQK1NR w KQkq - 3 4 / Be2."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#22",
+  "idea": "The point is that White gives away the d5 pawn.",
+  "fen": "rn1qkb1r/pppbpppp/5n2/3P4/8/8/PPPPBPPP/RNBQK1NR b KQkq - 4 4",
+  "san": "Nxd5",
+  "student": "w",
+  "computer": "moveAspects",
+  "claim": "It also wins a pawn back.",
+  "note": "Board-none queue (evaluation): read on its pair rn1qkb1r/pppbpppp/5n2/3P4/8/8/PPPPBPPP/RNBQK1NR b KQkq - 4 4 / Nxd5."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#44",
+  "idea": "Most people's instinct is Nc3, to meet the e6 pawn with a recapture plan.",
+  "fen": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+  "san": "Nc3",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Nc3 brings out your knight, and it is the natural, best move here.",
+  "note": "Board-none queue (plan): read on its pair rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8 / Nc3."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#67",
+  "idea": "Black's annoying idea is to push the e-pawn to e5 and set up an outpost for the knight.",
+  "fen": "r2qk2r/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 b kq - 5 11",
+  "san": "O-O",
+  "student": "w",
+  "computer": "squareReads",
+  "claim": "d4 is an outpost for their knight on c6, one jump away: no pawn of yours can ever kick it, and their pawn on c5 backs it up.",
+  "note": "Board-none queue (plan): read on its pair r2qk2r/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 b kq - 5 11 / O-O."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#84",
+  "idea": "Retreating to g3 keeps both of White's bishops on the board.",
+  "fen": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+  "san": "Bg3",
+  "student": "w",
+  "computer": "moveJob",
+  "claim": "You played Bg3 — it takes your bishop out of reach of their dark-squared bishop.",
+  "note": "Board-none queue (evaluation): read on its pair r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14 / Bg3."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#91",
+  "idea": "g3 is not that weakening, since Black's light-squared bishop cannot reach g4 or h3.",
+  "fen": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15",
+  "san": "g3",
+  "student": "w",
+  "computer": "inaccessibleHole",
+  "claim": "Your pawn move leaves a weak square on f3 in your camp, but no knight or bishop of theirs can reach it yet, so it does not matter.",
+  "note": "Board-none queue (evaluation): read on its pair r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15 / g3."
  }
 ]
