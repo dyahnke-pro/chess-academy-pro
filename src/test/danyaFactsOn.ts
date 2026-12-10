@@ -258,7 +258,7 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
 /** One ply of the Review walk as the walk's doors decided it. */
 type WalkPly = { said: ThoughtFact[]; held: Array<{ fact: ThoughtFact; why: string }> };
 /** A board's record reads as the stored annotation carries them. */
-function plyInput(ply: number, fen: string, san: string, first: boolean): ReviewMoveInput | null {
+function plyInput(ply: number, fen: string, san: string, first: boolean, video: string | null = null): ReviewMoveInput | null {
   let fenAfter: string; let mover: 'w' | 'b'; let uci: string;
   try { const c = new Chess(fen); const m = c.move(san); fenAfter = c.fen(); mover = m.color; uci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
   const before = READS!.get(key(fen)) ?? [];
@@ -274,6 +274,8 @@ function plyInput(ply: number, fen: string, san: string, first: boolean): Review
   const classification: ReviewMoveInput['classification'] = q === 'inaccuracy' || q === 'mistake' || q === 'blunder' ? q : q ? 'good' : null;
   return {
     ply, san, isCoachMove: false, classification, fenAfter, ...(first ? { fenBefore: fen } : {}),
+    // The game record's clocks, as the app's Review has them (the clock habits).
+    ...((): { clock?: GameClock } => { const clk = clockOf(fen, san, video); return clk ? { clock: clk } : {}; })(),
     evaluation: evalAfter ?? evalBefore, preMoveEval: evalBefore,
     bestMove: top?.pv?.[0] ?? null, ...(evalBefore !== null ? { bestMoveEval: evalBefore } : {}),
     pv: {
@@ -285,12 +287,12 @@ function plyInput(ply: number, fen: string, san: string, first: boolean): Review
   };
 }
 /** The walk over a run of moves: each ply's said and held, by the board after it. */
-function walk(start: string, sans: readonly string[], student: 'w' | 'b'): Map<string, WalkPly> {
+function walk(start: string, sans: readonly string[], student: 'w' | 'b', video: string | null = null): Map<string, WalkPly> {
   const inputs: ReviewMoveInput[] = [];
   const c = new Chess(start);
   const ply0 = plyOfFen(start);
   for (let k = 0; k < sans.length; k += 1) {
-    const inp = plyInput(ply0 + k + 1, c.fen(), sans[k], k === 0);
+    const inp = plyInput(ply0 + k + 1, c.fen(), sans[k], k === 0, video);
     if (!inp) break;
     inputs.push(inp);
     c.move(sans[k]);
@@ -341,10 +343,10 @@ function reviewWalkOn(fen: string, san: string, student: 'w' | 'b', fenAfter: st
   const game = video ? GAME_PLIES.get(video)?.find((g) => g.some((p) => key(p.fen) === key(fen) && p.san === san)) : undefined;
   if (game) {
     const id = `${video}|${student}|${GAME_PLIES.get(video!)!.indexOf(game)}`;
-    if (!WALKS.has(id)) WALKS.set(id, walk(game[0].fen, game.map((p) => p.san), student));
+    if (!WALKS.has(id)) WALKS.set(id, walk(game[0].fen, game.map((p) => p.san), student, video));
     return WALKS.get(id)!.get(key(fenAfter)) ?? { said: [], held: [] };
   }
-  return walk(fen, [san], student).get(key(fenAfter)) ?? { said: [], held: [] };
+  return walk(fen, [san], student, video).get(key(fenAfter)) ?? { said: [], held: [] };
 }
 
 /** What the composers actually SAY on this board: the facts the lesson (live)
