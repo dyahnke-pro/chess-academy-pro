@@ -58,7 +58,7 @@ export type SituationLesson =
   /** Loose pieces (no defender) that are attacked. */
   | { id: 'loose-pieces'; loose: Array<PieceAt & { color: Color }>; weakKing: { owner: Color; king: Square } | null }
   /** A pin (on the board, or one move away) that the pinned side can break for a tempo. */
-  | { id: 'pin-breakable'; pinnerSide: Color; pinner: PieceAt; pinned: PieceAt; behind: PieceAt; how: 'castle' | 'step-off' | 'block'; threat: boolean; via: Square | null }
+  | { id: 'pin-breakable'; pinnerSide: Color; pinner: PieceAt; pinned: PieceAt; behind: PieceAt; how: 'castle' | 'step-off' | 'block'; threat: boolean; via: Square | null; atFen?: string }
   /** The king, with castling rights, in check on a line or walking: a king move gives castling up. */
   | { id: 'king-walk'; owner: Color; king: Square; to: Square | null; line: 'file' | 'rank' | 'diagonal' | null; lineName: string | null; blocks: Square[]; checker: PieceAt | null }
   /** The bishop pair against fewer bishops, with the centre files open. */
@@ -527,7 +527,9 @@ function pinLesson(c: Chess): SituationLesson | null {
     if (on.attackers(sq[1], b.color).length === 0) return null;
     const br = pinBreak(on.fen(), other(side), sq, k.type === 'k');
     if (!br) return null;
-    return { id: 'pin-breakable', pinnerSide: side, pinner: { square: sq[0], piece: a.type }, pinned: { square: sq[1], piece: b.type }, behind: { square: sq[2], piece: k.type }, how: br.how, threat, via: br.via };
+    // A pin one move away is a claim about the board that move makes: the
+    // lesson carries it, so the voice reads "could pin" where the pin stands.
+    return { id: 'pin-breakable', pinnerSide: side, pinner: { square: sq[0], piece: a.type }, pinned: { square: sq[1], piece: b.type }, behind: { square: sq[2], piece: k.type }, how: br.how, threat, via: br.via, ...(threat ? { atFen: on.fen() } : {}) };
   };
   for (const p of PINS(fen)) { const l = make(p.side, p.sq, false, c); if (l) return l; }
   // one move away: a quiet slider move of the side to move that makes a new pin
