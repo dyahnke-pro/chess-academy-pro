@@ -2937,5 +2937,60 @@
   "computer": "geometryReads",
   "claim": "First the pawn to d7: once their knight takes on d7, it no longer guards h7.",
   "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#133",
+  "round": "r7",
+  "idea": "The strain on Black's position is just too much.",
+  "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+  "san": "d7",
+  "student": "w",
+  "computer": "geometryReads",
+  "claim": "First the pawn to d7: once their knight takes on d7, it no longer guards h7. Then the pawn to h4 goes after the other guard of h7",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#134",
+  "round": "r7",
+  "idea": "Black's pieces are not quite capable of dealing with it.",
+  "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+  "san": "d7",
+  "student": "w",
+  "computer": "geometryReads",
+  "claim": "First the pawn to d7: once their knight takes on d7, it no longer guards h7. Then the pawn to h4 goes after the other guard of h7",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#152",
+  "round": "r7",
+  "idea": "Rc7 is definitely too slow.",
+  "fen": "2rqrnk1/1b3p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 b - - 0 22",
+  "san": "Rc7",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "…Rc7 is a mistake: it costs about a piece.",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#162",
+  "round": "r7",
+  "idea": "Taking the rook first was also possible, but this is more efficient.",
+  "fen": "3qr1k1/2r2p2/p3pn1Q/1p4P1/3P4/P7/1P3PP1/2R1R1K1 w - - 0 26",
+  "san": "gxf6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "gxf6 is the engine's own choice here, and you stay winning.",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#166",
+  "round": "r7",
+  "idea": "The most immediate of the ideas he mentioned is the strongest.",
+  "fen": "3qrnk1/2r2p2/p3p2Q/1p4P1/3Pb3/P1N5/1P3PP1/2R1R1K1 w - - 0 24",
+  "san": "Nxe4",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Once your knight from e4 reaches f6 (Nf6), the only answer is to give up the queen",
+  "video": "OMpuTbOzyoc"
  }
 ]
