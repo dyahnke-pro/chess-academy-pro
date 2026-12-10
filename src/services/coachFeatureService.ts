@@ -31,7 +31,7 @@ import { BRIEFING_LINE_PLIES, buildReviewMoveBriefing } from './reviewMoveBriefi
 import { moveThoughtFacts, moveSquaresOf } from './moveThoughtFacts';
 import { criticalityFromCandidates } from './criticalityScan';
 import { composeThought, NOT_LED, type ThoughtStep, type ThoughtRecord } from './thoughtComposer';
-import { FUNDAMENTAL_IDEA, claimsFile, type IdeaKind } from './ideaKind';
+import type { IdeaKind } from './ideaKind';
 import { explainEvalByPieceQuality, worstPieceMobility, phraseBadPiece, type PieceQualityResult } from './pieceQuality';
 import { compareTwoMoves, type Evaluate } from './moveComparison';
 import { detectConcept } from './reviewConcepts';
@@ -105,7 +105,7 @@ import { DEFAULT_STUDENT_RATING } from './ratingBands';
 import { costWords, describeEvalCp, isMateEval, storedMate, moverGaveUpMate, COST_REASON_DEPTH } from './engineConstants';
 import { isContested } from './narrationImportance';
 import { mateDescription } from './matePatterns';
-import { buildVoicePackage, heardSentenceKeys, spokenSentenceKeys, withoutHeard, type SpokenLine } from './voicePackage';
+import { buildVoicePackage, claimKey, heardSentenceKeys, spokenSentenceKeys, withoutHeard, type SpokenLine } from './voicePackage';
 import { extractMentionedSans, squaresNamedNotMoves } from './arrowEngine';
 import { cutMarksWithWords, markItems } from './markAnchors';
 import type { PacedMark } from './markPacing';
@@ -1515,28 +1515,6 @@ export function frameTeachingForOpponent(sentence: string): string {
 /** A line the student has played this many times without leaving book is
  *  proven: the story says what the opening is and stops there. */
 export const STORY_PROVEN_GAMES = 5;
-/** A move is book here when masters played it at least this often. */
-/** The briefing aspects Review says through its own producers — the threat
- *  ([threat]), the tactic ([tactic]), the trade and the material ([trade]),
- *  the outpost (the plan arc's arrival, the outpost rule) and the passed pawn
- *  ([passer], the passer plan) — so the move's thought from the one composer
- *  leaves them to those lines (one claim, one producer; Review prod audit
- *  2026-10-30: Nd5 "plants an outpost on d5" beside "There it is — your knight
- *  on d5. That was your plan: the outpost on d5"). */
-const REVIEW_OWNS_IDEA: ReadonlySet<IdeaKind> = new Set<IdeaKind>(['threat', 'mate', 'tactic', 'win-material', 'trade', 'recapture', 'outpost', 'passed-pawn']);
-/** The idea a teaching-move facet on this move teaches that the composer's
- *  briefing also reads — said by the facet with what it is for, so the move's
- *  composed thought leaves that idea to it, as it leaves a [rule]'s principle
- *  (`ruleIdeas`): the pawn break says the file its trade opens ("…cxb4 is a
- *  pawn break: … opens the c-file for your rooks" was followed by "It also
- *  opens the c-file"). */
-const FACET_TEACHES_IDEA: Partial<Record<FacetTag, IdeaKind>> = { 'pawn-break': 'file' };
-/** …and the readers that reach Review under a generic tag (`rule`) but teach
- *  one idea of the composer's: the king attack's "one of the pawns in front of
- *  their king is gone — the cover is coming apart" is the briefing's "prises
- *  open their king's cover" (prod Review audit 2026-11-08, Carlsen–Caruana
- *  34.gxf7+: both on one move). */
-const COMPUTER_TEACHES_IDEA: Partial<Record<ComputerName, IdeaKind>> = { kingAttack: 'attack-king' };
 /** The description and teaching lanes whose reason formula speaks once a game
  *  (`reasonFormula`); the verdict lanes are per-move facts and repeat. */
 const FORMULA_ONCE: ReadonlySet<string> = new Set<FacetTag>([
@@ -2740,12 +2718,6 @@ function* reviewSegmentSteps(
         // (Nf3's "develops into the game, fighting for the center…" was said
         // by both).
         const skipJob = told || heard || plainAttackAsksNothing || doesSaysJob;
-        const ruleIdeas = new Set(facets.map((f) => ruleIdOf(f.identity)).filter((r): r is MoveFundamentalId => r !== null).map((r) => FUNDAMENTAL_IDEA[r]));
-        for (const f of facets) { const idea = FACET_TEACHES_IDEA[f.tag] ?? COMPUTER_TEACHES_IDEA[f.computer]; if (idea) ruleIdeas.add(idea); }
-        // A facet that says a file the move opens (the king attack's "rips open the
-        // h-file", the recapture's "opens the c-file for your rook") leaves the
-        // file to itself (prod Review 2026-11-21: the h-file said twice).
-        for (const f of facets) if (claimsFile(f.claims)) ruleIdeas.add('file');
         // A line that already teaches this move ([rule], [point]…) leads its
         // step: the composer adds only a second job — a new claim that clears
         // the policy's floor (…Nxd5's rule said the recapture; "adds its
@@ -2759,13 +2731,19 @@ function* reviewSegmentSteps(
         const phrasesHere = new Map(thoughtPhrases);
         // What Review's own lines on this move already say, held by the
         // composer as said (one idea once): the move's job when a line already
-        // says it (skipJob), the briefing's ideas Review's facets own
-        // (REVIEW_OWNS_IDEA), a principle a [rule] line teaches (ruleIdeas).
+        // says it (skipJob).
+        // A fact another Review line on this move already says is known by its
+        // CLAIM (README root-cause rule: claims match only by claim): the
+        // facets' own claims are held as said here, never their idea category
+        // (ruleIdeas / REVIEW_OWNS_IDEA held every thought fact of the same
+        // coarse idea — "develop", "plan", "file" — whatever it said; b3, the
+        // 256 built-but-not-said).
         const nearKeys = thoughtKeysNear(m.ply);
-        const memoryHere = { keys: new Set(nearKeys), alsoSaid: {
-          ideas: ruleIdeas,
+        const facetKeys = new Set(facets.flatMap((x) => (x.claims ?? []).map((c) => claimKey(c))));
+        const memoryHere = { keys: new Set([...nearKeys, ...facetKeys]), alsoSaid: {
+          ideas: new Set<IdeaKind>(),
           sources: new Set<string>(skipJob ? ['moveJob'] : []),
-          sourceIdeas: [{ source: 'briefing', ideas: REVIEW_OWNS_IDEA }],
+          sourceIdeas: [],
         } };
         const thoughtFacts = moveThoughtFacts({ poolDepth: REVIEW_WRITER.poolDepth, namesPlayedMove: REVIEW_WRITER.namesPlayedMove, theory: REVIEW_WALK_TEACHES_THEORY, story: REVIEW_WRITER.story, namesOpening: REVIEW_WRITER.namesOpening, moveReads: REVIEW_WRITER.moveReads, register: REVIEW_WRITER.register, unpricedCredit: REVIEW_WRITER.unpricedCredit, tense: REVIEW_WRITER.tense,
           plainThreatsSeen: plainThreatsSeenFor(REVIEW_WRITER, seesPlainThreats(reviewRecord.plainThreats)),
@@ -2893,7 +2871,7 @@ function* reviewSegmentSteps(
           if (carriedLoose) raw.claims = [...(raw.claims ?? []), `loose:${carriedLoose}`];
           facets.push(raw);
           facetCommits.set(raw, () => {
-            for (const k of memoryHere.keys) { thoughtKeys.add(k); if (!nearKeys.has(k)) thoughtLastSaid.set(k, m.ply); }
+            for (const k of memoryHere.keys) { if (facetKeys.has(k) && !thought.kept.some((f) => f.claims.some((c) => claimKey(c) === k))) continue; thoughtKeys.add(k); if (!nearKeys.has(k)) thoughtLastSaid.set(k, m.ply); }
             for (const [k, n] of phrasesHere) thoughtPhrases.set(k, n);
             // A kept fact on a plan thread (a passer made, an outpost
             // planted) is a step the story follows.
