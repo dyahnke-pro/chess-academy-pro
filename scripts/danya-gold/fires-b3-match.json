@@ -212,8 +212,8 @@
   "san": "Qh3",
   "student": "w",
   "computer": "moveOrder",
-  "claim": "Qh3 first — dxe5 straight away would have run into …Nxe5, which hits your bishop on d3 and your rook on f3 at once.",
-  "note": "said (spokenOn) on its own board"
+  "claim": "Qh3 first: it pins their knight on d7 to their king, so after it dxe5 can no longer be met by …Nxe5.",
+  "note": "else fixer: moveOrder now says the pin that makes the order work"
  },
  {
   "video": "475QvJRimkI",

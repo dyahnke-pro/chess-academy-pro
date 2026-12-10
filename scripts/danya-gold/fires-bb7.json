@@ -68,7 +68,7 @@
     "readFen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
     "student": "w",
     "computer": "deepCombination",
-    "claim": "Rxg5+ gives up your rook on g5. After …fxg5, you play Qxh7#. It ends in mate",
+    "claim": "Rxg5+ gives up your rook on g5 with check. After …fxg5, you play Qxh7#. It ends in mate",
     "note": "Re-boarded (danya-work-reboarded): board after 18...f6: 19.Rxg5+ (the f5 rook takes with discovered pressure) fxg5 20.Qxh7# - Stockfish d16 mate in 2"
   },
   {

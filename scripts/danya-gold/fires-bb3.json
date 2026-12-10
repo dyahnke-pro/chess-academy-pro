@@ -106,7 +106,7 @@
     "san": "Be2+",
     "student": "w",
     "computer": "deepCombination",
-    "claim": "…Be2+ gives up their bishop on e2. After Rxe2, they play Qxf4. They win a queen for a bishop",
+    "claim": "…Be2+ gives up their bishop on e2 with check. After Rxe2, they play Qxf4. They win a queen for a bishop",
     "readFen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2Qbq/3B4/P1P2P2/R3RKN1 b - - 0 24",
     "note": "Re-boarded (danya-work-reboarded): the gold board: the bishop check is ...Be2+ (transcribed f2), d14 top -4.24 for White (Be2+ Rxe2 Qxf4); no black bishop reaches f2"
   },

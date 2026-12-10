@@ -3965,6 +3965,7 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
     case 'close': return `${t.name} is about as good as ${t.bestName}${tail}.`;
     case 'playable': return `${t.name} is playable, a little below ${t.bestName}${tail}.`;
     case 'viable': return `${t.name} is a viable alternative to ${t.bestName}: a little less${tail}.`;
+    case 'decides': return `${t.name} decides the game as surely as ${t.bestName}${tail}.`;
     case 'worse': return `${t.name} is a clear step down from ${t.bestName}${tail}.`;
     case 'bad': return `${t.name} is a real mistake: the engine prefers ${t.bestName}.`;
   }

@@ -1,1 +1,1 @@
-01:13 else: probing boards; 475Q#190 moveOrder pin reason in progress
+01:22 else: moveOrder pin reason, deepCombination 'with check', tryLines 'decides' band done; base walk throws on game boards (thoughtComposer IDEA_SKILL undefined idea) — tracing

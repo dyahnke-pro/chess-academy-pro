@@ -139,7 +139,7 @@
   "san": "Nf6+",
   "student": "w",
   "computer": "tryLines",
-  "claim": "Nf6+ is a viable alternative to Rxc7",
+  "claim": "Nf6+ decides the game as surely as Rxc7",
   "why": "Settled at depth 18–20: habitMoments no longer calls Nf6+ a slip or an autopilot move: at depth 18 Nf6+ is +9.6 (+12.2 searched alone) beside Rxc7 +10.2 — both decide the game"
  },
  {
@@ -151,7 +151,7 @@
   "san": "Nf6+",
   "student": "w",
   "computer": "tryLines",
-  "claim": "Nf6+ is a viable alternative to Rxc7",
+  "claim": "Nf6+ decides the game as surely as Rxc7",
   "why": "Settled at depth 18–20: the board after Nf6+ (Black mated or a queen down, +31); read on the board before it, where the slip/autopilot facts are gone"
  },
  {

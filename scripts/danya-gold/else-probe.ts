@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 const rows = JSON.parse(readFileSync(process.argv[2], 'utf8')) as Array<{ id?: string; fen: string; san: string; student: 'w' | 'b'; video?: string; grep?: string; all?: boolean }>;
 (async () => {
+  if (process.env.DANYA_IDEA_TRAP) { const tc = await import('../../src/services/thoughtComposer'); Object.setPrototypeOf(tc.IDEA_SKILL, new Proxy({}, { get(_t, k) { if (typeof k === 'string') console.error('UNKNOWN IDEA', JSON.stringify(k)); return { student: null, opponent: null }; } })); }
   const { spokenOn, factsOn } = await import('../../src/test/danyaFactsOn');
   for (const r of rows) {
     const re = r.grep ? new RegExp(r.grep, 'i') : null;
