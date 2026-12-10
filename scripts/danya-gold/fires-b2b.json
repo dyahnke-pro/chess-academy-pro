@@ -2673,5 +2673,49 @@
   "computer": "tryLines",
   "claim": "Rac1 puts a rook on the open c-file, Rfd1 puts a rook on the open d-file",
   "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#131",
+  "round": "r6",
+  "idea": "We do not need to move the knight, and Black is welcome to trade.",
+  "fen": "r2b1rk1/1p3ppp/n7/p2NP3/4b3/P4N2/1P2BBPP/2R2RK1 w - - 3 20",
+  "san": "Rfd1",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Rfd1 guards your knight on d5, which nothing guarded before.",
+  "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#133",
+  "round": "r6",
+  "idea": "Black's threat of taking on f3 and then on e5 is not a scary one.",
+  "fen": "r2b1rk1/1p3ppp/n7/p2NP3/4b3/P4N2/1P2BBPP/2RR2K1 b - - 4 20",
+  "san": "Re8",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If …Re8, it hits your pawn on e5 but threatens nothing serious, so you have time for Rd4.",
+  "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#164",
+  "round": "r6",
+  "idea": "Black's rook must move, and this is a nice line in an Alekhine-type game.",
+  "fen": "3b2k1/1pnB1ppp/rN6/p1B1P3/8/P7/1P4PP/3R2K1 w - - 7 27",
+  "san": "Bb5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If Bb5 …Ne6 Bxa6, you win their rook on a6",
+  "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#201",
+  "round": "r6",
+  "idea": "Black's bishop on g4 can take the knight on f3.",
+  "fen": "r2qkb1r/ppp1pppp/1nn5/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R w KQkq - 5 9",
+  "san": "Nbd2",
+  "student": "w",
+  "computer": "picturePlan",
+  "claim": "On d2 the knight guards your knight on f3, which …Bxf3 takes after h3.",
+  "video": "Nd2NeAbF3k8"
  }
 ]
