@@ -349,7 +349,8 @@ export function kingSafe(fenBefore: string, san: string, after: readonly Analysi
 }
 
 // ─────────────────────────────── decisiveThreat ──────────────────────────────
-export interface DecisiveThreatRead { side: Color; san: string; target: Square; captured: PieceSymbol; mateIn: number | null; edgePawns: number }
+/** `desperado`: the move is a capture by a piece that stood attacked, and the threat is a discovery that still lands if they take that piece back (8O4U #147, Qxa8 with Bxg6 behind it). */
+export interface DecisiveThreatRead { side: Color; san: string; target: Square; captured: PieceSymbol; mateIn: number | null; edgePawns: number; desperado?: { piece: PieceSymbol; recapture: string } }
 
 export function decisiveThreat(fenBefore: string, san: string, after: AnalysisLine | undefined, passAfter: AnalysisLine | undefined): DecisiveThreatRead | null {
   const p = played(fenBefore, san);
@@ -367,7 +368,19 @@ export function decisiveThreat(fenBefore: string, san: string, after: AnalysisLi
   const nowCp = scoreFor(after, mover);
   if (passCp === null || nowCp === null || passCp < DECISIVE_CP || passCp - nowCp < 150) return null;
   const mateIn = passAfter.mate !== null && passAfter.mate !== undefined && (mover === 'w' ? passAfter.mate > 0 : passAfter.mate < 0) ? Math.abs(passAfter.mate) : null;
-  return { side: mover, san: threat.san, target: threat.to as Square, captured: threat.captured, mateIn, edgePawns: Math.floor(Math.min(passCp, 9900) / 100) };
+  // A DESPERADO: the capturing piece stood attacked before it moved, the
+  // threat comes from another piece (a discovery), and if they take the
+  // capturer back the threat still takes.
+  const desperado = ((): DecisiveThreatRead['desperado'] => {
+    if (!p.m.captured || threat.from === p.m.to || p.before.attackers(p.m.from as Square, other(mover)).length === 0) return undefined;
+    for (const r of p.after.moves({ verbose: true })) {
+      if (r.to !== p.m.to) continue;
+      const b = new Chess(p.after.fen()); b.move(r.san);
+      try { if (b.move({ from: threat.from, to: threat.to, promotion: threat.promotion })?.captured) return { piece: p.m.piece, recapture: `${mover === 'w' ? '…' : ''}${r.san}` }; } catch { /* not legal then */ }
+    }
+    return undefined;
+  })();
+  return { side: mover, san: threat.san, target: threat.to as Square, captured: threat.captured, mateIn, edgePawns: Math.floor(Math.min(passCp, 9900) / 100), ...(desperado ? { desperado } : {}) };
 }
 
 // ──────────────────────────────── wingPressure ───────────────────────────────

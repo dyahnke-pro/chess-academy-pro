@@ -8181,7 +8181,7 @@ export const BOARD_COMPUTERS = {
         const door = j.safe.door;
         boardFact('king', 'king-safety', 50, renderKingSafe({ mine, king: j.safe.king, door, doorPiece: typeAt(door), near: j.safe.near }), [j.safe.king, door], `king-safe:${j.safe.king}`, mine);
       }
-      if (j.threat) moveFact('point', 'threat', 84, renderDecisiveThreat({ mine: j.threat.side === student, threat: j.threat.san, target: j.threat.target, captured: j.threat.captured, mateIn: j.threat.mateIn, edgePawns: j.threat.edgePawns }, subject), [j.threat.target], `threat:${j.threat.san}`);
+      if (j.threat) moveFact('point', 'threat', 84, renderDecisiveThreat({ mine: j.threat.side === student, threat: j.threat.san, target: j.threat.target, captured: j.threat.captured, mateIn: j.threat.mateIn, edgePawns: j.threat.edgePawns, ...(j.threat.desperado ? { desperado: j.threat.desperado } : {}) }, subject), [j.threat.target], `threat:${j.threat.san}`);
       if (j.pressure) {
         const mine = j.pressure.side === student;
         boardFact('judgement', 'pressure', 50, renderWingPressure({ mine, wing: j.pressure.wing, attackers: j.pressure.attackers, attackerTypes: j.pressure.attackers.map(typeAt), targets: j.pressure.targets }), [...j.pressure.attackers, ...j.pressure.targets], `wing-pressure:${j.pressure.side}:${j.pressure.wing}`, mine);

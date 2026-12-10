@@ -141,7 +141,11 @@ export function openingTheoryFacts(fenBefore: string, san: string, mine: boolean
     // bishop off f5" — composerSaysOnce).
     out.push({ kind: 'book-standing', clause: 'is the main move here', sentence: rotateStem(["It's the main move here.", "That's the main line."], key), squares: [to], names: [san] });
   } else if (played && played.pct >= MAIN_SHARE) {
-    out.push({ kind: 'book-standing', clause: `is one of the main moves here, beside ${topSaid}`, sentence: `It's one of the main moves here, beside ${topSaid}.`, squares: [to, top.to], names: [san, top.san] });
+    // The rest of the masters' known moves here (3nyx #204: "d5 and Nf6, with
+    // e6 also popular"): every other move played at a real share.
+    const rest = here.moves.filter((m) => m !== top && clean(m.san) !== clean(san) && m.pct >= RARE_SHARE).map((m) => dotted(m.san, mover));
+    const also = rest.length ? `, and ${andList(rest)} ${rest.length === 1 ? 'is' : 'are'} also played` : '';
+    out.push({ kind: 'book-standing', clause: `is one of the main moves here, beside ${topSaid}${also}`, sentence: `It's one of the main moves here, beside ${topSaid}${also}.`, squares: [to, top.to], names: [san, top.san] });
   } else if (played && played.pct >= RARE_SHARE) {
     // A REAL SECOND CHOICE: not a main move, not a sideline — masters play it
     // often enough that it is known theory beside the main move.

@@ -4234,10 +4234,11 @@ export function renderKingSafe(d: { mine: boolean; king: string; door: string; d
 }
 
 /** The capture the move threatens, and what the engine says it leads to. */
-export function renderDecisiveThreat(d: { mine: boolean; threat: string; target: string; captured: string; mateIn: number | null; edgePawns: number }, subject: string): string {
+export function renderDecisiveThreat(d: { mine: boolean; threat: string; target: string; captured: string; mateIn: number | null; edgePawns: number; desperado?: { piece: string; recapture: string } }, subject: string): string {
   const what = `winning the ${SQ_PIECE[d.captured]} on ${d.target}`;
   const result = d.mateIn !== null ? `ends in mate in ${countWord(d.mateIn)}` : `leaves ${d.mine ? 'you' : 'them'} over ${pawnsWord(d.edgePawns)} up`;
-  return `${subject} threatens ${d.threat}, and ${what} is not just material: the engine's line after it ${result}.`;
+  const desp = d.desperado ? ` It is a desperado: the ${SQ_PIECE[d.desperado.piece]} was attacked anyway, so it takes something first, and if ${d.mine ? 'they' : 'you'} take it back with ${d.desperado.recapture}, ${d.threat} still comes.` : '';
+  return `${subject} threatens ${d.threat}, and ${what} is not just material: the engine's line after it ${result}.${desp}`;
 }
 
 /** Several units hit the other side's pawns on one wing. */
