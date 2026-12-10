@@ -2473,5 +2473,17 @@
   "claim": "(not built)",
   "status": "board-doubt",
   "why": "The isolated queen's pawn exists only after c3 d4 …cxd4 (the exchange that leaves the d-pawn alone, boardStructure's board); the c3 and d4 pairs are before it. Re-board onto the ply after the exchange."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#181",
+  "idea": "If the queen moves, taking on f2 is check and literally checkmate.",
+  "fen": "1r4k1/p4ppp/2q1p3/3pP3/P1p4n/R3b1NP/2Q1RP1K/1r6 w - - 0 29",
+  "san": "Rexe3",
+  "student": "b",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "excluded",
+  "why": "False on the board, engine-checked (depth 14 per queen move) on 1r4k1/p4ppp/2q1p3/3pP3/P1p4n/R3b1NP/2Q1RP1K/1r6 after Rexe3 …R1b2: when the queen moves, …Rxf2+ is a check, not mate — mate comes only in 6–7 moves after Qxc4/Qb1, and after Qd2 (-966), Qe2 (-725) or Qxb2 (-770) there is no mate; so 'literally checkmate' is false."
  }
 ]
