@@ -1,0 +1,1042 @@
+[
+ {
+  "id": "Dj_hLEdDpAg#9",
+  "label": "habitMoments",
+  "why": "Says c3 is rare so many opponents will not know it."
+ },
+ {
+  "id": "Dj_hLEdDpAg#13",
+  "label": "planIdeas",
+  "why": "Says their move only changes the move order into a French line."
+ },
+ {
+  "id": "Dj_hLEdDpAg#15",
+  "label": "none",
+  "why": "Sentence says play the French as normal; never asks whether you want it."
+ },
+ {
+  "id": "Dj_hLEdDpAg#25",
+  "label": "none",
+  "why": "Nothing about avoiding damage to the queenside structure."
+ },
+ {
+  "id": "Dj_hLEdDpAg#36",
+  "label": "habitMoments",
+  "why": "Clock note says they play fast."
+ },
+ {
+  "id": "Dj_hLEdDpAg#40",
+  "label": "none",
+  "why": "Nothing about noticing piece relationships."
+ },
+ {
+  "id": "Dj_hLEdDpAg#49",
+  "label": "remark",
+  "why": "Stream remark about the level of thinking."
+ },
+ {
+  "id": "Dj_hLEdDpAg#53",
+  "label": "remark",
+  "why": "Remark about his own intuitive process."
+ },
+ {
+  "id": "Dj_hLEdDpAg#69",
+  "label": "remark",
+  "why": "Psychology about the opponent."
+ },
+ {
+  "id": "Dj_hLEdDpAg#78",
+  "label": "none",
+  "why": "Nothing about c4 being psychologically hard."
+ },
+ {
+  "id": "Dj_hLEdDpAg#79",
+  "label": "none",
+  "why": "Nothing about the c1 rook doing nothing on this board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#91",
+  "label": "none",
+  "why": "Nothing about playing solid chess here."
+ },
+ {
+  "id": "Dj_hLEdDpAg#96",
+  "label": "none",
+  "why": "a4 break described, no warning against opening the queenside."
+ },
+ {
+  "id": "Dj_hLEdDpAg#127",
+  "label": "none",
+  "why": "Nothing on the unpleasantness of keeping the knight-bishop tension."
+ },
+ {
+  "id": "Dj_hLEdDpAg#128",
+  "label": "none",
+  "why": "Nothing about the standing threat of a capture on e3."
+ },
+ {
+  "id": "Dj_hLEdDpAg#133",
+  "label": "none",
+  "why": "Nothing about converting simply on this board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#137",
+  "label": "none",
+  "why": "Nothing about weighing everything a move does."
+ },
+ {
+  "id": "Dj_hLEdDpAg#146",
+  "label": "none",
+  "why": "Nothing about rooks before queens."
+ },
+ {
+  "id": "Dj_hLEdDpAg#152",
+  "label": "remark",
+  "why": "Remark about teaching difficulty."
+ },
+ {
+  "id": "Dj_hLEdDpAg#169",
+  "label": "remark",
+  "why": "Hope about the opponent not resigning."
+ },
+ {
+  "id": "Dj_hLEdDpAg#173",
+  "label": "remark",
+  "why": "Speedrun rule talk."
+ },
+ {
+  "id": "Dj_hLEdDpAg#176",
+  "label": "none",
+  "why": "No sentence says the bishop take and d4 push fail."
+ },
+ {
+  "id": "Dj_hLEdDpAg#183",
+  "label": "remark",
+  "why": "Stream remark about future wins."
+ },
+ {
+  "id": "Dj_hLEdDpAg#194",
+  "label": "remark",
+  "why": "Study advice about practising against a computer."
+ },
+ {
+  "id": "Dj_hLEdDpAg#195",
+  "label": "remark",
+  "why": "Advice about a training method."
+ },
+ {
+  "id": "Dj_hLEdDpAg#196",
+  "label": "none",
+  "why": "No lesson on choosing this way of converting."
+ },
+ {
+  "id": "Dj_hLEdDpAg#203",
+  "label": "none",
+  "why": "Nothing about the line being little known."
+ },
+ {
+  "id": "Dj_hLEdDpAg#211",
+  "label": "remark",
+  "why": "Study advice."
+ },
+ {
+  "id": "Dj_hLEdDpAg#212",
+  "label": "planIdeas",
+  "why": "Says Nc3, development before grabbing, is the right idea."
+ },
+ {
+  "id": "Dj_hLEdDpAg#217",
+  "label": "remark",
+  "why": "Study advice."
+ },
+ {
+  "id": "Dj_hLEdDpAg#218",
+  "label": "remark",
+  "why": "Advice to note the line down."
+ },
+ {
+  "id": "Dj_hLEdDpAg#236",
+  "label": "none",
+  "why": "Nothing about them not restoring the material."
+ },
+ {
+  "id": "Dj_hLEdDpAg#252",
+  "label": "none",
+  "why": "No b3-triggered concept lesson."
+ },
+ {
+  "id": "Dj_hLEdDpAg#259",
+  "label": "evalWords",
+  "why": "Says the Bg6 retreat is fine; backward moves can be best."
+ },
+ {
+  "id": "Dj_hLEdDpAg#279",
+  "label": "none",
+  "why": "No lesson on knowing mating patterns."
+ },
+ {
+  "id": "Dj_hLEdDpAg#285",
+  "label": "none",
+  "why": "No move-order habit lesson on this board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#288",
+  "label": "none",
+  "why": "Nothing about doubled pawns opening a useful file."
+ },
+ {
+  "id": "Dj_hLEdDpAg#293",
+  "label": "none",
+  "why": "No lesson about bending textbook principles."
+ },
+ {
+  "id": "Dj_hLEdDpAg#295",
+  "label": "none",
+  "why": "No lesson on bishops behind own-colour pawns."
+ },
+ {
+  "id": "Dj_hLEdDpAg#303",
+  "label": "none",
+  "why": "No lesson on pawn-anchored rook squares."
+ },
+ {
+  "id": "Dj_hLEdDpAg#306",
+  "label": "none",
+  "why": "Rb3 called an outpost, but not that a pawn guarding it is best."
+ },
+ {
+  "id": "Dj_hLEdDpAg#320",
+  "label": "remark",
+  "why": "Study advice about filing structures."
+ },
+ {
+  "id": "Dj_hLEdDpAg#321",
+  "label": "remark",
+  "why": "General learning advice."
+ },
+ {
+  "id": "Dj_hLEdDpAg#322",
+  "label": "remark",
+  "why": "Remark about rating levels."
+ },
+ {
+  "id": "Dj_hLEdDpAg#323",
+  "label": "remark",
+  "why": "Study advice about cataloguing structures."
+ },
+ {
+  "id": "HvrXmUORIcQ#0",
+  "label": "remark",
+  "why": "Stream plan to play a weak opening."
+ },
+ {
+  "id": "HvrXmUORIcQ#1",
+  "label": "remark",
+  "why": "Stream framing of the game's theme."
+ },
+ {
+  "id": "HvrXmUORIcQ#16",
+  "label": "none",
+  "why": "No lesson about the opponent missing b3 and Ba3."
+ },
+ {
+  "id": "HvrXmUORIcQ#40",
+  "label": "structureRules",
+  "why": "Says taking on c4 leaves them an isolated d-pawn to play against."
+ },
+ {
+  "id": "HvrXmUORIcQ#46",
+  "label": "none",
+  "why": "Nothing on opening the centre distracting from the kingside."
+ },
+ {
+  "id": "HvrXmUORIcQ#57",
+  "label": "none",
+  "why": "Nothing about the bishop's long-diagonal job versus guarding."
+ },
+ {
+  "id": "HvrXmUORIcQ#73",
+  "label": "remark",
+  "why": "Mindset advice."
+ },
+ {
+  "id": "HvrXmUORIcQ#78",
+  "label": "none",
+  "why": "Nothing about d4 keeping the centre closed."
+ },
+ {
+  "id": "HvrXmUORIcQ#80",
+  "label": "none",
+  "why": "Nothing about the closed d-file."
+ },
+ {
+  "id": "HvrXmUORIcQ#92",
+  "label": "planIdeas",
+  "why": "Says put the pieces on central squares, rooks to the centre."
+ },
+ {
+  "id": "HvrXmUORIcQ#95",
+  "label": "remark",
+  "why": "Mindset advice."
+ },
+ {
+  "id": "HvrXmUORIcQ#99",
+  "label": "none",
+  "why": "No lesson about scanning the board without an algorithm."
+ },
+ {
+  "id": "HvrXmUORIcQ#100",
+  "label": "planIdeas",
+  "why": "Says bring pieces to central squares first."
+ },
+ {
+  "id": "HvrXmUORIcQ#109",
+  "label": "remark",
+  "why": "General philosophy of chess."
+ },
+ {
+  "id": "HvrXmUORIcQ#115",
+  "label": "planIdeas",
+  "why": "Says the rooks go to the centre and open files."
+ },
+ {
+  "id": "HvrXmUORIcQ#118",
+  "label": "none",
+  "why": "No best/worst-case test is taught."
+ },
+ {
+  "id": "HvrXmUORIcQ#132",
+  "label": "none",
+  "why": "No rook-on-f8 mating pattern is said."
+ },
+ {
+  "id": "HvrXmUORIcQ#135",
+  "label": "none",
+  "why": "No visualisation habit."
+ },
+ {
+  "id": "HvrXmUORIcQ#136",
+  "label": "none",
+  "why": "No visualisation habit."
+ },
+ {
+  "id": "HvrXmUORIcQ#142",
+  "label": "none",
+  "why": "No break-it-down habit."
+ },
+ {
+  "id": "HvrXmUORIcQ#165",
+  "label": "remark",
+  "why": "General remark about each position."
+ },
+ {
+  "id": "HvrXmUORIcQ#166",
+  "label": "none",
+  "why": "No bongcloud lesson."
+ },
+ {
+  "id": "HvrXmUORIcQ#167",
+  "label": "none",
+  "why": "Opening the centre against the bongcloud is not taught."
+ },
+ {
+  "id": "HvrXmUORIcQ#170",
+  "label": "remark",
+  "why": "Rating-level commentary."
+ },
+ {
+  "id": "HvrXmUORIcQ#171",
+  "label": "remark",
+  "why": "Commentary about future opponents."
+ },
+ {
+  "id": "INCkZzSMk98#22",
+  "label": "remark",
+  "why": "General remark about several ways to play."
+ },
+ {
+  "id": "INCkZzSMk98#37",
+  "label": "remark",
+  "why": "Psychological remark about hesitating."
+ },
+ {
+  "id": "INCkZzSMk98#57",
+  "label": "none",
+  "why": "The bishops-facing move is not taught."
+ },
+ {
+  "id": "INCkZzSMk98#58",
+  "label": "remark",
+  "why": "Remark about viewers knowing the idea."
+ },
+ {
+  "id": "INCkZzSMk98#67",
+  "label": "remark",
+  "why": "Psychological remark."
+ },
+ {
+  "id": "INCkZzSMk98#77",
+  "label": "remark",
+  "why": "Praise of the opponent."
+ },
+ {
+  "id": "INCkZzSMk98#96",
+  "label": "remark",
+  "why": "Remark about opponent's pressure."
+ },
+ {
+  "id": "INCkZzSMk98#111",
+  "label": "situationLesson",
+  "why": "situationLesson says trading is not the only way; the extra piece can attack."
+ },
+ {
+  "id": "INCkZzSMk98#116",
+  "label": "none",
+  "why": "Careful grabbing unless free is not taught on this board."
+ },
+ {
+  "id": "INCkZzSMk98#117",
+  "label": "remark",
+  "why": "Admission of a miss."
+ },
+ {
+  "id": "INCkZzSMk98#136",
+  "label": "remark",
+  "why": "Self-criticism about the previous move."
+ },
+ {
+  "id": "INCkZzSMk98#137",
+  "label": "none",
+  "why": "Ask-their-idea habit not taught here."
+ },
+ {
+  "id": "INCkZzSMk98#164",
+  "label": "none",
+  "why": "Rook-hanging check not taught."
+ },
+ {
+  "id": "INCkZzSMk98#170",
+  "label": "remark",
+  "why": "General caution remark."
+ },
+ {
+  "id": "INCkZzSMk98#182",
+  "label": "remark",
+  "why": "Remark about sloppy play."
+ },
+ {
+  "id": "INCkZzSMk98#210",
+  "label": "none",
+  "why": "Clearing d2 for the knight not taught."
+ },
+ {
+  "id": "INCkZzSMk98#238",
+  "label": "none",
+  "why": "Reverse-thinking habit not taught."
+ },
+ {
+  "id": "INCkZzSMk98#244",
+  "label": "none",
+  "why": "Nd2 leaving the bishop hanging is not said."
+ },
+ {
+  "id": "INCkZzSMk98#272",
+  "label": "remark",
+  "why": "Psychological remark."
+ },
+ {
+  "id": "INCkZzSMk98#279",
+  "label": "none",
+  "why": "E-file lesson not taught."
+ },
+ {
+  "id": "INCkZzSMk98#299",
+  "label": "none",
+  "why": "Queen-trade against a blockader not taught here."
+ },
+ {
+  "id": "INCkZzSMk98#310",
+  "label": "none",
+  "why": "Centre control nuance not taught."
+ },
+ {
+  "id": "INCkZzSMk98#311",
+  "label": "none",
+  "why": "Pawn chain restriction not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#0",
+  "label": "remark",
+  "why": "Stream plan."
+ },
+ {
+  "id": "J4WzTSR3hmo#1",
+  "label": "remark",
+  "why": "Stream expectation."
+ },
+ {
+  "id": "J4WzTSR3hmo#5",
+  "label": "remark",
+  "why": "Advice about beginners' moves."
+ },
+ {
+  "id": "J4WzTSR3hmo#6",
+  "label": "none",
+  "why": "Answering by development is not taught as a reply to Nc6."
+ },
+ {
+  "id": "J4WzTSR3hmo#18",
+  "label": "none",
+  "why": "Lasting square value not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#19",
+  "label": "situationLesson",
+  "why": "situationLesson says keep developing calmly."
+ },
+ {
+  "id": "J4WzTSR3hmo#22",
+  "label": "none",
+  "why": "Opening the centre as the punishment is not said."
+ },
+ {
+  "id": "J4WzTSR3hmo#27",
+  "label": "none",
+  "why": "Pawn-dynamite idea not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#37",
+  "label": "none",
+  "why": "Pressuring the bishop after Be7 not said."
+ },
+ {
+  "id": "J4WzTSR3hmo#43",
+  "label": "none",
+  "why": "Rarity of finding ...Kxd7 not said."
+ },
+ {
+  "id": "J4WzTSR3hmo#47",
+  "label": "situationLesson",
+  "why": "situationLesson says the knight is unguarded and loose pieces drop off."
+ },
+ {
+  "id": "J4WzTSR3hmo#56",
+  "label": "situationLesson",
+  "why": "situationLesson says trading converts the extra piece."
+ },
+ {
+  "id": "J4WzTSR3hmo#57",
+  "label": "situationLesson",
+  "why": "situationLesson says trading down makes the extra piece count."
+ },
+ {
+  "id": "J4WzTSR3hmo#60",
+  "label": "remark",
+  "why": "Remark about this game's purpose."
+ },
+ {
+  "id": "J4WzTSR3hmo#64",
+  "label": "threatPurpose",
+  "why": "threatPurpose says the point is trading queens into a won ending."
+ },
+ {
+  "id": "J4WzTSR3hmo#70",
+  "label": "situationLesson",
+  "why": "situationLesson says in an endgame every piece must be active."
+ },
+ {
+  "id": "J4WzTSR3hmo#72",
+  "label": "none",
+  "why": "Patience is not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#73",
+  "label": "none",
+  "why": "Gradual accumulation not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#77",
+  "label": "none",
+  "why": "Telegraphing a knight jump not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#88",
+  "label": "none",
+  "why": "Bending principles when a piece up is not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#89",
+  "label": "remark",
+  "why": "General remark on principles."
+ },
+ {
+  "id": "J4WzTSR3hmo#94",
+  "label": "none",
+  "why": "Knight belonging on c6 as logic is not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#96",
+  "label": "remark",
+  "why": "Remark about pattern recognition."
+ },
+ {
+  "id": "J4WzTSR3hmo#99",
+  "label": "none",
+  "why": "Forcing checklist not taught here."
+ },
+ {
+  "id": "J4WzTSR3hmo#100",
+  "label": "none",
+  "why": "Capture order rule not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#102",
+  "label": "remark",
+  "why": "Stream teaching plan."
+ },
+ {
+  "id": "J4WzTSR3hmo#104",
+  "label": "passedPawnPush",
+  "why": "passedPawnPush says push the passer to queen."
+ },
+ {
+  "id": "J4WzTSR3hmo#107",
+  "label": "none",
+  "why": "Not ignoring free pieces is not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#113",
+  "label": "none",
+  "why": "Definition not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#118",
+  "label": "none",
+  "why": "Definition not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#119",
+  "label": "none",
+  "why": "Definition not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#128",
+  "label": "remark",
+  "why": "Remark about groundwork."
+ },
+ {
+  "id": "J4WzTSR3hmo#137",
+  "label": "none",
+  "why": "The d5 vs e5 choice is not discussed."
+ },
+ {
+  "id": "J4WzTSR3hmo#139",
+  "label": "none",
+  "why": "Pawn-push weaknesses not taught on this board."
+ },
+ {
+  "id": "J4WzTSR3hmo#140",
+  "label": "none",
+  "why": "Play-now-or-prepare not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#142",
+  "label": "none",
+  "why": "Black finishing kingside development is not taught."
+ },
+ {
+  "id": "J4WzTSR3hmo#148",
+  "label": "none",
+  "why": "no sentence on double attacks being hard to meet or keeping the king safe"
+ },
+ {
+  "id": "J4WzTSR3hmo#150",
+  "label": "none",
+  "why": "no sentence weighs a pawn against castling"
+ },
+ {
+  "id": "J4WzTSR3hmo#152",
+  "label": "none",
+  "why": "nothing on a stopgap defensive move buying time"
+ },
+ {
+  "id": "JzGMXud3GWE#3",
+  "label": "remark",
+  "why": "clock talk"
+ },
+ {
+  "id": "JzGMXud3GWE#4",
+  "label": "remark",
+  "why": "complaint about opponent's thinking time"
+ },
+ {
+  "id": "JzGMXud3GWE#6",
+  "label": "remark",
+  "why": "bullet resignation habits"
+ },
+ {
+  "id": "JzGMXud3GWE#9",
+  "label": "remark",
+  "why": "opponents not resigning"
+ },
+ {
+  "id": "JzGMXud3GWE#11",
+  "label": "remark",
+  "why": "guess about opponent blundering"
+ },
+ {
+  "id": "JzGMXud3GWE#16",
+  "label": "remark",
+  "why": "general remark on sharp bullet games"
+ },
+ {
+  "id": "JzGMXud3GWE#17",
+  "label": "remark",
+  "why": "speculation about opponent's next blunder"
+ },
+ {
+  "id": "JzGMXud3GWE#22",
+  "label": "remark",
+  "why": "clock talk"
+ },
+ {
+  "id": "JzGMXud3GWE#29",
+  "label": "remark",
+  "why": "compliment to opponent"
+ },
+ {
+  "id": "JzGMXud3GWE#33",
+  "label": "remark",
+  "why": "bullet attitude to a forgotten pawn"
+ },
+ {
+  "id": "JzGMXud3GWE#39",
+  "label": "remark",
+  "why": "about his conversion habits"
+ },
+ {
+  "id": "JzGMXud3GWE#41",
+  "label": "remark",
+  "why": "clock talk to opponent"
+ },
+ {
+  "id": "JzGMXud3GWE#47",
+  "label": "remark",
+  "why": "site culture remark"
+ },
+ {
+  "id": "JzGMXud3GWE#49",
+  "label": "remark",
+  "why": "self-assessment of conversion"
+ },
+ {
+  "id": "JzGMXud3GWE#61",
+  "label": "remark",
+  "why": "hoping for resignation"
+ },
+ {
+  "id": "JzGMXud3GWE#62",
+  "label": "remark",
+  "why": "bullet brawl tournament talk"
+ },
+ {
+  "id": "JzGMXud3GWE#64",
+  "label": "remark",
+  "why": "advice about bullet opponents' preparation"
+ },
+ {
+  "id": "JzGMXud3GWE#67",
+  "label": "remark",
+  "why": "hope opponent errs"
+ },
+ {
+  "id": "JzGMXud3GWE#78",
+  "label": "remark",
+  "why": "clock strategy"
+ },
+ {
+  "id": "JzGMXud3GWE#79",
+  "label": "remark",
+  "why": "clock talk"
+ },
+ {
+  "id": "JzGMXud3GWE#83",
+  "label": "remark",
+  "why": "resignation and clock talk"
+ },
+ {
+  "id": "JzGMXud3GWE#84",
+  "label": "remark",
+  "why": "stylistic intent against this opponent"
+ },
+ {
+  "id": "JzGMXud3GWE#85",
+  "label": "remark",
+  "why": "tournament standings talk"
+ },
+ {
+  "id": "JzGMXud3GWE#91",
+  "label": "habitMoments",
+  "why": "habitMoments: ending is won, set priorities and play simply and quickly"
+ },
+ {
+  "id": "JzGMXud3GWE#96",
+  "label": "readCriticalMoment",
+  "why": "readCriticalMoment says only one move holds, slow down"
+ },
+ {
+  "id": "JzGMXud3GWE#97",
+  "label": "remark",
+  "why": "clock talk"
+ },
+ {
+  "id": "JzGMXud3GWE#100",
+  "label": "remark",
+  "why": "clock talk"
+ },
+ {
+  "id": "JzGMXud3GWE#103",
+  "label": "remark",
+  "why": "sportsmanship remark"
+ },
+ {
+  "id": "JzGMXud3GWE#105",
+  "label": "remark",
+  "why": "tournament talk"
+ },
+ {
+  "id": "JzGMXud3GWE#111",
+  "label": "remark",
+  "why": "clock talk"
+ },
+ {
+  "id": "JzGMXud3GWE#113",
+  "label": "remark",
+  "why": "history with this opponent"
+ },
+ {
+  "id": "JzGMXud3GWE#115",
+  "label": "remark",
+  "why": "opponent's style"
+ },
+ {
+  "id": "JzGMXud3GWE#117",
+  "label": "none",
+  "why": "opening board; no call to calculate concretely"
+ },
+ {
+  "id": "JzGMXud3GWE#120",
+  "label": "remark",
+  "why": "mostly clock management; the mate line is the board half"
+ },
+ {
+  "id": "JzGMXud3GWE#122",
+  "label": "remark",
+  "why": "about past games"
+ },
+ {
+  "id": "JzGMXud3GWE#125",
+  "label": "remark",
+  "why": "about opponent's play"
+ },
+ {
+  "id": "JzGMXud3GWE#130",
+  "label": "none",
+  "why": "situationLesson's no-rush is about a closed centre, not about hurrying moves"
+ },
+ {
+  "id": "JzGMXud3GWE#133",
+  "label": "remark",
+  "why": "intent to go sharp"
+ },
+ {
+  "id": "JzGMXud3GWE#135",
+  "label": "remark",
+  "why": "tournament standings"
+ },
+ {
+  "id": "JzGMXud3GWE#136",
+  "label": "remark",
+  "why": "opinion of opponent"
+ },
+ {
+  "id": "JzGMXud3GWE#137",
+  "label": "remark",
+  "why": "intent about playing style"
+ },
+ {
+  "id": "JzGMXud3GWE#140",
+  "label": "remark",
+  "why": "clock intent"
+ },
+ {
+  "id": "JzGMXud3GWE#141",
+  "label": "remark",
+  "why": "opinion of opponent strength"
+ },
+ {
+  "id": "JzGMXud3GWE#144",
+  "label": "remark",
+  "why": "resignation etiquette"
+ },
+ {
+  "id": "JzGMXud3GWE#149",
+  "label": "remark",
+  "why": "unfamiliarity with the line"
+ },
+ {
+  "id": "JzGMXud3GWE#152",
+  "label": "readCriticalMoment",
+  "why": "readCriticalMoment: only one move keeps the win, slow down"
+ },
+ {
+  "id": "JzGMXud3GWE#156",
+  "label": "remark",
+  "why": "general remark on bullet lessons"
+ },
+ {
+  "id": "JzGMXud3GWE#160",
+  "label": "remark",
+  "why": "attitude remark"
+ },
+ {
+  "id": "JzGMXud3GWE#167",
+  "label": "remark",
+  "why": "time-pressure confession"
+ },
+ {
+  "id": "JzGMXud3GWE#168",
+  "label": "remark",
+  "why": "swindle intent"
+ },
+ {
+  "id": "JzGMXud3GWE#169",
+  "label": "remark",
+  "why": "opponent's lag and premoves"
+ },
+ {
+  "id": "JzGMXud3GWE#172",
+  "label": "remark",
+  "why": "opinion of opponent"
+ },
+ {
+  "id": "JzGMXud3GWE#185",
+  "label": "remark",
+  "why": "streak talk"
+ },
+ {
+  "id": "JzGMXud3GWE#189",
+  "label": "situationLesson",
+  "why": "situationLesson: no time to relax, check each move before playing it"
+ },
+ {
+  "id": "JzGMXud3GWE#191",
+  "label": "remark",
+  "why": "practical self-doubt"
+ },
+ {
+  "id": "JzGMXud3GWE#196",
+  "label": "remark",
+  "why": "tournament standings"
+ },
+ {
+  "id": "JzGMXud3GWE#197",
+  "label": "none",
+  "why": "no sentence advises taking offered material"
+ },
+ {
+  "id": "JzGMXud3GWE#198",
+  "label": "remark",
+  "why": "opinion of opponents"
+ },
+ {
+  "id": "JzGMXud3GWE#201",
+  "label": "remark",
+  "why": "opinion of opponent and standings"
+ },
+ {
+  "id": "JzGMXud3GWE#205",
+  "label": "remark",
+  "why": "opponent's intent"
+ },
+ {
+  "id": "JzGMXud3GWE#207",
+  "label": "remark",
+  "why": "opinion of opponent"
+ },
+ {
+  "id": "JzGMXud3GWE#211",
+  "label": "remark",
+  "why": "self-assessment of his openings"
+ },
+ {
+  "id": "JzGMXud3GWE#216",
+  "label": "remark",
+  "why": "self-warning about his play"
+ },
+ {
+  "id": "JzGMXud3GWE#218",
+  "label": "remark",
+  "why": "wish to finish fast on the clock"
+ },
+ {
+  "id": "JzGMXud3GWE#224",
+  "label": "remark",
+  "why": "style preference against this opponent"
+ },
+ {
+  "id": "JzGMXud3GWE#236",
+  "label": "none",
+  "why": "no blunder-check habit sentence"
+ },
+ {
+  "id": "JzGMXud3GWE#237",
+  "label": "remark",
+  "why": "tournament promise"
+ },
+ {
+  "id": "JzGMXud3GWE#239",
+  "label": "remark",
+  "why": "observation about these games"
+ },
+ {
+  "id": "JzGMXud3GWE#243",
+  "label": "situationLesson",
+  "why": "situationLesson: a won pawn is no time to relax, check each move"
+ },
+ {
+  "id": "JzGMXud3GWE#249",
+  "label": "remark",
+  "why": "focus confession"
+ },
+ {
+  "id": "JzGMXud3GWE#255",
+  "label": "remark",
+  "why": "focus and tournament confession"
+ },
+ {
+  "id": "JzGMXud3GWE#265",
+  "label": "none",
+  "why": "no sentence on easing off while winning"
+ },
+ {
+  "id": "JzGMXud3GWE#266",
+  "label": "remark",
+  "why": "mental lapse in another game"
+ },
+ {
+  "id": "JzGMXud3GWE#271",
+  "label": "none",
+  "why": "no calm-defence habit said"
+ },
+ {
+  "id": "JzGMXud3GWE#272",
+  "label": "remark",
+  "why": "expectation about nervous opponent"
+ },
+ {
+  "id": "JzGMXud3GWE#275",
+  "label": "remark",
+  "why": "opinion of opponent"
+ }
+]

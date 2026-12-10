@@ -1,0 +1,52 @@
+worker4 — grades of open ideas (input audit-reports/danya-w4-input.json, base danya-build-r1 @ 441e5969)
+Rounds graded: r2, r3, r1, r4, r5 (3,791 ideas). r8 skipped (944 ideas), as instructed.
+
+DUMPS
+- Tool: scripts/danya-gold/spoken-b3.ts, DANYA_RAW_FIRING=1, per-round DANYA_FACTS_DIR (r1 = data/danya-build-benchmark).
+- Deduped by (video, fen, san): 2,568 unique boards read (r1 527, r2 495, r3 890, r4 346, r5 310), incl. 107 extra boards for a move named in his idea, legal on a pair board or the board after it.
+- Outputs: audit-reports/w4-bulk-<round>-<0|1>.jsonl. 0 missing boards. One container restart mid-r1; resumed, nothing lost.
+- 33 ideas (r3 31, r4 2) came with a fen but no move pair; none named a move legal on that fen -> board ideas labelled board-doubt, lesson ideas judged from the text.
+
+METHOD
+- Per idea, a packet of the kept review/live sentences sharing a word, square or move with the idea (top 7 by overlap) went to a grader (17 graders, ~180-220 ideas each); every idea judged individually against the brief (strict: full only when his point is said).
+- Labels: audit-reports/danya-board-labels-<round>-w4.json (board kinds) and audit-reports/danya-labels-<round>-w4.json (practical/principle/habit). Every id labelled once; kinds routed to the right file.
+- Caveat: graders saw the top-7 overlapping sentences, not all kept sentences; a few took a sentence from another idea on the same board.
+
+COUNTS PER ROUND
+round | ideas | board: full / partial / none / board-doubt / not-chess | lesson: full / remark / none
+r2 |  718 |  641: 183 / 212 / 220 /  24 /  2 |  77:  5 /  29 /  43
+r3 | 1316 | 1143: 232 / 371 / 417 / 116 /  7 | 173: 16 /  80 /  77
+r1 |  588 |  498: 204 / 153 / 124 /  16 /  1 |  90: 16 /  31 /  43
+r4 |  565 |  381:  47 / 104 / 212 /  13 /  5 | 184: 14 /  61 / 109
+r5 |  604 |  396:  72 /  95 / 185 /  29 / 15 | 208: 22 / 108 /  78
+all| 3791 | 3059: 738 / 935 /1158 / 198 / 30 | 732: 73 / 309 / 350
+Board ideas fully said: 738 / 3059 = 24% (31% excluding board-doubt and not-chess). Partial adds 935 (31%).
+
+20 COMPUTERS THAT COME CLOSEST (most partials; full count in brackets)
+planIdeas 174 (136), situationLesson 95 (106), evalWords 66 (59), habitMoments 64 (57), lineTactics 56 (42),
+moveOrder 30 (22), moveJob 30 (18), computeMoveFundamentals 23, squareReads 22 (24), purposeIdeas 18 (21),
+pictureCounterplay 16, boardJudgements 15 (15), tryLines 15, pictureVerdict 14, evalReading 14, pawnBreak 13,
+pictureLedger 13, buildReviewMoveTeachingFact 11, temptingOnBoard 10, whyNotMove 10.
+
+BY IDEA KIND (board): n / full / partial / none / board-doubt
+evaluation      729 / 111 / 161 / 392 / 45   <- largest gap
+plan            644 / 168 / 233 / 214 / 28
+move-purpose    288 /  99 /  89 /  75 / 23
+why-not-move    234 /  52 /  82 /  81 / 18
+decision-weight 212 /  53 /  68 /  82 /  7
+tactic-found    203 /  49 /  61 /  56 / 33
+piece-square    131 /  28 /  54 /  43 /  6
+weakness        123 /  38 /  39 /  38 /  8
+opening-name    116 /  32 /  17 /  62 /  5
+threat-made     115 /  40 /  42 /  24 /  9
+threat-answered  99 /  23 /  31 /  38 /  7
+
+PATTERNS OF WHAT IS MISSING
+1. Partial = right move, no point. The commonest partial is planIdeas/situationLesson/moveJob naming his move or squares without his reason, or his idea appearing only inside a played-out line (lineTactics, tryLines).
+2. Contradictions. ~90 board "none" labels say a kept sentence states the opposite verdict (e.g. a move he calls a mistake called best, or the reverse; a move he praises called a blunder). Concentrated in evaluation and decision-weight ideas.
+3. Evaluation ideas are the weakest kind (54% none): verdicts like "a small but significant mistake", "White is a pawn up with a great position" often get no matching verdict on the board, or a different one.
+4. Opening names: 62 of 116 none. Names he uses (Moscow, Panno, Benoni, Rossolimo, Alapin, Four Knights Scotch, Hippo, Austrian Attack, Jobava London, reverse Pirc) are not said; transposition names are said instead, sometimes a different opening.
+5. Side mix-ups: ~50 none labels are the other side's move with the same letters (their c4 vs his c4), or a seat the dump read as the other student.
+6. Board-doubt (198): mostly ideas tied to an earlier/later board than the pairs given — post-game analysis read on the final board, pawn-ending ideas read on early boards, opening ideas read on an endgame board. Largest clusters: -Y5bZoD6TM0 (r3), D7sbbap9lIc (r2), JzGMXud3GWE (r5), 3XUh57mV8a8 (r4), 0ipLPOAN_m8 (r3).
+7. Named tactics/mates (Anastasia, Boden, Greek gift, forks he sees) are rarely said as named patterns; credit comes mostly from verdicts and plans.
+8. Lesson ideas: 73 of 732 said; 309 are remarks (stream talk, psychology, study advice). Habits and principles applied to the board are mostly absent.
