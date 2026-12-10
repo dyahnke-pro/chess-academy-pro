@@ -1,0 +1,849 @@
+[
+ {
+  "id": "Dj_hLEdDpAg#0",
+  "round": "r5",
+  "file": "board",
+  "label": "openingEquivalence",
+  "why": "Names the Sicilian as the \u2026c5 transposition on this board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#2",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence names the Accelerated Dragon or asks about it against Nf3."
+ },
+ {
+  "id": "Dj_hLEdDpAg#9",
+  "round": "r5",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Says c3 is rare and many opponents will not know it."
+ },
+ {
+  "id": "Dj_hLEdDpAg#12",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Names the French transposition via move order, but as fine, not a warning."
+ },
+ {
+  "id": "Dj_hLEdDpAg#13",
+  "round": "r5",
+  "file": "lesson",
+  "label": "planIdeas",
+  "why": "Says the move order turns the game into a French line."
+ },
+ {
+  "id": "Dj_hLEdDpAg#15",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No habit of asking whether the transposition is wanted."
+ },
+ {
+  "id": "Dj_hLEdDpAg#16",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says the c8 bishop should come out before \u2026e6 shuts it in."
+ },
+ {
+  "id": "Dj_hLEdDpAg#17",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Bishop out before \u2026e6 is said; the improved-French framing is not."
+ },
+ {
+  "id": "Dj_hLEdDpAg#25",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Nothing about queenside pawn structure on the Bb5 board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#29",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing on the queen on c7 being less exposed."
+ },
+ {
+  "id": "Dj_hLEdDpAg#35",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No 'great position' verdict; a sentence says only level."
+ },
+ {
+  "id": "Dj_hLEdDpAg#36",
+  "round": "r5",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Clock line says they play fast at about 11 seconds a move."
+ },
+ {
+  "id": "Dj_hLEdDpAg#37",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No French or French-like naming on the d4 board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#38",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "The tactical \u2026cxd4 Nxd4 \u2026Bxd1 option shows only inside a line."
+ },
+ {
+  "id": "Dj_hLEdDpAg#40",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No habit about noticing piece relationships."
+ },
+ {
+  "id": "Dj_hLEdDpAg#44",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says \u2026cxd4 cannot win the d4 pawn: it is defended three times."
+ },
+ {
+  "id": "Dj_hLEdDpAg#48",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence dismisses the line as unnecessary."
+ },
+ {
+  "id": "Dj_hLEdDpAg#49",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Stream comment about the level of the thinking."
+ },
+ {
+  "id": "Dj_hLEdDpAg#50",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "The \u2026cxd4 line is said to end level, without his caution."
+ },
+ {
+  "id": "Dj_hLEdDpAg#51",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "\u2026e6 appears only in plan lines, not as the plain choice over tactics."
+ },
+ {
+  "id": "Dj_hLEdDpAg#53",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Nothing about an intuitive call calculated up to castling."
+ },
+ {
+  "id": "Dj_hLEdDpAg#54",
+  "round": "r5",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "States the \u2026Ne7 then \u2026Nf5 route for the knight."
+ },
+ {
+  "id": "Dj_hLEdDpAg#55",
+  "round": "r5",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "States f5 as the knight's destination via \u2026Ne7."
+ },
+ {
+  "id": "Dj_hLEdDpAg#58",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says Black stays a little better after \u2026Nf5."
+ },
+ {
+  "id": "Dj_hLEdDpAg#62",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "The h3 Bh5 g4 Nxe3 answer is shown only as a played line."
+ },
+ {
+  "id": "Dj_hLEdDpAg#65",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Says several replies to h3 hold, not that no reaction is needed yet."
+ },
+ {
+  "id": "Dj_hLEdDpAg#66",
+  "round": "r5",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Says \u2026Bxf3 is worse than keeping the bishop with \u2026Be7."
+ },
+ {
+  "id": "Dj_hLEdDpAg#67",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "\u2026Bh5 retreat named without the keep-the-bishops point."
+ },
+ {
+  "id": "Dj_hLEdDpAg#69",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Hope about the opponent's psychology."
+ },
+ {
+  "id": "Dj_hLEdDpAg#71",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence matches his doubt about the idea's point."
+ },
+ {
+  "id": "Dj_hLEdDpAg#75",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing on d4 being well protected on the Rc1 board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#76",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says \u2026Rc8 is playable and Black stays a little better."
+ },
+ {
+  "id": "Dj_hLEdDpAg#78",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Psychological preference for c4."
+ },
+ {
+  "id": "Dj_hLEdDpAg#79",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Expectation about the opponent's frustration."
+ },
+ {
+  "id": "Dj_hLEdDpAg#80",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No typical plan for this structure is named."
+ },
+ {
+  "id": "Dj_hLEdDpAg#83",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:lineTactics",
+  "why": "\u2026Ba3 hitting the c1 rook is said; winning the exchange is not."
+ },
+ {
+  "id": "Dj_hLEdDpAg#87",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:lineTactics",
+  "why": "Rook tied and hit by \u2026Ba3, but no trapped-rook exchange win."
+ },
+ {
+  "id": "Dj_hLEdDpAg#88",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No verdict on the idea being gimmicky."
+ },
+ {
+  "id": "Dj_hLEdDpAg#89",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "A line shows White winning back the pawn, not his doubt itself."
+ },
+ {
+  "id": "Dj_hLEdDpAg#91",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No principle of solid over adventurous play."
+ },
+ {
+  "id": "Dj_hLEdDpAg#96",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No general warning against opening the queenside."
+ },
+ {
+  "id": "Dj_hLEdDpAg#97",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says a4 is the engine's choice, so the opening is justified here."
+ },
+ {
+  "id": "Dj_hLEdDpAg#98",
+  "round": "r5",
+  "file": "board",
+  "label": "pawnBreak",
+  "why": "Says \u2026bxa4 opens the b-file for Black's rooks."
+ },
+ {
+  "id": "Dj_hLEdDpAg#101",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence calls the a4 pawn weak."
+ },
+ {
+  "id": "Dj_hLEdDpAg#102",
+  "round": "r5",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Says next comes \u2026O-O to finish development."
+ },
+ {
+  "id": "Dj_hLEdDpAg#103",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "\u2026a5 flagged as autopilot; White's a5 not called harmless."
+ },
+ {
+  "id": "Dj_hLEdDpAg#104",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "'Is it really a threat' is said about Nd2, not a5."
+ },
+ {
+  "id": "Dj_hLEdDpAg#106",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says the general plan matters more than single moves here."
+ },
+ {
+  "id": "Dj_hLEdDpAg#108",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:choiceWeight",
+  "why": "\u2026Nxe3 listed among good moves, not as the right moment."
+ },
+ {
+  "id": "Dj_hLEdDpAg#109",
+  "round": "r5",
+  "file": "board",
+  "label": "choiceWeight",
+  "why": "Lists several equally good moves, so taking is not required."
+ },
+ {
+  "id": "Dj_hLEdDpAg#111",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:choiceWeight",
+  "why": "Rab8 is among good moves, but a line says \u2026Nxe3 was better."
+ },
+ {
+  "id": "Dj_hLEdDpAg#112",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says Bf4 is White's best and Black stays clearly better."
+ },
+ {
+  "id": "Dj_hLEdDpAg#114",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:squareReads",
+  "why": "Shows White pieces tied to defence, not 'stretched thin'."
+ },
+ {
+  "id": "Dj_hLEdDpAg#115",
+  "round": "r5",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Says four quiet moves are about as good, keep piling on pressure."
+ },
+ {
+  "id": "Dj_hLEdDpAg#120",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "App says White's next move needs care, the opposite."
+ },
+ {
+  "id": "Dj_hLEdDpAg#121",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "A line ends two pawns up, without calling it easy."
+ },
+ {
+  "id": "Dj_hLEdDpAg#124",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No several-good-moves sentence on this board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#126",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "The concrete \u2026Bb2 line is shown, not called the most concrete."
+ },
+ {
+  "id": "Dj_hLEdDpAg#127",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No point about tension creating unpleasantness."
+ },
+ {
+  "id": "Dj_hLEdDpAg#128",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Psychology about facing a capture threat."
+ },
+ {
+  "id": "Dj_hLEdDpAg#129",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Says \u2026Nxe3 wins nothing now, not that tension adds pressure."
+ },
+ {
+  "id": "Dj_hLEdDpAg#131",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says Black stays winning after Ra2."
+ },
+ {
+  "id": "Dj_hLEdDpAg#132",
+  "round": "r5",
+  "file": "board",
+  "label": "moveJob",
+  "why": "Says \u2026Bxc3 wins a pawn safely, with the win kept."
+ },
+ {
+  "id": "Dj_hLEdDpAg#133",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No 'just win' principle on the Ree2 board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#134",
+  "round": "r5",
+  "file": "board",
+  "label": "lineCut",
+  "why": "Says Ree2 cuts the queen off from the f3 knight."
+ },
+ {
+  "id": "Dj_hLEdDpAg#137",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No habit about weighing all a move does."
+ },
+ {
+  "id": "Dj_hLEdDpAg#138",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:frozenTarget",
+  "why": "d4 called doomed, without gxf3 removing its defender."
+ },
+ {
+  "id": "Dj_hLEdDpAg#140",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "White's passivity is not said."
+ },
+ {
+  "id": "Dj_hLEdDpAg#142",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:frozenTarget",
+  "why": "Names d4 as the pawn to win, not that others are wrong."
+ },
+ {
+  "id": "Dj_hLEdDpAg#146",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No rooks-before-queen principle."
+ },
+ {
+  "id": "Dj_hLEdDpAg#148",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:depthClauses",
+  "why": "Knight called the best piece; worst bishop not said."
+ },
+ {
+  "id": "Dj_hLEdDpAg#149",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says \u2026Rb3 guards the loose c3 bishop."
+ },
+ {
+  "id": "Dj_hLEdDpAg#152",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Comment on teaching difficulty."
+ },
+ {
+  "id": "Dj_hLEdDpAg#158",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Instead it says to overprotect the knight."
+ },
+ {
+  "id": "Dj_hLEdDpAg#159",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Instead it says to overprotect the knight."
+ },
+ {
+  "id": "Dj_hLEdDpAg#166",
+  "round": "r5",
+  "file": "board",
+  "label": "purposeIdeas",
+  "why": "Says \u2026Bxd4 makes two threats, including Nxf3+, that cannot both be met."
+ },
+ {
+  "id": "Dj_hLEdDpAg#167",
+  "round": "r5",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Says White is clearly lost whatever they play."
+ },
+ {
+  "id": "Dj_hLEdDpAg#168",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No mate is mentioned; f4 is called harmless."
+ },
+ {
+  "id": "Dj_hLEdDpAg#169",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Hope the opponent does not resign."
+ },
+ {
+  "id": "Dj_hLEdDpAg#170",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No comment on mating patterns."
+ },
+ {
+  "id": "Dj_hLEdDpAg#171",
+  "round": "r5",
+  "file": "board",
+  "label": "not-chess",
+  "why": "Comment on game quality, no board claim."
+ },
+ {
+  "id": "Dj_hLEdDpAg#173",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Speedrun rule comment."
+ },
+ {
+  "id": "Dj_hLEdDpAg#176",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "The bishop-take then d-pawn-push plan is not said."
+ },
+ {
+  "id": "Dj_hLEdDpAg#178",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says convert by trading rather than new risks."
+ },
+ {
+  "id": "Dj_hLEdDpAg#179",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says trading is easier than taking new risks."
+ },
+ {
+  "id": "Dj_hLEdDpAg#183",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Comment about future chances."
+ },
+ {
+  "id": "Dj_hLEdDpAg#186",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No reference to reaching the same pattern."
+ },
+ {
+  "id": "Dj_hLEdDpAg#187",
+  "round": "r5",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Says the asset is an extra queen."
+ },
+ {
+  "id": "Dj_hLEdDpAg#189",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Trading to convert is said; many ways to win is not."
+ },
+ {
+  "id": "Dj_hLEdDpAg#190",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:moveJob",
+  "why": "\u2026g5 guarding the knight is said; luft against back-rank mate is not."
+ },
+ {
+  "id": "Dj_hLEdDpAg#192",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says convert by trading rather than taking risks."
+ },
+ {
+  "id": "Dj_hLEdDpAg#193",
+  "round": "r5",
+  "file": "board",
+  "label": "engineJudgements",
+  "why": "Says the position is winning and White has nothing."
+ },
+ {
+  "id": "Dj_hLEdDpAg#194",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Study advice."
+ },
+ {
+  "id": "Dj_hLEdDpAg#195",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Study advice."
+ },
+ {
+  "id": "Dj_hLEdDpAg#196",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Vague remark on method."
+ },
+ {
+  "id": "Dj_hLEdDpAg#198",
+  "round": "r5",
+  "file": "board",
+  "label": "not-chess",
+  "why": "Performance rating figure."
+ },
+ {
+  "id": "Dj_hLEdDpAg#201",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No Elephant name on this board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#202",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says Nc3 keeps White a little better."
+ },
+ {
+  "id": "Dj_hLEdDpAg#203",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No sentence says the line is little known."
+ },
+ {
+  "id": "Dj_hLEdDpAg#204",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Idea is about the Elephant line d5 push; pair is a later R8b2 board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#206",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "The queen trade on d1 happened before the Bg4 board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#208",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Says the game is balanced, not that the pawn buys compensation."
+ },
+ {
+  "id": "Dj_hLEdDpAg#210",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Winning back e5 shown in lines, with mixed verdicts."
+ },
+ {
+  "id": "Dj_hLEdDpAg#211",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Study advice."
+ },
+ {
+  "id": "Dj_hLEdDpAg#212",
+  "round": "r5",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Says Nc3 ignores the d4 attack and hits the queen."
+ },
+ {
+  "id": "Dj_hLEdDpAg#216",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says Qe2 keeps White a little better."
+ },
+ {
+  "id": "Dj_hLEdDpAg#217",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Study advice."
+ },
+ {
+  "id": "Dj_hLEdDpAg#218",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Study advice."
+ },
+ {
+  "id": "Dj_hLEdDpAg#219",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:moveOrder",
+  "why": "Says \u2026d5 makes \u2026Bg4 possible, not outside the chain."
+ },
+ {
+  "id": "Dj_hLEdDpAg#226",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No known variation is named."
+ },
+ {
+  "id": "Dj_hLEdDpAg#229",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Material and piece activity are not weighed on this board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#230",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No double-edged verdict; \u2026b6 called a waiting move."
+ },
+ {
+  "id": "Dj_hLEdDpAg#236",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Nothing about White not restoring material."
+ },
+ {
+  "id": "Dj_hLEdDpAg#240",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Says Black is only a little better, not White in big trouble."
+ },
+ {
+  "id": "Dj_hLEdDpAg#242",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No rook escape squares against a dark bishop."
+ },
+ {
+  "id": "Dj_hLEdDpAg#243",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Rook-trap exchange idea fits the \u2026Ba3 position, not this c2 board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#252",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No habit tied to b3 on this board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#254",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence on e4 being messy."
+ },
+ {
+  "id": "Dj_hLEdDpAg#257",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says Black stays clearly better after \u2026Bg6."
+ },
+ {
+  "id": "Dj_hLEdDpAg#259",
+  "round": "r5",
+  "file": "lesson",
+  "label": "evalWords",
+  "why": "Says backwards moves can be the best ones."
+ },
+ {
+  "id": "Dj_hLEdDpAg#261",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "\u2026dxc4 appears only in a line; the open file is not said."
+ }
+]

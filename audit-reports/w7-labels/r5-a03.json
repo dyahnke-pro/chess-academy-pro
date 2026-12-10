@@ -1,0 +1,849 @@
+[
+ {
+  "id": "J4WzTSR3hmo#43",
+  "round": "r5",
+  "file": "lesson",
+  "label": "depthClauses",
+  "why": "Kxd7 is named as Black's best answer; the under-2000 remark is not."
+ },
+ {
+  "id": "J4WzTSR3hmo#47",
+  "round": "r5",
+  "file": "lesson",
+  "label": "situationLesson",
+  "why": "Says the unguarded knight on b4 is attacked and loose pieces drop off."
+ },
+ {
+  "id": "J4WzTSR3hmo#54",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Black castling appears only inside a played-out plan line, not as the downside of the grab."
+ },
+ {
+  "id": "J4WzTSR3hmo#55",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says with a piece more, convert by trading pieces."
+ },
+ {
+  "id": "J4WzTSR3hmo#56",
+  "round": "r5",
+  "file": "lesson",
+  "label": "situationLesson",
+  "why": "Says trading pieces is the easier way to convert the extra piece."
+ },
+ {
+  "id": "J4WzTSR3hmo#57",
+  "round": "r5",
+  "file": "lesson",
+  "label": "situationLesson",
+  "why": "Conversion by trading down to the extra piece is said."
+ },
+ {
+  "id": "J4WzTSR3hmo#58",
+  "round": "r5",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "A plan offering the queen trade on d7 is stated."
+ },
+ {
+  "id": "J4WzTSR3hmo#60",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Nothing says keeping queens wins faster; the app favours trading."
+ },
+ {
+  "id": "J4WzTSR3hmo#64",
+  "round": "r5",
+  "file": "lesson",
+  "label": "situationLesson",
+  "why": "Says a lead counts for more with the queens gone."
+ },
+ {
+  "id": "J4WzTSR3hmo#67",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says convert the extra material by trading pieces."
+ },
+ {
+  "id": "J4WzTSR3hmo#68",
+  "round": "r5",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Says the c1 bishop is still at home and development is the priority."
+ },
+ {
+  "id": "J4WzTSR3hmo#69",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Be3 hitting a7 is named but called no serious threat; his developing-with-tempo point is absent."
+ },
+ {
+  "id": "J4WzTSR3hmo#70",
+  "round": "r5",
+  "file": "lesson",
+  "label": "planIdeas",
+  "why": "With queens off, development of the c1 bishop is still given priority."
+ },
+ {
+  "id": "J4WzTSR3hmo#72",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Patience in conversion is not stated."
+ },
+ {
+  "id": "J4WzTSR3hmo#73",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Gradual accumulation over a quick mate is not stated."
+ },
+ {
+  "id": "J4WzTSR3hmo#75",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Rac1 is named as keeping the win, but not that it protects the pawn."
+ },
+ {
+  "id": "J4WzTSR3hmo#76",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:kingSiege",
+  "why": "Rac1 is said to do little, but not as a wasteful rook guarding a pawn."
+ },
+ {
+  "id": "J4WzTSR3hmo#77",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Nothing on revealing a knight's destination by preparing it openly."
+ },
+ {
+  "id": "J4WzTSR3hmo#86",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:moveJob",
+  "why": "Rab1 guards b2, but the link to b2 defending the c3 knight is not said."
+ },
+ {
+  "id": "J4WzTSR3hmo#88",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Nothing says breaking principles is fine while a piece up."
+ },
+ {
+  "id": "J4WzTSR3hmo#89",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "General advice on how strictly to follow principles."
+ },
+ {
+  "id": "J4WzTSR3hmo#94",
+  "round": "r5",
+  "file": "lesson",
+  "label": "situationLesson",
+  "why": "Explains c6 can never be guarded by a pawn again, so the knight takes it."
+ },
+ {
+  "id": "J4WzTSR3hmo#96",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Logic versus pattern recognition is study talk."
+ },
+ {
+  "id": "J4WzTSR3hmo#99",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "A checklist of forcing moves is not stated here."
+ },
+ {
+  "id": "J4WzTSR3hmo#100",
+  "round": "r5",
+  "file": "lesson",
+  "label": "situationLesson",
+  "why": "Says which capture to make first and why the other order loses material."
+ },
+ {
+  "id": "J4WzTSR3hmo#102",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Stream remark about teaching openings."
+ },
+ {
+  "id": "J4WzTSR3hmo#104",
+  "round": "r5",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Plan to win by pushing the queenside majority to a passed pawn is stated."
+ },
+ {
+  "id": "J4WzTSR3hmo#106",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "The e-file skewer line is given, but not the b8 knight covering d7."
+ },
+ {
+  "id": "J4WzTSR3hmo#107",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Not ignoring free material when far ahead is not said."
+ },
+ {
+  "id": "J4WzTSR3hmo#109",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Nd7+ drives the king off and the bishop on e7 falls."
+ },
+ {
+  "id": "J4WzTSR3hmo#113",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No definition of an undefended piece."
+ },
+ {
+  "id": "J4WzTSR3hmo#114",
+  "round": "r5",
+  "file": "board",
+  "label": "passedPawnPush",
+  "why": "Says push the passed pawn to queen."
+ },
+ {
+  "id": "J4WzTSR3hmo#118",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No definition of an undefended piece type."
+ },
+ {
+  "id": "J4WzTSR3hmo#119",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Nothing on a pawn guard counting as full defence."
+ },
+ {
+  "id": "J4WzTSR3hmo#128",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Stream remark about future groundwork."
+ },
+ {
+  "id": "J4WzTSR3hmo#133",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Their setup is said to sit back, but the opening is not called passive."
+ },
+ {
+  "id": "J4WzTSR3hmo#135",
+  "round": "r5",
+  "file": "board",
+  "label": "theirMoveCost",
+  "why": "Says d6 shuts in the f8 bishop; pawnCentre says they have no centre pawn."
+ },
+ {
+  "id": "J4WzTSR3hmo#137",
+  "round": "r5",
+  "file": "lesson",
+  "label": "situationLesson",
+  "why": "Frames d5 versus e5 as a break choice depending on the setup."
+ },
+ {
+  "id": "J4WzTSR3hmo#139",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Weaknesses from a pawn push in front of the king are not stated."
+ },
+ {
+  "id": "J4WzTSR3hmo#140",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Play-now versus prepare-first is not stated here."
+ },
+ {
+  "id": "J4WzTSR3hmo#142",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Black finishing kingside development at once is not said."
+ },
+ {
+  "id": "J4WzTSR3hmo#143",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "App says d5 lets the knight escape to e5, the opposite of a lost knight."
+ },
+ {
+  "id": "J4WzTSR3hmo#145",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "King stuck in the centre as it opens is said, not paralysis or no castling."
+ },
+ {
+  "id": "J4WzTSR3hmo#148",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Neither idea is said."
+ },
+ {
+  "id": "J4WzTSR3hmo#150",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Giving a pawn to buy castling is not said."
+ },
+ {
+  "id": "J4WzTSR3hmo#152",
+  "round": "r5",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Be7 is said to clear the way for castling, the time it buys."
+ },
+ {
+  "id": "J4WzTSR3hmo#159",
+  "round": "r5",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Says their position is dire and clearly lost."
+ },
+ {
+  "id": "J4WzTSR3hmo#162",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "The a6 knight's restriction is said, but not that White can keep developing."
+ },
+ {
+  "id": "J4WzTSR3hmo#169",
+  "round": "r5",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Calls it an easy conversion with simple moves."
+ },
+ {
+  "id": "JzGMXud3GWE#3",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Clock remark."
+ },
+ {
+  "id": "JzGMXud3GWE#4",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Complaint about opponent's speed."
+ },
+ {
+  "id": "JzGMXud3GWE#6",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Bullet and resignation talk."
+ },
+ {
+  "id": "JzGMXud3GWE#7",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Start-position pair board; the verdict belongs to a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#8",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Start-position pair board; material claim belongs to a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#9",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Resignation talk."
+ },
+ {
+  "id": "JzGMXud3GWE#11",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Opponent psychology."
+ },
+ {
+  "id": "JzGMXud3GWE#12",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Start-position pair board; the capture is on a later move."
+ },
+ {
+  "id": "JzGMXud3GWE#15",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Start-position pair board; the pawn decision is later in the game."
+ },
+ {
+  "id": "JzGMXud3GWE#16",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Speed-chess remark."
+ },
+ {
+  "id": "JzGMXud3GWE#17",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Opponent prediction."
+ },
+ {
+  "id": "JzGMXud3GWE#20",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Start-position pair board; the only move is on a later board."
+ },
+ {
+  "id": "JzGMXud3GWE#21",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Start-position pair board; no open file exists yet."
+ },
+ {
+  "id": "JzGMXud3GWE#22",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Clock remark."
+ },
+ {
+  "id": "JzGMXud3GWE#23",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Start-position pair board; game verdict is about the end."
+ },
+ {
+  "id": "JzGMXud3GWE#25",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Start-position pair board; mating attack is later."
+ },
+ {
+  "id": "JzGMXud3GWE#26",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Start-position pair board; the pawn capture is later."
+ },
+ {
+  "id": "JzGMXud3GWE#29",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Comment on the opponent."
+ },
+ {
+  "id": "JzGMXud3GWE#30",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Start-position pair board; the capture is later."
+ },
+ {
+  "id": "JzGMXud3GWE#32",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Start-position pair board; verdict is about a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#33",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Bullet remark."
+ },
+ {
+  "id": "JzGMXud3GWE#34",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Start-position pair board; no queen trap here."
+ },
+ {
+  "id": "JzGMXud3GWE#36",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Start-position pair board; refers to the position after the opening."
+ },
+ {
+  "id": "JzGMXud3GWE#37",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Level move-5 London board; the winning claim is about a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#38",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Move-5 board offers many equal moves; the only move is elsewhere."
+ },
+ {
+  "id": "JzGMXud3GWE#39",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Self-assessment about converting."
+ },
+ {
+  "id": "JzGMXud3GWE#41",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Clock talk."
+ },
+ {
+  "id": "JzGMXud3GWE#46",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Level move-5 board; Black much better refers to a later move."
+ },
+ {
+  "id": "JzGMXud3GWE#47",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Remark on chess.com players."
+ },
+ {
+  "id": "JzGMXud3GWE#48",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Move-5 board; the better move is on a later board."
+ },
+ {
+  "id": "JzGMXud3GWE#49",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Self-assessment."
+ },
+ {
+  "id": "JzGMXud3GWE#52",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Level move-5 board; the verdict is for a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#53",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Level move-5 board; refers to a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#54",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "No check is available on this move-5 board."
+ },
+ {
+  "id": "JzGMXud3GWE#58",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "No piece grab on this move-5 board."
+ },
+ {
+  "id": "JzGMXud3GWE#59",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Move-5 board with equal choices; the near slip is elsewhere."
+ },
+ {
+  "id": "JzGMXud3GWE#60",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "App calls the position about level, not nearly winning."
+ },
+ {
+  "id": "JzGMXud3GWE#61",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Hope for resignation."
+ },
+ {
+  "id": "JzGMXud3GWE#62",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Bullet resignation and time talk."
+ },
+ {
+  "id": "JzGMXud3GWE#64",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Bullet opponents and preparation talk."
+ },
+ {
+  "id": "JzGMXud3GWE#65",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "App rates the position clearly better for him; no survival verdict."
+ },
+ {
+  "id": "JzGMXud3GWE#66",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "App calls e5 the clearly best move, not a cheap trick."
+ },
+ {
+  "id": "JzGMXud3GWE#67",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Opponent psychology."
+ },
+ {
+  "id": "JzGMXud3GWE#69",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Move-5 board; no queen is won here."
+ },
+ {
+  "id": "JzGMXud3GWE#70",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Material is level here; the extra piece comes later."
+ },
+ {
+  "id": "JzGMXud3GWE#72",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "App says a little better here; the winning claim is later."
+ },
+ {
+  "id": "JzGMXud3GWE#73",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:evalWords",
+  "why": "App calls White's position dire, short of his already-won verdict."
+ },
+ {
+  "id": "JzGMXud3GWE#75",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "The activity plan is stated only for the other side."
+ },
+ {
+  "id": "JzGMXud3GWE#77",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:moveStops",
+  "why": "Qc7+ is named for stopping g4, not as activity before defending the pawn."
+ },
+ {
+  "id": "JzGMXud3GWE#78",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Clock advice."
+ },
+ {
+  "id": "JzGMXud3GWE#79",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Clock prediction."
+ },
+ {
+  "id": "JzGMXud3GWE#81",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Move-2 board; the mate is in a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#82",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Move-2 board; the winning line is later."
+ },
+ {
+  "id": "JzGMXud3GWE#83",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Resignation talk."
+ },
+ {
+  "id": "JzGMXud3GWE#84",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Self-description of approach."
+ },
+ {
+  "id": "JzGMXud3GWE#85",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Tournament remark."
+ },
+ {
+  "id": "JzGMXud3GWE#87",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Black has no knight here; the sacrifice is on another board."
+ },
+ {
+  "id": "JzGMXud3GWE#88",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "No bishop can reach b5 here; idea is about an earlier board."
+ },
+ {
+  "id": "JzGMXud3GWE#89",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "The sacrifice is not on this board."
+ },
+ {
+  "id": "JzGMXud3GWE#90",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Eliminating the pawn is not discussed."
+ },
+ {
+  "id": "JzGMXud3GWE#91",
+  "round": "r5",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Says pick the safest, simplest move while well ahead."
+ },
+ {
+  "id": "JzGMXud3GWE#92",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No bishop move creating a passed pawn is said."
+ },
+ {
+  "id": "JzGMXud3GWE#93",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "No queens on this board; the queen move is elsewhere."
+ },
+ {
+  "id": "JzGMXud3GWE#96",
+  "round": "r5",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Says this board deserves time, only Rxd4 holds; readCriticalMoment says slow down."
+ },
+ {
+  "id": "JzGMXud3GWE#97",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Clock remark."
+ },
+ {
+  "id": "JzGMXud3GWE#98",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "App says White is in a dicey spot, opposite of a sure win."
+ },
+ {
+  "id": "JzGMXud3GWE#99",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Opening choice belongs to the opening boards; Alekhine not named here."
+ },
+ {
+  "id": "JzGMXud3GWE#100",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Clock advice."
+ },
+ {
+  "id": "JzGMXud3GWE#101",
+  "round": "r5",
+  "file": "board",
+  "label": "not-chess",
+  "why": "No chess content beyond saying the move was his idea."
+ },
+ {
+  "id": "JzGMXud3GWE#102",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "No trick on Kf1; the trick is on another move."
+ },
+ {
+  "id": "JzGMXud3GWE#103",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Remark to the opponent."
+ },
+ {
+  "id": "JzGMXud3GWE#105",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Tournament remark."
+ }
+]

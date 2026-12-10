@@ -1,0 +1,48 @@
+worker7 — grades of open ideas, rounds r1, r4, r5 (input audit-reports/danya-w4-input.json from origin/danya-build-r1; code base danya-build-b3 @ cbf49377)
+
+DUMPS
+- scripts/danya-gold/spoken-b3.ts, DANYA_RAW_FIRING=1, DANYA_FACTS_DIR = data/danya-build-benchmark (r1), data/danya-build-benchmark-r4, -r5. 2 processes at a time.
+- Deduped by (video, fen, san): r1 492 boards (+10 duplicates from a restart), r4 343, r5 305. 0 missing boards. Outputs audit-reports/w7-bulk-<round>-<0|1>.jsonl.
+
+METHOD
+- Per idea a packet (audit-reports/w7-packets/) of up to 20 kept live/review sentences from its pair boards, ranked by moves/squares named in the idea or played, then word overlap; tryLines/lineTactics ranked slightly lower.
+- Graded by 16 grader agents (one packet of ~76-121 ideas each, brief audit-reports/w7-labels/BRIEF.md), each idea judged individually; graders could grep the full dump. Raw per-chunk labels in audit-reports/w7-labels/.
+- Labels: audit-reports/danya-board-labels-<round>-w7.json and audit-reports/danya-labels-<round>-w7.json. Every id labelled exactly once.
+
+COUNTS
+round | ideas | board: full / partial / none / board-doubt / not-chess | lesson: said / remark / none
+r1 |  588 |  498: 226 / 160 /  75 /  36 /  1 |  90:  30 /  16 /  44
+r4 |  565 |  381: 106 / 114 / 109 /  39 / 13 | 184:  34 /  55 /  95
+r5 |  604 |  396: 109 / 106 /  99 /  72 / 10 | 208:  39 / 111 /  58
+all| 1757 | 1275: 441 / 380 / 283 / 147 / 24 | 482: 103 / 182 / 197
+
+Board ideas fully said: 441 / 1275; partial 380.
+
+20 COMPUTERS WITH THE MOST PARTIALS (board ideas; full-label count in brackets)
+tryLines 142 (74)
+habitMoments 32 (43)
+situationLesson 32 (64)
+planIdeas 27 (38)
+evalWords 16 (30)
+lineTactics 13 (6)
+pictureLedger 8 (7)
+moveOrder 8 (6)
+computeMoveFundamentals 6 (7)
+squareReads 6 (13)
+purposeIdeas 5 (17)
+depthClauses 5 (2)
+choiceWeight 5 (5)
+boardJudgements 5 (5)
+moveJob 5 (10)
+pictureCounterplay 4 (2)
+pawnBreak 4 (8)
+moveThreat 4 (0)
+newTiedDefender 3 (1)
+openingTheoryFacts 3 (12)
+
+NOTES (from grader reports)
+- Partials are mostly tryLines: his idea appears only inside a played-out line.
+- Several none labels are contradictions: a kept sentence gives the opposite verdict (each why says so).
+- board-doubt clusters: r5 video JzGMXud3GWE (~30 late-game ideas paired to early boards), r4 video 3XUh57mV8a8 (pawn-ending ideas paired to the move-13 ...g5 board).
+- r5 seat: one grader noted the seat was inferred from you/they wording for win/lose verdicts.
+- Graders saw the top-20 sentences, not every kept sentence, unless they grepped.
