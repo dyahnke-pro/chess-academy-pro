@@ -1,11 +1,21 @@
 // Dump (Builder b1, board-none queue): per idea, per legal pair (fenBefore, san),
 // every computed fact and what the Review composer keeps. Args: <round>.
 // Env DANYA_FACTS_DIR = that round's bench. JSON lines to stdout.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { Chess } from 'chess.js';
 import { factsOn } from '../../src/test/danyaFactsOn';
 const round = process.argv[2];
-const items = JSON.parse(readFileSync('/home/claude/wt-r1/audit-reports/danya-queue-board-none.json', 'utf8')).filter((i: any) => i.round === round);
+const rowed = new Set<string>();
+for (const wt of readdirSync('/home/claude').filter((d) => d.startsWith('wt-'))) {
+  const dir = `/home/claude/${wt}/scripts/danya-gold`;
+  if (!existsSync(dir)) continue;
+  for (const f of readdirSync(dir).filter((x) => /^fires-.*\.json$/.test(x))) {
+    try { for (const r of JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))) rowed.add(r.id); } catch { /* not rows */ }
+  }
+}
+const queue = process.env.Q_FILE ?? '/home/claude/wt-r1/audit-reports/danya-queue-board-none.json';
+const items = JSON.parse(readFileSync(queue, 'utf8')).filter((i: any) => (i.round === round || round === 'all') && !rowed.has(i.id));
+console.error(`dump ${round}: ${items.length} ideas`);
 const seats: Record<string, 'w' | 'b'> = existsSync(`${process.env.DANYA_FACTS_DIR}/seats.json`) ? JSON.parse(readFileSync(`${process.env.DANYA_FACTS_DIR}/seats.json`, 'utf8')) : {};
 for (const i of items) {
   const video = i.id.split('#')[0];
