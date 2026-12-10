@@ -1,0 +1,83 @@
+{
+ "said": [
+  "91lZ8sfu-XU#6 openingTheoryFacts",
+  "91lZ8sfu-XU#9 habitMoments",
+  "91lZ8sfu-XU#35 planIdeas",
+  "D7sbbap9lIc#2 openingEquivalence",
+  "-FRuDd_oXz4#9 situationLesson",
+  "-FRuDd_oXz4#36 whyNotMove",
+  "-FRuDd_oXz4#41 whyNotMove",
+  "358seoKegqA#21 planIdeas",
+  "358seoKegqA#44 evalWords",
+  "358seoKegqA#5 openingEquivalence",
+  "3nyxVHwDCTY#64 planIdeas",
+  "3nyxVHwDCTY#26 tryLines",
+  "3nyxVHwDCTY#74 purposeIdeas",
+  "Dj_hLEdDpAg#18 situationLesson",
+  "INCkZzSMk98#33 allowedClause",
+  "KwbAHRLJ1RY#20 depthClauses",
+  "Nd2NeAbF3k8#5 squareReads",
+  "Nd2NeAbF3k8#70 kingSiege",
+  "Nd2NeAbF3k8#29 tryLines",
+  "Nd2NeAbF3k8#33 picturePlan",
+  "Nd2NeAbF3k8#70 habitMoments",
+  "OMpuTbOzyoc#27 habitMoments",
+  "OMpuTbOzyoc#46 habitMoments",
+  "OMpuTbOzyoc#45 situationLesson",
+  "OMpuTbOzyoc#89 tryLines",
+  "QVw89_6fh2Y#8 whyNotMove",
+  "QVw89_6fh2Y#14 tryLines",
+  "QVw89_6fh2Y#33 lineTactics"
+ ],
+ "does-not-fire": [
+  "26ZXZEiudhA#8 findProphylaxis",
+  "26ZXZEiudhA#9 computeMoveFundamentals",
+  "475QvJRimkI#73 habitMoments",
+  "475QvJRimkI#147 moveJob",
+  "475QvJRimkI#110 habitMoments",
+  "0ipLPOAN_m8#130 moveJob",
+  "Dj_hLEdDpAg#4 computeMoveFundamentals",
+  "INCkZzSMk98#24 moveStops",
+  "INCkZzSMk98#28 moveStops"
+ ],
+ "fires-not-in-review(v1, no dump)": [
+  "475QvJRimkI#75 tryLines",
+  "475QvJRimkI#127 tryLines",
+  "475QvJRimkI#130 pictureVerdict",
+  "91lZ8sfu-XU#16 tryLines",
+  "91lZ8sfu-XU#26 whyNotMove",
+  "91lZ8sfu-XU#32 tryLines",
+  "D7sbbap9lIc#38 tryLines",
+  "D7sbbap9lIc#47 tryLines"
+ ],
+ "fires-review-other-wording(stale-claim?)": [
+  "-FRuDd_oXz4#28 planIdeas",
+  "358seoKegqA#14 habitMoments",
+  "INCkZzSMk98#25 planIdeas",
+  "Nd2NeAbF3k8#53 planIdeas",
+  "Nd2NeAbF3k8#51 tryLines",
+  "OMpuTbOzyoc#25 planIdeas",
+  "OMpuTbOzyoc#32 kingSiege"
+ ],
+ "fires-held-review-already-said": [
+  "1671V8LrEwk#65 squareReads",
+  "358seoKegqA#67 squareReads",
+  "Dj_hLEdDpAg#26 situationLesson",
+  "KwbAHRLJ1RY#18 situationLesson",
+  "KwbAHRLJ1RY#19 situationLesson"
+ ],
+ "fires-computer-absent-from-review-walk": [
+  "-FRuDd_oXz4#3 tryLines",
+  "-FRuDd_oXz4#34 tryLines",
+  "358seoKegqA#83 picturePlan",
+  "INCkZzSMk98#13 tryLines",
+  "INCkZzSMk98#14 tryLines"
+ ],
+ "said-by-another-computer": [
+  "0ipLPOAN_m8#151 moveAspects",
+  "0ipLPOAN_m8#153 moveAspects"
+ ],
+ "fires-held-review-not-his-idea": [
+  "26ZXZEiudhA#11 evalWords"
+ ]
+}

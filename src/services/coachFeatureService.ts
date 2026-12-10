@@ -2768,7 +2768,7 @@ function* reviewSegmentSteps(
           phrases: phrasesHere,
           // The record's own lines for this move (the deep read where it ran)
           // and its cost from one search.
-          reads: storedIntentReads(fenPair.fenBefore, m.san, m),
+          reads: storedIntentReads(fenPair.fenBefore, m.san, m, i + 1 < moves.length ? { san: moves[i + 1].san, rec: moves[i + 1] } : null),
           costCp: recordedMoveCost(m, moverColor),
           // The mover's earlier moves in this game, priced the same way: the
           // main mistake so far is relative (`evalWords`).

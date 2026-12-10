@@ -20,7 +20,7 @@ const REC = {
 
 describe("Review's thought reads the stored candidates", () => {
   it('the board-before fan carries every weighed move, ranked by the mover', () => {
-    const before = storedIntentReads(FEN, 'h6', REC)!.before;
+    const before = storedIntentReads(FEN, 'h6', REC, null)!.before;
     expect(before.map((l) => l.moves[0])).toEqual(['c8f5', 'h7h6', 'c6c5', 'e7e6']);
     expect(before.map((l) => l.rank)).toEqual([1, 2, 3, 4]);
     expect(before.find((l) => l.moves[0] === 'e7e6')?.earlier).toEqual({ depth: 12, moves: ['e7e6'] });
@@ -30,6 +30,6 @@ describe("Review's thought reads the stored candidates", () => {
   });
   it('a record with no weighed reads reads as before', () => {
     const { weighed: _w, ...bare } = REC;
-    expect(storedIntentReads(FEN, 'h6', bare)!.before.map((l) => l.moves[0])).toEqual(['c8f5', 'h7h6']);
+    expect(storedIntentReads(FEN, 'h6', bare, null)!.before.map((l) => l.moves[0])).toEqual(['c8f5', 'h7h6']);
   });
 });

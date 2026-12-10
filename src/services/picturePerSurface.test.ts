@@ -84,7 +84,7 @@ describe('the picture reaches every surface through the one fact set', { timeout
   it('Review: the record\'s candidate reads carry the picture into the walk\'s fact set', () => {
     const rec = { bestMove: 'c4f7', bestMoveEval: 279, evaluation: 279, pv: { afterPlayed: fan[0].moves.slice(1), afterBest: fan[0].moves.slice(1) },
       weighed: { depth: 16, reads: READS.slice(1).map(([evaluation, moves]) => ({ evaluation, mate: null, moves: moves.split(' ') })) } };
-    const r = storedIntentReads(FEN, 'Bf7', rec);
+    const r = storedIntentReads(FEN, 'Bf7', rec, null);
     const facts = moveThoughtFacts({ ...lessonInput(r), ...thoughtSettings(writerFor('review')), tense: 'past' });
     expect(computers(facts)).toContain('pictureVerdict');
     expect(computers(facts)).toContain('picturePlan');

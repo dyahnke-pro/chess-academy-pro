@@ -307,6 +307,27 @@ function winsRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number } | 
     // recapture).
     const back = (low <= -2 && endFor >= -0.5 && endFor <= 0.5) || (startFor <= -1 && endFor >= 1 && endFor <= -startFor + 0.5);
     if (endFor < 1 && !back) continue;
+    // WON ONLY WHEN IT CANNOT BE TAKEN STRAIGHT BACK (danya unfired, Four
+    // Knights after …Nf6: "d4 …exd4 wins your pawn on d4 for them" — Nxd4
+    // takes it back at once; the engine's line chose Nd5 instead, a gambit,
+    // the other side's choice). Right after the gainer's last capture the
+    // other side is to move: when one of its legal captures nets back at
+    // least what the line counts as won (the exchange count, pins and all),
+    // the material is not won by force and no win is claimed.
+    // A WIN BACK THAT IS LOST AGAIN AT ONCE is no win back either
+    // (0ipLPOAN_m8: "…Nxd5 cxd5 …Bxa1, you win back their rook on a1" with
+    // the knight on a5 hit by the b-pawn: bxa5 and the gainer ends behind):
+    // a capture of the other side that nets more than the gain, and at least
+    // a minor's worth, takes it away.
+    if (at + 1 < w.boards.length) {
+      const after = w.boards[at + 1];
+      if (after.turn() !== gainer) {
+        const fen = after.fen();
+        const regain = after.moves({ verbose: true }).filter((m) => m.captured).reduce((best, m) => Math.max(best, legalSeeGainFor(fen, m.to as Square, after.turn())), 0);
+        if (!back && regain >= endFor) continue;
+        if (back && regain > endFor && regain >= 2) continue;
+      }
+    }
     // The unit named is the one the gainer really nets: its biggest capture
     // worth more than everything taken back from it, or the capture worth
     // exactly the net (a pawn won in a trade of pieces); else the capture
@@ -318,7 +339,10 @@ function winsRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number } | 
     const exact = [...mine].reverse().find(({ x }) => V[x.captured as PieceSymbol] === Math.round(endFor));
     const named = !!(big && V[big.x.captured as PieceSymbol] > lost) || !!exact;
     const pick = big && V[big.x.captured as PieceSymbol] > lost ? big : exact ?? mine[mine.length - 1];
-    const unit: TryUnit = { piece: pick.x.captured as PieceSymbol, square: pick.x.to, color: other(gainer) };
+    // En passant takes the pawn beside the landing square (0ipLPOAN_m8: "…e5
+    // dxe6 … your pawn on e6" — the pawn stood on e5).
+    const unitSq = (pick.x.flags.includes('e') ? `${pick.x.to[0]}${pick.x.from[1]}` : pick.x.to) as Square;
+    const unit: TryUnit = { piece: pick.x.captured as PieceSymbol, square: unitSq, color: other(gainer) };
     return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back }, at };
   }
   return null;
@@ -784,7 +808,7 @@ function safeGrabRead(w: LineWalk, mover: Color): TryClaim | null {
   if (w.moves.slice(1, q + 1).some((x) => x.color !== mover && x.to === m.to && x.captured)) return null;
   const net = material(w.boards[q + 1], mover) - material(w.boards[q + 1], other(mover)) - (material(w.boards[0], mover) - material(w.boards[0], other(mover)));
   if (net < V[m.captured as PieceSymbol]) return null;
-  return { kind: 'safe-grab', unit: { piece: m.captured as PieceSymbol, square: m.to, color: other(mover) } };
+  return { kind: 'safe-grab', unit: { piece: m.captured as PieceSymbol, square: (m.flags.includes('e') ? `${m.to[0]}${m.from[1]}` : m.to) as Square, color: other(mover) } };
 }
 
 function levelEndingRead(w: LineWalk, read: WeighRead): { claim: TryClaim; at: number } | null {

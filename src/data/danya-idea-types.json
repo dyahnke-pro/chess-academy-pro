@@ -1,9 +1,9 @@
 {
  "allowedClause": [
-  "it lets s play m",
-  "it lets s play m winning a p",
-  "it lets s play m winning a p and a p for a p",
-  "it lets s play m winning a p for a p"
+  "lets s play m",
+  "lets s play m winning a p",
+  "lets s play m winning a p and a p for a p",
+  "lets s play m winning a p for a p"
  ],
  "alsoGood": [
   "m or m both keep the win"
@@ -12,8 +12,6 @@
   "once the p leaves m the p steps on to m"
  ],
  "boardJudgements": [
-  "it would open the c file",
-  "it would open the d file",
   "its long diagonal runs into s p on m",
   "looks down the long diagonal at m but that does not rule out m",
   "m gives up castling for good s p on m will be weak in the centre",
@@ -30,7 +28,9 @@
   "s queenside is under fire s p on m p on m and p on m hit s p on m and m",
   "stand around s p on m",
   "structure is ruined",
-  "that p is under pressure"
+  "that p is under pressure",
+  "would open the c file",
+  "would open the d file"
  ],
  "boardPlanFacts": [
   "attack s p on m before it gets out",
@@ -60,11 +60,11 @@
  ],
  "buildReviewMoveTeachingFact": [
   "fights for the center from the flank m",
-  "it hits s p on m and nothing guards it",
-  "it takes aim along the long diagonal",
+  "hits s p on m and nothing guards it",
   "s p hits s p on m and nothing guards it",
   "s p takes m away from s p on m",
-  "s p trains on s p on m worth more than the p so it has to move or be guarded"
+  "s p trains on s p on m worth more than the p so it has to move or be guarded",
+  "takes aim along the long diagonal"
  ],
  "castleByHandMove": [
   "can t castle any more"
@@ -88,26 +88,26 @@
   "s re a p down but s re winning s p is still in the middle and s have the initiative a p trade would be bad for s s attack is what pays for the material and without p s extra material starts to count"
  ],
  "computeMoveFundamentals": [
+  "completes s development",
+  "develops into the game fighting for the center on m",
   "doubles s p on the half open f file",
   "fighting for the center on m holding back the d p aiming at m m sits right beside s p",
-  "it also develops into the game fighting for the center on m",
-  "it also opens up the center challenging s p on m",
-  "it also prepares m when the d p goes forward it will be supported",
-  "it also takes the m square away from s p",
-  "it prepares to fianchetto the p to m",
-  "it steps out of the p s reach keeping the p",
+  "kicks s p off m gaining time",
   "m sits right beside s p",
+  "opens up the center challenging s p on m",
   "p p are out and s p is castled so the p come to the open files",
+  "prepares m when the d p goes forward it will be supported",
+  "prepares to fianchetto the p to m",
   "s castle kingside it tucks s p into safety",
   "s castle kingside it tucks s p into safety and swings the p toward the center",
   "s castle queenside it tucks s p into safety",
-  "s go m which completes s development",
-  "s go m which kicks s p off m gaining time",
-  "s go m which saves the p from s p on m",
   "s play m it completes s development",
   "s play m it eyes m a square no p of s can cover",
   "s play m it kicks s p off m gaining time if it keeps the pin from m m breaks it",
+  "saves the p from s p on m",
+  "steps out of the p s reach keeping the p",
   "takes the half open d file",
+  "takes the m square away from s p",
   "takes the open b file",
   "takes with the p not the p"
  ],
@@ -133,9 +133,9 @@
   "m gives up s p on m with check after m s play m s win a p for a p"
  ],
  "deepFact": [
-  "it also heads on to m where it gives check to s p",
-  "opening the way for s p to take s p on m",
-  "s go m heading on to m where it gives check to s p"
+  "heading on to m where it gives check to s p",
+  "heads on to m where it gives check to s p",
+  "opening the way for s p to take s p on m"
  ],
  "depthClauses": [
   "don t take on m yet",
@@ -189,8 +189,8 @@
   "after s play m and s answer m the material is level but s get the p pair",
   "castling is the natural move",
   "castling is the natural move here m gets s p safe",
-  "it is an easy conversion now",
-  "it is as good as the engine s best here",
+  "is an easy conversion now",
+  "is as good as the engine s best here",
   "m and m are about equally good",
   "m and n other moves are about equally good",
   "m brings out s p and it is clearly the best move here",
@@ -248,10 +248,8 @@
   "with s p on m pushed past it m has lost its p guard for good s light squares are weakened and m is a square for s p"
  ],
  "findProphylaxis": [
-  "it also takes m away m would hit s p on m",
-  "it also takes m away m would pin s p on m",
-  "s go m which takes m away m would pin s p on m",
-  "s m takes m away m would hit s p on m"
+  "takes m away m would hit s p on m",
+  "takes m away m would pin s p on m"
  ],
  "flexibleMove": [
   "m was the better move",
@@ -311,6 +309,7 @@
   "know the theory well",
   "long castling",
   "look for the undefended p first s p on m has no guard m hits it with check a loose p and a p in the open that is where double attacks come from the check and the hit in n move",
+  "looks natural but m was stronger by about half a p look for the strongest move every time not the first n that comes to mind unless the clock is short",
   "loose p are where tactics come from",
   "m blocks it",
   "m does n jobs at once it guards s p on m and develops a p",
@@ -354,7 +353,6 @@
   "s are struggling",
   "s are well ahead and m m m m and m all keep it pick the safest simplest n rather than calculating the sharpest",
   "s gives a p to open the f file and get the p out fast",
-  "s m looks natural but m was stronger by about half a p look for the strongest move every time not the first n that comes to mind unless the clock is short",
   "s must be at home in cramped positions",
   "s offers a p against the sicilian for fast development and open lines a choice for players who want sharp tactical games",
   "s p on m and p on m hit s p on m but it stays guarded well enough s cannot win it the same goes for s p on m ask whether a capture is really a threat before s react",
@@ -416,6 +414,10 @@
  ],
  "kingSiege": [
   "after m s p on m does little s p on m is blocked for good and the c file stays shut",
+  "hits s p on m but it is no real threat",
+  "hits s p on m but it is no real threat it steps away with m m m or m to a safe square",
+  "hits s p on m but it is no real threat it steps away with m to a safe square",
+  "hits s p on m but it is no real threat the p steps away with m m or m safe there and nothing else is left loose",
   "m answers m and rescues s p from m in the same move the block is also the escape",
   "m attacks s p on m and that is all m m m or m puts it on a safe square and nothing of s hangs",
   "m m m pulls s p to m and costs s castling that is fine with both p gone nothing can mate it there",
@@ -423,10 +425,6 @@
   "n of s p aim at s p on m and n more are a move away",
   "now a p pushed to m is simply taken",
   "s attacking chances are greater than s n of s p bear on s p or are a move from it",
-  "s m hits s p on m but it is no real threat",
-  "s m hits s p on m but it is no real threat it steps away with m m m or m to a safe square",
-  "s m hits s p on m but it is no real threat it steps away with m to a safe square",
-  "s m hits s p on m but it is no real threat the p steps away with m m or m safe there and nothing else is left loose",
   "s p on m faces n of s p and n more are a move away n of s defend it s p on m and p on m s p on m p and p are n moves or more from helping",
   "the p on m does little for now s own p on m shuts the e file in front of it",
   "the p on m heads for the p on m to pry open the h file toward s p on m with s p on m already behind it",
@@ -449,13 +447,14 @@
   "after m m forks s p on m s p on m and s p on m",
   "after m m m forks s p on m and s p on m and the p on m falls",
   "after m m walks into a pin",
+  "cannot move without losing the p and the p on m hits it",
+  "guards m only on paper after m taking back with m opens the a file onto s p on m and m wins it",
   "if m m gives up the p",
   "if m m is mate in n",
   "if m m m m m m is mate in n",
   "if m m traps s p on m",
   "if m m uncovers s p on m onto s p on m",
   "if m the diagonal opens onto s p on m and m wins it",
-  "it cannot move without losing the p and the p on m hits it",
   "leaves s p on m to m",
   "leaves s p on m without a guard",
   "leaves the p only m or m and m mates",
@@ -484,7 +483,6 @@
   "m walks into m which traps s p on m",
   "m works because the p on m guards m",
   "ready for a discovered check",
-  "s m guards m only on paper after m taking back with m opens the a file onto s p on m and m wins it",
   "s p on m is pinned to s p on m by the p on m so it cannot take s p on m",
   "s p on m lines up on s p on m",
   "s p on m lines up on s p on m behind s p on m",
@@ -497,55 +495,52 @@
   "every p move is check"
  ],
  "moveAspects": [
-  "it also loosens s own p s cover and a p never moves back",
-  "it also wins a p and nothing can take back",
-  "it also wins a p back",
-  "it also wins a p for a p",
-  "it trades the p for the p",
-  "it wins a p and nothing can take back",
   "lands a fork",
   "loosens s own p s cover and a p never moves back",
   "opens the e file a road for the p",
   "s deliver checkmate",
   "s deliver checkmate the p has no reply",
-  "s go m which wins a p and nothing can take back",
   "s play m it lands a battery",
   "s play m it trades p",
   "s play m it trades the p for the p",
-  "which trades p"
+  "trades the p for the p",
+  "which trades p",
+  "wins a p and nothing can take back",
+  "wins a p back",
+  "wins a p for a p"
  ],
  "moveIntent": [
   "clears the way to castle",
-  "it rules out s p taking s p on m with check",
-  "s m stops m then m wins the p on m",
+  "rules out s p taking s p on m with check",
   "s play m first so that m can hit s p on m",
   "s play m first so that m can threaten mate on m",
-  "s play m first to free s p on m for m"
+  "s play m first to free s p on m for m",
+  "stops m then m wins the p on m"
  ],
  "moveJob": [
   "adds a second guard to s p on m which s a p attacks",
+  "adds a second guard to s p on m which s p attacks",
+  "adds a third guard to s p on m which s p attacks",
   "adds n guard to s p on m",
-  "it also adds a second guard to s p on m which s p attacks",
-  "it also adds a third guard to s p on m which s p attacks",
-  "it also attacks s p on m",
-  "it also attacks s p on m and s p on m at once",
-  "it also gives s p an anchor on m a square no p of s can hit",
-  "it also stops s p coming to m where it would hit s p on m",
-  "it also takes s p out of reach of s g p",
-  "it brings s p out and clears the way to castle next move",
-  "it challenges s p on m offering to trade p",
-  "s go m which brings s p out",
-  "s go m which challenges s p on m offering to trade p",
+  "attacks s p on m",
+  "attacks s p on m and s p on m at once",
+  "brings s p out",
+  "brings s p out and clears the way to castle next move",
+  "challenges s p on m offering to trade p",
+  "gives s p an anchor on m a square no p of s can hit",
+  "joins s p against s p on m",
   "s play m it adds a second guard to s p on m which s p attacks",
   "s play m it adds a third guard to s p on m which s p attacks",
   "s play m it adds n guard to s p on m which s p attacks",
   "s play m it wins a p and nothing can take back",
-  "s played m it challenges s p on m offering to trade p",
-  "s played m it joins s p against s p on m",
-  "s played m it takes s p out of reach of s p",
+  "stops s p coming to m where it would hit s p on m",
+  "takes s p out of reach of s g p",
   "takes s p out of reach of s p"
  ],
  "moveOrder": [
+  "comes first because it makes m possible",
+  "comes first for a reason m straight away would have run into s m",
+  "comes first it removes s p on m which would meet m with m",
   "m at once would have met m",
   "m at once would have met m hitting the p with tempo and it has to go back to m",
   "m comes first because it makes m possible",
@@ -564,9 +559,6 @@
   "s get the order right m before m because m at once would have walked into s m",
   "s get the order right m before m because m at once would have walked into s m and the engine rates it a little worse",
   "s get the order right m before m because m at once would walk into s m and the p on m would simply drop",
-  "s m comes first because it makes m possible",
-  "s m comes first for a reason m straight away would have run into s m",
-  "s m comes first it removes s p on m which would meet m with m",
   "the order matters m before m",
   "the order matters m before m m at once would have met m",
   "the order matters m before m m at once would have met m and the engine rates it about half a p worse",
@@ -574,22 +566,21 @@
   "the order matters m before m m at once would meet m"
  ],
  "moveStops": [
-  "it also stops m",
-  "it also stops m which would hit s p on m",
-  "it also takes m from s p on m where it would come at s p on m",
-  "it also takes m from s p on m where it would hit s p on m",
-  "it stops m which would give check from m and win s p on m",
-  "it stops m which would hit s p on m",
-  "s m is there to stop m after it m just loses a p",
+  "is there to stop m after it m just loses a p",
+  "stops m",
+  "stops m which would give check from m and win s p on m",
   "stops m which would hit s p",
+  "stops m which would hit s p on m",
   "stops m which would pin s p on m against s p",
-  "stops m which would win s p on m"
+  "stops m which would win s p on m",
+  "takes m from s p on m where it would come at s p on m",
+  "takes m from s p on m where it would hit s p on m"
  ],
  "moveThreat": [
-  "it also threatens to win a p for a p s play m and n moves later s play m",
-  "it also threatens to win a p for a p s play m and s answer m",
-  "it also threatens to win a p for a p s play m s answer m and s play m",
-  "threatens mate in n"
+  "threatens mate in n",
+  "threatens to win a p for a p s play m and n moves later s play m",
+  "threatens to win a p for a p s play m and s answer m",
+  "threatens to win a p for a p s play m s answer m and s play m"
  ],
  "nextInEveryLine": [
   "m comes next",
@@ -604,7 +595,7 @@
  ],
  "openingAnnouncementForGame": [
   "alekhine defense modern variation larsen variation",
-  "it is an anti sicilian s does not open the centre with an early m",
+  "is an anti sicilian s does not open the centre with an early m",
   "moscow variation",
   "the pirc is a sister of the modern defense",
   "this game is the philidor defense",
@@ -613,23 +604,23 @@
  "openingEquivalence": [
   "after s move m would transpose into the french defense",
   "after s move m would transpose into the scotch game",
-  "it transposes into the n p game scotch variation",
-  "it transposes into the sicilian defense smith morra gambit declined alapin formation",
   "m would transpose into the vienna game",
-  "s played m it transposes into the scandinavian defense mieses kotroc variation",
-  "setup is the london system with the colours reversed"
+  "setup is the london system with the colours reversed",
+  "transposes into the n p game scotch variation",
+  "transposes into the scandinavian defense mieses kotroc variation",
+  "transposes into the sicilian defense smith morra gambit declined alapin formation"
  ],
  "openingStoryAt": [
-  "it challenges the centre at once"
+  "challenges the centre at once"
  ],
  "openingTheoryFacts": [
   "fewer tricky lines",
   "first real decision comes",
-  "it s a known alternative",
-  "it s a sideline masters rarely play it here and m is the main move",
   "m is the gateway to many variations",
   "m is the gateway to many variations from here the masters moves lead into n named lines of the french defense",
   "n of the main moves here beside m",
+  "s a known alternative",
+  "s a sideline masters rarely play it here and m is the main move",
   "s first real decision comes next m",
   "the key decision m m is the other road",
   "the usual reply is m",
@@ -679,10 +670,9 @@
   "what is working for s the p on m on a file free of its own p n of s weak spots are in s reach the worst is the p on m what is working for s the p on m on a file free of its own p s weak spot s can reach is the p on m"
  ],
  "picturePlan": [
+  "frees s p on m to come out with m",
   "on m the p guards s p on m which m takes after m",
   "on m the p hits s p on m",
-  "s m frees s p on m to come out with m",
-  "so first m",
   "so first m on m the p guards s d p",
   "so the quiet m instead",
   "the p lift starting with m"
@@ -725,9 +715,11 @@
   "after m m wins the n p back",
   "central square to go to",
   "central square to go to m",
+  "changes the plan s p on m has no p left that can guard it so it is a new target it is also the p in front of s p on m",
+  "drops back to m aimed at",
   "drove s p back from m but it no longer presses on s p on m",
   "finish development before going after s p on m",
-  "it drops back to m aimed at",
+  "hits s p on m but it can drop back to m",
   "m backs s p on m then m strikes at s p on m",
   "m brings more force toward s p and adds pressure on s p on m",
   "m brings s p on m back into play",
@@ -763,8 +755,6 @@
   "next comes development m the p to safety and a p toward the centre",
   "only changes the move order",
   "s hope is a p storm at s p on m",
-  "s m changes the plan s p on m has no p left that can guard it so it is a new target it is also the p in front of s p on m",
-  "s m hits s p on m but it can drop back to m",
   "s p chain is the target and s p are the tool",
   "s p on m has no p left that can guard it so it is a new target",
   "s p on m has no square to go to",
@@ -814,7 +804,7 @@
   "the win is real but not easy only m keeps it"
  ],
  "replyPushStopped": [
-  "s m is there to stop m"
+  "is there to stop m"
  ],
  "rookBlocksPasser": [
   "p on m stands in front of s passed p on m",
@@ -860,6 +850,7 @@
   "bring the other attackers in not only the p",
   "bringing the p up is the first improvement",
   "can backfire",
+  "can be developed to a wide variety of squares m m m and m",
   "can leave the attack giving check",
   "can still be played but without the check it loses all its effectiveness",
   "castle kingside",
@@ -899,9 +890,7 @@
   "if m s p from m leaves the cover in front of s p on m taking with that p wrecks the p structure around the p",
   "in an endgame every p must be active",
   "in order",
-  "it can be developed to a wide variety of squares m m m and m",
-  "it is easy to overlook because it looks defended",
-  "it opens the f file toward s p on m",
+  "is easy to overlook because it looks defended",
   "its compensation lasts only",
   "join the attack on s p",
   "keep checking each move",
@@ -973,6 +962,7 @@
   "once s p leaves m the push m opens s p on m onto m by the p on m",
   "only for a concrete reason",
   "only m and m",
+  "opens the f file toward s p on m",
   "p before p",
   "p mobility weighs a lot",
   "p on opposite wings",
@@ -1081,6 +1071,7 @@
   "trade toward the ending where the extra p counts most",
   "trading is not the only way",
   "turn tactical",
+  "was the defender of s p on m so the capture removes the defender",
   "when s p on m moves m opens the p onto m next to the p on m",
   "where s p can reach it",
   "where the danger comes from",
@@ -1089,7 +1080,6 @@
   "with no guard where s p can reach it",
   "with s p on m instead of m m would come with check and win the p back",
   "with s p on m taking opens it up m clears the e file completely and an open file against an uncastled p can be used for checks",
-  "with the guard gone m is safe",
   "with the p gone from m s p on m looks at m right by s p on m that is what the push was for",
   "with the p on m none of that works",
   "with the p on m none of that works it blocks the line",
@@ -1132,11 +1122,11 @@
   "m looks natural but m meets it it wins nothing the trades leave the material level and it leaves s slightly worse"
  ],
  "theirMoveCost": [
-  "s m shuts in s own p on m"
+  "shuts in s own p on m"
  ],
  "threatPurpose": [
   "its real point is trading p into an ending s win",
-  "s m looks aimed at s p on m but its real point is trading p into an ending s win",
+  "looks aimed at s p on m but its real point is trading p into an ending s win",
   "trading p into an ending s win"
  ],
  "tradeJudgement": [
