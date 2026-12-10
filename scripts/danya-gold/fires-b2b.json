@@ -4004,5 +4004,38 @@
   "computer": "tryLines",
   "claim": "f3 puts a pawn where it guards your pawn on e4.",
   "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#153",
+  "round": "r2",
+  "idea": "Black's h6 weakens the kingside, and the king move to h7 adds another unnecessary weakness.",
+  "fen": "r1bq1rk1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R b KQ - 2 8",
+  "san": "h6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Their pawn on h6 now stands on the diagonal of your bishop on e3, right by their king",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#186",
+  "round": "r2",
+  "idea": "This is the fishing pole pattern: after h4, capturing on g5 leaves Black busted once the knight goes to h6.",
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+  "san": "g5",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "…g5 leaves their rook on h8 without a guard, so h4 wins it",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "DqBi8Zt412s#13",
+  "round": "r2",
+  "idea": "f4 is playable, but he does not love it.",
+  "fen": "r1bqkbnr/pppp1ppp/8/4n3/4P3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+  "san": "f4",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "f4 creates a weakness on the diagonal to your king on e1",
+  "video": "DqBi8Zt412s"
  }
 ]
