@@ -1,0 +1,807 @@
+[
+ {
+  "id": "358seoKegqA#175",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "The threat on g2 is named, but no sentence says Kh3 sidesteps mate."
+ },
+ {
+  "id": "358seoKegqA#176",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "App calls it about level; nothing says borderline lost."
+ },
+ {
+  "id": "358seoKegqA#177",
+  "round": "r4",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says the game stays about level, matching a likely draw."
+ },
+ {
+  "id": "358seoKegqA#178",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Practical warning about overreaching; no board fact carries it."
+ },
+ {
+  "id": "358seoKegqA#180",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "App says level after Rf5; no Black-winning verdict."
+ },
+ {
+  "id": "358seoKegqA#182",
+  "round": "r4",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Says they play much faster than you and you are behind on the clock."
+ },
+ {
+  "id": "358seoKegqA#184",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "The e-pawn push appears in a line; app frames e4 as a target, not a danger."
+ },
+ {
+  "id": "358seoKegqA#185",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "App treats the e4 pawn as a target, not the main problem."
+ },
+ {
+  "id": "358seoKegqA#186",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No sentence about avoiding passivity or active tactical defence."
+ },
+ {
+  "id": "358seoKegqA#196",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence that Black is going astray."
+ },
+ {
+  "id": "358seoKegqA#197",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:evalWords",
+  "why": "Calls \u2026Rd8 a mild inaccuracy, but not the wrong plan or easier game."
+ },
+ {
+  "id": "358seoKegqA#200",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Qxe4 offers the queen trade, and a trade helps the side ahead."
+ },
+ {
+  "id": "358seoKegqA#201",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "The fast-game advice favours a4, not the rook capture."
+ },
+ {
+  "id": "358seoKegqA#205",
+  "round": "r4",
+  "file": "lesson",
+  "label": "tryLines",
+  "why": "Says the king fights in the ending and goes toward the centre, but rates Kh3 equal."
+ },
+ {
+  "id": "358seoKegqA#207",
+  "round": "r4",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says the game stays about level, matching a draw verdict."
+ },
+ {
+  "id": "358seoKegqA#211",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "They stay a little better, but Black's good move is not praised."
+ },
+ {
+  "id": "358seoKegqA#212",
+  "round": "r4",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says they stay a little better, so he is still in trouble."
+ },
+ {
+  "id": "358seoKegqA#215",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:evalWords",
+  "why": "Only Rd6 as a mild inaccuracy; no verdict on the whole game."
+ },
+ {
+  "id": "358seoKegqA#217",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:pictureVerdict",
+  "why": "Says you are slightly worse; not that he was outplayed."
+ },
+ {
+  "id": "358seoKegqA#219",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "The c5 push happened earlier; this board already has the pawn on c5."
+ },
+ {
+  "id": "358seoKegqA#221",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "App calls \u2026Rb2 a real mistake that gives White the edge."
+ },
+ {
+  "id": "358seoKegqA#223",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Connected passed pawns from a second pawn loss are never mentioned."
+ },
+ {
+  "id": "358seoKegqA#224",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "App says they stay only a little better; the game is not over."
+ },
+ {
+  "id": "358seoKegqA#225",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "App calls Rg3 a slip and the turning point, not a trap."
+ },
+ {
+  "id": "358seoKegqA#227",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "\u2026Kd8 is called the engine's choice, but not as the answer to the king march."
+ },
+ {
+  "id": "358seoKegqA#230",
+  "round": "r4",
+  "file": "board",
+  "label": "pictureVerdict",
+  "why": "Says it is level and about a draw."
+ },
+ {
+  "id": "358seoKegqA#232",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:choiceWeight",
+  "why": "Says the position is dicey and only Kxc6 keeps it close; the hope about Black's king is not said."
+ },
+ {
+  "id": "358seoKegqA#234",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing about the opponent being careless."
+ },
+ {
+  "id": "358seoKegqA#235",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "General remark about nerves in endgames."
+ },
+ {
+  "id": "358seoKegqA#236",
+  "round": "r4",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Says that after Kb8 they have only one move that keeps their score."
+ },
+ {
+  "id": "358seoKegqA#239",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Says level, but not that only one hard move holds for Black."
+ },
+ {
+  "id": "358seoKegqA#241",
+  "round": "r4",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says the game stays about level, matching a draw."
+ },
+ {
+  "id": "358seoKegqA#243",
+  "round": "r4",
+  "file": "board",
+  "label": "readCriticalMoment",
+  "why": "Says only Rb3 holds, and it is hard to find."
+ },
+ {
+  "id": "358seoKegqA#244",
+  "round": "r4",
+  "file": "board",
+  "label": "not-chess",
+  "why": "He is asking himself a question, not making a claim."
+ },
+ {
+  "id": "358seoKegqA#245",
+  "round": "r4",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says the game stays about level after Rb3."
+ },
+ {
+  "id": "358seoKegqA#250",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "The praised king move was an earlier move, not Ra4."
+ },
+ {
+  "id": "358seoKegqA#251",
+  "round": "r4",
+  "file": "board",
+  "label": "perpetualCheck",
+  "why": "Engine line ends in a draw by repeated checks."
+ },
+ {
+  "id": "358seoKegqA#252",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Study advice about checking games with an engine."
+ },
+ {
+  "id": "358seoKegqA#255",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:purposeIdeas",
+  "why": "Shows \u2026Kd6's double threat, but the verdict stays level."
+ },
+ {
+  "id": "358seoKegqA#257",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Says level, but no only-move claim for Black."
+ },
+ {
+  "id": "358seoKegqA#258",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Practical remark about Black overpressing."
+ },
+ {
+  "id": "358seoKegqA#259",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Remark about the path to 2000."
+ },
+ {
+  "id": "358seoKegqA#260",
+  "round": "r4",
+  "file": "board",
+  "label": "not-chess",
+  "why": "Self-assessment of accuracy, not a board claim."
+ },
+ {
+  "id": "358seoKegqA#261",
+  "round": "r4",
+  "file": "board",
+  "label": "not-chess",
+  "why": "Accuracy statistics, not a board claim."
+ },
+ {
+  "id": "358seoKegqA#262",
+  "round": "r4",
+  "file": "board",
+  "label": "not-chess",
+  "why": "Talk about cheating accusations."
+ },
+ {
+  "id": "358seoKegqA#266",
+  "round": "r4",
+  "file": "board",
+  "label": "not-chess",
+  "why": "Statistical remark about master-level play."
+ },
+ {
+  "id": "358seoKegqA#267",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Advice on investigating high-accuracy games."
+ },
+ {
+  "id": "358seoKegqA#268",
+  "round": "r4",
+  "file": "board",
+  "label": "not-chess",
+  "why": "Accuracy statistics by rating."
+ },
+ {
+  "id": "358seoKegqA#270",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Says \u2026Kc7 is the engine's choice; the feeling of helplessness is not chess."
+ },
+ {
+  "id": "358seoKegqA#271",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Plan to check moments with an engine."
+ },
+ {
+  "id": "358seoKegqA#272",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Study advice."
+ },
+ {
+  "id": "358seoKegqA#273",
+  "round": "r4",
+  "file": "board",
+  "label": "not-chess",
+  "why": "Cheating discussion."
+ },
+ {
+  "id": "358seoKegqA#274",
+  "round": "r4",
+  "file": "board",
+  "label": "not-chess",
+  "why": "Self-assessment of the game, not about this board."
+ },
+ {
+  "id": "358seoKegqA#278",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "App says level; his slight White edge is not said."
+ },
+ {
+  "id": "358seoKegqA#279",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing about White's position being easy to play."
+ },
+ {
+  "id": "358seoKegqA#285",
+  "round": "r4",
+  "file": "board",
+  "label": "not-chess",
+  "why": "Meta comment on his misevaluation."
+ },
+ {
+  "id": "358seoKegqA#286",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "d4 as a hole for the knight only appears inside a played-out line."
+ },
+ {
+  "id": "358seoKegqA#288",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "The knight eyeing d4 appears only inside a line; c4's role is not said."
+ },
+ {
+  "id": "358seoKegqA#289",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing about the f-file toward the king."
+ },
+ {
+  "id": "358seoKegqA#314",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Study advice on storing patterns."
+ },
+ {
+  "id": "358seoKegqA#316",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Rxe3 appears only inside a played-out line, with no verdict."
+ },
+ {
+  "id": "358seoKegqA#320",
+  "round": "r4",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says the game stays about level, with the trading line shown."
+ },
+ {
+  "id": "358seoKegqA#328",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Says they stay a little better, not close to winning."
+ },
+ {
+  "id": "358seoKegqA#333",
+  "round": "r4",
+  "file": "board",
+  "label": "choiceWeight",
+  "why": "Says only one move keeps it close for them in a level position."
+ },
+ {
+  "id": "358seoKegqA#334",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Advice on checking an opponent's other games."
+ },
+ {
+  "id": "358seoKegqA#335",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Refers to the move with the long think, not this board."
+ },
+ {
+  "id": "358seoKegqA#337",
+  "round": "r4",
+  "file": "board",
+  "label": "not-chess",
+  "why": "General remark about the game's inaccuracies."
+ },
+ {
+  "id": "358seoKegqA#339",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "App rates Rd6 fine and level, the opposite."
+ },
+ {
+  "id": "358seoKegqA#340",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:moveThreat",
+  "why": "Names \u2026Rxb3 as a threat, but not the rook trade or the rolling pawn."
+ },
+ {
+  "id": "358seoKegqA#347",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing about taking on e4 as the better move."
+ },
+ {
+  "id": "358seoKegqA#353",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Personal remark about reporting opponents."
+ },
+ {
+  "id": "358seoKegqA#355",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Personal remark about reporting opponents."
+ },
+ {
+  "id": "3XUh57mV8a8#5",
+  "round": "r4",
+  "file": "board",
+  "label": "openingEquivalence",
+  "why": "Names the Four Knights Game."
+ },
+ {
+  "id": "3XUh57mV8a8#8",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No less-known alternative is shown as equal to the main line."
+ },
+ {
+  "id": "3XUh57mV8a8#9",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Personal repertoire remark."
+ },
+ {
+  "id": "3XUh57mV8a8#17",
+  "round": "r4",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Says Bc5 is played in 5% of games: acceptable but less common."
+ },
+ {
+  "id": "3XUh57mV8a8#18",
+  "round": "r4",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Says Nxc6 takes the game out of the book, so both sides are on their own."
+ },
+ {
+  "id": "3XUh57mV8a8#20",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "The queen trade and \u2026Kxd8 appear only inside a line; castling rights are not named."
+ },
+ {
+  "id": "3XUh57mV8a8#21",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "App calls dxc6 the structural recapture, the opposite."
+ },
+ {
+  "id": "3XUh57mV8a8#26",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:evalWords",
+  "why": "Castling is called natural, but not linked to e5 being no threat."
+ },
+ {
+  "id": "3XUh57mV8a8#29",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Pressure on e4 is named, but not that it falls because White is undeveloped."
+ },
+ {
+  "id": "3XUh57mV8a8#41",
+  "round": "r4",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Says to keep your king safe first against an attacking opening."
+ },
+ {
+  "id": "3XUh57mV8a8#42",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Not said; elsewhere the app warns against pushing king-side pawns."
+ },
+ {
+  "id": "3XUh57mV8a8#53",
+  "round": "r4",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Says \u2026Qxf6 is clearly best, ahead of \u2026fxg2."
+ },
+ {
+  "id": "3XUh57mV8a8#56",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "The queen trade appears in a line, but no good-endgame plan is said."
+ },
+ {
+  "id": "3XUh57mV8a8#57",
+  "round": "r4",
+  "file": "board",
+  "label": "theirMoveCost",
+  "why": "Says gxf3 splinters their structure with a new isolated pawn."
+ },
+ {
+  "id": "3XUh57mV8a8#58",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:theirMoveCost",
+  "why": "White's damage is named, but not the comparison with Black's queenside."
+ },
+ {
+  "id": "3XUh57mV8a8#59",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says the undeveloped bishop and rook must become active."
+ },
+ {
+  "id": "3XUh57mV8a8#61",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Ne4 is named as a plan, but not as a central, pawn-anchored square."
+ },
+ {
+  "id": "3XUh57mV8a8#63",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No advice to develop so as to stop Ne4."
+ },
+ {
+  "id": "3XUh57mV8a8#65",
+  "round": "r4",
+  "file": "board",
+  "label": "whyNotMove",
+  "why": "Says \u2026d5 fails to Bxc7 winning a pawn."
+ },
+ {
+  "id": "3XUh57mV8a8#69",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says you are a pawn up."
+ },
+ {
+  "id": "3XUh57mV8a8#72",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Simplifying on your own terms is not said."
+ },
+ {
+  "id": "3XUh57mV8a8#75",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Rook trades appear in lines, but the bishop endgame is not named."
+ },
+ {
+  "id": "3XUh57mV8a8#76",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing about bishop endings versus pawn endings."
+ },
+ {
+  "id": "3XUh57mV8a8#77",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Letting White trade while improving is not said."
+ },
+ {
+  "id": "3XUh57mV8a8#79",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says bringing the king up is the first improvement, and \u2026Kf8 does it."
+ },
+ {
+  "id": "3XUh57mV8a8#81",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No claim that the bishop ending is winning."
+ },
+ {
+  "id": "3XUh57mV8a8#85",
+  "round": "r4",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Says \u2026Rxe1+ is clearly the best move now."
+ },
+ {
+  "id": "3XUh57mV8a8#87",
+  "round": "r4",
+  "file": "board",
+  "label": "whyNotMove",
+  "why": "Says \u2026d5 fails to Bxc7 winning a pawn."
+ },
+ {
+  "id": "3XUh57mV8a8#89",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "The habit of not counting on c3 being skipped is not said."
+ },
+ {
+  "id": "3XUh57mV8a8#95",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Ke2 allowing a pawn ending is not said."
+ },
+ {
+  "id": "3XUh57mV8a8#96",
+  "round": "r4",
+  "file": "board",
+  "label": "pawnEndingTrade",
+  "why": "Says trading into the pawn ending was right and it is winning."
+ },
+ {
+  "id": "3XUh57mV8a8#99",
+  "round": "r4",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says you stay clearly better despite the ruined structure."
+ },
+ {
+  "id": "3XUh57mV8a8#100",
+  "round": "r4",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Says with queens off the plan is activity: the king goes to the centre."
+ },
+ {
+  "id": "3XUh57mV8a8#101",
+  "round": "r4",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Says \u2026Kf6 brings the king toward the centre."
+ },
+ {
+  "id": "3XUh57mV8a8#102",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "App says the queenside pawns cannot make a passed pawn, the opposite."
+ },
+ {
+  "id": "3XUh57mV8a8#104",
+  "round": "r4",
+  "file": "board",
+  "label": "readTheirMove",
+  "why": "Says their king on g4 does you a favour."
+ },
+ {
+  "id": "3XUh57mV8a8#108",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No exception to a pawn-structure rule is discussed."
+ },
+ {
+  "id": "3XUh57mV8a8#109",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Neither the deep freeze nor the unusual c5 push is said."
+ },
+ {
+  "id": "3XUh57mV8a8#110",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "App says the c-pawns are doubled, the opposite."
+ },
+ {
+  "id": "3XUh57mV8a8#112",
+  "round": "r4",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Says their position is clearly lost whatever they play."
+ },
+ {
+  "id": "3XUh57mV8a8#114",
+  "round": "r4",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Says White is clearly lost even with the best try."
+ },
+ {
+  "id": "3XUh57mV8a8#115",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "The habit of asking how they make passed pawns is not said."
+ },
+ {
+  "id": "3XUh57mV8a8#118",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "The king march to f7 appears in a line, but no no-race verdict."
+ }
+]
