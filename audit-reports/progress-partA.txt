@@ -1,1 +1,1 @@
-01:53 CT partA: resumed after restart; all 13 fixes on origin (3a89bdff). Review walk r2 still running (2 left), r1 queued. checked whole: 0ipL#161 25w0#65 #155 #110 358s#321; 8O4#106 and 3nyx#204 not reaching the composer (say-once / held before compose, base change 6929b138)
+02:06 CT partA: checked whole in Review: 26ZX#4, 0ipL#161, 25w0#65/#155/#110, 358s#321; 26ZX#145 + 475Q#61 held by the his-idea gate (claim shape) — fixed by keeping claim / updating row; rebuilding idea table next
