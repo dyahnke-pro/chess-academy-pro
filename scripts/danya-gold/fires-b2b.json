@@ -4037,5 +4037,71 @@
   "computer": "situationLesson",
   "claim": "f4 creates a weakness on the diagonal to your king on e1",
   "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#14",
+  "round": "r2",
+  "idea": "f4 is very exposing, because it leaves the king open.",
+  "fen": "r1bqkbnr/pppp1ppp/8/4n3/4P3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+  "san": "f4",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "f4 creates a weakness on the diagonal to your king on e1",
+  "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#49",
+  "round": "r2",
+  "idea": "Qxg7 is extremely risky, but he is willing to play it.",
+  "fen": "r1b1k1nr/ppppqppp/6n1/8/1b1QPP2/2N5/PPP3PP/R1B1KBNR w KQkq - 1 7",
+  "san": "Qxg7",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Qxg7 is a sound practical choice, though the engine prefers Bd2 by about half a pawn.",
+  "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#50",
+  "round": "r2",
+  "idea": "Most players would block with Be2, but moving the king is an exception here.",
+  "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+  "san": "Be2",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "Be2 walks into a pin: their queen on e4 pins your bishop on e2 to your king on e1.",
+  "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#67",
+  "round": "r2",
+  "idea": "Get the knight and bishop out quickly so the rook reaches e1.",
+  "fen": "r1b1k1nr/pppp1pQp/6n1/8/4qP2/2b5/PPP3PP/R1BK1BNR w kq - 0 9",
+  "san": "Qxc3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "your plan in the best line: Bb5+ develops, after …Kd8, Bd2 develops, then Re1 hits their queen on e4",
+  "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#81",
+  "round": "r2",
+  "idea": "Bd3 creates two threats that Black has to deal with.",
+  "fen": "r1b1k1nr/pp3p1p/2p3n1/3p4/4qP2/2Q2N2/PPP3PP/R1BK1B1R w kq - 0 11",
+  "san": "Bd3",
+  "student": "w",
+  "computer": "purposeIdeas",
+  "claim": "Bd3 clears f1 for your rook: Re1+ can follow",
+  "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#88",
+  "round": "r2",
+  "idea": "Bb5 is fancy but lacks tempo, unlike Bd3 which attacks the queen.",
+  "fen": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+  "san": "Bb5",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Bb5 is where the game turned",
+  "video": "DqBi8Zt412s"
  }
 ]
