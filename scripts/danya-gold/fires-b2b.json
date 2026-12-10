@@ -1985,5 +1985,27 @@
   "computer": "situationLesson",
   "claim": "Their king is still in the centre on e8 with the e-file open, and your queen on e2 already stands there",
   "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#42",
+  "round": "r5",
+  "idea": "He realises that a piece can be won by force with a sequence starting with a capture on d7.",
+  "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+  "san": "Bxd7+",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Bxd7+ is the engine's own choice here, and you stay winning.",
+  "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#44",
+  "round": "r5",
+  "idea": "After queen takes d7 he saw the open e-file and the loose knight on b4.",
+  "fen": "r2qkb1r/p1pB1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 0 10",
+  "san": "Qxd7",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Their knight on b4 sits in your half with no guard, where your pawns can reach it: a3 kicks it away.",
+  "video": "J4WzTSR3hmo"
  }
 ]
