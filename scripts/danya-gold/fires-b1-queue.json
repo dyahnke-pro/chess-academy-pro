@@ -1683,5 +1683,82 @@
   "computer": "frozenTarget",
   "claim": "Their pawn on e4 will fall. Three of your pieces can reach it, your queen, rook and king, and only one of theirs can guard it. It is frozen in place",
   "note": "Board-none queue (plan): read on its pair 4r1k1/pp2q1p1/7p/5R2/2P1pQ2/1P4PK/P6P/8 w - - 7 35 / Qe3."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#4",
+  "idea": "Calls c3 the Sicilian recommendation and says Black now faces an elephant.",
+  "fen": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "san": "c3",
+  "student": "b",
+  "computer": "computeMoveFundamentals",
+  "claim": "It also prepares d4 — when the d-pawn goes forward, it will be supported.",
+  "note": "Board-none queue (opening-name): read on its pair r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3 / c3."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#18",
+  "idea": "The bishop can develop to f5 or g4 outside the pawn chain, then ...e6 follows.",
+  "fen": "r1bqkbnr/pp2pppp/2n5/2pp4/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 4",
+  "san": "e5",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "The bishop on c8 should come out before the pawn on e7 steps to e6: that pawn move is needed to free the other bishop",
+  "note": "Board-none queue (plan): read on its pair r1bqkbnr/pp2pppp/2n5/2pp4/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 4 / e5."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#26",
+  "idea": "A simple reinforcing move takes the sting out of Bxc6.",
+  "fen": "r2qkbnr/pp2pppp/2n5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+  "san": "Bb5",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "Their bishop on b5 pins your knight on c6 to the king on e8, but a piece can come in between on d7, and the pin costs only a tempo",
+  "note": "Board-none queue (threat-answered): read on its pair r2qkbnr/pp2pppp/2n5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5 / Bb5."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#27",
+  "idea": "Not in a hurry to play e6, so he can afford this kind of move.",
+  "fen": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+  "san": "e6",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…e6 is a real mistake. It gives up about a pawn and a half.",
+  "note": "Board-none queue (decision-weight): read on its pair r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5 / e6."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#28",
+  "idea": "Qb6 is an option, but he prefers Qc7.",
+  "fen": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+  "san": "Qb6",
+  "student": "b",
+  "computer": "kingSiege",
+  "claim": "Your …Qb6 hits their bishop on b5, but it is no real threat: it steps away with Bd3, Be2, Bf1 or Ba4 to a safe square.",
+  "note": "Board-none queue (decision-weight): read on its pair r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5 / Qb6."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#31",
+  "idea": "Next move is e6, then work on the kingside.",
+  "fen": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+  "san": "e6",
+  "student": "b",
+  "computer": "moveOrder",
+  "claim": "…e6 comes first because it makes …Ne7 possible: before it, …Ne7 could not be played.",
+  "note": "Board-none queue (plan): read on its pair r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5 / e6."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#33",
+  "idea": "The whole reason for Qc7 was to recapture on c6 with the queen.",
+  "fen": "r3kbnr/ppq1pppp/2B5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 6",
+  "san": "Qxc6",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "The queen takes back on c6 and keeps the pawn structure intact, where the pawn from b7 would have left doubled pawns.",
+  "note": "Board-none queue (move-purpose): read on its pair r3kbnr/ppq1pppp/2B5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 6 / Qxc6."
  }
 ]
