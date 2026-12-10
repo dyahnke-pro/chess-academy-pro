@@ -1540,5 +1540,38 @@
   "computer": "kingSiege",
   "claim": "Your e6 hits their knight on d7, but it is no real threat: it steps away with …Nf6, …Ne5, …Nc5 or …Nb6 to a safe square.",
   "note": "Board-none queue (decision-weight): read on its pair rnbq1rk1/pp1n1pbp/2p3p1/3pP3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 1 11 / e6."
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#157",
+  "idea": "Black's position is on the verge of complete collapse, especially once the d5 pawn is taken.",
+  "fen": "rn1q2k1/p4rbp/1p2b1p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R w - - 2 17",
+  "san": "Ng5",
+  "student": "w",
+  "computer": "evalReading",
+  "claim": "You're winning — you win two pawns in the best line.",
+  "note": "Board-none queue (evaluation): read on its pair rn1q2k1/p4rbp/1p2b1p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R w - - 2 17 / Ng5."
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#163",
+  "idea": "White answers by taking on d5 next.",
+  "fen": "rn1q2k1/p3r1bp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 4 18",
+  "san": "Nxe6",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "After …Rxe6, Qxd5 forks their queen on d8, their rook on a8 and their rook on e6.",
+  "note": "Board-none queue (move-purpose): read on its pair rn1q2k1/p3r1bp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 4 18 / Nxe6."
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#176",
+  "idea": "White will not recapture with the pawn; the bishop takes on d3 instead.",
+  "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+  "san": "Bxd3",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "The bishop takes back on d3 and keeps the pawn structure intact, where the pawn from c2 would have left isolated pawns.",
+  "note": "Board-none queue (move-purpose): read on its pair rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20 / Bxd3."
  }
 ]
