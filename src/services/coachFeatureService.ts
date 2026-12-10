@@ -600,6 +600,9 @@ const KNOWN_SLIP_HINT = 'hint:known-slip:';
  *  ledger the walk keeps is the game story's one claim map under its own
  *  prefix (`storyLedger`) — the prefixes the seeded key list used, so one
  *  vocabulary names a memory in the story, a checkpoint and a test. */
+/** How far back the move's thought remembers a claim (README rule 3). */
+const THOUGHT_SAY_ONCE_PLIES = 6;
+
 const REVIEW_SAID = {
   hint: 'h:', formula: 'f:', refuted: 'r:', principle: 'p:', loose: 'l:', motif: 'm:',
   fundamental: 'fu:', conversionStep: 'cv:', decoy: 'dc:', trapped: 'tr:', threat: 'th:', lastHere: 'rc:',
@@ -1920,6 +1923,16 @@ function* reviewSegmentSteps(
    *  each phrase was said (a job's words rotate on it, a guard's context is
    *  said once). Committed only when the line speaks. */
   const thoughtKeys = ledger(REVIEW_SAID.thought);
+  /** SAY-ONCE IS THE LAST FEW MOVES (docs/danya-build/README.md, "When a
+   *  computer fires" rule 3: NEW — not the same claim said in the last few
+   *  moves). The move's thought holds a claim only while it was said within
+   *  `THOUGHT_SAY_ONCE_PLIES`; a claim said further back is new again, so a
+   *  lesson that comes back twenty moves later is said, not held as
+   *  already-said for the rest of the game. The ledger keeps the first ply
+   *  (the story's checkpoint); this keeps the last. */
+  const thoughtLastSaid = new Map<string, number>();
+  for (const [k, at] of story.current().said) if (k.startsWith(REVIEW_SAID.thought)) thoughtLastSaid.set(k.slice(REVIEW_SAID.thought.length), at);
+  const thoughtKeysNear = (ply: number): Set<string> => new Set([...thoughtLastSaid].filter(([, at]) => ply - at <= THOUGHT_SAY_ONCE_PLIES).map(([k]) => k));
   const thoughtPhrases = newPhraseMemory();
   // The story lines the walk has SPOKEN: a move job one of them already
   // claimed ("it invites Ng5, which joins their bishop on c4 against your
@@ -2748,7 +2761,8 @@ function* reviewSegmentSteps(
         // composer as said (one idea once): the move's job when a line already
         // says it (skipJob), the briefing's ideas Review's facets own
         // (REVIEW_OWNS_IDEA), a principle a [rule] line teaches (ruleIdeas).
-        const memoryHere = { keys: new Set(thoughtKeys), alsoSaid: {
+        const nearKeys = thoughtKeysNear(m.ply);
+        const memoryHere = { keys: new Set(nearKeys), alsoSaid: {
           ideas: ruleIdeas,
           sources: new Set<string>(skipJob ? ['moveJob'] : []),
           sourceIdeas: [{ source: 'briefing', ideas: REVIEW_OWNS_IDEA }],
@@ -2882,7 +2896,7 @@ function* reviewSegmentSteps(
           if (carriedLoose) raw.claims = [...(raw.claims ?? []), `loose:${carriedLoose}`];
           facets.push(raw);
           facetCommits.set(raw, () => {
-            for (const k of memoryHere.keys) thoughtKeys.add(k);
+            for (const k of memoryHere.keys) { thoughtKeys.add(k); if (!nearKeys.has(k)) thoughtLastSaid.set(k, m.ply); }
             for (const [k, n] of phrasesHere) thoughtPhrases.set(k, n);
             // A kept fact on a plan thread (a passer made, an outpost
             // planted) is a step the story follows.
