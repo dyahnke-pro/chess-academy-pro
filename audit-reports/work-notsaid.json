@@ -1,0 +1,1794 @@
+[
+ {
+  "id": "1671V8LrEwk#3",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bc5 recommended: fewer tricky lines, easier to learn",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "1671V8LrEwk#19",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Choice now: castle or grab the d4 pawn; both fine",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "1671V8LrEwk#24",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Now Nxd4 simply wins a second pawn",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "1671V8LrEwk#25",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "White queen x-rays the d4 knight through the d2 knight; beware discoveries",
+  "kind": "threat-made"
+ },
+ {
+  "id": "1671V8LrEwk#31",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Knight retreat square barely matters: c6, e6, or counter with d5",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "1671V8LrEwk#60",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "h6 also fine; in slower play Rfe8 to grab the open file first",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "26ZXZEiudhA#37",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Nc5 is tempting but need not be rushed",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "26ZXZEiudhA#43",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The manoeuvres aim to put every piece on its best central square",
+  "kind": "plan"
+ },
+ {
+  "id": "26ZXZEiudhA#52",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The h6 queen is nearly trapped",
+  "kind": "threat-made"
+ },
+ {
+  "id": "26ZXZEiudhA#53",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Re4 wins the e6 pawn and then Black's position collapses",
+  "kind": "plan"
+ },
+ {
+  "id": "26ZXZEiudhA#54",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "...f5 does not parry White's threat",
+  "kind": "tactic-missed"
+ },
+ {
+  "id": "26ZXZEiudhA#68",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Either rook capture is fine; it does not matter",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "26ZXZEiudhA#175",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bf4 would allow a capture netting two pieces for a rook",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "26ZXZEiudhA#182",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bishop to f6 or d6: both fine, the choice hardly matters",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "2Mys0GRUgM4#43",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Nxd6 was equally possible; the choice does not matter",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "2Mys0GRUgM4#49",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Once the knight moves, Bg5 is coming",
+  "kind": "plan"
+ },
+ {
+  "id": "2Mys0GRUgM4#56",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Point of Bg5: take on f6 and the d7 bishop falls",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "2Mys0GRUgM4#67",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "\u2026Nd6 would walk into a pin",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "2Mys0GRUgM4#89",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Many wins exist; pick the simplest under time pressure",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "2Mys0GRUgM4#93",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Check on h8 drives the king to e7 where all squares are covered",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "2Mys0GRUgM4#109",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Against this setup ...d6, ...e5, ...d5 and ...c6 are all fine",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "475QvJRimkI#32",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "After gxf3 ...Bd6, f4 and e5 forks bishop and knight",
+  "kind": "tactic-missed"
+ },
+ {
+  "id": "475QvJRimkI#79",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Pinning pressure on Nd7 strains e5 and f6",
+  "kind": "plan"
+ },
+ {
+  "id": "475QvJRimkI#107",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Both players spending lots of time; may end in a time scramble",
+  "kind": "practical"
+ },
+ {
+  "id": "475QvJRimkI#169",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "...Nxe4 fails to Bxf7+ Kxf7 Nxe5+, a double check winning g4",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "475QvJRimkI#173",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black took on f3 fearing Nh4-f5 and Bg5 plus Nh4 against f6",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "475QvJRimkI#185",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "In some lines ...exd4 is met by Bf4, trapping the c7 queen",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "475QvJRimkI#203",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Qxh7 was a viable alternative to Qe6",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "475QvJRimkI#221",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black's last chance: ...Qc2 to stop Rd1",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "475QvJRimkI#250",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The breakthrough came on the f-file and kingside, then the king fell",
+  "kind": "plan"
+ },
+ {
+  "id": "6si_sctYAS0#11",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bb5 does not hang a piece: Qa5+ is met by Nc3",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "6si_sctYAS0#32",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bb7 there would be played to protect a8 so ...a6 works",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "6si_sctYAS0#33",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "With Qb6 the a8 rook is unguarded, so a4 is strong",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "6si_sctYAS0#79",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The g5 knight guarding the e6 rook is key to the mate",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "6si_sctYAS0#100",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Then White can regain the pawn",
+  "kind": "plan"
+ },
+ {
+  "id": "6si_sctYAS0#109",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bb5 is prophylaxis against ...fxe5",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "6si_sctYAS0#128",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Qe2 instead of Re1 was also winning",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "6si_sctYAS0#138",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "A sharp line also trains closed-structure and positional understanding",
+  "kind": "practical"
+ },
+ {
+  "id": "6si_sctYAS0#154",
+  "round": "r1",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "...Bd7 is slightly better than ...Bb7 there because it is more central",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "8O4UG9NtUoM#23",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Pins are among the most powerful tactical concepts, yet often overestimated.",
+  "kind": "principle"
+ },
+ {
+  "id": "8O4UG9NtUoM#24",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "A pin can often be removed, and then you only lose a tempo.",
+  "kind": "principle"
+ },
+ {
+  "id": "8O4UG9NtUoM#107",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Use judgment; do not sacrifice pawns just because it looks good.",
+  "kind": "habit"
+ },
+ {
+  "id": "8O4UG9NtUoM#129",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Look for the strongest move instead of playing on autopilot.",
+  "kind": "habit"
+ },
+ {
+  "id": "91lZ8sfu-XU#24",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black has to be tactically careful for one move.",
+  "kind": "habit"
+ },
+ {
+  "id": "91lZ8sfu-XU#81",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "When attacking you need to think about the drawbacks of a move.",
+  "kind": "habit"
+ },
+ {
+  "id": "91lZ8sfu-XU#86",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "When you are attacking, ask yourself what the drawback of each move is.",
+  "kind": "habit"
+ },
+ {
+  "id": "91lZ8sfu-XU#101",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Ask what Black's objective is and how the game will be won.",
+  "kind": "habit"
+ },
+ {
+  "id": "D7sbbap9lIc#31",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Build the intuition to pick a castling side within seconds.",
+  "kind": "habit"
+ },
+ {
+  "id": "D7sbbap9lIc#55",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "When attacking, think outside the box rather than making straightforward moves that squander the attack.",
+  "kind": "habit"
+ },
+ {
+  "id": "D7sbbap9lIc#103",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Don't play automatic moves; question each one.",
+  "kind": "habit"
+ },
+ {
+  "id": "D7sbbap9lIc#104",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Don't assume a piece cannot capture; check whether it can.",
+  "kind": "habit"
+ },
+ {
+  "id": "D7sbbap9lIc#131",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "In positions like this, players forget to use their pawns, and he has seen that happen many times.",
+  "kind": "habit"
+ },
+ {
+  "id": "D7sbbap9lIc#136",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Once far ahead, students often lose track of the simple way to win; he has seen this many times and calls it important.",
+  "kind": "habit"
+ },
+ {
+  "id": "DqBi8Zt412s#33",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says White's knight cannot move, because it is pinned.",
+  "kind": "weakness"
+ },
+ {
+  "id": "DqBi8Zt412s#54",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Blocking first sets off a cascade of problems.",
+  "kind": "habit"
+ },
+ {
+  "id": "DqBi8Zt412s#74",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Do not play a move just because it comes with tempo; check the specifics.",
+  "kind": "habit"
+ },
+ {
+  "id": "DqBi8Zt412s#96",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Consider where Black will put his queen before choosing.",
+  "kind": "habit"
+ },
+ {
+  "id": "DqBi8Zt412s#151",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Tell yourself the threat first, then ask whether you can cover that square.",
+  "kind": "habit"
+ },
+ {
+  "id": "DqBi8Zt412s#181",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Ask which concrete signals make a king move the right one.",
+  "kind": "habit"
+ },
+ {
+  "id": "Mre1JH64oWs#13",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "A fianchetto bishop would run into that solid chain and get nothing from it.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "Mre1JH64oWs#33",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The knights should not stay where they are, and the bishop is blocked.",
+  "kind": "weakness"
+ },
+ {
+  "id": "Mre1JH64oWs#49",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Look carefully for the undefended pieces to find the tactic.",
+  "kind": "habit"
+ },
+ {
+  "id": "Mre1JH64oWs#56",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Always look for a better move; do not play automatically unless you are short on time.",
+  "kind": "habit"
+ },
+ {
+  "id": "Mre1JH64oWs#58",
+  "round": "r2",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Not playing automatically opens your eyes to more options.",
+  "kind": "habit"
+ },
+ {
+  "id": "-FRuDd_oXz4#115",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Trading bishops reduces the attack's power, but it lets the rook into the attack and things get scary.",
+  "kind": "trade"
+ },
+ {
+  "id": "-FRuDd_oXz4#132",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He says he is entering time pressure again; the game started late at 10+0 with less counterplay.",
+  "kind": "practical"
+ },
+ {
+  "id": "-FRuDd_oXz4#146",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He notes that the clock shows only 48 seconds.",
+  "kind": "practical"
+ },
+ {
+  "id": "-FRuDd_oXz4#154",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He says he still needs to play quickly.",
+  "kind": "practical"
+ },
+ {
+  "id": "-FRuDd_oXz4#160",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He is trying to avoid losing on time by a flag.",
+  "kind": "practical"
+ },
+ {
+  "id": "-FRuDd_oXz4#165",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He notes the clock has shortened, so time is short.",
+  "kind": "practical"
+ },
+ {
+  "id": "-FRuDd_oXz4#258",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He initially missed the perpetual check idea.",
+  "kind": "tactic-missed"
+ },
+ {
+  "id": "-FRuDd_oXz4#266",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black missed a very important attacking idea.",
+  "kind": "tactic-missed"
+ },
+ {
+  "id": "-Y5bZoD6TM0#317",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bxg4 sacrifices are futile here: Black has too few attackers and the White king is very safe.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "0ipLPOAN_m8#78",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says newer viewers would grab with Bxe3 to win rooks, but he chooses a King's Indian move instead.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "0ipLPOAN_m8#139",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Asks the viewer to find why b3 is a serious mistake, noting that several strong players have played it.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "0ipLPOAN_m8#335",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "E6 is a very instructive square for the bishop to keep.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "1AMYr01rkHE#27",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Warns that time pressure against this opponent could cause trouble.",
+  "kind": "practical"
+ },
+ {
+  "id": "1AMYr01rkHE#50",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says he is short on clock time and must play a little fast.",
+  "kind": "practical"
+ },
+ {
+  "id": "1AMYr01rkHE#51",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Warns viewers that there will be positions where quick moves are needed.",
+  "kind": "practical"
+ },
+ {
+  "id": "1AMYr01rkHE#56",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says the opponent is really good, so he has to speed up a little.",
+  "kind": "practical"
+ },
+ {
+  "id": "1AMYr01rkHE#230",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Time pressure made the opponent panic, which matters in practical play.",
+  "kind": "practical"
+ },
+ {
+  "id": "1rcEbI44WqE#13",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says White is behind in development, so the centre must be guarded very carefully.",
+  "kind": "weakness"
+ },
+ {
+  "id": "1rcEbI44WqE#94",
+  "round": "r3",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says giving up the knight's outpost is acceptable because of the structure it saves.",
+  "kind": "trade"
+ },
+ {
+  "id": "25w0mYsx_Lk#21",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The knight is going to c4 next.",
+  "kind": "plan"
+ },
+ {
+  "id": "25w0mYsx_Lk#44",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Qe2 protects the e4 pawn, which is attacked twice and defended once, and it avoids the pin.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "25w0mYsx_Lk#47",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "fxg5 attacks the knight, but Black will probably take back on g5.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "25w0mYsx_Lk#63",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Re1 defends the pawn more than the bishop, which is defended twice anyway.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "25w0mYsx_Lk#84",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Ba6 is the correct move for Black, and it wins back the material while Black stays down.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "25w0mYsx_Lk#94",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "There are many ways to win this position, and one is to go full crazy and take on c7.",
+  "kind": "plan"
+ },
+ {
+  "id": "358seoKegqA#27",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "That bishop also stops the knight from reaching a square and is not on a good square.",
+  "kind": "weakness"
+ },
+ {
+  "id": "358seoKegqA#55",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The opponent plays like a bullet game, a complete bluff.",
+  "kind": "practical"
+ },
+ {
+  "id": "358seoKegqA#58",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He wants to speed up so as not to lose time.",
+  "kind": "practical"
+ },
+ {
+  "id": "358seoKegqA#82",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black's position leads to a trade of the dark-squared bishops, which White is not forced to enter.",
+  "kind": "trade"
+ },
+ {
+  "id": "358seoKegqA#98",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The opponent is still playing instantly and not badly at all.",
+  "kind": "practical"
+ },
+ {
+  "id": "358seoKegqA#124",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The Nd4 scenario looks scary but is not, because White can take on d4.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "358seoKegqA#131",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Next move, h3 might chase Black's knight away.",
+  "kind": "plan"
+ },
+ {
+  "id": "358seoKegqA#141",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Rxg2 with Kxg2 is a line he mentions as a reminder.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "358seoKegqA#247",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He says he has to play Kb7.",
+  "kind": "plan"
+ },
+ {
+  "id": "3XUh57mV8a8#32",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He likes throwing in h6 here, though in many cases it does not matter.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "3XUh57mV8a8#74",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Rae8 lets Black double rooks on e8 and keep control of the file.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3XUh57mV8a8#93",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "White can play f4 here as an option.",
+  "kind": "plan"
+ },
+ {
+  "id": "3XUh57mV8a8#97",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "They are just going to trade pieces here.",
+  "kind": "trade"
+ },
+ {
+  "id": "3XUh57mV8a8#113",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black will push d4 next.",
+  "kind": "plan"
+ },
+ {
+  "id": "3XUh57mV8a8#142",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bg5 is again one of many possible moves.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "3nyxVHwDCTY#19",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Knight to c6, knight to d7 and bishop to d7 are all acceptable.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "3nyxVHwDCTY#46",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "a6 is the move he picks here, to make White decide what to do with the bishop.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3nyxVHwDCTY#85",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black can still castle queenside, and if the d-file opens, the queen becomes a target.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "3nyxVHwDCTY#94",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black can grab the bishop, and he notes that d7 is protected.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3nyxVHwDCTY#237",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Before pushing d5, White should first drive the knight on b4 away with a3, since that knight may matter later.",
+  "kind": "plan"
+ },
+ {
+  "id": "3nyxVHwDCTY#269",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "If Black tries ...Qf6, White can take a rook.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "3nyxVHwDCTY#301",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Once White has castled and played Nb3, h3 chases the light-squared bishop away, and White is better.",
+  "kind": "plan"
+ },
+ {
+  "id": "3nyxVHwDCTY#364",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Qa3 looks like it prolongs the game, but it shortens it.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3nyxVHwDCTY#409",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "How c6 drops a pawn: White trades and puts a knight on e5.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "3nyxVHwDCTY#430",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "A5 grabs space and prevents b4.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3nyxVHwDCTY#435",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The e5 move created the positional threat of cxd5.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "AtNlFBWBWPw#8",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Fianchettoing the bishop means putting it on the longest diagonal of the board.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "AtNlFBWBWPw#42",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Otherwise one bishop takes the other, and the queen takes the place of White's bishop as an attacker.",
+  "kind": "trade"
+ },
+ {
+  "id": "AtNlFBWBWPw#50",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Ne2 develops the knight, though it is not the optimal square because it blocks the bishop.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "AtNlFBWBWPw#58",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Taking on d5 is not a good idea, because it opens the centre.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "AtNlFBWBWPw#79",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "A 15-minute game gives both sides time to think through the consequences, unlike three-minute games.",
+  "kind": "practical"
+ },
+ {
+  "id": "AtNlFBWBWPw#86",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The e-file is open and White's king is on the e-file, which he does not like.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "AtNlFBWBWPw#88",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Castling long moves the king to safety on the queenside.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "AtNlFBWBWPw#98",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The opponent is burning clock, with about ten and a half minutes left.",
+  "kind": "practical"
+ },
+ {
+  "id": "AtNlFBWBWPw#158",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black will struggle to coordinate the remaining pieces in time to stop the coming assault.",
+  "kind": "weakness"
+ },
+ {
+  "id": "AtNlFBWBWPw#159",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black's long time on the clock is a sign that he is struggling.",
+  "kind": "practical"
+ },
+ {
+  "id": "AtNlFBWBWPw#212",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "A rook trade is welcome; otherwise the rook must move back, which gives White time for the attack.",
+  "kind": "trade"
+ },
+ {
+  "id": "AtNlFBWBWPw#267",
+  "round": "r4",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The essentials are to create the passed pawn, then use the king and knight to support it.",
+  "kind": "endgame-technique"
+ },
+ {
+  "id": "Dj_hLEdDpAg#1",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Notes the opponent is rated 1824 and the game is 15+10.",
+  "kind": "practical"
+ },
+ {
+  "id": "Dj_hLEdDpAg#20",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bg4 would pin the knight and put pressure on a pawn.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "Dj_hLEdDpAg#41",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Asks himself what about cxd4 in reply.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#68",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Anticipates White's h3 and says the bishop move should follow.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#77",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Castling kingside is also fine.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "Dj_hLEdDpAg#93",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bishop a3 is still an option to consider.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#153",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Notes the knight has moved away from f1.",
+  "kind": "move-only"
+ },
+ {
+  "id": "Dj_hLEdDpAg#154",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Notes that the king and queen are now aligned on the first rank.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "Dj_hLEdDpAg#205",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says you trade queens.",
+  "kind": "trade"
+ },
+ {
+  "id": "Dj_hLEdDpAg#214",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Expects trades to follow.",
+  "kind": "trade"
+ },
+ {
+  "id": "Dj_hLEdDpAg#296",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Playing a4 instead of b3, with the idea of a6 and a5, is an interesting question.",
+  "kind": "plan"
+ },
+ {
+  "id": "HvrXmUORIcQ#11",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The ideal recovery is to castle by hand rather than by the normal move.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "HvrXmUORIcQ#131",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "A rook idea on h8 with a check looks dangerous, but Kf8 answers it, so it fails.",
+  "kind": "tactic-missed"
+ },
+ {
+  "id": "HvrXmUORIcQ#140",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He notes the opponent might run out of time.",
+  "kind": "practical"
+ },
+ {
+  "id": "INCkZzSMk98#142",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Conversion will take a while, so he has to play fast.",
+  "kind": "practical"
+ },
+ {
+  "id": "INCkZzSMk98#152",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "White has to decide what to do here, and quickly.",
+  "kind": "practical"
+ },
+ {
+  "id": "INCkZzSMk98#153",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He wants to keep some time on the clock.",
+  "kind": "practical"
+ },
+ {
+  "id": "INCkZzSMk98#154",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He asks what White should play here, on the clock.",
+  "kind": "practical"
+ },
+ {
+  "id": "INCkZzSMk98#221",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "After Nc3, Black has a small tactic that is annoying, but White keeps the pawn edge.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "INCkZzSMk98#231",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "F4 is covered and D2 is a terrible square for the bishop, so E3 is passive and risks Ng4.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "INCkZzSMk98#234",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Giving away the dark-squared bishop gives Black uncontested control of the dark squares.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "INCkZzSMk98#265",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He points out the standoff between the queens.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "J4WzTSR3hmo#31",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He stresses how important it is to castle early.",
+  "kind": "principle"
+ },
+ {
+  "id": "J4WzTSR3hmo#35",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "A king kept in the centre is hard to hit, so if it escapes to the kingside the attack becomes much harder to set up.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "J4WzTSR3hmo#41",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black's b6 creates holes all over the queenside, so the light bishop is worth keeping.",
+  "kind": "weakness"
+ },
+ {
+  "id": "J4WzTSR3hmo#48",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "A loose piece next to an exposed king invites a double attack or a fork.",
+  "kind": "principle"
+ },
+ {
+  "id": "J4WzTSR3hmo#62",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "A square attacked twice and defended once is a clear target.",
+  "kind": "principle"
+ },
+ {
+  "id": "J4WzTSR3hmo#115",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "A queen is by far the fastest piece with which to deliver checkmate.",
+  "kind": "principle"
+ },
+ {
+  "id": "J4WzTSR3hmo#116",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Rooks can deliver mate too, but he prefers the queen's speed.",
+  "kind": "principle"
+ },
+ {
+  "id": "J4WzTSR3hmo#117",
+  "round": "r5",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Mating with the queen is even faster than mating with the rooks.",
+  "kind": "principle"
+ },
+ {
+  "id": "KAH-POAsnyE#29",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says a king on the d-file does not mean Black gets checkmated.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "KAH-POAsnyE#31",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Predicts White may like taking with check.",
+  "kind": "practical"
+ },
+ {
+  "id": "KAH-POAsnyE#35",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says White missed that Black can move the knight and answer the check at once.",
+  "kind": "tactic-missed"
+ },
+ {
+  "id": "KAH-POAsnyE#43",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "When up material, look for a clear path to simplification.",
+  "kind": "principle"
+ },
+ {
+  "id": "KAH-POAsnyE#44",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "When up material, you should go forward and trade.",
+  "kind": "principle"
+ },
+ {
+  "id": "KAH-POAsnyE#45",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says the king takes on d7 next.",
+  "kind": "plan"
+ },
+ {
+  "id": "KAH-POAsnyE#78",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says the next move is g3.",
+  "kind": "plan"
+ },
+ {
+  "id": "KAH-POAsnyE#106",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says Bc5 keeps White from castling short, because it covers g1.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "KAH-POAsnyE#108",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says with White's f-pawn gone, Black's bishop can come out to c5.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "KAH-POAsnyE#147",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says this is good practice for deciding which side to castle on.",
+  "kind": "practical"
+ },
+ {
+  "id": "KAH-POAsnyE#149",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says castling long takes one move more, but that is not the real argument.",
+  "kind": "principle"
+ },
+ {
+  "id": "KAH-POAsnyE#157",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says Be3 attacks the knight, and the d-file becomes the main line of attack.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "KAH-POAsnyE#164",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says before a discovered check, look at every possible discovered check.",
+  "kind": "habit"
+ },
+ {
+  "id": "KwbAHRLJ1RY#66",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Beginners often feel tempted to trade pieces whenever they can.",
+  "kind": "practical"
+ },
+ {
+  "id": "KwbAHRLJ1RY#90",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "An x-ray can lead to a discovered check in many cases.",
+  "kind": "principle"
+ },
+ {
+  "id": "KwbAHRLJ1RY#193",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "If the rook goes to b2, it stands in the way of the pawn once that pawn advances to b3.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "KwbAHRLJ1RY#194",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black needs tactics to move the rook out of the pawn's way.",
+  "kind": "plan"
+ },
+ {
+  "id": "KwbAHRLJ1RY#195",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Rook to b2 is no good, because the pawn would be blocked again on b3.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "KwbAHRLJ1RY#196",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black needs a tactic to get the rook off the b-file so the pawn can run.",
+  "kind": "plan"
+ },
+ {
+  "id": "KwbAHRLJ1RY#214",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "If White plays Nxe5, Black's queen on d4 forks the pieces.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "KwbAHRLJ1RY#219",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black's Bd6 is the old-school move that defends the e5 pawn.",
+  "kind": "plan"
+ },
+ {
+  "id": "KwbAHRLJ1RY#227",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Taking on b4 led to equality, and Rb7 would have been the more patient move.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "Lkxw7bVvnHs#4",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The Smith-Morra is the original line for players who want something very tactical.",
+  "kind": "practical"
+ },
+ {
+  "id": "Lkxw7bVvnHs#19",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "With the king safe, you can focus on attacking, since a king in the centre stays on your mind.",
+  "kind": "principle"
+ },
+ {
+  "id": "Lkxw7bVvnHs#62",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black should have started with Nc6 instead of Nf6.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "Lkxw7bVvnHs#76",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "After Bf5 and g4, two pieces are hanging.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "Lkxw7bVvnHs#95",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "e6 is played now, so the bishop on f5 sits outside the pawn chain.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "Lkxw7bVvnHs#122",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black has ruined White's pawn structure.",
+  "kind": "weakness"
+ },
+ {
+  "id": "MMELgpZ4CeQ#39",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "After Bxh3 Qxh3 and Ng5, the queen is nearly trapped with only h6 open.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "MMELgpZ4CeQ#51",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The Gleck is not an opening for a long middlegame; quick miniatures come when Black does not react well.",
+  "kind": "practical"
+ },
+ {
+  "id": "MMELgpZ4CeQ#56",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "After dxe5 Bxe5, White does not stop there and next castles.",
+  "kind": "plan"
+ },
+ {
+  "id": "MMELgpZ4CeQ#137",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black has not castled kingside.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "MMELgpZ4CeQ#157",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "No deep calculation is needed here; development decides it, and Black has almost nothing developed.",
+  "kind": "principle"
+ },
+ {
+  "id": "MMELgpZ4CeQ#164",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bishop to d3 and bishop to g6 are possible maneuvers.",
+  "kind": "plan"
+ },
+ {
+  "id": "MMELgpZ4CeQ#167",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The simplest method is a knight to e4 or to b5, though not immediately.",
+  "kind": "plan"
+ },
+ {
+  "id": "MMELgpZ4CeQ#179",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The knight sacrifice on g5 looks tempting, but it is not as convincing as it seems.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "MMELgpZ4CeQ#222",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "White would simply retreat the bishop to e3.",
+  "kind": "plan"
+ },
+ {
+  "id": "MMELgpZ4CeQ#228",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "If the black knight moves away, Rg4 becomes possible.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "MMELgpZ4CeQ#229",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "After Black's f6, Nf3 develops patiently.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "MMELgpZ4CeQ#256",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Nxg5 is not convincing, since Black just blocks the check with the bishop.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "MMELgpZ4CeQ#258",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bd3 is a developing move, played patiently.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "MMELgpZ4CeQ#278",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bring your pieces into the center, especially when the opponent's king is there.",
+  "kind": "principle"
+ },
+ {
+  "id": "Nd2NeAbF3k8#26",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "At this stage you simply have to know what to do.",
+  "kind": "principle"
+ },
+ {
+  "id": "Nd2NeAbF3k8#78",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "After Bxb6 cxb6 and d6, the bishop is almost trapped.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "Nd2NeAbF3k8#81",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Playing d5 before trading is what the streamer is doing.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "Nd2NeAbF3k8#95",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "If dxc4, Bc4 leaves Black no compensation.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "Nd2NeAbF3k8#121",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Do not overthink low-level decisions; spend no more than 10-15 seconds on them.",
+  "kind": "habit"
+ },
+ {
+  "id": "Nd2NeAbF3k8#124",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Such a choice is not worth the extra time in a rapid game.",
+  "kind": "practical"
+ },
+ {
+  "id": "Nd2NeAbF3k8#139",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Both recaptures are obviously winning; neither is winning while the other is not.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "Nd2NeAbF3k8#152",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Meekly trading the knights is not the best option here.",
+  "kind": "trade"
+ },
+ {
+  "id": "Nd2NeAbF3k8#171",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "You have to be comfortable playing cramped positions where the opponent has a big centre.",
+  "kind": "practical"
+ },
+ {
+  "id": "Nd2NeAbF3k8#180",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Nd7 is an old move that tries to trade the knights.",
+  "kind": "practical"
+ },
+ {
+  "id": "Nd2NeAbF3k8#211",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Both sides are about to castle.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "Nd2NeAbF3k8#232",
+  "round": "r6",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "A queen check on e3 would fork the king and the e5 pawn.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "OE2pJpVVzYw#15",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The dark-squared bishop can then only reach e7, which is a serviceable square but not a great one.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "OE2pJpVVzYw#25",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Pins are good to like, but not every pin is effective.",
+  "kind": "principle"
+ },
+ {
+  "id": "OE2pJpVVzYw#30",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Chess is a gradual game; one developing move will not checkmate anybody.",
+  "kind": "principle"
+ },
+ {
+  "id": "OE2pJpVVzYw#32",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The bishop on c4 controls a lot of squares.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "OE2pJpVVzYw#54",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Taking is generally right here because it opens up the position.",
+  "kind": "principle"
+ },
+ {
+  "id": "OE2pJpVVzYw#65",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "An opened e-file can often be used to check an exposed king.",
+  "kind": "principle"
+ },
+ {
+  "id": "OE2pJpVVzYw#72",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "White should trade pieces now.",
+  "kind": "trade"
+ },
+ {
+  "id": "OE2pJpVVzYw#75",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Where the bishop goes does not really matter; it is a less essential decision.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "OE2pJpVVzYw#95",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "If Black takes f5 with the g-pawn, it ruins the pawn structure around Black's king.",
+  "kind": "weakness"
+ },
+ {
+  "id": "OE2pJpVVzYw#98",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "After an important move, ask how the position has changed and which squares are now available to your pieces.",
+  "kind": "habit"
+ },
+ {
+  "id": "OE2pJpVVzYw#102",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He has to play faster because he is short on time.",
+  "kind": "practical"
+ },
+ {
+  "id": "OE2pJpVVzYw#106",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "White could have taken the bishop instead, and that would have decided the game.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "OE2pJpVVzYw#114",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The bishop and the queen are both aimed at the h7 pawn.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "OE2pJpVVzYw#161",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "With the knight on b1 instead of c3, a bishop move before check wins back the queen.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "OMpuTbOzyoc#22",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "White does not have many choices for the f1 bishop.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "OMpuTbOzyoc#36",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "White can castle, unless Black plays first.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "OMpuTbOzyoc#64",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bf4 begins to harass the d6 pawn a little.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "OMpuTbOzyoc#85",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He has to calculate here, unlike the opponent who plays instantly.",
+  "kind": "practical"
+ },
+ {
+  "id": "OMpuTbOzyoc#109",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "White forces Black to take with the bishop or the queen.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "OMpuTbOzyoc#141",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The opponent finds a queen move.",
+  "kind": "move-only"
+ },
+ {
+  "id": "OMpuTbOzyoc#239",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Moving queenside pawns like this can backfire in a very big way, unless you have a very compelling reason.",
+  "kind": "principle"
+ },
+ {
+  "id": "OMpuTbOzyoc#246",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black can play e6 and give up the pawn, or a5 first to defend it, though that is iffy.",
+  "kind": "plan"
+ },
+ {
+  "id": "OMpuTbOzyoc#250",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Passive moves like these are weakening moves.",
+  "kind": "weakness"
+ },
+ {
+  "id": "OMpuTbOzyoc#265",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The bishop is a crucial defender here.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "QJ3YfBMrVls#1",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "He raises the Fried Liver as an option for White here.",
+  "kind": "opening-name"
+ },
+ {
+  "id": "QJ3YfBMrVls#40",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The knights defend the central pawns now, and can attack once the kingside opens.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "QJ3YfBMrVls#64",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "The idea of Bg4 is to pin the knight on f3.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "QJ3YfBMrVls#65",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Says the knight on f3 is the problem for this idea.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "QJ3YfBMrVls#66",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black had to take the knight to be able to recapture the pawn.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "QJ3YfBMrVls#76",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black's queen obstructs the development of Black's bishop; Black is in bad shape.",
+  "kind": "weakness"
+ },
+ {
+  "id": "QJ3YfBMrVls#105",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "h6 would stop the bishop reaching g5, but he says the bishop's development matters more.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "QJ3YfBMrVls#115",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Remove the last defender around the king, which is the bishop.",
+  "kind": "plan"
+ },
+ {
+  "id": "QVw89_6fh2Y#31",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Qa5 prepares the standard Ne4 idea while Black plays on the queenside.",
+  "kind": "plan"
+ },
+ {
+  "id": "QVw89_6fh2Y#51",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black's knight is hanging, and that must not be forgotten.",
+  "kind": "weakness"
+ },
+ {
+  "id": "QVw89_6fh2Y#61",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Nxa2 also hits the rook.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "QVw89_6fh2Y#113",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "White cannot move the e5 pawn, because the bishop would fall.",
+  "kind": "weakness"
+ },
+ {
+  "id": "QVw89_6fh2Y#147",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "After d5, cxd5 wins a piece, because the knight move is no longer check.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "QVw89_6fh2Y#183",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Bxf7 is a sacrifice, which he calls a sack.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "QVw89_6fh2Y#188",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "This sets up another trade.",
+  "kind": "trade"
+ },
+ {
+  "id": "QVw89_6fh2Y#208",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Ne3 places the knights nicely.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "QVw89_6fh2Y#231",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Black has a wide choice of defensive options here.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "QVw89_6fh2Y#234",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Do not fear a sacrifice in every position.",
+  "kind": "habit"
+ },
+ {
+  "id": "QVw89_6fh2Y#240",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "c4 controls the centre.",
+  "kind": "principle"
+ },
+ {
+  "id": "QVw89_6fh2Y#257",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "Do not be afraid of one-move threats.",
+  "kind": "habit"
+ },
+ {
+  "id": "QVw89_6fh2Y#259",
+  "round": "r7",
+  "status": "OPEN (built: fires but the composer does not say it)",
+  "idea": "One-move threats are not inherently dangerous.",
+  "kind": "principle"
+ }
+]

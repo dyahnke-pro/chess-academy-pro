@@ -1,0 +1,331 @@
+[
+ {
+  "id": "1671V8LrEwk#86",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "Speedrun premise: play traditional, old-school openings",
+  "kind": "practical"
+ },
+ {
+  "id": "26ZXZEiudhA#145",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "Not ...g5: too many kingside weaknesses",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "26ZXZEiudhA#4",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "Black intends ...Bg4 to pin the f3 knight and add pressure on d4",
+  "kind": "threat-made"
+ },
+ {
+  "id": "2Mys0GRUgM4#116",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "Played properly, White adds Kb1, then attacks with h4, g4 and Bh6",
+  "kind": "plan"
+ },
+ {
+  "id": "2Mys0GRUgM4#61",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "\u2026Bg5+ could cut the king off from the rook, making \u2026Rd8 a pin",
+  "kind": "tactic-missed"
+ },
+ {
+  "id": "2Mys0GRUgM4#7",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "Treat it like a normal King's Indian, not as a special case",
+  "kind": "plan"
+ },
+ {
+  "id": "2Mys0GRUgM4#88",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "Take on g6, opening the king; then Qf5 or checks on f7/h7",
+  "kind": "plan"
+ },
+ {
+  "id": "475QvJRimkI#112",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "A very complicated position: worth a long think",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "475QvJRimkI#118",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "Making the opponent burn clock is good; both clocks low by move 18",
+  "kind": "practical"
+ },
+ {
+  "id": "475QvJRimkI#143",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "After ...Qb6 there is time to activate the bishop or play b4",
+  "kind": "plan"
+ },
+ {
+  "id": "475QvJRimkI#191",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "After ...Re7, ...h5 might limit losses but is ugly",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "475QvJRimkI#200",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "Black's dream: ...g5, ...h5, ...h4",
+  "kind": "plan"
+ },
+ {
+  "id": "475QvJRimkI#61",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "Qg3 prevents ...exd4 because Nxd6+ wins the bishop",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "6si_sctYAS0#116",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "With Bd7, queen and rook connect so axb5 no longer wins the rook",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "6si_sctYAS0#130",
+  "round": "r1",
+  "status": "OPEN (built: says only part)",
+  "idea": "Black might try Nd8 to hold e6; then c3 and Nbd2",
+  "kind": "plan"
+ },
+ {
+  "id": "8O4UG9NtUoM#106",
+  "round": "r2",
+  "status": "OPEN (built: says only part)",
+  "idea": "Restoring material balance is not the goal when you are winning.",
+  "kind": "principle"
+ },
+ {
+  "id": "8O4UG9NtUoM#147",
+  "round": "r2",
+  "status": "OPEN (built: says only part)",
+  "idea": "Qxa8 is a desperado sacrifice: if Black takes, White takes the queen.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "8O4UG9NtUoM#33",
+  "round": "r2",
+  "status": "OPEN (built: says only part)",
+  "idea": "Many people struggle in positions like this, even when a pawn up with a great position.",
+  "kind": "practical"
+ },
+ {
+  "id": "91lZ8sfu-XU#74",
+  "round": "r2",
+  "status": "OPEN (built: says only part)",
+  "idea": "He is not worried about a trade, though it would open the c-file.",
+  "kind": "trade"
+ },
+ {
+  "id": "D7sbbap9lIc#122",
+  "round": "r2",
+  "status": "OPEN (built: says only part)",
+  "idea": "Once the win is in sight, you stop worrying about a few pawns and go straight for the win.",
+  "kind": "principle"
+ },
+ {
+  "id": "D7sbbap9lIc#134",
+  "round": "r2",
+  "status": "OPEN (built: says only part)",
+  "idea": "Pushing the pawn to make a second queen is useful, but he must not forget the queen already on the board.",
+  "kind": "endgame-technique"
+ },
+ {
+  "id": "D7sbbap9lIc#158",
+  "round": "r2",
+  "status": "OPEN (built: says only part)",
+  "idea": "He kept to the overall plan of the position rather than play the sharper Bd3.",
+  "kind": "plan"
+ },
+ {
+  "id": "DqBi8Zt412s#158",
+  "round": "r2",
+  "status": "OPEN (built: says only part)",
+  "idea": "The better you get, the more you must break principles for concrete play.",
+  "kind": "principle"
+ },
+ {
+  "id": "DqBi8Zt412s#180",
+  "round": "r2",
+  "status": "OPEN (built: says only part)",
+  "idea": "Keep nothing on the e-file except a rook.",
+  "kind": "principle"
+ },
+ {
+  "id": "-FRuDd_oXz4#361",
+  "round": "r3",
+  "status": "OPEN (built: says only part)",
+  "idea": "It is not about the space advantage; it is about who has the easier plan.",
+  "kind": "principle"
+ },
+ {
+  "id": "-Y5bZoD6TM0#2",
+  "round": "r3",
+  "status": "OPEN (built: says only part)",
+  "idea": "Says Bb5+ is the Moscow variation, which chess.com labels the Canal Attack.",
+  "kind": "opening-name"
+ },
+ {
+  "id": "0ipLPOAN_m8#161",
+  "round": "r3",
+  "status": "OPEN (built: says only part)",
+  "idea": "Says the point of b5 is to open the queenside, not only to start a pawn storm, and the pieces can attack as well.",
+  "kind": "plan"
+ },
+ {
+  "id": "0ipLPOAN_m8#33",
+  "round": "r3",
+  "status": "OPEN (built: says only part)",
+  "idea": "Says recapturing with the knight shows flexibility.",
+  "kind": "principle"
+ },
+ {
+  "id": "0ipLPOAN_m8#423",
+  "round": "r3",
+  "status": "OPEN (built: says only part)",
+  "idea": "Calls this a small theme that keeps coming up.",
+  "kind": "habit"
+ },
+ {
+  "id": "25w0mYsx_Lk#110",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "Complete the rook lift to g3.",
+  "kind": "plan"
+ },
+ {
+  "id": "25w0mYsx_Lk#155",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "Queen to g7 displaces the king and wins, because the king is the worst blockader.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "25w0mYsx_Lk#65",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "Re1 harmoniously positions the rook, and it is oriented toward the future, though it may not come in handy.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "358seoKegqA#123",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "He does not find Black's Nd4 scary.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "358seoKegqA#136",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "Queen to d2 is White's idea.",
+  "kind": "plan"
+ },
+ {
+  "id": "358seoKegqA#137",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "He hopes to lure Black into Bxe4, Rxe4, Rxf2, then Queen back to e1 leaves Black facing twin threats.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "358seoKegqA#179",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "He is surprised his opponent avoided a queen trade, and the game is pretty easy to control for White.",
+  "kind": "trade"
+ },
+ {
+  "id": "358seoKegqA#195",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "Opponents who fall for pushing a pawn often leave the king exposed or allow a queen trade, and White would gain from a queen trade even at the cost of a pawn.",
+  "kind": "trade"
+ },
+ {
+  "id": "358seoKegqA#287",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "The semi-open f-file is the second factor behind the misjudgment.",
+  "kind": "weakness"
+ },
+ {
+  "id": "358seoKegqA#309",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "The knight heading for f3 is very strong, since it removes the only king-side defender.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "358seoKegqA#321",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "He forgot that the rook can move onto a defended square.",
+  "kind": "tactic-missed"
+ },
+ {
+  "id": "358seoKegqA#70",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "White should not allow Black to establish an outpost on d4.",
+  "kind": "plan"
+ },
+ {
+  "id": "3XUh57mV8a8#106",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "Now Black goes with the c5 plan.",
+  "kind": "plan"
+ },
+ {
+  "id": "3XUh57mV8a8#179",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "He says White should probably play Bxg4 here.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3XUh57mV8a8#188",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "b3 is possible for White, but the king march still wins.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3XUh57mV8a8#82",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "Black makes improving moves while the opponent is busy trading rooks.",
+  "kind": "practical"
+ },
+ {
+  "id": "3nyxVHwDCTY#204",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "The top-tier replies to c3 are d5 and Nf6, with e6 also popular for players of the French.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "3nyxVHwDCTY#252",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "The real prize is on d6 and f6, and White should keep the eyes focused there.",
+  "kind": "plan"
+ }
+]
