@@ -15,7 +15,7 @@ for (const r of rows) {
   // The boards to try: the gold move, and the game move(s) the row's read
   // board belongs to (played from it, or onto it).
   const vid = r.id.split('#')[0];
-  const boards = [{ fen: r.fen, san: r.san }, ...(r.readFen ? gameMovesAround(vid, r.readFen) : [])];
+  const boards = [{ fen: r.fen, san: r.san }, ...(r.readFen ? [{ fen: r.readFen, san: r.san }, ...gameMovesAround(vid, r.readFen)] : [])];
   const c = norm(r.claim);
   const hit = (f: ThoughtFact): boolean => f.computer === r.computer && norm(f.text).includes(c);
   let best: { fired: string[]; kept: string[]; hs: Array<{ why: string; text: string }>; own?: ThoughtFact; spoken: ThoughtFact[]; board: { fen: string; san: string } } | null = null;
@@ -23,12 +23,14 @@ for (const r of rows) {
   for (const b of boards) {
     const spoken = { live: [] as ThoughtFact[], review: [] as ThoughtFact[] };
     const held = { live: [] as Array<{ fact: ThoughtFact; why: string }>, review: [] as Array<{ fact: ThoughtFact; why: string }> };
-    const fs = factsOn(b.fen, b.san, r.student ?? 'w', { video: vid, spoken, held, history: r.history ?? null });
+    let fs: ThoughtFact[] = [];
+    try { fs = factsOn(b.fen, b.san, r.student ?? 'w', { video: vid, spoken, held, history: r.history ?? null }); } catch { continue; }
     const cand = { fired: [...new Set((fs as ThoughtFact[]).filter(hit).map((f) => f.text))], kept: [...new Set(spoken.review.filter(hit).map((f) => f.text))], hs: held.review.filter((h) => hit(h.fact)).map((h) => ({ why: h.why, text: h.fact.text })), own: (fs as ThoughtFact[]).find(hit), spoken: spoken.review, board: b };
     if (!best || score(cand) > score(best)) best = cand;
     if (score(best) === 3) break;
   }
-  const { fired, kept, hs, own } = best!;
+  if (!best) { appendFileSync(out, JSON.stringify({ key, id: r.id, computer: r.computer, fired: [], kept: [], held: [], step: null, idea: null, claims: null, leaders: [], board: null }) + '\n'); console.log(key, 'NOT-FIRED'); continue; }
+  const { fired, kept, hs, own } = best;
   const leaders = own ? best!.spoken.filter((p) => p.step === own.step).map((p) => `${p.computer}: ${p.text.slice(0, 140)}`) : [];
   appendFileSync(out, JSON.stringify({ key, id: r.id, computer: r.computer, fired: [...new Set(fired)], kept: [...new Set(kept)], held: hs, step: own?.step ?? null, idea: own?.idea ?? null, claims: own?.claims ?? null, leaders, board: best!.board }) + '\n');
   console.log(key, kept.length ? 'KEPT' : hs.map((h) => h.why).join(',') || (fired.length ? 'fired-not-in-review' : 'NOT-FIRED'));
