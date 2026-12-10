@@ -1,1 +1,1 @@
-01:51 else: 1671#77 SAID (start board e4 main road). scanning 475Q game for the idea-less fact that crashes its walk; r2-r7 probes queued
+01:56 else: -FRuDd#299 SAID in Review ('…Be2+ gives up their bishop on e2 with check … win a queen for a bishop' + choiceWeight 'clear win'); 1671#77 SAID; running r4 r5 r7 r2 probes
