@@ -1732,5 +1732,104 @@
   "computer": "readCriticalMoment",
   "claim": "only Ne4 keeps the edge",
   "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#118",
+  "round": "r5",
+  "idea": "White has a choice here between Knight G5 and taking the pawn on c7.",
+  "fen": "5rk1/ppp2ppp/5r1q/8/3P4/2P3Q1/PP3PB1/R3R1K1 w - - 0 28",
+  "san": "Qxc7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "The engine still rates Qxc7 fine: you get enough for it.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#122",
+  "round": "r5",
+  "idea": "White can take on b7.",
+  "fen": "5rk1/ppQ2ppp/5r2/8/3P4/2P5/PP1q1PB1/R3R1K1 w - - 1 29",
+  "san": "Rf1",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Rg6 Qxb7 wins their pawn on b7 for you.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#125",
+  "round": "r5",
+  "idea": "Rook to b1 and then Rook takes b7 makes sense.",
+  "fen": "5rk1/ppQ2ppp/5r2/8/3P4/2P5/q4PB1/1R3RK1 w - - 0 31",
+  "san": "Rxb7",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Rxb7 is not the engine's first choice, but it is the simplest: the capture keeps the game won.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#127",
+  "round": "r5",
+  "idea": "Black's queen to d5 is a move he is watching.",
+  "fen": "5rk1/pRQ2ppp/6r1/8/3P4/2P5/q4PB1/5RK1 w - - 1 32",
+  "san": "d5",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "d5 drops your pawn: …Qxd5 takes it.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#140",
+  "round": "r5",
+  "idea": "The rook on g6 is unbelievably annoying.",
+  "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/q4PB1/5RK1 b - - 0 32",
+  "san": "Qe2",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Their rook on g6 pins your bishop on g2 to the king on g1",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#148",
+  "round": "r5",
+  "idea": "Black will likely put a rook on c8, and White will chase it.",
+  "fen": "5rk1/p4pp1/7p/2P5/8/6Q1/1q3PB1/2R3K1 w - - 1 38",
+  "san": "Qc3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "your plan in the best line: c7 pushes the passed pawn, then after …Rc8, Bh3 hits their rook on c8.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#160",
+  "round": "r5",
+  "idea": "Bishop to h3 is the way to do it.",
+  "fen": "5rk1/p4pp1/1qP4p/8/8/6Q1/5PB1/2R3K1 w - - 3 41",
+  "san": "c7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After c7 …Rc8: your plan in the best line: Bh3 hits their rook on c8, then after …Rxc7, Qxc7 takes their rook on c7.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#161",
+  "round": "r5",
+  "idea": "He expects Black to put a rook on c8, and is pretty sure of it.",
+  "fen": "5rk1/p4pp1/1qP4p/8/8/6Q1/5PB1/2R3K1 w - - 3 41",
+  "san": "c7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After c7 …Rc8: your plan in the best line: Bh3 hits their rook on c8, then after …Rxc7, Qxc7 takes their rook on c7.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#163",
+  "round": "r5",
+  "idea": "Bishop to h3 is still the plan.",
+  "fen": "5rk1/p4pp1/1qP4p/8/8/6Q1/5PB1/2R3K1 w - - 3 41",
+  "san": "c7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After c7 …Rc8: your plan in the best line: Bh3 hits their rook on c8, then after …Rxc7, Qxc7 takes their rook on c7.",
+  "video": "INCkZzSMk98"
  }
 ]
