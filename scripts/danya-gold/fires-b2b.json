@@ -2453,5 +2453,60 @@
   "computer": "tryLines",
   "claim": "…f5 Rxe6 …Nxd4 Re3 …Qxh4 wins their pawn on h4 for you.",
   "video": "Lkxw7bVvnHs"
+ },
+ {
+  "id": "Lkxw7bVvnHs#155",
+  "round": "r6",
+  "idea": "After f4, Rg4 is a bit iffy, because it attacks the queen.",
+  "fen": "3r1r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 w - - 2 18",
+  "san": "Rg4",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "Rg4 makes it worse: f4 would have held out longer.",
+  "video": "Lkxw7bVvnHs"
+ },
+ {
+  "id": "MMELgpZ4CeQ#29",
+  "round": "r6",
+  "idea": "The next move, Nd5, is automatic.",
+  "fen": "r3k2r/pppq1p1p/2np1p2/2b1p3/4P3/2NP1NPb/PPP2PBP/R2Q1RK1 w kq - 0 10",
+  "san": "Nd5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "your plan in the best line: Nd5 gets more active and centralises on d5",
+  "video": "MMELgpZ4CeQ"
+ },
+ {
+  "id": "MMELgpZ4CeQ#36",
+  "round": "r6",
+  "idea": "White must decide between finding a forced win or winning material, or dropping the knight back to d5 to stabilise.",
+  "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+  "san": "Nd5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Nd5 is about as good as Bxh3, and you stay clearly better.",
+  "video": "MMELgpZ4CeQ"
+ },
+ {
+  "id": "MMELgpZ4CeQ#54",
+  "round": "r6",
+  "idea": "After Nxe5, the center fork trick works perfectly here.",
+  "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1N3/4P3/2N3P1/PPPP1PBP/R1BQK2R b KQ - 0 6",
+  "san": "Nxe5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If …Nxe5, d4 hits their units on c5 and e5 at once.",
+  "video": "MMELgpZ4CeQ"
+ },
+ {
+  "id": "MMELgpZ4CeQ#60",
+  "round": "r6",
+  "idea": "Ne2 threatens f4, and Black has no good way to defend against it.",
+  "fen": "r1bq1rk1/ppp2ppp/3p1n2/4b3/4P3/6P1/PPP1NPBP/R1BQ1RK1 b - - 1 10",
+  "san": "Nd7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If …Nd7, f4 strikes in the centre and hits their bishop on e5.",
+  "video": "MMELgpZ4CeQ"
  }
 ]
