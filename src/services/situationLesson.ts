@@ -92,7 +92,7 @@ export type SituationLesson =
   | { id: 'backward-blockade'; owner: Color; pawn: Square; blocker: PieceAt; attackers: PieceAt[]; defenders: PieceAt[] }
   // ── games 16–20 (gaps-r4-lessons, Builder A, 2026-12-09) ──
   /** Pieces still on their starting squares: the opening's plan (finish development), a lead in development, a whole wing at home with a centre file open, or an idle piece in an ending. */
-  | { id: 'idle-pieces'; owner: Color; stage: 'opening' | 'middlegame' | 'endgame'; idle: PieceAt[]; theirIdle: number; wing: 'queenside' | 'kingside' | null; openFile: string | null }
+  | { id: 'idle-pieces'; owner: Color; stage: 'opening' | 'middlegame' | 'endgame'; idle: PieceAt[]; theirIdle: number; wing: 'queenside' | 'kingside' | null; openFile: string | null; kingAway?: Square | null }
   /** A king standing on the square in front of an enemy passed pawn, with heavy pieces still on: the worst blockader. */
   | { id: 'king-blockade'; owner: Color; king: Square; pawn: Square }
   /** The side to move faces a king stripped of its pawn cover and has captures: tactics first, captures first. */
@@ -936,7 +936,11 @@ function idlePiecesLessons(fenBefore: string, c: Chess): SituationLesson[] {
   const wing = mine.length >= 3 ? (qs ? 'queenside' : ks ? 'kingside' : null) : null;
   const allPawns = pieces(c, 'w').concat(pieces(c, 'b')).filter((p) => p.piece === 'p');
   const openFile = (['e', 'd'] as const).find((f) => !allPawns.some((p) => p.square[0] === f)) ?? null;
-  out.push({ id: 'idle-pieces', owner, stage: 'middlegame', idle: mine, theirIdle: idle[other(owner)].length, wing, openFile: openFile ? `${openFile}-file` : null });
+  // THE KING ON THE OTHER WING: idle pieces on one wing, the king castled on
+  // the other, so none of them helps defend it (Danya gold r6, Lkxw #133).
+  const king = pieces(c, owner).find((p) => p.piece === 'k');
+  const kingAway = king && wing && ((wing === 'queenside' && fileOf(king.square) >= 5) || (wing === 'kingside' && fileOf(king.square) <= 2)) ? king.square : null;
+  out.push({ id: 'idle-pieces', owner, stage: 'middlegame', idle: mine, theirIdle: idle[other(owner)].length, wing, openFile: openFile ? `${openFile}-file` : null, kingAway });
   return out;
 }
 

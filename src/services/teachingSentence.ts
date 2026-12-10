@@ -5668,7 +5668,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         : '';
       return rotateStem([
         `${subjAre(l.leader)} ${l.lead} up: convert by trading pieces or by attack. Every trade of ${pieces} brings the win closer and takes the risk out.${extra}${slip}`,
-        `${l.lead[0].toUpperCase()}${l.lead.slice(1)} ahead, ${poss(l.leader)} way to win is to convert by trading pieces or by attack, not by grabbing more: ${pieces} are the pieces to trade off.${extra}${slip}`,
+        `${l.lead[0].toUpperCase()}${l.lead.slice(1)} ahead, ${poss(l.leader)} way to win is to convert by trading pieces or by attack, not by grabbing more: ${pieces} ${l.theirPieces.length === 1 ? 'is the piece' : 'are the pieces'} to trade off.${extra}${slip}`,
         `With ${l.lead} more, ${poss(l.leader)} way to win is to convert by trading pieces or by attack. Trading ${pieces} is easier than taking new risks.${extra}${slip}`,
       ], k);
     }
@@ -6000,9 +6000,17 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const lead = l.theirIdle + 2 <= l.idle.length;
       const leadBit = lead ? (l.owner === student ? ' They have a lead in development.' : ' You have a lead in development.') : '';
       const wingBit = l.wing && l.openFile ? ` With the whole ${l.wing} still undeveloped, the open ${l.openFile} is hard for ${l.owner === student ? 'you' : 'them'} to hold.` : '';
+      const kingBit = l.kingAway ? ` None of them helps ${poss(l.owner)} king on ${l.kingAway}, so the ${l.wing === 'queenside' ? 'kingside' : 'queenside'} has to hold without them and comes under pressure.` : '';
+      // THEIR idle pieces are their problem: they have to find a way out for
+      // them (Danya gold r4, AtNl #115), never "bring them into the game" said
+      // to the student about the other side's pieces.
+      if (l.owner !== student) return rotateStem([
+        `${List} ${one ? 'is' : 'are'} still on ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}, doing nothing: they have to find a way to get ${one ? 'it' : 'them'} out, and every move spent on that is one you can use.${leadBit}${wingBit}${kingBit}`,
+        `They still have to find a way out for ${list}: ${one ? 'it has' : 'they have'} not left ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}.${leadBit}${wingBit}${kingBit}`,
+      ], k);
       return rotateStem([
-        `${List} ${one ? 'is' : 'are'} still on ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}, doing nothing: bring the idle pieces into the game.${leadBit}${wingBit}`,
-        `Bring the idle pieces into the game: ${list} ${one ? 'has' : 'have'} not left ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}.${leadBit}${wingBit}`,
+        `${List} ${one ? 'is' : 'are'} still on ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}, doing nothing: bring the idle pieces into the game.${leadBit}${wingBit}${kingBit}`,
+        `Bring the idle pieces into the game: ${list} ${one ? 'has' : 'have'} not left ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}.${leadBit}${wingBit}${kingBit}`,
       ], k);
     }
     case 'king-blockade': {
