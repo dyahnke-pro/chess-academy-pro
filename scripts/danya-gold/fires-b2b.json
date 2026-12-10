@@ -2007,5 +2007,49 @@
   "computer": "situationLesson",
   "claim": "Their knight on b4 sits in your half with no guard, where your pawns can reach it: a3 kicks it away.",
   "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#51",
+  "round": "r5",
+  "idea": "The plan is simply to win the knight on a6 and be a full piece up.",
+  "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w kq - 1 12",
+  "san": "Qe2+",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If Qe2+ …Be7 Qxa6, you win their knight on a6.",
+  "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#79",
+  "round": "r5",
+  "idea": "Knight to d4 is more efficient: it centralises and still threatens a trip to b5.",
+  "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+  "san": "Nd4",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If Nd4 …Ng4, Ndb5 hits their units on a7 and c7 at once.",
+  "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#84",
+  "round": "r5",
+  "idea": "Rook to b1 is a necessity to guard the pawn for now, not a permanent setup.",
+  "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 w - - 4 19",
+  "san": "Rab1",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Rab1 guards your pawn on b2, which nothing guarded before.",
+  "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#90",
+  "round": "r5",
+  "idea": "Rook on c5 is a free rook: the bishop on e3 stares at it through the knight on d4.",
+  "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+  "san": "Rc5",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Your bishop on e3 lines up on their rook on c5 behind your knight on d4",
+  "video": "J4WzTSR3hmo"
  }
 ]
