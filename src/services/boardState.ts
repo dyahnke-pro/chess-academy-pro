@@ -116,6 +116,9 @@ const BESIDE_MATE: ReadonlySet<FactKind> = new Set<FactKind>([
 const ABOUT_THE_FLUX_SQUARE: ReadonlySet<FactKind> = new Set<FactKind>([
   'quality', 'praise', 'move', 'forced', 'refuted', 'deliberation', 'key-moment',
   'method', 'opp-think', 'forcing-scan', 'sac', 'sac-why', 'timing', 'trade',
+  // A comparison of moves ("Rxf5 or Bxf5 — both keep the win"): about the
+  // move chosen, true whatever the square does next (danya b3, OE2pJpVVzYw#106).
+  'contrast',
   // The priority before the move, said as a method until it had its own kind
   // (WO-STORY-MATRIX-01 P1-4): the same board answer.
   'priority',
