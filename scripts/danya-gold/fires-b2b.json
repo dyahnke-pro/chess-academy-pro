@@ -3894,5 +3894,115 @@
   "computer": "tryLines",
   "claim": "…Ne5 is the engine's own choice here, and you stay clearly better.",
   "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#56",
+  "round": "r2",
+  "idea": "If f3 falls, the whole kingside pawn structure collapses.",
+  "fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P1P1/2N1BP2/PPPQ3P/2KR1B1R b - - 0 12",
+  "san": "Ne5",
+  "student": "w",
+  "computer": "boardJudgements",
+  "claim": "Your kingside is under fire: their knight on e5, bishop on e6 and knight on f6 hit your pawns on f3 and g4.",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#59",
+  "round": "r2",
+  "idea": "Qg2 is an excellent move.",
+  "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+  "san": "Qg2",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After Qe2 …b5: In the best line, Qg2 swings your queen to the kingside, toward their king.",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#67",
+  "round": "r2",
+  "idea": "g5 is the planned move, but Black might answer it with h5.",
+  "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+  "san": "g5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "g5 is the engine's own choice here, and you stay winning.",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#75",
+  "round": "r2",
+  "idea": "After g5 he can follow up with f4.",
+  "fen": "r4rn1/ppp2ppk/3pbq1p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R w - - 5 15",
+  "san": "g5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After g5 …Qe7: your plan in the best line: f4 hits their knight on e5 and backs your pawn on g5",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#76",
+  "round": "r2",
+  "idea": "If Black takes hxg5, the bishop on e3 recaptures on g5.",
+  "fen": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+  "san": "hxg5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If …hxg5 Bxg5, taking back with …Qxg5+ drops their queen on g5 to Qxg5.",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#109",
+  "round": "r2",
+  "idea": "Activate the rook first, then try to mate down the g-file.",
+  "fen": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR3R w - - 3 24",
+  "san": "Rhg1",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Rhg1 is the engine's own choice here, and you stay winning.",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#119",
+  "round": "r2",
+  "idea": "He is looking for the next capture that also keeps the h2 pawn guarded.",
+  "fen": "6nk/ppQ2pp1/3p4/7r/8/2NP4/PP1K3P/8 w - - 1 31",
+  "san": "Qxd6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Qxd6 guards your pawn on h2, which nothing guarded before",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#127",
+  "round": "r2",
+  "idea": "Qg3 is rejected because it does not achieve much here.",
+  "fen": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+  "san": "Qg3",
+  "student": "w",
+  "computer": "planIdeas",
+  "claim": "The engine prefers Qb7, about half a pawn better.",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#130",
+  "round": "r2",
+  "idea": "Black's knight on g8 cannot move, and the queen also covers the knight on g5.",
+  "fen": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+  "san": "Qd8",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "your queen on d8 pins their knight on g8 to the king on h8",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#149",
+  "round": "r2",
+  "idea": "f3 defends the e4 pawn and sets up an x-ray on an undefended piece.",
+  "fen": "r1bqr1k1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 3 9",
+  "san": "f3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "f3 puts a pawn where it guards your pawn on e4.",
+  "video": "D7sbbap9lIc"
  }
 ]
