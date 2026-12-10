@@ -3806,5 +3806,93 @@
   "computer": "planIdeas",
   "claim": "your bishop on d6 is already aimed at h2",
   "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#146",
+  "round": "r2",
+  "idea": "White could try to organise play on the queenside with a rook move, and Qe6 frees a square for the knight.",
+  "fen": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/2PPn3/1P1QPN2/PB1N1PPP/R4RK1 b - - 0 12",
+  "san": "Qe6",
+  "student": "b",
+  "computer": "moveIntent",
+  "claim": "You play …Qe6 first, to free your knight on b8 for …Nd7",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#149",
+  "round": "r2",
+  "idea": "He thinks White is already close to being lost.",
+  "fen": "r3r1k1/pp1n1ppp/2pb3q/2Pp1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 b - - 0 15",
+  "san": "Bc7",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Bc7 is the engine's own choice here, and you stay clearly better.",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#163",
+  "round": "r2",
+  "idea": "Knight to f6, knight to g4, then the small tactic knight to g5 is simple attacking chess.",
+  "fen": "r3r1k1/pp1n1ppp/3b3q/3p1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 0 16",
+  "san": "g4",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "A good plan for you: …Ndf6 heads for g4, …Ng4 brings more force toward their king",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "D7sbbap9lIc#2",
+  "round": "r2",
+  "idea": "The streamer decided beforehand to play the Four Knights Scotch.",
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+  "san": "Nc6",
+  "student": "w",
+  "computer": "openingEquivalence",
+  "claim": "After their move, d4 would transpose into the Scotch Game.",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#38",
+  "round": "r2",
+  "idea": "Qd2 is the most flexible way to begin.",
+  "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+  "san": "Qd2",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Qd2 is about as good as Qd3, and you stay a little better.",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#47",
+  "round": "r2",
+  "idea": "f3 is almost automatic here.",
+  "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+  "san": "f3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "f3 puts a pawn where it guards your pawn on e4.",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#50",
+  "round": "r2",
+  "idea": "h4 is an improving move White could consider, but it is unnecessary now.",
+  "fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+  "san": "h4",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "h4 is a sound practical choice, though the engine prefers Rg1 by about a pawn.",
+  "video": "D7sbbap9lIc"
+ },
+ {
+  "id": "D7sbbap9lIc#54",
+  "round": "r2",
+  "idea": "Black's Ne5 is a very good move.",
+  "fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P1P1/2N1BP2/PPPQ3P/2KR1B1R b - - 0 12",
+  "san": "Ne5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Ne5 is the engine's own choice here, and you stay clearly better.",
+  "video": "D7sbbap9lIc"
  }
 ]
