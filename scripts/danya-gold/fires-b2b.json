@@ -3366,5 +3366,93 @@
   "computer": "evalWords",
   "claim": "cxd5 is clearly the best move here.",
   "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#66",
+  "round": "r7",
+  "idea": "Bishop to g4 is a great move, trading another pair of minor pieces.",
+  "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1P1BPN2/3K1PPP/3R4 b - - 0 16",
+  "san": "Bg4",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Bg4 is about as good as …a5, and you stay winning.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#68",
+  "round": "r7",
+  "idea": "Playing a5 and a4 at once creates a weak square on b5 that White's bishop could occupy.",
+  "fen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1P1BPN2/3K1PPP/3R4 b - - 0 16",
+  "san": "a5",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "Strictly, …a5 leaves a hole on b5 for their bishop on d3.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#74",
+  "round": "r7",
+  "idea": "f5 is worse than a5, because if you push the pawn to f4 you want to make sure your opponent can't do something.",
+  "fen": "r4rk1/pp1bpp1p/3p2p1/2pP4/8/1P1BPN2/3K1PPP/R7 b - - 2 17",
+  "san": "a5",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…a5 is the engine's own choice here, and you stay winning.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#77",
+  "round": "r7",
+  "idea": "a4 is easy: it creates a passed pawn and opens the b-file.",
+  "fen": "r4rk1/3bpp1p/3p2p1/pppP4/8/1P2PN2/2B1KPPP/R7 b - - 1 19",
+  "san": "a4",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…a3 pushes the passed pawn, then …Rfb8 puts a rook on the open b-file.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#80",
+  "round": "r7",
+  "idea": "Bb5 pinning the knight does not win it, but it does trade off the knight.",
+  "fen": "r4rk1/3bpp1p/3p2p1/2pP4/p7/4P3/2BNKPPP/R7 b - - 1 21",
+  "san": "Bb5+",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Bb5 hits their knight on c4, then …Bxc4 takes their knight on c4.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#95",
+  "round": "r7",
+  "idea": "Push the c-pawn if necessary.",
+  "fen": "r5k1/4pp1p/3p2p1/2pP4/2B3P1/4PK2/pr3P1P/R7 b - - 0 28",
+  "san": "Ra4",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "your queenside majority, two pawns against one, is the plan. …c4 pushes for a passed pawn.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#110",
+  "round": "r7",
+  "idea": "e5 is playable here, and it looks like a blunder but is a known idea.",
+  "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1PN1P3/PB3PPP/R2QKBNR b KQ - 1 6",
+  "san": "e5",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…e5 is the engine's own choice here, and the game stays about level.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#126",
+  "round": "r7",
+  "idea": "Black can play the Benko Gambit style.",
+  "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+  "san": "c5",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…a6 prepares …b5, which hits their pawn on c4.",
+  "video": "QVw89_6fh2Y"
  }
 ]
