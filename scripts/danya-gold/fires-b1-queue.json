@@ -1175,5 +1175,27 @@
   "claim": "(not built)",
   "status": "board-doubt",
   "why": "On the pair board 8/KP1k2p1/7p/8/R5P1/1r6/p7/8 b (Black to play) the defence he names does not hold: depth 18 scores ...Rb2 +533 for White (65.b8=Q Rxb8 66.Kxb8 g6 67.Rxa2), ...Rd3 and ...Rg3 likewise lose, and only ...Kc7 (0) or ...h5 (+0.02) keep the draw. His Rb2-Rd3-Rg2-Rg3 defence must belong to a later board the pairs do not carry."
+ },
+ {
+  "video": "3XUh57mV8a8",
+  "id": "3XUh57mV8a8#25",
+  "idea": "White is not really threatening e5 at this point.",
+  "fen": "r1bqk2r/p1pp1ppp/2p2n2/2b5/4P3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+  "san": "Bg5",
+  "student": "b",
+  "computer": "moveOrder",
+  "claim": "They get the order right: Bg5 before e5, because e5 at once would have walked into your …Qe7, and the engine rates it a little worse.",
+  "note": "Board-none queue (threat-answered): read on its pair r1bqk2r/p1pp1ppp/2p2n2/2b5/4P3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 7 / Bg5."
+ },
+ {
+  "video": "3XUh57mV8a8",
+  "id": "3XUh57mV8a8#12",
+  "idea": "White recaptures with the knight on d4.",
+  "fen": "r1bqkb1r/pppp1ppp/2n2n2/8/3pP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 5",
+  "san": "Nxd4",
+  "student": "b",
+  "computer": "moveAspects",
+  "claim": "It also wins a pawn back — if …Nxd4, Qxd4.",
+  "note": "Board-none queue (move-purpose): read on its pair r1bqkb1r/pppp1ppp/2n2n2/8/3pP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 5 / Nxd4."
  }
 ]

@@ -8,6 +8,14 @@ items = {i['id']: i for i in json.load(open(Q))}
 id_, san = sys.argv[1], sys.argv[2]
 i = items[id_]
 pair = next(p for p in i['pairs'] if p[1] == san)
+# Several pairs can share a SAN (both seats): take the one whose dump kept the claim.
+import glob
+if len(sys.argv) > 4 and sys.argv[3] not in ('excluded', 'board-doubt'):
+    for f in glob.glob('/tmp/qdump-*.jsonl'):
+        for l in open(f):
+            j = json.loads(l)
+            if j['id'] == id_ and j['san'] == san and any(sys.argv[4] in x['t'] for x in j['review']):
+                pair = [j['fen'], san]
 bench = f"data/danya-build-benchmark-{i['round']}/seats.json"
 seats = json.load(open(bench)) if os.path.exists(bench) else {}
 row = {'video': id_.split('#')[0], 'id': id_, 'idea': i['idea'], 'fen': pair[0], 'san': san, 'student': seats.get(id_.split('#')[0], 'w')}
