@@ -2106,5 +2106,22 @@
   "computer": "tryLines",
   "claim": "After Bd4+ …Kg5 Rxe7 …h5: your plan in the best line",
   "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "HvrXmUORIcQ#6",
+  "status": "excluded",
+  "why": "not-chess (a misclick, not a board idea): he calls e3 a mouse slip; it is about the interface, no board fact carries it.",
+  "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "J4WzTSR3hmo#138",
+  "round": "r5",
+  "idea": "Bishop and queen together on e4 form a main attacking thread against h7.",
+  "fen": "r1bq1rk1/ppp1bppp/2nppn2/4P3/3P4/2NB1N2/PPP2PPP/R1BQ1RK1 b - - 0 7",
+  "san": "Nd7",
+  "student": "w",
+  "computer": "kingAloneGuard",
+  "claim": "Their knight leaves f6, where it guarded their pawn on h7: your bishop on d3 attacks it, and now only their king guards it.",
+  "video": "J4WzTSR3hmo"
  }
 ]
