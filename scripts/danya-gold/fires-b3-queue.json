@@ -375,5 +375,18 @@
   "computer": "situationLesson",
   "claim": "This is not the same as the earlier moment. With the knight on c3, none of that works. …Bb4 can still be played, but without the check it loses all its effectiveness.",
   "note": "said (Review, spokenOn) on its own board: pairs[0], read from the held dump"
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#15",
+  "round": "r7",
+  "idea": "The dark-squared bishop can then only reach e7, which is a serviceable square but not a great one.",
+  "fen": "r1bqkbnr/ppp2ppp/2np4/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+  "readFen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+  "san": "d6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "With the pawn on d6, their bishop on f8 can only come out to e7: a serviceable square, but the only one it has.",
+  "note": "said in Review on its own board after the adds-a-square fix (was held same-idea behind theirMoveCost)"
  }
 ]

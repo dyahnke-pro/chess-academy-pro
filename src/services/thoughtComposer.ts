@@ -750,6 +750,12 @@ export function composeThought(
   // the selector picking, the move's facts it kept are his, and only the
   // same-claim, already-said and refused holds still apply.
   const voiceOnly = surface === 'lesson' && composerSelect() !== 'danya';
+  // ON REVIEW A FACT THAT NAMES A SQUARE THE PICKED ONE DOES NOT IS A SECOND
+  // FINDING (danya b3, the held dump: "their bishop on f8 can only come out to
+  // e7" was held behind "…d6 shuts in their bishop on f8" — the same squares
+  // plus the one that is the point). Only a fact that adds no square beyond
+  // the picked one and the move is that claim said again.
+  const addsSquare = (p: ThoughtFact, f: ThoughtFact): boolean => f.squares.some((sq) => !p.squares.includes(sq) && !(moveSquares?.has(sq) ?? false));
   const facts = handed.facts;
   const held: ComposedThought['held'] = [...handed.held];
   // ONE CLAIM, THE WORDS THAT SAY MORE: a fact whose idea another fact on the
@@ -827,7 +833,7 @@ export function composeThought(
     // CLAIMS MATCH (David 2026-12-09: computed and not said is open; Review is
     // the deep dive): two tries share squares and still say different things.
     // Learn keeps its one reason a move.
-    if (picked.some((p) => p.step === f.step && sameIdea(p, f) && (surface !== 'review' || claimsMatchWithin(p, f)))) { held.push({ fact: f, why: 'same-idea' }); continue; }
+    if (picked.some((p) => p.step === f.step && sameIdea(p, f) && (surface !== 'review' || (claimsMatchWithin(p, f) && !addsSquare(p, f))))) { held.push({ fact: f, why: 'same-idea' }); continue; }
     // THE RECORD PROVES IT: a skill the student holds (green) is not taught
     // again — unless it is a danger now, or a consequence the board hides
     // (one rule with Learn's threat voice: green and hidden still speaks).
@@ -850,7 +856,7 @@ export function composeThought(
       // at the grain of one move's own job: a fact on the squares a picked fact
       // of this step names is that claim in other words.
       const oneOf = picked.some((p) => p.step === f.step && (factDepth(p) === 'hidden') === (depth === 'hidden')
-        && sameClaim({ sq: p.squares, family: null }, { sq: f.squares, family: null }, 'one-move') && (surface !== 'review' || claimsMatchWithin(p, f)));
+        && sameClaim({ sq: p.squares, family: null }, { sq: f.squares, family: null }, 'one-move') && (surface !== 'review' || (claimsMatchWithin(p, f) && !addsSquare(p, f))));
       if (oneOf) { held.push({ fact: f, why: 'same-idea' }); continue; }
       const job = !isCost(f);
       const jobs = picked.filter((p) => p.step === f.step && !isCost(p));
