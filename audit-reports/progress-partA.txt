@@ -1,1 +1,1 @@
-02:06 CT partA: checked whole in Review: 26ZX#4, 0ipL#161, 25w0#65/#155/#110, 358s#321; 26ZX#145 + 475Q#61 held by the his-idea gate (claim shape) — fixed by keeping claim / updating row; rebuilding idea table next
+02:19 CT partA: r1 walk on 2Mys (last board) still running
