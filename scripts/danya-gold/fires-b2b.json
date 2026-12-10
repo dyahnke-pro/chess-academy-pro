@@ -1578,5 +1578,82 @@
   "computer": "lineTactics",
   "claim": "Qxg6 pins your knight on e4 to your rook on c2.",
   "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "HvrXmUORIcQ#133",
+  "round": "r5",
+  "idea": "A line starts with a rook sacrifice on h8: if the knight moves anywhere but e7, Black takes the queen, and after the check the king goes to f8.",
+  "fen": "4r1k1/pb3pb1/4pnN1/1p1q4/3P1PQ1/4B2R/PPr1N1P1/R5K1 w - - 1 26",
+  "san": "Rh8+",
+  "student": "b",
+  "computer": "kingSacrifice",
+  "claim": "Rh8+ gives up their rook to pull your bishop on g7 away from the king. After …Bxh8, Ne7+ and Nxd5 follow",
+  "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "HvrXmUORIcQ#149",
+  "round": "r5",
+  "idea": "Qc4 check wins the queen: after Qe2, Black takes on e2 with the rook.",
+  "fen": "4r1k1/pb3pb1/4pnN1/1p6/2qP1PQ1/2N1B2R/PP4r1/R4K2 w - - 2 28",
+  "san": "Qe2",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "If Qe2 …Rxe2 Nxe2 …fxg6, you win their queen on e2",
+  "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "INCkZzSMk98#13",
+  "round": "r5",
+  "idea": "d4 would take the centre, while a modest development with Nf3 is also possible.",
+  "fen": "rn1qkb1r/ppp2ppp/4bn2/8/8/8/PPPPBPPP/RNBQK1NR w KQkq - 0 6",
+  "san": "Nf3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Nf3 is the engine's own choice here, and you stay a little better.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#14",
+  "round": "r5",
+  "idea": "If Black plays c5, a more modest development with Nf3 becomes the choice.",
+  "fen": "rn1qkb1r/ppp2ppp/4bn2/8/8/8/PPPPBPPP/RNBQK1NR w KQkq - 0 6",
+  "san": "Nf3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Nf3 is the engine's own choice here, and you stay a little better.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#25",
+  "round": "r5",
+  "idea": "The central d4 pawn should be kept well defended.",
+  "fen": "rn1q1rk1/ppp2ppp/3bbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 b - - 4 8",
+  "san": "Nc6",
+  "student": "w",
+  "computer": "planIdeas",
+  "claim": "A good plan for you: c3 backs your pawn on d4",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#40",
+  "round": "r5",
+  "idea": "Bxf6 lets White take on f6 and ruin Black's pawn structure.",
+  "fen": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+  "san": "Bxf6",
+  "student": "w",
+  "computer": "tradeJudgement",
+  "claim": "Bxf6 cuts both ways: taking back doubles their pawns, but it hands them the bishop pair.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#43",
+  "round": "r5",
+  "idea": "He is not enthralled by Bxf6 and does not think it is a slam dunk.",
+  "fen": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+  "san": "Bxf6",
+  "student": "w",
+  "computer": "tradeJudgement",
+  "claim": "Bxf6 cuts both ways: taking back doubles their pawns, but it hands them the bishop pair.",
+  "video": "INCkZzSMk98"
  }
 ]
