@@ -1085,5 +1085,49 @@
   "computer": "pictureVerdict",
   "claim": "Nd5 is tempting, but after …Qf7 the idea goes flat.",
   "note": "Board-none queue (why-not-move): read on its pair 3rbrk1/pp2q1p1/4p2p/8/2Pp2n1/2N3P1/PP3PBP/R1Q1R1K1 w - - 0 21 / Nd5."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#171",
+  "idea": "Qg4 might be a try for a draw, but he rejects that idea.",
+  "fen": "3r2k1/pp4p1/2q4p/8/2P1p3/6PK/PP2Q2P/5R2 w - - 0 31",
+  "san": "Qg4",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Qg4 is the turning point: before it the game was level; after it you are clearly worse.",
+  "note": "Board-none queue (decision-weight): read on its pair 3r2k1/pp4p1/2q4p/8/2P1p3/6PK/PP2Q2P/5R2 w - - 0 31 / Qg4."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#188",
+  "idea": "If Black pushes the e-pawn to e3, he wants Rf5 to stop it.",
+  "fen": "3r2k1/pp2q1p1/7p/5R2/2P1pQ2/1P4PK/P6P/8 b - - 6 34",
+  "san": "e3",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Re5 forks their queen on e7 and their pawn on e3, and the pawn on e3 falls.",
+  "note": "Board-none queue (plan): read on its pair 3r2k1/pp2q1p1/7p/5R2/2P1pQ2/1P4PK/P6P/8 b - - 6 34 / e3."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#192",
+  "idea": "Qe6 would be very good for Black, and the game may be heading to its end.",
+  "fen": "4r1k1/pp2q1p1/7p/5R2/2P1p3/1P2Q1PK/P6P/8 b - - 8 35",
+  "san": "Qe6",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "…Qe6 pins your rook on f5 to your king on h3.",
+  "note": "Board-none queue (evaluation): read on its pair 4r1k1/pp2q1p1/7p/5R2/2P1p3/1P2Q1PK/P6P/8 b - - 8 35 / Qe6."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#198",
+  "idea": "There are three options here; the gutsy one is a4, keeping the queenside pawns and playing for the win.",
+  "fen": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+  "san": "a4",
+  "student": "w",
+  "computer": "moveJob",
+  "claim": "It also puts your pawn where your b-pawn guards it from their rook.",
+  "note": "Board-none queue (plan): read on its pair 6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39 / a4."
  }
 ]
