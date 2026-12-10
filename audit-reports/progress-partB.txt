@@ -1,1 +1,1 @@
-01:43 CT r6 half triaged; + count grammar fix (hit once/not guarded at all). fixed ~9 / checked 32 / left 16
+01:57 CT resumed after restart; r7 triage finishing; then real-walk check of fixed ideas. fixed ~9 / checked 38 / left 10
