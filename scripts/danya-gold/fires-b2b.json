@@ -3531,5 +3531,60 @@
   "computer": "whyNotMove",
   "claim": "…g6 leaves their pawn on h6 with no pawn to guard it.",
   "video": "8O4UG9NtUoM"
+ },
+ {
+  "id": "8O4UG9NtUoM#71",
+  "round": "r2",
+  "idea": "The obvious idea is to take on g6 twice.",
+  "fen": "r1b2rk1/p4pp1/1n1b1q1p/8/2pPQ3/2P2N2/P1B2PPP/R1B2RK1 b - - 3 15",
+  "san": "Qg6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "take their queen on g6 first with Qxg6, then Bxh6.",
+  "video": "8O4UG9NtUoM"
+ },
+ {
+  "id": "8O4UG9NtUoM#84",
+  "round": "r2",
+  "idea": "Black under-calculated here, because the rook is hanging.",
+  "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2P2N2/P1q2PPP/R1B2RK1 b - - 0 17",
+  "san": "Qxc3",
+  "student": "w",
+  "computer": "counterThreat",
+  "claim": "They left their knight on b6 and hit your rook on a1 instead",
+  "video": "8O4UG9NtUoM"
+ },
+ {
+  "id": "8O4UG9NtUoM#85",
+  "round": "r2",
+  "idea": "White has two ways to win: first take the knight on b6, then the bishop.",
+  "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P4PPP/R1B2RK1 w - - 0 18",
+  "san": "Qxb6",
+  "student": "w",
+  "computer": "purposeIdeas",
+  "claim": "Qxb6 makes two threats at once: Qxd6 and Bxh6.",
+  "video": "8O4UG9NtUoM"
+ },
+ {
+  "id": "8O4UG9NtUoM#98",
+  "round": "r2",
+  "idea": "Black's bishop on a3 lines up on the same diagonal as the rook.",
+  "fen": "2b2rk1/5pp1/1Q5p/8/2pP4/b2q1N2/P2B1PPP/R4RK1 w - - 1 20",
+  "san": "Bb4",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Bb4 hits their rook on f8 and their bishop on a3.",
+  "video": "8O4UG9NtUoM"
+ },
+ {
+  "id": "8O4UG9NtUoM#135",
+  "round": "r2",
+  "idea": "Queen to h5 and then f5 would build a battery.",
+  "fen": "r4rk1/p2n1pp1/b2b1q1p/8/2pP4/2P5/P1BN1PPP/R1BQ1RK1 w - - 2 15",
+  "san": "Qh5",
+  "student": "w",
+  "computer": "boardJudgements",
+  "claim": "Your bishop on c2 and queen on h5 already hit the squares around their king on g8",
+  "video": "8O4UG9NtUoM"
  }
 ]
