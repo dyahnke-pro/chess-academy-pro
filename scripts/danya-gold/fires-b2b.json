@@ -2871,5 +2871,71 @@
   "computer": "situationLesson",
   "claim": "…Bxf3 before …dxe5: the other way round, your knight on f3 takes back with Nxe5 and wins a pawn.",
   "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#89",
+  "round": "r7",
+  "idea": "After Qxh6, Black can drop the bishop to f8 and bring pieces into the defense.",
+  "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+  "san": "Qxh6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If Qxh6, …Bf8 hits your queen on h6.",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#91",
+  "round": "r7",
+  "idea": "e5 opens up the bishop, which attacks the knight.",
+  "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+  "san": "e5",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "…Bf8 does nothing against the threat: their knight on f6 was already hanging, and exf6 takes it.",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#93",
+  "round": "r7",
+  "idea": "If the knight moves, White takes on h6, which would be suicidal for Black.",
+  "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+  "san": "e5",
+  "student": "w",
+  "computer": "pictureTarget",
+  "claim": "The target is the pawn on h6: three of your pieces can get at it, and only one of theirs can guard it.",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#102",
+  "round": "r7",
+  "idea": "Nh7 is not the way to find a good defence.",
+  "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+  "san": "Nh7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Nh7 is a clear step down from …dxe5, and they stay a little better.",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#127",
+  "round": "r7",
+  "idea": "If Black takes with the knight on d7, White plays h4 or f4.",
+  "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+  "san": "Nxd7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "The plan on this board, starting with …Nxd7 h4",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#130",
+  "round": "r7",
+  "idea": "This is not a simple idea at all.",
+  "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+  "san": "d7",
+  "student": "w",
+  "computer": "geometryReads",
+  "claim": "First the pawn to d7: once their knight takes on d7, it no longer guards h7.",
+  "video": "OMpuTbOzyoc"
  }
 ]
