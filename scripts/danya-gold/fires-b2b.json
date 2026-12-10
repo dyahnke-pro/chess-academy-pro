@@ -3223,5 +3223,49 @@
   "computer": "habitMoments",
   "claim": "exf5 gains clearly more than Ne5.",
   "video": "QJ3YfBMrVls"
+ },
+ {
+  "id": "QJ3YfBMrVls#123",
+  "round": "r7",
+  "idea": "Snapping off the knight leads to a simple attack, he says.",
+  "fen": "r4rk1/pp3p1p/8/2p3p1/5q2/P1PP4/BP2KP2/R5R1 b - - 1 21",
+  "san": "Rae8+",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Rae8+ is the engine's own choice here, and they stay winning.",
+  "video": "QJ3YfBMrVls"
+ },
+ {
+  "id": "QJ3YfBMrVls#126",
+  "round": "r7",
+  "idea": "Black should answer with Na5, leading to sharp play.",
+  "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+  "san": "Na5",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Na5 is a theme worth knowing: from a5 the knight hits the bishop on c4",
+  "video": "QJ3YfBMrVls"
+ },
+ {
+  "id": "QJ3YfBMrVls#127",
+  "round": "r7",
+  "idea": "Black should not take the knight; the move to play is Na5.",
+  "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+  "san": "Na5",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Na5 is a theme worth knowing: from a5 the knight hits the bishop on c4",
+  "video": "QJ3YfBMrVls"
+ },
+ {
+  "id": "QJ3YfBMrVls#139",
+  "round": "r7",
+  "idea": "Bishop e3 is a common idea in both openings.",
+  "fen": "r1bq1rk1/2p2pp1/p1np3p/1pb1p3/4P1n1/1BPP1N2/PP3PPP/R1BQRNK1 w - - 2 11",
+  "san": "Be3",
+  "student": "w",
+  "computer": "moveJob",
+  "claim": "You played Be3 — it challenges their bishop on c5, offering to trade bishops.",
+  "video": "QJ3YfBMrVls"
  }
 ]
