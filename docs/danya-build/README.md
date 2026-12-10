@@ -697,6 +697,10 @@ The computers DID fire on their own boards (worker6, raw firing: 940 fired acros
 2. **The "already said" test was too broad.** One same-idea / say-once check matched things that are not the same idea: every fact of a move shared one claim (move:<uci>…), every try verdict had the empty claim try:verdict:, eval facts of different computers matched, the full-name-once rule held facts for naming a square twice, and the say-once memory spanned the WHOLE game instead of rule 3's "the last few moves". Fix: a fact is known by its own claim; claims match only within one claim namespace and family; full-name-once only on lesson/chat; say-once only over the last few moves.
 A third, in the CHECK not the app: spokenOn's review register called composeThought directly, a Review that does not exist. It now runs the real Review walk (buildReviewSegmentsForTests → reviewSegmentSteps). Every "said" is measured there.
 
+## His judgement calls are set aside (David 2026-12-10 00:42: "Exclude judgment for this list entirely even during next audit rounds. I don't want to hear about them anymore. The others need to get fixed")
+
+Every open idea of kind `evaluation` (his assessments: "very solid", "passive", "too slow", "high-risk", "White is better") is set aside: not open, not built, not reported, in this round and every later audit round. The ledger counts them as `set aside (judgement)`. A judgement idea already said stays closed. Everything else open still gets fixed.
+
 ## Length is measured, not trimmed — yet (David 2026-12-09: "We are not ready to trim yet")
 
 Saying every idea on its own board makes Review long: with two findings of one computer counted as two ideas when their claims differ, 10 r1 boards went from 15–28 kept facts to 42–97 (368–717 words to 887–2237). That cost is RECORDED (`audit-reports/review-length-b3.json`), not cut: no builder trims tries or adds a length bar now. The trim comes later, with these numbers, and must keep every built idea said on its board.
