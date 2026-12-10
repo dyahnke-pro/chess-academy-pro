@@ -2123,5 +2123,60 @@
   "computer": "kingAloneGuard",
   "claim": "Their knight leaves f6, where it guarded their pawn on h7: your bishop on d3 attacks it, and now only their king guards it.",
   "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "KAH-POAsnyE#53",
+  "round": "r6",
+  "idea": "Says e6 lets Black keep developing the bishop on f8.",
+  "fen": "r4b1r/pppkppp1/3n1n1p/8/5B2/5P1N/PPP4P/2KRR3 b - - 1 13",
+  "san": "e6",
+  "student": "b",
+  "computer": "picturePlan",
+  "claim": "Your …e6 frees your bishop on f8 to come out with …Be7.",
+  "video": "KAH-POAsnyE"
+ },
+ {
+  "id": "KAH-POAsnyE#79",
+  "round": "r6",
+  "idea": "Says Black does not want to play h2, since that lets the king blockade the pawns.",
+  "fen": "2k5/ppp5/4p3/1PP2p2/P4b2/5Ppp/8/6K1 b - - 1 31",
+  "san": "h2+",
+  "student": "b",
+  "computer": "whyNotMove",
+  "claim": "…h2+ only chases the king: Kh1 steps it to h1.",
+  "video": "KAH-POAsnyE"
+ },
+ {
+  "id": "KAH-POAsnyE#82",
+  "round": "r6",
+  "idea": "Says after the king steps to h1, the next step is to push to g1.",
+  "fen": "2k5/ppp5/4p3/1PP2p2/P7/4bPpp/8/7K b - - 3 32",
+  "san": "g2+",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "After …g2+ Kh2: your plan in the best line: …g1=Q+ queens",
+  "video": "KAH-POAsnyE"
+ },
+ {
+  "id": "KAH-POAsnyE#83",
+  "round": "r6",
+  "idea": "Says the answer is simply to promote on g1, as a queen.",
+  "fen": "2k5/ppp5/4p3/1PP2p2/P7/4bPpp/8/7K b - - 3 32",
+  "san": "g2+",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "After …g2+ Kh2: your plan in the best line: …g1=Q+ queens",
+  "video": "KAH-POAsnyE"
+ },
+ {
+  "id": "KAH-POAsnyE#89",
+  "round": "r6",
+  "idea": "Says the counter-strike e5 is the refutation of White's setup.",
+  "fen": "rnbqkbnr/ppp1pppp/8/8/3Pp3/5P2/PPP3PP/RNBQKBNR b KQkq - 0 3",
+  "san": "e5",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…e5 is the engine's own choice here, and you stay a little better.",
+  "video": "KAH-POAsnyE"
  }
 ]
