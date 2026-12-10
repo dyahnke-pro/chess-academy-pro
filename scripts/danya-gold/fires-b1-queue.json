@@ -2381,5 +2381,49 @@
   "computer": "kingSiege",
   "claim": "After …c4, their rook on c1 does little: their pawn on c3 is blocked for good, and the c-file stays shut.",
   "note": "Board-none queue (plan): read on its pair r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12 / c4. Built: fileReads.fileLocked."
+ },
+ {
+  "video": "J4WzTSR3hmo",
+  "id": "J4WzTSR3hmo#59",
+  "idea": "Queen takes b5 is his simple choice, not what he would play in a classical game.",
+  "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+  "san": "Qxb5",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Qxb5 is not the engine's first choice, but it is the simplest: the capture keeps the game won.",
+  "note": "Board-none queue (move-purpose): read on its pair r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14 / Qxb5."
+ },
+ {
+  "video": "J4WzTSR3hmo",
+  "id": "J4WzTSR3hmo#65",
+  "idea": "Queen takes c6 is a very nice move that wins the pawn and keeps the trade going.",
+  "fen": "r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15",
+  "san": "Qxc6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Offering the queens on c6 is no bailout: a queen trade can be a weapon here",
+  "note": "Board-none queue (move-purpose): read on its pair r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15 / Qxc6."
+ },
+ {
+  "video": "J4WzTSR3hmo",
+  "id": "J4WzTSR3hmo#82",
+  "idea": "The other knight stays on c3 to protect d5 while this knight aims for c6.",
+  "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+  "san": "Nd4",
+  "student": "w",
+  "computer": "squareReads",
+  "claim": "Your knight on d4 can jump to c6, an outpost: your pawn on d5 backs it up, and no pawn of theirs can ever kick it.",
+  "note": "Board-none queue (move-purpose): read on its pair 7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18 / Nd4."
+ },
+ {
+  "video": "J4WzTSR3hmo",
+  "id": "J4WzTSR3hmo#129",
+  "idea": "He identifies the French defence, with e6 supporting d5, as a cousin of the Caro-Kann.",
+  "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+  "san": "e6",
+  "student": "w",
+  "computer": "openingTheoryFacts",
+  "claim": "…e6 is the gateway to many variations: from here the masters' moves lead into 15 named lines of the French Defense",
+  "note": "Board-none queue (opening-name): read on its pair rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1 / e6."
  }
 ]
