@@ -1,1 +1,1 @@
-01:15 CT partA: 9 fixes coded (give-back goal, pin duty, king-cover holes, driven blockader, rook-for-later, recapture-choice files, refuted stopped capture, pin pile-on); checking on own boards now (slow: 2 CPUs shared). fixed 9 coded / 0 checked / 38 left
+01:23 CT partA: 13 fixes coded; 0ipL#161 checked SAID WHOLE in Review; r4/r2/r1 Review walks queued (~10 min/board). left: ~25 not fixable by a shared-computer change (judgement, record, alias data, his own choice)
