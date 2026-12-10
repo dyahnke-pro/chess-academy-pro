@@ -808,5 +808,51 @@
   "computer": "pictureVerdict",
   "claim": "You're slightly worse, and the active tries only make it worse",
   "note": "Board-none queue (evaluation): read on its pair r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10 / a5."
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#182",
+  "idea": "White will start at least making threats.",
+  "fen": "r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11",
+  "san": "Nf8",
+  "student": "b",
+  "computer": "pictureCounterplay",
+  "claim": "Their one resource is the pawn break d4, hitting your pawn on e5. It is coming: the best line plays it.",
+  "note": "Board-none queue (threat-made): read on its pair r1bqr1k1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPPQ1PP1/R4RK1 b - - 3 11 / Nf8."
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#197",
+  "idea": "An exchange sacrifice on f3 is a possibility.",
+  "fen": "r4r2/1p2b1pk/p1p1qn1p/2p1N3/P3P3/2NP3P/1PPQ1PP1/R4RK1 w - - 1 17",
+  "san": "f3",
+  "student": "b",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "board-doubt",
+  "why": "On the pair board r4r2/1p2b1pk/p1p1qn1p/2p1N3/P3P3/2NP3P/1PPQ1PP1/R4RK1 w (White plays f3) no exchange sacrifice on f3 is possible: Black's knight on f6 blocks the rook on f8 from f3, and after f3 depth-18 has Black simply win the loose knight with ...Qxe5 (top three: Qxe5, Nh5, Nxe4); the sac belongs to a later board."
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#211",
+  "idea": "Be careful with Nd5.",
+  "fen": "3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w - - 0 21",
+  "san": "dxc4",
+  "student": "b",
+  "computer": "squareReads",
+  "claim": "Their knight on c3 can jump to d5, an outpost: their pawn on c4 backs it up, and no pawn of yours can ever kick it.",
+  "note": "Board-none queue (why-not-move): read on its pair 3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w - - 0 21 / dxc4."
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#212",
+  "idea": "Rxd5 is a classic trick, but he calls it clear desperation.",
+  "fen": "3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w - - 0 21",
+  "san": "dxc4",
+  "student": "b",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "board-doubt",
+  "why": "On the pair board 3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w (White plays dxc4) nothing stands on d5, so Rxd5 is not a move on this board; it needs Nd5 played first, which is a later board."
  }
 ]
