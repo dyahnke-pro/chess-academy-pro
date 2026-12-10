@@ -2347,5 +2347,17 @@
   "computer": "kingSiege",
   "claim": "Your a3 hits their knight on b4, but it is no real threat: it steps away with …Na6 to a safe square.",
   "note": "Board-none queue (move-purpose): read on its pair r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 0 11 / a3."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#256",
+  "idea": "The bishop is overloaded, guarding f5 and b7, so Nxb7 wins the exchange.",
+  "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+  "san": "c6",
+  "student": "w",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "board-doubt",
+  "why": "The pair board is move 3 (rnbqkb1r/ppp1pppp/5n2/3P4/2P5 … c6): there is no bishop on the board guarding f5 and b7 and no knight that can take on b7, so the overload he describes is not on any pair board."
  }
 ]
