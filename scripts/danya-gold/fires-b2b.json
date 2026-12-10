@@ -4499,5 +4499,115 @@
   "computer": "evalWords",
   "claim": "gxf4 is clearly the best move here.",
   "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#97",
+  "round": "r3",
+  "idea": "gxf4 works, but it is very close.",
+  "fen": "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1Pn2/3B2P1/P1P2P1K/R2Q1RN1 w - - 0 18",
+  "san": "gxf4",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "gxf4 is the engine's own choice here, and the game stays about level.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#100",
+  "round": "r3",
+  "idea": "The idea now is to bring the queen to f3.",
+  "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B4/P1P2PK1/R2Q1RN1 w - - 0 20",
+  "san": "f3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "f3 is playable, a little below Qf3, and the game stays about level.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#105",
+  "round": "r3",
+  "idea": "Bh3 looks like it wins the queen, but the knight comes round, takes the bishop and also protects the queen.",
+  "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+  "san": "Bh3+",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "…Bh3+ is the turning point",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#110",
+  "round": "r3",
+  "idea": "Black's f5 does not look that scary, because White can simply take the pawn.",
+  "fen": "r1b2rk1/p1p3pp/3p4/2pP1p1P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 21",
+  "san": "exf5",
+  "student": "w",
+  "computer": "pictureVerdict",
+  "claim": "the direct way works now: exf5.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#113",
+  "round": "r3",
+  "idea": "He thinks White has to take the pawn.",
+  "fen": "r1b2rk1/p1p3pp/3p4/2pP1p1P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 21",
+  "san": "exf5",
+  "student": "w",
+  "computer": "pictureVerdict",
+  "claim": "the direct way works now: exf5.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#118",
+  "round": "r3",
+  "idea": "Bringing the knight out, to h3, is the way to defend against that threat.",
+  "fen": "r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q2/P1P2PK1/R4RN1 w - - 0 23",
+  "san": "Nh3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Nh3 is the engine's own choice here, and you stay clearly better.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#126",
+  "round": "r3",
+  "idea": "He chooses Re1; it is the first time in this sequence that he has a real plan.",
+  "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24",
+  "san": "Rf8",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Re1 takes the open e-file.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#128",
+  "round": "r3",
+  "idea": "Black's h6 gives better chances of a successful defence, he says.",
+  "fen": "5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R b - - 3 25",
+  "san": "h6",
+  "student": "w",
+  "computer": "moveOrder",
+  "claim": "They get the order right: …h6 before …g5",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#134",
+  "round": "r3",
+  "idea": "Rg6 would be a check on g6, as he says.",
+  "fen": "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27",
+  "san": "Re6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After …a5 Rg6+ …Kh7 Nxg5+",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#141",
+  "round": "r3",
+  "idea": "His idea is to give a check first and then dive into e6 with the queen.",
+  "fen": "5k2/p1p2r2/3p2Rp/2pP3r/2P1Qppq/7N/P1P2P2/5K1R w - - 2 30",
+  "san": "Qe6",
+  "student": "w",
+  "computer": "readCriticalMoment",
+  "claim": "only Qe6 keeps the win",
+  "video": "-FRuDd_oXz4"
  }
 ]
