@@ -13,6 +13,7 @@ for (const wt of readdirSync('/home/claude').filter((d) => d.startsWith('wt-')))
     try { for (const r of JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))) rowed.add(r.id); } catch { /* not rows */ }
   }
 }
+if (process.env.DONE_FILE && existsSync(process.env.DONE_FILE)) for (const x of readFileSync(process.env.DONE_FILE, 'utf8').split(/\s+/)) if (x) rowed.add(x);
 const queue = process.env.Q_FILE ?? '/home/claude/wt-r1/audit-reports/danya-queue-board-none.json';
 const items = JSON.parse(readFileSync(queue, 'utf8')).filter((i: any) => (i.round === round || round === 'all') && !rowed.has(i.id));
 console.error(`dump ${round}: ${items.length} ideas`);
