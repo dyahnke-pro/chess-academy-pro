@@ -2629,5 +2629,49 @@
   "computer": "tryLines",
   "claim": "…f6 is about as good as …O-O, and you stay a little better.",
   "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#85",
+  "round": "r6",
+  "idea": "Black's Nb4 doesn't change anything.",
+  "fen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+  "san": "Nb4",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If …Nb4, it hits your pawn on d5 and your pawn on a2 but threatens nothing serious",
+  "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#94",
+  "round": "r6",
+  "idea": "Recapturing with cxd5 is unnecessary; White can drop the bishop back and be a piece up.",
+  "fen": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+  "san": "cxd5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If cxd5 …cxb6, they win back your bishop on b6.",
+  "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#98",
+  "round": "r6",
+  "idea": "Bf2 is nicely protected.",
+  "fen": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+  "san": "Bf2",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Bf2 is the engine's own choice here, and you stay winning.",
+  "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#127",
+  "round": "r6",
+  "idea": "Rac1, and the other rook goes to d1, with both rooks on open files.",
+  "fen": "r2b1rk1/1p3ppp/n7/p2NPb2/8/P4N2/1P2BBPP/R4RK1 w - - 1 19",
+  "san": "Rac1",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Rac1 puts a rook on the open c-file, Rfd1 puts a rook on the open d-file",
+  "video": "Nd2NeAbF3k8"
  }
 ]
