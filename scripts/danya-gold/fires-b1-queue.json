@@ -2014,5 +2014,94 @@
   "computer": "evalWords",
   "claim": "…b6 is where the game turned: the game was level, and now you are losing.",
   "note": "Board-none queue (decision-weight): read on its pair r1b1r1k1/pp3pb1/3qpnp1/4N3/1nBP1P2/5Q2/PP2N1P1/R1B2RK1 b - - 6 17 / b6."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#81",
+  "idea": "Nc2 looks like a free pawn but gives White a huge initiative.",
+  "fen": "r1b1r1k1/pp3pb1/3qpnp1/4N3/1nBP1P2/5Q2/PP2N1P1/R1B2RK1 b - - 6 17",
+  "san": "Nc2",
+  "student": "b",
+  "computer": "pictureCounterplay",
+  "claim": "Their queen can come to d3 and hit your knight on c2. It is coming: the best line plays it.",
+  "note": "Board-none queue (why-not-move): read on its pair r1b1r1k1/pp3pb1/3qpnp1/4N3/1nBP1P2/5Q2/PP2N1P1/R1B2RK1 b - - 6 17 / Nc2."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#106",
+  "idea": "White recaptures on d5 with the bishop.",
+  "fen": "1r2r1k1/pb3pb1/3qp1p1/1p1nN3/3PnPQ1/1B2B3/PP2N1P1/R4RK1 w - - 6 22",
+  "san": "Bxd5",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "Bxd5 is a good practical move: the game stays where it was.",
+  "note": "Board-none queue (move-purpose): read on its pair 1r2r1k1/pb3pb1/3qp1p1/1p1nN3/3PnPQ1/1B2B3/PP2N1P1/R4RK1 w - - 6 22 / Bxd5."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#110",
+  "idea": "If White's queen leaves g4, for example to h4, the circumstances change.",
+  "fen": "1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B3/PP2N1P1/R4RK1 w - - 0 23",
+  "san": "Qh4",
+  "student": "b",
+  "computer": "evalReading",
+  "claim": "You're clearly better — you win a pawn in the best line, their queen on h4 can be hit with tempo.",
+  "note": "Board-none queue (plan): read on its pair 1r2r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4B3/PP2N1P1/R4RK1 w - - 0 23 / Qh4."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#120",
+  "idea": "Queen h4 followed by Qh7 with check is not scary; Black simply answers Kf8.",
+  "fen": "2r1r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4BR2/PP2N1P1/R5K1 w - - 2 24",
+  "san": "Qh4",
+  "student": "b",
+  "computer": "engineJudgements",
+  "claim": "The attack on the king on g8 gives them excellent chances, yet checkmate is nowhere near: the engine finds no mate.",
+  "note": "Board-none queue (threat-answered): read on its pair 2r1r1k1/pb3pb1/4p1p1/1p1qN3/3PnPQ1/4BR2/PP2N1P1/R5K1 w - - 2 24 / Qh4."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#129",
+  "idea": "The knight on f6 carries no threat of its own.",
+  "fen": "4r1k1/pb3pb1/4p1N1/1p1q4/3PnPQ1/4B2R/PPr1N1P1/R5K1 b - - 0 25",
+  "san": "Nf6",
+  "student": "b",
+  "computer": "threatPurpose",
+  "claim": "Your Nf6 looks aimed at their queen on g4, but its real point is trading queens into an ending you win.",
+  "note": "Board-none queue (threat-answered): read on its pair 4r1k1/pb3pb1/4p1N1/1p1q4/3PnPQ1/4B2R/PPr1N1P1/R5K1 b - - 0 25 / Nf6."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#158",
+  "idea": "The move f5 can be considered for White, and it gives White some sort of attack.",
+  "fen": "1r2r1k1/pb3pb1/3qp1p1/1p2NP2/1n1Pn3/1B2B2Q/PP2N1P1/R4RK1 b - - 0 21",
+  "san": "gxf5",
+  "student": "b",
+  "computer": "kingSiege",
+  "claim": "Two of their pieces aim at your king on g8, and three more are a move away.",
+  "note": "Board-none queue (plan): read on its pair 1r2r1k1/pb3pb1/3qp1p1/1p2NP2/1n1Pn3/1B2B2Q/PP2N1P1/R4RK1 b - - 0 21 / gxf5."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#24",
+  "idea": "Pushing the c-pawn to c3 restricts the knight and builds a pawn chain.",
+  "fen": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+  "san": "c3",
+  "student": "w",
+  "computer": "moveStops",
+  "claim": "It also takes b4 from their knight on c6, where it would hit your pawn on a2.",
+  "note": "Board-none queue (plan): read on its pair r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9 / c3."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#128",
+  "idea": "Nf6 is a paper tiger: it looks dangerous but produces nothing.",
+  "fen": "4r1k1/pb3pb1/4p1N1/1p1q4/3PnPQ1/4B2R/PPr1N1P1/R5K1 b - - 0 25",
+  "san": "Nf6",
+  "student": "b",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "excluded",
+  "why": "Refuted by the engine at depth 18 on 4r1k1/pb3pb1/4p1N1/1p1q4/3PnPQ1/4B2R/PPr1N1P1/R5K1 b: …Nf6 is the best move, -513 (White's view) after Qg3 fxg6 Re1 Qf5, against -173 for …f5 — it is not a paper tiger that produces nothing."
  }
 ]
