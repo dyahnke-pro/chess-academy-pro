@@ -5662,10 +5662,18 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
           ' Trading is not the only way, though: an extra piece is one more attacker against their king. Traded down to that piece and pawns, it has the pawns for target practice.',
         ], k)
         : '';
+      // A won ENDING is won on paper only: converting it is a skill of its own,
+      // and the place many players let the win slip (Danya gold r4, AtNl #231/#233).
+      const slip = l.ending
+        ? rotateStem([
+          ` On paper the rest is easy, but converting a won ending is a skill of its own: many players do not know how, and the win slips away one careless move at a time.`,
+          ` The rest looks easy, yet converting a won ending is a skill of its own, and it is exactly where many players let the win slip: check every move before you play it.`,
+        ], k)
+        : '';
       return rotateStem([
-        `${subjAre(l.leader)} ${l.lead} up: convert by trading pieces or by attack. Every trade of ${pieces} brings the win closer and takes the risk out.${extra}`,
-        `${l.lead[0].toUpperCase()}${l.lead.slice(1)} ahead, ${poss(l.leader)} way to win is to convert by trading pieces or by attack, not by grabbing more: ${pieces} are the pieces to trade off.${extra}`,
-        `With ${l.lead} more, convert by trading pieces or by attack. Trading ${pieces} is easier than taking new risks.${extra}`,
+        `${subjAre(l.leader)} ${l.lead} up: convert by trading pieces or by attack. Every trade of ${pieces} brings the win closer and takes the risk out.${extra}${slip}`,
+        `${l.lead[0].toUpperCase()}${l.lead.slice(1)} ahead, ${poss(l.leader)} way to win is to convert by trading pieces or by attack, not by grabbing more: ${pieces} ${l.theirPieces.length === 1 ? 'is the piece' : 'are the pieces'} to trade off.${extra}${slip}`,
+        `With ${l.lead} more, ${poss(l.leader)} way to win is to convert by trading pieces or by attack. Trading ${pieces} is easier than taking new risks.${extra}${slip}`,
       ], k);
     }
     case 'far-ahead-give-back': {
@@ -5997,9 +6005,17 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const lead = l.theirIdle + 2 <= l.idle.length;
       const leadBit = lead ? (l.owner === student ? ' They have a lead in development.' : ' You have a lead in development.') : '';
       const wingBit = l.wing && l.openFile ? ` With the whole ${l.wing} still undeveloped, the open ${l.openFile} is hard for ${l.owner === student ? 'you' : 'them'} to hold.` : '';
+      const kingBit = l.kingAway ? ` None of them helps ${poss(l.owner)} king on ${l.kingAway}, so the ${l.wing === 'queenside' ? 'kingside' : 'queenside'} has to hold without them.` : '';
+      // THEIR idle pieces are their problem: they have to find a way out for
+      // them (Danya gold r4, AtNl #115), never "bring them into the game" said
+      // to the student about the other side's pieces.
+      if (l.owner !== student) return rotateStem([
+        `${List} ${one ? 'is' : 'are'} still on ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}, doing nothing: they have to find a way to get ${one ? 'it' : 'them'} out, and every move spent on that is one you can use.${leadBit}${wingBit}${kingBit}`,
+        `They still have to find a way out for ${list}: ${one ? 'it has' : 'they have'} not left ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}.${leadBit}${wingBit}${kingBit}`,
+      ], k);
       return rotateStem([
-        `${List} ${one ? 'is' : 'are'} still on ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}, doing nothing: bring the idle pieces into the game.${leadBit}${wingBit}`,
-        `Bring the idle pieces into the game: ${list} ${one ? 'has' : 'have'} not left ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}.${leadBit}${wingBit}`,
+        `${List} ${one ? 'is' : 'are'} still on ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}, doing nothing: bring the idle pieces into the game.${leadBit}${wingBit}${kingBit}`,
+        `Bring the idle pieces into the game: ${list} ${one ? 'has' : 'have'} not left ${one ? 'its' : 'their'} starting ${one ? 'square' : 'squares'}.${leadBit}${wingBit}${kingBit}`,
       ], k);
     }
     case 'king-blockade': {
@@ -6158,6 +6174,14 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
     }
     case 'break-choice': {
       // QVw8 #13/#123/#249/#250: keep the choice of break open; play by their setup.
+      if (l.event === 'kept' && l.target) {
+        const foe = l.owner === 'w' ? 'b' : 'w';
+        const both = l.breaks.length === 1 ? 'both' : 'all';
+        return rotateStem([
+          `${l.played} is one pawn break; ${andList([...l.breaks])} ${l.breaks.length === 1 ? 'is' : 'are'} the other, and ${both} aim at the same pawn, ${poss(foe)} pawn on ${l.target}. The plan is to bring them in turn, adding pressure on that pawn, choosing the order by what the other side has set up.`,
+          `${l.played} hits ${poss(foe)} pawn on ${l.target}, and ${andList([...l.breaks])} can hit it again later: ${both} aim at the same pawn, so the pressure on it can keep growing. Stay flexible about the order.`,
+        ], k);
+      }
       if (l.event === 'kept') {
         return rotateStem([
           `${l.played} is one pawn break; ${andList([...l.breaks])} ${l.breaks.length === 1 ? 'was' : 'were'} the other choice. Stay flexible as long as you can, and pick the break by what the other side has set up.`,
@@ -6394,7 +6418,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const dt = (c: 'w' | 'b', x: string): string => `${c === 'b' ? '…' : ''}${x}`;
       const tgt = `${poss(foe)} ${l.target.piece === 'p' ? 'pawn' : PIECE_WORD[l.target.piece]} on ${l.target.square}`;
       const after = l.retake ? `after ${dt(foe, l.retake)}, ` : '';
-      return `${l.event === 'next' ? 'Next, ' : ''}${dt(l.owner, l.take)} takes the ${PIECE_WORD[l.guard.piece]} on ${l.guard.square}, a guard of ${tgt}: ${after}${l.target.square} is hit ${l.attackers === 2 ? 'twice' : `${countWord(l.attackers)} times`} and guarded only ${l.defenders === 1 ? 'once' : l.defenders === 2 ? 'twice' : `${countWord(l.defenders)} times`}, so ${dt(l.owner, l.next)} wins it next.`;
+      return `${l.event === 'next' ? 'Next, ' : ''}${dt(l.owner, l.take)} takes the ${PIECE_WORD[l.guard.piece]} on ${l.guard.square}, a guard of ${tgt}: ${after}${l.target.square} is hit ${l.attackers === 1 ? 'once' : l.attackers === 2 ? 'twice' : `${countWord(l.attackers)} times`} and ${l.defenders === 0 ? 'not guarded at all' : `guarded only ${l.defenders === 1 ? 'once' : l.defenders === 2 ? 'twice' : `${countWord(l.defenders)} times`}`}, so ${dt(l.owner, l.next)} wins it next.`;
     }
     case 'decoy': {
       // work-b29 (OMpu #132/#310/#312): the unit is a decoy — taking it pulls a guard off the king's squares.
@@ -6601,8 +6625,8 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
       const g = l.guard.piece === 'k' ? 'the king' : `the ${PIECE_WORD[l.guard.piece]} on ${l.guard.square}`;
       const p = PIECE_WORD[l.target.piece];
       return rotateStem([
-        `${Poss(foe)} ${p} on ${l.target.square} has a lone defender, ${g}. It is easy to overlook, because it looks defended, but a piece with one defender can still be in trouble: a lone defender can be dislodged. This move drives ${g} away, and whatever they answer, the ${p} is left completely undefended and ${mv(l.owner, l.take)} wins it.`,
-        `A piece with one defender can still be in trouble: ${poss(foe)} ${p} on ${l.target.square} has a lone defender, ${g}, and a lone defender can be dislodged. It is easy to overlook, because it looks defended. Once this move drives ${g} away, the ${p} is left completely undefended, and ${mv(l.owner, l.take)} wins it.`,
+        `${Poss(foe)} ${p} on ${l.target.square} has a lone defender, ${g}. It is easy to overlook, because it looks defended, but a piece with one defender can still be in trouble: a lone defender can be chased off, hit, deflected or lured away, and each of those leaves its charge bare. This move drives ${g} away, and whatever they answer, the ${p} is left completely undefended and ${mv(l.owner, l.take)} wins it.`,
+        `A piece with one defender can still be in trouble: ${poss(foe)} ${p} on ${l.target.square} has a lone defender, ${g}, and a lone defender can be chased off, hit, deflected or lured away. It is easy to overlook, because it looks defended. Once this move drives ${g} away, the ${p} is left completely undefended, and ${mv(l.owner, l.take)} wins it.`,
       ], k);
     }
     case 'removes-defender': {

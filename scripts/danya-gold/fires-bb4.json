@@ -217,7 +217,7 @@
     "readFen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
     "student": "b",
     "computer": "openingAnnouncementForGame",
-    "claim": "This game is the Sicilian Defense: Closed"
+    "claim": "It is an anti-Sicilian: White does not open the centre with an early d4"
   },
   {
     "video": "3nyxVHwDCTY",
@@ -371,7 +371,7 @@
     "readFen": "r5k1/p6p/1p2N1p1/8/P2n4/5P2/1PPRr1PP/2K4R w - - 0 27",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "convert by trading pieces or by attack"
+    "claim": "converting a won ending is a skill of its own"
   },
   {
     "video": "AtNlFBWBWPw",
@@ -382,7 +382,7 @@
     "readFen": "r5k1/p6p/1p4p1/8/P2N4/5P2/1PPr2PP/2K4R w - - 0 28",
     "student": "w",
     "computer": "situationLesson",
-    "claim": "your way to win is to convert by trading pieces"
+    "claim": "converting a won ending is a skill of its own"
   },
   {
     "video": "AtNlFBWBWPw",

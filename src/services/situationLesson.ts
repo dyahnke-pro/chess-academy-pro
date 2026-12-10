@@ -46,7 +46,7 @@ export type SituationLesson =
   /** A small, clean lead (one or two pawns, nothing else unequal): keep it simple. */
   | { id: 'pawn-up-simple'; leader: Color; pawns: number; ownPawns: number; theirPawns: number; undeveloped: PieceAt[] }
   /** A lead of a piece or more: convert by trading or by attack; the trailing side's pieces to trade off. */
-  | { id: 'far-ahead-convert'; leader: Color; lead: string; theirPieces: PieceAt[]; extraPiece: boolean }
+  | { id: 'far-ahead-convert'; leader: Color; lead: string; theirPieces: PieceAt[]; extraPiece: boolean; ending: boolean }
   /** A lead of four points or more: giving a pawn back for something is fine; getting material back is the trailer's goal. */
   | { id: 'far-ahead-give-back'; leader: Color; lead: string; pawnsAttacked: Square[]; extraPiece: boolean }
   /** The side that moved threatens mate: it comes first, other threats need judgment. */
@@ -93,7 +93,7 @@ export type SituationLesson =
   | { id: 'backward-blockade'; owner: Color; pawn: Square; blocker: PieceAt; attackers: PieceAt[]; defenders: PieceAt[] }
   // ── games 16–20 (gaps-r4-lessons, Builder A, 2026-12-09) ──
   /** Pieces still on their starting squares: the opening's plan (finish development), a lead in development, a whole wing at home with a centre file open, or an idle piece in an ending. */
-  | { id: 'idle-pieces'; owner: Color; stage: 'opening' | 'middlegame' | 'endgame'; idle: PieceAt[]; theirIdle: number; wing: 'queenside' | 'kingside' | null; openFile: string | null }
+  | { id: 'idle-pieces'; owner: Color; stage: 'opening' | 'middlegame' | 'endgame'; idle: PieceAt[]; theirIdle: number; wing: 'queenside' | 'kingside' | null; openFile: string | null; kingAway?: Square | null }
   /** A king standing on the square in front of an enemy passed pawn, with heavy pieces still on: the worst blockader. */
   /** `drivenBy`: the move just played checks that king and every answer is a king move, so it leaves the blockade (25w0 #155, Qxg7+). */
   | { id: 'king-blockade'; owner: Color; king: Square; pawn: Square; drivenBy?: string }
@@ -179,7 +179,7 @@ export type SituationLesson =
   /** Queens on, move ≤ 15: the side to move has two or more pawn breaks (a c–f pawn push that meets an enemy
    *  pawn) on different files (begins), or the move played one break while another was there (kept): keep the
    *  choice of break open and pick it by their setup (QVw8 #13/#123/#249/#250). */
-  | { id: 'break-choice'; event: 'begins' | 'stands' | 'kept'; owner: Color; breaks: string[]; played: string | null }
+  | { id: 'break-choice'; event: 'begins' | 'stands' | 'kept'; owner: Color; breaks: string[]; played: string | null; target?: Square | null }
   /** Move ≤ 12, queens on: a side with its king still home has pushed an a- or b-pawn into the other half with a
    *  minor still at home: queenside pawn moves backfire without a strong reason (OMpu #239). */
   | { id: 'flank-pawns-early'; event: 'broken' | 'stands'; owner: Color; pawn: Square; king: Square; home: PieceAt[] }
@@ -290,6 +290,8 @@ export type SituationLesson =
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
+/** A minor on its OWN starting square (a knight on b/g, a bishop on c/f). */
+const minorAtHome = (color: Color, p: PieceAt): boolean => MINOR_HOME[color].includes(p.square) && p.piece === ('bg'.includes(p.square[0]) ? 'n' : 'b');
 
 function pieces(c: Chess, color: Color): PieceAt[] {
   const out: PieceAt[] = [];
@@ -374,7 +376,7 @@ function materialLessons(fenBefore: string, san: string, c: Chess): SituationLes
   const out: SituationLesson[] = [];
   const onlyPawns = a.q === b.q && a.r === b.r && a.n + a.b === b.n + b.b && a.p > b.p;
   if (onlyPawns) {
-    const undeveloped = pieces(c, leader).filter((p) => (p.piece === 'n' || p.piece === 'b') && MINOR_HOME[leader].includes(p.square));
+    const undeveloped = pieces(c, leader).filter((p) => minorAtHome(leader, p));
     out.push({ id: 'pawn-up-simple', leader, pawns: pts, ownPawns: a.p, theirPawns: b.p, undeveloped });
   }
   // gaps-r6 (Nd2 #101/#134): a whole piece up (three points with a piece more) is as far ahead as four points.
@@ -387,7 +389,10 @@ function materialLessons(fenBefore: string, san: string, c: Chess): SituationLes
   if (pts >= 3 || pieceForPawn) {
     const theirPieces = pieces(c, other(leader)).filter((p) => p.piece !== 'p' && p.piece !== 'k')
       .sort((x, y) => MATERIAL_VALUE[y.piece] - MATERIAL_VALUE[x.piece]);
-    if (theirPieces.length) out.push({ id: 'far-ahead-convert', leader, lead, theirPieces, extraPiece });
+    // An ENDING (queens off): the win is on paper, and won endings are where wins
+    // are thrown away (Danya gold r4, AtNl #231/#233).
+    const ending = a.q === 0 && b.q === 0;
+    if (theirPieces.length) out.push({ id: 'far-ahead-convert', leader, lead, theirPieces, extraPiece, ending });
   }
   if (pts >= 4 || (pts >= 3 && pieceUp) || pieceForPawn) {
     const pawnsAttacked = pieces(c, leader).filter((p) => p.piece === 'p' && c.attackers(p.square, other(leader)).length > 0).map((p) => p.square);
@@ -656,7 +661,7 @@ function earlyQueenLesson(fenBefore: string, san: string, c: Chess): SituationLe
   const m = new Chess(fenBefore).move(san);
   if (!m || m.piece !== 'q') return null;
   if (Number(fenBefore.split(' ')[5] ?? 99) > 10) return null;
-  const home = pieces(c, m.color).filter((p) => (p.piece === 'n' || p.piece === 'b') && MINOR_HOME[m.color].includes(p.square));
+  const home = pieces(c, m.color).filter((p) => minorAtHome(m.color, p));
   if (home.length < 2) return null;
   const t = detectTactics(c.fen()).tactics.find((x) => x.type === 'fork' && x.beneficiary === m.color && x.involvedSquares[0] === m.to);
   if (!t) return null;
@@ -903,7 +908,9 @@ function idleOf(c: Chess, color: Color, move: number): PieceAt[] {
   const rights = c.fen().split(' ')[2] ?? '-';
   const is = (s: Square, t: PieceSymbol): boolean => { const p = c.get(s); return !!p && p.type === t && p.color === color; };
   const out: PieceAt[] = [];
-  for (const s of MINOR_HOME[color]) { const p = c.get(s); if (p && p.color === color && (p.type === 'n' || p.type === 'b')) out.push({ square: s, piece: p.type }); }
+  // A minor is at home only on ITS OWN starting square: a knight that came
+  // back to f1 has moved (Dj_h #145: "knight on f1 still on its starting square").
+  for (const s of MINOR_HOME[color]) { const p = c.get(s); const own = 'bg'.includes(s[0]) ? 'n' : 'b'; if (p && p.color === color && p.type === own) out.push({ square: s, piece: p.type }); }
   if (move > 10 && is(QUEEN_HOME[color], 'q')) out.push({ square: QUEEN_HOME[color], piece: 'q' });
   for (const r of ROOK_HOME[color]) if (is(r.sq, 'r') && !rights.includes(r.right)) out.push({ square: r.sq, piece: 'r' });
   return out;
@@ -940,7 +947,11 @@ function idlePiecesLessons(fenBefore: string, c: Chess): SituationLesson[] {
   const wing = mine.length >= 3 ? (qs ? 'queenside' : ks ? 'kingside' : null) : null;
   const allPawns = pieces(c, 'w').concat(pieces(c, 'b')).filter((p) => p.piece === 'p');
   const openFile = (['e', 'd'] as const).find((f) => !allPawns.some((p) => p.square[0] === f)) ?? null;
-  out.push({ id: 'idle-pieces', owner, stage: 'middlegame', idle: mine, theirIdle: idle[other(owner)].length, wing, openFile: openFile ? `${openFile}-file` : null });
+  // THE KING ON THE OTHER WING: idle pieces on one wing, the king castled on
+  // the other, so none of them helps defend it (Danya gold r6, Lkxw #133).
+  const king = pieces(c, owner).find((p) => p.piece === 'k');
+  const kingAway = king && wing && ((wing === 'queenside' && fileOf(king.square) >= 5) || (wing === 'kingside' && fileOf(king.square) <= 2)) ? king.square : null;
+  out.push({ id: 'idle-pieces', owner, stage: 'middlegame', idle: mine, theirIdle: idle[other(owner)].length, wing, openFile: openFile ? `${openFile}-file` : null, kingAway });
   return out;
 }
 
@@ -1515,18 +1526,18 @@ function attackOrderLesson(fenBefore: string, san: string, c: Chess): SituationL
 
 /** Pawn breaks for the side to move on `c`: a quiet push of a c–f pawn after
  *  which it hits an enemy pawn or stands where one hits it, one per file. */
-function pawnBreaks(c: Chess): Array<{ san: string; file: string }> {
+function pawnBreaks(c: Chess): Array<{ san: string; file: string; hits: Square[] }> {
   const side = c.turn(); const foe = other(side);
-  const out: Array<{ san: string; file: string }> = [];
+  const out: Array<{ san: string; file: string; hits: Square[] }> = [];
   for (const x of c.moves({ verbose: true })) {
     if (x.piece !== 'p' || x.captured || !'cdef'.includes(x.from[0]) || out.some((o) => o.file === x.from[0])) continue;
     const dir = side === 'w' ? 1 : -1;
     // Pawns hit each other both ways: an enemy pawn diagonally in front of the pushed one.
-    const contact = [-1, 1].some((df) => {
-      const t = squareOf(fileOf(x.to) + df, rankOf(x.to) + dir); const q = t ? c.get(t) : undefined;
+    const hits = [-1, 1].map((df) => squareOf(fileOf(x.to) + df, rankOf(x.to) + dir)).filter((t): t is Square => {
+      const q = t ? c.get(t) : undefined;
       return !!q && q.type === 'p' && q.color === foe;
     });
-    if (contact) out.push({ san: x.san, file: x.from[0] });
+    if (hits.length) out.push({ san: x.san, file: x.from[0], hits });
   }
   return out;
 }
@@ -1551,7 +1562,12 @@ function breakChoiceLesson(fenBefore: string, san: string, c: Chess): SituationL
   if (!m) return null;
   const played = mine.find((b) => b.san === m.san);
   if (played && mine.some((b) => b.file !== played.file)) {
-    return { id: 'break-choice', event: 'kept', owner: mover, breaks: mine.filter((b) => b !== played).map((b) => b.san), played: played.san };
+    const rest = mine.filter((b) => b !== played);
+    // THE PAWN EVERY BREAK STRIKES AT: when the breaks share a target, the
+    // plan is to bring them one after the other at that pawn (Danya gold r4,
+    // 3nyx #324: …c6, then …e6, both at d5).
+    const target = played.hits.find((h) => rest.length > 0 && rest.every((b) => b.hits.includes(h))) ?? null;
+    return { id: 'break-choice', event: 'kept', owner: mover, breaks: rest.map((b) => b.san), played: played.san, target };
   }
   if (hasPawnContact(c)) return null;
   const theirs = pawnBreaks(c);
