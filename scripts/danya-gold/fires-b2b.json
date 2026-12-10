@@ -2772,5 +2772,82 @@
   "computer": "tryLines",
   "claim": "After Qd4 …Nc2, the knight is on c2, where it hits your queen on d4 and your rook on a1 and eyes e3",
   "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "OE2pJpVVzYw#8",
+  "round": "r7",
+  "idea": "The earlier d4 opens up the center.",
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "san": "Nxd4",
+  "student": "w",
+  "computer": "openingStoryAt",
+  "claim": "It challenges the centre at once",
+  "video": "OE2pJpVVzYw"
+ },
+ {
+  "id": "OE2pJpVVzYw#13",
+  "round": "r7",
+  "idea": "Black's d6 is a passive move, though not a terrible one.",
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+  "san": "d6",
+  "student": "w",
+  "computer": "theirMoveCost",
+  "claim": "Their …d6 shuts in their own bishop on f8",
+  "video": "OE2pJpVVzYw"
+ },
+ {
+  "id": "OE2pJpVVzYw#46",
+  "round": "r7",
+  "idea": "Taking on f7 is possible only if the d6 pawn is dealt with.",
+  "fen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+  "san": "Nxc6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If Bxf7+ …Kxf7 Be3 …Nxd4, they come out 2 pawns' worth up.",
+  "video": "OE2pJpVVzYw"
+ },
+ {
+  "id": "OE2pJpVVzYw#47",
+  "round": "r7",
+  "idea": "e5 is the next decoy that comes to the rescue.",
+  "fen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+  "san": "Nxc6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If Nxc6 …bxc6, e5 hits their units on d6 and f6 at once.",
+  "video": "OE2pJpVVzYw"
+ },
+ {
+  "id": "OE2pJpVVzYw#49",
+  "round": "r7",
+  "idea": "If Black does not take the e5 pawn, that pawn will wreak havoc.",
+  "fen": "r1bqkb1r/p1p2p1p/2pp1np1/8/2B1P3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 8",
+  "san": "e5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "e5 would hit their units on d6 and f6 at once.",
+  "video": "OE2pJpVVzYw"
+ },
+ {
+  "id": "OE2pJpVVzYw#55",
+  "round": "r7",
+  "idea": "There is a better way of taking than the obvious capture, and a viewer found it.",
+  "fen": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+  "san": "d5",
+  "student": "w",
+  "computer": "moveOrder",
+  "claim": "The order matters: Bg5 before exf6. exf6 at once would meet …dxc4",
+  "video": "OE2pJpVVzYw"
+ },
+ {
+  "id": "OE2pJpVVzYw#67",
+  "round": "r7",
+  "idea": "White should take the knight with a pawn, not with the bishop.",
+  "fen": "r1bqk2r/p1p1bp1p/2p2np1/3pP1B1/2B5/2N5/PPP2PPP/R2QK2R w KQkq - 2 10",
+  "san": "exf6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "exf6 is the engine's own choice here, and you stay winning.",
+  "video": "OE2pJpVVzYw"
  }
 ]
