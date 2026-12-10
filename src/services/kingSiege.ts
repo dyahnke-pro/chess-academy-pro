@@ -693,3 +693,27 @@ export function kingReadsOn(fen: string, student: Color, studentCp: number | nul
   }
   return out;
 }
+
+// ─────────────────────────────── siegeBalance ───────────────────────────────
+// THE TWO ATTACKS WEIGHED (his "White's attacking capabilities here are far
+// greater than Black's"): the pieces each side has bearing on the other king
+// or a move from it (`kingSiege` per king: attackers plus coming), the two
+// counts side by side. Data only; when one side's count is the larger, that
+// side is `ahead`.
+export interface SiegeBalance {
+  ahead: Color;
+  /** The ahead side's pieces at the other king, and a move away. */
+  theirs: SiegePiece[];
+  /** The other side's pieces at the ahead side's king, and a move away. */
+  against: SiegePiece[];
+}
+
+export function siegeBalance(fen: string): SiegeBalance | null {
+  const onW = kingSiege(fen, 'w');
+  const onB = kingSiege(fen, 'b');
+  const force = (s: KingSiege | null): SiegePiece[] => (s ? [...s.attackers, ...s.coming] : []);
+  const atB = force(onB); // White's pieces at Black's king
+  const atW = force(onW);
+  if (atB.length === atW.length) return null;
+  return atB.length > atW.length ? { ahead: 'w', theirs: atB, against: atW } : { ahead: 'b', theirs: atW, against: atB };
+}
