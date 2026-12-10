@@ -28,7 +28,7 @@ import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { legalLineProof, type Proof } from './proof';
 import { exchangeEnd } from './material';
 import { isChainBase } from './chainBase';
-import { andList } from '../utils/andList';
+import { andList, orList } from '../utils/andList';
 import { openSentence } from '../utils/openSentence';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 
@@ -147,8 +147,6 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
   let choice = false;
   let line: string[];
   let struck: string;
-  /** The break pawn's own capture of the pawn it strikes, on its next move (no pawn of theirs can take it). */
-  let takesNext: string | null = null;
   // THE TRADE IS READ WHEN IT IS OVER (task 172: "b4 … if they take, it
   // half-opens the b-file" with the a-pawn taking back on b4 — it is the
   // a-file that opens). The board after the first capture lasts one move; what
@@ -179,23 +177,6 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
       traded = after;
       line = [mv.san];
       struck = hit;
-      // WHAT IT OPENS WHEN IT TAKES NEXT (0ipL #161, …b5 against c4: "the
-      // point is to open the queenside" for the pieces): the break pawn
-      // takes the pawn it strikes on its next move, read when that exchange
-      // is over — the files its own pawn leaves for the rooks.
-      try {
-        const parts = after.fen().split(' '); parts[1] = me; parts[3] = '-';
-        const pass = new Chess(parts.join(' '));
-        const x = pass.moves({ verbose: true }).find((m) => m.from === mv.to && m.to === hit);
-        // only where the strike is already a break (the chain's base): the
-        // file is what it is for, not a new reason to call a push a break
-        if (x && isChainBase(before, hit, them)) {
-          const took = new Chess(pass.fen()); took.move(x.san);
-          first = took;
-          traded = settled(pass.fen(), x.san, took);
-          takesNext = x.san;
-        }
-      } catch { /* the board as it stands */ }
     } else {
       const took = new Chess(after.fen());
       took.move(take.san);
@@ -205,7 +186,7 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
       struck = take.from;
     }
   }
-  const tradeBoard = line.length === 2 || mv.captured === 'p' || takesNext !== null;
+  const tradeBoard = line.length === 2 || mv.captured === 'p';
   // WHAT IT STRIKES, on the board as it stood.
   const base = isChainBase(before, struck as Square, them);
   const centre = CENTRE.has(struck);
@@ -249,10 +230,27 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
       }
     }
   }
+  // A CHOICE OF RECAPTURE THAT OPENS A FILE EITHER WAY (0ipL #161, …b5
+  // against c4: "the point is to open the queenside" — cxb5 met by …axb5
+  // half-opens the a-file, by …Bxb5 the b-file). Above, a file is named only
+  // when every way of taking back opens it; here each way opens its own, so
+  // the files are said with the take-back that opens each.
+  const eachWay: string[] = [];
+  if (opens.length === 0 && line.length === 2 && choice) {
+    const backs = first.moves({ verbose: true }).filter((m) => m.to === mv.to);
+    const rooksNow = rooksOf(first, me);
+    for (const b of backs) {
+      const nb = new Chess(first.fen()); nb.move(b.san);
+      const fs = [...'abcdefgh'].filter((f) => pawnsOnFile(standing, f, me) > 0 && pawnsOnFile(nb, f, me) === 0);
+      if (!fs.length || !rooksNow.length) { eachWay.length = 0; break; }
+      eachWay.push(`the ${fs[0]}-file after ${me === 'b' ? '…' : ''}${b.san}`);
+    }
+    if (backs.length < 2) eachWay.length = 0;
+  }
   // The centre names the target; on its own it is no reason (measured: a
   // centre strike that opens nothing fires 83 times where he names no break
   // for 3 where he does).
-  if (opens.length === 0 && !base) return null;
+  if (opens.length === 0 && !base && !eachWay.length) return null;
   const lead = whose === 'your' && !namesStudentMove ? 'your move' : `${me === 'b' ? '…' : ''}${mv.san}`;
   const theirs = whose === 'your' ? 'their' : 'your';
   const target = `${theirs} pawn on ${struck}${base ? ', the base of the pawn chain' : centre ? ' in the centre' : ''}`;
@@ -319,13 +317,13 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
     const why = bad ? ` ${dot}${bad.m.san} would leave ${owner} pawn on ${bad.loose[0]} with no pawn guarding it.` : '';
     return ` ${rotateStem([`If ${me === 'b' ? '…' : ''}${x.san}, ${back} with the ${pawnWord}.${why}`, `Should ${takes === 'they take' ? 'you' : 'they'} take on ${struck}, ${owner === 'your' ? 'you' : 'they'} take back with the ${pawnWord}.${why}`], stemKeyOf(`${fenBefore}|answer`))}`;
   })();
+  const wing = struck < 'e' ? 'queenside' : 'kingside';
+  const either = eachWay.length ? ` If ${whose === 'your' ? 'they take' : 'you take'}, a file opens on the ${wing} for ${whose} rooks whichever way ${whose === 'your' ? 'you take' : 'they take'} back: ${orList(eachWay)}. The pieces join the attack, not just the pawns.` : '';
   const text = `${line.length === 2
-    ? `${strike}${what ? ` If ${whose === 'your' ? 'they take' : 'you take'}, it ${what}.` : ''}`
+    ? `${strike}${what ? ` If ${whose === 'your' ? 'they take' : 'you take'}, it ${what}.` : either}`
     : mv.captured === 'p'
       ? `${lead} is a pawn break${took}${what ? `, and it ${what}` : ''}.`
-      : takesNext
-        ? `${strike}${what ? ` Taking on ${struck} next, it ${what}: the pieces join the attack, not just the pawns.` : ''}`
-        : `${strike}${what ? ` It also ${what}.` : ''}`}${cover}${answer}`;
+      : `${strike}${what ? ` It also ${what}.` : ''}`}${cover}${answer}`;
   return {
     text: openSentence(text),
     squares: [...new Set([mv.from, mv.to, struck, ...opens.flatMap((o) => o.squares)])],
