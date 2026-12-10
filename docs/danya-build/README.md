@@ -719,6 +719,18 @@ The goal is a coach that teaches like him, not a copy of every sentence he says.
    - **Nothing false: 100%.** This one does not bend.
 3. **The fit** (see RESEARCH-decider-composer.md): finish the labels, re-measure on r1, build the per-move feature table across the 40 videos, fit one small readable model per idea type for "does he say this here" (the decider) and a ranker for the order (the composer), test on held-out videos, then write the fitted weights in as the firing rules.
 
+**TO DO, in order (David 2026-12-10 08:47; counts from the ledger snapshot of 12-10 00:43, 9,266 ideas over 37 videos, 4,509 open, before tonight's fixes):**
+1. Merge danya-fix-unfired's last commits (the bench-fan fix) into danya-build-r1; re-run the ledger on r1 so tonight's fixes close what they closed.
+2. Labelling still owed: grade the 568 never graded; label the 204 lesson ideas; resolve the 228 on the wrong board.
+3. Apply the off-board drop (clock, remarks about people, opponent tendencies, his choices the engine disagrees with) across every open bucket.
+4. Check the ~400 never-seen-firing rows nobody looked at (sample: ~7 in 10 already said); trace the 2 game-move ideas still dropped with no named reason (OE2p#75 tryLines, #54 habitMoments).
+5. Wire Review to say ideas on his analysed lines when it plays that line out.
+6. Build what is left on the board (est. 15–30 computers, mostly extensions); fix the partly-said (1,130 + 95) that a computer can carry.
+7. Tests + ship-check on r1.
+8. Feature table across all 40 videos (per move: each computer's output + swing, best-move gap, check, capture, phase, material; which of his ideas he said).
+9. Fit on training videos, test on held-out videos only: the decider (does he say it here) and the composer (his order), against the bar above.
+10. Write the fitted weights in as the firing rules; muted prod audit; main only when David says.
+
 ## His judgement calls are set aside (David 2026-12-10 00:42: "Exclude judgment for this list entirely even during next audit rounds. I don't want to hear about them anymore. The others need to get fixed")
 
 Every open idea of kind `evaluation` (his assessments: "very solid", "passive", "too slow", "high-risk", "White is better") is set aside: not open, not built, not reported, in this round and every later audit round. The ledger counts them as `set aside (judgement)`. A judgement idea already said stays closed. Everything else open still gets fixed.
