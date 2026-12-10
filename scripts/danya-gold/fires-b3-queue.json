@@ -37,5 +37,44 @@
   "computer": "tryLines",
   "claim": "After …Rb2 Bc4: your queenside majority, three pawns against one, is the plan. …a2 pushes for a passed pawn.",
   "note": "said (Review, spokenOn) on its own board: pairs[0] (board before, white to move)"
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#116",
+  "round": "r7",
+  "idea": "The rook on f5 has to move away.",
+  "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+  "readFen": "r4rk1/p1p2p1p/2p5/3p1RpQ/3q4/2NB4/PPP3PP/R6K b - - 2 18",
+  "san": "f6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Your queen on h5 and bishop on d3 both aim at h7, which only their king guards. Your rook on f5 stands in the bishop's way: once it leaves f5, Qxh7 is mate. Rxg5+ moves it with check.",
+  "note": "said (Review, spokenOn) on its own board: pairs[0], the board before the move"
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#118",
+  "round": "r7",
+  "idea": "After a rook move with check, Black must respond to the check, and White then delivers checkmate.",
+  "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+  "readFen": "r4rk1/p1p2p1p/2p5/3p1RpQ/3q4/2NB4/PPP3PP/R6K b - - 2 18",
+  "san": "f6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Now Rxg5+ comes with check; they must respond to it (…Kh8), and then Qxh7# delivers checkmate.",
+  "note": "said (Review, spokenOn) on its own board: pairs[0], the board before the move"
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#172",
+  "round": "r7",
+  "idea": "He says White has things under control.",
+  "fen": "3Q2k1/2r2p2/p3p3/1p6/3P4/P7/1P3PP1/4R1K1 b - - 1 29",
+  "readFen": "6k1/2r2p2/p3pQ2/1p6/3P4/P7/1P3PP1/4R1K1 w - - 0 29",
+  "san": "Qd8+",
+  "student": "w",
+  "computer": "engineJudgements",
+  "claim": "You have things under control: the position is winning, and with no queen left they have nothing to strike back with.",
+  "note": "said (Review, spokenOn) on its own board: pairs[0], the board before the move"
  }
 ]
