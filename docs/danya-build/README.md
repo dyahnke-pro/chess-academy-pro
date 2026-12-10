@@ -690,6 +690,13 @@ This REPLACES option B (2026-11-12) for Review: the Review walk computes the boo
 
 No new computers and no new fire rows for unsaid ideas. The only work is the decider / composer / gate (B3): every built idea said on its own board in Review, with only his ideas spoken. Builders B1 and B2b are stopped; their dumps are stopped. Building resumes when David says.
 
+## ROOT CAUSE: why built ideas were computed but not said (found 2026-12-09/10)
+
+The computers DID fire on their own boards (worker6, raw firing: 940 fired across r1–r7); 300 of them were not said in Review. Two causes, nothing else:
+1. **Review did not think every move.** The full thought ran only on the student's moves, opening moves and the opponent's moves the need score picked; never on a graded move; and teaching computers (situationLesson, habits, tries) were excluded on the assumption the facets say them. Fix: every move gets the thought (both seats, graded moves included); a computer is excluded only when the move's own facets carry it.
+2. **The "already said" test was too broad.** One same-idea / say-once check matched things that are not the same idea: every fact of a move shared one claim (move:<uci>…), every try verdict had the empty claim try:verdict:, eval facts of different computers matched, the full-name-once rule held facts for naming a square twice, and the say-once memory spanned the WHOLE game instead of rule 3's "the last few moves". Fix: a fact is known by its own claim; claims match only within one claim namespace and family; full-name-once only on lesson/chat; say-once only over the last few moves.
+A third, in the CHECK not the app: spokenOn's review register called composeThought directly, a Review that does not exist. It now runs the real Review walk (buildReviewSegmentsForTests → reviewSegmentSteps). Every "said" is measured there.
+
 ## Length is measured, not trimmed — yet (David 2026-12-09: "We are not ready to trim yet")
 
 Saying every idea on its own board makes Review long: with two findings of one computer counted as two ideas when their claims differ, 10 r1 boards went from 15–28 kept facts to 42–97 (368–717 words to 887–2237). That cost is RECORDED (`audit-reports/review-length-b3.json`), not cut: no builder trims tries or adds a length bar now. The trim comes later, with these numbers, and must keep every built idea said on its board.
