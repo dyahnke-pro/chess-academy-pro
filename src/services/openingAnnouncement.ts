@@ -126,6 +126,25 @@ export function openingRoadsAhead(history: readonly string[], fenAfter: string, 
   return { kind: 'sets-up', name: [...found][0] };
 }
 
+/** WHERE AN OPENING SITS AMONG ITS RELATIVES, said with its first name: the
+ *  set-up it shares with a sister opening, or the main road it steers away
+ *  from (Danya gold r4: "Nc3 is an anti-Sicilian", "the Pirc is the Modern's
+ *  sister"). Keyed on the name's family and first part, so every game of that
+ *  line hears it, never one board. */
+const OPENING_KIN: ReadonlyArray<{ test: (family: string, part: string) => boolean; say: string }> = [
+  { test: (f, p) => f === 'Sicilian Defense' && /^(?:Closed|Grand Prix Attack|Bowdlerian Attack|Nyezhmetdinov-Rossolimo Attack|Canal Attack|Moscow Variation|McDonnell Attack|Wing Gambit|Snyder Variation)$/.test(p),
+    say: 'It is an anti-Sicilian: White does not open the centre with an early d4, so the sharp Open Sicilian lines are avoided, though White can still play d4 later and transpose into one.' },
+  { test: (f) => f === 'Pirc Defense',
+    say: 'The Pirc is a sister of the Modern Defense: both are built on …d6 and …g6, with the bishop on g7. The Pirc adds …Nf6 early, so e4 comes under fire at once.' },
+  { test: (f) => f === 'Modern Defense',
+    say: 'The Modern is a sister of the Pirc: both are built on …d6 and …g6, with the bishop on g7, but the Modern keeps the knight back on g8 for longer.' },
+];
+function openingKin(name: string): string | null {
+  const [family, ...rest] = name.split(':');
+  const part = rest.join(':').split(',')[0]?.trim() ?? '';
+  return OPENING_KIN.find((k) => k.test(family.trim(), part))?.say ?? null;
+}
+
 function spoken(name: string): string {
   const [family, ...rest] = name.split(':');
   const tail = rest.join(':').trim();
@@ -149,7 +168,10 @@ export function openingAnnouncement(
   transposed = false,
 ): string | null {
   if (!det || !det.name || det.name === spokenName) return null;
-  if (spokenName === null) return `This game is the ${spoken(det.name)}.`;
+  if (spokenName === null) {
+    const kin = openingKin(det.name);
+    return `This game is the ${spoken(det.name)}.${kin ? ` ${kin}` : ''}`;
+  }
   if (!departure) {
     // STILL IN BOOK, BUT THE NAME SHARPENED — "Sicilian Defense" became
     // "Sicilian Defense: Alapin Variation" on c3. That is the variation name,

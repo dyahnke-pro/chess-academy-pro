@@ -46,7 +46,7 @@ export type SituationLesson =
   /** A small, clean lead (one or two pawns, nothing else unequal): keep it simple. */
   | { id: 'pawn-up-simple'; leader: Color; pawns: number; ownPawns: number; theirPawns: number; undeveloped: PieceAt[] }
   /** A lead of a piece or more: convert by trading or by attack; the trailing side's pieces to trade off. */
-  | { id: 'far-ahead-convert'; leader: Color; lead: string; theirPieces: PieceAt[]; extraPiece: boolean }
+  | { id: 'far-ahead-convert'; leader: Color; lead: string; theirPieces: PieceAt[]; extraPiece: boolean; ending: boolean }
   /** A lead of four points or more: giving a pawn back for something is fine; getting material back is the trailer's goal. */
   | { id: 'far-ahead-give-back'; leader: Color; lead: string; pawnsAttacked: Square[]; extraPiece: boolean }
   /** The side that moved threatens mate: it comes first, other threats need judgment. */
@@ -384,7 +384,10 @@ function materialLessons(fenBefore: string, san: string, c: Chess): SituationLes
   if (pts >= 3 || pieceForPawn) {
     const theirPieces = pieces(c, other(leader)).filter((p) => p.piece !== 'p' && p.piece !== 'k')
       .sort((x, y) => MATERIAL_VALUE[y.piece] - MATERIAL_VALUE[x.piece]);
-    if (theirPieces.length) out.push({ id: 'far-ahead-convert', leader, lead, theirPieces, extraPiece });
+    // An ENDING (queens off): the win is on paper, and won endings are where wins
+    // are thrown away (Danya gold r4, AtNl #231/#233).
+    const ending = a.q === 0 && b.q === 0;
+    if (theirPieces.length) out.push({ id: 'far-ahead-convert', leader, lead, theirPieces, extraPiece, ending });
   }
   if (pts >= 4 || (pts >= 3 && pieceUp) || pieceForPawn) {
     const pawnsAttacked = pieces(c, leader).filter((p) => p.piece === 'p' && c.attackers(p.square, other(leader)).length > 0).map((p) => p.square);
