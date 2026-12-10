@@ -9,3 +9,4 @@
 03:28 no idea-less facts left on 475Q; fitted veto removed (edd7238a); sample re-running
 03:48 re-run on 38c2bfe5: OE2p 9 rows: KEPT 6, already-said 1 (#114), not-fired 2, not-in-review 1 (#161, a non-game analysis board)
 04:14 50 rows: not-fired 23, KEPT 14, not-in-review 7, already-said 5, same-idea 1; fixed family-key say-once (db133586) + one producer per claim (deb802a6); re-running
+04:43 deb802a6 re-run r7+r6 35 rows: KEPT 17, fired-not-in-review 11, already-said 4, same-idea 2, not-fired 1
