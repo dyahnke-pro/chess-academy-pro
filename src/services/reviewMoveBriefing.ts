@@ -557,8 +557,9 @@ export function moveAspects(input: {
   // guarded on its way) that no pawn of the mover can ever guard again
   // (26ZX #145, …g5: "too many kingside weaknesses").
   const holes = ownShieldLoss > 0 && mv.piece === 'p' ? kingHolesOfPush(fenAfter, mv.from, mv.to, moverWB) : [];
-  const holeBit = holes.length ? `, leaving ${andList(holes)} with no pawn to guard ${holes.length === 1 ? 'it' : 'them'}` : '';
-  if (ownShieldLoss > 0) aspects.push({ kind: 'aspect-own-king-cover', text: `loosening ${ownPoss} own king's cover${holeBit}`, verb: `loosens ${ownPoss} own king's cover${holeBit}`, horizon: ', and a pawn never moves back', idea: 'king-safety', squares: holes, weight: 58 });
+  // Said after the horizon, so the claim it extends reads as before.
+  const holeBit = holes.length ? `: ${andList(holes)} ${holes.length === 1 ? 'is' : 'are'} left with no pawn to guard ${holes.length === 1 ? 'it' : 'them'}` : '';
+  if (ownShieldLoss > 0) aspects.push({ kind: 'aspect-own-king-cover', text: `loosening ${ownPoss} own king's cover`, verb: `loosens ${ownPoss} own king's cover`, horizon: `, and a pawn never moves back${holeBit}`, idea: 'king-safety', squares: holes, weight: 58 });
   return { mate: false, aspects, threat };
 }
 
