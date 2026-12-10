@@ -3685,5 +3685,71 @@
   "computer": "tryLines",
   "claim": "…Re8 is the engine's own choice here, and the game stays about level.",
   "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#48",
+  "round": "r2",
+  "idea": "The rook on e8 gets onto a good square.",
+  "fen": "rn3rk1/pppq1ppp/3b1n2/3p1p2/3P4/1PPQPN2/P4PPP/RNB2RK1 b - - 0 9",
+  "san": "Re8",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Re8 is the engine's own choice here, and the game stays about level.",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#59",
+  "round": "r2",
+  "idea": "Rerouting through d7 is more palatable to him than knight to a6.",
+  "fen": "rn2r1k1/pppq1ppp/3b4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/R4RK1 b - - 4 11",
+  "san": "c6",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "After …Qe6 a4: the development plan: …Nd7 first, then …Nc6 and …Na6.",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#64",
+  "round": "r2",
+  "idea": "Black could start an attack, and he would rather move the queen to e7 or e6.",
+  "fen": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 b - - 1 12",
+  "san": "Qe7",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Qe7 is about as good as …Qe6, and you stay a little better.",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#65",
+  "round": "r2",
+  "idea": "He particularly likes queen to e6, because from there the queen can swing to h6.",
+  "fen": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 b - - 1 12",
+  "san": "h6",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Qe6 heads for h6",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#83",
+  "round": "r2",
+  "idea": "Black can exploit the weakness by putting the queen on h3.",
+  "fen": "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PNP1/PBQN1P1P/3R1RK1 b - - 0 16",
+  "san": "Qh3",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Qh3 hits their rook on f1.",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#85",
+  "round": "r2",
+  "idea": "The knight on f3 is a flimsy piece, the only thing saving White, he says.",
+  "fen": "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 16",
+  "san": "g3",
+  "student": "b",
+  "computer": "squareReads",
+  "claim": "g3 takes the pawn guard away from their knight on f3, and your queen can hit it from h5.",
+  "video": "91lZ8sfu-XU"
  }
 ]
