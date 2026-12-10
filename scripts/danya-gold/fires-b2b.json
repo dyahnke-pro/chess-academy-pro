@@ -2178,5 +2178,38 @@
   "computer": "tryLines",
   "claim": "…e5 is the engine's own choice here, and you stay a little better.",
   "video": "KAH-POAsnyE"
+ },
+ {
+  "id": "KAH-POAsnyE#121",
+  "round": "r6",
+  "idea": "Says this is a straightforward conversion; any rook behind the king will do.",
+  "fen": "r6r/pppkbpp1/3npn1p/8/5B2/5P1N/PPP1R2P/2KR4 w - - 2 15",
+  "san": "Nf2",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "You are a piece and two pawns up: convert by trading pieces or by attack.",
+  "video": "KAH-POAsnyE"
+ },
+ {
+  "id": "KAH-POAsnyE#130",
+  "round": "r6",
+  "idea": "Says the knight on e4 looks intimidating but can be attacked several ways.",
+  "fen": "rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+  "san": "Qe2",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "After Qg4, your knight on e4 is almost trapped, with only c5 left to go to.",
+  "video": "KAH-POAsnyE"
+ },
+ {
+  "id": "KAH-POAsnyE#133",
+  "round": "r6",
+  "idea": "Says Bc4 stops d5 and aims at f7.",
+  "fen": "rnbqkb1r/pppp1ppp/8/4P3/2B1n3/8/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+  "san": "d5",
+  "student": "b",
+  "computer": "whyNotMove",
+  "claim": "…d5 doesn't work: they play Bxd5 — they win a pawn.",
+  "video": "KAH-POAsnyE"
  }
 ]
