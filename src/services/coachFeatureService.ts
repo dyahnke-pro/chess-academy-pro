@@ -1917,6 +1917,9 @@ function* reviewSegmentSteps(
   // pawn on f7") is not said again when the move lands.
   const storySaid = ledger(REVIEW_SAID.storyLine);
   const formulasSaid = ledger(REVIEW_SAID.formula);
+  /** The ply each formula was last said (the ledger keeps the first). */
+  const formulaLastSaid = new Map<string, number>();
+  for (const [k, at] of story.current().said) if (k.startsWith(REVIEW_SAID.formula)) formulaLastSaid.set(k.slice(REVIEW_SAID.formula.length), at);
   const storyAll: boolean | null = ((): boolean | null => {
     if (!studentNeed) return true;
     const keys = studentNeed.lineFenKeys ? new Set(studentNeed.lineFenKeys) : null;
@@ -2947,10 +2950,13 @@ function* reviewSegmentSteps(
       // the principle and its method) are per-move facts and stay.
       const keep = (raw: ReviewFacet, commit?: () => void, key: ReviewFacet = raw): void => {
         const formula = FORMULA_ONCE.has(raw.tag) ? reasonFormula(raw.text) : null;
-        if (formula && formulasSaid.has(formula)) return;
+        // Only within the last few moves (README rule 3): a formula last said
+        // further back is a new board's finding and speaks (OE2p#95: a second
+        // pawn break, held for the whole game behind the first).
+        if (formula && formulasSaid.has(formula) && m.ply - (formulaLastSaid.get(formula) ?? -Infinity) <= THOUGHT_SAY_ONCE_PLIES) return;
         keptRaw.push(raw);
         keptKey.push(key);
-        if (commit || formula) commitByRaw.set(raw, () => { commit?.(); if (formula) formulasSaid.add(formula); });
+        if (commit || formula) commitByRaw.set(raw, () => { commit?.(); if (formula) { formulasSaid.add(formula); formulaLastSaid.set(formula, m.ply); } });
       };
       let verdictWordThisPly: string | null = null;
       // THE ONE PLAN THREAD — the same `planThreadTurn` Learn runs, on their
