@@ -2508,5 +2508,38 @@
   "computer": "tryLines",
   "claim": "If …Nd7, f4 strikes in the centre and hits their bishop on e5.",
   "video": "MMELgpZ4CeQ"
+ },
+ {
+  "id": "MMELgpZ4CeQ#150",
+  "round": "r6",
+  "idea": "Bd3 could complete development first, but he is not sure that is the moment.",
+  "fen": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
+  "san": "Bd3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Bd3 is about as good as d5, and you stay winning.",
+  "video": "MMELgpZ4CeQ"
+ },
+ {
+  "id": "MMELgpZ4CeQ#165",
+  "round": "r6",
+  "idea": "Black's attack on the f4 pawn leaves it hanging, so Qf2 is a candidate defence.",
+  "fen": "r1bqk1nr/1p4b1/1n1p1p1p/3Pp1pP/p4P2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 0 15",
+  "san": "Qf2",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Qf2 is the engine's own choice here, and you stay winning.",
+  "video": "MMELgpZ4CeQ"
+ },
+ {
+  "id": "MMELgpZ4CeQ#168",
+  "round": "r6",
+  "idea": "First he wants a useful waiting move, so the knight jump can wait.",
+  "fen": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+  "san": "Bb5",
+  "student": "w",
+  "computer": "picturePlan",
+  "claim": "So the quiet Bb5 instead.",
+  "video": "MMELgpZ4CeQ"
  }
 ]
