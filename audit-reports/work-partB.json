@@ -1,0 +1,338 @@
+[
+ {
+  "id": "3nyxVHwDCTY#324",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "The plan continues with ...c6, and later ...e6 can put the heat on White.",
+  "kind": "plan"
+ },
+ {
+  "id": "3nyxVHwDCTY#4",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "Nc3 is an anti-Sicilian move, though not necessarily.",
+  "kind": "opening-name"
+ },
+ {
+  "id": "3nyxVHwDCTY#453",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "White cannot keep its centre pawns protected, especially once the queens are off.",
+  "kind": "weakness"
+ },
+ {
+  "id": "AtNlFBWBWPw#115",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "The opponent's queenside pieces are still on their starting squares, and he is looking for a workaround.",
+  "kind": "practical"
+ },
+ {
+  "id": "AtNlFBWBWPw#167",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "Qxd5 attacks both Black rooks, so Black has to trade queens.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "AtNlFBWBWPw#231",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "Up a knight and two pawns, the rest is easy, but endgame wins are where players slip.",
+  "kind": "endgame-technique"
+ },
+ {
+  "id": "AtNlFBWBWPw#233",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "Players in this spot often do not know how to convert the advantage.",
+  "kind": "weakness"
+ },
+ {
+  "id": "AtNlFBWBWPw#256",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "Taking on d5 was available, but Be6 is the key defender and must go first.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "AtNlFBWBWPw#262",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "Trading the bishop gets the rook out, and then a fork wins a lot of material.",
+  "kind": "trade"
+ },
+ {
+  "id": "AtNlFBWBWPw#27",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "If Black plays b5, White takes with the pawn, Black recaptures, and White recaptures with bishop or knight.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "AtNlFBWBWPw#275",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "The Pirc is the sister opening of the Modern, built on the same d6 idea.",
+  "kind": "opening-name"
+ },
+ {
+  "id": "AtNlFBWBWPw#38",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "He says the opponent has castled and is playing fast.",
+  "kind": "practical"
+ },
+ {
+  "id": "AtNlFBWBWPw#85",
+  "round": "r4",
+  "status": "OPEN (built: says only part)",
+  "idea": "The centre has been opened and White has to pay attention to that.",
+  "kind": "weakness"
+ },
+ {
+  "id": "Dj_hLEdDpAg#110",
+  "round": "r5",
+  "status": "OPEN (built: says only part)",
+  "idea": "Next move: Rab8.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#145",
+  "round": "r5",
+  "status": "OPEN (built: says only part)",
+  "idea": "No need to rush with Qb6; the classy move is Rb3, which removes all doubt.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "Dj_hLEdDpAg#155",
+  "round": "r5",
+  "status": "OPEN (built: says only part)",
+  "idea": "Rb8 followed by Rb1 would be particularly devastating.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#209",
+  "round": "r5",
+  "status": "OPEN (built: says only part)",
+  "idea": "White's king is weak, and Black is about to castle queenside.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "Dj_hLEdDpAg#92",
+  "round": "r5",
+  "status": "OPEN (built: says only part)",
+  "idea": "Says Black should just play a6.",
+  "kind": "plan"
+ },
+ {
+  "id": "HvrXmUORIcQ#28",
+  "round": "r5",
+  "status": "OPEN (built: says only part)",
+  "idea": "Black's pawn construction looks pretty but is flimsy and must be broken up.",
+  "kind": "weakness"
+ },
+ {
+  "id": "INCkZzSMk98#175",
+  "round": "r5",
+  "status": "OPEN (built: says only part)",
+  "idea": "Bd3 is a forcing move.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "INCkZzSMk98#86",
+  "round": "r5",
+  "status": "OPEN (built: says only part)",
+  "idea": "Nd6 is a threat he says the opponent has to watch.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "J4WzTSR3hmo#124",
+  "round": "r5",
+  "status": "OPEN (built: says only part)",
+  "idea": "A lone defender can be dislodged, attacked, deflected or distracted.",
+  "kind": "principle"
+ },
+ {
+  "id": "KAH-POAsnyE#109",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "Says players of the Blackmar might not see this idea.",
+  "kind": "practical"
+ },
+ {
+  "id": "KAH-POAsnyE#13",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "Says Black does not need to react to the f3 pawn.",
+  "kind": "plan"
+ },
+ {
+  "id": "KAH-POAsnyE#183",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "Says the pin on the bishop is the key; find the pieces that can attack it.",
+  "kind": "habit"
+ },
+ {
+  "id": "KAH-POAsnyE#95",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "Says a line that puts White somewhere uncomfortable can be worth a lot.",
+  "kind": "practical"
+ },
+ {
+  "id": "KwbAHRLJ1RY#183",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "Rook to b7 would defend the b5 pawn, but it leaves the d6 pawn without a defender.",
+  "kind": "plan"
+ },
+ {
+  "id": "Lkxw7bVvnHs#133",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "White's bishop is not yet developed, so White is under pressure on the kingside.",
+  "kind": "weakness"
+ },
+ {
+  "id": "MMELgpZ4CeQ#112",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "Even if Black castles kingside, his recommendation is still Na4 to collect the bishop pair.",
+  "kind": "plan"
+ },
+ {
+  "id": "MMELgpZ4CeQ#140",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "Black's d6 pawn is weak.",
+  "kind": "weakness"
+ },
+ {
+  "id": "MMELgpZ4CeQ#151",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "He thinks it is time to strike now rather than wait.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "MMELgpZ4CeQ#169",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "The f-pawn capture on g5 is the detail to play, not a knight capture on e5.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "MMELgpZ4CeQ#277",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "If the king moves onto the f-file, it is x-rayed again.",
+  "kind": "weakness"
+ },
+ {
+  "id": "MMELgpZ4CeQ#41",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "Both of White's knights are hanging.",
+  "kind": "weakness"
+ },
+ {
+  "id": "MMELgpZ4CeQ#46",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "Black ignores the threats White has been creating.",
+  "kind": "tactic-missed"
+ },
+ {
+  "id": "MMELgpZ4CeQ#86",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "The black bishop is very misplaced.",
+  "kind": "weakness"
+ },
+ {
+  "id": "Nd2NeAbF3k8#120",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "Nd5 would have been perfectly fine too.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "Nd2NeAbF3k8#148",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "A piece on a slightly vulnerable square does not mean rejecting the line, if concrete calculation shows it cannot be won.",
+  "kind": "habit"
+ },
+ {
+  "id": "Nd2NeAbF3k8#194",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "f4 is the principled move here.",
+  "kind": "pawn-break"
+ },
+ {
+  "id": "Nd2NeAbF3k8#210",
+  "round": "r6",
+  "status": "OPEN (built: says only part)",
+  "idea": "Common technique: keep your plan ready, and when the opponent makes the move you wanted, you do what you wanted, having made them lose a tempo.",
+  "kind": "principle"
+ },
+ {
+  "id": "OE2pJpVVzYw#160",
+  "round": "r7",
+  "status": "OPEN (built: says only part)",
+  "idea": "Bxf7 with the king taking on f7 loses the queen, which looks like the earlier moment, but this is not the same.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "OMpuTbOzyoc#170",
+  "round": "r7",
+  "status": "OPEN (built: says only part)",
+  "idea": "d5 is good, because it opens the e-file.",
+  "kind": "plan"
+ },
+ {
+  "id": "OMpuTbOzyoc#171",
+  "round": "r7",
+  "status": "OPEN (built: says only part)",
+  "idea": "d5 is very good.",
+  "kind": "plan"
+ },
+ {
+  "id": "OMpuTbOzyoc#316",
+  "round": "r7",
+  "status": "OPEN (built: says only part)",
+  "idea": "He reviews the concept of type one and type two undefended pieces.",
+  "kind": "principle"
+ },
+ {
+  "id": "QVw89_6fh2Y#171",
+  "round": "r7",
+  "status": "OPEN (built: says only part)",
+  "idea": "A prophylactic move like h6 is good at this point.",
+  "kind": "principle"
+ },
+ {
+  "id": "QVw89_6fh2Y#216",
+  "round": "r7",
+  "status": "OPEN (built: says only part)",
+  "idea": "The queen trade is accepted, which he is happy about.",
+  "kind": "trade"
+ },
+ {
+  "id": "QVw89_6fh2Y#224",
+  "round": "r7",
+  "status": "OPEN (built: says only part)",
+  "idea": "Re8 is acceptable, but Black should have followed it with Nf8.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "QVw89_6fh2Y#90",
+  "round": "r7",
+  "status": "OPEN (built: says only part)",
+  "idea": "Many players are taught that trading pieces is the most important thing.",
+  "kind": "principle"
+ }
+]

@@ -1,0 +1,3432 @@
+[
+ {
+  "id": "1671V8LrEwk#39",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "On f5 the bishop would be exposed to Qf3 and aimless",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "1671V8LrEwk#65",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Last safety step: make luft for the king",
+  "kind": "king-safety"
+ },
+ {
+  "id": "1671V8LrEwk#68",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "h5 stops Ng4 and kills all counterplay",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "26ZXZEiudhA#8",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bb5 was not a square White wanted anyway",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "26ZXZEiudhA#9",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "With ...Bg4 stopped, White can develop actively with Bc4",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "26ZXZEiudhA#11",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White simply castles next",
+  "kind": "king-safety"
+ },
+ {
+  "id": "26ZXZEiudhA#15",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Be3 is a bit more passive but also playable",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "26ZXZEiudhA#133",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Endgame: turn on the vacuum cleaner, pick up the weak pawns",
+  "kind": "endgame-technique"
+ },
+ {
+  "id": "26ZXZEiudhA#180",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "...Bf5 is a perfectly sound developing move here",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "2Mys0GRUgM4#57",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After winning the bishop, expect \u2026Qb6 counterplay",
+  "kind": "threat-made"
+ },
+ {
+  "id": "2Mys0GRUgM4#68",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If \u2026Nd4, simply take the knight; c4 is well defended",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "475QvJRimkI#73",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "...f5 is not a threat now",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "475QvJRimkI#75",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Plan: Raf1, provoke ...f6, take bishop, reroute",
+  "kind": "plan"
+ },
+ {
+  "id": "475QvJRimkI#110",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Speed up: opponent is a fast player, don't fall behind on clock",
+  "kind": "practical"
+ },
+ {
+  "id": "475QvJRimkI#127",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Of the options, simply capture the e7 rook",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "475QvJRimkI#130",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Qe6 plants the queen in Black's camp and keeps the initiative",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "475QvJRimkI#147",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "e5 anchors d6 so after Nd6+ the queen is free for tactics",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "475QvJRimkI#148",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "...Nf8 loses to Nd6+",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "475QvJRimkI#261",
+  "round": "r1",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "b4 stops the knight coming to c5",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "8O4UG9NtUoM#8",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White's own knight on c3 blocks the bishop and the queen's defence of the pawn.",
+  "kind": "weakness"
+ },
+ {
+  "id": "8O4UG9NtUoM#18",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Nf3 does not substantively change White's plan.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "8O4UG9NtUoM#46",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bc2 is the way to react without playing d5 or taking.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "8O4UG9NtUoM#60",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Queen to e2 is good, and the knight to d2 has a similarly good secondary idea.",
+  "kind": "plan"
+ },
+ {
+  "id": "8O4UG9NtUoM#71",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The obvious idea is to take on g6 twice.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "8O4UG9NtUoM#84",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black under-calculated here, because the rook is hanging.",
+  "kind": "weakness"
+ },
+ {
+  "id": "8O4UG9NtUoM#85",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White has two ways to win: first take the knight on b6, then the bishop.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "8O4UG9NtUoM#98",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's bishop on a3 lines up on the same diagonal as the rook.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "8O4UG9NtUoM#116",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He says dxe4 would be a good option for Black.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "8O4UG9NtUoM#135",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Queen to h5 and then f5 would build a battery.",
+  "kind": "plan"
+ },
+ {
+  "id": "91lZ8sfu-XU#6",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White has two routes here: f4 against the reverse Stonewall, or Bd3 for the Colle.",
+  "kind": "plan"
+ },
+ {
+  "id": "91lZ8sfu-XU#9",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He says White should play Bd3 straight away.",
+  "kind": "plan"
+ },
+ {
+  "id": "91lZ8sfu-XU#16",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's e6 is the very nice positional move he recommends.",
+  "kind": "plan"
+ },
+ {
+  "id": "91lZ8sfu-XU#26",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After a knight move to e4, the queen check on b5 is again the danger he names.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "91lZ8sfu-XU#32",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He much prefers bishop to d6 over the alternatives.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "91lZ8sfu-XU#35",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Then the rook to e8 is the next idea, to stop a move he names and clamp the centre.",
+  "kind": "plan"
+ },
+ {
+  "id": "91lZ8sfu-XU#46",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He likes either Re8 or a second move he only names as 94.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "91lZ8sfu-XU#47",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Re8 is the most flexible move here.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "91lZ8sfu-XU#48",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The rook on e8 gets onto a good square.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "91lZ8sfu-XU#59",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Rerouting through d7 is more palatable to him than knight to a6.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "91lZ8sfu-XU#64",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black could start an attack, and he would rather move the queen to e7 or e6.",
+  "kind": "plan"
+ },
+ {
+  "id": "91lZ8sfu-XU#65",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He particularly likes queen to e6, because from there the queen can swing to h6.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "91lZ8sfu-XU#83",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black can exploit the weakness by putting the queen on h3.",
+  "kind": "plan"
+ },
+ {
+  "id": "91lZ8sfu-XU#85",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The knight on f3 is a flimsy piece, the only thing saving White, he says.",
+  "kind": "weakness"
+ },
+ {
+  "id": "91lZ8sfu-XU#88",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He says viewers may already know ideas of sacrificing on g3.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "91lZ8sfu-XU#108",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "One approach is to get rid of the knight on f3.",
+  "kind": "plan"
+ },
+ {
+  "id": "91lZ8sfu-XU#109",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "A brute-force route is to overload the h2 pawn and crash through.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "91lZ8sfu-XU#114",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Knight takes f3, knight takes f3 is the simplest win, he says.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "91lZ8sfu-XU#127",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The bishop on d6 is an excellent piece: it guards e5 and aims at the king.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "91lZ8sfu-XU#146",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White could try to organise play on the queenside with a rook move, and Qe6 frees a square for the knight.",
+  "kind": "plan"
+ },
+ {
+  "id": "91lZ8sfu-XU#163",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Knight to f6, knight to g4, then the small tactic knight to g5 is simple attacking chess.",
+  "kind": "plan"
+ },
+ {
+  "id": "D7sbbap9lIc#2",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The streamer decided beforehand to play the Four Knights Scotch.",
+  "kind": "opening-name"
+ },
+ {
+  "id": "D7sbbap9lIc#38",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Qd2 is the most flexible way to begin.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "D7sbbap9lIc#47",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "f3 is almost automatic here.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "D7sbbap9lIc#50",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "h4 is an improving move White could consider, but it is unnecessary now.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "D7sbbap9lIc#56",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If f3 falls, the whole kingside pawn structure collapses.",
+  "kind": "weakness"
+ },
+ {
+  "id": "D7sbbap9lIc#67",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "g5 is the planned move, but Black might answer it with h5.",
+  "kind": "plan"
+ },
+ {
+  "id": "D7sbbap9lIc#75",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After g5 he can follow up with f4.",
+  "kind": "plan"
+ },
+ {
+  "id": "D7sbbap9lIc#76",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If Black takes hxg5, the bishop on e3 recaptures on g5.",
+  "kind": "trade"
+ },
+ {
+  "id": "D7sbbap9lIc#109",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Activate the rook first, then try to mate down the g-file.",
+  "kind": "plan"
+ },
+ {
+  "id": "D7sbbap9lIc#119",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He is looking for the next capture that also keeps the h2 pawn guarded.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "D7sbbap9lIc#127",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Qg3 is rejected because it does not achieve much here.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "D7sbbap9lIc#130",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's knight on g8 cannot move, and the queen also covers the knight on g5.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "D7sbbap9lIc#149",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "f3 defends the e4 pawn and sets up an x-ray on an undefended piece.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "D7sbbap9lIc#153",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's h6 weakens the kingside, and the king move to h7 adds another unnecessary weakness.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "D7sbbap9lIc#186",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "This is the fishing pole pattern: after h4, capturing on g5 leaves Black busted once the knight goes to h6.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "DqBi8Zt412s#14",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "f4 is very exposing, because it leaves the king open.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "DqBi8Zt412s#50",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Most players would block with Be2, but moving the king is an exception here.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "DqBi8Zt412s#67",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Get the knight and bishop out quickly so the rook reaches e1.",
+  "kind": "plan"
+ },
+ {
+  "id": "DqBi8Zt412s#81",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bd3 creates two threats that Black has to deal with.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "DqBi8Zt412s#88",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bb5 is fancy but lacks tempo, unlike Bd3 which attacks the queen.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "DqBi8Zt412s#92",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After Nxd4, Black plays Bg4 and gets pieces out quickly.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "DqBi8Zt412s#102",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Re1 would let Black take our queen, so he dislikes it.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "DqBi8Zt412s#122",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Nc3 is a very flexible move.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "DqBi8Zt412s#131",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bc4 and castling will blow Black off the board.",
+  "kind": "plan"
+ },
+ {
+  "id": "DqBi8Zt412s#149",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The king on d1 is very vulnerable to checks.",
+  "kind": "weakness"
+ },
+ {
+  "id": "DqBi8Zt412s#150",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Qd4 is a threat, forcing a queen trade.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "DqBi8Zt412s#153",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Ng6, then Qxg7, is the line White goes for.",
+  "kind": "plan"
+ },
+ {
+  "id": "DqBi8Zt412s#185",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "King d1 is a somewhat weakening move, but these considerations justify it.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "DqBi8Zt412s#197",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After the queen moves back, Re1 or taking on g6 both work.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "DqBi8Zt412s#212",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bb6 and then f5 end it.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "Mre1JH64oWs#8",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After Bd6 the next step is c6.",
+  "kind": "plan"
+ },
+ {
+  "id": "Mre1JH64oWs#11",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He changes the setup with c6 but keeps his preferred structure.",
+  "kind": "plan"
+ },
+ {
+  "id": "Mre1JH64oWs#31",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White is not threatening anything, so Nd7 is fine.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "Mre1JH64oWs#36",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "c5 is a nice central square for the knight.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "Mre1JH64oWs#50",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The knight goes to d3 to win a pawn.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "Mre1JH64oWs#83",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Panic moves like g6 on the king side are how you get checkmated.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "Mre1JH64oWs#84",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "So we ignore the attack and play Nc5.",
+  "kind": "plan"
+ },
+ {
+  "id": "Mre1JH64oWs#117",
+  "round": "r2",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Nf4 is devastating.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "-FRuDd_oXz4#3",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "First develop all the knights, then strike in the centre with d4 after Nf6.",
+  "kind": "plan"
+ },
+ {
+  "id": "-FRuDd_oXz4#9",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The natural pawn reply is wrong here because it allows Black's knight to take on e4.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "-FRuDd_oXz4#28",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "c4 is the move he wants to play next.",
+  "kind": "plan"
+ },
+ {
+  "id": "-FRuDd_oXz4#34",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Be3 develops the bishop, which is already away from the queenside anyway.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "-FRuDd_oXz4#36",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "c5 can never work on the queenside, while the kingside has more pieces assembled and interesting ideas.",
+  "kind": "plan"
+ },
+ {
+  "id": "-FRuDd_oXz4#41",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "g3 is only possible because the king on h2 stops Bxh3 from winning a pawn.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "-FRuDd_oXz4#47",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White can move the knight off f3 next and chase Black's knight from h5, which has to go back to f6.",
+  "kind": "plan"
+ },
+ {
+  "id": "-FRuDd_oXz4#62",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Dropping the knight back to g1 is a common defensive idea, and it can return to f3 later.",
+  "kind": "plan"
+ },
+ {
+  "id": "-FRuDd_oXz4#67",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Nd2 is a move to avoid, because he says White would then walk into something.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "-FRuDd_oXz4#86",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "f4 would severely weaken White's king, so it is only played when the circumstances are just right.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "-FRuDd_oXz4#91",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He admits he completely missed Nf4; calculating it, it looks tactically sound for Black but it does not win, and it may only lead to a draw.",
+  "kind": "tactic-missed"
+ },
+ {
+  "id": "-FRuDd_oXz4#95",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Taking on c5 first was deliberate, and now gxf4 can be played.",
+  "kind": "plan"
+ },
+ {
+  "id": "-FRuDd_oXz4#100",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The idea now is to bring the queen to f3.",
+  "kind": "plan"
+ },
+ {
+  "id": "-FRuDd_oXz4#105",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bh3 looks like it wins the queen, but the knight comes round, takes the bishop and also protects the queen.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "-FRuDd_oXz4#110",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's f5 does not look that scary, because White can simply take the pawn.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "-FRuDd_oXz4#113",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He thinks White has to take the pawn.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "-FRuDd_oXz4#118",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bringing the knight out, to h3, is the way to defend against that threat.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "-FRuDd_oXz4#126",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He chooses Re1; it is the first time in this sequence that he has a real plan.",
+  "kind": "plan"
+ },
+ {
+  "id": "-FRuDd_oXz4#134",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Rg6 would be a check on g6, as he says.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "-FRuDd_oXz4#141",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "His idea is to give a check first and then dive into e6 with the queen.",
+  "kind": "plan"
+ },
+ {
+  "id": "-FRuDd_oXz4#147",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He plans to play Qc8 with check first, then take on g4 to remove that pawn and win.",
+  "kind": "plan"
+ },
+ {
+  "id": "-FRuDd_oXz4#187",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black is poorly developed and suffers on the dark squares, with g7 weak.",
+  "kind": "weakness"
+ },
+ {
+  "id": "-FRuDd_oXz4#255",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He explains why he chose Bxc5 over the other option.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "-FRuDd_oXz4#259",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's checks are strong and easy to overlook; the king cannot run and must go back toward the h-file.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "-FRuDd_oXz4#267",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's f5 is the biggest culprit; it offers a bishop trade.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "-FRuDd_oXz4#273",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If Black checks twice, Nh3 follows and the queen on f3 is still a factor.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "-FRuDd_oXz4#281",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Lifting the rook to g5 threatens checkmate, so White has to run.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "-FRuDd_oXz4#291",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "With the rook on e1, the correct move is Re5, which he will explain.",
+  "kind": "plan"
+ },
+ {
+  "id": "-FRuDd_oXz4#335",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The idea is a rook to g6, which is reachable with check because g6 is accessible.",
+  "kind": "plan"
+ },
+ {
+  "id": "0ipLPOAN_m8#130",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Says the next move is always c5, to stop b4.",
+  "kind": "plan"
+ },
+ {
+  "id": "0ipLPOAN_m8#151",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Asks the viewer why Black did not play g5 here, and calls it a test of your sense of danger.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "0ipLPOAN_m8#153",
+  "round": "r3",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Says g5 is bad from a human standpoint, even if the engine does not care.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "25w0mYsx_Lk#3",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "A good positional line in the Modern is c3.",
+  "kind": "plan"
+ },
+ {
+  "id": "25w0mYsx_Lk#4",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "c3 means the bishop on g7 bites on granite against the d4 pawn.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "25w0mYsx_Lk#14",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "We want to take on e5.",
+  "kind": "plan"
+ },
+ {
+  "id": "25w0mYsx_Lk#28",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If Black takes on f4, e5 wins the pinned knight, because it cannot move.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "25w0mYsx_Lk#31",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The reply to Qc5+ is the reason he played f4.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "25w0mYsx_Lk#42",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The rook move would follow his rule of using the least valuable piece, but he rejects it because Black's Rd8 would pin.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "25w0mYsx_Lk#50",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bg3 is the way to defend both pieces at once, a move he calls nothing particularly extraordinary.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "25w0mYsx_Lk#70",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Nxf7 is the only capture near the king side, and it opens the attack.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "25w0mYsx_Lk#74",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's rook on f7 is attacked from two places, and Black cannot cover the diagonal the bishop controls.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "25w0mYsx_Lk#91",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's bishop to c5 would be a threat, so White can cover that square.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "25w0mYsx_Lk#100",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Queen takes g5 with check, winning another pawn.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "358seoKegqA#5",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Queen takes on d5 is more in the spirit of the Scandinavian.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "358seoKegqA#14",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bd7 is a developing move that forces a piece onto d7.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "358seoKegqA#21",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White drops the bishop back to e2.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "358seoKegqA#44",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Most people's instinct is Nc3, to meet the e6 pawn with a recapture plan.",
+  "kind": "plan"
+ },
+ {
+  "id": "358seoKegqA#67",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's annoying idea is to push the e-pawn to e5 and set up an outpost for the knight.",
+  "kind": "plan"
+ },
+ {
+  "id": "358seoKegqA#83",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White can drop the bishop back to g3, a prospect people often forget.",
+  "kind": "plan"
+ },
+ {
+  "id": "358seoKegqA#100",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The point of Nf4 for Black is to protect the g6 square.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "358seoKegqA#110",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Nh4 is also good, but it gives up the d4 square.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "358seoKegqA#111",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Qc2 to develop the queen is interesting, but it runs into a knight reply he does not love.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "358seoKegqA#116",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He expects Black's bishop to go to e8.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "358seoKegqA#118",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Qc1 is White's choice instead.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "358seoKegqA#119",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If Black plays Nd4, White has time to react.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "358seoKegqA#128",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Nd5 is also tempting, but White should not get distracted because the job is defence.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "358seoKegqA#145",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The opponent is probably calculating Bxe4.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "358seoKegqA#148",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black may go for Bxe4, Rxe4 and Rxf2, a line he is curious about, probably a sacrifice.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "358seoKegqA#155",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "They have to bail out with Rxc3 and then Qxe3, his line.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "358seoKegqA#171",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Qg4 might be a try for a draw, but he rejects that idea.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "358seoKegqA#187",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Qf4 looks like a good defensive move from the queen on g4.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "358seoKegqA#188",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If Black pushes the e-pawn to e3, he wants Rf5 to stop it.",
+  "kind": "plan"
+ },
+ {
+  "id": "358seoKegqA#189",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Getting behind the passed pawn with the queen on e3 is his idea.",
+  "kind": "plan"
+ },
+ {
+  "id": "358seoKegqA#198",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "There are three options here; the gutsy one is a4, keeping the queenside pawns and playing for the win.",
+  "kind": "plan"
+ },
+ {
+  "id": "358seoKegqA#203",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's natural answer is a rook check on a2.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "358seoKegqA#222",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Rd2 and Rb2 look bad, while Rd3 lets the rook step back and clear a square.",
+  "kind": "plan"
+ },
+ {
+  "id": "358seoKegqA#226",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Kd6 is his next try to save the game, and he thinks it may be drawable.",
+  "kind": "plan"
+ },
+ {
+  "id": "358seoKegqA#313",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If White covers f3, White gives up c4 and the knight jumps to e3.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "358seoKegqA#327",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Rb2 is an inaccuracy, and Rc3 was the intuitive move.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "3XUh57mV8a8#12",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White recaptures with the knight on d4.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3XUh57mV8a8#25",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White is not really threatening e5 at this point.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "3XUh57mV8a8#27",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If White plays e5, Black answers with Re8, pinning the pawn.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "3XUh57mV8a8#28",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Next Black plays d6 to stop e5 for good.",
+  "kind": "plan"
+ },
+ {
+  "id": "3XUh57mV8a8#33",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He gives a specific reason for playing h6.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3XUh57mV8a8#34",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After d6 Black gets the idea of Re8.",
+  "kind": "plan"
+ },
+ {
+  "id": "3XUh57mV8a8#37",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Re8 is the traditional, old-school move.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3XUh57mV8a8#45",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He plans to show that Black's king is essentially safe.",
+  "kind": "king-safety"
+ },
+ {
+  "id": "3XUh57mV8a8#49",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black should definitely take the bishop rather than the pawn on e5.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "3XUh57mV8a8#55",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Taking on f3 with the queen is not worth bothering with.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "3XUh57mV8a8#64",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bf5 stops the knight from coming to e4.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3XUh57mV8a8#71",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black does not want to trade on e1.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "3XUh57mV8a8#83",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "f5 is possible, but White can answer f3, and he does not see the point.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "3XUh57mV8a8#103",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black can go c5, then d5 and d4.",
+  "kind": "plan"
+ },
+ {
+  "id": "3XUh57mV8a8#111",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Now Black goes d5.",
+  "kind": "plan"
+ },
+ {
+  "id": "3XUh57mV8a8#147",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "d6 is a candidate move here.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3XUh57mV8a8#150",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The idea is going for d6.",
+  "kind": "plan"
+ },
+ {
+  "id": "3XUh57mV8a8#151",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "g5 is a move he names here.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3XUh57mV8a8#163",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Kh1 might be a grandmaster-level move; he suggests Bd3 instead.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "3XUh57mV8a8#171",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black has pushed many pawns in front of the king; this is a classic situation.",
+  "kind": "weakness"
+ },
+ {
+  "id": "3XUh57mV8a8#187",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The king marches up to f6, then f5, and then the bishop goes to e5.",
+  "kind": "plan"
+ },
+ {
+  "id": "3nyxVHwDCTY#26",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He says a6 need not be rushed in this line.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "3nyxVHwDCTY#64",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black should look for something more ambitious than the bishop move to e7.",
+  "kind": "plan"
+ },
+ {
+  "id": "3nyxVHwDCTY#74",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black is also hitting the pawn on e4, and he calls that the beginning of the end for White.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "3nyxVHwDCTY#76",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bishop to d6 looks like the simple reply, but it is not what he wants here.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "3nyxVHwDCTY#80",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Once the pawn moves away, the bishop on f4 would make contact with f7, which is a worry while Black has not castled.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "3nyxVHwDCTY#83",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After dxc4 the bishop will be pushed away, and then the knight can grab the pawn safely.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3nyxVHwDCTY#96",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "With the d-file cleared, a rook can reach d8.",
+  "kind": "plan"
+ },
+ {
+  "id": "3nyxVHwDCTY#98",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Rook to d8 is where Black starts.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3nyxVHwDCTY#146",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Some people play bishop to h6 to chase the queen away, but he does not like that setup.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3nyxVHwDCTY#167",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Fianchetto the bishop and put the knight on e7 so it does not block the long diagonal, then control the dark squares and storm the queenside with pawns.",
+  "kind": "plan"
+ },
+ {
+  "id": "3nyxVHwDCTY#193",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If White refuses to engage, Black can still take on c2, and White may recapture with the queen.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3nyxVHwDCTY#206",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The reply to g6 is straightforward: push d4.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3nyxVHwDCTY#225",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bh6 appeals to some players because it stops Black castling, but Black can answer ...Ng4, and the bishop can only go to g7 and get trapped.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "3nyxVHwDCTY#233",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "the streamer is not playing Bh6 at all",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "3nyxVHwDCTY#241",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If Black plays ...Na6, the move is d5 and then d6 with tempo, and Black starts losing a lot of material.",
+  "kind": "plan"
+ },
+ {
+  "id": "3nyxVHwDCTY#243",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "...Nd4 is a good attempt by Black to get active, but it does not really achieve anything.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "3nyxVHwDCTY#313",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "d5 is not a principal continuation and is a little premature; White has the cart before the horse, because e5 is no longer needed.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "3nyxVHwDCTY#345",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He plans to recapture on e3 with the rook from b3.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3nyxVHwDCTY#358",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The c2 square looks very juicy for Black.",
+  "kind": "plan"
+ },
+ {
+  "id": "3nyxVHwDCTY#370",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black is threatening Bxf3.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "3nyxVHwDCTY#371",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If the knight on d2 is lured away, Black gets a check on c1 and wins White's queen.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "3nyxVHwDCTY#372",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's other rook can come in to c3.",
+  "kind": "plan"
+ },
+ {
+  "id": "3nyxVHwDCTY#375",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Taking on f3 with the bishop is the time to collect.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3nyxVHwDCTY#377",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Rxc8 takes the bishop on c8, and it is the faster choice.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3nyxVHwDCTY#464",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Starting with Bh6 is not even necessary.",
+  "kind": "plan"
+ },
+ {
+  "id": "3nyxVHwDCTY#472",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Dark-square weaknesses on the kingside are the theme he points to.",
+  "kind": "weakness"
+ },
+ {
+  "id": "AtNlFBWBWPw#26",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "a4 is the corner pawn push that stops b5 from working.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "AtNlFBWBWPw#32",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "h3 would stop Ng4, but he wants a move that also reinforces the centre.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "AtNlFBWBWPw#49",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Reinforce control of d4 first, to prepare Bh6.",
+  "kind": "plan"
+ },
+ {
+  "id": "AtNlFBWBWPw#67",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White does not actually need to defend the e5 pawn.",
+  "kind": "plan"
+ },
+ {
+  "id": "AtNlFBWBWPw#70",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black should move the knight rather than take the pawn on e6.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "AtNlFBWBWPw#103",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The first task is to move the knight off d4.",
+  "kind": "plan"
+ },
+ {
+  "id": "AtNlFBWBWPw#107",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The c5 pawn is now attacked by two different pieces, the knight and the bishop.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "AtNlFBWBWPw#121",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "A relatively active square on the queenside keeps the pressure on the weak d5 pawn.",
+  "kind": "plan"
+ },
+ {
+  "id": "AtNlFBWBWPw#122",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The new knight square must keep the knight active as well as the pressure on d5.",
+  "kind": "plan"
+ },
+ {
+  "id": "AtNlFBWBWPw#132",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The king-side ideas may be moot, since the d5 pawn will likely fall and play goes to the centre.",
+  "kind": "plan"
+ },
+ {
+  "id": "AtNlFBWBWPw#136",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The knight will slide to e4, as planned.",
+  "kind": "plan"
+ },
+ {
+  "id": "AtNlFBWBWPw#163",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White answers by taking on d5 next.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "AtNlFBWBWPw#172",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's knight check on d3 looks imposing, but it is not intimidating.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "AtNlFBWBWPw#176",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White will not recapture with the pawn; the bishop takes on d3 instead.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "AtNlFBWBWPw#179",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black can capture the bishop on d3.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "AtNlFBWBWPw#182",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Taking back on d3 reinforces the defence of the knight and wins a second pawn.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "AtNlFBWBWPw#190",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Moving the knight from d5 unveils the queen on d3, which attacks Black's queen on d8.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "AtNlFBWBWPw#196",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bh6 is no longer possible as a plan, since the queen has left d2.",
+  "kind": "plan"
+ },
+ {
+  "id": "AtNlFBWBWPw#200",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Interposing on d4 is a good idea even if the bishops are not traded.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "AtNlFBWBWPw#215",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If Black's rook takes on d2, it can then take White's queen on d4.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "AtNlFBWBWPw#222",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Nc7 is the better fork, hitting the queen and the rook together.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "AtNlFBWBWPw#246",
+  "round": "r4",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "f3 defends the pawn on e4 and stops the knight from reaching g4.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "Dj_hLEdDpAg#4",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Calls c3 the Sicilian recommendation and says Black now faces an elephant.",
+  "kind": "opening-name"
+ },
+ {
+  "id": "Dj_hLEdDpAg#18",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The bishop can develop to f5 or g4 outside the pawn chain, then ...e6 follows.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#26",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "A simple reinforcing move takes the sting out of Bxc6.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "Dj_hLEdDpAg#27",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Not in a hurry to play e6, so he can afford this kind of move.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "Dj_hLEdDpAg#28",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Qb6 is an option, but he prefers Qc7.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "Dj_hLEdDpAg#31",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Next move is e6, then work on the kingside.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#33",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The whole reason for Qc7 was to recapture on c6 with the queen.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "Dj_hLEdDpAg#34",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The point of the setup is recapturing on c6 with the queen.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "Dj_hLEdDpAg#63",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The bishop can drop back to g6 after Ne7.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#64",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After that, White ends up tremendously weakened.",
+  "kind": "weakness"
+ },
+ {
+  "id": "Dj_hLEdDpAg#73",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Could play ...c4 to close the queenside and make the rook look bad.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#85",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bishop to a3 is a common idea when White plays b3 in these positions.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#86",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If the rook goes to c2, the other bishop can drop back to g6.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#107",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "No need to play h6, which does nothing.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "Dj_hLEdDpAg#117",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Prefers to revert to the old idea and play Ba3.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#161",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Knight h4 check looks like the fastest win.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#162",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Could take the pawn on f3 instead.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#163",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Prefers Rb1 first, calling it maximally flexible.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "Dj_hLEdDpAg#164",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After Qc2 there is a cute move, not simply Nxf3 check.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "Dj_hLEdDpAg#165",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Play Bxd4 first; if Bxd4 then Nxf3 and take on d4 with another fork.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "Dj_hLEdDpAg#172",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Rook to a3 might work.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#177",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Says the rook-to-a3 idea is not really going to work.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "Dj_hLEdDpAg#223",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "e6 feels more natural than the alternatives.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "Dj_hLEdDpAg#234",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The typical idea is ...h5 as a hook against the white king.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#238",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black closes the queenside with c4.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#256",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Says the bishop-a3 idea can also start by taking the bishop first, then playing Bg6, with very similar effect.",
+  "kind": "plan"
+ },
+ {
+  "id": "Dj_hLEdDpAg#264",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If White moves the rook, Rc2 gives up the a-pawn.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "Dj_hLEdDpAg#265",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "f6 is another way, but Black does not need to open the kingside.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "Dj_hLEdDpAg#291",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After c4, White has wasted a move, so capturing on a4 is preferred over the automatic a6.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "HvrXmUORIcQ#17",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If White goes the other way, he plans to play g6.",
+  "kind": "plan"
+ },
+ {
+  "id": "HvrXmUORIcQ#18",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After b3, his plan is Bg7.",
+  "kind": "plan"
+ },
+ {
+  "id": "HvrXmUORIcQ#19",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He expects White's Ba3 as the answer, and then his bishop goes to g7.",
+  "kind": "plan"
+ },
+ {
+  "id": "HvrXmUORIcQ#34",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White's h5 is not dangerous.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "HvrXmUORIcQ#39",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black should take on c4.",
+  "kind": "plan"
+ },
+ {
+  "id": "HvrXmUORIcQ#52",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He calls b6 a bad move.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "HvrXmUORIcQ#56",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "To prepare b6, the knight on c6 needs a defender.",
+  "kind": "plan"
+ },
+ {
+  "id": "HvrXmUORIcQ#59",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He does not like Qc7, because it gives up the pressure on d4.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "HvrXmUORIcQ#65",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The knight goes to b4 first, to move the queen away, and then b6 comes.",
+  "kind": "plan"
+ },
+ {
+  "id": "HvrXmUORIcQ#71",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Nb4 comes first so that b6 can follow.",
+  "kind": "plan"
+ },
+ {
+  "id": "HvrXmUORIcQ#75",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Besides b6, b5 is an option, hitting the bishop with tempo.",
+  "kind": "plan"
+ },
+ {
+  "id": "HvrXmUORIcQ#76",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Do not play b6 automatically.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "HvrXmUORIcQ#81",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Nc2 looks like a free pawn but gives White a huge initiative.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "HvrXmUORIcQ#82",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Passive b6 is not the move; b5 is.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "HvrXmUORIcQ#83",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black goes for b5 instead.",
+  "kind": "plan"
+ },
+ {
+  "id": "HvrXmUORIcQ#86",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bb7 gets all of Black's pieces out.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "HvrXmUORIcQ#88",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If White plays a3, the knight drops back to d5.",
+  "kind": "plan"
+ },
+ {
+  "id": "HvrXmUORIcQ#102",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Next the time has come to move the knight on b4.",
+  "kind": "plan"
+ },
+ {
+  "id": "HvrXmUORIcQ#106",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White recaptures on d5 with the bishop.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "HvrXmUORIcQ#110",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If White's queen leaves g4, for example to h4, the circumstances change.",
+  "kind": "plan"
+ },
+ {
+  "id": "HvrXmUORIcQ#120",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Queen h4 followed by Qh7 with check is not scary; Black simply answers Kf8.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "HvrXmUORIcQ#126",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Taking the knight on g6 is a mistake, because White recaptures with the queen on g6.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "HvrXmUORIcQ#129",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The knight on f6 carries no threat of its own.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "HvrXmUORIcQ#133",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "A line starts with a rook sacrifice on h8: if the knight moves anywhere but e7, Black takes the queen, and after the check the king goes to f8.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "HvrXmUORIcQ#149",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Qc4 check wins the queen: after Qe2, Black takes on e2 with the rook.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "HvrXmUORIcQ#158",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The move f5 can be considered for White, and it gives White some sort of attack.",
+  "kind": "plan"
+ },
+ {
+  "id": "INCkZzSMk98#13",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "d4 would take the centre, while a modest development with Nf3 is also possible.",
+  "kind": "plan"
+ },
+ {
+  "id": "INCkZzSMk98#14",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If Black plays c5, a more modest development with Nf3 becomes the choice.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "INCkZzSMk98#24",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Pushing the c-pawn to c3 restricts the knight and builds a pawn chain.",
+  "kind": "plan"
+ },
+ {
+  "id": "INCkZzSMk98#25",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The central d4 pawn should be kept well defended.",
+  "kind": "plan"
+ },
+ {
+  "id": "INCkZzSMk98#28",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He would prefer the c3 push over c4 here.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "INCkZzSMk98#33",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "With a pawn on c4, Black would threaten Bf3 and then Nd4.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "INCkZzSMk98#40",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bxf6 lets White take on f6 and ruin Black's pawn structure.",
+  "kind": "plan"
+ },
+ {
+  "id": "INCkZzSMk98#45",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White will refrain from taking on f6 and develop instead.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "INCkZzSMk98#47",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Taking on f6 may still come later if Black allows it.",
+  "kind": "plan"
+ },
+ {
+  "id": "INCkZzSMk98#51",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Re6 goes to the e-file to pressure White's bishop on e2.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "INCkZzSMk98#52",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The bishop on g4 is quite annoying for White.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "INCkZzSMk98#62",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's bishop on h5 creates a pin he wants to get rid of.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "INCkZzSMk98#88",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If Black plays Rg6, White can then move the queen.",
+  "kind": "plan"
+ },
+ {
+  "id": "INCkZzSMk98#94",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Knight back to e4 saves the knight.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "INCkZzSMk98#118",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White has a choice here between Knight G5 and taking the pawn on c7.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "INCkZzSMk98#122",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White can take on b7.",
+  "kind": "plan"
+ },
+ {
+  "id": "INCkZzSMk98#125",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Rook to b1 and then Rook takes b7 makes sense.",
+  "kind": "plan"
+ },
+ {
+  "id": "INCkZzSMk98#127",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's queen to d5 is a move he is watching.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "INCkZzSMk98#135",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black could take on g2.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "INCkZzSMk98#148",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black will likely put a rook on c8, and White will chase it.",
+  "kind": "plan"
+ },
+ {
+  "id": "INCkZzSMk98#160",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bishop to h3 is the way to do it.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "INCkZzSMk98#161",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He expects Black to put a rook on c8, and is pretty sure of it.",
+  "kind": "plan"
+ },
+ {
+  "id": "INCkZzSMk98#163",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bishop to h3 is still the plan.",
+  "kind": "plan"
+ },
+ {
+  "id": "INCkZzSMk98#167",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Rook to b1 then rook to b8 is possible, but not the most efficient.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "INCkZzSMk98#176",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If Black plays g6, the seventh rank opens and allows a ladder mate.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "INCkZzSMk98#181",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He says a rook trade on f5 leads to mate.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "INCkZzSMk98#187",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He points at c6 as the square Black answers on.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "INCkZzSMk98#196",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He calls this position the early f4 Sicilian variation.",
+  "kind": "opening-name"
+ },
+ {
+  "id": "INCkZzSMk98#201",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black often moves the bishop again to f5, and White gets a slightly better position.",
+  "kind": "plan"
+ },
+ {
+  "id": "INCkZzSMk98#202",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White usually plays a3 first to prepare c4.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "INCkZzSMk98#204",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black can answer with e6 and castle.",
+  "kind": "plan"
+ },
+ {
+  "id": "INCkZzSMk98#208",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black checks, forcing Bd2, which is awkward, and then returns to e7.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "INCkZzSMk98#215",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White can play c3 or Be3.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "INCkZzSMk98#222",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Taking on f3 comes first, since Black can take with the knight.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "INCkZzSMk98#228",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Be3 looks passive, and the bishop might walk into Ng4.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "INCkZzSMk98#230",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He doubts h3 first, since it creates a hook.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "INCkZzSMk98#264",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If Rxc2, he thinks Black has a beautiful save with Bxe5.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "INCkZzSMk98#268",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Defending with the queen does not help, because of Rxd2.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "INCkZzSMk98#271",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He says he missed Rg6, and now the bishop cannot be defended.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "INCkZzSMk98#277",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Re6 pins the queen.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "INCkZzSMk98#278",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After Nd6, nothing works for Black; if f5, Qc4 pins the rook and wins.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "INCkZzSMk98#289",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If the queen drops back to h2, Black wins the rook; he asks about Qg4 instead.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "J4WzTSR3hmo#10",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Knight to c3 is the simplest punishment; c4 suits a different taste but fits poorly here.",
+  "kind": "plan"
+ },
+ {
+  "id": "J4WzTSR3hmo#14",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He likes the bishop coming out to d3 next.",
+  "kind": "plan"
+ },
+ {
+  "id": "J4WzTSR3hmo#23",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bishop to b5 looks tempting against the unprotected knight on c6, but Black can defend.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "J4WzTSR3hmo#29",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Pushing d5 opens the e-file, the direct path to Black's king.",
+  "kind": "plan"
+ },
+ {
+  "id": "J4WzTSR3hmo#34",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The worst case is letting Black bring the bishop to e7 and castle kingside.",
+  "kind": "plan"
+ },
+ {
+  "id": "J4WzTSR3hmo#38",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Queen to e2 stacks a second piece on the e-file, a battery pressing the bishop.",
+  "kind": "plan"
+ },
+ {
+  "id": "J4WzTSR3hmo#42",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He realises that a piece can be won by force with a sequence starting with a capture on d7.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "J4WzTSR3hmo#44",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After queen takes d7 he saw the open e-file and the loose knight on b4.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "J4WzTSR3hmo#46",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "A3 should be played whatever the follow-up, since the knight must retreat to a6.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "J4WzTSR3hmo#51",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The plan is simply to win the knight on a6 and be a full piece up.",
+  "kind": "plan"
+ },
+ {
+  "id": "J4WzTSR3hmo#59",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Queen takes b5 is his simple choice, not what he would play in a classical game.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "J4WzTSR3hmo#65",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Queen takes c6 is a very nice move that wins the pawn and keeps the trade going.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "J4WzTSR3hmo#79",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Knight to d4 is more efficient: it centralises and still threatens a trip to b5.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "J4WzTSR3hmo#82",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The other knight stays on c3 to protect d5 while this knight aims for c6.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "J4WzTSR3hmo#84",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Rook to b1 is a necessity to guard the pawn for now, not a permanent setup.",
+  "kind": "plan"
+ },
+ {
+  "id": "J4WzTSR3hmo#90",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Rook on c5 is a free rook: the bishop on e3 stares at it through the knight on d4.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "J4WzTSR3hmo#92",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The knight on d4 can move out of the way, a discovered attack on the rook on c5.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "J4WzTSR3hmo#93",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Knight to c6 creates its own threat on the rook on b8, on top of the discovered attack.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "J4WzTSR3hmo#103",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Taking the a7 pawn is a free pawn, with no reason to refuse it.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "J4WzTSR3hmo#112",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bishop to d4 is another way to force the king to move and win the bishop.",
+  "kind": "plan"
+ },
+ {
+  "id": "J4WzTSR3hmo#129",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He identifies the French defence, with e6 supporting d5, as a cousin of the Caro-Kann.",
+  "kind": "opening-name"
+ },
+ {
+  "id": "J4WzTSR3hmo#138",
+  "round": "r5",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bishop and queen together on e4 form a main attacking thread against h7.",
+  "kind": "plan"
+ },
+ {
+  "id": "KAH-POAsnyE#48",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black now takes on f3, since White's knight has left g1.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "KAH-POAsnyE#53",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Says e6 lets Black keep developing the bishop on f8.",
+  "kind": "plan"
+ },
+ {
+  "id": "KAH-POAsnyE#79",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Says Black does not want to play h2, since that lets the king blockade the pawns.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "KAH-POAsnyE#82",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Says after the king steps to h1, the next step is to push to g1.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "KAH-POAsnyE#83",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Says the answer is simply to promote on g1, as a queen.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "KAH-POAsnyE#89",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Says the counter-strike e5 is the refutation of White's setup.",
+  "kind": "pawn-break"
+ },
+ {
+  "id": "KAH-POAsnyE#130",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Says the knight on e4 looks intimidating but can be attacked several ways.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "KAH-POAsnyE#133",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Says Bc4 stops d5 and aims at f7.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "KAH-POAsnyE#137",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Says c6 is a very good move; it prepares d5 and stops Qd5.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "KAH-POAsnyE#138",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Says attacking the knight with Qe2 is a really good idea.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "KAH-POAsnyE#150",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Says stopping the d-pawn makes it hard for Black to develop the bishop.",
+  "kind": "plan"
+ },
+ {
+  "id": "KwbAHRLJ1RY#18",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He calls taking on c6 a trap that many beginners do not notice.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "KwbAHRLJ1RY#19",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He wants to see whether White follows up by taking the e5 pawn.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "KwbAHRLJ1RY#20",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Queen to d4 would be a very good reply, and he asks which pawn should recapture.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "KwbAHRLJ1RY#24",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The centre-directed recapture bxc6 is what that rule suggests, but he does not choose it.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "KwbAHRLJ1RY#27",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Queen to d4 takes the sting out of knight takes e5.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "KwbAHRLJ1RY#35",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "All these defences are legitimate, and he is going to play one of them.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "KwbAHRLJ1RY#42",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Taking on d4 would open the centre and play into White's hands.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "KwbAHRLJ1RY#89",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's top priority is to get rid of this x-ray.",
+  "kind": "plan"
+ },
+ {
+  "id": "KwbAHRLJ1RY#99",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Ng5 threatens to take the bishop on f7.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "KwbAHRLJ1RY#101",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He thinks b5 attacks a knight and forces White to take the bishop on f7.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "KwbAHRLJ1RY#118",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Qc7 is the move he would play here.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "KwbAHRLJ1RY#123",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "a4 opens the a-file, because Black's rook has left that file.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "KwbAHRLJ1RY#135",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Ba3 or a4 would be particularly annoying in this endgame.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "KwbAHRLJ1RY#136",
+  "round": "r6",
+  "status": "OPEN (built: not yet checked spoken on its board)",
+  "idea": "Black's pawns are kind of weak now that the game is an endgame.",
+  "kind": "weakness"
+ },
+ {
+  "id": "KwbAHRLJ1RY#137",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "a4 prepares to take on b5, which gives White's rook a wide open a-file.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "KwbAHRLJ1RY#138",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The rook could then move to a6 or a8 and press Black's pawns.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "KwbAHRLJ1RY#149",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black wants a healthy waiting move and then the king to e6.",
+  "kind": "plan"
+ },
+ {
+  "id": "KwbAHRLJ1RY#160",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If White plays Bb4, Black has a reply ready.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "KwbAHRLJ1RY#161",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The knight swings out to c6 to chase the bishop away.",
+  "kind": "plan"
+ },
+ {
+  "id": "KwbAHRLJ1RY#189",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black may be able to grind the opponent down, given the last few moves.",
+  "kind": "plan"
+ },
+ {
+  "id": "Lkxw7bVvnHs#21",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He feels Black should not be able to get the bishop to g4 this way.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "Lkxw7bVvnHs#33",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Trading queens would be bad for White, who has sacrificed material.",
+  "kind": "trade"
+ },
+ {
+  "id": "Lkxw7bVvnHs#38",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "h3 attacks the bishop on g4, which has nowhere to go.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "Lkxw7bVvnHs#121",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If White is clever, the knight goes to c5.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "Lkxw7bVvnHs#129",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Doubled pawns are a small price for getting opposite-coloured bishops.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "Lkxw7bVvnHs#135",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "e5 is possible, but f5 is the other idea.",
+  "kind": "plan"
+ },
+ {
+  "id": "Lkxw7bVvnHs#139",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If White takes on e6, Nxd4 hits the rook and brings discovered check ideas.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "Lkxw7bVvnHs#143",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black needs to act now, before White's bishop comes out and defends the queen.",
+  "kind": "plan"
+ },
+ {
+  "id": "Lkxw7bVvnHs#155",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After f4, Rg4 is a bit iffy, because it attacks the queen.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "Lkxw7bVvnHs#177",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After e4, White runs out of a plan, while Black still has c5 available.",
+  "kind": "plan"
+ },
+ {
+  "id": "MMELgpZ4CeQ#29",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The next move, Nd5, is automatic.",
+  "kind": "plan"
+ },
+ {
+  "id": "MMELgpZ4CeQ#36",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White must decide between finding a forced win or winning material, or dropping the knight back to d5 to stabilise.",
+  "kind": "plan"
+ },
+ {
+  "id": "MMELgpZ4CeQ#54",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After Nxe5, the center fork trick works perfectly here.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "MMELgpZ4CeQ#60",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Ne2 threatens f4, and Black has no good way to defend against it.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "MMELgpZ4CeQ#102",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "C4 is bad, because it weakens d4 and gives Black the outpost.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "MMELgpZ4CeQ#116",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black is not going to put every pawn on the sixth rank.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "MMELgpZ4CeQ#128",
+  "round": "r6",
+  "status": "OPEN (built: not yet checked spoken on its board)",
+  "idea": "Ne2 is a move he would consider.",
+  "kind": "plan"
+ },
+ {
+  "id": "MMELgpZ4CeQ#145",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White is not afraid of g4.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "MMELgpZ4CeQ#150",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bd3 could complete development first, but he is not sure that is the moment.",
+  "kind": "plan"
+ },
+ {
+  "id": "MMELgpZ4CeQ#165",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's attack on the f4 pawn leaves it hanging, so Qf2 is a candidate defence.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "MMELgpZ4CeQ#168",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "First he wants a useful waiting move, so the knight jump can wait.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "MMELgpZ4CeQ#171",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black has many weak squares and weak pawns, so the position collapses on its own.",
+  "kind": "weakness"
+ },
+ {
+  "id": "MMELgpZ4CeQ#173",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The point is to set up a fork on c7.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "MMELgpZ4CeQ#189",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "That is why the rook went to e1, and direct sacrifices now need to be watched.",
+  "kind": "plan"
+ },
+ {
+  "id": "MMELgpZ4CeQ#190",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The question is which sequence makes Black's centre explode.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "MMELgpZ4CeQ#201",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The bishop on g6 was deployed for exactly this attack.",
+  "kind": "plan"
+ },
+ {
+  "id": "Nd2NeAbF3k8#5",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He questions whether e5 is really the right move.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "Nd2NeAbF3k8#29",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Nf3 is rejected: we defend the e5 pawn instead.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "Nd2NeAbF3k8#33",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Be3 is the only viable defensive approach.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "Nd2NeAbF3k8#51",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "In this line Black usually castles and then plays f6.",
+  "kind": "opening-name"
+ },
+ {
+  "id": "Nd2NeAbF3k8#53",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "F6 is the main move here.",
+  "kind": "opening-name"
+ },
+ {
+  "id": "Nd2NeAbF3k8#70",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "A3 is not the idea, because Black can take the pawn.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "Nd2NeAbF3k8#94",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Recapturing with cxd5 is unnecessary; White can drop the bishop back and be a piece up.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "Nd2NeAbF3k8#98",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bf2 is nicely protected.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "Nd2NeAbF3k8#127",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Rac1, and the other rook goes to d1, with both rooks on open files.",
+  "kind": "plan"
+ },
+ {
+  "id": "Nd2NeAbF3k8#131",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "We do not need to move the knight, and Black is welcome to trade.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "Nd2NeAbF3k8#133",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's threat of taking on f3 and then on e5 is not a scary one.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "Nd2NeAbF3k8#138",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bxf3 is the one move that needed to be calculated.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "Nd2NeAbF3k8#163",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bb5 attacks the rook on a6.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "Nd2NeAbF3k8#164",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's rook must move, and this is a nice line in an Alekhine-type game.",
+  "kind": "opening-name"
+ },
+ {
+  "id": "Nd2NeAbF3k8#179",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "This is one of the craziest lines in the Alekhine.",
+  "kind": "opening-name"
+ },
+ {
+  "id": "Nd2NeAbF3k8#201",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black's bishop on g4 can take the knight on f3.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "Nd2NeAbF3k8#213",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The main line here is f6, exf6, Bxf6, which he calls a very interesting position.",
+  "kind": "opening-name"
+ },
+ {
+  "id": "Nd2NeAbF3k8#230",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Identifying the threat may reveal more than one threat in a position.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "Nd2NeAbF3k8#236",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Qc1 defends against the knight on c2 and also covers e3.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "Nd2NeAbF3k8#245",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bg6 is the idea he worries about, since the e5 pawn is very weak.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "Nd2NeAbF3k8#247",
+  "round": "r6",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The idea of Nc2 and the knight on e3 was not addressed at first.",
+  "kind": "tactic-missed"
+ },
+ {
+  "id": "OE2pJpVVzYw#8",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The earlier d4 opens up the center.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "OE2pJpVVzYw#46",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Taking on f7 is possible only if the d6 pawn is dealt with.",
+  "kind": "plan"
+ },
+ {
+  "id": "OE2pJpVVzYw#47",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "e5 is the next decoy that comes to the rescue.",
+  "kind": "plan"
+ },
+ {
+  "id": "OE2pJpVVzYw#49",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If Black does not take the e5 pawn, that pawn will wreak havoc.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "OE2pJpVVzYw#55",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "There is a better way of taking than the obvious capture, and a viewer found it.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "OE2pJpVVzYw#67",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White should take the knight with a pawn, not with the bishop.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "OE2pJpVVzYw#112",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White will use the extra pieces to deliver checkmate.",
+  "kind": "plan"
+ },
+ {
+  "id": "OE2pJpVVzYw#136",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The Scotch move d4 opens the diagonal for the bishop.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "OE2pJpVVzYw#145",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "A knight move is also possible here.",
+  "kind": "plan"
+ },
+ {
+  "id": "OE2pJpVVzYw#185",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "When the queen moves, White can open the bishop with f6.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "OMpuTbOzyoc#25",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bb2 allows the nasty b4 idea, and the e4 pawn could get loose.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "OMpuTbOzyoc#27",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bd3 is almost a prophylactic move.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "OMpuTbOzyoc#32",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "b4 is not a threat, for a conceptual reason.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "OMpuTbOzyoc#45",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White will have to take with a pawn, so e5 is not ready.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "OMpuTbOzyoc#46",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White can still prepare e5 and support the e4 pawn.",
+  "kind": "plan"
+ },
+ {
+  "id": "OMpuTbOzyoc#89",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "After Qxh6, Black can drop the bishop to f8 and bring pieces into the defense.",
+  "kind": "plan"
+ },
+ {
+  "id": "OMpuTbOzyoc#90",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The bishop went to d3 so that White can play e5.",
+  "kind": "plan"
+ },
+ {
+  "id": "OMpuTbOzyoc#91",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "e5 opens up the bishop, which attacks the knight.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "OMpuTbOzyoc#93",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If the knight moves, White takes on h6, which would be suicidal for Black.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "OMpuTbOzyoc#127",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If Black takes with the knight on d7, White plays h4 or f4.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "OMpuTbOzyoc#149",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The rook lift is a good idea if Black does not take the pawn, but too slow if he does.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "OMpuTbOzyoc#152",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Rc7 is definitely too slow.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "OMpuTbOzyoc#162",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Taking the rook first was also possible, but this is more efficient.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "OMpuTbOzyoc#166",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The most immediate of the ideas he mentioned is the strongest.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "OMpuTbOzyoc#209",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The natural moves here are Nf3, b5 and Bd3.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "OMpuTbOzyoc#236",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The hole on c4 creates a complex of weaknesses around that pawn.",
+  "kind": "weakness"
+ },
+ {
+  "id": "OMpuTbOzyoc#248",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bf4, h3, Rc1 and a rook on h3 are all normal development.",
+  "kind": "plan"
+ },
+ {
+  "id": "OMpuTbOzyoc#253",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Pushing e5 was bad, for the same reason as before.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "OMpuTbOzyoc#254",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "He would have played Qd2 here, and Black can then play Bf8.",
+  "kind": "plan"
+ },
+ {
+  "id": "OMpuTbOzyoc#258",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Pushing e5 gives Black a very nice square on d5 for a knight.",
+  "kind": "piece-square"
+ },
+ {
+  "id": "OMpuTbOzyoc#270",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The first way for Black is Bxf3.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "OMpuTbOzyoc#278",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "At the very least Black can play Nxe5, insisting on giving the piece away, and Rxe5 follows.",
+  "kind": "plan"
+ },
+ {
+  "id": "OMpuTbOzyoc#292",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "One idea is Be4, to accumulate the attacking force.",
+  "kind": "plan"
+ },
+ {
+  "id": "OMpuTbOzyoc#298",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bg5 leads to some very cool complications.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "OMpuTbOzyoc#301",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "If you can deal with the threat of checkmate, you play d7 and win one of the rooks.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "OMpuTbOzyoc#305",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The deflection idea is right.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "OMpuTbOzyoc#311",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Hitting the knight removes its ability to come back to h7.",
+  "kind": "plan"
+ },
+ {
+  "id": "OMpuTbOzyoc#312",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Earlier the idea was to distract the knight controlling d7 so that it would move to h7.",
+  "kind": "plan"
+ },
+ {
+  "id": "OMpuTbOzyoc#314",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Distracting the knight no longer works.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "QJ3YfBMrVls#12",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Re1 is a typical maneuver that Ruy Lopez players will know.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "QJ3YfBMrVls#24",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Ng3 completes the knight maneuver begun earlier.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "QJ3YfBMrVls#28",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The e3 idea relies on tactics, but he keeps things simple in this game.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "QJ3YfBMrVls#29",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bf4 is not his favourite but acceptable; Be3 is the usual way.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "QJ3YfBMrVls#35",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Nf5 is natural, but he will not give up e4 or c4 to play it.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "QJ3YfBMrVls#51",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "exf5 is more precise, but it does not matter much.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "QJ3YfBMrVls#106",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The streamer, playing Black, is sacrificing a knight here and will not let White get away with it.",
+  "kind": "plan"
+ },
+ {
+  "id": "QJ3YfBMrVls#123",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Snapping off the knight leads to a simple attack, he says.",
+  "kind": "plan"
+ },
+ {
+  "id": "QJ3YfBMrVls#126",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black should answer with Na5, leading to sharp play.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "QJ3YfBMrVls#127",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black should not take the knight; the move to play is Na5.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "QJ3YfBMrVls#139",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bishop e3 is a common idea in both openings.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "QVw89_6fh2Y#8",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "At some point there is a choice between the traditional e5 break, prepared by d6, and another plan.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "QVw89_6fh2Y#14",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Against this setup either c5 or e5 is a good choice.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "QVw89_6fh2Y#33",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bg4 becomes an idea for the right moment, because White's bishop is not on e2.",
+  "kind": "plan"
+ },
+ {
+  "id": "QVw89_6fh2Y#36",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Nc6 is now possible after the queen move.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "QVw89_6fh2Y#39",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Ne4 is the right idea, but taking the pawn on d5 is the better execution.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "QVw89_6fh2Y#53",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black must seize the opportunity before White consolidates.",
+  "kind": "plan"
+ },
+ {
+  "id": "QVw89_6fh2Y#66",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bishop to g4 is a great move, trading another pair of minor pieces.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "QVw89_6fh2Y#68",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Playing a5 and a4 at once creates a weak square on b5 that White's bishop could occupy.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "QVw89_6fh2Y#74",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "f5 is worse than a5, because if you push the pawn to f4 you want to make sure your opponent can't do something.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "QVw89_6fh2Y#77",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "a4 is easy: it creates a passed pawn and opens the b-file.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "QVw89_6fh2Y#80",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Bb5 pinning the knight does not win it, but it does trade off the knight.",
+  "kind": "threat-answered"
+ },
+ {
+  "id": "QVw89_6fh2Y#95",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Push the c-pawn if necessary.",
+  "kind": "plan"
+ },
+ {
+  "id": "QVw89_6fh2Y#126",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Black can play the Benko Gambit style.",
+  "kind": "opening-name"
+ },
+ {
+  "id": "QVw89_6fh2Y#182",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "White will start at least making threats.",
+  "kind": "threat-made"
+ },
+ {
+  "id": "QVw89_6fh2Y#211",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Be careful with Nd5.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "QVw89_6fh2Y#227",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "The other knight goes to h7, and that is the better choice.",
+  "kind": "decision-weight"
+ },
+ {
+  "id": "QVw89_6fh2Y#241",
+  "round": "r7",
+  "status": "OPEN (built: never seen firing)",
+  "idea": "Playing d3 does not stop White from switching to a plan that opens the centre.",
+  "kind": "plan-change"
+ }
+]

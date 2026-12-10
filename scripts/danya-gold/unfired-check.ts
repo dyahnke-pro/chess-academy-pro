@@ -29,7 +29,7 @@ for (const r of rows) {
   const hit = mine.filter((f) => norm(f.text).includes(c));
   const rs = spoken.review.filter((f) => norm(f.text).includes(c)).map((f) => f.text);
   const ls = spoken.live.filter((f) => norm(f.text).includes(c)).map((f) => f.text);
-  const hr = [...held.review, ...held.live].filter((h) => norm(h.fact.text).includes(c)).map((h) => `${h.why} :: ${h.fact.computer}`);
+  const hr = [...held.review.map((h) => ({ ...h, reg: 'review' })), ...held.live.map((h) => ({ ...h, reg: 'live' }))].filter((h) => norm(h.fact.text).includes(c)).map((h) => `${h.reg}: ${h.why} :: ${h.fact.computer}`);
   appendFileSync(OUT, JSON.stringify({ id: r.id, round, file: r.file, computer: r.computer, claim: r.claim, fired: hit.length > 0, computed: hit.length ? hit.map((f) => f.text) : mine.map((f) => f.text).slice(0, 6), reviewSaid: rs, liveSaid: ls, heldReason: [...new Set(hr)].slice(0, 4) }) + '\n');
   console.log(r.id, hit.length > 0 ? 'FIRE' : 'nofire', rs.length ? 'R' : '-', ls.length ? 'L' : '-');
 }

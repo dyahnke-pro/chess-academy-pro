@@ -1,0 +1,100 @@
+[
+ {
+  "id": "1671V8LrEwk#77",
+  "round": "r1",
+  "status": "OPEN (built: says something else)",
+  "idea": "At this level, stick to traditional, solid openings",
+  "kind": "practical"
+ },
+ {
+  "id": "475QvJRimkI#190",
+  "round": "r1",
+  "status": "OPEN (built: says something else)",
+  "idea": "Qh3 ties Black down further and makes dxe5 a real problem",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "91lZ8sfu-XU#45",
+  "round": "r2",
+  "status": "OPEN (built: says something else)",
+  "idea": "Opening up a clamped centre goes against the plan, since it gives the opponent more room to breathe.",
+  "kind": "principle"
+ },
+ {
+  "id": "91lZ8sfu-XU#125",
+  "round": "r2",
+  "status": "OPEN (built: says something else)",
+  "idea": "White has to open the position as quickly as possible.",
+  "kind": "principle"
+ },
+ {
+  "id": "91lZ8sfu-XU#144",
+  "round": "r2",
+  "status": "OPEN (built: says something else)",
+  "idea": "White has to open things up rather than bring pieces into the centre slowly.",
+  "kind": "principle"
+ },
+ {
+  "id": "DqBi8Zt412s#171",
+  "round": "r2",
+  "status": "OPEN (built: says something else)",
+  "idea": "When this diagonal is open, always watch for Qa5-type ideas.",
+  "kind": "habit"
+ },
+ {
+  "id": "-FRuDd_oXz4#299",
+  "round": "r3",
+  "status": "OPEN (built: says something else)",
+  "idea": "A bishop check to f2 (transcribed as P2) wins the game.",
+  "kind": "tactic-found"
+ },
+ {
+  "id": "-Y5bZoD6TM0#255",
+  "round": "r3",
+  "status": "OPEN (built: says something else)",
+  "idea": "Nf3 and Ng4 both nearly work, but White has just enough to keep the knight away.",
+  "kind": "why-not-move"
+ },
+ {
+  "id": "3nyxVHwDCTY#227",
+  "round": "r4",
+  "status": "OPEN (built: says something else)",
+  "idea": "If Black plays ...Nf6 on move two, the answer is e5, a typical advance in this kind of Elephant structure.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "3nyxVHwDCTY#230",
+  "round": "r4",
+  "status": "OPEN (built: says something else)",
+  "idea": "If Black plays ...Nf6 on move two, the answer is e5, a typical advance in this kind of Elephant structure.",
+  "kind": "move-purpose"
+ },
+ {
+  "id": "Dj_hLEdDpAg#8",
+  "round": "r5",
+  "status": "OPEN (built: says something else)",
+  "idea": "Will show a practical, less-known line that starts with ...d5 instead.",
+  "kind": "plan"
+ },
+ {
+  "id": "OMpuTbOzyoc#158",
+  "round": "r7",
+  "status": "OPEN (built: says something else)",
+  "idea": "The move to play is Nf6.",
+  "kind": "plan"
+ },
+ {
+  "id": "OMpuTbOzyoc#159",
+  "round": "r7",
+  "status": "OPEN (built: says something else)",
+  "idea": "Nf6 is the move to play.",
+  "kind": "plan"
+ },
+ {
+  "id": "QJ3YfBMrVls#156",
+  "round": "r7",
+  "status": "OPEN (built: says something else)",
+  "idea": "Bc4 against the Sicilian is called the scholastic variation.",
+  "kind": "opening-name"
+ }
+]
