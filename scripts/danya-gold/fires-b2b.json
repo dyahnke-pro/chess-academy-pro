@@ -3058,5 +3058,82 @@
   "computer": "tryLines",
   "claim": "Be3 is the engine's own choice here, and you stay a little better.",
   "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#266",
+  "round": "r7",
+  "idea": "He is not sure White has enough resources here.",
+  "fen": "2rqrbk1/1b1n1p2/p2ppn2/1p4Q1/3PP3/P1NB1N1P/1P3PP1/2R1R1K1 b - - 2 17",
+  "san": "Bg7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Bg7 is the engine's own choice here, and they stay clearly better.",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#270",
+  "round": "r7",
+  "idea": "The first way for Black is Bxf3.",
+  "fen": "2rqr1k1/1b1nbp2/p3pn1p/1p2P3/8/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 17",
+  "san": "Bxf3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Bxf3 is playable, a little below …Nc5, and they stay a little better.",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#278",
+  "round": "r7",
+  "idea": "At the very least Black can play Nxe5, insisting on giving the piece away, and Rxe5 follows.",
+  "fen": "2rqr1k1/3nbp2/p3pn1p/1p2P3/8/P1NB1P1P/1P1Q1P2/2R1R1K1 b - - 0 18",
+  "san": "Nxe5",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "…Nxe5 uncovers a pin: their queen on d8 now pins your bishop on d3 to your queen on d2.",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#281",
+  "round": "r7",
+  "idea": "Black is now firmly in the driver's seat.",
+  "fen": "2rqrbk1/5p2/p3pn1p/1p2R3/8/P1NB1P1P/1P1Q1P2/2R3K1 b - - 0 20",
+  "san": "Bg7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Bg7 is the engine's own choice here, and they stay clearly better.",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#292",
+  "round": "r7",
+  "idea": "One idea is Be4, to accumulate the attacking force.",
+  "fen": "2rqrnk1/1b3p1n/p2bp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 0 19",
+  "san": "Be4",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Be4 is the engine's own choice here, and they stay clearly better.",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#298",
+  "round": "r7",
+  "idea": "Bg5 leads to some very cool complications.",
+  "fen": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
+  "san": "Bg5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Bg5 would hit your units on h6 and c1 at once.",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#301",
+  "round": "r7",
+  "idea": "If you can deal with the threat of checkmate, you play d7 and win one of the rooks.",
+  "fen": "2r1rnk1/1b3p1n/p2Pp3/1p4Q1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+  "san": "Nxg5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If …Ng6 Qh6 …Nhf8, d7 hits their units on c8 and e8 at once.",
+  "video": "OMpuTbOzyoc"
  }
 ]
