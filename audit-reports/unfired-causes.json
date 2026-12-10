@@ -20,7 +20,14 @@
   "Nd2NeAbF3k8#70 kingSiege",
   "Nd2NeAbF3k8#29 tryLines",
   "Nd2NeAbF3k8#33 picturePlan",
-  "Nd2NeAbF3k8#70 habitMoments"
+  "Nd2NeAbF3k8#70 habitMoments",
+  "OMpuTbOzyoc#27 habitMoments",
+  "OMpuTbOzyoc#46 habitMoments",
+  "OMpuTbOzyoc#45 situationLesson",
+  "OMpuTbOzyoc#89 tryLines",
+  "QVw89_6fh2Y#8 whyNotMove",
+  "QVw89_6fh2Y#14 tryLines",
+  "QVw89_6fh2Y#33 lineTactics"
  ],
  "does-not-fire": [
   "26ZXZEiudhA#8 findProphylaxis",
@@ -43,6 +50,15 @@
   "D7sbbap9lIc#38 tryLines",
   "D7sbbap9lIc#47 tryLines"
  ],
+ "fires-review-other-wording(stale-claim?)": [
+  "-FRuDd_oXz4#28 planIdeas",
+  "358seoKegqA#14 habitMoments",
+  "INCkZzSMk98#25 planIdeas",
+  "Nd2NeAbF3k8#53 planIdeas",
+  "Nd2NeAbF3k8#51 tryLines",
+  "OMpuTbOzyoc#25 planIdeas",
+  "OMpuTbOzyoc#32 kingSiege"
+ ],
  "fires-held-review-already-said": [
   "1671V8LrEwk#65 squareReads",
   "358seoKegqA#67 squareReads",
@@ -56,13 +72,6 @@
   "358seoKegqA#83 picturePlan",
   "INCkZzSMk98#13 tryLines",
   "INCkZzSMk98#14 tryLines"
- ],
- "fires-review-other-wording(stale-claim?)": [
-  "-FRuDd_oXz4#28 planIdeas",
-  "358seoKegqA#14 habitMoments",
-  "INCkZzSMk98#25 planIdeas",
-  "Nd2NeAbF3k8#53 planIdeas",
-  "Nd2NeAbF3k8#51 tryLines"
  ],
  "said-by-another-computer": [
   "0ipLPOAN_m8#151 moveAspects",
