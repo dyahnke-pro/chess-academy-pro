@@ -193,5 +193,70 @@
   "computer": "allowedClause",
   "claim": "It lets you play …Bf5+.",
   "note": "said (Review, spokenOn) on its own board: pairs[0], read from the held dump"
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#29",
+  "round": "r7",
+  "idea": "Bc4 does not threaten to take the f7 pawn right away.",
+  "fen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+  "readFen": "r1bqkb1r/ppp2ppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 6",
+  "san": "Bc4",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Their queen on d8 is guarded twice: by the knight on c6 and by the king on e8. That is why Bxf7+ does not threaten anything right now: the point would be to decoy the king off the queen, but after …Kxf7 the bishop is just lost. It does not work yet: the line between the queens is shut by d4 and d6 and the knight on c6 still guards the queen, so it has to leave first.",
+  "note": "said (Review, spokenOn) on its own board: pairs[0], read from the held dump"
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#41",
+  "round": "r7",
+  "idea": "Black's queen on d8 is defended by two pieces: the knight and the king.",
+  "fen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+  "readFen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+  "san": "g6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Bxf7+ is no threat yet: after …Kxf7 the bishop is simply gone for a pawn. The idea is to decoy the king away from the queen on d8. Their queen on d8 is guarded twice: by the knight on c6 and by the king on e8. It does not work yet: the line between the queens is shut by d4 and d6 and the knight on c6 still guards the queen, so it has to leave first.",
+  "note": "said (Review, spokenOn) on its own board: pairs[0], read from the held dump"
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#42",
+  "round": "r7",
+  "idea": "White wants to decoy the king away from defending the d8 queen and the f7 pawn, which is not possible yet.",
+  "fen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+  "readFen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+  "san": "g6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Bxf7+ is no threat yet: after …Kxf7 the bishop is simply gone for a pawn. The idea is to decoy the king away from the queen on d8. Their queen on d8 is guarded twice: by the knight on c6 and by the king on e8. It does not work yet: the line between the queens is shut by d4 and d6 and the knight on c6 still guards the queen, so it has to leave first.",
+  "note": "said (Review, spokenOn) on its own board: pairs[0], read from the held dump"
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#43",
+  "round": "r7",
+  "idea": "Once the queens face each other, the decoy of the king could be played, but the knight on c6 must move first.",
+  "fen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+  "readFen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+  "san": "g6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Bxf7+ is no threat yet: after …Kxf7 the bishop is simply gone for a pawn. The idea is to decoy the king away from the queen on d8. Their queen on d8 is guarded twice: by the knight on c6 and by the king on e8. It does not work yet: the line between the queens is shut by d4 and d6 and the knight on c6 still guards the queen, so it has to leave first.",
+  "note": "said (Review, spokenOn) on its own board: pairs[0], read from the held dump"
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#44",
+  "round": "r7",
+  "idea": "White needs two more things before the attack works: the knight must leave c6.",
+  "fen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+  "readFen": "r1bqkb1r/ppp2ppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 6",
+  "san": "g6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Bxf7+ is no threat yet: after …Kxf7 the bishop is simply gone for a pawn. The idea is to decoy the king away from the queen on d8. Their queen on d8 is guarded twice: by the knight on c6 and by the king on e8. It does not work yet: the line between the queens is shut by d4 and d6 and the knight on c6 still guards the queen, so it has to leave first.",
+  "note": "said (Review, spokenOn) on its own board: pairs[0], read from the held dump"
  }
 ]
