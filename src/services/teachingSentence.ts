@@ -6503,6 +6503,15 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `With ${mv(l.owner, l.move)}, the pawn leaves ${l.opened}, and the diagonal to ${poss(l.owner)} king on ${l.king} is a weakness: ${ch} gives check.`,
       ], k);
     }
+    case 'granite-bishop': {
+      // 25w #4: the long-diagonal bishop runs into a pawn a pawn guards.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const g = andList(l.guards.map((x) => `the pawn on ${x}`));
+      return rotateStem([
+        `${cap(poss(l.owner))} bishop on ${l.bishop} bites on granite: its long diagonal runs into ${poss(foe)} pawn on ${l.pawn}, and ${g} guards it.`,
+        `The long diagonal of ${poss(l.owner)} bishop on ${l.bishop} stops at ${poss(foe)} pawn on ${l.pawn}, and ${g} guards it: the bishop hits granite.`,
+      ], k);
+    }
     case 'underpromote-mate': {
       const p = PIECE_WORD[l.piece];
       const also = l.queenToo ? ` A queen would mate too, but a queen is not always needed.` : ` Here a queen would not even mate: the ${p} is the only promotion that does.`;

@@ -94,6 +94,10 @@ export type BoardIdeaLesson =
   /** A promotion to a rook, bishop or knight that mates (D7sb #139: "do not be afraid to promote to a rook when
    *  it is mate"): `queenToo` when a queen would have mated as well. */
   | { id: 'opens-king-diagonal'; event: 'played'; owner: Color; move: string; king: Square; opened: Square; checks: string[] }
+  /** A bishop on a long diagonal (a1–h8 or h1–a8) whose first unit along it is an enemy pawn guarded by a
+   *  pawn: it "bites on granite" (25w #4: "c3 means the bishop on g7 bites on granite against d4").
+   *  `played`: the move made the guard or the bishop's arrival; `standing` otherwise (raw firing only). */
+  | { id: 'granite-bishop'; event: 'played' | 'standing'; owner: Color; bishop: Square; pawn: Square; guards: Square[] }
   | { id: 'underpromote-mate'; event: 'played'; owner: Color; piece: PieceSymbol; square: Square; queenToo: boolean }
   | { id: 'dislodge-guard'; event: 'played'; owner: Color; guard: IdeaPiece; target: IdeaPiece; take: string }
   | { id: 'removes-defender'; event: 'played'; owner: Color; guard: IdeaPiece; target: IdeaPiece; recapture: string | null }
@@ -765,6 +769,33 @@ function opensKingDiagonalLesson(fenBefore: string, san: string, c: Chess): Boar
   return { id: 'opens-king-diagonal', event: 'played', owner: m.color, move: m.san, king, opened: m.from as Square, checks };
 }
 
+// 25w#4 ("c3 means the bishop on g7 bites on granite against the d4 pawn"):
+// a long-diagonal bishop whose first unit along that diagonal is an enemy pawn
+// a pawn guards. Reads chess.js's attackers (the bishop attacks the pawn, so
+// nothing stands between), never a ray walk of its own.
+function graniteBishopLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
+  const m = new Chess(fenBefore).move(san);
+  if (!m) return null;
+  const onA1H8 = (s: string): boolean => fileOf(s) === rankOf(s);
+  const onH1A8 = (s: string): boolean => fileOf(s) + rankOf(s) === 7;
+  for (const x of c.board().flat()) {
+    if (!x || x.type !== 'b') continue;
+    const longs = [onA1H8, onH1A8].filter((f) => f(x.square));
+    if (!longs.length) continue;
+    const foe: Color = x.color === 'w' ? 'b' : 'w';
+    for (const y of c.board().flat()) {
+      if (!y || y.type !== 'p' || y.color !== foe || !longs.some((f) => f(y.square))) continue;
+      if (!c.attackers(y.square, x.color).includes(x.square)) continue;
+      const guards = c.attackers(y.square, foe).filter((s) => c.get(s)?.type === 'p');
+      if (!guards.length) continue;
+      const played = guards.includes(m.to as Square) || m.to === x.square;
+      if (!played && !rawFiring()) continue;
+      return { id: 'granite-bishop', event: played ? 'played' : 'standing', owner: x.color, bishop: x.square, pawn: y.square, guards };
+    }
+  }
+  return null;
+}
+
 function underpromoteMateLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
   const b = new Chess(fenBefore);
   const m = b.move(san);
@@ -963,6 +994,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, histo
   add(guard(() => dislodgeGuardLesson(fenBefore, san, c)));
   add(guard(() => underpromoteMateLesson(fenBefore, san, c)));
   add(guard(() => opensKingDiagonalLesson(fenBefore, san, c)));
+  add(guard(() => graniteBishopLesson(fenBefore, san, c)));
   if (fullMove(c.fen()) >= 10) add(guard(() => homeKnightRoadsFor(c, c.turn()) ?? homeKnightRoadsFor(c, other(c.turn()))));
   const boards = guard(() => historyBoards(history, fenBefore));
   if (boards) {
@@ -992,6 +1024,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'removes-defender': return [l.guard.square, l.target.square];
     case 'dislodge-guard': return [l.guard.square, l.target.square];
     case 'underpromote-mate': return [l.square];
+    case 'granite-bishop': return [l.bishop, l.pawn, ...l.guards];
     case 'opens-king-diagonal': return [l.king, ...l.checks.map((x) => x.replace(/[+#]/g, '').slice(-2) as Square)];
     case 'home-knight-roads': return [l.knight, ...l.two, ...l.three];
     case 'knight-road': return [l.knight, ...l.via, l.to, ...l.hits.map((p) => p.square), ...l.covered.map((p) => p.square)];
