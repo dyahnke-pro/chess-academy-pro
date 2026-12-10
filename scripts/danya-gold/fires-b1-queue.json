@@ -1140,5 +1140,40 @@
   "computer": "evalWords",
   "claim": "They are slightly better.",
   "note": "Board-none queue (evaluation): read on its pair r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 b - - 0 15 / Rad8."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#308",
+  "idea": "He says he is defending very well with Qd2.",
+  "fen": "3rbrk1/pp2q1p1/4p2p/8/2Pp2n1/2N3P1/PP3PBP/R1Q1R1K1 w - - 0 21",
+  "san": "Qd2",
+  "student": "w",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "excluded",
+  "why": "Refuted by the engine on the pair board 3rbrk1/pp2q1p1/4p2p/8/2Pp2n1/2N3P1/PP3PBP/R1Q1R1K1 w (White plays Qd2): depth 18 rates Qd2 -535 for White (21...dxc3 22.Qe2 Rxf2 23.Qxg4 cxb2) against Ne4 -107, so Qd2 is not 'defending very well' — it drops a piece to the discovered ...dxc3."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#313",
+  "idea": "If White covers f3, White gives up c4 and the knight jumps to e3.",
+  "fen": "3r2k1/pp2q1p1/4p2p/8/2PpR1n1/6P1/PP1Q1rBP/R5K1 w - - 0 24",
+  "san": "Qe1",
+  "student": "w",
+  "computer": "pictureCounterplay",
+  "claim": "Their knight can come to e3 and hit your bishop and your pawn. It is coming: the best line plays it.",
+  "note": "Board-none queue (tactic-found): read on its pair 3r2k1/pp2q1p1/4p2p/8/2PpR1n1/6P1/PP1Q1rBP/R5K1 w - - 0 24 / Qe1."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#330",
+  "idea": "The defence with Rb2, Rd3, Rg2 and Rg3 holds, and it is quite easy to draw.",
+  "fen": "8/KP1k2p1/7p/8/R5P1/1r6/p7/8 b - - 1 64",
+  "san": "Rb2",
+  "student": "w",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "board-doubt",
+  "why": "On the pair board 8/KP1k2p1/7p/8/R5P1/1r6/p7/8 b (Black to play) the defence he names does not hold: depth 18 scores ...Rb2 +533 for White (65.b8=Q Rxb8 66.Kxb8 g6 67.Rxa2), ...Rd3 and ...Rg3 likewise lose, and only ...Kc7 (0) or ...h5 (+0.02) keep the draw. His Rb2-Rd3-Rg2-Rg3 defence must belong to a later board the pairs do not carry."
  }
 ]
