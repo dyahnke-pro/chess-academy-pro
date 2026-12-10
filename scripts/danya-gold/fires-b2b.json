@@ -3751,5 +3751,60 @@
   "computer": "squareReads",
   "claim": "g3 takes the pawn guard away from their knight on f3, and your queen can hit it from h5.",
   "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#88",
+  "round": "r2",
+  "idea": "He says viewers may already know ideas of sacrificing on g3.",
+  "fen": "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PNP1/PBQN1P1P/3R1RK1 b - - 0 16",
+  "san": "Qh3",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "If Kh1 …Bxg3 Nxe4 …fxe4 fxg3 …exf3, you win back their knight on f3.",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#108",
+  "round": "r2",
+  "idea": "One approach is to get rid of the knight on f3.",
+  "fen": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2P1P/3RNRK1 b - - 8 20",
+  "san": "Re6",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…f4 Rd3 …Nxf3+ Nxf3 …fxe3 fxe3 …Nxe3 Rxe3 …Rxe3 wins their knight on f3 for you.",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#109",
+  "round": "r2",
+  "idea": "A brute-force route is to overload the h2 pawn and crash through.",
+  "fen": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2P1P/3RNRK1 b - - 8 20",
+  "san": "Re6",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "…Rh6 brings more force toward their king and adds pressure on their pawn on h2",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#114",
+  "round": "r2",
+  "idea": "Knight takes f3, knight takes f3 is the simplest win, he says.",
+  "fen": "r5k1/ppb2ppp/2p1r3/2Pp1pn1/3P2n1/1P2PNPq/PBQ2P1P/3RNRK1 w - - 9 21",
+  "san": "Rd2",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "If Rd2 …Rh6 Qxf5 …Nxf3+ Nxf3 …Rf6 Qxf6 …Nxf6, you win their knight on f3.",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#127",
+  "round": "r2",
+  "idea": "The bishop on d6 is an excellent piece: it guards e5 and aims at the king.",
+  "fen": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2PQP3/PP3PPP/RNB1K1NR b KQkq - 1 6",
+  "san": "Bd6",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "your bishop on d6 is already aimed at h2",
+  "video": "91lZ8sfu-XU"
  }
 ]
