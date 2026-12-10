@@ -301,7 +301,6 @@ function walk(start: string, sans: readonly string[], student: 'w' | 'b'): Map<s
   // composer), then decides the moment: a thought's lines belong to the move
   // whose moment row comes next.
   let pending: WalkPly = { said: [], held: [] };
-  const pendingAt = new Map<string, WalkPly>();
   const take = (into: WalkPly, lines: ReadonlyArray<{ computer: string; text: string; kind: string | null; said: boolean; why: string | null }>): void => {
     for (const l of lines) {
       const f = { computer: l.computer.replace(/ \(.*\)$/, ''), text: l.text, kind: l.kind } as unknown as ThoughtFact;
@@ -309,22 +308,11 @@ function walk(start: string, sans: readonly string[], student: 'w' | 'b'): Map<s
     }
   };
   const off = onEverything((row) => {
-    if (row.door === 'composer' && row.surface === 'review') {
-      // A composer row whose facts sit on one move's board after belongs to
-      // that move, whether or not that move's moment row comes next (a move
-      // whose moment door emits nothing would hand its thought to the next).
-      const own = row.lines.map((l) => (l.fen ? key(l.fen) : null)).filter((k): k is string => k !== null && afters.has(k));
-      const at = own.length > 0 ? own.sort((a, b) => own.filter((x) => x === b).length - own.filter((x) => x === a).length)[0] : null;
-      if (at && pendingAt.has(at)) { take(pendingAt.get(at)!, row.lines); return; }
-      if (at) { const p: WalkPly = { said: [], held: [] }; take(p, row.lines); pendingAt.set(at, p); return; }
-      take(pending, row.lines); return;
-    }
+    if (row.door === 'composer' && row.surface === 'review') { take(pending, row.lines); return; }
     if (row.door !== 'moment') return;
     const at = row.lines.map((l) => (l.fen ? key(l.fen) : null)).find((k) => k !== null && afters.has(k));
     if (!at) return;
     const here = byBoard.get(at) ?? { said: [], held: [] };
-    const mine = pendingAt.get(at);
-    if (mine) { pendingAt.delete(at); pending = { said: [...pending.said, ...mine.said], held: [...pending.held, ...mine.held] }; }
     // The thought reaches the walk as one facet (`moveThoughtFacts`): its
     // kept lines are said only when the moment door says that facet.
     const thought = row.lines.find((l) => l.computer === 'moveThoughtFacts');
@@ -336,12 +324,6 @@ function walk(start: string, sans: readonly string[], student: 'w' | 'b'): Map<s
     byBoard.set(at, here);
   });
   try { buildReviewSegmentsForTests(inputs, student === 'w' ? 'white' : 'black', null, isReviewUncapped(), DEFAULT_STUDENT_RATING); } catch { /* a walk that throws says nothing */ } finally { off(); }
-  // A thought whose move's moment door emitted no row was never decided: held.
-  for (const [at, p] of pendingAt) {
-    const here = byBoard.get(at) ?? { said: [], held: [] };
-    here.held.push(...p.said.map((fact) => ({ fact, why: 'thought: no moment row for its move' })), ...p.held);
-    byBoard.set(at, here);
-  }
   return byBoard;
 }
 const WALKS = new Map<string, Map<string, WalkPly>>();
