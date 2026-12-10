@@ -3423,8 +3423,14 @@ export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
       const whose = (r.fen.split(' ')[1] === 'b' ? 'b' : 'w') === student ? 'your' : 'their';
       // Two or three tries are named ("Bf4 and Nf4 both run into …").
       const names = (r.tries ?? []).map((u) => { try { const c = new Chess(r.fen); const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); return `${m.color === 'b' ? '…' : ''}${m.san}`; } catch { return null; } });
-      if (names.length >= 2 && names.length <= 3 && names.every((x) => x)) return closeSentence(`${andList(names as string[])} ${names.length === 2 ? 'both' : 'all'} run into ${move}, which ${rest}`);
-      return closeSentence(`${openSentence(countWord(r.count ?? 2))} of ${whose} moves here run into ${move}, which ${rest}`);
+      // THE MOVES BETWEEN THE TRY AND THE SHOT ARE SAID (danya b3: "…a5 and
+      // …Bb7 both run into …Be7, which walks into a pin: your queen on c7…"
+      // dropped the Qxc7+ that puts the queen there). `pre[0]` is the try
+      // itself, which differs from try to try; the rest is the one line.
+      const mid = pre.slice(1);
+      const tail = mid.length > 0 ? `allow ${mid.join(' ')}, and ${move} ${rest}` : `run into ${move}, which ${rest}`;
+      if (names.length >= 2 && names.length <= 3 && names.every((x) => x)) return closeSentence(`${andList(names as string[])} ${names.length === 2 ? 'both' : 'all'} ${tail}`);
+      return closeSentence(`${openSentence(countWord(r.count ?? 2))} of ${whose} moves here ${tail}`);
     }
     case 'try': {
       if (pre.length === 0) return closeSentence(`${move} ${rest}`);

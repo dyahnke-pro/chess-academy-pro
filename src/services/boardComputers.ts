@@ -9959,7 +9959,12 @@ export const BOARD_COMPUTERS = {
         // A try's tactic is that try's one claim (`try:<uci>`, shared with
         // `whyNotMove`): one try, one computer says it.
         const made = fact({ key, claims: r.tryFirst ? [key, `try:${r.tryFirst}`] : [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
-          seat: s.seat === ctx.student ? 'student' : 'opponent', namesStudentMove: s.seat === ctx.student && r.role !== 'played', thread: LOCAL_THREAD, fen: ctx.fen });
+          seat: s.seat === ctx.student ? 'student' : 'opponent', namesStudentMove: s.seat === ctx.student && r.role !== 'played', thread: LOCAL_THREAD, fen: ctx.fen,
+          // THE LINE IT SAYS, from the board it starts on (to the shot): the
+          // voice checks "your queen on c7" on the board the line reaches, and
+          // the board draws its moves (danya b3: the standing self-pin was
+          // refused on the board before Qxc7+).
+          ...(s.sans.length > 0 ? { lines: [{ fen: r.fen, sans: s.sans.slice(0, s.at + 1) }] } : {}) });
         out.push(r.candidateWhy ? { ...made, candidateWhy: r.candidateWhy } : made);
       }
       if (ctx.triesOnly) return out.length > 0 ? out : null;
