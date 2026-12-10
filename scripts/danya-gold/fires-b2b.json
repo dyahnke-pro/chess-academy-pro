@@ -4103,5 +4103,104 @@
   "computer": "evalWords",
   "claim": "Bb5 is where the game turned",
   "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#92",
+  "round": "r2",
+  "idea": "After Nxd4, Black plays Bg4 and gets pieces out quickly.",
+  "fen": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+  "san": "Nxd4",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Nf6 is a real mistake: the engine prefers …Bg4+.",
+  "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#102",
+  "round": "r2",
+  "idea": "Re1 would let Black take our queen, so he dislikes it.",
+  "fen": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+  "san": "Re1",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "Re1 does nothing against the threat: your queen on c3 was already hanging, and …dxc3 takes it.",
+  "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#122",
+  "round": "r2",
+  "idea": "Nc3 is a very flexible move.",
+  "fen": "r1bqkbnr/pppp1ppp/8/4n3/4P3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+  "san": "Nc3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Nc3 is about as good as Qe2, and you stay a little better.",
+  "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#131",
+  "round": "r2",
+  "idea": "Bc4 and castling will blow Black off the board.",
+  "fen": "r1bqkbnr/pppp1ppp/6n1/4P3/5P2/2N2N2/PPP3PP/R1BQKB1R b KQkq - 2 7",
+  "san": "Nh6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "you are ahead in development, so strike before they fini",
+  "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#149",
+  "round": "r2",
+  "idea": "The king on d1 is very vulnerable to checks.",
+  "fen": "r1b1k1nr/pppp1pQp/2n5/8/1b2qP2/2N5/PPP3PP/R1BK1BNR b kq - 1 8",
+  "san": "Qd4+",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Bd2 walks into a pin: their queen on d4 pins your bishop on d2 to your king on d1.",
+  "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#150",
+  "round": "r2",
+  "idea": "Qd4 is a threat, forcing a queen trade.",
+  "fen": "r1b1k1nr/pppp1pQp/2n5/8/1b2qP2/2N5/PPP3PP/R1BK1BNR b kq - 1 8",
+  "san": "Qd4+",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If …Qd4+ Qxd4 …Nxd4, they win back your queen on d4.",
+  "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#153",
+  "round": "r2",
+  "idea": "Ng6, then Qxg7, is the line White goes for.",
+  "fen": "r1b1k1nr/ppppqppp/6n1/8/1b1QPP2/2N5/PPP3PP/R1B1KBNR w KQkq - 1 7",
+  "san": "Qxg7",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Qxg7 is a sound practical choice, though the engine prefers Bd2 by about half a pawn.",
+  "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#185",
+  "round": "r2",
+  "idea": "King d1 is a somewhat weakening move, but these considerations justify it.",
+  "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+  "san": "Kd1",
+  "student": "w",
+  "computer": "purposeIdeas",
+  "claim": "Kd1 makes two threats at once: Nxe4 and Qxh8.",
+  "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#197",
+  "round": "r2",
+  "idea": "After the queen moves back, Re1 or taking on g6 both work.",
+  "fen": "r1b1k1nr/pp3p1p/2p3n1/3p4/4qP2/2Q2N2/PPP3PP/R1BK1B1R w kq - 0 11",
+  "san": "Bd3",
+  "student": "w",
+  "computer": "purposeIdeas",
+  "claim": "Bd3 clears f1 for your rook: Re1+ can follow",
+  "video": "DqBi8Zt412s"
  }
 ]
