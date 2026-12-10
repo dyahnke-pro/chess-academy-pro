@@ -8096,7 +8096,7 @@ export const BOARD_COMPUTERS = {
       if (g) {
         const hitSq = g.guards.find((s) => g.hitBy[s]);
         const hit = hitSq ? { by: g.hitBy[hitSq] as string, byPiece: typeAt(g.hitBy[hitSq] as string) } : null;
-        moveFact('does', 'guard', 46, renderSquareGuards({ mine, piece: g.piece, to: g.to, guards: g.guards, units: g.guards.map(typeAt), hit, quieter: g.quieter, retreat: g.retreat }, subject, key), [...g.guards, ...(g.quieter ? [g.quieter.square] : [])], `guards:${g.to}`);
+        moveFact('does', 'guard', 46, renderSquareGuards({ mine, piece: g.piece, to: g.to, guards: g.guards, units: g.guards.map(typeAt), hit, quieter: g.quieter, retreat: g.retreat }, subject, key), [...g.guards, ...(g.quieter ? [g.quieter.square] : [])], g.quieter ? `quieter:${g.to}:${g.quieter.square}` : `guards:${g.to}`);
       }
       const t = sr.taken;
       if (t) moveFact('does', 'develop', 50, renderOwnSquareTaken({ mine, to: t.to, knight: t.knight, left: t.left }, subject), [t.knight, ...t.left], `taken:${t.to}`);

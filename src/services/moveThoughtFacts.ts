@@ -799,6 +799,17 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
         // a proven mate.
         if (i.register === 'review' || mateProven(tf)) facts.push(tf);
       }
+      // WHY NOT THAT MOVE, the same way: Review takes the board's own reason
+      // each move a player weighs here falls short (David 2026-12-09: every
+      // idea is said on its board).
+      if (i.register === 'review') {
+        for (const f of [
+          ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: withPlayedRead(weighReads, i.fenBefore, i.san, i.reads?.after[0] ?? null), played: i.san, priorMove: i.theirLast }),
+          ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null, priorMove: { fenBefore: i.fenBefore, san: i.san } }),
+        ]) {
+          facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 52 });
+        }
+      }
     }
     // THE TEACHING MOVES' NEW COMPUTERS (2026-11-05), through the one
     // registry: the pawn break and what it is for. Its idea is the file it
