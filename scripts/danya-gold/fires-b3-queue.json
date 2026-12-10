@@ -1,0 +1,41 @@
+[
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#45",
+  "round": "r7",
+  "idea": "Nxc6 removes the knight on c6 from the way.",
+  "fen": "r1bqkb1r/ppp2p1p/2Np1np1/8/2B1P3/2N5/PPP2PPP/R1BQK2R b KQkq - 0 7",
+  "readFen": "r1bqkb1r/ppp2p1p/2np1np1/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+  "san": "Nxc6",
+  "student": "w",
+  "computer": "purposeIdeas",
+  "claim": "Nxc6 removes their knight before it can come e5 and g4, next to your king on e1.",
+  "note": "said (Learn, spokenOn) on its own board: pairs[0] (board before, white to move)"
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#115",
+  "round": "r7",
+  "idea": "If the rook leaves f5, Qxh7 would be checkmate.",
+  "fen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+  "readFen": "r4rk1/p1p4p/2p2p2/3p1RpQ/3q4/2NB4/PPP3PP/R6K w - - 0 19",
+  "san": "Qxh7+",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Rxg5+ leaves the king …Kh8 or …fxg5, and Qxh7# mates after both: no square around the king is left.",
+  "note": "said (Review, spokenOn) on its own board: pairs[0] (board before, white to move)"
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#88",
+  "round": "r7",
+  "idea": "If the bishop moves again, the pawn goes to a2.",
+  "fen": "r5k1/4pp1p/3p2p1/2pP4/1r6/p3PK2/B4PPP/R7 b - - 3 26",
+  "readFen": "r5k1/4pp1p/3p2p1/2pP4/1rB5/p3PK2/5PPP/R7 w - - 2 26",
+  "san": "Ba2",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "After …Rb2 Bc4: your queenside majority, three pawns against one, is the plan. …a2 pushes for a passed pawn.",
+  "note": "said (Review, spokenOn) on its own board: pairs[0] (board before, white to move)"
+ }
+]
