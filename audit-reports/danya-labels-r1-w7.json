@@ -1,0 +1,452 @@
+[
+ {
+  "id": "1671V8LrEwk#80",
+  "label": "habitMoments",
+  "why": "Says the knight on e1 is hit, so the next move needs care."
+ },
+ {
+  "id": "1671V8LrEwk#82",
+  "label": "remark",
+  "why": "A book recommendation, not a board fact."
+ },
+ {
+  "id": "1671V8LrEwk#85",
+  "label": "none",
+  "why": "Nothing about not spending clock on simple choices; the app urges the strongest move every time."
+ },
+ {
+  "id": "26ZXZEiudhA#73",
+  "label": "findProphylaxis",
+  "why": "Says h3 takes g4 away so Bg4 cannot pin the knight."
+ },
+ {
+  "id": "26ZXZEiudhA#74",
+  "label": "habitMoments",
+  "why": "Says don't get scared of a threat automatically; ask whether to react first."
+ },
+ {
+  "id": "26ZXZEiudhA#75",
+  "label": "habitMoments",
+  "why": "Says Nge5 beats the tempo move Ne3 by about two pawns: pick the line that gains more."
+ },
+ {
+  "id": "26ZXZEiudhA#76",
+  "label": "remark",
+  "why": "General remark about consistent logic of moves; no board fact carries it."
+ },
+ {
+  "id": "26ZXZEiudhA#77",
+  "label": "habitMoments",
+  "why": "Low-clock advice to pick the simple safe move and play fast is said."
+ },
+ {
+  "id": "26ZXZEiudhA#81",
+  "label": "habitMoments",
+  "why": "Says to ask what they want next and how their pieces will develop."
+ },
+ {
+  "id": "26ZXZEiudhA#87",
+  "label": "situationLesson",
+  "why": "Says a pawn up there is no need for anything fancy; close to avoiding complications."
+ },
+ {
+  "id": "26ZXZEiudhA#88",
+  "label": "none",
+  "why": "Nothing says a single middlegame pawn is worth little."
+ },
+ {
+  "id": "26ZXZEiudhA#90",
+  "label": "remark",
+  "why": "Advice about recognising own past mistakes is general study talk."
+ },
+ {
+  "id": "26ZXZEiudhA#95",
+  "label": "none",
+  "why": "No sentence about a queen being trapped in the centre."
+ },
+ {
+  "id": "26ZXZEiudhA#96",
+  "label": "queenNet",
+  "why": "Says their queen is running short of squares with the rook covering d6; the count-the-squares habit."
+ },
+ {
+  "id": "26ZXZEiudhA#101",
+  "label": "none",
+  "why": "No Modern Defence idea of ceding the centre and sniping at it."
+ },
+ {
+  "id": "26ZXZEiudhA#102",
+  "label": "none",
+  "why": "Nothing says hypermodern setups still need full development."
+ },
+ {
+  "id": "26ZXZEiudhA#112",
+  "label": "remark",
+  "why": "Opening-choice advice about unorthodox openings is general talk."
+ },
+ {
+  "id": "26ZXZEiudhA#114",
+  "label": "none",
+  "why": "The piece-up side is told to trade or attack, not to finish development."
+ },
+ {
+  "id": "26ZXZEiudhA#119",
+  "label": "detectTradeCreatesPin",
+  "why": "Warns to look past the trade on f4 for a pin before capturing."
+ },
+ {
+  "id": "26ZXZEiudhA#121",
+  "label": "none",
+  "why": "No advice to look at the move that seems impossible."
+ },
+ {
+  "id": "26ZXZEiudhA#124",
+  "label": "none",
+  "why": "App says with queens off the plan is activity, not continued attack."
+ },
+ {
+  "id": "26ZXZEiudhA#126",
+  "label": "none",
+  "why": "No sentence about prophylactic moves."
+ },
+ {
+  "id": "26ZXZEiudhA#127",
+  "label": "ownThreat",
+  "why": "Says after b3, g3 would trap the f4 rook with every square covered."
+ },
+ {
+  "id": "26ZXZEiudhA#129",
+  "label": "ownThreat",
+  "why": "Says the move threatens gxf5 winning their bishop; its few squares are not counted."
+ },
+ {
+  "id": "26ZXZEiudhA#135",
+  "label": "none",
+  "why": "Passed pawns appear only inside lines; no ultimate-goal principle."
+ },
+ {
+  "id": "26ZXZEiudhA#137",
+  "label": "none",
+  "why": "App instead says the threat is not real; no warning to check the rook."
+ },
+ {
+  "id": "26ZXZEiudhA#140",
+  "label": "tryLines",
+  "why": "Says Bc4 allows ...Nxe4 winning the e4 pawn."
+ },
+ {
+  "id": "26ZXZEiudhA#149",
+  "label": "remark",
+  "why": "General remark about tempo and execution at club level."
+ },
+ {
+  "id": "26ZXZEiudhA#151",
+  "label": "detectCentralKingDanger",
+  "why": "Says counting points misleads: two minors usually beat a rook in the middlegame."
+ },
+ {
+  "id": "26ZXZEiudhA#152",
+  "label": "none",
+  "why": "Rook beating two minors in an ending by eating pawns is not said."
+ },
+ {
+  "id": "26ZXZEiudhA#153",
+  "label": "none",
+  "why": "No habit of taking the square his piece wants next."
+ },
+ {
+  "id": "26ZXZEiudhA#154",
+  "label": "none",
+  "why": "No weighing of whose piece is better in a trade."
+ },
+ {
+  "id": "26ZXZEiudhA#158",
+  "label": "none",
+  "why": "The complications-not-worth-a-pawn point is not on the Bf1 board."
+ },
+ {
+  "id": "26ZXZEiudhA#160",
+  "label": "queenNet",
+  "why": "Says their queen is running short of squares with no safe square."
+ },
+ {
+  "id": "26ZXZEiudhA#161",
+  "label": "none",
+  "why": "The hypermodern idea of attacking the centre from afar is not stated."
+ },
+ {
+  "id": "26ZXZEiudhA#162",
+  "label": "planIdeas",
+  "why": "Spells out the trick: ...d5 hits the c4 bishop and ...dxe4 regains the knight."
+ },
+ {
+  "id": "26ZXZEiudhA#164",
+  "label": "none",
+  "why": "The g5 board says ...g5 is a mistake; nothing about stopping the knight first."
+ },
+ {
+  "id": "26ZXZEiudhA#167",
+  "label": "none",
+  "why": "Piece-up side is told to trade or attack, not to finish development."
+ },
+ {
+  "id": "26ZXZEiudhA#169",
+  "label": "detectTradeCreatesPin",
+  "why": "Warns to look past the capture on f4 for a pin before taking."
+ },
+ {
+  "id": "26ZXZEiudhA#171",
+  "label": "moveOrder",
+  "why": "Says ...Be6 before ...a4 because ...a4 at once walks into Nd4."
+ },
+ {
+  "id": "2Mys0GRUgM4#103",
+  "label": "none",
+  "why": "Over-valuing-threat habit is said on the Nxb5 board (#34), not on this Nxc6 board."
+ },
+ {
+  "id": "2Mys0GRUgM4#104",
+  "label": "none",
+  "why": "No sentence warns that right after winning material is when players slip."
+ },
+ {
+  "id": "2Mys0GRUgM4#106",
+  "label": "none",
+  "why": "evalWords says e5 loses about a pawn; its good practical score is not said."
+ },
+ {
+  "id": "475QvJRimkI#92",
+  "label": "remark",
+  "why": "Repertoire choice against strong opponents; no board fact carries it."
+ },
+ {
+  "id": "475QvJRimkI#94",
+  "label": "remark",
+  "why": "Practical study advice about relying on a known line; no board fact carries it."
+ },
+ {
+  "id": "475QvJRimkI#95",
+  "label": "none",
+  "why": "Reading preparation from reply speed is not said here, though clock data exists."
+ },
+ {
+  "id": "475QvJRimkI#96",
+  "label": "habitMoments",
+  "why": "Fantasy is an attacking opening: play it in that spirit."
+ },
+ {
+  "id": "475QvJRimkI#97",
+  "label": "remark",
+  "why": "Choosing a recapture by mood and risk appetite."
+ },
+ {
+  "id": "475QvJRimkI#98",
+  "label": "remark",
+  "why": "Blitz premove psychology."
+ },
+ {
+  "id": "475QvJRimkI#99",
+  "label": "none",
+  "why": "No line on letting the missed recapture go and playing on."
+ },
+ {
+  "id": "475QvJRimkI#100",
+  "label": "none",
+  "why": "Rim pawn for central control is not said."
+ },
+ {
+  "id": "475QvJRimkI#101",
+  "label": "none",
+  "why": "Kept line says the opposite: there is time to think here."
+ },
+ {
+  "id": "475QvJRimkI#102",
+  "label": "none",
+  "why": "Pawn pushes merely provoking weaknesses is not said on this board."
+ },
+ {
+  "id": "475QvJRimkI#103",
+  "label": "knownAttack",
+  "why": "Gives the conditions under which the pawn storm is the plan."
+ },
+ {
+  "id": "475QvJRimkI#104",
+  "label": "none",
+  "why": "No habit of quietly confirming the candidate."
+ },
+ {
+  "id": "475QvJRimkI#105",
+  "label": "remark",
+  "why": "A general description of dynamic play."
+ },
+ {
+  "id": "475QvJRimkI#108",
+  "label": "none",
+  "why": "Value of defensive pieces not said on this board."
+ },
+ {
+  "id": "475QvJRimkI#123",
+  "label": "none",
+  "why": "Rooks on e7 and f8 on one diagonal is not mentioned."
+ },
+ {
+  "id": "475QvJRimkI#131",
+  "label": "remark",
+  "why": "How he chose the move, by intuition."
+ },
+ {
+  "id": "475QvJRimkI#133",
+  "label": "none",
+  "why": "The perpetual-check line and playing for the win are not said."
+ },
+ {
+  "id": "475QvJRimkI#144",
+  "label": "none",
+  "why": "Repeating Nd6+ to gain clock time is not said."
+ },
+ {
+  "id": "475QvJRimkI#146",
+  "label": "remark",
+  "why": "Clock psychology."
+ },
+ {
+  "id": "475QvJRimkI#155",
+  "label": "habitMoments",
+  "why": "A plain move that gets the job done beats a spectacular one."
+ },
+ {
+  "id": "475QvJRimkI#195",
+  "label": "none",
+  "why": "No sentence about keeping the initiative or denying time to consolidate."
+ },
+ {
+  "id": "475QvJRimkI#202",
+  "label": "planIdeas",
+  "why": "Says you are better but there is no tactic to cash in yet; keep pressing."
+ },
+ {
+  "id": "475QvJRimkI#206",
+  "label": "none",
+  "why": "No advice about choosing the move whose refutation is hardest to see when lost."
+ },
+ {
+  "id": "475QvJRimkI#207",
+  "label": "none",
+  "why": "Nothing about staying calm when no forced win exists."
+ },
+ {
+  "id": "475QvJRimkI#215",
+  "label": "none",
+  "why": "Nothing about Black making moves without an instant refutation."
+ },
+ {
+  "id": "475QvJRimkI#235",
+  "label": "habitMoments",
+  "why": "Says the first move to mind is worse; question each move rather than play automatically."
+ },
+ {
+  "id": "475QvJRimkI#236",
+  "label": "remark",
+  "why": "Study advice about how to analyse; no board fact carries it."
+ },
+ {
+  "id": "475QvJRimkI#244",
+  "label": "none",
+  "why": "Knights versus two bishops on an open board is not said on this board."
+ },
+ {
+  "id": "475QvJRimkI#249",
+  "label": "none",
+  "why": "Nothing about provoking weaknesses on the wing away from the king."
+ },
+ {
+  "id": "475QvJRimkI#260",
+  "label": "planIdeas",
+  "why": "Says you are better, no tactic yet, keep piling on pressure."
+ },
+ {
+  "id": "475QvJRimkI#263",
+  "label": "remark",
+  "why": "Aesthetic remark about unplayed lines; no board fact carries it."
+ },
+ {
+  "id": "475QvJRimkI#270",
+  "label": "pictureVerdict",
+  "why": "Says you are clearly better but breaking through is another matter."
+ },
+ {
+  "id": "475QvJRimkI#272",
+  "label": "none",
+  "why": "Nothing about playing unrefuted moves against a weaker player when lost."
+ },
+ {
+  "id": "475QvJRimkI#280",
+  "label": "none",
+  "why": "Nothing about a safe king being useless when that wing's pawns burn."
+ },
+ {
+  "id": "475QvJRimkI#285",
+  "label": "remark",
+  "why": "Stream talk about his own preparation choice."
+ },
+ {
+  "id": "6si_sctYAS0#140",
+  "label": "habitMoments",
+  "why": "Game lost by move 17 from the opening; thinking must start early."
+ },
+ {
+  "id": "6si_sctYAS0#141",
+  "label": "none",
+  "why": "No habit of visualising mating lines is said."
+ },
+ {
+  "id": "6si_sctYAS0#144",
+  "label": "none",
+  "why": "Greek gift's practical success is not said here."
+ },
+ {
+  "id": "6si_sctYAS0#145",
+  "label": "situationLesson",
+  "why": "Locked centre: each move counts for less, small nuances decide."
+ },
+ {
+  "id": "6si_sctYAS0#146",
+  "label": "none",
+  "why": "g4 kicking a knight from f5 is not said."
+ },
+ {
+  "id": "6si_sctYAS0#148",
+  "label": "moveOrder",
+  "why": "Re1 before Qc6+, else ...Kf7: bring the rook before the queen check."
+ },
+ {
+  "id": "6si_sctYAS0#151",
+  "label": "tryLines",
+  "why": "Take their pawn chain apart with your own pawns."
+ },
+ {
+  "id": "6si_sctYAS0#152",
+  "label": "habitMoments",
+  "why": "With an exposed king every move needs calculating, no time to play fast."
+ },
+ {
+  "id": "6si_sctYAS0#153",
+  "label": "none",
+  "why": "Frequency of ...c4 at lower levels is not said."
+ },
+ {
+  "id": "6si_sctYAS0#158",
+  "label": "remark",
+  "why": "Study advice by rating level."
+ },
+ {
+  "id": "6si_sctYAS0#160",
+  "label": "none",
+  "why": "Timeliness of pawn play against a chain is not stated."
+ },
+ {
+  "id": "6si_sctYAS0#161",
+  "label": "detectCentralKingDanger",
+  "why": "Castle first: a king in the middle faces checks."
+ }
+]

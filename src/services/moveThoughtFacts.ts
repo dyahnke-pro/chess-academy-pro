@@ -249,7 +249,7 @@ export function lastSaidOpening(history: readonly string[]): string | null {
 const SITUATION_IDEA: Readonly<Record<string, IdeaKind>> = {
   // work-b29 purpose: the count's capture and the guard taken first are a win of material.
   'count-take': 'win-material', 'guard-off': 'win-material',
-  'opens-king-diagonal': 'weakness', 'dislodge-guard': 'tactic', 'removes-defender': 'tactic',
+  'opens-king-diagonal': 'weakness', 'granite-bishop': 'diagonal', 'pawn-on-bishop-colour': 'weakness', 'dislodge-guard': 'tactic', 'removes-defender': 'tactic',
   'discovered-checks': 'tactic', 'underpromote-mate': 'promote',
 };
 function situationIdea(claims: readonly string[]): IdeaKind {
@@ -799,6 +799,17 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
         // a proven mate.
         if (i.register === 'review' || mateProven(tf)) facts.push(tf);
       }
+      // WHY NOT THAT MOVE, the same way: Review takes the board's own reason
+      // each move a player weighs here falls short (David 2026-12-09: every
+      // idea is said on its board).
+      if (i.register === 'review') {
+        for (const f of [
+          ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: withPlayedRead(weighReads, i.fenBefore, i.san, i.reads?.after[0] ?? null), played: i.san, priorMove: i.theirLast }),
+          ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null, priorMove: { fenBefore: i.fenBefore, san: i.san } }),
+        ]) {
+          facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 52 });
+        }
+      }
     }
     // THE TEACHING MOVES' NEW COMPUTERS (2026-11-05), through the one
     // registry: the pawn break and what it is for. Its idea is the file it
@@ -1046,7 +1057,11 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       // leaves outnumbered, a back rank one piece now holds, a discovered
       // check loaded, and a sacrifice at the king with the line that proves it.
       for (const f of readBoardAll('kingSiege', { fenBefore: i.fenBefore, san: i.san, student, replies })) {
-        facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'attack-king', weight: 64 });
+        // The harmless attack is the answer to a kick (the piece steps to a
+        // safe square): a rescue, not an attack on the king.
+        const k0 = f.claims[0] ?? '';
+        const idea: IdeaKind = k0.startsWith('harmless-attack:') ? 'rescue' : k0.startsWith('fork-defused:') ? 'prevent' : k0.startsWith('kick-fork:') ? 'tactic' : k0.startsWith('file-locked:') ? 'file' : 'attack-king';
+        facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea, weight: 64 });
       }
       for (const f of readBoardAll('backRankWeakness', { fenBefore: i.fenBefore, san: i.san, student })) {
         facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'king-safety', weight: 66 });
@@ -1193,7 +1208,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
             ...readBoardAll('kingActivityGap', { fen: after, lines, student }).map((f) => ({ f, idea: 'king-activity' as IdeaKind, weight: 56 })),
             ...readBoardAll('leverPasser', { fen: after, lines, student }).map((f) => ({ f, idea: 'passed-pawn' as IdeaKind, weight: 58 })),
             ...readBoardAll('coordinationGap', { fen: after, lines, student }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 46 })),
-            ...readBoardAll('endgameVerdict', { fen: after, lines, student }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 50 })),
+            ...readBoardAll('endgameVerdict', { fen: after, lines, student, passLines: i.reads?.passAfter?.length ? i.reads.passAfter.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })) : null }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 50 })),
             ...readBoardAll('defenderInTime', { fen: after, lines, student }).map((f) => ({ f, idea: 'route' as IdeaKind, weight: 50 })),
             ...readBoardAll('tactify', { fen: after, lines, student }).map((f) => ({ f, idea: 'choice' as IdeaKind, weight: 48 })),
             ...readBoardAll('pieceTempo', { fen: after, lines, student }).map((f) => ({ f, idea: 'tempo' as IdeaKind, weight: 46 })),

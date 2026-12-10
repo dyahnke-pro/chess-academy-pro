@@ -4998,6 +4998,15 @@ export function renderRookBlocked(v: { mine: boolean; rook: string; pawn: string
   ], stemKeyOf(`${v.rook}|${v.pawn}`));
 }
 
+/** THE FILE LOCKED ON A ROOK (`fileReads.fileLocked`). `mine`: the student moved the pawn. */
+export function renderFileLocked(v: { mine: boolean; moveSan: string; pawn: string; blocked: string; rook: string; file: string }): string {
+  const owner = v.mine ? 'their' : 'your';
+  return rotateStem([
+    `${v.moveSan} locks the ${v.file}-file: ${owner} pawn on ${v.blocked} can no longer move, so ${owner} rook on ${v.rook} looks at a shut file.`,
+    `After ${v.moveSan}, ${owner} rook on ${v.rook} does little: ${owner} pawn on ${v.blocked} is blocked for good, and the ${v.file}-file stays shut.`,
+  ], stemKeyOf(`${v.rook}|${v.blocked}`));
+}
+
 /** THE PAWN THAT OPENS A FILE (`fileReads.fileOpener`). `mine`: the student's pawn. */
 export function renderFileOpener(v: { mine: boolean; pawn: string; file: string; rook: string; target: string; king: string }): string {
   const owner = v.mine ? 'your' : 'their';
@@ -6554,6 +6563,23 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `With ${mv(l.owner, l.move)}, the pawn leaves ${l.opened}, and the diagonal to ${poss(l.owner)} king on ${l.king} is a weakness: ${ch} gives check.`,
       ], k);
     }
+    case 'pawn-on-bishop-colour': {
+      // 3XUh #94: the pawn lands on its own bishop's colour.
+      const colour = l.dark ? 'dark' : 'light';
+      return rotateStem([
+        `${mv(l.owner, l.move)} puts the pawn on a ${colour} square, the colour of ${poss(l.owner)} own bishop on ${l.bishop}: it takes ${andList(l.lost)} from the bishop.`,
+        `With ${mv(l.owner, l.move)}, ${poss(l.owner)} pawn stands on ${l.pawn}, a ${colour} square, in the way of ${poss(l.owner)} bishop on ${l.bishop}, which no longer reaches ${andList(l.lost)}.`,
+      ], k);
+    }
+    case 'granite-bishop': {
+      // 25w #4: the long-diagonal bishop runs into a pawn a pawn guards.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const g = andList(l.guards.map((x) => `the pawn on ${x}`));
+      return rotateStem([
+        `${cap(poss(l.owner))} bishop on ${l.bishop} bites on granite: its long diagonal runs into ${poss(foe)} pawn on ${l.pawn}, and ${g} guards it.`,
+        `The long diagonal of ${poss(l.owner)} bishop on ${l.bishop} stops at ${poss(foe)} pawn on ${l.pawn}, and ${g} guards it: the bishop hits granite.`,
+      ], k);
+    }
     case 'underpromote-mate': {
       const p = PIECE_WORD[l.piece];
       const also = l.queenToo ? ` A queen would mate too, but a queen is not always needed.` : ` Here a queen would not even mate: the ${p} is the only promotion that does.`;
@@ -6987,3 +7013,61 @@ export function renderCheckFirst(x: import('./inBetweenMove').CheckFirst, studen
   return `${you ? 'You' : 'They'} can throw in ${dots}${x.checkSan} first: ${ans}, and ${dots}${x.nextSan} still comes.`;
 }
 
+/** THE HARMLESS ATTACK (`harmlessAttack`). `mine`: the hit piece is the
+ *  student's. Moves come marked (Black's with the ellipsis). */
+export function renderHarmlessAttack(v: { mine: boolean; moveSan: string; target: string; targetPiece: string; steps: readonly string[] }): string {
+  const steps = orList(v.steps.slice());
+  return v.mine
+    ? rotateStem([
+      `Their ${v.moveSan} hits your ${v.targetPiece} on ${v.target}, but it is no real threat: the ${v.targetPiece} steps away with ${steps}, safe there, and nothing else is left loose.`,
+      `${v.moveSan} attacks your ${v.targetPiece} on ${v.target}, and that is all: ${steps} puts it on a safe square and nothing of yours hangs.`,
+    ], stemKeyOf(`${v.moveSan}|${v.target}`))
+    : `Your ${v.moveSan} hits their ${v.targetPiece} on ${v.target}, but it is no real threat: it steps away with ${steps} to a safe square.`;
+}
+
+/** THE TWO ATTACKS WEIGHED (`siegeBalance`). `mine`: the student's side is the
+ *  one ahead. `ahead`: the ahead side's pieces at the other king (with a move
+ *  to spare), each "the knight on f3"; `against`: the other side's at the ahead
+ *  side's king. */
+export function renderSiegeBalance(v: { mine: boolean; ahead: readonly string[]; against: readonly string[] }): string {
+  const n = v.ahead.length;
+  const m = v.against.length;
+  const count = (k: number): string => countWord(k);
+  const vs = m === 0 ? (v.mine ? 'and none of theirs is near yours' : 'and none of yours is near theirs')
+    : v.mine ? `against ${count(m)} of theirs at yours` : `against ${count(m)} of yours at theirs`;
+  return v.mine
+    ? rotateStem([
+      `Your attacking chances are greater than theirs: ${count(n)} of your pieces bear on their king or are a move from it (${andList(v.ahead.slice())}), ${vs}.`,
+      `The attacks are not equal: ${count(n)} of your pieces are at their king or one move away (${andList(v.ahead.slice())}), ${vs}.`,
+    ], stemKeyOf(`${v.ahead.join(',')}|${m}`))
+    : `Their attacking chances are greater than yours: ${count(n)} of their pieces bear on your king or are a move from it (${andList(v.ahead.slice())}), ${vs}.`;
+}
+
+/** THE FORK SQUARE TAKEN AWAY (`latentFork.forkDefused`). `mine`: the student
+ *  made the move. `targets`: "the queen on e7 and the rook on f8". */
+export function renderForkDefused(v: { mine: boolean; moveSan: string; square: string; knight: string; targets: string }): string {
+  return v.mine
+    ? rotateStem([
+      `The point of ${v.moveSan} is to guard ${v.square}: their knight on ${v.knight} was on its way there to fork your ${v.targets}.`,
+      `${v.moveSan} covers ${v.square}, the square their knight on ${v.knight} wanted, from where it would fork your ${v.targets}.`,
+    ], stemKeyOf(`${v.moveSan}|${v.square}`))
+    : rotateStem([
+      `The point of their ${v.moveSan} is to guard ${v.square}: your knight on ${v.knight} was on its way there to fork their ${v.targets}.`,
+      `Their ${v.moveSan} covers ${v.square}, the square your knight on ${v.knight} wanted, from where it would fork their ${v.targets}.`,
+    ], stemKeyOf(`${v.moveSan}|${v.square}`));
+}
+
+/** THE KICK THAT SETS UP A FORK (`harmlessCheck.kickFork`). `mine`: the
+ *  kicked piece is the student's. Moves come marked. `hits`: "your knight on c3
+ *  and your bishop on e3". */
+export function renderKickFork(v: { mine: boolean; moveSan: string; target: string; targetPiece: string; step: string; fork: string; hits: string }): string {
+  return v.mine
+    ? rotateStem([
+      `Their ${v.moveSan} kicks your ${v.targetPiece} on ${v.target}, and the retreat walks into a fork: after ${v.step}, ${v.fork} hits ${v.hits}.`,
+      `${v.moveSan} is more than a kick: wherever your ${v.targetPiece} on ${v.target} goes, a fork follows — after ${v.step}, ${v.fork} hits ${v.hits}.`,
+    ], stemKeyOf(`${v.moveSan}|${v.fork}`))
+    : rotateStem([
+      `Your ${v.moveSan} kicks their ${v.targetPiece} on ${v.target}, and the retreat walks into a fork: after ${v.step}, ${v.fork} hits ${v.hits}.`,
+      `${v.moveSan} is more than a kick: wherever their ${v.targetPiece} on ${v.target} goes, a fork follows — after ${v.step}, ${v.fork} hits ${v.hits}.`,
+    ], stemKeyOf(`${v.moveSan}|${v.fork}`));
+}

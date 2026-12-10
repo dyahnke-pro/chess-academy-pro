@@ -1,0 +1,2102 @@
+[
+ {
+  "id": "OE2pJpVVzYw#64",
+  "label": "full",
+  "why": "Undeveloped bishops with open centre stated"
+ },
+ {
+  "id": "26ZXZEiudhA#148",
+  "label": "full",
+  "why": "Prepares e5 break, queen guards e5"
+ },
+ {
+  "id": "1671V8LrEwk#34",
+  "label": "full",
+  "why": "Next development Be6 stated"
+ },
+ {
+  "id": "26ZXZEiudhA#145",
+  "label": "partial",
+  "why": "Loosens king cover but side/g5 weakness unclear"
+ },
+ {
+  "id": "3nyxVHwDCTY#204",
+  "label": "partial",
+  "why": "Names it a main move beside Nf6 only"
+ },
+ {
+  "id": "AtNlFBWBWPw#141",
+  "label": "full",
+  "why": "Attackers vs defenders count on d5"
+ },
+ {
+  "id": "AtNlFBWBWPw#256",
+  "label": "partial",
+  "why": "Count stated but not that Be6 must go first"
+ },
+ {
+  "id": "Dj_hLEdDpAg#155",
+  "label": "partial",
+  "why": "Rb1 pin named; Rb8 idea and devastation missing"
+ },
+ {
+  "id": "475QvJRimkI#154",
+  "label": "full",
+  "why": "Mate threat on d8 stated"
+ },
+ {
+  "id": "AtNlFBWBWPw#148",
+  "label": "full",
+  "why": "Nxe6 removes d5 guard, wins d5"
+ },
+ {
+  "id": "AtNlFBWBWPw#153",
+  "label": "full",
+  "why": "Nxe6 then Nxd5 sequence stated"
+ },
+ {
+  "id": "Dj_hLEdDpAg#110",
+  "label": "partial",
+  "why": "Rooks to open files, not specifically Rab8"
+ },
+ {
+  "id": "Dj_hLEdDpAg#94",
+  "label": "full",
+  "why": "bxa4 opens b-file stated"
+ },
+ {
+  "id": "Dj_hLEdDpAg#92",
+  "label": "partial",
+  "why": "Second guard on b5 but a6 idea ambiguous"
+ },
+ {
+  "id": "358seoKegqA#136",
+  "label": "partial",
+  "why": "Takes d-file, not named as Qd2 idea"
+ },
+ {
+  "id": "358seoKegqA#228",
+  "label": "full",
+  "why": "c6 hits unguarded b7"
+ },
+ {
+  "id": "358seoKegqA#231",
+  "label": "full",
+  "why": "c6 hits unguarded b7"
+ },
+ {
+  "id": "2Mys0GRUgM4#116",
+  "label": "partial",
+  "why": "Bh6 and g-pawn push there; Kb1 and h4 missing"
+ },
+ {
+  "id": "25w0mYsx_Lk#127",
+  "label": "full",
+  "why": "f4 aims at e5 to open f-file"
+ },
+ {
+  "id": "475QvJRimkI#81",
+  "label": "full",
+  "why": "Qh3 first, dxe5 runs into Nxe5"
+ },
+ {
+  "id": "475QvJRimkI#77",
+  "label": "full",
+  "why": "Doubles rooks on f-file"
+ },
+ {
+  "id": "25w0mYsx_Lk#110",
+  "label": "partial",
+  "why": "Rook on g3 near king; lift not stated"
+ },
+ {
+  "id": "3nyxVHwDCTY#42",
+  "label": "full",
+  "why": "Queen well placed on c7 supporting"
+ },
+ {
+  "id": "3nyxVHwDCTY#227",
+  "label": "none",
+  "why": "Describes other side knight being kicked, not White playing e5"
+ },
+ {
+  "id": "3nyxVHwDCTY#230",
+  "label": "none",
+  "why": "Describes other side knight being kicked, not White playing e5"
+ },
+ {
+  "id": "3nyxVHwDCTY#321",
+  "label": "full",
+  "why": "Qc8 first then Bxh3 prepared"
+ },
+ {
+  "id": "3nyxVHwDCTY#467",
+  "label": "full",
+  "why": "Bh6 adds attacker on rook"
+ },
+ {
+  "id": "Dj_hLEdDpAg#151",
+  "label": "full",
+  "why": "Ng3 challenges knight"
+ },
+ {
+  "id": "26ZXZEiudhA#16",
+  "label": "full",
+  "why": "Rd8 pressure on d4 stated"
+ },
+ {
+  "id": "475QvJRimkI#129",
+  "label": "full",
+  "why": "Nxe5 Qxe5 Rd1 piles on pinned knight"
+ },
+ {
+  "id": "475QvJRimkI#121",
+  "label": "full",
+  "why": "Pinned knight cannot take e5"
+ },
+ {
+  "id": "475QvJRimkI#120",
+  "label": "full",
+  "why": "Pinned d7 knight so dxe5 works"
+ },
+ {
+  "id": "1671V8LrEwk#4",
+  "label": "full",
+  "why": "c3 main move"
+ },
+ {
+  "id": "1671V8LrEwk#6",
+  "label": "full",
+  "why": "d3 main move"
+ },
+ {
+  "id": "26ZXZEiudhA#13",
+  "label": "full",
+  "why": "Bg5 natural best development"
+ },
+ {
+  "id": "475QvJRimkI#88",
+  "label": "full",
+  "why": "Rde8 faces queen, strong"
+ },
+ {
+  "id": "475QvJRimkI#190",
+  "label": "none",
+  "why": "Says dxe5 runs into Nxe5, contradicting idea that Qh3 makes it work"
+ },
+ {
+  "id": "475QvJRimkI#220",
+  "label": "full",
+  "why": "Nd6+ fork on king and b7"
+ },
+ {
+  "id": "475QvJRimkI#258",
+  "label": "full",
+  "why": "Bxe7 removes rook that meets Qe6"
+ },
+ {
+  "id": "26ZXZEiudhA#5",
+  "label": "full",
+  "why": "Knight hits d5 pawn, hard to hold"
+ },
+ {
+  "id": "475QvJRimkI#61",
+  "label": "partial",
+  "why": "Stops exd4 but different reason than Nxd6+ winning bishop"
+ },
+ {
+  "id": "6si_sctYAS0#29",
+  "label": "full",
+  "why": "Queenside under fire from a4"
+ },
+ {
+  "id": "475QvJRimkI#156",
+  "label": "full",
+  "why": "Rxd7 walks into Qc1+"
+ },
+ {
+  "id": "2Mys0GRUgM4#98",
+  "label": "full",
+  "why": "Be3 unkickable, active"
+ },
+ {
+  "id": "6si_sctYAS0#30",
+  "label": "full",
+  "why": "a6 guards b5 only on paper, loses rook"
+ },
+ {
+  "id": "475QvJRimkI#135",
+  "label": "full",
+  "why": "Nxf6 walks into Nf7 mate"
+ },
+ {
+  "id": "2Mys0GRUgM4#88",
+  "label": "partial",
+  "why": "f5 break and open f-file; taking on g6 point differs"
+ },
+ {
+  "id": "3nyxVHwDCTY#252",
+  "label": "partial",
+  "why": "Breaks d6/f6 named but not as prize to focus on"
+ },
+ {
+  "id": "3nyxVHwDCTY#323",
+  "label": "full",
+  "why": "a5 takes b4 away"
+ },
+ {
+  "id": "3nyxVHwDCTY#324",
+  "label": "partial",
+  "why": "c6 break named, e6 heat not stated"
+ },
+ {
+  "id": "AtNlFBWBWPw#11",
+  "label": "full",
+  "why": "Nc3 develops"
+ },
+ {
+  "id": "AtNlFBWBWPw#27",
+  "label": "partial",
+  "why": "b5 targeted by count, not the capture sequence"
+ },
+ {
+  "id": "AtNlFBWBWPw#202",
+  "label": "full",
+  "why": "h4 pries h-file, rook behind"
+ },
+ {
+  "id": "475QvJRimkI#63",
+  "label": "full",
+  "why": "Queen on h3 hits d7"
+ },
+ {
+  "id": "1671V8LrEwk#28",
+  "label": "full",
+  "why": "Knight lands on d5 hitting bishop"
+ },
+ {
+  "id": "KAH-POAsnyE#11",
+  "label": "full",
+  "why": "Up a pawn, slightly better"
+ },
+ {
+  "id": "KAH-POAsnyE#13",
+  "label": "partial",
+  "why": "No need for fancy play but f3 not addressed"
+ },
+ {
+  "id": "KAH-POAsnyE#135",
+  "label": "none",
+  "why": "Says nowhere near mate, contradicts crusher claim"
+ },
+ {
+  "id": "KAH-POAsnyE#132",
+  "label": "full",
+  "why": "Bc4 develops, fights d5, aims e6"
+ },
+ {
+  "id": "OMpuTbOzyoc#185",
+  "label": "full",
+  "why": "Nf6 transposes into Alapin"
+ },
+ {
+  "id": "OMpuTbOzyoc#247",
+  "label": "full",
+  "why": "a3 stops b4"
+ },
+ {
+  "id": "MMELgpZ4CeQ#263",
+  "label": "full",
+  "why": "e4 walks into Nxd6+, pawn falls"
+ },
+ {
+  "id": "Nd2NeAbF3k8#194",
+  "label": "partial",
+  "why": "Says f4 is fine, engine-good; principled point not given"
+ },
+ {
+  "id": "MMELgpZ4CeQ#47",
+  "label": "full",
+  "why": "Ng5 clearly best"
+ },
+ {
+  "id": "MMELgpZ4CeQ#219",
+  "label": "full",
+  "why": "f5 striking e6 in plan"
+ },
+ {
+  "id": "KwbAHRLJ1RY#217",
+  "label": "full",
+  "why": "f6 and Bg4 decisions after castling"
+ },
+ {
+  "id": "KAH-POAsnyE#104",
+  "label": "full",
+  "why": "d5 better than Bf4 follow-up"
+ },
+ {
+  "id": "KAH-POAsnyE#129",
+  "label": "full",
+  "why": "dxe5 takes pawn, best"
+ },
+ {
+  "id": "Lkxw7bVvnHs#57",
+  "label": "full",
+  "why": "Nf6 transposes into Alapin"
+ },
+ {
+  "id": "Nd2NeAbF3k8#64",
+  "label": "full",
+  "why": "d5 pawn defended enough, Nxd5 fails"
+ },
+ {
+  "id": "Nd2NeAbF3k8#63",
+  "label": "full",
+  "why": "d5 attacked twice defended twice"
+ },
+ {
+  "id": "Lkxw7bVvnHs#171",
+  "label": "full",
+  "why": "Checkmate delivered"
+ },
+ {
+  "id": "Nd2NeAbF3k8#223",
+  "label": "full",
+  "why": "d5 opens bishop line to b6 knight"
+ },
+ {
+  "id": "Nd2NeAbF3k8#141",
+  "label": "full",
+  "why": "Still a piece up after sequence"
+ },
+ {
+  "id": "Nd2NeAbF3k8#111",
+  "label": "full",
+  "why": "Order Rc1 before Nd4 explained"
+ },
+ {
+  "id": "Nd2NeAbF3k8#77",
+  "label": "full",
+  "why": "a3 first, Bxb6 runs into cxb6"
+ },
+ {
+  "id": "KwbAHRLJ1RY#169",
+  "label": "full",
+  "why": "Nc6 fails because Rxc6, needs prep"
+ },
+ {
+  "id": "MMELgpZ4CeQ#151",
+  "label": "partial",
+  "why": "Says d5 is engine choice, not strike-now timing"
+ },
+ {
+  "id": "Nd2NeAbF3k8#74",
+  "label": "full",
+  "why": "b6 knight loses a7 guard"
+ },
+ {
+  "id": "Nd2NeAbF3k8#220",
+  "label": "full",
+  "why": "b6 knight looser"
+ },
+ {
+  "id": "Lkxw7bVvnHs#111",
+  "label": "full",
+  "why": "h6 made room for Bh7"
+ },
+ {
+  "id": "KAH-POAsnyE#118",
+  "label": "full",
+  "why": "Decided but not over"
+ },
+ {
+  "id": "KAH-POAsnyE#57",
+  "label": "full",
+  "why": "Easy conversion, simple play"
+ },
+ {
+  "id": "Nd2NeAbF3k8#251",
+  "label": "full",
+  "why": "Dire whatever they play"
+ },
+ {
+  "id": "Lkxw7bVvnHs#96",
+  "label": "full",
+  "why": "London reversed"
+ },
+ {
+  "id": "Nd2NeAbF3k8#3",
+  "label": "full",
+  "why": "e5 transposes to Vienna"
+ },
+ {
+  "id": "MMELgpZ4CeQ#109",
+  "label": "full",
+  "why": "Dire either way"
+ },
+ {
+  "id": "KAH-POAsnyE#117",
+  "label": "full",
+  "why": "Basically decided though not over"
+ },
+ {
+  "id": "MMELgpZ4CeQ#180",
+  "label": "full",
+  "why": "Open file for rooks next"
+ },
+ {
+  "id": "Lkxw7bVvnHs#163",
+  "label": "full",
+  "why": "Check Rd1+ available"
+ },
+ {
+  "id": "MMELgpZ4CeQ#152",
+  "label": "full",
+  "why": "Ne7 clears way to castle"
+ },
+ {
+  "id": "MMELgpZ4CeQ#169",
+  "label": "partial",
+  "why": "Don't take e5 yet; fxg5 detail not stated"
+ },
+ {
+  "id": "MMELgpZ4CeQ#140",
+  "label": "partial",
+  "why": "e5 hits d6 but weakness not stated"
+ },
+ {
+  "id": "KAH-POAsnyE#12",
+  "label": "full",
+  "why": "Gambit sting taken by returning material, develop"
+ },
+ {
+  "id": "KAH-POAsnyE#41",
+  "label": "full",
+  "why": "Endgame pieces must be active"
+ },
+ {
+  "id": "KAH-POAsnyE#94",
+  "label": "full",
+  "why": "Gambit side left in quiet position it did not want"
+ },
+ {
+  "id": "KAH-POAsnyE#95",
+  "label": "partial",
+  "why": "Uncomfortable-line value only implied by quiet position remark"
+ },
+ {
+  "id": "KAH-POAsnyE#97",
+  "label": "full",
+  "why": "Unguarded bishop, pawns can reach it with h6"
+ },
+ {
+  "id": "KAH-POAsnyE#158",
+  "label": "full",
+  "why": "Pawn is fair price for keeping attack going"
+ },
+ {
+  "id": "KAH-POAsnyE#183",
+  "label": "partial",
+  "why": "Says pin can be broken, not the key or attackers"
+ },
+ {
+  "id": "KwbAHRLJ1RY#23",
+  "label": "full",
+  "why": "Toward-centre rule weighed against dxc6 merits"
+ },
+ {
+  "id": "KwbAHRLJ1RY#25",
+  "label": "full",
+  "why": "Weigh pros and cons even for rule moves"
+ },
+ {
+  "id": "KwbAHRLJ1RY#50",
+  "label": "full",
+  "why": "Pin of knight to queen described"
+ },
+ {
+  "id": "KwbAHRLJ1RY#61",
+  "label": "full",
+  "why": "Knights rarely good on edge, toward centre"
+ },
+ {
+  "id": "KwbAHRLJ1RY#71",
+  "label": "full",
+  "why": "Backward move judged case by case"
+ },
+ {
+  "id": "KwbAHRLJ1RY#163",
+  "label": "full",
+  "why": "King up to centre in endgame"
+ },
+ {
+  "id": "Lkxw7bVvnHs#10",
+  "label": "full",
+  "why": "Gambit, develop, return material in centre"
+ },
+ {
+  "id": "Lkxw7bVvnHs#14",
+  "label": "full",
+  "why": "Develop pieces to take sting out"
+ },
+ {
+  "id": "Lkxw7bVvnHs#25",
+  "label": "full",
+  "why": "Compensation lasts only while behind in development"
+ },
+ {
+  "id": "Lkxw7bVvnHs#147",
+  "label": "full",
+  "why": "No need for fancy play, trade toward ending"
+ },
+ {
+  "id": "MMELgpZ4CeQ#121",
+  "label": "full",
+  "why": "Not a race, patience, bring pieces out"
+ },
+ {
+  "id": "MMELgpZ4CeQ#125",
+  "label": "full",
+  "why": "Development not a race"
+ },
+ {
+  "id": "MMELgpZ4CeQ#181",
+  "label": "full",
+  "why": "Locked centre, no rush, plan over moves"
+ },
+ {
+  "id": "Nd2NeAbF3k8#101",
+  "label": "full",
+  "why": "Pawn or piece can be given back when ahead"
+ },
+ {
+  "id": "Nd2NeAbF3k8#119",
+  "label": "full",
+  "why": "Convert by trading, simple"
+ },
+ {
+  "id": "Nd2NeAbF3k8#134",
+  "label": "full",
+  "why": "No need to hold every pawn"
+ },
+ {
+  "id": "Nd2NeAbF3k8#148",
+  "label": "partial",
+  "why": "Safe squares for attacked bishop; calculation-over-vulnerability point not made"
+ },
+ {
+  "id": "Nd2NeAbF3k8#238",
+  "label": "full",
+  "why": "Queen trade makes passed pawn stronger"
+ },
+ {
+  "id": "Nd2NeAbF3k8#243",
+  "label": "full",
+  "why": "Queen trade as a weapon"
+ },
+ {
+  "id": "KAH-POAsnyE#59",
+  "label": "full",
+  "why": "Convert by trading or attacking"
+ },
+ {
+  "id": "KAH-POAsnyE#62",
+  "label": "full",
+  "why": "Piece up, king need not go to centre"
+ },
+ {
+  "id": "KAH-POAsnyE#72",
+  "label": "full",
+  "why": "Extra bishop and pawns do the work"
+ },
+ {
+  "id": "KAH-POAsnyE#76",
+  "label": "full",
+  "why": "Bishop and pawns do the work"
+ },
+ {
+  "id": "KAH-POAsnyE#77",
+  "label": "full",
+  "why": "Pawns promote without king"
+ },
+ {
+  "id": "KwbAHRLJ1RY#51",
+  "label": "full",
+  "why": "Pin on knight with queen behind, tempo only"
+ },
+ {
+  "id": "KwbAHRLJ1RY#228",
+  "label": "full",
+  "why": "Rd5 takes d5 break away"
+ },
+ {
+  "id": "Lkxw7bVvnHs#53",
+  "label": "full",
+  "why": "King in middle, pieces undeveloped"
+ },
+ {
+  "id": "Lkxw7bVvnHs#65",
+  "label": "full",
+  "why": "Bxf7+ sacrifice attack stated"
+ },
+ {
+  "id": "Lkxw7bVvnHs#109",
+  "label": "full",
+  "why": "Castling natural to get king safe"
+ },
+ {
+  "id": "Lkxw7bVvnHs#133",
+  "label": "partial",
+  "why": "Idle white pieces, but kingside pressure not stated"
+ },
+ {
+  "id": "Lkxw7bVvnHs#161",
+  "label": "full",
+  "why": "Weak king, look for tactics"
+ },
+ {
+  "id": "MMELgpZ4CeQ#247",
+  "label": "full",
+  "why": "Nxe4 called blunder giving a piece"
+ },
+ {
+  "id": "KAH-POAsnyE#171",
+  "label": "full",
+  "why": "Mate threat on f7 must be answered"
+ },
+ {
+  "id": "MMELgpZ4CeQ#27",
+  "label": "full",
+  "why": "Kingside pawn play cut down, no passed pawn"
+ },
+ {
+  "id": "MMELgpZ4CeQ#41",
+  "label": "partial",
+  "why": "One loose knight named, not both hanging"
+ },
+ {
+  "id": "MMELgpZ4CeQ#46",
+  "label": "partial",
+  "why": "Gives Ng5 plan, not that threats were ignored"
+ },
+ {
+  "id": "MMELgpZ4CeQ#86",
+  "label": "partial",
+  "why": "Loose pieces named, not misplaced bishop point"
+ },
+ {
+  "id": "MMELgpZ4CeQ#112",
+  "label": "partial",
+  "why": "Na4 hits bishop but bishop pair not stated"
+ },
+ {
+  "id": "MMELgpZ4CeQ#124",
+  "label": "full",
+  "why": "Qd2 clears way to castle"
+ },
+ {
+  "id": "Nd2NeAbF3k8#25",
+  "label": "full",
+  "why": "Finish development first, pieces at home"
+ },
+ {
+  "id": "Nd2NeAbF3k8#28",
+  "label": "full",
+  "why": "d4 base short of guards under attack"
+ },
+ {
+  "id": "Nd2NeAbF3k8#52",
+  "label": "full",
+  "why": "f6 hits e5 pawn break"
+ },
+ {
+  "id": "Nd2NeAbF3k8#120",
+  "label": "partial",
+  "why": "Says engine's choice, not that it was fine too"
+ },
+ {
+  "id": "Nd2NeAbF3k8#191",
+  "label": "full",
+  "why": "Balanced structure with majorities"
+ },
+ {
+  "id": "KwbAHRLJ1RY#2",
+  "label": "full",
+  "why": "Mirroring moves is basic opening"
+ },
+ {
+  "id": "KwbAHRLJ1RY#37",
+  "label": "full",
+  "why": "f6 against opening rules, develops nothing"
+ },
+ {
+  "id": "KwbAHRLJ1RY#110",
+  "label": "full",
+  "why": "Avoid isolated pawns when you can"
+ },
+ {
+  "id": "Lkxw7bVvnHs#128",
+  "label": "full",
+  "why": "Opposite bishops help attacker"
+ },
+ {
+  "id": "Lkxw7bVvnHs#157",
+  "label": "full",
+  "why": "g7 target, queen square needs preparing"
+ },
+ {
+  "id": "MMELgpZ4CeQ#17",
+  "label": "full",
+  "why": "Na4 idea while a-pawn unmoved"
+ },
+ {
+  "id": "MMELgpZ4CeQ#133",
+  "label": "full",
+  "why": "h4 against fianchetto"
+ },
+ {
+  "id": "Nd2NeAbF3k8#42",
+  "label": "full",
+  "why": "Delay Nf3 to avoid Bg4 pin"
+ },
+ {
+  "id": "Nd2NeAbF3k8#205",
+  "label": "full",
+  "why": "Bishop must come out before e6"
+ },
+ {
+  "id": "Nd2NeAbF3k8#209",
+  "label": "full",
+  "why": "Develop others first, then Nf3"
+ },
+ {
+  "id": "Nd2NeAbF3k8#210",
+  "label": "partial",
+  "why": "Develop-first advice but not gaining-tempo technique"
+ },
+ {
+  "id": "MMELgpZ4CeQ#110",
+  "label": "full",
+  "why": "Na4 theme stated"
+ },
+ {
+  "id": "KAH-POAsnyE#109",
+  "label": "partial",
+  "why": "Describes gambit attack, not that players overlook the idea"
+ },
+ {
+  "id": "Lkxw7bVvnHs#115",
+  "label": "full",
+  "why": "King weak once bishop traded"
+ },
+ {
+  "id": "MMELgpZ4CeQ#277",
+  "label": "partial",
+  "why": "Lines on f-file queen, but x-ray king move not stated"
+ },
+ {
+  "id": "KwbAHRLJ1RY#46",
+  "label": "full",
+  "why": "Do not open centre when behind"
+ },
+ {
+  "id": "QJ3YfBMrVls#72",
+  "label": "full",
+  "why": "Qe7 first because Qxf7# otherwise"
+ },
+ {
+  "id": "QJ3YfBMrVls#96",
+  "label": "full",
+  "why": "e6 takes d5 from bishop"
+ },
+ {
+  "id": "QVw89_6fh2Y#103",
+  "label": "full",
+  "why": "d5 where game turned, O-O kept it"
+ },
+ {
+  "id": "QVw89_6fh2Y#149",
+  "label": "full",
+  "why": "Dire whatever they play"
+ },
+ {
+  "id": "OE2pJpVVzYw#142",
+  "label": "full",
+  "why": "Be3 natural best move"
+ },
+ {
+  "id": "OMpuTbOzyoc#6",
+  "label": "full",
+  "why": "d6 known mistake, loses two pawns"
+ },
+ {
+  "id": "OMpuTbOzyoc#7",
+  "label": "full",
+  "why": "d6 mistake after cxd4 wins pawns"
+ },
+ {
+  "id": "OE2pJpVVzYw#22",
+  "label": "full",
+  "why": "Bishop squares c4 and b5"
+ },
+ {
+  "id": "OE2pJpVVzYw#29",
+  "label": "full",
+  "why": "Bxf7+ no threat, queen guarded twice"
+ },
+ {
+  "id": "OE2pJpVVzYw#41",
+  "label": "full",
+  "why": "Queen guarded by knight and king"
+ },
+ {
+  "id": "OE2pJpVVzYw#42",
+  "label": "full",
+  "why": "Decoy not yet possible"
+ },
+ {
+  "id": "OE2pJpVVzYw#43",
+  "label": "full",
+  "why": "Knight must leave c6 first"
+ },
+ {
+  "id": "OE2pJpVVzYw#44",
+  "label": "full",
+  "why": "Knight must move first stated"
+ },
+ {
+  "id": "OE2pJpVVzYw#68",
+  "label": "full",
+  "why": "Equal material after recaptures"
+ },
+ {
+  "id": "OE2pJpVVzYw#90",
+  "label": "full",
+  "why": "f5 opens f-file toward king"
+ },
+ {
+  "id": "OE2pJpVVzYw#94",
+  "label": "full",
+  "why": "f5 offered as sacrifice"
+ },
+ {
+  "id": "OE2pJpVVzYw#118",
+  "label": "full",
+  "why": "Check then Qxh7# mate"
+ },
+ {
+  "id": "OE2pJpVVzYw#178",
+  "label": "full",
+  "why": "f4 lever opens f-file"
+ },
+ {
+  "id": "OMpuTbOzyoc#53",
+  "label": "full",
+  "why": "Bishop can go to many squares"
+ },
+ {
+  "id": "OMpuTbOzyoc#75",
+  "label": "full",
+  "why": "Black pieces passive"
+ },
+ {
+  "id": "OMpuTbOzyoc#78",
+  "label": "full",
+  "why": "Bishop aims at h6 pawn"
+ },
+ {
+  "id": "OMpuTbOzyoc#81",
+  "label": "full",
+  "why": "Battery first, then h6 sacrifice"
+ },
+ {
+  "id": "OMpuTbOzyoc#83",
+  "label": "full",
+  "why": "Battery built, sacrifice ready"
+ },
+ {
+  "id": "OMpuTbOzyoc#172",
+  "label": "full",
+  "why": "Things under control, winning"
+ },
+ {
+  "id": "OMpuTbOzyoc#238",
+  "label": "full",
+  "why": "Knight roads incl b3, c4, a5"
+ },
+ {
+  "id": "OMpuTbOzyoc#264",
+  "label": "full",
+  "why": "Bxh6 first premature, Bf8 covers"
+ },
+ {
+  "id": "OMpuTbOzyoc#303",
+  "label": "full",
+  "why": "Bxh7+ removes knight that meets Qxg5+"
+ },
+ {
+  "id": "QJ3YfBMrVls#15",
+  "label": "full",
+  "why": "f5 strong but bishop covers it"
+ },
+ {
+  "id": "QJ3YfBMrVls#16",
+  "label": "full",
+  "why": "Bishop c8 covers f5 for now"
+ },
+ {
+  "id": "QJ3YfBMrVls#39",
+  "label": "full",
+  "why": "Queen lands on h6 after sacrifice"
+ },
+ {
+  "id": "QJ3YfBMrVls#156",
+  "label": "none",
+  "why": "Names Bowdler Attack, not scholastic variation"
+ },
+ {
+  "id": "QVw89_6fh2Y#143",
+  "label": "full",
+  "why": "Qa5 before Nc6 due to d5 tempo"
+ },
+ {
+  "id": "QVw89_6fh2Y#157",
+  "label": "full",
+  "why": "Philidor Defense named"
+ },
+ {
+  "id": "QVw89_6fh2Y#167",
+  "label": "full",
+  "why": "a4 stops b5"
+ },
+ {
+  "id": "QVw89_6fh2Y#181",
+  "label": "full",
+  "why": "Pieces clumped on back ranks"
+ },
+ {
+  "id": "QVw89_6fh2Y#200",
+  "label": "full",
+  "why": "b5 kicks knight toward e3 and f5"
+ },
+ {
+  "id": "QVw89_6fh2Y#201",
+  "label": "full",
+  "why": "e3 gives access to f5"
+ },
+ {
+  "id": "OMpuTbOzyoc#215",
+  "label": "full",
+  "why": "d5 knight fine, e6 cements"
+ },
+ {
+  "id": "OMpuTbOzyoc#216",
+  "label": "full",
+  "why": "d5 outpost cemented by e6"
+ },
+ {
+  "id": "OE2pJpVVzYw#160",
+  "label": "partial",
+  "why": "Not same as earlier, but Bxf7 queen loss not stated"
+ },
+ {
+  "id": "OE2pJpVVzYw#162",
+  "label": "full",
+  "why": "With knight on c3 none works"
+ },
+ {
+  "id": "QJ3YfBMrVls#31",
+  "label": "full",
+  "why": "f5 control given up, king weak"
+ },
+ {
+  "id": "OE2pJpVVzYw#120",
+  "label": "full",
+  "why": "Queen sacrifice alternative stated"
+ },
+ {
+  "id": "OE2pJpVVzYw#166",
+  "label": "full",
+  "why": "Bb4 loses effectiveness without check"
+ },
+ {
+  "id": "QVw89_6fh2Y#231",
+  "label": "full",
+  "why": "Wide choice of defences"
+ },
+ {
+  "id": "OMpuTbOzyoc#150",
+  "label": "full",
+  "why": "d5 shuts bishop diagonal"
+ },
+ {
+  "id": "OE2pJpVVzYw#71",
+  "label": "full",
+  "why": "Still a piece up after dxc4 fxe7"
+ },
+ {
+  "id": "OE2pJpVVzYw#70",
+  "label": "full",
+  "why": "At most a pawn for the bishop"
+ },
+ {
+  "id": "QVw89_6fh2Y#153",
+  "label": "full",
+  "why": "Knight trapped after Bxb3"
+ },
+ {
+  "id": "OMpuTbOzyoc#144",
+  "label": "full",
+  "why": "Bishop on b7 guards e4"
+ },
+ {
+  "id": "OE2pJpVVzYw#32",
+  "label": "full",
+  "why": "Bishop controls many squares"
+ },
+ {
+  "id": "OE2pJpVVzYw#45",
+  "label": "full",
+  "why": "Nxc6 removes knight that meets e5"
+ },
+ {
+  "id": "OE2pJpVVzYw#114",
+  "label": "full",
+  "why": "Queen and bishop aim at h7, Qxh7 mate"
+ },
+ {
+  "id": "OE2pJpVVzYw#115",
+  "label": "full",
+  "why": "Rook leaving f5 allows Qxh7 mate"
+ },
+ {
+  "id": "OE2pJpVVzYw#116",
+  "label": "full",
+  "why": "Rook must move off f5 stated"
+ },
+ {
+  "id": "OMpuTbOzyoc#132",
+  "label": "full",
+  "why": "d-pawn decoys h7 guard"
+ },
+ {
+  "id": "OMpuTbOzyoc#137",
+  "label": "full",
+  "why": "Nf3+ spends knight and doubles pawns"
+ },
+ {
+  "id": "OMpuTbOzyoc#160",
+  "label": "full",
+  "why": "Qg7 mate threat after gxf6"
+ },
+ {
+  "id": "OMpuTbOzyoc#161",
+  "label": "full",
+  "why": "Only queen sacrifice stops mate"
+ },
+ {
+  "id": "OMpuTbOzyoc#167",
+  "label": "full",
+  "why": "Nf6 forces queen sacrifice, game over"
+ },
+ {
+  "id": "OMpuTbOzyoc#310",
+  "label": "full",
+  "why": "Pawn to d7 deflects h7 guard"
+ },
+ {
+  "id": "QJ3YfBMrVls#32",
+  "label": "full",
+  "why": "Bxh6 sacrifice needs queen prepared"
+ },
+ {
+  "id": "QJ3YfBMrVls#34",
+  "label": "full",
+  "why": "Prepare Bxh6 with queen first"
+ },
+ {
+  "id": "QJ3YfBMrVls#46",
+  "label": "full",
+  "why": "Qg7 mate threat, queen sacrifice only"
+ },
+ {
+  "id": "QJ3YfBMrVls#147",
+  "label": "full",
+  "why": "Queen forks b7 and f7"
+ },
+ {
+  "id": "QVw89_6fh2Y#7",
+  "label": "full",
+  "why": "Castle before d6 move order"
+ },
+ {
+  "id": "QVw89_6fh2Y#21",
+  "label": "full",
+  "why": "Push allows queen trade"
+ },
+ {
+  "id": "QVw89_6fh2Y#76",
+  "label": "full",
+  "why": "b5 first, then a4 safe"
+ },
+ {
+  "id": "QVw89_6fh2Y#81",
+  "label": "full",
+  "why": "Bb5 first makes a3 safe"
+ },
+ {
+  "id": "QVw89_6fh2Y#88",
+  "label": "full",
+  "why": "Passed pawn stopped while bishop stays"
+ },
+ {
+  "id": "QVw89_6fh2Y#154",
+  "label": "full",
+  "why": "Desperado Qxb3 then Nc3+"
+ },
+ {
+  "id": "OMpuTbOzyoc#158",
+  "label": "none",
+  "why": "Presents Nf6+ as lesser alternative, contradicting move to play"
+ },
+ {
+  "id": "OMpuTbOzyoc#159",
+  "label": "none",
+  "why": "Presents Nf6+ as lesser alternative, contradicting move to play"
+ },
+ {
+  "id": "OMpuTbOzyoc#170",
+  "label": "partial",
+  "why": "d5 break attacks e6; e-file opening not stated"
+ },
+ {
+  "id": "OMpuTbOzyoc#171",
+  "label": "partial",
+  "why": "d5 break named; why very good thin"
+ },
+ {
+  "id": "QVw89_6fh2Y#24",
+  "label": "full",
+  "why": "Ne4 hits two units"
+ },
+ {
+  "id": "QVw89_6fh2Y#224",
+  "label": "partial",
+  "why": "Nf8 engine choice; follow-up to Re8 not stated"
+ },
+ {
+  "id": "OE2pJpVVzYw#7",
+  "label": "full",
+  "why": "Open centre demands all pieces active"
+ },
+ {
+  "id": "OE2pJpVVzYw#9",
+  "label": "full",
+  "why": "Locked centre hides the lesson"
+ },
+ {
+  "id": "OE2pJpVVzYw#10",
+  "label": "full",
+  "why": "Clear lines less easy to blunder"
+ },
+ {
+  "id": "OE2pJpVVzYw#11",
+  "label": "full",
+  "why": "Open centre needs active pieces"
+ },
+ {
+  "id": "OE2pJpVVzYw#12",
+  "label": "full",
+  "why": "Slip punished at once"
+ },
+ {
+  "id": "OE2pJpVVzYw#37",
+  "label": "full",
+  "why": "Standoff with units between described"
+ },
+ {
+  "id": "OE2pJpVVzYw#38",
+  "label": "full",
+  "why": "X-ray vs standoff distinction stated"
+ },
+ {
+  "id": "OE2pJpVVzYw#39",
+  "label": "full",
+  "why": "Standoff can turn tactical when opens"
+ },
+ {
+  "id": "OE2pJpVVzYw#81",
+  "label": "full",
+  "why": "Convert by trading pieces"
+ },
+ {
+  "id": "OE2pJpVVzYw#82",
+  "label": "full",
+  "why": "Piece and pawns have target practice"
+ },
+ {
+  "id": "OE2pJpVVzYw#83",
+  "label": "full",
+  "why": "Extra piece joins attack"
+ },
+ {
+  "id": "OE2pJpVVzYw#86",
+  "label": "full",
+  "why": "Trading is not the only way"
+ },
+ {
+  "id": "OE2pJpVVzYw#87",
+  "label": "full",
+  "why": "Trading not the only way"
+ },
+ {
+  "id": "OE2pJpVVzYw#92",
+  "label": "full",
+  "why": "Trading not the only way"
+ },
+ {
+  "id": "OMpuTbOzyoc#214",
+  "label": "full",
+  "why": "Central push leaves square behind"
+ },
+ {
+  "id": "OMpuTbOzyoc#269",
+  "label": "full",
+  "why": "Piece can be given back as chip"
+ },
+ {
+  "id": "OMpuTbOzyoc#287",
+  "label": "full",
+  "why": "Piece can be given back for return"
+ },
+ {
+  "id": "OMpuTbOzyoc#288",
+  "label": "full",
+  "why": "No duty to hold extra piece"
+ },
+ {
+  "id": "OMpuTbOzyoc#316",
+  "label": "partial",
+  "why": "Undefended bishop noted, type distinction not"
+ },
+ {
+  "id": "OMpuTbOzyoc#318",
+  "label": "full",
+  "why": "Undefended piece named"
+ },
+ {
+  "id": "QJ3YfBMrVls#104",
+  "label": "full",
+  "why": "Development not a race, no quick win"
+ },
+ {
+  "id": "QJ3YfBMrVls#117",
+  "label": "full",
+  "why": "Pawn given back fine when ahead"
+ },
+ {
+  "id": "QVw89_6fh2Y#49",
+  "label": "full",
+  "why": "Pawn won no time to relax"
+ },
+ {
+  "id": "QVw89_6fh2Y#186",
+  "label": "full",
+  "why": "Check each move before playing"
+ },
+ {
+  "id": "QVw89_6fh2Y#192",
+  "label": "full",
+  "why": "No need for anything fancy"
+ },
+ {
+  "id": "QVw89_6fh2Y#210",
+  "label": "full",
+  "why": "Queens aligned standoff, stay aware"
+ },
+ {
+  "id": "QVw89_6fh2Y#90",
+  "label": "partial",
+  "why": "Convert by trading or attack; not the criticism of trade-first"
+ },
+ {
+  "id": "QJ3YfBMrVls#122",
+  "label": "full",
+  "why": "Bring other attackers, not only queen"
+ },
+ {
+  "id": "OE2pJpVVzYw#62",
+  "label": "full",
+  "why": "Opening lines favours better developed"
+ },
+ {
+  "id": "OE2pJpVVzYw#146",
+  "label": "full",
+  "why": "Knights before bishops classical"
+ },
+ {
+  "id": "QJ3YfBMrVls#38",
+  "label": "full",
+  "why": "Queen in supporting role"
+ },
+ {
+  "id": "QJ3YfBMrVls#85",
+  "label": "full",
+  "why": "Queen supporting role"
+ },
+ {
+  "id": "QJ3YfBMrVls#87",
+  "label": "full",
+  "why": "Queen supporting role"
+ },
+ {
+  "id": "OMpuTbOzyoc#323",
+  "label": "full",
+  "why": "Queen poor defender, chase it"
+ },
+ {
+  "id": "QJ3YfBMrVls#108",
+  "label": "full",
+  "why": "Orderly attack, guards first"
+ },
+ {
+  "id": "QJ3YfBMrVls#47",
+  "label": "full",
+  "why": "Prepare slowly attack fast"
+ },
+ {
+  "id": "OMpuTbOzyoc#79",
+  "label": "full",
+  "why": "Bishop aimed at pawn as alarm"
+ },
+ {
+  "id": "OMpuTbOzyoc#105",
+  "label": "full",
+  "why": "Find where danger comes from first"
+ },
+ {
+  "id": "OMpuTbOzyoc#120",
+  "label": "full",
+  "why": "Work out danger before choosing move"
+ },
+ {
+  "id": "QVw89_6fh2Y#238",
+  "label": "full",
+  "why": "d3 does not rule out d4"
+ },
+ {
+  "id": "QVw89_6fh2Y#249",
+  "label": "full",
+  "why": "Stay flexible about d4"
+ },
+ {
+  "id": "QVw89_6fh2Y#250",
+  "label": "full",
+  "why": "Right moment depends on opponent"
+ },
+ {
+  "id": "QVw89_6fh2Y#13",
+  "label": "full",
+  "why": "Flexible about which break"
+ },
+ {
+  "id": "QVw89_6fh2Y#123",
+  "label": "full",
+  "why": "Break depends on opponent setup"
+ },
+ {
+  "id": "QVw89_6fh2Y#171",
+  "label": "partial",
+  "why": "h6 called practical, engine prefers c5; prophylaxis point missing"
+ },
+ {
+  "id": "OE2pJpVVzYw#77",
+  "label": "full",
+  "why": "Next comes castling"
+ },
+ {
+  "id": "OE2pJpVVzYw#152",
+  "label": "full",
+  "why": "Be7 makes castling possible"
+ },
+ {
+  "id": "25w0mYsx_Lk#155",
+  "label": "partial",
+  "why": "King worst blockader said; Qg7 displacement not"
+ },
+ {
+  "id": "358seoKegqA#41",
+  "label": "full",
+  "why": "dxc5 pawn break opens d-file"
+ },
+ {
+  "id": "475QvJRimkI#124",
+  "label": "full",
+  "why": "Pinned knight cannot take bishop"
+ },
+ {
+  "id": "26ZXZEiudhA#71",
+  "label": "full",
+  "why": "Bf7 adds guard to e6"
+ },
+ {
+  "id": "26ZXZEiudhA#93",
+  "label": "full",
+  "why": "After f6 nothing wins e6 at once"
+ },
+ {
+  "id": "8O4UG9NtUoM#30",
+  "label": "full",
+  "why": "Bb2 passive, blocked by d4"
+ },
+ {
+  "id": "8O4UG9NtUoM#147",
+  "label": "partial",
+  "why": "Threat Bxg6 stated; desperado trick not"
+ },
+ {
+  "id": "D7sbbap9lIc#20",
+  "label": "full",
+  "why": "Open board suits two bishops"
+ },
+ {
+  "id": "D7sbbap9lIc#134",
+  "label": "partial",
+  "why": "d7 threat Qxg8+ stated; queen-already-on-board caution not"
+ },
+ {
+  "id": "D7sbbap9lIc#139",
+  "label": "full",
+  "why": "Promote to rook when mate"
+ },
+ {
+  "id": "D7sbbap9lIc#158",
+  "label": "partial",
+  "why": "Plan O-O-O fair, but sharper Bd3 contrast absent"
+ },
+ {
+  "id": "DqBi8Zt412s#136",
+  "label": "full",
+  "why": "bxc3 doubles pawns, bishop pair"
+ },
+ {
+  "id": "DqBi8Zt412s#144",
+  "label": "full",
+  "why": "Qe7 lines up with king"
+ },
+ {
+  "id": "DqBi8Zt412s#176",
+  "label": "full",
+  "why": "Qa3 blunder, Nf3 held"
+ },
+ {
+  "id": "DqBi8Zt412s#187",
+  "label": "full",
+  "why": "Ne7 clears way to castle"
+ },
+ {
+  "id": "Mre1JH64oWs#105",
+  "label": "full",
+  "why": "Nxb3 turned the game, exd4 kept it"
+ },
+ {
+  "id": "-FRuDd_oXz4#176",
+  "label": "full",
+  "why": "Discovered checks harmless, queen far enough"
+ },
+ {
+  "id": "-FRuDd_oXz4#178",
+  "label": "full",
+  "why": "a3 hits bishop tail of discovery"
+ },
+ {
+  "id": "-FRuDd_oXz4#196",
+  "label": "full",
+  "why": "Qd3 usual reply guarding knight"
+ },
+ {
+  "id": "-FRuDd_oXz4#299",
+  "label": "none",
+  "why": "Names Be2+ not the f2 bishop check"
+ },
+ {
+  "id": "-Y5bZoD6TM0#255",
+  "label": "none",
+  "why": "Calls Nf3+ a blunder, contradicting nearly-works idea"
+ },
+ {
+  "id": "0ipLPOAN_m8#127",
+  "label": "full",
+  "why": "Nc6 respected master line"
+ },
+ {
+  "id": "0ipLPOAN_m8#129",
+  "label": "full",
+  "why": "Na5 hits c4 base"
+ },
+ {
+  "id": "0ipLPOAN_m8#141",
+  "label": "full",
+  "why": "Knight left with no squares"
+ },
+ {
+  "id": "0ipLPOAN_m8#143",
+  "label": "full",
+  "why": "e4 Nxe4 traps rook on a1"
+ },
+ {
+  "id": "0ipLPOAN_m8#145",
+  "label": "partial",
+  "why": "Engine choice, balanced; non-threatening point only implied"
+ },
+ {
+  "id": "0ipLPOAN_m8#147",
+  "label": "full",
+  "why": "Bishop pair after Bxf6 Nxf6"
+ },
+ {
+  "id": "0ipLPOAN_m8#150",
+  "label": "full",
+  "why": "a4 stops b5 break"
+ },
+ {
+  "id": "0ipLPOAN_m8#154",
+  "label": "full",
+  "why": "b5 goes straight for advantage"
+ },
+ {
+  "id": "0ipLPOAN_m8#161",
+  "label": "partial",
+  "why": "b5 hits c4; queenside opening purpose not stated"
+ },
+ {
+  "id": "0ipLPOAN_m8#316",
+  "label": "full",
+  "why": "g6 prepares fianchetto"
+ },
+ {
+  "id": "-FRuDd_oXz4#224",
+  "label": "full",
+  "why": "Ng5 first, exf5 runs into Bxf5"
+ },
+ {
+  "id": "-FRuDd_oXz4#237",
+  "label": "full",
+  "why": "Nd7 retreats to guard pieces"
+ },
+ {
+  "id": "-Y5bZoD6TM0#146",
+  "label": "full",
+  "why": "g6 walks into Qxh8"
+ },
+ {
+  "id": "0ipLPOAN_m8#32",
+  "label": "full",
+  "why": "Bishop pair after Bxf6"
+ },
+ {
+  "id": "25w0mYsx_Lk#81",
+  "label": "full",
+  "why": "Knight pinned to queen, cannot move"
+ },
+ {
+  "id": "358seoKegqA#309",
+  "label": "partial",
+  "why": "Bishop trade weakens king; knight-to-f3 defender removal not stated"
+ },
+ {
+  "id": "358seoKegqA#115",
+  "label": "full",
+  "why": "Bf1 defends, covers squares"
+ },
+ {
+  "id": "3nyxVHwDCTY#292",
+  "label": "full",
+  "why": "cxd4 main line"
+ },
+ {
+  "id": "AtNlFBWBWPw#165",
+  "label": "full",
+  "why": "Qxd5 trades queens into won ending"
+ },
+ {
+  "id": "3nyxVHwDCTY#82",
+  "label": "full",
+  "why": "c4 clearly best"
+ },
+ {
+  "id": "358seoKegqA#34",
+  "label": "full",
+  "why": "c4 hits knight, counterattack plan"
+ },
+ {
+  "id": "358seoKegqA#329",
+  "label": "full",
+  "why": "Kd6 clears rook route"
+ },
+ {
+  "id": "25w0mYsx_Lk#17",
+  "label": "full",
+  "why": "Na3 heads to c4"
+ },
+ {
+  "id": "3XUh57mV8a8#106",
+  "label": "partial",
+  "why": "Gives c6 and d5 plan, not c5 plan"
+ },
+ {
+  "id": "3XUh57mV8a8#122",
+  "label": "full",
+  "why": "f5 works whatever they answer"
+ },
+ {
+  "id": "3XUh57mV8a8#153",
+  "label": "full",
+  "why": "h6 before O-O move order"
+ },
+ {
+  "id": "3nyxVHwDCTY#387",
+  "label": "full",
+  "why": "Bishop keeps f5 available"
+ },
+ {
+  "id": "AtNlFBWBWPw#123",
+  "label": "full",
+  "why": "Nxd5 wins pawn from pressure"
+ },
+ {
+  "id": "25w0mYsx_Lk#15",
+  "label": "full",
+  "why": "Na3 brings knight into play"
+ },
+ {
+  "id": "25w0mYsx_Lk#18",
+  "label": "full",
+  "why": "Na3 on way to c4"
+ },
+ {
+  "id": "25w0mYsx_Lk#19",
+  "label": "full",
+  "why": "Na3 is transit"
+ },
+ {
+  "id": "358seoKegqA#194",
+  "label": "full",
+  "why": "Rf8 plan trade on f5"
+ },
+ {
+  "id": "358seoKegqA#242",
+  "label": "full",
+  "why": "King to a7 route"
+ },
+ {
+  "id": "3XUh57mV8a8#6",
+  "label": "full",
+  "why": "Transposes into Four Knights Scotch"
+ },
+ {
+  "id": "25w0mYsx_Lk#12",
+  "label": "full",
+  "why": "Bh4 retreat then h3 plan"
+ },
+ {
+  "id": "358seoKegqA#90",
+  "label": "full",
+  "why": "g3 pawn move has a drawback at f3"
+ },
+ {
+  "id": "358seoKegqA#123",
+  "label": "partial",
+  "why": "Nxd4 best, but not that Nd4 is unscary"
+ },
+ {
+  "id": "358seoKegqA#130",
+  "label": "full",
+  "why": "Ne4 first, avoids Nxf2"
+ },
+ {
+  "id": "358seoKegqA#137",
+  "label": "partial",
+  "why": "Bxe4 removes knight guarding f2; twin-threat finish not stated"
+ },
+ {
+  "id": "358seoKegqA#181",
+  "label": "full",
+  "why": "Rf5 hits queen, brings force"
+ },
+ {
+  "id": "358seoKegqA#204",
+  "label": "full",
+  "why": "Kh3 then Kg3 toward centre"
+ },
+ {
+  "id": "358seoKegqA#324",
+  "label": "full",
+  "why": "c5 freezes b-pawn, capture follows"
+ },
+ {
+  "id": "3XUh57mV8a8#161",
+  "label": "full",
+  "why": "e5 gives up pawns"
+ },
+ {
+  "id": "3XUh57mV8a8#179",
+  "label": "partial",
+  "why": "Says engine choice, balanced; not that Bxg4 is advised"
+ },
+ {
+  "id": "3nyxVHwDCTY#189",
+  "label": "full",
+  "why": "Nxe5 intermediate pawn grab"
+ },
+ {
+  "id": "3nyxVHwDCTY#236",
+  "label": "full",
+  "why": "d5 gains two pawns more"
+ },
+ {
+  "id": "3nyxVHwDCTY#442",
+  "label": "partial",
+  "why": "Nd4 engine choice balanced; solidity point only implied"
+ },
+ {
+  "id": "AtNlFBWBWPw#167",
+  "label": "partial",
+  "why": "Queen trade stated; double rook attack not"
+ },
+ {
+  "id": "25w0mYsx_Lk#139",
+  "label": "full",
+  "why": "f4 leaves diagonal weak, Qc5+"
+ },
+ {
+  "id": "25w0mYsx_Lk#146",
+  "label": "full",
+  "why": "Ng6 slip punished by fxg6"
+ },
+ {
+  "id": "AtNlFBWBWPw#262",
+  "label": "partial",
+  "why": "Mentions fork only; bishop trade getting rook out missing"
+ },
+ {
+  "id": "358seoKegqA#108",
+  "label": "full",
+  "why": "Fianchetto covers f3 and h3 holes"
+ },
+ {
+  "id": "AtNlFBWBWPw#275",
+  "label": "partial",
+  "why": "Transposes to Pirc; sister-of-Modern link missing"
+ },
+ {
+  "id": "Dj_hLEdDpAg#135",
+  "label": "full",
+  "why": "Bxf3 doubles pawns, cuts both ways"
+ },
+ {
+  "id": "Dj_hLEdDpAg#298",
+  "label": "full",
+  "why": "b3 leaves c3 target"
+ },
+ {
+  "id": "Dj_hLEdDpAg#21",
+  "label": "full",
+  "why": "Bg4 leaves almost no good moves"
+ },
+ {
+  "id": "Dj_hLEdDpAg#23",
+  "label": "full",
+  "why": "Bb5 develops bishop, best"
+ },
+ {
+  "id": "Dj_hLEdDpAg#42",
+  "label": "full",
+  "why": "cxd4 before Bxf3"
+ },
+ {
+  "id": "Dj_hLEdDpAg#56",
+  "label": "full",
+  "why": "Nf5 stronger"
+ },
+ {
+  "id": "Dj_hLEdDpAg#119",
+  "label": "full",
+  "why": "Bb2 fork on rook and pawn"
+ },
+ {
+  "id": "Dj_hLEdDpAg#180",
+  "label": "full",
+  "why": "Rb2 hits queen"
+ },
+ {
+  "id": "Dj_hLEdDpAg#253",
+  "label": "full",
+  "why": "Ba3 double threat"
+ },
+ {
+  "id": "Dj_hLEdDpAg#292",
+  "label": "full",
+  "why": "bxa4 opens b-file"
+ },
+ {
+  "id": "Dj_hLEdDpAg#8",
+  "label": "none",
+  "why": "Calls it respected main line, contradicting less-known practical idea"
+ },
+ {
+  "id": "Dj_hLEdDpAg#11",
+  "label": "full",
+  "why": "e5 rare, acceptable but less common"
+ },
+ {
+  "id": "Dj_hLEdDpAg#59",
+  "label": "full",
+  "why": "Nbd2 develops, good"
+ },
+ {
+  "id": "Dj_hLEdDpAg#160",
+  "label": "full",
+  "why": "Kg2 walks into Nh4+ fork"
+ },
+ {
+  "id": "Dj_hLEdDpAg#231",
+  "label": "full",
+  "why": "dxc5 no mistake, balanced"
+ },
+ {
+  "id": "HvrXmUORIcQ#12",
+  "label": "full",
+  "why": "Nf6 brings out knight"
+ },
+ {
+  "id": "Dj_hLEdDpAg#14",
+  "label": "full",
+  "why": "d4 transposes into French"
+ },
+ {
+  "id": "Dj_hLEdDpAg#225",
+  "label": "partial",
+  "why": "No mistake said; Black-should-not-have-allowed missing"
+ },
+ {
+  "id": "Dj_hLEdDpAg#145",
+  "label": "partial",
+  "why": "Lists Rb3 among safe moves; classy-removes-doubt missing"
+ },
+ {
+  "id": "J4WzTSR3hmo#108",
+  "label": "full",
+  "why": "Lone king defender unstable"
+ },
+ {
+  "id": "J4WzTSR3hmo#110",
+  "label": "full",
+  "why": "Check forces defending king away"
+ },
+ {
+  "id": "HvrXmUORIcQ#147",
+  "label": "full",
+  "why": "Leave attack with check"
+ },
+ {
+  "id": "J4WzTSR3hmo#157",
+  "label": "full",
+  "why": "Restriction: control squares knight can use"
+ },
+ {
+  "id": "J4WzTSR3hmo#161",
+  "label": "full",
+  "why": "Count remaining knight squares, control c5"
+ },
+ {
+  "id": "J4WzTSR3hmo#45",
+  "label": "full",
+  "why": "Unguarded piece in our half, pawn kicks it"
+ },
+ {
+  "id": "J4WzTSR3hmo#120",
+  "label": "full",
+  "why": "Bishop guarded only by king, easy to overlook"
+ },
+ {
+  "id": "J4WzTSR3hmo#121",
+  "label": "full",
+  "why": "Looks defended, easy to overlook"
+ },
+ {
+  "id": "J4WzTSR3hmo#122",
+  "label": "full",
+  "why": "Overlooked because it looks defended"
+ },
+ {
+  "id": "J4WzTSR3hmo#123",
+  "label": "full",
+  "why": "Lone defender can still be in trouble"
+ },
+ {
+  "id": "J4WzTSR3hmo#124",
+  "label": "partial",
+  "why": "Says dislodged only; attack, deflect, distract not stated"
+ },
+ {
+  "id": "J4WzTSR3hmo#125",
+  "label": "full",
+  "why": "Drive king away leaves bishop undefended"
+ },
+ {
+  "id": "J4WzTSR3hmo#126",
+  "label": "full",
+  "why": "Removing lone defender leaves it undefended"
+ },
+ {
+  "id": "J4WzTSR3hmo#127",
+  "label": "full",
+  "why": "Last defender removed, bishop hangs"
+ },
+ {
+  "id": "Dj_hLEdDpAg#197",
+  "label": "full",
+  "why": "Long think sign of struggling"
+ },
+ {
+  "id": "Dj_hLEdDpAg#136",
+  "label": "full",
+  "why": "Kingside pawns crippled, doubled"
+ },
+ {
+  "id": "Dj_hLEdDpAg#209",
+  "label": "partial",
+  "why": "Castling queenside named; weak king reason not stated"
+ },
+ {
+  "id": "Dj_hLEdDpAg#235",
+  "label": "full",
+  "why": "Opposite-side castling, both attack"
+ },
+ {
+  "id": "Dj_hLEdDpAg#301",
+  "label": "full",
+  "why": "Castle kingside, path clear"
+ },
+ {
+  "id": "HvrXmUORIcQ#28",
+  "label": "partial",
+  "why": "Counterplay h5 stated; breaking flimsy structure not"
+ },
+ {
+  "id": "INCkZzSMk98#86",
+  "label": "partial",
+  "why": "Ne4 hits bishop and rook; Nd6 threat not named"
+ },
+ {
+  "id": "INCkZzSMk98#145",
+  "label": "full",
+  "why": "Rook behind passed pawn, push"
+ },
+ {
+  "id": "INCkZzSMk98#175",
+  "label": "partial",
+  "why": "Qd3 pin said, not Bd3 forcing move"
+ },
+ {
+  "id": "INCkZzSMk98#180",
+  "label": "full",
+  "why": "Qxc8 takes queen first"
+ },
+ {
+  "id": "HvrXmUORIcQ#36",
+  "label": "full",
+  "why": "Retake with h-pawn"
+ },
+ {
+  "id": "J4WzTSR3hmo#40",
+  "label": "full",
+  "why": "Light-square holes after b6 pressured"
+ },
+ {
+  "id": "J4WzTSR3hmo#81",
+  "label": "full",
+  "why": "Outpost defined with example"
+ },
+ {
+  "id": "J4WzTSR3hmo#91",
+  "label": "full",
+  "why": "X-ray through blocker, undefended rook"
+ },
+ {
+  "id": "J4WzTSR3hmo#95",
+  "label": "full",
+  "why": "Look for x-rays on undefended pieces"
+ },
+ {
+  "id": "J4WzTSR3hmo#97",
+  "label": "full",
+  "why": "X-ray precursor to tactic"
+ },
+ {
+  "id": "KwbAHRLJ1RY#183",
+  "label": "partial",
+  "why": "Threat check on d6 pawn; Rb7 trade-off not stated"
+ },
+ {
+  "id": "OE2pJpVVzYw#188",
+  "label": "full",
+  "why": "Rxg5+ then Qxh7 mate"
+ },
+ {
+  "id": "OMpuTbOzyoc#43",
+  "label": "full",
+  "why": "Bxf3 removes defender of e5"
+ },
+ {
+  "id": "OMpuTbOzyoc#242",
+  "label": "full",
+  "why": "King stuck in middle undeveloped"
+ },
+ {
+  "id": "QJ3YfBMrVls#21",
+  "label": "full",
+  "why": "Centre pawns uncontested, squares taken"
+ },
+ {
+  "id": "QJ3YfBMrVls#33",
+  "label": "full",
+  "why": "King defenders few, others far"
+ },
+ {
+  "id": "QJ3YfBMrVls#168",
+  "label": "full",
+  "why": "Ke2 a mistake"
+ },
+ {
+  "id": "QVw89_6fh2Y#216",
+  "label": "partial",
+  "why": "Convert by trading; queen trade acceptance not specific"
+ },
+ {
+  "id": "QVw89_6fh2Y#261",
+  "label": "full",
+  "why": "Light squares weakened, c4 hole"
+ },
+ {
+  "id": "QVw89_6fh2Y#262",
+  "label": "full",
+  "why": "c4 square for their knight"
+ },
+ {
+  "id": "OE2pJpVVzYw#149",
+  "label": "full",
+  "why": "Nc3 develops in plan"
+ },
+ {
+  "id": "QVw89_6fh2Y#69",
+  "label": "full",
+  "why": "Hole on b5 only a detail"
+ },
+ {
+  "id": "QVw89_6fh2Y#121",
+  "label": "full",
+  "why": "Fianchetto does not rule out e5"
+ }
+]

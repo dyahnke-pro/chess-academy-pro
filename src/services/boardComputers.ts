@@ -100,7 +100,7 @@ import { queenNet, queenNetLine, queenCornered, pieceCornered } from './queenNet
 import { bothSaved, bothSavedLine, type ReplyLine } from './bothSaved';
 import { perpetualCheck, perpetualStartedBy, perpetualLine, perpetualInLine, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
 import { minorMatchup } from './minorMatchup';
-import { kingSiege, siegeSpeaks, siegeLine, siegeSquares, thinAttack, backRankWeakness, backRankLine, backRankSquares, loadedDiscovery, discoverySpeaks, discoveryLine, discoverySquares, kingSacrifice, kingSacrificeLine, kingSacrificeSquares } from './kingSiege';
+import { kingSiege, siegeSpeaks, siegeLine, siegeSquares, thinAttack, backRankWeakness, backRankLine, backRankSquares, loadedDiscovery, discoverySpeaks, discoveryLine, discoverySquares, kingSacrifice, kingSacrificeLine, kingSacrificeSquares, siegeBalance } from './kingSiege';
 import { stalemateTrick, stalemateTraps, stalemateTrapLine, stalemateTrickLine } from './stalemateWatch';
 import { intoTheirCamp, intoTheirCampLine } from './intoTheirCamp';
 import { pressureOf, pressureLine } from './targetSelector';
@@ -142,6 +142,7 @@ import { wonEnding } from './wonEnding';
 import { leverPasser } from './leverPasser';
 import { coordinationGap } from './coordinationGap';
 import { endgameVerdict } from './endgameVerdict';
+import { rawFiring } from './firingSwitch';
 import { defenderInTime } from './defenderInTime';
 import { tactify } from './tactify';
 import { seventhRankMate } from './seventhRankMate';
@@ -213,7 +214,7 @@ import { queenChased, queenChasedLine } from './queenChased';
 import { practicalRead } from './practicalRead';
 import { sideStuck } from './sideStuck';
 import { castleFirst, kingTuck, uncastledTarget } from './castleFirst';
-import { harmlessCheck } from './harmlessCheck';
+import { harmlessCheck, harmlessAttack, kickFork } from './harmlessCheck';
 import { pawnShutsKing } from './pawnShutsKing';
 import { retreatMade } from './retreatMade';
 import { repeatForTime } from './repeatForTime';
@@ -226,14 +227,14 @@ import { entryGuard } from './entryGuard';
 import { keepTheBishop } from './keepTheBishop';
 import { knightVsKnight } from './knightVsKnight';
 import { complexMoot } from './complexMoot';
-import { rookBlocked, fileOpener } from './fileReads';
+import { rookBlocked, fileOpener, fileLocked } from './fileReads';
 import { breakWaits } from './breakWaits';
 import { goodForBad } from './goodForBad';
 import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileLocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures, guardOnPaper } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
@@ -277,7 +278,7 @@ import { conceptForBoard } from './conceptEngine';
 import { pinPressureConcept, guardRemovalConcept, type BoardConcept } from './boardTeachConcepts';
 import { deliberationFacts, deliberationMarks, fullWeighingSays, deliberationWeighing, HELD_WEIGHING_SAYS, type Deliberation } from './deliberation';
 import { detectLatentDangers, latentDangerClause, detectTradesCreatingPin, tradeDangerClause } from './latentDanger';
-import { detectLatentFork, latentForkClause, standingKnightFork, forkTargetWords } from './latentFork';
+import { detectLatentFork, latentForkClause, standingKnightFork, forkTargetWords, forkDefused } from './latentFork';
 import { detectCentralKingDanger, centralKingDangerClause } from './kingSafety';
 import { readConversion } from './conversionMethod';
 import { phaseVerdictLine } from './reviewPositionalAssessment';
@@ -1589,7 +1590,7 @@ export interface BoardContexts {
   /** One army guarded and working, the other loose or idle. */
   coordinationGap: { fen: string; lines: readonly EngineLine[]; student: Color };
   /** Checks that go round in circles, nothing to force, or sit tight. */
-  endgameVerdict: { fen: string; lines: readonly EngineLine[]; student: Color };
+  endgameVerdict: { fen: string; lines: readonly EngineLine[]; student: Color; passLines?: readonly EngineLine[] | null };
   /** A knight's route to a loose pawn against the king that gets there first. */
   defenderInTime: { fen: string; lines: readonly EngineLine[]; student: Color };
   /** In a level, quiet position, the equal move that asks them questions. */
@@ -4978,6 +4979,15 @@ export const BOARD_COMPUTERS = {
         out.push(fact({ key, claims: [key], text: renderRookBlocked({ mine, rook: rb.rook, pawn: rb.pawn }), proof: NO_PROOF.description, squares: [rb.rook, rb.pawn], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }));
       }
+      const fl = fileLocked(fenBefore, san);
+      if (fl) {
+        const mine = fl.mover === student;
+        let moveSan = san;
+        try { moveSan = new Chess(fenBefore).move(san).san; } catch { /* keep */ }
+        const key = `file-locked:${fl.rook}`;
+        out.push(fact({ key, claims: [key], text: renderFileLocked({ mine, moveSan: fl.mover === 'b' ? `…${moveSan}` : moveSan, pawn: fl.pawn, blocked: fl.blocked, rook: fl.rook, file: fl.file }), proof: NO_PROOF.description, squares: [fl.pawn, fl.blocked, fl.rook], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
       const fo = fileOpener(fenBefore, san);
       if (fo) {
         const mine = fo.mover === student;
@@ -5118,6 +5128,68 @@ export const BOARD_COMPUTERS = {
         const key = `harmless-check:${hc.checker}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [hc.checker], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: !mine, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
+      // THE HARMLESS ATTACK: the move hits a piece it would win, and the piece
+      // steps to a safe square with nothing left loose (his "…b4 is not a
+      // threat: the knight just steps away").
+      const ha = harmlessAttack(fenBefore, san);
+      if (ha) {
+        const mine = ha.defender === student;
+        let moveSan = san;
+        try { moveSan = new Chess(fenBefore).move(san).san; } catch { /* keep */ }
+        const mark = (x: string, c: Color): string => (c === 'b' ? `…${x}` : x);
+        const NAMES: Record<string, string> = { n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
+        const text = renderHarmlessAttack({ mine, moveSan: mark(moveSan, ha.defender === 'w' ? 'b' : 'w'), target: ha.target,
+          targetPiece: NAMES[ha.targetType] ?? 'piece', steps: ha.steps.map((x) => mark(x, ha.defender)) });
+        const key = `harmless-attack:${ha.target}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [ha.attacker, ha.target, ...ha.steps.map((x) => x.match(/[a-h][1-8]/g)?.pop() ?? '').filter(Boolean)], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: !mine, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
+      // THE KICK THAT SETS UP A FORK: every safe retreat of the hit piece
+      // runs into a pawn or knight fork next move (his "after …c5 and a
+      // knight move, the pawn push wins a piece to a fork").
+      const kf = kickFork(fenBefore, san);
+      if (kf) {
+        const mine = kf.defender === student;
+        let moveSan = san;
+        try { moveSan = new Chess(fenBefore).move(san).san; } catch { /* keep */ }
+        const NAMES: Record<string, string> = { n: 'knight', b: 'bishop', r: 'rook', q: 'queen', p: 'pawn', k: 'king' };
+        const own = mine ? 'your' : 'their';
+        const hits = listAnd(kf.hits.map((h) => `${own} ${NAMES[h.piece] ?? 'piece'} on ${h.square}`));
+        const moverIsBlack = kf.defender === 'w';
+        const mark = (x: string, black: boolean): string => (black ? `…${x}` : x);
+        const text = renderKickFork({ mine, moveSan: mark(moveSan, moverIsBlack), target: kf.target, targetPiece: NAMES[kf.targetType] ?? 'piece',
+          step: mark(kf.step, !moverIsBlack), fork: mark(kf.fork, moverIsBlack), hits });
+        const key = `kick-fork:${kf.target}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [kf.attacker, kf.target, ...kf.hits.map((h) => h.square)], stakes: null,
+          seat: mine ? 'opponent' : 'student', namesStudentMove: !mine, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
+      // THE FORK SQUARE TAKEN AWAY: the move covers the square the other
+      // side's knight was heading for to fork (his "the point of …Nf4 is to
+      // protect g6").
+      const fd = forkDefused(fenBefore, san);
+      if (fd) {
+        const mine = fd.mover === student;
+        let moveSan = san;
+        try { moveSan = new Chess(fenBefore).move(san).san; } catch { /* keep */ }
+        const NAMES: Record<string, string> = { n: 'knight', b: 'bishop', r: 'rook', q: 'queen', p: 'pawn', k: 'king' };
+        const targets = listAnd(fd.targets.map((t) => `${NAMES[t.piece] ?? 'piece'} on ${t.square}`));
+        const text = renderForkDefused({ mine, moveSan: fd.mover === 'b' ? `…${moveSan}` : moveSan, square: fd.square, knight: fd.knight, targets });
+        const key = `fork-defused:${fd.square}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [fd.by, fd.square, fd.knight, ...fd.targets.map((t) => t.square)], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
+      // THE TWO ATTACKS WEIGHED (his "White's attacking capabilities are far
+      // greater than Black's"): the pieces at each king, and a move from it.
+      const sb = siegeBalance(fenAfter);
+      if (sb && (rawFiring() || (sb.theirs.length >= 3 && sb.theirs.length >= sb.against.length + 2))) {
+        const mine = sb.ahead === student;
+        const NAMES: Record<string, string> = { n: 'knight', b: 'bishop', r: 'rook', q: 'queen', p: 'pawn', k: 'king' };
+        const words = (ps: ReadonlyArray<{ square: string; piece: string }>): string[] => ps.map((x) => `the ${NAMES[x.piece] ?? 'piece'} on ${x.square}`);
+        const text = renderSiegeBalance({ mine, ahead: words(sb.theirs), against: words(sb.against) });
+        const key = `siege-balance:${sb.ahead}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: sb.theirs.map((x) => x.square), stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }));
       }
       for (const defender of ['w', 'b'] as const) {
         const atkCp = whiteCp === null ? null : defender === 'b' ? whiteCp : -whiteCp;
@@ -8024,7 +8096,7 @@ export const BOARD_COMPUTERS = {
       if (g) {
         const hitSq = g.guards.find((s) => g.hitBy[s]);
         const hit = hitSq ? { by: g.hitBy[hitSq] as string, byPiece: typeAt(g.hitBy[hitSq] as string) } : null;
-        moveFact('does', 'guard', 46, renderSquareGuards({ mine, piece: g.piece, to: g.to, guards: g.guards, units: g.guards.map(typeAt), hit, quieter: g.quieter, retreat: g.retreat }, subject, key), [...g.guards, ...(g.quieter ? [g.quieter.square] : [])], `guards:${g.to}`);
+        moveFact('does', 'guard', 46, renderSquareGuards({ mine, piece: g.piece, to: g.to, guards: g.guards, units: g.guards.map(typeAt), hit, quieter: g.quieter, retreat: g.retreat }, subject, key), [...g.guards, ...(g.quieter ? [g.quieter.square] : [])], g.quieter ? `quieter:${g.to}:${g.quieter.square}` : `guards:${g.to}`);
       }
       const t = sr.taken;
       if (t) moveFact('does', 'develop', 50, renderOwnSquareTaken({ mine, to: t.to, knight: t.knight, left: t.left }, subject), [t.knight, ...t.left], `taken:${t.to}`);
@@ -9673,7 +9745,12 @@ export const BOARD_COMPUTERS = {
         const attacker = defender === 'w' ? 'b' : 'w';
         const atkCp = studentCp === null ? null : attacker === student ? studentCp : -studentCp;
         const s = kingSiege(fen, defender);
-        if (!s || !siegeSpeaks(fen, s, atkCp)) continue;
+        // WHEN (danyaFiring): the massed attack the engine agrees with, or a
+        // broken cover outnumbered. Under the raw switch the fact is read on
+        // every board where the attacking force outnumbers the defence (r7
+        // OMpu #76, "White's attacking capabilities are far greater").
+        const raw = rawFiring();
+        if (!s || !(raw ? s.attackers.length >= 1 && s.attackers.length + s.coming.length > s.defenders.length : siegeSpeaks(fen, s, atkCp))) continue;
         const text = siegeLine(s, student, fen);
         const squares = siegeSquares(s);
         out.push(fact({ key: s.key, claims: [s.key, `king-attack:${s.king}`], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
@@ -9777,7 +9854,7 @@ export const BOARD_COMPUTERS = {
     read: (ctx, fact) => safe(() => {
       const r = coordinationGap(ctx.fen, ctx.lines, ctx.student);
       if (!r) return null;
-      const key = `coordination:${r.side}`;
+      const key = `coordination:${r.side}${r.alone ? ':alone' : ''}`;
       return fact({ key, claims: [key], text: r.text, proof: squaresProof(r.text, [...r.squares]) ?? NO_PROOF.description, squares: [...r.squares], stakes: null,
         seat: (r.side === ctx.student ? 'student' : 'opponent'), namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen });
     }),
@@ -9794,7 +9871,7 @@ export const BOARD_COMPUTERS = {
   endgameVerdict: {
     // "Nothing better than to repeat checks" / "no way to make progress" / "hunker down": the verdict on a board with nothing to force.
     read: (ctx, fact) => safe(() => {
-      const r = endgameVerdict(ctx.fen, ctx.lines, ctx.student);
+      const r = endgameVerdict(ctx.fen, ctx.lines, ctx.student, ctx.passLines ?? null);
       if (!r) return null;
       const key = r.draw ? `verdict:drawn:${r.draw}:${r.side}` : `verdict:${r.kind}:${r.side}`;
       return fact({ key, claims: [key], text: r.text, proof: squaresProof(r.text, [...r.squares]) ?? NO_PROOF.description, squares: [...r.squares], stakes: null,

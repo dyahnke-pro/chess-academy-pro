@@ -27,7 +27,7 @@ for f in glob.glob(f'{ROOT}/scripts/danya-gold/fires-*.json'):
 # 'full') and (3) the Review composer SAYS it on that board (proof spokenReview, David 2026-12-09:
 # "In the position the computer was made from, it needs to be 100% said"). A word-grader 'match' is never proof (it is fully right only 30-74% of the time).
 proof = {}
-for pp in [f'{ROOT}/audit-reports/danya-fires-proof.jsonl'] + sorted(glob.glob(f'{ROOT}/audit-reports/fires5-proof-*.jsonl')):
+for pp in [f'{ROOT}/audit-reports/danya-fires-proof.jsonl'] + sorted(glob.glob(f'{ROOT}/audit-reports/fires5-proof-*.jsonl')) + sorted(glob.glob(f'{ROOT}/audit-reports/fires6-proof-*.jsonl')):
   if os.path.exists(pp):
     for l in open(pp):
         try: x = json.loads(l); proof[x['id']] = x
@@ -91,7 +91,7 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
             inc(st); continue
         if k in LESSON:
             lab = labels.get(i)
-            if lab == 'remark': inc('remark')
+            if lab == 'remark': inc('set aside (remark)')
             elif lab and lab != 'none': inc('said')
             elif lab == 'none': inc('OPEN lesson'); opn.append(i)
             else: inc('OPEN lesson (unlabelled)'); opn.append(i)

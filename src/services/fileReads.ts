@@ -9,6 +9,10 @@
 //     the mover's rook stands behind it with nothing between, the other king
 //     within a file of it, and an enemy pawn on a neighbouring file ahead of
 //     it within two squares — the lever that opens the file toward the king.
+//   fileLocked  — his "…c4 closes the queenside and makes the rook look bad":
+//     a pawn move that stops right in front of an enemy pawn with an enemy rook
+//     behind it on its file (nothing between), leaving that pawn with no step and
+//     no capture — the rook's file is shut, and the other side chose it.
 import { Chess, type Color, type Square } from 'chess.js';
 import { asIfToMove, legalSeeGainFor } from './positionReadingService';
 
@@ -99,4 +103,43 @@ export function fileOpener(fenBefore: string, san: string): FileOpener | null {
     }
   }
   return null;
+}
+
+export interface FileLocked { mover: Color; pawn: Square; blocked: Square; rook: Square; file: string }
+
+export function fileLocked(fenBefore: string, san: string): FileLocked | null {
+  let before: Chess; let after: Chess; let mv: ReturnType<Chess['move']>;
+  try { before = new Chess(fenBefore); after = new Chess(fenBefore); mv = after.move(san); } catch { return null; }
+  if (mv.piece !== 'p' || mv.captured || mv.promotion) return null;
+  const side = mv.color;
+  const them: Color = side === 'w' ? 'b' : 'w';
+  const f = mv.to.charCodeAt(0) - 97; const r = Number(mv.to[1]);
+  // The enemy pawn the move now stands in front of.
+  const br = r + (side === 'w' ? 1 : -1);
+  if (br < 1 || br > 8) return null;
+  const blocked = sq(f, br);
+  const bp = after.get(blocked);
+  if (!bp || bp.type !== 'p' || bp.color !== them) return null;
+  // Its rook behind it on the file, nothing between.
+  const back = them === 'w' ? -1 : 1;
+  let rook: Square | null = null;
+  for (let rr = br + back; rr >= 1 && rr <= 8; rr += back) {
+    const p = after.get(sq(f, rr));
+    if (!p) continue;
+    if (p.type === 'r' && p.color === them) rook = sq(f, rr);
+    break;
+  }
+  if (!rook) return null;
+  // Locked: the pawn has no capture now; before, it still had one, or the
+  // square in front of it was free.
+  const caps = (c: Chess): boolean => [-1, 1].some((df) => {
+    const ff = f + df; const rr = br + (them === 'w' ? 1 : -1);
+    if (ff < 0 || ff > 7 || rr < 1 || rr > 8) return false;
+    const t = c.get(sq(ff, rr));
+    return !!t && t.color === side;
+  });
+  if (caps(after)) return null;
+  const aheadBefore = before.get(sq(f, br + (them === 'w' ? 1 : -1)));
+  if (aheadBefore && !caps(before)) return null;
+  return { mover: side, pawn: mv.to, blocked, rook, file: String.fromCharCode(97 + f) };
 }

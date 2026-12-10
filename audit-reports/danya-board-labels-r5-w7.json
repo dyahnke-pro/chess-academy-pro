@@ -1,0 +1,2378 @@
+[
+ {
+  "id": "Dj_hLEdDpAg#0",
+  "round": "r5",
+  "label": "openingEquivalence",
+  "why": "Names the Sicilian as the …c5 transposition on this board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#2",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence names the Accelerated Dragon or asks about it against Nf3."
+ },
+ {
+  "id": "Dj_hLEdDpAg#12",
+  "round": "r5",
+  "label": "partial:planIdeas",
+  "why": "Names the French transposition via move order, but as fine, not a warning."
+ },
+ {
+  "id": "Dj_hLEdDpAg#16",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Says the c8 bishop should come out before …e6 shuts it in."
+ },
+ {
+  "id": "Dj_hLEdDpAg#17",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Bishop out before …e6 is said; the improved-French framing is not."
+ },
+ {
+  "id": "Dj_hLEdDpAg#29",
+  "round": "r5",
+  "label": "none",
+  "why": "Nothing on the queen on c7 being less exposed."
+ },
+ {
+  "id": "Dj_hLEdDpAg#35",
+  "round": "r5",
+  "label": "none",
+  "why": "No 'great position' verdict; a sentence says only level."
+ },
+ {
+  "id": "Dj_hLEdDpAg#37",
+  "round": "r5",
+  "label": "none",
+  "why": "No French or French-like naming on the d4 board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#38",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "The tactical …cxd4 Nxd4 …Bxd1 option shows only inside a line."
+ },
+ {
+  "id": "Dj_hLEdDpAg#44",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says …cxd4 cannot win the d4 pawn: it is defended three times."
+ },
+ {
+  "id": "Dj_hLEdDpAg#48",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence dismisses the line as unnecessary."
+ },
+ {
+  "id": "Dj_hLEdDpAg#50",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "The …cxd4 line is said to end level, without his caution."
+ },
+ {
+  "id": "Dj_hLEdDpAg#51",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "…e6 appears only in plan lines, not as the plain choice over tactics."
+ },
+ {
+  "id": "Dj_hLEdDpAg#54",
+  "round": "r5",
+  "label": "planIdeas",
+  "why": "States the …Ne7 then …Nf5 route for the knight."
+ },
+ {
+  "id": "Dj_hLEdDpAg#55",
+  "round": "r5",
+  "label": "planIdeas",
+  "why": "States f5 as the knight's destination via …Ne7."
+ },
+ {
+  "id": "Dj_hLEdDpAg#58",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says Black stays a little better after …Nf5."
+ },
+ {
+  "id": "Dj_hLEdDpAg#62",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "The h3 Bh5 g4 Nxe3 answer is shown only as a played line."
+ },
+ {
+  "id": "Dj_hLEdDpAg#65",
+  "round": "r5",
+  "label": "partial:habitMoments",
+  "why": "Says several replies to h3 hold, not that no reaction is needed yet."
+ },
+ {
+  "id": "Dj_hLEdDpAg#66",
+  "round": "r5",
+  "label": "habitMoments",
+  "why": "Says …Bxf3 is worse than keeping the bishop with …Be7."
+ },
+ {
+  "id": "Dj_hLEdDpAg#67",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "…Bh5 retreat named without the keep-the-bishops point."
+ },
+ {
+  "id": "Dj_hLEdDpAg#71",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence matches his doubt about the idea's point."
+ },
+ {
+  "id": "Dj_hLEdDpAg#75",
+  "round": "r5",
+  "label": "none",
+  "why": "Nothing on d4 being well protected on the Rc1 board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#76",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says …Rc8 is playable and Black stays a little better."
+ },
+ {
+  "id": "Dj_hLEdDpAg#80",
+  "round": "r5",
+  "label": "none",
+  "why": "No typical plan for this structure is named."
+ },
+ {
+  "id": "Dj_hLEdDpAg#83",
+  "round": "r5",
+  "label": "partial:lineTactics",
+  "why": "…Ba3 hitting the c1 rook is said; winning the exchange is not."
+ },
+ {
+  "id": "Dj_hLEdDpAg#87",
+  "round": "r5",
+  "label": "partial:lineTactics",
+  "why": "Rook tied and hit by …Ba3, but no trapped-rook exchange win."
+ },
+ {
+  "id": "Dj_hLEdDpAg#88",
+  "round": "r5",
+  "label": "none",
+  "why": "No verdict on the idea being gimmicky."
+ },
+ {
+  "id": "Dj_hLEdDpAg#89",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "A line shows White winning back the pawn, not his doubt itself."
+ },
+ {
+  "id": "Dj_hLEdDpAg#97",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says a4 is the engine's choice, so the opening is justified here."
+ },
+ {
+  "id": "Dj_hLEdDpAg#98",
+  "round": "r5",
+  "label": "pawnBreak",
+  "why": "Says …bxa4 opens the b-file for Black's rooks."
+ },
+ {
+  "id": "Dj_hLEdDpAg#101",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence calls the a4 pawn weak."
+ },
+ {
+  "id": "Dj_hLEdDpAg#102",
+  "round": "r5",
+  "label": "planIdeas",
+  "why": "Says next comes …O-O to finish development."
+ },
+ {
+  "id": "Dj_hLEdDpAg#103",
+  "round": "r5",
+  "label": "partial:habitMoments",
+  "why": "…a5 flagged as autopilot; White's a5 not called harmless."
+ },
+ {
+  "id": "Dj_hLEdDpAg#104",
+  "round": "r5",
+  "label": "partial:habitMoments",
+  "why": "'Is it really a threat' is said about Nd2, not a5."
+ },
+ {
+  "id": "Dj_hLEdDpAg#106",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Says the general plan matters more than single moves here."
+ },
+ {
+  "id": "Dj_hLEdDpAg#108",
+  "round": "r5",
+  "label": "partial:choiceWeight",
+  "why": "…Nxe3 listed among good moves, not as the right moment."
+ },
+ {
+  "id": "Dj_hLEdDpAg#109",
+  "round": "r5",
+  "label": "choiceWeight",
+  "why": "Lists several equally good moves, so taking is not required."
+ },
+ {
+  "id": "Dj_hLEdDpAg#111",
+  "round": "r5",
+  "label": "partial:choiceWeight",
+  "why": "Rab8 is among good moves, but a line says …Nxe3 was better."
+ },
+ {
+  "id": "Dj_hLEdDpAg#112",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says Bf4 is White's best and Black stays clearly better."
+ },
+ {
+  "id": "Dj_hLEdDpAg#114",
+  "round": "r5",
+  "label": "partial:squareReads",
+  "why": "Shows White pieces tied to defence, not 'stretched thin'."
+ },
+ {
+  "id": "Dj_hLEdDpAg#115",
+  "round": "r5",
+  "label": "planIdeas",
+  "why": "Says four quiet moves are about as good, keep piling on pressure."
+ },
+ {
+  "id": "Dj_hLEdDpAg#120",
+  "round": "r5",
+  "label": "none",
+  "why": "App says White's next move needs care, the opposite."
+ },
+ {
+  "id": "Dj_hLEdDpAg#121",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "A line ends two pawns up, without calling it easy."
+ },
+ {
+  "id": "Dj_hLEdDpAg#124",
+  "round": "r5",
+  "label": "none",
+  "why": "No several-good-moves sentence on this board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#126",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "The concrete …Bb2 line is shown, not called the most concrete."
+ },
+ {
+  "id": "Dj_hLEdDpAg#129",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Says …Nxe3 wins nothing now, not that tension adds pressure."
+ },
+ {
+  "id": "Dj_hLEdDpAg#131",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says Black stays winning after Ra2."
+ },
+ {
+  "id": "Dj_hLEdDpAg#132",
+  "round": "r5",
+  "label": "moveJob",
+  "why": "Says …Bxc3 wins a pawn safely, with the win kept."
+ },
+ {
+  "id": "Dj_hLEdDpAg#134",
+  "round": "r5",
+  "label": "lineCut",
+  "why": "Says Ree2 cuts the queen off from the f3 knight."
+ },
+ {
+  "id": "Dj_hLEdDpAg#138",
+  "round": "r5",
+  "label": "partial:frozenTarget",
+  "why": "d4 called doomed, without gxf3 removing its defender."
+ },
+ {
+  "id": "Dj_hLEdDpAg#140",
+  "round": "r5",
+  "label": "none",
+  "why": "White's passivity is not said."
+ },
+ {
+  "id": "Dj_hLEdDpAg#142",
+  "round": "r5",
+  "label": "partial:frozenTarget",
+  "why": "Names d4 as the pawn to win, not that others are wrong."
+ },
+ {
+  "id": "Dj_hLEdDpAg#148",
+  "round": "r5",
+  "label": "partial:depthClauses",
+  "why": "Knight called the best piece; worst bishop not said."
+ },
+ {
+  "id": "Dj_hLEdDpAg#149",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says …Rb3 guards the loose c3 bishop."
+ },
+ {
+  "id": "Dj_hLEdDpAg#158",
+  "round": "r5",
+  "label": "none",
+  "why": "Instead it says to overprotect the knight."
+ },
+ {
+  "id": "Dj_hLEdDpAg#159",
+  "round": "r5",
+  "label": "none",
+  "why": "Instead it says to overprotect the knight."
+ },
+ {
+  "id": "Dj_hLEdDpAg#166",
+  "round": "r5",
+  "label": "purposeIdeas",
+  "why": "Says …Bxd4 makes two threats, including Nxf3+, that cannot both be met."
+ },
+ {
+  "id": "Dj_hLEdDpAg#167",
+  "round": "r5",
+  "label": "evalWords",
+  "why": "Says White is clearly lost whatever they play."
+ },
+ {
+  "id": "Dj_hLEdDpAg#168",
+  "round": "r5",
+  "label": "none",
+  "why": "No mate is mentioned; f4 is called harmless."
+ },
+ {
+  "id": "Dj_hLEdDpAg#170",
+  "round": "r5",
+  "label": "none",
+  "why": "No comment on mating patterns."
+ },
+ {
+  "id": "Dj_hLEdDpAg#171",
+  "round": "r5",
+  "label": "not-chess",
+  "why": "Comment on game quality, no board claim."
+ },
+ {
+  "id": "Dj_hLEdDpAg#178",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Says convert by trading rather than new risks."
+ },
+ {
+  "id": "Dj_hLEdDpAg#179",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Says trading is easier than taking new risks."
+ },
+ {
+  "id": "Dj_hLEdDpAg#186",
+  "round": "r5",
+  "label": "none",
+  "why": "No reference to reaching the same pattern."
+ },
+ {
+  "id": "Dj_hLEdDpAg#187",
+  "round": "r5",
+  "label": "habitMoments",
+  "why": "Says the asset is an extra queen."
+ },
+ {
+  "id": "Dj_hLEdDpAg#189",
+  "round": "r5",
+  "label": "partial:situationLesson",
+  "why": "Trading to convert is said; many ways to win is not."
+ },
+ {
+  "id": "Dj_hLEdDpAg#190",
+  "round": "r5",
+  "label": "partial:moveJob",
+  "why": "…g5 guarding the knight is said; luft against back-rank mate is not."
+ },
+ {
+  "id": "Dj_hLEdDpAg#192",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Says convert by trading rather than taking risks."
+ },
+ {
+  "id": "Dj_hLEdDpAg#193",
+  "round": "r5",
+  "label": "engineJudgements",
+  "why": "Says the position is winning and White has nothing."
+ },
+ {
+  "id": "Dj_hLEdDpAg#198",
+  "round": "r5",
+  "label": "not-chess",
+  "why": "Performance rating figure."
+ },
+ {
+  "id": "Dj_hLEdDpAg#201",
+  "round": "r5",
+  "label": "none",
+  "why": "No Elephant name on this board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#202",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says Nc3 keeps White a little better."
+ },
+ {
+  "id": "Dj_hLEdDpAg#204",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Idea is about the Elephant line d5 push; pair is a later R8b2 board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#206",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "The queen trade on d1 happened before the Bg4 board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#208",
+  "round": "r5",
+  "label": "partial:habitMoments",
+  "why": "Says the game is balanced, not that the pawn buys compensation."
+ },
+ {
+  "id": "Dj_hLEdDpAg#210",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Winning back e5 shown in lines, with mixed verdicts."
+ },
+ {
+  "id": "Dj_hLEdDpAg#216",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says Qe2 keeps White a little better."
+ },
+ {
+  "id": "Dj_hLEdDpAg#219",
+  "round": "r5",
+  "label": "partial:moveOrder",
+  "why": "Says …d5 makes …Bg4 possible, not outside the chain."
+ },
+ {
+  "id": "Dj_hLEdDpAg#226",
+  "round": "r5",
+  "label": "none",
+  "why": "No known variation is named."
+ },
+ {
+  "id": "Dj_hLEdDpAg#229",
+  "round": "r5",
+  "label": "none",
+  "why": "Material and piece activity are not weighed on this board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#230",
+  "round": "r5",
+  "label": "none",
+  "why": "No double-edged verdict; …b6 called a waiting move."
+ },
+ {
+  "id": "Dj_hLEdDpAg#240",
+  "round": "r5",
+  "label": "none",
+  "why": "Says Black is only a little better, not White in big trouble."
+ },
+ {
+  "id": "Dj_hLEdDpAg#242",
+  "round": "r5",
+  "label": "none",
+  "why": "No rook escape squares against a dark bishop."
+ },
+ {
+  "id": "Dj_hLEdDpAg#243",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Rook-trap exchange idea fits the …Ba3 position, not this c2 board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#254",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence on e4 being messy."
+ },
+ {
+  "id": "Dj_hLEdDpAg#257",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says Black stays clearly better after …Bg6."
+ },
+ {
+  "id": "Dj_hLEdDpAg#261",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "…dxc4 appears only in a line; the open file is not said."
+ },
+ {
+  "id": "Dj_hLEdDpAg#266",
+  "round": "r5",
+  "label": "none",
+  "why": "Black's queenside dominance is not said; kept lines say their queenside is under fire."
+ },
+ {
+  "id": "Dj_hLEdDpAg#267",
+  "round": "r5",
+  "label": "none",
+  "why": "Winning a pawn, wrecking the kingside and doubling rooks is not said."
+ },
+ {
+  "id": "Dj_hLEdDpAg#269",
+  "round": "r5",
+  "label": "purposeIdeas",
+  "why": "Ba3 makes two threats one move cannot meet, so material falls; ruined kingside unstated."
+ },
+ {
+  "id": "Dj_hLEdDpAg#274",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Pair board has Black mating with Qg2+; his verdict fits an earlier board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#276",
+  "round": "r5",
+  "label": "none",
+  "why": "The g7 mate threat met by a rook defence is not said."
+ },
+ {
+  "id": "Dj_hLEdDpAg#277",
+  "round": "r5",
+  "label": "partial:boardJudgements",
+  "why": "Mate in eight is named, but not the sacrifice or the Arabian mate."
+ },
+ {
+  "id": "Dj_hLEdDpAg#278",
+  "round": "r5",
+  "label": "none",
+  "why": "The h8 square difference is not mentioned."
+ },
+ {
+  "id": "Dj_hLEdDpAg#282",
+  "round": "r5",
+  "label": "none",
+  "why": "Winning the queen making the rest simple is not said on this board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#283",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence names the rook covering h1 in the mate."
+ },
+ {
+  "id": "Dj_hLEdDpAg#284",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "The e5 push freeing the bishop belongs to the opening, not this endgame board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#289",
+  "round": "r5",
+  "label": "none",
+  "why": "Weak d4 and no place to castle after giving up the bishop are not said."
+ },
+ {
+  "id": "Dj_hLEdDpAg#294",
+  "round": "r5",
+  "label": "none",
+  "why": "The cramped rook behind the d1 queen is not said."
+ },
+ {
+  "id": "Dj_hLEdDpAg#297",
+  "round": "r5",
+  "label": "partial:preparedOrder",
+  "why": "Bishop stands outside the pawn chain, but another line says it does nothing."
+ },
+ {
+  "id": "Dj_hLEdDpAg#300",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence says d4 might also be good."
+ },
+ {
+  "id": "Dj_hLEdDpAg#305",
+  "round": "r5",
+  "label": "none",
+  "why": "The rook on b3 shutting in the bishop is not said."
+ },
+ {
+  "id": "Dj_hLEdDpAg#308",
+  "round": "r5",
+  "label": "none",
+  "why": "Keeping queens on to speed up pressure is not said."
+ },
+ {
+  "id": "Dj_hLEdDpAg#310",
+  "round": "r5",
+  "label": "partial:planIdeas",
+  "why": "The b-file rook plan is given, but not as chosen over the capture."
+ },
+ {
+  "id": "Dj_hLEdDpAg#311",
+  "round": "r5",
+  "label": "none",
+  "why": "The c4 pawn denying b3 and d3 is not said."
+ },
+ {
+  "id": "Dj_hLEdDpAg#312",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "The c5/d3 pawn idea is about the opening structure, not the Qxa4 board."
+ },
+ {
+  "id": "Dj_hLEdDpAg#315",
+  "round": "r5",
+  "label": "none",
+  "why": "No dislike of the structure; app calls h3 fine and level."
+ },
+ {
+  "id": "Dj_hLEdDpAg#318",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Structure verdict belongs to the opening; the pair board is a won endgame."
+ },
+ {
+  "id": "Dj_hLEdDpAg#324",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Queenside majority plan appears only inside a played-out line."
+ },
+ {
+  "id": "HvrXmUORIcQ#2",
+  "round": "r5",
+  "label": "none",
+  "why": "Bongcloud is never named; only King's Pawn Game."
+ },
+ {
+  "id": "HvrXmUORIcQ#7",
+  "round": "r5",
+  "label": "evalWords",
+  "why": "Ke7 called a mild inaccuracy, matching 'not that bad'."
+ },
+ {
+  "id": "HvrXmUORIcQ#8",
+  "round": "r5",
+  "label": "habitMoments",
+  "why": "QGD described as positional and solid, won slowly."
+ },
+ {
+  "id": "HvrXmUORIcQ#9",
+  "round": "r5",
+  "label": "boardJudgements",
+  "why": "Says Ke7 gives up castling for good."
+ },
+ {
+  "id": "HvrXmUORIcQ#10",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Ke8 appears in lines, without the 'eventually, not now' point."
+ },
+ {
+  "id": "HvrXmUORIcQ#13",
+  "round": "r5",
+  "label": "depthClauses",
+  "why": "Says the king belongs on e8."
+ },
+ {
+  "id": "HvrXmUORIcQ#15",
+  "round": "r5",
+  "label": "partial:moveOrder",
+  "why": "b3 is named but Ba3 stopping Kf8 is not; lines point to Bb2."
+ },
+ {
+  "id": "HvrXmUORIcQ#24",
+  "round": "r5",
+  "label": "partial:planSteps",
+  "why": "Kf8 is listed next, but not as manual castling."
+ },
+ {
+  "id": "HvrXmUORIcQ#25",
+  "round": "r5",
+  "label": "partial:depthClauses",
+  "why": "King to f8 is named without the safety point."
+ },
+ {
+  "id": "HvrXmUORIcQ#26",
+  "round": "r5",
+  "label": "buildReviewMoveTeachingFact",
+  "why": "Kg8 named, freeing f8 for the rook, finishing the walk."
+ },
+ {
+  "id": "HvrXmUORIcQ#27",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Finishing development first, with c5 against the centre, is said."
+ },
+ {
+  "id": "HvrXmUORIcQ#29",
+  "round": "r5",
+  "label": "none",
+  "why": "Positional domination if Black does nothing is not said; app says don't panic."
+ },
+ {
+  "id": "HvrXmUORIcQ#31",
+  "round": "r5",
+  "label": "pawnBreak",
+  "why": "c5 named as the pawn break against d4."
+ },
+ {
+  "id": "HvrXmUORIcQ#33",
+  "round": "r5",
+  "label": "partial:moveOrder",
+  "why": "Timing against h5 is hinted; no 'no time to waste' verdict."
+ },
+ {
+  "id": "HvrXmUORIcQ#35",
+  "round": "r5",
+  "label": "habitMoments",
+  "why": "h5 called not a mating attack; engine still has Black better."
+ },
+ {
+  "id": "HvrXmUORIcQ#41",
+  "round": "r5",
+  "label": "partial:pawnBreak",
+  "why": "exd4 opens the centre, but no verdict that opening it is good."
+ },
+ {
+  "id": "HvrXmUORIcQ#42",
+  "round": "r5",
+  "label": "pictureLedger",
+  "why": "Names the isolated pawn on d4."
+ },
+ {
+  "id": "HvrXmUORIcQ#43",
+  "round": "r5",
+  "label": "partial:newTiedDefender",
+  "why": "Pressure on d4 is said, not that it is the best option."
+ },
+ {
+  "id": "HvrXmUORIcQ#47",
+  "round": "r5",
+  "label": "none",
+  "why": "Bishop c4 tied to d4 is not said."
+ },
+ {
+  "id": "HvrXmUORIcQ#50",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Hitting the e5 knight appears only in lines, no 'get rid of it' point."
+ },
+ {
+  "id": "HvrXmUORIcQ#55",
+  "round": "r5",
+  "label": "habitMoments",
+  "why": "Says b6 leaves the c6 knight to be taken, costing four pawns."
+ },
+ {
+  "id": "HvrXmUORIcQ#63",
+  "round": "r5",
+  "label": "moveJob",
+  "why": "Nb4 attacks the queen on d3, as he says."
+ },
+ {
+  "id": "HvrXmUORIcQ#67",
+  "round": "r5",
+  "label": "not-chess",
+  "why": "Comment about the opponent's strength."
+ },
+ {
+  "id": "HvrXmUORIcQ#69",
+  "round": "r5",
+  "label": "not-chess",
+  "why": "Comment on the opponent's state of mind."
+ },
+ {
+  "id": "HvrXmUORIcQ#70",
+  "round": "r5",
+  "label": "partial:pictureLedger",
+  "why": "b5 named as weak, but not that the knight must leave first."
+ },
+ {
+  "id": "HvrXmUORIcQ#85",
+  "round": "r5",
+  "label": "computeMoveFundamentals",
+  "why": "b5 kicks the bishop off c4, gaining time."
+ },
+ {
+  "id": "HvrXmUORIcQ#89",
+  "round": "r5",
+  "label": "none",
+  "why": "The isolated d4 pawn is not named on this board."
+ },
+ {
+  "id": "HvrXmUORIcQ#90",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Knight to d5 appears in lines, never as a blockade square."
+ },
+ {
+  "id": "HvrXmUORIcQ#97",
+  "round": "r5",
+  "label": "partial:computeMoveFundamentals",
+  "why": "Rbc8 takes the c-file, but no comparison with Rc8."
+ },
+ {
+  "id": "HvrXmUORIcQ#101",
+  "round": "r5",
+  "label": "none",
+  "why": "App says Black is better and Qg4 is a blunder."
+ },
+ {
+  "id": "HvrXmUORIcQ#103",
+  "round": "r5",
+  "label": "partial:lineTactics",
+  "why": "Nf6 with tempo is named; the tempting move is not explained."
+ },
+ {
+  "id": "HvrXmUORIcQ#107",
+  "round": "r5",
+  "label": "partial:habitMoments",
+  "why": "Qxd5 rated best, but the battery point is absent."
+ },
+ {
+  "id": "HvrXmUORIcQ#111",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Queen recapture keeps the structure intact; also a safe grab."
+ },
+ {
+  "id": "HvrXmUORIcQ#117",
+  "round": "r5",
+  "label": "partial:evalWords",
+  "why": "Rh3 called a mistake, but not that it is no worry."
+ },
+ {
+  "id": "HvrXmUORIcQ#122",
+  "round": "r5",
+  "label": "none",
+  "why": "Overloaded queen guarding g2 and e2 is not said."
+ },
+ {
+  "id": "HvrXmUORIcQ#134",
+  "round": "r5",
+  "label": "partial:threatPurpose",
+  "why": "Queen trade named, not the knight recapturing on d5."
+ },
+ {
+  "id": "HvrXmUORIcQ#137",
+  "round": "r5",
+  "label": "partial:buildDeliberation",
+  "why": "Winning a knight appears in a line; being a piece up now is not said."
+ },
+ {
+  "id": "HvrXmUORIcQ#138",
+  "round": "r5",
+  "label": "none",
+  "why": "Rook check giving up a rook is not said."
+ },
+ {
+  "id": "HvrXmUORIcQ#139",
+  "round": "r5",
+  "label": "evalWords",
+  "why": "Says their position is dire and clearly lost."
+ },
+ {
+  "id": "HvrXmUORIcQ#143",
+  "round": "r5",
+  "label": "habitMoments",
+  "why": "Nxg4 costs more than Rxg2+: a better move than taking the queen."
+ },
+ {
+  "id": "HvrXmUORIcQ#155",
+  "round": "r5",
+  "label": "none",
+  "why": "Being down tempi but fine is not said; app says Black is winning."
+ },
+ {
+  "id": "HvrXmUORIcQ#156",
+  "round": "r5",
+  "label": "none",
+  "why": "Be3 passive and Qd3 nice for White are not said."
+ },
+ {
+  "id": "HvrXmUORIcQ#157",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says Black stays winning, so White is worse."
+ },
+ {
+  "id": "HvrXmUORIcQ#161",
+  "round": "r5",
+  "label": "partial:standingColour",
+  "why": "App says White is pleasant; his question gets no verdict of its own."
+ },
+ {
+  "id": "HvrXmUORIcQ#164",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Ba3 appears only in a development line, not stopping Kf8."
+ },
+ {
+  "id": "HvrXmUORIcQ#169",
+  "round": "r5",
+  "label": "not-chess",
+  "why": "Comment on the game, not a chess claim."
+ },
+ {
+  "id": "INCkZzSMk98#0",
+  "round": "r5",
+  "label": "none",
+  "why": "Scandinavian is not named on the opening board."
+ },
+ {
+  "id": "INCkZzSMk98#1",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Pair board is the starting position; the tactic is on a later board."
+ },
+ {
+  "id": "INCkZzSMk98#5",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Bb5+ reputation belongs to the board before Bd7."
+ },
+ {
+  "id": "INCkZzSMk98#7",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "The developing check is Bb5+, on the board before Bd7."
+ },
+ {
+  "id": "INCkZzSMk98#9",
+  "round": "r5",
+  "label": "partial:evalWords",
+  "why": "e6 called a mild inaccuracy, not really bad."
+ },
+ {
+  "id": "INCkZzSMk98#11",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Says White is a pawn up and the gambit's compensation runs out."
+ },
+ {
+  "id": "INCkZzSMk98#12",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Gives a development plan: finish development first."
+ },
+ {
+  "id": "INCkZzSMk98#17",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "The strange ...e6 is on an earlier board than d4."
+ },
+ {
+  "id": "INCkZzSMk98#20",
+  "round": "r5",
+  "label": "planIdeas",
+  "why": "Next comes development: O-O, after the knight."
+ },
+ {
+  "id": "INCkZzSMk98#21",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Says White has a pawn more."
+ },
+ {
+  "id": "INCkZzSMk98#31",
+  "round": "r5",
+  "label": "none",
+  "why": "Waiting on Black's move is not said."
+ },
+ {
+  "id": "INCkZzSMk98#34",
+  "round": "r5",
+  "label": "partial:situationLesson",
+  "why": "Queens facing on the d-file named, not the recapture point."
+ },
+ {
+  "id": "INCkZzSMk98#35",
+  "round": "r5",
+  "label": "none",
+  "why": "Nothing marks this moment as important."
+ },
+ {
+  "id": "INCkZzSMk98#38",
+  "round": "r5",
+  "label": "evalWords",
+  "why": "Nbd2 called a sound practical choice."
+ },
+ {
+  "id": "INCkZzSMk98#41",
+  "round": "r5",
+  "label": "tradeJudgement",
+  "why": "Bxf6 hands them the bishop pair."
+ },
+ {
+  "id": "INCkZzSMk98#44",
+  "round": "r5",
+  "label": "partial:buildReviewMoveTeachingFact",
+  "why": "Qd7 note says the recapture opens the g-file toward White's king; no verdict that the structure favours Black, evalWords says the opposite."
+ },
+ {
+  "id": "INCkZzSMk98#49",
+  "round": "r5",
+  "label": "partial:computeMoveFundamentals",
+  "why": "Only the rook's open-file post is praised; no overall verdict that Black's pieces stand well."
+ },
+ {
+  "id": "INCkZzSMk98#50",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Improvement plans appear only as best-line plan sequences; no plain 'keep improving' point."
+ },
+ {
+  "id": "INCkZzSMk98#53",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence raises a doubtful White tactic to calculate here."
+ },
+ {
+  "id": "INCkZzSMk98#56",
+  "round": "r5",
+  "label": "none",
+  "why": "No winning idea for White is offered; lines only keep White clearly better."
+ },
+ {
+  "id": "INCkZzSMk98#59",
+  "round": "r5",
+  "label": "none",
+  "why": "App calls ...Rxf6 clearly the best move, the opposite of his verdict."
+ },
+ {
+  "id": "INCkZzSMk98#61",
+  "round": "r5",
+  "label": "partial:situationLesson",
+  "why": "Pawn-up status said; kingside danger only hinted via their plan lines, no verdict."
+ },
+ {
+  "id": "INCkZzSMk98#65",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "The blunder allowing ...xg4 was an earlier White move, not Bg2."
+ },
+ {
+  "id": "INCkZzSMk98#66",
+  "round": "r5",
+  "label": "choiceWeight",
+  "why": "Says Rg6 wins clearly for them; practicalChance also tells White it is worse."
+ },
+ {
+  "id": "INCkZzSMk98#68",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Queen already on g4; the missed ...Qg4 check belongs to an earlier board."
+ },
+ {
+  "id": "INCkZzSMk98#69",
+  "round": "r5",
+  "label": "practicalChance",
+  "why": "Tells White it is worse and must set problems to get back in."
+ },
+ {
+  "id": "INCkZzSMk98#70",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence passes his scornful verdict; app only explains ...Rg6 as the strong mating idea."
+ },
+ {
+  "id": "INCkZzSMk98#72",
+  "round": "r5",
+  "label": "partial:readCriticalMoment",
+  "why": "Says only Qf3 holds and it is dangerous, but never calls White lost."
+ },
+ {
+  "id": "INCkZzSMk98#73",
+  "round": "r5",
+  "label": "none",
+  "why": "Nothing says White was winning before a bad move."
+ },
+ {
+  "id": "INCkZzSMk98#74",
+  "round": "r5",
+  "label": "habitsOf",
+  "why": "Habit line condemns pushing the pawns in front of his own king, leaving holes."
+ },
+ {
+  "id": "INCkZzSMk98#75",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Missing ...Rg6 belongs to the board before ...Rg6 was played, not Qf3."
+ },
+ {
+  "id": "INCkZzSMk98#76",
+  "round": "r5",
+  "label": "partial:readCriticalMoment",
+  "why": "Danger and only-move said for White; no 'lost but the win is hard' verdict."
+ },
+ {
+  "id": "INCkZzSMk98#78",
+  "round": "r5",
+  "label": "readCriticalMoment",
+  "why": "Says only Qe2 holds on this board."
+ },
+ {
+  "id": "INCkZzSMk98#79",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Full dump has 'They are a pawn up, six pawns against five' on this board."
+ },
+ {
+  "id": "INCkZzSMk98#80",
+  "round": "r5",
+  "label": "partial:readCriticalMoment",
+  "why": "King danger and only-move said; no 'nothing forced' verdict."
+ },
+ {
+  "id": "INCkZzSMk98#81",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "White knight reaching f3 to defend appears only inside played-out lines."
+ },
+ {
+  "id": "INCkZzSMk98#83",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence about a Black mate or its absence."
+ },
+ {
+  "id": "INCkZzSMk98#84",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence says only queen and king moves are safe."
+ },
+ {
+  "id": "INCkZzSMk98#89",
+  "round": "r5",
+  "label": "planIdeas",
+  "why": "Says ...Ne7 heading to f5 is as good as the engine's ...Rg6."
+ },
+ {
+  "id": "INCkZzSMk98#91",
+  "round": "r5",
+  "label": "depthClauses",
+  "why": "Nxd6 praised as the move to play past the scary ...Rxg2+ reply; evalWords calls it clearly best."
+ },
+ {
+  "id": "INCkZzSMk98#92",
+  "round": "r5",
+  "label": "partial:habitMoments",
+  "why": "Black's ...Rxg2+ is named as a sound reply, but never as a great move."
+ },
+ {
+  "id": "INCkZzSMk98#93",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "States ...Rxg2+ Kxg2 recapture leaves White still a piece up."
+ },
+ {
+  "id": "INCkZzSMk98#99",
+  "round": "r5",
+  "label": "partial:habitMoments",
+  "why": "X-ray on the loose d5 knight when the e4 knight steps off is named; no Black move or check said."
+ },
+ {
+  "id": "INCkZzSMk98#100",
+  "round": "r5",
+  "label": "partial:evalWords",
+  "why": "Calls Black's position dire and clearly worse, short of saying the game is over."
+ },
+ {
+  "id": "INCkZzSMk98#103",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Says offering the queens on g3 is a weapon since the lead counts more without queens."
+ },
+ {
+  "id": "INCkZzSMk98#105",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Says the material lead counts for more once the queens are gone."
+ },
+ {
+  "id": "INCkZzSMk98#106",
+  "round": "r5",
+  "label": "partial:situationLesson",
+  "why": "Piece-up status said; no 'no compensation' or narrow escape point."
+ },
+ {
+  "id": "INCkZzSMk98#107",
+  "round": "r5",
+  "label": "partial:planIdeas",
+  "why": "Says White is better/winning, but not that Black's attack has fizzled."
+ },
+ {
+  "id": "INCkZzSMk98#108",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence names a tactic that was planned and then avoided."
+ },
+ {
+  "id": "INCkZzSMk98#110",
+  "round": "r5",
+  "label": "partial:situationLesson",
+  "why": "Mentions the extra piece can join the attack, but no go-for-the-kill plan."
+ },
+ {
+  "id": "INCkZzSMk98#114",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Says the g-file pin by the g6 rook costs only a tempo, a piece can block on g3."
+ },
+ {
+  "id": "INCkZzSMk98#120",
+  "round": "r5",
+  "label": "habitMoments",
+  "why": "Says ...Qd2 hits f2 and Qg3 holds it."
+ },
+ {
+  "id": "INCkZzSMk98#123",
+  "round": "r5",
+  "label": "choiceWeight",
+  "why": "Says several moves (a4, Rae1, Rab1, Qg3) all keep White clearly better."
+ },
+ {
+  "id": "INCkZzSMk98#132",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Weak king: look for tactics first, starting with the captures."
+ },
+ {
+  "id": "INCkZzSMk98#139",
+  "round": "r5",
+  "label": "pictureCounterplay",
+  "why": "Says their ...Qe4 mating idea exists and Rg3 stops it, a prophylactic point."
+ },
+ {
+  "id": "INCkZzSMk98#144",
+  "round": "r5",
+  "label": "partial:defenderTradeMade",
+  "why": "Says the trade lets the passed d-pawn run; the c-pawn conversion plan is not said."
+ },
+ {
+  "id": "INCkZzSMk98#149",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Breaking the blockade concerns the board after ...Qc7, not the c6 board."
+ },
+ {
+  "id": "INCkZzSMk98#150",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Moving the queen off the c-file concerns the board after ...Qc7, not the c6 board."
+ },
+ {
+  "id": "INCkZzSMk98#151",
+  "round": "r5",
+  "label": "partial:habitMoments",
+  "why": "One method (x-ray on the c7 queen once the pawn moves) is named; two methods not laid out."
+ },
+ {
+  "id": "INCkZzSMk98#156",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Queen offer on g3 is a weapon because the passer is far harder to stop without queens."
+ },
+ {
+  "id": "INCkZzSMk98#157",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Bishop on light squares (Bb7/Bh3) appears only inside played-out lines."
+ },
+ {
+  "id": "INCkZzSMk98#158",
+  "round": "r5",
+  "label": "habitMoments",
+  "why": "Lists Bh3 among the moves that keep the win."
+ },
+ {
+  "id": "INCkZzSMk98#159",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Bh3 hitting the c8 rook appears only inside a best-line sequence."
+ },
+ {
+  "id": "INCkZzSMk98#165",
+  "round": "r5",
+  "label": "standingColour",
+  "why": "Says White is totally crushing here."
+ },
+ {
+  "id": "INCkZzSMk98#166",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says ...f5 is their best and White stays winning."
+ },
+ {
+  "id": "INCkZzSMk98#171",
+  "round": "r5",
+  "label": "evalWords",
+  "why": "Says their position is dire and clearly lost."
+ },
+ {
+  "id": "INCkZzSMk98#172",
+  "round": "r5",
+  "label": "pinPressureConcept",
+  "why": "Names the key idea: rook and king on one diagonal, look for the pin."
+ },
+ {
+  "id": "INCkZzSMk98#173",
+  "round": "r5",
+  "label": "pinPressureConcept",
+  "why": "Says the f5 rook and h7 king stand on one diagonal, a pin waiting."
+ },
+ {
+  "id": "INCkZzSMk98#174",
+  "round": "r5",
+  "label": "habitMoments",
+  "why": "Names Qd3 hitting the undefended f5 rook."
+ },
+ {
+  "id": "INCkZzSMk98#177",
+  "round": "r5",
+  "label": "planIdeas",
+  "why": "Says Rf8 is as good as the engine's Rc6+, two winning ways."
+ },
+ {
+  "id": "INCkZzSMk98#179",
+  "round": "r5",
+  "label": "standingColour",
+  "why": "Says the attack is crushing and the game as good as over."
+ },
+ {
+  "id": "INCkZzSMk98#183",
+  "round": "r5",
+  "label": "openingAnnouncementForGame",
+  "why": "Names the Modern Variation of the Scandinavian Defense."
+ },
+ {
+  "id": "INCkZzSMk98#185",
+  "round": "r5",
+  "label": "none",
+  "why": "App calls the position about level; no several-ways-to-an-edge point."
+ },
+ {
+  "id": "INCkZzSMk98#188",
+  "round": "r5",
+  "label": "partial:situationLesson",
+  "why": "Gambit and development-lag notes hint at it; no verdict that White's position is poor."
+ },
+ {
+  "id": "INCkZzSMk98#189",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Says d4 is attacked twice, guarded once, a clear target."
+ },
+ {
+  "id": "INCkZzSMk98#200",
+  "round": "r5",
+  "label": "squareReads",
+  "why": "Says the d7 bishop takes d7 from the b8 knight, leaving it only a6 and c6."
+ },
+ {
+  "id": "INCkZzSMk98#205",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Says White stays a little better; central control not given as the reason."
+ },
+ {
+  "id": "INCkZzSMk98#216",
+  "round": "r5",
+  "label": "partial:situationLesson",
+  "why": "Says the gambit's compensation fades and White is a pawn up, but not that it is insufficient now."
+ },
+ {
+  "id": "INCkZzSMk98#224",
+  "round": "r5",
+  "label": "partial:planIdeas",
+  "why": "Says White is better; nothing calls the line unnecessary."
+ },
+ {
+  "id": "INCkZzSMk98#226",
+  "round": "r5",
+  "label": "moveOrder",
+  "why": "Says c3 first because Bg5 at once runs into ...h6 with tempo."
+ },
+ {
+  "id": "INCkZzSMk98#239",
+  "round": "r5",
+  "label": "partial:situationLesson",
+  "why": "f5 pawn named as attacked twice by Nh4 and Qf3; the knight-on-f5 plan only in lines."
+ },
+ {
+  "id": "INCkZzSMk98#250",
+  "round": "r5",
+  "label": "none",
+  "why": "Nothing about Bd3 followed by a Qh5 threat."
+ },
+ {
+  "id": "INCkZzSMk98#252",
+  "round": "r5",
+  "label": "none",
+  "why": "App calls the position about level, not terrible for Black."
+ },
+ {
+  "id": "INCkZzSMk98#254",
+  "round": "r5",
+  "label": "partial:situationLesson",
+  "why": "f5 named only as one square for the c8 bishop, not as the key square."
+ },
+ {
+  "id": "INCkZzSMk98#266",
+  "round": "r5",
+  "label": "answeringMove",
+  "why": "Says only Re2 saves the d2 knight; every other answer loses it."
+ },
+ {
+  "id": "INCkZzSMk98#270",
+  "round": "r5",
+  "label": "none",
+  "why": "App calls the game about level; material on this board is in fact equal."
+ },
+ {
+  "id": "INCkZzSMk98#276",
+  "round": "r5",
+  "label": "partial:choiceWeight",
+  "why": "Only ...Rg6 wins clearly, hinting difficulty; the later blunder is another board."
+ },
+ {
+  "id": "INCkZzSMk98#280",
+  "round": "r5",
+  "label": "partial:habitMoments",
+  "why": "Names ...Rxg2+ as two pawns stronger, but no verdict on a forced win."
+ },
+ {
+  "id": "INCkZzSMk98#281",
+  "round": "r5",
+  "label": "none",
+  "why": "App stresses danger and an only move, not that White is better off."
+ },
+ {
+  "id": "INCkZzSMk98#286",
+  "round": "r5",
+  "label": "partial:habitMoments",
+  "why": "Says the plain Re5 is enough when winning; the trade itself appears only in a line."
+ },
+ {
+  "id": "INCkZzSMk98#291",
+  "round": "r5",
+  "label": "partial:engineJudgements",
+  "why": "Says the engine finds no mate for them; the specific checks and king escape are not shown."
+ },
+ {
+  "id": "INCkZzSMk98#292",
+  "round": "r5",
+  "label": "partial:pictureLedger",
+  "why": "Winning verdict and d4 passer named; no warning about their pawn and king proximity."
+ },
+ {
+  "id": "INCkZzSMk98#293",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Says a piece interposing on g3 breaks the g-file pin."
+ },
+ {
+  "id": "INCkZzSMk98#295",
+  "round": "r5",
+  "label": "whyNotMove",
+  "why": "Says Qg3 fails to ...Rxg3 fxg3, losing the queen for a rook."
+ },
+ {
+  "id": "INCkZzSMk98#297",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Says White stays clearly better after ...Qxc4; no point about the remaining passer."
+ },
+ {
+  "id": "INCkZzSMk98#300",
+  "round": "r5",
+  "label": "threatPurpose",
+  "why": "Says Qc3's real point is trading queens into a won ending."
+ },
+ {
+  "id": "INCkZzSMk98#303",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Pushing c6-c7 and covering c8 appears only inside best-line sequences."
+ },
+ {
+  "id": "INCkZzSMk98#308",
+  "round": "r5",
+  "label": "partial:situationLesson",
+  "why": "Pawn-up and pleasant-position verdicts said; central control not given."
+ },
+ {
+  "id": "J4WzTSR3hmo#2",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Development moves appear only in best-line plans, not as the stated accent."
+ },
+ {
+  "id": "J4WzTSR3hmo#3",
+  "round": "r5",
+  "label": "partial:openingEquivalence",
+  "why": "Franco-Nimzowitsch name appears only on the next board (after ...d6), not here."
+ },
+ {
+  "id": "J4WzTSR3hmo#11",
+  "round": "r5",
+  "label": "partial:situationLesson",
+  "why": "Says develop calmly with no hurry, close to but not 'as simply as possible'."
+ },
+ {
+  "id": "J4WzTSR3hmo#20",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "White has already castled on this board; castling belonged to the earlier move."
+ },
+ {
+  "id": "J4WzTSR3hmo#21",
+  "round": "r5",
+  "label": "planIdeas",
+  "why": "Their c8 and f8 bishops are home: strike before they finish developing."
+ },
+ {
+  "id": "J4WzTSR3hmo#28",
+  "round": "r5",
+  "label": "planIdeas",
+  "why": "Plan puts Qe2 facing their king down the e-file for when it opens."
+ },
+ {
+  "id": "J4WzTSR3hmo#32",
+  "round": "r5",
+  "label": "partial:evalWords",
+  "why": "Calls exd5 clearly best; no 'big step toward winning' verdict."
+ },
+ {
+  "id": "J4WzTSR3hmo#33",
+  "round": "r5",
+  "label": "partial:enemyKingStuckInCenter",
+  "why": "Says their king is stuck in the centre on an open file, not the plan to keep it there."
+ },
+ {
+  "id": "J4WzTSR3hmo#54",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Black castling appears only inside a played-out plan line, not as the downside of the grab."
+ },
+ {
+  "id": "J4WzTSR3hmo#55",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Says with a piece more, convert by trading pieces."
+ },
+ {
+  "id": "J4WzTSR3hmo#58",
+  "round": "r5",
+  "label": "planIdeas",
+  "why": "A plan offering the queen trade on d7 is stated."
+ },
+ {
+  "id": "J4WzTSR3hmo#67",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Says convert the extra material by trading pieces."
+ },
+ {
+  "id": "J4WzTSR3hmo#68",
+  "round": "r5",
+  "label": "planIdeas",
+  "why": "Says the c1 bishop is still at home and development is the priority."
+ },
+ {
+  "id": "J4WzTSR3hmo#69",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Be3 hitting a7 is named but called no serious threat; his developing-with-tempo point is absent."
+ },
+ {
+  "id": "J4WzTSR3hmo#75",
+  "round": "r5",
+  "label": "partial:habitMoments",
+  "why": "Rac1 is named as keeping the win, but not that it protects the pawn."
+ },
+ {
+  "id": "J4WzTSR3hmo#76",
+  "round": "r5",
+  "label": "partial:kingSiege",
+  "why": "Rac1 is said to do little, but not as a wasteful rook guarding a pawn."
+ },
+ {
+  "id": "J4WzTSR3hmo#86",
+  "round": "r5",
+  "label": "partial:moveJob",
+  "why": "Rab1 guards b2, but the link to b2 defending the c3 knight is not said."
+ },
+ {
+  "id": "J4WzTSR3hmo#106",
+  "round": "r5",
+  "label": "partial:planIdeas",
+  "why": "The e-file skewer line is given, but not the b8 knight covering d7."
+ },
+ {
+  "id": "J4WzTSR3hmo#109",
+  "round": "r5",
+  "label": "situationLesson",
+  "why": "Nd7+ drives the king off and the bishop on e7 falls."
+ },
+ {
+  "id": "J4WzTSR3hmo#114",
+  "round": "r5",
+  "label": "passedPawnPush",
+  "why": "Says push the passed pawn to queen."
+ },
+ {
+  "id": "J4WzTSR3hmo#133",
+  "round": "r5",
+  "label": "partial:situationLesson",
+  "why": "Their setup is said to sit back, but the opening is not called passive."
+ },
+ {
+  "id": "J4WzTSR3hmo#135",
+  "round": "r5",
+  "label": "theirMoveCost",
+  "why": "Says d6 shuts in the f8 bishop; pawnCentre says they have no centre pawn."
+ },
+ {
+  "id": "J4WzTSR3hmo#143",
+  "round": "r5",
+  "label": "none",
+  "why": "App says d5 lets the knight escape to e5, the opposite of a lost knight."
+ },
+ {
+  "id": "J4WzTSR3hmo#145",
+  "round": "r5",
+  "label": "partial:habitMoments",
+  "why": "King stuck in the centre as it opens is said, not paralysis or no castling."
+ },
+ {
+  "id": "J4WzTSR3hmo#159",
+  "round": "r5",
+  "label": "evalWords",
+  "why": "Says their position is dire and clearly lost."
+ },
+ {
+  "id": "J4WzTSR3hmo#162",
+  "round": "r5",
+  "label": "partial:situationLesson",
+  "why": "The a6 knight's restriction is said, but not that White can keep developing."
+ },
+ {
+  "id": "J4WzTSR3hmo#169",
+  "round": "r5",
+  "label": "evalWords",
+  "why": "Calls it an easy conversion with simple moves."
+ },
+ {
+  "id": "JzGMXud3GWE#7",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Start-position pair board; the verdict belongs to a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#8",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Start-position pair board; material claim belongs to a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#12",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Start-position pair board; the capture is on a later move."
+ },
+ {
+  "id": "JzGMXud3GWE#15",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Start-position pair board; the pawn decision is later in the game."
+ },
+ {
+  "id": "JzGMXud3GWE#20",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Start-position pair board; the only move is on a later board."
+ },
+ {
+  "id": "JzGMXud3GWE#21",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Start-position pair board; no open file exists yet."
+ },
+ {
+  "id": "JzGMXud3GWE#23",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Start-position pair board; game verdict is about the end."
+ },
+ {
+  "id": "JzGMXud3GWE#25",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Start-position pair board; mating attack is later."
+ },
+ {
+  "id": "JzGMXud3GWE#26",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Start-position pair board; the pawn capture is later."
+ },
+ {
+  "id": "JzGMXud3GWE#30",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Start-position pair board; the capture is later."
+ },
+ {
+  "id": "JzGMXud3GWE#32",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Start-position pair board; verdict is about a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#34",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Start-position pair board; no queen trap here."
+ },
+ {
+  "id": "JzGMXud3GWE#36",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Start-position pair board; refers to the position after the opening."
+ },
+ {
+  "id": "JzGMXud3GWE#37",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Level move-5 London board; the winning claim is about a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#38",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Move-5 board offers many equal moves; the only move is elsewhere."
+ },
+ {
+  "id": "JzGMXud3GWE#46",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Level move-5 board; Black much better refers to a later move."
+ },
+ {
+  "id": "JzGMXud3GWE#48",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Move-5 board; the better move is on a later board."
+ },
+ {
+  "id": "JzGMXud3GWE#52",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Level move-5 board; the verdict is for a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#53",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Level move-5 board; refers to a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#54",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "No check is available on this move-5 board."
+ },
+ {
+  "id": "JzGMXud3GWE#58",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "No piece grab on this move-5 board."
+ },
+ {
+  "id": "JzGMXud3GWE#59",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Move-5 board with equal choices; the near slip is elsewhere."
+ },
+ {
+  "id": "JzGMXud3GWE#60",
+  "round": "r5",
+  "label": "none",
+  "why": "App calls the position about level, not nearly winning."
+ },
+ {
+  "id": "JzGMXud3GWE#65",
+  "round": "r5",
+  "label": "none",
+  "why": "App rates the position clearly better for him; no survival verdict."
+ },
+ {
+  "id": "JzGMXud3GWE#66",
+  "round": "r5",
+  "label": "none",
+  "why": "App calls e5 the clearly best move, not a cheap trick."
+ },
+ {
+  "id": "JzGMXud3GWE#69",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Move-5 board; no queen is won here."
+ },
+ {
+  "id": "JzGMXud3GWE#70",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Material is level here; the extra piece comes later."
+ },
+ {
+  "id": "JzGMXud3GWE#72",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "App says a little better here; the winning claim is later."
+ },
+ {
+  "id": "JzGMXud3GWE#73",
+  "round": "r5",
+  "label": "partial:evalWords",
+  "why": "App calls White's position dire, short of his already-won verdict."
+ },
+ {
+  "id": "JzGMXud3GWE#75",
+  "round": "r5",
+  "label": "none",
+  "why": "The activity plan is stated only for the other side."
+ },
+ {
+  "id": "JzGMXud3GWE#77",
+  "round": "r5",
+  "label": "partial:moveStops",
+  "why": "Qc7+ is named for stopping g4, not as activity before defending the pawn."
+ },
+ {
+  "id": "JzGMXud3GWE#81",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Move-2 board; the mate is in a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#82",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Move-2 board; the winning line is later."
+ },
+ {
+  "id": "JzGMXud3GWE#87",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Black has no knight here; the sacrifice is on another board."
+ },
+ {
+  "id": "JzGMXud3GWE#88",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "No bishop can reach b5 here; idea is about an earlier board."
+ },
+ {
+  "id": "JzGMXud3GWE#89",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "The sacrifice is not on this board."
+ },
+ {
+  "id": "JzGMXud3GWE#90",
+  "round": "r5",
+  "label": "none",
+  "why": "Eliminating the pawn is not discussed."
+ },
+ {
+  "id": "JzGMXud3GWE#92",
+  "round": "r5",
+  "label": "none",
+  "why": "No bishop move creating a passed pawn is said."
+ },
+ {
+  "id": "JzGMXud3GWE#93",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "No queens on this board; the queen move is elsewhere."
+ },
+ {
+  "id": "JzGMXud3GWE#98",
+  "round": "r5",
+  "label": "none",
+  "why": "App says White is in a dicey spot, opposite of a sure win."
+ },
+ {
+  "id": "JzGMXud3GWE#99",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Opening choice belongs to the opening boards; Alekhine not named here."
+ },
+ {
+  "id": "JzGMXud3GWE#101",
+  "round": "r5",
+  "label": "not-chess",
+  "why": "No chess content beyond saying the move was his idea."
+ },
+ {
+  "id": "JzGMXud3GWE#102",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "No trick on Kf1; the trick is on another move."
+ },
+ {
+  "id": "JzGMXud3GWE#107",
+  "round": "r5",
+  "label": "none",
+  "why": "Board says the game is about level, not winning."
+ },
+ {
+  "id": "JzGMXud3GWE#109",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Rb5 called the engine's choice with you staying winning; clock point is not chess."
+ },
+ {
+  "id": "JzGMXud3GWE#119",
+  "round": "r5",
+  "label": "standingColour",
+  "why": "Says you are totally crushing, matching his winning verdict."
+ },
+ {
+  "id": "JzGMXud3GWE#121",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Refers to an unnamed hypothetical, not this level board."
+ },
+ {
+  "id": "JzGMXud3GWE#123",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "About an earlier move; a6 itself is called no mistake."
+ },
+ {
+  "id": "JzGMXud3GWE#124",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Game stays about level matches his unclear verdict."
+ },
+ {
+  "id": "JzGMXud3GWE#126",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Winning a piece belongs to a later position; this board is level."
+ },
+ {
+  "id": "JzGMXud3GWE#131",
+  "round": "r5",
+  "label": "none",
+  "why": "Kept lines say Bb3 fails to Qxb3+, the opposite."
+ },
+ {
+  "id": "JzGMXud3GWE#139",
+  "round": "r5",
+  "label": "none",
+  "why": "No Anastasia's mate or win is mentioned."
+ },
+ {
+  "id": "JzGMXud3GWE#143",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "White's better ending appears only inside a played-out line."
+ },
+ {
+  "id": "JzGMXud3GWE#145",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "No mate in one on this level board; a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#146",
+  "round": "r5",
+  "label": "none",
+  "why": "Board read as level, not winning."
+ },
+ {
+  "id": "JzGMXud3GWE#147",
+  "round": "r5",
+  "label": "none",
+  "why": "Bd7 called natural and level, not game-ending."
+ },
+ {
+  "id": "JzGMXud3GWE#151",
+  "round": "r5",
+  "label": "not-chess",
+  "why": "Premoving is a clock technique, not a board claim."
+ },
+ {
+  "id": "JzGMXud3GWE#154",
+  "round": "r5",
+  "label": "pictureVerdict",
+  "why": "Says you're winning, consistent with totally fine."
+ },
+ {
+  "id": "JzGMXud3GWE#158",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "A capture on c4 happens later, not on this board."
+ },
+ {
+  "id": "JzGMXud3GWE#161",
+  "round": "r5",
+  "label": "standingColour",
+  "why": "Says the attack is crushing and they are winning."
+ },
+ {
+  "id": "JzGMXud3GWE#162",
+  "round": "r5",
+  "label": "none",
+  "why": "Nothing about seeking complications."
+ },
+ {
+  "id": "JzGMXud3GWE#164",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Nh5 hitting the g7 bishop named; his doubt about it not said."
+ },
+ {
+  "id": "JzGMXud3GWE#166",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "A knight fork appears only inside a played-out line."
+ },
+ {
+  "id": "JzGMXud3GWE#170",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "About the game's result, not this opening board."
+ },
+ {
+  "id": "JzGMXud3GWE#171",
+  "round": "r5",
+  "label": "not-chess",
+  "why": "Fairness of the result is not a chess claim."
+ },
+ {
+  "id": "JzGMXud3GWE#173",
+  "round": "r5",
+  "label": "partial:planIdeas",
+  "why": "Activity plan is said only for the other side."
+ },
+ {
+  "id": "JzGMXud3GWE#176",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence about the check he avoids or sacrifices."
+ },
+ {
+  "id": "JzGMXud3GWE#177",
+  "round": "r5",
+  "label": "none",
+  "why": "No undefendable target piece named."
+ },
+ {
+  "id": "JzGMXud3GWE#180",
+  "round": "r5",
+  "label": "none",
+  "why": "No resource or losing verdict said; board is about level."
+ },
+ {
+  "id": "JzGMXud3GWE#182",
+  "round": "r5",
+  "label": "partial:habitMoments",
+  "why": "Qe7 called no mistake, but his dislike of it is not said."
+ },
+ {
+  "id": "JzGMXud3GWE#183",
+  "round": "r5",
+  "label": "none",
+  "why": "Nothing about new chances; only a little better for White."
+ },
+ {
+  "id": "JzGMXud3GWE#184",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "About the game result."
+ },
+ {
+  "id": "JzGMXud3GWE#186",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Refers to an earlier opening system move."
+ },
+ {
+  "id": "JzGMXud3GWE#188",
+  "round": "r5",
+  "label": "pictureVerdict",
+  "why": "Says White is winning, so his side is bad; opening cause not said."
+ },
+ {
+  "id": "JzGMXud3GWE#192",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Knight trapped and hxg4 to take it, but not the now-or-never point."
+ },
+ {
+  "id": "JzGMXud3GWE#194",
+  "round": "r5",
+  "label": "none",
+  "why": "Board is level at move two, not losing."
+ },
+ {
+  "id": "JzGMXud3GWE#199",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "About the final position."
+ },
+ {
+  "id": "JzGMXud3GWE#200",
+  "round": "r5",
+  "label": "none",
+  "why": "Board is about level, not winning."
+ },
+ {
+  "id": "JzGMXud3GWE#208",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "A black a5-a4 push is not on these pair boards."
+ },
+ {
+  "id": "JzGMXud3GWE#209",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "About an earlier bishop capture."
+ },
+ {
+  "id": "JzGMXud3GWE#214",
+  "round": "r5",
+  "label": "none",
+  "why": "No counterplay plan for his side stated."
+ },
+ {
+  "id": "JzGMXud3GWE#219",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says they stay winning, matching enough to win."
+ },
+ {
+  "id": "JzGMXud3GWE#220",
+  "round": "r5",
+  "label": "evalWords",
+  "why": "Qc6 called where the game turned, Qxd4 kept it."
+ },
+ {
+  "id": "JzGMXud3GWE#225",
+  "round": "r5",
+  "label": "none",
+  "why": "No restricting move for him named."
+ },
+ {
+  "id": "JzGMXud3GWE#226",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says you stay winning."
+ },
+ {
+  "id": "JzGMXud3GWE#227",
+  "round": "r5",
+  "label": "tryLines",
+  "why": "Says you stay winning; the earlier loss is not mentioned."
+ },
+ {
+  "id": "JzGMXud3GWE#230",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Rook against rook ending is a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#231",
+  "round": "r5",
+  "label": "none",
+  "why": "Keeping tension is not said."
+ },
+ {
+  "id": "JzGMXud3GWE#232",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence says the ending is not better or lacks a plan."
+ },
+ {
+  "id": "JzGMXud3GWE#234",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "About the final position."
+ },
+ {
+  "id": "JzGMXud3GWE#235",
+  "round": "r5",
+  "label": "none",
+  "why": "Only clearly better is said, not completely winning."
+ },
+ {
+  "id": "JzGMXud3GWE#240",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "About an earlier move that gave up the bishop."
+ },
+ {
+  "id": "JzGMXud3GWE#246",
+  "round": "r5",
+  "label": "standingColour",
+  "why": "Says you have a very pleasant position."
+ },
+ {
+  "id": "JzGMXud3GWE#247",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "About an earlier move."
+ },
+ {
+  "id": "JzGMXud3GWE#248",
+  "round": "r5",
+  "label": "none",
+  "why": "No queen trap is mentioned."
+ },
+ {
+  "id": "JzGMXud3GWE#251",
+  "round": "r5",
+  "label": "none",
+  "why": "Rd3 called the engine's choice, not a blunder."
+ },
+ {
+  "id": "JzGMXud3GWE#253",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Promotion belongs to a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#254",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "No queens on this board; a different position."
+ },
+ {
+  "id": "JzGMXud3GWE#256",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "About the whole game, not move one."
+ },
+ {
+  "id": "JzGMXud3GWE#257",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Material claim belongs to a later board."
+ },
+ {
+  "id": "JzGMXud3GWE#258",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Refers to a later opponent move."
+ },
+ {
+  "id": "JzGMXud3GWE#259",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "g4 belongs to a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#260",
+  "round": "r5",
+  "label": "board-doubt",
+  "why": "Material claim belongs to a later board; this one is level."
+ },
+ {
+  "id": "JzGMXud3GWE#262",
+  "round": "r5",
+  "label": "none",
+  "why": "Only a little better is said, not winning."
+ },
+ {
+  "id": "JzGMXud3GWE#267",
+  "round": "r5",
+  "label": "not-chess",
+  "why": "Match strategy, not a board claim."
+ },
+ {
+  "id": "JzGMXud3GWE#268",
+  "round": "r5",
+  "label": "compensation",
+  "why": "Says you're winning despite the material."
+ },
+ {
+  "id": "JzGMXud3GWE#269",
+  "round": "r5",
+  "label": "none",
+  "why": "Kept lines point to a mating attack, the opposite."
+ },
+ {
+  "id": "JzGMXud3GWE#270",
+  "round": "r5",
+  "label": "none",
+  "why": "Board read as level or White a little better, not bad for him."
+ },
+ {
+  "id": "JzGMXud3GWE#273",
+  "round": "r5",
+  "label": "none",
+  "why": "No sentence about the turn from losing."
+ },
+ {
+  "id": "JzGMXud3GWE#274",
+  "round": "r5",
+  "label": "none",
+  "why": "Self-criticism not reflected."
+ },
+ {
+  "id": "JzGMXud3GWE#276",
+  "round": "r5",
+  "label": "none",
+  "why": "Board says Black is winning, against his claim."
+ },
+ {
+  "id": "JzGMXud3GWE#277",
+  "round": "r5",
+  "label": "none",
+  "why": "Board says Black stays winning, not merely equal."
+ },
+ {
+  "id": "JzGMXud3GWE#278",
+  "round": "r5",
+  "label": "none",
+  "why": "Board is about level, not winning."
+ },
+ {
+  "id": "JzGMXud3GWE#280",
+  "round": "r5",
+  "label": "partial:tryLines",
+  "why": "Only clearly better is said, not winning."
+ },
+ {
+  "id": "JzGMXud3GWE#281",
+  "round": "r5",
+  "label": "none",
+  "why": "Exchange-up material is never stated."
+ },
+ {
+  "id": "JzGMXud3GWE#282",
+  "round": "r5",
+  "label": "not-chess",
+  "why": "Tournament goal, not a board claim."
+ }
+]

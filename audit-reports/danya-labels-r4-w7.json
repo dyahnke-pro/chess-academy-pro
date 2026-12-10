@@ -1,0 +1,922 @@
+[
+ {
+  "id": "25w0mYsx_Lk#22",
+  "label": "none",
+  "why": "No sentence about pressure that ties the opponent down."
+ },
+ {
+  "id": "25w0mYsx_Lk#32",
+  "label": "none",
+  "why": "The three ways to meet a check are not said."
+ },
+ {
+  "id": "25w0mYsx_Lk#35",
+  "label": "habitMoments",
+  "why": "Says a move is not good just because it comes with tempo."
+ },
+ {
+  "id": "25w0mYsx_Lk#40",
+  "label": "none",
+  "why": "Doing a job with the least valuable piece is not said."
+ },
+ {
+  "id": "25w0mYsx_Lk#46",
+  "label": "habitMoments",
+  "why": "Calls it a complicated position worth a long think."
+ },
+ {
+  "id": "25w0mYsx_Lk#54",
+  "label": "bothSaved",
+  "why": "Says one move saves both pieces, the board case of a stabilising move."
+ },
+ {
+  "id": "25w0mYsx_Lk#59",
+  "label": "planIdeas",
+  "why": "Says minor pieces are out so the rooks go to the centre."
+ },
+ {
+  "id": "25w0mYsx_Lk#61",
+  "label": "none",
+  "why": "Overprotecting an unattacked pawn is not said."
+ },
+ {
+  "id": "25w0mYsx_Lk#62",
+  "label": "none",
+  "why": "Prepare slowly, attack fast is not said on this board."
+ },
+ {
+  "id": "25w0mYsx_Lk#78",
+  "label": "none",
+  "why": "No warning that a backfiring combination collapses the attack."
+ },
+ {
+  "id": "25w0mYsx_Lk#90",
+  "label": "tradeRun",
+  "why": "Says after trades look fresh at what their last capture hits."
+ },
+ {
+  "id": "25w0mYsx_Lk#92",
+  "label": "none",
+  "why": "Defending and attacking with one queen move is not said as one idea."
+ },
+ {
+  "id": "25w0mYsx_Lk#113",
+  "label": "temptingOnBoard",
+  "why": "Says the natural queen check Qc8+ wins nothing."
+ },
+ {
+  "id": "25w0mYsx_Lk#114",
+  "label": "remark",
+  "why": "Study advice about Puzzle Rush."
+ },
+ {
+  "id": "25w0mYsx_Lk#122",
+  "label": "none",
+  "why": "The habit of asking what a good move would be is not said."
+ },
+ {
+  "id": "25w0mYsx_Lk#123",
+  "label": "none",
+  "why": "Working out a pawn move's drawbacks is not said on this board."
+ },
+ {
+  "id": "25w0mYsx_Lk#125",
+  "label": "none",
+  "why": "The knight as default outpost piece is not said."
+ },
+ {
+  "id": "25w0mYsx_Lk#128",
+  "label": "none",
+  "why": "The strain of threatening to act is not said."
+ },
+ {
+  "id": "25w0mYsx_Lk#132",
+  "label": "habitMoments",
+  "why": "Says don't panic at g5 and carry on with your plan."
+ },
+ {
+  "id": "25w0mYsx_Lk#135",
+  "label": "none",
+  "why": "Giving a pawn only when the attack is strong enough is not said."
+ },
+ {
+  "id": "25w0mYsx_Lk#136",
+  "label": "none",
+  "why": "Not enough pieces for the attack is not said."
+ },
+ {
+  "id": "25w0mYsx_Lk#141",
+  "label": "remark",
+  "why": "A general remark about applying tactics actively."
+ },
+ {
+  "id": "25w0mYsx_Lk#148",
+  "label": "none",
+  "why": "The piece-for-pawn sacrifice pattern toward mate is not said."
+ },
+ {
+  "id": "25w0mYsx_Lk#158",
+  "label": "remark",
+  "why": "Practice advice with puzzles."
+ },
+ {
+  "id": "358seoKegqA#8",
+  "label": "remark",
+  "why": "A personal story about a coach's line."
+ },
+ {
+  "id": "358seoKegqA#10",
+  "label": "remark",
+  "why": "Personal preference for an easy position."
+ },
+ {
+  "id": "358seoKegqA#11",
+  "label": "none",
+  "why": "An easy position that avoids theory is not said."
+ },
+ {
+  "id": "358seoKegqA#20",
+  "label": "none",
+  "why": "That the position is hard to play is not said."
+ },
+ {
+  "id": "358seoKegqA#51",
+  "label": "none",
+  "why": "Castling queenside with check is not said."
+ },
+ {
+  "id": "358seoKegqA#59",
+  "label": "none",
+  "why": "That development order does not matter is not said here."
+ },
+ {
+  "id": "358seoKegqA#63",
+  "label": "evalWords",
+  "why": "Says castling is the natural move here."
+ },
+ {
+  "id": "358seoKegqA#138",
+  "label": "remark",
+  "why": "Comment about the opponent being legit."
+ },
+ {
+  "id": "358seoKegqA#140",
+  "label": "remark",
+  "why": "Stream talk about losing games."
+ },
+ {
+  "id": "358seoKegqA#142",
+  "label": "remark",
+  "why": "Stream talk about checking the game later."
+ },
+ {
+  "id": "358seoKegqA#143",
+  "label": "none",
+  "why": "Getting outplayed through natural-looking mistakes is not said."
+ },
+ {
+  "id": "358seoKegqA#146",
+  "label": "remark",
+  "why": "Stream talk about not saying a move aloud."
+ },
+ {
+  "id": "358seoKegqA#178",
+  "label": "remark",
+  "why": "Practical warning about overreaching; no board fact carries it."
+ },
+ {
+  "id": "358seoKegqA#182",
+  "label": "habitMoments",
+  "why": "Says they play much faster than you and you are behind on the clock."
+ },
+ {
+  "id": "358seoKegqA#186",
+  "label": "none",
+  "why": "No sentence about avoiding passivity or active tactical defence."
+ },
+ {
+  "id": "358seoKegqA#201",
+  "label": "none",
+  "why": "The fast-game advice favours a4, not the rook capture."
+ },
+ {
+  "id": "358seoKegqA#205",
+  "label": "tryLines",
+  "why": "Says the king fights in the ending and goes toward the centre, but rates Kh3 equal."
+ },
+ {
+  "id": "358seoKegqA#223",
+  "label": "none",
+  "why": "Connected passed pawns from a second pawn loss are never mentioned."
+ },
+ {
+  "id": "358seoKegqA#225",
+  "label": "none",
+  "why": "App calls Rg3 a slip and the turning point, not a trap."
+ },
+ {
+  "id": "358seoKegqA#235",
+  "label": "remark",
+  "why": "General remark about nerves in endgames."
+ },
+ {
+  "id": "358seoKegqA#236",
+  "label": "habitMoments",
+  "why": "Says that after Kb8 they have only one move that keeps their score."
+ },
+ {
+  "id": "358seoKegqA#252",
+  "label": "remark",
+  "why": "Study advice about checking games with an engine."
+ },
+ {
+  "id": "358seoKegqA#258",
+  "label": "remark",
+  "why": "Practical remark about Black overpressing."
+ },
+ {
+  "id": "358seoKegqA#259",
+  "label": "remark",
+  "why": "Remark about the path to 2000."
+ },
+ {
+  "id": "358seoKegqA#267",
+  "label": "remark",
+  "why": "Advice on investigating high-accuracy games."
+ },
+ {
+  "id": "358seoKegqA#271",
+  "label": "remark",
+  "why": "Plan to check moments with an engine."
+ },
+ {
+  "id": "358seoKegqA#272",
+  "label": "remark",
+  "why": "Study advice."
+ },
+ {
+  "id": "358seoKegqA#314",
+  "label": "remark",
+  "why": "Study advice on storing patterns."
+ },
+ {
+  "id": "358seoKegqA#334",
+  "label": "remark",
+  "why": "Advice on checking an opponent's other games."
+ },
+ {
+  "id": "358seoKegqA#353",
+  "label": "remark",
+  "why": "Personal remark about reporting opponents."
+ },
+ {
+  "id": "358seoKegqA#355",
+  "label": "remark",
+  "why": "Personal remark about reporting opponents."
+ },
+ {
+  "id": "3XUh57mV8a8#9",
+  "label": "remark",
+  "why": "Personal repertoire remark."
+ },
+ {
+  "id": "3XUh57mV8a8#17",
+  "label": "habitMoments",
+  "why": "Says Bc5 is played in 5% of games: acceptable but less common."
+ },
+ {
+  "id": "3XUh57mV8a8#18",
+  "label": "habitMoments",
+  "why": "Says Nxc6 takes the game out of the book, so both sides are on their own."
+ },
+ {
+  "id": "3XUh57mV8a8#41",
+  "label": "habitMoments",
+  "why": "Says to keep your king safe first against an attacking opening."
+ },
+ {
+  "id": "3XUh57mV8a8#42",
+  "label": "none",
+  "why": "Not said; elsewhere the app warns against pushing king-side pawns."
+ },
+ {
+  "id": "3XUh57mV8a8#72",
+  "label": "none",
+  "why": "Simplifying on your own terms is not said."
+ },
+ {
+  "id": "3XUh57mV8a8#89",
+  "label": "none",
+  "why": "The habit of not counting on c3 being skipped is not said."
+ },
+ {
+  "id": "3XUh57mV8a8#108",
+  "label": "none",
+  "why": "No exception to a pawn-structure rule is discussed."
+ },
+ {
+  "id": "3XUh57mV8a8#115",
+  "label": "none",
+  "why": "The habit of asking how they make passed pawns is not said."
+ },
+ {
+  "id": "3XUh57mV8a8#123",
+  "label": "none",
+  "why": "No sentence says not to give up a single pawn in this ending."
+ },
+ {
+  "id": "3XUh57mV8a8#129",
+  "label": "none",
+  "why": "Nothing contrasts a laborious and an easier way to win."
+ },
+ {
+  "id": "3XUh57mV8a8#134",
+  "label": "remark",
+  "why": "Comment about his results at 1800; no board fact carries it."
+ },
+ {
+  "id": "3XUh57mV8a8#140",
+  "label": "remark",
+  "why": "Advice that viewers can research the line themselves."
+ },
+ {
+  "id": "3XUh57mV8a8#149",
+  "label": "none",
+  "why": "Popularity of the plan after Bc5 is not stated."
+ },
+ {
+  "id": "3XUh57mV8a8#158",
+  "label": "none",
+  "why": "No sentence calls Black's moves the typical ones; one calls d6 autopilot."
+ },
+ {
+  "id": "3XUh57mV8a8#172",
+  "label": "remark",
+  "why": "About how he coaches students in lessons."
+ },
+ {
+  "id": "3XUh57mV8a8#182",
+  "label": "none",
+  "why": "Pawn structure versus more important factors is not weighed."
+ },
+ {
+  "id": "3XUh57mV8a8#197",
+  "label": "none",
+  "why": "Keeping the king central to stop a passer is not taught."
+ },
+ {
+  "id": "3XUh57mV8a8#200",
+  "label": "none",
+  "why": "Pawn-ending weaknesses lesson not said on this middlegame board."
+ },
+ {
+  "id": "3XUh57mV8a8#205",
+  "label": "none",
+  "why": "Zugzwang is never defined or mentioned."
+ },
+ {
+  "id": "3nyxVHwDCTY#9",
+  "label": "none",
+  "why": "Choice of open Sicilian system driving the second move not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#21",
+  "label": "remark",
+  "why": "General advice not to seek adventures in the line."
+ },
+ {
+  "id": "3nyxVHwDCTY#37",
+  "label": "none",
+  "why": "Prophylaxis is never named or defined."
+ },
+ {
+  "id": "3nyxVHwDCTY#38",
+  "label": "none",
+  "why": "Moves stopped are named but type-one prophylaxis is not taught."
+ },
+ {
+  "id": "3nyxVHwDCTY#39",
+  "label": "none",
+  "why": "Letting a move happen and preparing a reply is not taught."
+ },
+ {
+  "id": "3nyxVHwDCTY#48",
+  "label": "remark",
+  "why": "His prediction of the opponent's move."
+ },
+ {
+  "id": "3nyxVHwDCTY#54",
+  "label": "none",
+  "why": "Removing harmless options as a habit is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#55",
+  "label": "none",
+  "why": "App says pick a side quickly, opposite of no rush."
+ },
+ {
+  "id": "3nyxVHwDCTY#65",
+  "label": "none",
+  "why": "King called a weak spot in the centre, not quite safe."
+ },
+ {
+  "id": "3nyxVHwDCTY#66",
+  "label": "none",
+  "why": "Opening the centre to exploit better pieces is not taught."
+ },
+ {
+  "id": "3nyxVHwDCTY#68",
+  "label": "remark",
+  "why": "Word-association aside about the word ambitious."
+ },
+ {
+  "id": "3nyxVHwDCTY#75",
+  "label": "habitMoments",
+  "why": "Calls Bd6 the autopilot move and says this board deserves time."
+ },
+ {
+  "id": "3nyxVHwDCTY#79",
+  "label": "none",
+  "why": "The check-their-reply-before-taking habit is not stated."
+ },
+ {
+  "id": "3nyxVHwDCTY#92",
+  "label": "remark",
+  "why": "Curiosity about viewers blundering."
+ },
+ {
+  "id": "3nyxVHwDCTY#102",
+  "label": "none",
+  "why": "His planned prevention move against the pin is not named."
+ },
+ {
+  "id": "3nyxVHwDCTY#103",
+  "label": "none",
+  "why": "Type-two prophylaxis not mentioned."
+ },
+ {
+  "id": "3nyxVHwDCTY#108",
+  "label": "remark",
+  "why": "Calculation slip about imagined king captures, a psychology note."
+ },
+ {
+  "id": "3nyxVHwDCTY#113",
+  "label": "situationLesson",
+  "why": "So far ahead there is no need to hold every pawn."
+ },
+ {
+  "id": "3nyxVHwDCTY#115",
+  "label": "none",
+  "why": "Eliminating the last minor piece for easy play is not taught."
+ },
+ {
+  "id": "3nyxVHwDCTY#123",
+  "label": "none",
+  "why": "No sentences; the centre-opening principle is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#125",
+  "label": "none",
+  "why": "No sentences; the centre-opening principle is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#144",
+  "label": "remark",
+  "why": "Asks viewers what they would play."
+ },
+ {
+  "id": "3nyxVHwDCTY#145",
+  "label": "none",
+  "why": "Popularity of g6 fianchetto here is not stated."
+ },
+ {
+  "id": "3nyxVHwDCTY#161",
+  "label": "remark",
+  "why": "Asks viewers to check their course."
+ },
+ {
+  "id": "3nyxVHwDCTY#180",
+  "label": "none",
+  "why": "Willingness to give up the bishop is not discussed."
+ },
+ {
+  "id": "3nyxVHwDCTY#185",
+  "label": "remark",
+  "why": "Quiz to viewers about the majority pick."
+ },
+ {
+  "id": "3nyxVHwDCTY#198",
+  "label": "none",
+  "why": "Overvaluing ruined structure is not taught."
+ },
+ {
+  "id": "3nyxVHwDCTY#210",
+  "label": "none",
+  "why": "e6 plus g6 dark-square risk not taught."
+ },
+ {
+  "id": "3nyxVHwDCTY#212",
+  "label": "none",
+  "why": "Patience against a premature attack not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#216",
+  "label": "none",
+  "why": "Keeping the d5 capture option alive not stated as a goal."
+ },
+ {
+  "id": "3nyxVHwDCTY#226",
+  "label": "none",
+  "why": "Castling prevention versus the centre is not weighed."
+ },
+ {
+  "id": "3nyxVHwDCTY#229",
+  "label": "none",
+  "why": "Castling prevention versus the centre is not weighed."
+ },
+ {
+  "id": "3nyxVHwDCTY#256",
+  "label": "none",
+  "why": "Keeping the d4 knight untaken as a principle is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#264",
+  "label": "none",
+  "why": "The queen joining to finish the attack is not stated as a lesson."
+ },
+ {
+  "id": "3nyxVHwDCTY#272",
+  "label": "remark",
+  "why": "Coaching-approach remark about repetition."
+ },
+ {
+  "id": "3nyxVHwDCTY#276",
+  "label": "none",
+  "why": "Queen on a5 supporting b4 piece (Slav/Nimzo) is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#277",
+  "label": "none",
+  "why": "Queen on a5 reinforcing the a5-e1 diagonal is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#278",
+  "label": "none",
+  "why": "No pin warning on this board."
+ },
+ {
+  "id": "3nyxVHwDCTY#279",
+  "label": "remark",
+  "why": "Vague advice to watch for ideas, no specific content."
+ },
+ {
+  "id": "3nyxVHwDCTY#285",
+  "label": "none",
+  "why": "Queen unable to drop back because d7 is controlled is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#287",
+  "label": "none",
+  "why": "Long-diagonal bishop as a two-move operation exposing the rook is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#289",
+  "label": "none",
+  "why": "The habit of watching for the long-diagonal bishop is not stated; only a concrete Bxa8 line."
+ },
+ {
+  "id": "3nyxVHwDCTY#295",
+  "label": "evalWords",
+  "why": "Calls Bb5 the natural, best move here."
+ },
+ {
+  "id": "3nyxVHwDCTY#302",
+  "label": "none",
+  "why": "White keeping a full centre if Black skips d5 is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#308",
+  "label": "situationLesson",
+  "why": "Says several breaks are open and the choice depends on the setup."
+ },
+ {
+  "id": "3nyxVHwDCTY#310",
+  "label": "remark",
+  "why": "Practical-value recommendation; no board fact carries it."
+ },
+ {
+  "id": "3nyxVHwDCTY#315",
+  "label": "none",
+  "why": "Nb6 justified because White cannot play b3 is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#316",
+  "label": "situationLesson",
+  "why": "Nb6 hitting d5 and c4 states the thematic pressure on d5."
+ },
+ {
+  "id": "3nyxVHwDCTY#326",
+  "label": "pawnBreak",
+  "why": "...a4 is a pawn break hitting White's b3 chain pawn."
+ },
+ {
+  "id": "3nyxVHwDCTY#328",
+  "label": "tryLines",
+  "why": "...e5 shuts the diagonal of White's b2 bishop."
+ },
+ {
+  "id": "3nyxVHwDCTY#334",
+  "label": "none",
+  "why": "New squares for Black's minors after any recapture are not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#336",
+  "label": "none",
+  "why": "Improving one piece at a time as KID principle is not said here."
+ },
+ {
+  "id": "3nyxVHwDCTY#353",
+  "label": "none",
+  "why": "Bxb2 as an instinctive/natural capture is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#357",
+  "label": "none",
+  "why": "Bh6 as a typical King's Indian idea is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#367",
+  "label": "habitMoments",
+  "why": "Advises picking the simple move rather than calculating."
+ },
+ {
+  "id": "3nyxVHwDCTY#384",
+  "label": "remark",
+  "why": "Study advice to analyse the game alone."
+ },
+ {
+  "id": "3nyxVHwDCTY#390",
+  "label": "remark",
+  "why": "Practical opening-choice advice, no board fact."
+ },
+ {
+  "id": "3nyxVHwDCTY#392",
+  "label": "remark",
+  "why": "Study-motivation remark."
+ },
+ {
+  "id": "3nyxVHwDCTY#397",
+  "label": "none",
+  "why": "KID versus London approach contrast is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#398",
+  "label": "remark",
+  "why": "Remark on what many players believe."
+ },
+ {
+  "id": "3nyxVHwDCTY#424",
+  "label": "none",
+  "why": "Keeping a move in reserve is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#431",
+  "label": "none",
+  "why": "a5 as typical KID move is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#458",
+  "label": "remark",
+  "why": "Psychological remark about players avoiding the sacrifice."
+ },
+ {
+  "id": "3nyxVHwDCTY#468",
+  "label": "none",
+  "why": "App says Ba4 should come before Rfc8, the opposite order."
+ },
+ {
+  "id": "3nyxVHwDCTY#484",
+  "label": "none",
+  "why": "Dark bishop as unsung hero is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#487",
+  "label": "remark",
+  "why": "Study advice."
+ },
+ {
+  "id": "AtNlFBWBWPw#9",
+  "label": "none",
+  "why": "Fianchetto on the other wing is not said."
+ },
+ {
+  "id": "AtNlFBWBWPw#15",
+  "label": "none",
+  "why": "Pawn centre not being everything is not said."
+ },
+ {
+  "id": "AtNlFBWBWPw#17",
+  "label": "none",
+  "why": "Conceding the centre and attacking it with pieces is not said."
+ },
+ {
+  "id": "AtNlFBWBWPw#20",
+  "label": "none",
+  "why": "Asking what the opponent wants is not said on this board."
+ },
+ {
+  "id": "AtNlFBWBWPw#29",
+  "label": "tryLines",
+  "why": "Plan line says White castles long and attacks the fianchettoed king."
+ },
+ {
+  "id": "AtNlFBWBWPw#43",
+  "label": "remark",
+  "why": "Hope about the opponent's reply, not a board fact."
+ },
+ {
+  "id": "AtNlFBWBWPw#44",
+  "label": "openCentre",
+  "why": "Explains the central e5 strike opening the centre against White's uncastled king."
+ },
+ {
+  "id": "AtNlFBWBWPw#51",
+  "label": "none",
+  "why": "App calls Nge2 blocking the bishop a fault, the opposite of his priority point."
+ },
+ {
+  "id": "AtNlFBWBWPw#62",
+  "label": "remark",
+  "why": "Psychological advice about staying disciplined."
+ },
+ {
+  "id": "AtNlFBWBWPw#74",
+  "label": "remark",
+  "why": "General remark about experience and pitfalls."
+ },
+ {
+  "id": "AtNlFBWBWPw#75",
+  "label": "situationLesson",
+  "why": "Says opposite-wing kings make the game fill with tactics."
+ },
+ {
+  "id": "AtNlFBWBWPw#90",
+  "label": "none",
+  "why": "Castling called a mild inaccuracy; accepting awkwardness for safety not said."
+ },
+ {
+  "id": "AtNlFBWBWPw#94",
+  "label": "none",
+  "why": "No lesson on knee-jerk assumptions like ruling out castling."
+ },
+ {
+  "id": "AtNlFBWBWPw#95",
+  "label": "remark",
+  "why": "Study advice about experience."
+ },
+ {
+  "id": "AtNlFBWBWPw#96",
+  "label": "remark",
+  "why": "General remark on forming your own vision."
+ },
+ {
+  "id": "AtNlFBWBWPw#97",
+  "label": "remark",
+  "why": "General remark about experience and principles."
+ },
+ {
+  "id": "AtNlFBWBWPw#106",
+  "label": "habitMoments",
+  "why": "Asks whether the apparent threat is real before reacting."
+ },
+ {
+  "id": "AtNlFBWBWPw#118",
+  "label": "none",
+  "why": "No sentence that the right knight move must meet two needs."
+ },
+ {
+  "id": "AtNlFBWBWPw#133",
+  "label": "none",
+  "why": "Opening files as the way to start an attack is not stated."
+ },
+ {
+  "id": "AtNlFBWBWPw#134",
+  "label": "none",
+  "why": "No lesson about attacking without open files."
+ },
+ {
+  "id": "AtNlFBWBWPw#150",
+  "label": "remark",
+  "why": "General remark about planning in chess."
+ },
+ {
+  "id": "AtNlFBWBWPw#166",
+  "label": "none",
+  "why": "No remark that this queenless position counts as an endgame."
+ },
+ {
+  "id": "AtNlFBWBWPw#169",
+  "label": "remark",
+  "why": "Personal preference about keeping queens."
+ },
+ {
+  "id": "AtNlFBWBWPw#171",
+  "label": "remark",
+  "why": "Remark about what is instructive for viewers."
+ },
+ {
+  "id": "AtNlFBWBWPw#184",
+  "label": "remark",
+  "why": "General attitude advice."
+ },
+ {
+  "id": "AtNlFBWBWPw#187",
+  "label": "lineTactics",
+  "why": "Says when the knight moves the queen hits their queen, a discovered attack."
+ },
+ {
+  "id": "AtNlFBWBWPw#193",
+  "label": "habitMoments",
+  "why": "Warns to spot the x-ray discovery behind the knight on d5."
+ },
+ {
+  "id": "AtNlFBWBWPw#204",
+  "label": "practicalChance",
+  "why": "Says the winning line is long and needs calculating."
+ },
+ {
+  "id": "AtNlFBWBWPw#207",
+  "label": "remark",
+  "why": "Practical advice about the opponent prolonging the game."
+ },
+ {
+  "id": "AtNlFBWBWPw#210",
+  "label": "none",
+  "why": "Unclear which check is meant; no habit line about watching such checks."
+ },
+ {
+  "id": "AtNlFBWBWPw#217",
+  "label": "none",
+  "why": "No lesson that in-between moves can backfire."
+ },
+ {
+  "id": "AtNlFBWBWPw#226",
+  "label": "habitMoments",
+  "why": "Says a central queen is easier to trap than it looks."
+ },
+ {
+  "id": "AtNlFBWBWPw#232",
+  "label": "remark",
+  "why": "Personal admission about missing endgame wins."
+ },
+ {
+  "id": "AtNlFBWBWPw#236",
+  "label": "none",
+  "why": "No definition of a passed pawn."
+ },
+ {
+  "id": "AtNlFBWBWPw#244",
+  "label": "none",
+  "why": "No assessment of the Modern as risky but unbalancing."
+ },
+ {
+  "id": "AtNlFBWBWPw#260",
+  "label": "none",
+  "why": "No habit line about looking for tactics when they are collapsing."
+ },
+ {
+  "id": "AtNlFBWBWPw#269",
+  "label": "depthClauses",
+  "why": "Says overprotect the knight on d4."
+ },
+ {
+  "id": "AtNlFBWBWPw#270",
+  "label": "planIdeas",
+  "why": "Says the rook goes behind the a-pawn to back its push."
+ },
+ {
+  "id": "AtNlFBWBWPw#273",
+  "label": "none",
+  "why": "No verdict that the Modern is legitimate."
+ },
+ {
+  "id": "AtNlFBWBWPw#274",
+  "label": "none",
+  "why": "No advice to learn occupying the centre first."
+ },
+ {
+  "id": "AtNlFBWBWPw#277",
+  "label": "habitMoments",
+  "why": "Says this board deserves your time, only Nb3 holds."
+ },
+ {
+  "id": "AtNlFBWBWPw#278",
+  "label": "habitMoments",
+  "why": "Asks whether an apparent threat is real before reacting."
+ },
+ {
+  "id": "AtNlFBWBWPw#280",
+  "label": "remark",
+  "why": "General self-improvement remark."
+ }
+]

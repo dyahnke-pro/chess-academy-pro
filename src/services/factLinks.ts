@@ -25,7 +25,9 @@
 import type { ThoughtFact } from './thoughtComposer';
 import { renderLinked } from './teachingSentence';
 
-export type LinkAnchor = 'square' | 'move';
+/** 'try-square': the lead is a try (claim `try:<uci>:…`) whose move lands on
+ *  the square the support names last in its claim (the other square). */
+export type LinkAnchor = 'square' | 'move' | 'try-square';
 
 export interface FactLink {
   /** Short id, said in the claim `link:<id>`. */
@@ -42,13 +44,30 @@ export interface FactLink {
 }
 
 /** THE ONE TABLE. Builders add rows here, nowhere else. */
-export const FACT_LINKS: readonly FactLink[] = [];
+export const FACT_LINKS: readonly FactLink[] = [
+  {
+    // The try's reply hits the piece and a second unit on the other square
+    // (tryLines), and the square chosen does real work the other does not
+    // (squareReads): his "on f5 the bishop would be exposed to Qf3 and aimless".
+    id: 'exposed-square',
+    lead: 'try:double-hit',
+    support: 'square:quieter',
+    anchor: 'try-square',
+    ideas: ['1671V8LrEwk#39'],
+    why: 'two calculations (the try line on the other square, the work the chosen square does) said as one choice of square',
+  },
+];
 
 const hasClaim = (f: ThoughtFact, prefix: string): boolean => f.claims.some((c) => c === prefix || c.startsWith(`${prefix}:`));
 const moveKeys = (f: ThoughtFact): string[] => f.claims.filter((c) => c.startsWith('move:'));
 
-function anchored(a: ThoughtFact, b: ThoughtFact, anchor: LinkAnchor): boolean {
+function anchored(a: ThoughtFact, b: ThoughtFact, anchor: LinkAnchor, support = ''): boolean {
   if (anchor === 'square') return a.squares.some((s) => b.squares.includes(s));
+  if (anchor === 'try-square') {
+    const lands = a.claims.flatMap((c) => { const m = /^try:([a-h][1-8])([a-h][1-8])/.exec(c); return m ? [m[2]] : []; });
+    const named = b.claims.flatMap((c) => (c.startsWith(`${support}:`) ? [c.split(':').pop() as string] : []));
+    return lands.some((s) => named.includes(s));
+  }
   const am = moveKeys(a);
   return am.length > 0 && moveKeys(b).some((k) => am.includes(k));
 }
@@ -62,7 +81,7 @@ export function linkFacts(facts: readonly ThoughtFact[], links: readonly FactLin
   for (const l of links) {
     for (const a of facts) {
       if (used.has(a) || !hasClaim(a, l.lead)) continue;
-      const b = facts.find((x) => x !== a && !used.has(x) && x.computer !== a.computer && hasClaim(x, l.support) && anchored(a, x, l.anchor));
+      const b = facts.find((x) => x !== a && !used.has(x) && x.computer !== a.computer && hasClaim(x, l.support) && anchored(a, x, l.anchor, l.support));
       if (!b) continue;
       used.add(a); used.add(b);
       joined.set(a, {
