@@ -1,0 +1,2 @@
+00:50 started held-reason dump of the 256 (267 rows) on the real walk, raw firing, head bb1c0b7c
+01:10 restarted the dump: the first pass ran rows on their gold board only, so 14 of 18 came back not-fired. It now also tries the game move the row's readFen belongs to.

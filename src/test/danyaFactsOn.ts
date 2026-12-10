@@ -343,6 +343,17 @@ function reviewWalkOn(fen: string, san: string, student: 'w' | 'b', fenAfter: st
 /** What the composers actually SAY on this board: the facts the lesson (live)
  *  and the Review composer keep. A computer counts as built only when its idea
  *  is in one of these on the board it was built from (README: what built means). */
+/** The game moves of `video` played FROM `fen` and played ONTO it — the move a
+ *  fire row's read board belongs to (`readFen`). */
+export function gameMovesAround(video: string, fen: string): Array<{ fen: string; san: string }> {
+  const out: Array<{ fen: string; san: string }> = [];
+  for (const g of GAME_PLIES.get(video) ?? []) g.forEach((p, i) => {
+    if (key(p.fen) === key(fen)) out.push(p);
+    if (g[i + 1] && key(g[i + 1].fen) === key(fen)) out.push(p);
+  });
+  return out;
+}
+
 export function spokenOn(fen: string, san: string, student: 'w' | 'b', opts: { history?: readonly string[] | null; video?: string | null } = {}): { live: ThoughtFact[]; review: ThoughtFact[] } {
   const spoken = { live: [] as ThoughtFact[], review: [] as ThoughtFact[] };
   factsOn(fen, san, student, { ...opts, spoken });

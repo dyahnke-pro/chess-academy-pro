@@ -17,6 +17,6 @@ for (const r of rows) {
   const words = spoken.review.reduce((n, f) => n + f.text.split(/\s+/).length, 0);
   const perComputer: Record<string, number> = {};
   for (const f of spoken.review) perComputer[f.computer] = (perComputer[f.computer] ?? 0) + 1;
-  appendFileSync(out, JSON.stringify({ id: r.id, computer: r.computer, claim: r.claim, reason, lines: spoken.review.length, words, perComputer, firedText }) + '\n');
+  appendFileSync(out, JSON.stringify({ id: r.id, computer: r.computer, claim: r.claim, reason, lines: spoken.review.length, words, perComputer, firedText, tries: spoken.review.filter((f) => f.computer === 'tryLines').map((f) => [f.candidateWhy, f.text]), capped: held.review.filter((x) => x.why === 'try-cap').map((x) => [x.fact.candidateWhy, x.fact.claims, x.fact.text]) }) + '\n');
   console.log(r.id, reason, spoken.review.length, words);
 }
