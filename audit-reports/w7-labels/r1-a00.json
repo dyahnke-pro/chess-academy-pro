@@ -1,0 +1,772 @@
+[
+ {
+  "id": "1671V8LrEwk#0",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "The opening is named as the Italian Game (Classical Variation) on the Nxe4 board."
+ },
+ {
+  "id": "1671V8LrEwk#1",
+  "round": "r1",
+  "file": "board",
+  "label": "openingTheoryFacts",
+  "why": "Says Nf6 is one of the main moves beside Bc5."
+ },
+ {
+  "id": "1671V8LrEwk#2",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "The Fried Liver risk belongs to the board after Bc4 Nc6, not the start position."
+ },
+ {
+  "id": "1671V8LrEwk#7",
+  "round": "r1",
+  "file": "board",
+  "label": "openingTheoryFacts",
+  "why": "Says d4 walks into heavy theory, the line most named lines go through."
+ },
+ {
+  "id": "1671V8LrEwk#9",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Bb6 costing a pawn and the strong centre are said separately, not the steamroll point."
+ },
+ {
+  "id": "1671V8LrEwk#10",
+  "round": "r1",
+  "file": "board",
+  "label": "inBetweenMove",
+  "why": "Says Bb4+ gives check first instead of retreating, spending the tempo."
+ },
+ {
+  "id": "1671V8LrEwk#11",
+  "round": "r1",
+  "file": "board",
+  "label": "inBetweenMove",
+  "why": "Says Bb4+ gives check first, then Nxe4."
+ },
+ {
+  "id": "1671V8LrEwk#12",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:pictureCounterplay",
+  "why": "d5 is named as their counterplay but not as what the check's tempo allows."
+ },
+ {
+  "id": "1671V8LrEwk#13",
+  "round": "r1",
+  "file": "board",
+  "label": "openingTheoryFacts",
+  "why": "Theory continues Bxd2 Nbxd2 d5; tryLines adds d5 hits c4 and e4."
+ },
+ {
+  "id": "1671V8LrEwk#14",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Nxe4 called a less common but acceptable line with a balanced position."
+ },
+ {
+  "id": "1671V8LrEwk#15",
+  "round": "r1",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Says Nxe4 grabs a pawn and it holds."
+ },
+ {
+  "id": "1671V8LrEwk#16",
+  "round": "r1",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Nc3 is called a real mistake costing about a pawn and a half."
+ },
+ {
+  "id": "1671V8LrEwk#17",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Nxd2 and Bxc3 named as fine replies, but no sentence says the trade favours Black."
+ },
+ {
+  "id": "1671V8LrEwk#18",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Says Nxc3 costs about a pawn while Nxd2 does not."
+ },
+ {
+  "id": "1671V8LrEwk#20",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "The fork scan is said about White's Nxd2, not about Black grabbing d4."
+ },
+ {
+  "id": "1671V8LrEwk#21",
+  "round": "r1",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Castling called natural to get their king safe; calculation point not said."
+ },
+ {
+  "id": "1671V8LrEwk#22",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Only inside lines: after castling they still win the d4 pawn."
+ },
+ {
+  "id": "1671V8LrEwk#26",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says Nde4 opens the queen's line to hit the knight on d4."
+ },
+ {
+  "id": "1671V8LrEwk#29",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "The trade decision was the move before (Bxc3 after a3), not this recapture board."
+ },
+ {
+  "id": "1671V8LrEwk#30",
+  "round": "r1",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says they have two pawns more."
+ },
+ {
+  "id": "1671V8LrEwk#32",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing about weighing which decisions deserve clock time."
+ },
+ {
+  "id": "1671V8LrEwk#36",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Be6 named as development; the modest-square point is said only on the next board."
+ },
+ {
+  "id": "1671V8LrEwk#37",
+  "round": "r1",
+  "file": "board",
+  "label": "squareReads",
+  "why": "Says e6 is a quieter square that guards d5 and f7."
+ },
+ {
+  "id": "1671V8LrEwk#41",
+  "round": "r1",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Says their minor pieces are out so the rooks go to the centre."
+ },
+ {
+  "id": "1671V8LrEwk#42",
+  "round": "r1",
+  "file": "board",
+  "label": "buildReviewMoveTeachingFact",
+  "why": "Says the rook hits the b7 pawn, which nothing guards."
+ },
+ {
+  "id": "1671V8LrEwk#43",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Rxb7 is named after Qxc3, but another line calls the grab safe; the skip-it point is missing."
+ },
+ {
+  "id": "1671V8LrEwk#44",
+  "round": "r1",
+  "file": "board",
+  "label": "moveJob",
+  "why": "Says b6 puts the pawn where the a-pawn guards it from the b1 rook."
+ },
+ {
+  "id": "1671V8LrEwk#45",
+  "round": "r1",
+  "file": "board",
+  "label": "squareReads",
+  "why": "Says b6 takes the pawn guard away from the c6 knight, hit from a4."
+ },
+ {
+  "id": "1671V8LrEwk#46",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "The loose c6 knight is named, but not the danger it would bring with the king on e8."
+ },
+ {
+  "id": "1671V8LrEwk#47",
+  "round": "r1",
+  "file": "board",
+  "label": "squareReads",
+  "why": "Says b6 gives the knight a5, eyeing b3 and c4."
+ },
+ {
+  "id": "1671V8LrEwk#48",
+  "round": "r1",
+  "file": "board",
+  "label": "choiceWeight",
+  "why": "Names b6, Rab8 and Na5 as good; moveOrder adds Na5 before b6; rook tie-down not said."
+ },
+ {
+  "id": "1671V8LrEwk#49",
+  "round": "r1",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Says Qa4 hits the c6 knight, then Nxd4 takes the pawn."
+ },
+ {
+  "id": "1671V8LrEwk#50",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Na5 hitting the queen is said; the knight's defended square is not."
+ },
+ {
+  "id": "1671V8LrEwk#51",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "c5 then d4 is named as their plan, but not the passed pawn it aims for."
+ },
+ {
+  "id": "1671V8LrEwk#52",
+  "round": "r1",
+  "file": "board",
+  "label": "squareReads",
+  "why": "Says the a5 knight can jump to the c4 outpost backed by d5."
+ },
+ {
+  "id": "1671V8LrEwk#53",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "App calls Qxc3 the simplest move keeping the win; Rec1 hitting c7 appears only as a costlier try."
+ },
+ {
+  "id": "1671V8LrEwk#54",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says c6 hits the queen on b5 and it has to step away."
+ },
+ {
+  "id": "1671V8LrEwk#55",
+  "round": "r1",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Two pawns up, no need for anything fancy: the simple-play point."
+ },
+ {
+  "id": "1671V8LrEwk#56",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says c6 guards d5 and a6 is a clear step down; the bishop's relief is implied, not named."
+ },
+ {
+  "id": "1671V8LrEwk#57",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:computeMoveFundamentals",
+  "why": "Bf5 is said to hit the queen; that White can no longer take on d5 is not said."
+ },
+ {
+  "id": "1671V8LrEwk#59",
+  "round": "r1",
+  "file": "board",
+  "label": "temptingOnBoard",
+  "why": "Says Ng5 is tempting but after g6 the idea goes flat."
+ },
+ {
+  "id": "1671V8LrEwk#61",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "The e-file rook move appears only inside a line, not as the first priority."
+ },
+ {
+  "id": "1671V8LrEwk#62",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "App's plan puts the a8 rook on the e-file; the f8-rook-out-of-the-corner point is not said."
+ },
+ {
+  "id": "1671V8LrEwk#63",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence sends the other rook to d8 to support d5."
+ },
+ {
+  "id": "1671V8LrEwk#64",
+  "round": "r1",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says with material ahead, convert by trading pieces."
+ },
+ {
+  "id": "1671V8LrEwk#66",
+  "round": "r1",
+  "file": "board",
+  "label": "squareReads",
+  "why": "Says make luft with g6, not h6, since the bishop covers h7."
+ },
+ {
+  "id": "1671V8LrEwk#67",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Says g6 is no danger to the king, but not the dark-square or missing-bishop reason."
+ },
+ {
+  "id": "1671V8LrEwk#69",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Trading toward the win is said generally; the d-pawn push and Nb3 queen trade are not."
+ },
+ {
+  "id": "1671V8LrEwk#70",
+  "round": "r1",
+  "file": "board",
+  "label": "openingTheoryFacts",
+  "why": "Says masters almost always answer Nxe4 with Bxb4."
+ },
+ {
+  "id": "1671V8LrEwk#71",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "The Bxb4 Bxf7+ Qb3+ sequence appears only as a played-out line."
+ },
+ {
+  "id": "1671V8LrEwk#73",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Level game said; the queenless ending appears only inside a long line."
+ },
+ {
+  "id": "1671V8LrEwk#74",
+  "round": "r1",
+  "file": "board",
+  "label": "openingTheoryFacts",
+  "why": "Says Nxe4 is one of the main moves beside Bxd2+."
+ },
+ {
+  "id": "1671V8LrEwk#75",
+  "round": "r1",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Says the Bxd2+ line leaves a dry, level position."
+ },
+ {
+  "id": "1671V8LrEwk#76",
+  "round": "r1",
+  "file": "board",
+  "label": "findColorComplexWeakness",
+  "why": "Says without the b-pawn a6 and c6 are light-square holes."
+ },
+ {
+  "id": "1671V8LrEwk#80",
+  "round": "r1",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Says the knight on e1 is hit, so the next move needs care."
+ },
+ {
+  "id": "1671V8LrEwk#81",
+  "round": "r1",
+  "file": "board",
+  "label": "moveOrder",
+  "why": "Says g6 is chosen over h6 because h6 would meet Qf5."
+ },
+ {
+  "id": "1671V8LrEwk#82",
+  "round": "r1",
+  "file": "lesson",
+  "label": "remark",
+  "why": "A book recommendation, not a board fact."
+ },
+ {
+  "id": "1671V8LrEwk#83",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "The second pawn went on move 8 (Nc3), not on this Bd2 board."
+ },
+ {
+  "id": "1671V8LrEwk#84",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Rooks to the centre is said only after a line starting Na5 Qa4."
+ },
+ {
+  "id": "1671V8LrEwk#85",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "Nothing about not spending clock on simple choices; the app urges the strongest move every time."
+ },
+ {
+  "id": "26ZXZEiudhA#0",
+  "round": "r1",
+  "file": "board",
+  "label": "openingStoryAt",
+  "why": "Names the Scandinavian Defense and its queen recapture."
+ },
+ {
+  "id": "26ZXZEiudhA#1",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Names the Qd6 line (Gubinsky-Melts) as solid and sound; its recent popularity is not said."
+ },
+ {
+  "id": "26ZXZEiudhA#2",
+  "round": "r1",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Says plain development with Nf3 is the natural, best move."
+ },
+ {
+  "id": "26ZXZEiudhA#3",
+  "round": "r1",
+  "file": "board",
+  "label": "secondAttacker",
+  "why": "Says the c6 knight adds a second attacker on d4."
+ },
+ {
+  "id": "26ZXZEiudhA#12",
+  "round": "r1",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Their development plan is said to start with Be7."
+ },
+ {
+  "id": "26ZXZEiudhA#14",
+  "round": "r1",
+  "file": "board",
+  "label": "pawnBreak",
+  "why": "Says e5 is a pawn break against d4."
+ },
+ {
+  "id": "26ZXZEiudhA#21",
+  "round": "r1",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Plan c3 backing d4 is said; the pawn-is-the-steadiest-guard maxim appears after a line."
+ },
+ {
+  "id": "26ZXZEiudhA#22",
+  "round": "r1",
+  "file": "board",
+  "label": "moveOrder",
+  "why": "Says Ne2 comes first because it makes c3 possible; squareReads adds it guards d4."
+ },
+ {
+  "id": "26ZXZEiudhA#23",
+  "round": "r1",
+  "file": "board",
+  "label": "squareReads",
+  "why": "Says from e2 the knight can go on to g3, eyeing f5 and h5."
+ },
+ {
+  "id": "26ZXZEiudhA#24",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:evalWords",
+  "why": "Qb4 called a mild inaccuracy, but purposeIdeas calls it a double threat."
+ },
+ {
+  "id": "26ZXZEiudhA#25",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence rules out Qxb2; a line even shows them winning b2."
+ },
+ {
+  "id": "26ZXZEiudhA#26",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says after Bb3, Na5 hits the bishop again."
+ },
+ {
+  "id": "26ZXZEiudhA#27",
+  "round": "r1",
+  "file": "board",
+  "label": "moveIntent",
+  "why": "Says b3 rules out the queen taking c4; moveJob adds the pawn is now guarded."
+ },
+ {
+  "id": "26ZXZEiudhA#29",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Bd2 and c3 hitting the b4 queen are named, not that the queen is stranded."
+ },
+ {
+  "id": "26ZXZEiudhA#30",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says Bxe7 is playable, a little below Bd2, both keeping a small edge."
+ },
+ {
+  "id": "26ZXZEiudhA#31",
+  "round": "r1",
+  "file": "board",
+  "label": "squareReads",
+  "why": "Says the trade leaves them a bad light-squared bishop on c8."
+ },
+ {
+  "id": "26ZXZEiudhA#32",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Re1 facing the e7 queen appears only inside a plan line."
+ },
+ {
+  "id": "26ZXZEiudhA#33",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:evalWords",
+  "why": "e5 is called the losing turning point, but Re1 is not given as the reason."
+ },
+ {
+  "id": "26ZXZEiudhA#34",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Ng3 named as getting active, not as strengthening the e-file pressure."
+ },
+ {
+  "id": "26ZXZEiudhA#35",
+  "round": "r1",
+  "file": "board",
+  "label": "evalReading",
+  "why": "Says you are slightly better."
+ },
+ {
+  "id": "26ZXZEiudhA#36",
+  "round": "r1",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Plan names Ne4, centralising and hitting the queen."
+ },
+ {
+  "id": "26ZXZEiudhA#38",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Says after Nc5, Bc8 holds while Na5 costs two pawns."
+ },
+ {
+  "id": "26ZXZEiudhA#39",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:purposeIdeas",
+  "why": "Nc5's two threats are said, but not as a plan of piling pressure."
+ },
+ {
+  "id": "26ZXZEiudhA#41",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Says Nxa6 wins a pawn but puts the knight on the rim in sharp play."
+ },
+ {
+  "id": "26ZXZEiudhA#42",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "The knight reaching e5 appears only inside a line (Qf6 Nde5)."
+ },
+ {
+  "id": "26ZXZEiudhA#44",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:newTiedDefender",
+  "why": "Pressure on the a6 pawn tying the rook is said; queenside weaknesses from b6 are not named here."
+ },
+ {
+  "id": "26ZXZEiudhA#45",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Nfe5 and Nde5 appear only in different lines, not as a choice set by their reply."
+ },
+ {
+  "id": "26ZXZEiudhA#46",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says Ne5 hits f7 and c6 and clears the way for the queen."
+ },
+ {
+  "id": "26ZXZEiudhA#48",
+  "round": "r1",
+  "file": "board",
+  "label": "purposeIdeas",
+  "why": "Says Bd3 aims the bishop at their king via h7."
+ },
+ {
+  "id": "26ZXZEiudhA#49",
+  "round": "r1",
+  "file": "board",
+  "label": "boardJudgements",
+  "why": "Says their pieces keep stepping back, so the position gets more passive."
+ },
+ {
+  "id": "26ZXZEiudhA#50",
+  "round": "r1",
+  "file": "board",
+  "label": "queenNet",
+  "why": "Says Ng4 hits their queen, leaving it two safe squares."
+ },
+ {
+  "id": "26ZXZEiudhA#51",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Only notes that e6 had no guard before Nf4; the weakness from f6 is said on the earlier board."
+ },
+ {
+  "id": "26ZXZEiudhA#55",
+  "round": "r1",
+  "file": "board",
+  "label": "findTrappedPiece",
+  "why": "Says g3 leaves the f4 queen trapped with every escape covered."
+ },
+ {
+  "id": "26ZXZEiudhA#56",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "On the f5 board nothing says Re6 covers d6 or the knights cover the queen; habitMoments says it after g3."
+ },
+ {
+  "id": "26ZXZEiudhA#57",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:findTrappedPiece",
+  "why": "The queen is said to be lost; giving it up for two pieces is not said."
+ },
+ {
+  "id": "26ZXZEiudhA#58",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "gxf4 is said to hold over Qe1, but not that moving the queen allows Qxg4."
+ },
+ {
+  "id": "26ZXZEiudhA#59",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "The cost of Nc3 shows only in a line ending two pawns up; the app calls Nc3 their best."
+ },
+ {
+  "id": "26ZXZEiudhA#60",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "The loose e7 knight is named, but not both knights or the move that hits both."
+ },
+ {
+  "id": "26ZXZEiudhA#61",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:depthClauses",
+  "why": "Says Rxd1 does not work yet, without the recapture-hits-the-other reason."
+ },
+ {
+  "id": "26ZXZEiudhA#62",
+  "round": "r1",
+  "file": "board",
+  "label": "lineTactics",
+  "why": "Says after Nd5, Bc4 pins the knight to the king."
+ },
+ {
+  "id": "26ZXZEiudhA#63",
+  "round": "r1",
+  "file": "board",
+  "label": "kingAttack",
+  "why": "Says Ng5 joins the attack on their king, three attackers to two defenders."
+ },
+ {
+  "id": "26ZXZEiudhA#64",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Ne6 hitting g7 appears only after Ng5 Rxd4 in a line."
+ },
+ {
+  "id": "26ZXZEiudhA#65",
+  "round": "r1",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says the idea of Bc4 is to pin the d5 knight to the king."
+ },
+ {
+  "id": "26ZXZEiudhA#66",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Rd7 and the Nxd7+ recapture are planned, but not Bxd5 hitting the a8 rook."
+ },
+ {
+  "id": "26ZXZEiudhA#67",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:counterThreat",
+  "why": "Bxd5 winning the knight is said; the a8 rook hanging after it appears only in a line."
+ },
+ {
+  "id": "26ZXZEiudhA#69",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "The Qd6-line popularity belongs to the opening board around move 6, not move 31."
+ },
+ {
+  "id": "26ZXZEiudhA#72",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence ties Bb3 Na5 to a later Qxb2 or says b3 avoids both."
+ },
+ {
+  "id": "26ZXZEiudhA#73",
+  "round": "r1",
+  "file": "lesson",
+  "label": "findProphylaxis",
+  "why": "Says h3 takes g4 away so Bg4 cannot pin the knight."
+ },
+ {
+  "id": "26ZXZEiudhA#74",
+  "round": "r1",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Says don't get scared of a threat automatically; ask whether to react first."
+ },
+ {
+  "id": "26ZXZEiudhA#75",
+  "round": "r1",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Says Nge5 beats the tempo move Ne3 by about two pawns: pick the line that gains more."
+ }
+]

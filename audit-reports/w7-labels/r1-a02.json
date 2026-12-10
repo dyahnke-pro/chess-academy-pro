@@ -1,0 +1,534 @@
+[
+ {
+  "id": "2Mys0GRUgM4#22",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "evalWords calls Bd7 the natural best move and situationLesson says not a mistake: the opposite verdict."
+ },
+ {
+  "id": "2Mys0GRUgM4#23",
+  "round": "r1",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "planIdeas gives b5 striking c4 then Nbd7 as a good plan for Black; Qa5 not named."
+ },
+ {
+  "id": "2Mys0GRUgM4#24",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "tryLines verdict: g4 about as good as Kb1 and White stays a little better."
+ },
+ {
+  "id": "2Mys0GRUgM4#25",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "tryLines plan sentence: Qd2 lines up and you castle long as the next stage."
+ },
+ {
+  "id": "2Mys0GRUgM4#26",
+  "round": "r1",
+  "file": "board",
+  "label": "pawnBreak",
+  "why": "pawnBreak says b5 half-opens the b-file for their rooks toward your king."
+ },
+ {
+  "id": "2Mys0GRUgM4#27",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "habitMoments: one pawn push is not a mating attack, king on c1 is fine."
+ },
+ {
+  "id": "2Mys0GRUgM4#28",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:moveOrder",
+  "why": "moveOrder says dxc6 first removes the c6 recapture, but tryLines rates dxc6 below cxb5."
+ },
+ {
+  "id": "2Mys0GRUgM4#29",
+  "round": "r1",
+  "file": "board",
+  "label": "pictureLedger",
+  "why": "pictureLedger names the backward d6 pawn as their worst weakness after dxc6."
+ },
+ {
+  "id": "2Mys0GRUgM4#30",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Lines say Nxb5 wins the pawn back after dxc6; White keeping b5 is not said."
+ },
+ {
+  "id": "2Mys0GRUgM4#31",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence says opening the centre is fine because Black gave a pawn."
+ },
+ {
+  "id": "2Mys0GRUgM4#32",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Healthy-structure verdict is said only on the next board (#33 Nxb5), not on these boards."
+ },
+ {
+  "id": "2Mys0GRUgM4#33",
+  "round": "r1",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "situationLesson: knight recapture keeps the structure, the c-pawn would leave doubled pawns."
+ },
+ {
+  "id": "2Mys0GRUgM4#34",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "habitMoments: cxb5 tempting for its threat but no stronger; players over-value threats."
+ },
+ {
+  "id": "2Mys0GRUgM4#35",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Only in a line does Rc8 take the open c-file; pawnBreak says c-file opens for White."
+ },
+ {
+  "id": "2Mys0GRUgM4#36",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Nd4 square for their knight appears only inside the After cxb5 Nd4 line."
+ },
+ {
+  "id": "2Mys0GRUgM4#37",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "habitMoments says cxb5 just as good and all three score the same: opposite of clearly best."
+ },
+ {
+  "id": "2Mys0GRUgM4#38",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:pictureLedger",
+  "why": "pictureLedger names d6 hit by knight and queen; the rook is not counted."
+ },
+ {
+  "id": "2Mys0GRUgM4#39",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "habitMoments: a5 is one pawn push, not an attack; king fine. evalWords calls it a mistake."
+ },
+ {
+  "id": "2Mys0GRUgM4#40",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "tryLines says Qxd6 is a safe grab, but depthClauses advises not taking yet."
+ },
+ {
+  "id": "2Mys0GRUgM4#41",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:newTiedDefender",
+  "why": "Pin on d7 and the tied f6 knight are said, not the queen-and-knight paralysis as a whole."
+ },
+ {
+  "id": "2Mys0GRUgM4#42",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:computeMoveFundamentals",
+  "why": "Says queen is hit when the d7 piece moves; the queen trade when two pawns up is not tied in."
+ },
+ {
+  "id": "2Mys0GRUgM4#44",
+  "round": "r1",
+  "file": "board",
+  "label": "buildReviewMoveTeachingFact",
+  "why": "Says the knight hits the unguarded a2 pawn; tryLines adds it is the engine choice."
+ },
+ {
+  "id": "2Mys0GRUgM4#45",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "The app best line lets Nxa2+ take the pawn; not giving up a2 is not said."
+ },
+ {
+  "id": "2Mys0GRUgM4#46",
+  "round": "r1",
+  "file": "board",
+  "label": "computeMoveFundamentals",
+  "why": "computeMoveFundamentals: a3 kicks the knight off b4, gaining time."
+ },
+ {
+  "id": "2Mys0GRUgM4#47",
+  "round": "r1",
+  "file": "board",
+  "label": "computeMoveFundamentals",
+  "why": "a3 gains time is said, and tryLines says Kb1 about as good."
+ },
+ {
+  "id": "2Mys0GRUgM4#48",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "situationLesson says the king on c1 has almost no cover: the opposite."
+ },
+ {
+  "id": "2Mys0GRUgM4#50",
+  "round": "r1",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "situationLesson: f6 knight is a guard of d7; after Bxf6 d7 is hit twice, guarded once."
+ },
+ {
+  "id": "2Mys0GRUgM4#51",
+  "round": "r1",
+  "file": "board",
+  "label": "deflectionOn",
+  "why": "deflectionOn: move threatens Bxf6, then d7 loses its guard and Qxd7 follows; pin also said."
+ },
+ {
+  "id": "2Mys0GRUgM4#52",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Black defending by moving the bishop and allowing a queen trade is not said."
+ },
+ {
+  "id": "2Mys0GRUgM4#53",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "c3 named as a road for the g1 knight, without the safety-first point."
+ },
+ {
+  "id": "2Mys0GRUgM4#54",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "evalWords and habitMoments call Bg5 a blunder here: the opposite."
+ },
+ {
+  "id": "2Mys0GRUgM4#55",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:evalWords",
+  "why": "evalWords calls Rc8 the turning point; failing to meet the threat is not explained."
+ },
+ {
+  "id": "2Mys0GRUgM4#66",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Queen staying beside the king is not said."
+ },
+ {
+  "id": "2Mys0GRUgM4#69",
+  "round": "r1",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "situationLesson: when the d3 bishop moves, d3 opens their bishop onto b2 near the king."
+ },
+ {
+  "id": "2Mys0GRUgM4#70",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Idea is about Kb1 after a later check (Bg5+); on this board Kb1 is called a mistake."
+ },
+ {
+  "id": "2Mys0GRUgM4#72",
+  "round": "r1",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "situationLesson: g1 knight still home, bring the idle pieces in."
+ },
+ {
+  "id": "2Mys0GRUgM4#73",
+  "round": "r1",
+  "file": "board",
+  "label": "buildReviewMoveTeachingFact",
+  "why": "Says Ka1 steps off b1 so the rook can come to b1."
+ },
+ {
+  "id": "2Mys0GRUgM4#76",
+  "round": "r1",
+  "file": "board",
+  "label": "kingSiege",
+  "why": "kingSiege: the h-pawn heads for g6 to pry open the h-file toward their king."
+ },
+ {
+  "id": "2Mys0GRUgM4#78",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:moveOrder",
+  "why": "Ka2 named only as the reply in a move-order note, not why it is needed now."
+ },
+ {
+  "id": "2Mys0GRUgM4#79",
+  "round": "r1",
+  "file": "board",
+  "label": "pieceCage",
+  "why": "pieceCage: f4 takes g5 from the e3 bishop, leaving only f2."
+ },
+ {
+  "id": "2Mys0GRUgM4#84",
+  "round": "r1",
+  "file": "board",
+  "label": "pawnBreak",
+  "why": "pawnBreak: f5 attacks the g6 pawn in front of their king to open a file."
+ },
+ {
+  "id": "2Mys0GRUgM4#87",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:pawnBreak",
+  "why": "pawnBreak says a capture opens a file toward their king but names the f-file, not g."
+ },
+ {
+  "id": "2Mys0GRUgM4#90",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Be4 centralising is said; d5 and opening the queen diagonal are not."
+ },
+ {
+  "id": "2Mys0GRUgM4#92",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "The king escape route via d8-c7 and cutting it off is not said."
+ },
+ {
+  "id": "2Mys0GRUgM4#94",
+  "round": "r1",
+  "file": "board",
+  "label": "matingNet",
+  "why": "matingNet: their king is imprisoned, mate is one move away."
+ },
+ {
+  "id": "2Mys0GRUgM4#95",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "d6 and c5 undermining after e5 appears only inside played-out lines; no Fischer game."
+ },
+ {
+  "id": "2Mys0GRUgM4#96",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:openingEquivalence",
+  "why": "Transposition to the normal Samisch is said after d6, not the same-setup-against-castling point."
+ },
+ {
+  "id": "2Mys0GRUgM4#97",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Says clearly better, two pawns up and pinned, not that Black is already dreadful."
+ },
+ {
+  "id": "2Mys0GRUgM4#103",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "Over-valuing-threat habit is said on the Nxb5 board (#34), not on this Nxc6 board."
+ },
+ {
+  "id": "2Mys0GRUgM4#104",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "No sentence warns that right after winning material is when players slip."
+ },
+ {
+  "id": "2Mys0GRUgM4#105",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Converting the extra piece is said; the four-move consolidation is not."
+ },
+ {
+  "id": "2Mys0GRUgM4#106",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "evalWords says e5 loses about a pawn; its good practical score is not said."
+ },
+ {
+  "id": "2Mys0GRUgM4#110",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Only White Qd2 is called respected; Black line being reputable is not said."
+ },
+ {
+  "id": "2Mys0GRUgM4#112",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:openingEquivalence",
+  "why": "Trompowsky via Bg5 is named; the London and the main-line choice are not."
+ },
+ {
+  "id": "2Mys0GRUgM4#114",
+  "round": "r1",
+  "file": "board",
+  "label": "purposeIdeas",
+  "why": "purposeIdeas: the f3 pawn covers g4 so Ng4 cannot hit the e3 bishop."
+ },
+ {
+  "id": "2Mys0GRUgM4#115",
+  "round": "r1",
+  "file": "board",
+  "label": "purposeIdeas",
+  "why": "purposeIdeas: on e3 the bishop is safe from Ng4 because f3 covers g4."
+ },
+ {
+  "id": "2Mys0GRUgM4#117",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "App says only clearly better here, not that the game is over."
+ },
+ {
+  "id": "2Mys0GRUgM4#118",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "tryLines calls Be6 a real mistake: the opposite of resisting longer."
+ },
+ {
+  "id": "2Mys0GRUgM4#119",
+  "round": "r1",
+  "file": "board",
+  "label": "moveJob",
+  "why": "moveJob: Ka2 adds a second guard to the a3 pawn their queen attacks."
+ },
+ {
+  "id": "2Mys0GRUgM4#120",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "tryLines: Qc7 hits f4 but threatens nothing serious, so White has time for c5."
+ },
+ {
+  "id": "2Mys0GRUgM4#121",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Idea is about the earlier opening move e5, not the dxc6 board."
+ },
+ {
+  "id": "475QvJRimkI#0",
+  "round": "r1",
+  "file": "board",
+  "label": "openingAnnouncementForGame",
+  "why": "Announces the game is the Caro-Kann Defense."
+ },
+ {
+  "id": "475QvJRimkI#1",
+  "round": "r1",
+  "file": "board",
+  "label": "openingAnnouncementForGame",
+  "why": "Announces the Fantasy Variation of the Caro-Kann."
+ },
+ {
+  "id": "475QvJRimkI#2",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "habitMoments: e5 is the main road, solid well-trodden line; evalWords clearly best."
+ },
+ {
+  "id": "475QvJRimkI#3",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "tryLines: if dxe5, Qh4+ hits the e4 pawn and h2 at once."
+ },
+ {
+  "id": "475QvJRimkI#4",
+  "round": "r1",
+  "file": "board",
+  "label": "moveStops",
+  "why": "moveStops: Nf3 stops Qh4+ winning e4; habitMoments calls it the main road."
+ },
+ {
+  "id": "475QvJRimkI#5",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Solid main-road verdict for Bg4 is on the board after Nf3 (#6); here Bg4 is called a mistake."
+ },
+ {
+  "id": "475QvJRimkI#6",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "habitMoments: Bc4 is the main road; openingTheoryFacts says usual reply."
+ },
+ {
+  "id": "475QvJRimkI#7",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:moveThreat",
+  "why": "moveThreat names Bxf7+ winning material, but via Qxg4; other sentences say no threat yet."
+ },
+ {
+  "id": "475QvJRimkI#8",
+  "round": "r1",
+  "file": "board",
+  "label": "openingTheoryFacts",
+  "why": "openingTheoryFacts: usual reply Nd7 adds a guard to e5."
+ },
+ {
+  "id": "475QvJRimkI#9",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Bxf3 then exd4 winning d4 is said, but on the c3 board the app calls it equal."
+ },
+ {
+  "id": "475QvJRimkI#10",
+  "round": "r1",
+  "file": "board",
+  "label": "openingTheoryFacts",
+  "why": "openingTheoryFacts: masters usually answer with O-O, then development continues."
+ },
+ {
+  "id": "475QvJRimkI#94",
+  "round": "r1",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Practical study advice about relying on a known line; no board fact carries it."
+ },
+ {
+  "id": "475QvJRimkI#165",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "App says exd4 lines are equal and Black gets enough: the opposite."
+ },
+ {
+  "id": "475QvJRimkI#282",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "White having many ways against Bg4 is not said."
+ },
+ {
+  "id": "475QvJRimkI#285",
+  "round": "r1",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Stream talk about his own preparation choice."
+ }
+]
