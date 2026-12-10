@@ -741,11 +741,24 @@ export function composeThought(
   // fact as not-his-idea — neither the fitted selector nor the kind bar runs
   // there. Only a noise computer's line stays out (his voice, as on every
   // surface but chat).
-  const handed = surface === 'lesson' && composerSelect() === 'danya'
-    ? selectedByDanya(given2, memory, moveSquares, 'lesson')
-    : surface === 'review'
-    ? handedToVoice(given2, Number.NEGATIVE_INFINITY, true)
-    : handedToVoice(given2, GATE.bar, surface !== 'chat');
+  // 🔴 ONLY HIS IDEAS ARE SPOKEN (David 2026-12-09 22:48) — this REPLACES the
+  // fitted bar, the noise-computer voice filter and their exemptions (the
+  // move's top fact, the opening's name, the danger step) on the lesson and
+  // Review: a fact is spoken only when its computer and claim shape are one of
+  // his built ideas (`danyaIdeas.isHisIdea`, the one table). The rest is held
+  // as not-his-idea — computed, recorded, never said. Chat answers anything
+  // (David 22:50): it keeps its own handover.
+  const handed = surface === 'chat'
+    ? handedToVoice(given2, GATE.bar, false)
+    : ((): { facts: ThoughtFact[]; held: ComposedThought['held'] } => {
+      const his = given2.filter((f) => hisVoiceOf(f));
+      const notHis = given2.filter((f) => !his.includes(f)).map((f) => ({ fact: f, why: 'not-his-idea' as const }));
+      if (surface === 'lesson' && composerSelect() === 'danya') {
+        const sel = selectedByDanya(his, memory, moveSquares, 'lesson');
+        return { facts: sel.facts, held: [...notHis, ...sel.held] };
+      }
+      return { facts: his, held: notHis };
+    })();
   // ONE REASON A MOVE was the old door's proxy for "what he would say": with
   // the selector picking, the move's facts it kept are his, and only the
   // same-claim, already-said and refused holds still apply.

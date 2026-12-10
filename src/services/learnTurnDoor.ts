@@ -64,7 +64,7 @@ export type { VoicePackage, VoiceFactKind } from './voicePackage';
 export type { FactStakes } from './factStakes';
 
 /** Why the door held a lane on a turn. */
-type HoldReason = 'stale-board' | 'not-his-voice' | 'mission' | 'quiet-turn' | 'names-chance' | 'names-move' | 'held-this-turn' | 'lane-said' | 'mate-turn' | 'verdict-turn' | 'mid-exchange' | 'danger-waits' | 'subsumed' | 'restates' | 'off-topic' | 'same-step' | 'second-thought' | 'marginal' | 'contradicts' | 'out-of-phase' | 'price-unsettled' | 'one-method';
+type HoldReason = 'stale-board' | 'not-his-idea' | 'mission' | 'quiet-turn' | 'names-chance' | 'names-move' | 'held-this-turn' | 'lane-said' | 'mate-turn' | 'verdict-turn' | 'mid-exchange' | 'danger-waits' | 'subsumed' | 'restates' | 'off-topic' | 'same-step' | 'second-thought' | 'marginal' | 'contradicts' | 'out-of-phase' | 'price-unsettled' | 'one-method';
 
 /** WHO OWNS THE VOICE OF THIS TURN (WO-MISSIONS-01, WO-LEARN-FOCUS-01).
  *  - `open`: no focus, no mission — the door decides.
@@ -1408,7 +1408,7 @@ export function decideTurn(
   for (const l of chanceHeld) hold(l, 'names-chance');
   for (const l of heldEarlier) hold(l, 'held-this-turn');
   for (const l of laneSaid) hold(l, 'lane-said');
-  for (const l of voiceHeld) hold(l, 'not-his-voice');
+  for (const l of voiceHeld) hold(l, 'not-his-idea');
   for (const l of staleHeld) hold(l, 'stale-board');
   // "NOTHING HINGES ON YOUR NEXT MOVE" NEVER SITS BESIDE A STAKE (Alekhine
   // walk 2026-10-19: "Watch c2 — a knight forks there in 2…" then "Nothing

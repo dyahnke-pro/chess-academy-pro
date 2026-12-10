@@ -30,7 +30,7 @@ import { countWord, lineShape, lineWinnerFor, withArticle } from '../utils/andLi
 import { BRIEFING_LINE_PLIES, buildReviewMoveBriefing } from './reviewMoveBriefing';
 import { moveThoughtFacts, moveSquaresOf } from './moveThoughtFacts';
 import { criticalityFromCandidates } from './criticalityScan';
-import { composeThought, speaksBehindLead, NOT_LED, type ThoughtStep, type ThoughtRecord } from './thoughtComposer';
+import { composeThought, NOT_LED, type ThoughtStep, type ThoughtRecord } from './thoughtComposer';
 import { FUNDAMENTAL_IDEA, claimsFile, type IdeaKind } from './ideaKind';
 import { explainEvalByPieceQuality, worstPieceMobility, phraseBadPiece, type PieceQualityResult } from './pieceQuality';
 import { compareTwoMoves, type Evaluate } from './moveComparison';
@@ -38,7 +38,7 @@ import { detectConcept } from './reviewConcepts';
 // (removed spokenTacticNote / generalizedTeaching — review no longer voices a
 // floating tactic-pattern note; that teaching lives on the tactics drill.)
 import { getHisPlayDb } from './hisPlayLookup';
-import { ensureMastersDbLoaded, mastersMovesSync, masterMovesCachedSync } from './masterPlayLookup';
+import { ensureMastersDbLoaded, mastersMovesSync } from './masterPlayLookup';
 import { moveJob, MINE, THEIRS, JOB_RESTATED_BY_RULE, type BookJobKind, type PriorCapture } from './bookMoveWhy';
 import { refutedAlternative, candidatesForPosition, SINGLETON_SCORER, type RefutedAlternative } from './refutedAlternative';
 import { loadKnownSlipIndex, type KnownSlipIndex } from './knownSlips';
@@ -1534,7 +1534,6 @@ const FACET_TEACHES_IDEA: Partial<Record<FacetTag, IdeaKind>> = { 'pawn-break': 
  *  open their king's cover" (prod Review audit 2026-11-08, Carlsen–Caruana
  *  34.gxf7+: both on one move). */
 const COMPUTER_TEACHES_IDEA: Partial<Record<ComputerName, IdeaKind>> = { kingAttack: 'attack-king' };
-const BOOK_JOB_MIN_GAMES = 20;
 /** The description and teaching lanes whose reason formula speaks once a game
  *  (`reasonFormula`); the verdict lanes are per-move facts and repeat. */
 const FORMULA_ONCE: ReadonlySet<string> = new Set<FacetTag>([
@@ -1911,26 +1910,6 @@ function* reviewSegmentSteps(
   // play cleanly gets a line"). Full story unless the record PROVES the line:
   // five or more games in this opening, no departure of theirs anywhere on this
   // game's line. A grey record (few games) gets the whole story (grey teaches).
-  // WHERE THE OPENING'S STORY ENDS (BACKLOG §6). The masters' file runs out
-  // before most openings are over (the Fried Liver's book ends at ply 17,
-  // mid-attack), so the move jobs keep going past it — read off the board,
-  // claiming no theory — until the game's first flagged move, where the
-  // game's own story (the error lane) takes over. Within the opening phase
-  // they always run.
-  const lastBookIdx = ((): number => {
-    let last = -1;
-    for (let k = 0; k < moves.length; k += 1) {
-      const known = masterMovesCachedSync(fenChain[k].fenBefore);
-      if (!known || !known.some((x) => x.san === moves[k].san && x.games >= BOOK_JOB_MIN_GAMES)) break;
-      last = k;
-    }
-    return last;
-  })();
-  const isFlagged = (c: ReviewMoveInput['classification']): boolean => c === 'inaccuracy' || c === 'mistake' || c === 'blunder' || c === 'miss';
-  const storyTailEnd = ((): number => {
-    for (let k = Math.max(0, lastBookIdx + 1); k < moves.length; k += 1) if (isFlagged(moves[k].classification)) return k;
-    return moves.length;
-  })();
   // SAID ONCE (lead 2026-10-20: a formula said every move is the why
   // standard's measure 3): a guard's context ("which their bishop on c4
   // pins") once per pin. The book standing (main line / side road / the last
@@ -2641,16 +2620,12 @@ function* reviewSegmentSteps(
       // job is still read off the board and no theory is claimed. A flagged
       // move is the error lane's; a bare "brings your knight out" restates the
       // board (rule 3) and stays quiet.
-      // PAST THE OPENING THE NEED SCORE DECIDES (lead 2026-10-20: move jobs
-      // spoke on 25 middlegame plies the need score had marked silent — a
-      // game with no slip after the book ran the story tail to the last move).
-      // …EXCEPT THE STUDENT'S OWN MOVE (lead 2026-10-20, the WHY standard in
-      // Review): every student move out of book is owed its own reason, so
-      // its job speaks wherever the board shows one. Their moves past the
-      // opening stay with the need score.
       const openingPly = classifyPhase(fenPair.fenBefore, { ply: m.ply - 1 }) === 'opening';
-      const inStory = openingPly || moverColor === playerColor || (lastBookIdx >= 0 && i < storyTailEnd && needHere?.speak === true);
-      if (storyAll && studentColorWB && !isFlagged(m.classification) && inStory) {
+      // 🔴 EVERY MOVE GETS ITS THOUGHT, BOTH SEATS, GRADED MOVES TOO (David
+      // 2026-12-09 22:48, plan step 2): only his ideas speak (`hisVoice`), so
+      // every idea of his can be said on its own board. The need gate and the
+      // flagged-move skip that stood here are gone from the thought.
+      if (storyAll && studentColorWB) {
         const mine = moverColor === playerColor;
         const prevSan = i > 0 ? moves[i - 1].san : null;
         let prior: PriorCapture | null = null;
@@ -2768,7 +2743,6 @@ function* reviewSegmentSteps(
         // 2026-11-12, 2…c6: "In master games their break is …d5" silenced "c6
         // prepares d5 — when the d-pawn goes forward, it will be supported").
         const stepLeads = facets.filter((f) => FACET_ROLE[f.tag] === 'teach' && !(f.identity ?? '').startsWith('hint:story:') && (stepOf(f.tag, 'student') === 'yours' || stepOf(f.tag, 'student') === 'theirs'));
-        const leadSquares = new Set(stepLeads.flatMap((f) => [...f.squares]));
         const phrasesHere = new Map(thoughtPhrases);
         // What Review's own lines on this move already say, held by the
         // composer as said (one idea once): the move's job when a line already
@@ -2808,19 +2782,18 @@ function* reviewSegmentSteps(
         // Sicilian" on c5, "the Alapin — positionally healthy" on c3): the
         // story's name, road and plan ride the walk; its statistics stay behind
         // the Theory button (filtered just below).
-        }).filter((f) => (f.step === 'yours' || f.step === 'theirs' || f.step === 'notYet' || (f.step === 'board' && f.source === 'structureLines') || f.source === 'picture' || f.group === 'story' || f.step === 'name')
+        }).filter((f) =>
           // The book's statistics (main move or sideline, how it scores, the
           // usual reply) are the Theory button's (option B, David 2026-11-12);
           // the other main tries and their aims are theory the walk teaches.
-          && !(f.kind === 'book-standing' || f.kind === 'book-score' || f.kind === 'book-reply')
+          !(f.kind === 'book-standing' || f.kind === 'book-score' || f.kind === 'book-reply')
           // The teaching moves' new computers: Review says them through its
           // own facets (the registry's reads, both seats).
           && f.source !== 'teachingMove'
           // The trip reads the line ahead as a plan; in a game the moves that
           // followed were answers to the board ("Qc3 sends the queen on to e4,
           // by way of b3 and f3" — hindsight), so Review leaves it to lessons.
-          && f.source !== 'pieceRoute'
-          && (stepLeads.length === 0 || speaksBehindLead(f, leadSquares)));
+          && f.source !== 'pieceRoute');
         // Behind a line that already teaches this move, the composer's first
         // fact is the move's second job and nothing follows it (two jobs a
         // move at most, M-TWO-JOBS).
