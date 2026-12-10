@@ -14,7 +14,13 @@
   "3nyxVHwDCTY#26 tryLines",
   "3nyxVHwDCTY#74 purposeIdeas",
   "Dj_hLEdDpAg#18 situationLesson",
-  "INCkZzSMk98#33 allowedClause"
+  "INCkZzSMk98#33 allowedClause",
+  "KwbAHRLJ1RY#20 depthClauses",
+  "Nd2NeAbF3k8#5 squareReads",
+  "Nd2NeAbF3k8#70 kingSiege",
+  "Nd2NeAbF3k8#29 tryLines",
+  "Nd2NeAbF3k8#33 picturePlan",
+  "Nd2NeAbF3k8#70 habitMoments"
  ],
  "does-not-fire": [
   "26ZXZEiudhA#8 findProphylaxis",
@@ -37,6 +43,13 @@
   "D7sbbap9lIc#38 tryLines",
   "D7sbbap9lIc#47 tryLines"
  ],
+ "fires-held-review-already-said": [
+  "1671V8LrEwk#65 squareReads",
+  "358seoKegqA#67 squareReads",
+  "Dj_hLEdDpAg#26 situationLesson",
+  "KwbAHRLJ1RY#18 situationLesson",
+  "KwbAHRLJ1RY#19 situationLesson"
+ ],
  "fires-computer-absent-from-review-walk": [
   "-FRuDd_oXz4#3 tryLines",
   "-FRuDd_oXz4#34 tryLines",
@@ -44,14 +57,12 @@
   "INCkZzSMk98#13 tryLines",
   "INCkZzSMk98#14 tryLines"
  ],
- "fires-held-review-already-said": [
-  "1671V8LrEwk#65 squareReads",
-  "358seoKegqA#67 squareReads",
-  "Dj_hLEdDpAg#26 situationLesson"
- ],
  "fires-review-other-wording(stale-claim?)": [
   "-FRuDd_oXz4#28 planIdeas",
-  "358seoKegqA#14 habitMoments"
+  "358seoKegqA#14 habitMoments",
+  "INCkZzSMk98#25 planIdeas",
+  "Nd2NeAbF3k8#53 planIdeas",
+  "Nd2NeAbF3k8#51 tryLines"
  ],
  "said-by-another-computer": [
   "0ipLPOAN_m8#151 moveAspects",

@@ -5,3 +5,4 @@
 03:29 sample running: 19 rows checked
 03:55 sample (with full review dump) 21 rows; r3 done
 04:04 26 rows (sample); fixed: idea-shape opener (build-idea-types). Causes so far in unfired-causes.json
+04:23 37 rows (sample, r5 running)
