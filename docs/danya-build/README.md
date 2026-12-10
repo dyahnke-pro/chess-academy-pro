@@ -701,6 +701,15 @@ A third, in the CHECK not the app: spokenOn's review register called composeThou
 
 Every open idea of kind `evaluation` (his assessments: "very solid", "passive", "too slow", "high-risk", "White is better") is set aside: not open, not built, not reported, in this round and every later audit round. The ledger counts them as `set aside (judgement)`. A judgement idea already said stays closed. Everything else open still gets fixed.
 
+## The concept: this IS a chess neural network, built by hand (David 2026-12-10 01:06: "I think building a chess neuro network is possible and something we are doing regardless. It might help us figure out how to dial in the d and c.")
+
+Read the build as a network, because it tells us how to train the decider (d) and composer (c):
+- **Computers = features (the hidden layer).** Hand-built, board-true, readable. This is the truth layer and stays hand-built: it is why the coach cannot invent chess.
+- **His ideas on his boards = labels.** Gold ideas per ply are the training set; the held-out videos are the test set.
+- **Firing rules + decider + composer = the weights.** Not fitted yet: the build phase runs rules OFF and measures RECALL on training boards (can every idea be computed and said). The fit phase sets the weights for PRECISION (said at the right moments only).
+- **Overfitting is the danger.** A rule or list copied from the training examples (e.g. the his-idea type table) scores well in-sample and can fail on a user's game. Every fitted rule is judged on held-out games, never on the boards it was built from.
+- **The number that matters:** of his ideas on held-out games, how many the coach says (recall), and of what it says, how much is his (precision), per register.
+
 ## Length is measured, not trimmed — yet (David 2026-12-09: "We are not ready to trim yet")
 
 Saying every idea on its own board makes Review long: with two findings of one computer counted as two ideas when their claims differ, 10 r1 boards went from 15–28 kept facts to 42–97 (368–717 words to 887–2237). That cost is RECORDED (`audit-reports/review-length-b3.json`), not cut: no builder trims tries or adds a length bar now. The trim comes later, with these numbers, and must keep every built idea said on its board.
