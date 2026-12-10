@@ -2849,5 +2849,27 @@
   "computer": "tryLines",
   "claim": "exf6 is the engine's own choice here, and you stay winning.",
   "video": "OE2pJpVVzYw"
+ },
+ {
+  "id": "OE2pJpVVzYw#112",
+  "round": "r7",
+  "idea": "White will use the extra pieces to deliver checkmate.",
+  "fen": "r4rk1/p1p2p1p/2p5/3p1RpQ/3q4/2NB4/PPP3PP/R6K b - - 2 18",
+  "san": "f6",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "…f6 doesn't work: you play Rxg5+, they answer fxg5 and you play Qxh7#.",
+  "video": "OE2pJpVVzYw"
+ },
+ {
+  "id": "OMpuTbOzyoc#45",
+  "round": "r7",
+  "idea": "White will have to take with a pawn, so e5 is not ready.",
+  "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+  "san": "e5",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "…Bxf3 before …dxe5: the other way round, your knight on f3 takes back with Nxe5 and wins a pawn.",
+  "video": "OMpuTbOzyoc"
  }
 ]
