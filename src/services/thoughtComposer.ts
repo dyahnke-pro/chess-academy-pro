@@ -26,8 +26,9 @@
 //      interface talk).
 // Surfaces differ only in which steps they ask for and whose record they
 // read; the order and the choice are this file's.
+import { Chess } from 'chess.js';
 import { rawFiring } from './firingSwitch';
-import { composerSelect, reviewSelect, danyaPick, lastMoveOf, rememberMove, type SelectSurface } from './danyaSelect';
+import { composerSelect, danyaPick, lastMoveOf, rememberMove, type SelectSurface } from './danyaSelect';
 import { shortenLevel } from './recordShortening';
 import { fadeText, type FadeLevels } from './fadeText';
 import { stripThink } from '../utils/thinkPause';
@@ -512,6 +513,33 @@ export function hisIdea(f: ThoughtFact, topStake = 0, bar: number = GATE.bar): b
  *  RE-ADMIT facts held as `same-idea` and `by-product` when the fact they were
  *  held for never spoke — and a barred fact must not come back through that
  *  door. */
+/** A FORCED MATE PROVEN BY ITS LINE (David 2026-12-09: "an idea built from a
+ *  board must be said on that board" — a forced mate inside a try is the
+ *  biggest thing on the board): the fact's proof carries a line that, played
+ *  from its own board, ends in checkmate. Read off the moves, never the words.
+ *  Such a fact is never held as not-his-idea. */
+export function mateProven(f: ThoughtFact): boolean {
+  const p = f.proof as { line?: { fen: string; sans: readonly string[] } } | null;
+  const line = p && typeof p === 'object' && 'line' in p ? p.line : undefined;
+  if (!line || line.sans.length === 0) return false;
+  try {
+    const c = new Chess(line.fen);
+    for (const s of line.sans) c.move(s);
+    return c.isCheckmate();
+  } catch { return false; }
+}
+
+/** Same computer, different claims: two findings, not one idea said twice.
+ *  Across computers the square rule stands ("keeps their bishop off g4" and
+ *  "takes the g4 square away" are one idea). */
+function claimsMatchWithin(a: ThoughtFact, b: ThoughtFact): boolean {
+  if (a.computer !== b.computer) return true;
+  const own = (f: ThoughtFact): string[] => f.claims.filter((c) => !c.startsWith('move:'));
+  const ca = own(a); const cb = own(b);
+  if (ca.length === 0 || cb.length === 0) return true;
+  return ca.some((c) => cb.includes(c));
+}
+
 export function handedToVoice(
   facts: readonly ThoughtFact[],
   bar: number = GATE.bar,
@@ -520,7 +548,7 @@ export function handedToVoice(
   const topStake = facts.reduce((m, f) => Math.max(m, stakeValue(f.stakes) ?? 0), 0);
   const held: ComposedThought['held'] = [];
   const kept = facts.filter((f) => {
-    if (!f.text.trim() || (hisIdea(f, topStake, bar) && (!voice || hisVoiceOf(f)))) return true;
+    if (!f.text.trim() || mateProven(f) || (hisIdea(f, topStake, bar) && (!voice || hisVoiceOf(f)))) return true;
     held.push({ fact: f, why: 'not-his-idea' });
     return false;
   });
@@ -543,7 +571,7 @@ export function selectedByDanya(
   // fact, the opening's name and the danger step are said whatever they score.
   // The selector chooses among the rest.
   const topStake = live.reduce((m, f) => Math.max(m, stakeValue(f.stakes) ?? 0), 0);
-  const exempt = new Set(live.filter((f) => BAR_EXEMPT_STEPS.has(f.step) || ((stakeValue(f.stakes) ?? 0) >= GATE.stakeClearsCp && (stakeValue(f.stakes) ?? 0) >= topStake)));
+  const exempt = new Set(live.filter((f) => BAR_EXEMPT_STEPS.has(f.step) || mateProven(f) || ((stakeValue(f.stakes) ?? 0) >= GATE.stakeClearsCp && (stakeValue(f.stakes) ?? 0) >= topStake)));
   const { kept } = danyaPick(live.filter((f) => !exempt.has(f)), moveSquares, lastMoveOf(memory), surface);
   const chosen = new Set<ThoughtFact>([...exempt, ...kept]);
   rememberMove(memory, live);
@@ -677,10 +705,15 @@ export function composeThought(
   // stays one flag away (`COMPOSER_SELECT`).
   // Review has its own table and its own flag (`REVIEW_SELECT`), fitted on his
   // review talk only.
+  // THE BAR IS LEARN'S ALONE (David 2026-12-09: "an idea built from a board
+  // must be said on that board"; Review is the deep dive): Review holds no
+  // fact as not-his-idea — neither the fitted selector nor the kind bar runs
+  // there. Only a noise computer's line stays out (his voice, as on every
+  // surface but chat).
   const handed = surface === 'lesson' && composerSelect() === 'danya'
     ? selectedByDanya(given2, memory, moveSquares, 'lesson')
-    : surface === 'review' && reviewSelect() === 'danya'
-    ? selectedByDanya(given2, memory, moveSquares, 'review')
+    : surface === 'review'
+    ? handedToVoice(given2, Number.NEGATIVE_INFINITY, true)
     : handedToVoice(given2, GATE.bar, surface !== 'chat');
   // ONE REASON A MOVE was the old door's proxy for "what he would say": with
   // the selector picking, the move's facts it kept are his, and only the
@@ -754,7 +787,11 @@ export function composeThought(
     if (memory && (f.claims.some((c) => memory.keys.has(claimKey(c))) || saidElsewhere(f, memory.alsoSaid))) { held.push({ fact: f, why: 'already-said' }); continue; }
     // ONE IDEA IS SAID ONCE, by the computer that leads it: "keeps their bishop
     // off g4" and "takes the g4 square away from their bishop" are one idea.
-    if (picked.some((p) => p.step === f.step && sameIdea(p, f))) { held.push({ fact: f, why: 'same-idea' }); continue; }
+    // ON REVIEW, TWO FINDINGS OF ONE COMPUTER ARE ONE IDEA ONLY WHEN THEIR
+    // CLAIMS MATCH (David 2026-12-09: computed and not said is open; Review is
+    // the deep dive): two tries share squares and still say different things.
+    // Learn keeps its one reason a move.
+    if (picked.some((p) => p.step === f.step && sameIdea(p, f) && (surface !== 'review' || claimsMatchWithin(p, f)))) { held.push({ fact: f, why: 'same-idea' }); continue; }
     // THE RECORD PROVES IT: a skill the student holds (green) is not taught
     // again — unless it is a danger now, or a consequence the board hides
     // (one rule with Learn's threat voice: green and hidden still speaks).
@@ -777,7 +814,7 @@ export function composeThought(
       // at the grain of one move's own job: a fact on the squares a picked fact
       // of this step names is that claim in other words.
       const oneOf = picked.some((p) => p.step === f.step && (factDepth(p) === 'hidden') === (depth === 'hidden')
-        && sameClaim({ sq: p.squares, family: null }, { sq: f.squares, family: null }, 'one-move'));
+        && sameClaim({ sq: p.squares, family: null }, { sq: f.squares, family: null }, 'one-move') && (surface !== 'review' || claimsMatchWithin(p, f)));
       if (oneOf) { held.push({ fact: f, why: 'same-idea' }); continue; }
       const job = !isCost(f);
       const jobs = picked.filter((p) => p.step === f.step && !isCost(p));

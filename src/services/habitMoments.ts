@@ -90,7 +90,7 @@ export type HabitMoment =
   | { kind: 'keep-going'; seat: 'student'; reply: string | null; costCp: number }
   | { kind: 'level-not-mistake'; mine: false; best: string | null; costCp: number }
   | { kind: 'quiet'; mine: boolean }
-  | { kind: 'squeeze'; seat: 'student'; only: string; next: string; gapCp: number }
+  | { kind: 'squeeze'; seat: 'student'; only: string; next: string; gapCp: number; squares: string[] }
   | { kind: 'centre-piece'; seat: 'student'; piece: PieceSymbol; square: string; eyes: string[]; theirKing?: string | null }
   | { kind: 'save-or-play'; seat: 'student'; pawn: string; best: string; gapCp: number }
   | { kind: 'cash-in'; seat: 'student'; lead: number; plies: number }
@@ -996,7 +996,11 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const theirs = i.after.map((l) => ({ cp: cpFor(l, other(mover)), san: sanOf(fenAfter, l.moves[0]) }));
     const onlyRecaptures = (i.after[0]?.moves[0] ?? '').slice(2, 4) === mv.to;
     if (!onlyRecaptures && theirs[0].cp != null && theirs[1].cp != null && theirs[0].san && theirs[1].san && theirs[0].cp - theirs[1].cp >= 60 && Math.abs(theirs[0].cp) < 300) {
-      out.push({ kind: 'squeeze', seat: 'student', only: theirs[0].san, next: theirs[1].san, gapCp: theirs[0].cp - theirs[1].cp });
+      // The squares of the one good reply and the next best: the fact is about
+      // THEIR choice, not a habit on no square (it was held as the same idea as
+      // any other rule of thumb on the move — Dj#21).
+      const sq = [i.after[0].moves[0], i.after[1].moves[0]].flatMap((u) => (u ? [u.slice(0, 2), u.slice(2, 4)] : []));
+      out.push({ kind: 'squeeze', seat: 'student', only: theirs[0].san, next: theirs[1].san, gapCp: theirs[0].cp - theirs[1].cp, squares: sq });
     }
   }
 

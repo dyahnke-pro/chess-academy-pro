@@ -20,7 +20,7 @@ import { knownSlipIndexNow, knownSlipsAt, type KnownSlipIndex } from './knownSli
 import { lineSeatAt } from '../utils/andList';
 import { newLessonVoice } from './reviewMoveBriefing';
 import { depthClaim, type IdeaKind } from './ideaKind';
-import { composeThought, NOT_LED, type ComposedThought, type ThoughtFact, type ThoughtSource } from './thoughtComposer';
+import { composeThought, mateProven, NOT_LED, type ComposedThought, type ThoughtFact, type ThoughtSource } from './thoughtComposer';
 import { placeFact, stakesOf, LOCAL_THREAD, type CoachFact, type CoachFactKind, type FactSeat, type FactGroup } from './coachFact';
 import { depthClauses, type DepthClause } from './thinkAloud';
 import type { LessonVoice } from './reviewMoveBriefing';
@@ -247,6 +247,8 @@ export function lastSaidOpening(history: readonly string[]): string | null {
 // default, but one about a single piece or tactic is that idea — said beside
 // the move's plan, never held as the same idea as it.
 const SITUATION_IDEA: Readonly<Record<string, IdeaKind>> = {
+  // work-b29 purpose: the count's capture and the guard taken first are a win of material.
+  'count-take': 'win-material', 'guard-off': 'win-material',
   'opens-king-diagonal': 'weakness', 'granite-bishop': 'diagonal', 'pawn-on-bishop-colour': 'weakness', 'dislodge-guard': 'tactic', 'removes-defender': 'tactic',
   'discovered-checks': 'tactic', 'underpromote-mate': 'promote',
 };
@@ -566,6 +568,9 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   if (i.reads) push(readBoardAll('checkFirstRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', after: i.reads.after }), 'studentMove');
   push(readBoardAll('boxedPieceRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   push(readBoardAll('kingAloneGuardRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
+  if (i.reads) push(readBoardAll('replyPushStoppedRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', before: i.reads.before, passBefore: i.reads.passBefore ?? [] }), 'studentMove');
+  push(readBoardAll('pinnedCannotTakeRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
+  push(readBoardAll('paperGuardRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   push(readBoardAll('castleDeniedRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
 
   // THE OPENING'S STORY in the lesson (infrastructure item 2, 2026-11-12):
@@ -779,6 +784,23 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
         ...readBoardAll('tryLines', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null }),
       ]) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 48 });
+      }
+    } else if (i.reads) {
+      // THE TRIES ON A SURFACE WITHOUT THE MOVE READS. A FORCED MATE INSIDE A
+      // TRY IS SAID ON EVERY SURFACE (David 2026-12-09:
+      // "an idea built from a board must be said on that board"): a surface
+      // that does not walk the tries (Review) still takes the try whose line
+      // ends in a mate its proof plays out (`mateProven`), and nothing else.
+      const afterReads: readonly WeighRead[] | null = i.reads.after.length >= 2 ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null })) : null;
+      for (const f of [
+        ...readBoardAll('tryLines', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san }),
+        ...readBoardAll('tryLines', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null }),
+      ]) {
+        const tf = { ...f, namesStudentMove: false, source: 'weighed' as const, idea: 'choice' as IdeaKind, weight: 48 };
+        // Review is the deep dive: it takes every try its board computes
+        // (David 2026-12-09); any other surface without the move reads, only
+        // a proven mate.
+        if (i.register === 'review' || mateProven(tf)) facts.push(tf);
       }
     }
     // THE TEACHING MOVES' NEW COMPUTERS (2026-11-05), through the one

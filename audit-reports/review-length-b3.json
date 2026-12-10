@@ -1,0 +1,289 @@
+{
+ "what": "Review length on r1 benchmark boards, per composer change (b3, 2026-12-09). noTries = before Review read tries; withTries = Review reads tryLines (9c7f1818); sameComputerClaims = plus same-computer claim match on Review (7a90a8f9, shipped); pricedTriesOnly_measured = measured only, NOT shipped: tries kept only at <=0.5 pawn cost or a concrete-loss claim.",
+ "boards": [
+  {
+   "id": "1671V8LrEwk#28",
+   "fen": "r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11",
+   "san": "d5",
+   "withTries": {
+    "reviewFacts": 25,
+    "reviewWords": 620,
+    "liveFacts": 3,
+    "liveWords": 60
+   },
+   "sameComputerClaims": {
+    "reviewFacts": 97,
+    "reviewWords": 2237,
+    "liveFacts": 11,
+    "liveWords": 233
+   },
+   "pricedTriesOnly_measured": {
+    "reviewFacts": 47,
+    "reviewWords": 1107,
+    "liveFacts": 3,
+    "liveWords": 60
+   }
+  },
+  {
+   "id": "475QvJRimkI#200",
+   "fen": "2k2rn1/ppqnB2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K b - - 0 22",
+   "san": "g5",
+   "withTries": {
+    "reviewFacts": 20,
+    "reviewWords": 523,
+    "liveFacts": 3,
+    "liveWords": 97
+   },
+   "sameComputerClaims": {
+    "reviewFacts": 63,
+    "reviewWords": 1398,
+    "liveFacts": 4,
+    "liveWords": 131
+   },
+   "pricedTriesOnly_measured": {
+    "reviewFacts": 38,
+    "reviewWords": 852,
+    "liveFacts": 3,
+    "liveWords": 97
+   }
+  },
+  {
+   "id": "2Mys0GRUgM4#101",
+   "fen": "1r4k1/1q6/8/4P3/p1PpB3/Pr2b3/KPQ1N3/1R5R b - - 2 34",
+   "san": "Qd7",
+   "noTries": {
+    "reviewFacts": 22,
+    "reviewWords": 570,
+    "liveFacts": 4,
+    "liveWords": 68
+   },
+   "withTries": {
+    "reviewFacts": 26,
+    "reviewWords": 662,
+    "liveFacts": 4,
+    "liveWords": 68
+   },
+   "sameComputerClaims": {
+    "reviewFacts": 74,
+    "reviewWords": 1738,
+    "liveFacts": 29,
+    "liveWords": 635
+   },
+   "pricedTriesOnly_measured": {
+    "reviewFacts": 45,
+    "reviewWords": 1026,
+    "liveFacts": 4,
+    "liveWords": 68
+   }
+  },
+  {
+   "id": "26ZXZEiudhA#8",
+   "fen": "r1b1kb1r/1pp1pppp/p1nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R w KQkq - 0 7",
+   "san": "Bb5",
+   "noTries": {
+    "reviewFacts": 16,
+    "reviewWords": 412,
+    "liveFacts": 3,
+    "liveWords": 53
+   },
+   "withTries": {
+    "reviewFacts": 22,
+    "reviewWords": 529,
+    "liveFacts": 3,
+    "liveWords": 53
+   },
+   "sameComputerClaims": {
+    "reviewFacts": 72,
+    "reviewWords": 1690,
+    "liveFacts": 3,
+    "liveWords": 53
+   },
+   "pricedTriesOnly_measured": {
+    "reviewFacts": 49,
+    "reviewWords": 1032,
+    "liveFacts": 3,
+    "liveWords": 53
+   }
+  },
+  {
+   "id": "2Mys0GRUgM4#88",
+   "fen": "1r4k1/7p/2q3p1/4P3/p1Pp1P2/Pr1Bb3/KPQ1N1P1/1R5R w - - 1 31",
+   "san": "f5",
+   "noTries": {
+    "reviewFacts": 23,
+    "reviewWords": 619,
+    "liveFacts": 3,
+    "liveWords": 91
+   },
+   "withTries": {
+    "reviewFacts": 28,
+    "reviewWords": 717,
+    "liveFacts": 3,
+    "liveWords": 91
+   },
+   "sameComputerClaims": {
+    "reviewFacts": 74,
+    "reviewWords": 1835,
+    "liveFacts": 8,
+    "liveWords": 160
+   },
+   "pricedTriesOnly_measured": {
+    "reviewFacts": 59,
+    "reviewWords": 1531,
+    "liveFacts": 3,
+    "liveWords": 91
+   }
+  },
+  {
+   "id": "475QvJRimkI#274",
+   "fen": "2k1r3/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K w - - 2 24",
+   "san": "Nd6+",
+   "noTries": {
+    "reviewFacts": 16,
+    "reviewWords": 398,
+    "liveFacts": 4,
+    "liveWords": 92
+   },
+   "withTries": {
+    "reviewFacts": 20,
+    "reviewWords": 474,
+    "liveFacts": 4,
+    "liveWords": 92
+   },
+   "sameComputerClaims": {
+    "reviewFacts": 61,
+    "reviewWords": 1305,
+    "liveFacts": 7,
+    "liveWords": 135
+   },
+   "pricedTriesOnly_measured": {
+    "reviewFacts": 38,
+    "reviewWords": 820,
+    "liveFacts": 4,
+    "liveWords": 92
+   }
+  },
+  {
+   "id": "6si_sctYAS0#147",
+   "fen": "3rkb1r/p4ppp/2n1p3/1q1nP3/2pPN3/2P2N2/4QPPP/R1B2RK1 b k - 0 1",
+   "san": "Rb8",
+   "noTries": {
+    "reviewFacts": 12,
+    "reviewWords": 318,
+    "liveFacts": 3,
+    "liveWords": 48
+   },
+   "withTries": {
+    "reviewFacts": 15,
+    "reviewWords": 368,
+    "liveFacts": 3,
+    "liveWords": 48
+   },
+   "sameComputerClaims": {
+    "reviewFacts": 45,
+    "reviewWords": 1012,
+    "liveFacts": 3,
+    "liveWords": 48
+   },
+   "pricedTriesOnly_measured": {
+    "reviewFacts": 39,
+    "reviewWords": 895,
+    "liveFacts": 3,
+    "liveWords": 48
+   }
+  },
+  {
+   "id": "26ZXZEiudhA#113",
+   "fen": "r1bq2k1/ppp1p1b1/2n3pp/2Np4/3P1r2/2PQ1N1P/PP3PP1/R3K2R b KQ - 1 12",
+   "san": "Qd6",
+   "noTries": {
+    "reviewFacts": 18,
+    "reviewWords": 525,
+    "liveFacts": 2,
+    "liveWords": 43
+   },
+   "withTries": {
+    "reviewFacts": 22,
+    "reviewWords": 581,
+    "liveFacts": 2,
+    "liveWords": 43
+   },
+   "sameComputerClaims": {
+    "reviewFacts": 83,
+    "reviewWords": 1740,
+    "liveFacts": 12,
+    "liveWords": 207
+   },
+   "pricedTriesOnly_measured": {
+    "reviewFacts": 44,
+    "reviewWords": 936,
+    "liveFacts": 2,
+    "liveWords": 43
+   }
+  },
+  {
+   "id": "475QvJRimkI#130",
+   "fen": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 1 22",
+   "san": "Qe6",
+   "noTries": {
+    "reviewFacts": 21,
+    "reviewWords": 481,
+    "liveFacts": 4,
+    "liveWords": 77
+   },
+   "withTries": {
+    "reviewFacts": 27,
+    "reviewWords": 578,
+    "liveFacts": 4,
+    "liveWords": 77
+   },
+   "sameComputerClaims": {
+    "reviewFacts": 57,
+    "reviewWords": 1172,
+    "liveFacts": 4,
+    "liveWords": 77
+   },
+   "pricedTriesOnly_measured": {
+    "reviewFacts": 52,
+    "reviewWords": 1074,
+    "liveFacts": 4,
+    "liveWords": 77
+   }
+  },
+  {
+   "id": "475QvJRimkI#256",
+   "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 w - - 9 15",
+   "san": "Qg3",
+   "noTries": {
+    "reviewFacts": 18,
+    "reviewWords": 389,
+    "liveFacts": 3,
+    "liveWords": 81
+   },
+   "withTries": {
+    "reviewFacts": 23,
+    "reviewWords": 496,
+    "liveFacts": 3,
+    "liveWords": 81
+   },
+   "sameComputerClaims": {
+    "reviewFacts": 42,
+    "reviewWords": 887,
+    "liveFacts": 3,
+    "liveWords": 81
+   },
+   "pricedTriesOnly_measured": {
+    "reviewFacts": 42,
+    "reviewWords": 887,
+    "liveFacts": 3,
+    "liveWords": 81
+   }
+  }
+ ],
+ "pricedTriesOnly_fireRowsLost": {
+  "1671V8LrEwk#28": true,
+  "475QvJRimkI#200": false,
+  "475QvJRimkI#63": false,
+  "475QvJRimkI#135": false
+ }
+}

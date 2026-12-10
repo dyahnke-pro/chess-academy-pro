@@ -42,6 +42,7 @@ import { pawnHook } from './moveInsight';
 import { openingAtPosition, openingPositionsLoaded } from './openingPositions';
 import type { IdeaKind } from './ideaKind';
 import { materialBalance } from './pieceValues';
+import { findPins } from './pinGeometry';
 
 const FILES = 'abcdefgh';
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
@@ -61,7 +62,7 @@ export type PlanIdea =
   | { kind: 'central-squares'; side: Color; moves: readonly string[] }
   | { kind: 'storm-slow'; side: Color; pawn: string; contact: string; hook: string; pushes: number; piece: string; storm: { king: string; moves: readonly string[]; hope?: boolean } | null }
   | { kind: 'majority-push'; side: Color; wing: 'queenside' | 'kingside'; count: number; against: number; pawn: string; support: string | null; push: string }
-  | { kind: 'rooks-centre'; side: Color; open: { file: string; move: string } | null; behind: { pawn: string; move: string } | null }
+  | { kind: 'rooks-centre'; side: Color; open: { file: string; move: string; presses?: { piece: string; square: string; pinned: boolean; behind?: string } } | null; behind: { pawn: string; move: string } | null }
   | { kind: 'develop-next'; side: Color; moves: string[]; then?: string; blocked?: string }
   | { kind: 'swing'; side: Color; move: string; piece: string; king: string; gain: number; first: boolean; best: boolean }
   | { kind: 'castle-signal'; side: Color; move: string; king: string }
@@ -117,6 +118,7 @@ export type StepDoes =
   | { k: 'denies'; square: string; piece: string }
   | { k: 'retreats' }
   | { k: 'faces'; piece: string; square: string }
+  | { k: 'presses'; piece: string; square: string; pinned: boolean; behind?: string }
   | { k: 'offers-trade'; piece: string; square: string }
   | { k: 'activates' };
 /** One move of a sequence plan: the move, the opponent move it needs first
@@ -759,7 +761,15 @@ function rooksCentre(c: Chess, fen: string, side: Color): PlanIdea | null {
   for (const f of ['e', 'd', 'c']) {
     if (pawnsOnFile(f) !== 0 || rookOnFile(f)) continue;
     const m = moves.find((x) => x.to[0] === f);
-    if (m) { open = { file: f, move: m.san }; break; }
+    if (m) {
+      // What the rook bears on down the open file, read by the one step
+      // reader (`stepDoes` 'presses'): a target already hit, or a pinned piece.
+      let after: string | null = null;
+      try { const b2 = new Chess(withMover(fen, side) ?? fen); b2.move(m.san); after = b2.fen(); } catch { after = null; }
+      const pr = after ? stepDoes(withMover(fen, side) ?? fen, m, after, side).find((d): d is Extract<StepDoes, { k: 'presses' }> => d.k === 'presses') : undefined;
+      open = { file: f, move: m.san, ...(pr ? { presses: { piece: pr.piece, square: pr.square, pinned: pr.pinned, ...(pr.behind ? { behind: pr.behind } : {}) } } : {}) };
+      break;
+    }
   }
   let behind: { pawn: string; move: string } | null = null;
   for (const p of pawns(c, side)) {
@@ -1608,6 +1618,35 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
       let between = 0;
       for (let r = lo + 1; r < hi; r += 1) if (a.get(sq(fileOf(at), r) as Square)) between += 1;
       if (between >= 1 && between <= 2 && !(t === 'k' && out.some((d) => d.k === 'shield'))) { out.push({ k: 'faces', piece: t, square: at }); break; }
+    }
+  }
+  // A ROOK (or queen) THAT ADDS PRESSURE (his "…Rd8 to add pressure on d4",
+  // "Rd1 to pile on the pinned knight"): down the file it now stands on, the
+  // first unit of theirs — through its own pieces that slide the same way (a
+  // battery) — is a pawn or piece another unit of the mover already hits, or a
+  // piece that is pinned. The move adds an attacker it did not have.
+  if ((m.piece === 'r' || m.piece === 'q') && !m.captured && m.to[0] !== m.from[0]) {
+    const f = fileOf(m.to);
+    for (const dir of [1, -1]) {
+      let target: string | null = null;
+      // One own piece that does not slide this way may stand between: the
+      // rook lines up behind it, ready for when it moves.
+      let behind: string | null = null;
+      for (let r = rankOf(m.to) + dir; r >= 1 && r <= 8; r += dir) {
+        const at = sq(f, r) as Square; const u = a.get(at);
+        if (!u) continue;
+        if (u.color === side && (u.type === 'r' || u.type === 'q')) continue;
+        if (u.color === side && !behind && u.type !== 'p' && u.type !== 'k') { behind = at; continue; }
+        if (u.color === them && u.type !== 'k') target = at;
+        break;
+      }
+      if (!target) continue;
+      const u = a.get(target as Square)!;
+      const others = a.attackers(target as Square, side).filter((x) => x !== m.to).length;
+      const pinned = findPins(a).some((pn) => pn.beneficiary === side && pn.involvedSquares[1] === target);
+      // Behind its own piece the rook only presses a pinned piece: that one
+      // cannot run when the line opens.
+      if (behind ? pinned : (others >= 1 || pinned)) { out.push({ k: 'presses', piece: u.type, square: target, pinned, ...(behind ? { behind } : {}) }); break; }
     }
   }
   // A piece that hits their piece of the same kind while guarded itself:

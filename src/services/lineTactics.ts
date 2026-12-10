@@ -262,6 +262,11 @@ function bestTaken(w: Walked, i: number, seat: Color, among: readonly Square[] |
     const m = w.moves[j];
     if (m.color !== seat || !m.captured) continue;
     if (among && !among.includes(m.to)) continue;
+    // A capture taken straight back by a unit worth no more than the capturer
+    // is a trade, not a unit that falls (AtNlFBWBWPw#147: Ng5 "forks" f7 and
+    // e6, but Nxe6 …Qxe6 is a knight for a bishop).
+    const back = w.moves[j + 1];
+    if (back && back.captured && back.to === m.to && STRIKE_VALUE[m.piece] >= STRIKE_VALUE[m.captured]) continue;
     const u: StrikeUnit = { piece: m.captured, square: m.to, color: other(seat) };
     if (!best || STRIKE_VALUE[u.piece] > STRIKE_VALUE[best.piece]) best = u;
   }

@@ -127,7 +127,10 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard, renderReplyPushStopped, renderPinnedCannotTake, renderPaperGuard } from './teachingSentence';
+import { paperGuard } from './paperGuard';
+import { pinnedCannotTake } from './pinnedCannotTake';
+import { replyPushStopped } from './replyPushStopped';
 import { kingAloneGuard } from './kingAloneGuard';
 import { boxedPiece } from './boxedPiece';
 import { checkFirst } from './checkFirst';
@@ -1318,6 +1321,12 @@ export interface BoardContexts {
   rookPasserPath: { words: MoveWords; student: Color };
   /** THE MOVE THAT TAKES AWAY CASTLING (`castleDenied`). */
   castleDeniedRead: { words: MoveWords; student: Color };
+  /** THE GUARD THAT ONLY WORKS ON PAPER (`paperGuard`). */
+  paperGuardRead: { words: MoveWords; student: Color };
+  /** THE PINNED PIECE THAT CANNOT TAKE (`pinnedCannotTake`). */
+  pinnedCannotTakeRead: { words: MoveWords; student: Color };
+  /** THE PAWN PUSH THE MOVE STOPS (`replyPushStopped`). */
+  replyPushStoppedRead: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; passBefore: readonly AnalysisLine[] };
   /** THE GUARD THE MOVE TAKES AWAY, LEAVING ONLY THE KING (`kingAloneGuard`). */
   kingAloneGuardRead: { words: MoveWords; student: Color };
   /** THE PIECE A PAWN BOXES IN (`boxedPiece`). */
@@ -2034,11 +2043,11 @@ const timesWord = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' :
 
 /** The idea each purpose states, in the ONE vocabulary, and its weight. */
 const PURPOSE_IDEA: Record<PurposeIdea['kind'], IdeaKind> = {
-  room: 'prepare', heads: 'route', lineUp: 'diagonal', unpin: 'unpin', queenOut: 'develop', pressure: 'pressure',
+  room: 'prepare', heads: 'route', route: 'route', lineUp: 'diagonal', unpin: 'unpin', queenOut: 'develop', pressure: 'pressure',
   twoThreats: 'threat', kickSafe: 'prevent', handover: 'guard', kingOffLine: 'prevent', otherRecapture: 'choice', keepsGuard: 'guard', aimsKing: 'diagonal', clearsLine: 'diagonal', wrongWing: 'king-safety', takesRetreat: 'choice', guardsRookFile: 'file', tradesRouter: 'prevent', closeButWeakens: 'weakness', releasesTension: 'tempo', backsGuard: 'guard',
 };
 const PURPOSE_WEIGHT: Record<PurposeIdea['kind'], number> = {
-  room: 58, heads: 54, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52, aimsKing: 54, clearsLine: 52, wrongWing: 56, takesRetreat: 50, guardsRookFile: 50, tradesRouter: 52, closeButWeakens: 48, releasesTension: 50, backsGuard: 50,
+  room: 58, heads: 54, route: 52, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52, aimsKing: 54, clearsLine: 52, wrongWing: 56, takesRetreat: 50, guardsRookFile: 50, tradesRouter: 52, closeButWeakens: 48, releasesTension: 50, backsGuard: 50,
 };
 
 export const BOARD_COMPUTERS = {
@@ -4509,7 +4518,10 @@ export const BOARD_COMPUTERS = {
       return all.map((t) => {
         const mine = t.mover === student;
         const text = renderTryLine(t, student, stemKeyOf(`${fen}|try|${t.key}`));
-        const made = fact({ key: t.key, claims: t.claims, text, proof: squaresProof(text, t.squares) ?? NO_PROOF.description, squares: t.squares,
+        // A mate inside the try carries its line from this board, so the mate is
+        // PROVEN by the moves (`mateProven`), never read off the wording.
+        const mateLine = t.claim.kind === 'recapture-loses' && t.claim.mate && t.claim.mateUci ? legalLineProof(fen, t.claim.mateUci, lineSeatAt(fen, student), true) : null;
+        const made = fact({ key: t.key, claims: t.claims, text, proof: mateLine ?? squaresProof(text, t.squares) ?? NO_PROOF.description, squares: t.squares,
           stakes: costStakes(t.costCp), seat: mine ? 'student' : 'opponent', namesStudentMove: mine && t.uci !== played, thread: LOCAL_THREAD, fen });
         // A try carries why it is weighed (the decider caps tries by it).
         return { ...made, candidateWhy: t.candidateWhy };
@@ -7638,7 +7650,49 @@ export const BOARD_COMPUTERS = {
       return moveIdeaFact(fact, w, { kind: 'aspect-own-weakness', idea: 'weakness', weight: 55, text, alsoText: text, squares: [x.square, x.attacker], extraClaims: [`king-alone-guard:${x.square}`] });
     }),
     computer: 'kingAloneGuard',
-    kind: 'aspect-own-weakness',
+    kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  replyPushStoppedRead: {
+    // THE PAWN PUSH THE MOVE STOPS (danya b3 match): a quiet push of theirs
+    // that the engine's other lines play, safe before, losing after.
+    read: ({ words: w, student, before, passBefore }, fact) => safe(() => {
+      const x = replyPushStopped(w.fenBefore, w.san, before, passBefore);
+      if (!x) return null;
+      const text = renderReplyPushStopped(x, student);
+      return moveIdeaFact(fact, w, { kind: 'stop', idea: 'prevent', weight: 66, text, alsoText: text, squares: [x.to], extraClaims: [`push-hold:${x.to}`, `stops:${x.push}`] });
+    }),
+    computer: 'replyPushStopped',
+    kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  pinnedCannotTakeRead: {
+    // THE PINNED PIECE THAT CANNOT TAKE (danya b3 match): the moved unit is
+    // attacked only by a piece pinned to its king — the pin is why it works.
+    read: ({ words: w, student }, fact) => safe(() => {
+      const x = pinnedCannotTake(w.fenBefore, w.san);
+      if (!x) return null;
+      const text = renderPinnedCannotTake(x, student);
+      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'tactic', weight: 64, text, alsoText: text, squares: [x.to, x.pinned, x.pinner, x.king], extraClaims: [`pinned-cannot-take:${x.pinned}`] });
+    }),
+    computer: 'pinnedCannotTake',
+    kind: 'plan-line',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  paperGuardRead: {
+    // THE GUARD THAT ONLY WORKS ON PAPER (danya b3 match): the new guard's
+    // take-back opens a line onto a piece of its own, which falls.
+    read: ({ words: w, student }, fact) => safe(() => {
+      const x = paperGuard(w.fenBefore, w.san);
+      if (!x) return null;
+      const text = renderPaperGuard(x, student);
+      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'tactic', weight: 66, text, alsoText: text, squares: [x.loss], extraClaims: [`paper-guard:${x.unit}`] });
+    }),
+    computer: 'paperGuard',
+    kind: 'plan-line',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },
@@ -8220,8 +8274,8 @@ export const BOARD_COMPUTERS = {
           : m.kind === 'threat-bias' ? [m.hit.square] : m.kind === 'centre-locked' ? [m.white, m.black] : m.kind === 'second-move' ? [m.to] : m.kind === 'chain-defence' ? [m.pawn, m.target]
           : m.kind === 'open-centre' ? [m.king] : m.kind === 'king-walk' ? [m.king] : m.kind === 'assets' ? m.passers : m.kind === 'won-ending' ? m.passers : m.kind === 'defender-back' ? m.covers
           : m.kind === 'same-target' ? [m.target.square, ...m.took] : m.kind === 'their-next' ? m.attacked.map((u) => u.square) : m.kind === 'rim-for-centre' ? [m.rim.square, ...m.guards.map((u) => u.square)]
-          : m.kind === 'key-issue' && m.threat ? [m.threat.by.square, m.threat.target.square] : m.kind === 'centre-piece' ? m.eyes : m.kind === 'save-or-play' ? [m.pawn] : m.kind === 'two-jobs' ? m.jobs.flatMap((j) => ('unit' in j ? [j.unit.square] : [])) : []);
-        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: m.kind === 'clock' ? [`habit:clock:${m.read.kind}`] : m.kind === 'check-answer' ? [`habit:check-answer:${m.bad ? 'weigh' : 'name'}`] : m.kind === 'think-budget' && m.band === 'won-many' ? [`habit:${m.kind}`, 'srr:any-move-fine'] : [`habit:${m.kind}`, ...(m.kind === 'centre-piece' ? [`centre-square:${m.square}`] : []), ...(m.kind === 'calm-threat' ? ['habit:calm-threat:begins'] : [])] });
+          : m.kind === 'key-issue' && m.threat ? [m.threat.by.square, m.threat.target.square] : m.kind === 'centre-piece' ? m.eyes : m.kind === 'squeeze' ? m.squares : m.kind === 'save-or-play' ? [m.pawn] : m.kind === 'two-jobs' ? m.jobs.flatMap((j) => ('unit' in j ? [j.unit.square] : [])) : []);
+        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' || m.kind === 'squeeze' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: m.kind === 'clock' ? [`habit:clock:${m.read.kind}`] : m.kind === 'check-answer' ? [`habit:check-answer:${m.bad ? 'weigh' : 'name'}`] : m.kind === 'think-budget' && m.band === 'won-many' ? [`habit:${m.kind}`, 'srr:any-move-fine'] : [`habit:${m.kind}`, ...(m.kind === 'centre-piece' ? [`centre-square:${m.square}`] : []), ...(m.kind === 'calm-threat' ? ['habit:calm-threat:begins'] : [])] });
         // The board's decision read names the moves weighed: equal ones, or the
         // runner-up a gap below the only move.
         if (f) out.push(m.kind === 'think-budget' ? { ...f, candidateWhy: m.band === 'only' ? 'close' : 'equal' } : f);
@@ -9377,7 +9431,11 @@ export const BOARD_COMPUTERS = {
         const seat = 'leader' in l ? l.leader : 'owner' in l ? l.owner : 'attacker' in l ? l.attacker : 'pinnerSide' in l ? (l.pinnerSide === 'w' ? 'b' : 'w') : student;
         // lessons-none-r7: a principle lesson names the event that made it live (broken / kept / begins / stands).
         const event = 'event' in l ? [`situation:${l.id}:${l.event}`] : [];
-        out.push(fact({ key, claims: [key, `situation:${l.id}`, ...event], text, proof: squaresProof(text, squares) ?? NO_PROOF.method, squares: [...squares], stakes: null,
+        // A lesson that wins material carries it as its stakes (work-b29 purpose:
+        // the count's capture, the guard taken first), so the decider weighs it
+        // against the plain "it hits the bishop" facts on the same squares.
+        const gain = 'gainPawns' in l && typeof l.gainPawns === 'number' && l.gainPawns > 0 ? { points: l.gainPawns, plies: 2 } : null;
+        out.push(fact({ key, claims: [key, `situation:${l.id}`, ...event], text, proof: squaresProof(text, squares) ?? NO_PROOF.method, squares: [...squares], stakes: gain,
           seat: seat === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after }));
       }
       return out.length ? out : null;

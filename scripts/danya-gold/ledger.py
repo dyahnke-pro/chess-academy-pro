@@ -5,20 +5,30 @@ or be graded covered (exact/match), or be a labelled remark. Everything else is 
   board ideas: open when graded missing/partial-less (missing) and no row
   lesson ideas: open when labelled 'none' (or not yet labelled) and no row
 python3 -I scripts/danya-gold/ledger.py  -> audit-reports/danya-ledger.json"""
+STATUS = {}
 import json, glob, os, collections
 ROOT = __file__.rsplit('/scripts/', 1)[0]
 LESSON = {'practical', 'principle', 'habit'}
 rows = collections.defaultdict(list)
+# A LOCKED RULE (README "Locked rules", 2026-12-06): an exclusion is valid only when the claim is false on the board /
+# refuted by the engine, the board does not exist, or it is not chess teaching. "Advice", "a judgement", "general",
+# "taste", "not a board fact" are NOT valid: such a row stays OPEN (principles, habits and judgements get built).
+import re as _re
+BANNED = _re.compile(r'\b(taste|judg\w*|advice|general|small talk|off-topic|not a board|recap|style|intuition|praise|maxim|temperament|opinion)\b', _re.I)
+ENGINE = _re.compile(r'(\d+\s*cp|[+-]\d+\.\d+|depth|\bd1[0-9]\b|engine)', _re.I)
+bannedWhy = set()
 for f in glob.glob(f'{ROOT}/scripts/danya-gold/fires-*.json'):
-    for r in json.load(open(f)): rows[r['id']].append(r.get('status') or 'fire')
+    for r in json.load(open(f)):
+        rows[r['id']].append(r.get('status') or 'fire')
+        if r.get('status') in ('excluded', 'depth-dependent') and BANNED.search(r.get('why', '')) and not ENGINE.search(r.get('why', '')): bannedWhy.add(r['id'])
 # PROOF OF BUILT (David 2026-12-09): a fire row is BUILT only when (1) the fires check saw it fire
 # (audit-reports/danya-fires-proof.jsonl holds what the computer actually said) AND (2) a labeller read
 # that text against his idea and said it is the whole idea (audit-reports/danya-verify-*.json, label
 # 'full') and (3) the Review composer SAYS it on that board (proof spokenReview, David 2026-12-09:
 # "In the position the computer was made from, it needs to be 100% said"). A word-grader 'match' is never proof (it is fully right only 30-74% of the time).
 proof = {}
-pp = f'{ROOT}/audit-reports/danya-fires-proof.jsonl'
-if os.path.exists(pp):
+for pp in [f'{ROOT}/audit-reports/danya-fires-proof.jsonl'] + sorted(glob.glob(f'{ROOT}/audit-reports/fires5-proof-*.jsonl')) + sorted(glob.glob(f'{ROOT}/audit-reports/fires6-proof-*.jsonl')):
+  if os.path.exists(pp):
     for l in open(pp):
         try: x = json.loads(l); proof[x['id']] = x
         except Exception: pass
@@ -47,13 +57,16 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
     grades = {x['id']: x for x in json.load(open(gp))} if os.path.exists(gp) else {}
     labels = {}
     lp = f'{ROOT}/audit-reports/danya-labels-{rn}.json'
-    if os.path.exists(lp): labels = {e['id']: e['label'] for e in json.load(open(lp))}
+    for lp2 in [lp] + glob.glob(f'{ROOT}/audit-reports/danya-labels-{rn}-*.json'):
+        if os.path.exists(lp2): labels.update({e['id']: e['label'] for e in json.load(open(lp2))})
     blabels = {}
     for bp in glob.glob(f'{ROOT}/audit-reports/danya-board-labels-{rn}*.json'):
         blabels.update({e['id']: e['label'] for e in json.load(open(bp))})
     for mp in glob.glob(f'{ROOT}/audit-reports/danya-board-labels-match*.json'):
         blabels.update({e['id']: e['label'] for e in json.load(open(mp)) if e.get('round') == rn})
     c = collections.Counter(); opn = []
+    def inc(k):
+        c[k] += 1; STATUS[i] = (rn, k)
     for j in json.load(open(jp)):
         i = j['id']; k = j.get('kind'); g = grades.get(i, {}).get('grade')
         if rows.get(i):
@@ -68,35 +81,38 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
             elif rows[i][0] == 'board-doubt':
                 v = reboard.get(i)
                 st = 'closed (re-boarded: claim false / not a board idea)' if v in ('false', 'not-on-board') else 'OPEN (re-boarded: build on his board)' if v == 'reboarded' else 'OPEN (wrong board, not yet resolved)'
+            elif rows[i][0] in ('excluded', 'depth-dependent') and i in bannedWhy:
+                st = 'OPEN (excluded for a reason the rules do not allow: build it)'
             elif rows[i][0] in ('excluded', 'depth-dependent') and stcheck.get(i) in ('wrong', 'unclear'):
                 st = f'OPEN ({rows[i][0]} row {stcheck[i]} on the engine check)'
             else: st = 'status:' + rows[i][0]
             if st == 'status:not-built': st = 'OPEN (row says not built)'
             if st.startswith('OPEN'): opn.append(i)
-            c[st] += 1; continue
+            inc(st); continue
         if k in LESSON:
             lab = labels.get(i)
-            if lab == 'remark': c['remark'] += 1
-            elif lab and lab != 'none': c['said'] += 1
-            elif lab == 'none': c['OPEN lesson'] += 1; opn.append(i)
-            else: c['OPEN lesson (unlabelled)'] += 1; opn.append(i)
-        elif k in ('history', 'other-game', 'other'): c['not a board idea'] += 1
+            if lab == 'remark': inc('set aside (remark)')
+            elif lab and lab != 'none': inc('said')
+            elif lab == 'none': inc('OPEN lesson'); opn.append(i)
+            else: inc('OPEN lesson (unlabelled)'); opn.append(i)
+        elif k in ('history', 'other-game', 'other'): inc('not a board idea')
         elif i in blabels:
             lab = blabels[i]
-            if lab == 'none': c['OPEN board'] += 1; opn.append(i)
-            elif lab.startswith('partial:'): c['OPEN board (partly said: strengthen)'] += 1; opn.append(i)
+            if lab == 'none': inc('OPEN board'); opn.append(i)
+            elif lab.startswith('partial:'): inc('OPEN board (partly said: strengthen)'); opn.append(i)
             elif lab == 'board-doubt':
                 v = reboard.get(i)
-                if v in ('false', 'not-on-board'): c['closed (re-boarded: claim false / not a board idea)'] += 1
+                if v in ('false', 'not-on-board'): inc('closed (re-boarded: claim false / not a board idea)')
                 else: c['OPEN (wrong board, not yet resolved)' if v != 'reboarded' else 'OPEN (re-boarded: build on his board)'] += 1; opn.append(i)
-            elif lab == 'not-chess': c['label:' + lab] += 1
-            else: c['said (labelled)'] += 1
-        elif g in ('exact', 'match'): c['OPEN (word-graded ' + g + ', not labelled)'] += 1; opn.append(i)
-        elif g == 'partial': c['OPEN board (partial, unlabelled)'] += 1; opn.append(i)
-        elif g is None: c['OPEN (not graded)'] += 1; opn.append(i)
-        else: c['OPEN board'] += 1; opn.append(i)
+            elif lab == 'not-chess': inc('label:' + lab)
+            else: inc('said (labelled)')
+        elif g in ('exact', 'match'): inc('OPEN (word-graded ' + g + ', not labelled)'); opn.append(i)
+        elif g == 'partial': inc('OPEN board (partial, unlabelled)'); opn.append(i)
+        elif g is None: inc('OPEN (not graded)'); opn.append(i)
+        else: inc('OPEN board'); opn.append(i)
     out[rn] = {'counts': dict(c), 'open': opn, 'grade': os.path.basename(gp)}
     tot.update(c)
     print(rn, os.path.basename(gp), dict(sorted(c.items())))
+json.dump(STATUS, open(f'{ROOT}/audit-reports/danya-ledger-status.json', 'w'))
 print('ALL OPEN:', sum(v for k, v in tot.items() if k.startswith('OPEN')))
 json.dump(out, open(f'{ROOT}/audit-reports/danya-ledger.json', 'w'), indent=1)

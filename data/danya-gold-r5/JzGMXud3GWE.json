@@ -21,7 +21,9 @@
    "t": 1128.6,
    "idea": "He plans to play Hikaru in game one, as usual, and says Hikaru always plays this fast.",
    "chunk": "c000",
-   "moment": 0
+   "moment": 0,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -43,7 +45,9 @@
    "t": 1128.6,
    "idea": "He says he could have won the first game of the match.",
    "chunk": "c000",
-   "moment": 0
+   "moment": 0,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -75,7 +79,9 @@
    "t": 1128.8,
    "idea": "After Nc3 he says White is better, but not by much.",
    "chunk": "c000",
-   "moment": 1
+   "moment": 1,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -97,7 +103,9 @@
    "t": 1128.8,
    "idea": "He expects to win this game on time.",
    "chunk": "c000",
-   "moment": 1
+   "moment": 1,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -119,7 +127,9 @@
    "t": 1128.8,
    "idea": "He complains the opponent is taking far too long on each move.",
    "chunk": "c000",
-   "moment": 1
+   "moment": 1,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -141,7 +151,9 @@
    "t": 1128.9,
    "idea": "He says he lost to this opponent in the last Bullet Brawl.",
    "chunk": "c001",
-   "moment": 2
+   "moment": 2,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -163,7 +175,9 @@
    "t": 1128.9,
    "idea": "Bullet games are hard to win in five minutes, because opponents here never resign.",
    "chunk": "c001",
-   "moment": 2
+   "moment": 2,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -185,7 +199,9 @@
    "t": 1128.9,
    "idea": "He says the position is already resignable for White.",
    "chunk": "c001",
-   "moment": 2
+   "moment": 2,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -207,7 +223,9 @@
    "t": 1129.1,
    "idea": "He says Black is completely winning, and that he himself is up three pawns.",
    "chunk": "c001",
-   "moment": 3
+   "moment": 3,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -229,7 +247,9 @@
    "t": 1129.1,
    "idea": "Opponents will not resign, so he has to keep pushing for the win.",
    "chunk": "c001",
-   "moment": 3
+   "moment": 3,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -253,7 +273,9 @@
    "t": 1129.1,
    "idea": "Next he wants to get a knight to d3, then win one more pawn.",
    "chunk": "c001",
-   "moment": 3
+   "moment": 3,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -275,7 +297,9 @@
    "t": 1129.1,
    "idea": "He thinks the opponent has no blunders left in him, so one more pawn should be the last straw.",
    "chunk": "c001",
-   "moment": 3
+   "moment": 3,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -298,7 +322,9 @@
    "t": 1129.1,
    "idea": "He says he will capture here, without naming the move.",
    "chunk": "c001",
-   "moment": 3
+   "moment": 3,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -330,7 +356,9 @@
    "t": 1129.2,
    "idea": "If he takes here, he expects the reply Bd4, so he must be careful.",
    "chunk": "c002",
-   "moment": 4
+   "moment": 4,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-made",
@@ -360,7 +388,9 @@
    "chunk": "c002",
    "moment": 4,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -382,7 +412,9 @@
    "t": 1129.2,
    "idea": "He decides to give up that pawn rather than fight for it.",
    "chunk": "c002",
-   "moment": 4
+   "moment": 4,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -404,7 +436,9 @@
    "t": 1129.2,
    "idea": "Sharp positions in fast games let anything happen, which is how people lose games to this kind of opponent.",
    "chunk": "c002",
-   "moment": 4
+   "moment": 4,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -426,7 +460,9 @@
    "t": 1129.2,
    "idea": "He says the opponent might blunder a rook on the next move.",
    "chunk": "c002",
-   "moment": 4
+   "moment": 4,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -448,7 +484,9 @@
    "t": 1129.2,
    "idea": "He says he will play the way Nehal plays.",
    "chunk": "c002",
-   "moment": 4
+   "moment": 4,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -480,7 +518,9 @@
    "t": 1129.4,
    "idea": "He asks why he did not play Qd2, and now regrets not playing it.",
    "chunk": "c002",
-   "moment": 5
+   "moment": 5,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -502,7 +542,9 @@
    "t": 1129.4,
    "idea": "He says the move he found was the only way to keep the game going.",
    "chunk": "c002",
-   "moment": 5
+   "moment": 5,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-made",
@@ -524,7 +566,9 @@
    "t": 1129.4,
    "idea": "He worries the opponent may put a rook on the open file.",
    "chunk": "c002",
-   "moment": 5
+   "moment": 5,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -546,7 +590,9 @@
    "t": 1129.4,
    "idea": "He says the opponent is short of time.",
    "chunk": "c002",
-   "moment": 5
+   "moment": 5,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -568,7 +614,9 @@
    "t": 1129.4,
    "idea": "He says he played well and never let the win go.",
    "chunk": "c002",
-   "moment": 5
+   "moment": 5,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "opening-name",
@@ -594,7 +642,9 @@
    "t": 1129.6,
    "idea": "He calls this the main line but says he does not know the e6 reply well.",
    "chunk": "c003",
-   "moment": 6
+   "moment": 6,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-made",
@@ -616,7 +666,9 @@
    "t": 1129.6,
    "idea": "He plans to go for mate here.",
    "chunk": "c003",
-   "moment": 6
+   "moment": 6,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -638,7 +690,9 @@
    "t": 1129.6,
    "idea": "He says he could have taken the pawn when going for mate.",
    "chunk": "c003",
-   "moment": 6
+   "moment": 6,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -660,7 +714,9 @@
    "t": 1129.6,
    "idea": "He says his queen is tied down and the problem is that it is stuck.",
    "chunk": "c003",
-   "moment": 6
+   "moment": 6,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -684,7 +740,9 @@
    "t": 1129.6,
    "idea": "He says a rook move ending on b3 would simply win the game.",
    "chunk": "c003",
-   "moment": 6
+   "moment": 6,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -706,7 +764,9 @@
    "t": 1129.6,
    "idea": "He calls the opponent good.",
    "chunk": "c003",
-   "moment": 6
+   "moment": 6,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -728,7 +788,9 @@
    "t": 1129.8,
    "idea": "He says the opponent can take here, but that this is still okay for him.",
    "chunk": "c003",
-   "moment": 7
+   "moment": 7,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -750,7 +812,9 @@
    "t": 1129.8,
    "idea": "He says the opponent had a rook on e5 but is losing in the endgame.",
    "chunk": "c003",
-   "moment": 7
+   "moment": 7,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -772,7 +836,9 @@
    "t": 1129.8,
    "idea": "He feels he is close to surviving and is confident he will win.",
    "chunk": "c003",
-   "moment": 7
+   "moment": 7,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -794,7 +860,9 @@
    "t": 1129.9,
    "idea": "He says a forgotten pawn does not matter much in a bullet game.",
    "chunk": "c004",
-   "moment": 8
+   "moment": 8,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-found",
@@ -816,7 +884,9 @@
    "t": 1129.9,
    "idea": "He doubts he can trap the opponent's queen.",
    "chunk": "c004",
-   "moment": 8
+   "moment": 8,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -840,7 +910,9 @@
    "t": 1129.9,
    "idea": "He considers a move to c3, then decides it was bad.",
    "chunk": "c004",
-   "moment": 8
+   "moment": 8,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -862,7 +934,9 @@
    "t": 1129.9,
    "idea": "He says he was completely winning out of the opening.",
    "chunk": "c004",
-   "moment": 8
+   "moment": 8,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -884,7 +958,9 @@
    "t": 1130.1,
    "idea": "He says the opening left him completely winning.",
    "chunk": "c004",
-   "moment": 9
+   "moment": 9,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -907,7 +983,9 @@
    "t": 1130.1,
    "idea": "He says he found the only way here.",
    "chunk": "c004",
-   "moment": 9
+   "moment": 9,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -929,7 +1007,9 @@
    "t": 1130.1,
    "idea": "He says he struggles to convert winning positions early in a game.",
    "chunk": "c004",
-   "moment": 9
+   "moment": 9,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-found",
@@ -955,7 +1035,9 @@
    "t": 1130.1,
    "idea": "He says a move to d3 would win the game.",
    "chunk": "c004",
-   "moment": 9
+   "moment": 9,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -977,7 +1059,9 @@
    "t": 1130.1,
    "idea": "He tells the opponent they have about 20 seconds left on the clock.",
    "chunk": "c004",
-   "moment": 9
+   "moment": 9,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -999,7 +1083,9 @@
    "t": 1130.1,
    "idea": "He says Hikaru was ahead, which annoyed him.",
    "chunk": "c004",
-   "moment": 9
+   "moment": 9,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -1021,7 +1107,9 @@
    "t": 1130.2,
    "idea": "He says this is where he could have broken out.",
    "chunk": "c005",
-   "moment": 10
+   "moment": 10,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -1043,7 +1131,9 @@
    "t": 1130.2,
    "idea": "He calls the opponent, Pedro Martinez, pretty decent.",
    "chunk": "c005",
-   "moment": 10
+   "moment": 10,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -1069,7 +1159,9 @@
    "t": 1130.2,
    "idea": "He says the move b3 is what everybody plays here, and it is wrong.",
    "chunk": "c005",
-   "moment": 10
+   "moment": 10,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1091,7 +1183,9 @@
    "t": 1130.2,
    "idea": "After that move, he says Black is already much better.",
    "chunk": "c005",
-   "moment": 10
+   "moment": 10,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -1113,7 +1207,9 @@
    "t": 1130.2,
    "idea": "On chess.com people fight in these positions instead of resigning.",
    "chunk": "c005",
-   "moment": 10
+   "moment": 10,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -1135,7 +1231,9 @@
    "t": 1130.2,
    "idea": "He admits he had a better move there.",
    "chunk": "c005",
-   "moment": 10
+   "moment": 10,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -1157,7 +1255,9 @@
    "t": 1130.2,
    "idea": "He is concerned: he plays very well but keeps converting winning positions badly.",
    "chunk": "c005",
-   "moment": 10
+   "moment": 10,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -1182,7 +1282,9 @@
    "t": 1130.2,
    "idea": "He says he missed a move he calls 'tricky1', and mentions Knight C7.",
    "chunk": "c005",
-   "moment": 10
+   "moment": 10,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "piece-square",
@@ -1204,7 +1306,9 @@
    "t": 1130.2,
    "idea": "He says at least his knight got centralized.",
    "chunk": "c005",
-   "moment": 10
+   "moment": 10,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1226,7 +1330,9 @@
    "t": 1130.4,
    "idea": "He says Black is bad here, but hard to play.",
    "chunk": "c005",
-   "moment": 11
+   "moment": 11,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1248,7 +1354,9 @@
    "t": 1130.4,
    "idea": "He says he should be winning again.",
    "chunk": "c005",
-   "moment": 11
+   "moment": 11,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1270,7 +1378,9 @@
    "t": 1130.4,
    "idea": "He calls a check stupid, but says it will pay off later.",
    "chunk": "c005",
-   "moment": 11
+   "moment": 11,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "endgame-technique",
@@ -1292,7 +1402,9 @@
    "t": 1130.4,
    "idea": "He notes stalemate is a concern in this minor-piece ending.",
    "chunk": "c005",
-   "moment": 11
+   "moment": 11,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -1320,7 +1432,9 @@
    "chunk": "c005",
    "moment": 11,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -1342,7 +1456,9 @@
    "t": 1130.4,
    "idea": "He says he managed to blunder.",
    "chunk": "c005",
-   "moment": 11
+   "moment": 11,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -1365,7 +1481,9 @@
    "t": 1130.4,
    "idea": "He wants to grab this piece so the opponent cannot get away.",
    "chunk": "c005",
-   "moment": 11
+   "moment": 11,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1387,7 +1505,9 @@
    "t": 1133.8,
    "idea": "He says he almost went wrong on that move.",
    "chunk": "c005",
-   "moment": 13
+   "moment": 13,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1409,7 +1529,9 @@
    "t": 1135.8,
    "idea": "He says he has a winning position out of the opening, but not quite.",
    "chunk": "c005",
-   "moment": 14
+   "moment": 14,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -1431,7 +1553,9 @@
    "t": 1155.0,
    "idea": "He hopes the opponent will resign.",
    "chunk": "c006",
-   "moment": 20
+   "moment": 20,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -1453,7 +1577,9 @@
    "t": 1163.0,
    "idea": "In bullet brawl much depends on when people resign and on the small amounts of time they save.",
    "chunk": "c007",
-   "moment": 22
+   "moment": 22,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "opening-name",
@@ -1479,7 +1605,9 @@
    "t": 1221.3,
    "idea": "He says he used to play this line but no longer does, and he dislikes e6.",
    "chunk": "c007",
-   "moment": 26
+   "moment": 26,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -1501,7 +1629,9 @@
    "t": 1221.3,
    "idea": "Bullet opponents throw all their preparation at you, so he must play his own real game against them.",
    "chunk": "c007",
-   "moment": 26
+   "moment": 26,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1523,7 +1653,9 @@
    "t": 1221.3,
    "idea": "He says he is not dead yet.",
    "chunk": "c007",
-   "moment": 26
+   "moment": 26,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-found",
@@ -1545,7 +1677,9 @@
    "t": 1314.0,
    "idea": "He calls a trick dumb, but expects it to make the opponent nervous.",
    "chunk": "c007",
-   "moment": 27
+   "moment": 27,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -1567,7 +1701,9 @@
    "t": 1314.0,
    "idea": "He hopes the opponent makes a mistake, and says the opponent already has.",
    "chunk": "c007",
-   "moment": 27
+   "moment": 27,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other",
@@ -1595,7 +1731,9 @@
    "t": 1314.0,
    "idea": "He thinks the opponent wants to play h4.",
    "chunk": "c007",
-   "moment": 27
+   "moment": 27,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1617,7 +1755,9 @@
    "t": 1314.0,
    "idea": "He says the opponent is down a queen and the win is on the spot.",
    "chunk": "c007",
-   "moment": 27
+   "moment": 27,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1639,7 +1779,9 @@
    "t": 1406.6,
    "idea": "He says he is up a full piece, and the opponent has no pawn for it.",
    "chunk": "c008",
-   "moment": 28
+   "moment": 28,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -1665,7 +1807,9 @@
    "t": 1406.6,
    "idea": "He calls the move c4 another stupid move, though he considers it.",
    "chunk": "c008",
-   "moment": 28
+   "moment": 28,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1687,7 +1831,9 @@
    "t": 1406.6,
    "idea": "He asks whether he is giving everything up, but still says he is completely winning.",
    "chunk": "c008",
-   "moment": 28
+   "moment": 28,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1711,7 +1857,9 @@
    "t": 1499.3,
    "idea": "He says he was so winning that the game was already a win for him.",
    "chunk": "c008",
-   "moment": 29
+   "moment": 29,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-answered",
@@ -1739,7 +1887,9 @@
    "t": 1499.3,
    "idea": "If the opponent plays a rook to d1, he has a rook answer on e1.",
    "chunk": "c008",
-   "moment": 29
+   "moment": 29,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -1763,7 +1913,9 @@
    "t": 1499.3,
    "idea": "He decides he needs to play more actively.",
    "chunk": "c008",
-   "moment": 29
+   "moment": 29,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-made",
@@ -1796,7 +1948,9 @@
    "t": 1499.3,
    "idea": "He notices Black's bishop on b7 after first thinking otherwise.",
    "chunk": "c008",
-   "moment": 29
+   "moment": 29,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -1818,7 +1972,9 @@
    "t": 1591.9,
    "idea": "He says he must play more actively before defending the pawn.",
    "chunk": "c009",
-   "moment": 30
+   "moment": 30,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -1840,7 +1996,9 @@
    "t": 1591.9,
    "idea": "He says to play for the clock, since each of the opponent's moves costs them about five seconds.",
    "chunk": "c009",
-   "moment": 30
+   "moment": 30,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -1862,7 +2020,9 @@
    "t": 1591.9,
    "idea": "He expects the opponent will not make it on time.",
    "chunk": "c009",
-   "moment": 30
+   "moment": 30,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -1892,7 +2052,9 @@
    "chunk": "c009",
    "moment": 31,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-found",
@@ -1914,7 +2076,9 @@
    "t": 1684.6,
    "idea": "He says a mate is easy here, though not close in the time scramble.",
    "chunk": "c009",
-   "moment": 31
+   "moment": 31,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1936,7 +2100,9 @@
    "t": 1684.6,
    "idea": "He says this line wins for White and ends the game.",
    "chunk": "c009",
-   "moment": 31
+   "moment": 31,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -1958,7 +2124,9 @@
    "t": 1684.6,
    "idea": "He says the opponent is down a full rook and 20 seconds, but will not resign.",
    "chunk": "c009",
-   "moment": 31
+   "moment": 31,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -1980,7 +2148,9 @@
    "t": 1777.2,
    "idea": "He says he is trying to play very positionally against this opponent.",
    "chunk": "c010",
-   "moment": 32
+   "moment": 32,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -2002,7 +2172,9 @@
    "t": 1777.2,
    "idea": "He says the opponent is on a huge roll, so he must keep winning.",
    "chunk": "c010",
-   "moment": 32
+   "moment": 32,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -2028,7 +2200,9 @@
    "t": 1777.2,
    "idea": "The opponent plays a5 here, and he reacts to it.",
    "chunk": "c010",
-   "moment": 32
+   "moment": 32,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-found",
@@ -2050,7 +2224,9 @@
    "t": 1777.2,
    "idea": "He considers a knight sacrifice here, and says it feels right.",
    "chunk": "c010",
-   "moment": 32
+   "moment": 32,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -2078,7 +2254,9 @@
    "t": 1777.2,
    "idea": "He says a rook to c5 or a bishop to b5 was there right away, and he would have won.",
    "chunk": "c010",
-   "moment": 32
+   "moment": 32,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -2100,7 +2278,9 @@
    "t": 1777.2,
    "idea": "He questions why he is still going for the sacrifice.",
    "chunk": "c010",
-   "moment": 32
+   "moment": 32,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -2122,7 +2302,9 @@
    "t": 1869.9,
    "idea": "He says eliminating this pawn was very important to him.",
    "chunk": "c010",
-   "moment": 33
+   "moment": 33,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -2144,7 +2326,9 @@
    "t": 1869.9,
    "idea": "He decides to play very simple chess.",
    "chunk": "c010",
-   "moment": 33
+   "moment": 33,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -2166,7 +2350,9 @@
    "t": 1869.9,
    "idea": "A bishop move he names feels right to create another passed pawn.",
    "chunk": "c010",
-   "moment": 33
+   "moment": 33,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -2188,7 +2374,9 @@
    "t": 1869.9,
    "idea": "He says he should have played the queen move instead.",
    "chunk": "c010",
-   "moment": 33
+   "moment": 33,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -2216,7 +2404,9 @@
    "t": 1869.9,
    "idea": "Next he plans to go to d5 and then a4.",
    "chunk": "c010",
-   "moment": 33
+   "moment": 33,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -2238,7 +2428,9 @@
    "t": 1869.9,
    "idea": "He admits he is completely winning, but then blunders a piece.",
    "chunk": "c010",
-   "moment": 33
+   "moment": 33,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -2260,7 +2452,9 @@
    "t": 1962.5,
    "idea": "He says not to panic: find the best continuation, then play calmly.",
    "chunk": "c011",
-   "moment": 34
+   "moment": 34,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -2282,7 +2476,9 @@
    "t": 1962.5,
    "idea": "He says the opponent has no time and will not make it.",
    "chunk": "c011",
-   "moment": 34
+   "moment": 34,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -2304,7 +2500,9 @@
    "t": 1962.5,
    "idea": "He says he will still win, though it takes longer than hoped, and the game was not his best.",
    "chunk": "c011",
-   "moment": 34
+   "moment": 34,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "opening-name",
@@ -2326,7 +2524,9 @@
    "t": 1962.5,
    "idea": "He says the Alekhine is probably not the best choice against a 2100-rated player.",
    "chunk": "c011",
-   "moment": 34
+   "moment": 34,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -2348,7 +2548,9 @@
    "t": 2055.2,
    "idea": "He says to keep playing on the clock for a little longer.",
    "chunk": "c011",
-   "moment": 35
+   "moment": 35,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -2370,7 +2572,9 @@
    "t": 2055.2,
    "idea": "He asks why he played that, then says it was his whole idea.",
    "chunk": "c011",
-   "moment": 35
+   "moment": 35,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-found",
@@ -2392,7 +2596,9 @@
    "t": 2055.2,
    "idea": "He says he had one trick in the book and carried it out.",
    "chunk": "c011",
-   "moment": 35
+   "moment": 35,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -2414,7 +2620,9 @@
    "t": 2055.2,
    "idea": "He tells the opponent to resign, and says it is not nice to keep playing on.",
    "chunk": "c011",
-   "moment": 35
+   "moment": 35,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -2436,7 +2644,9 @@
    "t": 2055.2,
    "idea": "He says Magnus is playing now, and is late.",
    "chunk": "c011",
-   "moment": 35
+   "moment": 35,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -2458,7 +2668,9 @@
    "t": 2147.8,
    "idea": "He must win every remaining game of the bullet tournament, and win them fast.",
    "chunk": "c012",
-   "moment": 36
+   "moment": 36,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -2486,7 +2698,9 @@
    "chunk": "c012",
    "moment": 36,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -2508,7 +2722,9 @@
    "t": 2147.8,
    "idea": "He is still completely winning, but it will take a little longer.",
    "chunk": "c012",
-   "moment": 36
+   "moment": 36,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -2536,7 +2752,9 @@
    "chunk": "c012",
    "moment": 37,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -2558,7 +2776,9 @@
    "t": 2240.5,
    "idea": "He says this is very good, which means the opponent will not make it on time.",
    "chunk": "c012",
-   "moment": 37
+   "moment": 37,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -2580,7 +2800,9 @@
    "t": 2240.5,
    "idea": "He says converting advantages was his one Achilles heel today, and he is playing badly.",
    "chunk": "c012",
-   "moment": 37
+   "moment": 37,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -2602,7 +2824,9 @@
    "t": 2240.5,
    "idea": "He expects to flag the opponent, barely.",
    "chunk": "c012",
-   "moment": 37
+   "moment": 37,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -2624,7 +2848,9 @@
    "t": 2240.5,
    "idea": "He says this opponent beat him before.",
    "chunk": "c012",
-   "moment": 37
+   "moment": 37,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -2646,7 +2872,9 @@
    "t": 2333.1,
    "idea": "This opponent has beaten him many times, so he must not relax against them.",
    "chunk": "c013",
-   "moment": 38
+   "moment": 38,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -2675,7 +2903,9 @@
    "chunk": "c013",
    "moment": 38,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -2697,7 +2927,9 @@
    "t": 2333.1,
    "idea": "He does not like that this opponent is very tactical.",
    "chunk": "c013",
-   "moment": 38
+   "moment": 38,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -2719,7 +2951,9 @@
    "t": 2333.1,
    "idea": "He says he blundered, though he had wanted that move.",
    "chunk": "c013",
-   "moment": 38
+   "moment": 38,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -2741,7 +2975,9 @@
    "t": 2333.1,
    "idea": "He says he now has to calculate concretely.",
    "chunk": "c013",
-   "moment": 38
+   "moment": 38,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -2767,7 +3003,9 @@
    "t": 2425.8,
    "idea": "He blundered with Qf3, which he says should not have been allowed.",
    "chunk": "c013",
-   "moment": 39
+   "moment": 39,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -2789,7 +3027,9 @@
    "t": 2425.8,
    "idea": "He thinks he should still be able to win this.",
    "chunk": "c013",
-   "moment": 39
+   "moment": 39,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -2811,7 +3051,9 @@
    "t": 2425.8,
    "idea": "He says one last hurdle, a move to find, stands in the way, and then he must play on time.",
    "chunk": "c013",
-   "moment": 39
+   "moment": 39,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -2835,7 +3077,9 @@
    "t": 2518.4,
    "idea": "He says it would be an easy win for White if that happened against a good bullet player.",
    "chunk": "c014",
-   "moment": 40
+   "moment": 40,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -2859,7 +3103,9 @@
    "t": 2518.4,
    "idea": "He wants to win back a couple of games he played poorly.",
    "chunk": "c014",
-   "moment": 40
+   "moment": 40,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -2883,7 +3129,9 @@
    "t": 2518.4,
    "idea": "He says the earlier move was wrong, though he does not mind it as much.",
    "chunk": "c014",
-   "moment": 40
+   "moment": 40,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -2907,7 +3155,9 @@
    "t": 2518.4,
    "idea": "He says it is not clear who is winning here.",
    "chunk": "c014",
-   "moment": 40
+   "moment": 40,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -2931,7 +3181,9 @@
    "t": 2518.4,
    "idea": "The opponent keeps finding strong moves.",
    "chunk": "c014",
-   "moment": 40
+   "moment": 40,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -2955,7 +3207,9 @@
    "t": 2518.4,
    "idea": "He says he is winning a piece now.",
    "chunk": "c014",
-   "moment": 40
+   "moment": 40,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -2979,7 +3233,9 @@
    "t": 2518.4,
    "idea": "He names Bortnick, then says he is playing Terry next and must win.",
    "chunk": "c014",
-   "moment": 40
+   "moment": 40,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -3003,7 +3259,9 @@
    "t": 2611.1,
    "idea": "He jokes about another player's long winning streak.",
    "chunk": "c014",
-   "moment": 41
+   "moment": 41,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -3031,7 +3289,9 @@
    "t": 2611.1,
    "idea": "In the Bb5 line he blundered, and says the opponent had a winning tactic there.",
    "chunk": "c014",
-   "moment": 41
+   "moment": 41,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -3055,7 +3315,9 @@
    "t": 2611.1,
    "idea": "He says there is no need to rush, and that rushing was why he played badly.",
    "chunk": "c014",
-   "moment": 41
+   "moment": 41,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -3081,7 +3343,9 @@
    "t": 2611.1,
    "idea": "He says the opponent had Bb3, winning on the spot.",
    "chunk": "c014",
-   "moment": 41
+   "moment": 41,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -3103,7 +3367,9 @@
    "t": 2703.8,
    "idea": "He blundered when he was completely winning, and calls it pathetic.",
    "chunk": "c015",
-   "moment": 42
+   "moment": 42,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3125,7 +3391,9 @@
    "t": 2703.8,
    "idea": "He will try something sharp now, since doing what he did before is not the answer.",
    "chunk": "c015",
-   "moment": 42
+   "moment": 42,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -3147,7 +3415,9 @@
    "t": 2703.8,
    "idea": "He says Terry always beats him, and that Terry's style makes him blunder.",
    "chunk": "c015",
-   "moment": 42
+   "moment": 42,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3169,7 +3439,9 @@
    "t": 2703.8,
    "idea": "He must rebuild his winning streak quickly, because Bortnick is catching up.",
    "chunk": "c015",
-   "moment": 42
+   "moment": 42,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3191,7 +3463,9 @@
    "t": 2703.8,
    "idea": "He calls the opponent good but very beatable.",
    "chunk": "c015",
-   "moment": 42
+   "moment": 42,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3213,7 +3487,9 @@
    "t": 2703.8,
    "idea": "He decides to play more aggressively, but carefully.",
    "chunk": "c015",
-   "moment": 42
+   "moment": 42,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -3235,7 +3511,9 @@
    "t": 2796.4,
    "idea": "He says he keeps missing the only move that wins, several times over.",
    "chunk": "c015",
-   "moment": 43
+   "moment": 43,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-found",
@@ -3257,7 +3535,9 @@
    "t": 2796.4,
    "idea": "He says this wins through Anastasia's mate, a pattern you rarely get in real chess, though he does not yet know exactly how.",
    "chunk": "c015",
-   "moment": 43
+   "moment": 43,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3279,7 +3559,9 @@
    "t": 2796.4,
    "idea": "He says he will play quickly.",
    "chunk": "c015",
-   "moment": 43
+   "moment": 43,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3301,7 +3583,9 @@
    "t": 2889.1,
    "idea": "These 2600-rated opponents are not bad, and they can find moves, so these wins are not walkovers.",
    "chunk": "c016",
-   "moment": 44
+   "moment": 44,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-made",
@@ -3327,7 +3611,9 @@
    "t": 2889.1,
    "idea": "He says Nxd5 is a threat here, and the opponent finds the right move.",
    "chunk": "c016",
-   "moment": 44
+   "moment": 44,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3349,7 +3635,9 @@
    "t": 2889.1,
    "idea": "He says the endgame is good for White.",
    "chunk": "c016",
-   "moment": 44
+   "moment": 44,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3371,7 +3659,9 @@
    "t": 2981.7,
    "idea": "He says he would never have resigned, so he does not see why people yell at opponents not to resign.",
    "chunk": "c016",
-   "moment": 45
+   "moment": 45,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-found",
@@ -3393,7 +3683,9 @@
    "t": 2981.7,
    "idea": "He says he had Anastasia's mate and Boden's mate available in one.",
    "chunk": "c016",
-   "moment": 45
+   "moment": 45,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3415,7 +3707,9 @@
    "t": 2981.7,
    "idea": "He says he is winning, and this is a grind to finish it.",
    "chunk": "c016",
-   "moment": 45
+   "moment": 45,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3437,7 +3731,9 @@
    "t": 2981.7,
    "idea": "He thinks that move ends the game.",
    "chunk": "c016",
-   "moment": 45
+   "moment": 45,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "trade",
@@ -3460,7 +3756,9 @@
    "t": 2981.7,
    "idea": "He considers a knight move, but prefers to keep the pieces on the board.",
    "chunk": "c016",
-   "moment": 45
+   "moment": 45,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3482,7 +3780,9 @@
    "t": 3074.4,
    "idea": "He says he does not know how to play this line at all.",
    "chunk": "c017",
-   "moment": 46
+   "moment": 46,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -3504,7 +3804,9 @@
    "t": 3074.4,
    "idea": "He says Pedro Martinez almost beat him earlier.",
    "chunk": "c017",
-   "moment": 46
+   "moment": 46,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -3526,7 +3828,9 @@
    "t": 3074.4,
    "idea": "He says premoving was a mistake, a lesson not to cut corners.",
    "chunk": "c017",
-   "moment": 46
+   "moment": 46,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -3548,7 +3852,9 @@
    "t": 3074.4,
    "idea": "Resist the temptation, and do not try to cut corners to win quickly.",
    "chunk": "c017",
-   "moment": 46
+   "moment": 46,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -3576,7 +3882,9 @@
    "chunk": "c017",
    "moment": 46,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3598,7 +3906,9 @@
    "t": 3074.4,
    "idea": "He says he is still totally fine here.",
    "chunk": "c017",
-   "moment": 46
+   "moment": 46,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -3621,7 +3931,9 @@
    "t": 3074.4,
    "idea": "He says he gives up another pawn, which is what the opponent wants.",
    "chunk": "c017",
-   "moment": 46
+   "moment": 46,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -3643,7 +3955,9 @@
    "t": 3167.0,
    "idea": "Against good bullet players everything is a lesson.",
    "chunk": "c017",
-   "moment": 47
+   "moment": 47,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -3665,7 +3979,9 @@
    "t": 3167.0,
    "idea": "That was another terrible move, and he is now at risk of losing the game.",
    "chunk": "c017",
-   "moment": 47
+   "moment": 47,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3689,7 +4005,9 @@
    "t": 3167.0,
    "idea": "He says the opponent takes on c4, and he will still win, though not the way he wanted.",
    "chunk": "c017",
-   "moment": 47
+   "moment": 47,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -3711,7 +4029,9 @@
    "t": 3167.0,
    "idea": "He calls the opponent, Salima, a good player.",
    "chunk": "c017",
-   "moment": 47
+   "moment": 47,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -3733,7 +4053,9 @@
    "t": 3167.0,
    "idea": "If you do not make it stressful it can just be fun, he says.",
    "chunk": "c017",
-   "moment": 47
+   "moment": 47,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3755,7 +4077,9 @@
    "t": 3167.0,
    "idea": "He says the position is already almost winning.",
    "chunk": "c017",
-   "moment": 47
+   "moment": 47,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -3777,7 +4101,9 @@
    "t": 3167.0,
    "idea": "He is trying to load up the complications here.",
    "chunk": "c017",
-   "moment": 47
+   "moment": 47,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -3799,7 +4125,9 @@
    "t": 3259.7,
    "idea": "He says he hung pieces every move there, one of the stupidest things he has done.",
    "chunk": "c018",
-   "moment": 48
+   "moment": 48,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -3821,7 +4149,9 @@
    "t": 3259.7,
    "idea": "He tries to go after that bishop, though it does not suit his position.",
    "chunk": "c018",
-   "moment": 48
+   "moment": 48,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -3843,7 +4173,9 @@
    "t": 3259.7,
    "idea": "He says he is tired of losing to Terry, and blunders something in every game against him.",
    "chunk": "c018",
-   "moment": 48
+   "moment": 48,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-found",
@@ -3866,7 +4198,9 @@
    "t": 3352.3,
    "idea": "He says this position has a random fork, and the opponent has it.",
    "chunk": "c018",
-   "moment": 49
+   "moment": 49,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3888,7 +4222,9 @@
    "t": 3352.3,
    "idea": "Time pressure is his kryptonite.",
    "chunk": "c018",
-   "moment": 49
+   "moment": 49,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3910,7 +4246,9 @@
    "t": 3352.3,
    "idea": "He must try to swindle the opponent here.",
    "chunk": "c018",
-   "moment": 49
+   "moment": 49,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3932,7 +4270,9 @@
    "t": 3352.3,
    "idea": "The opponent is lagging, but can pre-move the rest of the game and find the best moves.",
    "chunk": "c018",
-   "moment": 49
+   "moment": 49,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3954,7 +4294,9 @@
    "t": 3352.3,
    "idea": "He thinks he saved the draw, and says he should have won that game.",
    "chunk": "c018",
-   "moment": 49
+   "moment": 49,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3976,7 +4318,9 @@
    "t": 3445.0,
    "idea": "He says the result is fair, given that the opponent lagged.",
    "chunk": "c019",
-   "moment": 50
+   "moment": 50,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3998,7 +4342,9 @@
    "t": 3445.0,
    "idea": "He calls this opponent a good player, but not amazing, and says he can beat him.",
    "chunk": "c019",
-   "moment": 50
+   "moment": 50,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -4020,7 +4366,9 @@
    "t": 3445.0,
    "idea": "He wants to get his pieces onto active squares.",
    "chunk": "c019",
-   "moment": 50
+   "moment": 50,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -4042,7 +4390,9 @@
    "t": 3537.6,
    "idea": "He calls Salimova his favourite opponent.",
    "chunk": "c019",
-   "moment": 51
+   "moment": 51,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -4064,7 +4414,9 @@
    "t": 3537.6,
    "idea": "He says the opponent has weaknesses everywhere, which he can create.",
    "chunk": "c019",
-   "moment": 51
+   "moment": 51,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -4086,7 +4438,9 @@
    "t": 3537.6,
    "idea": "He does not want to give this check, so he is leaning away from sacrifices.",
    "chunk": "c019",
-   "moment": 51
+   "moment": 51,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-made",
@@ -4108,7 +4462,9 @@
    "t": 3537.6,
    "idea": "He says he can target a piece the opponent cannot defend.",
    "chunk": "c019",
-   "moment": 51
+   "moment": 51,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -4130,7 +4486,9 @@
    "t": 3537.6,
    "idea": "He calls Nico Volkov a good player, but says they can beat him.",
    "chunk": "c019",
-   "moment": 51
+   "moment": 51,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -4152,7 +4510,9 @@
    "t": 3630.3,
    "idea": "He says he has blundered like this against this opponent before.",
    "chunk": "c020",
-   "moment": 52
+   "moment": 52,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-found",
@@ -4174,7 +4534,9 @@
    "t": 3630.3,
    "idea": "He sees a resource here, but worries he is going to lose.",
    "chunk": "c020",
-   "moment": 52
+   "moment": 52,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-made",
@@ -4200,7 +4562,9 @@
    "t": 3630.3,
    "idea": "He is a little worried about a bishop move to g4.",
    "chunk": "c020",
-   "moment": 52
+   "moment": 52,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -4222,7 +4586,9 @@
    "t": 3630.3,
    "idea": "He thinks he can get away with a move, but does not like it.",
    "chunk": "c020",
-   "moment": 52
+   "moment": 52,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -4244,7 +4610,9 @@
    "t": 3630.3,
    "idea": "He says suddenly he has chances.",
    "chunk": "c020",
-   "moment": 52
+   "moment": 52,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -4266,7 +4634,9 @@
    "t": 3722.9,
    "idea": "He says the opponent deserved the game, and there was nothing he could do.",
    "chunk": "c020",
-   "moment": 53
+   "moment": 53,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -4288,7 +4658,9 @@
    "t": 3722.9,
    "idea": "He must win continuously and build another 15 or 20 games in a row.",
    "chunk": "c020",
-   "moment": 53
+   "moment": 53,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -4310,7 +4682,9 @@
    "t": 3722.9,
    "idea": "He says that move is bad, and he must do something against that system.",
    "chunk": "c020",
-   "moment": 53
+   "moment": 53,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -4336,7 +4710,9 @@
    "t": 3722.9,
    "idea": "Bishop g6 may be the move, but he does not want to experiment; he thinks it is very strong.",
    "chunk": "c020",
-   "moment": 53
+   "moment": 53,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -4360,7 +4736,9 @@
    "t": 3815.6,
    "idea": "He says he is getting what he deserves from the opening, which is a bad position.",
    "chunk": "c021",
-   "moment": 54
+   "moment": 54,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -4384,7 +4762,9 @@
    "t": 3815.6,
    "idea": "He reminds himself not to blunder, and to play well for a couple of moves.",
    "chunk": "c021",
-   "moment": 54
+   "moment": 54,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -4408,7 +4788,9 @@
    "t": 3815.6,
    "idea": "He says Nick is winning and winning and winning.",
    "chunk": "c021",
-   "moment": 54
+   "moment": 54,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -4430,7 +4812,9 @@
    "t": 3908.2,
    "idea": "He says trying to win the game himself is probably a bad move.",
    "chunk": "c021",
-   "moment": 55
+   "moment": 55,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -4452,7 +4836,9 @@
    "t": 3908.2,
    "idea": "He thinks he may have a chance to take here, probably with a pawn, and may not get another chance.",
    "chunk": "c021",
-   "moment": 55
+   "moment": 55,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "trade",
@@ -4474,7 +4860,9 @@
    "t": 3908.2,
    "idea": "He thinks the opponent wants the queens traded off.",
    "chunk": "c021",
-   "moment": 55
+   "moment": 55,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -4496,7 +4884,9 @@
    "t": 4000.9,
    "idea": "He says he is losing, unless the opponent keeps messing up, which the opponent has already started to do.",
    "chunk": "c022",
-   "moment": 56
+   "moment": 56,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -4518,7 +4908,9 @@
    "t": 4000.9,
    "idea": "He blundered there and calls himself stupid for it.",
    "chunk": "c022",
-   "moment": 56
+   "moment": 56,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -4540,7 +4932,9 @@
    "t": 4000.9,
    "idea": "If he loses games like this he has no chance to pull ahead overall, so he must take more from the lower-rated players.",
    "chunk": "c022",
-   "moment": 56
+   "moment": 56,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -4562,7 +4956,9 @@
    "t": 4000.9,
    "idea": "When the opponent gives you material like that, take it; that is the lesson.",
    "chunk": "c022",
-   "moment": 56
+   "moment": 56,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -4584,7 +4980,9 @@
    "t": 4093.5,
    "idea": "He says opponents rated in the 2500s and 2600s must be taken seriously, because they can play.",
    "chunk": "c022",
-   "moment": 57
+   "moment": 57,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -4606,7 +5004,9 @@
    "t": 4093.5,
    "idea": "He says he won, though he was dead in the water at the end.",
    "chunk": "c022",
-   "moment": 57
+   "moment": 57,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -4628,7 +5028,9 @@
    "t": 4093.5,
    "idea": "He says he is already winning, and the game is over.",
    "chunk": "c022",
-   "moment": 57
+   "moment": 57,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -4650,7 +5052,9 @@
    "t": 4093.5,
    "idea": "He calls the opponent very good but beatable, and wants another win to build the lead.",
    "chunk": "c022",
-   "moment": 57
+   "moment": 57,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -4676,7 +5080,9 @@
    "t": 4093.5,
    "idea": "He says e5 has to work.",
    "chunk": "c022",
-   "moment": 57
+   "moment": 57,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -4703,7 +5109,9 @@
    "t": 4186.2,
    "idea": "He says a rook move from e4 to f4 was probably wrong.",
    "chunk": "c023",
-   "moment": 58
+   "moment": 58,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -4725,7 +5133,9 @@
    "t": 4186.2,
    "idea": "He missed a move the opponent just played, but says he still wins.",
    "chunk": "c023",
-   "moment": 58
+   "moment": 58,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -4747,7 +5157,9 @@
    "t": 4186.2,
    "idea": "He thinks the opponent is trying to confuse him.",
    "chunk": "c023",
-   "moment": 58
+   "moment": 58,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -4770,7 +5182,9 @@
    "t": 4186.2,
    "idea": "He says 'car' started winning games in about three seconds each, so he has to do the same.",
    "chunk": "c023",
-   "moment": 58
+   "moment": 58,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -4792,7 +5206,9 @@
    "t": 4186.2,
    "idea": "He calls this opponent very dangerous.",
    "chunk": "c023",
-   "moment": 58
+   "moment": 58,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-found",
@@ -4819,7 +5235,9 @@
    "t": 4186.2,
    "idea": "He says a5 to a4 wins now.",
    "chunk": "c023",
-   "moment": 58
+   "moment": 58,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -4841,7 +5259,9 @@
    "t": 4278.8,
    "idea": "He did not mean to capture with the bishop, a mistake he says is still fine.",
    "chunk": "c023",
-   "moment": 59
+   "moment": 59,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -4867,7 +5287,9 @@
    "t": 4278.8,
    "idea": "He says it is still winning because of a3.",
    "chunk": "c023",
-   "moment": 59
+   "moment": 59,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -4889,7 +5311,9 @@
    "t": 4278.8,
    "idea": "He says he plays very poorly in the opening.",
    "chunk": "c023",
-   "moment": 59
+   "moment": 59,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -4915,7 +5339,9 @@
    "t": 4278.8,
    "idea": "He calls c6 strong.",
    "chunk": "c023",
-   "moment": 59
+   "moment": 59,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -4945,7 +5371,9 @@
    "chunk": "c023",
    "moment": 59,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -4968,7 +5396,9 @@
    "t": 4371.5,
    "idea": "He thinks he can play for counterplay here.",
    "chunk": "c024",
-   "moment": 60
+   "moment": 60,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -4994,7 +5424,9 @@
    "t": 4464.1,
    "idea": "He thinks queen to h4 is an idea worth considering.",
    "chunk": "c024",
-   "moment": 61
+   "moment": 61,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -5016,7 +5448,9 @@
    "t": 4464.1,
    "idea": "He says that if he keeps playing like this he will lose.",
    "chunk": "c024",
-   "moment": 61
+   "moment": 61,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -5040,7 +5474,9 @@
    "t": 4464.1,
    "idea": "He wants to open the position by capturing on d6.",
    "chunk": "c024",
-   "moment": 61
+   "moment": 61,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -5062,7 +5498,9 @@
    "t": 4556.8,
    "idea": "He wants to finish this opponent off quickly, since the game is effectively decided.",
    "chunk": "c025",
-   "moment": 62
+   "moment": 62,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5084,7 +5522,9 @@
    "t": 4556.8,
    "idea": "He says he is playing poorly but it is enough to win.",
    "chunk": "c025",
-   "moment": 62
+   "moment": 62,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -5110,7 +5550,9 @@
    "t": 4556.8,
    "idea": "He almost played a queen move to c6 that would have been a serious mistake.",
    "chunk": "c025",
-   "moment": 62
+   "moment": 62,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "king-safety",
@@ -5132,7 +5574,9 @@
    "t": 4649.4,
    "idea": "He wants to castle quickly to get his king safe.",
    "chunk": "c025",
-   "moment": 63
+   "moment": 63,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "trade",
@@ -5154,7 +5598,9 @@
    "t": 4649.4,
    "idea": "He wants to trade some pieces to simplify the game.",
    "chunk": "c025",
-   "moment": 63
+   "moment": 63,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -5176,7 +5622,9 @@
    "t": 4649.4,
    "idea": "He admits he missed a fork of his own, though he says it is fine.",
    "chunk": "c025",
-   "moment": 63
+   "moment": 63,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -5198,7 +5646,9 @@
    "t": 4742.1,
    "idea": "He likes steering into endgames against this opponent, because the opponent is a very tactical player.",
    "chunk": "c026",
-   "moment": 64
+   "moment": 64,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -5220,7 +5670,9 @@
    "t": 4742.1,
    "idea": "He wants a strong move that restricts the opponent's play.",
    "chunk": "c026",
-   "moment": 64
+   "moment": 64,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5242,7 +5694,9 @@
    "t": 4742.1,
    "idea": "He thinks he should still be able to win the game.",
    "chunk": "c026",
-   "moment": 64
+   "moment": 64,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5264,7 +5718,9 @@
    "t": 4834.7,
    "idea": "He says he was lost earlier, but this position is winning now.",
    "chunk": "c026",
-   "moment": 65
+   "moment": 65,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "trade",
@@ -5286,7 +5742,9 @@
    "t": 4834.7,
    "idea": "He suggests trading queens at the end.",
    "chunk": "c026",
-   "moment": 65
+   "moment": 65,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -5308,7 +5766,9 @@
    "t": 4834.7,
    "idea": "He says this game dragged on much longer than it should have.",
    "chunk": "c026",
-   "moment": 65
+   "moment": 65,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5331,7 +5791,9 @@
    "t": 4834.7,
    "idea": "He says it is rook against rook, and he should win quickly if he is accurate.",
    "chunk": "c026",
-   "moment": 65
+   "moment": 65,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -5353,7 +5815,9 @@
    "t": 4927.4,
    "idea": "He wants to keep the tension on the board as long as possible, which suits endgames against this player.",
    "chunk": "c027",
-   "moment": 66
+   "moment": 66,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5375,7 +5839,9 @@
    "t": 5020.0,
    "idea": "He says the endgame is not better for him and he has no clear way forward.",
    "chunk": "c027",
-   "moment": 67
+   "moment": 67,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "endgame-technique",
@@ -5397,7 +5863,9 @@
    "t": 5020.0,
    "idea": "He says he should avoid taking the pawn for as long as possible.",
    "chunk": "c027",
-   "moment": 67
+   "moment": 67,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5419,7 +5887,9 @@
    "t": 5020.0,
    "idea": "He says the opponent is actually losing in the final position.",
    "chunk": "c027",
-   "moment": 67
+   "moment": 67,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5441,7 +5911,9 @@
    "t": 5112.7,
    "idea": "He says he is now completely winning, but he could not find the conversion earlier.",
    "chunk": "c028",
-   "moment": 68
+   "moment": 68,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -5463,7 +5935,9 @@
    "t": 5112.7,
    "idea": "He checks that his piece is not hanging before he moves.",
    "chunk": "c028",
-   "moment": 68
+   "moment": 68,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -5485,7 +5959,9 @@
    "t": 5112.7,
    "idea": "He says he will not lose another game until the end of the event.",
    "chunk": "c028",
-   "moment": 68
+   "moment": 68,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -5507,7 +5983,9 @@
    "t": 5112.7,
    "idea": "He says the earlier position was already bad for him.",
    "chunk": "c028",
-   "moment": 68
+   "moment": 68,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -5532,7 +6010,9 @@
    "t": 5205.3,
    "idea": "He says these games always go into an endgame.",
    "chunk": "c028",
-   "moment": 69
+   "moment": 69,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -5554,7 +6034,9 @@
    "t": 5298.0,
    "idea": "He says he made a stupid move and should have kept the bishop.",
    "chunk": "c029",
-   "moment": 70
+   "moment": 70,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-found",
@@ -5582,7 +6064,9 @@
    "t": 5298.0,
    "idea": "He suggests bishop to b5 and then bishop to d3 would win for him.",
    "chunk": "c029",
-   "moment": 70
+   "moment": 70,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -5604,7 +6088,9 @@
    "t": 5298.0,
    "idea": "He says he could go back, but his planned idea does not work.",
    "chunk": "c029",
-   "moment": 70
+   "moment": 70,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -5626,7 +6112,9 @@
    "t": 5390.6,
    "idea": "He says one bad move, even a small one, is all it takes to throw away a won game.",
    "chunk": "c029",
-   "moment": 71
+   "moment": 71,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -5648,7 +6136,9 @@
    "t": 5390.6,
    "idea": "He admits he got nervous while winning and then blundered.",
    "chunk": "c029",
-   "moment": 71
+   "moment": 71,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "trade",
@@ -5670,7 +6160,9 @@
    "t": 5390.6,
    "idea": "He says he does not want to trade queens against this opponent.",
    "chunk": "c029",
-   "moment": 71
+   "moment": 71,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5694,7 +6186,9 @@
    "t": 5483.3,
    "idea": "Says the position looks good for the streamer and that he expects to convert it this time.",
    "chunk": "c030",
-   "moment": 72
+   "moment": 72,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -5718,7 +6212,9 @@
    "t": 5483.3,
    "idea": "Calls one of his own earlier moves a terrible move.",
    "chunk": "c030",
-   "moment": 72
+   "moment": 72,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -5740,7 +6236,9 @@
    "t": 5575.9,
    "idea": "Says he is trying to trap the opponent's queen.",
    "chunk": "c030",
-   "moment": 73
+   "moment": 73,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -5762,7 +6260,9 @@
    "t": 5575.9,
    "idea": "Admits he is not focused and is making mistakes.",
    "chunk": "c030",
-   "moment": 73
+   "moment": 73,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -5789,7 +6289,9 @@
    "t": 5575.9,
    "idea": "He says let's go f5 here.",
    "chunk": "c030",
-   "moment": 73
+   "moment": 73,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5811,7 +6313,9 @@
    "t": 5668.6,
    "idea": "Says his opponent just blundered, which helps the streamer.",
    "chunk": "c031",
-   "moment": 74
+   "moment": 74,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -5833,7 +6337,9 @@
    "t": 5668.6,
    "idea": "Points viewers to his own video on refuting this Magnus vs Naka line.",
    "chunk": "c031",
-   "moment": 74
+   "moment": 74,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5855,7 +6361,9 @@
    "t": 5761.2,
    "idea": "Fears he may have to let the opponent promote before going after him.",
    "chunk": "c031",
-   "moment": 75
+   "moment": 75,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5877,7 +6385,9 @@
    "t": 5761.2,
    "idea": "Says he is up a queen.",
    "chunk": "c031",
-   "moment": 75
+   "moment": 75,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -5899,7 +6409,9 @@
    "t": 5761.2,
    "idea": "Says he lost focus for a moment and is choking the tournament away.",
    "chunk": "c031",
-   "moment": 75
+   "moment": 75,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5921,7 +6433,9 @@
    "t": 5853.9,
    "idea": "Says the game was pretty straightforward.",
    "chunk": "c032",
-   "moment": 76
+   "moment": 76,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5943,7 +6457,9 @@
    "t": 5853.9,
    "idea": "Says his opponent is now down a rook.",
    "chunk": "c032",
-   "moment": 76
+   "moment": 76,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5965,7 +6481,9 @@
    "t": 5853.9,
    "idea": "Calls a recent opponent move a weird attempt to trick him.",
    "chunk": "c032",
-   "moment": 76
+   "moment": 76,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -5992,7 +6510,9 @@
    "t": 5853.9,
    "idea": "He says he wants to play g4.",
    "chunk": "c032",
-   "moment": 76
+   "moment": 76,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -6014,7 +6534,9 @@
    "t": 5946.6,
    "idea": "Says his opponent is down a full rook and should resign.",
    "chunk": "c032",
-   "moment": 77
+   "moment": 77,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "endgame-technique",
@@ -6036,7 +6558,9 @@
    "t": 5946.6,
    "idea": "Says the opponent was winning for sure, but such positions are hard to convert, so the streamer held.",
    "chunk": "c032",
-   "moment": 77
+   "moment": 77,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -6058,7 +6582,9 @@
    "t": 6039.2,
    "idea": "Says this position is winning, but asks whether he can win it quickly.",
    "chunk": "c033",
-   "moment": 78
+   "moment": 78,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -6090,7 +6616,9 @@
    "t": 6039.2,
    "idea": "Considers Nb5 to create some tactics and try to win.",
    "chunk": "c033",
-   "moment": 78
+   "moment": 78,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -6112,7 +6640,9 @@
    "t": 6039.2,
    "idea": "Says he lost an earlier game to Amman.",
    "chunk": "c033",
-   "moment": 78
+   "moment": 78,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -6134,7 +6664,9 @@
    "t": 6039.2,
    "idea": "Blames easing off the gas while winning for that loss.",
    "chunk": "c033",
-   "moment": 78
+   "moment": 78,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -6156,7 +6688,9 @@
    "t": 6131.9,
    "idea": "Says his lapse against Magnus was mostly mental.",
    "chunk": "c033",
-   "moment": 79
+   "moment": 79,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -6178,7 +6712,9 @@
    "t": 6131.9,
    "idea": "Says he must go for very quick wins and take some gambles.",
    "chunk": "c033",
-   "moment": 79
+   "moment": 79,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -6200,7 +6736,9 @@
    "t": 6224.5,
    "idea": "Says he is doing more than fine, though he questions how well he is playing.",
    "chunk": "c034",
-   "moment": 80
+   "moment": 80,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -6222,7 +6760,9 @@
    "t": 6317.2,
    "idea": "Says he sees no tactics in this position.",
    "chunk": "c034",
-   "moment": 81
+   "moment": 81,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -6244,7 +6784,9 @@
    "t": 6409.8,
    "idea": "Says the position is bad for him, so he has to defend calmly.",
    "chunk": "c035",
-   "moment": 82
+   "moment": 82,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -6266,7 +6808,9 @@
    "t": 6409.8,
    "idea": "Advises waiting out the opponent's good moves while defending calmly.",
    "chunk": "c035",
-   "moment": 82
+   "moment": 82,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -6288,7 +6832,9 @@
    "t": 6409.8,
    "idea": "Expects the nervous opponent to blunder if he holds on.",
    "chunk": "c035",
-   "moment": 82
+   "moment": 82,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -6310,7 +6856,9 @@
    "t": 6595.1,
    "idea": "Says he was losing in this game, but is no longer.",
    "chunk": "c036",
-   "moment": 84
+   "moment": 84,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -6332,7 +6880,9 @@
    "t": 6595.1,
    "idea": "Says he has been playing terribly in this game.",
    "chunk": "c036",
-   "moment": 84
+   "moment": 84,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -6354,7 +6904,9 @@
    "t": 6595.1,
    "idea": "Says his opponent is not a bad player.",
    "chunk": "c036",
-   "moment": 84
+   "moment": 84,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -6376,7 +6928,9 @@
    "t": 6687.8,
    "idea": "Says he is going to win this game, though not the way he wanted.",
    "chunk": "c036",
-   "moment": 85
+   "moment": 85,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -6398,7 +6952,9 @@
    "t": 6687.8,
    "idea": "Says the opponent has equalized.",
    "chunk": "c036",
-   "moment": 85
+   "moment": 85,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -6420,7 +6976,9 @@
    "t": 6780.4,
    "idea": "Says he is still in good shape and winning this game.",
    "chunk": "c037",
-   "moment": 86
+   "moment": 86,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "trade",
@@ -6442,7 +7000,9 @@
    "t": 6780.4,
    "idea": "Says trading pieces is fine for him here.",
    "chunk": "c037",
-   "moment": 86
+   "moment": 86,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -6464,7 +7024,9 @@
    "t": 6873.1,
    "idea": "Says he is still winning.",
    "chunk": "c037",
-   "moment": 87
+   "moment": 87,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -6486,7 +7048,9 @@
    "t": 6873.1,
    "idea": "Says the opponent is down the exchange but will not resign.",
    "chunk": "c037",
-   "moment": 87
+   "moment": 87,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -6508,7 +7072,173 @@
    "t": 6873.1,
    "idea": "Says he has to win another game, and then another after that.",
    "chunk": "c037",
-   "moment": 87
+   "moment": 87,
+   "register": "unknown",
+   "registerSource": "proposal"
   }
- ]
+ ],
+ "gameEndsAt": 1163.0,
+ "gameSpans": [
+  [
+   1128.6,
+   1163.0
+  ],
+  [
+   1221.3,
+   1221.3
+  ],
+  [
+   1406.6,
+   1499.3
+  ],
+  [
+   1591.9,
+   1591.9
+  ],
+  [
+   1777.2,
+   1777.2
+  ],
+  [
+   1869.9,
+   1869.9
+  ],
+  [
+   1962.5,
+   1962.5
+  ],
+  [
+   2055.2,
+   2055.2
+  ],
+  [
+   2147.8,
+   2240.5
+  ],
+  [
+   2425.8,
+   2425.8
+  ],
+  [
+   2703.8,
+   2703.8
+  ],
+  [
+   2796.4,
+   2796.4
+  ],
+  [
+   2889.1,
+   2889.1
+  ],
+  [
+   2981.7,
+   3074.4
+  ],
+  [
+   3167.0,
+   3167.0
+  ],
+  [
+   3259.7,
+   3259.7
+  ],
+  [
+   3352.3,
+   3445.0
+  ],
+  [
+   3537.6,
+   3537.6
+  ],
+  [
+   3630.3,
+   3630.3
+  ],
+  [
+   3722.9,
+   3722.9
+  ],
+  [
+   3908.2,
+   3908.2
+  ],
+  [
+   4093.5,
+   4186.2
+  ],
+  [
+   4278.8,
+   4278.8
+  ],
+  [
+   4464.1,
+   4556.8
+  ],
+  [
+   4556.8,
+   4649.4
+  ],
+  [
+   4742.1,
+   4742.1
+  ],
+  [
+   4834.7,
+   4834.7
+  ],
+  [
+   5020.0,
+   5020.0
+  ],
+  [
+   5112.7,
+   5112.7
+  ],
+  [
+   5298.0,
+   5298.0
+  ],
+  [
+   5390.6,
+   5390.6
+  ],
+  [
+   5575.9,
+   5575.9
+  ],
+  [
+   5668.6,
+   5668.6
+  ],
+  [
+   5761.2,
+   5761.2
+  ],
+  [
+   5946.6,
+   5946.6
+  ],
+  [
+   6131.9,
+   6131.9
+  ],
+  [
+   6409.8,
+   6409.8
+  ],
+  [
+   6595.1,
+   6595.1
+  ],
+  [
+   6687.8,
+   6687.8
+  ],
+  [
+   6780.4,
+   6873.1
+  ]
+ ],
+ "registerMethod": "register-proposal.py (2026-12-09): COARSE TIMES (one moment ~93 s): only talk inside a game before its end moment is live, the rest unknown; idea board timing: per-game spans (board advancing to its last ply until the first rewind) thr"
 }

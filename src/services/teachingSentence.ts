@@ -3049,6 +3049,7 @@ function stepDoesWords(d: StepDoes, your: string, their: string): string {
     case 'activates': return 'gets more active';
     case 'faces': return `faces ${their} ${d.piece === 'k' ? 'king' : 'queen'} on ${d.square} down the file, ready for when it opens`;
     case 'offers-trade': return `offers the trade of ${PIECE[d.piece]}s on ${d.square}`;
+    case 'presses': return d.pinned ? `piles on ${their} pinned ${PIECE[d.piece] ?? 'pawn'} on ${d.square}${d.behind ? `, lined up behind ${your} piece on ${d.behind}` : ''}` : `adds pressure on ${unit(d.piece, d.square)}`;
   }
 }
 
@@ -3159,7 +3160,12 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       return `${Your} ${p.wing} majority, ${NUM[p.count] ?? p.count} pawns against ${NUM[p.against] ?? p.against}, is the plan. ${p.support ? `${p.support} and then ${p.push}` : p.push} ${p.support ? 'push' : 'pushes'} for a passed pawn.`;
     case 'rooks-centre': {
       const out = [`${Your} minor pieces are out and ${your} king is safe, so the rooks go to the centre.`];
-      if (p.open) out.push(`${p.open.move} takes the open ${p.open.file}-file.`);
+      if (p.open) {
+        const PCE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
+        const pr = p.open.presses;
+        const tail = pr ? (pr.pinned ? `, and it piles on ${their} pinned ${PCE[pr.piece]} on ${pr.square}${pr.behind ? `, lined up behind ${your} piece on ${pr.behind}` : ''}` : `, and it adds pressure on ${their} ${PCE[pr.piece]} on ${pr.square}`) : '';
+        out.push(`${p.open.move} takes the open ${p.open.file}-file${tail}.`);
+      }
       if (p.behind) out.push(`${p.behind.move} backs ${your} pawn on ${p.behind.pawn}.`);
       return out.join(' ');
     }
@@ -3838,6 +3844,13 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
         `${Sub} heads for ${x.to}: from there ${own} ${P(x.piece)} bears down on ${x.square}, beside ${other} king.`,
         `${Sub} is on its way to ${x.to}, where ${own} ${P(x.piece)} eyes ${x.square} next to ${other} king.`,
       ], stemKeyOf(key));
+    case 'route':
+      return x.target
+        ? rotateStem([
+          `${Sub} is on its way to ${x.to}: from there ${own} ${P(x.piece)} hits ${other} ${P(x.target.piece)} on ${x.target.square}.`,
+          `${Sub} heads for ${x.to}, where ${own} ${P(x.piece)} goes after ${other} ${P(x.target.piece)} on ${x.target.square}.`,
+        ], stemKeyOf(key))
+        : `${Sub} is on its way to ${x.to}, a central square where no ${other === 'your' ? 'pawn of yours' : 'pawn of theirs'} can ever kick ${own} ${P(x.piece)} away.`;
     case 'lineUp': {
       // The pieces between are lit on the board; the sentence names them by
       // what they are, so it reads one square, not a list (human voice).
@@ -4067,7 +4080,9 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'pair-now': return `${t.name} takes the bishop pair now. Given a move, ${tryUnit(c.bishop, student)} steps back to ${c.retreat}, out of the knight's reach.`;
     case 'ending-level': return 'With the queens off, the engine has this ending about level.';
     case 'opening': return `${t.name} would be the ${c.name}.`;
-    case 'recapture-loses': return c.then
+    case 'recapture-loses': return c.mate
+      ? `If ${t.name} ${c.reply}, taking back with ${c.recapture} walks into ${c.punish.replace(/#$/, "")}, mate.`
+      : c.then
       ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}: ${c.then.recapture} runs into ${c.then.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} lets ${c.punish} take ${tryUnit(c.lost, student)}, because ${c.then.recapture} walks into ${c.then.punish}, a discovered check.`], stem)
       : c.discovered
       ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} walks into ${c.punish}: the check uncovers an attack on ${tryUnit(c.lost, student)}.`], stem)
@@ -6329,6 +6344,25 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const end = l.kind === 'unstoppable' ? `${Subj(foe).toLowerCase()} cannot stop the mate${l.mate ? ` (${dt(l.mate)})` : ''}, and the game is over` : l.mate ? `the mate (${dt(l.mate)}) can only be stopped by giving up the queen` : `the only answer is to give up the queen, and the game is over`;
       return `Once ${poss(l.owner)} ${PIECE_WORD[l.piece.piece]} from ${l.piece.square} reaches ${l.to} (${dt(l.move)}), ${end}.`;
     }
+    case 'count-take': {
+      // work-b29 purpose (AtNl #141/#256): the count is why the capture works.
+      // Said on the board after the capture: the capturer by its move, the
+      // others where they still stand.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const word = (n: number): string => (n === 1 ? 'one' : n === 2 ? 'two' : countWord(n));
+      const by = (us: ReadonlyArray<{ square: string; piece: string }>, side: 'w' | 'b'): string => andList(us.map((u) => `${poss(side)} ${u.piece === 'p' ? 'pawn' : PIECE_WORD[u.piece]} on ${u.square}`));
+      const unit = l.by.piece === 'p' ? 'pawn' : PIECE_WORD[l.by.piece];
+      const more = l.attackers.length ? ` with ${word(l.attackers.length)} more behind it, ${by(l.attackers, l.owner)},` : '';
+      return `${l.owner === 'b' ? '…' : ''}${l.move} works by the count: ${poss(l.owner)} ${unit} took on ${l.square}${more} against ${word(l.defenders.length)} ${l.defenders.length === 1 ? 'guard' : 'guards'}, ${by(l.defenders, foe)}. More attackers than defenders, so the last capture on ${l.square} is ${l.owner === student ? 'yours' : 'theirs'}.`;
+    }
+    case 'guard-off': {
+      // work-b29 purpose (AtNl #148/#153): take the guard first, then the target it held.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const dt = (c: 'w' | 'b', x: string): string => `${c === 'b' ? '…' : ''}${x}`;
+      const tgt = `${poss(foe)} ${l.target.piece === 'p' ? 'pawn' : PIECE_WORD[l.target.piece]} on ${l.target.square}`;
+      const after = l.retake ? `after ${dt(foe, l.retake)}, ` : '';
+      return `${l.event === 'next' ? 'Next, ' : ''}${dt(l.owner, l.take)} takes the ${PIECE_WORD[l.guard.piece]} on ${l.guard.square}, a guard of ${tgt}: ${after}${l.target.square} is hit ${l.attackers === 2 ? 'twice' : `${countWord(l.attackers)} times`} and guarded only ${l.defenders === 1 ? 'once' : l.defenders === 2 ? 'twice' : `${countWord(l.defenders)} times`}, so ${dt(l.owner, l.next)} wins it next.`;
+    }
     case 'decoy': {
       // work-b29 (OMpu #132/#310/#312): the unit is a decoy — taking it pulls a guard off the king's squares.
       const foe = l.owner === 'w' ? 'b' : 'w';
@@ -6939,6 +6973,35 @@ export function renderShieldAim(x: import('./shieldAim').ShieldAim, student: 'w'
   const other = x.attacker === student ? 'their' : 'your';
   const n = (p: string): string => PIECE_NAMES[p as keyof typeof PIECE_NAMES] ?? 'piece';
   return `${own === 'your' ? 'Your' : 'Their'} ${n(x.direct.piece)} on ${x.direct.square} and ${n(x.behind.piece)} on ${x.behind.square} are both aimed at the pawn on ${x.pawn} in front of ${other} king: the ${n(x.behind.piece)} through ${own} piece on ${x.behind.through}, so once that piece moves the pawn is hit twice.`;
+}
+
+/** THE GUARD THAT ONLY WORKS ON PAPER (`paperGuard`), from the student's seat. */
+export function renderPaperGuard(x: import('./paperGuard').PaperGuard, student: 'w' | 'b'): string {
+  const N: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+  const mine = x.mover === student;
+  const d = (side: 'w' | 'b', s: string): string => (side === 'b' ? `…${s}` : s);
+  const them = x.mover === 'w' ? 'b' : 'w';
+  return `${mine ? 'Your' : 'Their'} ${d(x.mover, x.san)} guards ${x.unit} only on paper: after ${d(them, x.capture)}, taking back with ${d(x.mover, x.retake)} drops ${mine ? 'your' : 'their'} ${N[x.lossPiece]} on ${x.loss} to ${d(them, x.punish)}.`;
+}
+
+/** THE PINNED PIECE THAT CANNOT TAKE (`pinnedCannotTake`), from the student's seat. */
+export function renderPinnedCannotTake(x: import('./pinnedCannotTake').PinnedCannotTake, student: 'w' | 'b'): string {
+  const N: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+  const mine = x.mover === student;
+  const own = mine ? 'your' : 'their'; const other = mine ? 'their' : 'your';
+  const pin = `${own} ${N[x.pinnerPiece]} on ${x.pinner} pins it to ${other} king on ${x.king}`;
+  return x.capture
+    ? `After ${x.san}, ${other} ${N[x.pinnedPiece]} on ${x.pinned} cannot take back on ${x.to}: ${pin}.`
+    : `${x.san} is safe on ${x.to}: ${other} ${N[x.pinnedPiece]} on ${x.pinned} cannot take it, because ${pin}.`;
+}
+
+/** THE PAWN PUSH THE MOVE STOPS (`replyPushStopped`), from the student's seat. */
+export function renderReplyPushStopped(x: import('./replyPushStopped').ReplyPushStopped, student: 'w' | 'b'): string {
+  const mine = x.mover === student;
+  const theirDots = x.mover === 'w' ? '…' : '';
+  const myDots = x.mover === 'b' ? '…' : '';
+  const lost = x.gain >= 3 ? 'a piece' : x.gain === 1 ? 'a pawn' : `${x.gain} pawns`;
+  return `${mine ? 'Your' : 'Their'} ${myDots}${x.san} is there to stop ${theirDots}${x.push}: after it, ${theirDots}${x.push} just loses ${lost}.`;
 }
 
 /** THE GUARD THE MOVE TAKES AWAY (`kingAloneGuard`), from the student's seat. */
