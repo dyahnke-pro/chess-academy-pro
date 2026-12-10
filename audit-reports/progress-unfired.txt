@@ -3,3 +3,4 @@
 01:24 PAUSED by coordinator: 4 rows checked / 2 fired / 0 said; held: already-said + not-his-idea (1671V8LrEwk#65 squareReads)
 03:09 gate check: both built rows pass the shape table (isHisIdea true); live 'not-his-idea' is selectedByDanya (lesson fitted selector), not the shape gate. Review: #65 held already-said, #11 never reaches the walk. 63-row sample restarted.
 03:29 sample running: 19 rows checked
+03:55 sample (with full review dump) 21 rows; r3 done
