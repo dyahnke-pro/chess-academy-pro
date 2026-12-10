@@ -2717,5 +2717,60 @@
   "computer": "picturePlan",
   "claim": "On d2 the knight guards your knight on f3, which …Bxf3 takes after h3.",
   "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#213",
+  "round": "r6",
+  "idea": "The main line here is f6, exf6, Bxf6, which he calls a very interesting position.",
+  "fen": "r2q1rk1/ppp1b1pp/1nn1pp2/4Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+  "san": "exf6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "exf6 is the engine's own choice here, and you stay a little better.",
+  "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#214",
+  "round": "r6",
+  "idea": "White is slightly better after that, with very good piece coordination, but Black has active play.",
+  "fen": "r2q1rk1/ppp1b1pp/1nn1pp2/4Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+  "san": "exf6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "exf6 is the engine's own choice here, and you stay a little better.",
+  "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#236",
+  "round": "r6",
+  "idea": "Qc1 defends against the knight on c2 and also covers e3.",
+  "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+  "san": "Qc1",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After Qe1 …Nc2 Qc1, the queen is on c1, where it hits their queen on g5 and their knight on c2.",
+  "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#245",
+  "round": "r6",
+  "idea": "Bg6 is the idea he worries about, since the e5 pawn is very weak.",
+  "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/2P5/2N2R2/PPn1B1PP/R2Q2K1 w - - 6 19",
+  "san": "Rxf5",
+  "student": "w",
+  "computer": "frozenTarget",
+  "claim": "Your pawn on e5 cannot be held.",
+  "video": "Nd2NeAbF3k8"
+ },
+ {
+  "id": "Nd2NeAbF3k8#247",
+  "round": "r6",
+  "idea": "The idea of Nc2 and the knight on e3 was not addressed at first.",
+  "fen": "r4rk1/1p3ppp/1p1Pp1b1/p3P1q1/1nP5/2N2R2/PP2B1PP/R2Q2K1 w - - 6 19",
+  "san": "d7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After Qd4 …Nc2, the knight is on c2, where it hits your queen on d4 and your rook on a1 and eyes e3",
+  "video": "Nd2NeAbF3k8"
  }
 ]
