@@ -1,1 +1,1 @@
-02:33 CT partA: 26ZX#145 now said in Review with the hole; rechecking 475Q#61, 2Mys#61, 8O4#147/#106
+02:39 CT partA: 475Q#61 computed whole (F) but the Review walk returns nothing on that board (no line at all, any computer) — walk/probe issue, not the gate; 2Mys#61 + r2 recheck running
