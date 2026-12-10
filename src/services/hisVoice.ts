@@ -56,7 +56,7 @@
 // default. What the student ASKED (a chat question, a tapped read) is answered
 // in full and does not read it (David 22:50); the Openings tab keeps its own
 // narration (22:52) and never reaches these doors.
-import { isHisIdea } from './danyaIdeas';
+import { isHisIdeaText } from './danyaIdeas';
 
 /** The composed thought, handed on as one line (Review's `moveThoughtFacts`
  *  facet), was gated fact by fact before it was composed. */
@@ -64,5 +64,10 @@ const ALREADY_GATED = new Set<string>(['moveThoughtFacts']);
 
 /** Is this one of his ideas, and so spoken? */
 export function inHisVoice(f: { computer: string; text: string }): boolean {
-  return ALREADY_GATED.has(f.computer) || isHisIdea(f.computer, f.text);
+  // HIS IDEA IS ITS CLAIM SHAPE, WHICHEVER COMPUTER VOICES IT: two computers
+  // can word one idea (readTrade and tradeJudgement both say "trades pieces
+  // while you're ahead"); the say-once keeps one of them, and the gate must
+  // not then hold the survivor for not being the computer the row named
+  // (OE2pJpVVzYw#72, b3).
+  return ALREADY_GATED.has(f.computer) || isHisIdeaText(f.text);
 }

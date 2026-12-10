@@ -12,3 +12,4 @@
 04:43 deb802a6 re-run r7+r6 35 rows: KEPT 17, fired-not-in-review 11, already-said 4, same-idea 2, not-fired 1
 04:49 game-long facet say-once memories windowed (a823e1f1, f4be8dcd); sample re-running
 05:01 facet-layer drops now emit named held rows (033c0b53); sample re-running
+05:35 033c0b53 re-run r7+r6 35: KEPT 18, fired-not-in-review 10 (6 on analysis boards Review never walks; 4 game moves), already-said 4, same-idea 2, not-fired 1. OE2p#72: the idea voiced by readTrade was held not-his-idea because the table keys it under tradeJudgement; the gate now matches the claim shape whichever computer voices it
