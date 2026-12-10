@@ -108,6 +108,9 @@ export function harmlessAttack(fenBefore: string, san: string): HarmlessAttack |
       if (legalSeeGainFor(after.fen(), r.to as Square, mover) > 0) continue;
       const loose = after.moves({ verbose: true }).some((q) => !!q.captured && legalSeeGainFor(after.fen(), q.to as Square, mover) > 0);
       if (loose) continue;
+      // The attacker to move after the step: a mate in one means the move
+      // threatened more than the piece (25w #157, Rg7 with Qh7# behind it).
+      if (after.moves().some((q) => q.endsWith('#'))) continue;
       steps.push(r.san);
     }
     if (steps.length === 0) continue;
