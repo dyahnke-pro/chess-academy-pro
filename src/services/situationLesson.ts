@@ -177,7 +177,7 @@ export type SituationLesson =
   /** Queens on, move ≤ 15: the side to move has two or more pawn breaks (a c–f pawn push that meets an enemy
    *  pawn) on different files (begins), or the move played one break while another was there (kept): keep the
    *  choice of break open and pick it by their setup (QVw8 #13/#123/#249/#250). */
-  | { id: 'break-choice'; event: 'begins' | 'stands' | 'kept'; owner: Color; breaks: string[]; played: string | null }
+  | { id: 'break-choice'; event: 'begins' | 'stands' | 'kept'; owner: Color; breaks: string[]; played: string | null; target?: Square | null }
   /** Move ≤ 12, queens on: a side with its king still home has pushed an a- or b-pawn into the other half with a
    *  minor still at home: queenside pawn moves backfire without a strong reason (OMpu #239). */
   | { id: 'flank-pawns-early'; event: 'broken' | 'stands'; owner: Color; pawn: Square; king: Square; home: PieceAt[] }
@@ -1508,18 +1508,18 @@ function attackOrderLesson(fenBefore: string, san: string, c: Chess): SituationL
 
 /** Pawn breaks for the side to move on `c`: a quiet push of a c–f pawn after
  *  which it hits an enemy pawn or stands where one hits it, one per file. */
-function pawnBreaks(c: Chess): Array<{ san: string; file: string }> {
+function pawnBreaks(c: Chess): Array<{ san: string; file: string; hits: Square[] }> {
   const side = c.turn(); const foe = other(side);
-  const out: Array<{ san: string; file: string }> = [];
+  const out: Array<{ san: string; file: string; hits: Square[] }> = [];
   for (const x of c.moves({ verbose: true })) {
     if (x.piece !== 'p' || x.captured || !'cdef'.includes(x.from[0]) || out.some((o) => o.file === x.from[0])) continue;
     const dir = side === 'w' ? 1 : -1;
     // Pawns hit each other both ways: an enemy pawn diagonally in front of the pushed one.
-    const contact = [-1, 1].some((df) => {
-      const t = squareOf(fileOf(x.to) + df, rankOf(x.to) + dir); const q = t ? c.get(t) : undefined;
+    const hits = [-1, 1].map((df) => squareOf(fileOf(x.to) + df, rankOf(x.to) + dir)).filter((t): t is Square => {
+      const q = t ? c.get(t) : undefined;
       return !!q && q.type === 'p' && q.color === foe;
     });
-    if (contact) out.push({ san: x.san, file: x.from[0] });
+    if (hits.length) out.push({ san: x.san, file: x.from[0], hits });
   }
   return out;
 }
@@ -1544,7 +1544,12 @@ function breakChoiceLesson(fenBefore: string, san: string, c: Chess): SituationL
   if (!m) return null;
   const played = mine.find((b) => b.san === m.san);
   if (played && mine.some((b) => b.file !== played.file)) {
-    return { id: 'break-choice', event: 'kept', owner: mover, breaks: mine.filter((b) => b !== played).map((b) => b.san), played: played.san };
+    const rest = mine.filter((b) => b !== played);
+    // THE PAWN EVERY BREAK STRIKES AT: when the breaks share a target, the
+    // plan is to bring them one after the other at that pawn (Danya gold r4,
+    // 3nyx #324: …c6, then …e6, both at d5).
+    const target = played.hits.find((h) => rest.length > 0 && rest.every((b) => b.hits.includes(h))) ?? null;
+    return { id: 'break-choice', event: 'kept', owner: mover, breaks: rest.map((b) => b.san), played: played.san, target };
   }
   if (hasPawnContact(c)) return null;
   const theirs = pawnBreaks(c);

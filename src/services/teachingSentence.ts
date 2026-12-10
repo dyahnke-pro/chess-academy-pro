@@ -6120,6 +6120,14 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
     case 'knights-first': {
       // OE2p #146: knights before bishops is the classical order.
       const pc = `${poss(l.owner)} ${PIECE_WORD[l.piece.piece]} on ${l.piece.square}`;
+      if (l.event === 'kept' && l.target) {
+        const foe = l.owner === 'w' ? 'b' : 'w';
+        const both = l.breaks.length === 1 ? 'both' : 'all';
+        return rotateStem([
+          `${l.played} is one pawn break; ${andList([...l.breaks])} ${l.breaks.length === 1 ? 'is' : 'are'} the other, and ${both} strike at ${poss(foe)} pawn on ${l.target}. The plan is to bring them in turn, adding pressure on that pawn, choosing the order by what the other side has set up.`,
+          `${l.played} hits ${poss(foe)} pawn on ${l.target}, and ${andList([...l.breaks])} can hit it again later: ${both} the breaks aim at the same pawn, so the pressure on it can keep growing. Stay flexible about the order.`,
+        ], k);
+      }
       if (l.event === 'kept') {
         return rotateStem([
           `${pc[0].toUpperCase()}${pc.slice(1)} comes out before the bishops: knights before bishops is the classical order, because a knight's best square is clear early and a bishop's often is not.`,
