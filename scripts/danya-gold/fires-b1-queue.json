@@ -741,5 +741,50 @@
   "computer": "moveIntent",
   "claim": "it rules out your bishop taking their knight on h7, with check",
   "note": "Board-none queue (why-not-move): read on its pair 2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19 / Nxg5."
+ },
+ {
+  "video": "QJ3YfBMrVls",
+  "id": "QJ3YfBMrVls#78",
+  "idea": "Black keeps pushing pawns out and does not seem concerned about his position.",
+  "fen": "rn2kbnr/pp2qpp1/2p4p/4p3/2B1P3/2N2Q2/PPP2PPP/R1B2RK1 w kq - 0 9",
+  "san": "a4",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "their knight on b8, knight on g8 and bishop on f8 still sit on the back rank",
+  "note": "Board-none queue (evaluation): read on its pair rn2kbnr/pp2qpp1/2p4p/4p3/2B1P3/2N2Q2/PPP2PPP/R1B2RK1 w kq - 0 9 / a4."
+ },
+ {
+  "video": "QJ3YfBMrVls",
+  "id": "QJ3YfBMrVls#101",
+  "idea": "The d5 pawn is well defended, he says.",
+  "fen": "r1bqk2r/pp2bppp/2n2n2/2pp4/8/P1N2N2/BPPP1PPP/R1BQ1RK1 b kq - 5 8",
+  "san": "d4",
+  "student": "w",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "board-doubt",
+  "why": "off-board: on its only pair (r1bqk2r/pp2bppp/2n2n2/2pp4/8/P1N2N2/BPPP1PPP/R1BQ1RK1 b) the move is …d4, which moves the d5 pawn away; the defence of d5 belongs to the board before it"
+ },
+ {
+  "video": "QJ3YfBMrVls",
+  "id": "QJ3YfBMrVls#106",
+  "idea": "The streamer, playing Black, is sacrificing a knight here and will not let White get away with it.",
+  "fen": "r2q1rk1/pp2bppp/2n2n2/2pp3b/6P1/P1NP1N1P/BPP2P2/R1BQ1RK1 b - - 0 11",
+  "san": "Bxg4",
+  "student": "w",
+  "computer": "playedEarly",
+  "claim": "Bxg4 is the right idea in the wrong order: first Nxg4, then Bxg4",
+  "note": "Board-none queue (plan): read on its pair r2q1rk1/pp2bppp/2n2n2/2pp3b/6P1/P1NP1N1P/BPP2P2/R1BQ1RK1 b - - 0 11 / Bxg4."
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#53",
+  "idea": "Black must seize the opportunity before White consolidates.",
+  "fen": "r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P4PPP/R2QK2R w KQ - 0 12",
+  "san": "Ke2",
+  "student": "b",
+  "computer": "boardJudgements",
+  "claim": "Ke2 gives up castling for good: their king on e2 will be weak in the centre",
+  "note": "Board-none queue (plan): read on its pair r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P4PPP/R2QK2R w KQ - 0 12 / Ke2."
  }
 ]
