@@ -33,6 +33,7 @@ import { verdictWithReasons, reasonClauses, type ReasonKind } from './verdictWit
 import type { InitiativeLine } from './initiativeRead';
 import { hasRook } from '../utils/hasRook';
 import { Chess } from 'chess.js';
+import { noPawnCanChallenge } from './outpost';
 import { checkAnswers } from './checkAnswers';
 import { MATERIAL_VALUE } from './pieceValues';
 import { actsFromItsSquare, exchangeEnd } from './material';
@@ -53,7 +54,7 @@ import { deepFact, theirTarget, binding, moveHit } from './threeFacts';
 import { pieceRoute } from './pieceRoute';
 import type { PhraseMemory } from '../utils/phraseMemory';
 import { createStoryStore, storyLedger, type SaidSet, type StoryStore } from './gameStory';
-import { withArticle } from '../utils/andList';
+import { withArticle, andList } from '../utils/andList';
 import { afterCaptureSan } from '../utils/captureWords';
 import { fileClaim, type IdeaKind } from './ideaKind';
 import { renderAspectThreat, renderStanding, renderSwing } from './teachingSentence';
@@ -552,7 +553,12 @@ export function moveAspects(input: {
   const ownShieldLoss = shieldLoss(fenBefore, fenAfter, moverWB);
   // A pawn never moves back, so the cover it leaves is loosened for the rest
   // of the game (S-LONG-HORIZON, round 4).
-  if (ownShieldLoss > 0) aspects.push({ kind: 'aspect-own-king-cover', text: `loosening ${ownPoss} own king's cover`, verb: `loosens ${ownPoss} own king's cover`, horizon: ', and a pawn never moves back', idea: 'king-safety', squares: [], weight: 58 });
+  // The holes it leaves: squares by the king the pawn guarded (or would have
+  // guarded on its way) that no pawn of the mover can ever guard again
+  // (26ZX #145, …g5: "too many kingside weaknesses").
+  const holes = ownShieldLoss > 0 && mv.piece === 'p' ? kingHolesOfPush(fenAfter, mv.from, mv.to, moverWB) : [];
+  const holeBit = holes.length ? `, leaving ${andList(holes)} with no pawn to guard ${holes.length === 1 ? 'it' : 'them'}` : '';
+  if (ownShieldLoss > 0) aspects.push({ kind: 'aspect-own-king-cover', text: `loosening ${ownPoss} own king's cover${holeBit}`, verb: `loosens ${ownPoss} own king's cover${holeBit}`, horizon: ', and a pawn never moves back', idea: 'king-safety', squares: holes, weight: 58 });
   return { mate: false, aspects, threat };
 }
 
@@ -757,3 +763,29 @@ export function forkLessonVoice(v: LessonVoice): LessonVoice {
  *  much of the line that follows (the taught line, the game's own moves). */
 export const BRIEFING_LINE_PLIES = 12;
 
+
+/** The squares a pawn push leaves near its own king that no pawn of its side
+ *  can ever guard again: the adjacent-file squares the pawn guarded from its
+ *  old square or would have guarded on its way, within two files and three
+ *  ranks of the king (`outpost.noPawnCanChallenge` from the other side). */
+export function kingHolesOfPush(fenAfter: string, from: string, to: string, mover: 'w' | 'b'): string[] {
+  let c: Chess;
+  try { c = new Chess(fenAfter); } catch { return []; }
+  const king = c.board().flat().find((x) => x?.type === 'k' && x.color === mover)?.square;
+  if (!king) return [];
+  const dir = mover === 'w' ? 1 : -1;
+  const f0 = from.charCodeAt(0); const r0 = Number(from[1]); const r1 = Number(to[1]);
+  const out: string[] = [];
+  for (let r = r0 + dir; dir > 0 ? r <= r1 : r >= r1; r += dir) {
+    for (const df of [-1, 1]) {
+      const f = f0 + df;
+      if (f < 97 || f > 104) continue;
+      const sq = `${String.fromCharCode(f)}${r}`;
+      if (Math.abs(f - king.charCodeAt(0)) > 2 || Math.abs(r - Number(king[1])) > 3) continue;
+      const occ = c.get(sq as Parameters<Chess['get']>[0]);
+      if (occ && occ.color === mover && occ.type === 'p') continue;
+      if (noPawnCanChallenge(c, sq, mover === 'w' ? 'b' : 'w')) out.push(sq);
+    }
+  }
+  return out;
+}

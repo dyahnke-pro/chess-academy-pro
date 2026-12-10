@@ -733,7 +733,12 @@ export function stopReason(fenAfter: string, stoppedUci: string, mover: 'w' | 'b
     const pc = by ? c.get(by) : null;
     return pc ? `your ${PIECE_NAME[pc.type]} on ${by} covers ${to}` : null;
   }
-  if (!m || m.captured || c.inCheck()) return null;
+  if (!m || c.inCheck()) return null;
+  // A STOPPED CAPTURE THAT NOW LOSES A PIECE (475Q #61, Qg3 against …exd4:
+  // "Nxd6+ wins the bishop"): after it, a capture of the mover's wins a piece
+  // by the count, where on the board the move left (they to move, passing)
+  // the same capture won nothing — the move is what set it up.
+  if (m.captured) return refutedCapture(fenAfter, c, mover);
   if (legalSeeGainFor(c.fen(), m.to, mover) <= 0) return null;
   const mine = c.attackers(m.to, mover).length;
   const theirs = c.attackers(m.to, opp).length;
@@ -744,6 +749,24 @@ export function stopReason(fenAfter: string, stoppedUci: string, mover: 'w' | 'b
     return `the pawn would just be lost on ${m.to}`;
   }
   return `the ${PIECE_NAME[m.piece]} would just be taken on ${m.to}`;
+}
+
+/** The mover's capture that wins a piece after the opponent's capture on
+ *  `after` (a board where the mover is to move), which did not win on the
+ *  board before that capture with the opponent passing: "then Nxd6+ wins the
+ *  bishop on d6". */
+function refutedCapture(fenAfter: string, after: Chess, mover: 'w' | 'b'): string | null {
+  const pass = flipSideToMove(fenAfter);
+  let best: { san: string; to: string; piece: string; gain: number } | null = null;
+  for (const x of after.moves({ verbose: true })) {
+    if (!x.captured || x.captured === 'p' || x.captured === 'k') continue;
+    const gain = legalSeeGainFor(after.fen(), x.to as Square, mover);
+    if (gain < 2) continue;
+    if (pass && legalSeeGainFor(pass, x.to as Square, mover) > 0) continue;
+    const score = gain + (/[+#]/.test(x.san) ? 0.5 : 0) - (MATERIAL_VALUE[x.piece] ?? 0) / 100;
+    if (!best || score > best.gain) best = { san: x.san, to: x.to, piece: PIECE_NAME[x.captured], gain: score };
+  }
+  return best ? `then ${best.san} wins the ${best.piece} on ${best.to}` : null;
 }
 
 interface PreparedPoint {

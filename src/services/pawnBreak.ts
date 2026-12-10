@@ -147,6 +147,8 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
   let choice = false;
   let line: string[];
   let struck: string;
+  /** The break pawn's own capture of the pawn it strikes, on its next move (no pawn of theirs can take it). */
+  let takesNext: string | null = null;
   // THE TRADE IS READ WHEN IT IS OVER (task 172: "b4 … if they take, it
   // half-opens the b-file" with the a-pawn taking back on b4 — it is the
   // a-file that opens). The board after the first capture lasts one move; what
@@ -177,6 +179,23 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
       traded = after;
       line = [mv.san];
       struck = hit;
+      // WHAT IT OPENS WHEN IT TAKES NEXT (0ipL #161, …b5 against c4: "the
+      // point is to open the queenside" for the pieces): the break pawn
+      // takes the pawn it strikes on its next move, read when that exchange
+      // is over — the files its own pawn leaves for the rooks.
+      try {
+        const parts = after.fen().split(' '); parts[1] = me; parts[3] = '-';
+        const pass = new Chess(parts.join(' '));
+        const x = pass.moves({ verbose: true }).find((m) => m.from === mv.to && m.to === hit);
+        // only where the strike is already a break (the chain's base): the
+        // file is what it is for, not a new reason to call a push a break
+        if (x && isChainBase(before, hit, them)) {
+          const took = new Chess(pass.fen()); took.move(x.san);
+          first = took;
+          traded = settled(pass.fen(), x.san, took);
+          takesNext = x.san;
+        }
+      } catch { /* the board as it stands */ }
     } else {
       const took = new Chess(after.fen());
       took.move(take.san);
@@ -186,7 +205,7 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
       struck = take.from;
     }
   }
-  const tradeBoard = line.length === 2 || mv.captured === 'p';
+  const tradeBoard = line.length === 2 || mv.captured === 'p' || takesNext !== null;
   // WHAT IT STRIKES, on the board as it stood.
   const base = isChainBase(before, struck as Square, them);
   const centre = CENTRE.has(struck);
@@ -304,7 +323,9 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
     ? `${strike}${what ? ` If ${whose === 'your' ? 'they take' : 'you take'}, it ${what}.` : ''}`
     : mv.captured === 'p'
       ? `${lead} is a pawn break${took}${what ? `, and it ${what}` : ''}.`
-      : `${strike}${what ? ` It also ${what}.` : ''}`}${cover}${answer}`;
+      : takesNext
+        ? `${strike}${what ? ` Taking on ${struck} next, it ${what}: the pieces join the attack, not just the pawns.` : ''}`
+        : `${strike}${what ? ` It also ${what}.` : ''}`}${cover}${answer}`;
   return {
     text: openSentence(text),
     squares: [...new Set([mv.from, mv.to, struck, ...opens.flatMap((o) => o.squares)])],
