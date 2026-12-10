@@ -2485,5 +2485,60 @@
   "claim": "(not built)",
   "status": "excluded",
   "why": "False on the board, engine-checked (depth 14 per queen move) on 1r4k1/p4ppp/2q1p3/3pP3/P1p4n/R3b1NP/2Q1RP1K/1r6 after Rexe3 …R1b2: when the queen moves, …Rxf2+ is a check, not mate — mate comes only in 6–7 moves after Qxc4/Qb1, and after Qd2 (-966), Qe2 (-725) or Qxb2 (-770) there is no mate; so 'literally checkmate' is false."
+ },
+ {
+  "video": "1671V8LrEwk",
+  "id": "1671V8LrEwk#65",
+  "idea": "Last safety step: make luft for the king",
+  "fen": "4r1k1/p4ppp/1pp5/n2p4/P7/2q4P/5PP1/1Q2NBK1 w - - 1 25",
+  "san": "Nf3",
+  "student": "w",
+  "computer": "squareReads",
+  "claim": "Their king has no flight square off the back rank, so the last safety step is luft.",
+  "note": "Board-none queue (king-safety): read on its pair 4r1k1/p4ppp/1pp5/n2p4/P7/2q4P/5PP1/1Q2NBK1 w - - 1 25 / Nf3."
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#8",
+  "idea": "Bb5 was not a square White wanted anyway",
+  "fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
+  "san": "a6",
+  "student": "w",
+  "computer": "findProphylaxis",
+  "claim": "It also takes b5 away. Bb5 would pin their knight on c6.",
+  "note": "Board-none queue (decision-weight): read on its pair r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6 / a6."
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#9",
+  "idea": "With ...Bg4 stopped, White can develop actively with Bc4",
+  "fen": "r1b1kb1r/1pp1pppp/p1nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R w KQkq - 0 7",
+  "san": "Bc4",
+  "student": "w",
+  "computer": "computeMoveFundamentals",
+  "claim": "It also develops into the game, fighting for the center on d5",
+  "note": "Board-none queue (move-purpose): read on its pair r1b1kb1r/1pp1pppp/p1nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R w KQkq - 0 7 / Bc4."
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#11",
+  "idea": "White simply castles next",
+  "fen": "r1b1kb1r/1pp2ppp/p1nqpn2/8/2BP4/2N2N1P/PPP2PP1/R1BQK2R w KQkq - 0 8",
+  "san": "O-O",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Castling is the natural move here: O-O gets your king safe.",
+  "note": "Board-none queue (king-safety): read on its pair r1b1kb1r/1pp2ppp/p1nqpn2/8/2BP4/2N2N1P/PPP2PP1/R1BQK2R w KQkq - 0 8 / O-O."
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#133",
+  "idea": "Endgame: turn on the vacuum cleaner, pick up the weak pawns",
+  "fen": "2r3k1/4p3/1p3bpp/3R1P2/1r6/1PP2P1P/1K6/4R3 w - - 1 28",
+  "san": "Rxe7",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Your rook on e7 sits on the seventh rank, the ideal place for a rook in an endgame: the king on g8 is cut off on its back rank.",
+  "note": "Board-none queue (endgame-technique): read on its pair 2r3k1/4p3/1p3bpp/3R1P2/1r6/1PP2P1P/1K6/4R3 w - - 1 28 / Rxe7."
  }
 ]
