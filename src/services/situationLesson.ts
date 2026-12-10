@@ -46,7 +46,9 @@ export type SituationLesson =
   /** A small, clean lead (one or two pawns, nothing else unequal): keep it simple. */
   | { id: 'pawn-up-simple'; leader: Color; pawns: number; ownPawns: number; theirPawns: number; undeveloped: PieceAt[] }
   /** A lead of a piece or more: convert by trading or by attack; the trailing side's pieces to trade off. */
-  | { id: 'far-ahead-convert'; leader: Color; lead: string; theirPieces: PieceAt[]; extraPiece: boolean; ending: boolean }
+  | { id: 'far-ahead-convert'; leader: Color; lead: string; theirPieces: PieceAt[]; extraPiece: boolean }
+  /** Far ahead with the queens off: the ending is won on paper, and converting it is its own skill (Danya gold r4, AtNl #231/#233). */
+  | { id: 'won-ending'; leader: Color; lead: string }
   /** A lead of four points or more: giving a pawn back for something is fine; getting material back is the trailer's goal. */
   | { id: 'far-ahead-give-back'; leader: Color; lead: string; pawnsAttacked: Square[]; extraPiece: boolean }
   /** The side that moved threatens mate: it comes first, other threats need judgment. */
@@ -388,8 +390,8 @@ function materialLessons(fenBefore: string, san: string, c: Chess): SituationLes
       .sort((x, y) => MATERIAL_VALUE[y.piece] - MATERIAL_VALUE[x.piece]);
     // An ENDING (queens off): the win is on paper, and won endings are where wins
     // are thrown away (Danya gold r4, AtNl #231/#233).
-    const ending = a.q === 0 && b.q === 0;
-    if (theirPieces.length) out.push({ id: 'far-ahead-convert', leader, lead, theirPieces, extraPiece, ending });
+    if (theirPieces.length) out.push({ id: 'far-ahead-convert', leader, lead, theirPieces, extraPiece });
+    if (a.q === 0 && b.q === 0) out.push({ id: 'won-ending', leader, lead });
   }
   if (pts >= 4 || (pts >= 3 && pieceUp) || pieceForPawn) {
     const pawnsAttacked = pieces(c, leader).filter((p) => p.piece === 'p' && c.attackers(p.square, other(leader)).length > 0).map((p) => p.square);
@@ -2497,6 +2499,7 @@ export function lessonSquares(l: SituationLesson): Square[] {
   switch (l.id) {
     case 'pawn-up-simple': return l.undeveloped.map((p) => p.square);
     case 'far-ahead-convert': return l.theirPieces.map((p) => p.square);
+    case 'won-ending': return [];
     case 'far-ahead-give-back': return l.pawnsAttacked;
     case 'mate-threat-first': return [l.piece.square, ...l.mateOn, ...(l.backer ? [l.backer.square] : [])];
     case 'mate-in-two-threat': return [l.checker.square, l.checkOn, l.mater.square, l.mateOn];

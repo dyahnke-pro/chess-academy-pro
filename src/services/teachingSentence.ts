@@ -5658,18 +5658,18 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
           ' Trading is not the only way, though: an extra piece is one more attacker against their king. Traded down to that piece and pawns, it has the pawns for target practice.',
         ], k)
         : '';
-      // A won ENDING is won on paper only: converting it is a skill of its own,
-      // and the place many players let the win slip (Danya gold r4, AtNl #231/#233).
-      const slip = l.ending
-        ? rotateStem([
-          ` On paper the rest is easy, but a won ending still has to be won: many players do not know how to convert one, and the win slips away one careless move at a time.`,
-          ` The rest looks easy, yet converting a won ending is a skill of its own, and it is exactly where many players let the win slip: check every move before you play it.`,
-        ], k)
-        : '';
       return rotateStem([
-        `${subjAre(l.leader)} ${l.lead} up: convert by trading pieces or by attack. Every trade of ${pieces} brings the win closer and takes the risk out.${extra}${slip}`,
-        `${l.lead[0].toUpperCase()}${l.lead.slice(1)} ahead, ${poss(l.leader)} way to win is to convert by trading pieces or by attack, not by grabbing more: ${pieces} ${l.theirPieces.length === 1 ? 'is the piece' : 'are the pieces'} to trade off.${extra}${slip}`,
-        `With ${l.lead} more, ${poss(l.leader)} way to win is to convert by trading pieces or by attack. Trading ${pieces} is easier than taking new risks.${extra}${slip}`,
+        `${subjAre(l.leader)} ${l.lead} up: convert by trading pieces or by attack. Every trade of ${pieces} brings the win closer and takes the risk out.${extra}`,
+        `${l.lead[0].toUpperCase()}${l.lead.slice(1)} ahead, ${poss(l.leader)} way to win is to convert by trading pieces or by attack, not by grabbing more: ${pieces} ${l.theirPieces.length === 1 ? 'is the piece' : 'are the pieces'} to trade off.${extra}`,
+        `With ${l.lead} more, ${poss(l.leader)} way to win is to convert by trading pieces or by attack. Trading ${pieces} is easier than taking new risks.${extra}`,
+      ], k);
+    }
+    case 'won-ending': {
+      // Danya gold r4 (AtNl #231/#233): a won ending is won on paper only.
+      const ahead = l.leader === student;
+      return rotateStem([
+        `${subjAre(l.leader)} ${l.lead} up in an ending: on paper the rest is easy, but a won ending still has to be won. Many players do not know how to convert one, and the win slips away one careless move at a time${ahead ? ', so check every move before you play it' : ''}.`,
+        `${l.lead[0].toUpperCase()}${l.lead.slice(1)} ahead with the queens off, ${poss(l.leader)} ending looks easy, yet converting a won ending is a skill of its own, and it is exactly where many players let the win slip.`,
       ], k);
     }
     case 'far-ahead-give-back': {
