@@ -19,9 +19,9 @@
     "student": "w",
     "readFen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
     "san": "a3",
-    "computer": "situationLesson",
-    "claim": "it stops …b4, which would hit your knight on c3. That is its whole job",
-    "note": "Re-boarded (danya-work-reboarded): 10.a3 (ply 19) stops ...b4 hitting the c3 knight; Stockfish d16 +0.51 (10.d5 +1.61 is best)"
+    "computer": "findProphylaxis",
+    "claim": "Your a3 takes b4 away. b4 would hit your knight on c3.",
+    "note": "Re-boarded (danya-work-reboarded): 10.a3 (ply 19) stops ...b4 hitting the c3 knight; Stockfish d16 +0.51 (10.d5 +1.61 is best); the situationLesson stop-push was folded into moveStops (c21f6e61); on this board findProphylaxis leads the one idea and is said in Review (moveStops held same-idea behind it)"
   },
   {
     "video": "QJ3YfBMrVls",

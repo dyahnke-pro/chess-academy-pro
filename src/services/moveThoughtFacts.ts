@@ -502,6 +502,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // TWO PIECES HANGING: SELL THE ONE YOU CANNOT SAVE (desperado), and A CHECK
   // THAT GOES NOWHERE.
   push(readBoardAll('desperadoMove', { words, bestUci: i.reads?.before[0]?.moves[0] ?? null, lines: i.reads?.before ?? [] }), 'desperado');
+  push(readBoardAll('takesFirstMove', { words, bestUci: i.reads?.before[0]?.moves[0] ?? null, lines: i.reads?.before ?? [] }), 'desperado');
   push(readBoardAll('emptyCheckMove', { words, costCp: i.costCp, replyUci: i.reads?.after[0]?.moves[0] ?? null }), 'emptyCheck');
 
   // THE TRADES (Danya speedruns, S4): the even trade offered while ahead, the
@@ -560,18 +561,14 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // chain closed, the retreat square an own pawn made earlier.
   push(readBoardAll('orderPrepared', { words, history: i.history }), 'moveOrder');
   // A GUARD TAKEN AWAY (danya b3r6): the pawn's step leaves an own piece looser.
-  push(readBoardAll('guardThin', { words }), 'studentMove');
+  push(readBoardAll('guardThin', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   // THE PLAN IN EVERY LINE (danya b3r6): the same follow-up after each of their top answers.
   if (i.reads) push(readBoardAll('planEveryLine', { words, after: i.reads.after }), 'planChoice');
   push(readBoardAll('rookPasserPath', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   push(readBoardAll('shieldAimRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   if (i.reads) push(readBoardAll('checkFirstRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', after: i.reads.after }), 'studentMove');
   push(readBoardAll('boxedPieceRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
-  push(readBoardAll('kingAloneGuardRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   if (i.reads) push(readBoardAll('replyPushStoppedRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', before: i.reads.before, passBefore: i.reads.passBefore ?? [] }), 'studentMove');
-  push(readBoardAll('pinnedCannotTakeRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
-  push(readBoardAll('paperGuardRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
-  push(readBoardAll('castleDeniedRead', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
 
   // THE OPENING'S STORY in the lesson (infrastructure item 2, 2026-11-12):
   // the fork ahead, the road chosen and its price, their setup, the coming
@@ -1387,6 +1384,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     if (i.reads && i.reads.before.length > 0) {
       push(readBoardAll('evalWords', { words, student, before: i.reads.before, after: i.reads.after, priorCostsCp: i.moverPriorCostsCp ?? null }), 'evalRead');
       // HIS PLAIN JUDGEMENTS (`engineJudgements`, Builder b19): their own computer.
+      push(readBoardAll('choiceWeights', { words, student, before: i.reads.before, after: i.reads.after }), 'evalRead');
       push(readBoardAll('engineJudgements', { words, student, before: i.reads.before, after: i.reads.after }), 'evalRead');
       push(readBoardAll('standingColour', { words, student, after: i.reads.after }), 'evalRead');
       // HIS RULES OF THUMB, TRIGGERED (`habitMoments`, Danya gold): material

@@ -15,6 +15,8 @@
 //     the same expected score ("any of these"), read for a move already played
 //     or for the move in front of the side to move.
 // Pure: chess.js only.
+import { countKingAttack } from './kingSafety';
+import type { EngineJudgement } from './engineJudgements';
 import { Chess, type Square } from 'chess.js';
 import { evalBand, type EvalBand } from './evalBand';
 import { expectedScore, seatCp } from './winChance';
@@ -127,28 +129,14 @@ export function standingColourOf(fenAfter: string, st: Standing): StandingColour
     const calm = !underFire(fenAfter, 'w') && !underFire(fenAfter, 'b');
     return calm ? { favours: null, tier: 'level', attack: false, calm, over: false } : null;
   }
-  const f = st.favours; const foe: Side = f === 'w' ? 'b' : 'w';
+  const f = st.favours;
   const tier = st.mate || abs >= COLOUR_CRUSHING ? 'crushing' : abs >= COLOUR_DRIVER ? 'driver' : abs >= COLOUR_PLEASANT ? 'pleasant' : 'edge';
-  const king = c.board().flat().find((u) => u?.type === 'k' && u.color === foe)?.square;
-  let attack = false;
-  if (king) {
-    const ring: string[] = [];
-    // the ring around the king and the two ranks in front of it (its cover)
-    const fwd = foe === 'w' ? 1 : -1;
-    for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 2; dr += 1) {
-      const fl = king.charCodeAt(0) - 97 + df; const rk = Number(king[1]) - 1 + dr * fwd;
-      if (fl >= 0 && fl < 8 && rk >= 0 && rk < 8) ring.push(`${String.fromCharCode(97 + fl)}${rk + 1}`);
-    }
-    const hitters = new Set<string>();
-    let queen = false;
-    // pieces, and pawns already in the other half, count as attackers
-    for (const sq of ring) for (const a of c.attackers(sq as Parameters<Chess['attackers']>[0], f)) {
-      const u = c.get(a); if (!u || u.type === 'k') continue;
-      if (u.type === 'p' && (f === 'w' ? Number(a[1]) < 5 : Number(a[1]) > 4)) continue;
-      hitters.add(a); if (u.type === 'q') queen = true;
-    }
-    attack = queen && hitters.size >= 2;
-  }
+  // The one king-attack count (`kingSafety.countKingAttack`, the ring and the
+  // king's cover): the queen and another unit bearing there — a pawn only once
+  // it is in the other half.
+  const ka = countKingAttack(c, f, { withCover: true });
+  const hitters = ka ? [...ka.attackers].filter((a) => c.get(a as Square)?.type !== 'p' || (f === 'w' ? Number(a[1]) >= 5 : Number(a[1]) <= 4)) : [];
+  const attack = hitters.length >= 2 && hitters.some((a) => c.get(a as Square)?.type === 'q');
   const calm = !underFire(fenAfter, f);
   if (tier === 'edge' && !calm) return null;
   return { favours: f, tier, attack, calm, over: st.mate || abs >= 600 };
@@ -165,6 +153,53 @@ export interface DecisionWeight {
   /** The side that chooses. */
   mover: Side;
 }
+
+interface ChoiceLine { evaluation: number; mate?: number | null; moves: readonly string[] }
+/** HOW MUCH THE CHOICE ON A BOARD MATTERS, off its MultiPV (moved here from
+ *  engineJudgements, the decision-weight computer's second read beside
+ *  `decisionWeightOf`): many good moves, defend, any move, both captures,
+ *  dicey (only one move holds), straightforward (only one wins), not
+ *  quietly. The side to move on `fen`, `lines` best first. */
+export function choiceWeightOf(fen: string, lines: readonly ChoiceLine[]): EngineJudgement | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const side = c.turn();
+  const seen = new Set<string>();
+  const ls = lines.filter((l) => l.moves[0] && !seen.has(l.moves[0]) && (seen.add(l.moves[0]), true));
+  if (ls.length < 4 || ls.some((l) => l.mate != null)) return null;
+  const cps = ls.map((l) => seatCp(l, side)).sort((a, b) => b - a);
+  const sans = (n: number): string[] => ls.slice(0, n).map((l) => {
+    try { const d = new Chess(fen); return d.move({ from: l.moves[0].slice(0, 2), to: l.moves[0].slice(2, 4), promotion: l.moves[0][4] }).san; } catch { return ''; }
+  }).filter(Boolean);
+  const best = cps[0];
+  const king = (() => { for (const row of c.board()) for (const x of row) if (x && x.type === 'k' && x.color === side) return x.square; return null; })();
+  const queen = (() => { for (const row of c.board()) for (const x of row) if (x && x.type === 'q' && x.color !== side) return x.square; return null; })();
+  const dist = (a: Square, b: Square): number => Math.max(Math.abs(a.charCodeAt(0) - b.charCodeAt(0)), Math.abs(+a[1] - +b[1]));
+  const near = cps.filter((x) => best - x <= 40).length;
+  if (king && queen && dist(king, queen) <= 3 && near >= 4 && cps[3] >= -100) return { kind: 'choice', verdict: 'defend', side, moves: sans(near) };
+  if (cps.length >= 5 && cps.every((x) => x >= 150) && best - cps[cps.length - 1] <= 250 && best < 500) {
+    const n = cps.length;
+    return { kind: 'choice', verdict: 'many-good', side, moves: sans(n) };
+  }
+  // both captures win: the two best moves are captures, both winning by three pawns or more and within 0.3 of
+  // each other, the third a pawn below them (Nd2 #139: "both recaptures are obviously winning")
+  {
+    const two = sans(2);
+    if (two.length === 2 && two.every((x) => x.includes('x')) && cps[1] >= 300 && best - cps[1] <= 30 && cps[2] <= best - 100) return { kind: 'choice', verdict: 'both-captures', side, moves: two };
+  }
+  // dicey: only one move keeps it close to level (the side a little worse or level, every other move a pawn worse)
+  if (best <= 20 && best >= -120 && cps[1] <= best - 100) return { kind: 'choice', verdict: 'dicey', side, moves: sans(1) };
+  // straightforward: the best move wins clearly and the rest do not
+  if (best >= 250 && cps[1] <= best - 200 && cps[1] < 150) return { kind: 'choice', verdict: 'straightforward', side, moves: sans(1) };
+  // not going quietly: the losing side's best three moves all strike (a check or a capture)
+  if (best <= -300) {
+    const top = sans(3);
+    if (top.length === 3 && top.every((x) => /[+x]/.test(x))) return { kind: 'choice', verdict: 'not-quietly', side, moves: top };
+  }
+  if (c.moveNumber() <= 15 && Math.abs(best) < 100 && cps.filter((x) => best - x <= 12).length >= 5) return { kind: 'choice', verdict: 'any-move', side, moves: sans(cps.filter((x) => best - x <= 12).length) };
+  return null;
+}
+
 
 /** Several moves inside one expected score (`SAME_CHOICE_ES`) of the best.
  *  `playedCp` is the played move's own value (mover POV) when it is not one of

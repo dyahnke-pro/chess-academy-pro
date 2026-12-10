@@ -23,10 +23,13 @@
 //    g-pawn alone, a bishop already aimed at it, and the queen behind the
 //    bishop (ready) or one quiet move from getting there (prepare)
 //    (OMpu #81, #83, QVw8 #177, QJ3Y #39).
-//  - stop-push: a pawn push whose whole job is to stop an enemy pawn's push
-//    that would hit one of the mover's pieces (QVw8 #167).
+//  (stop-push folded into moveStops 2026-12-09: their kick now met by a
+//    pawn is moveStops' own read.)
 //
 // Pure: chess.js and the reads it imports.
+import { findPins } from './pinGeometry';
+import { kingRing as sharedKingRing } from './kingSafety';
+import { guardChasedBy, guardTakenBy } from './guardRemoval';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { sideToMoveAs, checkThenMateAgainst } from './threatOut';
 import { legalSeeGainFor, asIfToMove } from './positionReadingService';
@@ -107,7 +110,6 @@ export type BoardIdeaLesson =
   | { id: 'gives-up-square'; event: 'played'; owner: Color; piece: IdeaPiece; square: Square; knight: Square; king: Square; shield: number }
   | { id: 'guard-first'; event: 'played' | 'available'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string; wins: number }
   /** A pawn push whose job is to stop an enemy pawn push that would hit the mover's piece. */
-  | { id: 'stop-push'; event: 'played'; owner: Color; pawn: Square; stops: string; enemy: Square; target: Square; threatened: IdeaPiece };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const FILES = 'abcdefgh';
@@ -365,37 +367,6 @@ function hPawnSacLesson(c: Chess): BoardIdeaLesson | null {
   return hPawnSacFor(c, c.turn()) ?? hPawnSacFor(c, other(c.turn()));
 }
 
-// ── stop-push ──
-
-function stopPushLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
-  let m: ReturnType<Chess['move']> | null;
-  try { m = new Chess(fenBefore).move(san); } catch { return null; }
-  if (!m || m.piece !== 'p' || m.captured || m.promotion) return null;
-  const owner = m.color; const foe = other(owner);
-  const to = m.to as Square;
-  // The moved pawn hits no enemy unit: its job is not an attack.
-  const hit = [fileOf(to) - 1, fileOf(to) + 1].map((f) => sqAt(f, rankOf(to) + fwd(owner))).filter((s): s is Square => !!s);
-  if (hit.some((s) => { const p = c.get(s); return !!p && p.color === foe; })) return null;
-  for (const target of hit) {
-    // An enemy pawn that could push onto `target` (one step, or two from home).
-    const one = sqAt(fileOf(target), rankOf(target) - fwd(foe));
-    const two = sqAt(fileOf(target), rankOf(target) - 2 * fwd(foe));
-    let enemy: Square | null = null;
-    const p1 = one ? c.get(one) : null;
-    if (one && p1 && p1.type === 'p' && p1.color === foe) enemy = one;
-    else if (one && !p1 && two) { const p2 = c.get(two); if (p2 && p2.type === 'p' && p2.color === foe && relRank(foe, two) === 1) enemy = two; }
-    if (!enemy) continue;
-    // Before the move, that push was not already covered by the owner's pawns, and from `target` it would hit a piece of the owner.
-    const before = new Chess(fenBefore);
-    if (before.attackers(target, owner).some((s) => before.get(s)?.type === 'p')) continue;
-    const victims = [fileOf(target) - 1, fileOf(target) + 1].map((f) => sqAt(f, rankOf(target) + fwd(foe))).filter((s): s is Square => !!s)
-      .flatMap((s) => { const p = c.get(s); return p && p.color === owner && p.type !== 'p' && p.type !== 'k' ? [{ square: s, piece: p.type }] : []; });
-    if (!victims.length) continue;
-    return { id: 'stop-push', event: 'played', owner, pawn: to, stops: `${foe === 'b' ? '…' : ''}${target}`, enemy, target, threatened: victims[0] };
-  }
-  return null;
-}
-
 // ── guard-first (the move order) ──
 
 /** On `x` (owner to move): the owner's capture `first` of an enemy piece that is the guard of a square where
@@ -447,11 +418,9 @@ function guardFirstLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLe
 
 /** The squares around `col`'s king (its own square excluded). */
 function kingRing(c: Chess, col: Color): Square[] {
+  // The one ring (`kingSafety.kingRing`).
   const k = kingAt(c, col);
-  if (!k) return [];
-  const out: Square[] = [];
-  for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) { const s = sqAt(fileOf(k) + df, rankOf(k) + dr); if (s && s !== k) out.push(s); }
-  return out;
+  return k ? sharedKingRing(k).filter((s) => s !== k) : [];
 }
 
 /** OMpu #90, OE2p #185: a pawn standing on its own bishop's diagonal toward the other king; its push opens
@@ -708,7 +677,6 @@ function castledTrickLesson(c: Chess): BoardIdeaLesson | null {
   return null;
 }
 
-const VAL: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 const MINOR_HOMES: Record<Color, Record<'n' | 'b', Square[]>> = { w: { n: ['b1', 'g1'], b: ['c1', 'f1'] }, b: { n: ['b8', 'g8'], b: ['c8', 'f8'] } };
 /** A knight's natural first square from each home (the move that put it in the way). */
 const KNIGHT_FIRST: Record<string, Square> = { b1: 'c3', g1: 'f3', b8: 'c6', g8: 'f6' };
@@ -832,59 +800,16 @@ function underpromoteMateLesson(fenBefore: string, san: string, c: Chess): Board
   return { id: 'underpromote-mate', event: 'played', owner: m.color, piece: m.promotion as PieceSymbol, square: m.to as Square, queenToo: !!qm && q.isCheckmate() };
 }
 
-function dislodgeGuardLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
-  const before = new Chess(fenBefore);
-  const m = before.move(san);
-  if (!m) return null;
-  const owner = m.color; const foe = other(owner);
-  const b0 = new Chess(fenBefore);
-  for (const y of pieces(b0, foe)) {
-    if (y.piece === 'k' || y.piece === 'p') continue;
-    const guards = b0.attackers(y.square, foe);
-    if (guards.length !== 1 || !b0.attackers(y.square, owner).length) continue;
-    if (legalSeeGainFor(fenBefore, y.square, owner) > 0) continue;            // not already winnable
-    const g = guards[0];
-    if (!c.attackers(g, owner).includes(m.to as Square)) continue;              // the move hits the guard
-    const replies = c.moves({ verbose: true });
-    if (!replies.length) continue;
-    let all = true; let take = '';
-    for (const r of replies) {
-      const d = new Chess(c.fen()); d.move(r.san);
-      const at = d.get(y.square);
-      if (!at || at.color !== foe || legalSeeGainFor(d.fen(), y.square, owner) < 2) { all = false; break; }
-      if (!take) { const t = d.moves({ verbose: true }).filter((x) => x.to === y.square).sort((a, z) => VAL[a.piece] - VAL[z.piece])[0]; if (t) take = t.san; }
-    }
-    if (!all || !take) continue;
-    const gp = b0.get(g)!;
-    return { id: 'dislodge-guard', event: 'played', owner, guard: { square: g, piece: gp.type }, target: { square: y.square, piece: y.piece }, take };
-  }
-  return null;
+function dislodgeGuardLesson(fenBefore: string, san: string, _c: Chess): BoardIdeaLesson | null {
+  // The read is guardRemoval's (`guardChasedBy`); the lesson words it.
+  const x = guardChasedBy(fenBefore, san);
+  return x ? { id: 'dislodge-guard', event: 'played', owner: x.owner, guard: x.guard, target: x.target, take: x.take } : null;
 }
 
 function removesDefenderLesson(fenBefore: string, san: string): BoardIdeaLesson | null {
-  const before = new Chess(fenBefore);
-  const m = before.move(san);
-  if (!m || !m.captured || m.captured === 'p') return null;
-  const owner = m.color; const foe = other(owner);
-  const b0 = new Chess(fenBefore);
-  for (const y of pieces(b0, foe)) {
-    if (y.piece === 'k' || y.square === m.to) continue;
-    if (!b0.attackers(y.square, foe).includes(m.to as Square)) continue;       // the captured unit guarded it
-    if (!b0.attackers(y.square, owner).length) continue;                       // and the mover already hits it
-    if (legalSeeGainFor(fenBefore, y.square, owner) > 0) continue;              // it was safe before
-    // the reply: their best recapture on the square (or none)
-    const after = new Chess(before.fen());
-    const recs = after.moves({ verbose: true }).filter((r) => r.to === m.to && r.captured);
-    let rec: string | null = null; let board = after;
-    if (recs.length) {
-      const r = recs.sort((x, z) => VAL[x.piece] - VAL[z.piece])[0];
-      const d = new Chess(after.fen()); d.move(r.san); rec = r.san; board = d;
-      if (board.attackers(y.square, foe).includes(r.to as Square)) continue;  // the recapturer takes over the guard
-    }
-    if (legalSeeGainFor(board.fen(), y.square, owner) <= 0) continue;
-    return { id: 'removes-defender', event: 'played', owner, guard: { square: m.to as Square, piece: m.captured }, target: { square: y.square, piece: y.piece }, recapture: rec };
-  }
-  return null;
+  // The read is guardRemoval's (`guardTakenBy`); the lesson words it.
+  const x = guardTakenBy(fenBefore, san);
+  return x ? { id: 'removes-defender', event: 'played', owner: x.owner, guard: x.guard, target: x.target, recapture: x.recapture } : null;
 }
 
 function givesUpSquareLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
@@ -938,18 +863,15 @@ function pastGuardLesson(boards: Array<{ fen: string; san: string; color: Color 
 }
 
 /** A bishop's arrival that pinned a piece (not a pawn) to the queen or king behind it on that line. */
-function pinFrom(c: Chess, bishop: Square, owner: Color): { pinned: IdeaPiece; behind: IdeaPiece } | null {
-  const foe = other(owner);
-  for (const [df, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
-    const hit: IdeaPiece[] = [];
-    for (let f = fileOf(bishop) + df, r = rankOf(bishop) + dr; f >= 0 && f <= 7 && r >= 0 && r <= 7; f += df, r += dr) {
-      const s = sqAt(f, r)!; const p = c.get(s);
-      if (!p) continue;
-      if (p.color !== foe) break;
-      hit.push({ square: s, piece: p.type });
-      if (hit.length === 2) break;
-    }
-    if (hit.length === 2 && hit[0].piece !== 'p' && hit[0].piece !== 'k' && (hit[1].piece === 'q' || hit[1].piece === 'k')) return { pinned: hit[0], behind: hit[1] };
+/** The bishop's pin of a piece (not a pawn) to the queen or king behind it:
+ *  the one pin reader, `pinGeometry.findPins` (it refuses a pin the front
+ *  piece can walk out of). */
+function pinFrom(c: Chess, bishop: Square, _owner: Color): { pinned: IdeaPiece; behind: IdeaPiece } | null {
+  for (const p of findPins(c, bishop)) {
+    const [, pinnedSq, behindSq] = p.involvedSquares as Square[];
+    const pinned = c.get(pinnedSq); const behind = c.get(behindSq);
+    if (!pinned || !behind || pinned.type === 'p' || pinned.type === 'k' || (behind.type !== 'q' && behind.type !== 'k')) continue;
+    return { pinned: { square: pinnedSq, piece: pinned.type }, behind: { square: behindSq, piece: behind.type } };
   }
   return null;
 }
@@ -1007,7 +929,6 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, histo
   out.push(...(guard(() => bishopSquaresLessons(c)) ?? []));
   add(guard(() => fLeverLesson(c)));
   add(guard(() => hPawnSacLesson(c)));
-  add(guard(() => stopPushLesson(fenBefore, san, c)));
   add(guard(() => guardFirstLesson(fenBefore, san, c)));
   add(guard(() => unmaskBishopLesson(fenBefore, san, c)));
   add(guard(() => kickRouteLesson(fenBefore, san, c)));
@@ -1041,7 +962,6 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'bishop-squares': return [l.bishop, ...(l.event === 'choice' ? l.active.map((a) => a.square) : l.squares)];
     case 'f-lever': return [l.pawn, l.push, ...l.takers, l.king, ...(l.rook ? [l.rook] : [])];
     case 'h-pawn-sac': return [l.pawn, l.guard, l.bishop, l.queen, l.king, ...l.via, ...l.cover.map((p) => p.piece.square)];
-    case 'stop-push': return [l.pawn, l.target, l.enemy, l.threatened.square];
     case 'guard-first': return [l.guard.square, l.square];
     case 'past-guard': return [l.guard.square, l.square];
     case 'pin-purpose': return [l.bishop, l.pinned.square, l.behind.square];

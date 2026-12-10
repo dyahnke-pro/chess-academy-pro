@@ -682,8 +682,9 @@
   "fen": "8/p1p2p2/2pp3p/4k3/6K1/2P3P1/PP3P2/8 b - - 4 28",
   "san": "d5",
   "student": "b",
-  "computer": "replyPushStopped",
-  "claim": "Your …d5 is there to stop c4",
-  "video": "3XUh57mV8a8"
+  "computer": "moveStops",
+  "claim": "It is also there to stop c4: after it, c4 just loses a pawn.",
+  "video": "3XUh57mV8a8",
+  "note": "; folded from replyPushStopped into moveStops.pushesStopped (dedupe 2026-12-09), said in Review"
  }
 ]

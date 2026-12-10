@@ -3468,6 +3468,17 @@ export function renderPinnedCapture(d: PinnedCapture, student: 'w' | 'b'): strin
   }
 }
 
+/** THE GUARD THAT ONLY WORKS ON PAPER (`pinnedCaptures.guardOnPaper`, read by
+ *  `lineTactics`): the new guard's take-back opens a line onto a piece of its
+ *  own. Said from the student's seat. */
+export function renderGuardOnPaper(x: import('./pinnedCaptures').PaperGuard, student: 'w' | 'b'): string {
+  const mine = x.mover === student;
+  const d = (side: 'w' | 'b', s: string): string => (side === 'b' ? `…${s}` : s);
+  const them = x.mover === 'w' ? 'b' : 'w';
+  const u = x.uncovers;
+  return closeSentence(`${mine ? 'Your' : 'Their'} ${d(x.mover, x.san)} guards ${x.unit} only on paper: after ${d(them, x.capture)}, taking back with ${d(x.mover, u.capture)} opens the ${u.line} onto ${mine ? 'your' : 'their'} ${u.lost.piece} on ${u.lost.square}, and ${d(them, u.wins)} wins it`);
+}
+
 /** WHY NOT THAT MOVE (`whyNotMove`): the board's own reason a candidate falls
  *  short, from the student's seat, with how the engine rates it beside its
  *  best. A try is always an "if" (or "runs into"); the move played is said in
@@ -6685,15 +6696,6 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `${Poss(l.owner)} pawn on ${l.pawn} stands in front of ${b}: push it to ${l.push} and the bishop sees ${sees}, by the king on ${l.king}.`,
       ], k);
     }
-    case 'stop-push': {
-      // QVw8 #167: a pawn move whose job is to stop the other side's push.
-      const foe = l.owner === 'w' ? 'b' : 'w';
-      const push = `${mv(foe, l.target)}`;
-      return rotateStem([
-        `${Poss(l.owner)} pawn on ${l.pawn} is a stopping move: it stops ${push}, which would hit ${poss(l.owner)} ${piece(l.threatened)}. That is its whole job.`,
-        `The point of the pawn on ${l.pawn} is to stop ${push}: from ${l.target} that pawn would hit ${poss(l.owner)} ${piece(l.threatened)}.`,
-      ], k);
-    }
   }
 }
 
@@ -6907,11 +6909,16 @@ export function renderPreparedOrder(x: import('./preparedOrder').PreparedOrder, 
 }
 
 /** A GUARD TAKEN AWAY (`guardThinned`), from the mover's seat. */
-export function renderGuardThinned(x: import('./guardThinned').GuardThinned, own: 'your' | 'their'): string {
-  const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
-  const who = (u: { piece: string; square: string }): string => `the ${u.piece === 'p' ? 'pawn' : PIECE_NAMES[u.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${u.square}`;
+export function renderGuardThinned(x: import('./guardThinned').GuardThinned, student: 'w' | 'b'): string {
+  const N: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+  const mine = x.mover === student;
+  const own = mine ? 'your' : 'their'; const other = mine ? 'their' : 'your';
+  if (x.kingLeft && x.attacker) {
+    return `${mine ? 'Your' : 'Their'} ${N[x.moved]} leaves ${x.from}, where it guarded ${own} ${N[x.piece]} on ${x.square}: ${other} ${N[x.attacker.piece]} on ${x.attacker.square} attacks it, and now only ${own} king guards it.`;
+  }
+  const who = (u: { piece: string; square: string }): string => `the ${N[u.piece] ?? 'piece'} on ${u.square}`;
   const left = x.left.length === 0 ? 'nothing guards it now' : `only ${who(x.left[0])} guards it now`;
-  return `The pawn leaving ${x.pawnFrom} takes a guard away from ${own} ${pc} on ${x.square}, so it is a little looser: ${left}.`;
+  return `The pawn leaving ${x.from} takes a guard away from ${own} ${N[x.piece] ?? 'piece'} on ${x.square}, so it is a little looser: ${left}.`;
 }
 
 /** THE PLAN IN EVERY LINE (`nextInEveryLine`), from the mover's seat. */
@@ -6975,43 +6982,6 @@ export function renderShieldAim(x: import('./shieldAim').ShieldAim, student: 'w'
   return `${own === 'your' ? 'Your' : 'Their'} ${n(x.direct.piece)} on ${x.direct.square} and ${n(x.behind.piece)} on ${x.behind.square} are both aimed at the pawn on ${x.pawn} in front of ${other} king: the ${n(x.behind.piece)} through ${own} piece on ${x.behind.through}, so once that piece moves the pawn is hit twice.`;
 }
 
-/** THE GUARD THAT ONLY WORKS ON PAPER (`paperGuard`), from the student's seat. */
-export function renderPaperGuard(x: import('./paperGuard').PaperGuard, student: 'w' | 'b'): string {
-  const N: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
-  const mine = x.mover === student;
-  const d = (side: 'w' | 'b', s: string): string => (side === 'b' ? `…${s}` : s);
-  const them = x.mover === 'w' ? 'b' : 'w';
-  return `${mine ? 'Your' : 'Their'} ${d(x.mover, x.san)} guards ${x.unit} only on paper: after ${d(them, x.capture)}, taking back with ${d(x.mover, x.retake)} drops ${mine ? 'your' : 'their'} ${N[x.lossPiece]} on ${x.loss} to ${d(them, x.punish)}.`;
-}
-
-/** THE PINNED PIECE THAT CANNOT TAKE (`pinnedCannotTake`), from the student's seat. */
-export function renderPinnedCannotTake(x: import('./pinnedCannotTake').PinnedCannotTake, student: 'w' | 'b'): string {
-  const N: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
-  const mine = x.mover === student;
-  const own = mine ? 'your' : 'their'; const other = mine ? 'their' : 'your';
-  const pin = `${own} ${N[x.pinnerPiece]} on ${x.pinner} pins it to ${other} king on ${x.king}`;
-  return x.capture
-    ? `After ${x.san}, ${other} ${N[x.pinnedPiece]} on ${x.pinned} cannot take back on ${x.to}: ${pin}.`
-    : `${x.san} is safe on ${x.to}: ${other} ${N[x.pinnedPiece]} on ${x.pinned} cannot take it, because ${pin}.`;
-}
-
-/** THE PAWN PUSH THE MOVE STOPS (`replyPushStopped`), from the student's seat. */
-export function renderReplyPushStopped(x: import('./replyPushStopped').ReplyPushStopped, student: 'w' | 'b'): string {
-  const mine = x.mover === student;
-  const theirDots = x.mover === 'w' ? '…' : '';
-  const myDots = x.mover === 'b' ? '…' : '';
-  const lost = x.gain >= 3 ? 'a piece' : x.gain === 1 ? 'a pawn' : `${x.gain} pawns`;
-  return `${mine ? 'Your' : 'Their'} ${myDots}${x.san} is there to stop ${theirDots}${x.push}: after it, ${theirDots}${x.push} just loses ${lost}.`;
-}
-
-/** THE GUARD THE MOVE TAKES AWAY (`kingAloneGuard`), from the student's seat. */
-export function renderKingAloneGuard(x: import('./kingAloneGuard').KingAloneGuard, student: 'w' | 'b'): string {
-  const mine = x.mover === student;
-  const N: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
-  const own = mine ? 'your' : 'their'; const other = mine ? 'their' : 'your';
-  return `${mine ? 'Your' : 'Their'} ${N[x.piece]} leaves ${x.from}, where it guarded ${own} ${N[x.unit]} on ${x.square}: ${other} ${N[x.attackerPiece]} on ${x.attacker} attacks it, and now only ${own} king guards it.`;
-}
-
 /** THE PIECE A PAWN BOXES IN (`boxedPiece`), from the student's seat. */
 export function renderBoxedPiece(x: import('./boxedPiece').BoxedPiece, student: 'w' | 'b'): string {
   const mine = x.mover === student;
@@ -7020,20 +6990,12 @@ export function renderBoxedPiece(x: import('./boxedPiece').BoxedPiece, student: 
   return `${mine ? 'Your' : 'Their'} pawn on ${x.pawnTo} hits ${mine ? 'their' : 'your'} ${pc} on ${x.square}, and every square it can go to is covered: ${sq}. It is almost trapped.`;
 }
 
-/** THE CHECK THROWN IN FIRST (`checkFirst`), from the student's seat. */
-export function renderCheckFirst(x: import('./checkFirst').CheckFirst, student: 'w' | 'b'): string {
+/** THE CHECK THROWN IN FIRST (`inBetweenMove.checkFirst`), from the student's seat. */
+export function renderCheckFirst(x: import('./inBetweenMove').CheckFirst, student: 'w' | 'b'): string {
   const you = x.actor === student;
   const dots = x.actor === 'b' ? '…' : '';
   const ans = x.answers.length === 1 ? `${x.answers[0]} is the only answer` : `only ${x.answers[0]} or ${x.answers[1]} answers it`;
   return `${you ? 'You' : 'They'} can throw in ${dots}${x.checkSan} first: ${ans}, and ${dots}${x.nextSan} still comes.`;
-}
-
-/** THE MOVE THAT TAKES AWAY CASTLING (`castleDenied`), from the student's seat. */
-export function renderCastleDenied(x: import('./castleDenied').CastleDenied, student: 'w' | 'b'): string {
-  const own = x.mover === student ? 'your' : 'their';
-  const other = x.mover === student ? 'they' : 'you';
-  const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
-  return `${own === 'your' ? 'Your' : 'Their'} ${pc} on ${x.to} covers ${x.square}, so ${other} cannot castle ${x.wing} while it stays there.`;
 }
 
 /** THE HARMLESS ATTACK (`harmlessAttack`). `mine`: the hit piece is the

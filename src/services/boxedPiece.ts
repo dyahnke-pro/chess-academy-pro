@@ -5,7 +5,7 @@
 // safe. Not trapped (`trappedAt` says that): it may still trade itself or be
 // saved by another move, but it has no square of its own left. Pure: chess.js.
 import { Chess, type Square } from 'chess.js';
-import { pawnHit } from './trappedPiece';
+import { pawnHit, safeSquaresOf } from './trappedPiece';
 import { sideToMoveAs } from './threatOut';
 
 export interface BoxedPiece { mover: 'w' | 'b'; pawnTo: string; square: string; piece: string; exits: string[] }
@@ -21,6 +21,8 @@ export function boxedPiece(fenBefore: string, san: string): BoxedPiece | null {
   if (probe.inCheck()) return null;
   const exits = probe.moves({ square: hit.square as Square, verbose: true });
   if (exits.length < 2) return null;
-  if (exits.some((x) => !c.isAttacked(x.to as Square, m.color))) return null;
+  // None of them safe: the one safe-square count (`trappedPiece.safeSquaresOf`).
+  const sq = safeSquaresOf(c.fen(), hit.square, { unattacked: true });
+  if (sq === null || sq.length > 0) return null;
   return { mover: m.color, pawnTo: m.to, square: hit.square, piece: hit.type, exits: [...new Set(exits.map((x) => x.to))].sort() };
 }

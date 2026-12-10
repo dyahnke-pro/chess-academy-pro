@@ -443,6 +443,8 @@ export interface LoadedDiscovery {
   everyMove: boolean;
   /** The pieces (not pawns) the blocker can take with the check, biggest first. */
   takes: Array<{ san: string; target: SiegePiece }>;
+  /** Every move of the blocker that gives the check (SAN). */
+  checks: string[];
   key: string;
 }
 
@@ -452,13 +454,19 @@ export interface LoadedDiscovery {
  * can step off the line with check. Read for the side handed the move.
  */
 export function loadedDiscovery(fen: string, side: Color): LoadedDiscovery | null {
+  return loadedDiscoveries(fen, side)[0] ?? null;
+}
+
+/** Every loaded discovery `side` has, best first (`loadedDiscovery` is the
+ *  first): situationLesson's discovered-checks reads them all. */
+export function loadedDiscoveries(fen: string, side: Color): LoadedDiscovery[] {
   const c = load(fen);
-  if (!c) return null;
+  if (!c) return [];
   const foe = other(side);
   const king = kingOf(c, foe);
-  if (!king) return null;
+  if (!king) return [];
   const probeFen = sideToMoveAs(fen, side);
-  if (!probeFen) return null;
+  if (!probeFen) return [];
   const probe = new Chess(probeFen);
   const found: LoadedDiscovery[] = [];
   for (const [df, dr] of [...ORTHO, ...DIAG]) {
@@ -486,7 +494,7 @@ export function loadedDiscovery(fen: string, side: Color): LoadedDiscovery | nul
                 .filter((m) => m.captured && m.captured !== 'p')
                 .map((m) => ({ san: m.san, target: { square: m.to, piece: m.captured as PieceSymbol } }))
                 .sort((a, b) => MATERIAL_VALUE[b.target.piece] - MATERIAL_VALUE[a.target.piece] || a.san.localeCompare(b.san));
-              found.push({ side, blocker, slider: { square: at, piece: x.type }, king, everyMove: moves.length > 0 && checking.length === moves.length, takes, key: `discovery:${blocker.square}:${at}` });
+              found.push({ side, blocker, slider: { square: at, piece: x.type }, king, everyMove: moves.length > 0 && checking.length === moves.length, takes, checks: checking.map((m) => m.san), key: `discovery:${blocker.square}:${at}` });
             }
           }
           break;
@@ -496,7 +504,7 @@ export function loadedDiscovery(fen: string, side: Color): LoadedDiscovery | nul
     }
   }
   found.sort((a, b) => (MATERIAL_VALUE[b.takes[0]?.target.piece ?? 'p'] - MATERIAL_VALUE[a.takes[0]?.target.piece ?? 'p']) || a.key.localeCompare(b.key));
-  return found[0] ?? null;
+  return found;
 }
 
 /** Worth saying: the blocker can take a piece with the check. */
