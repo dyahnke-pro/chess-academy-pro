@@ -151,9 +151,9 @@
   "readFen": "r1b2rk1/pp2pp1p/3p2p1/2pP4/8/1PqBPN2/n1R1KPPP/3Q3R b - - 1 14",
   "san": "Qxb3",
   "student": "b",
-  "computer": "desperadoAt",
+  "computer": "inBetweenMove",
   "claim": "Your queen on c3 is attacked, but instead of simply retreating it takes a pawn first: Qxb3. Then Nc3+ hits the king and the queen. A piece that has to go spends itself on the way, and the engine rates that about 7 pawns above any retreat.",
-  "note": "said (Review, spokenOn) on its own board: pairs[0], read from the held dump"
+  "note": "said (Review, spokenOn) on its own board: pairs[0], read from the held dump; desperadoAt's take-first folded into inBetweenMove (dedupe 2026-12-09)"
  },
  {
   "video": "QVw89_6fh2Y",
