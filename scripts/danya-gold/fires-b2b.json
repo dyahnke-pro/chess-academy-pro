@@ -316,23 +316,25 @@
   "id": "3nyxVHwDCTY#227",
   "round": "r4",
   "idea": "If Black plays ...Nf6 on move two, the answer is e5, a typical advance in this kind of Elephant structure.",
-  "fen": "rnbqk2r/p2pbp1p/1p2pnp1/2p5/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 4 7",
+  "fen": "rnbqkb1r/pp1ppppp/5n2/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 1 3",
   "san": "e5",
   "student": "b",
-  "computer": "situationLesson",
-  "claim": "Your knight on f6 is kicked by e5",
-  "video": "3nyxVHwDCTY"
+  "computer": "habitMoments",
+  "claim": "e5 is the main road: 98% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+  "video": "3nyxVHwDCTY",
+  "note": "else fixer: re-boarded to the board his idea names (1.e4 c5 2.c3 Nf6, \"...Nf6 on move two\"); Review there says the main road (98%) and situationLesson the kick of the f6 knight. Checked with spokenOn, raw firing."
  },
  {
   "id": "3nyxVHwDCTY#230",
   "round": "r4",
   "idea": "If Black plays ...Nf6 on move two, the answer is e5, a typical advance in this kind of Elephant structure.",
-  "fen": "rnbqk2r/p2pbp1p/1p2pnp1/2p5/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 4 7",
+  "fen": "rnbqkb1r/pp1ppppp/5n2/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 1 3",
   "san": "e5",
   "student": "b",
-  "computer": "situationLesson",
-  "claim": "Your knight on f6 is kicked by e5",
-  "video": "3nyxVHwDCTY"
+  "computer": "habitMoments",
+  "claim": "e5 is the main road: 98% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+  "video": "3nyxVHwDCTY",
+  "note": "else fixer: re-boarded to the board his idea names (1.e4 c5 2.c3 Nf6, \"...Nf6 on move two\"); Review there says the main road (98%) and situationLesson the kick of the f6 knight. Checked with spokenOn, raw firing."
  },
  {
   "id": "3nyxVHwDCTY#321",
