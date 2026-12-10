@@ -66,9 +66,11 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
         blabels.update({e['id']: e['label'] for e in json.load(open(mp)) if e.get('round') == rn})
     c = collections.Counter(); opn = []
     def inc(k):
+        # David 2026-12-10 00:42: his judgement calls (kind 'evaluation') are set aside, never open, in this and every audit round
+        if k.startswith('OPEN') and kind_of == 'evaluation': k = 'set aside (judgement)'
         c[k] += 1; STATUS[i] = (rn, k)
     for j in json.load(open(jp)):
-        i = j['id']; k = j.get('kind'); g = grades.get(i, {}).get('grade')
+        i = j['id']; k = j.get('kind'); kind_of = k; g = grades.get(i, {}).get('grade')
         if rows.get(i):
             if 'fire' in rows[i]:
                 if i not in proof: st = 'OPEN (built: never seen firing)'
@@ -103,7 +105,7 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
             elif lab == 'board-doubt':
                 v = reboard.get(i)
                 if v in ('false', 'not-on-board'): inc('closed (re-boarded: claim false / not a board idea)')
-                else: c['OPEN (wrong board, not yet resolved)' if v != 'reboarded' else 'OPEN (re-boarded: build on his board)'] += 1; opn.append(i)
+                else: inc('OPEN (wrong board, not yet resolved)' if v != 'reboarded' else 'OPEN (re-boarded: build on his board)'); opn.append(i)
             elif lab == 'not-chess': inc('label:' + lab)
             else: inc('said (labelled)')
         elif g in ('exact', 'match'): inc('OPEN (word-graded ' + g + ', not labelled)'); opn.append(i)
