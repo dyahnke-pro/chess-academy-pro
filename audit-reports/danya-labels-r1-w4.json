@@ -1,0 +1,452 @@
+[
+ {
+  "id": "1671V8LrEwk#80",
+  "label": "none",
+  "why": "No kept sentence on Re8 asks what can go wrong or checks protection."
+ },
+ {
+  "id": "1671V8LrEwk#82",
+  "label": "remark",
+  "why": "Book recommendation, no board fact."
+ },
+ {
+  "id": "1671V8LrEwk#85",
+  "label": "remark",
+  "why": "Time-management advice, not a board fact."
+ },
+ {
+  "id": "26ZXZEiudhA#73",
+  "label": "findProphylaxis",
+  "why": "findProphylaxis: h3 takes away g4 so Bg4 never pins, killing their idea."
+ },
+ {
+  "id": "26ZXZEiudhA#74",
+  "label": "none",
+  "why": "No sentence on g3 about weighing what a surprising defence costs."
+ },
+ {
+  "id": "26ZXZEiudhA#75",
+  "label": "none",
+  "why": "Nothing tells to pick the line winning the most material."
+ },
+ {
+  "id": "26ZXZEiudhA#76",
+  "label": "remark",
+  "why": "General remark about consistent logic."
+ },
+ {
+  "id": "26ZXZEiudhA#77",
+  "label": "remark",
+  "why": "Clock-management advice."
+ },
+ {
+  "id": "26ZXZEiudhA#81",
+  "label": "planIdeas",
+  "why": "planIdeas lays out their development scheme on the Nc6 board."
+ },
+ {
+  "id": "26ZXZEiudhA#87",
+  "label": "situationLesson",
+  "why": "situationLesson: a pawn up, no need for anything fancy."
+ },
+ {
+  "id": "26ZXZEiudhA#88",
+  "label": "none",
+  "why": "Nothing says a single middlegame pawn is worth little."
+ },
+ {
+  "id": "26ZXZEiudhA#90",
+  "label": "remark",
+  "why": "Personal study remark about formative games."
+ },
+ {
+  "id": "26ZXZEiudhA#95",
+  "label": "none",
+  "why": "Nothing on the Be8 board about queens trapped in the centre."
+ },
+ {
+  "id": "26ZXZEiudhA#96",
+  "label": "queenNet",
+  "why": "queenNet: their queen is running short of squares."
+ },
+ {
+  "id": "26ZXZEiudhA#101",
+  "label": "none",
+  "why": "Nothing explains giving the centre then sniping at it."
+ },
+ {
+  "id": "26ZXZEiudhA#102",
+  "label": "none",
+  "why": "Development plans listed, but not the point that hypermodern play still needs development."
+ },
+ {
+  "id": "26ZXZEiudhA#112",
+  "label": "remark",
+  "why": "Opening-choice advice for a rating level."
+ },
+ {
+  "id": "26ZXZEiudhA#114",
+  "label": "none",
+  "why": "situationLesson says convert by trades, not finish developing."
+ },
+ {
+  "id": "26ZXZEiudhA#119",
+  "label": "none",
+  "why": "Nothing about checking tactics among several captures."
+ },
+ {
+  "id": "26ZXZEiudhA#121",
+  "label": "remark",
+  "why": "Thinking-time advice, not a board fact."
+ },
+ {
+  "id": "26ZXZEiudhA#124",
+  "label": "situationLesson",
+  "why": "situationLesson: the extra piece can also join the attack on their king."
+ },
+ {
+  "id": "26ZXZEiudhA#126",
+  "label": "remark",
+  "why": "Metaphor about prophylaxis, no board fact."
+ },
+ {
+  "id": "26ZXZEiudhA#127",
+  "label": "none",
+  "why": "Nothing about taking retreat squares in advance."
+ },
+ {
+  "id": "26ZXZEiudhA#129",
+  "label": "ownThreat",
+  "why": "ownThreat: gxf5 wins their bishop, the hanging piece he gathered data on."
+ },
+ {
+  "id": "26ZXZEiudhA#135",
+  "label": "none",
+  "why": "Nothing says the goal is a passed pawn."
+ },
+ {
+  "id": "26ZXZEiudhA#137",
+  "label": "none",
+  "why": "habitMoments says ask whether it is a threat, not about the rook being threatened."
+ },
+ {
+  "id": "26ZXZEiudhA#140",
+  "label": "pictureLedger",
+  "why": "pictureLedger: their knight on f6 already hits the e4 pawn, the weak spot."
+ },
+ {
+  "id": "26ZXZEiudhA#149",
+  "label": "none",
+  "why": "Nothing about tempo and concreteness deciding at this level."
+ },
+ {
+  "id": "26ZXZEiudhA#151",
+  "label": "detectCentralKingDanger",
+  "why": "detectCentralKingDanger: in the middlegame two pieces usually beat a rook despite the count."
+ },
+ {
+  "id": "26ZXZEiudhA#152",
+  "label": "structureRules",
+  "why": "structureRules: with rook against two pieces, trading the other rooks helps the rook."
+ },
+ {
+  "id": "26ZXZEiudhA#153",
+  "label": "none",
+  "why": "Nothing about anticipating his piece's next square."
+ },
+ {
+  "id": "26ZXZEiudhA#154",
+  "label": "none",
+  "why": "Nothing about weighing whose piece is better in a trade."
+ },
+ {
+  "id": "26ZXZEiudhA#158",
+  "label": "none",
+  "why": "Sentences say the a6 knight stays safe; complications not worth a pawn are not said."
+ },
+ {
+  "id": "26ZXZEiudhA#160",
+  "label": "queenNet",
+  "why": "queenNet: their queen is running short of squares."
+ },
+ {
+  "id": "26ZXZEiudhA#161",
+  "label": "none",
+  "why": "pawnCentre describes White's centre, not the hypermodern idea."
+ },
+ {
+  "id": "26ZXZEiudhA#162",
+  "label": "planIdeas",
+  "why": "planIdeas spells out the Nxe4 then d5 regain against Bc4 and Nc3."
+ },
+ {
+  "id": "26ZXZEiudhA#164",
+  "label": "none",
+  "why": "Nothing weighs stopping Ng5 against the kingside weakening."
+ },
+ {
+  "id": "26ZXZEiudhA#167",
+  "label": "none",
+  "why": "Nothing about precision and finishing development when a piece up."
+ },
+ {
+  "id": "26ZXZEiudhA#169",
+  "label": "none",
+  "why": "Nothing about checking each capture tactically."
+ },
+ {
+  "id": "26ZXZEiudhA#171",
+  "label": "remark",
+  "why": "General remark about prophylaxis."
+ },
+ {
+  "id": "2Mys0GRUgM4#103",
+  "label": "none",
+  "why": "nothing on the over-valuing threats bias on this board"
+ },
+ {
+  "id": "2Mys0GRUgM4#104",
+  "label": "none",
+  "why": "no sentence on danger right after winning material on this board"
+ },
+ {
+  "id": "2Mys0GRUgM4#106",
+  "label": "none",
+  "why": "no sentence on e5 being bad yet practical"
+ },
+ {
+  "id": "475QvJRimkI#92",
+  "label": "remark",
+  "why": "repertoire advice against strong opponents"
+ },
+ {
+  "id": "475QvJRimkI#94",
+  "label": "remark",
+  "why": "advice on falling back to known theory"
+ },
+ {
+  "id": "475QvJRimkI#95",
+  "label": "remark",
+  "why": "psychology of opponents' move speed in sidelines"
+ },
+ {
+  "id": "475QvJRimkI#96",
+  "label": "none",
+  "why": "nothing frames the Fantasy as a tactical weapon to play in its spirit"
+ },
+ {
+  "id": "475QvJRimkI#97",
+  "label": "remark",
+  "why": "personal choice by mood and risk appetite"
+ },
+ {
+  "id": "475QvJRimkI#98",
+  "label": "remark",
+  "why": "blitz premove observation"
+ },
+ {
+  "id": "475QvJRimkI#99",
+  "label": "remark",
+  "why": "mindset after a missed recapture"
+ },
+ {
+  "id": "475QvJRimkI#100",
+  "label": "none",
+  "why": "no sentence weighs a rim pawn against central control"
+ },
+ {
+  "id": "475QvJRimkI#101",
+  "label": "none",
+  "why": "no clock or commit advice on this board"
+ },
+ {
+  "id": "475QvJRimkI#102",
+  "label": "none",
+  "why": "opposite castling noted, but not that pushes only provoke weaknesses"
+ },
+ {
+  "id": "475QvJRimkI#103",
+  "label": "knownAttack",
+  "why": "knownAttack names the conditions when a pawn storm is the plan"
+ },
+ {
+  "id": "475QvJRimkI#104",
+  "label": "none",
+  "why": "no calculation-habit sentence"
+ },
+ {
+  "id": "475QvJRimkI#105",
+  "label": "none",
+  "why": "no sentence on dynamic positions"
+ },
+ {
+  "id": "475QvJRimkI#108",
+  "label": "none",
+  "why": "nothing on defensive pieces"
+ },
+ {
+  "id": "475QvJRimkI#123",
+  "label": "none",
+  "why": "Bc5 fork line shown, but the rooks-on-a-diagonal pin cue not stated"
+ },
+ {
+  "id": "475QvJRimkI#131",
+  "label": "remark",
+  "why": "intuition versus calculation, personal"
+ },
+ {
+  "id": "475QvJRimkI#133",
+  "label": "remark",
+  "why": "competitive choice to avoid a draw"
+ },
+ {
+  "id": "475QvJRimkI#144",
+  "label": "remark",
+  "why": "clock tactic of repeating a check"
+ },
+ {
+  "id": "475QvJRimkI#146",
+  "label": "remark",
+  "why": "psychology of opponent's speed in time trouble"
+ },
+ {
+  "id": "475QvJRimkI#155",
+  "label": "habitMoments",
+  "why": "habitMoments: a plain move beats a spectacular one"
+ },
+ {
+  "id": "475QvJRimkI#195",
+  "label": "none",
+  "why": "No sentence about keeping the initiative."
+ },
+ {
+  "id": "475QvJRimkI#202",
+  "label": "remark",
+  "why": "General practical remark about engine-lost positions."
+ },
+ {
+  "id": "475QvJRimkI#206",
+  "label": "remark",
+  "why": "Practical fighting advice; no board fact carries it."
+ },
+ {
+  "id": "475QvJRimkI#207",
+  "label": "remark",
+  "why": "Psychological advice about not getting flustered."
+ },
+ {
+  "id": "475QvJRimkI#215",
+  "label": "remark",
+  "why": "Remark about opponent's practical choices."
+ },
+ {
+  "id": "475QvJRimkI#235",
+  "label": "none",
+  "why": "No sentence about the Fantasy needing concrete play."
+ },
+ {
+  "id": "475QvJRimkI#236",
+  "label": "remark",
+  "why": "Advice about how to analyse."
+ },
+ {
+  "id": "475QvJRimkI#244",
+  "label": "none",
+  "why": "Knights versus bishops on an open board not said."
+ },
+ {
+  "id": "475QvJRimkI#249",
+  "label": "none",
+  "why": "No sentence about provoking weaknesses away from the king."
+ },
+ {
+  "id": "475QvJRimkI#260",
+  "label": "remark",
+  "why": "Practical advice about declining a draw line."
+ },
+ {
+  "id": "475QvJRimkI#263",
+  "label": "remark",
+  "why": "Aesthetic remark about unplayed lines."
+ },
+ {
+  "id": "475QvJRimkI#270",
+  "label": "pictureVerdict",
+  "why": "Says clearly better but breaking through is another matter."
+ },
+ {
+  "id": "475QvJRimkI#272",
+  "label": "remark",
+  "why": "Practical advice about fighting a weaker player."
+ },
+ {
+  "id": "475QvJRimkI#280",
+  "label": "none",
+  "why": "No sentence on pawns burning near a safe king."
+ },
+ {
+  "id": "475QvJRimkI#285",
+  "label": "remark",
+  "why": "About his own opening preparation."
+ },
+ {
+  "id": "6si_sctYAS0#140",
+  "label": "remark",
+  "why": "Remark about how low-rated players play openings."
+ },
+ {
+  "id": "6si_sctYAS0#141",
+  "label": "remark",
+  "why": "Training advice about visualising mates."
+ },
+ {
+  "id": "6si_sctYAS0#144",
+  "label": "none",
+  "why": "Greek gift success in practice not said on this board."
+ },
+ {
+  "id": "6si_sctYAS0#145",
+  "label": "none",
+  "why": "Closed centre noted, but piece placement deciding is not said here."
+ },
+ {
+  "id": "6si_sctYAS0#146",
+  "label": "none",
+  "why": "g4 against a knight on f5 is not mentioned."
+ },
+ {
+  "id": "6si_sctYAS0#148",
+  "label": "none",
+  "why": "Nothing about a queen-only attack being unconvincing."
+ },
+ {
+  "id": "6si_sctYAS0#151",
+  "label": "planIdeas",
+  "why": "Take their pawn chain apart with your own pawns."
+ },
+ {
+  "id": "6si_sctYAS0#152",
+  "label": "none",
+  "why": "Finding the cleanest punishment is not taught."
+ },
+ {
+  "id": "6si_sctYAS0#153",
+  "label": "none",
+  "why": "Popularity of ...c4 at lower levels not said."
+ },
+ {
+  "id": "6si_sctYAS0#158",
+  "label": "remark",
+  "why": "Study advice by rating level."
+ },
+ {
+  "id": "6si_sctYAS0#160",
+  "label": "none",
+  "why": "Timeliness of pawn play is not said."
+ },
+ {
+  "id": "6si_sctYAS0#161",
+  "label": "detectCentralKingDanger",
+  "why": "Castle first: an uncastled king faces checks."
+ }
+]
