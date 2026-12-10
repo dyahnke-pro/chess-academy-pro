@@ -141,8 +141,9 @@
     "readFen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
     "san": "h3",
     "student": "w",
-    "computer": "lineTactics",
-    "claim": "h3 stops …Bg4, which would pin your knight on f3"
+    "computer": "findProphylaxis",
+    "claim": "You go h3, which takes g4 away. Bg4 would pin your knight on f3.",
+    "note": "said by findProphylaxis on this board; lineTactics' \"h3 stops …Bg4\" is held already-said behind it (same on r1 517a2f7c — not a dedupe loss)"
   },
   {
     "video": "1671V8LrEwk",

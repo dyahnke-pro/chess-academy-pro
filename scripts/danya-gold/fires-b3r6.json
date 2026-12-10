@@ -219,8 +219,8 @@
   "san": "Bc5",
   "student": "b",
   "computer": "castlingTakenAway",
-  "claim": "bishop on c5 covers g1, so they cannot castle short",
-  "note": "read on his analysis line (Nf3 Bc5 — Nf3 is the bridge move; pending the line check); folded from castleDenied (dedupe 2026-12-09)"
+  "claim": "Your dark-squared bishop now sees g1, so they can't castle short while it stays there.",
+  "note": "read on his analysis line (Nf3 Bc5 — Nf3 is the bridge move; pending the line check); folded from castleDenied (dedupe 2026-12-09); castleDenied folded into castlingTakenAway (95e6cc32) with that computer's words; said in Review on dedupe2"
  },
  {
   "video": "MMELgpZ4CeQ",
