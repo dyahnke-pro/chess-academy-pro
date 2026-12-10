@@ -2409,5 +2409,49 @@
   "computer": "computeMustDefend",
   "claim": "Had you passed, their pawn would have taken your bishop on g4.",
   "video": "Lkxw7bVvnHs"
+ },
+ {
+  "id": "Lkxw7bVvnHs#112",
+  "round": "r6",
+  "idea": "e4 is a legitimate idea, but it will not serve White too well in this position.",
+  "fen": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3P3N/2N3P1/PPP1PPBP/R1BQR1K1 w - - 6 9",
+  "san": "e4",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "If e4 …Nxe4 Nxe4 …Bxh4, you win their pawn on e4.",
+  "video": "Lkxw7bVvnHs"
+ },
+ {
+  "id": "Lkxw7bVvnHs#121",
+  "round": "r6",
+  "idea": "If White is clever, the knight goes to c5.",
+  "fen": "rn1q1rk1/ppp2ppb/4p2p/3p4/3PN2b/6P1/PPP2PBP/R1BQR1K1 w - - 0 11",
+  "san": "Nc5",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "Nc5 is the engine's own choice here, and you stay a little better.",
+  "video": "Lkxw7bVvnHs"
+ },
+ {
+  "id": "Lkxw7bVvnHs#135",
+  "round": "r6",
+  "idea": "e5 is possible, but f5 is the other idea.",
+  "fen": "r2q1r2/ppp2ppk/2n1p2p/8/3PR2P/8/PPP2P1P/R1BQ2K1 b - - 1 14",
+  "san": "e5",
+  "student": "b",
+  "computer": "pictureVerdict",
+  "claim": "the direct way works now: …f5.",
+  "video": "Lkxw7bVvnHs"
+ },
+ {
+  "id": "Lkxw7bVvnHs#139",
+  "round": "r6",
+  "idea": "If White takes on e6, Nxd4 hits the rook and brings discovered check ideas.",
+  "fen": "r2q1r2/ppp2ppk/2n1p2p/8/3PR2P/8/PPP2P1P/R1BQ2K1 b - - 1 14",
+  "san": "Nxd4",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…f5 Rxe6 …Nxd4 Re3 …Qxh4 wins their pawn on h4 for you.",
+  "video": "Lkxw7bVvnHs"
  }
 ]
