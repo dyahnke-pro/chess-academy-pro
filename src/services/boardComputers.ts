@@ -9347,8 +9347,14 @@ export const BOARD_COMPUTERS = {
         // the count's capture, the guard taken first), so the decider weighs it
         // against the plain "it hits the bishop" facts on the same squares.
         const gain = 'gainPawns' in l && typeof l.gainPawns === 'number' && l.gainPawns > 0 ? { points: l.gainPawns, plies: 2 } : null;
+        // A LESSON ABOUT A CAPTURE STILL TO COME speaks of the board that
+        // capture leaves ("exf6 clears the e-file"): it carries that board
+        // beside its own, so the voice checks the claim where it is true
+        // (danya b3, the held dump: OE2pJpVVzYw#54 was refused, "board lacks
+        // open file", read on the board before exf6).
+        const alt = 'capture' in l && typeof l.capture === 'string' ? boardAfter(after, l.capture) : null;
         out.push(fact({ key, claims: [key, `situation:${l.id}`, ...event], text, proof: squaresProof(text, squares) ?? NO_PROOF.method, squares: [...squares], stakes: gain,
-          seat: seat === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after }));
+          seat: seat === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after, ...(alt ? { altFen: alt } : {}) }));
       }
       return out.length ? out : null;
     }),

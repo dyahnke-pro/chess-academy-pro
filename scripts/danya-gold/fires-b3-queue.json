@@ -388,5 +388,18 @@
   "computer": "situationLesson",
   "claim": "With the pawn on d6, their bishop on f8 can only come out to e7: a serviceable square, but the only one it has.",
   "note": "said in Review on its own board after the adds-a-square fix (was held same-idea behind theirMoveCost)"
+ },
+ {
+  "video": "OE2pJpVVzYw",
+  "id": "OE2pJpVVzYw#54",
+  "round": "r7",
+  "idea": "Taking is generally right here because it opens up the position.",
+  "fen": "r1bqkb1r/p1p2p1p/2p2np1/3pP3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+  "readFen": "r1bqkb1r/p1p2p1p/2pp1np1/4P3/2B5/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+  "san": "d5",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "With their king on e8, taking opens it up: exf6 clears the e-file completely, and an open file against an uncastled king can be used for checks.",
+  "note": "said in Review on its own board once the lesson carries the board after the capture (was refused: board lacks open file)"
  }
 ]
