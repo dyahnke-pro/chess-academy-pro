@@ -1129,5 +1129,16 @@
   "computer": "moveJob",
   "claim": "It also puts your pawn where your b-pawn guards it from their rook.",
   "note": "Board-none queue (plan): read on its pair 6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39 / a4."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#300",
+  "idea": "After Nf4 and Bb7, Qe7, White is probably already slightly worse.",
+  "fen": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 b - - 0 15",
+  "san": "Rad8",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "They are slightly better.",
+  "note": "Board-none queue (evaluation): read on its pair r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 b - - 0 15 / Rad8."
  }
 ]
