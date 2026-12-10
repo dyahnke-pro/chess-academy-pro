@@ -1,1 +1,1 @@
-01:39 CT partA: checked SAID WHOLE in Review: 0ipL#161, 25w0#65, 25w0#155, 25w0#110, 358s#321; 3nyx#204 now held (investigating); r2 then r1 walks running
+01:53 CT partA: resumed after restart; all 13 fixes on origin (3a89bdff). Review walk r2 still running (2 left), r1 queued. checked whole: 0ipL#161 25w0#65 #155 #110 358s#321; 8O4#106 and 3nyx#204 not reaching the composer (say-once / held before compose, base change 6929b138)
