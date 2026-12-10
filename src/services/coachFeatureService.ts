@@ -30,7 +30,7 @@ import { countWord, lineShape, lineWinnerFor, withArticle } from '../utils/andLi
 import { BRIEFING_LINE_PLIES, buildReviewMoveBriefing } from './reviewMoveBriefing';
 import { moveThoughtFacts, moveSquaresOf } from './moveThoughtFacts';
 import { criticalityFromCandidates } from './criticalityScan';
-import { composeThought, NOT_LED, type ThoughtStep, type ThoughtRecord } from './thoughtComposer';
+import { composeThought, NOT_LED, ownClaims, type ThoughtStep, type ThoughtRecord } from './thoughtComposer';
 import type { IdeaKind } from './ideaKind';
 import { explainEvalByPieceQuality, worstPieceMobility, phraseBadPiece, type PieceQualityResult } from './pieceQuality';
 import { compareTwoMoves, type Evaluate } from './moveComparison';
@@ -2732,15 +2732,13 @@ function* reviewSegmentSteps(
         // What Review's own lines on this move already say, held by the
         // composer as said (one idea once): the move's job when a line already
         // says it (skipJob).
-        // A fact another Review line on this move already says is known by its
-        // CLAIM (README root-cause rule: claims match only by claim): the
-        // facets' own claims are held as said here, never their idea category
+        // A fact another Review line on this move says is known by its CLAIM
+        // (README: claims match only by claim), never its idea category
         // (ruleIdeas / REVIEW_OWNS_IDEA held every thought fact of the same
-        // coarse idea — "develop", "plan", "file" — whatever it said; b3, the
-        // 256 built-but-not-said).
+        // coarse idea; b3, the 256): the facet that says the thought's claim
+        // steps aside below.
         const nearKeys = thoughtKeysNear(m.ply);
-        const facetKeys = new Set(facets.flatMap((x) => (x.claims ?? []).map((c) => claimKey(c))));
-        const memoryHere = { keys: new Set([...nearKeys, ...facetKeys]), alsoSaid: {
+        const memoryHere = { keys: new Set(nearKeys), alsoSaid: {
           ideas: new Set<IdeaKind>(),
           sources: new Set<string>(skipJob ? ['moveJob'] : []),
           sourceIdeas: [],
@@ -2797,6 +2795,15 @@ function* reviewSegmentSteps(
         const toldFacts = studentColorWB ? tellPictureFacts(thoughtFacts, story.current(), studentColorWB) : thoughtFacts;
         const thought = composeThought(toldFacts, 'review', memoryHere, led, thoughtRecord, moveSquaresOf(fenPair.fenBefore, m.san));
         if (thought.spoken && !hintsSaid.has(id)) {
+          // ONE PRODUCER PER CLAIM: a facet whose own claims the thought now
+          // says steps aside, so the claim is said once and by the line that
+          // speaks (holding the thought's fact for a facet the moment door
+          // then quieted left the claim unsaid — 1671V8LrEwk#65's luft).
+          const thoughtSays = new Set(thought.kept.flatMap((f) => ownClaims(f).map((c) => claimKey(c))));
+          for (let k = facets.length - 1; k >= 0; k -= 1) {
+            const own = ownClaims({ claims: facets[k].claims ?? [] });
+            if (own.length > 0 && own.every((c) => thoughtSays.has(claimKey(c)))) facets.splice(k, 1);
+          }
           const named = new Set(thought.kept.flatMap((f) => [...f.squares]));
           // The job's attack said here is the teaching statement of the
           // influence line's: the description steps aside.
@@ -2871,7 +2878,7 @@ function* reviewSegmentSteps(
           if (carriedLoose) raw.claims = [...(raw.claims ?? []), `loose:${carriedLoose}`];
           facets.push(raw);
           facetCommits.set(raw, () => {
-            for (const k of memoryHere.keys) { if (facetKeys.has(k) && !thought.kept.some((f) => f.claims.some((c) => claimKey(c) === k))) continue; thoughtKeys.add(k); if (!nearKeys.has(k)) thoughtLastSaid.set(k, m.ply); }
+            for (const k of memoryHere.keys) { thoughtKeys.add(k); if (!nearKeys.has(k)) thoughtLastSaid.set(k, m.ply); }
             for (const [k, n] of phrasesHere) thoughtPhrases.set(k, n);
             // A kept fact on a plan thread (a passer made, an outpost
             // planted) is a step the story follows.
