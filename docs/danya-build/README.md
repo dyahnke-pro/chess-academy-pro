@@ -686,6 +686,10 @@ This is plan step 2 ("THE DECIDER SPEAKS ONLY FROM THAT LIST, nothing else"), no
 
 This REPLACES option B (2026-11-12) for Review: the Review walk computes the book facts of the line actually played (the usual reply, the main move, how often masters play it) and says them where he would. The Theory button stays the deeper dive: every popular line that could have been played. The kids' section (/kid) is untouched by this build: no gate, no change.
 
+## Building is paused; only saying is worked (David 2026-12-10 00:34: "Stop building new computers. The only thing working on now is getting what we have built being said in the right places.")
+
+No new computers and no new fire rows for unsaid ideas. The only work is the decider / composer / gate (B3): every built idea said on its own board in Review, with only his ideas spoken. Builders B1 and B2b are stopped; their dumps are stopped. Building resumes when David says.
+
 ## Length is measured, not trimmed — yet (David 2026-12-09: "We are not ready to trim yet")
 
 Saying every idea on its own board makes Review long: with two findings of one computer counted as two ideas when their claims differ, 10 r1 boards went from 15–28 kept facts to 42–97 (368–717 words to 887–2237). That cost is RECORDED (`audit-reports/review-length-b3.json`), not cut: no builder trims tries or adds a length bar now. The trim comes later, with these numbers, and must keep every built idea said on its board.
