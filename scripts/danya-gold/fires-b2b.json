@@ -1831,5 +1831,60 @@
   "computer": "tryLines",
   "claim": "After c7 …Rc8: your plan in the best line: Bh3 hits their rook on c8, then after …Rxc7, Qxc7 takes their rook on c7.",
   "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#181",
+  "round": "r5",
+  "idea": "He says a rook trade on f5 leads to mate.",
+  "fen": "5R2/p5p1/6kp/5r2/8/3Q4/5P2/6K1 b - - 4 47",
+  "san": "h5",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Qxf5+ …Kh6 Rh8# is mate in 2.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#184",
+  "round": "r5",
+  "idea": "He calls the knight on f6 a very solid line.",
+  "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+  "san": "Nf6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Nf6 is the engine's own choice here, and you stay a little better.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#196",
+  "round": "r5",
+  "idea": "He calls this position the early f4 Sicilian variation.",
+  "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "san": "f4",
+  "student": "w",
+  "computer": "openingTheoryFacts",
+  "claim": "f4 is the gateway to many variations",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#201",
+  "round": "r5",
+  "idea": "Black often moves the bishop again to f5, and White gets a slightly better position.",
+  "fen": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+  "san": "f5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Bf5 is the engine's own choice here, and you stay a little better.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#202",
+  "round": "r5",
+  "idea": "White usually plays a3 first to prepare c4.",
+  "fen": "rn1qkb1r/ppp1pppp/8/3n1b2/3P4/5N2/PPP1BPPP/RNBQK2R b KQkq - 2 6",
+  "san": "e6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "your plan in the best line: a3 takes b4 from their bishop, c4 hits their knight on d5",
+  "video": "INCkZzSMk98"
  }
 ]
