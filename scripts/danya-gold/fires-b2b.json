@@ -3135,5 +3135,93 @@
   "computer": "tryLines",
   "claim": "If …Ng6 Qh6 …Nhf8, d7 hits their units on c8 and e8 at once.",
   "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "OMpuTbOzyoc#312",
+  "round": "r7",
+  "idea": "Earlier the idea was to distract the knight controlling d7 so that it would move to h7.",
+  "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+  "san": "d7",
+  "student": "w",
+  "computer": "geometryReads",
+  "claim": "First the pawn to d7: once their knight takes on d7, it no longer guards h7.",
+  "video": "OMpuTbOzyoc"
+ },
+ {
+  "id": "QJ3YfBMrVls#12",
+  "round": "r7",
+  "idea": "Re1 is a typical maneuver that Ruy Lopez players will know.",
+  "fen": "r1bq1rk1/2pp1pp1/p1n2n1p/1pb1p3/4P3/1BPP1N2/PP1N1PPP/R1BQ1RK1 w - - 0 9",
+  "san": "Re1",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After Re1 …d6: In the best line, Ng3 brings your knight on f1 back into play.",
+  "video": "QJ3YfBMrVls"
+ },
+ {
+  "id": "QJ3YfBMrVls#24",
+  "round": "r7",
+  "idea": "Ng3 completes the knight maneuver begun earlier.",
+  "fen": "r1bq1rk1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3N1P/PP3PP1/R1BQRNK1 w - - 1 14",
+  "san": "Ng3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Ng3 is the engine's own choice here, and you stay clearly better.",
+  "video": "QJ3YfBMrVls"
+ },
+ {
+  "id": "QJ3YfBMrVls#28",
+  "round": "r7",
+  "idea": "The e3 idea relies on tactics, but he keeps things simple in this game.",
+  "fen": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3NNP/PP3PP1/R1BQR1K1 w - - 3 15",
+  "san": "Be3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "The engine still rates Be3 fine: you get enough for it.",
+  "video": "QJ3YfBMrVls"
+ },
+ {
+  "id": "QJ3YfBMrVls#30",
+  "round": "r7",
+  "idea": "The e4 pawn is effectively untouchable, which is why Be3 is played.",
+  "fen": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3NNP/PP3PP1/R1BQR1K1 w - - 3 15",
+  "san": "Be3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "The engine still rates Be3 fine: you get enough for it.",
+  "video": "QJ3YfBMrVls"
+ },
+ {
+  "id": "QJ3YfBMrVls#29",
+  "round": "r7",
+  "idea": "Bf4 is not his favourite but acceptable; Be3 is the usual way.",
+  "fen": "r1bqr1k1/b1p2pp1/p1np1n1p/1p6/3PP3/1B3NNP/PP3PP1/R1BQR1K1 w - - 3 15",
+  "san": "Bf4",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Bf4 is playable, a little below Bxh6, and you stay clearly better.",
+  "video": "QJ3YfBMrVls"
+ },
+ {
+  "id": "QJ3YfBMrVls#35",
+  "round": "r7",
+  "idea": "Nf5 is natural, but he will not give up e4 or c4 to play it.",
+  "fen": "r2qr1k1/bbp2pp1/p1np1n1p/1p6/3PPB2/1B3NNP/PP3PP1/R2QR1K1 w - - 5 16",
+  "san": "Nf5",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Nf5 is a blunder: it gives away about a piece, where Qd2 held.",
+  "video": "QJ3YfBMrVls"
+ },
+ {
+  "id": "QJ3YfBMrVls#51",
+  "round": "r7",
+  "idea": "exf5 is more precise, but it does not matter much.",
+  "fen": "r3r1k1/bbp2p1n/p1np3Q/1p3q2/3PP3/1B3N1P/PP3PP1/R3R1K1 w - - 0 20",
+  "san": "exf5",
+  "student": "w",
+  "computer": "habitMoments",
+  "claim": "exf5 gains clearly more than Ne5.",
+  "video": "QJ3YfBMrVls"
  }
 ]
