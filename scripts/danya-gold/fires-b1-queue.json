@@ -2103,5 +2103,61 @@
   "claim": "(not built)",
   "status": "excluded",
   "why": "Refuted by the engine at depth 18 on 4r1k1/pb3pb1/4p1N1/1p1q4/3PnPQ1/4B2R/PPr1N1P1/R5K1 b: …Nf6 is the best move, -513 (White's view) after Qg3 fxg6 Re1 Qf5, against -173 for …f5 — it is not a paper tiger that produces nothing."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#28",
+  "idea": "He would prefer the c3 push over c4 here.",
+  "fen": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+  "san": "c3",
+  "student": "w",
+  "computer": "moveStops",
+  "claim": "It also takes b4 from their knight on c6, where it would hit your pawn on a2.",
+  "note": "Board-none queue (decision-weight): read on its pair r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9 / c3."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#33",
+  "idea": "With a pawn on c4, Black would threaten Bf3 and then Nd4.",
+  "fen": "r2q1rk1/ppp2ppp/2nb1n2/6B1/3P2b1/5N2/PPP1BPPP/RN1Q1RK1 w - - 7 10",
+  "san": "c4",
+  "student": "w",
+  "computer": "allowedClause",
+  "claim": "It lets them play …Bxf3.",
+  "note": "Board-none queue (tactic-found): read on its pair r2q1rk1/ppp2ppp/2nb1n2/6B1/3P2b1/5N2/PPP1BPPP/RN1Q1RK1 w - - 7 10 / c4."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#39",
+  "idea": "Bxf6 is a very risky move.",
+  "fen": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+  "san": "Bxf6",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "You play Bxf6 and they answer gxf6: you are a pawn up, and the trades leave more than the count shows: they get the bishop pair",
+  "note": "Board-none queue (evaluation): read on its pair r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11 / Bxf6."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#119",
+  "idea": "Taking on f6 is not dangerous at all.",
+  "fen": "5rk1/ppQ2ppp/5r1q/8/3P4/2P5/PP3PB1/R3R1K1 b - - 0 28",
+  "san": "Qd2",
+  "student": "w",
+  "computer": "engineJudgements",
+  "claim": "The attack on the king on g1 gives them excellent chances, yet checkmate is nowhere near: the engine finds no mate.",
+  "note": "Board-none queue (evaluation): read on its pair 5rk1/ppQ2ppp/5r1q/8/3P4/2P5/PP3PB1/R3R1K1 b - - 0 28 / Qd2."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#101",
+  "idea": "Queen to g3 is also possible.",
+  "fen": "5rk1/ppp2ppp/4r3/3n4/3PN2q/2P2Q2/PP3PB1/R3R1K1 b - - 4 25",
+  "san": "Qg3",
+  "student": "w",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "excluded",
+  "why": "Refuted by the engine at depth 18 on 5rk1/ppp2ppp/4r3/3n4/3PN2q/2P2Q2/PP3PB1/R3R1K1 b: …Qg3 is +789 (White's view) after Nxg3 Rxe1+ Rxe1, the queen simply lost, against +269 for …Rfe8 — it is not a possible move."
  }
 ]
