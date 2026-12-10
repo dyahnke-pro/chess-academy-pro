@@ -898,5 +898,38 @@
   "computer": "kingSiege",
   "claim": "The attacks are not equal: two of your pieces are at their king or one move away (the knight on f3 and the bishop on f4), against one of theirs at yours.",
   "note": "Board-none queue (evaluation): read on its pair 2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13 / h6."
+ },
+ {
+  "video": "25w0mYsx_Lk",
+  "id": "25w0mYsx_Lk#3",
+  "idea": "A good positional line in the Modern is c3.",
+  "fen": "rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+  "san": "c3",
+  "student": "w",
+  "computer": "planIdeas",
+  "claim": "c3 backs your pawn on d4, then c4 hits their knight on d5: a fair plan.",
+  "note": "Board-none queue (plan): read on its pair rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3 / c3."
+ },
+ {
+  "video": "25w0mYsx_Lk",
+  "id": "25w0mYsx_Lk#14",
+  "idea": "We want to take on e5.",
+  "fen": "r1bq1rk1/ppp1ppb1/2np1npp/8/3PP2B/2PB1N2/PP3PPP/RN1Q1RK1 b - - 1 8",
+  "san": "e5",
+  "student": "w",
+  "computer": "planIdeas",
+  "claim": "A race: you need two moves to finish developing, they need two moves, and you are on move, so strike first: dxe5 takes their pawn on e5 and hits their knight on f6.",
+  "note": "Board-none queue (plan): read on its pair r1bq1rk1/ppp1ppb1/2np1npp/8/3PP2B/2PB1N2/PP3PPP/RN1Q1RK1 b - - 1 8 / e5."
+ },
+ {
+  "video": "25w0mYsx_Lk",
+  "id": "25w0mYsx_Lk#28",
+  "idea": "If Black takes on f4, e5 wins the pinned knight, because it cannot move.",
+  "fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+  "san": "exf4",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "e5 hits their knight on f6, pinned to their queen on e7: it cannot move without losing the queen.",
+  "note": "Board-none queue (tactic-found): read on its pair r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13 / exf4."
  }
 ]
