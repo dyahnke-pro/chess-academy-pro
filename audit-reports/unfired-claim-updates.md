@@ -3,7 +3,7 @@
 ## Kept: 4. The said sentence carries his idea on that board. Please verify these.
 | id | his idea | new claim (said in the Review walk) |
 |---|---|---|
-| -FRuDd_oXz4#28 | c4 is the move he wants to play next. | tryLines: "c4 is about as good as Kh2, and they stay a little better." (was planIdeas "c4 backs your pawn on d5, then c5 strikes at their pawn on d6"). WEAK: it says c4 is good, not that it is the move he wants next. Revert if that is not enough. |
+| -FRuDd_oXz4#28 | REVERTED (coordinator): partial | |
 | 358seoKegqA#83 | White can drop the bishop back to g3, a prospect people often forget. | tryLines: "Bg3 is the engine's own choice here, and the game stays about level." (Review also says "g3 is a real mistake: the engine prefers Bg3."). The "people forget" part is not said. |
 | KwbAHRLJ1RY#18 | Taking on c6 is a trap that many beginners do not notice. | situationLesson: "…was the defender of your pawn on e5, so the capture removes the defender". This is the trap's mechanism. The "beginners miss it" part is not said. |
 | KwbAHRLJ1RY#19 | same idea as #18 | same claim |

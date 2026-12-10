@@ -4368,10 +4368,9 @@
   "fen": "r1bq1rk1/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N1P/P1P2PP1/R1BQ1RK1 w - - 1 10",
   "san": "c4",
   "student": "w",
-  "computer": "tryLines",
-  "claim": "c4 is about as good as Kh2, and they stay a little better.",
-  "video": "-FRuDd_oXz4",
-  "note": "fixer unfired 2026-12-10: the claim was stale; the Review walk says it as: c4 is about as good as Kh2, and they stay a little better. (was planIdeas: c4 backs your pawn on d5, then c5 strikes at their pawn on d6)"
+  "computer": "planIdeas",
+  "claim": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6",
+  "video": "-FRuDd_oXz4"
  },
  {
   "id": "-FRuDd_oXz4#34",
