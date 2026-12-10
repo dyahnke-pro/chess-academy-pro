@@ -678,6 +678,10 @@ Of the word grader's "matches", the labellers found most partials name his move 
 
 The packets' `fen` is sometimes the board AFTER the move, or carries the wrong side to move: 7 of 34 excluded rows checked had numbers that only matched a rebuilt board. Every row is read on the idea's `pairs` (fenBefore, san) from `danya-grade-jobs-rN.json`, or the builder checks the side to move and the move's legality before writing it, and every `why` names the board its numbers come from. An excluded / depth-dependent row the engine check finds `wrong` or `unclear` reopens (the ledger reads `danya-status-*checked.json`); an unclear one goes to re-boarding.
 
+## Only his ideas are spoken (David 2026-12-09 22:48: "I only want Danya's ideas spoken. The other facts/computers are only there to help compute what he would say. We need to silence those narrations and only allow the Danya phrases")
+
+This is plan step 2 ("THE DECIDER SPEAKS ONLY FROM THAT LIST, nothing else"), now enforced. The list of his idea types is the claims of his built fire rows (computer + claim shape), one table. A fact whose claim is not on the list is still COMPUTED and still feeds the record and the other computers, but it is never spoken, on any surface. Review gives every move (both seats, graded moves too) its thought, so every idea of his can be said on its own board, and only his types speak there. The always-said exemptions (move's top fact, opening name, danger step) are not on the list unless he says them. The ledger's "said" is measured on the real Review walk with this filter on.
+
 ## Length is measured, not trimmed — yet (David 2026-12-09: "We are not ready to trim yet")
 
 Saying every idea on its own board makes Review long: with two findings of one computer counted as two ideas when their claims differ, 10 r1 boards went from 15–28 kept facts to 42–97 (368–717 words to 887–2237). That cost is RECORDED (`audit-reports/review-length-b3.json`), not cut: no builder trims tries or adds a length bar now. The trim comes later, with these numbers, and must keep every built idea said on its board.
