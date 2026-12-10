@@ -1639,5 +1639,49 @@
   "computer": "computeMoveFundamentals",
   "claim": "It also takes the g4 square away from their bishop.",
   "note": "Board-none queue (move-purpose): read on its pair rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5 / f3."
+ },
+ {
+  "video": "25w0mYsx_Lk",
+  "id": "25w0mYsx_Lk#4",
+  "idea": "c3 means the bishop on g7 bites on granite against the d4 pawn.",
+  "fen": "rnbqk1nr/ppppppbp/6p1/8/3PP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+  "san": "d6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Their bishop on g7 bites on granite: its long diagonal runs into your pawn on d4, and the pawn on c3 guards it.",
+  "note": "Board-none queue (move-purpose): read on its pair rnbqk1nr/ppppppbp/6p1/8/3PP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3 / d6."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#100",
+  "idea": "The point of Nf4 for Black is to protect the g6 square.",
+  "fen": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 b - - 0 15",
+  "san": "Nf4",
+  "student": "w",
+  "computer": "kingSiege",
+  "claim": "The point of their …Nf4 is to guard g6: your knight on f3 was on its way there to fork their queen on e7 and rook on f8.",
+  "note": "Board-none queue (move-purpose): read on its pair r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 b - - 0 15 / Nf4."
+ },
+ {
+  "video": "3XUh57mV8a8",
+  "id": "3XUh57mV8a8#94",
+  "idea": "f4 is more harmful than good because it pushes the pawn to a dark square.",
+  "fen": "8/p1p2pk1/2pp3p/4b3/8/2P3B1/PP3P1P/4K3 w - - 1 25",
+  "san": "f4",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "f4 puts the pawn on a dark square, the colour of their own bishop on g3: it takes f4 and e5 from the bishop.",
+  "note": "Board-none queue (evaluation): read on its pair 8/p1p2pk1/2pp3p/4b3/8/2P3B1/PP3P1P/4K3 w - - 1 25 / f4."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#189",
+  "idea": "Getting behind the passed pawn with the queen on e3 is his idea.",
+  "fen": "4r1k1/pp2q1p1/7p/5R2/2P1pQ2/1P4PK/P6P/8 w - - 7 35",
+  "san": "Qe3",
+  "student": "w",
+  "computer": "frozenTarget",
+  "claim": "Their pawn on e4 will fall. Three of your pieces can reach it, your queen, rook and king, and only one of theirs can guard it. It is frozen in place",
+  "note": "Board-none queue (plan): read on its pair 4r1k1/pp2q1p1/7p/5R2/2P1pQ2/1P4PK/P6P/8 w - - 7 35 / Qe3."
  }
 ]
