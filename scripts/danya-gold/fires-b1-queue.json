@@ -2159,5 +2159,71 @@
   "claim": "(not built)",
   "status": "excluded",
   "why": "Refuted by the engine at depth 18 on 5rk1/ppp2ppp/4r3/3n4/3PN2q/2P2Q2/PP3PB1/R3R1K1 b: …Qg3 is +789 (White's view) after Nxg3 Rxe1+ Rxe1, the queen simply lost, against +269 for …Rfe8 — it is not a possible move."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#135",
+  "idea": "Black could take on g2.",
+  "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/q4PB1/5RK1 b - - 0 32",
+  "san": "Rxg2+",
+  "student": "w",
+  "computer": "planIdeas",
+  "claim": "Their plan in the best line: after Kxg2, …Qc2 heads for g6, then …Qg6+ brings more force toward your king.",
+  "note": "Board-none queue (threat-made): read on its pair 5rk1/pRQ2ppp/6r1/8/2PP4/8/q4PB1/5RK1 b - - 0 32 / Rxg2+."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#167",
+  "idea": "Rook to b1 then rook to b8 is possible, but not the most efficient.",
+  "fen": "5rk1/p1P3p1/q6p/5p2/8/6QB/5P2/2R3K1 w - - 0 43",
+  "san": "Rb1",
+  "student": "w",
+  "computer": "pictureVerdict",
+  "claim": "You're winning, and Qe5 goes straight for it.",
+  "note": "Board-none queue (decision-weight): read on its pair 5rk1/p1P3p1/q6p/5p2/8/6QB/5P2/2R3K1 w - - 0 43 / Rb1."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#176",
+  "idea": "If Black plays g6, the seventh rank opens and allows a ladder mate.",
+  "fen": "2R5/p5pk/7p/5r2/8/3Q4/5P2/6K1 b - - 2 46",
+  "san": "g6",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Qd7+ …Rf7 Qxf7# is mate in 2. …Rf7 only blocks for one move.",
+  "note": "Board-none queue (tactic-found): read on its pair 2R5/p5pk/7p/5r2/8/3Q4/5P2/6K1 b - - 2 46 / g6."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#187",
+  "idea": "He points at c6 as the square Black answers on.",
+  "fen": "rnbqkb1r/pp2pppp/2P2n2/8/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 4",
+  "san": "Nxc6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Taking back on c6 with the knight keeps the pawn structure intact: the pawn from b7 would have left their isolated pawns.",
+  "note": "Board-none queue (move-purpose): read on its pair rnbqkb1r/pp2pppp/2P2n2/8/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 4 / Nxc6."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#193",
+  "idea": "He says Black is just better here, with total control over d4.",
+  "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "san": "d4",
+  "student": "w",
+  "computer": "pictureCounterplay",
+  "claim": "Their resource is the knight: from c6 it hits your pawn on d4. Nothing stops it in the best line.",
+  "note": "Board-none queue (evaluation): read on its pair rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2 / d4."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#215",
+  "idea": "White can play c3 or Be3.",
+  "fen": "rn1qkb1r/ppp2ppp/4bn2/8/8/8/PPPPBPPP/RNBQK1NR w KQkq - 0 6",
+  "san": "c3",
+  "student": "w",
+  "computer": "moveOrder",
+  "claim": "The order matters: c3 before d4. d4 at once would have met …c5, and the engine rates it about half a pawn worse.",
+  "note": "Board-none queue (move-purpose): read on its pair rn1qkb1r/ppp2ppp/4bn2/8/8/8/PPPPBPPP/RNBQK1NR w KQkq - 0 6 / c3."
  }
 ]
