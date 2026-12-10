@@ -2425,5 +2425,53 @@
   "computer": "openingTheoryFacts",
   "claim": "…e6 is the gateway to many variations: from here the masters' moves lead into 15 named lines of the French Defense",
   "note": "Board-none queue (opening-name): read on its pair rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1 / e6."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#4",
+  "idea": "Black's e6 sets up the Queen's Gambit Declined.",
+  "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+  "san": "d5",
+  "student": "b",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "board-doubt",
+  "why": "Its only pair is …d5; the idea is about …e6 (the QGD setup). Needs the board after …e6 (Hv#5's e6 pair, where openingTheoryFacts names the Queen's Gambit Declined) — re-board onto that move."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#5",
+  "idea": "Next he wants his king on e7.",
+  "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+  "san": "e6",
+  "student": "b",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "board-doubt",
+  "why": "The king-to-e7 idea (castling by hand) needs the board where the king actually walks (…Ke7 / …Kf8 later in the game, kingWalk's board), not the …e6 pair at move 3."
+ },
+ {
+  "video": "HvrXmUORIcQ",
+  "id": "HvrXmUORIcQ#14",
+  "idea": "Fianchetto the bishop, then castle by hand with the rook going to e8.",
+  "fen": "rnbq1b1r/ppp1kppp/4pn2/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R w KQ - 3 5",
+  "san": "Nc3",
+  "student": "b",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "board-doubt",
+  "why": "Fianchetto then castle by hand with …Re8 needs the board of Black's king walk (…Kf8/…Kg7 after …g6 …Bg7), where kingWalk reads castling by hand; the Nc3 pair has neither the fianchetto nor the king move."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#217",
+  "idea": "He would probably play c3, which gives an isolated queen's pawn.",
+  "fen": "rn1qkb1r/ppp2ppp/4bn2/8/8/8/PPPPBPPP/RNBQK1NR w KQkq - 0 6",
+  "san": "c3",
+  "student": "w",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "board-doubt",
+  "why": "The isolated queen's pawn exists only after c3 d4 …cxd4 (the exchange that leaves the d-pawn alone, boardStructure's board); the c3 and d4 pairs are before it. Re-board onto the ply after the exchange."
  }
 ]
