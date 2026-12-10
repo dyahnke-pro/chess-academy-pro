@@ -518,7 +518,7 @@
  "moveIntent": [
   "clears the way to castle",
   "it rules out s p taking s p on m with check",
-  "s m stops m which would hit s p on m",
+  "s m stops m then m wins the p on m",
   "s play m first so that m can hit s p on m",
   "s play m first so that m can threaten mate on m",
   "s play m first to free s p on m for m"
