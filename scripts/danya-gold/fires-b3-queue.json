@@ -76,5 +76,31 @@
   "computer": "engineJudgements",
   "claim": "You have things under control: the position is winning, and with no queen left they have nothing to strike back with.",
   "note": "said (Review, spokenOn) on its own board: pairs[0], the board before the move"
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#233",
+  "round": "r7",
+  "idea": "White's position is under no immediate duress.",
+  "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQR1K1 b kq - 1 10",
+  "readFen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQR1K1 b kq - 1 10",
+  "san": "e6",
+  "student": "w",
+  "computer": "standingColour",
+  "claim": "You have a solid position, a little better, and under no immediate duress.",
+  "note": "said (Review, spokenOn) on its own board after 3cdf88a1 (was held same-idea behind the bare band)"
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#272",
+  "round": "r7",
+  "idea": "Material is equal, but White's king is the problem.",
+  "fen": "2rqr1k1/3n1p2/p3pb1p/1p6/8/P1NB1P1P/1P1Q1P2/2R1R1K1 b - - 0 19",
+  "readFen": "2rqr1k1/3n1p2/p3pb1p/1p6/8/P1NB1P1P/1P1Q1P2/2R1R1K1 b - - 0 19",
+  "san": "Ne5",
+  "student": "w",
+  "computer": "engineJudgements",
+  "claim": "The material is level, yet your king on g1 is the problem, with only the pawn on f2 left in front of it: that is why the engine prefers their side.",
+  "note": "said (Review, spokenOn) on its own board after 3cdf88a1 (was held same-idea behind the bare band)"
  }
 ]
