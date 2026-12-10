@@ -91,6 +91,9 @@ function forkNext(b: Chess, defender: Color, mover: Color): { san: string; hits:
     try { nb.move(q.san); } catch { continue; }
     if (nb.inCheck()) continue;
     const fen = nb.fen();
+    // A forker the defender wins on its square is no fork: taking it answers
+    // both hits (…Nc2 into Qxc2, e7 into …Qxe7).
+    if (legalSeeGainFor(fen, q.to as Square, defender) > 0) continue;
     const hits: Array<{ square: string; piece: string }> = [];
     for (const x of nb.board().flat()) {
       if (!x || x.color !== defender || x.type === 'k' || x.type === 'p') continue;

@@ -5133,7 +5133,7 @@ export const BOARD_COMPUTERS = {
         const text = renderHarmlessAttack({ mine, moveSan: mark(moveSan, ha.defender === 'w' ? 'b' : 'w'), target: ha.target,
           targetPiece: NAMES[ha.targetType] ?? 'piece', steps: ha.steps.map((x) => mark(x, ha.defender)) });
         const key = `harmless-attack:${ha.target}`;
-        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [ha.attacker, ha.target], stakes: null,
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [ha.attacker, ha.target, ...ha.steps.map((x) => x.match(/[a-h][1-8]/g)?.pop() ?? '').filter(Boolean)], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: !mine, thread: LOCAL_THREAD, fen: fenAfter }));
       }
       // THE KICK THAT SETS UP A FORK: every safe retreat of the hit piece
