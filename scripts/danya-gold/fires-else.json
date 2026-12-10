@@ -1,4 +1,54 @@
 [
- {"video": "QJ3YfBMrVls", "id": "QJ3YfBMrVls#156", "round": "r7", "idea": "Bc4 against the Sicilian is called the scholastic variation.", "fen": "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2", "san": "Bc4", "student": "w", "computer": "openingAnnouncementForGame", "claim": "This game is the Sicilian Defense: Bowdler Attack", "status": "excluded", "why": "wrong name, by the opening database, on its board (rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w, White plays Bc4): src/data/openings-lichess.json names 1.e4 c5 2.Bc4 'Sicilian Defense: Bowdler Attack' (B20) and no opening in it is called 'scholastic'. The coach says the database's true name there (openingAnnouncementForGame, said in Review, proof fires6-proof-r7)."},
- {"video": "-Y5bZoD6TM0", "id": "-Y5bZoD6TM0#255", "round": "r3", "idea": "Nf3 and Ng4 both nearly work, but White has just enough to keep the knight away.", "fen": "r2qk2r/ppp1bpp1/3pbn1p/8/3nPP2/2N3PP/PPP3B1/R1BQ1RK1 b kq - 0 10", "san": "Nf3+", "student": "w", "computer": "evalWords", "claim": "…Nf3+ is a blunder: it gives away more than a piece", "status": "excluded", "why": "refuted by the engine on the re-boarded board (r2qk2r/ppp1bpp1/3pbn1p/8/3nPP2/2N3PP/PPP3B1/R1BQ1RK1 b, Black to move), depth 18: best …c5 -3.83 (11.Be3 O-O), …Nf3+ +0.82 (11.Qxf3 c6) and …Ng4 +0.89 (11.Qxd4 Nf6): both throw away about 4.6 pawns, so 'nearly work' is false. The true half (White keeps the knight away) is said by evalWords' blunder line, which Review keeps (proof fires6-proof-r3)."}
+ {
+  "video": "QJ3YfBMrVls",
+  "id": "QJ3YfBMrVls#156",
+  "round": "r7",
+  "idea": "Bc4 against the Sicilian is called the scholastic variation.",
+  "fen": "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+  "san": "Bc4",
+  "student": "w",
+  "computer": "openingAnnouncementForGame",
+  "claim": "This game is the Sicilian Defense: Bowdler Attack",
+  "status": "excluded",
+  "why": "wrong name, by the opening database, on its board (rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w, White plays Bc4): src/data/openings-lichess.json names 1.e4 c5 2.Bc4 'Sicilian Defense: Bowdler Attack' (B20) and no opening in it is called 'scholastic'. The coach says the database's true name there (openingAnnouncementForGame, said in Review, proof fires6-proof-r7)."
+ },
+ {
+  "video": "-Y5bZoD6TM0",
+  "id": "-Y5bZoD6TM0#255",
+  "round": "r3",
+  "idea": "Nf3 and Ng4 both nearly work, but White has just enough to keep the knight away.",
+  "fen": "r2qk2r/ppp1bpp1/3pbn1p/8/3nPP2/2N3PP/PPP3B1/R1BQ1RK1 b kq - 0 10",
+  "san": "Nf3+",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "…Nf3+ is a blunder: it gives away more than a piece",
+  "status": "excluded",
+  "why": "refuted by the engine on the re-boarded board (r2qk2r/ppp1bpp1/3pbn1p/8/3nPP2/2N3PP/PPP3B1/R1BQ1RK1 b, Black to move), depth 18: best …c5 -3.83 (11.Be3 O-O), …Nf3+ +0.82 (11.Qxf3 c6) and …Ng4 +0.89 (11.Qxd4 Nf6): both throw away about 4.6 pawns, so 'nearly work' is false. The true half (White keeps the knight away) is said by evalWords' blunder line, which Review keeps (proof fires6-proof-r3)."
+ },
+ {
+  "video": "91lZ8sfu-XU",
+  "id": "91lZ8sfu-XU#125",
+  "round": "r2",
+  "idea": "White has to open the position as quickly as possible.",
+  "fen": "rn2k2r/pppq1ppp/3b1n2/3p1p2/3P4/2PQPN2/PP3PPP/RNB1K2R w KQkq - 4 8",
+  "san": "c4",
+  "student": "b",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "excluded",
+  "why": "not borne out by the engine on its board (rn2k2r/pppq1ppp/3b1n2/3p1p2/3P4/2PQPN2/PP3PPP/RNB1K2R w, White to move), depth 18: the slow 8.b3 is best (-0.14, pv 8...Nc6 9.c4), the opening 8.c4 -0.17 (8...dxc4 9.Qxc4), 8.Bd2 -0.28: opening at once gains nothing over a slow move. The locked-centre lesson said there ('nothing opens soon, development need not be rushed') is the engine-true version."
+ },
+ {
+  "video": "91lZ8sfu-XU",
+  "id": "91lZ8sfu-XU#144",
+  "round": "r2",
+  "idea": "White has to open things up rather than bring pieces into the centre slowly.",
+  "fen": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/R4RK1 w - - 0 12",
+  "san": "c4",
+  "student": "b",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "excluded",
+  "why": "not borne out by the engine on its board (rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/R4RK1 w, White to move), depth 18: 12.c4 -0.61 is first but the slow rook moves are as good: 12.Rfc1 -0.64, 12.Rac1 -0.64, 12.Rae1 -0.74, 12.Rfe1 -0.76 (each pv plays c4 a move later). 'Has to open rather than bring pieces in' is a 3-15 cp difference. The c4 move is said in Review as computeMoveFundamentals 'which opens up the center' and tryLines 'c4 is about as good as a4'."
+ }
 ]
