@@ -2225,5 +2225,50 @@
   "computer": "moveOrder",
   "claim": "The order matters: c3 before d4. d4 at once would have met …c5, and the engine rates it about half a pawn worse.",
   "note": "Board-none queue (move-purpose): read on its pair rn1qkb1r/ppp2ppp/4bn2/8/8/8/PPPPBPPP/RNBQK1NR w KQkq - 0 6 / c3."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#222",
+  "idea": "Taking on f3 comes first, since Black can take with the knight.",
+  "fen": "r2q1rk1/ppp2ppp/2nb1n2/8/2PP2b1/5N2/PP2BPPP/RNBQ1RK1 w - - 1 10",
+  "san": "Be3",
+  "student": "w",
+  "computer": "moveOrder",
+  "claim": "Be3 first — Nc3 straight away would have run into …Bxf3, and the engine rates it about 2 pawns worse.",
+  "note": "Board-none queue (move-purpose): read on its pair r2q1rk1/ppp2ppp/2nb1n2/8/2PP2b1/5N2/PP2BPPP/RNBQ1RK1 w - - 1 10 / Be3."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#230",
+  "idea": "He doubts h3 first, since it creates a hook.",
+  "fen": "r2q1rk1/ppp2pp1/2nbbn1p/8/3P4/2P2N2/PP2BPPP/RNBQ1RK1 w - - 0 10",
+  "san": "h3",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "A bishop aimed at a pawn by the king is a tactical alarm: their bishop on e6 now looks straight at your pawn on h3.",
+  "note": "Board-none queue (move-purpose): read on its pair r2q1rk1/ppp2pp1/2nbbn1p/8/3P4/2P2N2/PP2BPPP/RNBQ1RK1 w - - 0 10 / h3."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#264",
+  "idea": "If Rxc2, he thinks Black has a beautiful save with Bxe5.",
+  "fen": "5rk1/pppq1ppp/3b1r2/4P3/8/2P5/PP1NRPPP/R2Q2K1 b - - 0 16",
+  "san": "Bxe5",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "…Bxe5 takes the pawn, and it is clearly the best move here. The next best, …Re6, gives up about two pawns.",
+  "note": "Board-none queue (tactic-found): read on its pair 5rk1/pppq1ppp/3b1r2/4P3/8/2P5/PP1NRPPP/R2Q2K1 b - - 0 16 / Bxe5."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#218",
+  "idea": "He will check with the engine, and says Black does not play c5.",
+  "fen": "rn1qkb1r/ppp2ppp/4bn2/8/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 6",
+  "san": "c5",
+  "student": "w",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "excluded",
+  "why": "Refuted by the engine at depth 18 on rn1qkb1r/ppp2ppp/4bn2/8/3P4/8/PPP1BPPP/RNBQK1NR b: …c5 is the best move, +67 (White's view) after Nf3 Nc6 c3 cxd4 cxd4 Bb4+, against +122 for …h6 and +123 for …c6 — so 'Black does not play c5' is false."
  }
 ]
