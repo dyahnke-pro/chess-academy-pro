@@ -1,8 +1,8 @@
-worker6 fires status — 2026-12-10T00:31:47Z — head ba65128e
-r1: running since 2026-12-10T00:11:40Z; 152 tests done, fired 70
+worker6 fires status — 2026-12-10T00:55:49Z — head 74d6286b
+r1: running since 2026-12-10T00:11:40Z; 256 tests done, fired 122
 r2: not started
 r3: not started
 r4: not started
 r5: not started
-r6: running since 2026-12-10T00:11:40Z; 196 tests done, fired 52
-r7: running since 2026-12-10T00:11:40Z; 195 tests done, fired 28
+r6: running since 2026-12-10T00:11:40Z; 276 tests done, fired 130
+r7: running since 2026-12-10T00:11:40Z; 237 tests done, fired 65
