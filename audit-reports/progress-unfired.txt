@@ -4,3 +4,4 @@
 03:09 gate check: both built rows pass the shape table (isHisIdea true); live 'not-his-idea' is selectedByDanya (lesson fitted selector), not the shape gate. Review: #65 held already-said, #11 never reaches the walk. 63-row sample restarted.
 03:29 sample running: 19 rows checked
 03:55 sample (with full review dump) 21 rows; r3 done
+04:04 26 rows (sample); fixed: idea-shape opener (build-idea-types). Causes so far in unfired-causes.json

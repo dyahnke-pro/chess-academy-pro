@@ -13,7 +13,19 @@
   "3nyxVHwDCTY#64 planIdeas",
   "3nyxVHwDCTY#26 tryLines",
   "3nyxVHwDCTY#74 purposeIdeas",
-  "Dj_hLEdDpAg#18 situationLesson"
+  "Dj_hLEdDpAg#18 situationLesson",
+  "INCkZzSMk98#33 allowedClause"
+ ],
+ "does-not-fire": [
+  "26ZXZEiudhA#8 findProphylaxis",
+  "26ZXZEiudhA#9 computeMoveFundamentals",
+  "475QvJRimkI#73 habitMoments",
+  "475QvJRimkI#147 moveJob",
+  "475QvJRimkI#110 habitMoments",
+  "0ipLPOAN_m8#130 moveJob",
+  "Dj_hLEdDpAg#4 computeMoveFundamentals",
+  "INCkZzSMk98#24 moveStops",
+  "INCkZzSMk98#28 moveStops"
  ],
  "fires-not-in-review(v1, no dump)": [
   "475QvJRimkI#75 tryLines",
@@ -25,24 +37,17 @@
   "D7sbbap9lIc#38 tryLines",
   "D7sbbap9lIc#47 tryLines"
  ],
- "does-not-fire": [
-  "26ZXZEiudhA#8 findProphylaxis",
-  "26ZXZEiudhA#9 computeMoveFundamentals",
-  "475QvJRimkI#73 habitMoments",
-  "475QvJRimkI#147 moveJob",
-  "475QvJRimkI#110 habitMoments",
-  "0ipLPOAN_m8#130 moveJob",
-  "Dj_hLEdDpAg#4 computeMoveFundamentals"
+ "fires-computer-absent-from-review-walk": [
+  "-FRuDd_oXz4#3 tryLines",
+  "-FRuDd_oXz4#34 tryLines",
+  "358seoKegqA#83 picturePlan",
+  "INCkZzSMk98#13 tryLines",
+  "INCkZzSMk98#14 tryLines"
  ],
  "fires-held-review-already-said": [
   "1671V8LrEwk#65 squareReads",
   "358seoKegqA#67 squareReads",
   "Dj_hLEdDpAg#26 situationLesson"
- ],
- "fires-computer-absent-from-review-walk": [
-  "-FRuDd_oXz4#3 tryLines",
-  "-FRuDd_oXz4#34 tryLines",
-  "358seoKegqA#83 picturePlan"
  ],
  "fires-review-other-wording(stale-claim?)": [
   "-FRuDd_oXz4#28 planIdeas",
