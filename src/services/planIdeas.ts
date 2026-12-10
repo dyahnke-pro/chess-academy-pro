@@ -43,6 +43,7 @@ import { openingAtPosition, openingPositionsLoaded } from './openingPositions';
 import type { IdeaKind } from './ideaKind';
 import { materialBalance } from './pieceValues';
 import { findPins } from './pinGeometry';
+import { findXrays, pressureCount } from './positionReadingService';
 
 const FILES = 'abcdefgh';
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
@@ -1611,13 +1612,14 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
   // A rook (or queen) onto the file of their queen or king, with units still
   // between: it faces it, ready for when the file opens (an x-ray).
   if ((m.piece === 'r' || m.piece === 'q') && !m.captured && m.to[0] !== m.from[0]) {
+    // The line is the x-ray reader's latent read (`findXrays({ latent })`):
+    // the moved piece down its file onto their queen or king through one or
+    // two units.
+    const lines = findXrays(a.fen(), side, { latent: true }).filter((x) => x.slider === m.to && x.target[0] === m.to[0]);
     for (const t of ['q', 'k'] as const) {
-      const at = a.findPiece({ type: t, color: them }).find((x) => x[0] === m.to[0]);
-      if (!at || (t === 'q' && m.piece === 'q')) continue;
-      const lo = Math.min(rankOf(at), rankOf(m.to)); const hi = Math.max(rankOf(at), rankOf(m.to));
-      let between = 0;
-      for (let r = lo + 1; r < hi; r += 1) if (a.get(sq(fileOf(at), r) as Square)) between += 1;
-      if (between >= 1 && between <= 2 && !(t === 'k' && out.some((d) => d.k === 'shield'))) { out.push({ k: 'faces', piece: t, square: at }); break; }
+      const x = lines.find((l) => l.targetPiece === t);
+      if (!x || (t === 'q' && m.piece === 'q')) continue;
+      if (!(t === 'k' && out.some((d) => d.k === 'shield'))) { out.push({ k: 'faces', piece: t, square: x.target }); break; }
     }
   }
   // A ROOK (or queen) THAT ADDS PRESSURE (his "…Rd8 to add pressure on d4",
@@ -1642,7 +1644,8 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
       }
       if (!target) continue;
       const u = a.get(target as Square)!;
-      const others = a.attackers(target as Square, side).filter((x) => x !== m.to).length;
+      // Another attacker already on it: the one count (`pressureCount`).
+      const others = (pressureCount(a.fen(), target as Square)?.attackerSquares ?? []).filter((x) => x !== m.to).length;
       const pinned = findPins(a).some((pn) => pn.beneficiary === side && pn.involvedSquares[1] === target);
       // Behind its own piece the rook only presses a pinned piece: that one
       // cannot run when the line opens.
