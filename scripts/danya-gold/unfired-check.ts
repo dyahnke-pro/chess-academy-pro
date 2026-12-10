@@ -13,6 +13,7 @@ type Row = Record<string, any>;
 const rows: Array<Row & { file: string }> = [];
 for (const n of readdirSync('scripts/danya-gold').filter((n) => /^fires-.*\.json$/.test(n)).sort())
   for (const r of JSON.parse(readFileSync(`scripts/danya-gold/${n}`, 'utf8')) as Row[]) if (r.id && want.has(r.id)) rows.push({ ...r, file: n });
+rows.sort((a, b) => String(a.game ?? a.video).localeCompare(String(b.game ?? b.video)));
 const done = new Set<string>();
 if (!process.env.REDO && existsSync(OUT)) for (const l of readFileSync(OUT, 'utf8').split('\n')) if (l) { try { const j = JSON.parse(l); done.add(`${j.id}|${j.file}|${j.computer}|${j.claim}`); } catch { /* */ } }
 for (const r of rows) {

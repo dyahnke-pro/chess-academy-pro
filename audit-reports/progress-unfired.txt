@@ -1,2 +1,3 @@
 00:51 started measuring
 01:14 rows 2 checked / 1 fired / 0 said; held: already-said, not-his-idea; slow (~20 min load on 2 contended CPUs), switching to a 60-row sample across rounds
+01:24 PAUSED by coordinator: 4 rows checked / 2 fired / 0 said; held: already-said + not-his-idea (1671V8LrEwk#65 squareReads)
