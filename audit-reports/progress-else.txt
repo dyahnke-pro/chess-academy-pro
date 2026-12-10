@@ -1,0 +1,1 @@
+02:51 else: DONE pass. 475Q#190 fix coded (moveOrder pin reason, unit-checked) but the 475Q game walk throws at thoughtComposer.ts:900 (a fact with no idea kind) on base bb1c0b7c, so Review says nothing on any move of that game: unverifiable until the composer owner fixes it

@@ -212,8 +212,8 @@
   "san": "Qh3",
   "student": "w",
   "computer": "moveOrder",
-  "claim": "Qh3 first — dxe5 straight away would have run into …Nxe5, which hits your bishop on d3 and your rook on f3 at once.",
-  "note": "said (spokenOn) on its own board"
+  "claim": "Qh3 first: it pins their knight on d7 to their king, so after it dxe5 can no longer be met by …Nxe5.",
+  "note": "else fixer: moveOrder now says the pin that makes the order work"
  },
  {
   "video": "475QvJRimkI",
@@ -355,8 +355,8 @@
   "san": "d5",
   "student": "b",
   "computer": "habitMoments",
-  "claim": "d5 is a fully respected master line: 35% of master games here choose it.",
-  "note": "said (spokenOn) on its own board"
+  "claim": "d5 is a fully respected master line: 35% of master games here choose it, the other road beside the main move Nf6 (48%).",
+  "note": "else fixer: the respected band names the main move it is played instead of; its habit claim now carries the move, so the sideline line said on c3 no longer holds it as already said"
  },
  {
   "video": "Dj_hLEdDpAg",

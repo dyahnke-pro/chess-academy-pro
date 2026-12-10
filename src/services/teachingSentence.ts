@@ -3967,6 +3967,7 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
     case 'close': return `${t.name} is about as good as ${t.bestName}${tail}.`;
     case 'playable': return `${t.name} is playable, a little below ${t.bestName}${tail}.`;
     case 'viable': return `${t.name} is a viable alternative to ${t.bestName}: a little less${tail}.`;
+    case 'decides': return `${t.name} decides the game as surely as ${t.bestName}${tail}.`;
     case 'worse': return `${t.name} is a clear step down from ${t.bestName}${tail}.`;
     case 'bad': return `${t.name} is a real mistake: the engine prefers ${t.bestName}.`;
   }
@@ -4372,7 +4373,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return `There is a forced mate in ${m.moves} here. See the whole line in your head, every check and every reply, before you play the first move.`;
     case 'book-standing':
       return m.band === 'main' ? `${san} is the main road: ${m.pct}% of master games here go this way, so it is the solid, well-trodden line to learn first.`
-        : m.band === 'respected' ? `${san} is a fully respected master line: ${m.pct}% of master games here choose it.`
+        : m.band === 'respected' ? `${san} is a fully respected master line: ${m.pct}% of master games here choose it${m.main ? `, the other road beside the main move ${m.main.san} (${m.main.pct}%)` : ''}.`
         : m.games === 0 ? `${san} is a rare move here: none of the ${m.total} master games in the database tried it, so many opponents will not know it.`
         : `${san} is a rare move here: only ${m.games} of ${m.total} master games tried it, so many opponents will not know it.`;
     case 'book-compare': {

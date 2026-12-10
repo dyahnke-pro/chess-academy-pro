@@ -129,8 +129,8 @@
   "the queenside is closed and quiet"
  ],
  "deepCombination": [
-  "m gives up s p on m after m s play m it ends in mate",
-  "m gives up s p on m after m s play m s win a p for a p"
+  "m gives up s p on m with check after m s play m it ends in mate",
+  "m gives up s p on m with check after m s play m s win a p for a p"
  ],
  "deepFact": [
   "it also heads on to m where it gives check to s p",
@@ -304,7 +304,6 @@
   "every p move has a drawback so ask what it is after m s p on m is already looking at m a square by s p no p guards now",
   "fast moves under time pressure are where slips come from",
   "forget s p",
-  "fully respected master line",
   "has not moved",
   "how the game will be won",
   "is not a mating attack",
@@ -318,7 +317,7 @@
   "m gains clearly more than m",
   "m hits s p on m so the next move needs care m holds while m gives up about a p",
   "m is a fully respected master line",
-  "m is a fully respected master line n of master games here choose it",
+  "m is a fully respected master line n of master games here choose it the other road beside the main move m n",
   "m is n of the answers that hold with m while blocking with m costs about n p",
   "m is no mistake",
   "m is no mistake it is the engine s own choice a level game does not mean someone went wrong",
@@ -551,13 +550,13 @@
   "m at once would have met m hitting the p with tempo and it has to go back to m",
   "m comes first because it makes m possible",
   "m comes first because it makes m possible before it m could not be played",
+  "m first it pins s p on m to s p so after it m can no longer be met by m",
   "m first it removes s p on m",
   "m first it removes s p on m the p that would meet m with m",
   "m first m straight away would have run into m",
   "m first m straight away would have run into m and the engine rates it about a p worse",
   "m first m straight away would have run into m and the engine rates it about n p worse",
   "m first m straight away would have run into m and the line after it would have cost material",
-  "m first m straight away would have run into m which hits s p on m and s p on m at once",
   "m first m straight away would run into m",
   "m has to come first it makes m safe for s p m straight away would lose it to m",
   "m hitting the p with tempo",
@@ -1015,7 +1014,6 @@
   "s p on m is guarded only by the p on m and s p on m is aimed at it with the p on m behind the p the battery is built m m lets the p land on m next to s p on m that sacrifice is ready if the conditions are right",
   "s p on m is guarded twice by the p on m and by the p on m",
   "s p on m is guarded twice by the p on m and by the p on m that is why m does not threaten anything right now the point would be to decoy the p off the p but after m the p is just lost it does not work yet the line between the p is shut by m and m and the p on m still guards the p so it has to leave first",
-  "s p on m is kicked by m",
   "s p on m is kicked by m and heads for m",
   "s p on m is the last p p at home and it can be developed to a wide variety of squares m m m and m",
   "s p on m next to the p on m does not rule out m later many players wrongly think it does stay flexible and play it when the other side s setup asks for it",
@@ -1210,6 +1208,7 @@
   "m and m bring s p toward the centre",
   "m clears the way for s p on m to swing over to m toward s p",
   "m clears the way so s can castle next",
+  "m decides the game as surely as m",
   "m develops m hits s p on m then m opens m for s p on m",
   "m does not win s p on m",
   "m guards s p on m which nothing guarded before",

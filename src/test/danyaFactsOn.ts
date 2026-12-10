@@ -332,7 +332,7 @@ function walk(start: string, sans: readonly string[], student: 'w' | 'b', video:
     take(here, row.lines);
     byBoard.set(at, here);
   });
-  try { buildReviewSegmentsForTests(inputs, student === 'w' ? 'white' : 'black', null, isReviewUncapped(), DEFAULT_STUDENT_RATING); } catch { /* a walk that throws says nothing */ } finally { off(); }
+  try { buildReviewSegmentsForTests(inputs, student === 'w' ? 'white' : 'black', null, isReviewUncapped(), DEFAULT_STUDENT_RATING); } catch (e) { /* a walk that throws says nothing */ if (process.env.DANYA_WALK_DEBUG) console.error('walk threw', e); } finally { off(); }
   return byBoard;
 }
 const WALKS = new Map<string, Map<string, WalkPly>>();

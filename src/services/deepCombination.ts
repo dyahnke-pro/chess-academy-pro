@@ -261,7 +261,10 @@ export function deepCombinationLine(d: DeepCombination, student: Color, fen: str
       : `${openSentence(subject)} win the material back, and ${mine ? 'you are' : 'they are'} clearly better.`;
   const accepted = andList(d.accepted.map((s, i) => dots(s, i % 2 === 0 ? foe : d.mover)));
   const key = stemKeyOf(`${fen}|deepCombination|${d.key}`);
-  const gives = itself ? `${offer} gives up ${given}` : `${offer} leaves ${given} to be taken`;
+  // A sacrifice WITH CHECK is said as one (-FRuDd_oXz4#299, "a bishop check
+  // wins the game"): the check is why the take is forced.
+  const chk = d.offered.san.includes('+') ? ' with check' : '';
+  const gives = itself ? `${offer} gives up ${given}${chk}` : `${offer} leaves ${given} to be taken${chk}`;
   return rotateStem([
     `${lead}${gives}. After ${accepted}, ${follow}. ${ends}`,
     `${lead}${gives}, and on purpose. After ${accepted}, ${follow}. ${ends}`,

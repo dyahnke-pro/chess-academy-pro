@@ -19,7 +19,7 @@
 // "the key move order — you take on d4 first".
 //
 // Pure: the engine reads are handed in. Returns null rather than a vague line.
-import { Chess } from 'chess.js';
+import { Chess, type Square } from 'chess.js';
 import type { AnalysisLine } from '../types';
 import { proofCut } from './exchangeLedger';
 import { MATERIAL_VALUE } from './pieceValues';
@@ -268,6 +268,31 @@ export function moveOrder(
     cost = gap >= MATE / 2 ? 'and it would have let the mate slip' : gap < 40 ? 'and the engine rates it a little worse' : gap < 80 ? 'and the engine rates it about half a pawn worse' : gap < 150 ? 'and the engine rates it about a pawn worse' : `and the engine rates it about ${Math.round(gap / 100)} pawns worse`;
   }
 
+  // WHY THE ORDER WORKS (475QvJRimkI#190, "Qh3 ties Black down and makes dxe5
+  // a real problem"): after X, with Y played, R is no longer legal because X's
+  // piece pins R's piece to its king. Then that pin is the order's reason.
+  let pinned = false;
+  if (!mates && r.piece !== 'k') {
+    try {
+      const p0 = new Chess(fenBefore); p0.move(playedSan);
+      const pass = sideToMoveAs(p0.fen(), mover);
+      const p1 = pass ? new Chess(pass) : null;
+      const yy = p1 ? p1.move(moveOf(followUpUci)) : null;
+      if (p1 && yy) {
+        let stops = false; try { stops = !new Chess(p1.fen()).move(moveOf(rUci)); } catch { stops = true; }
+        const king = p1.board().flat().find((u) => !!u && u.type === 'k' && u.color === opp)?.square;
+        if (stops && king && x.piece !== 'k') {
+          const q = new Chess(p1.fen()); q.remove(x.to as Square);
+          let free = false; try { free = !!q.move(moveOf(rUci)); } catch { free = false; }
+          const f = (sq: string): number => sq.charCodeAt(0) - 97; const rk = (sq: string): number => Number(sq[1]) - 1;
+          const dx1 = f(r.from) - f(x.to); const dy1 = rk(r.from) - rk(x.to); const dx2 = f(king) - f(r.from); const dy2 = rk(king) - rk(r.from);
+          const line = dx1 * dy2 === dy1 * dx2 && Math.sign(dx1) === Math.sign(dx2) && Math.sign(dy1) === Math.sign(dy2);
+          pinned = free && line;
+        }
+      }
+    } catch { pinned = false; }
+  }
+
   const dot = (san: string, side: 'w' | 'b'): string => (side === 'b' ? `…${san}` : san);
   const X = dot(x.san, mover); const Y = dot(y.san, mover); const R = dot(r.san, opp);
   const key = stemKeyOf(fenBefore);
@@ -300,6 +325,10 @@ export function moveOrder(
       : seat === 'student'
       ? `${X} first: it removes their ${NAME[r.piece] ?? 'piece'} on ${r.from}, the piece that would meet ${Y} with ${R}.`
       : `Their ${X} comes first: it removes your ${NAME[r.piece] ?? 'piece'} on ${r.from}, which would meet ${Y} with ${R}.`)
+    : pinned && !held
+    ? (seat === 'student'
+      ? `${X} first: it pins their ${NAME[r.piece] ?? 'piece'} on ${r.from} to their king, so after it ${Y} can no longer be met by ${R}. ${Y} straight away would have run into ${R}, ${cost}.`
+      : `Their ${X} comes first: it pins your ${NAME[r.piece] ?? 'piece'} on ${r.from} to your king, so after it ${Y} can no longer be met by your ${R}. ${Y} straight away would have run into your ${R}, ${cost}.`)
     : text;
   const tensed = ahead
     ? said.replace(/would have been/g, 'would be').replace(/would simply have dropped/g, 'would simply drop').replace(/would have met/g, 'would meet').replace(/would have walked into/g, 'would walk into').replace(/would have /g, 'would ').replace(/^Their (\S+) comes first for a reason/, 'For them, $1 comes first')

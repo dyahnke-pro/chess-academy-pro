@@ -90,7 +90,7 @@ export type TryClaim =
   | { kind: 'harmless-hole'; hole: Square; by: TryUnit }
   /** The engine's word on the try beside its best, and who stands better
    *  after it (White's seat, cp). */
-  | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'worse' | 'bad'; cp: number | null; mate: number | null }
+  | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad'; cp: number | null; mate: number | null }
   /** The reply pins the piece the try moved (to their king or queen). */
   | { kind: 'reply-pins'; reply: string; pinned: TryUnit; behind: TryUnit }
   /** A pawn try hits a piece, and the line's reply steps it to `to`. */
@@ -1162,9 +1162,12 @@ function freesSquareRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 const DECIDED_GAP = 0.07;
 /** Both moves leave the mover winning by the standing ladder's own bar. */
 const DECIDED_FLOOR_CP = 300;
-function verdictBand(cost: number, isBest: boolean, sameStanding = false, decided = false): 'best' | 'close' | 'playable' | 'viable' | 'worse' | 'bad' {
+function verdictBand(cost: number, isBest: boolean, sameStanding = false, decided = false): 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad' {
   if (isBest) return 'best';
-  if (decided && cost >= PLAYABLE_CP) return 'viable';
+  // BOTH MOVES DECIDE THE GAME (OMpuTbOzyoc#158, "the move to play is Nf6"):
+  // Nf6+ at +9.6 beside Rxc7 at +10.2 (depth 18) is not "a little less" —
+  // the expected-score gap is nil, so it is said as winning just as surely.
+  if (decided && cost >= PLAYABLE_CP) return 'decides';
   if (cost < CLOSE_CP) return 'close';
   if (cost < PLAYABLE_CP) return 'playable';
   if (cost < WORSE_CP) return sameStanding ? 'viable' : 'worse';
