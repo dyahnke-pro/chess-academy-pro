@@ -313,7 +313,12 @@ function walk(start: string, sans: readonly string[], student: 'w' | 'b'): Map<s
     const at = row.lines.map((l) => (l.fen ? key(l.fen) : null)).find((k) => k !== null && afters.has(k));
     if (!at) return;
     const here = byBoard.get(at) ?? { said: [], held: [] };
-    here.said.push(...pending.said); here.held.push(...pending.held);
+    // The thought reaches the walk as one facet (`moveThoughtFacts`): its
+    // kept lines are said only when the moment door says that facet.
+    const thought = row.lines.find((l) => l.computer === 'moveThoughtFacts');
+    if (!thought || thought.said) here.said.push(...pending.said);
+    else here.held.push(...pending.said.map((fact) => ({ fact, why: `thought held at the moment door: ${thought.why ?? 'quiet'}` })));
+    here.held.push(...pending.held);
     pending = { said: [], held: [] };
     take(here, row.lines);
     byBoard.set(at, here);
