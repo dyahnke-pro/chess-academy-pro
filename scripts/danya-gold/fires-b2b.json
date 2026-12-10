@@ -2541,5 +2541,60 @@
   "computer": "picturePlan",
   "claim": "So the quiet Bb5 instead.",
   "video": "MMELgpZ4CeQ"
+ },
+ {
+  "id": "MMELgpZ4CeQ#173",
+  "round": "r6",
+  "idea": "The point is to set up a fork on c7.",
+  "fen": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+  "san": "Ke7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If …Qe7 Nc7+ …Kd8 Nxa8, you win their rook on a8.",
+  "video": "MMELgpZ4CeQ"
+ },
+ {
+  "id": "MMELgpZ4CeQ#189",
+  "round": "r6",
+  "idea": "That is why the rook went to e1, and direct sacrifices now need to be watched.",
+  "fen": "r2q3r/4k1b1/1p1p1nBp/1PnPp1pP/p7/P3BN2/1P3QP1/2KRR3 w - - 1 23",
+  "san": "Nxe5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Nxe5 is the engine's own choice here, and you stay winning.",
+  "video": "MMELgpZ4CeQ"
+ },
+ {
+  "id": "MMELgpZ4CeQ#190",
+  "round": "r6",
+  "idea": "The question is which sequence makes Black's centre explode.",
+  "fen": "r2q3r/4k1b1/1p1p1nBp/1PnPp1pP/p7/P3BN2/1P3QP1/2KRR3 w - - 1 23",
+  "san": "Nxe5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Nxe5 is the engine's own choice here, and you stay winning.",
+  "video": "MMELgpZ4CeQ"
+ },
+ {
+  "id": "MMELgpZ4CeQ#195",
+  "round": "r6",
+  "idea": "Grabbing the e5 pawn still wins, since the king can run to g8, but there is a cleaner way to remove all counterplay.",
+  "fen": "r2q3r/4k1b1/5nBp/1PpPp1pP/p7/P7/1P3QP1/2KRR3 w - - 0 25",
+  "san": "Qxc5+",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If Rxe5+, you win back their pawn on e5. Even so, the engine prefers Qxc5+.",
+  "video": "MMELgpZ4CeQ"
+ },
+ {
+  "id": "MMELgpZ4CeQ#201",
+  "round": "r6",
+  "idea": "The bishop on g6 was deployed for exactly this attack.",
+  "fen": "r6r/4k1b1/3q1nBp/1PQPR1pP/p7/P7/1P4P1/2KR4 b - - 0 26",
+  "san": "Kd8",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "If …Kd7, Bf5+ …Qe6 dxe6+ …Ke8 Bg6# is mate in 3.",
+  "video": "MMELgpZ4CeQ"
  }
 ]
