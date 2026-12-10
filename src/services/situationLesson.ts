@@ -191,7 +191,8 @@ export type SituationLesson =
   | { id: 'bishop-stares'; event: 'begins'; owner: Color; pawn: Square; bishop: Square; king: Square }
   /** Three or more enemy pieces, the queen among them, bear on a king's squares: find where the danger comes from
    *  first (OMpu #105/#120). */
-  | { id: 'danger-sources'; event: 'begins' | 'stands'; owner: Color; king: Square; attackers: PieceAt[] }
+  /** `lift`: the move just played is a rook swinging along its own third rank into the attackers (25w0 #110, Rf3–g3). */
+  | { id: 'danger-sources'; event: 'begins' | 'stands'; owner: Color; king: Square; attackers: PieceAt[]; lift?: { from: Square; to: Square } }
   /** Queens on: a d-pawn on its third rank behind an own e-pawn on its fourth goes on to the fourth (kept), or,
    *  by move 8, stands there with that push legal (stands): a d3 setup does not rule out d4 (QVw8 #238/#249/#250). */
   | { id: 'd3-then-d4'; event: 'kept' | 'stands'; owner: Color; from: Square; to: Square; ePawn: Square }
@@ -1631,8 +1632,10 @@ function kingAttackers(c: Chess, owner: Color): PieceAt[] {
 /** A king with at most one pawn on the six squares in front, and two or more
  *  enemy pieces, the queen among them, bearing on its squares: new with this
  *  move (begins), or standing when that king's side just moved (stands). */
-function dangerSourcesLesson(fenBefore: string, c: Chess): SituationLesson | null {
+function dangerSourcesLesson(fenBefore: string, c: Chess, san = ''): SituationLesson | null {
   const before = new Chess(fenBefore);
+  let mv: ReturnType<Chess['move']> | null = null;
+  try { mv = san ? new Chess(fenBefore).move(san) : null; } catch { mv = null; }
   for (const owner of [c.turn(), other(c.turn())] as Color[]) {
     const shield = kingShield(c, owner);
     if (!shield || shield.pawns > 1) continue;
@@ -1642,7 +1645,11 @@ function dangerSourcesLesson(fenBefore: string, c: Chess): SituationLesson | nul
     const wasOn = was.length >= 2 && was.some((p) => p.piece === 'q');
     // Standing danger is said to the side that just had to choose under it.
     if (wasOn && owner !== before.turn()) continue;
-    return { id: 'danger-sources', event: wasOn ? 'stands' : 'begins', owner, king: shield.king, attackers: att.sort((a, b) => MATERIAL_VALUE[b.piece] - MATERIAL_VALUE[a.piece]) };
+    // A ROOK LIFT: the attacking side's rook moved along its own third rank
+    // and now stands among the attackers.
+    const third = owner === 'w' ? '6' : '3';
+    const lift = mv && mv.piece === 'r' && mv.color !== owner && mv.from[1] === third && mv.to[1] === third && att.some((p) => p.square === mv.to) ? { from: mv.from as Square, to: mv.to as Square } : null;
+    return { id: 'danger-sources', event: wasOn ? 'stands' : 'begins', owner, king: shield.king, attackers: att.sort((a, b) => MATERIAL_VALUE[b.piece] - MATERIAL_VALUE[a.piece]), ...(lift ? { lift } : {}) };
   }
   return null;
 }
@@ -2452,7 +2459,7 @@ export function situationLessons(fenBefore: string, san: string, history: readon
   add(guard(() => flankPawnsEarlyLesson(fenBefore, san, c)));
   add(guard(() => openFileAtKingLesson(c)));
   add(guard(() => bishopStaresLesson(fenBefore, san, c)));
-  add(guard(() => dangerSourcesLesson(fenBefore, c)));
+  add(guard(() => dangerSourcesLesson(fenBefore, c, san)));
   add(guard(() => d3ThenD4Lesson(fenBefore, san, c)));
   add(guard(() => ocbAttackLesson(fenBefore, c)));
   out.push(...(guard(() => isolaniAvoidLessons(fenBefore, san, c)) ?? []));

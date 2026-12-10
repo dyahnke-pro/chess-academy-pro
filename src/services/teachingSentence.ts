@@ -4711,7 +4711,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'check-answer': {
       const k = m.checkedMine ? 'your' : 'their';
       if (!m.bad) {
-        return `${san} is check: name the threat first — the check on ${k} king on ${m.king}. Then ask whether ${m.checkedMine ? 'you' : 'they'} can cover the square in between: ${andList(m.blocks)} ${m.blocks.length === 1 ? 'blocks' : 'block'} it.`;
+        const g = m.onGuard ? ` ${m.onGuard.san} goes to an attacked square, and that is fine: ${k} ${PIECE_WORD[m.onGuard.guard] ?? "piece"} on ${m.onGuard.guardOn} guards it there.` : '';
+        return `${san} is check: name the threat first — the check on ${k} king on ${m.king}. Then ask whether ${m.checkedMine ? 'you' : 'they'} can cover the square in between: ${andList(m.blocks)} ${m.blocks.length === 1 ? 'blocks' : 'block'} it.${g}`;
       }
       const holds = m.hold.filter((x) => x !== m.played);
       const badWords = `blocking with ${m.bad.san} costs ${habitCpWords(m.bad.gapCp)}`;
@@ -6208,9 +6209,10 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       // OMpu #105/#120: first find where the danger comes from.
       const foe = l.owner === 'w' ? 'b' : 'w';
       const who = named(foe, l.attackers);
+      const lift = l.lift ? ` The rook lift is done: the rook swung along the third rank from ${l.lift.from} to ${l.lift.to}, into the attack.` : '';
       return rotateStem([
-        `Before choosing a move, find where the danger comes from: ${who} ${l.attackers.length === 2 ? 'both' : 'all'} bear on the squares around ${poss(l.owner)} king on ${l.king}.`,
-        `First work out where the danger comes from around ${poss(l.owner)} king on ${l.king}: ${who}. Only then pick the move.`,
+        `Before choosing a move, find where the danger comes from: ${who} ${l.attackers.length === 2 ? 'both' : 'all'} bear on the squares around ${poss(l.owner)} king on ${l.king}.${lift}`,
+        `First work out where the danger comes from around ${poss(l.owner)} king on ${l.king}: ${who}. Only then pick the move.${lift}`,
       ], k);
     }
     case 'square-behind-push': {
