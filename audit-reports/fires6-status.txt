@@ -1,8 +1,8 @@
-worker6 fires status — 2026-12-10T01:58:04Z — head eabb7232
+worker6 fires status — 2026-12-10T02:10:10Z — head d8ec5269
 r1: done, exit 1 — test failures (Tests 89 failed | 182 passed (271)); fired 135
 r2: done, exit 1 — test failures (Tests 1 failed | 103 passed (104)); fired 84
 r3: done, exit 1 — test failures (Tests 3 failed | 171 passed (174)); fired 71
-r4: running since 2026-12-10T01:35:57Z; 236 tests done, fired 103
+r4: done, exit 1 — test failures (Tests 58 failed | 246 passed (304)); fired 170
 r5: done, exit 1 — test failures (Tests 93 failed | 213 passed (306)); fired 117
 r6: done, exit 1 — test failures (Tests 16 failed | 298 passed (314)); fired 166
 r7: done, exit 1 — test failures (Tests 19 failed | 347 passed (366)); fired 197

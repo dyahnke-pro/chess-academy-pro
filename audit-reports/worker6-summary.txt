@@ -1,0 +1,970 @@
+worker6 fires summary — branch danya-build-dedupe2 (head ba65128e), no compile fixes needed — 2026-12-10T02:10:10.439Z
+
+== r1: 182 passed, 89 failed of 271 tests | fired 135, excluded 35, board-doubt 6, depth-dependent 5, not-built 0 (of 270)
+  FAIL lineTactics · 25w0mYsx_Lk#81 · Qf2 is good, because the knight cannot move, so White wins the queen or the knight.
+       wanted: it cannot move without losing the queen, and the pawn on e5 hits it
+       said instead: nothing
+  FAIL lineTactics · 358seoKegqA#310 · After b3 and Nf3+, the position is very nasty, worse than minus 0.7.
+       wanted: …Nf3+ forks your king on g1, your queen on d2, your rook on e1
+       said instead: nothing
+  FAIL planIdeas · 358seoKegqA#309 · The knight heading for f3 is very strong, since it removes the only king-side defender.
+       wanted: your king on g1 is a little weak: the light squares round it
+       said instead: nothing
+  FAIL habitMoments · 358seoKegqA#115 · White chooses Bf1 to adopt a more defensive posture.
+       wanted: Bf1 looks passive, but a piece that defends is underrated
+       said instead: nothing
+  FAIL nextInEveryLine · 3XUh57mV8a8#113 · Black will push d4 next.
+       wanted: …d4 is the plan whatever they answer
+       said instead: nothing
+  FAIL habitMoments · 3nyxVHwDCTY#292 · Taking on d4 is the main line, and White recaptures with the pawn.
+       wanted: cxd4 is the main road: 97% of master games here go this way
+       said instead: nothing
+  FAIL planIdeas · 3nyxVHwDCTY#96 · With the d-file cleared, a rook can reach d8
+       wanted: .
+       said instead: (no "It said")
+  FAIL planIdeas · 3nyxVHwDCTY#98 · Rook to d8 is where Black starts.
+       wanted: …Rd8 hits their queen on d4 and puts a rook on the open d-file
+       said instead: nothing
+  FAIL planIdeas · 3XUh57mV8a8#93 · White can play f4 here as an option.
+       wanted: f4 hits your bishop on e5: as good as the engine
+       said instead: nothing
+  FAIL evalWords · 3XUh57mV8a8#32 · He likes throwing in h6 here, though in many cases it does not matter.
+       wanted: The choice hardly mattered here: …O-O and four other moves are about equally good, …h6
+       said instead: nothing
+  FAIL threatPurpose · AtNlFBWBWPw#165 · Taking on d5 with the queen was also possible, and it would have forced a queen trade.
+       wanted: its real point is trading queens into an ending you win
+       said instead: nothing
+  FAIL tradeJudgement · Dj_hLEdDpAg#135 · Once that link is cut, Bxf3 can destroy White's pawn structure.
+       wanted: taking back doubles their pawns
+       said instead: nothing
+  FAIL planIdeas · Dj_hLEdDpAg#298 · After b3, taking on b3 is not scary; Black can simply capture and White is left with weak pawns.
+       wanted: their pawn on c3 has no pawn left that can guard it, so it is a new target
+       said instead: nothing
+  FAIL habitMoments · Dj_hLEdDpAg#21 · Says Bg4 challenges White the most.
+       wanted: only Bb5 keeps their score
+       said instead: nothing
+  FAIL lineTactics · 3XUh57mV8a8#40 · Taking the e4 pawn is risky but very interesting.
+       wanted: If …Nxe4, the diagonal opens onto your queen on d8, and Bxd8 wins it
+       said instead: nothing
+  FAIL evalWords · 3nyxVHwDCTY#82 · c4 is simpler than it looks, and it is the move Black plays.
+       wanted: …c4 is clearly the best move here
+       said instead: nothing
+  FAIL planIdeas · 358seoKegqA#34 · White should play c4 to counterattack.
+       wanted: c4 hits their knight on d5 and takes b5 from their bishop
+       said instead: nothing
+  FAIL deepFact · 358seoKegqA#329 · He was planning Kd6 in that line.
+       wanted: opening the way for your rook to take their pawn on g5
+       said instead: nothing
+  FAIL boardJudgements · 25w0mYsx_Lk#47 · fxg5 attacks the knight, but Black will probably take back on g5.
+       wanted: fxg5 threatens gxf6
+       said instead: nothing
+  FAIL purposeIdeas · 25w0mYsx_Lk#17 · So the knight goes to a3
+       wanted: .
+       said instead: (no "It said")
+  FAIL purposeIdeas · 25w0mYsx_Lk#18 · The knight is heading to c4, which is the ideal square because it attacks
+       wanted: .
+       said instead: (no "It said")
+  FAIL purposeIdeas · 25w0mYsx_Lk#19 · The knight on a3 looks bad, but it is only in transit.
+       wanted: Na3 is on its way to c4: from there your knight hits their pawn on e5
+       said instead: nothing
+  FAIL planIdeas · 25w0mYsx_Lk#21 · The knight is going to c4 next.
+       wanted: Nc4 gets more active and centralises on c4
+       said instead: nothing
+  FAIL planSteps · 3XUh57mV8a8#106 · Now Black goes with the c5 plan.
+       wanted: Your plan from here: Ke6, c6 and then the d5 break
+       said instead: nothing
+  FAIL depthClauses · 3XUh57mV8a8#122 · Both pawns are unstoppable, and f5 is clinical now.
+       wanted: The pawn to f5 works whatever they answer
+       said instead: nothing
+  FAIL planIdeas · 3XUh57mV8a8#142 · Bg5 is again one of many possible moves.
+       wanted: Bg5 develops, then Bh4 drops back: as good as the engine's Bf4
+       said instead: nothing
+  FAIL moveOrder · 3XUh57mV8a8#153 · Black throws in h6.
+       wanted: The order matters: …h6 before …O-O
+       said instead: nothing
+  FAIL evalWords · 3nyxVHwDCTY#19 · Knight to c6, knight to d7 and bishop to d7 are all acceptable.
+       wanted: …Bd7, …Nd7 and …Nc6 are all sound here
+       said instead: nothing
+  FAIL planIdeas · 3nyxVHwDCTY#46 · a6 is the move he picks here, to make White decide what to do with the bishop.
+       wanted: Your …a6 hits their bishop on b5, but it can drop back to a4
+       said instead: nothing
+  FAIL flexibleMove · 3nyxVHwDCTY#387 · His recommendation is to play c6 and then Bf5, which he will explain later.
+       wanted: The bishop can still go to f5
+       said instead: nothing
+  FAIL buildDeliberation · AtNlFBWBWPw#123 · The knight on c5 keeps the pressure on the weak d5 pawn.
+       wanted: two moves later, you play Nxd5 — you win a pawn
+       said instead: nothing
+  FAIL evalWords · Dj_hLEdDpAg#23 · Calls Bb5 a good move that develops White's bishop.
+       wanted: Bb5 brings out their bishop, and it is clearly the best move here
+       said instead: nothing
+  FAIL evalWords · Dj_hLEdDpAg#41 · Asks himself what about cxd4 in reply.
+       wanted: …cxd4 was not a big decision
+       said instead: nothing
+  FAIL moveOrder · Dj_hLEdDpAg#42 · The idea is cxd4 followed by Bxf3 for Black.
+       wanted: …cxd4 first — …Bxf3 straight away would have run into Qxf3
+       said instead: nothing
+  FAIL habitMoments · Dj_hLEdDpAg#56 · In this case Black should play the knight to f5.
+       wanted: Nf5 was stronger by about two pawns
+       said instead: nothing
+  FAIL lineTactics · Dj_hLEdDpAg#119 · If White plays Ra1, Bb2 comes with a fork.
+       wanted: …Bb2 forks their rook on a1
+       said instead: nothing
+  FAIL planIdeas · Dj_hLEdDpAg#180 · Suggests going Rb2.
+       wanted: …R8b2 hits their queen on c2
+       said instead: nothing
+  FAIL purposeIdeas · Dj_hLEdDpAg#253 · Ba3 is a candidate worth considering, possibly winning a rook or the exchange.
+       wanted: Nxe3 and Bxc1
+       said instead: nothing
+  FAIL planIdeas · 25w0mYsx_Lk#15 · Something has to be done with the b1 knight so the bishop does not stay passive.
+       wanted: Na3 brings your knight on b1 back into play
+       said instead: nothing
+  FAIL evalWords · 25w0mYsx_Lk#94 · There are many ways to win this position, and one is to go full crazy and take on c7.
+       wanted: Bxc7 and four other moves are about equally good
+       said instead: nothing
+  FAIL planIdeas · 358seoKegqA#194 · He considers Rf8 with the queen going to f5 as a plan.
+       wanted: …Rf8 puts a rook on the open f-file, adds pressure on your rook on f5
+       said instead: nothing
+  FAIL deepFact · 358seoKegqA#203 · Black's natural answer is a rook check on a2.
+       wanted: It also heads on to a2, where it gives check to your king
+       said instead: nothing
+  FAIL depthClauses · 358seoKegqA#242 · Ka7 is the king route he has in mind.
+       wanted: King to a7, not b5 — there their rook checks and wins time
+       said instead: nothing
+  FAIL openingEquivalence · 3XUh57mV8a8#6 · The d4 push makes this the Four Knights Scotch.
+       wanted: It transposes into the Four Knights Game: Scotch Variation
+       said instead: nothing
+  FAIL moveStops · 3XUh57mV8a8#111 · Now Black goes d5.
+       wanted: It is also there to stop c4: after it, c4 just loses a pawn.
+       said instead: nothing
+  FAIL moveStops · AtNlFBWBWPw#26 · a4 is the corner pawn push that stops b5 from working.
+       wanted: Your a4 is there to stop …b5: after it, …b5 just loses a pawn.
+       said instead: nothing
+  FAIL buildReviewMoveTeachingFact · 1671V8LrEwk#68 · h5 stops Ng4 and kills all counterplay
+       wanted: Your pawn takes g4 away from their knight on h2.
+       said instead: You go h5, which takes g4 away from their knight on h2. | You went for h5, which takes g4 away from their knight on h2.
+  FAIL moveStops · 3XUh57mV8a8#64 · Bf5 stops the knight from coming to e4.
+       wanted: It also takes e4 from their knight on c3, where it would come at your king on g8.
+       said instead: You go Bf5, which takes e4 from their knight on c3, where it would come at your king on g8. | You went for Bf5, which takes e4 from their knight on c3, where it would come at your king on g8.
+  FAIL habitMoments · 475QvJRimkI#73 · ...f5 is not a threat now
+       wanted: Don't panic at f5: one pawn push is not a mating attack. Your king on g1 is fine — the engine has you about three pawns better — so carry on with your own plan.
+       said instead: Don't get scared of a threat automatically. Their pawn on g7 is attacked by your queen on g3, yet Re6 ignores it — first ask whether to react at all. | Don't get scared of a threat automatically. Their pawn on g7 is attacked by your queen on g3, yet Re6 ignores it — first ask whether to react at all.
+  FAIL moveJob · 475QvJRimkI#147 · e5 anchors d6 so after Nd6+ the queen is free for tactics
+       wanted: It also gives your knight an anchor on d6, a square no pawn of theirs can hit.
+       said instead: You go e5, which gives your knight an anchor on d6, a square no pawn of theirs can hit. | You went for e5, which gives your knight an anchor on d6, a square no pawn of theirs can hit.
+  FAIL moveStops · 475QvJRimkI#261 · b4 stops the knight coming to c5
+       wanted: It also stops …Nc5, which would hit your queen on e6.
+       said instead: You play b4 — it stops …Nc5, which would hit your queen on e6. | You played b4 — it stops …Nc5, which would hit your queen on e6.
+  FAIL habitMoments · Dj_hLEdDpAg#8 · Will show a practical, less-known line that starts with ...d5 instead.
+       wanted: d5 is a fully respected master line: 35% of master games here choose it.
+       said instead: nothing
+  FAIL habitMoments · Dj_hLEdDpAg#11 · Calls White's e5 a weird move.
+       wanted: exd5 is the usual move here (97% of master games); e5 is played in 1%, acceptable but less common.
+       said instead: nothing
+  FAIL planIdeas · Dj_hLEdDpAg#59 · Calls Nbd2 a good move of that kind.
+       wanted: Nbd2 develops: as good as the engine's h3.
+       said instead: nothing
+  FAIL whyNotMove · Dj_hLEdDpAg#93 · Bishop a3 is still an option to consider.
+       wanted: a3 doesn't work: you play Bxa3 — you win a pawn.
+       said instead: nothing
+  FAIL lineTactics · Dj_hLEdDpAg#160 · White's Kg2 loses immediately; the opponent does not even take the knight.
+       wanted: Kg2 walks into …Nh4+, which forks their king on g2 and their pawn on f3, and the pawn on f3 falls.
+       said instead: nothing
+  FAIL habitMoments · Dj_hLEdDpAg#231 · Says dxc5 is often not that scary in these positions
+       wanted: .
+       said instead: (no "It said")
+  FAIL habitMoments · Dj_hLEdDpAg#225 · dxc5 is almost never scary in these positions, though Black should not have allowed it.
+       wanted: dxc5 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced.
+       said instead: nothing
+  FAIL evalWords · HvrXmUORIcQ#12 · Nf6 completes his development.
+       wanted: …Nf6 brings out your knight, and it is the natural, best move here.
+       said instead: nothing
+  FAIL openingEquivalence · Dj_hLEdDpAg#14 · If Black plays e6 here, White's d4 turns it into a French.
+       wanted: After your move, d4 would transpose into the French Defense.
+       said instead: nothing
+  FAIL allowedClause · 475QvJRimkI#148 · ...Nf8 loses to Nd6+
+       wanted: It lets you play Nd6+, winning a queen for a knight.
+       said instead: nothing
+  FAIL lineTactics · 6si_sctYAS0#30 · ...a6 fails because axb5 axb5 drops the a8 rook
+       wanted: Their …a6 guards b5 only on paper: after axb5, taking back with …axb5 opens the a-file onto their rook on a8, and Rxa8 wins it.
+       said instead: If …Ba6, axb5 forks their bishop on a6 and their knight on c6. | If …Qxd4, Nxd4 forks their knight on c6 and their pawn on b5, and the pawn on b5 falls. | If …Ba6, axb5 forks their bishop on a6 and their knight on c6. | If …Qxd4, Nxd4 forks their knight on c6 and their pawn on b5, and the pawn on b5 falls.
+  FAIL planIdeas · 25w0mYsx_Lk#12 · After h6, the bishop has to give up and retreat to h4.
+       wanted: A good plan for you: Bh4 drops back, h3 takes g4 from their bishop, then Bg3 heads for h2.
+       said instead: nothing
+  FAIL lineTactics · 25w0mYsx_Lk#84 · Ba6 is the correct move for Black, and it wins back the material while Black stays down.
+       wanted: …Ba6 traps your rook on f1: it is hit where it stands and has no safe square to go to.
+       said instead: nothing
+  FAIL habitMoments · 358seoKegqA#90 · g3 weakens the king side a little, so he would not play it unless desperate.
+       wanted: Every pawn move has a drawback, so ask what it is: after g3, their rook on f8 is already looking at f3, a square by your king no pawn guards now.
+       said instead: nothing
+  FAIL habitMoments · 358seoKegqA#124 · The Nd4 scenario looks scary but is not, because White can take on d4.
+       wanted: Nd4 hits your knight on f3, so the next move needs care: Nxd4 holds, while Re4 gives up about a pawn.
+       said instead: nothing
+  FAIL evalWords · 358seoKegqA#123 · He does not find Black's Nd4 scary.
+       wanted: Nxd4 is clearly the best move here. The next best, Re4, gives up about a pawn.
+       said instead: nothing
+  FAIL moveOrder · 358seoKegqA#130 · Ne4 is the move, because it defends the f2 pawn.
+       wanted: Ne4 first — h3 straight away would have run into …Nxf2, and the line after it would have cost material.
+       said instead: nothing
+  FAIL moveOrder · 358seoKegqA#137 · He hopes to lure Black into Bxe4, Rxe4, Rxf2, then Queen back to e1 leaves Black facing twin threats.
+       wanted: Their …Bxe4 comes first: it removes your knight on e4, which would meet …Rxf2 with Nxf2.
+       said instead: nothing
+  FAIL planIdeas · 358seoKegqA#181 · Rf5 is a move he considers trying.
+       wanted: Rf5 hits their queen on e5, then Rf6 brings more force toward their king: as good as the engine's Rf4.
+       said instead: nothing
+  FAIL planIdeas · 358seoKegqA#204 · Kh3 may have been an interesting try for the win, which he did not fully appreciate at the time.
+       wanted: Kh3, then Kg3 brings your king toward the centre: as good as the engine's Kg3.
+       said instead: nothing
+  FAIL planIdeas · 358seoKegqA#247 · He says he has to play Kb7.
+       wanted: Kb7 brings your king toward the centre: as good as the engine's Rc7+.
+       said instead: nothing
+  FAIL studentMoveStructure · 358seoKegqA#324 · The pawn on c5 lets White answer b6 with the same capture.
+       wanted: Your pawn on c5 freezes their b-pawn: b6 walks into a capture, and b5 is taken en passant.
+       said instead: nothing
+  FAIL evalWords · 3XUh57mV8a8#161 · e5 simply loses the pawn.
+       wanted: e5 is the turning point: before it the game was level; after it they are clearly worse. It gives up about two pawns.
+       said instead: nothing
+  FAIL habitMoments · 3XUh57mV8a8#179 · He says White should probably play Bxg4 here.
+       wanted: Bxg4 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced.
+       said instead: nothing
+  FAIL inBetweenMove · 3nyxVHwDCTY#189 · White has an extra resource, Nxe5, which comes out of nowhere and is very hard to see.
+       wanted: Their knight on f3 is attacked, but instead of simply retreating it takes a pawn first: Nxe5. A piece that has to go spends itself on the way, and the engine rates that about a pawn above any retreat.
+       said instead: nothing
+  FAIL habitMoments · 3nyxVHwDCTY#236 · After Be4, the push d5 would be completely devastating for Black.
+       wanted: dxc5 is the move that comes first to mind, yet d5 gains about two pawns more. Question each move instead of playing it automatically.
+       said instead: nothing
+  FAIL planIdeas · 3nyxVHwDCTY#237 · Before pushing d5, White should first drive the knight on b4 away with a3, since that knight may matter later.
+       wanted: Their plan in the best line: a3 hits your knight on b4, then after …Nxd5, cxd5 takes your knight on d5 and hits your knight on c6.
+       said instead: nothing
+  FAIL lineCompare · 3nyxVHwDCTY#430 · A5 grabs space and prevents b4.
+       wanted: After b4 axb4 Rxb4 Rxa2, they lose a pawn. e4 keeps it.
+       said instead: nothing
+  FAIL planIdeas · 3nyxVHwDCTY#301 · Once White has castled and played Nb3, h3 chases the light-squared bishop away, and White is better.
+       wanted: h3 takes g4 from your bishop: as good as the engine's Nf3.
+       said instead: nothing
+  FAIL habitMoments · 3nyxVHwDCTY#409 · How c6 drops a pawn: White trades and puts a knight on e5.
+       wanted: c6 leaves your pawn on d6 for their queen on d1 to take, and the engine says it costs a little. Don't give material away just because the move looks good — judge a sacrifice by the board.
+       said instead: nothing
+  FAIL habitMoments · 3nyxVHwDCTY#435 · The e5 move created the positional threat of cxd5.
+       wanted: e5 takes away the guard of their pawn on d5: your pawn on c6 can take it now. Never assume a piece cannot capture — check whether it can.
+       said instead: nothing
+  FAIL habitMoments · 3nyxVHwDCTY#442 · He likes Black's position, but thinks White is very solid after Nd4.
+       wanted: Nd4 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced.
+       said instead: nothing
+  FAIL choiceWeight · 3nyxVHwDCTY#364 · Qa3 looks like it prolongs the game, but it shortens it.
+       wanted: Straightforward: Rxa3 is the clear win here; every other move lets it slip.
+       said instead: nothing
+  FAIL temptingOnBoard · AtNlFBWBWPw#58 · Taking on d5 is not a good idea, because it opens the centre.
+       wanted: exd5 looks natural, but …Nxd5 meets it. It wins nothing: the trades leave the material level, and it leaves you slightly worse.
+       said instead: nothing
+  FAIL threatPurpose · AtNlFBWBWPw#167 · Qxd5 attacks both Black rooks, so Black has to trade queens.
+       wanted: Your Qxd5 looks aimed at their pawn on d5, but its real point is trading queens into an ending you win.
+       said instead: nothing
+  FAIL habitMoments · Dj_hLEdDpAg#145 · No need to rush with Qb6; the classy move is Rb3, which removes all doubt.
+       wanted: You are well ahead, and Qb6, Rb3, Qb7, Ba5 and Nh4 all keep it: pick the safest, simplest one rather than calculating the sharpest.
+       said instead: nothing
+  FAIL planIdeas · Dj_hLEdDpAg#296 · Playing a4 instead of b3, with the idea of a6 and a5, is an interesting question.
+       wanted: a4, then a5 hits your queen on b6: a fair plan. The engine prefers Bf4, about half a pawn better.
+       said instead: nothing
+  FAIL habitMoments · 475QvJRimkI#110 · Speed up: opponent is a fast player, don't fall behind on clock
+       wanted: they play fast
+       said instead: Raf1, Nxd6+, Qh3 and a4 all score about the same, but seven captures are on the board for the two sides: a complicated position, worth a long think before you commit. | Both of you are spending lots of time: by move 17 White has 7 minutes and Black 8 minutes of the 15 minutes. This may end in a time scramble: once the idea is clear, commit to the move. | They are burning their clock, 2 minutes over their last two moves, 8 minutes left to your 7 minutes: long thinks like that are a sign they are struggling, and making them burn the clock is a gain in itself. | Raf1, Nxd6+, Qh3 and a4 all score about the same, but seven captures are on the board for the two sides: a complicated position, worth a long think before you commit. | Both of you are spending lots of time: by move 17 White has 7 minutes and Black 8 minutes of the 15 minutes. This may end in a time scramble: once the idea is clear, commit to the move. | They are burning their clock, 2 minutes over their last two moves, 8 minutes left to your 7 minutes: long thinks like that are a sign they are struggling, and making them burn the clock is a gain in itself.
+  fired 135; spokenReview empty on 50:
+    lineTactics: 14
+    evalWords: 13
+    whyNotMove: 3
+    habitMoments: 2
+    planIdeas: 2
+    gameArcSteps: 2
+    purposeIdeas: 2
+    pinStrain: 2
+    moveJob: 2
+    computeMoveFundamentals: 2
+    openingTheoryFacts: 1
+    moveStops: 1
+    pawnBreak: 1
+    moveAspects: 1
+    tryLines: 1
+    pinComing: 1
+
+== r2: 103 passed, 1 failed of 104 tests | fired 84, excluded 1, board-doubt 17, depth-dependent 0, not-built 0 (of 103)
+  FAIL openingTheoryFacts · 8O4UG9NtUoM#116 · He says dxe4 would be a good option for Black.
+       wanted: It's a known alternative
+       said instead: They go dxe4, which is a known alternative — masters choose it in about one in ten of their games here, and …Bb4 is the main move. | Masters also play …Bb4 here, which brings their bishop out. | Masters also play …Nf6 here, which joins their pawn on d5 against your pawn on e4. | The usual reply is Nxe4. It wins a pawn back. | After Nxe4, their first real decision comes: …Nd7, which prepares e5: after it, their pawn can come to e5 and hold there, or …Bd7, which brings their bishop out. | Theory continues Nxe4, …Nd7, Nf3. | …dxe4 is the gateway to many variations: from here the masters' moves lead into 3 named lines of the French Defense, among them Rubinstein Variation, Blackburne Defense, Rubinstein Variation, Fort Knox Variation and Classical Variation. | They went for dxe4, which is a known alternative — masters choose it in about one in ten of their games here, and …Bb4 is the main move. | Masters also play …Bb4 here, which brings their bishop out. | Masters also play …Nf6 here, which joins their pawn on d5 against your pawn on e4. | The usual reply is Nxe4. It wins a pawn back. | After Nxe4, their first real decision comes: …Nd7, which prepares e5: after it, their pawn can come to e5 and hold there, or …Bd7, which brings their bishop out. | Theory continues Nxe4, …Nd7, Nf3. | …dxe4 is the gateway to many variations: from here the masters' moves lead into 3 named lines of the French Defense, among them Rubinstein Variation, Blackburne Defense, Rubinstein Variation, Fort Knox Variation and Classical Variation.
+  fired 84; spokenReview empty on 27:
+    habitMoments: 21
+    situationLesson: 2
+    boardJudgements: 2
+    pinStrain: 1
+    readCriticalMoment: 1
+
+== r3: 171 passed, 3 failed of 174 tests | fired 71, excluded 23, board-doubt 75, depth-dependent 1, not-built 0 (of 173)
+  FAIL moveJob · 0ipLPOAN_m8#130 · Says the next move is always c5, to stop b4.
+       wanted: It also stops their pawn coming to b4, where it would hit your knight on a5
+       said instead: Your c5 stops their pawn coming to b4, where it would hit your knight on a5. | You played c5 — it stops their pawn coming to b4, where it would hit your knight on a5.
+  FAIL moveAspects · 0ipLPOAN_m8#151 · Asks the viewer why Black did not play g5 here, and calls it a test of your sense of danger
+       wanted: .
+       said instead: (no "It said")
+  FAIL moveAspects · 0ipLPOAN_m8#153 · Says g5 is bad from a human standpoint, even if the engine does not care.
+       wanted: It also loosens your own king's cover, and a pawn never moves back
+       said instead: You play g5 — it loosens your own king's cover, and a pawn never moves back. | You played g5 — it loosens your own king's cover, and a pawn never moves back.
+  fired 71; spokenReview empty on 21:
+    habitMoments: 10
+    lineTactics: 2
+    whyNotMove: 2
+    perpetualCheck: 2
+    readCriticalMoment: 1
+    evalWords: 1
+    secondAttacker: 1
+    computeMoveFundamentals: 1
+    tradeJudgement: 1
+
+== r4: 246 passed, 58 failed of 304 tests | fired 170, excluded 54, board-doubt 20, depth-dependent 1, not-built 0 (of 303)
+  FAIL planIdeas · 1671V8LrEwk#34 · Next develop the bishop to e6
+       wanted: Next comes development: …Be6
+       said instead: nothing
+  FAIL lineTactics · 2Mys0GRUgM4#56 · Point of Bg5: take on f6 and the d7 bishop falls
+       wanted: If …Qxf6, Qxf6 uncovers your rook on d1 onto their bishop on d7
+       said instead: nothing
+  FAIL planIdeas · 3nyxVHwDCTY#96 · With the d-file cleared, a rook can reach d8
+       wanted: .
+       said instead: (no "It said")
+  FAIL planIdeas · 3nyxVHwDCTY#98 · Rook to d8 is where Black starts.
+       wanted: …Rd8 hits their queen on d4 and puts a rook on the open d-file
+       said instead: A good plan for them: f3 hits your queen on e4 and takes g4 from your knight, after …Qxd4, Nxd4 takes your queen on d4, then O-O-O puts their king in safety. | A good plan for you: …Rd8 hits their queen on d4, puts a rook on the open d-file and adds pressure on their queen on d4, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | A good plan for you: …Rc8 puts a rook on the half-open c-file and adds pressure on their pawn on c2, …Qxd4 takes their queen on d4, then …g6 opens g7 for your bishop on f8 and takes f5 from their knight. | A good plan for you: …b3 strikes at their pawn on c2, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | The development plan: …Be7 first, then …Bd6 and …Bc5. | Your bishop on f8 is still at home and your rooks are not connected: development is the priority. | A good plan for them: f3 hits your queen on e4 and takes g4 from your knight, after …Qxd4, Nxd4 takes your queen on d4, then O-O-O puts their king in safety. | A good plan for you: …Rd8 hits their queen on d4, puts a rook on the open d-file and adds pressure on their queen on d4, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | A good plan for you: …Rc8 puts a rook on the half-open c-file and adds pressure on their pawn on c2, …Qxd4 takes their queen on d4, then …g6 opens g7 for your bishop on f8 and takes f5 from their knight. | A good plan for you: …b3 strikes at their pawn on c2, after Qxe4, …Bxe4 takes their queen on e4, then …Bd6 develops and hits their knight on e5. | The development plan: …Be7 first, then …Bd6 and …Bc5. | Your bishop on f8 is still at home and your rooks are not connected: development is the priority.
+  FAIL tradeJudgement · Dj_hLEdDpAg#135 · Once that link is cut, Bxf3 can destroy White's pawn structure.
+       wanted: taking back doubles their pawns
+       said instead: nothing
+  FAIL planIdeas · Dj_hLEdDpAg#298 · After b3, taking on b3 is not scary; Black can simply capture and White is left with weak pawns.
+       wanted: their pawn on c3 has no pawn left that can guard it, so it is a new target
+       said instead: nothing
+  FAIL moveThreat · 475QvJRimkI#154 · Rd1 switches to the d-file: if the knight moves, mate on d8
+       wanted: threatens mate in two
+       said instead: nothing
+  FAIL habitMoments · Dj_hLEdDpAg#21 · Says Bg4 challenges White the most.
+       wanted: only Bb5 keeps their score
+       said instead: nothing
+  FAIL planIdeas · 2Mys0GRUgM4#116 · Played properly, White adds Kb1, then attacks with h4, g4 and Bh6
+       wanted: Bh6 trades off their bishop on g7, the best defender of that king
+       said instead: nothing
+  FAIL lineTactics · 6si_sctYAS0#33 · With Qb6 the a8 rook is unguarded, so a4 is strong
+       wanted: leaves their rook on a8 to Rxa8
+       said instead: nothing
+  FAIL moveOrder · 475QvJRimkI#81 · Qh3 first was possible, maybe better
+       wanted: Qh3 first — dxe5 straight away would have run into …Nxe5
+       said instead: nothing
+  FAIL evalWords · Dj_hLEdDpAg#23 · Calls Bb5 a good move that develops White's bishop.
+       wanted: Bb5 brings out their bishop, and it is clearly the best move here
+       said instead: nothing
+  FAIL evalWords · Dj_hLEdDpAg#41 · Asks himself what about cxd4 in reply.
+       wanted: …cxd4 was not a big decision
+       said instead: nothing
+  FAIL moveOrder · Dj_hLEdDpAg#42 · The idea is cxd4 followed by Bxf3 for Black.
+       wanted: …cxd4 first — …Bxf3 straight away would have run into Qxf3
+       said instead: nothing
+  FAIL habitMoments · Dj_hLEdDpAg#56 · In this case Black should play the knight to f5.
+       wanted: Nf5 was stronger by about two pawns
+       said instead: nothing
+  FAIL lineTactics · Dj_hLEdDpAg#119 · If White plays Ra1, Bb2 comes with a fork.
+       wanted: …Bb2 forks their rook on a1
+       said instead: nothing
+  FAIL planIdeas · Dj_hLEdDpAg#180 · Suggests going Rb2.
+       wanted: …R8b2 hits their queen on c2
+       said instead: nothing
+  FAIL purposeIdeas · Dj_hLEdDpAg#253 · Ba3 is a candidate worth considering, possibly winning a rook or the exchange.
+       wanted: Nxe3 and Bxc1
+       said instead: nothing
+  FAIL planIdeas · 26ZXZEiudhA#16 · Black wants ...Rd8 to add pressure on d4
+       wanted: adds pressure on your pawn on d4
+       said instead: nothing
+  FAIL planIdeas · 475QvJRimkI#129 · Option: Nxe5 Qxe5 then Rd1 to pile on the pinned d7 knight
+       wanted: Rd1 takes the open d-file, and it piles on their pinned knight on d7
+       said instead: nothing
+  FAIL deepFact · 358seoKegqA#203 · Black's natural answer is a rook check on a2.
+       wanted: It also heads on to a2, where it gives check to your king
+       said instead: They play Ra1, heading on to a2, where it gives check to your king. | They played Ra1, heading on to a2, where it gives check to your king.
+  FAIL moveStops · 3XUh57mV8a8#111 · Now Black goes d5.
+       wanted: It is also there to stop c4: after it, c4 just loses a pawn.
+       said instead: Your d5 is there to stop c4: after it, c4 just loses a pawn. | You played d5 — it is there to stop c4: after it, c4 just loses a pawn.
+  FAIL moveStops · AtNlFBWBWPw#26 · a4 is the corner pawn push that stops b5 from working.
+       wanted: Your a4 is there to stop …b5: after it, …b5 just loses a pawn.
+       said instead: You go a4, which is there to stop …b5: after it, …b5 just loses a pawn. | You went for a4, which is there to stop …b5: after it, …b5 just loses a pawn.
+  FAIL buildReviewMoveTeachingFact · 1671V8LrEwk#68 · h5 stops Ng4 and kills all counterplay
+       wanted: Your pawn takes g4 away from their knight on h2.
+       said instead: You go h5, which takes g4 away from their knight on h2. | You went for h5, which takes g4 away from their knight on h2.
+  FAIL moveStops · 3XUh57mV8a8#64 · Bf5 stops the knight from coming to e4.
+       wanted: It also takes e4 from their knight on c3, where it would come at your king on g8.
+       said instead: You go Bf5, which takes e4 from their knight on c3, where it would come at your king on g8. | You went for Bf5, which takes e4 from their knight on c3, where it would come at your king on g8.
+  FAIL lineTactics · 475QvJRimkI#124 · Bc5 is safe: the pinned d7 knight cannot capture it
+       wanted: Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your bishop on c5.
+       said instead: nothing
+  FAIL lineTactics · 475QvJRimkI#121 · After dxe5, ...Nxe5 is illegal: the d7 knight is pinned to c
+       wanted: 8
+       said instead: (no "It said")
+  FAIL lineTactics · 475QvJRimkI#120 · Before, dxe5 only gave Black the e5 outpost; with Nd7 pinned it now works
+       wanted: Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your pawn on e5.
+       said instead: nothing
+  FAIL habitMoments · 1671V8LrEwk#4 · c3 is the main move against Bc5
+       wanted: c3 is the main road: 55% of master games here go this way, so it is the solid, well-trodden line to learn first.
+       said instead: nothing
+  FAIL habitMoments · 1671V8LrEwk#6 · d3 is the choice of top players
+       wanted: d3 is the main road: 76% of master games here go this way, so it is the solid, well-trodden line to learn first.
+       said instead: nothing
+  FAIL evalWords · 26ZXZEiudhA#13 · Bg5 is the right developing move
+       wanted: Bg5 brings out your bishop, and it is the natural, best move here.
+       said instead: nothing
+  FAIL planIdeas · 475QvJRimkI#88 · ...Rde8 is a strong move by Black
+       wanted: …Rde8 faces your queen on e1 down the file, ready for when it opens, then …Re6 lifts the rook: as good as the engine's …h6.
+       said instead: nothing
+  FAIL moveOrder · 475QvJRimkI#190 · Qh3 ties Black down further and makes dxe5 a real problem
+       wanted: Qh3 first — dxe5 straight away would have run into …Nxe5, which hits your bishop on d3 and your rook on f3 at once.
+       said instead: nothing
+  FAIL lineTactics · 475QvJRimkI#220 · If ...axb4, Nd6+ and Nxb7 is a fork
+       wanted: After bxa5, …Qc5 and …Qxa5 both run into Nd6+, which forks their king on e8 and their pawn on b7.
+       said instead: nothing
+  FAIL moveOrder · 475QvJRimkI#258 · Take the rook with Bxe7 first
+       wanted: Bxe7 first: it removes their rook on e7, the piece that would meet Qe6 with …Rxe6.
+       said instead: nothing
+  FAIL pictureCounterplay · 26ZXZEiudhA#5 · Pushing d5 is the principled try but the pawn may become hard to hold
+       wanted: Their resource is the knight: from b4 it hits your pawn on d5. Nothing stops it in the best line.
+       said instead: nothing
+  FAIL habitMoments · 475QvJRimkI#73 · ...f5 is not a threat now
+       wanted: Don't panic at f5: one pawn push is not a mating attack. Your king on g1 is fine — the engine has you about three pawns better — so carry on with your own plan.
+       said instead: nothing
+  FAIL moveIntent · 475QvJRimkI#61 · Qg3 prevents ...exd4 because Nxd6+ wins the bishop
+       wanted: Your Qg3 stops …exd4, which would hit your pawn on c3.
+       said instead: nothing
+  FAIL moveJob · 475QvJRimkI#147 · e5 anchors d6 so after Nd6+ the queen is free for tactics
+       wanted: It also gives your knight an anchor on d6, a square no pawn of theirs can hit.
+       said instead: You go e5, which gives your knight an anchor on d6, a square no pawn of theirs can hit. | You went for e5, which gives your knight an anchor on d6, a square no pawn of theirs can hit.
+  FAIL moveStops · 475QvJRimkI#261 · b4 stops the knight coming to c5
+       wanted: It also stops …Nc5, which would hit your queen on e6.
+       said instead: You play b4 — it stops …Nc5, which would hit your queen on e6. | You played b4 — it stops …Nc5, which would hit your queen on e6.
+  FAIL habitMoments · Dj_hLEdDpAg#8 · Will show a practical, less-known line that starts with ...d5 instead.
+       wanted: d5 is a fully respected master line: 35% of master games here choose it.
+       said instead: nothing
+  FAIL habitMoments · Dj_hLEdDpAg#11 · Calls White's e5 a weird move.
+       wanted: exd5 is the usual move here (97% of master games); e5 is played in 1%, acceptable but less common.
+       said instead: nothing
+  FAIL planIdeas · Dj_hLEdDpAg#59 · Calls Nbd2 a good move of that kind.
+       wanted: Nbd2 develops: as good as the engine's h3.
+       said instead: nothing
+  FAIL whyNotMove · Dj_hLEdDpAg#93 · Bishop a3 is still an option to consider.
+       wanted: a3 doesn't work: you play Bxa3 — you win a pawn.
+       said instead: nothing
+  FAIL lineTactics · Dj_hLEdDpAg#160 · White's Kg2 loses immediately; the opponent does not even take the knight.
+       wanted: Kg2 walks into …Nh4+, which forks their king on g2 and their pawn on f3, and the pawn on f3 falls.
+       said instead: nothing
+  FAIL habitMoments · Dj_hLEdDpAg#231 · Says dxc5 is often not that scary in these positions
+       wanted: .
+       said instead: (no "It said")
+  FAIL habitMoments · Dj_hLEdDpAg#225 · dxc5 is almost never scary in these positions, though Black should not have allowed it.
+       wanted: dxc5 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced.
+       said instead: nothing
+  FAIL evalWords · HvrXmUORIcQ#12 · Nf6 completes his development.
+       wanted: …Nf6 brings out your knight, and it is the natural, best move here.
+       said instead: nothing
+  FAIL openingEquivalence · Dj_hLEdDpAg#14 · If Black plays e6 here, White's d4 turns it into a French.
+       wanted: After your move, d4 would transpose into the French Defense.
+       said instead: nothing
+  FAIL allowedClause · 475QvJRimkI#148 · ...Nf8 loses to Nd6+
+       wanted: It lets you play Nd6+, winning a queen for a knight.
+       said instead: nothing
+  FAIL lineTactics · 475QvJRimkI#156 · Rd7 allows ...Qc1+ checks; Qxd7 gives none and ends it
+       wanted: Rxd7 walks into …Qc1+, which forks your king on h1 and your pawn on c3.
+       said instead: nothing
+  FAIL lineTactics · 6si_sctYAS0#30 · ...a6 fails because axb5 axb5 drops the a8 rook
+       wanted: Their …a6 guards b5 only on paper: after axb5, taking back with …axb5 opens the a-file onto their rook on a8, and Rxa8 wins it.
+       said instead: nothing
+  FAIL tryLines · 475QvJRimkI#135 · After Rxf6, Nd6+ and Rxf6, taking with ...Nxf6 allows mate
+       wanted: If …Bxf6 Nd6+ …Kd8 Rxf6, taking back with …Nxf6 walks into Nf7, mate.
+       said instead: nothing
+  FAIL habitMoments · Dj_hLEdDpAg#145 · No need to rush with Qb6; the classy move is Rb3, which removes all doubt.
+       wanted: You are well ahead, and Qb6, Rb3, Qb7, Ba5 and Nh4 all keep it: pick the safest, simplest one rather than calculating the sharpest.
+       said instead: nothing
+  FAIL planIdeas · Dj_hLEdDpAg#296 · Playing a4 instead of b3, with the idea of a6 and a5, is an interesting question.
+       wanted: a4, then a5 hits your queen on b6: a fair plan. The engine prefers Bf4, about half a pawn better.
+       said instead: nothing
+  FAIL tryLines · 475QvJRimkI#63 · If ...Nh5, queen retreats to h3 eyeing d7
+       wanted: After Qf2 …Nhf6 Qg3 …Be7 Qh3, the queen is on h3, where it hits their knight on d7.
+       said instead: nothing
+  FAIL tryLines · 1671V8LrEwk#28 · Bb6 retreat lets the other knight reach d5 with activity
+       wanted: After …Bc5 Nde4 …d6 b4 …Bb6 Nd5, the knight is on d5, where it hits your bishop on b6 and eyes e7, a hole no pawn can cover.
+       said instead: nothing
+  FAIL tryLines · 475QvJRimkI#200 · Black's dream: ...g5, ...h5, ...h4
+       wanted: The plan on this board, starting with …Nxe7 Qe6 …b5 Qxe7 …bxc4 Bxc4 …Qd8: their hope is a pawn storm at your king on h1: …h5, …g5 and …h4.
+       said instead: nothing
+  fired 170; spokenReview empty on 51:
+    habitMoments: 12
+    planIdeas: 8
+    moveAspects: 4
+    lineTactics: 3
+    evalWords: 3
+    computeMoveFundamentals: 3
+    boardJudgements: 2
+    pawnBreak: 2
+    moveJob: 2
+    buildReviewMoveTeachingFact: 2
+    nextInEveryLine: 1
+    pinStrain: 1
+    lineCompare: 1
+    choiceWeight: 1
+    temptingOnBoard: 1
+    purposeIdeas: 1
+    boardPlanFacts: 1
+    detectCentralKingDanger: 1
+    coordinationGap: 1
+    squareReads: 1
+
+== r5: 213 passed, 93 failed of 306 tests | fired 117, excluded 50, board-doubt 44, depth-dependent 1, not-built 0 (of 305)
+  FAIL planIdeas · 1671V8LrEwk#34 · Next develop the bishop to e6
+       wanted: Next comes development: …Be6
+       said instead: nothing
+  FAIL lineTactics · 2Mys0GRUgM4#56 · Point of Bg5: take on f6 and the d7 bishop falls
+       wanted: If …Qxf6, Qxf6 uncovers your rook on d1 onto their bishop on d7
+       said instead: nothing
+  FAIL lineTactics · 25w0mYsx_Lk#81 · Qf2 is good, because the knight cannot move, so White wins the queen or the knight.
+       wanted: it cannot move without losing the queen, and the pawn on e5 hits it
+       said instead: nothing
+  FAIL lineTactics · 358seoKegqA#310 · After b3 and Nf3+, the position is very nasty, worse than minus 0.7.
+       wanted: …Nf3+ forks your king on g1, your queen on d2, your rook on e1
+       said instead: nothing
+  FAIL planIdeas · 358seoKegqA#309 · The knight heading for f3 is very strong, since it removes the only king-side defender.
+       wanted: your king on g1 is a little weak: the light squares round it
+       said instead: nothing
+  FAIL habitMoments · 358seoKegqA#115 · White chooses Bf1 to adopt a more defensive posture.
+       wanted: Bf1 looks passive, but a piece that defends is underrated
+       said instead: nothing
+  FAIL nextInEveryLine · 3XUh57mV8a8#113 · Black will push d4 next.
+       wanted: …d4 is the plan whatever they answer
+       said instead: nothing
+  FAIL habitMoments · 3nyxVHwDCTY#292 · Taking on d4 is the main line, and White recaptures with the pawn.
+       wanted: cxd4 is the main road: 97% of master games here go this way
+       said instead: nothing
+  FAIL planIdeas · 3nyxVHwDCTY#96 · With the d-file cleared, a rook can reach d8
+       wanted: .
+       said instead: (no "It said")
+  FAIL planIdeas · 3nyxVHwDCTY#98 · Rook to d8 is where Black starts.
+       wanted: …Rd8 hits their queen on d4 and puts a rook on the open d-file
+       said instead: nothing
+  FAIL planIdeas · 3XUh57mV8a8#93 · White can play f4 here as an option.
+       wanted: f4 hits your bishop on e5: as good as the engine
+       said instead: nothing
+  FAIL evalWords · 3XUh57mV8a8#32 · He likes throwing in h6 here, though in many cases it does not matter.
+       wanted: The choice hardly mattered here: …O-O and four other moves are about equally good, …h6
+       said instead: nothing
+  FAIL threatPurpose · AtNlFBWBWPw#165 · Taking on d5 with the queen was also possible, and it would have forced a queen trade.
+       wanted: its real point is trading queens into an ending you win
+       said instead: nothing
+  FAIL moveThreat · 475QvJRimkI#154 · Rd1 switches to the d-file: if the knight moves, mate on d8
+       wanted: threatens mate in two
+       said instead: nothing
+  FAIL lineTactics · 3XUh57mV8a8#40 · Taking the e4 pawn is risky but very interesting.
+       wanted: If …Nxe4, the diagonal opens onto your queen on d8, and Bxd8 wins it
+       said instead: nothing
+  FAIL evalWords · 3nyxVHwDCTY#82 · c4 is simpler than it looks, and it is the move Black plays.
+       wanted: …c4 is clearly the best move here
+       said instead: nothing
+  FAIL planIdeas · 358seoKegqA#34 · White should play c4 to counterattack.
+       wanted: c4 hits their knight on d5 and takes b5 from their bishop
+       said instead: nothing
+  FAIL deepFact · 358seoKegqA#329 · He was planning Kd6 in that line.
+       wanted: opening the way for your rook to take their pawn on g5
+       said instead: nothing
+  FAIL planIdeas · 2Mys0GRUgM4#116 · Played properly, White adds Kb1, then attacks with h4, g4 and Bh6
+       wanted: Bh6 trades off their bishop on g7, the best defender of that king
+       said instead: nothing
+  FAIL lineTactics · 6si_sctYAS0#33 · With Qb6 the a8 rook is unguarded, so a4 is strong
+       wanted: leaves their rook on a8 to Rxa8
+       said instead: nothing
+  FAIL boardJudgements · 25w0mYsx_Lk#47 · fxg5 attacks the knight, but Black will probably take back on g5.
+       wanted: fxg5 threatens gxf6
+       said instead: nothing
+  FAIL moveOrder · 475QvJRimkI#81 · Qh3 first was possible, maybe better
+       wanted: Qh3 first — dxe5 straight away would have run into …Nxe5
+       said instead: nothing
+  FAIL purposeIdeas · 25w0mYsx_Lk#17 · So the knight goes to a3
+       wanted: .
+       said instead: (no "It said")
+  FAIL purposeIdeas · 25w0mYsx_Lk#18 · The knight is heading to c4, which is the ideal square because it attacks
+       wanted: .
+       said instead: (no "It said")
+  FAIL purposeIdeas · 25w0mYsx_Lk#19 · The knight on a3 looks bad, but it is only in transit.
+       wanted: Na3 is on its way to c4: from there your knight hits their pawn on e5
+       said instead: nothing
+  FAIL planIdeas · 25w0mYsx_Lk#21 · The knight is going to c4 next.
+       wanted: Nc4 gets more active and centralises on c4
+       said instead: nothing
+  FAIL planSteps · 3XUh57mV8a8#106 · Now Black goes with the c5 plan.
+       wanted: Your plan from here: Ke6, c6 and then the d5 break
+       said instead: nothing
+  FAIL depthClauses · 3XUh57mV8a8#122 · Both pawns are unstoppable, and f5 is clinical now.
+       wanted: The pawn to f5 works whatever they answer
+       said instead: nothing
+  FAIL planIdeas · 3XUh57mV8a8#142 · Bg5 is again one of many possible moves.
+       wanted: Bg5 develops, then Bh4 drops back: as good as the engine's Bf4
+       said instead: nothing
+  FAIL moveOrder · 3XUh57mV8a8#153 · Black throws in h6.
+       wanted: The order matters: …h6 before …O-O
+       said instead: nothing
+  FAIL evalWords · 3nyxVHwDCTY#19 · Knight to c6, knight to d7 and bishop to d7 are all acceptable.
+       wanted: …Bd7, …Nd7 and …Nc6 are all sound here
+       said instead: nothing
+  FAIL planIdeas · 3nyxVHwDCTY#46 · a6 is the move he picks here, to make White decide what to do with the bishop.
+       wanted: Your …a6 hits their bishop on b5, but it can drop back to a4
+       said instead: nothing
+  FAIL flexibleMove · 3nyxVHwDCTY#387 · His recommendation is to play c6 and then Bf5, which he will explain later.
+       wanted: The bishop can still go to f5
+       said instead: nothing
+  FAIL buildDeliberation · AtNlFBWBWPw#123 · The knight on c5 keeps the pressure on the weak d5 pawn.
+       wanted: two moves later, you play Nxd5 — you win a pawn
+       said instead: nothing
+  FAIL planIdeas · 26ZXZEiudhA#16 · Black wants ...Rd8 to add pressure on d4
+       wanted: adds pressure on your pawn on d4
+       said instead: nothing
+  FAIL planIdeas · 475QvJRimkI#129 · Option: Nxe5 Qxe5 then Rd1 to pile on the pinned d7 knight
+       wanted: Rd1 takes the open d-file, and it piles on their pinned knight on d7
+       said instead: nothing
+  FAIL planIdeas · 25w0mYsx_Lk#15 · Something has to be done with the b1 knight so the bishop does not stay passive.
+       wanted: Na3 brings your knight on b1 back into play
+       said instead: nothing
+  FAIL evalWords · 25w0mYsx_Lk#94 · There are many ways to win this position, and one is to go full crazy and take on c7.
+       wanted: Bxc7 and four other moves are about equally good
+       said instead: nothing
+  FAIL planIdeas · 358seoKegqA#194 · He considers Rf8 with the queen going to f5 as a plan.
+       wanted: …Rf8 puts a rook on the open f-file, adds pressure on your rook on f5
+       said instead: nothing
+  FAIL deepFact · 358seoKegqA#203 · Black's natural answer is a rook check on a2.
+       wanted: It also heads on to a2, where it gives check to your king
+       said instead: nothing
+  FAIL depthClauses · 358seoKegqA#242 · Ka7 is the king route he has in mind.
+       wanted: King to a7, not b5 — there their rook checks and wins time
+       said instead: nothing
+  FAIL openingEquivalence · 3XUh57mV8a8#6 · The d4 push makes this the Four Knights Scotch.
+       wanted: It transposes into the Four Knights Game: Scotch Variation
+       said instead: nothing
+  FAIL moveStops · 3XUh57mV8a8#111 · Now Black goes d5.
+       wanted: It is also there to stop c4: after it, c4 just loses a pawn.
+       said instead: nothing
+  FAIL moveStops · AtNlFBWBWPw#26 · a4 is the corner pawn push that stops b5 from working.
+       wanted: Your a4 is there to stop …b5: after it, …b5 just loses a pawn.
+       said instead: nothing
+  FAIL buildReviewMoveTeachingFact · 1671V8LrEwk#68 · h5 stops Ng4 and kills all counterplay
+       wanted: Your pawn takes g4 away from their knight on h2.
+       said instead: You go h5, which takes g4 away from their knight on h2. | You went for h5, which takes g4 away from their knight on h2.
+  FAIL moveStops · 3XUh57mV8a8#64 · Bf5 stops the knight from coming to e4.
+       wanted: It also takes e4 from their knight on c3, where it would come at your king on g8.
+       said instead: You go Bf5, which takes e4 from their knight on c3, where it would come at your king on g8. | You went for Bf5, which takes e4 from their knight on c3, where it would come at your king on g8.
+  FAIL lineTactics · 475QvJRimkI#124 · Bc5 is safe: the pinned d7 knight cannot capture it
+       wanted: Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your bishop on c5.
+       said instead: nothing
+  FAIL lineTactics · 475QvJRimkI#121 · After dxe5, ...Nxe5 is illegal: the d7 knight is pinned to c
+       wanted: 8
+       said instead: (no "It said")
+  FAIL lineTactics · 475QvJRimkI#120 · Before, dxe5 only gave Black the e5 outpost; with Nd7 pinned it now works
+       wanted: Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your pawn on e5.
+       said instead: nothing
+  FAIL habitMoments · 1671V8LrEwk#4 · c3 is the main move against Bc5
+       wanted: c3 is the main road: 55% of master games here go this way, so it is the solid, well-trodden line to learn first.
+       said instead: nothing
+  FAIL habitMoments · 1671V8LrEwk#6 · d3 is the choice of top players
+       wanted: d3 is the main road: 76% of master games here go this way, so it is the solid, well-trodden line to learn first.
+       said instead: nothing
+  FAIL evalWords · 26ZXZEiudhA#13 · Bg5 is the right developing move
+       wanted: Bg5 brings out your bishop, and it is the natural, best move here.
+       said instead: nothing
+  FAIL planIdeas · 475QvJRimkI#88 · ...Rde8 is a strong move by Black
+       wanted: …Rde8 faces your queen on e1 down the file, ready for when it opens, then …Re6 lifts the rook: as good as the engine's …h6.
+       said instead: nothing
+  FAIL moveOrder · 475QvJRimkI#190 · Qh3 ties Black down further and makes dxe5 a real problem
+       wanted: Qh3 first — dxe5 straight away would have run into …Nxe5, which hits your bishop on d3 and your rook on f3 at once.
+       said instead: nothing
+  FAIL lineTactics · 475QvJRimkI#220 · If ...axb4, Nd6+ and Nxb7 is a fork
+       wanted: After bxa5, …Qc5 and …Qxa5 both run into Nd6+, which forks their king on e8 and their pawn on b7.
+       said instead: nothing
+  FAIL moveOrder · 475QvJRimkI#258 · Take the rook with Bxe7 first
+       wanted: Bxe7 first: it removes their rook on e7, the piece that would meet Qe6 with …Rxe6.
+       said instead: nothing
+  FAIL pictureCounterplay · 26ZXZEiudhA#5 · Pushing d5 is the principled try but the pawn may become hard to hold
+       wanted: Their resource is the knight: from b4 it hits your pawn on d5. Nothing stops it in the best line.
+       said instead: nothing
+  FAIL habitMoments · 475QvJRimkI#73 · ...f5 is not a threat now
+       wanted: Don't panic at f5: one pawn push is not a mating attack. Your king on g1 is fine — the engine has you about three pawns better — so carry on with your own plan.
+       said instead: nothing
+  FAIL moveIntent · 475QvJRimkI#61 · Qg3 prevents ...exd4 because Nxd6+ wins the bishop
+       wanted: Your Qg3 stops …exd4, which would hit your pawn on c3.
+       said instead: nothing
+  FAIL moveJob · 475QvJRimkI#147 · e5 anchors d6 so after Nd6+ the queen is free for tactics
+       wanted: It also gives your knight an anchor on d6, a square no pawn of theirs can hit.
+       said instead: You go e5, which gives your knight an anchor on d6, a square no pawn of theirs can hit. | You went for e5, which gives your knight an anchor on d6, a square no pawn of theirs can hit.
+  FAIL moveStops · 475QvJRimkI#261 · b4 stops the knight coming to c5
+       wanted: It also stops …Nc5, which would hit your queen on e6.
+       said instead: You play b4 — it stops …Nc5, which would hit your queen on e6. | You played b4 — it stops …Nc5, which would hit your queen on e6.
+  FAIL allowedClause · 475QvJRimkI#148 · ...Nf8 loses to Nd6+
+       wanted: It lets you play Nd6+, winning a queen for a knight.
+       said instead: nothing
+  FAIL lineTactics · 475QvJRimkI#156 · Rd7 allows ...Qc1+ checks; Qxd7 gives none and ends it
+       wanted: Rxd7 walks into …Qc1+, which forks your king on h1 and your pawn on c3.
+       said instead: nothing
+  FAIL lineTactics · 6si_sctYAS0#30 · ...a6 fails because axb5 axb5 drops the a8 rook
+       wanted: Their …a6 guards b5 only on paper: after axb5, taking back with …axb5 opens the a-file onto their rook on a8, and Rxa8 wins it.
+       said instead: nothing
+  FAIL tryLines · 475QvJRimkI#135 · After Rxf6, Nd6+ and Rxf6, taking with ...Nxf6 allows mate
+       wanted: If …Bxf6 Nd6+ …Kd8 Rxf6, taking back with …Nxf6 walks into Nf7, mate.
+       said instead: nothing
+  FAIL planIdeas · 25w0mYsx_Lk#12 · After h6, the bishop has to give up and retreat to h4.
+       wanted: A good plan for you: Bh4 drops back, h3 takes g4 from their bishop, then Bg3 heads for h2.
+       said instead: nothing
+  FAIL lineTactics · 25w0mYsx_Lk#84 · Ba6 is the correct move for Black, and it wins back the material while Black stays down.
+       wanted: …Ba6 traps your rook on f1: it is hit where it stands and has no safe square to go to.
+       said instead: nothing
+  FAIL habitMoments · 358seoKegqA#90 · g3 weakens the king side a little, so he would not play it unless desperate.
+       wanted: Every pawn move has a drawback, so ask what it is: after g3, their rook on f8 is already looking at f3, a square by your king no pawn guards now.
+       said instead: nothing
+  FAIL habitMoments · 358seoKegqA#124 · The Nd4 scenario looks scary but is not, because White can take on d4.
+       wanted: Nd4 hits your knight on f3, so the next move needs care: Nxd4 holds, while Re4 gives up about a pawn.
+       said instead: nothing
+  FAIL evalWords · 358seoKegqA#123 · He does not find Black's Nd4 scary.
+       wanted: Nxd4 is clearly the best move here. The next best, Re4, gives up about a pawn.
+       said instead: nothing
+  FAIL moveOrder · 358seoKegqA#130 · Ne4 is the move, because it defends the f2 pawn.
+       wanted: Ne4 first — h3 straight away would have run into …Nxf2, and the line after it would have cost material.
+       said instead: nothing
+  FAIL moveOrder · 358seoKegqA#137 · He hopes to lure Black into Bxe4, Rxe4, Rxf2, then Queen back to e1 leaves Black facing twin threats.
+       wanted: Their …Bxe4 comes first: it removes your knight on e4, which would meet …Rxf2 with Nxf2.
+       said instead: nothing
+  FAIL planIdeas · 358seoKegqA#181 · Rf5 is a move he considers trying.
+       wanted: Rf5 hits their queen on e5, then Rf6 brings more force toward their king: as good as the engine's Rf4.
+       said instead: nothing
+  FAIL planIdeas · 358seoKegqA#204 · Kh3 may have been an interesting try for the win, which he did not fully appreciate at the time.
+       wanted: Kh3, then Kg3 brings your king toward the centre: as good as the engine's Kg3.
+       said instead: nothing
+  FAIL planIdeas · 358seoKegqA#247 · He says he has to play Kb7.
+       wanted: Kb7 brings your king toward the centre: as good as the engine's Rc7+.
+       said instead: nothing
+  FAIL studentMoveStructure · 358seoKegqA#324 · The pawn on c5 lets White answer b6 with the same capture.
+       wanted: Your pawn on c5 freezes their b-pawn: b6 walks into a capture, and b5 is taken en passant.
+       said instead: nothing
+  FAIL evalWords · 3XUh57mV8a8#161 · e5 simply loses the pawn.
+       wanted: e5 is the turning point: before it the game was level; after it they are clearly worse. It gives up about two pawns.
+       said instead: nothing
+  FAIL habitMoments · 3XUh57mV8a8#179 · He says White should probably play Bxg4 here.
+       wanted: Bxg4 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced.
+       said instead: nothing
+  FAIL inBetweenMove · 3nyxVHwDCTY#189 · White has an extra resource, Nxe5, which comes out of nowhere and is very hard to see.
+       wanted: Their knight on f3 is attacked, but instead of simply retreating it takes a pawn first: Nxe5. A piece that has to go spends itself on the way, and the engine rates that about a pawn above any retreat.
+       said instead: nothing
+  FAIL habitMoments · 3nyxVHwDCTY#236 · After Be4, the push d5 would be completely devastating for Black.
+       wanted: dxc5 is the move that comes first to mind, yet d5 gains about two pawns more. Question each move instead of playing it automatically.
+       said instead: nothing
+  FAIL planIdeas · 3nyxVHwDCTY#237 · Before pushing d5, White should first drive the knight on b4 away with a3, since that knight may matter later.
+       wanted: Their plan in the best line: a3 hits your knight on b4, then after …Nxd5, cxd5 takes your knight on d5 and hits your knight on c6.
+       said instead: nothing
+  FAIL lineCompare · 3nyxVHwDCTY#430 · A5 grabs space and prevents b4.
+       wanted: After b4 axb4 Rxb4 Rxa2, they lose a pawn. e4 keeps it.
+       said instead: nothing
+  FAIL planIdeas · 3nyxVHwDCTY#301 · Once White has castled and played Nb3, h3 chases the light-squared bishop away, and White is better.
+       wanted: h3 takes g4 from your bishop: as good as the engine's Nf3.
+       said instead: nothing
+  FAIL habitMoments · 3nyxVHwDCTY#409 · How c6 drops a pawn: White trades and puts a knight on e5.
+       wanted: c6 leaves your pawn on d6 for their queen on d1 to take, and the engine says it costs a little. Don't give material away just because the move looks good — judge a sacrifice by the board.
+       said instead: nothing
+  FAIL habitMoments · 3nyxVHwDCTY#435 · The e5 move created the positional threat of cxd5.
+       wanted: e5 takes away the guard of their pawn on d5: your pawn on c6 can take it now. Never assume a piece cannot capture — check whether it can.
+       said instead: nothing
+  FAIL habitMoments · 3nyxVHwDCTY#442 · He likes Black's position, but thinks White is very solid after Nd4.
+       wanted: Nd4 is no mistake — it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced.
+       said instead: nothing
+  FAIL evalWords · AtNlFBWBWPw#11 · Nc3 develops a piece and helps protect the central pawns.
+       wanted: Nc3 brings out your knight, and it is the natural, best move here.
+       said instead: nothing
+  FAIL choiceWeight · 3nyxVHwDCTY#364 · Qa3 looks like it prolongs the game, but it shortens it.
+       wanted: Straightforward: Rxa3 is the clear win here; every other move lets it slip.
+       said instead: nothing
+  FAIL temptingOnBoard · AtNlFBWBWPw#58 · Taking on d5 is not a good idea, because it opens the centre.
+       wanted: exd5 looks natural, but …Nxd5 meets it. It wins nothing: the trades leave the material level, and it leaves you slightly worse.
+       said instead: nothing
+  FAIL threatPurpose · AtNlFBWBWPw#167 · Qxd5 attacks both Black rooks, so Black has to trade queens.
+       wanted: Your Qxd5 looks aimed at their pawn on d5, but its real point is trading queens into an ending you win.
+       said instead: nothing
+  FAIL tryLines · 475QvJRimkI#63 · If ...Nh5, queen retreats to h3 eyeing d7
+       wanted: After Qf2 …Nhf6 Qg3 …Be7 Qh3, the queen is on h3, where it hits their knight on d7.
+       said instead: nothing
+  FAIL tryLines · 1671V8LrEwk#28 · Bb6 retreat lets the other knight reach d5 with activity
+       wanted: After …Bc5 Nde4 …d6 b4 …Bb6 Nd5, the knight is on d5, where it hits your bishop on b6 and eyes e7, a hole no pawn can cover.
+       said instead: nothing
+  FAIL tryLines · 475QvJRimkI#200 · Black's dream: ...g5, ...h5, ...h4
+       wanted: The plan on this board, starting with …Nxe7 Qe6 …b5 Qxe7 …bxc4 Bxc4 …Qd8: their hope is a pawn storm at your king on h1: …h5, …g5 and …h4.
+       said instead: nothing
+  fired 117; spokenReview empty on 34:
+    habitMoments: 11
+    computeMoveFundamentals: 3
+    whyNotMove: 3
+    detectCentralKingDanger: 3
+    moveJob: 2
+    moveAspects: 2
+    boardPlanFacts: 2
+    evalWords: 1
+    pinStrain: 1
+    planIdeas: 1
+    situationLesson: 1
+    castleByHandMove: 1
+    lineTactics: 1
+    tryLines: 1
+    findColorComplexWeakness: 1
+
+== r6: 298 passed, 16 failed of 314 tests | fired 166, excluded 52, board-doubt 19, depth-dependent 3, not-built 57 (of 313)
+  FAIL situationLesson · OMpuTbOzyoc#247 · White plays a3 to stop b4, to remove the headache of dealing with it on every move.
+       wanted: it stops …b4, which would hit your knight on c3. That is its whole job
+       said instead: Only your bishop on c1 is still at home, with a wide variety of squares to choose from: d2, e3, f4 and g5. | Only your bishop on c1 is still at home, with a wide variety of squares to choose from: d2, e3, f4 and g5.
+  FAIL moveOrder · QJ3YfBMrVls#72 · Qb3 could be played, but Black would first play Qe7.
+       wanted: Their …Qe7 comes first for a reason — …Nc6 straight away would have run into your Qxf7#
+       said instead: nothing
+  FAIL planIdeas · QJ3YfBMrVls#96 · Black can challenge the bishop with e6, he says.
+       wanted: …e6 takes d5 from your bishop
+       said instead: nothing
+  FAIL evalWords · QVw89_6fh2Y#103 · The big blunder came from choosing the right pawn break.
+       wanted: d5 is where the game turned
+       said instead: nothing
+  FAIL lineCompare · QVw89_6fh2Y#113 · White cannot move the e5 pawn, because the bishop would fall.
+       wanted: After exd6 Bxb2, they give up a bishop for a pawn
+       said instead: nothing
+  FAIL evalWords · QVw89_6fh2Y#149 · Once the pawn is won the game is basically over.
+       wanted: Their position is dire whatever they play
+       said instead: nothing
+  FAIL evalWords · OE2pJpVVzYw#142 · In that position Be3 is the best move, and that is theory.
+       wanted: Be3 brings out your bishop, and it is the natural, best move here
+       said instead: nothing
+  FAIL knownSlip · OMpuTbOzyoc#6 · Black's d6 is a bad move
+       wanted: .
+       said instead: (no "It said")
+  FAIL knownSlip · OMpuTbOzyoc#7 · After d6, his choice of the Smith is immediately justified.
+       wanted: Club players go wrong with …d6 here — a known mistake: after cxd4 you win two pawns
+       said instead: That was a known mistake at club level, and after cxd4 you win two pawns.
+  FAIL buildReviewMoveTeachingFact · Nd2NeAbF3k8#163 · Bb5 attacks the rook on a6.
+       wanted: Your bishop trains on their rook on a6, worth more than the bishop, so it has to move or be guarded
+       said instead: You go Bb5, which trains on their rook on a6, worth more than the bishop, so it has to move or be guarded. | You went for Bb5, which trains on their rook on a6, worth more than the bishop, so it has to move or be guarded.
+  FAIL castlingTakenAway · KAH-POAsnyE#106 · Says Bc5 keeps White from castling short, because it covers g1.
+       wanted: bishop on c5 covers g1, so they cannot castle short
+       said instead: Your dark-squared bishop now sees g1, so they can't castle short while it stays there. | Your dark-squared bishop now sees g1, so they can't castle short while it stays there.
+  FAIL tryLines · KAH-POAsnyE#48 · Black now takes on f3, since White's knight has left g1.
+       wanted: If …exf3, you win their pawn on f3.
+       said instead: After …Re8 Ng5, the knight is on g5, where it hits your pawn on e4. | After …Re8 Ng5 …e5 Bxe5 …Rxe5 Nxf7 …Re7, the rook is on e7, where it hits their knight on f7. | After …Re8 Ng5 …e5 Bxe5 …Rxe5 Nxf7 …Re7 Nxh8 …Ke8, their knight on h8 is trapped: it has no safe square, and …Nf7 wins it. | After …Re8 Ng5: your plan in the best line: …e5 hits their bishop on f4, then after Bxe5, …Rxe5 takes their bishop on e5 and hits their knight on g5. | …Re8 is playable, a little below …exf3, and you stay winning. | After …e5 Bxe5 …Re8 Ng5, the knight is on g5, where it hits your pawn on e4. | After …e5 Bxe5 …Re8 Ng5 …Rxe5 Nxf7 …Re7 Nxh8 …Ke8, their knight on h8 is trapped: it has no safe square, and …Nf7 wins it. | After …e5 Bxe5: your plan in the best line: …Re8 hits their bishop on e5, then after Ng5, …Rxe5 takes their bishop on e5 and hits their knight on g5. | After …e5 Bxe5: Next comes development: …Be7. | …e5 hits their bishop on f4. | …e5 shuts the diagonal of their bishop on f4, which runs on toward c7, next to your king. | …e5 is playable, a little below …exf3, and you stay winning. | After …e6 Nf2, the knight is on f2, where it hits your pawn on e4. | After …e6 Nf2: they improve their pieces, one by one: Rhe1 puts a rook on the half-open e-file, faces your king on e8 down the file, ready for when it opens and adds pressure on your pawn on e4. | After …e6 Nf2: Next comes development: …Be7. | …e6 is playable, a little below …exf3, and you stay winning. | If …exf3 c4 …fxg2, you win their pawn on f3. | After …exf3 c4 …fxg2 Rhg1 …Ke8 c5 …Nde4, the knight is on e4, where it hits their pawn on c5 and eyes f2 and d2, holes no pawn can cover. | After …exf3 c4 …fxg2 Rhg1 …Ke8 c5 …Nde4 Ng5, the knight is on g5, where it hits your knight on e4. | After …exf3, the pawn has left e4, so your knight on f6 can use that square. | Their plan on this board, starting with …exf3 c4: Rhg1 puts a rook on the half-open g-file, c5 hits your knight on d6, then Ng5 brings more force toward your king, offers the trade of knights on e4 and gets more active. | The plan on this board, starting with …exf3 c4: With the queens off, the plan is activity: Kc2 brings their king toward the centre and Rhe1 puts a rook on the half-open e-file. | The plan on this board, starting with …exf3 c4: your kingside majority, five pawns against two, is the plan. …f2 pushes for a passed pawn. | Their plan on this board, starting with …exf3 c4 …fxg2 Rhg1: c5 hits your knight on d6, Ng5 brings more force toward your king, offers the trade of knights on e4 and gets more active, then after …Nxc5, b4 hits your knight on c5. | The plan on this board, starting with …exf3 c4 …fxg2 Rhg1: With the queens off, the plan is activity: Kc2 brings their king toward the centre. | The plan on this board, starting with …exf3 c4 …fxg2 Rhg1: your pawn on g2 drove their rook back from h1, but it no longer presses on their pawn on h2: the tension is gone, and the pawn on g2 is fixed there. | …exf3 is a safe grab: nothing in the line wins the pawn on f3 back. | …exf3 is the engine's own choice here, and you stay winning. | If …c5 Nf2 …Re8 fxe4, they win back your pawn on e4. | After …c5 Nf2, the knight is on f2, where it hits your pawn on e4. | After …c5 Nf2 …Re8 fxe4 …e5 Nd3, the knight is on d3, where it hits your pawn on c5. | If …c5 Nf2 …Re8 fxe4, taking back with …Nxe4 drops your knight on e4 to Nxe4. | After …c5 Nf2 …Re8 fxe4 …e5: their minor pieces are out and their king is safe, so the rooks go to the centre. Rde1 backs their pawn on e4. | After …c5 Nf2 …Re8 fxe4 …e5: With the queens off, the plan is activity: Kd2 brings their king toward the centre and Rhf1 puts a rook on the half-open f-file. | After …c5 Nf2 …Re8 fxe4 …e5: Next comes development: …Be7. | …c5 is a viable alternative to …exf3: a little less, and you stay winning. | After …c6 Ng5, the knight is on g5, where it hits your pawn on e4. | After …c6 Ng5: their plan in the best line: Rhe1 puts a rook on the half-open e-file, faces your king on e8 down the file, ready for when it opens and adds pressure on your pawn on e4, then Rxd6 takes your knight on d6. | …c6 is playable, a little below …exf3, and you stay winning. | If their pawn on f3 falls (…exf3), no pawn can ever kick a knight from e4: a perfect square for your knight. | If their pawn on f3 falls (…exf3), no pawn can ever kick a knight from e5: a perfect square for your knight. | If Rhf1 …fxg2, you win their pawn on g2. The engine still rates Rhf1 fine: they get enough for it. | After Rhf1 …fxg2 Rg1, the rook is on g1, where it hits your pawn on g2. | After Rhf1 …fxg2 Rg1 …Ke8 Rd3 …g6 Rc3 …Nfe4, the knight is on e4, where it hits their rook on c3 and eyes f2 and d2, holes no pawn can cover. | After Rhf1 …fxg2: they improve their pieces, one by one: Rg1 puts a rook on the half-open g-file, then Rd3 lifts the rook. | After Rhf1 …fxg2: With the queens off, the plan is activity: Kd2 brings their king toward the centre. | After Rhf1 …fxg2: your kingside majority, five pawns against one, is the plan. …g1=N pushes for a passed pawn. | After Rhf1 …fxg2 Rg1: your pawn on g2 drove their rook back from f1, but it no longer presses on their pawn on h2: the tension is gone, and the pawn on g2 is fixed there. | Rhf1 puts the rook on the half-open f-file. | Rhf1 is about as good as Ng5, and you stay winning. | If Rd3 …fxg2, you win their pawn on g2. The engine still rates Rd3 fine: they get enough for it. | After Rd3 …fxg2 Rg1 …Ke8 Rc3, the rook is on c3, where it hits your pawn on c7. | After Rd3 …fxg2: With the queens off, the plan is activity: Kd2 brings their king toward the centre and Rhd1 puts a rook on the open d-file. | After Rd3 …fxg2: your kingside majority, five pawns against one, is the plan. …g1=N pushes for a passed pawn. | After Rd3 …fxg2 Rg1: With the queens off, the plan is activity: Kd2 brings their king toward the centre. | After Rd3 …fxg2 Rg1: your pawn on g2 drove their rook back from h1, but it no longer presses on their pawn on h2: the tension is gone, and the pawn on g2 is fixed there. | Rd3 pins your knight on d6 to the king. | Rd3 is about as good as Ng5, and you stay winning. | Rhe1 …fxg2 wins their pawn on g2 for you. The engine still rates Rhe1 fine: they get enough for it. | After Rhe1 …fxg2 Rg1, the rook is on g1, where it hits your pawn on g2. Moving it also frees their rook on d1. | After Rhe1 …fxg2: they improve their pieces, one by one: Rg1 puts a rook on the half-open g-file, Ng5 brings more force toward your king and gets more active, then Rd3 lifts the rook. | After Rhe1 …fxg2: With the queens off, the plan is activity: Kd2 brings their king toward the centre. | After Rhe1 …fxg2: your kingside majority, five pawns against one, is the plan. …g1=N pushes for a passed pawn. | After Rhe1 …fxg2 Rg1: they improve their pieces, one by one: Ng5 brings more force toward your king and gets more active, then Rd3 lifts the rook. | Rhe1 puts the rook on the half-open e-file. | Rhe1 is about as good as Ng5, and you stay winning. | If Ng5 …Ke8 Ne6 …fxe6, you win their knight on e6 and come out 2 pawns' worth up. | Ng5 would hit your units on f7 and h7 at once. | After Ng5 …Ke8 Ne6, the knight is on e6, where it hits your bishop on f8 and your pawn on c7. Moving it also frees their bishop on f4. | If Ng5, it hits your pawn on f7, your pawn on h7 and your pawn on f3 but threatens nothing serious, so you have time for …Ke8. | The plan on this board, starting with Ng5 …Ke8: With the queens off, the plan is activity: Kd2 brings their king toward the centre and Rhe1 puts a rook on the half-open e-file. | Their plan on this board, starting with Ng5 …Ke8 Ne6 …fxe6 gxf3 …g6: b3 takes c4 from your knight, then Rhg1 puts a rook on the half-open g-file. | The plan on this board, starting with Ng5 …Ke8 Ne6 …fxe6 gxf3 …g6: With the queens off, the plan is activity: Kd2 brings their king toward the centre and Rhg1 puts a rook on the half-open g-file. | The plan on this board, starting with Ng5 …Ke8 Ne6 …fxe6 gxf3 …g6: your kingside majority, four pawns against two, is the plan. …e5 pushes for a passed pawn. | The plan on this board, starting with Ng5 …Ke8 Ne6 …fxe6 gxf3 …g6: …Bh6 offers to trade their bishop on f4, the only piece guarding e3. With that bishop gone, your knight on d6 has a square on e3 no pawn can ever chase it from. | Your plan on this board, starting with Ng5 …Ke8 Ne6 …fxe6 gxf3 …g6: …Bg7 develops, then …Kf7 brings your king toward the centre. | The plan on this board, starting with Ng5 …Ke8 Ne6 …fxe6 gxf3 …g6: Next comes development: …Bg7. | The plan on this board, starting with Ng5 …Ke8 Ne6 …fxe6 gxf3 …g6: your bishop on f8 is still at home and your rooks are not connected: development is the priority. | Ng5 hits your pawn on f7. | Ng5 is the engine's own choice here, and you stay winning. | Your threats here are …fxg2 and …Ke8: each wins material against a move that does not meet it. | Ng5, Rhf1 and Rd3 are about equal in strength: the engine has them within a fifth of a pawn of each other. | After …Re8 Ng5, the knight is on g5, where it hits your pawn on e4. | After …Re8 Ng5 …e5 Bxe5 …Rxe5 Nxf7 …Re7, the rook is on e7, where it hits their knight on f7. | After …Re8 Ng5 …e5 Bxe5 …Rxe5 Nxf7 …Re7 Nxh8 …Ke8, their knight on h8 is trapped: it has no safe square, and …Nf7 wins it. | After …Re8 Ng5: your plan in the best line: …e5 hits their bishop on f4, then after Bxe5, …Rxe5 takes their bishop on e5 and hits their knight on g5. | …Re8 is playable, a little below …exf3, and you stay winning. | After …e5 Bxe5 …Re8 Ng5, the knight is on g5, where it hits your pawn on e4. | After …e5 Bxe5 …Re8 Ng5 …Rxe5 Nxf7 …Re7 Nxh8 …Ke8, their knight on h8 is trapped: it has no safe square, and …Nf7 wins it. | After …e5 Bxe5: your plan in the best line: …Re8 hits their bishop on e5, then after Ng5, …Rxe5 takes their bishop on e5 and hits their knight on g5. | After …e5 Bxe5: Next comes development: …Be7. | …e5 hits their bishop on f4. | …e5 shuts the diagonal of their bishop on f4, which runs on toward c7, next to your king. | …e5 is playable, a little below …exf3, and you stay winning. | After …e6 Nf2, the knight is on f2, where it hits your pawn on e4. | After …e6 Nf2: they improve their pieces, one by one: Rhe1 puts a rook on the half-open e-file, faces your king on e8 down the file, ready for when it opens and adds pressure on your pawn on e4. | After …e6 Nf2: Next comes development: …Be7. | …e6 is playable, a little below …exf3, and you stay winning. | If …exf3 c4 …fxg2, you win their pawn on f3. | After …exf3 c4 …fxg2 Rhg1 …Ke8 c5 …Nde4, the knight is on e4, where it hits their pawn on c5 and eyes f2 and d2, holes no pawn can cover. | After …exf3 c4 …fxg2 Rhg1 …Ke8 c5 …Nde4 Ng5, the knight is on g5, where it hits your knight on e4. | After …exf3, the pawn has left e4, so your knight on f6 can use that square. | Their plan on this board, starting with …exf3 c4: Rhg1 puts a rook on the half-open g-file, c5 hits your knight on d6, then Ng5 brings more force toward your king, offers the trade of knights on e4 and gets more active. | The plan on this board, starting with …exf3 c4: With the queens off, the plan is activity: Kc2 brings their king toward the centre and Rhe1 puts a rook on the half-open e-file. | The plan on this board, starting with …exf3 c4: your kingside majority, five pawns against two, is the plan. …f2 pushes for a passed pawn. | Their plan on this board, starting with …exf3 c4 …fxg2 Rhg1: c5 hits your knight on d6, Ng5 brings more force toward your king, offers the trade of knights on e4 and gets more active, then after …Nxc5, b4 hits your knight on c5. | The plan on this board, starting with …exf3 c4 …fxg2 Rhg1: With the queens off, the plan is activity: Kc2 brings their king toward the centre. | The plan on this board, starting with …exf3 c4 …fxg2 Rhg1: your pawn on g2 drove their rook back from h1, but it no longer presses on their pawn on h2: the tension is gone, and the pawn on g2 is fixed there. | …exf3 is a safe grab: nothing in the line wins the pawn on f3 back. | …exf3 is the engine's own choice here, and you stay winning. | If …c5 Nf2 …Re8 fxe4, they win back your pawn on e4. | After …c5 Nf2, the knight is on f2, where it hits your pawn on e4. | After …c5 Nf2 …Re8 fxe4 …e5 Nd3, the knight is on d3, where it hits your pawn on c5. | If …c5 Nf2 …Re8 fxe4, taking back with …Nxe4 drops your knight on e4 to Nxe4. | After …c5 Nf2 …Re8 fxe4 …e5: their minor pieces are out and their king is safe, so the rooks go to the centre. Rde1 backs their pawn on e4. | After …c5 Nf2 …Re8 fxe4 …e5: With the queens off, the plan is activity: Kd2 brings their king toward the centre and Rhf1 puts a rook on the half-open f-file. | After …c5 Nf2 …Re8 fxe4 …e5: Next comes development: …Be7. | …c5 is a viable alternative to …exf3: a little less, and you stay winning. | After …c6 Ng5, the knight is on g5, where it hits your pawn on e4. | After …c6 Ng5: their plan in the best line: Rhe1 puts a rook on the half-open e-file, faces your king on e8 down the file, ready for when it opens and adds pressure on your pawn on e4, then Rxd6 takes your knight on d6. | …c6 is playable, a little below …exf3, and you stay winning. | If their pawn on f3 falls (…exf3), no pawn can ever kick a knight from e4: a perfect square for your knight. | If their pawn on f3 falls (…exf3), no pawn can ever kick a knight from e5: a perfect square for your knight. | If Rhf1 …fxg2, you win their pawn on g2. The engine still rates Rhf1 fine: they get enough for it. | After Rhf1 …fxg2 Rg1, the rook is on g1, where it hits your pawn on g2. | After Rhf1 …fxg2 Rg1 …Ke8 Rd3 …g6 Rc3 …Nfe4, the knight is on e4, where it hits their rook on c3 and eyes f2 and d2, holes no pawn can cover. | After Rhf1 …fxg2: they improve their pieces, one by one: Rg1 puts a rook on the half-open g-file, then Rd3 lifts the rook. | After Rhf1 …fxg2: With the queens off, the plan is activity: Kd2 brings their king toward the centre. | After Rhf1 …fxg2: your kingside majority, five pawns against one, is the plan. …g1=N pushes for a passed pawn. | After Rhf1 …fxg2 Rg1: your pawn on g2 drove their rook back from f1, but it no longer presses on their pawn on h2: the tension is gone, and the pawn on g2 is fixed there. | Rhf1 puts the rook on the half-open f-file. | Rhf1 is about as good as Ng5, and you stay winning. | If Rd3 …fxg2, you win their pawn on g2. The engine still rates Rd3 fine: they get enough for it. | After Rd3 …fxg2 Rg1 …Ke8 Rc3, the rook is on c3, where it hits your pawn on c7. | After Rd3 …fxg2: With the queens off, the plan is activity: Kd2 brings their king toward the centre and Rhd1 puts a rook on the open d-file. | After Rd3 …fxg2: your kingside majority, five pawns against one, is the plan. …g1=N pushes for a passed pawn. | After Rd3 …fxg2 Rg1: With the queens off, the plan is activity: Kd2 brings their king toward the centre. | After Rd3 …fxg2 Rg1: your pawn on g2 drove their rook back from h1, but it no longer presses on their pawn on h2: the tension is gone, and the pawn on g2 is fixed there. | Rd3 pins your knight on d6 to the king. | Rd3 is about as good as Ng5, and you stay winning. | Rhe1 …fxg2 wins their pawn on g2 for you. The engine still rates Rhe1 fine: they get enough for it. | After Rhe1 …fxg2 Rg1, the rook is on g1, where it hits your pawn on g2. Moving it also frees their rook on d1. | After Rhe1 …fxg2: they improve their pieces, one by one: Rg1 puts a rook on the half-open g-file, Ng5 brings more force toward your king and gets more active, then Rd3 lifts the rook. | After Rhe1 …fxg2: With the queens off, the plan is activity: Kd2 brings their king toward the centre. | After Rhe1 …fxg2: your kingside majority, five pawns against one, is the plan. …g1=N pushes for a passed pawn. | After Rhe1 …fxg2 Rg1: they improve their pieces, one by one: Ng5 brings more force toward your king and gets more active, then Rd3 lifts the rook. | Rhe1 puts the rook on the half-open e-file. | Rhe1 is about as good as Ng5, and you stay winning. | If Ng5 …Ke8 Ne6 …fxe6, you win their knight on e6 and come out 2 pawns' worth up. | Ng5 would hit your units on f7 and h7 at once. | After Ng5 …Ke8 Ne6, the knight is on e6, where it hits your bishop on f8 and your pawn on c7. Moving it also frees their bishop on f4. | If Ng5, it hits your pawn on f7, your pawn on h7 and your pawn on f3 but threatens nothing serious, so you have time for …Ke8. | The plan on this board, starting with Ng5 …Ke8: With the queens off, the plan is activity: Kd2 brings their king toward the centre and Rhe1 puts a rook on the half-open e-file. | Their plan on this board, starting with Ng5 …Ke8 Ne6 …fxe6 gxf3 …g6: b3 takes c4 from your knight, then Rhg1 puts a rook on the half-open g-file. | The plan on this board, starting with Ng5 …Ke8 Ne6 …fxe6 gxf3 …g6: With the queens off, the plan is activity: Kd2 brings their king toward the centre and Rhg1 puts a rook on the half-open g-file. | The plan on this board, starting with Ng5 …Ke8 Ne6 …fxe6 gxf3 …g6: your kingside majority, four pawns against two, is the plan. …e5 pushes for a passed pawn. | The plan on this board, starting with Ng5 …Ke8 Ne6 …fxe6 gxf3 …g6: …Bh6 offers to trade their bishop on f4, the only piece guarding e3. With that bishop gone, your knight on d6 has a square on e3 no pawn can ever chase it from. | Your plan on this board, starting with Ng5 …Ke8 Ne6 …fxe6 gxf3 …g6: …Bg7 develops, then …Kf7 brings your king toward the centre. | The plan on this board, starting with Ng5 …Ke8 Ne6 …fxe6 gxf3 …g6: Next comes development: …Bg7. | The plan on this board, starting with Ng5 …Ke8 Ne6 …fxe6 gxf3 …g6: your bishop on f8 is still at home and your rooks are not connected: development is the priority. | Ng5 hits your pawn on f7. | Ng5 is the engine's own choice here, and you stay winning. | Your threats here are …fxg2 and …Ke8: each wins material against a move that does not meet it. | Ng5, Rhf1 and Rd3 are about equal in strength: the engine has them within a fifth of a pawn of each other.
+  FAIL pictureLedger · KwbAHRLJ1RY#136 · Black's pawns are kind of weak now that the game is an endgame.
+       wanted: What is working for you: the rook on f7, on a file free of its own pawns. Two of your weak spots are in their reach. The worst is the pawn on d6. What is working for them: the rook on d1, on a file free of its own pawns. Their weak spot you can reach is the pawn on f2.
+       said instead: What is working for you: the rook on f7, on a file free of its own pawns. Two of your weak spots are in their reach. The worst is the pawn on d6, already hit by their rook on d1. What is working for them: the rook on d1, on a file free of its own pawns. Their weak spot you can reach is the pawn on f2, already hit by your rook on f7. | What is working for you: the rook on f7, on a file free of its own pawns. Two of your weak spots are in their reach. The worst is the pawn on d6, already hit by their rook on d1. What is working for them: the rook on d1, on a file free of its own pawns. Their weak spot you can reach is the pawn on f2, already hit by your rook on f7.
+  FAIL compensation · Lkxw7bVvnHs#33 · Trading queens would be bad for White, who has sacrificed material.
+       wanted: They're a pawn down, but they're winning: your king is still in the middle and they have the initiative. A queen trade would be bad for them: their attack is what pays for the material, and without queens your extra material starts to count.
+       said instead: They're a pawn down, but they're winning: your king is still in the middle and they have the initiative. | They're a pawn down, but they're winning: your king is still in the middle and they have the initiative.
+  FAIL tryLines · MMELgpZ4CeQ#128 · Ne2 is a move he would consider.
+       wanted: Nge2 is about as good as Bd3, and you stay a little better.
+       said instead: After Nge2 …a6: their plan in the best line: …Be7 develops, then after a4, …b5 strikes at your pawn on a4 and opens b7 for their bishop on c8. | After Nge2 …a6: their plan is development: …Be7. | Nge2 is about as good as a4, and you stay a little better. | After Bd3 …b5: Nh3 brings your knight on g1 back into play. | After Bd3 …b5: their plan in the best line: …Ngf6 develops, …Be7 develops, then …e5 strikes at your pawn on d4 and takes f4 from your bishop. | After Bd3 …b5: their development plan: …Ngf6 first, then …Be7. | After Bd3 …b5: their …b5 changes the plan: their pawn on c6 has no pawn left that can guard it, so it is a new target, next to d6. | Bd3 is about as good as a4, and you stay a little better. | If Be2 …Ngf6 f4 …b5, e5 hits their units on d6 and f6 at once. | After Be2 …Ngf6: your plan in the best line: f4 takes e5 from their knight, then e5 hits their knight on f6 and strikes at their pawn on d6. | After Be2 …Ngf6: Next comes development: Nh3. | After Be2 …Ngf6: their plan in the best line: …b5 opens b7 for their bishop on c8 and takes a4 from your knight. | After Be2 …Ngf6: their plan is development: …Be7. | Be2 is about as good as a4, and you stay a little better. | Your plan on this board, starting with a4 …Be7: f4 takes e5 from their knight, then Bd3 develops. | The plan on this board, starting with a4 …Be7: the development plan: Be2 first, then Bd3, Bc4, Nge2 and Nh3. | Their plan on this board, starting with a4 …Be7: …Ngf6 develops, then …c5 strikes at your pawn on d4. | The plan on this board, starting with a4 …Be7: their plan is development: …Ngf6. | a4 is the engine's own choice here, and you stay a little better. | If Bc4, …b5 hits your bishop on c4. | If Bc4, it hits their pawn on e6 but threatens nothing serious, so they have time for …b5. | After Bc4 …b5: the development plan: Nge2 first, then Nh3. | After Bc4 …b5: their development plan: …Ngf6 first, then …Be7. | After Bc4 …b5: their …b5 changes the plan: their pawn on c6 has no pawn left that can guard it, so it is a new target, next to d6. | Bc4 is playable, a little below a4, and the game stays about level. | After f4 …b5 e5 …Ne7 Bd3 …b4 Ne4, the knight is on e4, where it hits their pawn on d6. | After f4 …b5 e5 …Ne7 Bd3 …b4 Ne4 …Nd5, the knight is on d5, where it hits your bishop on e3. Moving it also frees their queen on d8. | After f4 …b5: your plan in the best line: e5 strikes at their pawn on d6 and takes f6 from their knight, Bd3 develops, then Ne4 brings more force toward their king and centralises on e4. | After f4 …b5: the development plan: Be2 first, then Bd3, Nge2, Nf3 and Nh3. | After f4 …b5: their plan in the best line: …Ne7 develops, …b4 hits your knight on c3, then …Nd5 hits your bishop on e3, gets more active and centralises on d5. | After f4 …b5: their plan is development: …Ne7. | After f4 …b5: their …b5 changes the plan: their pawn on c6 has no pawn left that can guard it, so it is a new target, next to d6. | f4 is about as good as a4, and you stay a little better. | After Nh3 …Ngf6 Qd2 …Be7 O-O-O …Qa5, the queen is on a5, where it hits your knight on c3. | After Nh3 …Ngf6: the development plan: Be2 first, then Bd3 and Bc4. | After Nh3 …Ngf6: their plan is development: …Be7. | After Nh3 …Ngf6: their bishop on c8 and bishop on f8 are still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing. | Nh3 is about as good as a4, and you stay a little better. | If Qd2 …Ngf6 h4 …b5, d5 hits their units on c6 and e6 at once. | After Qd2 …Ngf6: the development plan: Be2 first, then Bd3, Bc4, Nge2 and Nh3. | After Qd2 …Ngf6: their plan in the best line: …b5 opens b7 for their bishop on c8 and takes a4 from your knight, …Ne5 brings more force toward your king and centralises on e5, then …a6 backs their pawn on b5. | After Qd2 …Ngf6: their plan is development: …Be7. | Qd2 clears the way, so you can castle next. | Qd2 guards your bishop on e3, which nothing guarded before. | Qd2 is about as good as a4, and you stay a little better. | After …c5 d5 …exd5 Nxd5 …Ngf6, the knight is on f6, where it hits your knight on d5. | If …c5, d5 strikes in the centre and hits their pawn on e6. | If …c5, it hits your pawn on d4 but threatens nothing serious, so you have time for d5. | After …c5 d5: your pawn chain is the target, and their pawns are the tool. …f5 hits your pawn on e4. | After …c5 d5: In the best line, …Ngf6 brings their knight on g8 back into play. | After …c5 d5: their development plan: …Be7 first, then …Ngf6 and …Ne7. | …c5 hits your pawn on d4: a pawn break against the chain. | …c5 is about as good as …b5, and you stay a little better. | After …Be7 f4: Nf3 brings your knight on g1 back into play. | After …Be7 f4: your plan in the best line: Nf3 develops, h3 takes g4 from their knight, then after …exd4, Bxd4 takes their pawn on d4. | After …Be7 f4: In the best line, …Ngf6 brings their knight on g8 back into play. | After …Be7 f4: their plan in the best line: …e5 strikes at your pawn on d4, …Ngf6 develops, then …exd4 takes your pawn on d4 and hits your knight on c3. | After …Be7 f4: your f4 changes the plan: your pawn on e4 has no pawn left that can guard it, so it is a new target. | …Be7 is about as good as …b5, and you stay a little better. | After …Ngf6 f4 …e5 h3 …Be7 Nf3 …Nh5, the knight is on h5, where it eyes g3, a hole no pawn can cover. Moving it also frees their bishop on e7. | If …Ngf6, it hits your pawn on e4 but threatens nothing serious, so you have time for f4. | After …Ngf6 f4: In the best line, Nf3 brings your knight on g1 back into play. | After …Ngf6 f4: your plan in the best line: h3 takes g4 from their knight, Nf3 develops, then after …e5, fxe5 takes their pawn on e5. | After …Ngf6 f4: the development plan: Nge2 first, then Nf3 and Nh3. | After …Ngf6 f4: their plan in the best line: …e5 strikes at your pawn on d4, …Be7 develops, then …Nh5 brings more force toward your king. | After …Ngf6 f4: their plan is development: …Be7. | After …Ngf6 f4: your f4 changes the plan: your pawn on e4 has no pawn left that can guard it, so it is a new target. | …Ngf6 is about as good as …b5, and you stay a little better. | If …b5, d5 hits their units on c6 and e6 at once. | After …b5 d5 …Ne5, the knight is on e5, where it hits your bishop on d3. | After …b5 d5 …Ne5 dxc6 …b4 Nb5, the knight is on b5, where it eyes c7, a hole no pawn can cover. | If …b5, d5 strikes in the centre and hits their pawn on c6. | After …b5 d5 …Ne5 dxc6, the pawn has left d5, so your knight on c3 can use that square. | The plan on this board, starting with …b5 d5: they aim to take your pawn chain apart with their own pawns. …f5 hits your pawn on e4. | The plan on this board, starting with …b5 d5: their knight has a central square to go to: …Ne5, where no pawn of yours hits it. Put the pieces on central squares first. | Their plan on this board, starting with …b5 d5: …Ne5 brings more force toward your king and centralises on e5, …b4 hits your knight on c3, then after dxc6, …Nxc6 takes your pawn on c6. | Their plan on this board, starting with …b5 d5: …Bb7 first, then …Ba6, …Be7, …Ngf6 and …Ne7. | …b5 is the engine's own choice here, and you stay a little better. | After Nge2 …a6: their plan in the best line: …Be7 develops, then after a4, …b5 strikes at your pawn on a4 and opens b7 for their bishop on c8. | After Nge2 …a6: their plan is development: …Be7. | Nge2 is about as good as a4, and you stay a little better. | After Bd3 …b5: Nh3 brings your knight on g1 back into play. | After Bd3 …b5: their plan in the best line: …Ngf6 develops, …Be7 develops, then …e5 strikes at your pawn on d4 and takes f4 from your bishop. | After Bd3 …b5: their development plan: …Ngf6 first, then …Be7. | After Bd3 …b5: their …b5 changes the plan: their pawn on c6 has no pawn left that can guard it, so it is a new target, next to d6. | Bd3 is about as good as a4, and you stay a little better. | If Be2 …Ngf6 f4 …b5, e5 hits their units on d6 and f6 at once. | After Be2 …Ngf6: your plan in the best line: f4 takes e5 from their knight, then e5 hits their knight on f6 and strikes at their pawn on d6. | After Be2 …Ngf6: Next comes development: Nh3. | After Be2 …Ngf6: their plan in the best line: …b5 opens b7 for their bishop on c8 and takes a4 from your knight. | After Be2 …Ngf6: their plan is development: …Be7. | Be2 is about as good as a4, and you stay a little better. | Your plan on this board, starting with a4 …Be7: f4 takes e5 from their knight, then Bd3 develops. | The plan on this board, starting with a4 …Be7: the development plan: Be2 first, then Bd3, Bc4, Nge2 and Nh3. | Their plan on this board, starting with a4 …Be7: …Ngf6 develops, then …c5 strikes at your pawn on d4. | The plan on this board, starting with a4 …Be7: their plan is development: …Ngf6. | a4 is the engine's own choice here, and you stay a little better. | If Bc4, …b5 hits your bishop on c4. | If Bc4, it hits their pawn on e6 but threatens nothing serious, so they have time for …b5. | After Bc4 …b5: the development plan: Nge2 first, then Nh3. | After Bc4 …b5: their development plan: …Ngf6 first, then …Be7. | After Bc4 …b5: their …b5 changes the plan: their pawn on c6 has no pawn left that can guard it, so it is a new target, next to d6. | Bc4 is playable, a little below a4, and the game stays about level. | After f4 …b5 e5 …Ne7 Bd3 …b4 Ne4, the knight is on e4, where it hits their pawn on d6. | After f4 …b5 e5 …Ne7 Bd3 …b4 Ne4 …Nd5, the knight is on d5, where it hits your bishop on e3. Moving it also frees their queen on d8. | After f4 …b5: your plan in the best line: e5 strikes at their pawn on d6 and takes f6 from their knight, Bd3 develops, then Ne4 brings more force toward their king and centralises on e4. | After f4 …b5: the development plan: Be2 first, then Bd3, Nge2, Nf3 and Nh3. | After f4 …b5: their plan in the best line: …Ne7 develops, …b4 hits your knight on c3, then …Nd5 hits your bishop on e3, gets more active and centralises on d5. | After f4 …b5: their plan is development: …Ne7. | After f4 …b5: their …b5 changes the plan: their pawn on c6 has no pawn left that can guard it, so it is a new target, next to d6. | f4 is about as good as a4, and you stay a little better. | After Nh3 …Ngf6 Qd2 …Be7 O-O-O …Qa5, the queen is on a5, where it hits your knight on c3. | After Nh3 …Ngf6: the development plan: Be2 first, then Bd3 and Bc4. | After Nh3 …Ngf6: their plan is development: …Be7. | After Nh3 …Ngf6: their bishop on c8 and bishop on f8 are still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing. | Nh3 is about as good as a4, and you stay a little better. | If Qd2 …Ngf6 h4 …b5, d5 hits their units on c6 and e6 at once. | After Qd2 …Ngf6: the development plan: Be2 first, then Bd3, Bc4, Nge2 and Nh3. | After Qd2 …Ngf6: their plan in the best line: …b5 opens b7 for their bishop on c8 and takes a4 from your knight, …Ne5 brings more force toward your king and centralises on e5, then …a6 backs their pawn on b5. | After Qd2 …Ngf6: their plan is development: …Be7. | Qd2 clears the way, so you can castle next. | Qd2 guards your bishop on e3, which nothing guarded before. | Qd2 is about as good as a4, and you stay a little better. | After …c5 d5 …exd5 Nxd5 …Ngf6, the knight is on f6, where it hits your knight on d5. | If …c5, d5 strikes in the centre and hits their pawn on e6. | If …c5, it hits your pawn on d4 but threatens nothing serious, so you have time for d5. | After …c5 d5: your pawn chain is the target, and their pawns are the tool. …f5 hits your pawn on e4. | After …c5 d5: In the best line, …Ngf6 brings their knight on g8 back into play. | After …c5 d5: their development plan: …Be7 first, then …Ngf6 and …Ne7. | …c5 hits your pawn on d4: a pawn break against the chain. | …c5 is about as good as …b5, and you stay a little better. | After …Be7 f4: Nf3 brings your knight on g1 back into play. | After …Be7 f4: your plan in the best line: Nf3 develops, h3 takes g4 from their knight, then after …exd4, Bxd4 takes their pawn on d4. | After …Be7 f4: In the best line, …Ngf6 brings their knight on g8 back into play. | After …Be7 f4: their plan in the best line: …e5 strikes at your pawn on d4, …Ngf6 develops, then …exd4 takes your pawn on d4 and hits your knight on c3. | After …Be7 f4: your f4 changes the plan: your pawn on e4 has no pawn left that can guard it, so it is a new target. | …Be7 is about as good as …b5, and you stay a little better. | After …Ngf6 f4 …e5 h3 …Be7 Nf3 …Nh5, the knight is on h5, where it eyes g3, a hole no pawn can cover. Moving it also frees their bishop on e7. | If …Ngf6, it hits your pawn on e4 but threatens nothing serious, so you have time for f4. | After …Ngf6 f4: In the best line, Nf3 brings your knight on g1 back into play. | After …Ngf6 f4: your plan in the best line: h3 takes g4 from their knight, Nf3 develops, then after …e5, fxe5 takes their pawn on e5. | After …Ngf6 f4: the development plan: Nge2 first, then Nf3 and Nh3. | After …Ngf6 f4: their plan in the best line: …e5 strikes at your pawn on d4, …Be7 develops, then …Nh5 brings more force toward your king. | After …Ngf6 f4: their plan is development: …Be7. | After …Ngf6 f4: your f4 changes the plan: your pawn on e4 has no pawn left that can guard it, so it is a new target. | …Ngf6 is about as good as …b5, and you stay a little better. | If …b5, d5 hits their units on c6 and e6 at once. | After …b5 d5 …Ne5, the knight is on e5, where it hits your bishop on d3. | After …b5 d5 …Ne5 dxc6 …b4 Nb5, the knight is on b5, where it eyes c7, a hole no pawn can cover. | If …b5, d5 strikes in the centre and hits their pawn on c6. | After …b5 d5 …Ne5 dxc6, the pawn has left d5, so your knight on c3 can use that square. | The plan on this board, starting with …b5 d5: they aim to take your pawn chain apart with their own pawns. …f5 hits your pawn on e4. | The plan on this board, starting with …b5 d5: their knight has a central square to go to: …Ne5, where no pawn of yours hits it. Put the pieces on central squares first. | Their plan on this board, starting with …b5 d5: …Ne5 brings more force toward your king and centralises on e5, …b4 hits your knight on c3, then after dxc6, …Nxc6 takes your pawn on c6. | Their plan on this board, starting with …b5 d5: …Bb7 first, then …Ba6, …Be7, …Ngf6 and …Ne7. | …b5 is the engine's own choice here, and you stay a little better.
+  FAIL pictureLedger · MMELgpZ4CeQ#171 · Black has many weak squares and weak pawns, so the position collapses on its own.
+       wanted: Two of your weak spots are in their reach. The worst is the pawn on f4. Four of their weak spots are in your reach. The worst is the pawn on a4, held only by the rook on a8.
+       said instead: Two of your weak spots are in their reach. The worst is the pawn on f4. Five of their weak spots are in your reach. The worst is the pawn on a4, held only by the rook on a8, already hit by your bishop on b5 and knight on c3. | Two of your weak spots are in their reach. The worst is the pawn on f4. Five of their weak spots are in your reach. The worst is the pawn on a4, held only by the rook on a8, already hit by your bishop on b5 and knight on c3.
+  fired 166; spokenReview empty on 57:
+    habitMoments: 13
+    rookBlocksPasser: 4
+    computeMoveFundamentals: 4
+    situationLesson: 4
+    tryLines: 3
+    moveJob: 3
+    planIdeas: 2
+    lineTactics: 2
+    moveAspects: 2
+    kingSiege: 2
+    evalReading: 2
+    lineCompare: 1
+    contrastMoves: 1
+    choiceWeight: 1
+    moveOrder: 1
+    preparedOrder: 1
+    nextInEveryLine: 1
+    moveStops: 1
+    deepFact: 1
+    boardPlanFacts: 1
+    whyNotMove: 1
+    boxedPiece: 1
+    buildOpponentIntent: 1
+    loadedDiscovery: 1
+    harmlessWeakPawns: 1
+    evalWords: 1
+    guardRemovalConcept: 1
+
+== r7: 347 passed, 19 failed of 366 tests | fired 197, excluded 74, board-doubt 24, depth-dependent 18, not-built 33 (of 365)
+  FAIL situationLesson · OMpuTbOzyoc#247 · White plays a3 to stop b4, to remove the headache of dealing with it on every move.
+       wanted: it stops …b4, which would hit your knight on c3. That is its whole job
+       said instead: Only your bishop on c1 is still at home, with a wide variety of squares to choose from: d2, e3, f4 and g5. | Only your bishop on c1 is still at home, with a wide variety of squares to choose from: d2, e3, f4 and g5.
+  FAIL lineTactics · MMELgpZ4CeQ#263 · E4 should not be feared here.
+       wanted: …e4 walks into Nxd6+, which forks their king on e8 and their pawn on e4
+       said instead: nothing
+  FAIL evalWords · Nd2NeAbF3k8#194 · f4 is the principled move here.
+       wanted: f4 may look odd, but nothing is wrong with it: it is as good as the engine's best here
+       said instead: nothing
+  FAIL evalWords · MMELgpZ4CeQ#47 · Ng5 worked like a charm, and Black resigns.
+       wanted: Ng5 is clearly the best move here
+       said instead: nothing
+  FAIL planIdeas · MMELgpZ4CeQ#219 · White can push f5 if necessary.
+       wanted: f5 strikes at their pawn on e6
+       said instead: nothing
+  FAIL lineCompare · MMELgpZ4CeQ#256 · Nxg5 is not convincing, since Black just blocks the check with the bishop.
+       wanted: After Nxg5 hxg5 Kb1 Bh6, you give up a knight for a pawn
+       said instead: nothing
+  FAIL buildReviewMoveTeachingFact · Nd2NeAbF3k8#163 · Bb5 attacks the rook on a6.
+       wanted: Your bishop trains on their rook on a6, worth more than the bishop, so it has to move or be guarded
+       said instead: You go Bb5, which trains on their rook on a6, worth more than the bishop, so it has to move or be guarded. | You went for Bb5, which trains on their rook on a6, worth more than the bishop, so it has to move or be guarded.
+  FAIL flexibleMove · KAH-POAsnyE#104 · Says Nc6 followed by Bf4 is a mistake; d5 was the better follow-up.
+       wanted: d5 was the better move
+       said instead: nothing
+  FAIL evalWords · KAH-POAsnyE#129 · Says taking the pawn on e5 is the move.
+       wanted: dxe5 takes the pawn, and it is clearly the best move here
+       said instead: nothing
+  FAIL contrastMoves · KwbAHRLJ1RY#227 · Taking on b4 led to equality, and Rb7 would have been the more patient move.
+       wanted: After Rb7 it would still have been defended
+       said instead: nothing
+  FAIL planIdeas · Lkxw7bVvnHs#62 · Black should have started with Nc6 instead of Nf6.
+       wanted: The engine prefers …Nc6, about half a pawn better
+       said instead: nothing
+  FAIL lineTactics · Lkxw7bVvnHs#76 · After Bf5 and g4, two pieces are hanging.
+       wanted: g4 forks your bishop on f5 and your knight on h5
+       said instead: nothing
+  FAIL situationLesson · OE2pJpVVzYw#136 · The Scotch move d4 opens the diagonal for the bishop.
+       wanted: d4 opened the diagonal of your bishop on c1: it now sees as far as h6
+       said instead: Their bishop on f8 and knight on g8 are still at home: develop the kingside so the king on e8 can castle. | A minor piece on your side of the board is a target for your pawns: the knight on d4 stands there with no guard, and c3 hits it. | With the centre open this early, every piece has to come out to an active square, the clear lines make a piece less easy to blunder, and a slip is punished at once. A locked centre hides that lesson; an open one teaches it. | Your queen on d1 and their queen on d8 face each other on the d-file, with the knight on d4 and the pawn on d7 in between: a standoff. With only one unit between, and that one the attacker's own, it would be an x-ray. Keep it in view: once the line opens, a standoff can turn tactical. | Their knight on d4 comes out before the bishops: knights before bishops is the classical order, because a knight's best square is clear early and a bishop's often is not. | Their bishop on f8 and knight on g8 are still at home: develop the kingside so the king on e8 can castle. | A minor piece on your side of the board is a target for your pawns: the knight on d4 stands there with no guard, and c3 hits it. | With the centre open this early, every piece has to come out to an active square, the clear lines make a piece less easy to blunder, and a slip is punished at once. A locked centre hides that lesson; an open one teaches it. | Your queen on d1 and their queen on d8 face each other on the d-file, with the knight on d4 and the pawn on d7 in between: a standoff. With only one unit between, and that one the attacker's own, it would be an x-ray. Keep it in view: once the line opens, a standoff can turn tactical. | Their knight on d4 comes out before the bishops: knights before bishops is the classical order, because a knight's best square is clear early and a bishop's often is not.
+  FAIL situationLesson · OE2pJpVVzYw#185 · When the queen moves, White can open the bishop with f6.
+       wanted: When their queen on f6 moves, f6 opens the bishop onto h7, next to the king on g8
+       said instead: With a piece (for a pawn) more, convert by trading pieces or by attack. Trading their queen on f6, rook on a8, rook on f8 and bishop on d7 is easier than taking new risks. Trading is not the only way, though: an extra piece is one more attacker against their king. Traded down to that piece and pawns, it has the pawns for target practice. | This far ahead (a piece (for a pawn)), there is no need to hold every pawn: a pawn given back is fine when it buys activity or safety. Your pawn on f5 can go if that buys something important. The extra piece is a bargaining chip too: give it back when it buys something big, rather than clinging to it because they sacrificed it. | Once their queen leaves f6, the push f6 opens your bishop on d3 onto h7, by the king on g8. | With a piece (for a pawn) more, convert by trading pieces or by attack. Trading their queen on f6, rook on a8, rook on f8 and bishop on d7 is easier than taking new risks. Trading is not the only way, though: an extra piece is one more attacker against their king. Traded down to that piece and pawns, it has the pawns for target practice. | This far ahead (a piece (for a pawn)), there is no need to hold every pawn: a pawn given back is fine when it buys activity or safety. Your pawn on f5 can go if that buys something important. The extra piece is a bargaining chip too: give it back when it buys something big, rather than clinging to it because they sacrificed it. | Once their queen leaves f6, the push f6 opens your bishop on d3 onto h7, by the king on g8.
+  FAIL situationLesson · OMpuTbOzyoc#90 · The bishop went to d3 so that White can play e5.
+       wanted: e5 opens the diagonal of your bishop on d3: it now sees h7, next to their king on g8
+       said instead: They are a piece (for a pawn) up: convert by trading pieces or by attack. Every trade of your queen on d2, rook on c1, rook on e1, knight on c3, bishop on d3 and knight on f3 brings the win closer and takes the risk out. Trading is not the only way, though: an extra piece is one more attacker against their king. Traded down to that piece and pawns, it has the pawns for target practice. | This far ahead (a piece (for a pawn)), there is no need to hold every pawn: a pawn given back is fine when it buys activity or safety. Their pawns on d6, h6 and b5 can go if that buys something important. The extra piece is a bargaining chip too: give it back when it buys something big, rather than clinging to it because you sacrificed it. | Your bishop on d3 aims at h7. A queen tucked behind it on c2 makes the weaker battery: the queen in front of the bishop is the stronger order. | Your dark-squared bishop is gone, so their dark-squared bishop on e7 has no rival: activate it, past the pawns on d6, toward f8. | Bxf3 would leave one bishop each, on d3 and e7, on opposite colours, with the queens still on. Opposite-coloured bishops are no drawing sign with queens on; they favour whoever attacks, since each bishop hits squares the other cannot cover. | With the pawn gone from e4, your bishop on d3 looks at h7, right by their king on g8. That is what the push was for. | They are a piece (for a pawn) up: convert by trading pieces or by attack. Every trade of your queen on d2, rook on c1, rook on e1, knight on c3, bishop on d3 and knight on f3 brings the win closer and takes the risk out. Trading is not the only way, though: an extra piece is one more attacker against their king. Traded down to that piece and pawns, it has the pawns for target practice. | This far ahead (a piece (for a pawn)), there is no need to hold every pawn: a pawn given back is fine when it buys activity or safety. Their pawns on d6, h6 and b5 can go if that buys something important. The extra piece is a bargaining chip too: give it back when it buys something big, rather than clinging to it because you sacrificed it. | Your bishop on d3 aims at h7. A queen tucked behind it on c2 makes the weaker battery: the queen in front of the bishop is the stronger order. | Your dark-squared bishop is gone, so their dark-squared bishop on e7 has no rival: activate it, past the pawns on d6, toward f8. | Bxf3 would leave one bishop each, on d3 and e7, on opposite colours, with the queens still on. Opposite-coloured bishops are no drawing sign with queens on; they favour whoever attacks, since each bishop hits squares the other cannot cover. | With the pawn gone from e4, your bishop on d3 looks at h7, right by their king on g8. That is what the push was for.
+  FAIL situationLesson · QVw89_6fh2Y#167 · a4 is a stopping move, with no further purpose named.
+       wanted: The point of the pawn on a4 is to stop …b5: from b5 that pawn would hit their bishop on c4
+       said instead: A pin can often be broken: your bishop on g4 could pin their knight on f3 to the queen on d1, yet the queen on d1 can step off the line for the price of one tempo. | Your knight on b8 and bishop on c8 are still at home: finishing development is the plan, before anything else. | Your pawn on d6, next to the pawn on e5, does not rule out d5 later: many players wrongly think it does. Stay flexible and play it when the other side's setup asks for it. | Your bishop on c8 has two squares to consider: e6, where it hits their bishop on c4, and g4, where it hits their knight on f3. | A pin can often be broken: your bishop on g4 could pin their knight on f3 to the queen on d1, yet the queen on d1 can step off the line for the price of one tempo. | Your knight on b8 and bishop on c8 are still at home: finishing development is the plan, before anything else. | Your pawn on d6, next to the pawn on e5, does not rule out d5 later: many players wrongly think it does. Stay flexible and play it when the other side's setup asks for it. | Your bishop on c8 has two squares to consider: e6, where it hits their bishop on c4, and g4, where it hits their knight on f3.
+  FAIL openingTheoryFacts · OE2pJpVVzYw#145 · A knight move is also possible here.
+       wanted: The usual reply is …Nf6
+       said instead: They play Nxd4: it is a sideline — masters rarely play it, and …Nf6 is the main move. | Masters also play …Nf6 here, which attacks your pawn on e4. | Masters also play …Bc5 here, which joins their knight on c6 against your knight on d4. | The usual reply is Qxd4. It wins a knight back. | After Qxd4, their first real decision comes: …Ne7, which prepares d5: after it, their pawn can come to d5 and hold there, or …Qf6, which attacks your queen on d4. | They played Nxd4: it is a sideline — masters rarely play it, and …Nf6 is the main move. | Masters also play …Nf6 here, which attacks your pawn on e4. | Masters also play …Bc5 here, which joins their knight on c6 against your knight on d4. | The usual reply is Qxd4. It wins a knight back. | After Qxd4, their first real decision comes: …Ne7, which prepares d5: after it, their pawn can come to d5 and hold there, or …Qf6, which attacks your queen on d4.
+  FAIL tryLines · QVw89_6fh2Y#153 · Don't take on d1, because after Bxb3 the knight is trapped.
+       wanted: After …Nxd1+ Bxb3, your knight on d1
+       said instead: If …Qxc4+ Kxc4 …Nxd1 Rxd1, the material is equal again: the trades leave nobody ahead. | After …Qxc4+ Kxc4 …Nxd1 Rxd1, the trades are done and you are still a piece up. | After …Qxc4+ Kxc4: their hope is a pawn storm at your king on g8: g4, h4 and g5. | After …Qxc4+ Kxc4: the development plan: …Bd7 first, then …Bf5 and …Bg4. | …Qxc4+ is a viable alternative to …Bf5+: a little less, and you stay winning. | If …Nxd1+ Bxb3 …Nxf2+ Rxf2, they win back your knight on f2. | …Nxd1+ gets nowhere: after …Nxd1+ Bxb3, you are still a piece up. | After …Nxd1+, your queen on b3 has no way out: every square it can go to loses it, and Bxb3 comes to take it. | After …Nxd1+ Bxb3: With the queens off, the plan is activity: Ke4 brings their king toward the centre. | After …Nxd1+ Bxb3: your queenside majority, four pawns against one, is the plan. …c4+ pushes for a passed pawn. | After …Nxd1+ Bxb3: With the queens off, the plan is activity: …Kg7 brings your king toward the centre. | After …Nxd1+ Bxb3: the development plan: …Bd7 first, then …Bf5+ and …Bg4. | After …Nxd1+ Bxb3 …Nxf2+ Rxf2 …b5: the f-file is already half-open toward your king on g8, with their rook on f2: no pawn storm is needed to get at it. | After …Nxd1+ Bxb3 …Nxf2+ Rxf2 …b5: With the queens off, the plan is activity: Ke4 brings their king toward the centre and Rhf1 puts a rook on the half-open f-file. | After …Nxd1+ Bxb3 …Nxf2+ Rxf2 …b5: your queenside majority, four pawns against one, is the plan. …b4 pushes for a passed pawn. | After …Nxd1+ Bxb3 …Nxf2+ Rxf2 …b5: your plan in the best line: …a5 pushes the passed pawn, then …a4 hits their bishop on b3 and pushes the passed pawn. | After …Nxd1+ Bxb3 …Nxf2+ Rxf2 …b5: the development plan: …Bd7 first, then …Bf5+, …Bg4, …Bb7 and …Ba6. | …Nxd1+ is a real mistake: the engine prefers …Bf5+. | If …Bf5+ Kd2 …Nxd1 Bxb3 …Nxf2, you win their pawn on f2. | The plan on this board, starting with …Bf5+ Kd2 …Nxd1 Bxb3 …Nxf2 Ra1: With the queens off, the plan is activity: Kc3 brings their king toward the centre. | The plan on this board, starting with …Bf5+ Kd2 …Nxd1 Bxb3 …Nxf2 Ra1: your queenside majority, four pawns against one, is the plan. …c4 pushes for a passed pawn. | Your plan on this board, starting with …Bf5+ Kd2 …Nxd1 Bxb3 …Nxf2 Ra1: …b5 pushes the passed pawn and takes a4 from their bishop. | The plan on this board, starting with …Bf5+ Kd2 …Nxd1 Bxb3 …Nxf2 Ra1: With the queens off, the plan is activity: …Kg7 brings your king toward the centre. | …Bf5+ clears the line, so your rook on f8 now guards your rook on a8. | …Bf5+ is the engine's own choice here, and you stay winning. | If …Qxc2+ Qxc2 …Bf5+ Kxc3 …Bxc2 Kxc2, they win back your bishop on c2. | After …Qxc2+ Qxc2, your knight on c3 has no way out: every square it can go to loses it, and Kxc3 comes to take it. | …Qxc2+ cannot take their rook on c2 for free, because it is defended twice. | After …Qxc2+ Qxc2: your plan in the best line: …Bf5+ develops, after Kxc3, …Bxc2 takes their queen on c2, then …a6 pushes the passed pawn and takes b5 from their bishop. | After …Qxc2+ Qxc2 …Bf5+ Kxc3 …Bxc2 Kxc2 …a6: they improve their pieces, one by one: Ra1 puts a rook on the half-open a-file and adds pressure on your pawn on a6. | After …Qxc2+ Qxc2 …Bf5+ Kxc3 …Bxc2 Kxc2 …a6: With the queens off, the plan is activity: Kc3 brings their king toward the centre and Ra1 puts a rook on the half-open a-file. | After …Qxc2+ Qxc2 …Bf5+ Kxc3 …Bxc2 Kxc2 …a6: In the ending the king is a fighting piece: …Kg7 brings your king toward the centre. | …Qxc2+ is a real mistake: the engine prefers …Bf5+. | If …Nxd5+ Bxb3, they win your queen on b3 and come out 8 pawns' worth up. | After …Nxd5+ Bxb3 …Nb4+, the knight is on b4, where it hits their rook on c2 and eyes a2, a hole no pawn can cover. | After …Nxd5+, your queen on b3 has no way out: every square it can go to loses it, and Bxb3 comes to take it. | After …Nxd5+ Bxb3: In the best line, Ng5 swings their knight to the kingside, toward your king. | After …Nxd5+ Bxb3: your plan in the best line: …Nb4+ hits their rook on c2, after Kd2, …a5 pushes the passed pawn, then …b5 pushes the passed pawn, opens b7 for your bishop on c8 and takes a4 from their bishop. | After …Nxd5+ Bxb3: the development plan: …Bd7 first, then …Be6, …Bf5+ and …Bg4. | After …Nxd5+ Bxb3: If you play …c4 to hit their bishop, it drops back to c2, aimed at your king on g8. | After …Nxd5+ Bxb3 …Nb4+ Kd2: their plan in the best line: Rb2 puts a rook on the half-open b-file, Ng5 brings more force toward your king, then Bc2 gets more active. | After …Nxd5+ Bxb3 …Nb4+ Kd2: your plan in the best line: …a5 pushes the passed pawn, …b5 pushes the passed pawn, opens b7 for your bishop on c8 and takes a4 from their bishop, then …c4 hits their bishop on b3 and pushes the passed pawn. | …Nxd5+ is a real mistake: the engine prefers …Bf5+. | After …Nb1+ Bxb3 …Na3, the knight is on a3, where it hits their rook on c2 and eyes c4, a hole no pawn can cover. | After …Nb1+, your queen on b3 has no way out: every square it can go to loses it, and Bxb3 comes to take it. | After …Nb1+ Bxb3: your plan in the best line: …Na3 hits their rook on c2, …c4+ hits their bishop on b3 and pushes the passed pawn, then after Ke2, …b5 pushes the passed pawn, opens b7 for your bishop on c8, backs your pawn on c4 and takes a4 from their bishop. | After …Nb1+ Bxb3: the development plan: …Bd7 first, then …Bf5+ and …Bg4. | …Nb1+ is a real mistake: the engine prefers …Bf5+. | If …Na2+ Bxb3, they win your queen on b3. | If …Na2+ Bxb3, …Nb4+ hits their units on d5 and c2 at once. | After …Na2+ Bxb3 …Nb4+, the knight is on b4, where it hits their pawn on d5 and their rook on c2 and eyes a2, a hole no pawn can cover. | After …Na2+, your queen on b3 has no way out: every square it can go to loses it, and Bxb3 comes to take it. | After …Na2+ Bxb3: your plan in the best line: …Nb4+ hits their rook on c2, after Kd2, …b5 pushes the passed pawn, opens b7 for your bishop on c8 and takes a4 from their bishop, then …Bd7 develops. | After …Na2+ Bxb3: the development plan: …Bd7 first, then …Bf5+ and …Bg4. | After …Na2+ Bxb3: their Bxb3 hits your knight on a2, but it can drop back to b4, aimed at their king on d3. | After …Na2+ Bxb3 …Nb4+ Kd2: your plan in the best line: …b5 pushes the passed pawn, opens b7 for your bishop on c8 and takes a4 from their bishop, …Bd7 develops, then …a5 pushes the passed pawn. | …Na2+ is a real mistake: the engine prefers …Bf5+. | If …Qb1 Qxb1 …Nxb1 Rxb1, they win back your knight on b1. | After …Qb1 Qxb1: the development plan: …Bd7 first, then …Bf5+ and …Bg4. | After …Qb1 Qxb1 …Nxb1 Rxb1 …b6 Rcb2 …Bf5+ e4: their plan in the best line: Bb5 offers the trade of bishops on d7, then after …Bxb5+, Rxb5 takes your bishop on b5. | After …Qb1 Qxb1 …Nxb1 Rxb1 …b6 Rcb2 …Bf5+ e4: Take their pawn chain apart with your own pawns. …e6 hits their pawn on d5. | After …Qb1 Qxb1 …Nxb1 Rxb1 …b6 Rcb2 …Bf5+ e4: your plan in the best line: …Bd7 gets more active, then after Bb5, …Bxb5+ takes their bishop on b5. | After …Qb1 Qxb1 …Nxb1 Rxb1 …b6 Rcb2 …Bf5+ e4: With the queens off, the plan is activity: …Kg7 brings your king toward the centre. | …Qb1 pins their rook on c2 to the king. | …Qb1 is a real mistake: the engine prefers …Bf5+. | …Qb1 guards b3, and then …Nxd5+ holds: the line no longer wins your queen on b3. | …Qa3 guards b3, and then …Nxd5+ holds: the line no longer wins your queen on b3. | Their threats here are Bxb3, Qxc2 and Qxb1: each wins material against a move that does not meet it. | If …Qxc4+ Kxc4 …Nxd1 Rxd1, the material is equal again: the trades leave nobody ahead. | After …Qxc4+ Kxc4 …Nxd1 Rxd1, the trades are done and you are still a piece up. | After …Qxc4+ Kxc4: their hope is a pawn storm at your king on g8: g4, h4 and g5. | After …Qxc4+ Kxc4: the development plan: …Bd7 first, then …Bf5 and …Bg4. | …Qxc4+ is a viable alternative to …Bf5+: a little less, and you stay winning. | If …Nxd1+ Bxb3 …Nxf2+ Rxf2, they win back your knight on f2. | …Nxd1+ gets nowhere: after …Nxd1+ Bxb3, you are still a piece up. | After …Nxd1+, your queen on b3 has no way out: every square it can go to loses it, and Bxb3 comes to take it. | After …Nxd1+ Bxb3: With the queens off, the plan is activity: Ke4 brings their king toward the centre. | After …Nxd1+ Bxb3: your queenside majority, four pawns against one, is the plan. …c4+ pushes for a passed pawn. | After …Nxd1+ Bxb3: With the queens off, the plan is activity: …Kg7 brings your king toward the centre. | After …Nxd1+ Bxb3: the development plan: …Bd7 first, then …Bf5+ and …Bg4. | After …Nxd1+ Bxb3 …Nxf2+ Rxf2 …b5: the f-file is already half-open toward your king on g8, with their rook on f2: no pawn storm is needed to get at it. | After …Nxd1+ Bxb3 …Nxf2+ Rxf2 …b5: With the queens off, the plan is activity: Ke4 brings their king toward the centre and Rhf1 puts a rook on the half-open f-file. | After …Nxd1+ Bxb3 …Nxf2+ Rxf2 …b5: your queenside majority, four pawns against one, is the plan. …b4 pushes for a passed pawn. | After …Nxd1+ Bxb3 …Nxf2+ Rxf2 …b5: your plan in the best line: …a5 pushes the passed pawn, then …a4 hits their bishop on b3 and pushes the passed pawn. | After …Nxd1+ Bxb3 …Nxf2+ Rxf2 …b5: the development plan: …Bd7 first, then …Bf5+, …Bg4, …Bb7 and …Ba6. | …Nxd1+ is a real mistake: the engine prefers …Bf5+. | If …Bf5+ Kd2 …Nxd1 Bxb3 …Nxf2, you win their pawn on f2. | The plan on this board, starting with …Bf5+ Kd2 …Nxd1 Bxb3 …Nxf2 Ra1: With the queens off, the plan is activity: Kc3 brings their king toward the centre. | The plan on this board, starting with …Bf5+ Kd2 …Nxd1 Bxb3 …Nxf2 Ra1: your queenside majority, four pawns against one, is the plan. …c4 pushes for a passed pawn. | Your plan on this board, starting with …Bf5+ Kd2 …Nxd1 Bxb3 …Nxf2 Ra1: …b5 pushes the passed pawn and takes a4 from their bishop. | The plan on this board, starting with …Bf5+ Kd2 …Nxd1 Bxb3 …Nxf2 Ra1: With the queens off, the plan is activity: …Kg7 brings your king toward the centre. | …Bf5+ clears the line, so your rook on f8 now guards your rook on a8. | …Bf5+ is the engine's own choice here, and you stay winning. | If …Qxc2+ Qxc2 …Bf5+ Kxc3 …Bxc2 Kxc2, they win back your bishop on c2. | After …Qxc2+ Qxc2, your knight on c3 has no way out: every square it can go to loses it, and Kxc3 comes to take it. | …Qxc2+ cannot take their rook on c2 for free, because it is defended twice. | After …Qxc2+ Qxc2: your plan in the best line: …Bf5+ develops, after Kxc3, …Bxc2 takes their queen on c2, then …a6 pushes the passed pawn and takes b5 from their bishop. | After …Qxc2+ Qxc2 …Bf5+ Kxc3 …Bxc2 Kxc2 …a6: they improve their pieces, one by one: Ra1 puts a rook on the half-open a-file and adds pressure on your pawn on a6. | After …Qxc2+ Qxc2 …Bf5+ Kxc3 …Bxc2 Kxc2 …a6: With the queens off, the plan is activity: Kc3 brings their king toward the centre and Ra1 puts a rook on the half-open a-file. | After …Qxc2+ Qxc2 …Bf5+ Kxc3 …Bxc2 Kxc2 …a6: In the ending the king is a fighting piece: …Kg7 brings your king toward the centre. | …Qxc2+ is a real mistake: the engine prefers …Bf5+. | If …Nxd5+ Bxb3, they win your queen on b3 and come out 8 pawns' worth up. | After …Nxd5+ Bxb3 …Nb4+, the knight is on b4, where it hits their rook on c2 and eyes a2, a hole no pawn can cover. | After …Nxd5+, your queen on b3 has no way out: every square it can go to loses it, and Bxb3 comes to take it. | After …Nxd5+ Bxb3: In the best line, Ng5 swings their knight to the kingside, toward your king. | After …Nxd5+ Bxb3: your plan in the best line: …Nb4+ hits their rook on c2, after Kd2, …a5 pushes the passed pawn, then …b5 pushes the passed pawn, opens b7 for your bishop on c8 and takes a4 from their bishop. | After …Nxd5+ Bxb3: the development plan: …Bd7 first, then …Be6, …Bf5+ and …Bg4. | After …Nxd5+ Bxb3: If you play …c4 to hit their bishop, it drops back to c2, aimed at your king on g8. | After …Nxd5+ Bxb3 …Nb4+ Kd2: their plan in the best line: Rb2 puts a rook on the half-open b-file, Ng5 brings more force toward your king, then Bc2 gets more active. | After …Nxd5+ Bxb3 …Nb4+ Kd2: your plan in the best line: …a5 pushes the passed pawn, …b5 pushes the passed pawn, opens b7 for your bishop on c8 and takes a4 from their bishop, then …c4 hits their bishop on b3 and pushes the passed pawn. | …Nxd5+ is a real mistake: the engine prefers …Bf5+. | After …Nb1+ Bxb3 …Na3, the knight is on a3, where it hits their rook on c2 and eyes c4, a hole no pawn can cover. | After …Nb1+, your queen on b3 has no way out: every square it can go to loses it, and Bxb3 comes to take it. | After …Nb1+ Bxb3: your plan in the best line: …Na3 hits their rook on c2, …c4+ hits their bishop on b3 and pushes the passed pawn, then after Ke2, …b5 pushes the passed pawn, opens b7 for your bishop on c8, backs your pawn on c4 and takes a4 from their bishop. | After …Nb1+ Bxb3: the development plan: …Bd7 first, then …Bf5+ and …Bg4. | …Nb1+ is a real mistake: the engine prefers …Bf5+. | If …Na2+ Bxb3, they win your queen on b3. | If …Na2+ Bxb3, …Nb4+ hits their units on d5 and c2 at once. | After …Na2+ Bxb3 …Nb4+, the knight is on b4, where it hits their pawn on d5 and their rook on c2 and eyes a2, a hole no pawn can cover. | After …Na2+, your queen on b3 has no way out: every square it can go to loses it, and Bxb3 comes to take it. | After …Na2+ Bxb3: your plan in the best line: …Nb4+ hits their rook on c2, after Kd2, …b5 pushes the passed pawn, opens b7 for your bishop on c8 and takes a4 from their bishop, then …Bd7 develops. | After …Na2+ Bxb3: the development plan: …Bd7 first, then …Bf5+ and …Bg4. | After …Na2+ Bxb3: their Bxb3 hits your knight on a2, but it can drop back to b4, aimed at their king on d3. | After …Na2+ Bxb3 …Nb4+ Kd2: your plan in the best line: …b5 pushes the passed pawn, opens b7 for your bishop on c8 and takes a4 from their bishop, …Bd7 develops, then …a5 pushes the passed pawn. | …Na2+ is a real mistake: the engine prefers …Bf5+. | If …Qb1 Qxb1 …Nxb1 Rxb1, they win back your knight on b1. | After …Qb1 Qxb1: the development plan: …Bd7 first, then …Bf5+ and …Bg4. | After …Qb1 Qxb1 …Nxb1 Rxb1 …b6 Rcb2 …Bf5+ e4: their plan in the best line: Bb5 offers the trade of bishops on d7, then after …Bxb5+, Rxb5 takes your bishop on b5. | After …Qb1 Qxb1 …Nxb1 Rxb1 …b6 Rcb2 …Bf5+ e4: Take their pawn chain apart with your own pawns. …e6 hits their pawn on d5. | After …Qb1 Qxb1 …Nxb1 Rxb1 …b6 Rcb2 …Bf5+ e4: your plan in the best line: …Bd7 gets more active, then after Bb5, …Bxb5+ takes their bishop on b5. | After …Qb1 Qxb1 …Nxb1 Rxb1 …b6 Rcb2 …Bf5+ e4: With the queens off, the plan is activity: …Kg7 brings your king toward the centre. | …Qb1 pins their rook on c2 to the king. | …Qb1 is a real mistake: the engine prefers …Bf5+. | …Qb1 guards b3, and then …Nxd5+ holds: the line no longer wins your queen on b3. | …Qa3 guards b3, and then …Nxd5+ holds: the line no longer wins your queen on b3. | Their threats here are Bxb3, Qxc2 and Qxb1: each wins material against a move that does not meet it.
+  FAIL tryLines · OMpuTbOzyoc#258 · Pushing e5 gives Black a very nice square on d5 for a knight.
+       wanted: their knights have a central square to go to: …Ne4 or …Nd5
+       said instead: After …Nh5 Be3 …dxe5 dxe5 …Nc5 Bc2 …Qxd1 Rexd1 …Bxf3 gxf3, your pawns are doubled, but you get the bishop pair. | After …Nh5 Be3 …dxe5 dxe5 …Nc5, the knight is on c5, where it hits your bishop on d3 and eyes b3, a hole no pawn can cover. Moving it also frees their queen on d8. | If …Nh5 Be3 …dxe5 dxe5, taking back with …Nxe5 drops their knight on e5 to Nxe5. | After …Nh5 Be3 …dxe5, the pawn has left d6, so their bishop on e7 can use that square. | After …Nh5 Be3: If they play …Nc5 to hit your bishop, it drops back to c2, aimed at their king on g8. | …Nh5 hits your bishop on f4, and it clears the way for their bishop on e7. | …Nh5 is playable, a little below …dxe5, and you stay a little better. | If …Bxf3 Qxf3 …dxe5 dxe5, you win back their pawn on e5. | After …Bxf3 Qxf3 …dxe5 dxe5 …Nc5, the knight is on c5, where it hits your bishop on d3 and eyes b3, a hole no pawn can cover. Moving it also frees their queen on d8. | After …Bxf3 Qxf3 …dxe5 dxe5 …Nc5 Bc2 …Nd5, the knight is on d5, where it hits your bishop on f4 and your knight on c3. Moving it also frees their bishop on e7. | If …Bxf3 Qxf3 …dxe5 dxe5, taking back with …Nxe5 drops their knight on e5 to Bxe5. | After …Bxf3 Qxf3 …dxe5, the pawn has left d6, so their bishop on e7 can use that square. | …Bxf3 leads to equal material: after …Bxf3 Qxf3 …dxe5 dxe5, every capture has been answered and nobody is ahead. | …Bxf3 cannot take your knight on f3 for free, because it is defended twice. | After …Bxf3 Qxf3: If they play …Nc5 to hit your bishop, it drops back to c2, aimed at their king on g8. | After …Bxf3 Qxf3 …dxe5 dxe5 …Nc5: your minor pieces are out and your king is safe, so the rooks go to the centre. Rcd1 takes the open d-file. | After …Bxf3 Qxf3 …dxe5 dxe5 …Nc5: their plan in the best line: …Nd5 offers the trade of knights on c3 and centralises on d5, …Bg5 offers the trade of bishops on f4, then after Nxd5, …exd5 takes your knight on d5. | After …Bxf3 Qxf3 …dxe5 dxe5 …Nc5: their …Nc5 hits your bishop on d3, but it can drop back to c2 or b1, aimed at their king on g8. | …Bxf3 is a real mistake: the engine prefers …dxe5. | If …Nd5 Nxd5 …Bxd5 Rxc8 …Qxc8 exd6 …Bf8 Bxh7+ …Kxh7, they come out a pawn up. Even so, the engine prefers …dxe5. | …Nd5 would hit your units on f4 and c3 at once. | After …Nd5 Nxd5 …Bxd5 Rxc8 …Qxc8 exd6, the pawn has left e5, so your bishop on f4, your knight on f3 and your rook on e1 can use that square. | After …Nd5 Nxd5: a race: they need one move to finish developing, you need one move, and they are on move, so they strike first: …Bxd5 takes your knight on d5. | After …Nd5 Nxd5 …Bxd5 Rxc8 …Qxc8 exd6 …Bf8 Bxh7+ …Kxh7 Ng5+ …Kg6: your pawn on d6 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: …Qc6 or …Qb8 adds another attacker. | …Nd5 hits your bishop on f4, and it clears the way for their bishop on e7. | …Nd5 is a real mistake: the engine prefers …dxe5. | If …dxe5 dxe5 …Nd5 Nxd5 …Bxd5, they win back your knight on d5. | If …dxe5 dxe5, …Nd5 hits your units on f4 and c3 at once. | After …dxe5 dxe5 …Nd5, the knight is on d5, where it hits your bishop on f4 and your knight on c3. Moving it also frees their bishop on e7. | If …dxe5 dxe5, taking back with …Nxe5 drops their knight on e5 to Bxe5. | After …dxe5, the pawn has left d6, so their bishop on e7 can use that square. | …dxe5 does not win your pawn on e5: it is defended 4 times, and attacked only twice. | Their plan on this board, starting with …dxe5 dxe5: …Nd5 hits your bishop on f4, offers the trade of knights on c3, gets more active and centralises on d5, after Nxd5, …Bxd5 takes your knight on d5, then …g6 takes f5 from your bishop. | The plan on this board, starting with …dxe5 dxe5: a race: they need one move to finish developing, you need one move, and they are on move, so they strike first: …Nd5 hits your bishop on f4. | …dxe5 is the engine's own choice here, and the game stays about level. | If …d5 exf6 …Nxf6 Na2 …Rxc1 Bxc1, you come out 2 pawns' worth up. | After …d5 exf6 …Nxf6 Na2 …Rxc1 Bxc1 …Ne4, the knight is on e4, where it eyes d2, a hole no pawn can cover. Moving it also frees their bishop on e7. | After …d5 exf6, the pawn has left e5, so your bishop on f4, your knight on f3 and your rook on e1 can use that square. | After …d5 exf6: their pawn chain is the target, and your pawns are the tool. a4 hits their pawn on b5. | After …d5 exf6: Bd6 offers to trade their bishop on e7, the only piece guarding d6. With that bishop gone, your knight on c3 has a square on d6 no pawn can ever chase it from. | After …d5 exf6: a race: they need one move to finish developing, you need one move, and they are on move, so they strike first: …Nxf6 takes your pawn on f6. | After …d5 exf6 …Nxf6 Na2 …Rxc1 Bxc1 …Ne4: the development plan: Bd2 first, then Be3, Bf4 and Bg5. | After …d5 exf6 …Nxf6 Na2 …Rxc1 Bxc1 …Ne4: their plan in the best line: …b4 strikes at your pawn on a3 and takes c3 from your knight. | …d5 is a real mistake: the engine prefers …dxe5. | If …Ne4 Bxe4 …Bxe4 Nxe4 …Rxc1 Bxc1, you win their bishop on e4. | After …Ne4 Bxe4: a race: they need one move to finish developing, you need one move, and they are on move, so they strike first: …Bxe4 takes your bishop on e4. | After …Ne4 Bxe4 …Bxe4 Nxe4 …Rxc1 Bxc1 …d5: their pawn chain is the target, and your pawns are the tool. a4 hits their pawn on b5. | After …Ne4 Bxe4 …Bxe4 Nxe4 …Rxc1 Bxc1 …d5: Bg5 offers to trade their bishop on e7, the only piece guarding d6. With that bishop gone, your knight on e4 has a square on d6 no pawn can ever chase it from. | After …Ne4 Bxe4 …Bxe4 Nxe4 …Rxc1 Bxc1 …d5: the development plan: Bd2 first, then Be3, Bf4 and Bg5. | After …Ne4 Bxe4 …Bxe4 Nxe4 …Rxc1 Bxc1 …d5: your pawn chain is the target, and their pawns are the tool. …f6 hits your pawn on e5. | After …Ne4 Bxe4 …Bxe4 Nxe4 …Rxc1 Bxc1 …d5: …Rf8 puts their rook behind their pawn on f7, backing the push to f6. | …Ne4 hits your pawn on f2, and it clears the way for their bishop on e7. | …Ne4 is a real mistake: the engine prefers …dxe5. | Your threats here are Qxf3, exf6 and Bxe4: each wins material against a move that does not meet it. | After Nxb5 …Nh5, the knight is on h5, where it hits your bishop on f4. Moving it also frees their bishop on e7. | After Nxb5 …Nh5 Bxh7+ …Kh8 Rxc8 …Bxc8 Nd6, the knight is on d6, where it hits their bishop on c8, their rook on e8 and their pawn on f7 and eyes b7, a hole no pawn can cover. | After Nxb5 …Nh5: your queenside majority, three pawns against two, is the plan. b3 pushes for a passed pawn. | After Nxb5 …Nh5: Bg5 offers to trade their bishop on e7, the only piece guarding d6. With that bishop gone, your knight on b5 has a square on d6 no pawn can ever chase it from. | After Nxb5 …Nh5: your pawn chain is the target, and their pawns are the tool. …f6 hits your pawn on e5. | After Nxb5 …Nh5: a race: you need one move to finish developing, they need one move, and you are on move, so strike first: Bxh7+ takes their pawn on h7. | After Nxb5 …Nh5: your pawn on e5 drove their knight back from f6, but it no longer presses on their pawn on d5: the tension is gone, and the pawn on e5 is fixed there. | After Nxb5 …Nh5: their …Nh5 frees their pawn on f7: …f6 or …f5 can come now, and a push hits your pawn on e5. | Nxb5 is a real mistake: the engine prefers exf6. | If Nd2 …Ne4 Ndxe4 …dxe4 Nxe4 …Rxc1 Bxc1, you win their pawn on e4. Even so, the engine prefers exf6. | After Nd2 …Ne4, the knight is on e4, where it hits your knight on c3 and your knight on d2. Moving it also frees their bishop on e7. | If Nd2, …Ne4 hits your knight on d2. | If Nd2 …Ne4 Ndxe4 …dxe4, taking back with Rxe4 drops your rook on e4 to …Bxe4. | After Nd2 …Ne4 Ndxe4 …dxe4, the pawn has left d5, so their bishop on b7 can use that square. | After Nd2 …Ne4: your pawn chain is the target, and their pawns are the tool. …f6 hits your pawn on e5. | After Nd2 …Ne4: a race: you need one move to finish developing, they need one move, and you are on move, so strike first: Ndxe4 takes their knight on e4. | After Nd2 …Ne4: their …Ne4 frees their pawn on f7: …f6 or …f5 can come now, and a push hits your pawn on e5. | After Nd2 …Ne4 Ndxe4 …dxe4 Nxe4 …Rxc1 Bxc1 …Nb6: Bg5 offers to trade their bishop on e7, the only piece guarding c5. With that bishop gone, your knight on e4 has a square on c5 no pawn can ever chase it from. | After Nd2 …Ne4 Ndxe4 …dxe4 Nxe4 …Rxc1 Bxc1 …Nb6: the development plan: Bd2 first, then Be3, Bf4 and Bg5. | After Nd2 …Ne4 Ndxe4 …dxe4 Nxe4 …Rxc1 Bxc1 …Nb6: In the best line, Qg4 swings your queen to the kingside, toward their king. | Nd2 is a real mistake: the engine prefers exf6. | If Ng5 …Ne4 Ngxe4 …dxe4 Nxe4 …Rxc1 Bxc1, you win their pawn on e4. Even so, the engine prefers exf6. | After Ng5 …Ne4, the knight is on e4, where it hits your knight on g5 and your knight on c3 and eyes d2, a hole no pawn can cover. Moving it also frees their bishop on e7. | If Ng5, …Ne4 hits your knight on g5. | If Ng5 …Ne4 Ngxe4 …dxe4, taking back with Rxe4 drops your rook on e4 to …Bxe4. | After Ng5 …Ne4 Ngxe4 …dxe4, the pawn has left d5, so their bishop on b7 can use that square. | After Ng5 …Ne4: your pawn chain is the target, and their pawns are the tool. …f6 hits your pawn on e5. | After Ng5 …Ne4: a race: you need one move to finish developing, they need one move, and you are on move, so strike first: Ngxe4 takes their knight on e4. | After Ng5 …Ne4: their …Ne4 frees their pawn on f7: …f6 or …f5 can come now, and a push hits your pawn on e5. | After Ng5 …Ne4 Ngxe4 …dxe4 Nxe4 …Rxc1 Bxc1 …Nb6: Bg5 offers to trade their bishop on e7, the only piece guarding c5. With that bishop gone, your knight on e4 has a square on c5 no pawn can ever chase it from. | After Ng5 …Ne4 Ngxe4 …dxe4 Nxe4 …Rxc1 Bxc1 …Nb6: the development plan: Bd2 first, then Be3, Bf4 and Bg5. | Ng5 hits their pawn on f7 and their pawn on e6, and it clears the way for your queen on d1. | Ng5 is a real mistake: the engine prefers exf6. | If exf6 …Nxf6 Na2 …Rxc1 Bxc1, you come out 2 pawns' worth up. | After exf6 …Nxf6 Na2 …Rxc1 Bxc1 …Ne4, the knight is on e4, where it eyes d2, a hole no pawn can cover. Moving it also frees their bishop on e7. | After exf6, the pawn has left e5, so your bishop on f4, your knight on f3 and your rook on e1 can use that square. | The plan on this board, starting with exf6 …Nxf6 Na2 …Rxc1 Bxc1 …Ne4: the development plan: Bd2 first, then Be3, Bf4 and Bg5. | Their plan on this board, starting with exf6 …Nxf6 Na2 …Rxc1 Bxc1 …Ne4: …b4 strikes at your pawn on a3 and takes c3 from your knight. | exf6 is the engine's own choice here, and you stay winning. | If a4 …Ne4 axb5 …axb5 Bxb5, you win their pawn on b5. Even so, the engine prefers exf6. | After a4 …Ne4, the knight is on e4, where it hits your knight on c3 and eyes d2, a hole no pawn can cover. Moving it also frees their bishop on e7. | After a4 …Ne4: axb5 changes the structure: after …axb5 takes back, their pawn on b5 has no pawn left that can guard it, so it becomes a target. | After a4 …Ne4: your pawn chain is the target, and their pawns are the tool. …f6 hits your pawn on e5. | After a4 …Ne4: a good plan: …Nb6 and then …Nc4, the route for their knight. | After a4 …Ne4: …Rf8 puts their rook behind their pawn on f7, backing the push to f6. | After a4 …Ne4: their …Ne4 frees their pawn on f7: …f6 or …f5 can come now, and a push hits your pawn on e5. | After a4 …Ne4 axb5 …axb5 Bxb5 …Rf8: your queenside majority, two pawns against one, is the plan. b3 pushes for a passed pawn. | a4 hits their pawn on b5: a pawn break against the chain. | a4 is a real mistake: the engine prefers exf6. | After exf6 …Nxf6 Na2 …Rxc1 Bxc1 …Ne4, your bishop on c1 is a bad bishop: your own pawns on d4 and f2 stand on its colour and block it. | If their pawn on b5 falls (Nxb5), no pawn can ever kick a knight from a4: a perfect square for your knight. | After …Nh5 Be3 …dxe5 dxe5 …Nc5 Bc2 …Qxd1 Rexd1 …Bxf3 gxf3, your pawns are doubled, but you get the bishop pair. | After …Nh5 Be3 …dxe5 dxe5 …Nc5, the knight is on c5, where it hits your bishop on d3 and eyes b3, a hole no pawn can cover. Moving it also frees their queen on d8. | If …Nh5 Be3 …dxe5 dxe5, taking back with …Nxe5 drops their knight on e5 to Nxe5. | After …Nh5 Be3 …dxe5, the pawn has left d6, so their bishop on e7 can use that square. | After …Nh5 Be3: If they play …Nc5 to hit your bishop, it drops back to c2, aimed at their king on g8. | …Nh5 hits your bishop on f4, and it clears the way for their bishop on e7. | …Nh5 is playable, a little below …dxe5, and you stay a little better. | If …Bxf3 Qxf3 …dxe5 dxe5, you win back their pawn on e5. | After …Bxf3 Qxf3 …dxe5 dxe5 …Nc5, the knight is on c5, where it hits your bishop on d3 and eyes b3, a hole no pawn can cover. Moving it also frees their queen on d8. | After …Bxf3 Qxf3 …dxe5 dxe5 …Nc5 Bc2 …Nd5, the knight is on d5, where it hits your bishop on f4 and your knight on c3. Moving it also frees their bishop on e7. | If …Bxf3 Qxf3 …dxe5 dxe5, taking back with …Nxe5 drops their knight on e5 to Bxe5. | After …Bxf3 Qxf3 …dxe5, the pawn has left d6, so their bishop on e7 can use that square. | …Bxf3 leads to equal material: after …Bxf3 Qxf3 …dxe5 dxe5, every capture has been answered and nobody is ahead. | …Bxf3 cannot take your knight on f3 for free, because it is defended twice. | After …Bxf3 Qxf3: If they play …Nc5 to hit your bishop, it drops back to c2, aimed at their king on g8. | After …Bxf3 Qxf3 …dxe5 dxe5 …Nc5: your minor pieces are out and your king is safe, so the rooks go to the centre. Rcd1 takes the open d-file. | After …Bxf3 Qxf3 …dxe5 dxe5 …Nc5: their plan in the best line: …Nd5 offers the trade of knights on c3 and centralises on d5, …Bg5 offers the trade of bishops on f4, then after Nxd5, …exd5 takes your knight on d5. | After …Bxf3 Qxf3 …dxe5 dxe5 …Nc5: their …Nc5 hits your bishop on d3, but it can drop back to c2 or b1, aimed at their king on g8. | …Bxf3 is a real mistake: the engine prefers …dxe5. | If …Nd5 Nxd5 …Bxd5 Rxc8 …Qxc8 exd6 …Bf8 Bxh7+ …Kxh7, they come out a pawn up. Even so, the engine prefers …dxe5. | …Nd5 would hit your units on f4 and c3 at once. | After …Nd5 Nxd5 …Bxd5 Rxc8 …Qxc8 exd6, the pawn has left e5, so your bishop on f4, your knight on f3 and your rook on e1 can use that square. | After …Nd5 Nxd5: a race: they need one move to finish developing, you need one move, and they are on move, so they strike first: …Bxd5 takes your knight on d5. | After …Nd5 Nxd5 …Bxd5 Rxc8 …Qxc8 exd6 …Bf8 Bxh7+ …Kxh7 Ng5+ …Kg6: your pawn on d6 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: …Qc6 or …Qb8 adds another attacker. | …Nd5 hits your bishop on f4, and it clears the way for their bishop on e7. | …Nd5 is a real mistake: the engine prefers …dxe5. | If …dxe5 dxe5 …Nd5 Nxd5 …Bxd5, they win back your knight on d5. | If …dxe5 dxe5, …Nd5 hits your units on f4 and c3 at once. | After …dxe5 dxe5 …Nd5, the knight is on d5, where it hits your bishop on f4 and your knight on c3. Moving it also frees their bishop on e7. | If …dxe5 dxe5, taking back with …Nxe5 drops their knight on e5 to Bxe5. | After …dxe5, the pawn has left d6, so their bishop on e7 can use that square. | …dxe5 does not win your pawn on e5: it is defended 4 times, and attacked only twice. | Their plan on this board, starting with …dxe5 dxe5: …Nd5 hits your bishop on f4, offers the trade of knights on c3, gets more active and centralises on d5, after Nxd5, …Bxd5 takes your knight on d5, then …g6 takes f5 from your bishop. | The plan on this board, starting with …dxe5 dxe5: a race: they need one move to finish developing, you need one move, and they are on move, so they strike first: …Nd5 hits your bishop on f4. | …dxe5 is the engine's own choice here, and the game stays about level. | If …d5 exf6 …Nxf6 Bb1, …b4 hits your units on a3 and c3 at once. | After …d5 exf6 …Nxf6 Bb1 …b4 axb4 …Ne4, the knight is on e4, where it hits your knight on c3 and eyes d2, a hole no pawn can cover. Moving it also frees their bishop on e7. | After …d5 exf6 …Nxf6 Bb1 …b4 axb4 …Ne4 Qa4, the queen is on a4, where it hits their rook on e8. | After …d5 exf6, the pawn has left e5, so your bishop on f4, your knight on f3 and your rook on e1 can use that square. | After …d5 exf6: their pawn chain is the target, and your pawns are the tool. a4 hits their pawn on b5. | After …d5 exf6: Bd6 offers to trade their bishop on e7, the only piece guarding d6. With that bishop gone, your knight on c3 has a square on d6 no pawn can ever chase it from. | After …d5 exf6: a race: they need one move to finish developing, you need one move, and they are on move, so they strike first: …Nxf6 takes your pawn on f6. | …d5 is a real mistake: the engine prefers …dxe5. | If …Ne4 Bxe4 …Bxe4 Nxe4 …Rxc1 Bxc1, you win their bishop on e4. | After …Ne4 Bxe4: a race: they need one move to finish developing, you need one move, and they are on move, so they strike first: …Bxe4 takes your bishop on e4. | After …Ne4 Bxe4 …Bxe4 Nxe4 …Rxc1 Bxc1 …d5: their pawn chain is the target, and your pawns are the tool. a4 hits their pawn on b5. | After …Ne4 Bxe4 …Bxe4 Nxe4 …Rxc1 Bxc1 …d5: Bg5 offers to trade their bishop on e7, the only piece guarding d6. With that bishop gone, your knight on e4 has a square on d6 no pawn can ever chase it from. | After …Ne4 Bxe4 …Bxe4 Nxe4 …Rxc1 Bxc1 …d5: the development plan: Bd2 first, then Be3, Bf4 and Bg5. | After …Ne4 Bxe4 …Bxe4 Nxe4 …Rxc1 Bxc1 …d5: your pawn chain is the target, and their pawns are the tool. …f6 hits your pawn on e5. | After …Ne4 Bxe4 …Bxe4 Nxe4 …Rxc1 Bxc1 …d5: …Rf8 puts their rook behind their pawn on f7, backing the push to f6. | …Ne4 hits your pawn on f2, and it clears the way for their bishop on e7. | …Ne4 is a real mistake: the engine prefers …dxe5. | Your threats here are Qxf3 and Bxe4: each wins material against a move that does not meet it. | After Nxb5 …Nh5, the knight is on h5, where it hits your bishop on f4. Moving it also frees their bishop on e7. | After Nxb5 …Nh5 Bxh7+ …Kh8 Rxc8 …Bxc8 Nd6, the knight is on d6, where it hits their bishop on c8, their rook on e8 and their pawn on f7 and eyes b7, a hole no pawn can cover. | After Nxb5 …Nh5: your queenside majority, three pawns against two, is the plan. b3 pushes for a passed pawn. | After Nxb5 …Nh5: Bg5 offers to trade their bishop on e7, the only piece guarding d6. With that bishop gone, your knight on b5 has a square on d6 no pawn can ever chase it from. | After Nxb5 …Nh5: your pawn chain is the target, and their pawns are the tool. …f6 hits your pawn on e5. | After Nxb5 …Nh5: a race: you need one move to finish developing, they need one move, and you are on move, so strike first: Bxh7+ takes their pawn on h7. | After Nxb5 …Nh5: your pawn on e5 drove their knight back from f6, but it no longer presses on their pawn on d5: the tension is gone, and the pawn on e5 is fixed there. | After Nxb5 …Nh5: their …Nh5 frees their pawn on f7: …f6 or …f5 can come now, and a push hits your pawn on e5. | Nxb5 is a real mistake: the engine prefers exf6. | If Nd2 …Ne4 Ndxe4 …dxe4 Nxe4 …Rxc1 Bxc1, you win their pawn on e4. Even so, the engine prefers exf6. | After Nd2 …Ne4, the knight is on e4, where it hits your knight on c3 and your knight on d2. Moving it also frees their bishop on e7. | If Nd2, …Ne4 hits your knight on d2. | If Nd2 …Ne4 Ndxe4 …dxe4, taking back with Rxe4 drops your rook on e4 to …Bxe4. | After Nd2 …Ne4 Ndxe4 …dxe4, the pawn has left d5, so their bishop on b7 can use that square. | After Nd2 …Ne4: your pawn chain is the target, and their pawns are the tool. …f6 hits your pawn on e5. | After Nd2 …Ne4: a race: you need one move to finish developing, they need one move, and you are on move, so strike first: Ndxe4 takes their knight on e4. | After Nd2 …Ne4: their …Ne4 frees their pawn on f7: …f6 or …f5 can come now, and a push hits your pawn on e5. | After Nd2 …Ne4 Ndxe4 …dxe4 Nxe4 …Rxc1 Bxc1 …Nb6: Bg5 offers to trade their bishop on e7, the only piece guarding c5. With that bishop gone, your knight on e4 has a square on c5 no pawn can ever chase it from. | After Nd2 …Ne4 Ndxe4 …dxe4 Nxe4 …Rxc1 Bxc1 …Nb6: the development plan: Bd2 first, then Be3, Bf4 and Bg5. | After Nd2 …Ne4 Ndxe4 …dxe4 Nxe4 …Rxc1 Bxc1 …Nb6: In the best line, Qg4 swings your queen to the kingside, toward their king. | Nd2 is a real mistake: the engine prefers exf6. | If Ng5 …Ne4 Ngxe4 …dxe4 Nxe4 …Rxc1 Bxc1, you win their pawn on e4. Even so, the engine prefers exf6. | After Ng5 …Ne4, the knight is on e4, where it hits your knight on g5 and your knight on c3 and eyes d2, a hole no pawn can cover. Moving it also frees their bishop on e7. | If Ng5, …Ne4 hits your knight on g5. | If Ng5 …Ne4 Ngxe4 …dxe4, taking back with Rxe4 drops your rook on e4 to …Bxe4. | After Ng5 …Ne4 Ngxe4 …dxe4, the pawn has left d5, so their bishop on b7 can use that square. | After Ng5 …Ne4: your pawn chain is the target, and their pawns are the tool. …f6 hits your pawn on e5. | After Ng5 …Ne4: a race: you need one move to finish developing, they need one move, and you are on move, so strike first: Ngxe4 takes their knight on e4. | After Ng5 …Ne4: their …Ne4 frees their pawn on f7: …f6 or …f5 can come now, and a push hits your pawn on e5. | After Ng5 …Ne4 Ngxe4 …dxe4 Nxe4 …Rxc1 Bxc1 …Nb6: Bg5 offers to trade their bishop on e7, the only piece guarding c5. With that bishop gone, your knight on e4 has a square on c5 no pawn can ever chase it from. | After Ng5 …Ne4 Ngxe4 …dxe4 Nxe4 …Rxc1 Bxc1 …Nb6: the development plan: Bd2 first, then Be3, Bf4 and Bg5. | Ng5 hits their pawn on f7 and their pawn on e6, and it clears the way for your queen on d1. | Ng5 is a real mistake: the engine prefers exf6. | If exf6 …Nxf6 Na2 …Rxc1 Bxc1, you come out 2 pawns' worth up. | After exf6 …Nxf6 Na2 …Rxc1 Bxc1 …Ne4, the knight is on e4, where it eyes d2, a hole no pawn can cover. Moving it also frees their bishop on e7. | After exf6, the pawn has left e5, so your bishop on f4, your knight on f3 and your rook on e1 can use that square. | The plan on this board, starting with exf6 …Nxf6 Na2 …Rxc1 Bxc1 …Ne4: the development plan: Bd2 first, then Be3, Bf4 and Bg5. | Their plan on this board, starting with exf6 …Nxf6 Na2 …Rxc1 Bxc1 …Ne4: …b4 strikes at your pawn on a3 and takes c3 from your knight. | exf6 is the engine's own choice here, and you stay winning. | If a4 …Ne4 axb5 …axb5 Bxb5, you win their pawn on b5. Even so, the engine prefers exf6. | After a4 …Ne4, the knight is on e4, where it hits your knight on c3 and eyes d2, a hole no pawn can cover. Moving it also frees their bishop on e7. | After a4 …Ne4: axb5 changes the structure: after …axb5 takes back, their pawn on b5 has no pawn left that can guard it, so it becomes a target. | After a4 …Ne4: your pawn chain is the target, and their pawns are the tool. …f6 hits your pawn on e5. | After a4 …Ne4: a good plan: …Nb6 and then …Nc4, the route for their knight. | After a4 …Ne4: …Rf8 puts their rook behind their pawn on f7, backing the push to f6. | After a4 …Ne4: their …Ne4 frees their pawn on f7: …f6 or …f5 can come now, and a push hits your pawn on e5. | After a4 …Ne4 axb5 …axb5 Bxb5 …Rf8: your queenside majority, two pawns against one, is the plan. b3 pushes for a passed pawn. | a4 hits their pawn on b5: a pawn break against the chain. | a4 is a real mistake: the engine prefers exf6. | After exf6 …Nxf6 Na2 …Rxc1 Bxc1 …Ne4, your bishop on c1 is a bad bishop: your own pawns on d4 and f2 stand on its colour and block it. | If their pawn on b5 falls (Nxb5), no pawn can ever kick a knight from a4: a perfect square for your knight.
+  fired 197; spokenReview empty on 60:
+    situationLesson: 13
+    habitMoments: 12
+    standingColour: 6
+    engineJudgements: 4
+    whyNotMove: 4
+    computeMoveFundamentals: 4
+    choiceWeight: 3
+    tryLines: 2
+    moveJob: 2
+    lineCompare: 1
+    alsoGood: 1
+    pictureLedger: 1
+    knownSlip: 1
+    moveStops: 1
+    shieldAim: 1
+    tradeJudgement: 1
+    boardJudgements: 1
+    moveAspects: 1
+    buildReviewMoveTeachingFact: 1
