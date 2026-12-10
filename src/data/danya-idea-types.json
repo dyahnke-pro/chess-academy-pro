@@ -129,8 +129,8 @@
   "the queenside is closed and quiet"
  ],
  "deepCombination": [
-  "m gives up s p on m after m s play m it ends in mate",
-  "m gives up s p on m after m s play m s win a p for a p"
+  "m gives up s p on m with check after m s play m it ends in mate",
+  "m gives up s p on m with check after m s play m s win a p for a p"
  ],
  "deepFact": [
   "it also heads on to m where it gives check to s p",
@@ -551,13 +551,13 @@
   "m at once would have met m hitting the p with tempo and it has to go back to m",
   "m comes first because it makes m possible",
   "m comes first because it makes m possible before it m could not be played",
+  "m first it pins s p on m to s p so after it m can no longer be met by m",
   "m first it removes s p on m",
   "m first it removes s p on m the p that would meet m with m",
   "m first m straight away would have run into m",
   "m first m straight away would have run into m and the engine rates it about a p worse",
   "m first m straight away would have run into m and the engine rates it about n p worse",
   "m first m straight away would have run into m and the line after it would have cost material",
-  "m first m straight away would have run into m which hits s p on m and s p on m at once",
   "m first m straight away would run into m",
   "m has to come first it makes m safe for s p m straight away would lose it to m",
   "m hitting the p with tempo",
@@ -1208,6 +1208,7 @@
   "m and m bring s p toward the centre",
   "m clears the way for s p on m to swing over to m toward s p",
   "m clears the way so s can castle next",
+  "m decides the game as surely as m",
   "m develops m hits s p on m then m opens m for s p on m",
   "m does not win s p on m",
   "m guards s p on m which nothing guarded before",
