@@ -8,3 +8,4 @@
 04:23 37 rows (sample, r5 running)
 04:25 fix 2: Review after-board reads (moveIntent.storedIntentReads + coachFeatureService). Sample still running; will re-run the sample on both fixes
 05:01 after-fix sample: 28 rows
+05:21 after-fix sample: 44 rows

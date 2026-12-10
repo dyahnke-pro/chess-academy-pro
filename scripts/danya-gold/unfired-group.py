@@ -1,6 +1,6 @@
 import json,collections,sys
 rows={}
-for f in ['audit-reports/unfired-check-v1.jsonl','audit-reports/unfired-check.jsonl']:
+for f in (sys.argv[1:] or ['audit-reports/unfired-check-v1.jsonl','audit-reports/unfired-check.jsonl']):
   try:
     for l in open(f):
       j=json.loads(l); rows[(j['id'],j['computer'],j['claim'])]=j
@@ -20,5 +20,5 @@ def cause(j):
 c=collections.defaultdict(list)
 for j in rows.values(): c[cause(j)].append(f"{j['id']} {j['computer']}")
 out={k:v for k,v in sorted(c.items(),key=lambda x:-len(x[1]))}
-json.dump(out,open('audit-reports/unfired-causes.json','w'),indent=1)
+json.dump(out,open('audit-reports/unfired-causes-after.json' if sys.argv[1:] else 'audit-reports/unfired-causes.json','w'),indent=1)
 print(len(rows)); [print(len(v),k) for k,v in out.items()]
