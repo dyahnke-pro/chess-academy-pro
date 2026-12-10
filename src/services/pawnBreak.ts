@@ -217,6 +217,17 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
       const forWhom = onFile.length ? `${whose} rook already on it` : rooks.length === 1 ? `${whose} rook` : `${whose} rooks`;
       opens.push({ text: `${open ? 'opens' : 'half-opens'} the ${f}-file for ${forWhom}${toKing ? `, toward ${whose === 'your' ? 'their' : 'your'} king` : ''}`, squares: onFile });
     }
+    // THE FILE THEIR CAPTURING PAWN LEAVES: taking the break pawn walks their
+    // pawn off its file, and with no pawn of the mover's there the file opens
+    // for the mover's rook already on it (Danya gold r7, OMpu #170: d5 opens
+    // the e-file for the rook on e1 once …exd5).
+    for (const f of 'abcdefgh') {
+      if (pawnsOnFile(standing, f, them) === 0 || pawnsOnFile(traded, f, them) > 0) continue;
+      if (pawnsOnFile(traded, f, me) > 0 || (choice && pawnsOnFile(first, f, them) > 0)) continue;
+      const onFile = rooksOf(traded, me).filter((r) => r[0] === f);
+      if (!onFile.length || opens.some((o) => o.text.includes(` ${f}-file `))) continue;
+      opens.push({ text: `opens the ${f}-file for ${whose} rook already on it`, squares: onFile });
+    }
     for (const row of traded.board()) {
       for (const cell of row) {
         if (!cell || cell.color !== me || cell.type !== 'b') continue;
