@@ -3267,5 +3267,104 @@
   "computer": "moveJob",
   "claim": "You played Be3 — it challenges their bishop on c5, offering to trade bishops.",
   "video": "QJ3YfBMrVls"
+ },
+ {
+  "id": "QVw89_6fh2Y#6",
+  "round": "r7",
+  "idea": "b3 and e3 do not change Black's reaction so far.",
+  "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/4P3/PP3PPP/RNBQKBNR w KQkq - 1 4",
+  "san": "b3",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "b3 is a good practical move: the game stays where it was.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#8",
+  "round": "r7",
+  "idea": "At some point there is a choice between the traditional e5 break, prepared by d6, and another plan.",
+  "fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+  "san": "e5",
+  "student": "b",
+  "computer": "whyNotMove",
+  "claim": "…e5 drops your pawn: dxe5 takes it.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#14",
+  "round": "r7",
+  "idea": "Against this setup either c5 or e5 is a good choice.",
+  "fen": "rnbq1rk1/ppppppbp/5np1/8/2PP4/1P2P3/PB3PPP/RN1QKBNR b KQ - 2 5",
+  "san": "c5",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…c5 is the engine's own choice here, and the game stays about level.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#27",
+  "round": "r7",
+  "idea": "Queen to a5 could be very unpleasant for White.",
+  "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R b KQ - 1 7",
+  "san": "a5",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "…Qa5+ forks their king on e1 and their pawn on d5.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#30",
+  "round": "r7",
+  "idea": "Qa5 is a challenging move for White to face.",
+  "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PP4/1PN1PN2/PB3PPP/R2QKB1R b KQ - 1 7",
+  "san": "Qa5",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "…Qa5 pins their knight on c3 to their king on e1.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#33",
+  "round": "r7",
+  "idea": "Bg4 becomes an idea for the right moment, because White's bishop is not on e2.",
+  "fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R b KQ - 3 8",
+  "san": "Bg4",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "…Bg4 pins their knight on f3 to their queen on d1.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#36",
+  "round": "r7",
+  "idea": "Nc6 is now possible after the queen move.",
+  "fen": "rnb2rk1/pp2ppbp/3p1np1/q1p5/2PP4/1PNBPN2/PB3PPP/R2QK2R b KQ - 3 8",
+  "san": "Nc6",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Nc6 guards your queen on a5, which nothing guarded before.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#39",
+  "round": "r7",
+  "idea": "Ne4 is the right idea, but taking the pawn on d5 is the better execution.",
+  "fen": "r1b2rk1/pp2ppbp/2np1np1/q1pP4/2P5/1PNBPN2/PB3PPP/R2QK2R b KQ - 0 9",
+  "san": "Ne4",
+  "student": "b",
+  "computer": "pictureVerdict",
+  "claim": "the direct way works now: …Nxd5.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#42",
+  "round": "r7",
+  "idea": "The recapture cxd5 is an easy one to calculate.",
+  "fen": "r1b2rk1/pp2ppbp/2np2p1/q1pn4/2P5/1PNBPN2/PB3PPP/R2QK2R w KQ - 0 10",
+  "san": "cxd5",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "cxd5 is clearly the best move here.",
+  "video": "QVw89_6fh2Y"
  }
 ]
