@@ -1870,5 +1870,72 @@
   "computer": "evalWords",
   "claim": "…Bxe3 is not the engine's first choice, but it is the simplest: the capture keeps the game won.",
   "note": "Board-none queue (why-not-move): read on its pair 1r4k1/p4ppp/2q1p3/3pP3/P1pb3n/R3B1NP/2Q1RP1K/1r6 b - - 3 28 / Bxe3."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#234",
+  "idea": "The typical idea is ...h5 as a hook against the white king.",
+  "fen": "r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10",
+  "san": "h5",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "Kings on opposite wings: their king sits on g1 and your king on e8 can castle queenside. Both sides then attack the other king",
+  "note": "Board-none queue (plan): read on its pair r3kb1r/pp3ppp/2q1p3/2ppPn2/3P2b1/2P1BN2/PP1N1PPP/R2Q1RK1 b kq - 5 10 / h5."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#250",
+  "idea": "The exchange given up on b1 leaves White insufficient compensation.",
+  "fen": "6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p2PNP/R6K/1r6 b - - 0 35",
+  "san": "c2",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "Their position is dire whatever they play: even the best try, Nf1, leaves them clearly lost.",
+  "note": "Board-none queue (evaluation): read on its pair 6k1/p4p1p/2q1p3/4P1p1/P2pR2n/2p2PNP/R6K/1r6 b - - 0 35 / c2."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#256",
+  "idea": "Says the bishop-a3 idea can also start by taking the bishop first, then playing Bg6, with very similar effect.",
+  "fen": "r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13",
+  "san": "Bg6",
+  "student": "b",
+  "computer": "moveOrder",
+  "claim": "The order matters: …Bg6 before …Ba3. …Ba3 at once would have met Rc2, and the engine rates it about half a pawn worse.",
+  "note": "Board-none queue (plan): read on its pair r3k2r/pp2bppp/2q1p3/3pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 b kq - 0 13 / Bg6."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#264",
+  "idea": "If White moves the rook, Rc2 gives up the a-pawn.",
+  "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 w kq - 0 14",
+  "san": "Rc2",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "Rc2 is a mistake: it costs about a pawn and a half.",
+  "note": "Board-none queue (tactic-found): read on its pair r3k2r/p3bppp/2q1p3/1p1pPn1b/2pP4/1PP1BN1P/P2N1PP1/2RQ1RK1 w kq - 0 14 / Rc2."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#265",
+  "idea": "f6 is another way, but Black does not need to open the kingside.",
+  "fen": "r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14",
+  "san": "f6",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "Your …f6 changes the plan: your pawn on e6 has no pawn left that can guard it, so it is a new target. It is also the pawn in front of your king on e8.",
+  "note": "Board-none queue (why-not-move): read on its pair r3k2r/p3bppp/2q1p3/1p1pPn1b/P1pP4/1PP1BN1P/3N1PP1/2RQ1RK1 b kq - 0 14 / f6."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#260",
+  "idea": "a6 would not have been bad, he says.",
+  "fen": "r3k2r/pp3ppp/2q1p3/3pPn1b/2pP4/bPP1BN1P/P2N1PP1/1R1Q1RK1 b kq - 2 14",
+  "san": "a6",
+  "student": "b",
+  "computer": "(not built)",
+  "claim": "(not built)",
+  "status": "excluded",
+  "why": "Refuted by the engine at depth 18 on r3k2r/pp3ppp/2q1p3/3pPn1b/2pP4/bPP1BN1P/P2N1PP1/1R1Q1RK1 b: …a6 is -31 (White's view) after bxc4 dxc4 Rxb7, against -160 for …Bg6 or …b5 — it gives up 1.3 pawns, so 'would not have been bad' is false."
  }
 ]
