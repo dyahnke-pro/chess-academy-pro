@@ -85,7 +85,8 @@ export function harmlessAttack(fenBefore: string, san: string): HarmlessAttack |
   let c: Chess;
   let m;
   try { c = new Chess(fenBefore); m = c.move(san); } catch { return null; }
-  if (c.inCheck() || c.isGameOver()) return null;
+  // A capture already took something: the attack is not "all" it did.
+  if (m.captured || c.inCheck() || c.isGameOver()) return null;
   const fen = c.fen();
   const mover = m.color;
   const defender: Color = mover === 'w' ? 'b' : 'w';

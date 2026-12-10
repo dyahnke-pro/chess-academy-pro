@@ -1074,5 +1074,16 @@
   "computer": "kingSiege",
   "claim": "Their …Nd4 hits your knight on f3, but it is no real threat: the knight steps away with Ne5, Nh4 or Nd2, safe there, and nothing else is left loose.",
   "note": "Board-none queue (threat-answered): read on its pair 3rbrk1/pp2q1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R1Q1RBK1 b - - 6 18 / Nd4."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#128",
+  "idea": "Nd5 is also tempting, but White should not get distracted because the job is defence.",
+  "fen": "3rbrk1/pp2q1p1/4p2p/8/2Pp2n1/2N3P1/PP3PBP/R1Q1R1K1 w - - 0 21",
+  "san": "Nd5",
+  "student": "w",
+  "computer": "pictureVerdict",
+  "claim": "Nd5 is tempting, but after …Qf7 the idea goes flat.",
+  "note": "Board-none queue (why-not-move): read on its pair 3rbrk1/pp2q1p1/4p2p/8/2Pp2n1/2N3P1/PP3PBP/R1Q1R1K1 w - - 0 21 / Nd5."
  }
 ]
