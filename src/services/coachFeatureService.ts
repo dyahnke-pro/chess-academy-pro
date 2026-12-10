@@ -1780,6 +1780,19 @@ function* reviewSegmentSteps(
   // the ply the story is at — so the checkpoint, a seed and the walk's own
   // past are one state, never a key list stamped beside it.
   const ledger = <K extends string = string>(prefix: string): SaidSet<K> => storyLedger<K>(story, prefix);
+  /** A say-once memory that holds a key only while it was said in the last
+   *  `THOUGHT_SAY_ONCE_PLIES` (README rule 3, all families): a principle, a
+   *  habit, a one-shot tag or a static facet said further back is a new
+   *  moment's finding and speaks again. */
+  const nearLedger = <K extends string = string>(prefix: string): SaidSet<K> => {
+    const base = storyLedger<K>(story, prefix);
+    const last = new Map<string, number>();
+    for (const [k, at] of story.current().said) if (k.startsWith(prefix)) last.set(k.slice(prefix.length), at);
+    return Object.assign(Object.create(base) as SaidSet<K>, {
+      has: (k: K): boolean => base.has(k) && story.current().ply - (last.get(k) ?? -Infinity) <= THOUGHT_SAY_ONCE_PLIES,
+      add: (k: K): void => { last.set(k, story.current().ply); base.add(k); },
+    });
+  };
   /** The walk's once-a-game beats (`ReviewFlag`). */
   const flags = ledger<ReviewFlag>(REVIEW_SAID.flag);
   /** Fundamentals already spoken in full this game — repeats get the short stem. */
@@ -1795,7 +1808,7 @@ function* reviewSegmentSteps(
   const motifKeys = ledger(REVIEW_SAID.motif);
   /** S2: opening principles SPOKEN this game — committed after the door. The
    *  ply each was first said is the story's (the coverage marker reads it). */
-  const principlesTaught = ledger(REVIEW_SAID.principle);
+  const principlesTaught = nearLedger(REVIEW_SAID.principle);
   // The plies the grader called sound — the habit reader never counts one as
   // "a piece left loose" (a sacrifice that holds).
   const FAULT = new Set(['inaccuracy', 'mistake', 'blunder', 'miss']);
@@ -1844,7 +1857,7 @@ function* reviewSegmentSteps(
   // pure noise. Emit each identical line ONCE; every DYNAMIC per-move facet
   // (move/quality/tactic/loose/verdict/structure/king/sac/consequence) always
   // fires (David 2026-07-20 diagnostic: "Philidor Defense" was said 33 times).
-  const emittedStaticFacets = ledger(REVIEW_SAID.staticFacet);
+  const emittedStaticFacets = nearLedger(REVIEW_SAID.staticFacet);
   // ── SAY-ONCE LEDGER (David 2026-07-23: "Drop repeats, drop repeats, and make
   // every one add something new") ─────────────────────────────────────────────
   // The standing-state family: a live tactic, an undefended piece, an
@@ -2018,7 +2031,7 @@ function* reviewSegmentSteps(
   // instead of the same lecture. This is what lets the method BAR be need-driven
   // (methodBeat.ts) without the ten-plies-in-a-row drumbeat coming back — a bar
   // tuned to suppress repetition suppresses teaching too.
-  const spokenHabits = ledger<MethodHabit>(REVIEW_SAID.habit);
+  const spokenHabits = nearLedger<MethodHabit>(REVIEW_SAID.habit);
   // WHICH HABITS THIS STUDENT STILL OWES, read off the spine ONCE per game —
   // it is a property of the student, not of the ply, so computing it per move
   // would be the same answer N times.
@@ -2040,7 +2053,7 @@ function* reviewSegmentSteps(
   // developing after the first mention". One-shot by TAG, not by string (the
   // set of undeveloped pieces shrinks, so exact-string dedup let each
   // variant through).
-  const oneShotTags = ledger(REVIEW_SAID.oneShot);
+  const oneShotTags = nearLedger(REVIEW_SAID.oneShot);
   // Opponent-commentary dedup — name each target square at most once, and cap
   // the total so the lighter developing reads never spam (Danya comments the
   // opponent ~50-60% of moves, not every one).
