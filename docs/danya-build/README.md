@@ -705,6 +705,7 @@ A third, in the CHECK not the app: spokenOn's review register called composeThou
 7. **Review never read the board after the move,** so tries and why-not there never ran. It now reads the next move's candidates.
 **No silent drops (rule):** every fact Review drops records a held row with a named reason (`facet:<reason>`, `already-said`, `try-cap`…). A fact that leaves the walk unnamed is a defect.
 **Truth fix:** a try "wins" material only if the other side cannot take it straight back (tryLines.winsRead; "d4 …exd4 wins your pawn" in the Four Knights was false — Nxd4).
+**Ideas on his analysed lines are SAID (David 2026-12-10 08:30: "Say them! Obviously.")** — an idea on a line he analyses (a board that is not a game move) is spoken by Review when it plays that line out (a try / the line played out), never set aside.
 Known fragility, not fixed: the gate matches a claim as a contiguous substring, so wording inserted inside a claim silences it — add new words after the claim.
 
 ## His judgement calls are set aside (David 2026-12-10 00:42: "Exclude judgment for this list entirely even during next audit rounds. I don't want to hear about them anymore. The others need to get fixed")
