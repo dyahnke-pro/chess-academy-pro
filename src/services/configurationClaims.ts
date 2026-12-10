@@ -140,11 +140,17 @@ export function falseConfigurationClaim(text: string, fen: string): string | nul
  *  the Learn plan line shares the checker. A match counts only when no
  *  aspiration word comes before it in its own sentence. */
 const ASPIRATION = /\b(?:toward|towards|build|builds|create|creates|make|makes|needs?|wants?|aims?|plan|taking shape|to get|would|could|if|will|once)\b/i;
+const FUTURE_AFTER = /^\s*(?:will|would|could|is to come|is still to come|comes? from|to come)\b/i;
 function claimsThePresent(text: string, re: RegExp): boolean {
   const global = new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`);
   for (const m of text.matchAll(global)) {
     const start = m.index ?? 0;
     const sentenceStart = text.lastIndexOf('. ', start) + 1;
+    // …or a future after it in the same clause ("the passed pawn WILL COME
+    // from your queenside majority", danya b3: AtNlFBWBWPw#267 was refused,
+    // "board lacks passed pawn", over a pawn that is still to be made).
+    const after = text.slice(start + m[0].length).split(/[.,;:]/)[0];
+    if (FUTURE_AFTER.test(after)) continue;
     if (!ASPIRATION.test(text.slice(sentenceStart, start))) return true;
   }
   return false;
