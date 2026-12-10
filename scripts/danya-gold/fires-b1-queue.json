@@ -1529,5 +1529,16 @@
   "computer": "lineTactics",
   "claim": "After …exd4 Bxg7, …dxc3 forks your queen on d2 and your pawn on b2, and the pawn on b2 falls.",
   "note": "Board-none queue (plan): read on its pair rnbq1rk1/pp3pbp/2pp1np1/4p3/P2PP3/2N1BP2/1PPQ2PP/R3KBNR w KQ - 0 8 / Bh6."
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#70",
+  "idea": "Black should move the knight rather than take the pawn on e6.",
+  "fen": "rnbq1rk1/pp1n1pbp/2p3p1/3pP3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 1 11",
+  "san": "e6",
+  "student": "w",
+  "computer": "kingSiege",
+  "claim": "Your e6 hits their knight on d7, but it is no real threat: it steps away with …Nf6, …Ne5, …Nc5 or …Nb6 to a safe square.",
+  "note": "Board-none queue (decision-weight): read on its pair rnbq1rk1/pp1n1pbp/2p3p1/3pP3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 1 11 / e6."
  }
 ]
