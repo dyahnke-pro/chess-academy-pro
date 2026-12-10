@@ -3586,5 +3586,104 @@
   "computer": "boardJudgements",
   "claim": "Your bishop on c2 and queen on h5 already hit the squares around their king on g8",
   "video": "8O4UG9NtUoM"
+ },
+ {
+  "id": "91lZ8sfu-XU#6",
+  "round": "r2",
+  "idea": "White has two routes here: f4 against the reverse Stonewall, or Bd3 for the Colle.",
+  "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/4P3/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+  "san": "Bd3",
+  "student": "b",
+  "computer": "openingTheoryFacts",
+  "claim": "The key decision: Bd3. Nf3 is the other road.",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#9",
+  "round": "r2",
+  "idea": "He says White should play Bd3 straight away.",
+  "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/4P3/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+  "san": "Bd3",
+  "student": "b",
+  "computer": "habitMoments",
+  "claim": "Bd3 is the main road: 53% of master games here go this way",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#16",
+  "round": "r2",
+  "idea": "Black's e6 is the very nice positional move he recommends.",
+  "fen": "rn1qkb1r/ppp1pppp/5n2/3p1b2/3P4/2PBP3/PP3PPP/RNBQK1NR b KQkq - 2 4",
+  "san": "e6",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…e6 is the engine's own choice here, and the game stays about level.",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#19",
+  "round": "r2",
+  "idea": "He enjoys the move e6 here.",
+  "fen": "rn1qkb1r/ppp1pppp/5n2/3p1b2/3P4/2PBP3/PP3PPP/RNBQK1NR b KQkq - 2 4",
+  "san": "e6",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…e6 is the engine's own choice here, and the game stays about level.",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#26",
+  "round": "r2",
+  "idea": "After a knight move to e4, the queen check on b5 is again the danger he names.",
+  "fen": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2PQP3/PP3PPP/RNB1K1NR b KQkq - 1 6",
+  "san": "b5",
+  "student": "b",
+  "computer": "whyNotMove",
+  "claim": "…g6 runs into Qb5+, a check that also hits your pawn on b7",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#32",
+  "round": "r2",
+  "idea": "He much prefers bishop to d6 over the alternatives.",
+  "fen": "rn2kb1r/pppq1ppp/5n2/3p1p2/3P4/2PQPN2/PP3PPP/RNB1K2R b KQkq - 3 7",
+  "san": "Bd6",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Bd6 is about as good as …Nc6, and the game stays about level.",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#35",
+  "round": "r2",
+  "idea": "Then the rook to e8 is the next idea, to stop a move he names and clamp the centre.",
+  "fen": "rn2k2r/pppq1ppp/3b1n2/3p1p2/3P4/2PQPN2/PP3PPP/RNB2RK1 b kq - 5 8",
+  "san": "O-O",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "A good plan for you: …Re8 puts a rook on the half-open e-file",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#46",
+  "round": "r2",
+  "idea": "He likes either Re8 or a second move he only names as 94.",
+  "fen": "rn3rk1/pppq1ppp/3b1n2/3p1p2/3P4/1PPQPN2/P4PPP/RNB2RK1 b - - 0 9",
+  "san": "Re8",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Re8 is the engine's own choice here, and the game stays about level.",
+  "video": "91lZ8sfu-XU"
+ },
+ {
+  "id": "91lZ8sfu-XU#47",
+  "round": "r2",
+  "idea": "Re8 is the most flexible move here.",
+  "fen": "rn3rk1/pppq1ppp/3b1n2/3p1p2/3P4/1PPQPN2/P4PPP/RNB2RK1 b - - 0 9",
+  "san": "Re8",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Re8 is the engine's own choice here, and the game stays about level.",
+  "video": "91lZ8sfu-XU"
  }
 ]
