@@ -43,3 +43,14 @@ True: 21. Each line holds at depth 18. Examples:
 - The rest: the knight-for-nothing lines on Nd2NeAbF3k8#53 and #51, OMpuTbOzyoc#25 and #32, and 0ipLPOAN_m8#130, which end +338 to +660 for the gainer, plus 0ipLPOAN_m8#151, -FRuDd_oXz4#36 and #41, and 475QvJRimkI#73.
 
 "Win back" claims (about 28) were not engine-checked.
+
+## "Win back" claims (Stockfish depth 18 at the end of each stated line, 22 distinct lines)
+False: 3.
+- 0ipLPOAN_m8#130, two lines: "…Bg4 b4 …Nxd5 cxd5 …Bxa1" and "…Bd7 b4 …Nxd5 Qxd5 …Bxa1", each said as "you win back their rook on a1".
+  - Problem: bxa5 takes the knight on a5 at once (−231 / −165 for the gainer).
+  - Rule now in tryLines: a win back that the other side's capture takes away at once (nets more than the gain, a minor's worth or more) is not said.
+  - Not checked: no test reproduces the exact back case, and the walk was not re-run. The test that was added is the plain-win form of this board (…Bg4 … …Bxa1 with no win back); it passes on the old code too, because the straight-back rule already drops that form.
+- 0ipLPOAN_m8#151, "…e5 dxe6, they win back your pawn on e6".
+  - Problem: the pawn taken en passant stood on e5, not e6.
+  - Fix: en passant now names the captured pawn's square (in both wins and safe-grab). The en passant test fails on the old code.
+True: the other 19. Each is a trade that levels, and the engine at the end of the line agrees (e.g. Bxc6 …dxc6; the queen trades on KwbAHRLJ1RY#20 and D7sbbap9lIc#2).
