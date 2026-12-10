@@ -1,1 +1,1 @@
-01:06 CT re-probing on the jobs' before-boards (fire fens were after-boards); r4 read. fixed 0 / checked 6 / left 48
+01:24 CT causes fixed: opening kin, won-ending conversion, break target, their idle pieces/king away. triage probe running r4..r7 (no-game walks). fixed ~6 / checked 13 / left 35
