@@ -18,6 +18,8 @@ for (const r of rows) {
   const boards = [{ fen: r.fen, san: r.san }, ...(r.readFen ? [{ fen: r.readFen, san: r.san }, ...gameMovesAround(vid, r.readFen)] : [])];
   const c = norm(r.claim);
   const hit = (f: ThoughtFact): boolean => f.computer === r.computer && norm(f.text).includes(c);
+  // Said or held by any computer: one idea can have two producers.
+  const hitAny = (f: ThoughtFact): boolean => norm(f.text).includes(c);
   let best: { fired: string[]; kept: string[]; hs: Array<{ why: string; text: string }>; own?: ThoughtFact; spoken: ThoughtFact[]; board: { fen: string; san: string } } | null = null;
   const score = (b: NonNullable<typeof best>): number => (b.kept.length ? 3 : b.hs.length ? 2 : b.fired.length ? 1 : 0);
   for (const b of boards) {
@@ -25,7 +27,7 @@ for (const r of rows) {
     const held = { live: [] as Array<{ fact: ThoughtFact; why: string }>, review: [] as Array<{ fact: ThoughtFact; why: string }> };
     let fs: ThoughtFact[] = [];
     try { fs = factsOn(b.fen, b.san, r.student ?? 'w', { video: vid, spoken, held, history: r.history ?? null }); } catch { continue; }
-    const cand = { fired: [...new Set((fs as ThoughtFact[]).filter(hit).map((f) => f.text))], kept: [...new Set(spoken.review.filter(hit).map((f) => f.text))], hs: held.review.filter((h) => hit(h.fact)).map((h) => ({ why: h.why, text: h.fact.text })), own: (fs as ThoughtFact[]).find(hit), spoken: spoken.review, board: b };
+    const cand = { fired: [...new Set((fs as ThoughtFact[]).filter(hit).map((f) => f.text))], kept: [...new Set(spoken.review.filter(hitAny).map((f) => f.text))], hs: held.review.filter((h) => hitAny(h.fact)).map((h) => ({ why: h.why, text: h.fact.text })), own: (fs as ThoughtFact[]).find(hit), spoken: spoken.review, board: b };
     if (!best || score(cand) > score(best)) best = cand;
     if (score(best) === 3) break;
   }
