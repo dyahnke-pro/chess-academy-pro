@@ -1,1 +1,1 @@
-02:49 CT partA: waiting on 2Mys#61 walk (FACTS)
+03:00 CT partA: 2Mys#61 Bg5 pin computed, not reaching the Review walk (no held row); engine line has …Qxd7 not …Rd8, so no pile-on there. r2 FACTS recheck running
