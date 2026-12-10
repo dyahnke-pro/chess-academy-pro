@@ -1,8 +1,8 @@
-worker6 fires status — 2026-12-10T00:55:49Z — head 74d6286b
-r1: running since 2026-12-10T00:11:40Z; 256 tests done, fired 122
-r2: not started
-r3: not started
+worker6 fires status — 2026-12-10T01:15:54Z — head ae068880
+r1: done, exit 1 — test failures (Tests 89 failed | 182 passed (271)); fired 135
+r2: running since 2026-12-10T01:01:49Z; 65 tests done, fired 47
+r3: running since 2026-12-10T01:09:52Z; 128 tests done, fired 29
 r4: not started
 r5: not started
-r6: running since 2026-12-10T00:11:40Z; 276 tests done, fired 130
-r7: running since 2026-12-10T00:11:40Z; 237 tests done, fired 65
+r6: done, exit 1 — test failures (Tests 16 failed | 298 passed (314)); fired 166
+r7: running since 2026-12-10T00:11:40Z; 290 tests done, fired 117
