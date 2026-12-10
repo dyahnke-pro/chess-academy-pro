@@ -2266,5 +2266,104 @@
   "computer": "tryLines",
   "claim": "d4 is the engine's own choice here, and the game stays about level.",
   "video": "KwbAHRLJ1RY"
+ },
+ {
+  "id": "KwbAHRLJ1RY#86",
+  "round": "r6",
+  "idea": "Qb3 is a very powerful move.",
+  "fen": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/2P2N1P/PP3PP1/R1BQ1RK1 w - - 2 12",
+  "san": "Qb3",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "Qb3 is the engine's own choice here, and they stay a little better.",
+  "video": "KwbAHRLJ1RY"
+ },
+ {
+  "id": "KwbAHRLJ1RY#99",
+  "round": "r6",
+  "idea": "Ng5 threatens to take the bishop on f7.",
+  "fen": "r2q1rk1/1pp1nbpp/p1pb4/4p3/2N1P3/1QP2N1P/PP3PP1/R1B2RK1 w - - 4 13",
+  "san": "Ng5",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "Ng5 hits your bishop on f7 and your pawn on h7.",
+  "video": "KwbAHRLJ1RY"
+ },
+ {
+  "id": "KwbAHRLJ1RY#101",
+  "round": "r6",
+  "idea": "He thinks b5 attacks a knight and forces White to take the bishop on f7.",
+  "fen": "r2q1rk1/1pp1nbpp/p1pb4/4p1N1/2N1P3/1QP4P/PP3PP1/R1B2RK1 b - - 5 13",
+  "san": "b5",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…b5 hits their knight on c4.",
+  "video": "KwbAHRLJ1RY"
+ },
+ {
+  "id": "KwbAHRLJ1RY#118",
+  "round": "r6",
+  "idea": "Qc7 is the move he would play here.",
+  "fen": "r2q2k1/4nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 b - - 1 16",
+  "san": "Qc7",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Qc7 is about as good as …Ng6, and they stay a little better.",
+  "video": "KwbAHRLJ1RY"
+ },
+ {
+  "id": "KwbAHRLJ1RY#123",
+  "round": "r6",
+  "idea": "a4 opens the a-file, because Black's rook has left that file.",
+  "fen": "3r2k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1BR2K1 w - - 4 18",
+  "san": "a4",
+  "student": "b",
+  "computer": "pawnBreak",
+  "claim": "If you take, it half-opens the a-file for their rook already on it.",
+  "video": "KwbAHRLJ1RY"
+ },
+ {
+  "id": "KwbAHRLJ1RY#135",
+  "round": "r6",
+  "idea": "Ba3 or a4 would be particularly annoying in this endgame.",
+  "fen": "6k1/3rnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 w - - 0 20",
+  "san": "Ba3",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "If Ba3, it hits your pawn on d6",
+  "video": "KwbAHRLJ1RY"
+ },
+ {
+  "id": "KwbAHRLJ1RY#137",
+  "round": "r6",
+  "idea": "a4 prepares to take on b5, which gives White's rook a wide open a-file.",
+  "fen": "6k1/3rnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 w - - 0 20",
+  "san": "a4",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "a4 hits your pawn on b5: a pawn break against the chain.",
+  "video": "KwbAHRLJ1RY"
+ },
+ {
+  "id": "KwbAHRLJ1RY#138",
+  "round": "r6",
+  "idea": "The rook could then move to a6 or a8 and press Black's pawns.",
+  "fen": "6k1/3rnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 w - - 0 20",
+  "san": "a4",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "After a4 …Rf8 axb5 …axb5 Ra6",
+  "video": "KwbAHRLJ1RY"
+ },
+ {
+  "id": "KwbAHRLJ1RY#149",
+  "round": "r6",
+  "idea": "Black wants a healthy waiting move and then the king to e6.",
+  "fen": "3r2k1/3rn1pp/p1pp4/1p2p3/P3P3/BPP4P/5PP1/R2R2K1 w - - 3 22",
+  "san": "c4",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Kf7 and …Ke6 bring your king toward the centre.",
+  "video": "KwbAHRLJ1RY"
  }
 ]
