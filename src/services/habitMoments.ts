@@ -114,7 +114,8 @@ export type HabitMoment =
   | { kind: 'convert-pawns'; seat: 'student'; lead: number; pawn: string; played: boolean; rooks: number }
   | { kind: 'push-drawback'; mine: boolean; holes: string[]; eyed: Array<{ hole: string; by: Unit }>; king: string }
   | { kind: 'tempo-not-best'; who: 'mover' | 'reply'; mine: boolean; tempo: string; how: 'check' | 'kick'; target: Unit | null; best: string; gapCp: number }
-  | { kind: 'check-answer'; checkedMine: boolean; given: boolean; king: string; hold: string[]; bad: { san: string; gapCp: number; how: CheckAnswer } | null; played: string | null; blocks: string[] }
+  /** `onGuard`: a block onto a square the checker's side attacks, held there by a guard of its own side (358s #321, Rf3 under the king on g3). */
+  | { kind: 'check-answer'; checkedMine: boolean; given: boolean; king: string; hold: string[]; bad: { san: string; gapCp: number; how: CheckAnswer } | null; played: string | null; blocks: string[]; onGuard?: { san: string; square: string; guard: string; guardOn: string } }
   | { kind: 'blocks-own-piece'; mine: boolean; piece: PieceSymbol; shut: string; by: string }
   | { kind: 'careful-reply'; replierMine: boolean; target: Unit; hold: string[]; bad: string; gapCp: number; run?: { gapCp: number; exact: boolean } | null }
   | { kind: 'castle-pick'; pickerMine: boolean; king: string; best: string; wing: 'kingside' | 'queenside'; theirs: 'kingside' | 'queenside' | null }
@@ -1627,7 +1628,20 @@ function roundFour(x: R4): HabitMoment[] {
       // losing block): name the threat and ask about the square in between,
       // whenever a block exists; and, where the read shows a block that
       // loses, weigh every answer. The second never crowds out the first.
-      if (blocks.length > 0) out.push({ kind: 'check-answer', checkedMine: them === i.student, given: true, king, hold: [], bad: null, played: null, blocks });
+      // A block onto an attacked square that its own side guards: the
+      // square looks unsafe, and the guard makes it a block that holds.
+      const onGuard = ((): { san: string; square: string; guard: string; guardOn: string } | undefined => {
+        for (const m of after.moves({ verbose: true })) {
+          if (m.piece === 'k' || m.captured || !between(mv.to, king).includes(m.to)) continue;
+          const b2 = new Chess(after.fen()); b2.move(m.san);
+          if (b2.attackers(m.to as Square, mover).length === 0) continue;
+          const g = b2.attackers(m.to as Square, them)[0];
+          const gp = g ? b2.get(g) : null;
+          if (gp) return { san: m.san, square: m.to, guard: gp.type, guardOn: g };
+        }
+        return undefined;
+      })();
+      if (blocks.length > 0) out.push({ kind: 'check-answer', checkedMine: them === i.student, given: true, king, hold: [], bad: null, played: null, blocks, ...(onGuard ? { onGuard } : {}) });
       if (i.after.length >= 2) {
         const w = weigh(fenAfter, i.after, them);
         if (w && w.bad) out.push({ kind: 'check-answer', checkedMine: them === i.student, given: true, king, hold: w.hold, bad: w.bad, played: null, blocks });

@@ -303,8 +303,8 @@
   "san": "Qg3",
   "student": "w",
   "computer": "moveIntent",
-  "claim": "Your Qg3 stops …exd4, which would hit your pawn on c3.",
-  "note": "said (spokenOn) on its own board"
+  "claim": "Your Qg3 stops …exd4: then Nxd6+ wins the bishop on d6.",
+  "note": "said (spokenOn) on its own board; partA: stopReason names the refutation (engine d18 +6.2 after …exd4, Nxd6+)"
  },
  {
   "video": "475QvJRimkI",

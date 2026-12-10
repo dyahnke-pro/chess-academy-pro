@@ -3354,8 +3354,10 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
     case 'tempo': {
       return `hits ${t[0]} with tempo: the ${STRIKE_PIECE[s.targets[0].piece]} has to move (${markedSans(s.seat === 'w' ? 'x b' : 'x w', [s.sans[1] ?? ''])[0]}), and ${s.seat === student ? 'you gain' : 'they gain'} a move`;
     }
-    case 'self-pin':
-      return `walks into a pin: ${unitWords(s.striker, student)} pins ${t[0]} to ${s.behind ? unitWords(s.behind, student) : 'what stands behind it'}`;
+    case 'self-pin': {
+      const pile = s.pileOn ? `, and ${s.seat === 'b' ? '…' : ''}${s.pileOn} piles on the pinned ${STRIKE_PIECE[s.targets[0].piece]}` : '';
+      return `walks into a pin: ${unitWords(s.striker, student)} pins ${t[0]} to ${s.behind ? unitWords(s.behind, student) : 'what stands behind it'}${pile}`;
+    }
     case 'two-for-rook':
       return `gives up the rook, and the trades that follow win ${andList(s.targets.map((u) => `the ${STRIKE_PIECE[u.piece]}`))} for it: two pieces for a rook`;
     case 'trapped':
@@ -4232,10 +4234,11 @@ export function renderKingSafe(d: { mine: boolean; king: string; door: string; d
 }
 
 /** The capture the move threatens, and what the engine says it leads to. */
-export function renderDecisiveThreat(d: { mine: boolean; threat: string; target: string; captured: string; mateIn: number | null; edgePawns: number }, subject: string): string {
+export function renderDecisiveThreat(d: { mine: boolean; threat: string; target: string; captured: string; mateIn: number | null; edgePawns: number; desperado?: { piece: string; recapture: string } }, subject: string): string {
   const what = `winning the ${SQ_PIECE[d.captured]} on ${d.target}`;
   const result = d.mateIn !== null ? `ends in mate in ${countWord(d.mateIn)}` : `leaves ${d.mine ? 'you' : 'them'} over ${pawnsWord(d.edgePawns)} up`;
-  return `${subject} threatens ${d.threat}, and ${what} is not just material: the engine's line after it ${result}.`;
+  const desp = d.desperado ? ` It is a desperado: the ${SQ_PIECE[d.desperado.piece]} was attacked anyway, so it takes something first, and if ${d.mine ? 'they' : 'you'} take it back with ${d.desperado.recapture}, ${d.threat} still comes.` : '';
+  return `${subject} threatens ${d.threat}, and ${what} is not just material: the engine's line after it ${result}.${desp}`;
 }
 
 /** Several units hit the other side's pawns on one wing. */
@@ -4709,7 +4712,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'check-answer': {
       const k = m.checkedMine ? 'your' : 'their';
       if (!m.bad) {
-        return `${san} is check: name the threat first — the check on ${k} king on ${m.king}. Then ask whether ${m.checkedMine ? 'you' : 'they'} can cover the square in between: ${andList(m.blocks)} ${m.blocks.length === 1 ? 'blocks' : 'block'} it.`;
+        const g = m.onGuard ? ` ${m.onGuard.san} goes to an attacked square, and that is fine: ${k} ${PIECE_WORD[m.onGuard.guard] ?? "piece"} on ${m.onGuard.guardOn} guards it there.` : '';
+        return `${san} is check: name the threat first — the check on ${k} king on ${m.king}. Then ask whether ${m.checkedMine ? 'you' : 'they'} can cover the square in between: ${andList(m.blocks)} ${m.blocks.length === 1 ? 'blocks' : 'block'} it.${g}`;
       }
       const holds = m.hold.filter((x) => x !== m.played);
       const badWords = `blocking with ${m.bad.san} costs ${habitCpWords(m.bad.gapCp)}`;
@@ -4993,8 +4997,8 @@ export function renderComplexMoot(v: { mine: boolean; san: string; colour: 'ligh
 export function renderRookBlocked(v: { mine: boolean; rook: string; pawn: string }): string {
   const owner = v.mine ? 'your' : 'their';
   return rotateStem([
-    `The rook on ${v.rook} does little for now: ${owner} own pawn on ${v.pawn} shuts the ${v.rook[0]}-file in front of it.`,
-    `On ${v.rook} the rook looks at ${owner} own pawn on ${v.pawn}: the ${v.rook[0]}-file stays shut until that pawn moves.`,
+    `The rook on ${v.rook} does little for now: ${owner} own pawn on ${v.pawn} shuts the ${v.rook[0]}-file in front of it. It is a move for later: once that pawn moves or is traded, the rook already stands on the opened file.`,
+    `On ${v.rook} the rook looks at ${owner} own pawn on ${v.pawn}: the ${v.rook[0]}-file stays shut until that pawn moves, and then the rook is already in place on it.`,
   ], stemKeyOf(`${v.rook}|${v.pawn}`));
 }
 
@@ -5667,8 +5671,8 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
     case 'far-ahead-give-back': {
       const pawns = l.pawnsAttacked.length ? ` ${Poss(l.leader)} ${l.pawnsAttacked.length === 1 ? 'pawn' : 'pawns'} on ${andList([...l.pawnsAttacked])} can go if that buys something important.` : '';
       return rotateStem([
-        `${subjAre(l.leader)} ${l.lead} up, so a pawn given back is fine: winning material back is ${l.leader === student ? 'their' : 'your'} goal, not ${l.leader === student ? 'yours' : 'theirs'}.${pawns}`,
-        `This far ahead (${l.lead}), there is no need to hold every pawn: a pawn given back is fine when it buys activity or safety.${pawns}`,
+        `${subjAre(l.leader)} ${l.lead} up, so a pawn given back is fine: winning material back is ${l.leader === student ? 'their' : 'your'} goal, not ${l.leader === student ? 'yours' : 'theirs'}. ${Poss(l.leader)} moves go into the win itself, not into guarding every pawn.${pawns}`,
+        `This far ahead (${l.lead}), there is no need to hold every pawn: winning material back is ${l.leader === student ? 'their' : 'your'} goal, not ${l.leader === student ? 'yours' : 'theirs'}. A pawn given back is fine when it buys activity or safety, and ${poss(l.leader)} moves go into the win itself.${pawns}`,
       ], k) + (l.extraPiece
         // gaps-r7 (OMpu #269/#287/#288): the extra piece itself is a bargaining chip.
         ? rotateStem([
@@ -5729,9 +5733,10 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const behind = `the ${PIECE_WORD[l.behind.piece]} on ${l.behind.square}`;
       const how = l.how === 'castle' ? 'castling breaks it' : l.how === 'step-off' ? `${behind} can step off the line` : `a piece can come in between${l.via ? ` on ${l.via}` : ''}`;
       const verb = l.threat ? 'could pin' : 'pins';
+      const duty = l.duty?.length ? ` The ${PIECE_WORD[l.pinned.piece]} guards ${andList([...l.duty])}, which ${poss(l.pinnerSide)} pieces attack, so the pin ${l.threat ? 'would add' : 'adds'} pressure on ${andList([...l.duty])}.` : '';
       return rotateStem([
-        `${pinner[0].toUpperCase()}${pinner.slice(1)} ${verb} ${pinned} to ${behind}, but ${how}, and the pin costs only a tempo: pins are often less than they look.`,
-        `A pin can often be broken: ${pinner} ${verb} ${pinned} to ${behind}, yet ${how} for the price of one tempo.`,
+        `${pinner[0].toUpperCase()}${pinner.slice(1)} ${verb} ${pinned} to ${behind}, but ${how}, and the pin costs only a tempo: pins are often less than they look.${duty}`,
+        `A pin can often be broken: ${pinner} ${verb} ${pinned} to ${behind}, yet ${how} for the price of one tempo.${duty}`,
       ], k);
     }
     case 'king-walk': {
@@ -5999,9 +6004,10 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
     }
     case 'king-blockade': {
       const foe = l.owner === 'w' ? 'b' : 'w';
+      const driven = l.drivenBy ? ` ${l.drivenBy} checks it, and every answer is a king move: the check drives it off ${l.king}, out of the pawn's way.` : '';
       return rotateStem([
-        `${Poss(l.owner)} king on ${l.king} blockades ${poss(foe)} passed pawn on ${l.pawn}, and the king is the worst blockader: tied to that square, it stands open to checks.`,
-        `The king is the worst blockader: ${poss(l.owner)} king on ${l.king} has to sit in front of the passed pawn on ${l.pawn}, where checks find it.`,
+        `${Poss(l.owner)} king on ${l.king} blockades ${poss(foe)} passed pawn on ${l.pawn}, and the king is the worst blockader: tied to that square, it stands open to checks.${driven}`,
+        `The king is the worst blockader: ${poss(l.owner)} king on ${l.king} has to sit in front of the passed pawn on ${l.pawn}, where checks find it.${driven}`,
       ], k);
     }
     case 'weak-king-tactics': {
@@ -6204,9 +6210,10 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       // OMpu #105/#120: first find where the danger comes from.
       const foe = l.owner === 'w' ? 'b' : 'w';
       const who = named(foe, l.attackers);
+      const lift = l.lift ? ` The rook lift is done: the rook swung along the third rank from ${l.lift.from} to ${l.lift.to}, into the attack.` : '';
       return rotateStem([
-        `Before choosing a move, find where the danger comes from: ${who} ${l.attackers.length === 2 ? 'both' : 'all'} bear on the squares around ${poss(l.owner)} king on ${l.king}.`,
-        `First work out where the danger comes from around ${poss(l.owner)} king on ${l.king}: ${who}. Only then pick the move.`,
+        `Before choosing a move, find where the danger comes from: ${who} ${l.attackers.length === 2 ? 'both' : 'all'} bear on the squares around ${poss(l.owner)} king on ${l.king}.${lift}`,
+        `First work out where the danger comes from around ${poss(l.owner)} king on ${l.king}: ${who}. Only then pick the move.${lift}`,
       ], k);
     }
     case 'square-behind-push': {

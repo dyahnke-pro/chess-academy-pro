@@ -28,7 +28,7 @@ import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { legalLineProof, type Proof } from './proof';
 import { exchangeEnd } from './material';
 import { isChainBase } from './chainBase';
-import { andList } from '../utils/andList';
+import { andList, orList } from '../utils/andList';
 import { openSentence } from '../utils/openSentence';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 
@@ -230,10 +230,27 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
       }
     }
   }
+  // A CHOICE OF RECAPTURE THAT OPENS A FILE EITHER WAY (0ipL #161, …b5
+  // against c4: "the point is to open the queenside" — cxb5 met by …axb5
+  // half-opens the a-file, by …Bxb5 the b-file). Above, a file is named only
+  // when every way of taking back opens it; here each way opens its own, so
+  // the files are said with the take-back that opens each.
+  const eachWay: string[] = [];
+  if (opens.length === 0 && line.length === 2 && choice) {
+    const backs = first.moves({ verbose: true }).filter((m) => m.to === mv.to);
+    const rooksNow = rooksOf(first, me);
+    for (const b of backs) {
+      const nb = new Chess(first.fen()); nb.move(b.san);
+      const fs = [...'abcdefgh'].filter((f) => pawnsOnFile(standing, f, me) > 0 && pawnsOnFile(nb, f, me) === 0);
+      if (!fs.length || !rooksNow.length) { eachWay.length = 0; break; }
+      eachWay.push(`the ${fs[0]}-file after ${me === 'b' ? '…' : ''}${b.san}`);
+    }
+    if (backs.length < 2) eachWay.length = 0;
+  }
   // The centre names the target; on its own it is no reason (measured: a
   // centre strike that opens nothing fires 83 times where he names no break
   // for 3 where he does).
-  if (opens.length === 0 && !base) return null;
+  if (opens.length === 0 && !base && !eachWay.length) return null;
   const lead = whose === 'your' && !namesStudentMove ? 'your move' : `${me === 'b' ? '…' : ''}${mv.san}`;
   const theirs = whose === 'your' ? 'their' : 'your';
   const target = `${theirs} pawn on ${struck}${base ? ', the base of the pawn chain' : centre ? ' in the centre' : ''}`;
@@ -300,8 +317,10 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
     const why = bad ? ` ${dot}${bad.m.san} would leave ${owner} pawn on ${bad.loose[0]} with no pawn guarding it.` : '';
     return ` ${rotateStem([`If ${me === 'b' ? '…' : ''}${x.san}, ${back} with the ${pawnWord}.${why}`, `Should ${takes === 'they take' ? 'you' : 'they'} take on ${struck}, ${owner === 'your' ? 'you' : 'they'} take back with the ${pawnWord}.${why}`], stemKeyOf(`${fenBefore}|answer`))}`;
   })();
+  const wing = struck < 'e' ? 'queenside' : 'kingside';
+  const either = eachWay.length ? ` If ${whose === 'your' ? 'they take' : 'you take'}, a file opens on the ${wing} for ${whose} rooks whichever way ${whose === 'your' ? 'you take' : 'they take'} back: ${orList(eachWay)}. The pieces join the attack, not just the pawns.` : '';
   const text = `${line.length === 2
-    ? `${strike}${what ? ` If ${whose === 'your' ? 'they take' : 'you take'}, it ${what}.` : ''}`
+    ? `${strike}${what ? ` If ${whose === 'your' ? 'they take' : 'you take'}, it ${what}.` : either}`
     : mv.captured === 'p'
       ? `${lead} is a pawn break${took}${what ? `, and it ${what}` : ''}.`
       : `${strike}${what ? ` It also ${what}.` : ''}`}${cover}${answer}`;

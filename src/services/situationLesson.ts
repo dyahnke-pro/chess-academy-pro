@@ -58,7 +58,8 @@ export type SituationLesson =
   /** Loose pieces (no defender) that are attacked. */
   | { id: 'loose-pieces'; loose: Array<PieceAt & { color: Color }>; weakKing: { owner: Color; king: Square } | null }
   /** A pin (on the board, or one move away) that the pinned side can break for a tempo. */
-  | { id: 'pin-breakable'; pinnerSide: Color; pinner: PieceAt; pinned: PieceAt; behind: PieceAt; how: 'castle' | 'step-off' | 'block'; threat: boolean; via: Square | null; atFen?: string }
+  /** `duty`: the pinned piece's own units it guards that the pinner's side attacks — the pressure the pin adds there. */
+  | { id: 'pin-breakable'; pinnerSide: Color; pinner: PieceAt; pinned: PieceAt; behind: PieceAt; how: 'castle' | 'step-off' | 'block'; threat: boolean; via: Square | null; duty?: Square[]; atFen?: string }
   /** The king, with castling rights, in check on a line or walking: a king move gives castling up. */
   | { id: 'king-walk'; owner: Color; king: Square; to: Square | null; line: 'file' | 'rank' | 'diagonal' | null; lineName: string | null; blocks: Square[]; checker: PieceAt | null }
   /** The bishop pair against fewer bishops, with the centre files open. */
@@ -94,7 +95,8 @@ export type SituationLesson =
   /** Pieces still on their starting squares: the opening's plan (finish development), a lead in development, a whole wing at home with a centre file open, or an idle piece in an ending. */
   | { id: 'idle-pieces'; owner: Color; stage: 'opening' | 'middlegame' | 'endgame'; idle: PieceAt[]; theirIdle: number; wing: 'queenside' | 'kingside' | null; openFile: string | null }
   /** A king standing on the square in front of an enemy passed pawn, with heavy pieces still on: the worst blockader. */
-  | { id: 'king-blockade'; owner: Color; king: Square; pawn: Square }
+  /** `drivenBy`: the move just played checks that king and every answer is a king move, so it leaves the blockade (25w0 #155, Qxg7+). */
+  | { id: 'king-blockade'; owner: Color; king: Square; pawn: Square; drivenBy?: string }
   /** The side to move faces a king stripped of its pawn cover and has captures: tactics first, captures first. */
   | { id: 'weak-king-tactics'; owner: Color; king: Square; shield: Square[]; captures: string[] }
   /** A pawn pushed in front of the mover's castled king with at most one enemy piece bearing on the king's squares. */
@@ -189,7 +191,8 @@ export type SituationLesson =
   | { id: 'bishop-stares'; event: 'begins'; owner: Color; pawn: Square; bishop: Square; king: Square }
   /** Three or more enemy pieces, the queen among them, bear on a king's squares: find where the danger comes from
    *  first (OMpu #105/#120). */
-  | { id: 'danger-sources'; event: 'begins' | 'stands'; owner: Color; king: Square; attackers: PieceAt[] }
+  /** `lift`: the move just played is a rook swinging along its own third rank into the attackers (25w0 #110, Rf3–g3). */
+  | { id: 'danger-sources'; event: 'begins' | 'stands'; owner: Color; king: Square; attackers: PieceAt[]; lift?: { from: Square; to: Square } }
   /** Queens on: a d-pawn on its third rank behind an own e-pawn on its fourth goes on to the fourth (kept), or,
    *  by move 8, stands there with that push legal (stands): a d3 setup does not rule out d4 (QVw8 #238/#249/#250). */
   | { id: 'd3-then-d4'; event: 'kept' | 'stands'; owner: Color; from: Square; to: Square; ePawn: Square }
@@ -529,7 +532,11 @@ function pinLesson(c: Chess): SituationLesson | null {
     if (!br) return null;
     // A pin one move away is a claim about the board that move makes: the
     // lesson carries it, so the voice reads "could pin" where the pin stands.
-    return { id: 'pin-breakable', pinnerSide: side, pinner: { square: sq[0], piece: a.type }, pinned: { square: sq[1], piece: b.type }, behind: { square: sq[2], piece: k.type }, how: br.how, threat, via: br.via, ...(threat ? { atFen: on.fen() } : {}) };
+    // What the pinned piece guards that the pinner's side attacks: the pin
+    // ties it, so those units lose a guard that cannot move without the
+    // piece behind (26ZX #4: …Bg4 pins Nf3, which guards d4 against …Nc6).
+    const duty = pieces(on, b.color).filter((u) => u.piece !== 'k' && u.square !== sq[2] && on.attackers(u.square, b.color).includes(sq[1]) && on.attackers(u.square, side).length > 0).map((u) => u.square);
+    return { id: 'pin-breakable', pinnerSide: side, pinner: { square: sq[0], piece: a.type }, pinned: { square: sq[1], piece: b.type }, behind: { square: sq[2], piece: k.type }, how: br.how, threat, via: br.via, ...(duty.length ? { duty } : {}), ...(threat ? { atFen: on.fen() } : {}) };
   };
   for (const p of PINS(fen)) { const l = make(p.side, p.sq, false, c); if (l) return l; }
   // one move away: a quiet slider move of the side to move that makes a new pin
@@ -937,7 +944,7 @@ function idlePiecesLessons(fenBefore: string, c: Chess): SituationLesson[] {
   return out;
 }
 
-function kingBlockadeLesson(c: Chess): SituationLesson | null {
+function kingBlockadeLesson(c: Chess, san = ''): SituationLesson | null {
   const fen = c.fen();
   for (const owner of ['w', 'b'] as const) {
     const foe = other(owner);
@@ -949,7 +956,10 @@ function kingBlockadeLesson(c: Chess): SituationLesson | null {
     if (!pawnSq) continue;
     const p = c.get(pawnSq);
     if (!p || p.type !== 'p' || p.color !== foe || !isPassedPawnAt(fen, pawnSq, foe)) continue;
-    return { id: 'king-blockade', owner, king: k.square, pawn: pawnSq };
+    // The move just played checks the blockader and every answer is a king
+    // move: the check drives it off the square in front of the pawn.
+    const driven = san && c.turn() === owner && c.inCheck() && c.moves({ verbose: true }).every((m) => m.piece === 'k');
+    return { id: 'king-blockade', owner, king: k.square, pawn: pawnSq, ...(driven ? { drivenBy: san } : {}) };
   }
   return null;
 }
@@ -1622,8 +1632,10 @@ function kingAttackers(c: Chess, owner: Color): PieceAt[] {
 /** A king with at most one pawn on the six squares in front, and two or more
  *  enemy pieces, the queen among them, bearing on its squares: new with this
  *  move (begins), or standing when that king's side just moved (stands). */
-function dangerSourcesLesson(fenBefore: string, c: Chess): SituationLesson | null {
+function dangerSourcesLesson(fenBefore: string, c: Chess, san = ''): SituationLesson | null {
   const before = new Chess(fenBefore);
+  let mv: ReturnType<Chess['move']> | null = null;
+  try { mv = san ? new Chess(fenBefore).move(san) : null; } catch { mv = null; }
   for (const owner of [c.turn(), other(c.turn())] as Color[]) {
     const shield = kingShield(c, owner);
     if (!shield || shield.pawns > 1) continue;
@@ -1633,7 +1645,11 @@ function dangerSourcesLesson(fenBefore: string, c: Chess): SituationLesson | nul
     const wasOn = was.length >= 2 && was.some((p) => p.piece === 'q');
     // Standing danger is said to the side that just had to choose under it.
     if (wasOn && owner !== before.turn()) continue;
-    return { id: 'danger-sources', event: wasOn ? 'stands' : 'begins', owner, king: shield.king, attackers: att.sort((a, b) => MATERIAL_VALUE[b.piece] - MATERIAL_VALUE[a.piece]) };
+    // A ROOK LIFT: the attacking side's rook moved along its own third rank
+    // and now stands among the attackers.
+    const third = owner === 'w' ? '6' : '3';
+    const lift = mv && mv.piece === 'r' && mv.color !== owner && mv.from[1] === third && mv.to[1] === third && att.some((p) => p.square === mv.to) ? { from: mv.from as Square, to: mv.to as Square } : null;
+    return { id: 'danger-sources', event: wasOn ? 'stands' : 'begins', owner, king: shield.king, attackers: att.sort((a, b) => MATERIAL_VALUE[b.piece] - MATERIAL_VALUE[a.piece]), ...(lift ? { lift } : {}) };
   }
   return null;
 }
@@ -2412,7 +2428,7 @@ export function situationLessons(fenBefore: string, san: string, history: readon
   add(guard(() => recaptureLesson(fenBefore, san, c)));
   add(guard(() => backwardBlockadeLesson(fenBefore, san, c)));
   out.push(...(guard(() => idlePiecesLessons(fenBefore, c)) ?? []));
-  add(guard(() => kingBlockadeLesson(c)));
+  add(guard(() => kingBlockadeLesson(c, san)));
   add(guard(() => weakKingTacticsLesson(c)));
   add(guard(() => kingPawnPushLesson(fenBefore, san, c)));
   out.push(...(guard(() => kingCentreOpenFileLessons(c)) ?? []));
@@ -2443,7 +2459,7 @@ export function situationLessons(fenBefore: string, san: string, history: readon
   add(guard(() => flankPawnsEarlyLesson(fenBefore, san, c)));
   add(guard(() => openFileAtKingLesson(c)));
   add(guard(() => bishopStaresLesson(fenBefore, san, c)));
-  add(guard(() => dangerSourcesLesson(fenBefore, c)));
+  add(guard(() => dangerSourcesLesson(fenBefore, c, san)));
   add(guard(() => d3ThenD4Lesson(fenBefore, san, c)));
   add(guard(() => ocbAttackLesson(fenBefore, c)));
   out.push(...(guard(() => isolaniAvoidLessons(fenBefore, san, c)) ?? []));

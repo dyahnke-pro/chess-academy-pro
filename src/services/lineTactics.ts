@@ -72,6 +72,9 @@ export interface Strike {
   /** A mate in two that starts with a check: every king reply and the mate
    *  that follows it ("…Kg7 Qh7#", "…Ke7 Qh7#"). */
   routes?: ReadonlyArray<{ reply: string; mate: string }>;
+  /** A move into a pin: the pinner's side's next move in the line, which
+   *  adds an attacker on the pinned piece (2Mys #61: …Bg5+ Rd2, then …Rd8). */
+  pileOn?: string;
 }
 
 const MAX_PLIES = 10;
@@ -366,8 +369,15 @@ export function strikesInLine(fen: string, uci: readonly string[], mate: number 
       const pin = pinsHeldBy(after, other(seat)).find((p) => p.pinned.square === m.to);
       const was = pinsHeldBy(before, other(seat)).some((p) => p.pinned.square === m.from);
       if (pin && !was) {
-        out.push({ seat: other(seat), at: i, check: false, mateIn: null, blocks: [], motif: 'self-pin', sans: sansOf(w, i), path: pathOf(w, i),
-          striker: pin.pinner, targets: [pin.pinned], behind: pin.behind, uncovered: null, wins: null });
+        // …and the pinner's side piles on next: its next move in the line
+        // attacks the pinned piece from a square it did not attack it from.
+        const nx = w.moves[i + 1];
+        const nb = w.boards[i + 2];
+        const pile = nx && nb && nx.color === other(seat) && !nx.captured && nx.to !== pin.pinned.square
+          && nb.attackers(pin.pinned.square, other(seat)).includes(nx.to as Square)
+          && !after.attackers(pin.pinned.square, other(seat)).includes(nx.from as Square);
+        out.push({ seat: other(seat), at: i, check: false, mateIn: null, blocks: [], motif: 'self-pin', sans: sansOf(w, pile ? i + 1 : i), path: pathOf(w, pile ? i + 1 : i),
+          striker: pin.pinner, targets: [pin.pinned], behind: pin.behind, uncovered: null, wins: null, ...(pile ? { pileOn: nx.san } : {}) });
       }
     }
     // TWO PIECES FOR A ROOK: the move gives a rook for a minor piece, and
