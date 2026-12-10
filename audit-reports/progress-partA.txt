@@ -1,0 +1,1 @@
+00:53 CT partA: started; probing Review-said text on all 47 boards (r1 running). fixed 0 / checked 0 / left 47
