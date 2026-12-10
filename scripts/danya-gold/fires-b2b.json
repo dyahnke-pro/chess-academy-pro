@@ -1501,5 +1501,82 @@
   "computer": "planIdeas",
   "claim": "…Qc7, then …Qd6 adds pressure on their pawn on d4: a fair plan. The engine prefers …Qd6, a little better.",
   "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "HvrXmUORIcQ#75",
+  "round": "r5",
+  "idea": "Besides b6, b5 is an option, hitting the bishop with tempo.",
+  "fen": "r1b1r1k1/pp3pb1/3qpnp1/4N3/1nBP1P2/5Q2/PP2N1P1/R1B2RK1 b - - 6 17",
+  "san": "Rb8",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…b5 hits their bishop on c4 and opens b7 for your bishop on c8.",
+  "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "HvrXmUORIcQ#82",
+  "round": "r5",
+  "idea": "Passive b6 is not the move; b5 is.",
+  "fen": "1rb1r1k1/pp3pb1/3qpnp1/4N3/1nBP1P2/4BQ2/PP2N1P1/R4RK1 b - - 8 18",
+  "san": "b6",
+  "student": "b",
+  "computer": "whyNotMove",
+  "claim": "The engine still rates it best",
+  "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "HvrXmUORIcQ#83",
+  "round": "r5",
+  "idea": "Black goes for b5 instead.",
+  "fen": "1rb1r1k1/pp3pb1/3qpnp1/4N3/1nBP1P2/4BQ2/PP2N1P1/R4RK1 b - - 8 18",
+  "san": "b5",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…b5 hits their bishop on c4, but Bb3 steps it to b3.",
+  "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "HvrXmUORIcQ#86",
+  "round": "r5",
+  "idea": "Bb7 gets all of Black's pieces out.",
+  "fen": "1rb1r1k1/pp3pb1/3qpnp1/4N3/1nBP1P2/4BQ2/PP2N1P1/R4RK1 b - - 8 18",
+  "san": "b5",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "The plan on this board, starting with …b5 Bb3: Next comes development: …Bb7.",
+  "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "HvrXmUORIcQ#88",
+  "round": "r5",
+  "idea": "If White plays a3, the knight drops back to d5.",
+  "fen": "1r2r1k1/pb3pb1/3qpnp1/1p2N3/1n1P1P2/1B2BQ2/PP2N1P1/R4RK1 w - - 2 20",
+  "san": "a3",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "a3 kicks your knight on b4, and that helps it reach d5.",
+  "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "HvrXmUORIcQ#102",
+  "round": "r5",
+  "idea": "Next the time has come to move the knight on b4.",
+  "fen": "1r2r1k1/pb3pb1/3qp1p1/1p2N3/1n1PnP2/1B2B2Q/PP2N1P1/R4RK1 w - - 4 21",
+  "san": "Qg4",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "A good plan for them: a3 hits your knight on b4",
+  "video": "HvrXmUORIcQ"
+ },
+ {
+  "id": "HvrXmUORIcQ#126",
+  "round": "r5",
+  "idea": "Taking the knight on g6 is a mistake, because White recaptures with the queen on g6.",
+  "fen": "4r1k1/pb3pb1/4p1N1/1p1q4/3PnPQ1/4B2R/PPr1N1P1/R5K1 b - - 0 25",
+  "san": "fxg6",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "Qxg6 pins your knight on e4 to your rook on c2.",
+  "video": "HvrXmUORIcQ"
  }
 ]
