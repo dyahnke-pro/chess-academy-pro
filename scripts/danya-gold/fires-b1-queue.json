@@ -1329,5 +1329,27 @@
   "computer": "kingSiege",
   "claim": "Your …Bh6 hits their queen on d2, but it is no real threat: it steps away with Qd3, Qd5, Qe2 or Qd1 to a safe square.",
   "note": "Board-none queue (move-purpose): read on its pair r1bqk1nr/pp2ppbp/2np2p1/8/4P3/1PN5/PBPQ1PPP/R3KBNR b KQkq - 2 7 / Bh6."
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#241",
+  "idea": "If Black plays ...Na6, the move is d5 and then d6 with tempo, and Black starts losing a lot of material.",
+  "fen": "r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 10",
+  "san": "Na6",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "Their plan in the best line: d5 hits your knight on c6 and strikes at your pawn on e6",
+  "note": "Board-none queue (plan): read on its pair r1bqk2r/p2pbp1p/1pn1p1p1/2p1P3/1nPPB3/P4N2/1P3PPP/RNBQ1RK1 b kq - 0 10 / Na6."
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#206",
+  "idea": "The reply to g6 is straightforward: push d4.",
+  "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2",
+  "san": "g6",
+  "student": "b",
+  "computer": "openingTheoryFacts",
+  "claim": "The usual reply is d4. It attacks your pawn on c5.",
+  "note": "Board-none queue (move-purpose): read on its pair rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2 / g6."
  }
 ]
