@@ -1,1 +1,1 @@
-01:36 else: 5 fixes coded (moveOrder pin, sac with check, decides band, respected+main, reboard plan); probing r1; base game walk throws on 475Q (idea undefined in composeThought)
+01:51 else: 1671#77 SAID (start board e4 main road). scanning 475Q game for the idea-less fact that crashes its walk; r2-r7 probes queued
