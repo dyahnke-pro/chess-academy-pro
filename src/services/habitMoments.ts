@@ -67,7 +67,7 @@ export type HabitMoment =
   | { kind: 'ahead-trade'; seat: 'student'; lead: number; coming: boolean }
   | { kind: 'defender-back'; mine: boolean; piece: PieceSymbol; to: string; covers: string[] }
   | { kind: 'see-the-mate'; seat: 'student'; moves: number }
-  | { kind: 'book-standing'; mine: boolean; band: 'main' | 'respected' | 'rare'; pct: number; games: number; total: number }
+  | { kind: 'book-standing'; mine: boolean; band: 'main' | 'respected' | 'rare'; pct: number; games: number; total: number; main?: { san: string; pct: number } }
   /** The move against the other common master move here, by share (work-b29, QVw8 #111/#124, QJ3Y #29). */
   | { kind: 'book-compare'; mine: boolean; more: boolean; other: string; pct: number; otherPct: number; total: number }
   // ── round 3 (habits3, 2026-12-07) ──
@@ -687,7 +687,9 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       const games = hit?.games ?? 0;
       const pct = Math.round((100 * games) / total);
       if (hit && hit === top && pct >= 45) out.push({ kind: 'book-standing', mine, band: 'main', pct, games, total });
-      else if (hit && pct >= 10) out.push({ kind: 'book-standing', mine, band: 'respected', pct, games, total });
+      // A respected move that is not the main one is said beside the main
+      // one (Dj_hLEdDpAg#8: "…d5 instead" of his usual …Nf6, 35% to 41%).
+      else if (hit && pct >= 10) out.push({ kind: 'book-standing', mine, band: 'respected', pct, games, total, ...(hit !== top ? { main: { san: top.san, pct: Math.round((100 * top.games) / total) } } : {}) });
       else if (hit && pct < 5 && cost != null && cost <= 50) out.push({ kind: 'book-standing', mine, band: 'rare', pct, games, total });
     }
     // THE MOVE AGAINST THE OTHER COMMON ONE (work-b29): computed on any
