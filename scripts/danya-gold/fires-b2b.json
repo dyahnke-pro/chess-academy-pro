@@ -595,8 +595,9 @@
   "san": "Ra1",
   "student": "w",
   "computer": "deepFact",
-  "claim": "It also heads on to a2, where it gives check to your king",
-  "video": "358seoKegqA"
+  "claim": "heads on to a2, where it gives check to your king",
+  "video": "358seoKegqA",
+  "note": "fixer unfired 2026-12-10: claim starts at its verb; \"It also\" is the composer's joiner, absent from the fact (\"Your c3 takes …\", \"You played c3 — it takes …\")."
  },
  {
   "id": "358seoKegqA#242",
@@ -650,8 +651,9 @@
   "san": "d6",
   "student": "b",
   "computer": "findProphylaxis",
-  "claim": "It also takes e5 away. e5 would hit your knight on f6",
-  "video": "3XUh57mV8a8"
+  "claim": "takes e5 away. e5 would hit your knight on f6",
+  "video": "3XUh57mV8a8",
+  "note": "fixer unfired 2026-12-10: claim starts at its verb; \"It also\" is the composer's joiner, absent from the fact (\"Your c3 takes …\", \"You played c3 — it takes …\")."
  },
  {
   "id": "3XUh57mV8a8#151",
@@ -706,8 +708,9 @@
   "san": "h6",
   "student": "b",
   "computer": "moveJob",
-  "claim": "It also attacks their bishop on g5",
-  "video": "3XUh57mV8a8"
+  "claim": "attacks their bishop on g5",
+  "video": "3XUh57mV8a8",
+  "note": "fixer unfired 2026-12-10: claim starts at its verb; \"It also\" is the composer's joiner, absent from the fact (\"Your c3 takes …\", \"You played c3 — it takes …\")."
  },
  {
   "id": "358seoKegqA#29",
@@ -4640,8 +4643,9 @@
   "san": "Qg4",
   "student": "w",
   "computer": "moveJob",
-  "claim": "It also attacks their knight on e4 and their pawn on g7 at once.",
-  "video": "-FRuDd_oXz4"
+  "claim": "attacks their knight on e4 and their pawn on g7 at once.",
+  "video": "-FRuDd_oXz4",
+  "note": "fixer unfired 2026-12-10: claim starts at its verb; \"It also\" is the composer's joiner, absent from the fact (\"Your c3 takes …\", \"You played c3 — it takes …\")."
  },
  {
   "id": "-FRuDd_oXz4#240",

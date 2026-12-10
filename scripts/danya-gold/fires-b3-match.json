@@ -35,8 +35,8 @@
   "san": "Bf5",
   "student": "b",
   "computer": "moveStops",
-  "claim": "It also takes e4 from their knight on c3, where it would come at your king on g8.",
-  "note": "said (spokenOn) on its own board"
+  "claim": "takes e4 from their knight on c3, where it would come at your king on g8.",
+  "note": "said (spokenOn) on its own board | fixer unfired 2026-12-10: claim starts at its verb; \"It also\" is the composer's joiner, absent from the fact (\"Your c3 takes …\", \"You played c3 — it takes …\")."
  },
  {
   "video": "26ZXZEiudhA",
@@ -316,8 +316,8 @@
   "san": "e5",
   "student": "w",
   "computer": "moveJob",
-  "claim": "It also gives your knight an anchor on d6, a square no pawn of theirs can hit.",
-  "note": "said (spokenOn) on its own board"
+  "claim": "gives your knight an anchor on d6, a square no pawn of theirs can hit.",
+  "note": "said (spokenOn) on its own board | fixer unfired 2026-12-10: claim starts at its verb; \"It also\" is the composer's joiner, absent from the fact (\"Your c3 takes …\", \"You played c3 — it takes …\")."
  },
  {
   "video": "475QvJRimkI",
@@ -329,8 +329,8 @@
   "san": "b4",
   "student": "w",
   "computer": "moveStops",
-  "claim": "It also stops …Nc5, which would hit your queen on e6.",
-  "note": "said (spokenOn) on its own board"
+  "claim": "stops …Nc5, which would hit your queen on e6.",
+  "note": "said (spokenOn) on its own board | fixer unfired 2026-12-10: claim starts at its verb; \"It also\" is the composer's joiner, absent from the fact (\"Your c3 takes …\", \"You played c3 — it takes …\")."
  },
  {
   "video": "6si_sctYAS0",

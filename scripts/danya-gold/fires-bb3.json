@@ -521,9 +521,9 @@
     "san": "c5",
     "student": "b",
     "computer": "moveJob",
-    "claim": "It also stops their pawn coming to b4, where it would hit your knight on a5",
+    "claim": "stops their pawn coming to b4, where it would hit your knight on a5",
     "readFen": "r1bq1rk1/ppp1ppbp/3p1np1/n2P4/2P5/N4NP1/PP2PPBP/R1BQ1RK1 b - - 2 8",
-    "note": "Re-boarded (danya-work-reboarded): after ...Na5 and the engine-top Na3, ...c5 is d12 top (+0.62) and stops b4 hitting the a5 knight"
+    "note": "Re-boarded (danya-work-reboarded): after ...Na5 and the engine-top Na3, ...c5 is d12 top (+0.62) and stops b4 hitting the a5 knight | fixer unfired 2026-12-10: claim starts at its verb; \"It also\" is the composer's joiner, absent from the fact (\"Your c3 takes …\", \"You played c3 — it takes …\")."
   },
   {
     "video": "0ipLPOAN_m8",
@@ -657,9 +657,9 @@
     "san": "g5",
     "student": "b",
     "computer": "moveAspects",
-    "claim": "It also loosens your own king's cover, and a pawn never moves back",
+    "claim": "loosens your own king's cover, and a pawn never moves back",
     "readFen": "r2q1rk1/1p1bpp2/p2p2pp/2pPb3/2P1P1P1/2N4P/PP3PB1/R2Q1RK1 b - - 0 16",
-    "note": "Re-boarded (danya-work-reboarded): after 16.g4, ...g5 is legal; d12 b5 -1.53, g5 -1.44 (engine near-indifferent; his point is human danger)"
+    "note": "Re-boarded (danya-work-reboarded): after 16.g4, ...g5 is legal; d12 b5 -1.53, g5 -1.44 (engine near-indifferent; his point is human danger) | fixer unfired 2026-12-10: claim starts at its verb; \"It also\" is the composer's joiner, absent from the fact (\"Your c3 takes …\", \"You played c3 — it takes …\")."
   },
   {
     "video": "0ipLPOAN_m8",
@@ -669,9 +669,9 @@
     "san": "g5",
     "student": "b",
     "computer": "moveAspects",
-    "claim": "It also loosens your own king's cover, and a pawn never moves back",
+    "claim": "loosens your own king's cover, and a pawn never moves back",
     "readFen": "r2q1rk1/1p1bpp2/p2p2pp/2pPb3/2P1P1P1/2N4P/PP3PB1/R2Q1RK1 b - - 0 16",
-    "note": "Re-boarded (danya-work-reboarded): after 16.g4, ...g5 is legal; d12 b5 -1.53, g5 -1.44 (engine near-indifferent; his point is human danger)"
+    "note": "Re-boarded (danya-work-reboarded): after 16.g4, ...g5 is legal; d12 b5 -1.53, g5 -1.44 (engine near-indifferent; his point is human danger) | fixer unfired 2026-12-10: claim starts at its verb; \"It also\" is the composer's joiner, absent from the fact (\"Your c3 takes …\", \"You played c3 — it takes …\")."
   },
   {
     "video": "0ipLPOAN_m8",
