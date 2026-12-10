@@ -1351,5 +1351,71 @@
   "computer": "openingTheoryFacts",
   "claim": "The usual reply is d4. It attacks your pawn on c5.",
   "note": "Board-none queue (move-purpose): read on its pair rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2 / g6."
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#313",
+  "idea": "d5 is not a principal continuation and is a little premature; White has the cart before the horse, because e5 is no longer needed.",
+  "fen": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 2 7",
+  "san": "d5",
+  "student": "b",
+  "computer": "openingTheoryFacts",
+  "claim": "It's a sideline — masters rarely play it here, and Nc3 is the main move.",
+  "note": "Board-none queue (why-not-move): read on its pair r1bq1rk1/pppnppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 2 7 / d5."
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#345",
+  "idea": "He plans to recapture on e3 with the rook from b3.",
+  "fen": "r4rk1/1p3pbp/1q1p2p1/1b1Pp3/nP2P3/pR2nNP1/P2N1PBP/B2Q2K1 w - - 0 22",
+  "san": "Rxe3",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "The rook takes back on e3 and keeps the pawn structure intact, where the pawn from f2 would have left doubled pawns.",
+  "note": "Board-none queue (move-purpose): read on its pair r4rk1/1p3pbp/1q1p2p1/1b1Pp3/nP2P3/pR2nNP1/P2N1PBP/B2Q2K1 w - - 0 22 / Rxe3."
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#362",
+  "idea": "After Ra1, White is at Black's mercy.",
+  "fen": "r1r3k1/qp3p1p/3p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/4R1K1 w - - 3 25",
+  "san": "Ra1",
+  "student": "b",
+  "computer": "evalReading",
+  "claim": "You're winning — you're up material: a rook for a piece and a pawn, you have the initiative.",
+  "note": "Board-none queue (evaluation): read on its pair r1r3k1/qp3p1p/3p2pb/1b1Pp3/1P2P3/5NP1/PQ1N1PBP/4R1K1 w - - 3 25 / Ra1."
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#370",
+  "idea": "Black is threatening Bxf3.",
+  "fen": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/P2N1PBP/RQ4K1 b - - 6 26",
+  "san": "Be2",
+  "student": "b",
+  "computer": "moveThreat",
+  "claim": "It also threatens to win a queen for a rook: you play Bxf3 and, two moves later, you play Bxc1.",
+  "note": "Board-none queue (threat-made): read on its pair r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/P2N1PBP/RQ4K1 b - - 6 26 / Be2."
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#371",
+  "idea": "If the knight on d2 is lured away, Black gets a check on c1 and wins White's queen.",
+  "fen": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/P2N1PBP/RQ4K1 b - - 6 26",
+  "san": "Be2",
+  "student": "b",
+  "computer": "moveThreat",
+  "claim": "It also threatens to win a queen for a rook: you play Bxf3 and, two moves later, you play Bxc1.",
+  "note": "Board-none queue (threat-made): read on its pair r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/P2N1PBP/RQ4K1 b - - 6 26 / Be2."
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#372",
+  "idea": "Black's other rook can come in to c3.",
+  "fen": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/P2N1PBP/RQ4K1 b - - 6 26",
+  "san": "Be2",
+  "student": "b",
+  "computer": "moveOrder",
+  "claim": "The order matters: …Be2 before …Rc3. …Rc3 at once would have met Bf1, which hits your bishop on b5.",
+  "note": "Board-none queue (plan): read on its pair r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/P2N1PBP/RQ4K1 b - - 6 26 / Be2."
  }
 ]
