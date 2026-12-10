@@ -197,7 +197,7 @@ export interface ComposedThought {
   /** The facts that spoke, in spoken order. */
   kept: ThoughtFact[];
   /** Facts that did not speak, and why — so a quiet move is diagnosable. */
-  held: Array<{ fact: ThoughtFact; why: 'step-not-asked' | 'same-idea' | 'by-product' | 'restates' | 'already-said' | 'refused' | 'record-green' | 'not-his-idea' }>;
+  held: Array<{ fact: ThoughtFact; why: 'step-not-asked' | 'same-idea' | 'by-product' | 'restates' | 'already-said' | 'refused' | 'record-green' | 'not-his-idea' | 'try-cap' }>;
 }
 
 /** THE STEPS ANOTHER LINE ON THIS MOVE ALREADY LEADS (Review's rule or point
@@ -571,6 +571,49 @@ function claimsMatchWithin(a: ThoughtFact, b: ThoughtFact): boolean {
   return ca.some((c) => cb.includes(c));
 }
 
+/** THE TRIES ARE CAPPED AT THE DECIDER (README "When a computer fires",
+ *  rule 2: tries are the noisiest family; on his 350 gold boards he discusses
+ *  tries on half, and there usually ONE). Every try fact carries why it is a
+ *  candidate (`candidateWhy`); the tries are ranked by that reason — the
+ *  tempting move that fails, the close alternative, the natural move at the
+ *  level, a move played before, an equal option — then by what is at stake,
+ *  and the top try is said, a second only when it is close in value (the same
+ *  reason, or within half a pawn). A try is one move: every fact about it
+ *  stays with it. The move played is not a try. Held as `try-cap`, still
+ *  computed. */
+const WHY_RANK: Record<NonNullable<ThoughtFact['candidateWhy']>, number> = { tempting: 0, close: 1, natural: 2, 'played-before': 3, equal: 4 };
+const CLOSE_TRY_CP = 50;
+function tryOf(f: ThoughtFact): string | null {
+  for (const c of f.claims) { const m = /^try:([a-h][1-8][a-h][1-8][qrbn]?)(?::|$)/.exec(c); if (m) return m[1]; }
+  return f.candidateWhy ? `fact:${f.id}` : null;
+}
+export function capTries(facts: readonly ThoughtFact[], moveSquares: ReadonlySet<string> | null): { facts: ThoughtFact[]; held: ComposedThought['held'] } {
+  const played = (uci: string): boolean => !!moveSquares && moveSquares.has(uci.slice(0, 2)) && moveSquares.has(uci.slice(2, 4));
+  const groups = new Map<string, ThoughtFact[]>();
+  for (const f of facts) {
+    const t = tryOf(f);
+    if (!t || !f.candidateWhy || (!t.startsWith('fact:') && played(t))) continue;
+    groups.set(t, [...(groups.get(t) ?? []), f]);
+  }
+  if (groups.size <= 1) return { facts: [...facts], held: [] };
+  const rankOf = (g: ThoughtFact[]): number => Math.min(...g.map((f) => WHY_RANK[f.candidateWhy!]));
+  const valOf = (g: ThoughtFact[]): number | null => { const v = g.map((f) => stakeValue(f.stakes)).filter((x): x is number => x != null); return v.length ? Math.max(...v) : null; };
+  const order = [...groups.entries()].sort((a, b) => rankOf(a[1]) - rankOf(b[1]) || (valOf(b[1]) ?? -Infinity) - (valOf(a[1]) ?? -Infinity));
+  const [top, second] = order;
+  const keep = new Set<string>([top[0]]);
+  if (second) {
+    const tv = valOf(top[1]); const sv = valOf(second[1]);
+    const close = tv != null && sv != null ? tv - sv <= CLOSE_TRY_CP : rankOf(second[1]) === rankOf(top[1]);
+    if (close) keep.add(second[0]);
+  }
+  const out: ThoughtFact[] = []; const held: ComposedThought['held'] = [];
+  for (const f of facts) {
+    const t = tryOf(f);
+    if (t && groups.has(t) && !keep.has(t)) held.push({ fact: f, why: 'try-cap' }); else out.push(f);
+  }
+  return { facts: out, held };
+}
+
 export function handedToVoice(
   facts: readonly ThoughtFact[],
   bar: number = GATE.bar,
@@ -769,8 +812,9 @@ export function composeThought(
   // plus the one that is the point). Only a fact that adds no square beyond
   // the picked one and the move is that claim said again.
   const addsSquare = (p: ThoughtFact, f: ThoughtFact): boolean => f.squares.some((sq) => !p.squares.includes(sq) && !(moveSquares?.has(sq) ?? false));
-  const facts = handed.facts;
-  const held: ComposedThought['held'] = [...handed.held];
+  const capped = surface === 'chat' ? { facts: handed.facts, held: [] as ComposedThought['held'] } : capTries(handed.facts, moveSquares);
+  const facts = capped.facts;
+  const held: ComposedThought['held'] = [...handed.held, ...capped.held];
   // ONE CLAIM, THE WORDS THAT SAY MORE: a fact whose idea another fact on the
   // same squares contains ("attacks your bishop on b5" inside "kicks your
   // bishop off b5, gaining time") is that fact said with less, whatever their
