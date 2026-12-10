@@ -1886,5 +1886,49 @@
   "computer": "tryLines",
   "claim": "your plan in the best line: a3 takes b4 from their bishop, c4 hits their knight on d5",
   "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#204",
+  "round": "r5",
+  "idea": "Black can answer with e6 and castle.",
+  "fen": "rn1qkb1r/ppp1pppp/8/3n1b2/3P4/5N2/PPP1BPPP/RNBQK2R b KQkq - 2 6",
+  "san": "e6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…e6 is the engine's own choice here, and you stay a little better.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#208",
+  "round": "r5",
+  "idea": "Black checks, forcing Bd2, which is awkward, and then returns to e7.",
+  "fen": "rn1qkb1r/ppp1pppp/8/3n1b2/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 1 6",
+  "san": "Bd2",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Bd2 is playable, a little below Nf3, and the game stays about level.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#228",
+  "round": "r5",
+  "idea": "Be3 looks passive, and the bishop might walk into Ng4.",
+  "fen": "r2q1rk1/ppp2pp1/2nbbn1p/8/3P4/2P2N2/PP2BPPP/RNBQ1RK1 w - - 0 10",
+  "san": "Be3",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "on e3 …Ng4 hits it at once",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#268",
+  "round": "r5",
+  "idea": "Defending with the queen does not help, because of Rxd2.",
+  "fen": "5rk1/pppq1ppp/3r4/4R3/8/2P5/PP1N1PPP/R2Q2K1 w - - 1 18",
+  "san": "Qb3",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If Qb3 …Rxd2, they win back your knight on d2.",
+  "video": "INCkZzSMk98"
  }
 ]
