@@ -998,10 +998,13 @@ export function composeThought(
     // THE FULL NAME ONCE (voice rule 3): a description that names only squares
     // this thought has already said twice adds nothing a student can look at —
     // a third "g8" in one turn is the robotic line, not a new fact.
-    // A HABIT is not a description of those squares: it says what to do
-    // about them (danya b3, the computed-not-said list), so it is never held
-    // for naming squares already named.
-    if (f.kind !== 'method' && !isStaked(f.stakes) && f.squares.length > 0 && f.squares.every((sq) => (named.get(sq) ?? 0) >= 2)) {
+    // A habit says what to do about the squares, not what stands there; and
+    // Review is the deep dive (every job of the move, its verdict and its
+    // reason), where a square named by several findings is several findings
+    // (danya b3, the computed-not-said list: habits, "your king on g1 is the
+    // problem", "Bb3 is about as good as Bd3" were each held for naming
+    // squares already named). The rule holds on the lesson and chat.
+    if (surface !== 'review' && f.kind !== 'method' && !isStaked(f.stakes) && f.squares.length > 0 && f.squares.every((sq) => (named.get(sq) ?? 0) >= 2)) {
       held.push({ fact: f, why: 'already-said' });
       continue;
     }
