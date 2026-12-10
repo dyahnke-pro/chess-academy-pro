@@ -998,7 +998,10 @@ export function composeThought(
     // THE FULL NAME ONCE (voice rule 3): a description that names only squares
     // this thought has already said twice adds nothing a student can look at —
     // a third "g8" in one turn is the robotic line, not a new fact.
-    if (!isStaked(f.stakes) && f.squares.length > 0 && f.squares.every((sq) => (named.get(sq) ?? 0) >= 2)) {
+    // A HABIT is not a description of those squares: it says what to do
+    // about them (danya b3, the computed-not-said list), so it is never held
+    // for naming squares already named.
+    if (f.kind !== 'method' && !isStaked(f.stakes) && f.squares.length > 0 && f.squares.every((sq) => (named.get(sq) ?? 0) >= 2)) {
       held.push({ fact: f, why: 'already-said' });
       continue;
     }
