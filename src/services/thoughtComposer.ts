@@ -197,7 +197,7 @@ export interface ComposedThought {
   /** The facts that spoke, in spoken order. */
   kept: ThoughtFact[];
   /** Facts that did not speak, and why — so a quiet move is diagnosable. */
-  held: Array<{ fact: ThoughtFact; why: 'step-not-asked' | 'same-idea' | 'by-product' | 'restates' | 'already-said' | 'refused' | 'record-green' | 'not-his-idea' | 'try-cap' }>;
+  held: Array<{ fact: ThoughtFact; why: 'step-not-asked' | 'same-idea' | 'by-product' | 'restates' | 'already-said' | 'refused' | 'record-green' | 'not-his-idea' | 'try-cap' | 'idea-owned-by-line' }>;
 }
 
 /** THE STEPS ANOTHER LINE ON THIS MOVE ALREADY LEADS (Review's rule or point
@@ -883,7 +883,10 @@ export function composeThought(
     if (!reg.steps.has(f.step)) { held.push({ fact: f, why: 'step-not-asked' }); continue; }
     // ALREADY SAID in this lesson, review or game: it never takes a step's
     // lead, so the next fact of the step can say something new.
-    if (memory && (f.claims.some((c) => memory.keys.has(claimKey(c))) || saidElsewhere(f, memory.alsoSaid))) { held.push({ fact: f, why: 'already-said' }); continue; }
+    if (memory && f.claims.some((c) => memory.keys.has(claimKey(c)))) { held.push({ fact: f, why: 'already-said' }); continue; }
+    // Held because another line on this move owns the fact's IDEA (not its
+    // claim): named apart from already-said so the two causes count apart.
+    if (memory && saidElsewhere(f, memory.alsoSaid)) { held.push({ fact: f, why: 'idea-owned-by-line' }); continue; }
     // ONE IDEA IS SAID ONCE, by the computer that leads it: "keeps their bishop
     // off g4" and "takes the g4 square away from their bishop" are one idea.
     // ON REVIEW, TWO FINDINGS OF ONE COMPUTER ARE ONE IDEA ONLY WHEN THEIR
