@@ -1241,7 +1241,7 @@ function keepsLeadRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 /** The trapped-piece read on one board: units with no safe square that the other side can then win. */
 export function trappedOn(b: Chess): Array<{ unit: TryUnit; win: string }> {
   const out: Array<{ unit: TryUnit; win: string }> = [];
-  const safeCount = (x: Chess, sq: Square, _col: Color): number => sharedSafeSquares(x.fen(), sq).length;
+  const safeCount = (x: Chess, sq: Square, _col: Color): number => sharedSafeSquares(x.fen(), sq)?.length ?? 99;
   for (const col of ['w', 'b'] as Color[]) {
     const enemyHalf = col === 'w' ? ['5', '6', '7', '8'] : ['1', '2', '3', '4'];
     for (const u of units(b, col)) {
@@ -1294,7 +1294,7 @@ function guardedSquareRead(w: LineWalk, read: WeighRead, best: WeighRead): { cla
 }
 
 /** The squares a unit can go to safely: the one count, `trappedPiece.safeSquaresOf`. */
-const safeSquaresOf = (b: Chess, sq: Square, _col: Color): Square[] => sharedSafeSquares(b.fen(), sq);
+const safeSquaresOf = (b: Chess, sq: Square, _col: Color): Square[] => sharedSafeSquares(b.fen(), sq) ?? [];
 function nearlyTrappedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const q = quietIndex(w);
   const at = q < 0 ? w.moves.length - 1 : q;

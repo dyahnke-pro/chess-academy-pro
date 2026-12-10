@@ -1189,7 +1189,7 @@ function knightShortLesson(fenBefore: string): SituationLesson | null {
     const f = kn.square[0]; const r = kn.square[1];
     if (!(f === 'a' || f === 'h' || r === '1' || r === '8') || HOME_KNIGHT[owner].includes(kn.square)) continue;
     if (b.attackers(kn.square, mover).length > 0) continue;
-    const safe = safeSquaresOf(asOwner, kn.square, { quiet: true });
+    const safe = safeSquaresOf(asOwner, kn.square, { quiet: true }) ?? [];
     if (safe.length < 1 || safe.length > 2) continue;
     const centre = (s: Square): number => Math.abs(fileOf(s) - 3.5) + Math.abs(rankOf(s) - 3.5);
     const key = [...safe].sort((x, y) => centre(x) - centre(y))[0];

@@ -191,10 +191,11 @@ export function strandedAt(fen: string, sq: string): { squares: string[] } | nul
  * `sq` can go to without being lost there by the exchange count, its owner
  * handed the move (the one null-move rule). `quiet`: captures are not counted
  * as squares to go to. `unattacked`: a square the other side hits at all is
- * not counted (a trade there is no square of its own — boxedPiece). Empty when nothing stands there or the owner cannot be
- * handed the move.
+ * not counted (a trade there is no square of its own — boxedPiece). Empty when nothing stands there; NULL when the owner
+ * cannot be handed the move (the other king in check): unknown, never "no square" — a queen hit while the
+ * other side is in check is not trapped (gate r7, QVw89_6fh2Y#153: "your queen on b3 has no way out").
  */
-export function safeSquaresOf(fen: string, sq: string, opts: { quiet?: boolean; unattacked?: boolean } = {}): Square[] {
+export function safeSquaresOf(fen: string, sq: string, opts: { quiet?: boolean; unattacked?: boolean } = {}): Square[] | null {
   let b: Chess;
   try { b = new Chess(fen); } catch { return []; }
   const piece = b.get(sq as Square);
@@ -202,7 +203,7 @@ export function safeSquaresOf(fen: string, sq: string, opts: { quiet?: boolean; 
   const side = piece.color;
   const enemy: Color = side === 'w' ? 'b' : 'w';
   const ownerFen = b.turn() === side ? b.fen() : sideToMoveAs(b.fen(), side);
-  if (!ownerFen) return [];
+  if (!ownerFen) return null;
   const probe = new Chess(ownerFen);
   const out: Square[] = [];
   for (const m of probe.moves({ square: sq as Square, verbose: true })) {

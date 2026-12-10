@@ -533,10 +533,18 @@ export function mateProven(f: ThoughtFact): boolean {
  *  Across computers the square rule stands ("keeps their bishop off g4" and
  *  "takes the g4 square away" are one idea). */
 function claimsMatchWithin(a: ThoughtFact, b: ThoughtFact): boolean {
-  if (a.computer !== b.computer) return true;
   const own = (f: ThoughtFact): string[] => f.claims.filter((c) => !c.startsWith('move:'));
   const ca = own(a); const cb = own(b);
   if (ca.length === 0 || cb.length === 0) return true;
+  // ONE CLAIM VOCABULARY, WHATEVER COMPUTER SAYS IT (gate r7, QVw89_6fh2Y#231):
+  // a split that moves one job of a computer into its own computer keeps the
+  // claim namespace ("judge:choice:…" beside "judge:attack-no-mate:…"), and
+  // two claims of one namespace are two findings exactly as they were inside
+  // one computer. Across namespaces the square rule stands.
+  if (a.computer !== b.computer) {
+    const ns = (c: string): string => c.split(':')[0];
+    if (!ca.some((c) => cb.some((d) => ns(c) === ns(d)))) return true;
+  }
   return ca.some((c) => cb.includes(c));
 }
 

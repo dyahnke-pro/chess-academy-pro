@@ -22,6 +22,7 @@ export function boxedPiece(fenBefore: string, san: string): BoxedPiece | null {
   const exits = probe.moves({ square: hit.square as Square, verbose: true });
   if (exits.length < 2) return null;
   // None of them safe: the one safe-square count (`trappedPiece.safeSquaresOf`).
-  if (safeSquaresOf(c.fen(), hit.square, { unattacked: true }).length > 0) return null;
+  const sq = safeSquaresOf(c.fen(), hit.square, { unattacked: true });
+  if (sq === null || sq.length > 0) return null;
   return { mover: m.color, pawnTo: m.to, square: hit.square, piece: hit.type, exits: [...new Set(exits.map((x) => x.to))].sort() };
 }

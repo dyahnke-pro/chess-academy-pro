@@ -713,10 +713,10 @@
   "fen": "rnbq1rk1/1pp1bppp/p2p1n2/4p3/P1B1P3/2NP1N2/1PP2PPP/R1BQ1RK1 b - - 0 7",
   "san": "a4",
   "student": "b",
-  "computer": "situationLesson",
-  "claim": "The point of the pawn on a4 is to stop …b5: from b5 that pawn would hit their bishop on c4",
+  "computer": "moveStops",
+  "claim": "stops …b5, which would hit their light-squared bishop",
   "readFen": "rnbq1rk1/1pp1bppp/p2p1n2/4p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
-  "note": "Read one move before the gold board: the move just played, a4 (the gold board is after it, with Black to move)."
+  "note": "Read one move before the gold board: the move just played, a4 (the gold board is after it, with Black to move).; the situationLesson stop-push was folded into moveStops (c21f6e61); said in Review on dedupe2 as \"They played a4 — it stops …b5, which would hit their light-squared bishop.\""
  },
  {
   "video": "QVw89_6fh2Y",
