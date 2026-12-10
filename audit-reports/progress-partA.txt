@@ -1,1 +1,1 @@
-00:53 CT partA: started; probing Review-said text on all 47 boards (r1 running). fixed 0 / checked 0 / left 47
+01:15 CT partA: 9 fixes coded (give-back goal, pin duty, king-cover holes, driven blockader, rook-for-later, recapture-choice files, refuted stopped capture, pin pile-on); checking on own boards now (slow: 2 CPUs shared). fixed 9 coded / 0 checked / 38 left
