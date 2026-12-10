@@ -3,30 +3,19 @@
 // tactic to get the rook off the b-file so the pawn can run"): a rook stands
 // on its own passed pawn's file, in front of it. Said when the move put it
 // there, or when the passer's side is the one to move (the decision is theirs).
-// Pure: chess.js only.
+// Pure: chess.js and the one passed-pawn test (`boardStructure.isPassedPawnAt`).
 import { Chess, type Color, type Square } from 'chess.js';
+import { isPassedPawnAt } from './boardStructure';
 
 export interface RookBlocksPasser { side: Color; rook: string; pawn: string; newly: boolean }
-
-function passed(b: Chess, sq: string, c: Color): boolean {
-  const f = sq.charCodeAt(0) - 97; const r = Number(sq[1]);
-  for (let df = -1; df <= 1; df += 1) {
-    const ff = f + df; if (ff < 0 || ff > 7) continue;
-    for (let rr = 1; rr <= 8; rr += 1) {
-      if (c === 'w' ? rr <= r : rr >= r) continue;
-      const p = b.get(`${String.fromCharCode(97 + ff)}${rr}` as Square);
-      if (p && p.type === 'p' && p.color !== c) return false;
-    }
-  }
-  return true;
-}
 
 export function rookBlocksPasser(fenBefore: string, san: string): RookBlocksPasser | null {
   let c: Chess; let m;
   try { c = new Chess(fenBefore); m = c.move(san); } catch { return null; }
   const toMove = c.turn();
+  const fen = c.fen();
   for (const row of c.board()) for (const p of row) {
-    if (!p || p.type !== 'p' || !passed(c, p.square, p.color)) continue;
+    if (!p || p.type !== 'p' || !isPassedPawnAt(fen, p.square, p.color)) continue;
     const r = Number(p.square[1]);
     for (let k = 1; k <= 8; k += 1) {
       const rr = p.color === 'w' ? r + k : r - k;

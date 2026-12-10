@@ -1317,13 +1317,13 @@ const KNIGHT_STEPS: readonly [number, number][] = [[1, 2], [2, 1], [2, -1], [1, 
  *  gets the wheels turning). Gated hard to stay intent-true: the target must be
  *  worth winning (≥ the slider), never a bare pawn, so we don't narrate every
  *  geometric line. Pure ray geometry (G3). */
-export function findXrays(fen: string, color: Color, opts?: { latent?: boolean; ready?: boolean }): XrayNote[] {
+export function findXrays(fen: string, color: Color, opts?: { latent?: boolean; ready?: boolean; shieldPawn?: boolean }): XrayNote[] {
   // LATENT (2026-12-07, the lead's dedupe): the line itself, not yet a threat —
   // a slider lined up on their QUEEN or KING through one or two pieces of
   // either colour (his "Re1 x-rays the queen on e7"). The move-fundamentals'
   // x-ray reads this; the default (a discovery that wins) is unchanged.
   if (opts?.latent) return latentXrays(fen, color);
-  if (opts?.ready) return readyXrays(fen, color);
+  if (opts?.ready) return readyXrays(fen, color, !!opts.shieldPawn);
   let chess: Chess;
   try { chess = new Chess(fen); } catch { return []; }
   const enemy: Color = color === 'w' ? 'b' : 'w';
@@ -1399,7 +1399,9 @@ export function findXrays(fen: string, color: Color, opts?: { latent?: boolean; 
  *  guard. Moving the front piece uncovers it ("the queen x-rays the d4
  *  knight through the d2 knight"; "…Qe7 behind the e4 knight, aimed at e1").
  *  The diff against the board before is `lineTactics.newXrays`. */
-function readyXrays(fen: string, color: Color): XrayNote[] {
+/** `shieldPawn`: a pawn of theirs beside their king is a target too (the
+ *  shieldAim read: two pieces aimed at the king's pawn). */
+function readyXrays(fen: string, color: Color, shieldPawn = false): XrayNote[] {
   let chess: Chess;
   try { chess = new Chess(fen); } catch { return []; }
   const out: XrayNote[] = [];
@@ -1422,7 +1424,8 @@ function readyXrays(fen: string, color: Color): XrayNote[] {
           mask = s;
           continue;
         }
-        if (p.color !== color && (p.type === 'k' || PIECE_VALUE[p.type] > PIECE_VALUE[cell.type] || (PIECE_VALUE[p.type] >= 3 && chess.attackers(s, p.color).length === 0))) {
+        const besideKing = shieldPawn && p.type === 'p' && p.color !== color && chess.attackers(s, p.color).some((g) => chess.get(g)?.type === 'k');
+        if (p.color !== color && (besideKing || p.type === 'k' || PIECE_VALUE[p.type] > PIECE_VALUE[cell.type] || (PIECE_VALUE[p.type] >= 3 && chess.attackers(s, p.color).length === 0))) {
           out.push({ slider: cell.square, sliderPiece: cell.type, target: s, targetPiece: p.type, blocker: mask });
         }
         break;
@@ -1841,14 +1844,32 @@ export interface PressureCount {
  *  attacker and it falls" teaching frame (#5 in the coverage audit). Counts are
  *  pure chess.js geometry (G3); the `winnable` verdict is SEE-confirmed so the
  *  count heuristic never over-claims a win the exchange doesn't actually give. */
-export function pressureCount(fen: string, square: Square): PressureCount | null {
+/** Every unit of `by` bearing on `sq`, the batteries behind them counted:
+ *  each layer is lifted off a copy and the next looked at (the queen behind a
+ *  rook on a file counts). Kings included; read by `pressureCount({ layered })`. */
+function layeredBearers(chess: Chess, sq: Square, by: Color): Square[] {
+  const out: Square[] = [];
+  let b: Chess;
+  try { b = new Chess(chess.fen()); } catch { return out; }
+  for (let k = 0; k < 6; k++) {
+    const layer = b.attackers(sq, by);
+    if (!layer.length) break;
+    out.push(...layer);
+    for (const s of layer) b.remove(s);
+  }
+  return out;
+}
+
+export function pressureCount(fen: string, square: Square, opts: { layered?: boolean } = {}): PressureCount | null {
   let chess: Chess;
   try { chess = new Chess(fen); } catch { return null; }
   const piece = chess.get(square);
   if (!piece) return null;
   const enemy: Color = piece.color === 'w' ? 'b' : 'w';
-  const attackerSquares = chess.attackers(square, enemy);
-  const defenderSquares = chess.attackers(square, piece.color);
+  // `layered`: batteries counted (a queen behind its rook on the file) — the
+  // count situationLesson's count-take and guard-off read.
+  const attackerSquares = opts.layered ? layeredBearers(chess, square, enemy) : chess.attackers(square, enemy);
+  const defenderSquares = opts.layered ? layeredBearers(chess, square, piece.color) : chess.attackers(square, piece.color);
   const attackers = attackerSquares.length;
   const defenders = defenderSquares.length;
   // PIN/LEGALITY-AWARE verdict (2026-09-13 sweep follow-up). `attackers` /
@@ -1949,6 +1970,32 @@ function blocksHomeBishop(chess: Chess, to: Square, color: Color): boolean {
     if (p && p.type === 'b' && p.color === color) return true;
   }
   return false;
+}
+
+/** THE ROOK THAT STANDS BEHIND ITS OWN PASSER (the standing half of the
+ *  rook-and-passer read; `rookBehindPasser` below is the rook one move from
+ *  getting there): a passed pawn of `owner` on its fifth rank or further with
+ *  its own rook behind it on its file, nothing between them but its own queen
+ *  (a battery behind the pawn). Read by situationLesson's rook-behind-passer. */
+export function rookStandsBehindPasser(fen: string, owner: Color): { rook: Square; pawn: Square; queening: Square; stacked: Square[] } | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const fwd = owner === 'w' ? 1 : -1;
+  for (const pawn of findPassedPawns(fen, owner)) {
+    const rel = owner === 'w' ? Number(pawn[1]) : 9 - Number(pawn[1]);
+    if (rel < 5) continue;
+    const stacked: Square[] = [];
+    for (let r = Number(pawn[1]) - fwd; r >= 1 && r <= 8; r -= fwd) {
+      const s = `${pawn[0]}${r}` as Square;
+      const u = c.get(s);
+      if (!u) continue;
+      if (u.color !== owner) break;
+      if (u.type === 'r') return { rook: s, pawn, queening: `${pawn[0]}${owner === 'w' ? 8 : 1}` as Square, stacked };
+      if (u.type === 'q') { stacked.push(s); continue; }
+      break;
+    }
+  }
+  return null;
 }
 
 /** ROOK BEHIND THE PASSED PAWN — the Tarrasch rule (David 2026-08-23). Fires

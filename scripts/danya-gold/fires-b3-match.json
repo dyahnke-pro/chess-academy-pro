@@ -8,9 +8,9 @@
   "readFen": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
   "san": "a4",
   "student": "w",
-  "computer": "replyPushStopped",
+  "computer": "moveStops",
   "claim": "Your a4 is there to stop …b5: after it, …b5 just loses a pawn.",
-  "note": "said (spokenOn) on its own board"
+  "note": "said (spokenOn) on its own board; folded from replyPushStopped into moveStops.pushesStopped (dedupe 2026-12-09). NOT said on r1 HEAD 66d0493c before the fold either (replyPushStopped computed nothing on this board with the r1 reads: no line of theirs plays …b5) — open, needs the engine line with …b5 on this board"
  },
  {
   "video": "1671V8LrEwk",
@@ -107,9 +107,9 @@
   "readFen": "2k2rn1/ppqnr2p/2p2pp1/4b3/2N1P3/2PBBR1Q/PP4PP/5RK1 w - - 0 20",
   "san": "Bc5",
   "student": "w",
-  "computer": "pinnedCannotTake",
-  "claim": "Bc5 is safe on c5: their knight on d7 cannot take it, because your queen on h3 pins it to their king on c8.",
-  "note": "said (spokenOn) on its own board"
+  "computer": "lineTactics",
+  "claim": "Their knight on d7 is pinned to their king on c8 by the queen on h3, so it cannot take your bishop on c5.",
+  "note": "said (spokenOn) on its own board; folded from pinnedCannotTake into pinnedCaptures cannot-take (dedupe 2026-12-09), said in Review"
  },
  {
   "video": "475QvJRimkI",
@@ -523,9 +523,9 @@
   "readFen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
   "san": "a6",
   "student": "w",
-  "computer": "paperGuard",
-  "claim": "Their …a6 guards b5 only on paper: after axb5, taking back with …axb5 drops their rook on a8 to Rxa8.",
-  "note": "said (spokenOn) on its own board"
+  "computer": "lineTactics",
+  "claim": "Their …a6 guards b5 only on paper: after axb5, taking back with …axb5 opens the a-file onto their rook on a8, and Rxa8 wins it.",
+  "note": "said (spokenOn) on its own board; folded from paperGuard into pinnedCaptures.guardOnPaper (uncovers) (dedupe 2026-12-09), said in Review"
  },
  {
   "video": "475QvJRimkI",
@@ -770,9 +770,9 @@
   "readFen": "r3kb1r/1bqn1ppp/p4n2/4p3/Ppp1p3/3P1NB1/BPP1NPPP/R2QK2R w KQkq - 0 15",
   "san": "Nxe5",
   "student": "b",
-  "computer": "desperadoAt",
+  "computer": "inBetweenMove",
   "claim": "Their knight on f3 is attacked, but instead of simply retreating it takes a pawn first: Nxe5. A piece that has to go spends itself on the way, and the engine rates that about a pawn above any retreat.",
-  "note": "said (spokenOn) on its own board"
+  "note": "said (spokenOn) on its own board; takes-first split out of desperadoAt into inBetweenMove.takesFirst (dedupe 2026-12-09)"
  },
  {
   "video": "3nyxVHwDCTY",
@@ -939,9 +939,9 @@
   "readFen": "r1r3k1/1p3p1p/3p2pb/1b1Pp3/1P2P3/q4NP1/PQ1N1PBP/R5K1 w - - 5 26",
   "san": "Qxa3",
   "student": "b",
-  "computer": "engineJudgements",
+  "computer": "choiceWeight",
   "claim": "Straightforward: Rxa3 is the clear win here; every other move lets it slip.",
-  "note": "said (spokenOn) on its own board"
+  "note": "said (spokenOn) on its own board; choice read split out of engineJudgements into evalWords.choiceWeightOf (catalog choiceWeight) (dedupe 2026-12-09)"
  },
  {
   "video": "AtNlFBWBWPw",

@@ -17,9 +17,11 @@
 //
 // Data only: `teachingSentence.renderTryLine` writes the sentence. Pure:
 // chess.js and the engine reads handed in (no engine call).
+import { safeSquaresOf as sharedSafeSquares } from './trappedPiece';
+import { sideMaterial } from './pieceValues';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { seatCp, wcGap } from './winChance';
-import { legalSeeGainFor } from './positionReadingService';
+import { legalSeeGainFor, pressureCount } from './positionReadingService';
 import { weighedPicks, pawnLooseReason } from './whyNotMove';
 import { namedMovePrice } from './namedMovePrice';
 import type { CandidateWhy } from './coachFact';
@@ -1239,14 +1241,7 @@ function keepsLeadRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 /** The trapped-piece read on one board: units with no safe square that the other side can then win. */
 export function trappedOn(b: Chess): Array<{ unit: TryUnit; win: string }> {
   const out: Array<{ unit: TryUnit; win: string }> = [];
-  const safeCount = (x: Chess, sq: Square, col: Color): number => {
-    const pass = asTurn(x, col);
-    if (!pass) return 99;
-    return pass.moves({ square: sq, verbose: true }).filter((mv) => {
-      const c = new Chess(pass.fen()); c.move(mv.san);
-      return legalSeeGainFor(c.fen(), mv.to as Square, other(col)) <= 0;
-    }).length;
-  };
+  const safeCount = (x: Chess, sq: Square, _col: Color): number => sharedSafeSquares(x.fen(), sq)?.length ?? 99;
   for (const col of ['w', 'b'] as Color[]) {
     const enemyHalf = col === 'w' ? ['5', '6', '7', '8'] : ['1', '2', '3', '4'];
     for (const u of units(b, col)) {
@@ -1298,15 +1293,8 @@ function guardedSquareRead(w: LineWalk, read: WeighRead, best: WeighRead): { cla
   return { claim: { kind: 'guarded-square', square: a.to as Square, guard: { piece: t.piece, square: t.from as Square, color: t.color }, take: dotted(t.san, t.color) }, at: 1 };
 }
 
-/** The squares a unit can go to without being lost by the exchange count (as its own side to move). */
-function safeSquaresOf(b: Chess, sq: Square, col: Color): Square[] {
-  const pass = asTurn(b, col);
-  if (!pass) return [];
-  return pass.moves({ square: sq, verbose: true }).filter((mv) => {
-    const c = new Chess(pass.fen()); c.move(mv.san);
-    return legalSeeGainFor(c.fen(), mv.to as Square, other(col)) <= 0;
-  }).map((mv) => mv.to as Square);
-}
+/** The squares a unit can go to safely: the one count, `trappedPiece.safeSquaresOf`. */
+const safeSquaresOf = (b: Chess, sq: Square, _col: Color): Square[] => sharedSafeSquares(b.fen(), sq) ?? [];
 function nearlyTrappedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const q = quietIndex(w);
   const at = q < 0 ? w.moves.length - 1 : q;
@@ -1332,7 +1320,8 @@ function countRead(w: LineWalk): Array<{ claim: TryClaim; at: number }> {
   if (m0?.captured) {
     const b0 = w.boards[0]; const sq0 = m0.to as Square; const v = b0.get(sq0);
     if (v) {
-      const att = b0.attackers(sq0, m0.color).length; const def = b0.attackers(sq0, v.color).length;
+      const pc = pressureCount(b0.fen(), sq0);
+      const att = pc?.attackers ?? 0; const def = pc?.defenders ?? 0;
       if (def >= 2 && def >= att && legalSeeGainFor(b0.fen(), sq0, m0.color) <= 0) out.push({ claim: { kind: 'count', unit: { piece: v.type, square: sq0, color: v.color }, attackers: att, defenders: def, take: dotted(m0.san, m0.color) }, at: 0 });
     }
   }
@@ -1343,7 +1332,9 @@ function countRead(w: LineWalk): Array<{ claim: TryClaim; at: number }> {
   const b = w.boards[last + 1];
   const p = b.get(sq);
   if (!p || p.type === 'k') return out;
-  const att = b.attackers(sq, other(p.color)).length; const def = b.attackers(sq, p.color).length;
+  // The one attacker/defender count (`pressureCount`).
+  const pc = pressureCount(b.fen(), sq);
+  const att = pc?.attackers ?? 0; const def = pc?.defenders ?? 0;
   if (att < 2 || att !== def || legalSeeGainFor(b.fen(), sq, other(p.color)) > 0) return out;
   out.push({ claim: { kind: 'count', unit: { piece: p.type, square: sq, color: p.color }, attackers: att, defenders: def, take: null }, at: last });
   return out;
@@ -1363,8 +1354,9 @@ function runEndsUpRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 }
 
 /** Material a side has on the board (pawn = 1). */
+/** One side's material: the one count (`pieceValues.sideMaterial`). */
 function materialOf(b: Chess, side: Color): number {
-  return units(b, side).reduce((n, x) => n + V[x.piece], 0);
+  return sideMaterial(b.fen(), side);
 }
 /** THE COMPARISON COMPUTER: two candidate moves on one board, both read by the
  *  engine, the better named and the concrete reason from the two lines. */

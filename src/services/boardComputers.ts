@@ -28,7 +28,7 @@ import { LOCAL_THREAD, placeFact, stakesOf, type CoachFact, type CoachFactKind, 
 import { threadKey, PLAN_GOAL, type PictureConclusionId } from './gameStory';
 import { findPinBreaks, pinBreakLine, pinBreakProof } from './pinBreak';
 import { findProphylaxis, prophylaxisKey, prophylaxisLine, prophylaxisIdea, prophylaxisProof, prophylaxisThreatProof, theirWantedMoves } from './prophylaxis';
-import { inBetweenMove } from './inBetweenMove';
+import { inBetweenMove, takesFirst, takesFirstLine, checkFirst } from './inBetweenMove';
 import { hookCreated } from './moveInsight';
 import { criticalityThresholds } from './criticalityScan';
 import { sayMoveClause } from './spokenMove';
@@ -92,7 +92,7 @@ import { masterMovesCachedSync } from './masterPlayLookup';
 import { famousTrapRead } from './famousTraps';
 import { compensation } from './compensation';
 import { openingTheoryFacts, lineTrendFact, heavyTheoryFacts, soundMasterRoads, soundRoadsText } from './openingTheory';
-import { moveStops } from './moveStops';
+import { pushesStopped, moveStops } from './moveStops';
 import { pieceOutFirst } from './pieceOutFirst';
 import { lineCut, guardCut } from './lineCut';
 import { harmlessPin, harmlessPinLine } from './harmlessPin';
@@ -127,13 +127,8 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCastleDenied, renderCheckFirst, renderBoxedPiece, renderKingAloneGuard, renderReplyPushStopped, renderPinnedCannotTake, renderPaperGuard } from './teachingSentence';
-import { paperGuard } from './paperGuard';
-import { pinnedCannotTake } from './pinnedCannotTake';
-import { replyPushStopped } from './replyPushStopped';
-import { kingAloneGuard } from './kingAloneGuard';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece } from './teachingSentence';
 import { boxedPiece } from './boxedPiece';
-import { checkFirst } from './checkFirst';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingsInOpen } from './kingInOpen';
@@ -239,7 +234,7 @@ import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
 import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
-import { pinnedCaptures } from './pinnedCaptures';
+import { pinnedCaptures, guardOnPaper } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
 import { pinStrain, pinComingAfter, frozenPins } from './pinPressure';
@@ -382,8 +377,8 @@ import type { FollowLines } from './exchangeLedger';
 import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
-import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab, verdictWords, standingColourOf, standingOf } from './evalWords';
-import { engineJudgements, choiceJudgement, type EngineJudgement } from './engineJudgements';
+import { choiceWeightOf, evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab, verdictWords, standingColourOf, standingOf } from './evalWords';
+import { engineJudgements, type EngineJudgement } from './engineJudgements';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
@@ -416,7 +411,6 @@ import { nextInEveryLine } from './nextInEveryLine';
 import { replyTransposes, setupNamed } from './openingAhead';
 import { rookBlocksPasser } from './rookBlocksPasser';
 import { shieldAim } from './shieldAim';
-import { castleDenied } from './castleDenied';
 import { gambitIdea } from './gambitIdea';
 import { BLUNDER_CP } from './engineConstants';
 import { STORY_KEY } from './gameStory';
@@ -1315,28 +1309,22 @@ export interface BoardContexts {
    *  the moves before `words.fenBefore`, from the start). */
   orderPrepared: { words: MoveWords; history: readonly string[] };
   /** A GUARD TAKEN AWAY (`guardThinned`): the pawn move leaves one of its own pieces with one guard or none. */
-  guardThin: { words: MoveWords };
+  guardThin: { words: MoveWords; student: Color };
   /** THE ROOK IN ITS OWN PASSER'S PATH (`rookBlocksPasser`). */
   rookPasserPath: { words: MoveWords; student: Color };
-  /** THE MOVE THAT TAKES AWAY CASTLING (`castleDenied`). */
-  castleDeniedRead: { words: MoveWords; student: Color };
-  /** THE GUARD THAT ONLY WORKS ON PAPER (`paperGuard`). */
-  paperGuardRead: { words: MoveWords; student: Color };
-  /** THE PINNED PIECE THAT CANNOT TAKE (`pinnedCannotTake`). */
-  pinnedCannotTakeRead: { words: MoveWords; student: Color };
-  /** THE PAWN PUSH THE MOVE STOPS (`replyPushStopped`). */
+  /** THEIR QUIET PUSH, STOPPED (`moveStops.pushesStopped`). */
   replyPushStoppedRead: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; passBefore: readonly AnalysisLine[] };
-  /** THE GUARD THE MOVE TAKES AWAY, LEAVING ONLY THE KING (`kingAloneGuard`). */
-  kingAloneGuardRead: { words: MoveWords; student: Color };
   /** THE PIECE A PAWN BOXES IN (`boxedPiece`). */
   boxedPieceRead: { words: MoveWords; student: Color };
-  /** THE CHECK THROWN IN FIRST (`checkFirst`). */
+  /** THE CHECK THROWN IN FIRST (`inBetweenMove.checkFirst`). */
   checkFirstRead: { words: MoveWords; student: Color; after: readonly AnalysisLine[] };
   /** TWO PIECES AIMED AT THE KING'S PAWN (`shieldAim`), read on the board before the move. */
   shieldAimRead: { words: MoveWords; student: Color };
   /** THE PLAN IN EVERY LINE (`nextInEveryLine`): `after`, the engine's lines on the board after the move (MultiPV, the other side to move). */
   planEveryLine: { words: MoveWords; after: readonly AnalysisLine[] };
   desperadoMove: { words: MoveWords; bestUci: string | null; lines?: readonly AnalysisLine[] };
+  /** THE ATTACKED PIECE THAT TAKES OR CHECKS FIRST (`inBetweenMove.takesFirst`). */
+  takesFirstMove: { words: MoveWords; bestUci: string | null; lines?: readonly AnalysisLine[] };
   emptyCheckMove: { words: MoveWords; costCp: number | null; replyUci: string | null };
   transposition: { words: MoveWords; history: readonly string[]; /** The engine's lines on the board after the move (their replies), or none. */ after?: readonly AnalysisLine[] };
   mastersBreak: { words: MoveWords; history: readonly string[] };
@@ -1364,6 +1352,8 @@ export interface BoardContexts {
    *  of defensive options, which move does not matter, a dicey spot, the
    *  straightforward win, a losing side that will not go quietly. */
   engineJudgements: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[] };
+  /** HOW MUCH THE CHOICE MATTERS (`evalWords.choiceWeightOf`). */
+  choiceWeights: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[] };
   /** SQUARE READS (`squareReads`): what the move's square does for its piece
    *  (guards, a square taken from an own knight, a square cleared for the next
    *  piece, a rim square, the knight's next hop), what a pawn move leaves (a
@@ -7493,13 +7483,15 @@ export const BOARD_COMPUTERS = {
     surfaces: FACT_SET_SURFACES,
   },
   guardThin: {
-    // A GUARD TAKEN AWAY (danya b3r6): the pawn's step leaves an own piece it
-    // guarded with one guard, or none — said as the piece grown looser.
-    read: ({ words: w }, fact) => safe(() => {
+    // A GUARD TAKEN AWAY (danya b3r6): the move leaves an own unit it guarded
+    // with one guard or none — a piece grown looser after a pawn step, or an
+    // attacked unit with only its king to guard it.
+    read: ({ words: w, student }, fact) => safe(() => {
       const g = guardThinned(w.fenBefore, w.san);
       if (!g) return null;
-      const text = renderGuardThinned(g, w.moverIsStudent !== false ? 'your' : 'their');
-      return moveIdeaFact(fact, w, { kind: 'aspect-own-weakness', idea: 'weakness', weight: 46, text, alsoText: text, squares: [g.square, g.pawnFrom, ...g.left.map((u) => u.square)], extraClaims: [`guard-thin:${g.square}`] });
+      const text = renderGuardThinned(g, student);
+      const squares = g.kingLeft && g.attacker ? [g.square, g.attacker.square] : [g.square, g.from, ...g.left.map((u) => u.square)];
+      return moveIdeaFact(fact, w, { kind: 'aspect-own-weakness', idea: 'weakness', weight: g.kingLeft ? 55 : 46, text, alsoText: text, squares, extraClaims: [`guard-thin:${g.square}`] });
     }),
     computer: 'guardThinned',
     kind: 'point',
@@ -7558,7 +7550,7 @@ export const BOARD_COMPUTERS = {
       const text = renderCheckFirst(x, student);
       return moveIdeaFact(fact, w, { kind: 'move-order', idea: 'order', weight: 54, text, alsoText: text, squares: [], extraClaims: [`check-first:${x.checkSan}`] });
     }),
-    computer: 'checkFirst',
+    computer: 'inBetweenMove',
     kind: 'move-order',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
@@ -7577,73 +7569,20 @@ export const BOARD_COMPUTERS = {
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },
-  kingAloneGuardRead: {
-    // THE GUARD THE MOVE TAKES AWAY (danya b3r6): an attacked unit the moved
-    // piece guarded is left with only the king to guard it.
-    read: ({ words: w, student }, fact) => safe(() => {
-      const x = kingAloneGuard(w.fenBefore, w.san);
-      if (!x) return null;
-      const text = renderKingAloneGuard(x, student);
-      return moveIdeaFact(fact, w, { kind: 'aspect-own-weakness', idea: 'weakness', weight: 55, text, alsoText: text, squares: [x.square, x.attacker], extraClaims: [`king-alone-guard:${x.square}`] });
-    }),
-    computer: 'kingAloneGuard',
-    kind: 'point',
-    phase: ANY,
-    surfaces: FACT_SET_SURFACES,
-  },
+
   replyPushStoppedRead: {
-    // THE PAWN PUSH THE MOVE STOPS (danya b3 match): a quiet push of theirs
-    // that the engine's other lines play, safe before, losing after.
-    read: ({ words: w, student, before, passBefore }, fact) => safe(() => {
-      const x = replyPushStopped(w.fenBefore, w.san, before, passBefore);
-      if (!x) return null;
-      const text = renderReplyPushStopped(x, student);
-      return moveIdeaFact(fact, w, { kind: 'stop', idea: 'prevent', weight: 66, text, alsoText: text, squares: [x.to], extraClaims: [`push-hold:${x.to}`, `stops:${x.push}`] });
+    // THEIR QUIET PUSH, STOPPED (`moveStops.pushesStopped`, danya b3 match):
+    // a quiet push of theirs the engine's other lines play, safe before,
+    // losing after — moveStops' wanted moves widened with the engine.
+    read: ({ words: w, before, passBefore }, fact) => safe(() => {
+      const out = pushesStopped(w.fenBefore, w.san, before, passBefore).flatMap((st) => {
+        const f = moveIdeaFact(fact, w, { kind: 'stop', idea: 'prevent', weight: 66, text: moveLead(w, st.clause), alsoText: `It ${st.clause.replace(/^is /, 'is also ')}`, squares: st.squares, extraClaims: [`push-hold:${st.squares[0]}`, `stops:${st.san}`] });
+        return f ? [f] : [];
+      });
+      return out.length > 0 ? out : null;
     }),
-    computer: 'replyPushStopped',
+    computer: 'moveStops',
     kind: 'point',
-    phase: ANY,
-    surfaces: FACT_SET_SURFACES,
-  },
-  pinnedCannotTakeRead: {
-    // THE PINNED PIECE THAT CANNOT TAKE (danya b3 match): the moved unit is
-    // attacked only by a piece pinned to its king — the pin is why it works.
-    read: ({ words: w, student }, fact) => safe(() => {
-      const x = pinnedCannotTake(w.fenBefore, w.san);
-      if (!x) return null;
-      const text = renderPinnedCannotTake(x, student);
-      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'tactic', weight: 64, text, alsoText: text, squares: [x.to, x.pinned, x.pinner, x.king], extraClaims: [`pinned-cannot-take:${x.pinned}`] });
-    }),
-    computer: 'pinnedCannotTake',
-    kind: 'plan-line',
-    phase: ANY,
-    surfaces: FACT_SET_SURFACES,
-  },
-  paperGuardRead: {
-    // THE GUARD THAT ONLY WORKS ON PAPER (danya b3 match): the new guard's
-    // take-back opens a line onto a piece of its own, which falls.
-    read: ({ words: w, student }, fact) => safe(() => {
-      const x = paperGuard(w.fenBefore, w.san);
-      if (!x) return null;
-      const text = renderPaperGuard(x, student);
-      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'tactic', weight: 66, text, alsoText: text, squares: [x.loss], extraClaims: [`paper-guard:${x.unit}`] });
-    }),
-    computer: 'paperGuard',
-    kind: 'plan-line',
-    phase: ANY,
-    surfaces: FACT_SET_SURFACES,
-  },
-  castleDeniedRead: {
-    // THE MOVE THAT TAKES AWAY CASTLING (danya b3r6): the moved piece now hits
-    // a square the other king must cross or land on to castle.
-    read: ({ words: w, student }, fact) => safe(() => {
-      const x = castleDenied(w.fenBefore, w.san);
-      if (!x) return null;
-      const text = renderCastleDenied(x, student);
-      return moveIdeaFact(fact, w, { kind: 'plan-line', idea: 'king-safety', weight: 52, text, alsoText: text, squares: [x.square], extraClaims: [`castle-denied:${x.square}`] });
-    }),
-    computer: 'castleDenied',
-    kind: 'plan-line',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },
@@ -7656,6 +7595,19 @@ export const BOARD_COMPUTERS = {
       return moveIdeaFact(fact, w, { kind: 'defence-idea', idea: 'rescue', weight: 66, text: desperadoLine(d, w.moverIsStudent !== false ? 'your' : 'their', w.fenBefore), squares: [d.from, d.to, ...(d.other ? [d.other.square] : [])], extraClaims: [`desperado:${d.from}${d.to}`] });
     }),
     computer: 'desperadoAt',
+    kind: 'defence-idea',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  takesFirstMove: {
+    // THE ATTACKED PIECE THAT TAKES OR CHECKS FIRST (split out of desperadoAt,
+    // 2026-12-09): an in-between move — the forcing move before the retreat.
+    read: ({ words: w, bestUci, lines }, fact) => safe(() => {
+      const d = takesFirst(w.fenBefore, w.san, bestUci, lines ?? []);
+      if (!d) return null;
+      return moveIdeaFact(fact, w, { kind: 'defence-idea', idea: 'rescue', weight: 66, text: takesFirstLine(d, w.moverIsStudent !== false ? 'your' : 'their'), squares: [d.from, d.to], extraClaims: [`desperado:${d.from}${d.to}`] });
+    }),
+    computer: 'inBetweenMove',
     kind: 'defence-idea',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
@@ -8004,15 +7956,13 @@ export const BOARD_COMPUTERS = {
   },
   engineJudgements: {
     // HIS PLAIN JUDGEMENTS (Builder b19 r3–r6): the engine's score against the
-    // material count, and the spread of its lines before and after the move.
-    read: ({ words: w, student, before, after }, fact) => safe(() => {
+    // material count (the spread of the lines is `choiceWeights`).
+    read: ({ words: w, student, after }, fact) => safe(() => {
       const out: CoachFact[] = [];
       const fenAfter = boardAfter(w.fenBefore, w.san);
       if (!fenAfter) return out;
-      const mover = sideToMove(w.fenBefore);
       const key4 = (f: string): string => f.split(' ').slice(0, 4).join(' ');
       const said: Array<{ j: EngineJudgement; on: string }> = [];
-      for (const j of [choiceJudgement(w.fenBefore, before), choiceJudgement(fenAfter, after)]) if (j) said.push({ j, on: j.side === mover ? w.fenBefore : fenAfter });
       for (const j of engineJudgements(w.fenBefore, w.san, after[0])) said.push({ j, on: fenAfter });
       for (const { j, on } of said) {
         const claim = `judge:${j.kind}:${'verdict' in j ? j.verdict : ''}:${j.side}`;
@@ -8023,6 +7973,31 @@ export const BOARD_COMPUTERS = {
       return out;
     }),
     computer: 'engineJudgements',
+    kind: 'quality',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  choiceWeights: {
+    // HOW MUCH THE CHOICE MATTERS (`evalWords.choiceWeightOf`, split out of
+    // engineJudgements 2026-12-09): the spread of the lines before and after
+    // the move, read for the side to move on each board.
+    read: ({ words: w, student, before, after }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const fenAfter = boardAfter(w.fenBefore, w.san);
+      if (!fenAfter) return out;
+      const mover = sideToMove(w.fenBefore);
+      const key4 = (f: string): string => f.split(' ').slice(0, 4).join(' ');
+      for (const j of [choiceWeightOf(w.fenBefore, before), choiceWeightOf(fenAfter, after)]) {
+        if (!j) continue;
+        const on = j.side === mover ? w.fenBefore : fenAfter;
+        const claim = `judge:${j.kind}:${'verdict' in j ? j.verdict : ''}:${j.side}`;
+        const text = renderEngineJudgement(j, student, key4(on));
+        out.push(placedAs(fact({ key: `judgement~eval~44~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
+          seat: j.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: on }), 'eval', null));
+      }
+      return out;
+    }),
+    computer: 'choiceWeight',
     kind: 'quality',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
@@ -10045,6 +10020,15 @@ export const BOARD_COMPUTERS = {
             out.push(fact({ key, claims: [key], text: texts[k], proof: squaresProof(texts[k], squares) ?? NO_PROOF.description, squares, stakes: null,
               seat: shift.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: shift.mover === ctx.student, thread: LOCAL_THREAD, fen: ctx.fen }));
           });
+        }
+        // The guard the move played adds that only works on paper: the
+        // take-back opens a line onto a piece of its own (`guardOnPaper`).
+        const paper = guardOnPaper(ctx.prior.fenBefore, ctx.prior.san);
+        if (paper) {
+          const key = `paper-guard:${paper.unit}`;
+          const text = renderGuardOnPaper(paper, ctx.student);
+          out.push(fact({ key, claims: [key], text, proof: squaresProof(text, paper.squares) ?? NO_PROOF.description, squares: paper.squares, stakes: null,
+            seat: paper.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: paper.mover === ctx.student, thread: LOCAL_THREAD, fen: ctx.fen }));
         }
         for (const d of takeBackDrops(ctx.prior.fenBefore, ctx.prior.san)) {
           const key = `take-back-drop:${d.defence}:${d.lost.square}`;
