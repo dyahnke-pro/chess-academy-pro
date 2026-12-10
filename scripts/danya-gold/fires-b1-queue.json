@@ -1496,5 +1496,38 @@
   "computer": "evalWords",
   "claim": "…Bh6 is the turning point: before it the game was level; after it you are losing.",
   "note": "Board-none queue (plan): read on its pair rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 3 6 / Bh6."
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#472",
+  "idea": "Dark-square weaknesses on the kingside are the theme he points to.",
+  "fen": "r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/1Q2RNP1/Pp1N1PBP/6K1 w - - 0 23",
+  "san": "Qxb2",
+  "student": "b",
+  "computer": "situationLesson",
+  "claim": "Your bishop on g7 has no rival on the dark squares, since their bishop of that colour is gone",
+  "note": "Board-none queue (weakness): read on its pair r1r3k1/1p3pbp/1q1p2p1/1b1Pp3/1P2P3/1Q2RNP1/Pp1N1PBP/6K1 w - - 0 23 / Qxb2."
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#32",
+  "idea": "h3 would stop Ng4, but he wants a move that also reinforces the centre.",
+  "fen": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 1 6",
+  "san": "h3",
+  "student": "w",
+  "computer": "moveStops",
+  "claim": "It also stops …Bg4, which would hit your queen on d1.",
+  "note": "Board-none queue (decision-weight): read on its pair rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 1 6 / h3."
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#49",
+  "idea": "Reinforce control of d4 first, to prepare Bh6.",
+  "fen": "rnbq1rk1/pp3pbp/2pp1np1/4p3/P2PP3/2N1BP2/1PPQ2PP/R3KBNR w KQ - 0 8",
+  "san": "Bh6",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "After …exd4 Bxg7, …dxc3 forks your queen on d2 and your pawn on b2, and the pawn on b2 falls.",
+  "note": "Board-none queue (plan): read on its pair rnbq1rk1/pp3pbp/2pp1np1/4p3/P2PP3/2N1BP2/1PPQ2PP/R3KBNR w KQ - 0 8 / Bh6."
  }
 ]
