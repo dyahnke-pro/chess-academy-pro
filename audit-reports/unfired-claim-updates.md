@@ -19,3 +19,27 @@
 
 ## Separate change: 29 claims had "It also " stripped
 The claim starts at its verb. "It also" is the composer's joiner and never appears in the fact ("Your c3 takes …", "You played c3 — it takes …"). The rest of each claim's words are unchanged.
+
+## The false "wins" line (coordinator, 2026-12-10)
+`tryLines.winsRead` counted material at the engine line's quiet end, so a capture the other side could take straight back was said as won whenever the line chose not to retake (a gambit). Example: "d4 …exd4 wins your pawn on d4 for them"; Nxd4 retakes.
+- Fix: right after the gainer's last capture, no win is claimed when the other side has a legal capture that nets back at least the counted gain (the exchange count, pins included). The test on the Four Knights board fails on the old code.
+- Not run after this fix: the Review walk on the sample. Every result below comes from Stockfish depth 18 on the stated line and from checking this new rule by hand. None is a new run of the walk.
+
+I engine-checked all 26 non-"win back" material claims that the after-board fix exposed on the 63-row sample (Stockfish depth 18 at the end of each stated line).
+
+False: 4. My checks of the new rule say three are now dropped and one is reworded.
+- -FRuDd_oXz4#3 "d4 …exd4 wins your pawn on d4 for them": Nxd4 retakes. Dropped by the new rule.
+- -FRuDd_oXz4#9 "If …exd4, they win your pawn on d4": the same pawn. Dropped.
+- 358seoKegqA#83 "If g3 …g5 Nxg5 …hxg5 Bxh5, you win their pawn on g5": after Bxh5, …gxh4 wins the bishop (engine −223 for White). Dropped.
+- Nd2NeAbF3k8#29 "If c5 …Qxd4 … …Nxa1, they come out 2 pawns' worth up": the knight on a1 is trapped and the engine is level (−67 for Black).
+  - The material count at that point is true, but the "the engine still rates it fine" note was never added when the try is the engine's own move.
+  - Fixed in `teachingSentence.ts`: the note is now added for the best move too. This is the one item that is a rewording, not a drop.
+
+A fifth claim was false and is also dropped. Nd2NeAbF3k8#29 "If Nf3 … cxb6, you come out a pawn up": …Qxe5+ or …axb6 takes it back (engine −42).
+
+True: 21. Each line holds at depth 18. Examples:
+- 91lZ8sfu-XU#26 "…b5 Qxb5+": the pawn is won.
+- Nd2NeAbF3k8#29 "Ne2 …Nxc4": Ne2 blocks the f1 bishop, so nothing takes back.
+- The rest: the knight-for-nothing lines on Nd2NeAbF3k8#53 and #51, OMpuTbOzyoc#25 and #32, and 0ipLPOAN_m8#130, which end +338 to +660 for the gainer, plus 0ipLPOAN_m8#151, -FRuDd_oXz4#36 and #41, and 475QvJRimkI#73.
+
+"Win back" claims (about 28) were not engine-checked.
