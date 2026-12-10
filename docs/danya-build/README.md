@@ -708,6 +708,17 @@ A third, in the CHECK not the app: spokenOn's review register called composeThou
 **Ideas on his analysed lines are SAID (David 2026-12-10 08:30: "Say them! Obviously.")** — an idea on a line he analyses (a board that is not a game move) is spoken by Review when it plays that line out (a try / the line played out), never set aside.
 Known fragility, not fixed: the gate matches a claim as a contiguous substring, so wording inserted inside a claim silences it — add new words after the claim.
 
+## THE BAR, RESET (David 2026-12-10 08:40: "The plan is to build a coaching chess app that speaks like him. That TEACHES like he does." + "I agree with your final points. Add this to plan.")
+
+The goal is a coach that teaches like him, not a copy of every sentence he says. So:
+1. **Ideas that are not on the board are dropped** (not open, not built, not counted): the clock, his remarks about people ("people forget", "beginners miss"), opponent tendencies, and his personal choices where the engine disagrees. Joins the judgement and remark set-asides.
+2. **It does not need to be perfect.** The 95% bar is replaced. Measured on HELD-OUT videos only (split by video, never fitted on):
+   - **Recall** on board-computable ideas: target 85–90%.
+   - **Precision** on when he speaks (said at the moments he speaks, quiet where he is): target 60–70%.
+   - **His order:** the most important idea first.
+   - **Nothing false: 100%.** This one does not bend.
+3. **The fit** (see RESEARCH-decider-composer.md): finish the labels, re-measure on r1, build the per-move feature table across the 40 videos, fit one small readable model per idea type for "does he say this here" (the decider) and a ranker for the order (the composer), test on held-out videos, then write the fitted weights in as the firing rules.
+
 ## His judgement calls are set aside (David 2026-12-10 00:42: "Exclude judgment for this list entirely even during next audit rounds. I don't want to hear about them anymore. The others need to get fixed")
 
 Every open idea of kind `evaluation` (his assessments: "very solid", "passive", "too slow", "high-risk", "White is better") is set aside: not open, not built, not reported, in this round and every later audit round. The ledger counts them as `set aside (judgement)`. A judgement idea already said stays closed. Everything else open still gets fixed.
