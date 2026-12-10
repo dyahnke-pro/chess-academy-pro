@@ -39,3 +39,20 @@ export function isHisIdea(computer: string, text: string): boolean {
 
 /** The computers that carry at least one of his idea types. */
 export const HIS_COMPUTERS: ReadonlySet<string> = new Set(Object.keys(SHAPES));
+
+const ALL_SHAPES: readonly string[] = [...new Set(Object.values(SHAPES).flat())];
+
+/** A sentence with no computer behind it (a line handed straight to the
+ *  voice): is it one of his idea types, whichever computer says it. */
+export function isHisIdeaText(sentence: string): boolean {
+  const t = ` ${ideaShape(sentence)} `;
+  return ALL_SHAPES.some((s) => t.includes(` ${s}`));
+}
+
+/** The surfaces that keep their own narration (David 2026-12-09 22:52: the
+ *  Openings tab) and the kids' section, which has its own contract (kid-safe
+ *  prose, milestone praise). Everything else is gated at the voice. */
+export function voiceExemptRoute(pathname: string | null | undefined): boolean {
+  const p = pathname ?? '';
+  return p.startsWith('/openings') || p.startsWith('/kid');
+}
