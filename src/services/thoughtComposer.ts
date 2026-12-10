@@ -186,6 +186,16 @@ export interface AlsoSaid {
 }
 
 /** Does another line on this move already say this fact's idea? */
+/** A fact's OWN claims: those that are not a family prefix of another of its
+ *  claims ("situation:pin-breakable" beside "situation:pin-breakable:g5f6d8").
+ *  Say-once matches these only (README rule 3: not the same CLAIM said in the
+ *  last few moves): a family key is a category, and a second pin, a second
+ *  open file, is a new claim (b3, the 256: five situationLesson and habit
+ *  facts held already-said on another instance of their family). */
+export function ownClaims(f: Pick<ThoughtFact, 'claims'>): string[] {
+  return f.claims.filter((c) => !f.claims.some((o) => o !== c && o.startsWith(`${c}:`)));
+}
+
 export function saidElsewhere(f: Pick<ThoughtFact, 'idea' | 'source'>, a: AlsoSaid | undefined): boolean {
   if (!a) return false;
   return a.ideas.has(f.idea) || a.sources.has(f.source) || a.sourceIdeas.some((x) => x.source === f.source && x.ideas.has(f.idea));
@@ -838,7 +848,7 @@ export function composeThought(
   // voice package is asked at pick time, against what is already picked.
   const pickedSaid = new Set<string>(memory?.keys ?? []);
   const voiceRefuses = (f: ThoughtFact): ComposedThought['held'][number]['why'] | null => {
-    const pkg = buildVoicePackage([{ kind: 'computed', text: f.text, fen: f.fen, altFen: f.altFen, squares: f.squares, claims: f.claims, lines: f.lines, proof: f.proof }], undefined, pickedSaid);
+    const pkg = buildVoicePackage([{ kind: 'computed', text: f.text, fen: f.fen, altFen: f.altFen, squares: f.squares, claims: ownClaims(f), lines: f.lines, proof: f.proof }], undefined, pickedSaid);
     if (pkg.kept.length > 0) return null;
     return pkg.dropped[0]?.said ? 'already-said' : 'refused';
   };
@@ -860,7 +870,7 @@ export function composeThought(
     if (!reg.steps.has(f.step)) { held.push({ fact: f, why: 'step-not-asked' }); continue; }
     // ALREADY SAID in this lesson, review or game: it never takes a step's
     // lead, so the next fact of the step can say something new.
-    if (memory && f.claims.some((c) => memory.keys.has(claimKey(c)))) { held.push({ fact: f, why: 'already-said' }); continue; }
+    if (memory && ownClaims(f).some((c) => memory.keys.has(claimKey(c)))) { held.push({ fact: f, why: 'already-said' }); continue; }
     // Held because another line on this move owns the fact's IDEA (not its
     // claim): named apart from already-said so the two causes count apart.
     if (memory && saidElsewhere(f, memory.alsoSaid)) { held.push({ fact: f, why: 'idea-owned-by-line' }); continue; }
@@ -1046,7 +1056,7 @@ export function composeThought(
       held.push({ fact: f, why: 'already-said' });
       continue;
     }
-    const pkg = buildVoicePackage([{ kind: 'computed', text: f.text, fen: f.fen, altFen: f.altFen, squares: f.squares, claims: f.claims, lines: f.lines, proof: f.proof }], undefined, said);
+    const pkg = buildVoicePackage([{ kind: 'computed', text: f.text, fen: f.fen, altFen: f.altFen, squares: f.squares, claims: ownClaims(f), lines: f.lines, proof: f.proof }], undefined, said);
     if (pkg.kept.length === 0) {
       held.push({ fact: f, why: pkg.dropped[0]?.said ? 'already-said' : 'refused' });
       continue;
