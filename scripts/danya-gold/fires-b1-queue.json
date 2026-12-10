@@ -2270,5 +2270,49 @@
   "claim": "(not built)",
   "status": "excluded",
   "why": "Refuted by the engine at depth 18 on rn1qkb1r/ppp2ppp/4bn2/8/3P4/8/PPP1BPPP/RNBQK1NR b: …c5 is the best move, +67 (White's view) after Nf3 Nc6 c3 cxd4 cxd4 Bb4+, against +122 for …h6 and +123 for …c6 — so 'Black does not play c5' is false."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#271",
+  "idea": "He says he missed Rg6, and now the bishop cannot be defended.",
+  "fen": "5rk1/pppq1ppp/2nb3r/8/3P2b1/2P2N1P/PP1N1PP1/R2QRBK1 b - - 0 15",
+  "san": "Rg6",
+  "student": "w",
+  "computer": "allowedClause",
+  "claim": "It lets you play hxg4, winning a bishop for a pawn.",
+  "note": "Board-none queue (tactic-found): read on its pair 5rk1/pppq1ppp/2nb3r/8/3P2b1/2P2N1P/PP1N1PP1/R2QRBK1 b - - 0 15 / Rg6."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#277",
+  "idea": "Re6 pins the queen.",
+  "fen": "5rk1/ppp1nppp/3b1r2/8/3PN2q/2P5/PP2QPB1/R3R1K1 b - - 5 22",
+  "san": "Re6",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "…Re6 pins your knight on e4 to your queen on e2.",
+  "note": "Board-none queue (move-purpose): read on its pair 5rk1/ppp1nppp/3b1r2/8/3PN2q/2P5/PP2QPB1/R3R1K1 b - - 5 22 / Re6."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#278",
+  "idea": "After Nd6, nothing works for Black; if f5, Qc4 pins the rook and wins.",
+  "fen": "5rk1/ppp1nppp/3b2r1/8/3PN2q/2P5/PP2QPB1/R3R1K1 w - - 6 23",
+  "san": "Nxd6",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Nxd6 is clearly the best move here. The next best, Qf3, gives up about a piece.",
+  "note": "Board-none queue (tactic-found): read on its pair 5rk1/ppp1nppp/3b2r1/8/3PN2q/2P5/PP2QPB1/R3R1K1 w - - 6 23 / Nxd6."
+ },
+ {
+  "video": "INCkZzSMk98",
+  "id": "INCkZzSMk98#289",
+  "idea": "If the queen drops back to h2, Black wins the rook; he asks about Qg4 instead.",
+  "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+  "san": "Qh2",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Qh2 is a real mistake. It gives up about a pawn and a half.",
+  "note": "Board-none queue (tactic-found): read on its pair 5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33 / Qh2."
  }
 ]
