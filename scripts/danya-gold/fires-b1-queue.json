@@ -2359,5 +2359,27 @@
   "claim": "(not built)",
   "status": "board-doubt",
   "why": "The pair board is move 3 (rnbqkb1r/ppp1pppp/5n2/3P4/2P5 … c6): there is no bishop on the board guarding f5 and b7 and no knight that can take on b7, so the overload he describes is not on any pair board."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#73",
+  "idea": "Could play ...c4 to close the queenside and make the rook look bad.",
+  "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+  "san": "c4",
+  "student": "b",
+  "computer": "kingSiege",
+  "claim": "After …c4, their rook on c1 does little: their pawn on c3 is blocked for good, and the c-file stays shut.",
+  "note": "Board-none queue (plan): read on its pair r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12 / c4. Built: fileReads.fileLocked."
+ },
+ {
+  "video": "Dj_hLEdDpAg",
+  "id": "Dj_hLEdDpAg#238",
+  "idea": "Black closes the queenside with c4.",
+  "fen": "r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12",
+  "san": "c4",
+  "student": "b",
+  "computer": "kingSiege",
+  "claim": "After …c4, their rook on c1 does little: their pawn on c3 is blocked for good, and the c-file stays shut.",
+  "note": "Board-none queue (plan): read on its pair r3k2r/pp2bppp/2q1p3/2ppPn1b/3P4/2P1BN1P/PP1N1PP1/2RQ1RK1 b kq - 2 12 / c4. Built: fileReads.fileLocked."
  }
 ]
