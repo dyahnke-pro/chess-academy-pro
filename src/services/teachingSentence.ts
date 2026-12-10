@@ -6994,3 +6994,17 @@ export function renderSiegeBalance(v: { mine: boolean; ahead: readonly string[];
     ], stemKeyOf(`${v.ahead.join(',')}|${m}`))
     : `Their attacking chances are greater than yours: ${count(n)} of their pieces bear on your king or are a move from it (${andList(v.ahead.slice())}), ${vs}.`;
 }
+
+/** THE FORK SQUARE TAKEN AWAY (`latentFork.forkDefused`). `mine`: the student
+ *  made the move. `targets`: "the queen on e7 and the rook on f8". */
+export function renderForkDefused(v: { mine: boolean; moveSan: string; square: string; knight: string; targets: string }): string {
+  return v.mine
+    ? rotateStem([
+      `The point of ${v.moveSan} is to guard ${v.square}: their knight on ${v.knight} was on its way there to fork your ${v.targets}.`,
+      `${v.moveSan} covers ${v.square}, the square their knight on ${v.knight} wanted, from where it would fork your ${v.targets}.`,
+    ], stemKeyOf(`${v.moveSan}|${v.square}`))
+    : rotateStem([
+      `The point of their ${v.moveSan} is to guard ${v.square}: your knight on ${v.knight} was on its way there to fork their ${v.targets}.`,
+      `Their ${v.moveSan} covers ${v.square}, the square your knight on ${v.knight} wanted, from where it would fork their ${v.targets}.`,
+    ], stemKeyOf(`${v.moveSan}|${v.square}`));
+}

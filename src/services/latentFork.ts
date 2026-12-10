@@ -35,7 +35,7 @@
 // OPPORTUNITY and the opponent's coming DANGER are the same geometry read from
 // opposite chairs, and the caller says which — never a default (the
 // `describeThreatRecognition` inversion, fixed the same week).
-import { Chess, type Square } from 'chess.js';
+import { Chess, type Color, type Square } from 'chess.js';
 import { landingIsSafe } from './positionReadingService';
 import { movesToReach } from './forwardTeaching';
 import { withMover } from '../utils/sideToMove';
@@ -312,4 +312,23 @@ export function standingKnightFork(fen: string, landed: string | null): LatentFo
     }
   }
   return best;
+}
+
+/** THE FORK SQUARE TAKEN AWAY (his "the point of …Nf4 is to protect g6"): on
+ *  the board before the move, the other side had a knight two or more quiet
+ *  moves from a fork (`detectLatentFork`); the moved piece now covers that
+ *  square, and the fork is gone from the board after. Data only. */
+export interface ForkDefused { mover: Color; square: string; knight: string; targets: Array<{ square: string; piece: string }>; by: string }
+
+export function forkDefused(fenBefore: string, san: string): ForkDefused | null {
+  let c: Chess;
+  let m;
+  try { c = new Chess(fenBefore); m = c.move(san); } catch { return null; }
+  const foe = m.color === 'w' ? 'black' as const : 'white' as const;
+  const before = detectLatentFork(fenBefore, foe);
+  if (!before) return null;
+  const after = detectLatentFork(c.fen(), foe);
+  if (after && after.square === before.square) return null;
+  if (!c.attackers(before.square as Square, m.color).includes(m.to as Square)) return null;
+  return { mover: m.color, square: before.square, knight: before.from, targets: before.targets, by: m.to };
 }

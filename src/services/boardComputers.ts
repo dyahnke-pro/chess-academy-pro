@@ -236,7 +236,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderSiegeBalance, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderSiegeBalance, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
@@ -280,7 +280,7 @@ import { conceptForBoard } from './conceptEngine';
 import { pinPressureConcept, guardRemovalConcept, type BoardConcept } from './boardTeachConcepts';
 import { deliberationFacts, deliberationMarks, fullWeighingSays, deliberationWeighing, HELD_WEIGHING_SAYS, type Deliberation } from './deliberation';
 import { detectLatentDangers, latentDangerClause, detectTradesCreatingPin, tradeDangerClause } from './latentDanger';
-import { detectLatentFork, latentForkClause, standingKnightFork, forkTargetWords } from './latentFork';
+import { detectLatentFork, latentForkClause, standingKnightFork, forkTargetWords, forkDefused } from './latentFork';
 import { detectCentralKingDanger, centralKingDangerClause } from './kingSafety';
 import { readConversion } from './conversionMethod';
 import { phaseVerdictLine } from './reviewPositionalAssessment';
@@ -5133,6 +5133,21 @@ export const BOARD_COMPUTERS = {
         const key = `harmless-attack:${ha.target}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [ha.attacker, ha.target], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: !mine, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
+      // THE FORK SQUARE TAKEN AWAY: the move covers the square the other
+      // side's knight was heading for to fork (his "the point of …Nf4 is to
+      // protect g6").
+      const fd = forkDefused(fenBefore, san);
+      if (fd) {
+        const mine = fd.mover === student;
+        let moveSan = san;
+        try { moveSan = new Chess(fenBefore).move(san).san; } catch { /* keep */ }
+        const NAMES: Record<string, string> = { n: 'knight', b: 'bishop', r: 'rook', q: 'queen', p: 'pawn', k: 'king' };
+        const targets = listAnd(fd.targets.map((t) => `${NAMES[t.piece] ?? 'piece'} on ${t.square}`));
+        const text = renderForkDefused({ mine, moveSan: fd.mover === 'b' ? `…${moveSan}` : moveSan, square: fd.square, knight: fd.knight, targets });
+        const key = `fork-defused:${fd.square}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [fd.by, fd.square, fd.knight, ...fd.targets.map((t) => t.square)], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenAfter }));
       }
       // THE TWO ATTACKS WEIGHED (his "White's attacking capabilities are far
       // greater than Black's"): the pieces at each king, and a move from it.

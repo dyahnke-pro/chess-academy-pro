@@ -1041,5 +1041,38 @@
   "computer": "inaccessibleHole",
   "claim": "Your pawn move leaves a weak square on f3 in your camp, but no knight or bishop of theirs can reach it yet, so it does not matter.",
   "note": "Board-none queue (evaluation): read on its pair r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15 / g3."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#110",
+  "idea": "Nh4 is also good, but it gives up the d4 square.",
+  "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+  "san": "Nh4",
+  "student": "w",
+  "computer": "squareReads",
+  "claim": "Their knight on c6 can jump to d4, an outpost: their pawn on c5 backs it up, and no pawn of yours can ever kick it. Nothing of yours covers d4 yet.",
+  "note": "Board-none queue (decision-weight): read on its pair 3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17 / Nh4."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#111",
+  "idea": "Qc2 to develop the queen is interesting, but it runs into a knight reply he does not love.",
+  "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+  "san": "Qc2",
+  "student": "w",
+  "computer": "pictureCounterplay",
+  "claim": "Their resource is the knight: from d4 it hits your queen on c2. Nothing stops it in the best line.",
+  "note": "Board-none queue (decision-weight): read on its pair 3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17 / Qc2."
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#119",
+  "idea": "If Black plays Nd4, White has time to react.",
+  "fen": "3rbrk1/pp2q1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R1Q1RBK1 b - - 6 18",
+  "san": "Nd4",
+  "student": "w",
+  "computer": "kingSiege",
+  "claim": "Their …Nd4 hits your knight on f3, but it is no real threat: the knight steps away with Ne5, Nh4 or Nd2, safe there, and nothing else is left loose.",
+  "note": "Board-none queue (threat-answered): read on its pair 3rbrk1/pp2q1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R1Q1RBK1 b - - 6 18 / Nd4."
  }
 ]
