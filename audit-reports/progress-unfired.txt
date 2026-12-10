@@ -14,3 +14,4 @@
 06:32 rest run: 36 of 427 rows (r4 running)
 06:49 rest run: 61 rows
 07:10 rest run (with the bench-fan fix): 18 rows
+07:20 rest run: 34 rows; causes in unfired-causes-rest.json
