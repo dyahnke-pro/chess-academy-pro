@@ -28,3 +28,9 @@ Dj_hLEdDpAg#178 Rexe3 0 3 51
 Dj_hLEdDpAg#186 Rxb2 0 4 54
 Dj_hLEdDpAg#187 Kg1 0 4 52
 Dj_hLEdDpAg#190 g5 0 3 62
+Dj_hLEdDpAg#198 c2 0 4 62
+Dj_hLEdDpAg#206 Bg4 0 2 93
+Dj_hLEdDpAg#216 Qe2 0 3 73
+Dj_hLEdDpAg#226 Nf5 0 2 66
+Dj_hLEdDpAg#242 f3 0 2 64
+Dj_hLEdDpAg#267 Ba3 0 2 63

@@ -26,3 +26,8 @@ Dj_hLEdDpAg#166 Bxd4 0 4 52
 Dj_hLEdDpAg#176 Bxd4 0 3 44
 Dj_hLEdDpAg#183 R8b2 0 3 48
 Dj_hLEdDpAg#187 Rb1+ 0 3 47
+Dj_hLEdDpAg#189 Re4 0 4 65
+Dj_hLEdDpAg#196 c3 0 4 47
+Dj_hLEdDpAg#201 Nc3 0 3 83
+Dj_hLEdDpAg#208 Nd2 0 2 77
+Dj_hLEdDpAg#219 d5 0 3 69
