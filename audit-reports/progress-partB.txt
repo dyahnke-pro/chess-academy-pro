@@ -1,1 +1,1 @@
-02:39 CT resumed; real walk said: #4 #275 #124 #133. r7 (#170 #90) running; next #324 recheck + why #231/#233/#115 lessons are held in the game walk
+02:53 CT said in real walk: #4 #275 #124 #133 #170. #231/#233/#115 held as already-said (say-once, earlier move); made won-ending its own lesson; rechecking #324 + #231/#233
