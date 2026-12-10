@@ -28,7 +28,7 @@
 // read; the order and the choice are this file's.
 import { Chess } from 'chess.js';
 import { rawFiring } from './firingSwitch';
-import { composerSelect, danyaPick, lastMoveOf, rememberMove, type SelectSurface } from './danyaSelect';
+import { composerSelect } from './danyaSelect';
 import { shortenLevel } from './recordShortening';
 import { fadeText, type FadeLevels } from './fadeText';
 import { stripThink } from '../utils/thinkPause';
@@ -629,28 +629,6 @@ export function handedToVoice(
   return { facts: kept, held };
 }
 
-/** THE FITTED SELECTOR's handover (`danyaSelect.danyaPick`): the move's best
- *  facts by what he says at a move like this one; the rest held as
- *  `not-his-idea`, never deleted. It remembers what this move said, so the
- *  next move can tell a new fact from a standing one. */
-export function selectedByDanya(
-  facts: readonly ThoughtFact[],
-  memory: ThoughtMemory | null,
-  moveSquares: ReadonlySet<string> | null,
-  surface: SelectSurface = 'lesson',
-): { facts: ThoughtFact[]; held: ComposedThought['held'] } {
-  const live = facts.filter((f) => f.text.trim().length > 0);
-  // THE LOCKED EXEMPTIONS hold here as they hold at the kind bar (CLAUDE.md
-  // "AND ONLY THE IDEAS HE WOULD SAY ARE HANDED OVER"): the move's top-staked
-  // fact, the opening's name and the danger step are said whatever they score.
-  // The selector chooses among the rest.
-  const topStake = live.reduce((m, f) => Math.max(m, stakeValue(f.stakes) ?? 0), 0);
-  const exempt = new Set(live.filter((f) => BAR_EXEMPT_STEPS.has(f.step) || mateProven(f) || ((stakeValue(f.stakes) ?? 0) >= GATE.stakeClearsCp && (stakeValue(f.stakes) ?? 0) >= topStake)));
-  const { kept } = danyaPick(live.filter((f) => !exempt.has(f)), moveSquares, lastMoveOf(memory), surface);
-  const chosen = new Set<ThoughtFact>([...exempt, ...kept]);
-  rememberMove(memory, live);
-  return { facts: live.filter((f) => chosen.has(f)), held: live.filter((f) => !chosen.has(f)).map((fact) => ({ fact, why: 'not-his-idea' as const })) };
-}
 
 /** HIS VOICE (`hisVoice.ts`, one table for every door): a fact a computer of
  *  pure noise made is held as `not-his-idea` on every surface but chat. */
@@ -796,10 +774,9 @@ export function composeThought(
     : ((): { facts: ThoughtFact[]; held: ComposedThought['held'] } => {
       const his = given2.filter((f) => hisVoiceOf(f));
       const notHis = given2.filter((f) => !his.includes(f)).map((f) => ({ fact: f, why: 'not-his-idea' as const }));
-      if (surface === 'lesson' && composerSelect() === 'danya') {
-        const sel = selectedByDanya(his, memory, moveSquares, 'lesson');
-        return { facts: sel.facts, held: [...notHis, ...sel.held] };
-      }
+      // EVERY BUILT IDEA OF HIS IS HANDED TO THE VOICE: nothing fitted may
+      // veto it (the fitted selector held built rows as not-his-idea — Fixer
+      // D, 1671V8LrEwk#65, 26ZXZEiudhA#11).
       return { facts: his, held: notHis };
     })();
   // ONE REASON A MOVE was the old door's proxy for "what he would say": with

@@ -19,7 +19,7 @@ import type { DecisiveReason } from './decisiveReason';
 import { knownSlipIndexNow, knownSlipsAt, type KnownSlipIndex } from './knownSlips';
 import { lineSeatAt } from '../utils/andList';
 import { newLessonVoice } from './reviewMoveBriefing';
-import { depthClaim, type IdeaKind } from './ideaKind';
+import { IDEA_FAMILY, depthClaim, type IdeaKind } from './ideaKind';
 import { composeThought, mateProven, NOT_LED, type ComposedThought, type ThoughtFact, type ThoughtSource } from './thoughtComposer';
 import { placeFact, stakesOf, LOCAL_THREAD, type CoachFact, type CoachFactKind, type FactSeat, type FactGroup } from './coachFact';
 import { depthClauses, type DepthClause } from './thinkAloud';
@@ -284,7 +284,15 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // claim is THIS move's idea on its squares, its idea and weight ride its key
   // (`thoughtKey`), and the step it speaks in follows from its kind.
   const push = (fs: readonly CoachFact[], source: ThoughtSource): void => {
-    for (const f of fs) { const k = thoughtKey(f); facts.push({ ...f, source, idea: k.idea, weight: k.weight, restates: k.restates || routineMove(f, k.idea, source) }); }
+    for (const f of fs) {
+      const k = thoughtKey(f);
+      // A fact that does not carry its idea (built as a plain fact, not by
+      // `moveIdeaFact`) is refused here and named, never handed on: an
+      // idea-less fact threw at the composer and silenced a whole Review
+      // game (offMainRoad, 475QvJRimkI). Push such a computer with its idea.
+      if (!(k.idea in IDEA_FAMILY) || !Number.isFinite(k.weight)) { console.warn(`moveThoughtFacts: ${f.computer} fact pushed without its idea — push it with one`); continue; }
+      facts.push({ ...f, source, idea: k.idea, weight: k.weight, restates: k.restates || routineMove(f, k.idea, source) });
+    }
   };
 
   // THE BRIEFING'S ASPECTS — the threat, the material, the trade, the tactic,
