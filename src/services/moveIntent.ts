@@ -144,18 +144,33 @@ function storedFanWithCandidates(rec: StoredMoveRead, playedUci: string | null, 
 /** A recorded move's reads as the four a move's computers take: the stored fan
  *  before it (with the candidates' reads), and the played line as the
  *  board-after read. No pass reads are stored, so those are empty — never
- *  invented. Null when the record kept no line at all. */
-export function storedIntentReads(fenBefore: string, san: string, rec: StoredMoveRead): IntentReads | null {
+ *  invented. Null when the record kept no line at all.
+ *
+ *  THE BOARD AFTER THE MOVE IS THE NEXT MOVE'S BOARD (danya unfired fixer,
+ *  2026-12-10): the record already holds that board's fan — the next move's
+ *  own weighed reads. With only the played line here, every read that weighs
+ *  the other side's replies (the tries and why-nots on the board after the
+ *  move, which need two lines or more) never ran in Review: built ideas such
+ *  as "If …Nf6, d4 strikes in the centre" were computed on their board and
+ *  never reached the walk. `next` is that recorded move (null at the game's
+ *  last move); its fan joins the played line, the played line first. */
+export function storedIntentReads(fenBefore: string, san: string, rec: StoredMoveRead, next: { san: string; rec: StoredMoveRead } | null): IntentReads | null {
   let playedUci: string | null = null;
-  try { const m = new Chess(fenBefore).move(san); playedUci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
+  let fenAfter = '';
+  try { const c = new Chess(fenBefore); const m = c.move(san); playedUci = `${m.from}${m.to}${m.promotion ?? ''}`; fenAfter = c.fen(); } catch { return null; }
   const before = storedFanWithCandidates(rec, playedUci, fenBefore);
-  const after: AnalysisLine[] = rec.evaluation != null && rec.pv?.afterPlayed.length
+  const played: AnalysisLine[] = rec.evaluation != null && rec.pv?.afterPlayed.length
     ? [{ rank: 1, evaluation: rec.evaluation, mate: storedMate(rec.evaluation), moves: [...rec.pv.afterPlayed] }]
     : [];
+  const nextFan = ((): AnalysisLine[] => {
+    if (!next) return [];
+    try { const m = new Chess(fenAfter).move(next.san); return storedFanWithCandidates(next.rec, `${m.from}${m.to}${m.promotion ?? ''}`, fenAfter); } catch { return []; }
+  })();
+  const seen = new Set(played.map((l) => l.moves[0]));
+  const after = [...played, ...nextFan.filter((l) => l.moves.length > 0 && !seen.has(l.moves[0]))].map((l, k) => ({ ...l, rank: k + 1 }));
   if (before.length === 0 && after.length === 0) return null;
   return { before, after, passBefore: [], passAfter: [], ...(rec.weighed?.inner?.length ? { inner: rec.weighed.inner.map((x) => ({ path: x.path, reads: x.reads.map((r) => ({ moves: r.moves, evaluation: r.evaluation, mate: r.mate })) })) } : {}) };
 }
-
 
 /** How each half reads the engine. Chosen by measurement against his games
  *  (`moveIntent.measure.test.ts`), not by taste. */
