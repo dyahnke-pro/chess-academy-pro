@@ -4202,5 +4202,104 @@
   "computer": "purposeIdeas",
   "claim": "Bd3 clears f1 for your rook: Re1+ can follow",
   "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "DqBi8Zt412s#212",
+  "round": "r2",
+  "idea": "Bb6 and then f5 end it.",
+  "fen": "r3k1nr/pp3p1p/4b1n1/3p4/3p1P2/3B1N2/PPP3PP/R1BKR3 w kq - 0 15",
+  "san": "f5",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "f5 traps their bishop on e6",
+  "video": "DqBi8Zt412s"
+ },
+ {
+  "id": "Mre1JH64oWs#8",
+  "round": "r2",
+  "idea": "After Bd6 the next step is c6.",
+  "fen": "rnbqk2r/ppp2ppp/3b1n2/3pp3/8/P2PP2P/1PPN1PP1/R1BQKBNR b KQkq - 0 5",
+  "san": "c6",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…c6 is about as good as …c5, and you stay a little better.",
+  "video": "Mre1JH64oWs"
+ },
+ {
+  "id": "Mre1JH64oWs#11",
+  "round": "r2",
+  "idea": "He changes the setup with c6 but keeps his preferred structure.",
+  "fen": "rnbqk2r/ppp2ppp/3b1n2/3pp3/8/P2PP2P/1PPN1PP1/R1BQKBNR b KQkq - 0 5",
+  "san": "c6",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…c6 is about as good as …c5, and you stay a little better.",
+  "video": "Mre1JH64oWs"
+ },
+ {
+  "id": "Mre1JH64oWs#31",
+  "round": "r2",
+  "idea": "White is not threatening anything, so Nd7 is fine.",
+  "fen": "r1bqr1k1/1pn2ppp/2pb1n2/p2pp1P1/8/PP1PP2P/1BPNQPB1/R3K1NR b KQ - 0 11",
+  "san": "Nd7",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Nd7 is the engine's own choice here, and you stay a little better.",
+  "video": "Mre1JH64oWs"
+ },
+ {
+  "id": "Mre1JH64oWs#36",
+  "round": "r2",
+  "idea": "c5 is a nice central square for the knight.",
+  "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+  "san": "Nc5",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…Nc5 is a good practical move: the game stays where it was.",
+  "video": "Mre1JH64oWs"
+ },
+ {
+  "id": "Mre1JH64oWs#50",
+  "round": "r2",
+  "idea": "The knight goes to d3 to win a pawn.",
+  "fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2PQ2/1BPN1PB1/R3K1NR b KQ - 4 16",
+  "san": "Nfd3+",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Nfd3+ would hit their units on b2 and f2 at once.",
+  "video": "Mre1JH64oWs"
+ },
+ {
+  "id": "Mre1JH64oWs#69",
+  "round": "r2",
+  "idea": "He calls the bishop-d6 and c6 setup still very solid.",
+  "fen": "rnbqkbnr/ppp2ppp/8/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR b KQkq - 1 3",
+  "san": "Nf6",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "After …Bd6 e4: your plan in the best line: …c6 backs your pawn on d5",
+  "video": "Mre1JH64oWs"
+ },
+ {
+  "id": "Mre1JH64oWs#83",
+  "round": "r2",
+  "idea": "Panic moves like g6 on the king side are how you get checkmated.",
+  "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+  "san": "g6",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…g6 is a real mistake. It gives up about a pawn.",
+  "video": "Mre1JH64oWs"
+ },
+ {
+  "id": "Mre1JH64oWs#84",
+  "round": "r2",
+  "idea": "So we ignore the attack and play Nc5.",
+  "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+  "san": "Nc5",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…Nc5 is a good practical move: the game stays where it was.",
+  "video": "Mre1JH64oWs"
  }
 ]
