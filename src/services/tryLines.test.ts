@@ -88,3 +88,20 @@ describe('tryLines', () => {
     expect(qe1.some((t) => t.claim.kind === 'wins')).toBe(false);
   });
 });
+
+// -FRuDd_oXz4 (Four Knights, after …Nf6): the line d4 …exd4 Nd5 gambits the
+// pawn by choice; Nxd4 takes it straight back. A pawn the other side can take
+// back at once is not won (the Review walk said "d4 …exd4 wins your pawn on
+// d4 for them").
+describe('tryLines: a capture the other side takes straight back wins nothing', () => {
+  const FOUR_KNIGHTS = 'r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4';
+  const reads: WeighRead[] = [
+    { evaluation: 10, mate: null, moves: ['f1b5', 'f8b4', 'e1g1', 'e8g8', 'b5c6', 'd7c6'], earlier: null },
+    { evaluation: 0, mate: null, moves: ['d2d4', 'e5d4', 'c3d5', 'f8e7', 'f1c4', 'e8g8', 'e1g1'], earlier: null },
+  ];
+  it('d4 …exd4 is not said to win the pawn on d4', () => {
+    const ts = tryLines({ fen: FOUR_KNIGHTS, reads, rating: 1500, played: null });
+    expect(ts.some((t) => t.uci === 'd2d4' && t.claim.kind === 'wins' && !t.claim.back)).toBe(false);
+    expect(ts.map((t) => renderTryLine(t, 'w', 0)).some((x) => /wins your pawn on d4|win your pawn on d4/.test(x))).toBe(false);
+  });
+});

@@ -307,6 +307,21 @@ function winsRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number } | 
     // recapture).
     const back = (low <= -2 && endFor >= -0.5 && endFor <= 0.5) || (startFor <= -1 && endFor >= 1 && endFor <= -startFor + 0.5);
     if (endFor < 1 && !back) continue;
+    // WON ONLY WHEN IT CANNOT BE TAKEN STRAIGHT BACK (danya unfired, Four
+    // Knights after …Nf6: "d4 …exd4 wins your pawn on d4 for them" — Nxd4
+    // takes it back at once; the engine's line chose Nd5 instead, a gambit,
+    // the other side's choice). Right after the gainer's last capture the
+    // other side is to move: when one of its legal captures nets back at
+    // least what the line counts as won (the exchange count, pins and all),
+    // the material is not won by force and no win is claimed.
+    if (!back && at + 1 < w.boards.length) {
+      const after = w.boards[at + 1];
+      if (after.turn() !== gainer) {
+        const fen = after.fen();
+        const regain = after.moves({ verbose: true }).filter((m) => m.captured).reduce((best, m) => Math.max(best, legalSeeGainFor(fen, m.to as Square, after.turn())), 0);
+        if (regain >= endFor) continue;
+      }
+    }
     // The unit named is the one the gainer really nets: its biggest capture
     // worth more than everything taken back from it, or the capture worth
     // exactly the net (a pawn won in a trade of pieces); else the capture
