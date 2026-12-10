@@ -3983,7 +3983,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const what = tryUnit(c.unit, student);
       const worth = ({ p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 } as Record<string, number>)[c.unit.piece];
       const verdict = c.gainer === t.mover && t.costCp >= 60 ? ` Even so, the engine prefers ${t.bestName}.`
-        : c.gainer !== t.mover && t.costCp < 60 && t.bestName ? ` The engine still rates ${t.name} fine: ${tryWho(t.mover, student)} get enough for it.` : '';
+        : c.gainer !== t.mover && t.costCp < 60 ? ` The engine still rates ${t.name} fine: ${tryWho(t.mover, student)} get enough for it.` : '';
+      // (The engine's own move too: a best move that gives material back has
+      // its compensation said — Nd2NeAbF3k8 c5 …Qxd4 … …Nxa1 "they come out
+      // 2 pawns' worth up" with the knight on a1 trapped, the engine level.)
       if (c.back) return `If ${line}, ${who} win back ${what}.${verdict}`;
       const up = c.net === 1 ? 'a pawn' : `${c.net} pawns' worth`;
       if (!c.named) return `If ${line}, ${who} come out ${up} up.${verdict}`;
