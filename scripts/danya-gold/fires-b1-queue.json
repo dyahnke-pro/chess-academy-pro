@@ -1318,5 +1318,16 @@
   "computer": "evalWords",
   "claim": "…Bd6 is a real mistake. It gives up about a pawn and a half.",
   "note": "Board-none queue (decision-weight): read on its pair r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12 / Bd6."
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#146",
+  "idea": "Some people play bishop to h6 to chase the queen away, but he does not like that setup.",
+  "fen": "r1bqk1nr/pp2ppbp/2np2p1/8/4P3/1PN5/PBPQ1PPP/R3KBNR b KQkq - 2 7",
+  "san": "Bh6",
+  "student": "b",
+  "computer": "kingSiege",
+  "claim": "Your …Bh6 hits their queen on d2, but it is no real threat: it steps away with Qd3, Qd5, Qe2 or Qd1 to a safe square.",
+  "note": "Board-none queue (move-purpose): read on its pair r1bqk1nr/pp2ppbp/2np2p1/8/4P3/1PN5/PBPQ1PPP/R3KBNR b KQkq - 2 7 / Bh6."
  }
 ]
