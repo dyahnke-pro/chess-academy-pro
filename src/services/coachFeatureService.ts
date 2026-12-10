@@ -2795,21 +2795,18 @@ function* reviewSegmentSteps(
         // THE OPENING, NAMED ON ITS MOVE (David 2026-12-05, his speedruns: "the
         // Sicilian" on c5, "the Alapin — positionally healthy" on c3): the
         // story's name, road and plan ride the walk; its statistics stay behind
-        // the Theory button (filtered just below).
+        // the Theory button; the played line's own theory rides the thought.
         }).filter((f) =>
-          // The book's statistics (main move or sideline, how it scores, the
-          // usual reply) are the Theory button's (option B, David 2026-11-12);
-          // the other main tries and their aims are theory the walk teaches.
-          !(f.kind === 'book-standing' || f.kind === 'book-score' || f.kind === 'book-reply')
-          // A computer Review's own facets already read on this move says it
-          // there (the registry's reads, both seats); every other computer's
-          // fact reaches the walk through the thought — situationLesson,
-          // the habits, the tries were excluded wholesale as "teaching
-          // moves" and so were never said in Review (danya b3, the real walk).
-          && !facets.some((x) => x.computer === f.computer)
-          // The trip reads the line ahead as a plan; in a game the moves that
-          // followed were answers to the board ("Qc3 sends the queen on to e4,
-          // by way of b3 and f3" — hindsight), so Review leaves it to lessons.
+          // THE PLAYED LINE'S THEORY IS SAID (David 2026-12-10 00:29): the
+          // usual reply, the main move, how often masters play it — for the
+          // move played. The Theory button stays the deep dive into every
+          // popular line that could be played.
+          // A fact Review's own facets already say on this move — the same
+          // claim, or the same words — is said there. Dedupe is by CLAIM,
+          // never by computer: a second lesson of situationLesson, a second
+          // pawn break, is a different idea and reaches the walk through the
+          // thought (b3, the 256 built-but-not-said).
+          !facets.some((x) => x.computer === f.computer && (x.text === f.text || (x.claims ?? []).some((c) => f.claims.includes(c))))
           && f.source !== 'pieceRoute');
         // Behind a line that already teaches this move, the composer's first
         // fact is the move's second job and nothing follows it (two jobs a
