@@ -1930,5 +1930,60 @@
   "computer": "tryLines",
   "claim": "If Qb3 …Rxd2, they win back your knight on d2.",
   "video": "INCkZzSMk98"
+ },
+ {
+  "id": "J4WzTSR3hmo#9",
+  "round": "r5",
+  "idea": "He calls Black's d6 a setup that is passive but nothing terrible.",
+  "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 2 3",
+  "san": "d6",
+  "student": "w",
+  "computer": "theirMoveCost",
+  "claim": "Their …d6 shuts in their own bishop on f8",
+  "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#14",
+  "round": "r5",
+  "idea": "He likes the bishop coming out to d3 next.",
+  "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+  "san": "Bd3",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Bd3 brings out your bishop, and it is the natural, best move here.",
+  "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#23",
+  "round": "r5",
+  "idea": "Bishop to b5 looks tempting against the unprotected knight on c6, but Black can defend.",
+  "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+  "san": "Bb5",
+  "student": "w",
+  "computer": "picturePlan",
+  "claim": "On b5 the bishop hits their knight on c6",
+  "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#29",
+  "round": "r5",
+  "idea": "Pushing d5 opens the e-file, the direct path to Black's king.",
+  "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+  "san": "d5",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "If …exd5, their pawn from e6 leaves the cover in front of their king on e8",
+  "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#38",
+  "round": "r5",
+  "idea": "Queen to e2 stacks a second piece on the e-file, a battery pressing the bishop.",
+  "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+  "san": "Qe2+",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Their king is still in the centre on e8 with the e-file open, and your queen on e2 already stands there",
+  "video": "J4WzTSR3hmo"
  }
 ]
