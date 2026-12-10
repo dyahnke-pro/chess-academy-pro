@@ -786,5 +786,27 @@
   "computer": "boardJudgements",
   "claim": "Ke2 gives up castling for good: their king on e2 will be weak in the centre",
   "note": "Board-none queue (plan): read on its pair r1b2rk1/pp2pp1p/2np2p1/2pP4/8/1PqBPN2/P4PPP/R2QK2R w KQ - 0 12 / Ke2."
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#119",
+  "idea": "After Bd7, e5, dxe5 is the line the engine likes.",
+  "fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+  "san": "e5",
+  "student": "b",
+  "computer": "pictureCounterplay",
+  "claim": "Their one resource is the pawn break dxe5",
+  "note": "Board-none queue (evaluation): read on its pair rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4 / e5."
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#180",
+  "idea": "Black has set themselves up for failure.",
+  "fen": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10",
+  "san": "a5",
+  "student": "b",
+  "computer": "pictureVerdict",
+  "claim": "You're slightly worse, and the active tries only make it worse",
+  "note": "Board-none queue (evaluation): read on its pair r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10 / a5."
  }
 ]
