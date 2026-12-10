@@ -2314,5 +2314,38 @@
   "computer": "evalWords",
   "claim": "Qh2 is a real mistake. It gives up about a pawn and a half.",
   "note": "Board-none queue (tactic-found): read on its pair 5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33 / Qh2."
+ },
+ {
+  "video": "J4WzTSR3hmo",
+  "id": "J4WzTSR3hmo#10",
+  "idea": "Knight to c3 is the simplest punishment; c4 suits a different taste but fits poorly here.",
+  "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "san": "Nc3",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Nc3 brings out your knight, and it is the natural, best move here.",
+  "note": "Board-none queue (plan): read on its pair r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4 / Nc3."
+ },
+ {
+  "video": "J4WzTSR3hmo",
+  "id": "J4WzTSR3hmo#34",
+  "idea": "The worst case is letting Black bring the bishop to e7 and castle kingside.",
+  "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+  "san": "Be7",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "Nothing stands between their king on e8 and the rook any more: castle kingside.",
+  "note": "Board-none queue (plan): read on its pair r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8 / Be7."
+ },
+ {
+  "video": "J4WzTSR3hmo",
+  "id": "J4WzTSR3hmo#46",
+  "idea": "A3 should be played whatever the follow-up, since the knight must retreat to a6.",
+  "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 0 11",
+  "san": "a3",
+  "student": "w",
+  "computer": "kingSiege",
+  "claim": "Your a3 hits their knight on b4, but it is no real threat: it steps away with …Na6 to a safe square.",
+  "note": "Board-none queue (move-purpose): read on its pair r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 0 11 / a3."
  }
 ]
