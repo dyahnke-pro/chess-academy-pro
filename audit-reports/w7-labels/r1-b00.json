@@ -1,0 +1,702 @@
+[
+ {
+  "id": "475QvJRimkI#11",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "d5 appears only inside a plan line; the ...Bxf3 regain of the pawn is not said."
+ },
+ {
+  "id": "475QvJRimkI#12",
+  "round": "r1",
+  "file": "board",
+  "label": "moveIntent",
+  "why": "Says c3 stops ...exd4."
+ },
+ {
+  "id": "475QvJRimkI#13",
+  "round": "r1",
+  "file": "board",
+  "label": "openingTheoryFacts",
+  "why": "Says c3 is the main move here."
+ },
+ {
+  "id": "475QvJRimkI#14",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Says Nbd2 shuts in the c1 bishop."
+ },
+ {
+  "id": "475QvJRimkI#15",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Development plans named, but not Bg5 first so Nbd2 does not block it."
+ },
+ {
+  "id": "475QvJRimkI#16",
+  "round": "r1",
+  "file": "board",
+  "label": "purposeIdeas",
+  "why": "Qe1 steps out of the h5 bishop's pin, freeing the f3 knight."
+ },
+ {
+  "id": "475QvJRimkI#17",
+  "round": "r1",
+  "file": "board",
+  "label": "moveJob",
+  "why": "Qe1 adds a guard to e4; flexibility not said but reinforcing is."
+ },
+ {
+  "id": "475QvJRimkI#18",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Only a line shows Nxd4 dropping the d1 queen; Qe1 defusing ...exd4 is not stated."
+ },
+ {
+  "id": "475QvJRimkI#19",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:planSteps",
+  "why": "Knight route h4-f5 said; the queen swing to g3 is missing."
+ },
+ {
+  "id": "475QvJRimkI#20",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Calls the Fantasy an attacking opening: go after the king."
+ },
+ {
+  "id": "475QvJRimkI#21",
+  "round": "r1",
+  "file": "board",
+  "label": "newTiedDefender",
+  "why": "Says the h5 bishop holds f7, so the pressure only ties it down."
+ },
+ {
+  "id": "475QvJRimkI#22",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Qb3 threatens nothing serious, ...b5 comes, Bb3 steps the bishop back."
+ },
+ {
+  "id": "475QvJRimkI#23",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing about keeping the bishop on the a2-g8 diagonal against f7."
+ },
+ {
+  "id": "475QvJRimkI#24",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Says ...Ngf6 threatens nothing serious on e4, but not the tactic refuting ...Nxe4."
+ },
+ {
+  "id": "475QvJRimkI#25",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Predicts ...Bd6 coming; ...Be7 called playable but slightly worse."
+ },
+ {
+  "id": "475QvJRimkI#26",
+  "round": "r1",
+  "file": "board",
+  "label": "guardThinned",
+  "why": "The h5 bishop leaves f7, now guarded only by the king."
+ },
+ {
+  "id": "475QvJRimkI#27",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:evalWords",
+  "why": "Mentions the bishop pair, not that White's light bishop is now unopposed."
+ },
+ {
+  "id": "475QvJRimkI#28",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Says the recapture needs care: Bxf7+ loses, gxf3 and Rxf3 hold."
+ },
+ {
+  "id": "475QvJRimkI#29",
+  "round": "r1",
+  "file": "board",
+  "label": "purposeIdeas",
+  "why": "gxf3 would also guard e4."
+ },
+ {
+  "id": "475QvJRimkI#30",
+  "round": "r1",
+  "file": "board",
+  "label": "buildReviewMoveTeachingFact",
+  "why": "Says the g-pawn recapture half-opens the g-file for the rooks."
+ },
+ {
+  "id": "475QvJRimkI#31",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "gxf3 readies f4 against e5."
+ },
+ {
+  "id": "475QvJRimkI#33",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Bg5 hits f6 but threatens nothing serious; knight is defended."
+ },
+ {
+  "id": "475QvJRimkI#34",
+  "round": "r1",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Plan includes Qh4 bringing more force toward their king."
+ },
+ {
+  "id": "475QvJRimkI#35",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Nd2 leaves the c1 bishop unable to move."
+ },
+ {
+  "id": "475QvJRimkI#36",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "After Bg5, ...Qb6 hits d4 and b2 at once."
+ },
+ {
+  "id": "475QvJRimkI#38",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Kept lines call it about level; no White-better verdict."
+ },
+ {
+  "id": "475QvJRimkI#39",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:pictureCounterplay",
+  "why": "Qb6 and ...c5 hitting d4 named, not the collapse of the centre."
+ },
+ {
+  "id": "475QvJRimkI#40",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "If d4 falls, e5 becomes a perfect knight square."
+ },
+ {
+  "id": "475QvJRimkI#41",
+  "round": "r1",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Both recaptures hold, gxf3 slightly better."
+ },
+ {
+  "id": "475QvJRimkI#42",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Castling prediction fits the board after ...Bd6 and Rxf3, not this one."
+ },
+ {
+  "id": "475QvJRimkI#43",
+  "round": "r1",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Next comes development: Nd2."
+ },
+ {
+  "id": "475QvJRimkI#44",
+  "round": "r1",
+  "file": "board",
+  "label": "purposeIdeas",
+  "why": "After ...Qb6 d4 is pinned; Kh1 first steps off that diagonal."
+ },
+ {
+  "id": "475QvJRimkI#45",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Black gets time for ...Qb6; the development race is not framed."
+ },
+ {
+  "id": "475QvJRimkI#46",
+  "round": "r1",
+  "file": "board",
+  "label": "purposeIdeas",
+  "why": "...Qc7 gets ready to castle long."
+ },
+ {
+  "id": "475QvJRimkI#47",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "...Bxh2+ appears only in a played-out line; no verdict the pawn is worth it."
+ },
+ {
+  "id": "475QvJRimkI#48",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "After ...exd4 cxd4 White has a strong centre."
+ },
+ {
+  "id": "475QvJRimkI#49",
+  "round": "r1",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Nd2 is the natural, best move."
+ },
+ {
+  "id": "475QvJRimkI#50",
+  "round": "r1",
+  "file": "board",
+  "label": "moveJob",
+  "why": "...Rf8 adds a second guard to f7."
+ },
+ {
+  "id": "475QvJRimkI#51",
+  "round": "r1",
+  "file": "board",
+  "label": "purposeIdeas",
+  "why": "...Rf8 guards f7 so the king is free to go to c8."
+ },
+ {
+  "id": "475QvJRimkI#52",
+  "round": "r1",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "...O-O-O comes in every line: you cannot stop it, only prepare."
+ },
+ {
+  "id": "475QvJRimkI#53",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Kept lines still treat f7 as their worst weak spot."
+ },
+ {
+  "id": "475QvJRimkI#54",
+  "round": "r1",
+  "file": "board",
+  "label": "squareReads",
+  "why": "Bd3 drops back to guard e4."
+ },
+ {
+  "id": "475QvJRimkI#55",
+  "round": "r1",
+  "file": "board",
+  "label": "moveOrder",
+  "why": "Bd3 first because it makes Nc4 possible."
+ },
+ {
+  "id": "475QvJRimkI#56",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Nc4 hitting d6 only in a played-out line; e5 not mentioned."
+ },
+ {
+  "id": "475QvJRimkI#57",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Nxd6 keeping the bishop pair appears only deep in a line."
+ },
+ {
+  "id": "475QvJRimkI#58",
+  "round": "r1",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Says the pawn storm is slow, needs moves to arrive; attack with pieces."
+ },
+ {
+  "id": "475QvJRimkI#59",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Pieces-over-pawns point said only after a hypothetical h3 ...O-O-O line."
+ },
+ {
+  "id": "475QvJRimkI#60",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Bishop stuck on h2 after ...Bxh2+, and White keeps a strong centre."
+ },
+ {
+  "id": "475QvJRimkI#64",
+  "round": "r1",
+  "file": "board",
+  "label": "pictureVerdict",
+  "why": "Clearly better, but hard to finish them off."
+ },
+ {
+  "id": "475QvJRimkI#65",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Nxd6+ named in a plan, not that it can be taken any time."
+ },
+ {
+  "id": "475QvJRimkI#66",
+  "round": "r1",
+  "file": "board",
+  "label": "pictureLedger",
+  "why": "e4 is held only by the bishop on d3."
+ },
+ {
+  "id": "475QvJRimkI#70",
+  "round": "r1",
+  "file": "board",
+  "label": "squareReads",
+  "why": "Be3 drops back to defend d4."
+ },
+ {
+  "id": "475QvJRimkI#72",
+  "round": "r1",
+  "file": "board",
+  "label": "findColorComplexWeakness",
+  "why": "...g6 leaves f6 and h6 as dark-square holes."
+ },
+ {
+  "id": "475QvJRimkI#74",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Take the bishop pair now; given a move the bishop retreats to e7."
+ },
+ {
+  "id": "475QvJRimkI#80",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "About why ...f6 was provoked, a move before these pair boards."
+ },
+ {
+  "id": "475QvJRimkI#82",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Bc4, O-O and ...Ngf6 appear in a plan, not as the book continuation."
+ },
+ {
+  "id": "475QvJRimkI#84",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Qe1 is the engine's own choice; you stay a little better."
+ },
+ {
+  "id": "475QvJRimkI#85",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "After Qh4 and ...exd4 cxd4, ...Qb6 hits d4 and b2 at once."
+ },
+ {
+  "id": "475QvJRimkI#86",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "...h6 hits the bishop, Bh4 steps it to h4."
+ },
+ {
+  "id": "475QvJRimkI#87",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:squareReads",
+  "why": "Bd3 guarding e4 said; anticipating ...Re8 after long castling is not."
+ },
+ {
+  "id": "475QvJRimkI#90",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence on pressure building up to a tactic on this board."
+ },
+ {
+  "id": "475QvJRimkI#91",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "About the earlier Raf1 provoking ...f6, not these boards."
+ },
+ {
+  "id": "475QvJRimkI#92",
+  "round": "r1",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Repertoire choice against strong opponents; no board fact carries it."
+ },
+ {
+  "id": "475QvJRimkI#95",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "Reading preparation from reply speed is not said here, though clock data exists."
+ },
+ {
+  "id": "475QvJRimkI#96",
+  "round": "r1",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Fantasy is an attacking opening: play it in that spirit."
+ },
+ {
+  "id": "475QvJRimkI#97",
+  "round": "r1",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Choosing a recapture by mood and risk appetite."
+ },
+ {
+  "id": "475QvJRimkI#98",
+  "round": "r1",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Blitz premove psychology."
+ },
+ {
+  "id": "475QvJRimkI#99",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "No line on letting the missed recapture go and playing on."
+ },
+ {
+  "id": "475QvJRimkI#100",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "Rim pawn for central control is not said."
+ },
+ {
+  "id": "475QvJRimkI#101",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "Kept line says the opposite: there is time to think here."
+ },
+ {
+  "id": "475QvJRimkI#102",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "Pawn pushes merely provoking weaknesses is not said on this board."
+ },
+ {
+  "id": "475QvJRimkI#103",
+  "round": "r1",
+  "file": "lesson",
+  "label": "knownAttack",
+  "why": "Gives the conditions under which the pawn storm is the plan."
+ },
+ {
+  "id": "475QvJRimkI#104",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "No habit of quietly confirming the candidate."
+ },
+ {
+  "id": "475QvJRimkI#105",
+  "round": "r1",
+  "file": "lesson",
+  "label": "remark",
+  "why": "A general description of dynamic play."
+ },
+ {
+  "id": "475QvJRimkI#106",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Qh3 appears only in a line; not as a good out-of-the-way queen square."
+ },
+ {
+  "id": "475QvJRimkI#108",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "Value of defensive pieces not said on this board."
+ },
+ {
+  "id": "475QvJRimkI#109",
+  "round": "r1",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Their position is dire whatever they play."
+ },
+ {
+  "id": "475QvJRimkI#113",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Kept line says the opposite: a complicated position."
+ },
+ {
+  "id": "475QvJRimkI#116",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Same verdict (clearly better) but not the reason of all pieces active."
+ },
+ {
+  "id": "475QvJRimkI#123",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "Rooks on e7 and f8 on one diagonal is not mentioned."
+ },
+ {
+  "id": "475QvJRimkI#126",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:standingColour",
+  "why": "Firmly in the driver's seat, but not Black's solidity or the need for technique."
+ },
+ {
+  "id": "475QvJRimkI#131",
+  "round": "r1",
+  "file": "lesson",
+  "label": "remark",
+  "why": "How he chose the move, by intuition."
+ },
+ {
+  "id": "475QvJRimkI#133",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "The perpetual-check line and playing for the win are not said."
+ },
+ {
+  "id": "475QvJRimkI#136",
+  "round": "r1",
+  "file": "board",
+  "label": "pictureVerdict",
+  "why": "Winning, but hard to finish them off: tries all fail."
+ },
+ {
+  "id": "475QvJRimkI#140",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:lineTactics",
+  "why": "A line has the d7 knight move and Nd6+, but the point is a pin, not an instant win."
+ },
+ {
+  "id": "475QvJRimkI#141",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:pinStrain",
+  "why": "The e7 knight's pin is said; the f8 rook's lack of prospects is not."
+ },
+ {
+  "id": "475QvJRimkI#142",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Black being nearly stuck is not said."
+ },
+ {
+  "id": "475QvJRimkI#144",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "Repeating Nd6+ to gain clock time is not said."
+ },
+ {
+  "id": "475QvJRimkI#146",
+  "round": "r1",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Clock psychology."
+ },
+ {
+  "id": "475QvJRimkI#152",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Rd3 called stronger than bxa5, but bxa5 is also said to keep the win."
+ },
+ {
+  "id": "475QvJRimkI#153",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "No judgment of Black's defence."
+ },
+ {
+  "id": "475QvJRimkI#155",
+  "round": "r1",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "A plain move that gets the job done beats a spectacular one."
+ },
+ {
+  "id": "475QvJRimkI#162",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Compensation for the pawn is not discussed."
+ },
+ {
+  "id": "475QvJRimkI#164",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Black's ...dxe4 and ...e5 answer belongs to a Black-to-move board."
+ },
+ {
+  "id": "475QvJRimkI#166",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "About Black's reply to c3, a move before these pair boards."
+ },
+ {
+  "id": "475QvJRimkI#167",
+  "round": "r1",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Nbd2 then Nc4 plan, with Be2 clearing the way to castle."
+ },
+ {
+  "id": "475QvJRimkI#170",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:moveThreat",
+  "why": "Qb3 and Qxb7 winning a pawn said; Black's compensation is not."
+ },
+ {
+  "id": "475QvJRimkI#171",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "...Be7 is already on the board; the idea needs the board before it."
+ },
+ {
+  "id": "475QvJRimkI#172",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "After dxe5 ...Bxf3, e5 becomes a target for ...Ng4 and ...Qc7."
+ },
+ {
+  "id": "475QvJRimkI#174",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "If Nh4 ...O-O, Nf5 hits g7 and d6 at once."
+ }
+]
