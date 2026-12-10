@@ -3454,5 +3454,27 @@
   "computer": "tryLines",
   "claim": "…a6 prepares …b5, which hits their pawn on c4.",
   "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#219",
+  "round": "r7",
+  "idea": "The opponent resigns, and he calls it a simple game.",
+  "fen": "3r1r2/4b1pk/p6p/8/2N1N3/7P/1PP2PP1/R4RK1 b - - 0 24",
+  "san": "Rd4",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "…Rd4 is the engine's own choice here, and they stay winning.",
+  "video": "QVw89_6fh2Y"
+ },
+ {
+  "id": "QVw89_6fh2Y#227",
+  "round": "r7",
+  "idea": "The other knight goes to h7, and that is the better choice.",
+  "fen": "r1bqrnk1/1p2bp2/p1pp1n1Q/4p3/P3P3/2NP1N1P/BPP2PP1/R4RK1 b - - 0 13",
+  "san": "Be6",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "…N8h7 and …Ng6 both run into Qg6+",
+  "video": "QVw89_6fh2Y"
  }
 ]
