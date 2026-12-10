@@ -95,8 +95,8 @@
   "fen": "r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4",
   "san": "dxc6",
   "student": "b",
-  "computer": "recaptureChoice",
-  "claim": "…dxc6: it frees your bishop",
+  "computer": "depthClauses",
+  "claim": "The d-pawn takes c6 looks ugly — it doubles your own pawns — but it is the move.",
   "note": "Board-none queue (decision-weight): read on its pair r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4 / dxc6."
  },
  {
@@ -106,8 +106,8 @@
   "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
   "san": "Nxe5",
   "student": "b",
-  "computer": "lineTactics",
-  "claim": "…Qd4 hits their knight on e5 with tempo",
+  "computer": "habitMoments",
+  "claim": "Their knight on e5 is undefended — loose pieces are where tactics come from. Qe7 hits it.",
   "note": "Board-none queue (threat-answered): read on its pair r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5 / Nxe5."
  },
  {
@@ -151,7 +151,7 @@
   "san": "a4",
   "student": "b",
   "computer": "pictureCounterplay",
-  "claim": "Their counterplay is axb5",
+  "claim": "Their counterplay is the push c4, against your pawn on b5. Nothing stops it in the best line.",
   "note": "Board-none queue (evaluation): read on its pair 6k1/3rnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 w - - 0 20 / a4."
  },
  {
@@ -194,8 +194,8 @@
   "fen": "8/3r2pp/3pk3/1R2p3/1pr1P3/5PKP/6P1/1R6 b - - 1 35",
   "san": "Ra7",
   "student": "b",
-  "computer": "evalWords",
-  "claim": "The endgame is level",
+  "computer": "planIdeas",
+  "claim": "…Ra7 puts a rook on the open a-file, then …Ra2 aims at their pawn on g2 in front of their king: as good as the engine's …d5.",
   "note": "Board-none queue (evaluation): read on its pair 8/3r2pp/3pk3/1R2p3/1pr1P3/5PKP/6P1/1R6 b - - 1 35 / Ra7."
  },
  {
@@ -216,8 +216,8 @@
   "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N1P/PP3PP1/R1BQ1RK1 b kq - 0 9",
   "san": "Bf5",
   "student": "b",
-  "computer": "lineTactics",
-  "claim": "run into hxg4, which traps your knight on h5",
+  "computer": "computeMustDefend",
+  "claim": "Had you passed, their pawn would have taken your bishop on g4. Your move answered it.",
   "note": "Board-none queue (evaluation): read on its pair rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N1P/PP3PP1/R1BQ1RK1 b kq - 0 9 / Bf5."
  },
  {
@@ -272,8 +272,8 @@
   "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
   "san": "c4",
   "student": "w",
-  "computer": "squareReads",
-  "claim": "d4 is an outpost for their knight on c6",
+  "computer": "evalWords",
+  "claim": "c4 is the turning point: before it you were better; after it you are losing.",
   "note": "Board-none queue (why-not-move): read on its pair 2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12 / c4."
  },
  {
@@ -350,8 +350,8 @@
   "fen": "r2q1rk1/ppp1bppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP2B1PP/R2QK2R w KQ - 4 11",
   "san": "O-O",
   "student": "w",
-  "computer": "pictureCounterplay",
-  "claim": "Their one resource is the pawn break …f6",
+  "computer": "planIdeas",
+  "claim": "A good plan for them: …h6 takes g5 from your bishop, …f6 strikes at your pawn on e5",
   "note": "Board-none queue (opening-name): read on its pair r2q1rk1/ppp1bppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP2B1PP/R2QK2R w KQ - 4 11 / O-O."
  },
  {
@@ -372,8 +372,8 @@
   "fen": "r2q1rk1/1pp1bppp/1n2p3/p2PPb2/1nP5/2N1BN2/PP2B1PP/R2Q1RK1 w - - 1 13",
   "san": "Bxb6",
   "student": "w",
-  "computer": "evalReading",
-  "claim": "your centre pawns give you more space",
+  "computer": "pictureTarget",
+  "claim": "The target is the pawn on c7: five of your pieces and pawns can get at it, and only four of theirs can guard it.",
   "note": "Board-none queue (evaluation): read on its pair r2q1rk1/1pp1bppp/1n2p3/p2PPb2/1nP5/2N1BN2/PP2B1PP/R2Q1RK1 w - - 1 13 / Bxb6."
  },
  {
@@ -604,8 +604,8 @@
   "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 3 6",
   "san": "b5",
   "student": "w",
-  "computer": "pictureCounterplay",
-  "claim": "Their queen can come to a5 and hit your pawn on e4. But your Bd3 stops it",
+  "computer": "habitMoments",
+  "claim": "Bd3, the engine's choice, prepares castling short.",
   "note": "Board-none queue (move-purpose): read on its pair rnbqkb1r/1p2pppp/p2p1n2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 3 6 / b5."
  },
  {
@@ -615,8 +615,8 @@
   "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
   "san": "e5",
   "student": "w",
-  "computer": "lineCompare",
-  "claim": "you give up a knight and a pawn for a bishop. Re1 keeps it",
+  "computer": "habitMoments",
+  "claim": "e5 is the autopilot move: Re1 was about a pawn better.",
   "note": "Board-none queue (plan): read on its pair r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9 / e5."
  },
  {
@@ -648,8 +648,8 @@
   "fen": "2rqr1k1/1b1nbp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 17",
   "san": "Ndf8",
   "student": "w",
-  "computer": "purposeIdeas",
-  "claim": "…Ndf8 makes two threats at once: Bxf3 and dxe5",
+  "computer": "evalWords",
+  "claim": "…Ndf8 goes backwards, and it is clearly the best move here.",
   "note": "Board-none queue (evaluation): read on its pair 2rqr1k1/1b1nbp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 17 / Ndf8."
  },
  {
@@ -772,8 +772,8 @@
   "fen": "r2q1rk1/pp2bppp/2n2n2/2pp3b/6P1/P1NP1N1P/BPP2P2/R1BQ1RK1 b - - 0 11",
   "san": "Bxg4",
   "student": "w",
-  "computer": "playedEarly",
-  "claim": "Bxg4 is the right idea in the wrong order: first Nxg4, then Bxg4",
+  "computer": "evalWords",
+  "claim": "…Bxg4 is the turning point: before it the game was level; after it they are clearly worse. It gives up about a piece.",
   "note": "Board-none queue (plan): read on its pair r2q1rk1/pp2bppp/2n2n2/2pp3b/6P1/P1NP1N1P/BPP2P2/R1BQ1RK1 b - - 0 11 / Bxg4."
  },
  {
@@ -805,8 +805,8 @@
   "fen": "r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10",
   "san": "a5",
   "student": "b",
-  "computer": "pictureVerdict",
-  "claim": "You're slightly worse, and the active tries only make it worse",
+  "computer": "kingSiege",
+  "claim": "Their attacking chances are greater than yours: three of their pieces bear on your king or are a move from it",
   "note": "Board-none queue (evaluation): read on its pair r1bq1rk1/1p1nbpp1/p1pp1n1p/4p3/P3P3/2NPBN1P/BPP2PP1/R2Q1RK1 b - - 1 10 / a5."
  },
  {
@@ -874,7 +874,7 @@
   "san": "d5",
   "student": "b",
   "computer": "computeMoveFundamentals",
-  "claim": "They play d5 — it opens up the center, challenging your pawn on c6.",
+  "claim": "It also opens up the center, challenging your pawn on c6.",
   "note": "Board-none queue (plan-change): read on its pair r1bqr1k1/1p2bpp1/p1pp1nnp/4p3/P2PP3/2N1BN1P/BPPQ1PP1/R4RK1 w - - 1 13 / d5."
  },
  {
@@ -895,8 +895,8 @@
   "fen": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
   "san": "h6",
   "student": "w",
-  "computer": "kingSiege",
-  "claim": "The attacks are not equal: two of your pieces are at their king or one move away (the knight on f3 and the bishop on f4), against one of theirs at yours.",
+  "computer": "situationLesson",
+  "claim": "A bishop aimed at a pawn by the king is a tactical alarm: your bishop on f4 now looks straight at their pawn on h6.",
   "note": "Board-none queue (evaluation): read on its pair 2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13 / h6."
  },
  {
