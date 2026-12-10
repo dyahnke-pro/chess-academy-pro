@@ -24,6 +24,7 @@ import { buildReviewSegmentsForTests, type ReviewMoveInput } from '../services/c
 import { isReviewUncapped } from '../services/reviewNarrationBuild';
 import { onEverything } from '../services/everythingEvents';
 import { DEFAULT_STUDENT_RATING } from '../services/ratingBands';
+import { leadingBookPlies } from '../services/bookDeparture';
 
 const DIR = process.env.DANYA_FACTS_DIR ?? 'data/danya-build-benchmark';
 const key = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
@@ -258,7 +259,14 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
 /** One ply of the Review walk as the walk's doors decided it. */
 type WalkPly = { said: ThoughtFact[]; held: Array<{ fact: ThoughtFact; why: string }> };
 /** A board's record reads as the stored annotation carries them. */
-function plyInput(ply: number, fen: string, san: string, first: boolean): ReviewMoveInput | null {
+// THE RECORD WEIGHS EVERY MOVE PAST THE BOOK (`gameAnalysisService` →
+// `weighedReads`, skipped only while `leadingBookPlies` says the game is in
+// book). The bench read the candidates (try-reads) on some boards only; on a
+// board without them the walk had no fan and no try could run, though the
+// app's record has one there. The bench's own MultiPV read of the board is
+// that fan (danya unfired fixer, 2026-12-10: 33 of 39 rows computed and
+// absent from the walk sat on boards without try-reads).
+function plyInput(ply: number, fen: string, san: string, first: boolean, inBook = false): ReviewMoveInput | null {
   let fenAfter: string; let mover: 'w' | 'b'; let uci: string;
   try { const c = new Chess(fen); const m = c.move(san); fenAfter = c.fen(); mover = m.color; uci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
   const before = READS!.get(key(fen)) ?? [];
@@ -266,7 +274,7 @@ function plyInput(ply: number, fen: string, san: string, first: boolean): Review
   const top = before[0];
   const evalBefore = top ? evalOf(top) : null;
   const evalAfter = after[0] ? evalOf(after[0]) : null;
-  const weigh = candidates(fen, san);
+  const weigh = candidates(fen, san) ?? (!inBook && before.length >= 2 ? linesOf(before).map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null })) : undefined);
   // The grade the record carries (`gameAnalysisService` through the one classifier).
   const q = evalBefore !== null && evalAfter !== null
     ? classifyMove({ wasBest: top?.pv?.[0] === uci, cpLoss: Math.max(0, mover === 'w' ? evalBefore - evalAfter : evalAfter - evalBefore), missedMate: null, allowedMate: null, evalBefore, evalAfter, isWhiteMove: mover === 'w' })
@@ -289,8 +297,10 @@ function walk(start: string, sans: readonly string[], student: 'w' | 'b'): Map<s
   const inputs: ReviewMoveInput[] = [];
   const c = new Chess(start);
   const ply0 = plyOfFen(start);
+  const fromStart = start.split(' ')[0] === 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
+  const book = fromStart ? leadingBookPlies(sans) : 0;
   for (let k = 0; k < sans.length; k += 1) {
-    const inp = plyInput(ply0 + k + 1, c.fen(), sans[k], k === 0);
+    const inp = plyInput(ply0 + k + 1, c.fen(), sans[k], k === 0, k < book);
     if (!inp) break;
     inputs.push(inp);
     c.move(sans[k]);
