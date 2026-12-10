@@ -529,10 +529,33 @@ export function mateProven(f: ThoughtFact): boolean {
   } catch { return false; }
 }
 
+/** The family of an eval fact's claim: `standing:` and `standing-colour:`
+ *  are one claim (the colour is the band said finer); `move:` claims say
+ *  which move, not what is found. */
+function evalFamily(claim: string): string | null {
+  if (claim.startsWith('move:')) return null;
+  const head = claim.split(':')[0];
+  return head === 'standing-colour' ? 'standing' : head;
+}
+
 /** Same computer, different claims: two findings, not one idea said twice.
  *  Across computers the square rule stands ("keeps their bishop off g4" and
  *  "takes the g4 square away" are one idea). */
 function claimsMatchWithin(a: ThoughtFact, b: ThoughtFact): boolean {
+  // THE BOARD'S GRADE, ITS STANDING AND ITS REASON ARE THREE FINDINGS (danya
+  // b3, the held dump: "material is level, yet your king on g1 is the problem"
+  // and "under no immediate duress" were held behind a bare "They are clearly
+  // better", the one claim they share being the kind `eval`). An eval fact
+  // names few squares or none, so the square rule cannot tell them apart:
+  // across computers its claim family does — the move's grade, the standing
+  // (band or finer colour, one claim), a judgement, what the line comes to.
+  if (a.idea === 'eval' && b.idea === 'eval' && a.computer !== b.computer) {
+    const fa = a.claims.map(evalFamily).filter((x): x is string => x !== null);
+    const fb = b.claims.map(evalFamily).filter((x): x is string => x !== null);
+    // Different families are different findings; one family (two
+    // judgements, a band and its colour) goes on to the claim rule below.
+    if (fa.length > 0 && fb.length > 0 && !fa.some((c) => fb.includes(c))) return false;
+  }
   const own = (f: ThoughtFact): string[] => f.claims.filter((c) => !c.startsWith('move:'));
   const ca = own(a); const cb = own(b);
   if (ca.length === 0 || cb.length === 0) return true;
@@ -740,7 +763,12 @@ export function composeThought(
     && (factDepth(g) === 'hidden') === (factDepth(f) === 'hidden') && sameClaim({ sq: g.squares, family: null }, { sq: f.squares, family: null }, 'one-move');
   const staked = (f: ThoughtFact): number => stakeValue(f.stakes) ?? 0;
   /** The fact that says THIS fact's claim with more, when there is one. */
-  const dominatorOf = (f: ThoughtFact): ThoughtFact | null => (!MOVE_STEPS.has(f.step) ? null
+  // THE STANDING SAID FINER: "firmly in the driver's seat" is "clearly
+  // better" with more (one `standingOf` read, one board), so the bare band
+  // waits behind its colour.
+  const colourOf = (f: ThoughtFact): ThoughtFact | null => (!f.claims.some((c) => c.startsWith('standing:')) ? null
+    : facts.find((g) => g !== f && g.fen === f.fen && g.claims.some((c) => c.startsWith('standing-colour:'))) ?? null);
+  const dominatorOf = (f: ThoughtFact): ThoughtFact | null => colourOf(f) ?? (!MOVE_STEPS.has(f.step) ? null
     : facts.find((g) => g !== f && oneClaim(f, g)
       && ((SAYS_MORE[g.idea] ?? []).includes(f.idea) || (g.idea === f.idea && staked(g) > staked(f)))) ?? null);
   // WHICH fact each one was held for — not just that it was. The hold is
