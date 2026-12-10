@@ -1655,5 +1655,82 @@
   "computer": "tradeJudgement",
   "claim": "Bxf6 cuts both ways: taking back doubles their pawns, but it hands them the bishop pair.",
   "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#45",
+  "round": "r5",
+  "idea": "White will refrain from taking on f6 and develop instead.",
+  "fen": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+  "san": "Nbd2",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Nbd2 is a viable alternative to Bxf6: a little less, and you stay clearly better.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#47",
+  "round": "r5",
+  "idea": "Taking on f6 may still come later if Black allows it.",
+  "fen": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+  "san": "Nbd2",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After …Rae8 Bxf6 …gxf6, their pawns are doubled, but they get the bishop pair.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#51",
+  "round": "r5",
+  "idea": "Re6 goes to the e-file to pressure White's bishop on e2.",
+  "fen": "4rrk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 b - - 4 12",
+  "san": "Re6",
+  "student": "w",
+  "computer": "planIdeas",
+  "claim": "…Rfe8 puts a rook on the open e-file and adds pressure on your bishop on e2",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#52",
+  "round": "r5",
+  "idea": "The bishop on g4 is quite annoying for White.",
+  "fen": "4rrk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 b - - 4 12",
+  "san": "Re6",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "A standoff: your queen on d1 and their bishop on g4 look at each other down the diagonal",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#62",
+  "round": "r5",
+  "idea": "Black's bishop on h5 creates a pin he wants to get rid of.",
+  "fen": "5rk1/pppq1ppp/2nb3r/8/3P2b1/2P2N1P/PP1N1PP1/R2QRBK1 b - - 0 15",
+  "san": "Bh5",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "A pin can often be broken: their bishop on h5 pins your knight on f3 to the queen on d1",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#88",
+  "round": "r5",
+  "idea": "If Black plays Rg6, White can then move the queen.",
+  "fen": "5rk1/ppp2ppp/2nb1r2/8/3P3q/2P5/PP1NQPB1/R3R1K1 b - - 3 21",
+  "san": "Rg6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If …Rg6, Qe4 hits their rook on g6.",
+  "video": "INCkZzSMk98"
+ },
+ {
+  "id": "INCkZzSMk98#94",
+  "round": "r5",
+  "idea": "Knight back to e4 saves the knight.",
+  "fen": "5rk1/ppp1nppp/3Nr3/8/3P3q/2P5/PP2QPB1/R3R1K1 w - - 1 24",
+  "san": "Ne4",
+  "student": "w",
+  "computer": "readCriticalMoment",
+  "claim": "only Ne4 keeps the edge",
+  "video": "INCkZzSMk98"
  }
 ]
