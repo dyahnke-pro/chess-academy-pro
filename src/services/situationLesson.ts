@@ -287,6 +287,8 @@ export type SituationLesson =
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
+/** A minor on its OWN starting square (a knight on b/g, a bishop on c/f). */
+const minorAtHome = (color: Color, p: PieceAt): boolean => MINOR_HOME[color].includes(p.square) && p.piece === ('bg'.includes(p.square[0]) ? 'n' : 'b');
 
 function pieces(c: Chess, color: Color): PieceAt[] {
   const out: PieceAt[] = [];
@@ -371,7 +373,7 @@ function materialLessons(fenBefore: string, san: string, c: Chess): SituationLes
   const out: SituationLesson[] = [];
   const onlyPawns = a.q === b.q && a.r === b.r && a.n + a.b === b.n + b.b && a.p > b.p;
   if (onlyPawns) {
-    const undeveloped = pieces(c, leader).filter((p) => (p.piece === 'n' || p.piece === 'b') && MINOR_HOME[leader].includes(p.square));
+    const undeveloped = pieces(c, leader).filter((p) => minorAtHome(leader, p));
     out.push({ id: 'pawn-up-simple', leader, pawns: pts, ownPawns: a.p, theirPawns: b.p, undeveloped });
   }
   // gaps-r6 (Nd2 #101/#134): a whole piece up (three points with a piece more) is as far ahead as four points.
@@ -652,7 +654,7 @@ function earlyQueenLesson(fenBefore: string, san: string, c: Chess): SituationLe
   const m = new Chess(fenBefore).move(san);
   if (!m || m.piece !== 'q') return null;
   if (Number(fenBefore.split(' ')[5] ?? 99) > 10) return null;
-  const home = pieces(c, m.color).filter((p) => (p.piece === 'n' || p.piece === 'b') && MINOR_HOME[m.color].includes(p.square));
+  const home = pieces(c, m.color).filter((p) => minorAtHome(m.color, p));
   if (home.length < 2) return null;
   const t = detectTactics(c.fen()).tactics.find((x) => x.type === 'fork' && x.beneficiary === m.color && x.involvedSquares[0] === m.to);
   if (!t) return null;
