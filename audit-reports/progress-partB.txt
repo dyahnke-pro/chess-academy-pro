@@ -1,1 +1,1 @@
-01:24 CT causes fixed: opening kin, won-ending conversion, break target, their idle pieces/king away. triage probe running r4..r7 (no-game walks). fixed ~6 / checked 13 / left 35
+01:34 CT r4+r5 triaged; fixes: opening kin, won-ending slip, break target, their idle pieces + king away, minor-at-home truth fix, lone-defender ways. waiting r6/r7 triage. fixed ~8 / checked 22 / left 26
