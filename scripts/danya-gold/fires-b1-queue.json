@@ -1617,5 +1617,27 @@
   "computer": "moveStops",
   "claim": "It also stops …Qd8, which would pin your knight against your queen.",
   "note": "Board-none queue (decision-weight): read on its pair rnq3k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R w - - 1 22 / Bd4."
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#215",
+  "idea": "If Black's rook takes on d2, it can then take White's queen on d4.",
+  "fen": "rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R b - - 2 24",
+  "san": "Rxd2",
+  "student": "w",
+  "computer": "purposeIdeas",
+  "claim": "…Rxd2 makes two threats at once: Qxc2# and Rxd4. One move cannot meet both.",
+  "note": "Board-none queue (tactic-found): read on its pair rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R b - - 2 24 / Rxd2."
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#246",
+  "idea": "f3 defends the pawn on e4 and stops the knight from reaching g4.",
+  "fen": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+  "san": "f3",
+  "student": "w",
+  "computer": "computeMoveFundamentals",
+  "claim": "It also takes the g4 square away from their bishop.",
+  "note": "Board-none queue (move-purpose): read on its pair rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5 / f3."
  }
 ]
