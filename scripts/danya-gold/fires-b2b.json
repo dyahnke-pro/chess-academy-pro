@@ -2051,5 +2051,60 @@
   "computer": "lineTactics",
   "claim": "Your bishop on e3 lines up on their rook on c5 behind your knight on d4",
   "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#92",
+  "round": "r5",
+  "idea": "The knight on d4 can move out of the way, a discovered attack on the rook on c5.",
+  "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+  "san": "Nc6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Nc6 hits their rook on b8, their pawn on a7 and their bishop on e7, and it clears the way for your bishop on e3",
+  "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#93",
+  "round": "r5",
+  "idea": "Knight to c6 creates its own threat on the rook on b8, on top of the discovered attack.",
+  "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+  "san": "Nc6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Nc6 hits their rook on b8, their pawn on a7 and their bishop on e7, and it clears the way for your bishop on e3",
+  "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#101",
+  "round": "r5",
+  "idea": "Taking the other rook with check is better than Nxd5, since it is a free rook.",
+  "fen": "1r6/p2kbpp1/2Np1n1p/3r4/8/P1N1B3/1PP2PPP/1R3RK1 w - - 0 21",
+  "san": "Nxd5",
+  "student": "w",
+  "computer": "desperadoAt",
+  "claim": "gives check first: Nxb8+. Then Nxd5.",
+  "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#103",
+  "round": "r5",
+  "idea": "Taking the a7 pawn is a free pawn, with no reason to refuse it.",
+  "fen": "1N6/p3bpp1/3p1n1p/3k4/8/P3B3/1PP2PPP/1R3RK1 w - - 0 23",
+  "san": "Bxa7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Bxa7 is a safe grab: nothing in the line wins the pawn on a7 back.",
+  "video": "J4WzTSR3hmo"
+ },
+ {
+  "id": "J4WzTSR3hmo#112",
+  "round": "r5",
+  "idea": "Bishop to d4 is another way to force the king to move and win the bishop.",
+  "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+  "san": "Nd7+",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "After Bd4+ …Kg5 Rxe7 …h5: your plan in the best line",
+  "video": "J4WzTSR3hmo"
  }
 ]
