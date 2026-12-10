@@ -6000,7 +6000,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const lead = l.theirIdle + 2 <= l.idle.length;
       const leadBit = lead ? (l.owner === student ? ' They have a lead in development.' : ' You have a lead in development.') : '';
       const wingBit = l.wing && l.openFile ? ` With the whole ${l.wing} still undeveloped, the open ${l.openFile} is hard for ${l.owner === student ? 'you' : 'them'} to hold.` : '';
-      const kingBit = l.kingAway ? ` None of them helps ${poss(l.owner)} king on ${l.kingAway}, so the ${l.wing === 'queenside' ? 'kingside' : 'queenside'} has to hold without them and comes under pressure.` : '';
+      const kingBit = l.kingAway ? ` None of them helps ${poss(l.owner)} king on ${l.kingAway}, so the ${l.wing === 'queenside' ? 'kingside' : 'queenside'} has to hold without them.` : '';
       // THEIR idle pieces are their problem: they have to find a way out for
       // them (Danya gold r4, AtNl #115), never "bring them into the game" said
       // to the student about the other side's pieces.
