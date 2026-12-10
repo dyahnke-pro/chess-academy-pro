@@ -389,7 +389,12 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   push(readBoardAll('openingTheory', { words, history: i.history, student: mine ? sideOf(i.fenBefore) : (sideOf(i.fenBefore) === 'w' ? 'b' : 'w') }), 'openingTheory');
   // THE SIDELINE'S PRACTICAL FRAME (Builder 5, Danya gold 475QvJRimkI#83):
   // once a game, where the book thins with the side that chose it to move.
-  push(readBoardAll('offMainRoad', { history: [...i.history, i.san], student: mine ? sideOf(i.fenBefore) : (sideOf(i.fenBefore) === 'w' ? 'b' : 'w') }), 'openingTheory');
+  // Its fact is not a move-idea fact (no move words), so it carries its idea
+  // here: the book's frame is theory (an idea-less fact threw at the composer
+  // and silenced every Review move of the game, 475QvJRimkI).
+  for (const f of readBoardAll('offMainRoad', { history: [...i.history, i.san], student: mine ? sideOf(i.fenBefore) : (sideOf(i.fenBefore) === 'w' ? 'b' : 'w') })) {
+    facts.push({ ...f, source: 'openingTheory', idea: 'theory', weight: 38, restates: false });
+  }
 
   // A PIECE OUT BEFORE ITS PAWN SHUTS IT IN (gap B1), and THE ORDER read off
   // the board: the mover's next move in the line, played first, would let them

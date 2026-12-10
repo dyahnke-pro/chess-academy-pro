@@ -900,6 +900,7 @@ export function composeThought(
     // THE ONE SHORTENER (`recordShortening`): the fact's skill, else its
     // kind's layer. Silent is held; a danger or a hidden consequence still
     // says its short form; short says the point alone.
+    if (process.env.DANYA_IDEA_DEBUG && !(f.idea in IDEA_SKILL)) console.log('IDEALESS', f.computer, f.source, String(f.idea), f.kind, f.text.slice(0, 80));
     const level = record ? shortenLevel(record.levels, IDEA_SKILL[f.idea][f.seat] ?? f.skill ?? null, f.kind) : null;
     const keepsPoint = f.step === 'danger' || factDepth(f) === 'hidden';
     if (level === 'silent' && !keepsPoint) { held.push({ fact: f, why: 'record-green' }); continue; }
