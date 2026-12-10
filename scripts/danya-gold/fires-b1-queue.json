@@ -1573,5 +1573,49 @@
   "computer": "situationLesson",
   "claim": "The bishop takes back on d3 and keeps the pawn structure intact, where the pawn from c2 would have left isolated pawns.",
   "note": "Board-none queue (move-purpose): read on its pair rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20 / Bxd3."
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#179",
+  "idea": "Black can capture the bishop on d3.",
+  "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3BBP2/1PPQ2PP/2KR3R b - - 0 20",
+  "san": "cxd3",
+  "student": "w",
+  "computer": "moveAspects",
+  "claim": "It also wins a bishop for a pawn.",
+  "note": "Board-none queue (threat-answered): read on its pair rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3BBP2/1PPQ2PP/2KR3R b - - 0 20 / cxd3."
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#190",
+  "idea": "Moving the knight from d5 unveils the queen on d3, which attacks Black's queen on d8.",
+  "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3pBP2/1PPQ2PP/2KR3R w - - 0 21",
+  "san": "Qxd3",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Your queen on d3 lines up on their queen on d8 behind your knight on d5: when the knight moves, the queen hits their queen on d8.",
+  "note": "Board-none queue (tactic-found): read on its pair rn1q2k1/p5bp/1p2r1p1/3N4/P7/3pBP2/1PPQ2PP/2KR3R w - - 0 21 / Qxd3."
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#196",
+  "idea": "Bh6 is no longer possible as a plan, since the queen has left d2.",
+  "fen": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R w - - 1 22",
+  "san": "Bh6",
+  "student": "w",
+  "computer": "lineCompare",
+  "claim": "After Bh6 Bxh6+, you lose a bishop. Bd4 keeps it.",
+  "note": "Board-none queue (plan): read on its pair rnq3k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R w - - 1 22 / Bh6."
+ },
+ {
+  "video": "AtNlFBWBWPw",
+  "id": "AtNlFBWBWPw#200",
+  "idea": "Interposing on d4 is a good idea even if the bishops are not traded.",
+  "fen": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R w - - 1 22",
+  "san": "Bd4",
+  "student": "w",
+  "computer": "moveStops",
+  "claim": "It also stops …Qd8, which would pin your knight against your queen.",
+  "note": "Board-none queue (decision-weight): read on its pair rnq3k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R w - - 1 22 / Bd4."
  }
 ]
