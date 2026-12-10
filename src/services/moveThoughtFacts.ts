@@ -247,7 +247,7 @@ export function lastSaidOpening(history: readonly string[]): string | null {
 // default, but one about a single piece or tactic is that idea — said beside
 // the move's plan, never held as the same idea as it.
 const SITUATION_IDEA: Readonly<Record<string, IdeaKind>> = {
-  'opens-king-diagonal': 'weakness', 'granite-bishop': 'diagonal', 'dislodge-guard': 'tactic', 'removes-defender': 'tactic',
+  'opens-king-diagonal': 'weakness', 'granite-bishop': 'diagonal', 'pawn-on-bishop-colour': 'weakness', 'dislodge-guard': 'tactic', 'removes-defender': 'tactic',
   'discovered-checks': 'tactic', 'underpromote-mate': 'promote',
 };
 function situationIdea(claims: readonly string[]): IdeaKind {

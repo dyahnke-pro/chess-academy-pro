@@ -1263,5 +1263,27 @@
   "computer": "evalWords",
   "claim": "Qxf3 is a small inaccuracy: it gives up about a pawn.",
   "note": "Board-none queue (why-not-move): read on its pair r1b1r1k1/p1p2p2/2pp1q1p/2b5/8/2N2pB1/PPP2PPP/R2Q1RK1 w - - 0 15 / Qxf3."
+ },
+ {
+  "video": "3XUh57mV8a8",
+  "id": "3XUh57mV8a8#71",
+  "idea": "Black does not want to trade on e1.",
+  "fen": "r5k1/p1p2p2/2pp3p/2b5/4r3/6B1/PPP2P1P/R4RK1 w - - 0 19",
+  "san": "Rfe1",
+  "student": "b",
+  "computer": "kingSiege",
+  "claim": "Their Rfe1 hits your rook on e4, but it is no real threat",
+  "note": "Board-none queue (why-not-move): read on its pair r5k1/p1p2p2/2pp3p/2b5/4r3/6B1/PPP2P1P/R4RK1 w - - 0 19 / Rfe1."
+ },
+ {
+  "video": "3XUh57mV8a8",
+  "id": "3XUh57mV8a8#83",
+  "idea": "f5 is possible, but White can answer f3, and he does not see the point.",
+  "fen": "8/p1p2pk1/2pp3p/2b5/4r3/6B1/PPP2P1P/4RK2 b - - 1 22",
+  "san": "f5",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "f3 hits your rook on e4 with tempo: the rook has to move (…Rc4), and they gain a move.",
+  "note": "Board-none queue (why-not-move): read on its pair 8/p1p2pk1/2pp3p/2b5/4r3/6B1/PPP2P1P/4RK2 b - - 1 22 / f5."
  }
 ]

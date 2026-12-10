@@ -29,7 +29,7 @@
 // Pure: chess.js and the reads it imports.
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { sideToMoveAs, checkThenMateAgainst } from './threatOut';
-import { legalSeeGainFor } from './positionReadingService';
+import { legalSeeGainFor, asIfToMove } from './positionReadingService';
 import { isOutpost } from './outpost';
 import { rawFiring } from './firingSwitch';
 
@@ -97,6 +97,9 @@ export type BoardIdeaLesson =
   /** A bishop on a long diagonal (a1–h8 or h1–a8) whose first unit along it is an enemy pawn guarded by a
    *  pawn: it "bites on granite" (25w #4: "c3 means the bishop on g7 bites on granite against d4").
    *  `played`: the move made the guard or the bishop's arrival; `standing` otherwise (raw firing only). */
+  /** A pawn move onto the colour of the mover's only bishop that takes squares from it (3XUh #94: "f4
+   *  pushes the pawn to a dark square"): `lost` are the squares the bishop reached before and no longer does. */
+  | { id: 'pawn-on-bishop-colour'; event: 'played'; owner: Color; move: string; pawn: Square; bishop: Square; dark: boolean; lost: Square[] }
   | { id: 'granite-bishop'; event: 'played' | 'standing'; owner: Color; bishop: Square; pawn: Square; guards: Square[] }
   | { id: 'underpromote-mate'; event: 'played'; owner: Color; piece: PieceSymbol; square: Square; queenToo: boolean }
   | { id: 'dislodge-guard'; event: 'played'; owner: Color; guard: IdeaPiece; target: IdeaPiece; take: string }
@@ -773,6 +776,31 @@ function opensKingDiagonalLesson(fenBefore: string, san: string, c: Chess): Boar
 // a long-diagonal bishop whose first unit along that diagonal is an enemy pawn
 // a pawn guards. Reads chess.js's attackers (the bishop attacks the pawn, so
 // nothing stands between), never a ray walk of its own.
+// 3XUh#94 ("f4 is more harmful than good because it pushes the pawn to a dark
+// square"): the pawn lands on the colour of the mover's only bishop, and the
+// bishop reaches fewer squares than before (chess.js moves on the board with
+// the mover to move, before and after).
+function pawnOnBishopColourLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
+  const b0 = new Chess(fenBefore);
+  const m = b0.move(san);
+  if (!m || m.piece !== 'p' || m.captured) return null;
+  const bishops = c.board().flat().filter((x) => x && x.type === 'b' && x.color === m.color);
+  if (bishops.length !== 1) return null;
+  const bishop = bishops[0]!.square;
+  const dark = (s: string): boolean => (fileOf(s) + rankOf(s)) % 2 === 0;
+  if (dark(bishop) !== dark(m.to)) return null;
+  const reach = (fen: string): Set<string> => {
+    const f = asIfToMove(fen, m.color);
+    if (!f) return new Set();
+    return new Set(new Chess(f).moves({ square: bishop, verbose: true }).map((x) => x.to));
+  };
+  const before = reach(fenBefore);
+  const after = reach(c.fen());
+  const lost = [...before].filter((s) => !after.has(s)) as Square[];
+  if (!lost.length) return null;
+  return { id: 'pawn-on-bishop-colour', event: 'played', owner: m.color, move: m.san, pawn: m.to as Square, bishop, dark: dark(bishop), lost };
+}
+
 function graniteBishopLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLesson | null {
   const m = new Chess(fenBefore).move(san);
   if (!m) return null;
@@ -995,6 +1023,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, histo
   add(guard(() => underpromoteMateLesson(fenBefore, san, c)));
   add(guard(() => opensKingDiagonalLesson(fenBefore, san, c)));
   add(guard(() => graniteBishopLesson(fenBefore, san, c)));
+  add(guard(() => pawnOnBishopColourLesson(fenBefore, san, c)));
   if (fullMove(c.fen()) >= 10) add(guard(() => homeKnightRoadsFor(c, c.turn()) ?? homeKnightRoadsFor(c, other(c.turn()))));
   const boards = guard(() => historyBoards(history, fenBefore));
   if (boards) {
@@ -1025,6 +1054,7 @@ export function boardIdeaSquares(l: BoardIdeaLesson): Square[] {
     case 'dislodge-guard': return [l.guard.square, l.target.square];
     case 'underpromote-mate': return [l.square];
     case 'granite-bishop': return [l.bishop, l.pawn, ...l.guards];
+    case 'pawn-on-bishop-colour': return [l.pawn, l.bishop, ...l.lost];
     case 'opens-king-diagonal': return [l.king, ...l.checks.map((x) => x.replace(/[+#]/g, '').slice(-2) as Square)];
     case 'home-knight-roads': return [l.knight, ...l.two, ...l.three];
     case 'knight-road': return [l.knight, ...l.via, l.to, ...l.hits.map((p) => p.square), ...l.covered.map((p) => p.square)];

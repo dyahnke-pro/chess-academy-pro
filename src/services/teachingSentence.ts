@@ -6503,6 +6503,14 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
         `With ${mv(l.owner, l.move)}, the pawn leaves ${l.opened}, and the diagonal to ${poss(l.owner)} king on ${l.king} is a weakness: ${ch} gives check.`,
       ], k);
     }
+    case 'pawn-on-bishop-colour': {
+      // 3XUh #94: the pawn lands on its own bishop's colour.
+      const colour = l.dark ? 'dark' : 'light';
+      return rotateStem([
+        `${mv(l.owner, l.move)} puts the pawn on a ${colour} square, the colour of ${poss(l.owner)} own bishop on ${l.bishop}: it takes ${andList(l.lost)} from the bishop.`,
+        `With ${mv(l.owner, l.move)}, ${poss(l.owner)} pawn stands on ${l.pawn}, a ${colour} square, in the way of ${poss(l.owner)} bishop on ${l.bishop}, which no longer reaches ${andList(l.lost)}.`,
+      ], k);
+    }
     case 'granite-bishop': {
       // 25w #4: the long-diagonal bishop runs into a pawn a pawn guards.
       const foe = l.owner === 'w' ? 'b' : 'w';
