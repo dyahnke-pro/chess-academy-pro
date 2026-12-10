@@ -31,7 +31,9 @@
    "t": 10.8,
    "idea": "Black answers 1.e4 with the traditional e5 reply.",
    "chunk": "c000",
-   "moment": 0
+   "moment": 0,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "other",
@@ -65,7 +67,9 @@
    "t": 23.2,
    "idea": "Nc3 could lead to many different systems, so he is unsure which one follows.",
    "chunk": "c000",
-   "moment": 1
+   "moment": 1,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -97,7 +101,9 @@
    "t": 23.2,
    "idea": "His planned answer to Nc3 is ...Nf6.",
    "chunk": "c000",
-   "moment": 1
+   "moment": 1,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "opening-name",
@@ -122,7 +128,9 @@
    "t": 26.8,
    "idea": "He calls the Nc3 and Nf6 setup the Vienna.",
    "chunk": "c000",
-   "moment": 2
+   "moment": 2,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "opening-name",
@@ -155,7 +163,9 @@
    "t": 29.5,
    "idea": "After Nf3 he corrects himself: this is the Four Knights, not the Vienna.",
    "chunk": "c000",
-   "moment": 3
+   "moment": 3,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "opening-name",
@@ -187,7 +197,9 @@
    "t": 31.5,
    "idea": "Black's Nc6 confirms the Four Knights.",
    "chunk": "c000",
-   "moment": 4
+   "moment": 4,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "opening-name",
@@ -219,7 +231,9 @@
    "t": 44.5,
    "idea": "The d4 push makes this the Four Knights Scotch.",
    "chunk": "c000",
-   "moment": 5
+   "moment": 5,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "history",
@@ -241,7 +255,9 @@
    "t": 44.5,
    "idea": "The Four Knights Scotch is quite rare; he usually sits on the other side of it.",
    "chunk": "c000",
-   "moment": 5
+   "moment": 5,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -263,7 +279,9 @@
    "t": 44.5,
    "idea": "He shows a less known line that he thinks is no worse than the main line.",
    "chunk": "c000",
-   "moment": 5
+   "moment": 5,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -285,7 +303,9 @@
    "t": 44.5,
    "idea": "This is the line he plays in his over-the-board and blitz games.",
    "chunk": "c000",
-   "moment": 5
+   "moment": 5,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -317,7 +337,9 @@
    "t": 58.2,
    "idea": "Black captures on d4 with exd4.",
    "chunk": "c001",
-   "moment": 6
+   "moment": 6,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "opening-name",
@@ -339,7 +361,9 @@
    "t": 58.2,
    "idea": "He asks viewers which is the main line after exd4.",
    "chunk": "c001",
-   "moment": 6
+   "moment": 6,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -371,7 +395,9 @@
    "t": 69.0,
    "idea": "White recaptures with the knight on d4.",
    "chunk": "c001",
-   "moment": 7
+   "moment": 7,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "history",
@@ -403,7 +429,9 @@
    "t": 69.0,
    "idea": "Bb4 is the most popular reply, the one in most books and videos.",
    "chunk": "c001",
-   "moment": 7
+   "moment": 7,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "opening-name",
@@ -429,7 +457,9 @@
    "t": 69.0,
    "idea": "Bb4 leads to the main line with Nxc6 and then Bd3.",
    "chunk": "c001",
-   "moment": 7
+   "moment": 7,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -462,7 +492,9 @@
    "t": 88.5,
    "idea": "Bc5 is the move he plays, though it may look more natural.",
    "chunk": "c001",
-   "moment": 8
+   "moment": 8,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "history",
@@ -487,7 +519,9 @@
    "t": 88.5,
    "idea": "Bc5 is the second most popular move: reputable, but less popular than Bb4 and less known.",
    "chunk": "c001",
-   "moment": 8
+   "moment": 8,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -509,7 +543,9 @@
    "t": 88.5,
    "idea": "He builds his repertoire on moves that are not sidelines but not the most popular.",
    "chunk": "c001",
-   "moment": 8
+   "moment": 8,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -542,7 +578,9 @@
    "t": 105.0,
    "idea": "Nxc6 is meant to make it less likely the opponent knows what to do.",
    "chunk": "c001",
-   "moment": 9
+   "moment": 9,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -568,7 +606,9 @@
    "t": 105.0,
    "idea": "Recapturing with dxc6 is rejected because it allows a queen trade.",
    "chunk": "c001",
-   "moment": 9
+   "moment": 9,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "king-safety",
@@ -592,7 +632,9 @@
    "t": 105.0,
    "idea": "dxc6 would cost Black castling rights.",
    "chunk": "c001",
-   "moment": 9
+   "moment": 9,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -616,7 +658,9 @@
    "t": 105.0,
    "idea": "dxc6 would ruin Black's pawn structure.",
    "chunk": "c001",
-   "moment": 9
+   "moment": 9,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -648,7 +692,9 @@
    "t": 113.0,
    "idea": "Black recaptures with the b-pawn, bxc6.",
    "chunk": "c001",
-   "moment": 10
+   "moment": 10,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "principle",
@@ -670,7 +716,9 @@
    "t": 113.0,
    "idea": "In these positions the b-pawn recapture is the right one.",
    "chunk": "c001",
-   "moment": 10
+   "moment": 10,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -703,7 +751,9 @@
    "t": 124.0,
    "idea": "Bg5 is one of many possible moves, nothing particularly special.",
    "chunk": "c001",
-   "moment": 11
+   "moment": 11,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-answered",
@@ -729,7 +779,9 @@
    "t": 124.0,
    "idea": "White is not really threatening e5 at this point.",
    "chunk": "c001",
-   "moment": 11
+   "moment": 11,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "king-safety",
@@ -753,7 +805,9 @@
    "t": 124.0,
    "idea": "Castling is one reason e5 is no real threat, and Black is going to castle.",
    "chunk": "c001",
-   "moment": 11
+   "moment": 11,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-answered",
@@ -787,7 +841,9 @@
    "t": 140.5,
    "idea": "If White plays e5, Black answers with Re8, pinning the pawn.",
    "chunk": "c002",
-   "moment": 12
+   "moment": 12,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -813,7 +869,9 @@
    "t": 140.5,
    "idea": "Next Black plays d6 to stop e5 for good.",
    "chunk": "c002",
-   "moment": 12
+   "moment": 12,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -837,7 +895,9 @@
    "t": 140.5,
    "idea": "White is so underdeveloped that the e-pawn cannot be kept alive.",
    "chunk": "c002",
-   "moment": 12
+   "moment": 12,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-answered",
@@ -871,7 +931,9 @@
    "t": 156.0,
    "idea": "Before Be2, e5 was no real worry; after Be2 the e5 push is kind of a thing now.",
    "chunk": "c002",
-   "moment": 13
+   "moment": 13,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-made",
@@ -897,7 +959,9 @@
    "t": 156.0,
    "idea": "Now e5 is becoming a real idea.",
    "chunk": "c002",
-   "moment": 13
+   "moment": 13,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -923,7 +987,9 @@
    "t": 156.0,
    "idea": "He likes throwing in h6 here, though in many cases it does not matter.",
    "chunk": "c002",
-   "moment": 13
+   "moment": 13,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -955,7 +1021,9 @@
    "t": 165.5,
    "idea": "He gives a specific reason for playing h6.",
    "chunk": "c002",
-   "moment": 14
+   "moment": 14,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -983,7 +1051,9 @@
    "t": 170.2,
    "idea": "After d6 Black gets the idea of Re8.",
    "chunk": "c002",
-   "moment": 16
+   "moment": 16,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -1010,7 +1080,9 @@
    "t": 180.5,
    "idea": "Black can win the e4 pawn by playing ...g5.",
    "chunk": "c002",
-   "moment": 17
+   "moment": 17,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -1036,7 +1108,9 @@
    "t": 180.5,
    "idea": "Re8 is good, and Qe7 with Qe5 is another way to centralise the queen.",
    "chunk": "c002",
-   "moment": 17
+   "moment": 17,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -1069,7 +1143,9 @@
    "t": 191.0,
    "idea": "Re8 is the traditional, old-school move.",
    "chunk": "c003",
-   "moment": 18
+   "moment": 18,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -1101,7 +1177,9 @@
    "t": 201.9,
    "idea": "Bf3 is the old-school move White plays here.",
    "chunk": "c003",
-   "moment": 19
+   "moment": 19,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -1132,7 +1210,9 @@
    "t": 201.9,
    "idea": "Black can play g5, and if Bg3 then g4; the e4 pawn is then a risky but interesting target.",
    "chunk": "c003",
-   "moment": 19
+   "moment": 19,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1156,7 +1236,9 @@
    "t": 201.9,
    "idea": "Taking the e4 pawn is risky but very interesting.",
    "chunk": "c003",
-   "moment": 19
+   "moment": 19,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "principle",
@@ -1178,7 +1260,9 @@
    "t": 201.9,
    "idea": "King safety is the most important factor in any position.",
    "chunk": "c003",
-   "moment": 19
+   "moment": 19,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "principle",
@@ -1200,7 +1284,9 @@
    "t": 201.9,
    "idea": "You should not always worry about pushing pawns in front of your own king.",
    "chunk": "c003",
-   "moment": 19
+   "moment": 19,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "principle",
@@ -1225,7 +1311,9 @@
    "boardEye": "ok",
    "idea": "Pushing pawns in front of your king does not automatically mean you are in danger.",
    "chunk": "c003",
-   "moment": 21
+   "moment": 21,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -1252,7 +1340,9 @@
    "t": 240.0,
    "idea": "He will walk through the g4 line and win the pawn on e4.",
    "chunk": "c003",
-   "moment": 23
+   "moment": 23,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "king-safety",
@@ -1280,7 +1370,9 @@
    "t": 240.0,
    "idea": "He plans to show that Black's king is essentially safe.",
    "chunk": "c003",
-   "moment": 23
+   "moment": 23,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1312,7 +1404,9 @@
    "t": 257.0,
    "idea": "e5 is not a move he expected and he thinks it is not particularly good.",
    "chunk": "c004",
-   "moment": 24
+   "moment": 24,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1336,7 +1430,9 @@
    "t": 257.0,
    "idea": "e5 might avoid material losses and could give a very nice endgame.",
    "chunk": "c004",
-   "moment": 24
+   "moment": 24,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-made",
@@ -1368,7 +1464,9 @@
    "t": 257.0,
    "idea": "e5 opens the bishop's diagonal and threatens Bxc6.",
    "chunk": "c004",
-   "moment": 24
+   "moment": 24,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -1394,7 +1492,9 @@
    "t": 257.0,
    "idea": "Black should definitely take the bishop rather than the pawn on e5.",
    "chunk": "c004",
-   "moment": 24
+   "moment": 24,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -1427,7 +1527,9 @@
    "t": 270.0,
    "idea": "Black takes the bishop with gxf3.",
    "chunk": "c004",
-   "moment": 25
+   "moment": 25,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -1453,7 +1555,9 @@
    "t": 280.8,
    "idea": "fxg2 would be the brazen move, which he judges too brazen for himself.",
    "chunk": "c004",
-   "moment": 26
+   "moment": 26,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-made",
@@ -1477,7 +1581,9 @@
    "t": 280.8,
    "idea": "Leaving the pawn on f6 creates the potential for a lobster pincer mate.",
    "chunk": "c004",
-   "moment": 26
+   "moment": 26,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -1503,7 +1609,9 @@
    "t": 280.8,
    "idea": "Taking back with the queen is the safe choice.",
    "chunk": "c004",
-   "moment": 26
+   "moment": 26,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -1536,7 +1644,9 @@
    "boardEye": "ok",
    "idea": "Qxf6 removes that pawn and gives a good position.",
    "chunk": "c004",
-   "moment": 27
+   "moment": 27,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -1564,7 +1674,9 @@
    "boardEye": "ok",
    "idea": "Taking on f3 with the queen is not worth bothering with.",
    "chunk": "c004",
-   "moment": 27
+   "moment": 27,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -1587,7 +1699,9 @@
    "boardEye": "ok",
    "idea": "The plan is to trade queens and reach a good endgame.",
    "chunk": "c004",
-   "moment": 27
+   "moment": 27,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -1614,7 +1728,9 @@
    "t": 314.2,
    "idea": "White's kingside pawn structure is ruined after gxf3.",
    "chunk": "c005",
-   "moment": 29
+   "moment": 29,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1636,7 +1752,9 @@
    "t": 314.2,
    "idea": "Black's queenside structure is damaged too, but far less badly than White's kingside.",
    "chunk": "c005",
-   "moment": 29
+   "moment": 29,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -1658,7 +1776,9 @@
    "t": 314.2,
    "idea": "Black must develop actively and work out where White wants his pieces.",
    "chunk": "c005",
-   "moment": 29
+   "moment": 29,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -1685,7 +1805,9 @@
    "t": 314.2,
    "idea": "Bh3 is tempting but a step in the wrong direction, since it lets the rook on f1 get active.",
    "chunk": "c005",
-   "moment": 29
+   "moment": 29,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "piece-square",
@@ -1717,7 +1839,9 @@
    "t": 335.8,
    "idea": "The c3 knight has a very nice square on e4: centralised and anchored by a pawn.",
    "chunk": "c005",
-   "moment": 30
+   "moment": 30,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-made",
@@ -1744,7 +1868,9 @@
    "t": 335.8,
    "idea": "From e4 the knight threatens to jump into f6.",
    "chunk": "c005",
-   "moment": 30
+   "moment": 30,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -1766,7 +1892,9 @@
    "t": 335.8,
    "idea": "Black should develop in a way that stops this.",
    "chunk": "c005",
-   "moment": 30
+   "moment": 30,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -1800,7 +1928,9 @@
    "boardEye": "ok",
    "idea": "Bf5 stops the knight from coming to e4.",
    "chunk": "c005",
-   "moment": 31
+   "moment": 31,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -1827,7 +1957,9 @@
    "boardEye": "ok",
    "idea": "d5 would leave c7 hanging.",
    "chunk": "c005",
-   "moment": 31
+   "moment": 31,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -1850,7 +1982,9 @@
    "chunk": "c005",
    "moment": 32,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -1881,7 +2015,9 @@
    "chunk": "c005",
    "moment": 33,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-made",
@@ -1912,7 +2048,9 @@
    "chunk": "c005",
    "moment": 34,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -1946,7 +2084,9 @@
    "boardEye": "ok",
    "idea": "Black is up a pawn.",
    "chunk": "c006",
-   "moment": 35
+   "moment": 35,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -1981,7 +2121,9 @@
    "boardEye": "ok",
    "idea": "Recapturing with the rook on e4 is obvious and gives Black control of the e-file.",
    "chunk": "c006",
-   "moment": 36
+   "moment": 36,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -2007,7 +2149,9 @@
    "t": 378.8,
    "idea": "Black does not want to trade on e1.",
    "chunk": "c006",
-   "moment": 37
+   "moment": 37,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "principle",
@@ -2029,7 +2173,9 @@
    "t": 378.8,
    "idea": "Some people think they can simplify, but you should simplify on your own terms.",
    "chunk": "c006",
-   "moment": 37
+   "moment": 37,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -2055,7 +2201,9 @@
    "t": 378.8,
    "idea": "f5 is possible, but he sees no point in playing it.",
    "chunk": "c006",
-   "moment": 37
+   "moment": 37,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -2087,7 +2235,9 @@
    "t": 390.5,
    "idea": "Rae8 lets Black double rooks on e8 and keep control of the file.",
    "chunk": "c006",
-   "moment": 38
+   "moment": 38,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -2109,7 +2259,9 @@
    "t": 403.2,
    "idea": "White can trade all the rooks, leading to a bishop endgame.",
    "chunk": "c006",
-   "moment": 39
+   "moment": 39,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -2131,7 +2283,9 @@
    "t": 403.2,
    "idea": "Bishop endgames are often winning but are not comparable to pawn endgames; some are not easily winning.",
    "chunk": "c006",
-   "moment": 39
+   "moment": 39,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -2153,7 +2307,9 @@
    "t": 403.2,
    "idea": "He would find a middle ground: let White trade rooks while Black keeps improving.",
    "chunk": "c006",
-   "moment": 39
+   "moment": 39,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "principle",
@@ -2175,7 +2331,9 @@
    "t": 424.8,
    "idea": "In an endgame, improving your position means bringing your king up; that is the top priority.",
    "chunk": "c006",
-   "moment": 40
+   "moment": 40,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -2206,7 +2364,9 @@
    "t": 424.8,
    "idea": "Black's plan is to bring the king up.",
    "chunk": "c006",
-   "moment": 40
+   "moment": 40,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -2239,7 +2399,9 @@
    "t": 442.5,
    "idea": "The king goes to the centre via f5 or e6.",
    "chunk": "c007",
-   "moment": 41
+   "moment": 41,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -2261,7 +2423,9 @@
    "t": 442.5,
    "idea": "If the opponent draws the bishop endgame, that is his achievement.",
    "chunk": "c007",
-   "moment": 41
+   "moment": 41,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -2283,7 +2447,9 @@
    "t": 442.5,
    "idea": "Black makes improving moves while the opponent is busy trading rooks.",
    "chunk": "c007",
-   "moment": 41
+   "moment": 41,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -2311,7 +2477,9 @@
    "t": 455.0,
    "idea": "f5 is possible, but White can answer f3, and he does not see the point.",
    "chunk": "c007",
-   "moment": 43
+   "moment": 43,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "trade",
@@ -2337,7 +2505,9 @@
    "t": 455.0,
    "idea": "Black is now going to trade rooks.",
    "chunk": "c007",
-   "moment": 43
+   "moment": 43,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -2369,7 +2539,9 @@
    "t": 458.5,
    "idea": "There is no point dallying any longer; the rooks go now.",
    "chunk": "c007",
-   "moment": 44
+   "moment": 44,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -2402,7 +2574,9 @@
    "t": 470.5,
    "idea": "White's c3 would keep the bishop confined to its diagonal.",
    "chunk": "c007",
-   "moment": 45
+   "moment": 45,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -2430,7 +2604,9 @@
    "t": 470.5,
    "idea": "The d5 push and then Bd6 are not possible because c7 would hang.",
    "chunk": "c007",
-   "moment": 45
+   "moment": 45,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -2452,7 +2628,9 @@
    "t": 470.5,
    "idea": "Black has a chance to centralise the bishop now, before c3.",
    "chunk": "c007",
-   "moment": 45
+   "moment": 45,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -2478,7 +2656,9 @@
    "t": 492.5,
    "idea": "Do not assume the opponent will skip c3; the chance may never come again.",
    "chunk": "c007",
-   "moment": 46
+   "moment": 46,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -2504,7 +2684,9 @@
    "t": 492.5,
    "idea": "He likes the move Bd4.",
    "chunk": "c007",
-   "moment": 46
+   "moment": 46,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -2537,7 +2719,9 @@
    "t": 509.5,
    "idea": "Bd4 from c5; if c3 comes, the bishop can reroute to the centre.",
    "chunk": "c008",
-   "moment": 47
+   "moment": 47,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -2563,7 +2747,9 @@
    "t": 509.5,
    "idea": "If c3 happens, the bishop reroutes to the centre with Be5.",
    "chunk": "c008",
-   "moment": 47
+   "moment": 47,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -2589,7 +2775,9 @@
    "t": 516.0,
    "idea": "White can play f4 here as an option.",
    "chunk": "c008",
-   "moment": 48
+   "moment": 48,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -2615,7 +2803,9 @@
    "t": 520.2,
    "idea": "f4 is more harmful than good because it pushes the pawn to a dark square.",
    "chunk": "c008",
-   "moment": 49
+   "moment": 49,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "trade",
@@ -2647,7 +2837,9 @@
    "t": 533.5,
    "idea": "Ke2 lets the game transition into a pawn endgame.",
    "chunk": "c008",
-   "moment": 50
+   "moment": 50,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -2669,7 +2861,9 @@
    "t": 533.5,
    "idea": "Most fun endgames like this are winning; he is about 90 percent sure this one is too.",
    "chunk": "c008",
-   "moment": 50
+   "moment": 50,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "trade",
@@ -2691,7 +2885,9 @@
    "t": 533.5,
    "idea": "They are just going to trade pieces here.",
    "chunk": "c008",
-   "moment": 50
+   "moment": 50,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -2715,7 +2911,9 @@
    "t": 551.2,
    "idea": "Black's pawn structure is somewhat ruined here.",
    "chunk": "c008",
-   "moment": 52
+   "moment": 52,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -2737,7 +2935,9 @@
    "t": 551.2,
    "idea": "Despite that, he likes Black's chances.",
    "chunk": "c008",
-   "moment": 52
+   "moment": 52,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -2765,7 +2965,9 @@
    "t": 551.2,
    "idea": "The top priority right now is the king's activity.",
    "chunk": "c008",
-   "moment": 52
+   "moment": 52,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -2797,7 +2999,9 @@
    "t": 557.0,
    "idea": "The top priority is getting the king into the centre.",
    "chunk": "c009",
-   "moment": 53
+   "moment": 53,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -2819,7 +3023,9 @@
    "t": 570.2,
    "idea": "Black has to see the potential for creating passed pawns.",
    "chunk": "c009",
-   "moment": 54
+   "moment": 54,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -2849,7 +3055,9 @@
    "t": 570.2,
    "idea": "Black can go c5, then d5 and d4.",
    "chunk": "c009",
-   "moment": 54
+   "moment": 54,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-answered",
@@ -2881,7 +3089,9 @@
    "t": 588.2,
    "idea": "White's king heading to the kingside is not a worry.",
    "chunk": "c009",
-   "moment": 55
+   "moment": 55,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -2907,7 +3117,9 @@
    "t": 588.2,
    "idea": "When White plays Kg4, Black plays c5 to start a passed pawn.",
    "chunk": "c009",
-   "moment": 55
+   "moment": 55,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -2933,7 +3145,9 @@
    "t": 595.8,
    "idea": "Now Black goes with the c5 plan.",
    "chunk": "c009",
-   "moment": 56
+   "moment": 56,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "other",
@@ -2961,7 +3175,9 @@
    "t": 597.5,
    "idea": "He points to the c5 move as shown in a video.",
    "chunk": "c009",
-   "moment": 57
+   "moment": 57,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "principle",
@@ -2985,7 +3201,9 @@
    "t": 611.2,
    "idea": "The pawn-structure rule he uses has an exception here, because this structure is very unusual.",
    "chunk": "c010",
-   "moment": 60
+   "moment": 60,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -3015,7 +3233,9 @@
    "t": 611.2,
    "idea": "If Black plays d5, the pawns face a deep freeze, and after b4 the c5 push is not normal.",
    "chunk": "c010",
-   "moment": 60
+   "moment": 60,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3037,7 +3257,9 @@
    "t": 611.2,
    "idea": "Black's pawns are not doubled, so that is not a problem.",
    "chunk": "c010",
-   "moment": 60
+   "moment": 60,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -3070,7 +3292,9 @@
    "t": 621.0,
    "idea": "Now Black goes d5.",
    "chunk": "c010",
-   "moment": 61
+   "moment": 61,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3094,7 +3318,9 @@
    "t": 630.0,
    "idea": "There is not even a pawn race to speak of; the game is effectively over.",
    "chunk": "c010",
-   "moment": 62
+   "moment": 62,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -3120,7 +3346,9 @@
    "t": 630.0,
    "idea": "Black will push d4 next.",
    "chunk": "c010",
-   "moment": 62
+   "moment": 62,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3142,7 +3370,9 @@
    "t": 630.0,
    "idea": "White has gone completely wrong here.",
    "chunk": "c010",
-   "moment": 62
+   "moment": 62,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "habit",
@@ -3164,7 +3394,9 @@
    "t": 630.0,
    "idea": "The opponent never asked how Black can create passed pawns; he just assumed.",
    "chunk": "c010",
-   "moment": 62
+   "moment": 62,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3196,7 +3428,9 @@
    "t": 641.2,
    "idea": "He thinks White put no real thought into the f4 idea.",
    "chunk": "c010",
-   "moment": 63
+   "moment": 63,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3228,7 +3462,9 @@
    "t": 648.0,
    "idea": "Ke4 does not really matter; Black is obviously going to win the pawn race.",
    "chunk": "c010",
-   "moment": 64
+   "moment": 64,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3254,7 +3490,9 @@
    "t": 648.0,
    "idea": "By the time White promotes on f7, there is no real pawn race.",
    "chunk": "c010",
-   "moment": 64
+   "moment": 64,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -3281,7 +3519,9 @@
    "boardEye": "ok",
    "idea": "Black is going to promote a pawn.",
    "chunk": "c011",
-   "moment": 65
+   "moment": 65,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -3308,7 +3548,9 @@
    "t": 657.2,
    "idea": "After Kg7, Black can even play f5 if he wants.",
    "chunk": "c011",
-   "moment": 67
+   "moment": 67,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-answered",
@@ -3336,7 +3578,9 @@
    "t": 667.2,
    "idea": "If White plays g4, Black answers fxg4, and the f-pawn goes nowhere.",
    "chunk": "c011",
-   "moment": 69
+   "moment": 69,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3368,7 +3612,9 @@
    "t": 667.2,
    "idea": "Both pawns are unstoppable, and f5 is clinical now.",
    "chunk": "c011",
-   "moment": 69
+   "moment": 69,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "principle",
@@ -3390,7 +3636,9 @@
    "t": 667.2,
    "idea": "Do not give up even a single pawn in this kind of position.",
    "chunk": "c011",
-   "moment": 69
+   "moment": 69,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -3419,7 +3667,9 @@
    "t": 674.2,
    "idea": "Black plays d3 and then the g4 pawn can be taken.",
    "chunk": "c011",
-   "moment": 70
+   "moment": 70,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3452,7 +3702,9 @@
    "t": 677.2,
    "idea": "The funny thing is that after f5, Black can push either pawn.",
    "chunk": "c012",
-   "moment": 71
+   "moment": 71,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -3478,7 +3730,9 @@
    "t": 681.8,
    "idea": "Black can play g3, promoting with check, or take the simpler route.",
    "chunk": "c012",
-   "moment": 72
+   "moment": 72,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -3513,7 +3767,9 @@
    "chunk": "c012",
    "moment": 74,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -3545,7 +3801,9 @@
    "t": 687.4,
    "idea": "Promoting on d1 gives Black a queen.",
    "chunk": "c012",
-   "moment": 75
+   "moment": 75,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3567,7 +3825,9 @@
    "t": 693.7,
    "idea": "Beginners struggle with these positions; there is a more laborious way to win and an easier one.",
    "chunk": "c012",
-   "moment": 76
+   "moment": 76,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -3595,7 +3855,9 @@
    "chunk": "c013",
    "moment": 79,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "endgame-technique",
@@ -3617,7 +3879,9 @@
    "t": 709.4,
    "idea": "To be super clinical you need technique; queen against this pawn alone would be drawn.",
    "chunk": "c013",
-   "moment": 80
+   "moment": 80,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "endgame-technique",
@@ -3645,7 +3909,9 @@
    "t": 727.4,
    "idea": "Stalemate is not a worry here, so the queen need not be given up for the pawn.",
    "chunk": "c013",
-   "moment": 81
+   "moment": 81,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -3671,7 +3937,9 @@
    "t": 727.4,
    "idea": "The queen can shepherd White's king off the pawn.",
    "chunk": "c013",
-   "moment": 81
+   "moment": 81,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3693,7 +3961,9 @@
    "t": 727.4,
    "idea": "A simple positional game like this is one he is winning more often at 1800.",
    "chunk": "c013",
-   "moment": 81
+   "moment": 81,
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -3721,7 +3991,9 @@
    "chunk": "c013",
    "moment": 81,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "live",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -3745,7 +4017,9 @@
    "t": 742.8,
    "idea": "This Bc5 line is a good one.",
    "chunk": "c013",
-   "moment": 82
+   "moment": 82,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -3773,7 +4047,9 @@
    "t": 742.8,
    "idea": "Nxc6 is one of many possibilities, and Be3 is another.",
    "chunk": "c013",
-   "moment": 82
+   "moment": 82,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -3807,7 +4083,9 @@
    "t": 752.5,
    "idea": "Be3 is another possibility for White.",
    "chunk": "c014",
-   "moment": 83
+   "moment": 83,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "history",
@@ -3835,7 +4113,9 @@
    "t": 752.5,
    "idea": "He believes the most popular line there is Nf5.",
    "chunk": "c014",
-   "moment": 83
+   "moment": 83,
+   "register": "unknown",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -3857,7 +4137,9 @@
    "t": 761.5,
    "idea": "This is a theoretical line that viewers can research themselves.",
    "chunk": "c014",
-   "moment": 84
+   "moment": 84,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -3886,7 +4168,9 @@
    "t": 764.8,
    "idea": "After Nxc6 bxc6, he turns to Bg5 to take stock.",
    "chunk": "c014",
-   "moment": 85
+   "moment": 85,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -3918,7 +4202,9 @@
    "t": 767.0,
    "idea": "Bg5 is again one of many possible moves.",
    "chunk": "c014",
-   "moment": 86
+   "moment": 86,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -3944,7 +4230,9 @@
    "t": 769.8,
    "idea": "Bd3 is the next possibility.",
    "chunk": "c014",
-   "moment": 87
+   "moment": 87,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "history",
@@ -3978,7 +4266,9 @@
    "t": 773.5,
    "idea": "Bd3 is the main line and the most popular move.",
    "chunk": "c014",
-   "moment": 88
+   "moment": 88,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -4015,7 +4305,9 @@
    "chunk": "c015",
    "moment": 89,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -4043,7 +4335,9 @@
    "t": 780.0,
    "idea": "Choosing Bc5 over Bb4 is the key decision in this structure.",
    "chunk": "c015",
-   "moment": 89
+   "moment": 89,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -4072,7 +4366,9 @@
    "t": 785.8,
    "idea": "d6 is a candidate move here.",
    "chunk": "c015",
-   "moment": 90
+   "moment": 90,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -4101,7 +4397,9 @@
    "t": 788.0,
    "idea": "d5 is the move he is pointing at here.",
    "chunk": "c015",
-   "moment": 91
+   "moment": 91,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -4130,7 +4428,9 @@
    "t": 791.0,
    "idea": "Almost everybody plays this way once the bishop goes to c5.",
    "chunk": "c015",
-   "moment": 92
+   "moment": 92,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -4156,7 +4456,9 @@
    "t": 794.2,
    "idea": "The idea is going for d6.",
    "chunk": "c015",
-   "moment": 93
+   "moment": 93,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -4182,7 +4484,9 @@
    "t": 797.5,
    "idea": "g5 is a move he names here.",
    "chunk": "c016",
-   "moment": 95
+   "moment": 95,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -4210,7 +4514,9 @@
    "t": 799.0,
    "idea": "Black castles, and the bishop goes to e2 next.",
    "chunk": "c016",
-   "moment": 96
+   "moment": 96,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -4236,7 +4542,9 @@
    "t": 800.2,
    "idea": "Black throws in h6.",
    "chunk": "c016",
-   "moment": 97
+   "moment": 97,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -4268,7 +4576,9 @@
    "t": 810.2,
    "idea": "The e4 pawn is a pretty serious weakness, and the opponent did not realise it.",
    "chunk": "c016",
-   "moment": 99
+   "moment": 99,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "tactic-missed",
@@ -4295,7 +4605,9 @@
    "t": 810.2,
    "idea": "Had he known, White would have played Bd3 to support the pawn.",
    "chunk": "c016",
-   "moment": 99
+   "moment": 99,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -4323,7 +4635,9 @@
    "t": 810.2,
    "idea": "He plays h6 here, going with the plan.",
    "chunk": "c016",
-   "moment": 99
+   "moment": 99,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -4350,7 +4664,9 @@
    "boardEye": "ok",
    "idea": "d6 is the next move he plays.",
    "chunk": "c016",
-   "moment": 100
+   "moment": 100,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -4377,7 +4693,9 @@
    "boardEye": "ok",
    "idea": "Black makes all the typical moves.",
    "chunk": "c017",
-   "moment": 101
+   "moment": 101,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -4404,7 +4722,9 @@
    "boardEye": "ok",
    "idea": "White could play Bf3.",
    "chunk": "c017",
-   "moment": 102
+   "moment": 102,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -4431,7 +4751,9 @@
    "boardEye": "ok",
    "idea": "It would be a mistake to assume this is objectively unsound; he thinks it is sound.",
    "chunk": "c017",
-   "moment": 104
+   "moment": 104,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -4457,7 +4779,9 @@
    "t": 838.5,
    "idea": "e5 simply loses the pawn.",
    "chunk": "c017",
-   "moment": 105
+   "moment": 105,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -4492,7 +4816,9 @@
    "boardEye": "ok",
    "idea": "White has a very hard time keeping this position together.",
    "chunk": "c018",
-   "moment": 107
+   "moment": 107,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -4521,7 +4847,9 @@
    "boardEye": "ok",
    "idea": "Kh1 might be a grandmaster-level move; he suggests Bd3 instead.",
    "chunk": "c018",
-   "moment": 107
+   "moment": 107,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -4554,7 +4882,9 @@
    "boardEye": "ok",
    "idea": "After g5 and Bg3, the idea is to win back the pawn with Bf3.",
    "chunk": "c018",
-   "moment": 107
+   "moment": 107,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-made",
@@ -4583,7 +4913,9 @@
    "boardEye": "ok",
    "idea": "Rd4 would attack the queen.",
    "chunk": "c018",
-   "moment": 107
+   "moment": 107,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -4608,7 +4940,9 @@
    "boardEye": "ok",
    "idea": "This all looks pretty nasty for the side defending.",
    "chunk": "c018",
-   "moment": 107
+   "moment": 107,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "history",
@@ -4639,7 +4973,9 @@
    "t": 876.8,
    "idea": "This Be2 line transposes into a line that has 10 games in the database.",
    "chunk": "c018",
-   "moment": 109
+   "moment": 109,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "other-game",
@@ -4670,7 +5006,9 @@
    "t": 883.5,
    "idea": "This might even be a game between Sevian and Caruana from the US Championship.",
    "chunk": "c018",
-   "moment": 110
+   "moment": 110,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -4707,7 +5045,9 @@
    "t": 883.5,
    "idea": "Bd3 was the best move for White.",
    "chunk": "c018",
-   "moment": 110
+   "moment": 110,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "other",
@@ -4731,7 +5071,9 @@
    "t": 892.2,
    "idea": "After this game he is back to pushing pawns in front of his own king.",
    "chunk": "c019",
-   "moment": 113
+   "moment": 113,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -4753,7 +5095,9 @@
    "t": 909.3,
    "idea": "Black has pushed many pawns in front of the king; this is a classic situation.",
    "chunk": "c019",
-   "moment": 114
+   "moment": 114,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "practical",
@@ -4775,7 +5119,9 @@
    "t": 909.3,
    "idea": "In lessons he asks students for a concrete attacking move, not a vague worry.",
    "chunk": "c019",
-   "moment": 114
+   "moment": 114,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -4803,7 +5149,9 @@
    "t": 909.3,
    "idea": "After Be2, Black can play Nxd4.",
    "chunk": "c019",
-   "moment": 114
+   "moment": 114,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -4830,7 +5178,9 @@
    "chunk": "c019",
    "moment": 115,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -4855,7 +5205,9 @@
    "t": 940.0,
    "idea": "The white bishop on h4 is going to be in trouble.",
    "chunk": "c019",
-   "moment": 115
+   "moment": 115,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "piece-square",
@@ -4876,7 +5228,9 @@
    "t": 940.0,
    "idea": "The white bishop belongs on d3, and not putting it there is one of the opponent's main mistakes.",
    "chunk": "c019",
-   "moment": 115
+   "moment": 115,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "decision-weight",
@@ -4901,7 +5255,9 @@
    "chunk": "c019",
    "moment": 115,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -4927,7 +5283,9 @@
    "boardEye": "ok",
    "idea": "After playing these moves himself, he finds the line totally fine for Black.",
    "chunk": "c020",
-   "moment": 116
+   "moment": 116,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -4957,7 +5315,9 @@
    "boardEye": "ok",
    "idea": "He says White should probably play Bxg4 here.",
    "chunk": "c020",
-   "moment": 116
+   "moment": 116,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -4987,7 +5347,9 @@
    "boardEye": "ok",
    "idea": "Queen to g5 at once, or first trade the dark-squared bishop and then Qg5.",
    "chunk": "c020",
-   "moment": 116
+   "moment": 116,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "threat-made",
@@ -5019,7 +5381,9 @@
    "chunk": "c020",
    "moment": 116,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "principle",
@@ -5047,7 +5411,9 @@
    "t": 1001.4,
    "idea": "The bad pawn structure is the most visible feature, yet not the most important one.",
    "chunk": "c020",
-   "moment": 117
+   "moment": 117,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -5080,7 +5446,9 @@
    "t": 1001.4,
    "idea": "Bf5 is a very important move, because it stops the knight reaching e4.",
    "chunk": "c020",
-   "moment": 117
+   "moment": 117,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -5112,7 +5480,9 @@
    "t": 1001.4,
    "idea": "Black doubles rooks on the e-file and brings the king up.",
    "chunk": "c020",
-   "moment": 117
+   "moment": 117,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -5147,7 +5517,9 @@
    "boardEye": "ok",
    "idea": "Black's bishop on b4 is trapped and can only move between b6 and c5.",
    "chunk": "c021",
-   "moment": 118
+   "moment": 118,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "principle",
@@ -5170,7 +5542,9 @@
    "boardEye": "ok",
    "idea": "Bishop mobility matters a great deal, and this is hard to see in endgames.",
    "chunk": "c021",
-   "moment": 118
+   "moment": 118,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -5200,7 +5574,9 @@
    "t": 1062.8,
    "idea": "The king marches up to f6, then f5, and then the bishop goes to e5.",
    "chunk": "c021",
-   "moment": 119
+   "moment": 119,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -5229,7 +5605,9 @@
    "t": 1062.8,
    "idea": "b3 is possible for White, but the king march still wins.",
    "chunk": "c021",
-   "moment": 119
+   "moment": 119,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -5262,7 +5640,9 @@
    "chunk": "c021",
    "moment": 119,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5287,7 +5667,9 @@
    "t": 1062.8,
    "idea": "He calls the position winning for Black, because one pawn is badly weak.",
    "chunk": "c021",
-   "moment": 119
+   "moment": 119,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -5317,7 +5699,9 @@
    "t": 1093.5,
    "idea": "Bishop to d6 then d5, or Be6 to grind on the queenside.",
    "chunk": "c022",
-   "moment": 120
+   "moment": 120,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -5341,7 +5725,9 @@
    "t": 1093.5,
    "idea": "After the bishop trade, White no longer touches c7.",
    "chunk": "c022",
-   "moment": 120
+   "moment": 120,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -5363,7 +5749,9 @@
    "t": 1093.5,
    "idea": "Black can create a passed pawn later in the endgame.",
    "chunk": "c022",
-   "moment": 120
+   "moment": 120,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5385,7 +5773,9 @@
    "t": 1093.5,
    "idea": "He thinks this is a win for Black and that White cannot draw.",
    "chunk": "c022",
-   "moment": 120
+   "moment": 120,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5409,7 +5799,9 @@
    "t": 1124.2,
    "idea": "He thinks it is a win for Black, but wants to check the engine.",
    "chunk": "c022",
-   "moment": 121
+   "moment": 121,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -5437,7 +5829,9 @@
    "t": 1124.2,
    "idea": "The f4 check is a big mistake for White.",
    "chunk": "c022",
-   "moment": 121
+   "moment": 121,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "principle",
@@ -5461,7 +5855,9 @@
    "t": 1124.2,
    "idea": "White's only chance is to keep the king central and stop a passed pawn.",
    "chunk": "c022",
-   "moment": 121
+   "moment": 121,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -5493,7 +5889,9 @@
    "chunk": "c023",
    "moment": 122,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -5520,7 +5918,9 @@
    "t": 1154.8,
    "idea": "g3 becomes a serious weakness that ties down White's king.",
    "chunk": "c023",
-   "moment": 122
+   "moment": 122,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "principle",
@@ -5545,7 +5945,9 @@
    "t": 1154.8,
    "idea": "People forget that pawn endgames have weaknesses too.",
    "chunk": "c023",
-   "moment": 122
+   "moment": 122,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -5574,7 +5976,9 @@
    "t": 1154.8,
    "idea": "Bd4 before trading the queens could be considered.",
    "chunk": "c023",
-   "moment": 122
+   "moment": 122,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "why-not-move",
@@ -5602,7 +6006,9 @@
    "t": 1185.5,
    "idea": "Bd4 gives up a pawn, letting the queen take on c6.",
    "chunk": "c023",
-   "moment": 123
+   "moment": 123,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5624,7 +6030,9 @@
    "t": 1185.5,
    "idea": "He is sure the pawn endgame is losing for White.",
    "chunk": "c023",
-   "moment": 123
+   "moment": 123,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -5654,7 +6062,9 @@
    "t": 1185.5,
    "idea": "Black's plan is c5, d5 and d4 to make a passed pawn.",
    "chunk": "c023",
-   "moment": 123
+   "moment": 123,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "principle",
@@ -5671,7 +6081,9 @@
    "t": 1216.2,
    "idea": "Zugzwang arises when every move you have makes your position worse.",
    "chunk": "c024",
-   "moment": 124
+   "moment": 124,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5688,7 +6100,9 @@
    "t": 1216.2,
    "idea": "He thinks the pawn endgame is winning for Black.",
    "chunk": "c024",
-   "moment": 124
+   "moment": 124,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -5711,7 +6125,9 @@
    "t": 1216.2,
    "idea": "g5 followed by g4 is the best plan here.",
    "chunk": "c024",
-   "moment": 124
+   "moment": 124,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -5732,7 +6148,9 @@
    "t": 1216.2,
    "idea": "The engine says Bf3 is best for White.",
    "chunk": "c024",
-   "moment": 124
+   "moment": 124,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -5755,7 +6173,9 @@
    "t": 1216.2,
    "idea": "e5 is bad, and Bb2 is the best move for White.",
    "chunk": "c024",
-   "moment": 124
+   "moment": 124,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5776,7 +6196,9 @@
    "t": 1246.9,
    "idea": "Bxg4 leads to an about-equal position.",
    "chunk": "c024",
-   "moment": 125
+   "moment": 125,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5797,7 +6219,9 @@
    "t": 1246.9,
    "idea": "He calls White's e5 a bad move.",
    "chunk": "c024",
-   "moment": 125
+   "moment": 125,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -5814,7 +6238,9 @@
    "t": 1246.9,
    "idea": "He says the computer prefers fg, which he did not want to risk.",
    "chunk": "c024",
-   "moment": 125
+   "moment": 125,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "evaluation",
@@ -5831,7 +6257,9 @@
    "t": 1277.6,
    "idea": "The engine read is only about minus one, but he judges the position winning for Black.",
    "chunk": "c025",
-   "moment": 126
+   "moment": 126,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -5856,7 +6284,9 @@
    "chunk": "c025",
    "moment": 126,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -5877,7 +6307,9 @@
    "t": 1277.6,
    "idea": "The engine move is b4, which deep-freezes the pawns.",
    "chunk": "c025",
-   "moment": 126
+   "moment": 126,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -5902,7 +6334,9 @@
    "chunk": "c025",
    "moment": 126,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "move-purpose",
@@ -5923,7 +6357,9 @@
    "t": 1308.3,
    "idea": "h5 starts to grind White down.",
    "chunk": "c025",
-   "moment": 127
+   "moment": 127,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -5940,7 +6376,9 @@
    "t": 1308.3,
    "idea": "Black's king makes inroads by force, and White runs out of pawn moves.",
    "chunk": "c025",
-   "moment": 127
+   "moment": 127,
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "plan",
@@ -5965,7 +6403,9 @@
    "chunk": "c026",
    "moment": 128,
    "nameCheck": "off-board",
-   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on"
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on",
+   "register": "review",
+   "registerSource": "proposal"
   },
   {
    "kind": "weakness",
@@ -5984,7 +6424,17 @@
    "t": 1339.0,
    "idea": "That plan destroys the g3 pawn.",
    "chunk": "c026",
-   "moment": 128
+   "moment": 128,
+   "register": "review",
+   "registerSource": "proposal"
   }
- ]
+ ],
+ "gameEndsAt": 727.4,
+ "gameSpans": [
+  [
+   23.2,
+   727.4
+  ]
+ ],
+ "registerMethod": "register-proposal.py (2026-12-09): idea board timing: per-game spans (board advancing to its last ply until the first rewind) through common.register_of; games: 44606941279 ends at ply 78 of 78"
 }

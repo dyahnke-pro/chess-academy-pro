@@ -7601,7 +7601,7 @@ export const BOARD_COMPUTERS = {
       return moveIdeaFact(fact, w, { kind: 'stop', idea: 'prevent', weight: 66, text, alsoText: text, squares: [x.to], extraClaims: [`push-hold:${x.to}`, `stops:${x.push}`] });
     }),
     computer: 'replyPushStopped',
-    kind: 'stop',
+    kind: 'point',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },
