@@ -221,13 +221,13 @@
   "video": "1671V8LrEwk",
   "id": "1671V8LrEwk#77",
   "idea": "At this level, stick to traditional, solid openings",
-  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-  "san": "Bc4",
-  "role": "next",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "san": "e4",
   "student": "b",
   "computer": "habitMoments",
-  "claim": "fully respected master line",
-  "idWas": "1671V8LrEwk#80"
+  "claim": "e4 is the main road: 45% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+  "idWas": "1671V8LrEwk#80",
+  "note": "else fixer: re-boarded to his own board (the start position, t=22, before the game); the book standing of the main road says the advice. Said in the Review game walk (spokenOn, raw firing)."
  },
  {
   "video": "1671V8LrEwk",
