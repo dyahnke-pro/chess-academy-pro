@@ -4389,5 +4389,115 @@
   "computer": "whyNotMove",
   "claim": "c5 leaves your pawn on c5 to be taken: …bxc5 wins it.",
   "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#41",
+  "round": "r3",
+  "idea": "g3 is only possible because the king on h2 stops Bxh3 from winning a pawn.",
+  "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+  "san": "Bxh3",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "…Bxh3 doesn't work: you play Kxh3 — you win a bishop for a pawn.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#47",
+  "round": "r3",
+  "idea": "White can move the knight off f3 next and chase Black's knight from h5, which has to go back to f6.",
+  "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+  "san": "f6",
+  "student": "w",
+  "computer": "discoveredAttacks",
+  "claim": "Nd2 opens your queen on d1 at their knight on h5",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#56",
+  "round": "r3",
+  "idea": "Nothing is going on on the other side of the board.",
+  "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBN1P/P1P2PPK/R2Q1R2 w - - 4 13",
+  "san": "g3",
+  "student": "w",
+  "computer": "depthClauses",
+  "claim": "g3 is a useful waiting move",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#62",
+  "round": "r3",
+  "idea": "Dropping the knight back to g1 is a common defensive idea, and it can return to f3 later.",
+  "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBN1P/P1P2PPK/R2Q1R2 w - - 4 13",
+  "san": "g3",
+  "student": "w",
+  "computer": "moveOrder",
+  "claim": "The order matters: g3 before Ng1.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#64",
+  "round": "r3",
+  "idea": "With the knight on g1, Black's queen on d7 is tied down to attacking h3, and both pieces are stuck.",
+  "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+  "san": "Qd7",
+  "student": "w",
+  "computer": "situationLesson",
+  "claim": "their queen on d7 points at h3 with their bishop on c8 behind it",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#67",
+  "round": "r3",
+  "idea": "Nd2 is a move to avoid, because he says White would then walk into something.",
+  "fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 1 14",
+  "san": "Nd2",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "Nd2 is a sound practical choice, though the engine prefers Ng1 by about half a pawn.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#86",
+  "round": "r3",
+  "idea": "f4 would severely weaken White's king, so it is only played when the circumstances are just right.",
+  "fen": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 w - - 1 16",
+  "san": "f4",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "f4 leaves your pawn on g3 with no pawn to guard it",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#87",
+  "round": "r3",
+  "idea": "Black's opponent is playing great with Nc5.",
+  "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 15",
+  "san": "Nc5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Nc5 is about as good as …Nf4, and the game stays about level.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#91",
+  "round": "r3",
+  "idea": "He admits he completely missed Nf4; calculating it, it looks tactically sound for Black but it does not win, and it may only lead to a draw.",
+  "fen": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp2P/2P1P3/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 16",
+  "san": "Nf4",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…Nf4 is the engine's own choice here, and they stay a little better.",
+  "video": "-FRuDd_oXz4"
+ },
+ {
+  "id": "-FRuDd_oXz4#95",
+  "round": "r3",
+  "idea": "Taking on c5 first was deliberate, and now gxf4 can be played.",
+  "fen": "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1Pn2/3B2P1/P1P2P1K/R2Q1RN1 w - - 0 18",
+  "san": "gxf4",
+  "student": "w",
+  "computer": "evalWords",
+  "claim": "gxf4 is clearly the best move here.",
+  "video": "-FRuDd_oXz4"
  }
 ]
