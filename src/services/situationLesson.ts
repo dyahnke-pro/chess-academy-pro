@@ -899,7 +899,9 @@ function idleOf(c: Chess, color: Color, move: number): PieceAt[] {
   const rights = c.fen().split(' ')[2] ?? '-';
   const is = (s: Square, t: PieceSymbol): boolean => { const p = c.get(s); return !!p && p.type === t && p.color === color; };
   const out: PieceAt[] = [];
-  for (const s of MINOR_HOME[color]) { const p = c.get(s); if (p && p.color === color && (p.type === 'n' || p.type === 'b')) out.push({ square: s, piece: p.type }); }
+  // A minor is at home only on ITS OWN starting square: a knight that came
+  // back to f1 has moved (Dj_h #145: "knight on f1 still on its starting square").
+  for (const s of MINOR_HOME[color]) { const p = c.get(s); const own = 'bg'.includes(s[0]) ? 'n' : 'b'; if (p && p.color === color && p.type === own) out.push({ square: s, piece: p.type }); }
   if (move > 10 && is(QUEEN_HOME[color], 'q')) out.push({ square: QUEEN_HOME[color], piece: 'q' });
   for (const r of ROOK_HOME[color]) if (is(r.sq, 'r') && !rights.includes(r.right)) out.push({ square: r.sq, piece: 'r' });
   return out;
