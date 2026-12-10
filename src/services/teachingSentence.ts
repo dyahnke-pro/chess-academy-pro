@@ -6967,3 +6967,21 @@ export function renderHarmlessAttack(v: { mine: boolean; moveSan: string; target
     ], stemKeyOf(`${v.moveSan}|${v.target}`))
     : `Your ${v.moveSan} hits their ${v.targetPiece} on ${v.target}, but it is no real threat: it steps away with ${steps} to a safe square.`;
 }
+
+/** THE TWO ATTACKS WEIGHED (`siegeBalance`). `mine`: the student's side is the
+ *  one ahead. `ahead`: the ahead side's pieces at the other king (with a move
+ *  to spare), each "the knight on f3"; `against`: the other side's at the ahead
+ *  side's king. */
+export function renderSiegeBalance(v: { mine: boolean; ahead: readonly string[]; against: readonly string[] }): string {
+  const n = v.ahead.length;
+  const m = v.against.length;
+  const count = (k: number): string => countWord(k);
+  const vs = m === 0 ? (v.mine ? 'and none of theirs is near yours' : 'and none of yours is near theirs')
+    : v.mine ? `against ${count(m)} of theirs at yours` : `against ${count(m)} of yours at theirs`;
+  return v.mine
+    ? rotateStem([
+      `Your attacking chances are greater than theirs: ${count(n)} of your pieces bear on their king or are a move from it (${andList(v.ahead.slice())}), ${vs}.`,
+      `The attacks are not equal: ${count(n)} of your pieces are at their king or one move away (${andList(v.ahead.slice())}), ${vs}.`,
+    ], stemKeyOf(`${v.ahead.join(',')}|${m}`))
+    : `Their attacking chances are greater than yours: ${count(n)} of their pieces bear on your king or are a move from it (${andList(v.ahead.slice())}), ${vs}.`;
+}
