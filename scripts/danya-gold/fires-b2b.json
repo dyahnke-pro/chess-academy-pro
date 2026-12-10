@@ -2233,5 +2233,38 @@
   "computer": "tryLines",
   "claim": "Qe2 is the engine's own choice here, and they stay a little better.",
   "video": "KAH-POAsnyE"
+ },
+ {
+  "id": "KAH-POAsnyE#152",
+  "round": "r6",
+  "idea": "Says Black's d5 was impatient, though Black might still want to win the pawn back.",
+  "fen": "rnbqkb1r/pp1p1ppp/2p5/2n1P3/2B5/2N5/PPP1QPPP/R1B1K1NR b KQkq - 3 6",
+  "san": "d5",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…d5 is a real mistake. It gives up about a pawn and a half.",
+  "video": "KAH-POAsnyE"
+ },
+ {
+  "id": "KwbAHRLJ1RY#24",
+  "round": "r6",
+  "idea": "The centre-directed recapture bxc6 is what that rule suggests, but he does not choose it.",
+  "fen": "r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+  "san": "bxc6",
+  "student": "b",
+  "computer": "pictureVerdict",
+  "claim": "…bxc6 looks natural, but d4 meets it.",
+  "video": "KwbAHRLJ1RY"
+ },
+ {
+  "id": "KwbAHRLJ1RY#41",
+  "round": "r6",
+  "idea": "d4 is the correct move for White, and this is an important moment.",
+  "fen": "r1bqkbnr/1pp3pp/p1p2p2/4p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6",
+  "san": "d4",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "d4 is the engine's own choice here, and the game stays about level.",
+  "video": "KwbAHRLJ1RY"
  }
 ]
