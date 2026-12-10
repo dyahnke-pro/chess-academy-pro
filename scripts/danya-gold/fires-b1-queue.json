@@ -63,7 +63,7 @@
   "san": "a3",
   "student": "b",
   "computer": "lineTactics",
-  "claim": "…d5 and …d6 both run into exd6+",
+  "claim": "\u2026d5 and \u2026d6 both run into exd6+",
   "note": "Board-none queue (plan): read on its pair rnbqkb1r/pp1p1ppp/2p5/2n1P3/2B5/8/PPP1QPPP/RNB1K1NR w KQkq - 2 6 / a3."
  },
  {
@@ -96,7 +96,7 @@
   "san": "dxc6",
   "student": "b",
   "computer": "recaptureChoice",
-  "claim": "…dxc6: it frees your bishop",
+  "claim": "\u2026dxc6: it frees your bishop",
   "note": "Board-none queue (decision-weight): read on its pair r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4 / dxc6."
  },
  {
@@ -107,7 +107,7 @@
   "san": "Nxe5",
   "student": "b",
   "computer": "lineTactics",
-  "claim": "…Qd4 hits their knight on e5 with tempo",
+  "claim": "\u2026Qd4 hits their knight on e5 with tempo",
   "note": "Board-none queue (threat-answered): read on its pair r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5 / Nxe5."
  },
  {
@@ -118,7 +118,7 @@
   "san": "O-O",
   "student": "b",
   "computer": "openingTheoryFacts",
-  "claim": "Your first real decision comes next: …f6",
+  "claim": "Your first real decision comes next: \u2026f6",
   "note": "Board-none queue (decision-weight): read on its pair r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5 / O-O."
  },
  {
@@ -173,7 +173,7 @@
   "san": "Rac1",
   "student": "b",
   "computer": "moveOrder",
-  "claim": "…Nc6, hitting the bishop with tempo",
+  "claim": "\u2026Nc6, hitting the bishop with tempo",
   "note": "Board-none queue (plan): read on its pair 3r4/3rnkpp/3p4/1p2p3/4P3/BP5P/5PP1/R2R2K1 w - - 0 25 / Rac1."
  },
  {
@@ -239,7 +239,7 @@
   "san": "Nxd4",
   "student": "b",
   "computer": "moveOrder",
-  "claim": "…Qxh4 at once would have met c3",
+  "claim": "\u2026Qxh4 at once would have met c3",
   "note": "Board-none queue (plan): read on its pair r2q1r2/ppp3pk/2n1R2p/5p2/3P3P/8/PPP2P1P/R1BQ2K1 b - - 0 15 / Nxd4."
  },
  {
@@ -250,7 +250,7 @@
   "san": "c5",
   "student": "b",
   "computer": "pawnBreak",
-  "claim": "…c5 attacks their pawn on d4 in the centre",
+  "claim": "\u2026c5 attacks their pawn on d4 in the centre",
   "note": "Board-none queue (plan): read on its pair rn1qk2r/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 b kq - 3 7 / c5."
  },
  {
@@ -351,7 +351,7 @@
   "san": "O-O",
   "student": "w",
   "computer": "pictureCounterplay",
-  "claim": "Their one resource is the pawn break …f6",
+  "claim": "Their one resource is the pawn break \u2026f6",
   "note": "Board-none queue (opening-name): read on its pair r2q1rk1/ppp1bppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP2B1PP/R2QK2R w KQ - 4 11 / O-O."
  },
  {
@@ -384,7 +384,7 @@
   "san": "Bb5",
   "student": "w",
   "computer": "situationLesson",
-  "claim": "…Bxf3 before …Rxe5: the other way round",
+  "claim": "\u2026Bxf3 before \u2026Rxe5: the other way round",
   "note": "Board-none queue (tactic-found): read on its pair r2br1k1/1p3ppp/n7/p2NP3/4b3/P4N2/1P2BBPP/2RR2K1 w - - 5 21 / Bb5."
  },
  {
@@ -429,7 +429,7 @@
   "san": "Qc1",
   "student": "w",
   "computer": "moveStops",
-  "claim": "It also stops …Qe3+",
+  "claim": "It also stops \u2026Qe3+",
   "note": "Board-none queue (threat-made): read on its pair r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16 / Qc1."
  },
  {
@@ -594,7 +594,7 @@
   "san": "b5",
   "student": "w",
   "computer": "planIdeas",
-  "claim": "then …b4 hits your knight on c3",
+  "claim": "then \u2026b4 hits your knight on c3",
   "note": "Board-none queue (why-not-move): read on its pair rnbqkb1r/1p2pppp/p2p1n2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 3 6 / b5."
  },
  {
@@ -649,7 +649,7 @@
   "san": "Ndf8",
   "student": "w",
   "computer": "purposeIdeas",
-  "claim": "…Ndf8 makes two threats at once: Bxf3 and dxe5",
+  "claim": "\u2026Ndf8 makes two threats at once: Bxf3 and dxe5",
   "note": "Board-none queue (evaluation): read on its pair 2rqr1k1/1b1nbp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 17 / Ndf8."
  },
  {
@@ -662,7 +662,7 @@
   "computer": "(not built)",
   "claim": "(not built)",
   "status": "excluded",
-  "why": "refuted by the engine on its board (2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b, Black to move), depth 18: …Qxd6 is mate for White (pv 20.Bxh7+ Nxh7 21.Qxh7+ Kf8 22.Qxf7#); Black's best is …Nxg5 (+4.59)"
+  "why": "refuted by the engine on its board (2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b, Black to move), depth 18: \u2026Qxd6 is mate for White (pv 20.Bxh7+ Nxh7 21.Qxh7+ Kf8 22.Qxf7#); Black's best is \u2026Nxg5 (+4.59)"
  },
  {
   "video": "OMpuTbOzyoc",
@@ -763,7 +763,7 @@
   "computer": "(not built)",
   "claim": "(not built)",
   "status": "board-doubt",
-  "why": "off-board: on its only pair (r1bqk2r/pp2bppp/2n2n2/2pp4/8/P1N2N2/BPPP1PPP/R1BQ1RK1 b) the move is …d4, which moves the d5 pawn away; the defence of d5 belongs to the board before it"
+  "why": "off-board: on its only pair (r1bqk2r/pp2bppp/2n2n2/2pp4/8/P1N2N2/BPPP1PPP/R1BQ1RK1 b) the move is \u2026d4, which moves the d5 pawn away; the defence of d5 belongs to the board before it"
  },
  {
   "video": "QJ3YfBMrVls",
@@ -854,5 +854,38 @@
   "claim": "(not built)",
   "status": "board-doubt",
   "why": "On the pair board 3r1r2/4b1pk/p3qn1p/1p6/2p1P3/2NPN2P/1PP1QPP1/R4RK1 w (White plays dxc4) nothing stands on d5, so Rxd5 is not a move on this board; it needs Nd5 played first, which is a later board."
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#230",
+  "idea": "White's knight regrouping into the attack is slow, and the attack goes nowhere.",
+  "fen": "r1bqrnk1/1p3p1n/p1pp1b1Q/4p3/P3P3/3P1N1P/BPP1NPP1/R4RK1 w - - 3 15",
+  "san": "Qh5",
+  "student": "b",
+  "computer": "engineJudgements",
+  "claim": "They have excellent attacking chances against the king on g8, but they are nowhere near delivering checkmate: the engine finds no mate.",
+  "note": "Board-none queue (evaluation): read on its pair r1bqrnk1/1p3p1n/p1pp1b1Q/4p3/P3P3/3P1N1P/BPP1NPP1/R4RK1 w - - 3 15 / Qh5."
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#241",
+  "idea": "Playing d3 does not stop White from switching to a plan that opens the centre.",
+  "fen": "r1bqr1k1/1p2bpp1/p1pp1nnp/4p3/P2PP3/2N1BN1P/BPPQ1PP1/R4RK1 w - - 1 13",
+  "san": "d5",
+  "student": "b",
+  "computer": "computeMoveFundamentals",
+  "claim": "They play d5 \u2014 it opens up the center, challenging your pawn on c6.",
+  "note": "Board-none queue (plan-change): read on its pair r1bqr1k1/1p2bpp1/p1pp1nnp/4p3/P2PP3/2N1BN1P/BPPQ1PP1/R4RK1 w - - 1 13 / d5."
+ },
+ {
+  "video": "OMpuTbOzyoc",
+  "id": "OMpuTbOzyoc#32",
+  "idea": "b4 is not a threat, for a conceptual reason.",
+  "fen": "rnbqkb1r/4pppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQK2R b KQkq - 1 7",
+  "san": "b4",
+  "student": "w",
+  "computer": "kingSiege",
+  "claim": "\u2026b4 attacks your knight on c3, and that is all: Na4, Nd5, Ne2 or Nb1 puts it on a safe square and nothing of yours hangs.",
+  "note": "Board-none queue (threat-answered): read on its pair rnbqkb1r/4pppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQK2R b KQkq - 1 7 / b4 (Black pushes b4 at the c3 knight); computer harmlessAttack inside kingSiege, under DANYA_RAW_FIRING."
  }
 ]

@@ -6955,3 +6955,15 @@ export function renderCastleDenied(x: import('./castleDenied').CastleDenied, stu
   const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
   return `${own === 'your' ? 'Your' : 'Their'} ${pc} on ${x.to} covers ${x.square}, so ${other} cannot castle ${x.wing} while it stays there.`;
 }
+
+/** THE HARMLESS ATTACK (`harmlessAttack`). `mine`: the hit piece is the
+ *  student's. Moves come marked (Black's with the ellipsis). */
+export function renderHarmlessAttack(v: { mine: boolean; moveSan: string; target: string; targetPiece: string; steps: readonly string[] }): string {
+  const steps = orList(v.steps.slice());
+  return v.mine
+    ? rotateStem([
+      `Their ${v.moveSan} hits your ${v.targetPiece} on ${v.target}, but it is no real threat: the ${v.targetPiece} steps away with ${steps}, safe there, and nothing else is left loose.`,
+      `${v.moveSan} attacks your ${v.targetPiece} on ${v.target}, and that is all: ${steps} puts it on a safe square and nothing of yours hangs.`,
+    ], stemKeyOf(`${v.moveSan}|${v.target}`))
+    : `Your ${v.moveSan} hits their ${v.targetPiece} on ${v.target}, but it is no real threat: it steps away with ${steps} to a safe square.`;
+}

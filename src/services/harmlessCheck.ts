@@ -62,3 +62,56 @@ export function harmlessCheck(fen: string, fenBefore?: string | null): HarmlessC
   if (blocks.length === 0) return null;
   return { defender, checker: checkers[0], blocks, developing, rescues };
 }
+
+// THE HARMLESS ATTACK (his "…b4 is not a threat: the knight just steps
+// away"), the check's sibling: the move puts a new attack on a piece of the
+// other side that it would win if left (the legal exchange wins it), and that
+// piece has a move to a square where it is safe, with nothing else of its
+// side left for the attacker to win. Data only.
+export interface HarmlessAttack {
+  /** The side whose piece is hit. */
+  defender: Color;
+  /** The attacking piece's square and type. */
+  attacker: string;
+  attackerType: string;
+  /** The hit piece's square and type. */
+  target: string;
+  targetType: string;
+  /** The hit piece's safe moves (SAN). */
+  steps: string[];
+}
+
+export function harmlessAttack(fenBefore: string, san: string): HarmlessAttack | null {
+  let c: Chess;
+  let m;
+  try { c = new Chess(fenBefore); m = c.move(san); } catch { return null; }
+  if (c.inCheck() || c.isGameOver()) return null;
+  const fen = c.fen();
+  const mover = m.color;
+  const defender: Color = mover === 'w' ? 'b' : 'w';
+  // The squares the moved piece hits now and did not hit before (a pawn's
+  // captures, a piece's lines): the move's new targets.
+  const before = new Chess(fenBefore);
+  const hitBefore = new Set(before.board().flat().filter((x) => x && x.color === defender && x.type !== 'k')
+    .filter((x) => before.attackers(x!.square, mover).includes(m.from as Square)).map((x) => x!.square));
+  for (const x of c.board().flat()) {
+    if (!x || x.color !== defender || x.type === 'k' || x.type === 'p') continue;
+    if (!c.attackers(x.square, mover).includes(m.to as Square)) continue;
+    if (hitBefore.has(x.square)) continue;
+    // A real threat: left where it is, the attacker wins it.
+    if (legalSeeGainFor(fen, x.square, mover) <= 0) continue;
+    const steps: string[] = [];
+    for (const r of c.moves({ square: x.square, verbose: true })) {
+      if (r.captured) continue;
+      const after = new Chess(fen);
+      try { after.move(r.san); } catch { continue; }
+      if (legalSeeGainFor(after.fen(), r.to as Square, mover) > 0) continue;
+      const loose = after.moves({ verbose: true }).some((q) => !!q.captured && legalSeeGainFor(after.fen(), q.to as Square, mover) > 0);
+      if (loose) continue;
+      steps.push(r.san);
+    }
+    if (steps.length === 0) continue;
+    return { defender, attacker: m.to, attackerType: m.piece, target: x.square, targetType: x.type, steps };
+  }
+  return null;
+}

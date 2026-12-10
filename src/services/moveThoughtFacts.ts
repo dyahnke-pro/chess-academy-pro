@@ -1027,7 +1027,10 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       // leaves outnumbered, a back rank one piece now holds, a discovered
       // check loaded, and a sacrifice at the king with the line that proves it.
       for (const f of readBoardAll('kingSiege', { fenBefore: i.fenBefore, san: i.san, student, replies })) {
-        facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'attack-king', weight: 64 });
+        // The harmless attack is the answer to a kick (the piece steps to a
+        // safe square): a rescue, not an attack on the king.
+        const harmless = (f.claims[0] ?? '').startsWith('harmless-attack:');
+        facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: harmless ? 'rescue' : 'attack-king', weight: 64 });
       }
       for (const f of readBoardAll('backRankWeakness', { fenBefore: i.fenBefore, san: i.san, student })) {
         facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'king-safety', weight: 66 });
