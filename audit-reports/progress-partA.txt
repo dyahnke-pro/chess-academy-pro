@@ -1,1 +1,1 @@
-03:00 CT partA: 2Mys#61 Bg5 pin computed, not reaching the Review walk (no held row); engine line has …Qxd7 not …Rd8, so no pile-on there. r2 FACTS recheck running
+03:06 CT partA: DONE. Said whole in Review (checked): 26ZX#4, 26ZX#145, 0ipL#161, 25w0#65, 25w0#155, 25w0#110, 358s#321. Computed whole, not reaching Review on own board (walk/say-once/pre-composer, not computers): 475Q#61, 8O4#147, 8O4#106 (held already-said; said whole on Qxa8 board), D7#122, 3nyx#204, 2Mys#61 (Bg5 pin; no …Rd8 in engine line).
