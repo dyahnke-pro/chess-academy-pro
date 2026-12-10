@@ -4,3 +4,6 @@
 01:54 thought filter fixed (dedupe by claim, played-line theory) da8cbf38; sample dump re-running on it
 02:14 #161/#95-pawnBreak still not reaching the composer after the filter fix; harness now attributes each thought to its own move's board (b4d?), r6+ runs on it
 02:24 17/57: KEPT 6, already-said 5, not-fired 3, not-in-composer 3; split the idea-owned hold out of already-said
+02:35 idea-category hold replaced with claim hold (f2df5015); re-running the sample
+03:13 fixed idea-less offMainRoad throw (c97e04f6) that silenced whole game walks; confirming on 475Q
+03:28 no idea-less facts left on 475Q; fitted veto removed (edd7238a); sample re-running
