@@ -1296,5 +1296,27 @@
   "computer": "habitsOf",
   "claim": "You keep pushing the pawns in front of your own king — three so far, and every push leaves a hole beside it for their pieces.",
   "note": "Board-none queue (weakness): read on its pair r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 w - - 0 13 / e5."
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#64",
+  "idea": "Black should look for something more ambitious than the bishop move to e7.",
+  "fen": "r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11",
+  "san": "Be7",
+  "student": "b",
+  "computer": "planIdeas",
+  "claim": "…Be7 develops: a fair plan. The engine prefers …d5, a little better.",
+  "note": "Board-none queue (plan): read on its pair r3kb1r/1bqn1ppp/p2ppn2/2p5/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R b KQkq - 1 11 / Be7."
+ },
+ {
+  "video": "3nyxVHwDCTY",
+  "id": "3nyxVHwDCTY#76",
+  "idea": "Bishop to d6 looks like the simple reply, but it is not what he wants here.",
+  "fen": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12",
+  "san": "Bd6",
+  "student": "b",
+  "computer": "evalWords",
+  "claim": "…Bd6 is a real mistake. It gives up about a pawn and a half.",
+  "note": "Board-none queue (decision-weight): read on its pair r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2PB2/1B1P1N2/1PP1NPPP/R2QK2R b KQkq - 1 12 / Bd6."
  }
 ]
