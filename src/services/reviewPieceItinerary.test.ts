@@ -130,3 +130,44 @@ describe('the target that had already gone (mirror -FRuDd_oXz4 #263)', () => {
     expect(vacatedTargetAt(fenOf(GAME), GAME.slice(0, 10), 'exf4')).toBeNull();
   });
 });
+
+import { tempoSpentAt, tempoSpentLine } from './reviewPieceItinerary';
+describe('the tempo that capture won, spent (mirror -FRuDd_oXz4 #264)', () => {
+  const GAME = 'e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 d5 Ne7 Bd3 d6 O-O Bxc3 bxc3 Ng6 h3 O-O c4 b6 Be3 Qe7 Kh2 Nh5 g3 Nf6 Ng1 Nd7 h4 Nc5 h5 Nf4 Bxc5 bxc5 gxf4 Qh4+ Kg2 exf4'.split(' ');
+  const fenOf = (sans: string[]): string => { const c = new ChessV(); for (const x of sans) c.move(x); return c.fen(); };
+  it('Qf3 after …exf4: the free move brings the queen out', () => {
+    expect(fenOf(GAME).startsWith('r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B4/P1P2PK1/R2Q1RN1 w')).toBe(true);
+    const t = tempoSpentAt(fenOf(GAME), GAME, 'Qf3');
+    expect(t).not.toBeNull();
+    expect(tempoSpentLine(t!, 'Qf3', true)).toBe('Bxc5 first paid off: …exf4 hit nothing, so you had a free move, and Qf3 spends it bringing your queen out from d1.');
+  });
+  it('silent for a move that is no first development (a king move, a pawn move) and for the capturing side', () => {
+    expect(tempoSpentAt(fenOf(GAME), GAME, 'Kh2')).toBeNull();
+    expect(tempoSpentAt(fenOf(GAME), GAME, 'e5')).toBeNull();
+    expect(tempoSpentAt(fenOf(GAME), GAME, 'Rb1')).not.toBeNull();
+  });
+  it('silent when the capture before it did hit something (control)', () => {
+    const g = 'e4 e5 Nf3 Nc6 d4 exd4'.split(' ');
+    expect(tempoSpentAt(fenOf(g), g, 'Bc4')).toBeNull();
+    const g2 = [...GAME.slice(0, -1)];
+    expect(tempoSpentAt(fenOf(g2), g2, 'exf4')).toBeNull();
+  });
+});
+
+import { goneBishopAt, goneBishopLine } from './reviewPieceItinerary';
+describe('the bishop that is no longer there (mirror -FRuDd_oXz4 #322)', () => {
+  const GAME = 'e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 d5 Ne7 Bd3 d6 O-O Bxc3 bxc3 Ng6 h3 O-O c4 b6 Be3 Qe7 Kh2 Nh5 g3 Nf6 Ng1 Nd7 h4 Nc5 h5 Nf4 Bxc5 bxc5 gxf4 Qh4+ Kg2 exf4 Qf3 f5 exf5 Bxf5 Bxf5 Rxf5'.split(' ');
+  const fenOf = (sans: string[]): string => { const c = new ChessV(); for (const x of sans) c.move(x); return c.fen(); };
+  it('Nh3 with their light-squared bishop gone: no …Bg4 hitting knight and queen', () => {
+    expect(fenOf(GAME).startsWith('r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q2/P1P2PK1/R4RN1 w')).toBe(true);
+    const g = goneBishopAt(fenOf(GAME), GAME, 'Nh3');
+    expect(g).not.toBeNull();
+    expect(goneBishopLine(g!, 'Nh3', true)).toBe('Nh3 has nothing to fear from …Bg4: their light-squared bishop is off the board, so no bishop is left to come to g4 and hit your knight on h3 and your queen on f3 at once.');
+  });
+  it('silent when their bishop of that colour is still on the board (control: the same move before the trade)', () => {
+    const g = 'e4 e5 Nf3 Nc6 Bc4 Bc5 d3 d6 Qe2 Nf6'.split(' ');
+    // Nh4? no: a knight to h4 with their c8 bishop still home is never "no bishop left"
+    expect(goneBishopAt(fenOf(g), g, 'Nh4')).toBeNull();
+    expect(goneBishopAt(fenOf(GAME), GAME, 'Kh2')).toBeNull();
+  });
+});
