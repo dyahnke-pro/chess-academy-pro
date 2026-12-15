@@ -19,12 +19,13 @@ for f in sys.argv[3:]:
         for x in r.get('all') or r.get('said') or []:
             if isinstance(x, str): x = {'computer': 'tryLines', 'text': x}
             add('line/probe', x)
+ALL = [w for ws in pool.values() for w in ws]
 out = {}; n = {'same': 0, 'changed': 0, 'gone': 0}
 for i, v in key.items():
     c = v.get('coach')
     if not c or not c.get('text'): continue
     best = (0.0, None, None); a = tok(c['text'])
-    for where, t in pool.get(c.get('computer') or '?', []) + ([] if c.get('computer') else [w for ws in pool.values() for w in ws]):
+    for where, t in ALL:
         if t == c['text']: best = (1.0, where, t); break
         b = tok(t); s = len(a & b) / max(1, len(a | b))
         if s > best[0]: best = (s, where, t)
