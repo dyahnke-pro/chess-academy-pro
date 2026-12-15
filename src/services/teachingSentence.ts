@@ -4291,7 +4291,8 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       return `${lead}, ${c.capture} is there as well: by the count it wins ${what}${c.gainer === student ? '' : ' for them'}. The engine keeps it in reserve and plays ${c.first} first.`;
     }
     case 'settles-ahead': {
-      const up = c.lead >= 9 ? 'a queen' : c.lead >= 5 ? 'a rook' : c.lead >= 3 ? 'a piece' : c.lead === 1 ? 'a pawn' : `${c.lead} pawns`;
+      // The lead is a count, not a unit: five points may be a bishop and two pawns, so no piece is named.
+      const up = c.lead === 1 ? 'a pawn' : `${c.lead} pawns' worth`;
       const who = c.side === student ? 'you are' : 'they are';
       const tail = c.side !== t.mover ? ` ${t.name} wins nothing back.` : '';
       return `After ${line}, every capture has been answered, and ${who} still ${up} up, exactly as before.${tail}`;

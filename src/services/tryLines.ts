@@ -1480,7 +1480,11 @@ function noThreatRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   let held: { unit: TryUnit; guards: number; hitsOn: number } | null = null;
   if (hits.length === 1 && r.from !== hits[0].square && r.to !== hits[0].square) {
     const guards = after.attackers(hits[0].square, them).length; const hitsOn = after.attackers(hits[0].square, m.color).length;
-    if (hitsOn >= 1 && guards >= hitsOn) held = { unit: hits[0], guards, hitsOn };
+    // …and taking it must win nothing by the exchange count (two guards that are a queen and a rook do not hold
+    // a pawn hit by a pawn and a bishop): the count is the reason only when the capture really gains nothing.
+    const asMover = asTurn(after, m.color);
+    const gain = asMover ? legalSeeGainFor(asMover.fen(), hits[0].square, m.color) : 1;
+    if (hitsOn >= 1 && guards >= hitsOn && gain <= 0) held = { unit: hits[0], guards, hitsOn };
   }
   return { claim: { kind: 'no-threat', hits, reply: dotted(r.san, r.color), held }, at: 1 };
 }
