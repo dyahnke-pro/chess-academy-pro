@@ -156,6 +156,7 @@ import { frozenTarget } from './frozenTarget';
 import { pictureLedger, pictureCounterplay, pictureTarget, ledgerKey, ledgerText, ledgerSquares, counterplayText, targetText, moveAnswersTarget, planTargetText, moveWorksOnPlan } from './pictureLedger';
 import { centreDuo } from './centreDuo';
 import { noSafeChecks, checksRunOut, noWayIn } from './noSafeChecks';
+import { rookBoxes } from './rookBox';
 import { promotionWithCheck } from './promotionWithCheck';
 import { kingRace } from './kingRace';
 import { fortress, fortressLine, fortressSquares } from './fortress';
@@ -9726,7 +9727,14 @@ export const BOARD_COMPUTERS = {
   kingInOpen: {
     // "With the king exposed, material equality doesn't matter": a king off its shelter with checks against it. Both seats.
     read: (ctx, fact) => safe(() => {
-      return kingsInOpen(ctx.fen, ctx.lines, ctx.student).flatMap((r) => {
+      // The king shut on its file or rank by two heavy pieces (the two-rook ladder), read beside the open king.
+      const boxed = rookBoxes(ctx.fen, ctx.student).flatMap((b) => {
+        const bk = `king-boxed:${b.owner}:${b.on}`;
+        const bf = fact({ key: bk, claims: [bk], text: b.text, proof: squaresProof(b.text, [...b.squares]) ?? NO_PROOF.description, squares: [...b.squares], stakes: null,
+          seat: (b.owner === ctx.student ? 'student' : 'opponent'), namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen });
+        return bf ? [bf] : [];
+      });
+      return [...boxed, ...kingsInOpen(ctx.fen, ctx.lines, ctx.student).flatMap((r) => {
       const key = `king-open:${r.king}`;
       const f = fact({ key, claims: [key], text: r.text, proof: squaresProof(r.text, [...r.squares]) ?? NO_PROOF.description, squares: [...r.squares], stakes: null,
         seat: (r.side === ctx.student ? 'student' : 'opponent'), namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen,
@@ -9734,7 +9742,7 @@ export const BOARD_COMPUTERS = {
         // safety held or broken on the move (both ways).
         ...(r.side === ctx.student ? { skill: 'weakened-king-safety' } : {}) });
       return f ? [f] : [];
-      });
+      })];
     }),
     computer: 'kingInOpen',
     kind: 'king-read',
