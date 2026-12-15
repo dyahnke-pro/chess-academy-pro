@@ -4605,6 +4605,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return `${san} hits their pawn on ${m.pawn}, and their ${m.colour}-squared bishop is gone: the engine's defence, ${m.push}, leaves ${andList(m.holes)} with no pawn and no bishop of theirs to cover ${m.holes.length === 1 ? 'it' : 'them'}, and your ${m.colour}-squared bishop has no rival there.`;
     case 'punish-many':
       return `Their ${san} can be punished in more than one way: ${andList(m.answers)} ${m.answers.length === 2 ? 'both' : 'all'} leave you a pawn or more ahead by the engine's count. ${m.answers[0]} is the strongest; choose the one you can calculate to the end.`;
+    case 'push-fails-mate':
+      return `After ${san}, their ${m.push} hits your ${habitUnitWords(m.hits)}, but it fails: ${m.take} takes their ${habitUnitWords(m.took)} and threatens mate on ${m.mateOn}. The engine rates ${m.push} ${habitCpWords(m.costCp)} worse than ${m.best}.`;
     case 'liquidation':
       return `${m.mine ? 'Your' : 'Their'} ${san} leads to a liquidation on and around ${m.square}: the engine's line is ${m.line.join(' ')}. You give up ${m.off[0]}, they give up ${m.off[1]}, and the game stays level. Before a pawn break, count what comes off.`;
     case 'blocking-square-taken':

@@ -174,6 +174,11 @@ export type HabitMoment =
    *  (strongest first) leaves the student at least a pawn ahead by the
    *  engine's read of the board after it. */
   | { kind: 'punish-many'; seat: 'student'; answers: string[]; costCp: number }
+  /** After the student's move, a pawn push of theirs (`push`) hits a piece
+   *  of the student's (`hits`), but the engine reads it at least a pawn worse
+   *  than their best (`best`): its line answers with a capture (`take`, of
+   *  `took`) that threatens mate on `mateOn`. */
+  | { kind: 'push-fails-mate'; seat: 'student'; push: string; hits: Unit; best: string; take: string; took: Unit; mateOn: string; costCp: number }
   /** The move played passes over a rook move the engine rates clearly
    *  better, and from that square the rook has a lift to the enemy king:
    *  up the file to `via`, across to `to`, where it gives check. */
@@ -1800,6 +1805,33 @@ function roundFour(x: R4): HabitMoment[] {
     const answers = good.map((l) => sanOf(fenAfter, l.moves[0])).filter((x): x is string => !!x).map((x) => `${i.student === 'b' ? '…' : ''}${x}`);
     if (answers.length >= 2 && answers.length <= 3) out.push({ kind: 'punish-many', seat: 'student', answers, costCp: playedCost });
   }
+  // THE COUNTER-PUSH THAT FAILS (his "it may look scary, but tactically it
+  // fails"): after the student's move, a pawn push of theirs hits one of the
+  // student's pieces, yet the engine reads it a pawn or more below their best,
+  // because its line answers with a capture that threatens mate.
+  if (mine && i.after.length >= 2) {
+    const bestCp = cpFor(i.after[0], them);
+    for (const l of i.after.slice(1)) {
+      const cp = cpFor(l, them);
+      if (bestCp == null || cp == null || bestCp - cp < 100 || l.mate != null) continue;
+      const push = playUci(fenAfter, l.moves[0]);
+      if (!push || push.m.piece !== 'p' || push.m.captured) continue;
+      const hit = push.c.board().flat().find((p) => p && p.color === mover && p.type !== 'p' && p.type !== 'k' && push.c.attackers(p.square, them).includes(push.m.to as Square));
+      if (!hit) continue;
+      const take = playUci(push.c.fen(), l.moves[1]);
+      // The mate threat is the point only when the capture takes no more than
+      // the push hit; a bigger capture is the reason on its own.
+      if (!take || !take.m.captured || take.c.inCheck() || MATERIAL_VALUE[take.m.captured] > MATERIAL_VALUE[hit.type]) continue;
+      const probe = boardOf(asIfToMove(take.c.fen(), mover));
+      const mateMove = probe?.moves({ verbose: true }).find((m) => { const b = new Chess(probe.fen()); b.move(m); return b.isCheckmate(); });
+      if (!mateMove) continue;
+      const best = sanOf(fenAfter, i.after[0].moves[0]);
+      const dot = them === 'b' ? '…' : '';
+      if (!best) continue;
+      out.push({ kind: 'push-fails-mate', seat: 'student', push: `${dot}${push.m.san}`, hits: { square: hit.square, piece: hit.type }, best: `${dot}${best}`, take: take.m.san, took: { square: take.m.to, piece: take.m.captured }, mateOn: mateMove.to, costCp: bestCp - cp });
+      break;
+    }
+  }
   // THE ROOK LIFT PASSED OVER (his "missed a key attacking idea"): the
   // engine's first choice is a quiet rook move worth clearly more than the
   // move played, and from its new square the rook can lift up the file and
@@ -2183,6 +2215,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'liquidation': case 'blocking-square-taken': return [m.square];
     case 'pawn-for-initiative': return [m.king];
     case 'punish-many': return [];
+    case 'push-fails-mate': return [m.hits.square, m.took.square, m.mateOn];
     case 'colour-gone': return [m.pawn, ...m.holes];
     case 'development-done': return m.brk ? [m.brk.square, m.brk.hits] : [];
     case 'break-too-soon': return [m.target];
