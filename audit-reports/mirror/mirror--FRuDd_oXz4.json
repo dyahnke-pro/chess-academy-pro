@@ -1,6 +1,6 @@
 {
  "video": "-FRuDd_oXz4",
- "note": "One record per idea of his. verdict: whole | no-why | missing | set-aside | wait-map. coach = the computed sentence that carries it (ply, computer). Judged by reading, coordinator.",
+ "note": "One record per idea of his. verdict: whole | no-why | missing | set-aside | wait-map. coach = the computed sentence that carries it (ply, computer). Judged by reading, coordinator. engine-differs = the engine does not bear out his claim on that board; the coach says what is true there and his claim is not mirrored.",
  "ideas": {
   "0": {
    "ply": 0,
@@ -96,8 +96,13 @@
   },
   "9": {
    "ply": 8,
-   "verdict": "wait-map",
-   "note": "which pawn reply? likely dxe5 (…Nxe4). Coach has no dxe5 …Nxe4 sentence at ply 8."
+   "verdict": "no-why",
+   "coach": {
+    "ply": 8,
+    "computer": "tryLines",
+    "text": "dxe5 is a clear step down from Nxe5, and they stay a little better."
+   },
+   "note": "the line dxe5 …Nxe4 is walked, but no sentence says '…Nxe4 takes the e-pawn straight back'"
   },
   "170": {
    "ply": 8,
@@ -175,8 +180,13 @@
   },
   "12": {
    "ply": 10,
-   "verdict": "wait-map",
-   "note": "which move goes for c5?"
+   "verdict": "engine-differs",
+   "coach": {
+    "ply": 10,
+    "computer": "tryLines",
+    "text": "Nxe5 is the engine's own choice here, and the game stays about level."
+   },
+   "note": "he rejects Nxe5 because of …Nxe4; the engine rates Nxe5 best (he says so himself in the review)"
   },
   "13": {
    "ply": 10,
@@ -502,18 +512,32 @@
   },
   "42": {
    "ply": 25,
-   "verdict": "missing",
-   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them"
+   "verdict": "whole",
+   "coach": {
+    "ply": 25,
+    "computer": "tryLines",
+    "text": "…f5 is a real mistake: the engine prefers …Nf6. The answer is Ng5, and the engine rates …f5 about two pawns worse."
+   }
   },
   "43": {
    "ply": 25,
-   "verdict": "missing",
-   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them"
+   "verdict": "engine-differs",
+   "coach": {
+    "ply": 25,
+    "computer": "tryLines",
+    "text": "…f5 is a real mistake: the engine prefers …Nf6. The answer is Ng5, and the engine rates …f5 about two pawns worse."
+   },
+   "note": "his line ends in a g4 fork; the engine refutes …f5 with Ng5 instead (the mapper flagged it too)"
   },
   "45": {
    "ply": 25,
-   "verdict": "missing",
-   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them"
+   "verdict": "engine-differs",
+   "coach": {
+    "ply": 25,
+    "computer": "tryLines",
+    "text": "…f5 is a real mistake: the engine prefers …Nf6. The answer is Ng5, and the engine rates …f5 about two pawns worse."
+   },
+   "note": "same as #43"
   },
   "44": {
    "ply": 25,
@@ -673,13 +697,22 @@
   },
   "208": {
    "ply": 25,
-   "verdict": "missing",
-   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them"
+   "verdict": "no-why",
+   "coach": {
+    "ply": 25,
+    "computer": "tryLines",
+    "text": "…f5 is a real mistake: the engine prefers …Nf6. The answer is Ng5, and the engine rates …f5 about two pawns worse."
+   },
+   "note": "'several options against …f5' — one answer said"
   },
   "225": {
    "ply": 25,
-   "verdict": "missing",
-   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them"
+   "verdict": "whole",
+   "coach": {
+    "ply": 25,
+    "computer": "tryLines",
+    "text": "…f5 is a real mistake: the engine prefers …Nf6. The answer is Ng5, and the engine rates …f5 about two pawns worse."
+   }
   },
   "362": {
    "ply": 25,
@@ -710,9 +743,13 @@
   },
   "70": {
    "ply": 27,
-   "verdict": "missing",
-   "note": "'not ready for f4 yet' — the reason is his …f5 counter (#72)",
-   "rejudge": "v2"
+   "verdict": "engine-differs",
+   "coach": {
+    "ply": 28,
+    "computer": "tryLines",
+    "text": "(same)"
+   },
+   "note": "'not ready for f4' rests on #72"
   },
   "364": {
    "ply": 27,
@@ -735,15 +772,23 @@
   },
   "72": {
    "ply": 28,
-   "verdict": "missing",
-   "note": "f4 exf4 gxf4 is walked, but his refutation …f5 is not; coach even says 'the engine still rates f4 fine'",
-   "rejudge": "v2"
+   "verdict": "engine-differs",
+   "coach": {
+    "ply": 28,
+    "computer": "tryLines",
+    "text": "f4 is about as good as Rb1, and the game stays about level."
+   },
+   "note": "he calls f4 a severe tactical flaw; at depth 18 f4 is level, and so is his …f5 reply"
   },
   "365": {
    "ply": 28,
-   "verdict": "missing",
-   "note": "same as #72",
-   "rejudge": "v2"
+   "verdict": "engine-differs",
+   "coach": {
+    "ply": 28,
+    "computer": "tryLines",
+    "text": "(same)"
+   },
+   "note": "same as #72"
   },
   "74": {
    "ply": 28,
@@ -821,15 +866,23 @@
   },
   "80": {
    "ply": 29,
-   "verdict": "missing",
-   "note": "…Nxh4 gxh4 …Qxh4+ Kg2: coach has it only from a different board (after f3)",
-   "rejudge": "v2"
+   "verdict": "whole",
+   "coach": {
+    "ply": 29,
+    "computer": "tryLines",
+    "text": "…Nxh4 is a real mistake: the engine prefers …Nc5. The answer is gxh4, and the engine rates …Nxh4 about two pawns worse."
+   },
+   "note": "the coach's line meets …Qxh4+ with Nh3 where he slides the king to g2; same verdict"
   },
   "81": {
    "ply": 29,
-   "verdict": "missing",
-   "note": "in that line the knight on g1 guards h3",
-   "rejudge": "v2"
+   "verdict": "no-why",
+   "coach": {
+    "ply": 29,
+    "computer": "tryLines",
+    "text": "After …Nxh4 gxh4: Nh3 brings your knight on g1 back into play."
+   },
+   "note": "the knight's guard of h3 is used, not explained"
   },
   "82": {
    "ply": 29,
@@ -900,9 +953,12 @@
   },
   "243": {
    "ply": 31,
-   "verdict": "missing",
-   "note": "line …Nh8 f3 …f5: Black is not worse",
-   "rejudge": "v2"
+   "verdict": "whole",
+   "coach": {
+    "ply": 31,
+    "computer": "tryLines",
+    "text": "…Nh8 is the engine's own choice here, and the game stays about level."
+   }
   },
   "244": {
    "ply": 31,
@@ -916,9 +972,12 @@
   },
   "245": {
    "ply": 31,
-   "verdict": "missing",
-   "note": "…f5 comes first, before your g4",
-   "rejudge": "v2"
+   "verdict": "whole",
+   "coach": {
+    "ply": 31,
+    "computer": "tryLines",
+    "text": "The plan on this board, starting with …Nh8 f3: a race: … they are on move, so they strike first: …f5 strikes at your pawn on e4."
+   }
   },
   "246": {
    "ply": 31,
@@ -931,9 +990,12 @@
   },
   "247": {
    "ply": 31,
-   "verdict": "missing",
-   "note": "verdict of that line: fine for Black",
-   "rejudge": "v2"
+   "verdict": "whole",
+   "coach": {
+    "ply": 31,
+    "computer": "tryLines",
+    "text": "(same sentence as #243)"
+   }
   },
   "248": {
    "ply": 31,
@@ -955,9 +1017,13 @@
   },
   "250": {
    "ply": 31,
-   "verdict": "missing",
-   "note": "the h8 knight's route f7–g5 against f3",
-   "rejudge": "v2"
+   "verdict": "no-why",
+   "coach": {
+    "ply": 31,
+    "computer": "tryLines",
+    "text": "… starting with …Nh8 f3 …f5 exf5 …Bxf5 Nh3 …Bxh3 Kxh3 …Nf7 …"
+   },
+   "note": "the knight reaches f7 in the line; its road on to g5 against f3 is not said"
   },
   "251": {
    "ply": 31,
