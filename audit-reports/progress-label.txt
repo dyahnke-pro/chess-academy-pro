@@ -1,0 +1,9 @@
+LABELLER (danya-label2) progress — times US Central
+2026-12-15 07:51 AM CT
+Baseline ledger (all label files of danya-merge-all present): 4,509 open of 9,266.
+JOB 1 off-board drop: every open idea screened (theory videos read in full: -FRuDd_oXz4, 358seoKegqA, 6si_sctYAS0, PmStO-m1Eu4; other videos: every practical/principle/habit idea read + every idea with a clock/people/opponent/preference word). 137 set aside so far (clock 58, people 33, mindset 27, opponent 10, study advice 9). Engine check of his personal choices (depth 18) still to run.
+JOB 2: round-8 facts read running (450 boards, log /tmp/label-grade-r8.log); labels not started.
+DECISIONS ONLY DAVID CAN MAKE (I continued with the stated choice):
+1. "Most players play X here" / "common at lower levels" (a move's popularity) is KEPT OPEN, not dropped as an opponent tendency: the club database computes it.
+2. Study/training advice with no board claim ("solve puzzles", "do not analyse this with the computer") is dropped as a remark about people (the learner).
+3. Mindset advice to the player being coached (confidence, fear, trust yourself) is dropped as psychology.

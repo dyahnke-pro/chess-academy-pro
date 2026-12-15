@@ -48,6 +48,15 @@ for rp in glob.glob(f'{ROOT}/audit-reports/danya-reboard-[ab].json'):
 stcheck = {}
 for sp in glob.glob(f'{ROOT}/audit-reports/danya-status-*checked.json'):
     for e in json.load(open(sp)): stcheck[e['id']] = e['verdict']
+# THE OFF-BOARD DROP (David 2026-12-10 08:40, "THE BAR, RESET" 1): an open idea that is not on the board -- the clock,
+# his remarks about people, opponent tendencies / psychology, a personal choice the engine disagrees with (engine
+# numbers in the reason) -- is set aside: not open, not built, not counted. One row per idea, with its reason, in
+# audit-reports/offboard-drop.jsonl. An idea with a real board half is never on the list.
+offboard = {}
+_op = f'{ROOT}/audit-reports/offboard-drop.jsonl'
+if os.path.exists(_op):
+    for l in open(_op):
+        if l.strip(): x = json.loads(l); offboard[x['id']] = x['reason']
 out = {}; tot = collections.Counter()
 for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
     rn = jp.split('-')[-1][:-5]
@@ -68,6 +77,7 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
     def inc(k):
         # David 2026-12-10 00:42: his judgement calls (kind 'evaluation') are set aside, never open, in this and every audit round
         if k.startswith('OPEN') and kind_of == 'evaluation': k = 'set aside (judgement)'
+        if k.startswith('OPEN') and i in offboard: k = 'set aside (off board)'
         c[k] += 1; STATUS[i] = (rn, k)
     for j in json.load(open(jp)):
         i = j['id']; k = j.get('kind'); kind_of = k; g = grades.get(i, {}).get('grade')
