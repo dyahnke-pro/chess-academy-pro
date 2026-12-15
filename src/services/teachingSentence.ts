@@ -5775,9 +5775,10 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       if (l.kick) {
         const pw = PIECE_WORD[l.pinner.piece];
         const kick = `${l.pinnerSide === 'w' ? '…' : ''}${l.kick.san}`;
+        const again = l.kick.again ? ` If it drops back to ${l.kick.again.retreat} to keep the pin, ${l.pinnerSide === 'w' ? '…' : ''}${l.kick.again.san} hits it again.` : '';
         return rotateStem([
-          `${pinner[0].toUpperCase()}${pinner.slice(1)} ${verb} ${pinned} to ${behind}, but ${kick} chases it: the pawn hits the ${pw}, which must trade itself off or go back, so the pin is no worry.${duty}`,
-          `A pin can often be chased away: ${pinner} ${verb} ${pinned} to ${behind}, yet ${kick} hits the ${pw} with a pawn, and it must trade itself off or go back.${duty}`,
+          `${pinner[0].toUpperCase()}${pinner.slice(1)} ${verb} ${pinned} to ${behind}, but ${kick} chases it: the pawn hits the ${pw}, which must trade itself off or go back, so the pin is no worry.${again}${duty}`,
+          `A pin can often be chased away: ${pinner} ${verb} ${pinned} to ${behind}, yet ${kick} hits the ${pw} with a pawn, and it must trade itself off or go back.${again}${duty}`,
         ], k);
       }
       return rotateStem([

@@ -18,6 +18,16 @@ describe('the pawn that chases the pinner', () => {
     expect(t).toMatch(/must trade itself off or go back/);
     expect(t).not.toMatch(/…h3/);
   });
+  it('…and again: on h5 the bishop is hit by g4', () => {
+    const t = pinText('r1bqk2r/ppp1nppp/3p1n2/3Pp3/1b2P3/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 0 7', 'O-O', 'w');
+    expect(t).toMatch(/If it drops back to h5 to keep the pin, g4 hits it again\./);
+  });
+  it('no second kick when the g-pawn cannot move', () => {
+    // their bishop already on g4, your knight on g3 in front of the g-pawn: h3 still kicks, g4 cannot follow
+    const l = situationLessons('r2qk2r/ppp1nppp/3p1n2/3Pp3/1b2P1b1/3B1NN1/PPP2PPP/R1BQ1RK1 b kq - 0 8', 'a6').find((x) => x.id === 'pin-breakable');
+    expect(l && l.id === 'pin-breakable' ? l.kick?.san : null).toBe('h3');
+    expect(l && l.id === 'pin-breakable' ? l.kick?.again : 'x').toBeUndefined();
+  });
   it('your bishop could pin the knight on f6: …h6 chases it', () => {
     // the game board before 10…b6; after it Bg5 is one move away
     const t = pinText('r1bq1rk1/ppp2ppp/3p1nn1/3Pp3/2P1P3/3B1N1P/P1P2PP1/R1BQ1RK1 b - - 0 10', 'b6', 'w');
