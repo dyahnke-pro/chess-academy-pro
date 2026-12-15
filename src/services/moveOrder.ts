@@ -77,6 +77,39 @@ function netOnSquare(fen: string, sans: readonly string[], square: string, winne
   return net;
 }
 
+/** Y (played on `fen`, its mover to move) leaves the square in front of one of
+ *  its own pawns; that pawn can then push to a square from which it attacks an
+ *  enemy pawn, and the push does not lose material by exchange count. */
+function unblockedBreak(fen: string, yUci: string, mover: 'w' | 'b'): { pawn: string; push: string; target: string } | null {
+  try {
+    const c = new Chess(fen);
+    const y = c.move(moveOf(yUci));
+    if (!y || y.piece === 'p') return null;
+    const dir = mover === 'w' ? 1 : -1;
+    const file = y.from[0]; const rank = Number(y.from[1]);
+    const pawnSq = `${file}${rank - dir}` as Square;
+    const pawn = c.get(pawnSq);
+    if (!pawn || pawn.type !== 'p' || pawn.color !== mover) return null;
+    const again = sideToMoveAs(c.fen(), mover);
+    if (!again) return null;
+    const opp: 'w' | 'b' = mover === 'w' ? 'b' : 'w';
+    for (const m of new Chess(again).moves({ square: pawnSq, verbose: true })) {
+      if (m.captured || m.to[0] !== file) continue;
+      const b = new Chess(again); b.move(m);
+      const r = Number(m.to[1]) + dir;
+      for (const df of [-1, 1]) {
+        const f = String.fromCharCode(m.to.charCodeAt(0) + df);
+        if (f < 'a' || f > 'h' || r < 1 || r > 8) continue;
+        const t = b.get(`${f}${r}` as Square);
+        if (!t || t.type !== 'p' || t.color !== opp) continue;
+        if (legalSeeGainFor(b.fen(), m.to, opp) > 0) continue;
+        return { pawn: pawnSq, push: m.san, target: `${f}${r}` };
+      }
+    }
+  } catch { /* no tail */ }
+  return null;
+}
+
 /** The student's next move in the engine's line after X: `after[0].moves[1]`. */
 export function followUpOf(after: readonly AnalysisLine[]): string | null {
   const pv = after[0]?.moves ?? [];
@@ -137,7 +170,18 @@ export function moveOrder(
         : seat === 'student'
         ? `${X} comes first because it makes ${Y} possible: before it, ${Y} could not be played.`
         : `Their ${X} comes first because it makes ${Y} possible: before it, ${Y} could not be played.`;
-      return { text: ahead ? text.replace('could not be played', 'cannot be played') : text, squares: held ? [x.to, later.from] : [...new Set([x.to, later.from, later.to])],
+      // WHAT Y IS FOR (mirror build 6, -FRuD #39: the king step makes the
+      // knight's retreat possible, and the retreat is what lets the f-pawn
+      // go): Y leaves a square right in front of its own pawn, and that pawn's
+      // push then hits an enemy pawn without losing material. Said only when
+      // Y is named.
+      const freed = held ? null : unblockedBreak(pass!, followUpUci, x.color);
+      const who = seat === 'student' ? ['your', 'their'] : ['their', 'your'];
+      const tail = freed
+        ? ` ${Y} in turn unblocks ${who[0]} pawn on ${freed.pawn}, so ${dotx(freed.push, x.color)} can come against ${who[1]} pawn on ${freed.target}.`
+        : '';
+      const base = ahead ? text.replace('could not be played', 'cannot be played') : text;
+      return { text: base + tail, squares: held ? [x.to, later.from] : [...new Set([x.to, later.from, later.to, ...(freed ? [freed.pawn, freed.push, freed.target] : [])])],
         followUp: { san: later.san, uci: followUpUci }, answer: { san: '', uci: '' }, costCp: 0, about: seat, held };
     }
     yFen = b.fen();
