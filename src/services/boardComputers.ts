@@ -230,7 +230,7 @@ import { knightVsKnight } from './knightVsKnight';
 import { complexMoot } from './complexMoot';
 import { rookBlocked, fileOpener, fileLocked } from './fileReads';
 import { breakWaits } from './breakWaits';
-import { goodForBad } from './goodForBad';
+import { goodForBad, captureIsNoBargain } from './goodForBad';
 import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
@@ -745,7 +745,7 @@ export interface BoardContexts {
   /** A castled king with a broken shelter under real fire. */
   /** An uncastled central king with the file about to open. REQUIRED
    *  `namesMoves`: may the line say how to get castled? */
-  centralKingDanger: { fen: string; student: Color; namesMoves: boolean };
+  centralKingDanger: { fen: string; student: Color; namesMoves: boolean; /** the engine's top moves on `fen`; a verdict on a trade is said only with them */ lines?: readonly EngineLine[] | null };
   /** The conversion step this won board is on (the student a piece up). */
   conversion: { fen: string; student: Color };
   /** Who's better and why, at the turn of the game. `heard`: the say-once
@@ -3451,7 +3451,7 @@ export const BOARD_COMPUTERS = {
     surfaces: FACT_SET_SURFACES,
   },
   centralKingDanger: {
-    read: ({ fen, student, namesMoves: names }, fact) => safe(() => {
+    read: ({ fen, student, namesMoves: names, lines: ckdLines }, fact) => safe(() => {
       const out: CoachFact[] = [];
       const d = detectCentralKingDanger(fen, student);
       if (d) {
@@ -3584,8 +3584,11 @@ export const BOARD_COMPUTERS = {
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
       }
       // THE GOOD KNIGHT FOR THE BAD BISHOP (his "no need for Nxd7").
+      // A verdict on the trade ("no need for it"): only with the engine's read,
+      // and never when the capture is its own choice (it said "No need for
+      // …Nxd3" where the engine's best move was …Nxd3).
       const gb = goodForBad(fen);
-      if (gb && (gb.side !== student || names)) {
+      if (gb && (gb.side !== student || names) && ckdLines && captureIsNoBargain(fen, { from: gb.knight, to: gb.bishop }, ckdLines)) {
         const mine = gb.side === student;
         const text = renderGoodForBad({ mine, capture: gb.side === 'b' ? `…${gb.capture}` : gb.capture, knight: gb.knight, bishop: gb.bishop, pawns: gb.pawns });
         const key = `good-for-bad:${gb.knight}:${gb.bishop}`;

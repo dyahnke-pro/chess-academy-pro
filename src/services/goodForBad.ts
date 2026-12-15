@@ -11,6 +11,24 @@ export interface GoodForBad { side: Color; knight: Square; bishop: Square; captu
 
 const light = (sq: string): boolean => (sq.charCodeAt(0) - 97 + Number(sq[1])) % 2 === 0;
 
+/** The engine's top moves on the board (UCI first move, White's score). */
+export interface GoodForBadRead { moves: readonly string[]; cp: number | null; mate: number | null }
+
+/** IS THE VERDICT BORNE OUT? "No need for the capture" is a verdict, so it is
+ *  said only with the engine's read of the board: never when the capture is
+ *  the engine's own first choice, or stands within a third of a pawn of it. */
+export function captureIsNoBargain(fen: string, capture: { from: string; to: string }, reads: readonly GoodForBadRead[]): boolean {
+  if (reads.length === 0 || !reads[0].moves.length) return false;
+  const uci = `${capture.from}${capture.to}`;
+  const idx = reads.findIndex((r) => r.moves[0]?.slice(0, 4) === uci);
+  if (idx === 0) return false;
+  if (idx < 0) return true; // not among the engine's top moves at all
+  const best = reads[0]; const mine = reads[idx];
+  if (best.mate !== null || mine.mate !== null || best.cp === null || mine.cp === null) return best.mate !== null && mine.mate === null;
+  const white = fen.split(' ')[1] === 'w';
+  return (white ? best.cp - mine.cp : mine.cp - best.cp) >= 30;
+}
+
 export function goodForBad(fen: string): GoodForBad | null {
   let c: Chess;
   try { c = new Chess(fen); } catch { return null; }

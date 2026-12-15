@@ -513,7 +513,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
         claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, fenAfter)] });
     }
     // Their king still in the middle with the centre open.
-    for (const f of readBoardAll('centralKingDanger', { fen: fenAfter, student: studentSide, namesMoves: i.namesPlayedMove })) {
+    for (const f of readBoardAll('centralKingDanger', { fen: fenAfter, student: studentSide, namesMoves: i.namesPlayedMove, lines: i.reads?.after.length ? i.reads.after.map((l) => ({ moves: l.moves, cp: l.mate == null ? l.evaluation : null, mate: l.mate ?? null })) : null })) {
       facts.push({ ...f, source: 'boardDepth', idea: 'attack-king', weight: 60,
         claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, fenAfter)] });
     }

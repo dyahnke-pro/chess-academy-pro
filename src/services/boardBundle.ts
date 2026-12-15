@@ -330,7 +330,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   latentDanger: (b) => ({ fen: b.fen, student: b.student }),
   tradeDanger: (b) => ({ fen: b.fen, student: b.student }),
   latentFork: (b) => ({ fen: b.fen, student: b.student }),
-  centralKingDanger: (b) => ({ fen: b.fen, student: b.student, namesMoves: true }),
+  centralKingDanger: (b) => ({ fen: b.fen, student: b.student, namesMoves: true, lines: b.lines.length ? b.lines : null }),
   conversion: (b) => ({ fen: b.fen, student: b.student }),
   opponentIntent: (b) => ({ fen: b.fen, topLines: analysisOf(b), student: b.student }),
   criticalMoment: (b) => (b.lines.length > 0 ? { fen: b.fen, topLines: analysisOf(b), mover: toMove(b.fen), studentToMove: toMove(b.fen) === b.student, ply: plyOf(b), anchor: b.priorMove, critical: false, rating: b.rating } : null),
