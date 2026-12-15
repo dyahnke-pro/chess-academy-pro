@@ -1486,8 +1486,13 @@
   },
   "283": {
    "ply": 39,
-   "verdict": "missing",
-   "note": "your task: get the king off g2"
+   "verdict": "whole",
+   "note": "[v3 probes, depth-18 try reads]",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "Rfc1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes."
+   }
   },
   "284": {
    "ply": 39,
@@ -1510,18 +1515,23 @@
   },
   "286": {
    "ply": 39,
-   "verdict": "missing",
-   "note": "COACH FALSE HERE: it says 'the better move puts your rook on the open b-file'. At depth 22 Rfb1 loses (about -1.2) and Rfc1 holds (level) — he is right. The bench reads are depth 12; sharp lines need a deeper read before a verdict is spoken. On the line board the coach does say the rook swings to g5 after Rfe1."
+   "verdict": "no-why",
+   "note": "with the depth-18 try reads the verdict now agrees with him (the old \"engine prefers Rfb1\" is gone). Why the rook is worse on e1 than on c1 (it takes the king's way out via e1/e2) is not said.",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "Rfe1 is a real mistake: the engine prefers Be2. The answer is …Re5, and the engine rates Rfe1 about two pawns worse."
+   }
   },
   "288": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "After Rfc1 …Re5: their plan in the best line: …Rg5 brings more force toward your king, …Bg4 develops and hits your queen on f3, then …Re8 puts a rook on the half-open e-file and adds pressure on your pawn on e5."
+    "computer": "tryLines",
+    "text": "Rfc1 is about as good as Be2, and the game stays about level. Rfc1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes."
    },
-   "note": "no verdict on Rfc1 itself, and no reason"
+   "note": "two adjoining try sentences [depth-18 try reads]"
   },
   "287": {
    "ply": 39,
@@ -1698,18 +1708,23 @@
   },
   "312": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "Nxe2 is the engine's own choice here, and you stay clearly better."
+    "computer": "tryLines",
+    "text": "Rfc1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes."
    },
-   "note": "the summary reason for Rfc1 is not drawn together"
+   "note": "[v3 probes, depth-18 try reads]"
   },
   "313": {
    "ply": 39,
-   "verdict": "missing",
-   "note": "principle: step the rook aside first, then run with the king"
+   "verdict": "whole",
+   "note": "[v3 probes, depth-18 try reads]",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "Rfc1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes."
+   }
   },
   "314": {
    "ply": 39,
