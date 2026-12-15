@@ -327,6 +327,8 @@ function tradesLevelRead(w: LineWalk): { claim: TryClaim; at: number } | null {
     at = i;
   }
   if (at < 2 || net !== 0) return null;
+  // "Nobody is ahead" is a claim about the board, not only about the run: the count must be level there.
+  if (material(w.boards[at + 1], 'w') !== material(w.boards[at + 1], 'b')) return null;
   return { claim: { kind: 'trades-level', captures: at + 1, squares: [...new Set(w.moves.slice(0, at + 1).map((m) => m.to as Square))] }, at };
 }
 
@@ -341,9 +343,15 @@ function settlesAheadRead(w: LineWalk, moverCp: number): { claim: TryClaim; at: 
   const caps = w.moves.slice(0, q + 1).map((m, i) => ({ m, i })).filter(({ m }) => m.captured);
   if (caps.length < 3 || !caps.some(({ m }) => m.color === mover) || !caps.some(({ m }) => m.color !== mover)) return null;
   if (caps.reduce((n, { m }) => n + V[m.captured as PieceSymbol], 0) < 6) return null;
-  const side = start > 0 ? mover : other(mover);
+  // Said of the try of the side that is BEHIND, and only a try that starts the trades itself: a capture, a check,
+  // or a move whose piece hits a piece of theirs (the shot that looks as if it wins something back). A quiet move
+  // of the side ahead, or one the trades merely follow, was never an attempt to win material.
+  if (start > 0) return null;
+  const side = other(mover);
+  const shot = w.moves[0];
+  if (!shot.captured && !shot.san.includes('+') && !hitsFrom(w.boards[1], shot.to as Square).some((u) => u.color !== mover && u.piece !== 'p' && u.piece !== 'k')) return null;
   // The engine must not score the side that is ahead as worse: "still ahead" is then no comfort.
-  if ((side === mover ? moverCp : -moverCp) < 0) return null;
+  if (-moverCp < 0) return null;
   // Nothing may hang when the count is taken: the side to move at the quiet board has no capture that gains.
   const end = w.boards[q + 1];
   const fen = end.fen();
@@ -381,8 +389,12 @@ function shieldMateRead(w: LineWalk): { claim: TryClaim; at: number } | null {
       }
       if (!all || !mate) continue;
       // New with this move: on the board before it the same piece could move without the mate.
-      const prev = asTurn(w.boards[i], them);
-      if (prev) {
+      // …read on that board with the other side to move; where the mover stood in check there (no such board), on
+      // the board before the other side's last move. No earlier board to read = not said.
+      const prev = asTurn(w.boards[i], them) ?? (i >= 1 && w.boards[i - 1].turn() === them ? w.boards[i - 1] : null);
+      if (!prev || prev.inCheck()) continue;
+      const px = prev.get(x.square);
+      if (px && px.type === x.piece && px.color === x.color) {
         const pm = prev.moves({ verbose: true, square: x.square });
         const tied = pm.length > 0 && pm.every((xm) => { const c = new Chess(prev.fen()); c.move({ from: xm.from, to: xm.to, promotion: xm.promotion }); return !c.isCheck() && !!mateInOne(c); });
         if (tied) continue;

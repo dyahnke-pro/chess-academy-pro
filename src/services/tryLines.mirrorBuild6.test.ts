@@ -29,6 +29,22 @@ describe('the dust settles where it stood (#52)', () => {
   });
 });
 
+describe('the trades after a quiet move of the side ahead are not a failed shot', () => {
+  it('c4 …Nxd3 Qxd3 …f5 exf5 …Bxf5: not said (c4 hit nothing)', () => {
+    const fen = 'r1b2rk1/p1p1qppp/1p1p2n1/2nPp3/4P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 0 16';
+    const t = said(fen, [{ moves: ['c2c4', 'c5d3', 'd1d3', 'f7f5', 'e4f5', 'c8f5', 'd3d2', 'a8e8', 'g1e2'], cp: -60 }, { moves: ['f2f3', 'c5d3', 'c2d3', 'f7f5'], cp: -70 }]);
+    expect(t.some((x) => /every capture has been answered/.test(x))).toBe(false);
+  });
+});
+
+describe('a tie that was already there is not news', () => {
+  it('bxc3 …Bxc3+ Kd1: the rook on f8 was tied to f7 on the board itself', () => {
+    const fen = 'r1bqkr2/pppp1pQp/2n5/4N3/1b1P4/2n5/PPP2PPP/R1B1KB1R w KQq - 1 8';
+    const t = said(fen, [{ moves: ['a2a3', 'c6d4', 'a3b4'], cp: 67 }, { moves: ['b2c3', 'b4c3', 'e1d1', 'c3d4', 'c1h6', 'd8e7', 'e5c6', 'd4g7'], cp: -61 }]);
+    expect(t.some((x) => /cannot move: wherever it goes/.test(x))).toBe(false);
+  });
+});
+
 describe('a pawn try backs a hole the knight is one jump from (#213)', () => {
   const FEN = 'r1b2rk1/p1p1q1pp/1p1p1nn1/3PppN1/2P1P3/3BB1PP/P1P2P1K/R2Q1R2 w - - 2 15';
   const FAN: L[] = [{ moves: ['e4f5', 'e5e4', 'f5g6', 'e4d3', 'g6h7', 'f6h7', 'g5h7', 'g8h7', 'c2d3', 'h7g8', 'f1e1', 'e7f6', 'd1h5'], cp: 194 }, { moves: ['g5e6', 'c8e6', 'e4f5', 'f6d5', 'f5g6', 'd5e3', 'g6h7', 'g8h8', 'f2e3', 'e5e4', 'd3e4', 'e6c4', 'e4d3', 'f8f1'], cp: -66 }, { moves: ['f1g1', 'f5f4', 'g3f4', 'g6f4', 'e3f4', 'e5f4', 'd1f3', 'e7e5', 'g5e6', 'c8e6'], cp: -119 }];
