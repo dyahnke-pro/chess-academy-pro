@@ -9,7 +9,9 @@
   "computer": "openingAnnouncementForGame",
   "claim": "It's the Nimzowitsch System of the French Defense",
   "round": "r1",
-  "said": "openingAnnouncementForGame: It's the Nimzowitsch System of the French Defense."
+  "said": "openingAnnouncementForGame: It's the Nimzowitsch System of the French Defense.",
+  "status": "partly said",
+  "why": "Coordinator check: Review names the Nimzowitsch System on Nf3 and the Advance Variation on e5 as two separate lines; \"it begins as the Advance\" is not said as one idea. Open."
  },
  {
   "video": "6si_sctYAS0",
@@ -98,7 +100,8 @@
   "computer": "lineTactics",
   "claim": "Qe2 forks their pawn on e6 and their pawn on c4",
   "round": "r1",
-  "said": "lineTactics: Qe2 forks their pawn on e6 and their pawn on c4, and the pawn on c4 falls."
+  "said": "lineTactics: Qe2 forks their pawn on e6 and their pawn on c4, and the pawn on c4 falls.",
+  "engine": "Stockfish d18 on r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14: Qe2 +2.91 to +3.16 (best move); every reply loses a pawn: …Nd8 (holds e6) Nbd2/Na3 and Nxc4 wins c4 (+3.19); …Nxd4 Nxd4 …Qxd4 Qxe6+ (+3.78); …Rd8 Qxe6+ (+4.28). \"The pawn on c4 falls\" holds on the best defence."
  },
  {
   "video": "6si_sctYAS0",
@@ -159,7 +162,9 @@
   "computer": "planIdeas",
   "claim": "That makes it a target to surround and win",
   "round": "r1",
-  "said": "tryLines: The plan on this board, starting with …Nb4 Nc3: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Qe2 adds another attacker."
+  "said": "tryLines: The plan on this board, starting with …Nb4 Nc3: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Qe2 adds another attacker.",
+  "status": "partly said",
+  "why": "Coordinator check: Review says only the generic \"c4 is a target, Qe2 adds an attacker\" on the …Nb4 board; his line (after …Kg8, Nxe6 and then Qe2 wins c4 too) is not said. Open."
  },
  {
   "video": "6si_sctYAS0",
@@ -437,6 +442,198 @@
   "computer": "whyNotMove",
   "claim": "cxb5 opens the c-file in front of your king on c1",
   "round": "r1",
+  "pending": true
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#87",
+  "idea": "Bd3 anticipates ...Re8 after long castling, keeping e4 guarded",
+  "fen": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP1N2PP/R3Q1K1 w q - 5 13",
+  "san": "Bd3",
+  "student": "w",
+  "computer": "squareReads",
+  "claim": "Bd3 drops your bishop back to defend: on d3 it guards your pawn on e4",
+  "round": "r1",
+  "pending": true
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#82",
+  "idea": "Book continuation after Bc4 Nd7: White castles, Black develops ...Ngf6",
+  "fen": "rnbqkbnr/pp3ppp/2p5/4p3/3PP3/5N2/PPP3PP/RNBQKB1R b KQkq - 1 5",
+  "san": "Bg4",
+  "student": "w",
+  "computer": "planIdeas",
+  "claim": "A good plan for them: …Nd7 develops, …Ngf6 develops",
+  "round": "r1",
+  "pending": true
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#45",
+  "idea": "If the pawn chain becomes an isolated pawn, the d5 pawn is a liability, not a strength.",
+  "fen": "rn1qkb1r/pp1bpppp/5n2/2pP4/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 7",
+  "san": "e6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "…exd5 changes the structure: after cxd5 takes back, your pawn on d5 has no pawn left that can guard it, so it becomes a target",
+  "round": "r4",
+  "pending": true
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#46",
+  "idea": "The more prudent approach is to take on e6.",
+  "fen": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+  "san": "dxe6",
+  "student": "w",
+  "computer": "boardJudgements",
+  "claim": "Your pawns stay healthy, with nothing isolated, doubled or backward",
+  "round": "r4",
+  "pending": true
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#71",
+  "idea": "He likes Bf4 because it is prophylactic and White will not have the pieces to contest a pawn push to e5.",
+  "fen": "r2q1rk1/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 w - - 6 12",
+  "san": "Bf4",
+  "student": "w",
+  "computer": "buildReviewMoveTeachingFact",
+  "claim": "it bears down on d6, a square no pawn of theirs can cover, and holding back their e-pawn",
+  "round": "r4",
+  "pending": true
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#78",
+  "idea": "White plays Bg5 as the most natural development.",
+  "fen": "r2q1rk1/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 w - - 6 12",
+  "san": "Bg5",
+  "student": "w",
+  "computer": "computeMoveFundamentals",
+  "claim": "it completes your development — every minor piece is out, so the rooks come next",
+  "round": "r4",
+  "pending": true
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#77",
+  "idea": "Bg5 is also possible and is the safest developing choice, though a bit passive.",
+  "fen": "r2q1rk1/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 w - - 6 12",
+  "san": "Bg5",
+  "student": "w",
+  "computer": "planIdeas",
+  "claim": "Bg5 develops, then Bf4 drops back and centralises on f4: a fair plan",
+  "round": "r4",
+  "pending": true
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#80",
+  "idea": "Bh4 is the typical retreating move.",
+  "fen": "r2q1rk1/pp1bb1p1/2n1pn1p/2p3B1/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 13",
+  "san": "Bh4",
+  "student": "w",
+  "computer": "computeMoveFundamentals",
+  "claim": "it steps out of the pawn's reach and keeps the pressure on the knight on f6",
+  "round": "r4",
+  "pending": true
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#86",
+  "idea": "The unstated battle in this position is for control of d4.",
+  "fen": "r2q1rk1/pp1bb1p1/2n1pn1p/2p5/2P4B/2N2N2/PP2BPPP/R2Q1RK1 b - - 1 13",
+  "san": "Nh5",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "lets their knight on c6 into d4, where it would sit on an outpost no pawn can kick it from",
+  "round": "r4",
+  "pending": true
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#184",
+  "idea": "Black's passed e-pawn looks harmless at first glance, but it is more dangerous than it seems.",
+  "fen": "3r2k1/pp4p1/7p/4q3/2P1p1Q1/1P4PK/P6P/5R2 w - - 3 33",
+  "san": "Rf5",
+  "student": "w",
+  "computer": "boardPlanFacts",
+  "claim": "Their passed pawn on e4 is the danger",
+  "round": "r4",
+  "pending": true
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#185",
+  "idea": "The path for the e-pawn is totally clear, so it becomes the main problem.",
+  "fen": "3r2k1/pp4p1/7p/4q3/2P1p1Q1/1P4PK/P6P/5R2 w - - 3 33",
+  "san": "Rf5",
+  "student": "w",
+  "computer": "boardPlanFacts",
+  "claim": "Their passed pawn on e4 is the danger",
+  "round": "r4",
+  "pending": true
+ },
+ {
+  "video": "358seoKegqA",
+  "id": "358seoKegqA#190",
+  "idea": "Getting the queen behind the passed pawn on e3 is the move he wants, to hold a draw.",
+  "fen": "4r1k1/pp2q1p1/7p/5R2/2P1pQ2/1P4PK/P6P/8 w - - 7 35",
+  "san": "Qe3",
+  "student": "w",
+  "computer": "boardPlanFacts",
+  "claim": "Their passed pawn on e4 is held: your queen on e3 stands in front of it",
+  "round": "r4",
+  "pending": true
+ },
+ {
+  "video": "0ipLPOAN_m8",
+  "id": "0ipLPOAN_m8#223",
+  "idea": "After Bxg7 the plan is to replace the bishop with a queen.",
+  "fen": "r1bq1rk1/3np1bp/2p3pB/p2p3n/Np1P2P1/5P2/PPPQ4/1K1R1BNR b - - 0 15",
+  "san": "Ng3",
+  "student": "b",
+  "computer": "tryLines",
+  "claim": "Bxg7 clears the way for their queen on d2 to swing over to h6",
+  "round": "r3",
+  "pending": true
+ },
+ {
+  "video": "25w0mYsx_Lk",
+  "id": "25w0mYsx_Lk#41",
+  "idea": "Black wants Rd8, which would pin the bishop on d3 to the queen on d1.",
+  "fen": "r1b1qrk1/p1p2pb1/1p3npp/4N3/4PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 14",
+  "san": "Bb7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Qe2 takes the queen off the line, so …Rd8 would no longer pin your bishop on d3",
+  "round": "r4",
+  "pending": true
+ },
+ {
+  "video": "25w0mYsx_Lk",
+  "id": "25w0mYsx_Lk#51",
+  "idea": "fxg5 protects the knight and opens the f-file.",
+  "fen": "r3qrk1/pbp2pb1/1p3n1p/4N1p1/4PP1B/2PB4/PP2Q1PP/R4RK1 w - - 0 16",
+  "san": "fxg5",
+  "student": "w",
+  "computer": "buildReviewMoveTeachingFact",
+  "claim": "it half-opens the f-file for the rooks",
+  "round": "r4",
+  "pending": true
+ },
+ {
+  "video": "QVw89_6fh2Y",
+  "id": "QVw89_6fh2Y#41",
+  "idea": "After cxd5, Bxc3 is check, the bishops are traded and White's position is in shambles.",
+  "fen": "r1b2rk1/pp2ppbp/2np2p1/q1pn4/2P5/1PNBPN2/PB3PPP/R2QK2R w KQ - 0 10",
+  "san": "cxd5",
+  "student": "b",
+  "computer": "habitMoments",
+  "claim": "After cxd5, c4 hits the bishop on d3, but Bxc3+ is better by about five pawns",
+  "round": "r7",
   "pending": true
  }
 ]
