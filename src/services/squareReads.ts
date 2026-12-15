@@ -364,7 +364,7 @@ export function bishopLeft(fenBefore: string, san: string): BishopLeftRead | nul
 }
 
 // ───────────── pawn moves: guardLost, overextended, chainRelief ─────────────
-export interface GuardLostRead { mover: Color; pawn: Square; left: Square; piece: PieceSymbol; queenTo?: Square | null; /** the mover's king stands next to the pawn left behind and guards it */ king?: Square }
+export interface GuardLostRead { mover: Color; pawn: Square; left: Square; piece: PieceSymbol; queenTo?: Square | null; /** the mover's king stands next to the pawn left behind and guards it */ king?: Square; /** their queen, rook or bishop lined up on the piece with only pawns between (one or two) */ xray?: { from: Square; piece: PieceSymbol; through: Square[]; /** nothing of the mover's guards the piece at all */ loose: boolean } }
 
 export function guardLost(fenBefore: string, san: string): GuardLostRead | null {
   const p = played(fenBefore, san);
@@ -400,9 +400,39 @@ export function guardLost(fenBefore: string, san: string): GuardLostRead | null 
           if (nb.attackers(c.square, them).includes(q.to)) { queenTo = q.to; break; }
         }
       } catch { queenTo = null; }
-      if (!queenTo) continue;
+      if (!queenTo) {
+        // …or a line piece of theirs is already aimed at it with only pawns
+        // between (mirror -FRuDd_oXz4 #72–#76: f4 takes the guard from the
+        // bishop on e3 their queen looks at down the e-file).
+        const xray = linedUpOn(after, c.square, them);
+        if (!xray) continue;
+        return { mover: me, pawn: m.to as Square, left: c.square, piece: c.type, queenTo: null, xray: { ...xray, loose: after.attackers(c.square, me).length === 0 } };
+      }
     }
     return { mover: me, pawn: m.to as Square, left: c.square, piece: c.type, queenTo };
+  }
+  return null;
+}
+
+/** A queen, rook or bishop of `by` on a line with `target`, every square
+ *  between holding a pawn or nothing, one or two pawns in all. */
+function linedUpOn(board: Chess, target: Square, by: Color): { from: Square; piece: PieceSymbol; through: Square[] } | null {
+  for (const u of cells(board)) {
+    if (u.color !== by || !'qrb'.includes(u.type)) continue;
+    const df = fileOf(target) - fileOf(u.square); const dr = rankOf(target) - rankOf(u.square);
+    const straight = df === 0 || dr === 0; const diag = Math.abs(df) === Math.abs(dr);
+    if (!(straight && u.type !== 'b') && !(diag && u.type !== 'r')) continue;
+    const sf = Math.sign(df); const sr = Math.sign(dr);
+    const through: Square[] = [];
+    let ok = true;
+    for (let f = fileOf(u.square) + sf, r = rankOf(u.square) + sr; !(f === fileOf(target) && r === rankOf(target)); f += sf, r += sr) {
+      const at = sq(f, r); const p = at ? board.get(at) : null;
+      if (!at) { ok = false; break; }
+      if (!p) continue;
+      if (p.type !== 'p') { ok = false; break; }
+      through.push(at);
+    }
+    if (ok && through.length >= 1 && through.length <= 2) return { from: u.square, piece: u.type, through };
   }
   return null;
 }
