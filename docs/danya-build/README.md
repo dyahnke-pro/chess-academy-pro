@@ -780,3 +780,5 @@ Read the build as a network, because it tells us how to train the decider (d) an
 ## Length is measured, not trimmed — yet (David 2026-12-09: "We are not ready to trim yet")
 
 Saying every idea on its own board makes Review long: with two findings of one computer counted as two ideas when their claims differ, 10 r1 boards went from 15–28 kept facts to 42–97 (368–717 words to 887–2237). That cost is RECORDED (`audit-reports/review-length-b3.json`), not cut: no builder trims tries or adds a length bar now. The trim comes later, with these numbers, and must keep every built idea said on its board.
+
+**Developing squares: no cap per piece, no obviously bad choices (David 2026-12-15).** When the coach lists where a piece can develop, it names every good square for that piece as choices ("Bc4, Bb5 or Be2"), never a sequence and never one square only. Left out, each read off the board: a square an enemy pawn hits or where the piece is lost, a knight on the rim, a bishop in front of its own unmoved centre pawn, and a move the engine rates clearly below the best.
