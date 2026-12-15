@@ -4316,7 +4316,9 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     }
     case 'flight-unused': {
       const whose = t.mover === student ? 'your' : 'their';
-      return `${t.name} frees ${c.square} for ${whose} king, but the engine's line never uses it: after ${c.reply}, ${c.back} puts the ${TRY_PIECE[c.piece]} straight back.`;
+      return c.how === 'back'
+        ? `${t.name} frees ${c.square} for ${whose} king, but the engine's line never uses it: after ${c.reply}, ${c.back} puts the ${TRY_PIECE[c.piece]} straight back.`
+        : `${t.name} frees ${c.square} for ${whose} king, but the engine's line never uses it: after ${c.reply}, ${c.back} takes the king to ${c.back.replace(/^…/, '').replace(/^K/, '').replace(/[+#]$/, '')} instead.`;
     }
     case 'king-guards': {
       const mine = t.mover === student;
