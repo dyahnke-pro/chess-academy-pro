@@ -6,7 +6,7 @@ gone = flagged. The key is only as good as the code that still says it.
 usage: mirror-replay.py <video> <walk.jsonl> [<probe.jsonl> <walk-lines.jsonl>]  → replay--<video>.json"""
 import json, re, sys
 vid = sys.argv[1]; D = 'audit-reports/mirror'
-key = json.load(open(f'{D}/mirror--{vid}.json'))['ideas']
+key = json.load(open(f'{D}/mirror-{vid}.json'))['ideas']
 tok = lambda t: set(re.findall(r'[A-Za-z0-9+…]+', t))
 pool = {}  # computer -> [(where, text)]
 def add(where, x): pool.setdefault(x.get('computer') or '?', []).append((where, x['text']))
@@ -31,5 +31,5 @@ for i, v in key.items():
     st = 'same' if best[0] == 1.0 else 'changed' if best[0] >= 0.5 else 'gone'
     n[st] += 1
     if st != 'same': out[i] = {'state': st, 'verdict': v['verdict'], 'was': c['text'], 'now': best[2], 'where': best[1], 'score': round(best[0], 2)}
-json.dump(out, open(f'{D}/replay--{vid}.json', 'w'), indent=1, ensure_ascii=False)
-print(n, '→', f'{D}/replay--{vid}.json')
+json.dump(out, open(f'{D}/replay-{vid}.json', 'w'), indent=1, ensure_ascii=False)
+print(n, '→', f'{D}/replay-{vid}.json')
