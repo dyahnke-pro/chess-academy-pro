@@ -7040,7 +7040,7 @@ export function renderEngineJudgement(j: import('./engineJudgements').EngineJudg
     }
     case 'under-control': return rotateStem([
       `${Who(j.side)} have things under control: ${j.mate ? 'there is a forced mate' : 'the position is winning'}, and with no queen left ${j.side === student ? 'they have' : 'you have'} nothing to strike back with.`,
-      `Everything is under control for ${who(j.side)}: ${j.mate ? 'a forced mate is on the board' : 'it is winning'}, and no queen is left on the other side to cause trouble.`,
+      `Everything is under control for ${j.side === student ? 'you' : 'them'}: ${j.mate ? 'a forced mate is on the board' : 'it is winning'}, and no queen is left on the other side to cause trouble.`,
     ], k);
     case 'attack-no-mate': {
       return rotateStem([
@@ -7051,7 +7051,7 @@ export function renderEngineJudgement(j: import('./engineJudgements').EngineJudg
     case 'choice': {
       const list = andList(j.moves.slice(0, 4));
       if (j.verdict === 'many-good') return rotateStem([
-        `There are many good moves in this position: ${list} all keep ${who(j.side)} clearly ahead.`,
+        `There are many good moves in this position: ${list} all keep ${j.side === student ? 'you' : 'them'} clearly ahead.`,
         `${Who(j.side)} have many good moves here: ${list} all keep ${who(j.side) === 'you' ? 'you' : 'them'} clearly better.`,
       ], k);
       if (j.verdict === 'both-captures') return rotateStem([
@@ -7060,7 +7060,7 @@ export function renderEngineJudgement(j: import('./engineJudgements').EngineJudg
       ], k);
       if (j.verdict === 'dicey') return rotateStem([
         `${Who(j.side)} are in a dicey spot, though it is still only something for ${j.side === student ? 'them' : 'you'}: only ${j.moves[0]} keeps it close.`,
-        `It is dicey for ${who(j.side)}: ${j.moves[0]} is the one move that keeps it close, though it is still only something for ${j.side === student ? 'them' : 'you'}.`,
+        `It is dicey for ${j.side === student ? 'you' : 'them'}: ${j.moves[0]} is the one move that keeps it close, though it is still only something for ${j.side === student ? 'them' : 'you'}.`,
       ], k);
       if (j.verdict === 'straightforward') return rotateStem([
         `The way is straightforward: ${j.moves[0]} wins clearly, and nothing else does.`,

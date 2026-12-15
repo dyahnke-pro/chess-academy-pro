@@ -10,7 +10,7 @@ describe('moveStops: a threat answered indirectly', () => {
     const s = moveStops(FEN, 'Re6', true).find((x) => x.kind === 'indirect');
     expect(s).toBeDefined();
     expect(s!.san).toBe('…g4');
-    expect(s!.clause).toMatch(/^defends your (queen on f3|knight on h3|queen|knight) indirectly: the (queen|knight) is not moved and gets no new guard, but after …g4, Rg6\+ is check, and whatever they answer, Rxg4 takes the pawn that made the threat$/);
+    expect(s!.clause).toBe('defends your queen and knight indirectly: neither is moved or given a new guard, but after …g4, Rg6+ is check, and whatever they answer, Rxg4 takes the pawn that made the threat');
   });
   it('control: Re7 has no check on the g-file, so nothing indirect is claimed', () => {
     expect(moveStops(FEN, 'Re7', true).find((x) => x.kind === 'indirect')).toBeUndefined();
