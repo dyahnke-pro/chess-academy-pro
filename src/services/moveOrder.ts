@@ -110,6 +110,29 @@ function unblockedBreak(fen: string, yUci: string, mover: 'w' | 'b'): { pawn: st
   return null;
 }
 
+/** `fenAfterX`: the other side to move. The engine's line after X runs R1, Y
+ *  (the king step), R2. With the king NOT moved (the mover passes after R1),
+ *  R2 gives check; in the line itself, after Y, it does not. */
+function kingDodges(fenAfterX: string, xLine: AnalysisLine, yUci: string): { san: string; mate: boolean } | null {
+  const pv = xLine.moves ?? [];
+  if (pv.length < 3 || pv[1] !== yUci) return null;
+  try {
+    const real = new Chess(fenAfterX);
+    real.move(moveOf(pv[0])); real.move(moveOf(pv[1]));
+    const r2 = real.move(moveOf(pv[2]));
+    if (!r2 || real.inCheck()) return null;
+    const stay = new Chess(fenAfterX);
+    const r1 = stay.move(moveOf(pv[0]));
+    if (!r1 || stay.inCheck()) return null;
+    const passed = sideToMoveAs(stay.fen(), r1.color);
+    if (!passed) return null;
+    const b = new Chess(passed);
+    const hit = b.move(moveOf(pv[2]));
+    if (!hit || !b.inCheck()) return null;
+    return { san: hit.san.replace(/[+#]$/, ''), mate: b.isCheckmate() };
+  } catch { return null; }
+}
+
 /** The student's next move in the engine's line after X: `after[0].moves[1]`. */
 export function followUpOf(after: readonly AnalysisLine[]): string | null {
   const pv = after[0]?.moves ?? [];
@@ -192,8 +215,16 @@ export function moveOrder(
       // Y is named.
       const freed = held ? null : unblockedBreak(pass!, followUpUci, x.color);
       const who = seat === 'student' ? ['your', 'their'] : ['their', 'your'];
+      // WHY THE KING NEEDS THE SQUARE (mirror build 6, -FRuD #281: the rook
+      // moves off f1 so the king can leave the g-file before their rook lands
+      // on it): Y is a king step, and the other side's next move in the
+      // engine's own line after X would be check — or mate — with the king
+      // still where it stood, and is no check once Y is played.
+      const dodge = held || freed || later.piece !== 'k' ? null : kingDodges(c.fen(), xLine, followUpUci);
       const tail = freed
         ? ` ${Y} in turn unblocks ${who[0]} pawn on ${freed.pawn}, so ${dotx(freed.push, x.color)} can come against ${who[1]} pawn on ${freed.target}.`
+        : dodge
+        ? ` ${Y} in turn takes ${who[0]} king out of the way of ${dotx(dodge.san, x.color === 'w' ? 'b' : 'w')}: with the king still on ${later.from}, that move would be ${dodge.mate ? 'mate' : 'check'}.`
         : '';
       const base = ahead ? text.replace('could not be played', 'cannot be played') : text;
       return { text: base + tail, squares: held ? [x.to, later.from] : [...new Set([x.to, later.from, later.to, ...(freed ? [freed.pawn, freed.push, freed.target] : [])])],

@@ -41,3 +41,22 @@ describe('moveOrder — answering a check from the square the next move needs', 
     expect(moveOrder(fen, 'Ng1', 'f1e2', none, none, 'student', false)).toBeNull();
   });
 });
+
+describe('moveOrder — why the king needs the square the move frees', () => {
+  // His line …Re8: Rfc1 …Re5 Kf1 …Rg5 (the engine's own line at depth 20).
+  const fen = 'r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21';
+  const xLine: AnalysisLine = { rank: 1, evaluation: -16, mate: null, moves: ['e8e5', 'g2f1', 'e5g5', 'e4e5', 'g5e5'] };
+  it('Rfc1 makes Kf1 possible, and Kf1 leaves the g-file before …Rg5 comes with check (-FRuD #281)', () => {
+    const out = moveOrder(fen, 'Rfc1', 'g2f1', xLine, none, 'student', true);
+    expect(out?.text).toBe('Rfc1 comes first because it makes Kf1 possible: before it, Kf1 could not be played. Kf1 in turn takes your king out of the way of …Rg5: with the king still on g2, that move would be check.');
+  });
+  it('control: no engine line after the move — only the order is said', () => {
+    const out = moveOrder(fen, 'Rfc1', 'g2f1', none, none, 'student', true);
+    expect(out?.text).toBe('Rfc1 comes first because it makes Kf1 possible: before it, Kf1 could not be played.');
+  });
+  it('control: their next move is no check on the old square — only the order is said', () => {
+    const quiet: AnalysisLine = { rank: 1, evaluation: -16, mate: null, moves: ['e8e5', 'g2f1', 'c8d7'] };
+    const out = moveOrder(fen, 'Rfc1', 'g2f1', quiet, none, 'student', true);
+    expect(out?.text).toBe('Rfc1 comes first because it makes Kf1 possible: before it, Kf1 could not be played.');
+  });
+});
