@@ -490,6 +490,223 @@
     "computer": "planOfTheBoard",
     "text": "(same sentence as #50)"
    }
+  },
+  "41": {
+   "ply": 25,
+   "verdict": "whole",
+   "coach": {
+    "ply": 23,
+    "computer": "moveOrder",
+    "text": "Kh2 first — g3 straight away would have run into …Bxh3, and the pawn on h3 would simply have dropped."
+   }
+  },
+  "42": {
+   "ply": 25,
+   "verdict": "missing",
+   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them"
+  },
+  "43": {
+   "ply": 25,
+   "verdict": "missing",
+   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them"
+  },
+  "45": {
+   "ply": 25,
+   "verdict": "missing",
+   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them"
+  },
+  "44": {
+   "ply": 25,
+   "verdict": "missing",
+   "note": "g3 as the standard defensive setup with the king on h2"
+  },
+  "46": {
+   "ply": 25,
+   "verdict": "whole",
+   "coach": {
+    "ply": 25,
+    "computer": "habitMoments",
+    "text": "Spot the undefended pieces first: their knight on h5 has no guard, and your queen on d1 lines up on it behind your knight on f3 — an x-ray that strikes when the knight steps off."
+   }
+  },
+  "47": {
+   "ply": 25,
+   "verdict": "whole",
+   "coach": {
+    "ply": 25,
+    "computer": "situationLesson",
+    "text": "Look at the squares their knight on h5 can still use: only f6 and f4. Control f4 and the knight has almost nowhere to go."
+   }
+  },
+  "48": {
+   "ply": 25,
+   "verdict": "whole",
+   "coach": {
+    "ply": 25,
+    "computer": "planOfTheBoard",
+    "text": "Your plan builds to f4: it attacks their pawn on e5 in the centre. If they take, a file opens on the kingside for your rooks …"
+   }
+  },
+  "49": {
+   "ply": 25,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 25,
+    "computer": "planOfTheBoard",
+    "text": "Your plan builds to f4 …"
+   },
+   "note": "'with tempo' not said"
+  },
+  "51": {
+   "ply": 25,
+   "verdict": "missing",
+   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them"
+  },
+  "52": {
+   "ply": 25,
+   "verdict": "missing",
+   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them"
+  },
+  "53": {
+   "ply": 25,
+   "verdict": "set-aside",
+   "why": "another opening's history"
+  },
+  "54": {
+   "ply": 25,
+   "verdict": "wait-map",
+   "note": "line after taking on h5"
+  },
+  "55": {
+   "ply": 25,
+   "verdict": "wait-map"
+  },
+  "56": {
+   "ply": 25,
+   "verdict": "missing",
+   "note": "'nothing is happening on the other wing' — deadWing says it for the kingside at ply 13, not for the queenside here"
+  },
+  "57": {
+   "ply": 25,
+   "verdict": "whole",
+   "coach": {
+    "ply": 19,
+    "computer": "planIdeas",
+    "text": "c4 backs your pawn on d5 …"
+   }
+  },
+  "58": {
+   "ply": 25,
+   "verdict": "missing",
+   "note": "…c6 can be ignored because d5 is guarded enough"
+  },
+  "59": {
+   "ply": 25,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 25,
+    "computer": "planOfTheBoard",
+    "text": "Your plan builds to f4 …"
+   },
+   "note": "kingside plan said; 'you are winning the fight there' not"
+  },
+  "60": {
+   "ply": 25,
+   "verdict": "whole",
+   "coach": {
+    "ply": 25,
+    "computer": "situationLesson",
+    "text": "Look at the squares their knight on h5 can still use: only f6 and f4. …"
+   }
+  },
+  "61": {
+   "ply": 25,
+   "verdict": "whole",
+   "coach": {
+    "ply": 25,
+    "computer": "pictureCounterplay",
+    "text": "Their resource is the queen: from d7 it hits your pawn on h3. But your Ng1 stops it."
+   }
+  },
+  "62": {
+   "ply": 25,
+   "verdict": "whole",
+   "coach": {
+    "ply": 27,
+    "computer": "squareReads",
+    "text": "Ng1 drops your knight back to defend: on g1 it guards your pawn on h3, which their bishop on c8 attacks."
+   }
+  },
+  "63": {
+   "ply": 25,
+   "verdict": "set-aside",
+   "why": "a prompt to the viewer"
+  },
+  "64": {
+   "ply": 25,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 25,
+    "computer": "pictureCounterplay",
+    "text": "Their resource is the queen: from d7 it hits your pawn on h3. But your Ng1 stops it."
+   },
+   "note": "'both pieces are then tied down' not said"
+  },
+  "65": {
+   "ply": 26,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 25,
+    "computer": "pictureCounterplay",
+    "text": "(same)"
+   },
+   "note": "same idea as #64"
+  },
+  "66": {
+   "ply": 25,
+   "verdict": "whole",
+   "coach": {
+    "ply": 25,
+    "computer": "tryLines",
+    "text": "If …Nf6, it hits your pawn on d5 and your pawn on e4 but threatens nothing serious, so you have time for Ng1."
+   }
+  },
+  "208": {
+   "ply": 25,
+   "verdict": "missing",
+   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them"
+  },
+  "225": {
+   "ply": 25,
+   "verdict": "missing",
+   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them"
+  },
+  "362": {
+   "ply": 25,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 25,
+    "computer": "namedStructureFormed",
+    "text": "… Theirs is to attack on the kingside with …f5 and a pawn storm."
+   },
+   "note": "their plan named; 'the easier plan' not"
+  },
+  "67": {
+   "ply": 26,
+   "verdict": "wait-map"
+  },
+  "68": {
+   "ply": 26,
+   "verdict": "wait-map"
+  },
+  "69": {
+   "ply": 26,
+   "verdict": "whole",
+   "coach": {
+    "ply": 26,
+    "computer": "tryLines",
+    "text": "… your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5."
+   }
   }
  }
 }
