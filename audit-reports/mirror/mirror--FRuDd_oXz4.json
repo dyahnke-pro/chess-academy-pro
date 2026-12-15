@@ -151,14 +151,15 @@
   },
   "173": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "lineTactics(line board)",
-    "text": "Qg4 forks their knight on e4 and their pawn on g7, and the pawn on g7 falls."
+    "computer": "lineTactics",
+    "text": "Qg4 forks their knight on e4 and their pawn on g7, and the pawn on g7 falls.",
+    "where": "line/probe"
    },
-   "was_verdict": "whole",
-   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
+   "was_verdict": "no-why",
+   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild [build 6-7, confirmed firing in v5 recording 2026-12-15]"
   },
   "174": {
    "ply": 8,
@@ -218,18 +219,15 @@
   },
   "12": {
    "ply": 10,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": null,
-    "computer": "lineTactics(line board)",
-    "text": "Qg4 forks their knight on e4 and their pawn on g7, and the pawn on g7 falls.",
-    "line": [
-     "Nxe5",
-     "Nxe4"
-    ]
+    "ply": 10,
+    "computer": "tryLines",
+    "text": "…Nxe4 piles on your knight on c3: pinned to your king by their bishop on b4, it is now hit twice and guarded once.",
+    "where": "ply 9"
    },
-   "note": "he fears Nxe5 …Nxe4; the true statement about that exact line is that Qg4 then forks the knight and g7 (his own review line). At depth 20 the engine answers Nxe5 with …Qe7 instead. | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild",
-   "was_verdict": "corrected"
+   "note": "he fears Nxe5 …Nxe4; the true statement about that exact line is that Qg4 then forks the knight and g7 (his own review line). At depth 20 the engine answers Nxe5 with …Qe7 instead. | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "13": {
    "ply": 10,
@@ -251,15 +249,15 @@
   },
   "15": {
    "ply": 12,
-   "verdict": "no-why",
-   "note": "c4 backing the centre is said only inside another line, not as the point of the recapture [judged from the line-board walk]",
+   "verdict": "whole",
+   "note": "c4 backing the centre is said only inside another line, not as the point of the recapture [judged from the line-board walk] [build 6-7, confirmed firing in v5 recording 2026-12-15]",
    "coach": {
-    "ply": null,
-    "computer": "tryLines",
-    "text": "After …Bxc3+ bxc3: their plan in the best line: …d6 backs their pawn on e5, then …O-O puts their king in safety.",
-    "board": "line board after bxc3",
-    "was": "After …O-O Nxe5: your plan in the best line: O-O puts your king in safety, after …Nexd5, exd5 takes their knight on d5, then c4 backs your pawn on d5."
-   }
+    "ply": 12,
+    "computer": "computeMoveFundamentals",
+    "text": "You play bxc3 — it puts a pawn on c3 with a job of its own: c4 next would back your pawn on d5.",
+    "where": "ply 15"
+   },
+   "was_verdict": "no-why"
   },
   "16": {
    "ply": 12,
@@ -350,24 +348,27 @@
   },
   "202": {
    "ply": 16,
-   "verdict": "no-why",
+   "verdict": "corrected",
    "coach": {
     "ply": 16,
-    "computer": "boardPlanFacts",
-    "text": "The plan from here is to make your bishop pair count. …"
+    "computer": "evalReading",
+    "text": "Roughly balanced — their king is still in the middle, you have the bishop pair, which waits for the locked centre to open, your pawns are doubled on the c-file and your pawn on a2 stands alone, a damaged structure.",
+    "where": "ply 15"
    },
-   "note": "bishop pair said; more space and the doubled c-pawns not said together as the balance"
+   "note": "bishop pair said; more space and the doubled c-pawns not said together as the balance [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "203": {
    "ply": 16,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": 17,
-    "computer": "tryLines",
-    "text": "After …b6 Be3: In the best line, …Nf4 swings their knight to the kingside, toward your king.",
-    "was": "After h3 …O-O: In the best line, …Nf4 swings their knight to the kingside, toward your king."
+    "ply": 16,
+    "computer": "kingSiege",
+    "text": "Their attacking chances are greater than yours: three of their pieces bear on your king or are a move from it (the queen on d8, the knight on c6 and the bishop on f8), against two of yours at theirs.",
+    "where": "ply 4"
    },
-   "note": "strict pass: only the …Nf4 jump is said, not that their pieces stand well"
+   "note": "strict pass: only the …Nf4 jump is said, not that their pieces stand well [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "204": {
    "ply": 16,
@@ -479,8 +480,15 @@
   },
   "35": {
    "ply": 22,
-   "verdict": "missing",
-   "note": "'development is done, so play on the kingside where the advantage lies' — coach said the opposite (queenside c5) until today's fix; kingside plan first appears at ply 25"
+   "verdict": "whole",
+   "note": "'development is done, so play on the kingside where the advantage lies' — coach said the opposite (queenside c5) until today's fix; kingside plan first appears at ply 25 [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": 22,
+    "computer": "habitMoments",
+    "text": "Your development is done: every minor piece is out and your king is castled. So the plan starts now, and it is on the kingside: c5 is held, so your pawn break is f4, against their pawn on e5.",
+    "where": "ply 23"
+   }
   },
   "36": {
    "ply": 22,
@@ -650,13 +658,15 @@
   },
   "49": {
    "ply": 25,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 25,
-    "computer": "pieceCage",
-    "text": "You play g3 — it takes h4 and f4 from their knight on g6, which has only h8 left, and f4 from their knight on h5, which has only f6 left."
+    "computer": "habitMoments",
+    "text": "Their knight went from f6 to h5 and is back on f6: two moves that changed nothing for it, so you got g3 in for free. That is a whole tempo gained.",
+    "where": "ply 26"
    },
-   "note": "the knight can only go back is said; that you gained a move for your plan is not [v4]"
+   "note": "the knight can only go back is said; that you gained a move for your plan is not [v4] [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "51": {
    "ply": 25,
@@ -665,14 +675,15 @@
   },
   "52": {
    "ply": 25,
-   "verdict": "no-why",
-   "note": "the …e4 shot is said; that you just take on g6 and they end a pawn down is not [judged from the line-board walk]",
+   "verdict": "whole",
+   "note": "the …e4 shot is said; that you just take on g6 and they end a pawn down is not [judged from the line-board walk] [build 6-7, confirmed firing in v5 recording 2026-12-15]",
    "coach": {
-    "ply": null,
-    "computer": "planIdeas",
-    "text": "A good plan for them: …e4 hits your bishop on d3, …Bxf5 takes your pawn on f5, then after Ng5, …h6 hits your knight on g5 and is backed by their pawn on g7 against your queen on h5.",
-    "board": "line board after exf5"
-   }
+    "ply": 25,
+    "computer": "tryLines",
+    "text": "After …e4 Nd4 …exd3 fxg6 …hxg6 Qxd3 …Bf5 Nxf5 …Rxf5, every capture has been answered, and you are still a pawn up, exactly as before. …e4 wins nothing back.",
+    "where": "line/probe"
+   },
+   "was_verdict": "no-why"
   },
   "53": {
    "ply": 25,
@@ -716,8 +727,15 @@
   },
   "58": {
    "ply": 25,
-   "verdict": "missing",
-   "note": "…c6 can be ignored because d5 is guarded enough"
+   "verdict": "whole",
+   "note": "…c6 can be ignored because d5 is guarded enough [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": 25,
+    "computer": "tryLines",
+    "text": "If …c6, it hits your pawn on d5 but threatens nothing serious, so you have time for a4. Your pawn on d5 is guarded twice and hit once, so it can be left where it is.",
+    "where": "ply 25"
+   }
   },
   "59": {
    "ply": 25,
@@ -796,13 +814,15 @@
   },
   "208": {
    "ply": 25,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 25,
-    "computer": "tryLines",
-    "text": "…f5 is a real mistake: the engine prefers …Nf6. The answer is Ng5, and the engine rates …f5 about two pawns worse."
+    "computer": "habitMoments",
+    "text": "Their f5 can be punished in more than one way: Ng5 and exf5 both leave you a pawn or more ahead by the engine's count. Ng5 is the strongest; choose the one you can calculate to the end.",
+    "where": "line/probe"
    },
-   "note": "'several options against …f5' — one answer said"
+   "note": "'several options against …f5' — one answer said [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "225": {
    "ply": 25,
@@ -945,9 +965,16 @@
   },
   "77": {
    "ply": 28,
-   "verdict": "missing",
-   "note": "Qd2 …Nc5 then f4 exf4 leaves e4 hanging",
-   "rejudge": "v2"
+   "verdict": "corrected",
+   "note": "Qd2 …Nc5 then f4 exf4 leaves e4 hanging [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "rejudge": "v2",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": 28,
+    "computer": "tryLines",
+    "text": "Qd2 is playable, a little below Rb1, and the game stays about level.",
+    "where": "line/probe"
+   }
   },
   "237": {
    "ply": 28,
@@ -998,14 +1025,15 @@
   },
   "79": {
    "ply": 29,
-   "verdict": "no-why",
-   "note": "[re-marked from the v3 recording] | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild",
+   "verdict": "whole",
+   "note": "[re-marked from the v3 recording] | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild [build 6-7, confirmed firing in v5 recording 2026-12-15]",
    "coach": {
     "ply": 29,
     "computer": "squareReads",
-    "text": "h4 clears h3 for your knight on g1, which goes there next. On h3 the pawn had no pawn to guard it, so the knight had to watch it. On h4 your pawn on g3 guards it, and nothing is left on h3 for them to take: the knight is free to leave g1."
+    "text": "h4 clears h3 for your knight on g1, which is headed there. On h3 the pawn had no pawn to guard it, so the knight had to watch it. On h4 your pawn on g3 guards it, and nothing is left on h3 for them to take: the knight is free to leave g1.",
+    "where": "ply 29"
    },
-   "was_verdict": "whole"
+   "was_verdict": "no-why"
   },
   "80": {
    "ply": 29,
@@ -1101,13 +1129,15 @@
   },
   "243": {
    "ply": 31,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 31,
     "computer": "tryLines",
-    "text": "…Nh8 is the engine's own choice here, and the game stays about level."
+    "text": "After …f5, the pawn has left f7, so their knight on h8 can use that square.",
+    "where": "line/probe"
    },
-   "note": "strict pass: the level verdict is said; that it works because of …f5 is not"
+   "note": "strict pass: the level verdict is said; that it works because of …f5 is not [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "244": {
    "ply": 31,
@@ -1131,13 +1161,15 @@
   },
   "246": {
    "ply": 31,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 31,
-    "computer": "tryLines",
-    "text": "(same sentence as #244: after …f5, exf5)"
+    "computer": "habitMoments",
+    "text": "Their f5 leads to a liquidation on and around f5: the engine's line is exf5 …Bxf5 Qe2 …Nxd3 cxd3. You give up a pawn and a bishop, they give up a pawn and a knight, and the game stays level. Before a pawn break, count what comes off.",
+    "where": "line/probe"
    },
-   "note": "the capture on f5 is named inside a plan line; the trades that follow on f5 are not said"
+   "note": "the capture on f5 is named inside a plan line; the trades that follow on f5 are not said [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "247": {
    "ply": 31,
@@ -1280,13 +1312,15 @@
   },
   "92": {
    "ply": 33,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 33,
-    "computer": "moveAspects",
-    "text": "You play Bxc5 — it trades the bishop for the knight."
+    "computer": "alsoGood",
+    "text": "Bxc5 and gxf4 both hold here, and what separates them is that Bxc5 keeps your pawns whole, and gxf4 leaves you an isolated pawn on h5.",
+    "where": "ply 33"
    },
-   "note": "the point — take on c5 BEFORE taking the knight — not said"
+   "note": "the point — take on c5 BEFORE taking the knight — not said [confirmed firing in v5 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "255": {
    "ply": 33,
@@ -1371,8 +1405,15 @@
   },
   "263": {
    "ply": 38,
-   "verdict": "missing",
-   "note": "after …exf4 no bishop hangs any more (because it was traded on c5 first)"
+   "verdict": "whole",
+   "note": "after …exf4 no bishop hangs any more (because it was traded on c5 first) [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": 38,
+    "computer": "itineraryAt",
+    "text": "…exf4 takes without hitting anything: your bishop had already left e3 with Bxc5, so the pawn that would have attacked it there gains no time.",
+    "where": "ply 38"
+   }
   },
   "100": {
    "ply": 39,
@@ -1459,12 +1500,25 @@
   "264": {
    "ply": 39,
    "verdict": "missing",
-   "note": "taking on c5 first won a tempo, used to bring the queen out"
+   "note": "taking on c5 first won a tempo, used to bring the queen out [partial: builder 8b on it]",
+   "coach": {
+    "ply": 39,
+    "computer": "intoTheirCamp",
+    "text": "Your queen leaves d1, the last piece between your rooks. Now the rooks on a1 and f1 guard each other.",
+    "where": "ply 39"
+   }
   },
   "266": {
    "ply": 39,
-   "verdict": "missing",
-   "note": "Black missed an attacking idea here (he names it later: …Re8)"
+   "verdict": "whole",
+   "note": "Black missed an attacking idea here (he names it later: …Re8) [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": 39,
+    "computer": "habitMoments",
+    "text": "Their f5 passes over an attacking idea: …Re8. From e8 the rook can lift to e5 and swing across to g5, where it gives check to your king on g2. The engine rates …Re8 about two pawns better.",
+    "where": "ply 40"
+   }
   },
   "272": {
    "ply": 39,
@@ -1497,13 +1551,15 @@
   },
   "276": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "The plan on this board, starting with …Qxh5 Rg1: After …Qxh3+, Kxh3 wins the material back."
+    "ply": 39,
+    "computer": "tryLines",
+    "text": "After …Qxh5 Rg1, their bishop on g4 cannot move: wherever it goes, Qxg7 is mate. The engine's answer is …Qxh3+, trading there instead.",
+    "where": "line/probe"
    },
-   "note": "'they must trade on h3 because g7 is threatened with mate' not said"
+   "note": "'they must trade on h3 because g7 is threatened with mate' not said [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "277": {
    "ply": 39,
@@ -1522,24 +1578,27 @@
   },
   "279": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "corrected",
    "coach": {
-    "ply": 40,
+    "ply": 39,
     "computer": "lineCompare",
-    "text": "After f5 exf5 Rxf5 Bxf5 Bxf5, they give up a rook for a bishop. Re8 keeps it."
+    "text": "…f5 trades the bishops: after exf5 …Bxf5 Bxf5 …Rxf5, their attack on your king on g2 has one piece fewer. …Re8 keeps the bishops on.",
+    "where": "ply 40"
    },
-   "note": "plus the probe's plan: …Re5 heads for g5 | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild",
-   "was_verdict": "whole"
+   "note": "plus the probe's plan: …Re5 heads for g5 | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "280": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": 40,
-    "computer": "lineCompare",
-    "text": "After f5 exf5 Rxf5 Bxf5 Bxf5, they give up a rook for a bishop. Re8 keeps it."
+    "ply": 39,
+    "computer": "moveOrder",
+    "text": "They get the order right: …Re8 before …Qg5+, because …Qg5+ at once would walk into your Kh2, and the engine rates it about half a pawn worse.",
+    "where": "ply 39"
    },
-   "note": "'keep the bishop, it is a main attacker' not said"
+   "note": "'keep the bishop, it is a main attacker' not said [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "281": {
    "ply": 39,
@@ -1604,14 +1663,15 @@
   },
   "287": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "If Ke2 …Bg4 Qxg4 …Rxg4, they win your queen on g4 and come out 6 pawns' worth up."
+    "ply": 39,
+    "computer": "tryLines",
+    "text": "If Ke2, …Bg4 pins your queen on f3 to your king.",
+    "where": "line/probe"
    },
-   "was_verdict": "whole",
-   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
+   "was_verdict": "no-why",
+   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild [build 6-7, confirmed firing in v5 recording 2026-12-15]"
   },
   "289": {
    "ply": 39,
@@ -1625,14 +1685,15 @@
   },
   "291": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "If e5 …Bg4 Qxf4 …Re8 Ke1 …dxe5 Qg3 …Qxh5, they win back your pawn on h5. The engine still rates e5 fine: you get enough for it."
+    "ply": 39,
+    "computer": "tryLines",
+    "text": "e5 is the engine's own choice here, and they stay a little better.",
+    "where": "line/probe"
    },
-   "was_verdict": "whole",
-   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
+   "was_verdict": "no-why",
+   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild [build 6-7, confirmed firing in v5 recording 2026-12-15]"
   },
   "292": {
    "ply": 39,
@@ -1645,23 +1706,27 @@
   },
   "293": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "If Qxf4 …dxe5, taking back with Qxe5 drops your queen on e5 to …Rxe5."
+    "ply": 39,
+    "computer": "tryLines",
+    "text": "…Qxf4 is a safe grab: nothing in the line wins the pawn on f4 back.",
+    "where": "ply 37"
    },
-   "note": "'with the rook on c1 Qxf4 works' not said as such"
+   "note": "'with the rook on c1 Qxf4 works' not said as such [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "294": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "If Qxf4 …dxe5, taking back with Qxe5 drops your queen on e5 to …Rxe5."
+    "ply": 39,
+    "computer": "tryLines",
+    "text": "…Qxf4 is a safe grab: nothing in the line wins the pawn on f4 back.",
+    "where": "ply 37"
    },
-   "note": "same as #293"
+   "note": "same as #293 [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "295": {
    "ply": 39,
@@ -1730,13 +1795,15 @@
   },
   "304": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "Nxe2 is the engine's own choice here, and you stay clearly better."
+    "ply": 39,
+    "computer": "tryLines",
+    "text": "After Nxe2, …Qh3+ is a check and not mate: your king on f1 still has e1.",
+    "where": "line/probe"
    },
-   "note": "strict pass: the verdict is said; that the check on h3 is no longer mate with the rook on c1 is not"
+   "note": "strict pass: the verdict is said; that the check on h3 is no longer mate with the rook on c1 is not [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "305": {
    "ply": 39,
@@ -1750,8 +1817,15 @@
   },
   "306": {
    "ply": 39,
-   "verdict": "missing",
-   "note": "Ng1 gives the king e2"
+   "verdict": "whole",
+   "note": "Ng1 gives the king e2 [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": 39,
+    "computer": "moveOrder",
+    "text": "Ng1 answers the check and clears e2 for your king: Ke2 comes next in the engine's line.",
+    "where": "line/probe"
+   }
   },
   "307": {
    "ply": 39,
@@ -1834,25 +1908,27 @@
   },
   "267": {
    "ply": 40,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 40,
-    "computer": "whyNotMove",
-    "text": "…f5 fails: you play exf5, they answer Rxf5, you play Bxf5 and they answer Bxf5 — you win the exchange.",
-    "was": "…f5 fails: you play exf5 and Bxf5 a move later, and they answer Bxf5 — you win the exchange."
+    "computer": "habitMoments",
+    "text": "Their …f5 lets you trade off an attacker: after exf5 …Bxf5 Bxf5 their bishop from c8 is gone, and from there it was aimed at h3, next to your king on g2. Each attacker traded makes the defence easier.",
+    "where": "ply 40"
    },
-   "note": "the sentence is muddled (it skips their …Rxf5 and reads as if bishops recapture twice); his point — …f5 lets the bishops come off — is not said cleanly. FIX the wording at whyNotMove."
+   "note": "the sentence is muddled (it skips their …Rxf5 and reads as if bishops recapture twice); his point — …f5 lets the bishops come off — is not said cleanly. FIX the wording at whyNotMove. [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "268": {
    "ply": 40,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 40,
-    "computer": "whyNotMove",
-    "text": "…f5 fails: you play exf5, they answer Rxf5, you play Bxf5 and they answer Bxf5 — you win the exchange.",
-    "was": "…f5 fails: you play exf5 and Bxf5 a move later, and they answer Bxf5 — you win the exchange."
+    "computer": "evalWords",
+    "text": "…f5 is where the game turned: the game was level, and now they are clearly worse. …Re8 kept it.",
+    "where": "ply 40"
    },
-   "note": "same sentence; 'close to the losing mistake' not weighed"
+   "note": "same sentence; 'close to the losing mistake' not weighed [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "269": {
    "ply": 40,
@@ -1865,13 +1941,15 @@
   },
   "321": {
    "ply": 40,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 40,
-    "computer": "kingSiege",
-    "text": "With their rook on f8 behind it, the pawn on f5 aims at e4: the point is to rip open the f-file in front of your king."
+    "computer": "habitMoments",
+    "text": "Their f5 is the right break at the wrong moment: it does hit your pawn on e4, but the engine plays …g5 first and only then the same push. Played at once it costs about two pawns. A good idea still has to be timed.",
+    "where": "ply 40"
    },
-   "note": "right idea said; 'wrong way to do it' not joined to it"
+   "note": "right idea said; 'wrong way to do it' not joined to it [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "110": {
    "ply": 41,
@@ -1885,14 +1963,15 @@
   },
   "113": {
    "ply": 41,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 41,
     "computer": "pictureVerdict",
-    "text": "You're clearly better, and the direct way works now: exf5."
+    "text": "You're clearly better, and the direct way works now: exf5.",
+    "where": "ply 41"
    },
-   "was_verdict": "whole",
-   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
+   "was_verdict": "no-why",
+   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild [build 6-7, confirmed firing in v5 recording 2026-12-15]"
   },
   "115": {
    "ply": 43,
@@ -2136,27 +2215,27 @@
   },
   "133": {
    "ply": 53,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 53,
-    "computer": "deepFact",
-    "text": "They went for Rxh5, heading on to g5 a move later, where it gives check to your king.",
-    "was": "You went for Re6, heading on to g6 a move later, where it gives check to their king."
+    "computer": "moveStops",
+    "text": "You go Re6, which defends your queen and knight indirectly: neither is moved or given a new guard, but after …g4, Rg6+ is check, and whatever they answer, Rxg4 takes the pawn that made the threat.",
+    "where": "ply 53"
    },
-   "note": "the walk HELD this as 'not his idea' — it is his idea | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild",
-   "was_verdict": "whole"
+   "note": "the walk HELD this as 'not his idea' — it is his idea | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild [confirmed firing in v5 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "335": {
    "ply": 53,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 53,
-    "computer": "deepFact",
-    "text": "They went for Rxh5, heading on to g5 a move later, where it gives check to your king.",
-    "was": "You went for Re6, heading on to g6 a move later, where it gives check to their king."
+    "computer": "moveStops",
+    "text": "You go Re6, which defends your queen and knight indirectly: neither is moved or given a new guard, but after …g4, Rg6+ is check, and whatever they answer, Rxg4 takes the pawn that made the threat.",
+    "where": "ply 53"
    },
-   "was_verdict": "whole",
-   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
+   "was_verdict": "no-why",
+   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild [confirmed firing in v5 2026-12-15]"
   },
   "135": {
    "ply": 53,
@@ -2246,8 +2325,15 @@
   },
   "341": {
    "ply": 58,
-   "verdict": "missing",
-   "note": "the cost of Kf1 earlier: the rook on h1 lost its guard"
+   "verdict": "whole",
+   "note": "the cost of Kf1 earlier: the rook on h1 lost its guard [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": 58,
+    "computer": "squareReads",
+    "text": "Kf1 takes the king away from your queen on f3, which the king guarded: it has no guard now. It also leaves your rook on h1 with one guard, the queen on f3: the king covered it from where it stood, and their queen on h4 looks at it through the knight on h3.",
+    "where": "ply 51"
+   }
   },
   "142": {
    "ply": 59,
@@ -2406,33 +2492,39 @@
   },
   "347": {
    "ply": 65,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 65,
-    "computer": "harmlessWeakPawns",
-    "text": "Your queenside pawns on a2, c2 and c4 are crippled …"
+    "computer": "frozenTarget",
+    "text": "Your pawn on f5 will fall. Four of their pieces can reach it, their bishop, rook on f8, queen and king, and only two of yours can guard it. It is frozen in place, and no pawn can step up to guard it. You can afford to let it go: the engine's best line gives it up to …Bxf5, and you are still clearly better after it.",
+    "where": "ply 41"
    },
-   "note": "'still winning even though those pawns fall' not said"
+   "note": "'still winning even though those pawns fall' not said [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "158": {
    "ply": 67,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 67,
-    "computer": "tryLines",
-    "text": "After Kg2 …Rxc4: With the queens off, the plan is activity …"
+    "computer": "studentMoveStructure",
+    "text": "Your king steps up to g2: with the queens off it is no longer a target but a fighting piece, and from the middle it reaches either wing.",
+    "where": "ply 67"
    },
-   "note": "said for them; your plan (king in, then rook and knight) not"
+   "note": "said for them; your plan (king in, then rook and knight) not [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "348": {
    "ply": 67,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 67,
-    "computer": "tryLines",
-    "text": "(same)"
+    "computer": "studentMoveStructure",
+    "text": "Your king steps up to g2: with the queens off it is no longer a target but a fighting piece, and from the middle it reaches either wing.",
+    "where": "ply 67"
    },
-   "note": "same as #158"
+   "note": "same as #158 [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "349": {
    "ply": 67,
@@ -2513,8 +2605,15 @@
   },
   "356": {
    "ply": 74,
-   "verdict": "missing",
-   "note": "habit: keep the blocking square free (the king has just taken it)"
+   "verdict": "whole",
+   "note": "habit: keep the blocking square free (the king has just taken it) [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": 74,
+    "computer": "habitMoments",
+    "text": "Their Ke7 puts the king on the square another piece needed: in the engine's line the king goes …Ke8 and …Re7 later blocks a check on e7. Now Ng5+ comes with that square taken, and it costs about two pawns. When checks are coming, keep the blocking square free.",
+    "where": "ply 74"
+   }
   },
   "163": {
    "ply": 77,
@@ -2610,24 +2709,27 @@
   },
   "186": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "Qg4 would hit their units on d7 and g7 at once."
+    "computer": "tryLines",
+    "text": "Qg4 hits their pawn on g7, which nothing guards. The engine defends it with the king, …Kf8, and that costs them the right to castle.",
+    "where": "line/probe"
    },
-   "note": "'Bh6 is coming' not said"
+   "note": "'Bh6 is coming' not said [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "187": {
    "ply": null,
-   "verdict": "no-why",
-   "note": "g7 under fire is said; poor development and the lost dark-squared bishop are not [judged from the line-board walk]",
+   "verdict": "corrected",
+   "note": "g7 under fire is said; poor development and the lost dark-squared bishop are not [judged from the line-board walk] [build 6-7, confirmed firing in v5 recording 2026-12-15]",
    "coach": {
     "ply": null,
-    "computer": "moveJob",
-    "text": "You play Qg4 — it attacks their pawn on g7.",
-    "board": "line board after Qg4"
-   }
+    "computer": "habitMoments",
+    "text": "Qg4 hits their pawn on g7, and their dark-squared bishop is gone: the engine's defence, …g6, leaves f6 and h6 with no pawn and no bishop of theirs to cover them, and your dark-squared bishop has no rival there.",
+    "where": "line/probe"
+   },
+   "was_verdict": "no-why"
   },
   "188": {
    "ply": null,
@@ -2670,29 +2772,37 @@
   },
   "192": {
    "ply": null,
-   "verdict": "no-why",
-   "note": "winning the knight back is said; the better endgame is said separately (#194), not tied to it [judged from the line-board walk]",
+   "verdict": "whole",
+   "note": "winning the knight back is said; the better endgame is said separately (#194), not tied to it [judged from the line-board walk] [build 6-7, confirmed firing in v5 recording 2026-12-15]",
    "coach": {
     "ply": null,
     "computer": "buildDeliberation",
     "text": "After Bd2, they play Bf5, you answer bxc3 and they play Bxc2 — you win a knight for a pawn.",
-    "board": "line board after Bd2"
-   }
+    "where": "line/probe"
+   },
+   "was_verdict": "no-why"
   },
   "193": {
    "ply": null,
-   "verdict": "missing",
-   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+   "verdict": "corrected",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "After …e4 Nd4 …exd3 fxg6 …hxg6 Qxd3 …Bf5 Nxf5 …Rxf5 Bd4: your kingside majority, three pawns against two, is the plan. h4 pushes for a passed pawn.",
+    "where": "line/probe"
+   }
   },
   "194": {
    "ply": null,
    "verdict": "no-why",
-   "note": "structure and (separately) the kingside majority are said; the safe king on f2 and their loose pieces are not [judged from the line-board walk]",
+   "note": "structure and (separately) the kingside majority are said; the safe king on f2 and their loose pieces are not [judged from the line-board walk] [partial: builder 8b on it]",
    "coach": {
     "ply": null,
     "computer": "boardJudgements",
     "text": "Their pawn structure is ruined: doubled c-pawns and isolated pawns on f7 and h7, while yours has no real weakness. In an ending every one of those pawns is a target.",
-    "board": "line board after Bd2"
+    "where": "line/probe"
    }
   },
   "196": {
@@ -2747,23 +2857,27 @@
   },
   "212": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "Ng5 hits their pawn on h7, and it clears the way for your queen on d1, and it opens the line for your queen on d1 to hit their knight on h5."
+    "computer": "habitMoments",
+    "text": "After Ng5, their …f4 hits your bishop on e3, but it fails: Qxh5 takes their knight on h5 and threatens mate on h7. The engine rates …f4 about a pawn worse than …Nf6.",
+    "where": "line/probe"
    },
-   "note": "strict pass: what Ng5 hits is said; that …f4 fails to the capture on h5 with a mate threat is not"
+   "note": "strict pass: what Ng5 hits is said; that …f4 fails to the capture on h5 with a mate threat is not [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "213": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "If exf5 …e4 fxg6 …exd3 gxh7+ …Nxh7 Nxh7 …Kxh7 cxd3, you come out 2 pawns' worth up."
+    "computer": "tryLines",
+    "text": "exf5 also backs e6 for your knight on g5: no pawn of theirs can ever cover that square, your pawns on d5 and f5 hold it, and the knight is one jump away. For now their bishop on c8 watches it.",
+    "where": "line/probe"
    },
-   "note": "the pawn win said; the e6 square for the knight not"
+   "note": "the pawn win said; the e6 square for the knight not [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "214": {
    "ply": null,
@@ -2785,13 +2899,15 @@
   },
   "216": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "…Rxf3 is the engine's own choice here, and they stay a little better."
+    "computer": "tryLines",
+    "text": "…Rxf3 gives up the rook for your knight on f3, and nothing else saves material: your pawn on g4 hits their rook on f5 and their knight on h5 at once, and no move saves both. The engine rates every other move at least two pawns worse for them, …e4 the next best.",
+    "where": "line/probe"
    },
-   "note": "strict pass: the verdict is said; why the exchange must be given (nothing else saves material) is not"
+   "note": "strict pass: the verdict is said; why the exchange must be given (nothing else saves material) is not [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "no-why"
   },
   "217": {
    "ply": null,
@@ -2805,14 +2921,15 @@
   },
   "218": {
    "ply": null,
-   "verdict": "no-why",
-   "note": "the closed centre is said; that it leaves your rooks nothing to do is not [judged from the line-board walk]",
+   "verdict": "whole",
+   "note": "the closed centre is said; that it leaves your rooks nothing to do is not [judged from the line-board walk] [build 6-7, confirmed firing in v5 recording 2026-12-15]",
    "coach": {
     "ply": null,
     "computer": "situationLesson",
-    "text": "With d5 against d6 the centre is locked: the position stays closed, and there is time to bring the pieces out. Each move counts for less in a closed centre, so many move orders work: the general plan matters more than each single move. The play comes from a pawn break: c5 for you and c6 for them.",
-    "board": "line board after Rf8"
-   }
+    "text": "You are the exchange up, but a rook needs an open file and there is none: the b- and e-files end on their pawns on b6 and e5, each guarded by a pawn. Until a file opens, your extra rook does no more than a minor piece, which is why giving the exchange can be worth it here. Their knight has f4 as well, backed by their pawn on e5: a square no pawn of yours can ever kick it from.",
+    "where": "line/probe"
+   },
+   "was_verdict": "no-why"
   },
   "219": {
    "ply": null,
@@ -2822,8 +2939,15 @@
   },
   "220": {
    "ply": null,
-   "verdict": "missing",
-   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+   "verdict": "whole",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "After f4 …exf4: In the best line, …Qh4 swings their queen to the kingside, toward your king.",
+    "where": "ply 28"
+   }
   },
   "221": {
    "ply": null,
@@ -2838,8 +2962,15 @@
   },
   "222": {
    "ply": null,
-   "verdict": "missing",
-   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+   "verdict": "whole",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": null,
+    "computer": "situationLesson",
+    "text": "You are the exchange up, but a rook needs an open file and there is none: the b- and e-files end on their pawns on b6 and e5, each guarded by a pawn. Until a file opens, your extra rook does no more than a minor piece, which is why giving the exchange can be worth it here. Their knight has f4 as well, backed by their pawn on e5: a square no pawn of yours can ever kick it from.",
+    "where": "line/probe"
+   }
   },
   "223": {
    "ply": null,
@@ -2881,18 +3012,39 @@
   },
   "230": {
    "ply": null,
-   "verdict": "missing",
-   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+   "verdict": "whole",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there [confirmed firing in v5 2026-12-15]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "…fxe4 also backs f3 for their knight on e5: no pawn of yours can ever cover that square, their pawn on e4 holds it, and the knight is one jump away. For now your queen on h5 watches it.",
+    "where": "line/probe"
+   }
   },
   "231": {
    "ply": null,
-   "verdict": "missing",
-   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+   "verdict": "whole",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": null,
+    "computer": "habitMoments",
+    "text": "Qxh5 leaves you a pawn up, but the initiative is theirs: the engine's line goes …fxe4, …Rf5 and …Nf3+, all on the kingside, at your king on h2, and it has them about two pawns better. Material is not worth it when it hands over the attack.",
+    "where": "line/probe"
+   }
   },
   "235": {
    "ply": null,
-   "verdict": "missing",
-   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+   "verdict": "whole",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there [build 6-7, confirmed firing in v5 recording 2026-12-15]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": null,
+    "computer": "habitMoments",
+    "text": "Qxh5 leaves you a pawn up, but the initiative is theirs: the engine's line goes …fxe4, …Rf5 and …Nf3+, all on the kingside, at your king on h2, and it has them about two pawns better. Material is not worth it when it hands over the attack.",
+    "where": "line/probe"
+   }
   },
   "232": {
    "ply": null,
