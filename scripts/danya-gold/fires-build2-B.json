@@ -9,7 +9,6 @@
   "computer": "openingAnnouncementForGame",
   "claim": "It's the Nimzowitsch System of the French Defense. It begins as the Advance Variation",
   "round": "r1",
-  "said": "openingAnnouncementForGame: It's the Nimzowitsch System of the French Defense.",
   "pending": true
  },
  {
@@ -35,14 +34,15 @@
   "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
   "san": "Bd3",
   "student": "w",
-  "computer": "planIdeas",
+  "computer": "tryLines",
   "claim": "If they castle short, your bishop on d3 is already aimed at h7",
   "round": "r1",
   "why_pending": "HELD: already-said",
   "goldFen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
   "goldSan": "c4",
   "saidAt": "the game move where Review first says it (his board is within the say-once window after it)",
-  "said": "tryLines: After Bd3 …cxd4: If they castle short, your bishop on d3 is already aimed at h7. With your knight on f3 one jump from g5 and the queen behind it, that is the Greek gift setup."
+  "said": "tryLines: After Bd3 …cxd4: If they castle short, your bishop on d3 is already aimed at h7. With your knight on f3 one jump from g5 and the queen behind it, that is the Greek gift setup.",
+  "computedBy": "planIdeas"
  },
  {
   "video": "6si_sctYAS0",
@@ -51,14 +51,15 @@
   "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
   "san": "Bd3",
   "student": "w",
-  "computer": "planIdeas",
+  "computer": "tryLines",
   "claim": "Next comes development: O-O, the king to safety and a rook toward the centre",
   "round": "r1",
   "why_pending": "HELD: already-said",
   "goldFen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 6",
   "goldSan": "b5",
   "saidAt": "the game move where Review first says it (his board is within the say-once window after it)",
-  "said": "tryLines: After …Qa5+ Bd2: Next comes development: O-O, the king to safety and a rook toward the centre."
+  "said": "tryLines: After …Qa5+ Bd2: Next comes development: O-O, the king to safety and a rook toward the centre.",
+  "computedBy": "planIdeas"
  },
  {
   "video": "6si_sctYAS0",
@@ -149,10 +150,11 @@
   "fen": "r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13",
   "san": "c3",
   "student": "w",
-  "computer": "planIdeas",
+  "computer": "tryLines",
   "claim": "Their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win",
   "round": "r1",
-  "said": "tryLines: After c3 …fxe5: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it, and Qa4, Qe2 or Ra4 adds another attacker."
+  "said": "tryLines: After c3 …fxe5: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it, and Qa4, Qe2 or Ra4 adds another attacker.",
+  "computedBy": "planIdeas"
  },
  {
   "video": "6si_sctYAS0",
@@ -173,12 +175,13 @@
   "fen": "r4bkr/p5pp/1qn1Nn2/8/2pP4/8/2P2PPP/RNBQR1K1 b - - 0 16",
   "san": "Nb4",
   "student": "w",
-  "computer": "planIdeas",
+  "computer": "tryLines",
   "claim": "That makes it a target to surround and win",
   "round": "r1",
   "said": "tryLines: The plan on this board, starting with …Nb4 Nc3: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Qe2 adds another attacker.",
   "status": "partly said",
-  "why": "Coordinator check: Review says only the generic \"c4 is a target, Qe2 adds an attacker\" on the …Nb4 board; his line (after …Kg8, Nxe6 and then Qe2 wins c4 too) is not said. Open."
+  "why": "Coordinator check: Review says only the generic \"c4 is a target, Qe2 adds an attacker\" on the …Nb4 board; his line (after …Kg8, Nxe6 and then Qe2 wins c4 too) is not said. Open.",
+  "computedBy": "planIdeas"
  },
  {
   "video": "6si_sctYAS0",
