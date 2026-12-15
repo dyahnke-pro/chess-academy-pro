@@ -2799,6 +2799,16 @@ export function renderLineCompare(w: { played: string; best: string; moves: read
   return `After ${w.moves.slice(0, 7).join(' ')}, ${w.who} ${verb} ${what}. ${w.best} keeps it.${why}`;
 }
 
+/** THE TRADE THE BETTER MOVE AVOIDS (`choiceTurn.tradeCompare`): the move, the
+ *  pieces that come off along its line, what that does to the attack, and the
+ *  move that keeps them. `mine`: the mover is the student. */
+export function renderTradeCompare(w: { played: string; best: string; mover: 'w' | 'b'; moves: readonly string[]; piece: string; king: string; mine: boolean }): string {
+  const dot = (san: string, i: number): string => ((w.mover === 'b') === (i % 2 === 0) ? `…${san}` : san);
+  const plural = `${PIECE_NAMES[w.piece] ?? 'piece'}s`;
+  const rest = w.moves.slice(1).map((m, i) => dot(m, i + 1)).join(' ');
+  return `${dot(w.played, 0)} trades the ${plural}: after ${rest}, ${w.mine ? 'your' : 'their'} attack on ${w.mine ? 'their' : 'your'} king on ${w.king} has one piece fewer. ${dot(w.best, 0)} keeps the ${plural} on.`;
+}
+
 /** NOT YET, FIRST THIS (`choiceTurn.moveOrder`). */
 export function renderMoveOrder(w: { played: string; first: string; cost: { moves: readonly string[]; lost: readonly string[]; took: readonly string[]; who: 'you' | 'they'; whose: 'your' | 'their' } | null }): string {
   const head = `${w.played} is the right idea in the wrong order: first ${w.first}, then ${w.played}.`;
@@ -3749,11 +3759,15 @@ export function renderSquareSatOn(d: { mine: boolean; knight: string; square: st
   ], stemKeyOf(key));
 }
 
-/** The move clears its square for the mover's next piece. */
-export function renderVacatedFor(d: { mine: boolean; square: string; piece: string; from: string; relieved?: { to: string; guard: string } }, subject: string): string {
+/** The move clears its square for another piece of the mover's. `arrives` is
+ *  the engine's half and is said only as far as the engine's line has it:
+ *  `next` the very next move, `later` within the moves after, `null` nothing
+ *  is claimed about when (the board fact `relieved` then carries the read). */
+export function renderVacatedFor(d: { mine: boolean; square: string; piece: string; from: string; arrives: 'next' | 'later' | null; relieved?: { to: string; guard: string } }, subject: string): string {
   const own = sqOwner(d.mine);
   const piece = SQ_PIECE[d.piece] ?? 'piece';
-  const lead = `${subject} clears ${d.square} for ${own} ${piece} on ${d.from}, which goes there next.`;
+  const when = d.arrives === 'next' ? ', which goes there next' : d.arrives === 'later' ? ', which is headed there' : '';
+  const lead = `${subject} clears ${d.square} for ${own} ${piece} on ${d.from}${when}.`;
   if (!d.relieved) return lead;
   // The weak pawn has stepped off: the piece that watched it is free to go.
   return `${lead} On ${d.square} the pawn had no pawn to guard it, so the ${piece} had to watch it. On ${d.relieved.to} ${own} pawn on ${d.relieved.guard} guards it, and nothing is left on ${d.square} for ${d.mine ? 'them' : 'you'} to take: the ${piece} is free to leave ${d.from}.`;
@@ -4079,6 +4093,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       return `${lead}, ${c.side === student ? 'you keep' : 'they keep'} the bishop pair: ${c.capture} takes the bishop with a knight.`;
     }
     case 'stuck': return `${lead}, ${tryUnit(c.unit, student)} is stuck there: it has ${c.safe === 0 ? 'no safe square' : 'only one safe square'} to go to.`;
+    case 'best-alone': return `Nothing else comes close to ${t.name}: ${c.next}, the next best, is ${habitCpWords(c.gapCp)} worse for ${t.mover === student ? 'you' : 'them'}.`;
     case 'double-hit': {
       const targets = c.targets.map((u) => `${u.square}`).join(' and ');
       const owner = c.targets[0].color === student ? 'your' : 'their';
@@ -4151,8 +4166,16 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     ], stem);
     case 'open-file': return `${t.name} puts the rook on the ${c.open ? 'open' : 'half-open'} ${c.file}-file.`;
     case 'break-reply': return `If ${t.name}, ${c.reply} strikes in the centre and hits ${tryUnit(c.target, student)}.`;
-    case 'safe-grab': return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.`;
+    case 'safe-grab': {
+      const pg = c.pinnedGuard;
+      const why = pg ? ` ${openSentence(tryUnit(pg.guard, student))} guards ${c.unit.square} but is pinned to ${pg.guard.color === student ? 'your' : 'their'} king by ${tryUnit(pg.pinner, student)}, so it cannot take.` : '';
+      return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.${why}`;
+    }
     case 'level-ending': return `${lead}, the queens are off and the engine has the ending about level.`;
+    case 'pinned-pressure': {
+      const times = (k: number): string => (k === 1 ? 'once' : k === 2 ? 'twice' : `${k} times`);
+      return `${t.name} piles on ${tryUnit(c.pinned, student)}: pinned to ${c.pinned.color === student ? 'your' : 'their'} king by ${tryUnit(c.pinner, student)}, it is now hit ${times(c.attackers)} and ${c.guards ? `guarded ${times(c.guards)}` : 'not guarded at all'}.`;
+    }
     case 'reply-pins': return `If ${t.name}, ${c.reply} pins ${tryUnit(c.pinned, student)} to ${tryUnit(c.behind, student).replace(/ on [a-h][1-8]$/, '')}.`;
     case 'reply-regains': {
       const what = `${TRY_PIECE[c.taken.piece] === 'pawn' ? 'a pawn' : `the ${TRY_PIECE[c.taken.piece]} on ${c.taken.square}`}`;

@@ -83,7 +83,11 @@ export type TryClaim =
   /** The line's first reply is a pawn break in the centre. */
   | { kind: 'break-reply'; reply: string; target: TryUnit }
   /** A capture whose line gives nothing back: no fork, nothing won back. */
-  | { kind: 'safe-grab'; unit: TryUnit }
+  | { kind: 'safe-grab'; unit: TryUnit;
+      /** WHY NOTHING TAKES BACK (mirror -FRuDd_oXz4 #12, his "…Nxe4 with pressure
+       *  on the knight on c3"): a unit of theirs stands guard over the square
+       *  but is pinned to its king, so the capture is not a legal move. */
+      pinnedGuard?: { guard: TryUnit; pinner: TryUnit } }
   /** The queens come off in the line and it ends level. */
   | { kind: 'level-ending' }
   /** If the pawn on `pawn` falls, `square` is a square no pawn of its side
@@ -97,6 +101,11 @@ export type TryClaim =
   /** The engine's word on the try beside its best, and who stands better
    *  after it (White's seat, cp). */
   | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad'; cp: number | null; mate: number | null; reply?: string }
+  /** THE BEST MOVE STANDS ALONE (mirror -FRuDd_oXz4 #291, his "the correct move
+   *  is e5"): the try is the engine's first choice and the second-ranked read is
+   *  a real point (100 cp) or more behind. Read off the two reads; nothing
+   *  about a line. Its own claim, so the verdict's sentence stays as it is. */
+  | { kind: 'best-alone'; next: string; gapCp: number }
   /** The reply pins the piece the try moved (to their king or queen). */
   | { kind: 'reply-pins'; reply: string; pinned: TryUnit; behind: TryUnit }
   /** A pawn try hits a piece, and the line's reply steps it to `to`. */
@@ -225,6 +234,12 @@ export type TryClaim =
    *  c- to f-files) that no pawn of theirs can ever cover, that a pawn of the mover's backs, and that the knight did not eye before (mirror #210:
    *  after …f5, Ng5 heads for e6). `guard`: a piece of theirs that covers the hole. */
   | { kind: 'eyes-hole'; hole: Square; guard: TryUnit | null }
+  /** THE PRESSURE ON A PINNED PIECE (mirror -FRuDd_oXz4 #12, "…Nxe4 with
+   *  pressure on the knight on c3"): the try lands hitting a piece of theirs
+   *  that is pinned to its king, and on the board it leaves that piece is hit
+   *  more often than it is guarded — it cannot step away, so it must be
+   *  guarded again. */
+  | { kind: 'pinned-pressure'; pinned: TryUnit; pinner: TryUnit; attackers: number; guards: number }
   /** A discovered check whose moved piece hits `target`, and the reply is `target` itself stepping into the line
    *  of the check (mirror #355). */
   | { kind: 'check-blocked'; checker: TryUnit; target: TryUnit; reply: string }
@@ -930,11 +945,14 @@ function hitsRead(fen: string, m: Move): TryClaim | null {
   return { kind: 'hits', targets, discovered, pins, frees: freedBy(b, after, m.from, m.to, m.color, m.piece === 'q' ? 1 : 2) };
 }
 
-/** The line's reply pins the piece the try moved. */
+/** The line's reply pins the piece the try moved — or pins another piece TO
+ *  the piece the try moved (Ke2 steps the king behind its own queen on the
+ *  diagonal, and …Bg4 pins the queen to it: mirror -FRuDd_oXz4 #287). */
 function replyPinsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const t = w.moves[0]; const r = w.moves[1];
   if (!r || r.captured || t.piece === 'p') return null;
-  const pin = pinsOn(w.boards[2], r.color).find((p) => p.pinner.square === r.to && p.pinned.square === t.to);
+  const pins = pinsOn(w.boards[2], r.color).filter((p) => p.pinner.square === r.to);
+  const pin = pins.find((p) => p.pinned.square === t.to) ?? pins.find((p) => p.behind.square === t.to && p.pinned.piece !== 'p');
   return pin ? { claim: { kind: 'reply-pins', reply: dotted(r.san, r.color), pinned: pin.pinned, behind: pin.behind }, at: 1 } : null;
 }
 
@@ -992,6 +1010,26 @@ function around(s: Square): Square[] {
   const out: Square[] = [];
   for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) { const x = df || dr ? sq(f + df, r + dr) : null; if (x) out.push(x); }
   return out;
+}
+
+/** The try hits a piece pinned to its king, which now stands hit more often
+ *  than it is guarded (counted on the board the try leaves). Pawns pinned are
+ *  not read: the piece must be worth the pressure. */
+function pinnedPressureRead(fen: string, m: Move): TryClaim | null {
+  const b = boardOf(fen); if (!b || !b.move(m.san)) return null;
+  const mover = m.color as Color;
+  for (const p of pinsOn(b, mover)) {
+    if (p.behind.piece !== 'k' || p.pinned.piece === 'p') continue;
+    const at = p.pinned.square as Square;
+    const hitters = b.attackers(at, mover);
+    // Piling on: the try is a SECOND hitter, never the pinner itself (that is
+    // the pin being made, a different fact).
+    if (!hitters.includes(m.to as Square) || m.to === p.pinner.square || hitters.length < 2) continue;
+    const guards = b.attackers(at, other(mover)).length;
+    if (hitters.length <= guards) continue;
+    return { kind: 'pinned-pressure', pinned: p.pinned, pinner: p.pinner, attackers: hitters.length, guards };
+  }
+  return null;
 }
 
 /** A knight try that comes within one jump of a hole deep in their camp. */
@@ -1202,7 +1240,11 @@ function safeGrabRead(w: LineWalk, mover: Color): TryClaim | null {
   if (w.moves.slice(1, q + 1).some((x) => x.color !== mover && x.to === m.to && x.captured)) return null;
   const net = material(w.boards[q + 1], mover) - material(w.boards[q + 1], other(mover)) - (material(w.boards[0], mover) - material(w.boards[0], other(mover)));
   if (net < V[m.captured as PieceSymbol]) return null;
-  return { kind: 'safe-grab', unit: { piece: m.captured as PieceSymbol, square: (m.flags.includes('e') ? `${m.to[0]}${m.from[1]}` : m.to) as Square, color: other(mover) } };
+  // A guard of the square that cannot take: pinned to its king on the board the grab leaves.
+  const after = w.boards[1];
+  const legalBack = new Set(after.moves({ verbose: true }).filter((x) => x.to === m.to).map((x) => x.from as string));
+  const pin = pinsOn(after, mover).find((p) => p.behind.piece === 'k' && after.attackers(m.to as Square, other(mover)).includes(p.pinned.square) && !legalBack.has(p.pinned.square));
+  return { kind: 'safe-grab', unit: { piece: m.captured as PieceSymbol, square: (m.flags.includes('e') ? `${m.to[0]}${m.from[1]}` : m.to) as Square, color: other(mover) }, ...(pin ? { pinnedGuard: { guard: pin.pinned, pinner: pin.pinner } } : {}) };
 }
 
 function levelEndingRead(w: LineWalk, read: WeighRead): { claim: TryClaim; at: number } | null {
@@ -1344,6 +1386,23 @@ function linePlans(w: LineWalk, read: WeighRead, root: ReadonlySet<string>): Arr
       if (root.has(k) || seen.has(k)) continue;
       seen.add(k);
       out.push({ claim: { kind: 'plan', idea: p }, at });
+    }
+  }
+  // WHAT THE TRY ITSELF COSTS THE STRUCTURE (mirror -FRuDd_oXz4 #85/#86, his
+  // "f4 would weaken your own king"): a pawn try that leaves a pawn of the
+  // mover's with no pawn able to guard it (`target-shift`, read with the try
+  // as the move just played). Said only when that pawn still stands at the
+  // line's quiet end — a pawn traded off along the line is no target.
+  if (w.moves[0].piece === 'p' && w.moves.length >= 2) {
+    const rest = w.moves.slice(1).map(uciOf);
+    const end = w.boards[Math.min(w.boards.length - 1, Math.max(qi, 1) + 1)];
+    for (const p of planIdeas({ fen: w.boards[1].fen(), prior: { fenBefore: w.boards[0].fen(), san: w.moves[0].san }, lines: [{ moves: rest, cp: read.mate === null ? read.evaluation : null, mate: read.mate }] })) {
+      if (p.kind !== 'target-shift') continue;
+      const still = end.get(p.pawn as Square);
+      const k = planKey(p);
+      if (!still || still.type !== 'p' || still.color !== w.moves[0].color || root.has(k) || seen.has(k)) continue;
+      seen.add(k);
+      out.push({ claim: { kind: 'plan', idea: p }, at: 0 });
     }
   }
   return out;
@@ -1722,6 +1781,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'centre': return [...c.squares];
     case 'stuck': return [c.unit.square];
     case 'double-hit': return c.targets.map((t) => t.square);
+    case 'best-alone': return [];
     case 'unpin': return [c.pinned.square];
     case 'pawn-guard': return [c.guarded.square];
     case 'readies-lever': return [c.push, c.target.square];
@@ -1761,6 +1821,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'nearly-trapped': return [c.unit.square, c.out];
     case 'count': return c.take ? [c.unit.square] : [c.unit.square, c.unit.square];
     case 'eyes-hole': return [c.hole];
+    case 'pinned-pressure': return [c.pinned.square, c.pinner.square];
     case 'clears-flight': return [c.square, ...c.danger.map((d) => d.square)];
     case 'check-blocked': return [c.checker.square, c.target.square];
     case 'check-one-way-out': return [c.king.square, c.to];
@@ -2099,7 +2160,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (wins && wins.claim.kind === 'wins' && wins.claim.gainer !== mover && !wins.claim.back) {
       lossTries.push({ name: dotted(m.san, m.color), uci, lost: wins.claim.unit, line: read.moves.slice(0, wins.at + 1) });
     }
-    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w)].filter((x): x is TryClaim => !!x);
+    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
     if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
     if (!isBest && cost >= 100 && m.piece === 'p' && !m.captured) {
@@ -2133,7 +2194,11 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       // prefers X" (David 2026-12-15: the why is an absolute must).
       const band = verdictBand(cost, isBest, sameStanding, decided);
       const rep = band === 'bad' && w.moves[1] ? dotted(w.moves[1].san, w.moves[1].color) : undefined;
-      push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}) }, null, 0, read);
+push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}) }, null, 0, read);
+      const second = isBest && band === 'best' && ranked.length >= 3 && best.mate === null && ranked[1].mate === null ? ranked[1] : null;
+      const secondMove = second ? legal.get(second.moves[0]) : null;
+      const aloneGap = second ? Math.round(seatCp(best, mover) - seatCp(second, mover)) : 0;
+      if (second && secondMove && aloneGap >= 100) push(m, { kind: 'best-alone', next: dotted(secondMove.san, mover), gapCp: aloneGap }, null, 0, read);
     }
     // THE HOLE THAT DOES NOT MATTER: the engine's own pawn try (or one a
     // fifth of a pawn off it), the mover winning, gives up a square for good

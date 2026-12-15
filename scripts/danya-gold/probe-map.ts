@@ -27,10 +27,17 @@ for (const r of recs) {
   const all = linesOf(fan.filter((x) => x.uci.length).map((x) => ({ uci: x.uci[0], cp: x.cp, mate: x.mate, pv: x.uci })));
   const white = new Chess(B.fen).turn() === 'w';
   const ranked = [...all].sort((a, b) => (white ? 1 : -1) * ((b.evaluation ?? 0) - (a.evaluation ?? 0)));
-  const reads = [...ranked.slice(0, 3), ...ranked.slice(3).filter((l) => l.moves[0] === uci)].map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null }));
+  // TWO PASSES. (1) The quick cut — the top three reads plus the try — so the try
+  // is among the moves the computer weighs. (2) THE APP'S WEIGHING READ HOLDS
+  // EVERY LEGAL MOVE, and a claim about "every other move" (`forced-give`,
+  // `takes-all-lose`) is said only with all of them: the whole read is handed
+  // once more and only those claims are added from it.
+  const shape = (l: (typeof ranked)[number]) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null });
+  const reads = [...ranked.slice(0, 3), ...ranked.slice(3).filter((l) => l.moves[0] === uci)].map(shape);
   let said: Array<{ kind: string; text: string }> = []; let err: string | null = null;
   try {
-    said = tryLines({ fen: B.fen, reads, rating: DEFAULT_STUDENT_RATING, played: null }).filter((t) => t.uci === uci)
+    said = [...tryLines({ fen: B.fen, reads, rating: DEFAULT_STUDENT_RATING, played: null }),
+      ...tryLines({ fen: B.fen, reads: ranked.map(shape), rating: DEFAULT_STUDENT_RATING, played: null }).filter((t) => t.claim.kind === 'forced-give' || t.claim.kind === 'takes-all-lose')].filter((t) => t.uci === uci)
       .map((t) => ({ kind: t.claim.kind, text: renderTryLine(t, seat, stemKeyOf(`${B.fen}|try|${t.key}`)) })).filter((x) => x.text);
   } catch (e) { err = String(e).slice(0, 160); }
   appendFileSync(out, JSON.stringify({ id: r.id, move: B.move, line: B.line ?? [], rank: ranked.findIndex((l) => l.moves[0] === uci) + 1, of: ranked.length, err, said }) + '\n');

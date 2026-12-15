@@ -127,7 +127,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderTradeCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece } from './teachingSentence';
 import { boxedPiece } from './boxedPiece';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
@@ -208,7 +208,7 @@ import { structureRules } from './structureRules';
 import { lostSquares } from './lostSquares';
 import { breakNotReady, leversShut } from './breakReady';
 import { queenGrab, tradeRun } from './queenGrab';
-import { lineCompare, playedEarly } from './choiceTurn';
+import { lineCompare, playedEarly, tradeCompare } from './choiceTurn';
 import { castlingWing } from './castlingWing';
 import { pieceMovedAgain } from './pieceMovedAgain';
 import { queenChased, queenChasedLine } from './queenChased';
@@ -8122,7 +8122,7 @@ export const BOARD_COMPUTERS = {
       const t = sr.taken;
       if (t) moveFact('does', 'develop', 50, renderOwnSquareTaken({ mine, to: t.to, knight: t.knight, left: t.left }, subject), [t.knight, ...t.left], `taken:${t.to}`);
       const v = sr.vacated;
-      if (v) moveFact('does', 'route', 48, renderVacatedFor({ mine, square: v.square, piece: v.piece, from: v.from, ...(v.relieved ? { relieved: v.relieved } : {}) }, subject), [v.square, v.from], `cleared:${v.square}`);
+      if (v) moveFact('does', 'route', 48, renderVacatedFor({ mine, square: v.square, piece: v.piece, from: v.from, arrives: v.arrives, ...(v.relieved ? { relieved: v.relieved } : {}) }, subject), [v.square, v.from], `cleared:${v.square}`);
       const r = sr.rim;
       if (r) moveFact('does', 'outpost', 48, renderRimSquare({ mine, pawn: r.pawn, knight: r.knight, square: r.square, eyes: r.eyes }, subject), [r.knight, r.square, ...r.eyes], `rim:${r.square}`);
       const k = sr.reroute;
@@ -8886,7 +8886,16 @@ export const BOARD_COMPUTERS = {
       let uci = '';
       try { const m = new Chess(fenBefore).move(san); uci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
       const r = lineCompare(fenBefore, san, fan, lineAfter ? [uci, ...lineAfter] : null, costCp);
-      if (!r) return null;
+      if (!r) {
+        // No material to count: the swap of pieces the better move avoids.
+        const t = tradeCompare(fenBefore, san, fan, lineAfter ? [uci, ...lineAfter] : null, costCp);
+        if (!t) return null;
+        const tMine = t.mover === student;
+        const tKey = `line-compare:${t.played}:${t.best}`;
+        const tSquares = t.moves.filter((x) => x.includes('x')).map((x) => /([a-h][1-8])(?:=[QRBN])?[+#]?$/.exec(x)?.[1]).filter((x): x is string => !!x);
+        return fact({ key: tKey, claims: [tKey, `trade-avoided:${t.piece}`], text: renderTradeCompare({ ...t, mine: tMine }), proof: legalLineProof(fenBefore, [], lineSeatAt(fenBefore, student)) ?? NO_PROOF.description, squares: [...new Set([...tSquares, t.king])], stakes: null,
+          seat: tMine ? 'student' : 'opponent', namesStudentMove: tMine, thread: LOCAL_THREAD, fen: fenBefore });
+      }
       const mine = new Chess(fenBefore).turn() === student;
       const text = renderLineCompare({ played: r.played, best: r.best, moves: r.moves, lost: r.lost, took: r.took, who: mine ? 'you' : 'they', whose: mine ? 'your' : 'their', ...(r.block ? { block: r.block } : {}) });
       if (!text) return null;

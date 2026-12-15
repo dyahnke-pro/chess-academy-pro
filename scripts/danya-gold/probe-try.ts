@@ -19,10 +19,19 @@ const want = new Set(sans.split(',').map((s) => { const c = new Chess(fen); cons
 const all = linesOf(fan.filter((x) => x.uci.length).map((x) => ({ uci: x.uci[0], cp: x.cp, mate: x.mate, pv: x.uci })));
 const white = new Chess(fen).turn() === 'w';
 const ranked = [...all].sort((a, b) => (white ? 1 : -1) * ((b.evaluation ?? 0) - (a.evaluation ?? 0)));
-const reads = [...ranked.slice(0, 3), ...ranked.slice(3).filter((l) => want.has(l.moves[0]))].map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null }));
+// TWO PASSES. (1) The quick cut the probe always used — the top three reads plus
+// the try — so the try is among the moves the computer weighs. (2) THE APP'S
+// WEIGHING READ HOLDS EVERY LEGAL MOVE, and a claim about "every other move"
+// (`forced-give`, `takes-all-lose`) is said only with all of them: the whole
+// read is handed once more and only those claims are added from it.
+const EVERY_MOVE_KINDS = new Set(['forced-give', 'takes-all-lose']);
+const shape = (l: (typeof ranked)[number]) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null });
+const reads = [...ranked.slice(0, 3), ...ranked.slice(3).filter((l) => want.has(l.moves[0]))].map(shape);
 for (const l of reads) console.log('  read', l.moves.slice(0, 8).join(' '), l.evaluation);
 const rx = rxs ? new RegExp(rxs, 'i') : null;
-for (const t of tryLines({ fen, reads, rating: DEFAULT_STUDENT_RATING, played: null })) {
+const tries = [...tryLines({ fen, reads, rating: DEFAULT_STUDENT_RATING, played: null }),
+  ...tryLines({ fen, reads: ranked.map(shape), rating: DEFAULT_STUDENT_RATING, played: null }).filter((t) => EVERY_MOVE_KINDS.has(t.claim.kind))];
+for (const t of tries) {
   if (!want.has(t.uci)) continue;
   const text = renderTryLine(t, seat as 'w' | 'b', stemKeyOf(`${fen}|try|${t.key}`));
   if (text && (!rx || rx.test(text))) console.log(`[${t.claim.kind}] ${text}`);
