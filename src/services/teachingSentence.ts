@@ -3661,7 +3661,10 @@ export function renderWhyNot(d: WhyNotData): string {
         if (r.piece.loose && r.piece.opens) {
           const o = r.piece.opens;
           const run = o.moves.length > 1 ? `${o.moves.slice(0, -1).join(' ')} and then ${o.moves[o.moves.length - 1]}` : o.moves[0];
-          first += `. The line opens with ${run}: if ${d.mine ? 'you take' : 'they take'} with ${o.take}, ${o.wins} takes the ${r.piece.piece}${o.back ? `, and ${o.back.san} takes ${opp} ${o.back.piece} on ${o.back.square} in return, so it comes to a trade of pieces` : ''}`;
+          // A piece comes back for it: the line is a trade, so "it needs a
+          // guard first" (a verdict the board does not bear out) is not said.
+          if (o.back) first = first.replace(', so it needs a guard first', '');
+          first += `. The line opens with ${run}: if ${d.mine ? 'you take' : 'they take'} with ${o.take}, ${o.wins} takes the ${r.piece.piece}${o.back ? `, but ${o.back.san} takes ${opp} ${o.back.piece} on ${o.back.square} in return, so it comes to a trade of pieces and not a lost ${r.piece.piece}` : ''}`;
         }
         break;
       }
