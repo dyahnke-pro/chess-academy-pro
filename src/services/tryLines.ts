@@ -324,7 +324,13 @@ function winsRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number } | 
       if (after.turn() !== gainer) {
         const fen = after.fen();
         const regain = after.moves({ verbose: true }).filter((m) => m.captured).reduce((best, m) => Math.max(best, legalSeeGainFor(fen, m.to as Square, after.turn())), 0);
-        if (!back && regain >= endFor) continue;
+        // …counted against what the gainer HOLDS right after that capture,
+        // not against the line's end: the end already has the other side's
+        // later captures in the line taken off (mirror -FRuDd_oXz4 #80:
+        // …Nxh4 gxh4 …Qxh4+ — the knight is won for two pawns, and …Qxh4+,
+        // a move of the line itself, was read as taking it "straight back").
+        const held = diffAt(at) * sign;
+        if (!back && regain >= Math.max(endFor, held)) continue;
         if (back && regain > endFor && regain >= 2) continue;
       }
     }
