@@ -4278,6 +4278,14 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
           `${c.better} was the way to go on: ${mate}.`,
         ], stem);
     }
+    case 'king-guards': {
+      const mine = t.mover === student;
+      return `${t.name} hits ${tryUnit(c.unit, student)}, which nothing guards. The engine defends it with the king, ${c.reply}, and that costs ${mine ? 'them' : 'you'} the right to castle.`;
+    }
+    case 'also-hangs': {
+      const what = c.gain === 2 && c.unit.piece === 'r' ? 'the exchange' : c.gain >= 9 ? 'a queen' : c.gain >= 5 ? 'a rook' : c.gain >= 3 ? 'a piece' : `${c.gain} pawns' worth`;
+      return `${lead}, ${c.capture} is there as well: by the count it wins ${what}${c.gainer === student ? '' : ' for them'}. The engine keeps it in reserve and plays ${c.first} first.`;
+    }
     case 'settles-ahead': {
       const up = c.lead >= 9 ? 'a queen' : c.lead >= 5 ? 'a rook' : c.lead >= 3 ? 'a piece' : c.lead === 1 ? 'a pawn' : `${c.lead} pawns`;
       const who = c.side === student ? 'you are' : 'they are';

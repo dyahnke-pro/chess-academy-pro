@@ -72,3 +72,29 @@ describe('a piece that cannot move because it shields a mate (#276)', () => {
     expect(said(fen, FAN).some((x) => /cannot move: wherever it goes/.test(x))).toBe(false);
   });
 });
+
+describe('the king itself has to guard the pawn (#186)', () => {
+  const FEN = 'r1bqk2r/pppp1ppp/8/3nP3/1Q6/8/PPP2PPP/R1B1KB1R w KQkq - 1 9';
+  const FAN: L[] = [{ moves: ['b4g4', 'e8f8', 'g4e4', 'd5e7', 'c1d2', 'e7c6', 'e1c1', 'd8e7'], cp: 239 }, { moves: ['b4b3', 'd5e7', 'c1f4', 'e7g6', 'f4g3', 'e8g8', 'e1c1', 'd8g5', 'c1b1', 'g5h5'], cp: 175 }, { moves: ['b4c4', 'c7c6', 'c4g4', 'g7g6', 'g4g3', 'e8g8', 'c1h6', 'd8a5'], cp: 151 }];
+  it('Qg4: g7 is unguarded and …Kf8 is the defence, at the cost of castling', () => {
+    expect(said(FEN, FAN)).toContain('Qg4 hits their pawn on g7, which nothing guards. The engine defends it with the king, …Kf8, and that costs them the right to castle.');
+  });
+  it('and it is no longer called a move that threatens nothing, with time for …Kf8', () => {
+    expect(said(FEN, FAN).some((x) => /threatens nothing serious/.test(x))).toBe(false);
+  });
+  it('not said when the pawn is guarded already (their rook on g8)', () => {
+    const fen = 'r1bqk1r1/pppp1ppp/8/3nP3/1Q6/8/PPP2PPP/R1B1KB1R w KQq - 1 9';
+    expect(said(fen, FAN).some((x) => /defends it with the king/.test(x))).toBe(false);
+  });
+});
+
+describe('a second capture kept in reserve (#183)', () => {
+  const FEN = 'rnb1kr2/pp1pqpQp/4p2B/b3P3/8/PNn5/1PP2PPP/R3KB1R b KQq - 4 11';
+  const FAN: L[] = [{ moves: ['a5c7', 'b2c3', 'b8c6', 'f2f4', 'd7d6', 'e1c1', 'd6e5', 'f1b5', 'f7f6', 'f4e5', 'e7g7', 'h6g7', 'c7e5'], cp: 226 }, { moves: ['a5d8', 'b2c3', 'f7f6', 'g7g4', 'f6e5', 'f1d3', 'f8h8'], cp: 296 }, { moves: ['b8c6', 'b3a5', 'c6a5', 'b2c3', 'b7b6', 'f1d3', 'c8b7', 'g7f8', 'e7f8', 'h6f8', 'e8f8'], cp: 314 }];
+  it('…Bc7 bxc3 …Nc6: the exchange on f8 is there too, and the engine holds it back', () => {
+    expect(said(FEN, FAN)).toContain('After …Bc7 bxc3 …Nc6, Qxf8+ is there as well: by the count it wins the exchange. The engine keeps it in reserve and plays f4 first.');
+  });
+  it('not said when the engine does not score the gainer clearly better', () => {
+    expect(said(FEN, FAN.map((l) => ({ ...l, cp: l.cp - 200 }))).some((x) => /is there as well/.test(x))).toBe(false);
+  });
+});
