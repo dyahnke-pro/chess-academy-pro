@@ -29,8 +29,14 @@ Env for every run: `DANYA_FACTS_DIR=/home/claude/wt-r1/data/danya-build-benchmar
 6. **Merge → `npm run typecheck` (never bare tsc) → tests of touched modules → re-record → read every new sentence on its board → re-mark → `mirror-replay.py` → `mirror-sheet.py` + `mirror-playback.py` → push `HEAD:danya-build-r1`.**
 7. Send David the sheet when it is as good as it can get.
 
-## State of the locked video (-FRuDd_oXz4) at hand-over time
-See the last commit message on `danya-build-r1` and the counts printed by `python3 -c` over `mirror--FRuDd_oXz4.json`. At 1:40 PM CT: 302 board ideas; 171 whole + 13 corrected = 184 mirrored; 76 no-why; 38 missing; 3 needs-correction; 1 unplaced (#195, 25:09 — the board on screen is unknown; David was asked). Builders C and D were adding reasons to existing sentences (work lists `work-mirror-build-5-game.json`, `-line.json`).
+## State of the locked video (-FRuDd_oXz4), updated 2026-12-15 3:30 PM CT
+Count it yourself: `python3 -c "import json,collections;print(collections.Counter(v['verdict'] for v in json.load(open('audit-reports/mirror/mirror--FRuDd_oXz4.json'))['ideas'].values()))"` in wt-r1.
+- 302 board ideas (373 minus 71 set aside). **208 mirrored (192 whole + 16 corrected), every one confirmed word for word against the v4 recording** (`mirror-replay.py` reports them `same`). 62 no-why, 31 missing, 1 unplaced (#195, 25:09: the board on screen is unknown; David was asked).
+- Latest recordings: `walk--FRuDd_oXz4.v4.jsonl`, `probe--FRuDd_oXz4.v4.jsonl`, `walk-lines--FRuDd_oXz4.v4.jsonl`.
+- Builders E (branch `danya-mirror-build6-b1`, wt-b1, list `work-mirror-build-6-engine.json`: ideas the engine does not bear out, to be said correctly) and F (`danya-mirror-build6-b2`, wt-b2, `work-mirror-build-6-rest.json`) were running until 22:10 UTC. If their branches are ahead of `danya-merge-all`, merge them, typecheck, re-record, re-mark.
+- 9 keyed sentences went silent between v3 and v4 with no code change in their computers: the depth-20 engine reads changed the line they leaned on (#173/#12, #79, #279, #287, #291, #113, #133/#335). They are back on the open list; rows carry `was_verdict`.
+- Also open: #216 ("nothing else saves material" needs every legal move read on that board), #85/#86 (h5 and f4).
+- Built by the coordinator today: `planIdeas.planHeld` (the prepared break held back), `moveThoughtFacts.replyBefore` (critical-moment anchor), `noSafeChecks.noWayIn` engine guard, `tryLines.replyRegainsRead` whole-line guard.
 
 ## Known traps (each cost time today)
 - A new computer's sentence can be TRUE on its test board and false elsewhere. Read every new sentence on real boards. Three false ones were caught today (README: "A claim that something fails needs the engine, and the whole line").
