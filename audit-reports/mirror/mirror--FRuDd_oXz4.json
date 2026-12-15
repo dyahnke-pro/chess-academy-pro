@@ -43,13 +43,13 @@
   },
   "176": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "Qxg7 is the engine's own choice here, and you stay clearly better."
+    "computer": "tryLines",
+    "text": "Qxg7 leaves them a discovered check, their knight on c3 stepping off the line of their bishop on b4, but it does no harm: no square the knight can go to with check hits your queen on g7 or takes a piece. The engine's line lets …Ne4+ happen and still has you ahead."
    },
-   "note": "'the discovered check does no harm' not said"
+   "note": "[v4]"
   },
   "177": {
    "ply": null,
@@ -675,13 +675,13 @@
   },
   "54": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "If …exd3 gxh7+ …Kxh7, they win back your bishop on d3. Even so, the engine prefers …Rxf3."
+    "computer": "tryLines",
+    "text": "If …exd3 gxh7+ …Kxh7, they win back your bishop on d3, but that does not level the material: when the line settles they are still 2 pawns' worth down. Even so, the engine prefers …Rxf3."
    },
-   "note": "the material count at the end of his line is not said"
+   "note": "[v4]"
   },
   "55": {
    "ply": 25,
@@ -761,21 +761,21 @@
    "ply": 25,
    "verdict": "whole",
    "coach": {
-    "ply": 25,
-    "computer": "pictureCounterplay",
-    "text": "Their resource is the queen: from d7 it hits your pawn on h3. But your Ng1 stops it. If the queen comes to d7 anyway, both pieces are tied: your knight must stay on g1 to guard h3, and their queen must stay on d7 to keep it there. Once the queen leaves, the knight is free again."
+    "ply": null,
+    "computer": "tryLines",
+    "text": "Ng1 gives your pawn on h3 the guard it needs: without the knight, …Qxh3+ wins it. So the knight is tied to g1 for as long as their queen on d7 aims at h3. The tie runs both ways: the moment the queen leaves that line, your knight is free again."
    },
-   "note": "the two-sided tie is said in full [v3]"
+   "note": "[v4]"
   },
   "65": {
    "ply": 26,
    "verdict": "whole",
    "coach": {
-    "ply": 25,
-    "computer": "pictureCounterplay",
-    "text": "Their resource is the queen: from d7 it hits your pawn on h3. But your Ng1 stops it. If the queen comes to d7 anyway, both pieces are tied: your knight must stay on g1 to guard h3, and their queen must stay on d7 to keep it there. Once the queen leaves, the knight is free again."
+    "ply": null,
+    "computer": "tryLines",
+    "text": "Ng1 gives your pawn on h3 the guard it needs: without the knight, …Qxh3+ wins it. So the knight is tied to g1 for as long as their queen on d7 aims at h3. The tie runs both ways: the moment the queen leaves that line, your knight is free again."
    },
-   "note": "the two-sided tie is said in full [v3]"
+   "note": "[v4]"
   },
   "66": {
    "ply": 25,
@@ -856,24 +856,33 @@
   },
   "364": {
    "ply": 27,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": 26,
-    "computer": "tryLines",
-    "text": "Your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5.",
-    "was": "… your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5."
+    "ply": 29,
+    "computer": "planIdeas",
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
    },
-   "note": "strict pass: the plan is said; that it did not work is not"
+   "note": "with the f4 line sentence beside it (a trade, not a win) [v4]"
   },
   "71": {
    "ply": 28,
-   "verdict": "missing",
-   "note": "habit: after their reply, re-check whether your plan still works and whether a new one opened"
+   "verdict": "whole",
+   "note": "said as the habit, on the move that shows it [v4]",
+   "coach": {
+    "ply": 29,
+    "computer": "planIdeas",
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
+   }
   },
   "366": {
    "ply": 28,
-   "verdict": "missing",
-   "note": "same habit as #71"
+   "verdict": "whole",
+   "note": "[v4]",
+   "coach": {
+    "ply": 29,
+    "computer": "planIdeas",
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
+   }
   },
   "72": {
    "ply": 28,
@@ -961,24 +970,23 @@
   },
   "78": {
    "ply": 29,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "h5 hits their knight on g6.",
-    "was": "h4, then h5 hits their knight on g6: a fair plan."
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
    },
-   "note": "new plan said; 'f4 is shelved' not"
+   "note": "[v4]"
   },
   "367": {
    "ply": 29,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "(same)"
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
    },
-   "note": "same as #78"
+   "note": "[v4]"
   },
   "79": {
    "ply": 29,
@@ -1212,15 +1220,13 @@
   },
   "256": {
    "ply": 32,
-   "verdict": "no-why",
-   "note": "the line is said; that …exf4 hits the bishop on e3 is not said in words [judged from the line-board walk]",
+   "verdict": "whole",
+   "note": "[v4]",
    "rejudge": "v2",
    "coach": {
     "ply": null,
-    "computer": "buildDeliberation",
-    "text": "After gxf4, they play Qh4+, you answer Kg2 and they play exf4 — you win a knight for a pawn.",
-    "board": "line board after Kg2",
-    "was": "After Kg2, they play exf4, you answer Bxc5 and they play Qg5+ — you win a knight for a pawn."
+    "computer": "tryLines",
+    "text": "…exf4 takes your pawn on f4 and hits your bishop on e3."
    }
   },
   "257": {
@@ -1446,13 +1452,13 @@
   },
   "272": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "…Bh3+ is a real mistake: the engine prefers …f5. The answer is Nxh3, and the engine rates …Bh3+ far worse."
+    "computer": "tryLines",
+    "text": "The trouble with …Bh3+ is that your knight on g1 guards h3, so Nxh3 comes at once and the idea does not quite work."
    },
-   "note": "the knight on g1 does the defending; not drawn as a point"
+   "note": "[v4]"
   },
   "273": {
    "ply": 39,
@@ -1549,23 +1555,22 @@
   },
   "285": {
    "ply": 39,
-   "verdict": "no-why",
-   "coach": {
-    "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "After …Bg4, your queen on f3 is almost trapped, with only f4 left to go to."
-   },
-   "note": "strict pass: the queen's lack of squares is said; that the knight on h3 falls is not"
-  },
-  "286": {
-   "ply": 39,
-   "verdict": "no-why",
-   "note": "with the depth-18 try reads the verdict now agrees with him (the old \"engine prefers Rfb1\" is gone). Why the rook is worse on e1 than on c1 (it takes the king's way out via e1/e2) is not said.",
+   "verdict": "corrected",
    "coach": {
     "ply": null,
     "computer": "tryLines",
-    "text": "Rfe1 is a real mistake: the engine prefers Rfb1. The answer is …Re5, and the engine rates Rfe1 about two pawns worse.",
-    "was": "Rfe1 is a real mistake: the engine prefers Be2. The answer is …Re5, and the engine rates Rfe1 about two pawns worse."
+    "text": "After …Bg4, your queen on f3 is nearly trapped: only f4 is open. Your own king stands on g2, the square the queen would otherwise drop back to."
+   },
+   "note": "he says the knight on h3 falls; the engine gives up the queen instead, and the coach says why the queen has no way back [v4]"
+  },
+  "286": {
+   "ply": 39,
+   "verdict": "whole",
+   "note": "[v4]",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "Rfe1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes. But from e1 the rook takes e1 away from your king once it stands on f1: the engine rates Rfe1 about two pawns below Rfc1, which leaves that square free."
    }
   },
   "288": {
@@ -1674,13 +1679,13 @@
   },
   "300": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "If …Be2+ Rxe2 …Qxf4, they win your queen on f4 and come out 6 pawns' worth up."
+    "computer": "tryLines",
+    "text": "Take their bishop on e2 with the bishop, the rook or the king and …Qxf4 wins your queen on f4 each time: once the bishop is taken, nothing of yours guards the queen. Nxe2 is the one capture that keeps the queen guarded, and the engine has it running into mate."
    },
-   "note": "only the rook capture is shown losing the queen; the king and bishop captures are not"
+   "note": "[v4]"
   },
   "301": {
    "ply": 39,
@@ -1693,13 +1698,13 @@
   },
   "302": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "…Qh3+ is a real mistake: the engine prefers …Qh1+. The answer is Ke1, and the engine rates …Qh3+ far worse."
+    "computer": "tryLines",
+    "text": "Rfe1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes. But from e1 the rook takes e1 away from your king once it stands on f1: the engine rates Rfe1 about two pawns below Rfc1, which leaves that square free."
    },
-   "note": "Ke1 is the answer; 'the rook on e1 would take that square away' not said"
+   "note": "[v4]"
   },
   "304": {
    "ply": 39,
@@ -1760,9 +1765,9 @@
    "coach": {
     "ply": null,
     "computer": "tryLines",
-    "text": "Rfc1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes."
+    "text": "Rfe1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes. But from e1 the rook takes e1 away from your king once it stands on f1: the engine rates Rfe1 about two pawns below Rfc1, which leaves that square free."
    },
-   "note": "[v3 probes, depth-18 try reads]"
+   "note": "[v4]"
   },
   "313": {
    "ply": 39,
@@ -2506,23 +2511,23 @@
   },
   "180": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "…Ba5 is a clear step down from …Nb5+, and you stay clearly better."
+    "computer": "tryLines",
+    "text": "…Ba5 takes their bishop off b4, where it guarded their rook on f8: the rook is a guard short, so Bh6 threatens to win it. …Qe7 adds a guard, but the count on f8 still wins the exchange for you."
    },
-   "note": "Bh6 against the loose rook on f8 not said"
+   "note": "[v4]"
   },
   "181": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "b4 is a real mistake: the engine prefers Nb3. The answer is …Bb6, and the engine rates b4 far worse."
+    "computer": "tryLines",
+    "text": "b4 takes your pawn off b2, the square it hits their knight on c3 from: the pawn has to stay there to take the knight. The engine's line is Nb3 first, and then bxc3."
    },
-   "note": "why b4 is wrong (the b-pawn must stay on b2 to take the knight) not said"
+   "note": "[v4]"
   },
   "182": {
    "ply": null,
@@ -2535,13 +2540,13 @@
   },
   "183": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "…Bc7 bxc3 wins their knight on c3 for you. The engine still rates …Bc7 fine: they get enough for it."
+    "computer": "tryLines",
+    "text": "…Ba5 takes their bishop off b4, where it guarded their rook on f8: the rook is a guard short, so Bh6 threatens to win it. …Qe7 adds a guard, but the count on f8 still wins the exchange for you."
    },
-   "note": "strict pass: the knight is won; 'then you take on f8 with check and win the exchange' not said"
+   "note": "said from the …Ba5 board [v4]"
   },
   "179": {
    "ply": null,
@@ -2619,13 +2624,13 @@
   },
   "191": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "Bd2 is the engine's own choice here, and you stay a little better."
+    "computer": "tryLines",
+    "text": "You win the knight back with Bd2: it pins their knight on c3 against their bishop on a5, which nothing guards. The knight is now hit twice and guarded once, and if it moves away your bishop takes the bishop behind it."
    },
-   "note": "'it wins the knight back' not said"
+   "note": "[v4]"
   },
   "192": {
    "ply": null,
@@ -2752,13 +2757,12 @@
   },
   "217": {
    "ply": null,
-   "verdict": "no-why",
-   "note": "the knight square is said; that it is what pays for the exchange is not [judged from the line-board walk]",
+   "verdict": "whole",
+   "note": "[v4]",
    "coach": {
     "ply": null,
-    "computer": "planIdeas",
-    "text": "Their knight has a central square to go to: …Nhf4, where no pawn of yours hits it. Put the pieces on central squares first.",
-    "board": "line board after Rf8"
+    "computer": "situationLesson",
+    "text": "You are the exchange up, but a rook needs an open file and there is none: the b- and e-files end on their pawns on b6 and e5, each guarded by a pawn. Until a file opens, your extra rook does no more than a minor piece, which is why giving the exchange can be worth it here. Their knight has f4 as well, backed by their pawn on e5: a square no pawn of yours can ever kick it from."
    }
   },
   "218": {

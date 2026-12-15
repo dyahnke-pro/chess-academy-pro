@@ -38,9 +38,9 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 **3:14** Your h3 stops …Bg4, which would pin your knight against your queen.
 
-**3:18** A good plan for you: c4 backs your pawn on d5, then Be3 develops.
+**3:18** c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan. The engine prefers Kh2, a little better.
 
-**3:21** c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan.
+**3:30** Next comes development: Be3.
 
 **3:30** Your bishop on g5 could pin their knight on f6 to the queen on d8, but …h6 chases it: the pawn hits the bishop, which must trade itself off or go back, so the pin is no worry.
 
@@ -52,7 +52,7 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 *4:13 — not yet: #39 (no-why)*
 
-*4:13 — not yet: #40 (no-why)*
+**4:13** You play g3 — it takes h4 and f4 from their knight on g6, which has only h8 left, and f4 from their knight on h5, which has only f6 left.
 
 **4:34** Kh2 first — g3 straight away would have run into …Bxh3, and the pawn on h3 would simply have dropped.
 
@@ -64,7 +64,7 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 **4:58** Look at the squares their knight on h5 can still use: only f6 and f4. Control f4 and the knight has almost nowhere to go.
 
-**4:58** Your plan builds to f4: it attacks their pawn on e5 in the centre. If they take, a file opens on the kingside for your rooks …
+**4:58** Their plan builds to …d6: it attacks your pawn on e5 in the centre. If you take, it opens the d-file for their rooks.
 
 *5:22 — not yet: #49 (no-why)*
 
@@ -72,49 +72,39 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 *5:54 — not yet: #52 (no-why)*
 
-*6:20 — not yet: #54 (no-why)*
+**6:20** After …f5 exf5 …e4 fxg6: If …exd3 gxh7+ …Kxh7, they win back your bishop on d3, but that does not level the material: when the line settles they are still 2 pawns' worth down. Even so, the engine prefers …Rxf3.
 
 **6:20** The queenside is quiet for now: no pawns touch there, and the only unit under fire, their pawn on b6, has a pawn guarding it. Both kings are on the kingside, and that is where the play is. It opens only with a pawn push: c5 for you and …c6 or …b5 for them.
 
-**6:20** c4 backs your pawn on d5 …
+**6:20** Your c4 adds a second guard to your pawn on d5, which their knight on f6 attacks.
 
 *6:46 — not yet: #58 (missing)*
 
 *6:46 — not yet: #59 (no-why)*
 
-**6:46** Look at the squares their knight on h5 can still use: only f6 and f4. …
-
-**6:46** Their resource is the queen: from d7 it hits your pawn on h3. But your Ng1 stops it.
+**6:46** Their resource is the queen: from d7 it hits your pawn on h3. But your gxh7+ stops it.
 
 **7:12** After …Qd7: Ng1 drops your knight back to defend: on g1 it guards your pawn on h3, which their bishop on c8 attacks.
 
-*7:38 — not yet: #64 (no-why)*
-
-*8:06 — not yet: #65 (no-why)*
+**7:38** After …Qd7 Ng1: Ng1 gives your pawn on h3 the guard it needs: without the knight, …Qxh3+ wins it. So the knight is tied to g1 for as long as their queen on d7 aims at h3. The tie runs both ways: the moment the queen leaves that line, your knight is free again.
 
 **8:06** If …Nf6, it hits your pawn on d5 and your pawn on e4 but threatens nothing serious, so you have time for Ng1.
 
-*8:06 — not yet: #67 (no-why)*
+**8:06** You play Ng1 — it stops …Qd7, which would hit your pawn on h3: from g1 your knight guards it.
 
 **8:35** After Nd2 …Qd7: g4 gives up the f4 square for good: no pawn of yours can cover it again, and their knight on g6 can get there. The engine still rates it best, a little ahead of Rh1.
 
-**8:35** … your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5.
+**8:35** Your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5.
 
-*8:51 — not yet: #70 (needs-correction)*
+**8:51** (corrected) f4 takes the pawn guard away from your bishop on e3, and their queen on e7 is lined up on it with only the pawns on e5 and e4 between: once that line opens the bishop hangs. The line opens with …exf4 gxf4 and then …f5: if you take with exf5, …Qxe3 takes the bishop, but fxg6 takes their knight on g6 in return, so it comes to a trade of pieces and not a lost bishop.
 
-*9:05 — not yet: #71 (missing)*
-
-*9:05 — not yet: #72 (needs-correction)*
+**9:05** Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply.
 
 **9:32** After f4 …exf4 gxf4: If …f5, exf5 opens the e-file: their queen on e7 was lined up on your bishop on e3 behind the pawn, and …Qxe3 takes it.
-
-*9:32 — not yet: #75 (no-why)*
 
 **9:32** f4 takes the pawn guard away from your bishop on e3, and their queen on e7 is lined up on it with only the pawns on e5 and e4 between: once that line opens the bishop hangs, so it needs a guard first.
 
 *9:59 — not yet: #77 (missing)*
-
-*9:59 — not yet: #78 (no-why)*
 
 **10:25** h4 clears h3 for your knight on g1, which goes there next. On h3 the pawn had no pawn to guard it, so the knight had to watch it. On h4 your pawn on g3 guards it, and nothing is left on h3 for them to take: the knight is free to leave g1.
 
@@ -122,19 +112,19 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 *10:25 — not yet: #81 (no-why)*
 
-**10:50** h4, then h5 hits their knight on g6: a fair plan. …
+**10:50** h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6: a fair plan. The engine prefers Qh5, about half a pawn better.
 
-*10:50 — not yet: #83 (no-why)*
+**10:50** Your h4 gives your bishop a post on g5, backed by the pawn: no pawn of theirs hits it yet, but …f6 or …h6 would chase a piece off it, so it is a post for now and not for good.
 
 *11:14 — not yet: #85 (missing)*
 
 *11:35 — not yet: #86 (missing)*
 
-**11:35** h4, then h5 hits their knight on g6: a fair plan.
+**11:35** h5 hits their knight on g6.
 
-**11:51** h5 hits their knight on g6, so the next move needs care: Nf4 and Nh8 hold, while Nh4 gives up about a pawn.
+**11:51** Qg4 hits their pawn on g7, so the next move needs care: g6 and Kf8 hold, while g5 gives up about a pawn.
 
-**12:14** After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check.
+**12:14** After …Bg4 Be2 …f5 Bxg4 …fxg4 f3 …Qh4+ Kg2, their queen goes back and forth checking from g3 and h4, and the engine scores the line as a draw: a perpetual check.
 
 *12:14 — not yet: #92 (no-why)*
 
@@ -168,23 +158,27 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 **15:10** (corrected) Rae1 is a real mistake: the engine prefers exf5. The answer is …fxe4, and the engine rates Rae1 far worse.
 
-**15:19** Bxf5 trades pieces while you're ahead. The catch: taking back brings their rook from f8 to f5, much closer to your king.
+**15:19** Bxf5 trades pieces while you're ahead, and it is right to: every piece that comes off leaves them less to attack with. The catch: taking back brings their rook from f8 to f5, much closer to your king.
+
+**15:19** You go Bxf5, which is the only move that holds here — the next best, Ne2, gives up about a piece's worth.
 
 **15:29** Once their rook from f5 reaches g5 (…Rg5), the only answer is to give up the queen, and the game is over.
 
-*15:29 — not yet: #118 (no-why)*
+**15:29** You go Nh3, which takes g5 away from their rook on f5.
 
 **15:41** (corrected) Rfe1 is playable, a little below Nh3, and you stay clearly better.
 
 *15:53 — not yet: #121 (missing)*
 
-*16:02 — not yet: #122 (missing)*
+**16:02** Your king on g2 has only one pawn of its own near it, but it is surrounded by your own pieces: the queen, knight and rook stand right next to it.
 
 **16:02** Their attack has no way in: every square they could check from is covered. Your knight on h3 covers g5 and guards your pawn on f2. Your rook on h1 guards your knight on h3. Your pawn on f2 covers g3. Your queen on f3 covers g4. So each check just loses the checking piece.
 
 *16:17 — not yet: #124 (no-why)*
 
 **16:17** You are better, but there is no tactic to cash in yet: three quiet moves are about as good, Rhg1 first. Keep piling on the pressure; the tactic grows out of it.
+
+**16:34** You go Rae1, which takes the open e-file, where the rook belongs.
 
 *16:53 — not yet: #128 (missing)*
 
@@ -194,27 +188,27 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 **17:13** You play Kf1 — it steps out of the checks: on g2 it could be checked from g3, g4 and g5, and on f1 none of those reaches it.
 
-**17:13** You went for Re6, heading on to g6 a move later, where it gives check to their king.
+**17:13** They went for Rxh5, heading on to g5 a move later, where it gives check to your king.
 
 **17:22** After Re6 …g4: If Rg6+ …Kh8 Rxg4, you win their pawn on g4.
 
 **17:30** Their queen on h4 is stranded in no man's land: it hits nothing loose there, and it has no safe square to go to. Their rook on h5 is stuck beside it: its own pawn on g5, queen on h4 and pawn on h6 stand on every square next to it, so it cannot move at all.
 
-**17:40** Qe4 brings more force toward their king, then Qg6+ hits their rook on h5 … : a fair plan. The engine prefers Re8+ …
+**17:40** Qe4 brings more force toward their king, then Qg6+ hits their rook on h5, brings more force toward their king and adds pressure on their pawn on g5: a fair plan. The engine prefers Re8+, about half a pawn better.
 
-*17:55 — not yet: #140 (missing)*
+**17:55** The attacks are not equal: three of your pieces are at their king or one move away (the queen on e4, the rook on e6 and the knight on h3), against one of theirs at yours.
 
-**17:55** A good plan for you: after …Kf8, Qe6 brings more force toward their king, then Rxh6 takes their pawn on h6, hits their queen on h4 and puts a rook on the open h-file.
+**17:55** A good plan for you: Rg6 brings more force toward their king, then Rxh6 takes their pawn on h6 and puts a rook on the open h-file.
 
 **18:08** …gxh3 is a real mistake: the engine prefers …Re5. The answer is Qc8+, and …gxh3 loses by force.
 
-**18:11** After …gxh3: your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …
+**18:11** After …gxh3: your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. It is a pattern worth knowing: a check that drives the king into the mating net.
 
-**18:19** After …gxh3 Qc8+ …Ke7: your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …
+**18:19** After …gxh3 Qc8+ …Ke7: your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. It is a pattern worth knowing: a check that drives the king into the mating net.
 
 **18:35** If Qc8+ …Re8 Qxg4 …Qxg4 Rxg4, you win their pawn on g4. Even so, the engine prefers Rxh6.
 
-**18:35** You are a piece (for a pawn) up: convert by trading pieces or by attack. …
+**18:35** You are a piece (for a pawn) up: convert by trading pieces or by attack. Every trade of their queen on h4, rook on a8 and rook on f5 brings the win closer and takes the risk out. Trading is not the only way, though: the extra piece can also join the attack on their king. And traded down to that piece and pawns, it has the pawns for target practice.
 
 **18:35** (corrected) the straightforward Qc8+ comes with check, yet it gives up about a pawn next to Rxh6. Don't play a move only because it comes with tempo.
 
@@ -238,7 +232,7 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 **21:29** After …c5 Nf3 …e6 d4 …cxd4 Nxd4 …Nf6 Nc3 …Bb4: If e5 …Nd5, Qg4 hits their units on g7 and e6 at once.
 
-*21:29 — not yet: #176 (no-why)*
+**21:29** After …c5 Nf3 …e6 d4 …cxd4 Nxd4 …Nf6 Nc3 …Bb4 e5 …Ne4 Qg4 …Nxc3: Qxg7 leaves them a discovered check, their knight on c3 stepping off the line of their bishop on b4, but it does no harm: no square the knight can go to with check hits your queen on g7 or takes a piece. The engine's line lets …Ne4+ happen and still has you ahead.
 
 **21:29** (corrected) After …c5 Nf3 …e6 d4 …cxd4 Nxd4 …Nf6 Nc3 …Bb4 e5 …Ne4 Qg4 …Nxc3 Qxg7 …Rf8 a3: …Ne4+ is a real mistake: the engine prefers …Nb5+. The answer is axb4, and the engine rates …Ne4+ far worse.
 
@@ -246,13 +240,13 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 **22:00** a3 goes after the piece at the back: their bishop on b4 is the one that gives the check when the knight on c3 moves. …Nb5+ does uncover that check, but axb4 then takes the checking bishop.
 
-*22:32 — not yet: #180 (no-why)*
+**22:32** After …c5 Nf3 …e6 d4 …cxd4 Nxd4 …Nf6 Nc3 …Bb4 e5 …Ne4 Qg4 …Nxc3 Qxg7 …Rf8 a3: …Ba5 takes their bishop off b4, where it guarded their rook on f8: the rook is a guard short, so Bh6 threatens to win it. …Qe7 adds a guard, but the count on f8 still wins the exchange for you.
 
-*22:32 — not yet: #181 (no-why)*
+**22:32** After …c5 Nf3 …e6 d4 …cxd4 Nxd4 …Nf6 Nc3 …Bb4 e5 …Ne4 Qg4 …Nxc3 Qxg7 …Rf8 a3 …Ba5 Bh6 …Qe7: b4 takes your pawn off b2, the square it hits their knight on c3 from: the pawn has to stay there to take the knight. The engine's line is Nb3 first, and then bxc3.
 
 **22:32** After …c5 Nf3 …e6 d4 …cxd4 Nxd4 …Nf6 Nc3 …Bb4 e5 …Ne4 Qg4 …Nxc3 Qxg7 …Rf8 a3 …Ba5 Bh6 …Qe7: If Nb3 …Bc7 bxc3, you win their knight on c3.
 
-*23:03 — not yet: #183 (no-why)*
+**23:03** After …c5 Nf3 …e6 d4 …cxd4 Nxd4 …Nf6 Nc3 …Bb4 e5 …Ne4 Qg4 …Nxc3 Qxg7 …Rf8 a3 …Ba5 Bh6 …Qe7 Nb3: …Ba5 takes their bishop off b4, where it guarded their rook on f8: the rook is a guard short, so Bh6 threatens to win it. …Qe7 adds a guard, but the count on f8 still wins the exchange for you.
 
 **23:03** After Nxe5 …Nxe5 dxe5 …Nxe4 Qg4 …Nxc3: If Qxb4 …Nd5, Qg4 hits their units on d7 and g7 at once.
 
@@ -268,7 +262,7 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 *24:06 — not yet: #190 (no-why)*
 
-*24:06 — not yet: #191 (no-why)*
+**24:06** After Nxe5 …Nxe4 Qg4 …Nxc3 Qxg7 …Rf8 a3 …Ba5 Nxc6 …dxc6 Qe5+ …Qe7 Qxe7+ …Kxe7: you win the knight back with Bd2: it pins their knight on c3 against their bishop on a5, which nothing guards. The knight is now hit twice and guarded once, and if it moves away your bishop takes the bishop behind it.
 
 *24:38 — not yet: #192 (no-why)*
 
@@ -286,7 +280,7 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 *25:40 — not yet: #199 (no-why)*
 
-**25:40** d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, a little better.
+**25:40** (corrected) d5 hits their knight on c6: as good as the engine's Nxe5.
 
 **26:12** …Ng6 is the engine's own choice here, and the game stays about level.
 
@@ -308,7 +302,7 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 *27:46 — not yet: #211 (no-why)*
 
-**28:18** After …f5: Ng5 hits their pawn on h7, and it clears the way for your queen on d1, and it opens the line for your queen on d1 to hit their knight on h5.
+*28:18 — not yet: #212 (no-why)*
 
 *28:18 — not yet: #213 (no-why)*
 
@@ -318,7 +312,7 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 *28:49 — not yet: #216 (no-why)*
 
-*28:49 — not yet: #217 (no-why)*
+**28:49** After …f5 exf5 …Bxf5 Bxf5 …Rxf5 g4 …Rxf3 Qxf3 …Rf8: you are the exchange up, but a rook needs an open file and there is none: the b- and e-files end on their pawns on b6 and e5, each guarded by a pawn. Until a file opens, your extra rook does no more than a minor piece, which is why giving the exchange can be worth it here. Their knight has f4 as well, backed by their pawn on e5: a square no pawn of yours can ever kick it from.
 
 *29:20 — not yet: #218 (no-why)*
 
@@ -342,15 +336,13 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 *29:52 — not yet: #231 (missing)*
 
-**30:23** After …f5 Nxe5 …Nxe5 Qxh5 …fxe4 Bxe4: If …Ng4+ hxg4 …Qxe4, they win back your bishop on e4.
+*30:23 — not yet: #232 (no-why)*
 
-**30:23** After …f5 Nxe5 …Nxe5 Qxh5 …fxe4 Bxe4 …Ng4+ hxg4 …Qxe4: your position is dire whatever you play: even the best try, Rae1, leaves you clearly worse.
+**30:23** After …f5 Nxe5 …Nxe5 Qxh5 …fxe4 Bxe4 …Ng4+ hxg4 …Qxe4: your position is dire whatever you play: even the best try, Qh4, leaves you clearly worse.
 
 *30:23 — not yet: #235 (missing)*
 
 **30:23** …Nd7 is on its way to c5, a central square where no pawn of yours can ever kick their knight away.
-
-**30:23** This is the King's Indian pawn chain. …
 
 **30:55** …Nf4 and …Nh8 both hold here, and what separates them is that their knight does more on f4, with 8 squares from there against 1 on h8.
 
@@ -358,15 +350,19 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 **30:55** …Nh8 is playable, a little below …Nf4, and the game stays about level.
 
-**30:55** …Nh8 is the engine's own choice here, and the game stays about level.
+*30:55 — not yet: #243 (no-why)*
 
 *30:55 — not yet: #244 (no-why)*
 
-**31:26** The plan on this board, starting with …Nh8 f3: a race: … they are on move, so they strike first: …f5 strikes at your pawn on e4.
+**31:26** The plan on this board, starting with …Nh8 f3: a race: they need two moves to finish developing, you need two moves, and they are on move, so they strike first: …f5 strikes at your pawn on e4.
+
+*31:26 — not yet: #246 (no-why)*
+
+**31:26** …Nh8 is the engine's own choice here, and the game stays about level.
 
 **31:26** After …Nh8 f3 …f5: your three pawns on the queenside, a2, c2 and c4, stand on only two files because of the doubled c-pawns. Against their three there, pushing them cannot make a passed pawn, so that wing gives you no pawn play.
 
-**31:26** After …Nh8 f3 …f5: your king on h2 has almost no pawn cover. …
+**31:26** After …Nh8 f3 …f5: your king on h2 has almost no pawn cover. Against a weak king, look for tactics first, and start with the captures: Nxe4 or Nxd3.
 
 **31:26** After …Nh8 f3 …f5: their knight on h8 has a road to g5 through f7: no pawn can hit it there, and from g5 it presses on your pawn on f3, which no pawn guards. For now the bishop on e3 covers g5, so it is not there yet.
 
@@ -378,7 +374,7 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 *31:58 — not yet: #255 (no-why)*
 
-*31:58 — not yet: #256 (no-why)*
+**31:58** After gxf4 …Qh4+ Kg2: …exf4 takes your pawn on f4 and hits your bishop on e3.
 
 *31:58 — not yet: #257 (no-why)*
 
@@ -402,7 +398,7 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 **33:32** After …Bg4 Qxf4: …Bh3+ is a real mistake: the engine prefers …f5. The answer is Nxh3, and the engine rates …Bh3+ far worse.
 
-*33:32 — not yet: #272 (no-why)*
+**33:32** After …Bg4 Qxf4: the trouble with …Bh3+ is that your knight on g1 guards h3, so Nxh3 comes at once and the idea does not quite work.
 
 **33:32** After …Qg5+ Kh2 …Qh4+ Nh3 …Bg4 Qg2: …f3 hits your queen on g2, but Qg3 steps it to g3.
 
@@ -422,13 +418,11 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 **34:35** After …Re8: If Nh3 …Bg4 Nxf4 …Bxf3+, they win your queen on f3 and come out 5 pawns' worth up.
 
-*34:35 — not yet: #285 (no-why)*
+**34:35** (corrected) After …Re8 Nh3: After …Bg4, your queen on f3 is nearly trapped: only f4 is open. Your own king stands on g2, the square the queen would otherwise drop back to.
 
-*34:35 — not yet: #286 (no-why)*
+**34:35** After …Re8: Rfe1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes. But from e1 the rook takes e1 away from your king once it stands on f1: the engine rates Rfe1 about two pawns below Rfc1, which leaves that square free.
 
 **35:06** After …Re8 Rfe1 …Re5 Kf1 …Rg5: If Ke2 …Bg4 Qxg4 …Rxg4, they win your queen on g4 and come out 6 pawns' worth up.
-
-**35:06** After …Re8: Rfc1 is about as good as Be2, and the game stays about level. Rfc1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes.
 
 **35:06** If e5 …Bg4 Qxf4 …Re8 Ke1 …dxe5 Qg3 …Qxh5, they win back your pawn on h5. The engine still rates e5 fine: you get enough for it.
 
@@ -442,13 +436,13 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 **35:37** After …Re8 Rfe1 …Re5 Kf1 …Rg5 e5 …Bg4 Qxf4: If …Be2+ Rxe2 …Qxf4, they win your queen on f4 and come out 6 pawns' worth up.
 
-*36:09 — not yet: #300 (no-why)*
+**36:09** After …Re8 Rfe1 …Re5 Kf1 …Rg5 e5 …Bg4 Qxf4 …Be2+: Take their bishop on e2 with the bishop, the rook or the king and …Qxf4 wins your queen on f4 each time: once the bishop is taken, nothing of yours guards the queen. Nxe2 is the one capture that keeps the queen guarded, and the engine has it running into mate.
 
 **36:09** After …Re8 Rfe1 …Re5 Kf1 …Rg5 e5 …Bg4 Qxf4 …Be2+: Nxe2 is a real mistake: the engine prefers Rxe2. The answer is …Qh3#, and Nxe2 loses by force.
 
-*36:09 — not yet: #302 (no-why)*
+**36:09** After …Re8 Rfc1 …Re5 Kf1 …Rg5 e5 …Bg4 Qxf4 …Be2+ Nxe2: Rfe1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes. But from e1 the rook takes e1 away from your king once it stands on f1: the engine rates Rfe1 about two pawns below Rfc1, which leaves that square free.
 
-**36:09** After …Re8 Rfc1 …Re5 Kf1 …Rg5 e5 …Bg4 Qxf4 …Be2+: Nxe2 is the engine's own choice here, and you stay clearly better.
+*36:09 — not yet: #304 (no-why)*
 
 **36:40** (corrected) After …Re8 Rfc1 …Re5 Kf1 …Rg5 e5 …Bg4 Qxf4 …Be2+ Nxe2: …Qh1+ is the engine's own choice here, and you stay clearly better.
 
@@ -458,7 +452,7 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 **36:40** After …Re8 Rfc1 …Re5 Kf1 …Rg5 e5 …Bg4 Qxf4 …Be2+ Nxe2 …Qh1+ Ng1: If …Rxg1+ Ke2 …Rxc1 Rxc1, taking back with …Qxc1 drops their queen on c1 to Qxc1.
 
-**37:12** After …Re8 Rfc1 …Re5 Kf1 …Rg5 e5 …Bg4 Qxf4 …Be2+ Nxe2 …Qh1+ Ng1: …Rxg1+ is the engine's own choice here, and you stay clearly better.
+*37:12 — not yet: #311 (no-why)*
 
 **37:12** Rfc1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes.
 
@@ -480,21 +474,21 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 **38:46** They play Rf8: it puts the rook behind their f4 pawn — it guards it now, and owns the f-file when it opens.
 
-*39:17 — not yet: #330 (missing)*
+**39:17** You go Re6, which plants your rook on the e6 outpost, deep in their camp where no pawn of theirs can attack it.
 
-*39:17 — not yet: #331 (missing)*
+**39:17** You go Re6, which defends your queen and knight indirectly: neither is moved or given a new guard, but after …g4, Rg6+ is check, and whatever they answer, Rxg4 takes the pawn that made the threat.
 
 *39:17 — not yet: #332 (no-why)*
 
-**39:17** Their king on g8 has almost no pawn cover. Against a weak king, look for tactics first …
+**39:17** Their king on g8 has almost no pawn cover. Against a weak king, look for tactics first, and start with the captures: Qxf4, Qxh5, Nxf4 or Nxg5.
 
 **39:49** …g5 leaves their pawn on h6 with no pawn to guard it, on a file open to your rooks.
 
-*39:49 — not yet: #337 (no-why)*
+**39:49** On the engine's count you are winning, but in practice it is far from simple: only Qe6 keeps the win, and a 400 player misses Qe6 about 81% of the time. The natural Nxf4 gives up at least about five pawns.
 
-**39:49** Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …
+**39:49** Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. It is a pattern worth knowing: a check that drives the king into the mating net.
 
-*40:20 — not yet: #339 (no-why)*
+**40:20** They go Kf8, which gets their king out of the check from your rook on g6.
 
 **40:20** Your knight on h3 is pinned to your rook on h1 by the queen on h4: it cannot move without losing the rook, and the pawn on g4 hits it.
 
@@ -524,14 +518,4 @@ Only the sentences that carry his ideas, in his order. A sentence is said once.
 
 *41:55 — not yet: #356 (missing)*
 
-*42:26 — not yet: #361 (missing)*
-
-*42:26 — not yet: #362 (no-why)*
-
-*42:57 — not yet: #364 (no-why)*
-
-*42:57 — not yet: #365 (needs-correction)*
-
-*42:57 — not yet: #366 (missing)*
-
-*42:57 — not yet: #367 (no-why)*
+*42:26 — not yet: #361 (no-why)*
