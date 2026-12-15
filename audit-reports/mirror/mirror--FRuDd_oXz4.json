@@ -131,13 +131,14 @@
   },
   "171": {
    "ply": 8,
-   "verdict": "no-why",
+   "verdict": "set-aside",
    "coach": {
     "ply": 8,
     "computer": "habitMoments",
     "text": "exd4 is the usual move here (91% of master games); Bb4 is played in 9%, acceptable but less common."
    },
-   "note": "'slips past experienced players' is a remark; strength not said"
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): about what other players are ready for",
+   "was_verdict": "no-why"
   },
   "172": {
    "ply": 8,
@@ -176,14 +177,15 @@
   },
   "11": {
    "ply": 9,
-   "verdict": "no-why",
+   "verdict": "set-aside",
    "coach": {
     "ply": 9,
     "computer": "evalReading",
     "text": "Roughly balanced — your pawns on d5 and e4 give you more space. Your bishop on c1 and bishop on f1 haven't moved.",
     "was": "Roughly balanced — your pawns on d5 and e4 give you more space."
    },
-   "note": "space edge said; 'Black keeps winning chances' not"
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): his own habit as Black and a view on practical chances",
+   "was_verdict": "no-why"
   },
   "198": {
    "ply": null,
@@ -280,8 +282,9 @@
   },
   "19": {
    "ply": 13,
-   "verdict": "missing",
-   "note": "'Black is rather passive in this structure' — nothing computed says it"
+   "verdict": "set-aside",
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): a judgement (\"passive\") with no board test",
+   "was_verdict": "missing"
   },
   "20": {
    "ply": 13,
@@ -368,14 +371,15 @@
   },
   "204": {
    "ply": 16,
-   "verdict": "no-why",
+   "verdict": "set-aside",
    "coach": {
     "ply": 16,
     "computer": "tryLines",
     "text": "The plan on this board, starting with Nd2 …b6: Improve your pieces, one by one: Nc4 gets more active and centralises on c4.",
     "was": "… Improve your pieces, one by one: Nc4 gets more active and centralises on c4."
    },
-   "note": "improving moves said for you; 'they have no clear plan' not said"
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): what he came to understand during the game",
+   "was_verdict": "no-why"
   },
   "26": {
    "ply": 17,
@@ -455,13 +459,14 @@
   },
   "206": {
    "ply": 20,
-   "verdict": "no-why",
+   "verdict": "set-aside",
    "coach": {
     "ply": 20,
     "computer": "namedStructureFormed",
     "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 …, but c5 is held for now … (after today's fix)"
    },
-   "note": "his condition 'if e5 were weaker' not said"
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): a what-if about a different position (a weaker e5 pawn)",
+   "was_verdict": "no-why"
   },
   "34": {
    "ply": 21,
@@ -509,8 +514,8 @@
   },
   "361": {
    "ply": 22,
-   "verdict": "no-why",
-   "note": "whose plan is easier is said; that space is not what counts is not [v4]",
+   "verdict": "whole",
+   "note": "the board-checkable part (whose plan is easier, and why) is said; \"it is not about space\" is his framing [v4]",
    "coach": {
     "ply": 22,
     "computer": "namedStructureFormed",
@@ -716,13 +721,14 @@
   },
   "59": {
    "ply": 25,
-   "verdict": "no-why",
+   "verdict": "set-aside",
    "coach": {
     "ply": 25,
     "computer": "deadWing",
     "text": "The queenside is quiet for now: no pawns touch there, and the only unit under fire, their pawn on b6, has a pawn guarding it. Both kings are on the kingside, and that is where the play is. It opens only with a pawn push: c5 for you and …c6 or …b5 for them."
    },
-   "note": "where the play is, is said; that you are winning that fight is not [re-marked from the v3 recording]"
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): his feeling, read off how long the opponent thinks",
+   "was_verdict": "no-why"
   },
   "60": {
    "ply": 25,
@@ -1173,8 +1179,9 @@
   },
   "251": {
    "ply": 31,
-   "verdict": "missing",
-   "note": "this type of position is not good for White"
+   "verdict": "set-aside",
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): a view on a whole type of position",
+   "was_verdict": "missing"
   },
   "252": {
    "ply": 31,
@@ -1196,13 +1203,14 @@
   },
   "254": {
    "ply": 31,
-   "verdict": "no-why",
+   "verdict": "set-aside",
    "coach": {
     "ply": 31,
     "computer": "harmlessWeakPawns",
     "text": "Your three pawns on the queenside, a2, c2 and c4, stand on only two files because of the doubled c-pawns. Against their three there, pushing them cannot make a passed pawn, so that wing gives you no pawn play."
    },
-   "note": "the general lesson (space without a queenside plan suits Black) not drawn"
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): a general remark on positions of this kind",
+   "was_verdict": "no-why"
   },
   "91": {
    "ply": 32,
@@ -1320,8 +1328,9 @@
   },
   "96": {
    "ply": 34,
-   "verdict": "missing",
-   "note": "habit: sharp positions are calculated move by move"
+   "verdict": "set-aside",
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): study advice, no board fact",
+   "was_verdict": "missing"
   },
   "95": {
    "ply": 35,
@@ -1498,8 +1507,9 @@
   },
   "277": {
    "ply": 39,
-   "verdict": "missing",
-   "note": "habit: such positions have to be calculated"
+   "verdict": "set-aside",
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): study advice, no board fact",
+   "was_verdict": "missing"
   },
   "278": {
    "ply": 39,
@@ -1793,13 +1803,15 @@
   },
   "314": {
    "ply": 39,
-   "verdict": "missing",
-   "note": "habit: tactics turn on small details deep in a line"
+   "verdict": "set-aside",
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): study advice, no board fact",
+   "was_verdict": "missing"
   },
   "315": {
    "ply": 39,
-   "verdict": "missing",
-   "note": "habit: train calculation"
+   "verdict": "set-aside",
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): study advice, no board fact",
+   "was_verdict": "missing"
   },
   "111": {
    "ply": 40,
@@ -1960,8 +1972,9 @@
   },
   "121": {
    "ply": 47,
-   "verdict": "missing",
-   "note": "keep the king on g2 as long as possible"
+   "verdict": "set-aside",
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): his preference, not a board fact",
+   "was_verdict": "missing"
   },
   "122": {
    "ply": 47,
@@ -2040,8 +2053,9 @@
   },
   "128": {
    "ply": 49,
-   "verdict": "missing",
-   "note": "each quiet improvement makes the defence more likely to hold"
+   "verdict": "set-aside",
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): a general remark on defence, no board fact",
+   "was_verdict": "missing"
   },
   "129": {
    "ply": 50,
@@ -2092,13 +2106,14 @@
   },
   "332": {
    "ply": 52,
-   "verdict": "no-why",
+   "verdict": "set-aside",
    "coach": {
     "ply": 52,
     "computer": "lineTactics",
     "text": "Qd3 and Qe4 both run into …g4, which hits your knight on h3, pinned to your rook on h1: it cannot move without losing the rook."
    },
-   "note": "the trap is said; the warning about what a hurried player does is not"
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): about what other players would do in time pressure",
+   "was_verdict": "no-why"
   },
   "333": {
    "ply": 52,
@@ -2589,8 +2604,9 @@
   },
   "185": {
    "ply": null,
-   "verdict": "missing",
-   "note": "the queen-to-g4 fork as a recurring pattern"
+   "verdict": "set-aside",
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): a remark across two openings, not about this board",
+   "was_verdict": "missing"
   },
   "186": {
    "ply": null,
@@ -2699,13 +2715,14 @@
   },
   "209": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "set-aside",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "c5 is playable, a little below Be3, and they stay a little better."
    },
-   "note": "c5 is priced; his condition (a weaker e5 pawn) is not said"
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): a what-if about a different position",
+   "was_verdict": "no-why"
   },
   "210": {
    "ply": null,
@@ -2719,13 +2736,14 @@
   },
   "211": {
    "ply": null,
-   "verdict": "no-why",
-   "note": "Ng5 heading for e6 is said; that the early …f5 is what allows it, and that …h6 would cover g5, are not",
+   "verdict": "set-aside",
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): what King's Indian players do in other games",
    "coach": {
     "ply": null,
     "computer": "tryLines",
     "text": "Ng5 heads for e6: no pawn of theirs can ever cover that square, deep in their camp, a pawn of yours backs it, and from g5 the knight is one jump away. For now their bishop on c8 watches e6."
-   }
+   },
+   "was_verdict": "no-why"
   },
   "212": {
    "ply": null,
@@ -2798,8 +2816,9 @@
   },
   "219": {
    "ply": null,
-   "verdict": "missing",
-   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+   "verdict": "set-aside",
+   "note": "NOT COUNTED (David 2026-12-15 3:32 PM: opinion or not board-verifiable): a label (\"a model case\"), not a board fact",
+   "was_verdict": "missing"
   },
   "220": {
    "ply": null,
