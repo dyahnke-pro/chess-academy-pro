@@ -1116,13 +1116,14 @@
   },
   "250": {
    "ply": 31,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": 31,
-    "computer": "tryLines",
-    "text": "… starting with …Nh8 f3 …f5 exf5 …Bxf5 Nh3 …Bxh3 Kxh3 …Nf7 …"
+    "ply": null,
+    "computer": "situationLesson",
+    "text": "Their knight on h8 has a road to g5 through f7: no pawn can hit it there, and from g5 it presses on your pawn on f3, which no pawn guards. For now the bishop on e3 covers g5, so it is not there yet.",
+    "board": "line board after f5"
    },
-   "note": "the knight reaches f7 in the line; its road on to g5 against f3 is not said"
+   "note": "[v3 line boards]"
   },
   "251": {
    "ply": 31,
@@ -1200,21 +1201,27 @@
   },
   "259": {
    "ply": 32,
-   "verdict": "no-why",
-   "note": "the perpetual is said; why the king cannot run (it gets mated) is not [judged from the line-board walk]",
+   "verdict": "whole",
+   "note": "the mate that stops the king running is named, on the next board of the same line [v3 line boards]",
    "rejudge": "v2",
    "coach": {
     "ply": null,
     "computer": "perpetualCheck",
-    "text": "If Bc1 …Qg5+ Kh1 …Bg4 f3, their queen checks from h4, h3 and g3 and your king on h1 cannot get away: a perpetual.",
-    "board": "line board after Bxc5"
+    "text": "After …Qh4+ Kg2, their queen keeps checking from g5 and h4, and the engine's line ends in a draw by repeated checks. The king cannot run: Kf3 is met by …Qg4#. Blocking fails too: Qg4 puts a piece on g4, which is attacked twice.",
+    "board": "line board after Kh2"
    }
   },
   "260": {
    "ply": 32,
-   "verdict": "missing",
-   "note": "blocking on h3 with the knight fails: the square is hit twice",
-   "rejudge": "v2"
+   "verdict": "whole",
+   "note": "[v3 line boards]",
+   "rejudge": "v2",
+   "coach": {
+    "ply": null,
+    "computer": "perpetualCheck",
+    "text": "If Kh1, their queen goes back and forth checking from h4 and g5, and the engine scores the line as a draw: a perpetual check. The king cannot run: Kf3 is met by …Qg4#. Blocking fails too: Nh3 puts a piece on h3, which is attacked twice and Qg4 puts a piece on g4, which is attacked twice.",
+    "board": "line board after Kh2"
+   }
   },
   "92": {
    "ply": 33,
@@ -1479,10 +1486,11 @@
    "verdict": "no-why",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "After …Re8 Rfb1: their plan in the best line: …Re5 heads for g5, …Rg5 brings more force toward your king, then …Qh2 brings more force toward your king."
+    "computer": "planIdeas",
+    "text": "A good plan for them: …Re5 heads for g5, …Rg5 brings more force toward your king, then after e5, …Rxe5 takes your pawn on e5 and puts a rook on the open e-file.",
+    "board": "line board after Re8"
    },
-   "note": "rook to g5 then the queen in: said; 'so you have to run with the king' not"
+   "note": "the rook lift to g5 is said; that it ends in mate, so your king has to run, is not [v3 line boards]"
   },
   "283": {
    "ply": 39,
