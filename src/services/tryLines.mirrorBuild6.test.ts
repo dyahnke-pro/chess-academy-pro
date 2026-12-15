@@ -134,3 +134,20 @@ describe('the king takes, and the home knight guards the square too (#81)', () =
     expect(said(fen, FAN).some((x) => /and so does your knight/.test(x))).toBe(false);
   });
 });
+
+describe('the reserve capture is priced by the capture itself, not by the square', () => {
+  // …f4 gxf4 …g6: the f-pawn can take the knight on e5 for two points; the queen taking it loses the queen.
+  const FEN = 'r1b2rk1/p1p1q1pp/1p1p4/3Pnp1Q/2P1P3/3BB1PP/P1P2P1K/R4R2 b - - 0 15';
+  it('Qxe5 is never said to win anything', () => {
+    const t = said(FEN, [{ moves: ['f5e4', 'd3e2', 'f8f5', 'h5h4', 'e5f3', 'e2f3', 'e7h4', 'g3h4', 'f5f3', 'f1h1', 'f3h3', 'h2g2', 'h3f3'], cp: -179 }, { moves: ['f5f4', 'g3f4', 'g7g6', 'f1g1', 'g8h8', 'h5h6', 'e5f3', 'h2h1', 'h8g8', 'f4f5', 'f3g1', 'a1g1', 'e7g7', 'h6h4', 'g8f7'], cp: 364 }]);
+    expect(t.some((x) => /Qxe5 is there as well/.test(x))).toBe(false);
+  });
+});
+
+describe('only a rook stepping aside is read as making room for the king', () => {
+  it('…Qc7 Bf4 …Qd8: not said of a queen', () => {
+    const fen = 'rnbqk2r/p3p1bp/2p2np1/1p1p4/3P4/2N1BP2/PPPQ2PP/1K1R1BNR b kq - 1 10';
+    const t = said(fen, [{ moves: ['e8g8', 'e3h6'], cp: 30 }, { moves: ['d8c7', 'e3f4', 'c7d8', 'f4h6'], cp: 90 }]);
+    expect(t.some((x) => /never uses it/.test(x))).toBe(false);
+  });
+});

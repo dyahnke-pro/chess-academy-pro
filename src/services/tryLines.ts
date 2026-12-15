@@ -1510,7 +1510,9 @@ function kingGuardsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 /** A step aside that frees a square for the king, taken straight back in the engine's line. */
 function flightUnusedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const t = w.moves[0]; const r = w.moves[1]; const back = w.moves[2];
-  if (!r || !back || t.piece === 'k' || t.piece === 'p' || t.captured || /[+#]/.test(t.san)) return null;
+  // A ROOK only: a queen, bishop or knight leaving its square beside the king is development, and "frees the
+  // square for the king" would name a motive the move never had (…Qc7 and …Qd8, read in the firing scan).
+  if (!r || !back || t.piece !== 'r' || t.captured || /[+#]/.test(t.san)) return null;
   if (back.piece !== t.piece || back.from !== t.to || back.to !== t.from || back.captured) return null;
   const king = kingOf(w.boards[0], t.color);
   if (!king || !nextTo(king, t.from) || w.boards[0].isCheck()) return null;
@@ -1528,12 +1530,18 @@ function alsoHangsRead(w: LineWalk, wins: { claim: TryClaim; at: number }, mover
   if (!reply || reply.captured || !first || !b || !later || b.turn() !== g || b.inCheck()) return null;
   // The gainer must be clearly better by the engine too: the count alone proves nothing in a sharp position.
   if ((g === w.moves[0].color ? moverCp : -moverCp) < 150) return null;
-  const fen = b.fen();
-  const cap = b.moves({ verbose: true }).filter((x) => x.captured && x.to !== wins.claim.unit.square).map((x) => ({ x, gain: legalSeeGainFor(fen, x.to as Square, g) })).filter((c) => c.gain >= 2).sort((p, q2) => q2.gain - p.gain)[0];
+  // What THIS capture gains, not the best capture on its square: the unit taken less what the other side then wins
+  // back there by the exchange count (the square's count starts with the cheapest attacker — "Qxe5 wins two pawns'
+  // worth" was the f-pawn's capture, and the queen's lost the queen: found reading the firing scan).
+  const gainOf = (board: Chess, x: Move): number => {
+    const c = new Chess(board.fen());
+    c.move({ from: x.from, to: x.to, promotion: x.promotion });
+    return V[x.captured as PieceSymbol] - Math.max(0, legalSeeGainFor(c.fen(), x.to as Square, other(g)));
+  };
+  const cap = b.moves({ verbose: true }).filter((x) => x.captured && x.to !== wins.claim.unit.square).map((x) => ({ x, gain: gainOf(b, x) })).filter((c) => c.gain >= 2).sort((p, q2) => q2.gain - p.gain)[0];
   if (!cap || (first.from === cap.x.from && first.to === cap.x.to)) return null;
   // Still there two moves later in the line (the same capture, the same unit, a gain of two or more).
-  const lf = later.fen();
-  const still = later.turn() === g && later.moves({ verbose: true }).some((x) => x.from === cap.x.from && x.to === cap.x.to && x.captured === cap.x.captured && legalSeeGainFor(lf, x.to as Square, g) >= 2);
+  const still = later.turn() === g && later.moves({ verbose: true }).some((x) => x.from === cap.x.from && x.to === cap.x.to && x.captured === cap.x.captured && gainOf(later, x) >= 2);
   if (!still) return null;
   return { claim: { kind: 'also-hangs', gainer: g, capture: dotted(cap.x.san, g), unit: { piece: cap.x.captured as PieceSymbol, square: cap.x.to as Square, color: other(g) }, gain: cap.gain, first: dotted(first.san, g) }, at: at + 1 };
 }
