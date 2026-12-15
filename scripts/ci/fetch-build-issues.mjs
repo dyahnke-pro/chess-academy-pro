@@ -59,4 +59,30 @@ for (const a of actions.j?.data ?? []) {
     console.log(`   • [${it.issueType}] ${it.category ?? ''} ${it.message ?? ''}`.slice(0, 600));
   }
   if ((issues.j?.data ?? []).length === 0) console.log('   (no structured issues — likely a script/log failure; check artifacts)');
+  // THE LOG ITSELF (2026-12-15: build 218 failed in ci_post_clone.sh with no
+  // issue text). A failed action's log bundle is downloaded and the tail of
+  // every post-clone / build log is printed, so the failing step is named.
+  if (at.completionStatus === 'FAILED') await printLogTails(a.id);
+}
+
+async function printLogTails(actionId) {
+  const arts = await api(`/v1/ciBuildActions/${actionId}/artifacts?fields[ciArtifacts]=fileType,fileName,downloadUrl`);
+  for (const art of arts.j?.data ?? []) {
+    const { fileType, fileName, downloadUrl } = art.attributes ?? {};
+    console.log(`   artifact: ${fileType} ${fileName}`);
+    if (fileType !== 'LOG_BUNDLE' || !downloadUrl) continue;
+    const { execFileSync } = await import('node:child_process');
+    const { writeFileSync, mkdtempSync, readdirSync, readFileSync, statSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const dir = mkdtempSync('/tmp/xclog-');
+    const zip = join(dir, 'log.zip');
+    writeFileSync(zip, Buffer.from(await (await fetch(downloadUrl)).arrayBuffer()));
+    execFileSync('unzip', ['-qo', zip, '-d', dir]);
+    const walk = (d) => readdirSync(d).flatMap((n) => { const f = join(d, n); return statSync(f).isDirectory() ? walk(f) : [f]; });
+    for (const f of walk(dir).filter((x) => /post_clone|ci_post|\.log$|\.txt$/i.test(x) && !x.endsWith('.zip'))) {
+      const lines = readFileSync(f, 'utf8').split('\n');
+      console.log(`\n   ── ${f.slice(dir.length + 1)} (last 80 of ${lines.length} lines)`);
+      for (const l of lines.slice(-80)) console.log(`   | ${l}`.slice(0, 400));
+    }
+  }
 }
