@@ -156,3 +156,19 @@ describe('a guard that is tied down, and the attacker with it (#64/#65)', () => 
     expect(t.some((x) => /tied to g1/.test(x))).toBe(false);
   });
 });
+
+describe('a plain trade is not "enough for it" (#15 board)', () => {
+  const FEN = 'r1bqk2r/ppppnppp/5n2/3Pp3/1b2P3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 2 6';
+  const t = said(FEN, [
+    { moves: ['c7c6', 'e1g1', 'e7g6', 'd5c6', 'b7c6', 'c3e2', 'b4e7', 'h2h3'], cp: 0 },
+    { moves: ['d7d6', 'e1g1', 'b4c3', 'b2c3', 'e7g6', 'f3d2', 'a7a5', 'd2c4'], cp: 0 },
+    { moves: ['b4c3', 'b2c3', 'd7d6', 'e1g1', 'e8g8', 'f3d2', 'f6d7', 'd2b3'], cp: 5 },
+  ]);
+  it('…Bxc3+ bxc3 is said as a win back with no compensation tail', () => {
+    expect(t).toContain('If …Bxc3+ bxc3, you win back their bishop on c3.');
+    expect(t.some((x) => /win back.*enough for it/.test(x))).toBe(false);
+  });
+  it('and the recapturing pawn\'s road to c4 is said (#15)', () => {
+    expect(t).toContain('After …Bxc3+ bxc3, your pawns are doubled, but you get the bishop pair. The pawn that took back can go on to c4, where it backs your pawn on d5.');
+  });
+});

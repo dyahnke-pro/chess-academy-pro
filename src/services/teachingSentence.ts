@@ -4033,6 +4033,9 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const verdict = c.gainer === t.mover && t.costCp >= 60 ? ` Even so, the engine prefers ${t.bestName}.`
         // "Enough for it" only when the mover is not left clearly worse (mirror -FRuDd_oXz4 #183: …Bc7 loses the
         // knight and the mover stays clearly worse — it is the best there is, not compensation).
+        // (A win BACK is a recapture: the mover gave nothing up, so there is nothing to have got enough for — #15's
+        // board: "…Bxc3+ bxc3, you win back their bishop … they get enough for it" was a plain trade.)
+        : c.back && c.gainer !== t.mover ? ''
         : c.gainer !== t.mover && t.costCp < 60 && c.moverCp !== undefined && c.moverCp <= -80 ? ` ${t.name} is still ${t.bestName ? 'about ' : ''}the best ${tryWho(t.mover, student)} have: the engine rates no other move ${t.bestName ? 'clearly ' : ''}better.`
         : c.gainer !== t.mover && t.costCp < 60 ? ` The engine still rates ${t.name} fine: ${tryWho(t.mover, student)} get enough for it.` : '';
       // (The engine's own move too: a best move that gives material back has
