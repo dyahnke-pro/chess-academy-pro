@@ -107,7 +107,7 @@ export type WhyNotReason =
   | { kind: 'hands-square'; reply: string; piece: string; from: string; square: string; landing: ActiveLanding }
   /** A pawn move leaves another pawn of the mover's with no pawn to guard it
    *  (`open`: on a file with no pawn of theirs, open to their rooks). */
-  | { kind: 'pawn-loose'; square: string; open: boolean; hitBy?: string; /** instead of a pawn: a knight or bishop that loses its pawn guard with a line piece of theirs lined up on it through pawns only (`squareReads.guardLost` xray) */ piece?: { piece: string; by: { piece: string; square: string }; through: string[]; loose: boolean } }
+  | { kind: 'pawn-loose'; square: string; open: boolean; hitBy?: string; /** instead of a pawn: a knight or bishop that loses its pawn guard with a line piece of theirs lined up on it through pawns only (`squareReads.guardLost` xray) */ piece?: { piece: string; by: { piece: string; square: string }; through: string[]; loose: boolean; /** how the line opens, proven on the board (`lineOpens`) */ opens?: LineOpens } }
   /** A check met by a block that develops a piece off its home square. */
   | { kind: 'block-develops'; reply: string; piece: string }
   /** A check the king simply steps out of (not a discovery). */
@@ -1200,6 +1200,72 @@ export function handsSquareReason(fen: string, m: Move): WhyNotReason | null {
   return null;
 }
 
+/** HOW THE LINE ONTO THE PIECE OPENS, move by move on the board (chess.js
+ *  only): their pawn in the way takes off the file and is retaken by a pawn;
+ *  then a pawn of theirs steps up beside the mover's pawn in the way, and if
+ *  that pawn takes it, the line piece takes the piece. `back` is a pawn of the
+ *  mover's that then takes a piece of theirs, so the line comes to a trade. */
+export interface LineOpens {
+  /** their moves and the mover's answers that clear the way, as said */
+  moves: string[];
+  /** the mover's pawn capture that opens the line */
+  take: string;
+  /** the line piece's capture of the piece */
+  wins: string;
+  /** the mover's pawn capture of a piece of theirs straight after, if any */
+  back: { san: string; piece: string; square: string } | null;
+}
+export function lineOpens(fenAfter: string, target: Square, by: Square, through: readonly string[]): LineOpens | null {
+  const b = boardOf(fenAfter);
+  if (!b) return null;
+  const them = b.turn();
+  const mover = other(them);
+  const pawns = through.map((sq) => ({ sq: sq as Square, on: b.get(sq as Square) }));
+  if (pawns.some((x) => !x.on || x.on.type !== 'p')) return null;
+  const theirs = pawns.filter((x) => x.on!.color === them);
+  const own = pawns.filter((x) => x.on!.color === mover);
+  if (theirs.length > 1 || own.length !== 1) return null;
+  const said: string[] = [];
+  if (theirs.length === 1) {
+    // Their pawn leaves the file by taking; a pawn of the mover's takes back.
+    const off = b.moves({ square: theirs[0].sq, verbose: true }).find((x) => !!x.captured && x.to[0] !== x.from[0]);
+    if (!off) return null;
+    const m1 = play(b, uciOf(off));
+    if (!m1) return null;
+    const re = b.moves({ verbose: true }).find((x) => x.piece === 'p' && x.to === m1.to && !!x.captured && x.from !== own[0].sq);
+    if (!re) return null;
+    const m2 = play(b, uciOf(re));
+    if (!m2) return null;
+    said.push(dotted(m1.san, them), dotted(m2.san, mover));
+  }
+  // Their pawn steps up where the mover's pawn in the way can take it.
+  for (const lever of b.moves({ verbose: true }).filter((x) => x.piece === 'p' && !x.captured && !x.promotion)) {
+    const c = boardOf(b.fen());
+    if (!c) continue;
+    const l = play(c, uciOf(lever));
+    if (!l) continue;
+    const take = c.moves({ square: own[0].sq, verbose: true }).find((x) => x.to === l.to && !!x.captured);
+    if (!take) continue;
+    const t = play(c, uciOf(take));
+    if (!t) continue;
+    const win = c.moves({ square: by, verbose: true }).find((x) => x.to === target && !!x.captured);
+    if (!win) continue;
+    const w = play(c, uciOf(win));
+    if (!w) continue;
+    // The piece really hangs: nothing of the mover's takes back on its square.
+    const answers = c.moves({ verbose: true });
+    if (answers.some((x) => x.to === target && !!x.captured)) continue;
+    const backMove = answers.find((x) => x.piece === 'p' && !!x.captured && x.captured !== 'p');
+    return {
+      moves: [...said, dotted(l.san, them)],
+      take: dotted(t.san, mover),
+      wins: dotted(w.san, them),
+      back: backMove ? { san: dotted(backMove.san, mover), piece: name(backMove.captured ?? 'p'), square: backMove.to } : null,
+    };
+  }
+  return null;
+}
+
 /** THE PAWN LEFT WITHOUT A PAWN GUARD (his "…b6 weakens c6"): a quiet pawn
  *  move that took away the only pawn guarding another pawn of the mover's. */
 export function pawnLooseReason(fen: string, m: Move, line: readonly string[] = []): WhyNotReason | null {
@@ -1214,7 +1280,8 @@ export function pawnLooseReason(fen: string, m: Move, line: readonly string[] = 
   {
     const gl = guardLost(fen, m.san);
     if (gl && gl.piece !== 'p' && gl.xray) {
-      return { kind: 'pawn-loose', square: gl.left, open: false, piece: { piece: name(gl.piece), by: { piece: name(gl.xray.piece), square: gl.xray.from }, through: [...gl.xray.through], loose: gl.xray.loose } };
+      const opens = gl.xray.loose ? lineOpens(after.fen(), gl.left as Square, gl.xray.from as Square, gl.xray.through) : null;
+      return { kind: 'pawn-loose', square: gl.left, open: false, piece: { piece: name(gl.piece), by: { piece: name(gl.xray.piece), square: gl.xray.from }, through: [...gl.xray.through], loose: gl.xray.loose, ...(opens ? { opens } : {}) } };
     }
   }
   const pawnGuards = (b: Chess, sq: Square): number => b.attackers(sq, m.color).filter((s2) => b.get(s2)?.type === 'p').length;

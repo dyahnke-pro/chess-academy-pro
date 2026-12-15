@@ -3654,6 +3654,13 @@ export function renderWhyNot(d: WhyNotData): string {
       if (r.piece) {
         const pawns = r.piece.through.length === 1 ? `the pawn on ${r.piece.through[0]}` : `the pawns on ${andList([...r.piece.through])}`;
         first = `${d.name} takes the pawn guard away from ${own} ${r.piece.piece} on ${r.square}, and ${opp} ${r.piece.by.piece} on ${r.piece.by.square} is lined up on it with only ${pawns} between${r.piece.loose ? `: once that line opens the ${r.piece.piece} hangs, so it needs a guard first` : ''}`;
+        // How it opens, move by move (`whyNotMove.lineOpens`): the proof of
+        // the claim, and what the mover gets back when the line is a trade.
+        if (r.piece.loose && r.piece.opens) {
+          const o = r.piece.opens;
+          const run = o.moves.length > 1 ? `${o.moves.slice(0, -1).join(' ')} and then ${o.moves[o.moves.length - 1]}` : o.moves[0];
+          first += `. The line opens with ${run}: if ${d.mine ? 'you take' : 'they take'} with ${o.take}, ${o.wins} takes the ${r.piece.piece}${o.back ? `, and ${o.back.san} takes ${opp} ${o.back.piece} on ${o.back.square} in return, so it comes to a trade of pieces` : ''}`;
+        }
         break;
       }
       first = `${d.name} leaves ${own} pawn on ${r.square} with no pawn to guard it${r.open ? `, on a file open to ${opp} rooks` : r.hitBy ? `, and after ${r.hitBy} it is under fire` : ''}`;
