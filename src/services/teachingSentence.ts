@@ -6864,8 +6864,11 @@ export function rookJoinsWhy(from: string, to: string, you: boolean): string {
  *  the trade helps the count and still costs something. */
 export function renderTradeAheadRookJoins(subject: string, you: boolean, why: string): string {
   return rotateStem([
-    `${subject} trades pieces while ${you ? "you're" : "they're"} ahead, which helps, but ${why}, so the attack is not over.`,
-    `${subject} trades pieces while ${you ? "you're" : "they're"} ahead. The catch: ${why}.`,
+    // THE VERDICT COMES WITH THE CATCH (David 2026-12-15: "So was the trade
+    // good or bad?"): this branch is reached only when the engine finds the
+    // trade sound, so the sentence says so before it names the cost.
+    `${subject} trades pieces while ${you ? "you're" : "they're"} ahead, and it is a sound trade: every piece that comes off leaves ${you ? 'them' : 'you'} less to attack with. The catch: ${why}, so the attack is not over.`,
+    `${subject} trades pieces while ${you ? "you're" : "they're"} ahead, and it is right to: every piece that comes off leaves ${you ? 'them' : 'you'} less to attack with. The catch: ${why}.`,
   ], stemKeyOf(`${subject}|${why}`));
 }
 
