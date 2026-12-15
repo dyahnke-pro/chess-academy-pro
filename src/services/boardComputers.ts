@@ -155,7 +155,7 @@ import { deflectionOn } from './deflection';
 import { frozenTarget } from './frozenTarget';
 import { pictureLedger, pictureCounterplay, pictureTarget, ledgerKey, ledgerText, ledgerSquares, counterplayText, targetText, moveAnswersTarget, planTargetText, moveWorksOnPlan } from './pictureLedger';
 import { centreDuo } from './centreDuo';
-import { noSafeChecks, checksRunOut } from './noSafeChecks';
+import { noSafeChecks, checksRunOut, noWayIn } from './noSafeChecks';
 import { promotionWithCheck } from './promotionWithCheck';
 import { kingRace } from './kingRace';
 import { fortress, fortressLine, fortressSquares } from './fortress';
@@ -9243,7 +9243,14 @@ export const BOARD_COMPUTERS = {
       if (!n) {
         // The other answer to "can they keep checking?": the safe checks end in a guarded block.
         const out = checksRunOut(fen, student);
-        if (!out) return null;
+        if (!out) {
+          // …or their checks all lose the checker: who covers which square.
+          const shut = noWayIn(fen, student);
+          if (!shut) return null;
+          const sk = `no-way-in:${shut.attacker}`;
+          return fact({ key: sk, claims: [sk], text: shut.text, proof: NO_PROOF.description, squares: [...shut.squares], stakes: null,
+            seat: shut.attacker === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+        }
         const k = `checks-run-out:${out.side}`;
         return fact({ key: k, claims: [k], text: out.text, proof: NO_PROOF.description, squares: [...out.squares], stakes: null,
           seat: out.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
