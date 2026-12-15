@@ -2,6 +2,31 @@
 
 > **THE FULL PLAN: `docs/danya-build/PLAN.md`** (gold boards for the first 40 → his idea types → computers + decider one game at a time → the rest of ~400). Live board checklist: `docs/danya-build/GOLD-CHECKLIST.md`.
 
+## 🔒🔒 THE PLAN — READ THIS FIRST (David, locked 2026-12-15: "Your plan is the plan that started this entire project.")
+
+This is the plan. Every older "plan", "next" and "to do" section below is history; where one disagrees with this, this wins.
+
+**The goal.** A coach that teaches like him. On one of his games it says, move for move and idea for idea, what he says, in our own words, with his whole reason. Never his sentences.
+
+**The method: mirror one video at a time.**
+1. **Map it, 100%.** Every idea he states is tied to the exact board it is about (the game board, or the line he is looking at), checked against the video and replayed by code. A game that is not 100% mapped is not mirrored.
+2. **Go move by move.** For each move, take his ideas on that move. For each idea, find the sentence our computers produce on that same board that carries the whole idea WITH the why.
+3. **Mark each idea** whole / fact without the why / missing / set aside (his history, remarks about people, the clock).
+4. **Fix at the source** every idea that is not whole: the computer that should say it, by root cause, never a special case for one board. A sentence that is false or junk is fixed the same way.
+5. **Only his ideas speak.** On a mirrored video every other sentence is silent. All old talking rules are off; the computers still run, because they compute what he would say.
+6. **Nothing counts as done until the video mirrors.** The coordinator reads and judges every line, then sends David the sheet when it is as good as it can get.
+
+**The road.**
+1. Mirror the locked video, **-FRuDd_oXz4**. Nothing else counts until it is done.
+2. Mirror the rest of the 37 training videos the same way. That is the baseline.
+3. Rebuild the talking rules from the mirrors (what he says, when, in what order, which lines he explores), then train on the rest of his videos (about 320 tagged).
+4. Test on the held-out videos (KNwKz9Ssi8c, Y-a6cV08zDM, lLkqjBOGgek), which are never built or fitted on.
+5. The human lines (remarks that make the coach sound like a person) are a pool, 1–2 a game; timing need not match his.
+
+**Where the work lives (branch danya-build-r1, folder audit-reports/mirror/):** `map-<video>.json` (the map), `walk-<video>.jsonl` (every sentence the coach computes on every move, from the real Review walk), `mirror-<video>.json` (the verdict per idea, with the sentence that carries it).
+
+**Saving usage (David 2026-12-15: "If we have any cached data that we can use, let's use it").** The recorded walk is the cache: judge from it, and after a fix re-record only the moves the fix touches (`walk-dump.ts <video> <out> <plies>`), never the whole game. Engine reads are made once and stored in the bench folder. A long job is run inside a working turn; a job left running when the turn ends is killed.
+
 ## 🔴 THE PROGRESS DASHBOARD — every session updates it (David 2026-12-08)
 Page: https://claude.ai/artifact/Uis9YjmYux8EFLKnqZiyDe (slug `e07f248e-a739-456f-ab0a-4714a3ec1465`).
 David reads this, not the chat. Update it the moment a section finishes:
