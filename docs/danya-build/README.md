@@ -1,6 +1,6 @@
 # THE DANYA VOICE BUILD — rules and state (read this first after any context reset)
 
-> **THE FULL PLAN: `docs/danya-build/PLAN.md`** (gold boards for the first 40 → his idea types → computers + decider one game at a time → the rest of ~400). Live board checklist: `docs/danya-build/GOLD-CHECKLIST.md`.
+> **The plan is the section right below ("THE PLAN — READ THIS FIRST"). `docs/danya-build/PLAN.md` is the older outline and is history where it differs.**
 
 ## 🔒🔒 THE PLAN — READ THIS FIRST (David, locked 2026-12-15: "Your plan is the plan that started this entire project.")
 
