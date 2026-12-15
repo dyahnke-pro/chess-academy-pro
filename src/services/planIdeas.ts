@@ -832,7 +832,7 @@ function developNext(fen: string, side: Color, lines: readonly EngineLine[]): Pl
       return { kind: 'develop-next', side, moves: out, ...(blocked ? { blocked } : {}) };
     }
   }
-  return rawFiring() ? developHome(fen, side) : null;
+  return rawFiring() ? developHome(fen, side, lines) : null;
 }
 
 /** A FIANCHETTO INTO ITS OWN PAWN (8O4#30, "Bb2 is a little more
@@ -854,22 +854,33 @@ function fianchettoBlocker(board: string | undefined, m: { piece: string; to: st
   return undefined;
 }
 
-/** RAW FIRING (`firingSwitch`): the develop plan without the engine-line
- *  requirement — every legal move of a minor still on its home square that
- *  lands where no enemy pawn hits it. */
-function developHome(fen: string, side: Color): PlanIdea | null {
+/** RAW FIRING (`firingSwitch`): the develop plan when the best line's first
+ *  move is not a developing one. ONE square a piece: the square an engine
+ *  line sends that home minor to, where no enemy pawn hits it. A piece no
+ *  line develops is not named — listing every square a bishop could reach
+ *  ("Be2 first, then Bd3, Bc4 and Bb5") is no plan (mirror of -FRuDd_oXz4,
+ *  2026-12-15), and with no lines there is nothing to say. */
+function developHome(fen: string, side: Color, lines: readonly EngineLine[]): PlanIdea | null {
   const c = load(fen);
-  if (!c || !minorsHome(c, side)) return null;
+  if (!c || !minorsHome(c, side) || lines.length === 0) return null;
   const backRank = side === 'w' ? '1' : '8';
   const them = other(side);
-  const out: string[] = [];
-  for (const m of movesOf(fen, side)) {
-    if ((m.piece !== 'n' && m.piece !== 'b') || m.from[1] !== backRank || m.captured) continue;
-    const t = load(withMover(fen, side) ?? '');
-    if (!t) continue;
-    try { t.move({ from: m.from, to: m.to }); } catch { continue; }
-    if (t.attackers(m.to as Square, them).some((x) => t.get(x)?.type === 'p')) continue;
-    out.push(m.san);
+  const start = c.turn() === side ? 0 : 1;
+  const out: string[] = []; const seen = new Set<string>();
+  for (const l of sortedLines(lines, c.turn())) {
+    const { moves } = playLine(fen, l.moves, 6 + start);
+    for (let i = start; i < moves.length; i += 2) {
+      const m = moves[i];
+      if ((m.piece !== 'n' && m.piece !== 'b') || m.from[1] !== backRank || m.captured || seen.has(m.from)) continue;
+      const here = c.get(m.from as Square);
+      if (!here || here.type !== m.piece || here.color !== side) continue;
+      const t = load(withMover(fen, side) ?? '');
+      if (!t) continue;
+      try { t.move({ from: m.from, to: m.to }); } catch { continue; }
+      if (t.attackers(m.to as Square, them).some((x) => t.get(x)?.type === 'p')) continue;
+      if (!legalAfterOwn(fen, side, out, m.san)) continue;
+      seen.add(m.from); out.push(m.san);
+    }
   }
   return out.length ? { kind: 'develop-next', side, moves: out } : null;
 }
@@ -2143,8 +2154,6 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
       push(guard(() => fianchettoTrade(input.fen, side, input.lines), null));
       push(developNext(input.fen, side, input.lines));
       push(swing(input.fen, side, input.lines));
-    } else if (rawFiring()) {
-      push(developHome(input.fen, side));
     }
   }
   if (input.lines.length) {
