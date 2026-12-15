@@ -212,6 +212,10 @@ export type TryClaim =
    *  `defenders` times (fewer); the engine's line for the try takes one of the two (`taken`) and ends with that
    *  material in hand. `back`: the mover stood that much behind on the board, so it is won back. */
   | { kind: 'pin-loose'; pinned: TryUnit; behind: TryUnit; attackers: number; defenders: number; taken: TryUnit; back: boolean }
+  /** THE PAWN LEAVES ITS HIT (mirror -FRuDd_oXz4 #181): a pawn push (a real mistake by the engine) steps the pawn
+   *  off the square from which it hit `target`, a piece of theirs; the engine's best line (`bestName` first)
+   *  takes that piece with that very pawn (`take`), and after the push nothing cheaper than the piece hits it. */
+  | { kind: 'drops-hit'; target: TryUnit; from: Square; take: string }
   /** THE COUNT: at the line's quiet end, the unit on the square the line's capture run ended on is attacked
    *  and defended the same number of times (two or more): taking it does not win it (Nd2 #63/#64). */
   | { kind: 'count'; unit: TryUnit; attackers: number; defenders: number; take: string | null };
@@ -1462,6 +1466,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'clears-flight': return [c.square, ...c.danger.map((d) => d.square)];
     case 'check-blocked': return [c.checker.square, c.target.square];
     case 'takes-all-lose': return [c.checker.square, c.lost.square];
+    case 'drops-hit': return [c.target.square, c.from];
     case 'forced-give': return [c.forker.square, c.forked[0].square, c.forked[1].square];
     case 'pin-loose': return [c.pinned.square, c.behind.square];
     case 'back-piece': return [c.back.square, c.front.square];
@@ -1784,6 +1789,10 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     }
     const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
+    if (!isBest && cost >= 100 && m.piece === 'p' && !m.captured) {
+      const dh = dropsHitRead(args.fen, m, best);
+      if (dh) push(m, dh, null, 0, read);
+    }
     const named = openingAtPosition(w.boards[1].fen());
     if (named && named.name !== rootOpening) push(m, { kind: 'opening', name: named.name }, null, 0, read);
     // The engine's word, said with the try's own facts; a try with none of
@@ -1897,6 +1906,26 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (read) push(o.capture, o.claim, null, 0, read);
   }
   return out;
+}
+
+/** `drops-hit`: see the claim. */
+function dropsHitRead(fen: string, m: Move, best: WeighRead): TryClaim | null {
+  const b = boardOf(fen); const after = boardOf(fen);
+  if (!b || !after || !play(after, uciOf(m))) return null;
+  const now = hitsFrom(after, m.to).map((u) => u.square);
+  const bw = walk(fen, best.moves, 6);
+  if (!bw) return null;
+  for (const t of hitsFrom(b, m.from)) {
+    if (t.piece === 'p' || t.piece === 'k' || now.includes(t.square)) continue;
+    // nothing of the mover's worth less than the piece still hits it after the push
+    if (after.attackers(t.square, m.color).some((s) => V[after.get(s)!.type] < V[t.piece])) continue;
+    const take = bw.moves.find((x, i) => i >= 2 && x.color === m.color && x.piece === 'p' && x.from === m.from && x.to === t.square && x.captured === t.piece);
+    if (!take) continue;
+    // the piece stood there the whole time (the same piece the pawn hit on the board)
+    if (bw.moves.slice(0, bw.moves.indexOf(take)).some((x) => x.from === t.square || x.to === t.square)) continue;
+    return { kind: 'drops-hit', target: t, from: m.from, take: dotted(take.san, take.color) };
+  }
+  return null;
 }
 
 /** `forced-give`: see the claim. Said only when EVERY legal move has a read (the app's weighing read). */

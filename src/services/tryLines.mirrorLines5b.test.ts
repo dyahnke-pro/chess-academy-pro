@@ -71,3 +71,17 @@ describe('the same step aside on the wrong square (#286/#302/#312)', () => {
     expect(said(FEN, [BE2, { ...RFC1, moves: ['a1c1', 'e8e5'] }, RFE1]).some((x) => /takes e1 away/.test(x))).toBe(false);
   });
 });
+
+describe('a pawn push that leaves its hit on a piece (#181)', () => {
+  const FEN = 'rnb1kr2/pp1pqpQp/4p2B/b3P3/3N4/P1n5/1PP2PPP/R3KB1R w KQq - 3 11';
+  const NB3: L = { moves: ['d4b3', 'a5c7', 'b2c3', 'b8c6', 'f2f4', 'd7d6', 'e1c1', 'd6e5', 'c1b2'], cp: 280 };
+  const BD2: L = { moves: ['h6d2', 'b8c6', 'b2c3', 'c6d4', 'c3d4', 'a5d2', 'e1d2', 'e7h4', 'd2c3'], cp: 142 };
+  const B4: L = { moves: ['b2b4', 'a5b6', 'd4b5', 'c3b5', 'f1b5', 'f7f6', 'g7g3', 'b8c6', 'b5c6'], cp: -110 };
+  it('b4 is wrong because the pawn must stay on b2 to take the knight', () => {
+    expect(said(FEN, [NB3, BD2, B4])).toContain('b4 takes your pawn off b2, the square it hits their knight on c3 from: the pawn has to stay there to take the knight. The engine\'s line is Nb3 first, and then bxc3.');
+  });
+  it('not said when the engine\'s best line does not take the knight with that pawn', () => {
+    const t = said(FEN, [{ moves: ['d4b3', 'a5c7', 'f2f4', 'b8c6'], cp: 280 }, BD2, B4]);
+    expect(t.some((x) => /has to stay there/.test(x))).toBe(false);
+  });
+});

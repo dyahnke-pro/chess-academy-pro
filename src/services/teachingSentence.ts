@@ -4163,6 +4163,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const end = `${t.mover === student ? 'You win' : 'They win'} ${c.back ? `the ${TRY_PIECE[c.taken.piece]} back` : `the ${TRY_PIECE[c.taken.piece]}`}`;
       return `${end} with ${t.name}: it pins ${tryUnit(c.pinned, student)} against ${tryUnit(c.behind, student)}, which nothing guards. The ${p} is now hit ${c.attackers === 2 ? 'twice' : `${c.attackers} times`} and guarded ${c.defenders === 0 ? 'by nothing' : c.defenders === 1 ? 'once' : `${c.defenders} times`}, and if it moves away ${whose} ${TRY_PIECE[t.piece]} takes the ${q} behind it.`;
     }
+    case 'drops-hit': {
+      const mine = t.mover === student;
+      return `${t.name} takes ${mine ? 'your' : 'their'} pawn off ${c.from}, the square it hits ${tryUnit(c.target, student)} from: the pawn has to stay there to take the ${TRY_PIECE[c.target.piece]}. The engine's line is ${t.bestName} first, and then ${c.take}.`;
+    }
     case 'takes-all-lose': {
       const mine = t.mover === student;
       const lost = tryUnit(c.lost, student);
