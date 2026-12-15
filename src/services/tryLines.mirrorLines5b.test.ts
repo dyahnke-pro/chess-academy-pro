@@ -113,3 +113,19 @@ describe('a discovered check that does no harm (#176)', () => {
     expect(t.some((x) => /discovered check/.test(x) && /does no harm/.test(x))).toBe(false);
   });
 });
+
+describe('a win back that still leaves the side behind (#54)', () => {
+  // …f5 exf5 …e4 fxg6: you have taken the knight; …exd3 takes the bishop back, and you take on h7 and d3.
+  const FEN = 'r1b2rk1/p1p1q1pp/1p1p2P1/3P3n/2P1p3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 15';
+  const RXF3: L = { moves: ['f8f3', 'g6h7', 'g8h8', 'f1g1', 'h5g3', 'd1f3', 'e4f3', 'g1g3', 'e7e5', 'a1g1'], cp: 142 };
+  const EXF3: L = { moves: ['e4f3', 'g6h7', 'g8h8', 'f1e1', 'c8d7', 'd3f1', 'a8e8', 'e3d4', 'e7f7', 'd1d2'], cp: 200 };
+  const EXD3: L = { moves: ['e4d3', 'g6h7', 'g8h7', 'f3g5', 'h7g6', 'c2d3', 'f8h8', 'f1e1', 'h5f6', 'h2g2'], cp: 372 };
+  it('…exd3 wins the bishop back but not the material', () => {
+    const t = said(FEN, [RXF3, EXF3, EXD3]);
+    expect(t.some((x) => /^If …exd3 .*they win back your bishop on d3, but that does not level the material: when the line settles they are still 2 pawns' worth down\. Even so, the engine prefers …Rxf3\.$/.test(x))).toBe(true);
+  });
+  it('a plain recapture that levels the material says nothing more (gxf3 after …Bxf3)', () => {
+    const t = said('r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10', [{ moves: ['g2f3', 'f8d6', 'c1e3', 'e8g8'], cp: 30 }, { moves: ['f1f3', 'e5d4', 'c3d4', 'd7b6'], cp: 10 }]);
+    expect(t.some((x) => /does not level the material/.test(x))).toBe(false);
+  });
+});

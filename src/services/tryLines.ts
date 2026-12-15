@@ -38,7 +38,9 @@ export type TryClaim =
    *  gainer had been behind in the line and the capture levels it. */
   | { kind: 'wins'; gainer: Color; unit: TryUnit; back: boolean; net: number; named: boolean;
     /** The engine's score of the try, the mover's seat (cp; a mate is ±MATE_CP): "gets enough for it" is said only when the mover is not left clearly worse. */
-    moverCp?: number }
+    moverCp?: number;
+    /** A win BACK that still leaves the gainer behind on the board: its material balance at the line's quiet end (pawns' worth, negative = behind), set when it is two or more behind (mirror -FRuDd_oXz4 #54). */
+    stillBehind?: number }
   /** The line gives `side` two centre pawns side by side it did not have. */
   | { kind: 'centre'; side: Color; squares: [Square, Square] }
   /** A knight takes a bishop and `side` keeps the only two bishops. */
@@ -404,7 +406,8 @@ function winsRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number } | 
     // dxe6 … your pawn on e6" — the pawn stood on e5).
     const unitSq = (pick.x.flags.includes('e') ? `${pick.x.to[0]}${pick.x.from[1]}` : pick.x.to) as Square;
     const unit: TryUnit = { piece: pick.x.captured as PieceSymbol, square: unitSq, color: other(gainer) };
-    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back }, at };
+    const abs = material(w.boards[q + 1], gainer) - material(w.boards[q + 1], other(gainer));
+    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back, ...(back && abs <= -2 ? { stillBehind: abs } : {}) }, at };
   }
   return null;
 }

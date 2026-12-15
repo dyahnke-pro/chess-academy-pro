@@ -4038,6 +4038,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       // (The engine's own move too: a best move that gives material back has
       // its compensation said — Nd2NeAbF3k8 c5 …Qxd4 … …Nxa1 "they come out
       // 2 pawns' worth up" with the knight on a1 trapped, the engine level.)
+      if (c.back && c.stillBehind !== undefined) return `If ${line}, ${who} win back ${what}, but that does not level the material: when the line settles ${who} are still ${-c.stillBehind} pawns' worth down.${verdict}`;
       if (c.back) return `If ${line}, ${who} win back ${what}.${verdict}`;
       const up = c.net === 1 ? 'a pawn' : `${c.net} pawns' worth`;
       if (!c.named) return `If ${line}, ${who} come out ${up} up.${verdict}`;
