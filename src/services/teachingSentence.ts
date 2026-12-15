@@ -4596,6 +4596,10 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const where = m.brk.wing === 'centre' ? 'in the centre' : `on the ${m.brk.wing}`;
       return `${head} So the plan starts now, and it is ${where}: ${m.brk.held ? `${dot}${m.brk.held} is held, so your` : 'your'} pawn break is ${dot}${m.brk.square}, against their pawn on ${m.brk.hits}.`;
     }
+    case 'liquidation':
+      return `${m.mine ? 'Your' : 'Their'} ${san} leads to a liquidation on and around ${m.square}: the engine's line is ${m.line.join(' ')}. You give up ${m.off[0]}, they give up ${m.off[1]}, and the game stays level. Before a pawn break, count what comes off.`;
+    case 'blocking-square-taken':
+      return `${m.mine ? 'Your' : 'Their'} ${san} puts the king on the square another piece needed: in the engine's line the king goes ${m.better} and ${m.block} later blocks a check on ${m.square}. Now ${m.check} comes with that square taken, and it costs ${habitCpWords(m.costCp)}. When checks are coming, keep the blocking square free.`;
     case 'missed-lift':
       return `${m.mine ? 'Your' : 'Their'} ${san} passes over an attacking idea: ${m.best}. From ${m.from} the rook can lift to ${m.via} and swing across to ${m.to}, where it gives check to ${m.mine ? 'their' : 'your'} king on ${m.king}. The engine rates ${m.best} ${habitCpWords(m.costCp)} better.`;
     case 'break-too-soon':

@@ -152,6 +152,15 @@ export type HabitMoment =
    *  break the standing structure gives the student, with the pawn it hits
    *  and, when the structure's usual break is held, that square. */
   | { kind: 'development-done'; seat: 'student'; first: boolean; brk: { square: string; hits: string; held: string | null; wing: 'kingside' | 'queenside' | 'centre'; dot: '…' | '' } | null }
+  /** A pawn break after which the engine's line is a run of trades: at
+   *  least four captures in its first six moves, material level at the end
+   *  and the score level. `line` is the run, dotted; `off` what each side
+   *  loses, as words. */
+  | { kind: 'liquidation'; mine: boolean; line: string[]; off: string[]; square: string }
+  /** A king step out of check onto the square a piece of its own needed:
+   *  the engine's line steps elsewhere and later blocks a check on `square`
+   *  with `block`; the move played costs `costCp` and is met by `check`. */
+  | { kind: 'blocking-square-taken'; mine: boolean; square: string; better: string; block: string; check: string; costCp: number }
   /** The move played passes over a rook move the engine rates clearly
    *  better, and from that square the rook has a lift to the enemy king:
    *  up the file to `via`, across to `to`, where it gives check. */
@@ -503,6 +512,8 @@ const GRAB_COST_CP = 50;
 /** …and the student stands at least this well after it. */
 const GRAB_STUDENT_AHEAD_CP = 150;
 
+const LIQ_NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
+const countWordsG = (n: number): string => ['no', 'one', 'two', 'three', 'four', 'five', 'six'][n] ?? String(n);
 /** A move must give up at least this much for a missed idea to be named. */
 const LIFT_COST_CP = 150;
 /** THE ROOK LIFT behind a quiet rook move (`uci`, played on `fen`): from its
@@ -1674,6 +1685,52 @@ function roundFour(x: R4): HabitMoment[] {
     out.push({ kind: 'autopilot', mine, best: moverLines[0].san, costCp: playedCost });
   }
 
+  // THE BREAK LIQUIDATES (his "most likely there is some liquidation on f5"):
+  // a pawn push that hits a pawn, after which the engine's own line trades
+  // at least four units in six moves and the game stays level.
+  if (mv.piece === 'p' && !mv.captured && i.after[0] && i.after[0].mate == null && Math.abs(i.after[0].evaluation ?? 999) <= 80) {
+    const dirL = mover === 'w' ? 1 : -1;
+    const hitsPawn = [-1, 1].some((df) => { const sq = `${String.fromCharCode(mv.to.charCodeAt(0) + df)}${Number(mv.to[1]) + dirL}`; if (!/^[a-h][1-8]$/.test(sq)) return false; const p = after.get(sq as Square); return p?.type === 'p' && p.color !== mover; });
+    const b = hitsPawn ? boardOf(fenAfter) : null;
+    if (b) {
+      const line: string[] = []; const off: Record<Color, PieceSymbol[]> = { w: [], b: [] };
+      let caps = 0; let lastCap = -1; let ok = true;
+      const sans: string[] = [];
+      for (let k = 0; k < Math.min(6, i.after[0].moves.length); k++) {
+        const u = i.after[0].moves[k];
+        let m: Move; try { m = b.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { ok = false; break; }
+        sans.push(`${m.color === 'b' ? '…' : ''}${m.san}`);
+        if (m.captured) { caps++; lastCap = k; off[m.color === 'w' ? 'b' : 'w'].push(m.captured); }
+      }
+      const val = (xs: PieceSymbol[]): number => xs.reduce((n, x) => n + (MATERIAL_VALUE[x] ?? 0), 0);
+      if (ok && caps >= 4 && sans[0]?.includes('x') && Math.abs(val(off.w) - val(off.b)) <= 0.5) {
+        line.push(...sans.slice(0, lastCap + 1));
+        const words = (xs: PieceSymbol[]): string => { const n: Record<string, number> = {}; for (const x of xs) n[x] = (n[x] ?? 0) + 1; return Object.entries(n).map(([t, c]) => `${c === 1 ? 'a' : countWordsG(c)} ${LIQ_NAME[t] ?? 'piece'}${c === 1 ? '' : 's'}`).join(' and '); };
+        out.push({ kind: 'liquidation', mine, line, off: [words(off[i.student]), words(off[other(i.student)])], square: mv.to });
+      }
+    }
+  }
+  // THE KING TOOK THE BLOCKING SQUARE (his "a square must be left open for
+  // that piece"): in check, the king steps to a square where, in the engine's
+  // own line, a piece of the same side later blocks a check.
+  if (mv.piece === 'k' && before.inCheck() && !isBest && playedCost != null && playedCost >= LIFT_COST_CP && playedCost <= 700 && i.before[0] && i.after[0]?.moves[0]) {
+    const b = boardOf(i.fenBefore);
+    let better: string | null = null; let block: string | null = null;
+    for (let k = 0; b && k < Math.min(8, i.before[0].moves.length); k++) {
+      const u = i.before[0].moves[k];
+      const wasCheck = b.inCheck();
+      let m: Move; try { m = b.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { break; }
+      if (k === 0) { if (m.piece !== 'k') break; better = m.san; continue; }
+      if (m.color === mover && wasCheck && m.piece !== 'k' && !m.captured && m.to === mv.to) { block = m.san; break; }
+    }
+    const r = boardOf(fenAfter);
+    let chk: Move | null = null;
+    try { const u = i.after[0].moves[0]; chk = r ? r.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }) : null; } catch { chk = null; }
+    if (better && block && chk && r && r.inCheck()) {
+      const d = (x: string, side: Color): string => `${side === 'b' ? '…' : ''}${x}`;
+      out.push({ kind: 'blocking-square-taken', mine, square: mv.to, better: d(better, mover), block: d(block, mover), check: d(chk.san, other(mover)), costCp: playedCost });
+    }
+  }
   // THE ROOK LIFT PASSED OVER (his "missed a key attacking idea"): the
   // engine's first choice is a quiet rook move worth clearly more than the
   // move played, and from its new square the rook can lift up the file and
@@ -2054,6 +2111,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'hurry-shield': return [m.shield.square, m.by.square, m.behind.square];
     case 'attacker-traded': return [m.from, m.aim, m.king];
     case 'missed-lift': return [m.from, m.via, m.to, m.king];
+    case 'liquidation': case 'blocking-square-taken': return [m.square];
     case 'development-done': return m.brk ? [m.brk.square, m.brk.hits] : [];
     case 'break-too-soon': return [m.target];
     case 'grab-lets-attack': return [m.pawn];

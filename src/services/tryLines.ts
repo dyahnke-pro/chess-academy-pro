@@ -1438,6 +1438,24 @@ function freesSquareRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   return null;
 }
 
+/** The try is a quiet pawn push, and the square the pawn leaves is the way
+ *  out for a minor piece or rook of the mover's that had at most one move
+ *  before it (mirror -FRuDd_oXz4 #243: the knight on h8 and …f5). */
+function pushFreesRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const m = w.moves[0];
+  if (!m || m.piece !== 'p' || m.captured || !w.boards[1]) return null;
+  const was = asTurn(w.boards[0], m.color); const now = asTurn(w.boards[1], m.color);
+  if (!was || !now) return null;
+  const pieces: TryUnit[] = [];
+  for (const x of now.moves({ verbose: true })) {
+    if (x.to !== m.from || x.piece === 'p' || x.piece === 'k' || x.piece === 'q') continue;
+    if (was.moves({ square: x.from, verbose: true }).length > 1) continue;
+    const p = now.get(x.from)!;
+    if (!pieces.some((u) => u.square === x.from)) pieces.push({ piece: p.type, square: x.from, color: p.color });
+  }
+  return pieces.length ? { claim: { kind: 'frees-square', square: m.from, pieces }, at: 0 } : null;
+}
+
 /** `sameStanding`: the try leaves the mover ahead in the same standing as
  *  the best does (both clearly better, both winning): then a try below the
  *  playable bar is still viable (his "Qxh7 was a viable alternative"). */
@@ -1819,7 +1837,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);
