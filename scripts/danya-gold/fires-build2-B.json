@@ -42,7 +42,9 @@
   "goldSan": "c4",
   "saidAt": "the game move where Review first says it (his board is within the say-once window after it)",
   "said": "tryLines: After Bd3 …cxd4: If they castle short, your bishop on d3 is already aimed at h7. With your knight on f3 one jump from g5 and the queen behind it, that is the Greek gift setup.",
-  "computedBy": "planIdeas"
+  "computedBy": "planIdeas",
+  "status": "partly said",
+  "why": "Coordinator check: Review says the bishop on d3 is aimed at h7 with the knight a jump from g5 (the setup) but never that the sacrifice Bxh7+ is on; on this board they cannot castle yet, so the engine cannot confirm the sacrifice here. Open."
  },
  {
   "video": "6si_sctYAS0",
@@ -87,7 +89,9 @@
   "goldFen": "r3kbnr/p5pp/1qn1pP2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 0 13",
   "goldSan": "Nxf6",
   "saidAt": "the game move where Review first says it (his board is within the say-once window after it)",
-  "said": "boardPlanFacts: The plan from here is to win their weak pawn on e6. Here's how: plant your knight on e5, in front of it, so it can never advance. Then stack your rooks and queen on its file."
+  "said": "boardPlanFacts: The plan from here is to win their weak pawn on e6. Here's how: plant your knight on e5, in front of it, so it can never advance. Then stack your rooks and queen on its file.",
+  "status": "partly said",
+  "why": "Coordinator check: Review names e6 as the weak pawn to win and to stack on its file; that OPENING THE E-FILE is what exposes it is not said. Open."
  },
  {
   "video": "6si_sctYAS0",
