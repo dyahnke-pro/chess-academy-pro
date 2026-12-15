@@ -39,7 +39,7 @@ export type TryClaim =
   | { kind: 'wins'; gainer: Color; unit: TryUnit; back: boolean; net: number; named: boolean;
     /** The engine's score of the try, the mover's seat (cp; a mate is ±MATE_CP): "gets enough for it" is said only when the mover is not left clearly worse. */
     moverCp?: number;
-    /** A win BACK that still leaves the gainer behind on the board: its material balance at the line's quiet end (pawns' worth, negative = behind), set when it is two or more behind (mirror -FRuDd_oXz4 #54). */
+    /** A win BACK that still leaves the gainer behind on the board: its material balance at the line's quiet end (pawns' worth, negative = behind), set when it is two or more behind (mirror -FRuDd_oXz4 #54; a pawn behind is left as a plain win back). */
     stillBehind?: number }
   /** The line gives `side` two centre pawns side by side it did not have. */
   | { kind: 'centre'; side: Color; squares: [Square, Square] }
