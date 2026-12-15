@@ -41,7 +41,7 @@ for vp in glob.glob(f'{ROOT}/audit-reports/danya-verify-*.json'):
 # (then it is a build target, open until built) or proved his claim false on every candidate board /
 # not about a board (audit-reports/danya-reboard-*.json).
 reboard = {}
-for rp in glob.glob(f'{ROOT}/audit-reports/danya-reboard-[ab].json'):
+for rp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-reboard-[ab].json')) + sorted(glob.glob(f'{ROOT}/audit-reports/danya-reboard-w*.json')):  # w8 (2026-12-15): 'not-found' = replayed, his board could not be fixed (reason in 'check'); stays open under its own name
     for e in json.load(open(rp)): reboard[e['id']] = e['verdict']
 # A STATUS ROW IS CHECKED TOO (the builder-done stop): an excluded / depth-dependent row the engine
 # checker found wrong or could not confirm reopens.
@@ -92,7 +92,7 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
                 else: st = 'OPEN (built: not yet verified)'
             elif rows[i][0] == 'board-doubt':
                 v = reboard.get(i)
-                st = 'closed (re-boarded: claim false / not a board idea)' if v in ('false', 'not-on-board') else 'OPEN (re-boarded: build on his board)' if v == 'reboarded' else 'OPEN (wrong board, not yet resolved)'
+                st = 'closed (re-boarded: claim false / not a board idea)' if v in ('false', 'not-on-board') else 'OPEN (re-boarded: build on his board)' if v == 'reboarded' else 'OPEN (wrong board: his board not found)' if v == 'not-found' else 'OPEN (wrong board, not yet resolved)'
             elif rows[i][0] in ('excluded', 'depth-dependent') and i in bannedWhy:
                 st = 'OPEN (excluded for a reason the rules do not allow: build it)'
             elif rows[i][0] in ('excluded', 'depth-dependent') and stcheck.get(i) in ('wrong', 'unclear'):
@@ -115,7 +115,7 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
             elif lab == 'board-doubt':
                 v = reboard.get(i)
                 if v in ('false', 'not-on-board'): inc('closed (re-boarded: claim false / not a board idea)')
-                else: inc('OPEN (wrong board, not yet resolved)' if v != 'reboarded' else 'OPEN (re-boarded: build on his board)'); opn.append(i)
+                else: inc('OPEN (re-boarded: build on his board)' if v == 'reboarded' else 'OPEN (wrong board: his board not found)' if v == 'not-found' else 'OPEN (wrong board, not yet resolved)'); opn.append(i)
             elif lab == 'not-chess': inc('label:' + lab)
             else: inc('said (labelled)')
         elif g in ('exact', 'match'): inc('OPEN (word-graded ' + g + ', not labelled)'); opn.append(i)
