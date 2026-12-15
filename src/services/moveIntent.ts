@@ -169,7 +169,32 @@ export function storedIntentReads(fenBefore: string, san: string, rec: StoredMov
   const seen = new Set(played.map((l) => l.moves[0]));
   const after = [...played, ...nextFan.filter((l) => l.moves.length > 0 && !seen.has(l.moves[0]))].map((l, k) => ({ ...l, rank: k + 1 }));
   if (before.length === 0 && after.length === 0) return null;
-  return { before, after, passBefore: [], passAfter: [], ...(rec.weighed?.inner?.length ? { inner: rec.weighed.inner.map((x) => ({ path: x.path, reads: x.reads.map((r) => ({ moves: r.moves, evaluation: r.evaluation, mate: r.mate })) })) } : {}) };
+  // THE SWAPPED ORDER, FROM THE FAN ALREADY READ (Danya build2-A, 2026-12-15:
+  // the record carried no `followFirst`, so `moveOrder` — "X before Y, and why
+  // the other order fails" — never ran in Review; 70 such facts on one video
+  // were computed for the lesson and absent from the walk). The mover's
+  // follow-up Y in a line after the move, played FIRST on the board before
+  // it, is one of that board's weighed candidates whenever the fan read it:
+  // that candidate's line IS the engine's read of the swapped order (same
+  // search, no new engine call). A follow-up that is not legal before the
+  // move goes with the line itself: the move is what makes it possible.
+  const fanFirst = (y: string): AnalysisLine | null => {
+    const l = before.find((b) => b.moves[0] === y && b.moves.length >= 2);
+    return l ? { ...l, rank: 1, moves: l.moves.slice(1) } : null;
+  };
+  const legalBefore = (y: string): boolean => { try { return !!new Chess(fenBefore).move({ from: y.slice(0, 2), to: y.slice(2, 4), promotion: y[4] }); } catch { return false; } };
+  const y0 = played[0]?.moves[1];
+  const ff0 = y0 && y0 !== playedUci ? fanFirst(y0) : null;
+  const more = after.slice(0, 4).flatMap((a) => [a.moves[1], a.moves[3]].filter((y): y is string => !!y && y !== playedUci).flatMap((y) => {
+    if (!legalBefore(y)) return [{ uci: y, line: a, xLine: a }];
+    const l = fanFirst(y);
+    return l ? [{ uci: y, line: l, xLine: a }] : [];
+  }));
+  // The same on the board ahead: the best reply's own follow-up (after[0].moves[2])
+  // played first there is a candidate of the next move's fan.
+  const y2 = after[0]?.moves[2];
+  const nf = y2 && y2 !== after[0]?.moves[0] ? nextFan.find((b) => b.moves[0] === y2 && b.moves.length >= 2) : undefined;
+  return { before, after, passBefore: [], passAfter: [], ...(nf && y2 ? { nextFollowFirst: { uci: y2, line: { ...nf, rank: 1, moves: nf.moves.slice(1) } } } : {}), ...(ff0 && y0 ? { followFirst: { uci: y0, line: ff0 } } : {}), ...(more.length ? { followFirstMore: more } : {}), ...(rec.weighed?.inner?.length ? { inner: rec.weighed.inner.map((x) => ({ path: x.path, reads: x.reads.map((r) => ({ moves: r.moves, evaluation: r.evaluation, mate: r.mate })) })) } : {}) };
 }
 
 /** How each half reads the engine. Chosen by measurement against his games
