@@ -4288,7 +4288,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       return `${t.name} hits ${tryUnit(c.unit, student)}, which nothing guards. The engine defends it with the king, ${c.reply}, and that costs ${mine ? 'them' : 'you'} the right to castle.`;
     }
     case 'also-hangs': {
-      const what = c.gain === 2 && c.unit.piece === 'r' ? 'the exchange' : c.gain >= 9 ? 'a queen' : c.gain >= 5 ? 'a rook' : c.gain >= 3 ? 'a piece' : `${c.gain} pawns' worth`;
+      // The unit is named only when the gain is exactly its worth (taken for nothing); else the count is said — a
+      // queen taken for a pawn is eight points, not "a rook".
+      const worthOf = ({ p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 } as Record<string, number>)[c.unit.piece];
+      const what = c.gain === 2 && c.unit.piece === 'r' ? 'the exchange' : c.gain === worthOf ? (c.unit.piece === 'q' ? 'a queen' : c.unit.piece === 'r' ? 'a rook' : c.unit.piece === 'p' ? 'a pawn' : 'a piece') : `${c.gain} pawns' worth`;
       return `${lead}, ${c.capture} is there as well: by the count it wins ${what}${c.gainer === student ? '' : ' for them'}. The engine keeps it in reserve and plays ${c.first} first.`;
     }
     case 'settles-ahead': {
