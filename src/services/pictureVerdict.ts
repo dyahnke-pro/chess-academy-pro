@@ -438,6 +438,10 @@ function boardAfterMoves(fen: string, reads: readonly WeighRead[], mover: Color,
   return null;
 }
 
+/** How far the next-best move must fall behind for a direct best move to count
+ *  as working on the score alone (a pawn and a half). */
+const WORKS_ALONE_GAP_CP = 150;
+
 /** THE CONCLUSIONS of one board, or null on a forced mate (the mate is the
  *  story) or with no read. */
 export function pictureVerdictOf(i: PictureVerdictIn): PictureConclusions | null {
@@ -460,7 +464,21 @@ export function pictureVerdictOf(i: PictureVerdictIn): PictureConclusions | null
     return !!m && (!!m.captured || /[+#]/.test(m.san));
   })();
   const net = bestLook ? settledNetForLine(i.fen, sansOf(i.fen, best.read.moves), mover) : null;
-  const works = bestLook && net !== null && net >= 1 ? { uci: bestUci, name: named(mover, best.san) } : null;
+  // …OR IT IS THE ONE MOVE THAT KEEPS THE STANDING (mirror -FRuDd_oXz4 #113, his
+  // "White has to take"). The material count leaned on the engine's line: at
+  // depth 12 exf5 won the exchange, at depth 20 the line wins nothing and exf5
+  // is still two pawns clear of every other move. What does not change with
+  // the line is the score: the mover is clearly better or more, and the best
+  // of the other moves read drops a band and a pawn and a half.
+  const alone = ((): boolean => {
+    if (!bestLook || step < 2) return false;
+    const pool = i.reads.some((r) => r.root) ? i.reads.filter((r) => r.root) : i.reads;
+    const rest = pool.filter((r) => r.moves[0] && r.moves[0] !== bestUci && r.mate === null).map((r) => seatCp(r, mover));
+    if (rest.length < 2) return false;
+    const second = Math.max(...rest);
+    return bestCp - second >= WORKS_ALONE_GAP_CP && stepOf(second) < step;
+  })();
+  const works = bestLook && ((net !== null && net >= 1) || alone) ? { uci: bestUci, name: named(mover, best.san) } : null;
   const verdict = verdictOf(i, mover, step, but, works);
   // 2 + 4. THE PLAN: only where a direct try failed and none works — the
   // survivor is chosen by elimination.
