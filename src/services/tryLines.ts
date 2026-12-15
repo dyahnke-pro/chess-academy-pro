@@ -39,7 +39,7 @@ export type TryClaim =
   | { kind: 'wins'; gainer: Color; unit: TryUnit; back: boolean; net: number; named: boolean;
     /** The engine's score of the try, the mover's seat (cp; a mate is ±MATE_CP): "gets enough for it" is said only when the mover is not left clearly worse. */
     moverCp?: number;
-    /** A win BACK that still leaves the gainer behind on the board: its material balance at the line's quiet end (pawns' worth, negative = behind), set when it is two or more behind (mirror -FRuDd_oXz4 #54; a pawn behind is left as a plain win back). */
+    /** A win BACK that still leaves the gainer behind on the board: its material balance at the line's quiet end (pawns' worth, negative = behind), set when it is two or more behind although the gainer stood no further behind on the board than the unit is worth and a pawn — the win back looks as if it levels the game and does not (mirror -FRuDd_oXz4 #54). */
     stillBehind?: number }
   /** The line gives `side` two centre pawns side by side it did not have. */
   | { kind: 'centre'; side: Color; squares: [Square, Square] }
@@ -413,7 +413,7 @@ function winsRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number } | 
     const unitSq = (pick.x.flags.includes('e') ? `${pick.x.to[0]}${pick.x.from[1]}` : pick.x.to) as Square;
     const unit: TryUnit = { piece: pick.x.captured as PieceSymbol, square: unitSq, color: other(gainer) };
     const abs = material(w.boards[q + 1], gainer) - material(w.boards[q + 1], other(gainer));
-    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back, ...(back && abs <= -2 ? { stillBehind: abs } : {}) }, at };
+    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back, ...(back && abs <= -2 && startFor >= -V[unit.piece] - 1.5 ? { stillBehind: abs } : {}) }, at };
   }
   return null;
 }
@@ -1939,13 +1939,21 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
  *  lined up behind another counts (Bh6 behind the queen on g7). */
 function leavesGuardRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const t = w.moves[0]; const r = w.moves[1];
-  if (!t || !r || t.piece === 'p' || t.piece === 'k' || t.captured || r.captured || r.san.includes('+')) return null;
+  if (!t || !r || t.piece === 'p' || t.piece === 'k' || t.captured || r.captured || r.san.includes('+') || t.san.includes('+') || r.piece === 'k') return null;
   const mover = t.color; const them = other(mover);
   const b0 = w.boards[0]; const b1 = w.boards[1]; const b2 = w.boards[2];
+  // the reply's piece is aimed at the square from where it lands (directly, or lined up behind another piece)
+  const aims = (s: Square): boolean => {
+    const df = Math.abs(FILES.indexOf(r.to[0]) - FILES.indexOf(s[0])); const dr = Math.abs(+r.to[1] - +s[1]);
+    if (r.piece === 'n') return df * dr === 2;
+    if (r.piece === 'p') return df === 1 && dr === 1;
+    const diag = df === dr && df > 0; const line = (df === 0) !== (dr === 0);
+    return r.piece === 'b' ? diag : r.piece === 'r' ? line : diag || line;
+  };
   const see = (b: Chess | null, s: Square): number | null => { const x = b ? asTurn(b, them) : null; return x ? legalSeeGainFor(x.fen(), s, them) : null; };
   for (const u of units(b0, mover)) {
     if (u.piece === 'p' || u.piece === 'k' || u.square === t.from) continue;
-    if (!b0.attackers(u.square, mover).includes(t.from) || b1.attackers(u.square, mover).includes(t.to)) continue;
+    if (!b0.attackers(u.square, mover).includes(t.from) || b1.attackers(u.square, mover).includes(t.to) || !aims(u.square)) continue;
     // after the reply the piece is won by the exchange count (the exchange or more); before the reply it was not…
     const after = see(b2, u.square); const before = see(b1, u.square);
     if (after === null || before === null || after < 2 || before > 0) continue;
