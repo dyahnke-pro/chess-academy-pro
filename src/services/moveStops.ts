@@ -20,7 +20,7 @@ import { MATERIAL_VALUE } from './pieceValues';
 export interface MoveStop {
   /** `square`: a development square taken from their knight. `break`: their
    *  masters' pawn break, which would now lose material. */
-  kind: 'pin' | 'kick' | 'fork' | 'check' | 'square' | 'break' | 'mate' | 'attack' | 'landing' | 'capture' | 'push';
+  kind: 'pin' | 'kick' | 'fork' | 'check' | 'square' | 'break' | 'mate' | 'attack' | 'landing' | 'capture' | 'push' | 'indirect';
   /** Their move it stops, as they would have played it (SAN). */
   san: string;
   /** "would pin your knight on c3 against your queen" — from the mover's seat. */
@@ -103,6 +103,43 @@ function escapeAfter(fen: string, from: string, to: string, vacated: string): st
     if (!b.inCheck()) return null;
     return b.moves({ verbose: true }).some((x) => x.piece === 'k' && x.to === vacated) ? vacated : null;
   } catch { return null; }
+}
+
+/** THE INDIRECT ANSWER to their move `from`→`to` on `fen` (them to move): once
+ *  it is played, a check of the mover's after which, whatever they answer, the
+ *  piece that came to `to` is taken and nothing wins the taker back. Proven on
+ *  the board against every answer to the check (chess.js + the SEE reader).
+ *  Null when there is none. */
+function checkThenTakes(fen: string, from: string, to: string, me: Color): { theirs: string; check: string; take: string } | null {
+  const them: Color = me === 'w' ? 'b' : 'w';
+  let b: Chess;
+  try { b = new Chess(fen); } catch { return null; }
+  if (b.turn() !== them) return null;
+  let theirs: string;
+  try { theirs = b.move({ from, to }).san; } catch { return null; }
+  for (const chk of b.moves({ verbose: true }).filter((x) => x.san.includes('+'))) {
+    const c = new Chess(b.fen());
+    c.move(chk.san);
+    const answers = c.moves({ verbose: true });
+    if (answers.length === 0) continue; // mate is another computer's line
+    let take: string | null = null;
+    let every = true;
+    for (const ans of answers) {
+      const d = new Chess(c.fen());
+      d.move(ans.san);
+      const x = d.moves({ verbose: true }).find((y) => y.to === to && !!y.captured && (() => {
+        const e = new Chess(d.fen());
+        e.move(y.san);
+        return legalSeeGainFor(e.fen(), to as Square, them) <= 0;
+      })());
+      if (!x) { every = false; break; }
+      if (take === null) take = x.san.replace(/[+#]/g, '');
+      else if (take !== x.san.replace(/[+#]/g, '')) take = '';
+    }
+    if (!every || take === null) continue;
+    return { theirs, check: chk.san, take };
+  }
+  return null;
 }
 
 /** The opponent's ideas the move `san` on `fenBefore` takes away. `mine`:
@@ -291,6 +328,49 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
       if (pawnHits(fenBefore, sq).length > 0 || pawnHits(fenAfter, sq).length === 0) continue;
       const theirs = mine ? 'their' : 'your';
       out.push({ kind: 'square', san: dot(`N${sq}`), would: `takes ${sq} away from ${theirs} knight on ${home}`, clause: `takes ${sq} away from ${theirs} knight on ${home}`, squares: [sq, home] });
+    }
+  }
+  // A THREAT ANSWERED INDIRECTLY (mirror -FRuDd_oXz4 #330, "Re6 uses indirect
+  // defence"): a move of theirs that lands safely and hits a piece of the
+  // mover's worth more than the piece that moves. The piece hit is neither
+  // moved nor given a new guard, the threat is still on the board, yet it now
+  // runs into a check after which the piece that made it is taken, whatever
+  // they answer — and that answer was not there before the move.
+  const themFen = sideToMoveAs(fenAfter, them);
+  const themBefore = sideToMoveAs(fenBefore, them);
+  if (themFen && themBefore) {
+    const guardsOf = (b: Chess, sq: string): number => b.attackers(sq as Square, me).length;
+    let handed: Chess | null;
+    try { handed = new Chess(themFen); } catch { handed = null; }
+    for (const t of handed ? handed.moves({ verbose: true }) : []) {
+      if (t.captured || t.promotion || t.san.includes('+') || t.san.includes('#')) continue;
+      const afterT = new Chess(themFen);
+      afterT.move(t.san);
+      const hitNow = (sq: Square): boolean => afterT.attackers(sq, them).includes(t.to);
+      const hitBefore = (sq: Square): boolean => handed!.attackers(sq, them).includes(t.from);
+      const victims: Array<{ square: Square; piece: string }> = [];
+      for (const row of afterT.board()) for (const cell of row) {
+        if (!cell || cell.color !== me || cell.type === 'p' || cell.type === 'k') continue;
+        if ((MATERIAL_VALUE[cell.type] ?? 0) <= (MATERIAL_VALUE[t.piece] ?? 0)) continue;
+        if (hitNow(cell.square) && !hitBefore(cell.square)) victims.push({ square: cell.square, piece: cell.type });
+      }
+      if (victims.length === 0 || victims.some((v) => v.square === moved.to)) continue;
+      // It lands safely: taking it on the spot wins nothing.
+      if (legalSeeGainFor(afterT.fen(), t.to, me) > 0) continue;
+      // The same threat stood before the move, and no victim got a new guard.
+      let was: Chess;
+      try { was = new Chess(themBefore); } catch { continue; }
+      if (!was.moves({ verbose: true }).some((x) => x.from === t.from && x.to === t.to)) continue;
+      if (victims.some((v) => guardsOf(boardNow, v.square) > guardsOf(boardBefore, v.square))) continue;
+      const now = checkThenTakes(themFen, t.from, t.to, me);
+      if (!now || checkThenTakes(themBefore, t.from, t.to, me)) continue;
+      const [vi] = victims;
+      const pieceI = seatPieceWords(fenBefore, vi.square, own, `${own} ${NAME[vi.piece] ?? 'piece'} on ${vi.square}`);
+      const mineDot = (s2: string): string => (me === 'b' ? `…${s2}` : s2);
+      const takes = now.take ? `${mineDot(now.take)} takes the ${NAME[t.piece] ?? 'piece'} that made the threat` : `the ${NAME[t.piece] ?? 'piece'} on ${t.to} is taken next`;
+      const how = `${mineDot(now.check)} is check, and whatever ${mine ? 'they' : 'you'} answer, ${takes}`;
+      out.push({ kind: 'indirect', san: dot(t.san), would: `would hit ${pieceI}, but now ${how}`, clause: `defends ${pieceI} indirectly: the ${NAME[vi.piece] ?? 'piece'} is not moved and gets no new guard, but after ${dot(t.san)}, ${how}`, squares: [t.to, vi.square, moved.to] });
+      break;
     }
   }
   return out;
