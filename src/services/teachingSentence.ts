@@ -4278,6 +4278,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
           `${c.better} was the way to go on: ${mate}.`,
         ], stem);
     }
+    case 'flight-unused': {
+      const whose = t.mover === student ? 'your' : 'their';
+      return `${t.name} frees ${c.square} for ${whose} king, but the engine's line never uses it: after ${c.reply}, ${c.back} puts the ${TRY_PIECE[c.piece]} straight back.`;
+    }
     case 'king-guards': {
       const mine = t.mover === student;
       return `${t.name} hits ${tryUnit(c.unit, student)}, which nothing guards. The engine defends it with the king, ${c.reply}, and that costs ${mine ? 'them' : 'you'} the right to castle.`;

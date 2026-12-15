@@ -139,6 +139,10 @@ export type TryClaim =
    *  that guards it — a king that could still castle before the step and cannot after (mirror #186: Qg4 and
    *  …Kf8). The reply is the defence, not a free move. */
   | { kind: 'king-guards'; unit: TryUnit; reply: string }
+  /** A piece steps off `square`, next to its own king, and the king could legally go there at once — but in the
+   *  engine's line the mover's very next move puts the same piece back on `square` (after `reply`): the flight
+   *  square is never used (mirror #124: Rhg1 "so the king gets a way out", and the rook returns to h1). */
+  | { kind: 'flight-unused'; square: Square; piece: PieceSymbol; reply: string; back: string }
   /** After the line has won `gainer` material and the other side has replied, a second capture of the gainer's
    *  (`capture`, of `unit`) wins `gain` more by the exchange count, on that board and still two moves later in the
    *  line; the engine's line plays `first` instead (mirror #183: the knight falls and Qxf8+ stays in reserve). */
@@ -1487,6 +1491,18 @@ function kingGuardsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   return { claim: { kind: 'king-guards', unit, reply: dotted(r.san, r.color) }, at: 1 };
 }
 
+/** A step aside that frees a square for the king, taken straight back in the engine's line. */
+function flightUnusedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0]; const r = w.moves[1]; const back = w.moves[2];
+  if (!r || !back || t.piece === 'k' || t.piece === 'p' || t.captured || /[+#]/.test(t.san)) return null;
+  if (back.piece !== t.piece || back.from !== t.to || back.to !== t.from || back.captured) return null;
+  const king = kingOf(w.boards[0], t.color);
+  if (!king || !nextTo(king, t.from) || w.boards[0].isCheck()) return null;
+  const asMover = asTurn(w.boards[1], t.color);
+  if (!asMover || !asMover.moves({ verbose: true, square: king }).some((x) => x.to === t.from)) return null;
+  return { claim: { kind: 'flight-unused', square: t.from as Square, piece: t.piece, reply: dotted(r.san, r.color), back: dotted(back.san, back.color) }, at: 2 };
+}
+
 /** A second capture left in reserve after a line that already won material. */
 function alsoHangsRead(w: LineWalk, wins: { claim: TryClaim; at: number }, moverCp: number): { claim: TryClaim; at: number } | null {
   if (wins.claim.kind !== 'wins' || wins.claim.back) return null;
@@ -1637,6 +1653,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'trades-level': return c.squares;
     case 'settles-ahead': return c.squares;
     case 'king-guards': return [c.unit.square];
+    case 'flight-unused': return [c.square];
     case 'also-hangs': return [c.unit.square];
     case 'backs-hole': return [c.hole, c.knight];
     case 'shield-mate': return [c.shield.square];
@@ -1957,7 +1974,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), kingGuardsRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     { const wn = lineFacts.find((f) => f.claim.kind === 'wins'); const ah = wn ? alsoHangsRead(w, wn, seatCp(read, mover)) : null; if (ah) lineFacts.push(ah); }
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);

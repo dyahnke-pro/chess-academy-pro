@@ -98,3 +98,15 @@ describe('a second capture kept in reserve (#183)', () => {
     expect(said(FEN, FAN.map((l) => ({ ...l, cp: l.cp - 200 }))).some((x) => /is there as well/.test(x))).toBe(false);
   });
 });
+
+describe('a square freed for the king that the line never uses (#124)', () => {
+  const FEN = '5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R w - - 2 25';
+  const FAN: L[] = [{ moves: ['a1e1', 'g7g6', 'g2h2', 'f8f5', 'h1g1', 'f5e5', 'e1e5', 'd6e5', 'g1g4', 'h4f6', 'f3d3', 'g6g5'], cp: 198 }, { moves: ['a1g1', 'f8f5', 'g1e1', 'g7g6', 'e1e8', 'g8g7', 'h1e1', 'f5e5', 'e1e4', 'g6g5', 'e8e5'], cp: 179 }, { moves: ['g2h2', 'f8f6', 'h2g2', 'h5e5', 'a1g1', 'f6f5', 'g1e1', 'g7g5', 'h3g1', 'h4h1', 'g2h1', 'e5e1', 'f3h3'], cp: 164 }, { moves: ['h1g1', 'f8f6', 'g1h1', 'f6g6', 'g2f1', 'h4g4', 'f3g4', 'g6g4', 'a1e1', 'f4f3', 'h1g1', 'g4c4', 'h3g5', 'g7g6'], cp: 160 }];
+  it('Rhg1: h1 is free for the king, and the rook goes straight back', () => {
+    expect(said(FEN, FAN)).toContain("Rhg1 frees h1 for your king, but the engine's line never uses it: after …Rf6, Rh1 puts the rook straight back.");
+  });
+  it('not said when the line goes on without the rook returning', () => {
+    const fan = FAN.map((l, i) => (i === 3 ? { ...l, moves: ['h1g1', 'f8f6', 'a1e1', 'f6g6', 'g2f1'] } : l));
+    expect(said(FEN, fan).some((x) => /never uses it/.test(x))).toBe(false);
+  });
+});
