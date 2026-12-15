@@ -8112,7 +8112,7 @@ export const BOARD_COMPUTERS = {
       const t = sr.taken;
       if (t) moveFact('does', 'develop', 50, renderOwnSquareTaken({ mine, to: t.to, knight: t.knight, left: t.left }, subject), [t.knight, ...t.left], `taken:${t.to}`);
       const v = sr.vacated;
-      if (v) moveFact('does', 'route', 48, renderVacatedFor({ mine, square: v.square, piece: v.piece, from: v.from, ...(v.relieved ? { relieved: v.relieved } : {}) }, subject), [v.square, v.from], `cleared:${v.square}`);
+      if (v) moveFact('does', 'route', 48, renderVacatedFor({ mine, square: v.square, piece: v.piece, from: v.from, arrives: v.arrives, ...(v.relieved ? { relieved: v.relieved } : {}) }, subject), [v.square, v.from], `cleared:${v.square}`);
       const r = sr.rim;
       if (r) moveFact('does', 'outpost', 48, renderRimSquare({ mine, pawn: r.pawn, knight: r.knight, square: r.square, eyes: r.eyes }, subject), [r.knight, r.square, ...r.eyes], `rim:${r.square}`);
       const k = sr.reroute;

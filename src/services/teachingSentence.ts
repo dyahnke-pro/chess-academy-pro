@@ -3749,11 +3749,15 @@ export function renderSquareSatOn(d: { mine: boolean; knight: string; square: st
   ], stemKeyOf(key));
 }
 
-/** The move clears its square for the mover's next piece. */
-export function renderVacatedFor(d: { mine: boolean; square: string; piece: string; from: string; relieved?: { to: string; guard: string } }, subject: string): string {
+/** The move clears its square for another piece of the mover's. `arrives` is
+ *  the engine's half and is said only as far as the engine's line has it:
+ *  `next` the very next move, `later` within the moves after, `null` nothing
+ *  is claimed about when (the board fact `relieved` then carries the read). */
+export function renderVacatedFor(d: { mine: boolean; square: string; piece: string; from: string; arrives: 'next' | 'later' | null; relieved?: { to: string; guard: string } }, subject: string): string {
   const own = sqOwner(d.mine);
   const piece = SQ_PIECE[d.piece] ?? 'piece';
-  const lead = `${subject} clears ${d.square} for ${own} ${piece} on ${d.from}, which goes there next.`;
+  const when = d.arrives === 'next' ? ', which goes there next' : d.arrives === 'later' ? ', which is headed there' : '';
+  const lead = `${subject} clears ${d.square} for ${own} ${piece} on ${d.from}${when}.`;
   if (!d.relieved) return lead;
   // The weak pawn has stepped off: the piece that watched it is free to go.
   return `${lead} On ${d.square} the pawn had no pawn to guard it, so the ${piece} had to watch it. On ${d.relieved.to} ${own} pawn on ${d.relieved.guard} guards it, and nothing is left on ${d.square} for ${d.mine ? 'them' : 'you'} to take: the ${piece} is free to leave ${d.from}.`;

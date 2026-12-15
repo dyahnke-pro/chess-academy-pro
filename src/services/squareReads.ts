@@ -201,32 +201,74 @@ export function squareSatOn(fen: string, side: Color): SquareSatOnRead | null {
 }
 
 // ───────────── vacatedFor ─────────────
-export interface VacatedRead { mover: Color; square: Square; piece: PieceSymbol; from: Square; nextSan: string;
+export interface VacatedRead { mover: Color; square: Square; piece: PieceSymbol; from: Square;
+  /** WHEN THE PIECE ARRIVES, by the engine's line — the one part of this read
+   *  that is not a board fact: `next` (the mover's very next move), `later` (a
+   *  move or two after that), `null` (the line does not bring it there; the
+   *  read then stands on `relieved` alone and no arrival is claimed). */
+  arrives: 'next' | 'later' | null; nextSan: string | null;
   /** THE WEAK PAWN STEPS OFF ITS SQUARE (mirror -FRuDd_oXz4 #83): the mover is a
-   *  pawn no pawn guarded on the square it leaves, the piece that comes there
-   *  next was one of its guards, and on its new square a pawn guards it. */
+   *  pawn no pawn guarded on the square it leaves, the piece named was one of
+   *  its guards, and on its new square a pawn guards it. A BOARD FACT: it does
+   *  not depend on which line the engine prefers. */
   relieved?: { to: Square; guard: Square } }
 
-/** The square the move leaves, taken by the mover's NEXT move in the line by
- *  another piece (`line`: the reply first, then the mover's next move). */
+/** How many of the mover's own moves into the line an arrival still counts. */
+const ARRIVES_WITHIN = 3;
+
+/** The square the move leaves, for another piece of the mover's. Two grounds,
+ *  kept apart (David 2026-12-15: a board fact must not vanish because the
+ *  engine's preferred line changed): the ENGINE's line brings a piece there
+ *  within its next moves (`line`: the reply first, then the mover's next move),
+ *  or the BOARD shows a weak pawn stepping off the square its one guard can
+ *  now use. With neither, nothing is read. */
 export function vacatedFor(fenBefore: string, san: string, line: readonly string[] | null): VacatedRead | null {
-  if (!line || line.length < 2) return null;
   const p = played(fenBefore, san);
   if (!p) return null;
-  const { after, m } = p;
+  const { before, after, m } = p;
   if (m.captured || m.flags.includes('k') || m.flags.includes('q')) return null;
-  try {
-    const c = new Chess(after.fen());
-    c.move(line[0]);
-    const next = c.move(line[1]);
-    if (!next || next.to !== m.from || next.from === m.to || next.piece === 'p' || next.piece === 'k') return null;
-    let relieved: VacatedRead['relieved'];
-    if (m.piece === 'p' && pawnGuards(p.before, m.from as Square, m.color).length === 0 && p.before.attackers(m.from as Square, m.color).includes(next.from as Square)) {
-      const guard = pawnGuards(after, m.to as Square, m.color)[0];
-      if (guard) relieved = { to: m.to as Square, guard };
+  const left = m.from as Square;
+  // The engine half: the first of the mover's next moves that lands a piece
+  // (not a pawn, not the king) on the square, by a piece that has not moved since.
+  let arrival: { piece: PieceSymbol; from: Square; san: string; when: 'next' | 'later' } | null = null;
+  if (line && line.length >= 2) {
+    try {
+      const c = new Chess(after.fen());
+      for (let i = 0; i < line.length && i < ARRIVES_WITHIN * 2; i += 1) {
+        const mv = c.move(line[i]);
+        if (!mv) break;
+        if (i % 2 === 0 || mv.to !== left) continue;
+        const stood = after.get(mv.from as Square);
+        if (mv.from !== m.to && mv.piece !== 'p' && mv.piece !== 'k' && stood && stood.type === mv.piece && stood.color === m.color) {
+          arrival = { piece: mv.piece, from: mv.from as Square, san: mv.san, when: i === 1 ? 'next' : 'later' };
+        }
+        break;
+      }
+    } catch { arrival = null; }
+  }
+  // The board half: a pawn no pawn guarded, watched by a piece that can now use
+  // its square, lands where a pawn guards it.
+  let relieved: VacatedRead['relieved'];
+  let watcher: { piece: PieceSymbol; from: Square } | null = null;
+  if (m.piece === 'p' && pawnGuards(before, left, m.color).length === 0) {
+    const guard = pawnGuards(after, m.to as Square, m.color)[0];
+    const watchers = before.attackers(left, m.color).filter((s) => { const t = before.get(s)?.type; return t !== 'p' && t !== 'k'; });
+    if (guard && arrival && watchers.includes(arrival.from)) relieved = { to: m.to as Square, guard };
+    else if (guard && !arrival && watchers.length === 1 && pawnGuards(after, left, other(m.color)).length === 0) {
+      // No line to lean on: the read stands only when the pawn had ONE piece
+      // watching it, that piece can legally step onto the square, and no pawn
+      // of theirs covers it.
+      const w = watchers[0];
+      const own = asSide(after, m.color);
+      if (own && own.moves({ square: w, verbose: true }).some((x) => x.to === left)) {
+        relieved = { to: m.to as Square, guard };
+        watcher = { piece: (before.get(w)?.type ?? 'n'), from: w };
+      }
     }
-    return { mover: m.color, square: m.from as Square, piece: next.piece, from: next.from as Square, nextSan: next.san, ...(relieved ? { relieved } : {}) };
-  } catch { return null; }
+  }
+  if (arrival) return { mover: m.color, square: left, piece: arrival.piece, from: arrival.from, arrives: arrival.when, nextSan: arrival.san, ...(relieved ? { relieved } : {}) };
+  if (relieved && watcher) return { mover: m.color, square: left, piece: watcher.piece, from: watcher.from, arrives: null, nextSan: null, relieved };
+  return null;
 }
 
 // ───────────── rimSquare ─────────────
