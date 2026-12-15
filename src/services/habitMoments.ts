@@ -139,6 +139,10 @@ export type HabitMoment =
    *  line: every move it has lets the slider take that piece. The quick move
    *  is the wrong one. Said only when the student did not move it. */
   | { kind: 'hurry-shield'; seat: 'student'; leftSec: number; shield: Unit; by: Unit; behind: Unit }
+  /** mirror build 6 (-FRuD #280): their move lets the student trade off one of
+   *  the pieces aimed at the student's king — the engine's own best line makes
+   *  the trade. `line`: the moves up to the capture, Black's with dots. */
+  | { kind: 'attacker-traded'; seat: 'student'; played: string; line: string[]; piece: PieceSymbol; from: string; aim: string; king: string }
 
 export type CheckAnswer = 'king' | 'block' | 'capture';
 
@@ -475,6 +479,46 @@ function kingZoneAttackers(c: Chess, side: Color): Unit[] {
 }
 
 const fullmoveAt = (fen: string): number => Number(fen.split(' ')[5] ?? 99);
+
+/** THE ATTACKER TRADED OFF: on `fenAfter` (the student to move) the engine's
+ *  line `uci` has the student take a piece of theirs with a piece worth the
+ *  same and be taken back there (a trade) within its first three moves, and
+ *  that piece, from where it stood on `fenBefore`, hit a square next to the
+ *  student's king. */
+export function attackerTrade(fenBefore: string, san: string, uci: readonly string[], student: Color): { line: string[]; piece: PieceSymbol; from: string; aim: string; king: string } | null {
+  const b0 = boardOf(fenBefore);
+  if (!b0 || b0.turn() === student) return null;
+  const c = boardOf(fenBefore);
+  if (!c) return null;
+  let played: Move; try { played = c.move(san); } catch { return null; }
+  const dot = (s: string, side: Color): string => (side === 'b' ? `…${s}` : s);
+  const sans: string[] = []; const trail: Move[] = [];
+  for (let k = 0; k < Math.min(uci.length, 4); k++) {
+    let m: Move;
+    try { m = c.move({ from: uci[k].slice(0, 2), to: uci[k].slice(2, 4), promotion: uci[k][4] }); } catch { return null; }
+    trail.push(m); sans.push(dot(m.san, m.color));
+    if (m.color !== student || !m.captured || m.captured === 'p') continue;
+    if ((MATERIAL_VALUE[m.captured] ?? 0) !== (MATERIAL_VALUE[m.piece] ?? 0)) return null;
+    const back = uci[k + 1];
+    if (!back || back.slice(2, 4) !== m.to) return null;
+    try { if (!new Chess(c.fen()).move({ from: back.slice(0, 2), to: back.slice(2, 4), promotion: back[4] })) return null; } catch { return null; }
+    // Where the traded piece stood on the board the mover faced.
+    let sq: string = m.to;
+    for (let j = k - 1; j >= 0; j--) if (trail[j].color !== student && trail[j].to === sq) sq = trail[j].from;
+    // They took on that square themselves: taking back is a recapture, not a
+    // trade their move allowed.
+    if (played.to === m.to && played.captured && k === 0) return null;
+    if (played.to === sq) sq = played.from;
+    const at = b0.get(sq as Square);
+    if (!at || at.color === student || at.type !== m.captured) return null;
+    const king = b0.board().flat().find((x) => x && x.type === 'k' && x.color === student)?.square;
+    if (!king) return null;
+    const aim = kingRing(king).find((r) => b0.attackers(r as Square, other(student)).includes(sq as Square));
+    if (!aim) return null;
+    return { line: sans, piece: m.captured, from: sq, aim, king };
+  }
+  return null;
+}
 
 /** A move of the shielding piece within this of the engine's best is no mistake: the lesson is not said. */
 const SHIELD_MOVE_BAD_CP = 100;
@@ -942,6 +986,10 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // THE CLOCK AND THE OPPONENT (his clock and practical remarks), read off
   // the game record when the surface has one.
   if (i.clock) for (const read of clockReads(i.clock, i.student)) out.push({ kind: 'clock', read });
+  if (!mine && i.after[0]) {
+    const t = attackerTrade(i.fenBefore, i.san, i.after[0].moves, i.student);
+    if (t) out.push({ kind: 'attacker-traded', seat: 'student', played: `${mover === 'b' ? '…' : ''}${mv.san}`, ...t });
+  }
   if (i.clock && mine) {
     const low = clockReads(i.clock, i.student).find((r) => r.kind === 'clock-low' && r.mine);
     const trap = low && low.kind === 'clock-low' ? shieldTrap(i.fenBefore, mover) : null;
@@ -1839,6 +1887,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'pawn-storm-calm': return [m.pawn, m.king];
     case 'left-loose': return [m.unit.square, m.by.square];
     case 'hurry-shield': return [m.shield.square, m.by.square, m.behind.square];
+    case 'attacker-traded': return [m.from, m.aim, m.king];
     case 'escape-squares': return [m.to, ...m.bad];
     case 'retreat-or-trade': return [m.from, m.pawn];
     case 'knight-not-rim': return [m.to, m.rim, m.usual];

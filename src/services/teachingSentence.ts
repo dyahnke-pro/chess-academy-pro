@@ -4580,6 +4580,10 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       if (m.band === 'complex') return `${andList(m.moves)} all score about the same, but ${countWord(m.captures ?? 0)} captures are on the board for the two sides: a complicated position, worth a long think before you commit.`;
       return `This board deserves your time: only ${m.moves[0]} keeps the score, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
     case 'clock': return renderClockRead(m.read);
+    case 'attacker-traded': {
+      const piece = PIECE_NAMES[m.piece] ?? 'piece';
+      return `Their ${m.played} lets you trade off an attacker: after ${m.line.join(' ')} their ${piece} from ${m.from} is gone, and from there it was aimed at ${m.aim}, next to your king on ${m.king}. Each attacker traded makes the defence easier.`;
+    }
     case 'hurry-shield': {
       const nm = (u: { piece: string }): string => PIECE_NAMES[u.piece] ?? 'piece';
       return `With ${m.leftSec} seconds left, the quick move here is the wrong one: your ${nm(m.shield)} on ${m.shield.square} is hit by their ${nm(m.by)} on ${m.by.square}, but it is guarded, and it shields your ${nm(m.behind)} on ${m.behind.square}. Move the ${nm(m.shield)} and their ${nm(m.by)} takes the ${nm(m.behind)}.`;
