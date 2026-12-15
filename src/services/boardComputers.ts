@@ -160,7 +160,7 @@ import { rookBoxes } from './rookBox';
 import { promotionWithCheck } from './promotionWithCheck';
 import { kingRace } from './kingRace';
 import { fortress, fortressLine, fortressSquares } from './fortress';
-import { itineraryAt, itineraryLine } from './reviewPieceItinerary';
+import { itineraryAt, vacatedTargetAt, vacatedTargetLine, itineraryLine } from './reviewPieceItinerary';
 import { forcedRunAt, FORCED_RUN_LINE } from './reviewForcedSequence';
 import { threatPurpose } from './threatPurpose';
 import { temptingCaptureRead, attackerDefenderCount, countSaid, royalDefenderTarget, rookOnSeventh, badEnemyBishop } from './reviewTeachingPoints';
@@ -5559,7 +5559,17 @@ export const BOARD_COMPUTERS = {
     // minor piece's reroute to an advanced square.
     read: ({ fenBefore, san, student, history }, fact) => safe(() => {
       const r = itineraryAt(fenBefore, history, san);
-      if (!r) return null;
+      if (!r) {
+        // The same reading of the game behind the move, for a pawn capture: the piece it would have hit has gone.
+        const v = vacatedTargetAt(fenBefore, history, san);
+        if (!v) return null;
+        const vMine = v.mover === student;
+        const vText = vacatedTargetLine(v, san, vMine);
+        const vAfter = boardAfter(fenBefore, san) ?? fenBefore;
+        return fact({ key: `vacated-target:${v.square}`, claims: [`vacated-target:${v.square}`], text: vText,
+          proof: squaresProof(vText, [v.square]) ?? NO_PROOF.description, squares: [v.square], stakes: null,
+          seat: vMine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: vAfter });
+      }
       const mine = r.mover === student;
       const text = itineraryLine(r.itin, mine);
       const squares = r.itin.route.slice(-3);
@@ -8122,7 +8132,7 @@ export const BOARD_COMPUTERS = {
       const gl = sr.guardLost;
       if (gl) moveFact('does', 'weakness', 52, renderGuardLost({ mine, pawn: gl.pawn, left: gl.left, piece: gl.piece, queenTo: gl.queenTo ?? null, ...(gl.king ? { king: gl.king } : {}), ...(gl.xray ? { xray: gl.xray } : {}) }, subject), [gl.left], `guard-lost:${gl.left}`);
       const kg = sr.kingGuard;
-      if (kg) moveFact('does', kg.loses.length ? 'weakness' : 'guard', 50, renderKingGuard({ mine, to: kg.to, gains: kg.gains, loses: kg.loses }, subject), [kg.to, ...kg.gains.map((x) => x.square), ...kg.loses.map((x) => x.square)], `king-guard:${kg.to}`);
+      if (kg) moveFact('does', kg.loses.length || kg.thins.length ? 'weakness' : 'guard', 50, renderKingGuard({ mine, to: kg.to, gains: kg.gains, loses: kg.loses, thins: kg.thins }, subject), [kg.to, ...kg.gains.map((x) => x.square), ...kg.loses.map((x) => x.square), ...kg.thins.map((x) => x.square)], `king-guard:${kg.to}`);
       const ox = sr.overextended;
       if (ox) moveFact('does', 'weakness', 52, renderOverextended({ mine, pawn: ox.pawn, hitFrom: ox.hitFrom }, subject), [ox.pawn], `overextended:${ox.pawn}`);
       const ft = sr.fileTarget;

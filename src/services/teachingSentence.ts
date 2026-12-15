@@ -3803,7 +3803,7 @@ export function renderGuardLost(d: { mine: boolean; pawn: string; left: string; 
 }
 
 /** A king move's guard duty: the pieces it now guards, the pieces it leaves without a guard. */
-export function renderKingGuard(d: { mine: boolean; to: string; gains: ReadonlyArray<{ square: string; piece: string }>; loses: ReadonlyArray<{ square: string; piece: string; cut?: { square: string; piece: string } }> }, subject: string): string {
+export function renderKingGuard(d: { mine: boolean; to: string; gains: ReadonlyArray<{ square: string; piece: string }>; loses: ReadonlyArray<{ square: string; piece: string; cut?: { square: string; piece: string } }>; thins: ReadonlyArray<{ square: string; piece: string; guard: { square: string; piece: string }; eyed: { square: string; piece: string }; through: { square: string; piece: string; mine: boolean } }> }, subject: string): string {
   const own = sqOwner(d.mine);
   const list = (xs: ReadonlyArray<{ square: string; piece: string }>): string => andList(xs.map((x, i) => `${i === 0 ? `${own} ` : ''}${PIECE_NAMES[x.piece] ?? 'piece'} on ${x.square}`));
   const out: string[] = [];
@@ -3811,6 +3811,10 @@ export function renderKingGuard(d: { mine: boolean; to: string; gains: ReadonlyA
   if (d.loses.length) {
     const cuts = d.loses.filter((x) => x.cut).map((x) => ` On ${d.to} the king also stands between ${own} ${PIECE_NAMES[x.cut!.piece] ?? 'piece'} on ${x.cut!.square} and ${x.square}.`).join('');
     out.push(`${d.gains.length ? 'It' : subject} takes the king away from ${list(d.loses)}, which the king guarded: ${d.loses.length === 1 ? 'it has' : 'they have'} no guard now.${cuts}`);
+  }
+  for (const x of d.thins) {
+    const theirs = d.mine ? 'their' : 'your';
+    out.push(`${out.length ? 'It also' : subject} leaves ${own} ${PIECE_NAMES[x.piece] ?? 'piece'} on ${x.square} with one guard, the ${PIECE_NAMES[x.guard.piece] ?? 'piece'} on ${x.guard.square}: the king covered it from where it stood, and ${theirs} ${PIECE_NAMES[x.eyed.piece] ?? 'piece'} on ${x.eyed.square} looks at it through the ${PIECE_NAMES[x.through.piece] ?? 'piece'} on ${x.through.square}.`);
   }
   return out.join(' ');
 }
@@ -4118,7 +4122,8 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
         `${lead}, ${tryUnit(c.unit, student)} is attacked ${n(c.attackers)} and defended ${n(c.defenders)}, so it cannot be won by taking.`,
       ], stem);
     }
-    case 'guarded-square': return rotateStem([
+    case 'guarded-square': if (c.second) return `${t.name} does not work: ${tryUnit(c.guard, student)} guards ${c.square}, and so does ${tryUnit(c.second, student)}, so ${c.take} takes the ${TRY_PIECE[t.piece]} at once.`;
+      return rotateStem([
       `${t.name} does not quite work, because ${tryUnit(c.guard, student)} guards ${c.square}: ${c.take} takes it at once.`,
       `The trouble with ${t.name} is that ${tryUnit(c.guard, student)} guards ${c.square}, so ${c.take} comes at once and the idea does not quite work.`,
     ], stem);
@@ -4254,7 +4259,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
         : `${t.name} guards ${tryUnit(c.guarded, student)}, which nothing guarded before.`;
       return c.then?.length ? `${said.slice(0, -1)}; then ${andList(c.then)} ${c.then.length > 1 ? 'come' : 'comes'}.` : said;
     }
-    case 'no-threat': return `If ${t.name}, it hits ${andList(c.hits.map((h) => tryUnit(h, student)))} but threatens nothing serious, so ${t.mover === student ? 'they have' : 'you have'} time for ${c.reply}.`;
+    case 'no-threat': return `If ${t.name}, it hits ${andList(c.hits.map((h) => tryUnit(h, student)))} but threatens nothing serious, so ${t.mover === student ? 'they have' : 'you have'} time for ${c.reply}.${c.held ? ` ${tryUnit(c.held.unit, student).replace(/^./, (x) => x.toUpperCase())} is guarded ${c.held.guards === 1 ? 'once' : c.held.guards === 2 ? 'twice' : `${c.held.guards} times`} and hit ${c.held.hitsOn === 1 ? 'once' : c.held.hitsOn === 2 ? 'twice' : `${c.held.hitsOn} times`}, so it can be left where it is.` : ''}`;
     case 'loose-holds': return `If ${t.name}, ${tryUnit(c.pawn, student)} has no pawn left to guard it, but nothing wins it at once: ${c.reply} comes instead.`;
     case 'compare': {
       if (c.mode === 'max-back') {
@@ -4281,6 +4286,38 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
           `${mate}. ${c.better} goes on.`,
           `${c.better} was the way to go on: ${mate}.`,
         ], stem);
+    }
+    case 'flight-unused': {
+      const whose = t.mover === student ? 'your' : 'their';
+      return `${t.name} frees ${c.square} for ${whose} king, but the engine's line never uses it: after ${c.reply}, ${c.back} puts the ${TRY_PIECE[c.piece]} straight back.`;
+    }
+    case 'king-guards': {
+      const mine = t.mover === student;
+      return `${t.name} hits ${tryUnit(c.unit, student)}, which nothing guards. The engine defends it with the king, ${c.reply}, and that costs ${mine ? 'them' : 'you'} the right to castle.`;
+    }
+    case 'also-hangs': {
+      // The unit is named only when the gain is exactly its worth (taken for nothing); else the count is said — a
+      // queen taken for a pawn is eight points, not "a rook".
+      const worthOf = ({ p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 } as Record<string, number>)[c.unit.piece];
+      const what = c.gain === 2 && c.unit.piece === 'r' ? 'the exchange' : c.gain === worthOf ? (c.unit.piece === 'q' ? 'a queen' : c.unit.piece === 'r' ? 'a rook' : c.unit.piece === 'p' ? 'a pawn' : 'a piece') : `${c.gain} pawns' worth`;
+      return `${lead}, ${c.capture} is there as well: by the count it wins ${what}${c.gainer === student ? '' : ' for them'}. The engine keeps it in reserve and plays ${c.first} first.`;
+    }
+    case 'settles-ahead': {
+      // The lead is a count, not a unit: five points may be a bishop and two pawns, so no piece is named.
+      const up = c.lead === 1 ? 'a pawn' : `${c.lead} pawns' worth`;
+      const who = c.side === student ? 'you are' : 'they are';
+      const tail = c.side !== t.mover ? ` ${t.name} wins nothing back.` : '';
+      return `After ${line}, every capture has been answered, and ${who} still ${up} up, exactly as before.${tail}`;
+    }
+    case 'backs-hole': {
+      const mine = t.mover === student;
+      const guard = c.guard ? ` For now ${tryUnit(c.guard, student)} watches it.` : '';
+      const held = c.pawns.length > 1 ? `${mine ? 'your' : 'their'} pawns on ${andList(c.pawns)} hold it` : `${mine ? 'your' : 'their'} pawn on ${c.pawns[0]} holds it`;
+      return `${t.name} also backs ${c.hole} for ${mine ? 'your' : 'their'} knight on ${c.knight}: no pawn of ${mine ? 'theirs' : 'yours'} can ever cover that square, ${held}, and the knight is one jump away.${guard}`;
+    }
+    case 'shield-mate': {
+      const answer = c.answer ? ` The engine's answer is ${c.answer}${c.answerCaptures ? ', trading there instead' : ''}.` : '';
+      return `${lead}, ${tryUnit(c.shield, student)} cannot move: wherever it goes, ${c.mate.replace('#', '')} is mate.${answer}`;
     }
     case 'trades-level': return rotateStem([
       `${t.name} leads to equal material: after ${line}, every capture has been answered and nobody is ahead.`,
