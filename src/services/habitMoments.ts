@@ -143,6 +143,10 @@ export type HabitMoment =
    *  the pieces aimed at the student's king — the engine's own best line makes
    *  the trade. `line`: the moves up to the capture, Black's with dots. */
   | { kind: 'attacker-traded'; seat: 'student'; played: string; line: string[]; piece: PieceSymbol; from: string; aim: string; king: string }
+  /** mirror build 6 (-FRuD #351): they grab a pawn, the engine had a better
+   *  move by `gapCp`, and the student's best reply is a check: the attack
+   *  moves first. `played`/`best`/`reply` carry Black's dots. */
+  | { kind: 'grab-lets-attack'; seat: 'student'; played: string; best: string; reply: string; gapCp: number; pawn: string; mate: boolean }
 
 export type CheckAnswer = 'king' | 'block' | 'capture';
 
@@ -479,6 +483,11 @@ function kingZoneAttackers(c: Chess, side: Color): Unit[] {
 }
 
 const fullmoveAt = (fen: string): number => Number(fen.split(' ')[5] ?? 99);
+
+/** Their pawn grab is priced when the engine has a move at least this much better… */
+const GRAB_COST_CP = 50;
+/** …and the student stands at least this well after it. */
+const GRAB_STUDENT_AHEAD_CP = 150;
 
 /** THE ATTACKER TRADED OFF: on `fenAfter` (the student to move) the engine's
  *  line `uci` has the student take a piece of theirs with a piece worth the
@@ -986,6 +995,35 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // THE CLOCK AND THE OPPONENT (his clock and practical remarks), read off
   // the game record when the surface has one.
   if (i.clock) for (const read of clockReads(i.clock, i.student)) out.push({ kind: 'clock', read });
+  // THEIR PAWN GRAB, YOUR ATTACK FIRST: not a recapture, the engine's read
+  // before and after the move prices it, the student stands clearly better
+  // after it, and the student's best reply gives check.
+  if (!mine && mv.captured === 'p' && moverBefore !== null && i.before[0] && i.after[0]) {
+    const last = i.history[i.history.length - 1] ?? '';
+    const lastTo = (last.match(/[a-h][1-8]/g) ?? []).pop();
+    const recapture = last.includes('x') && lastTo === mv.to;
+    const playedCp = cpFor(i.after[0], mover);
+    const bestUci = i.before[0].moves[0] ?? '';
+    const replyUci = i.after[0].moves[0] ?? '';
+    if (!recapture && playedCp !== null && moverBefore - playedCp >= GRAB_COST_CP && -playedCp >= GRAB_STUDENT_AHEAD_CP && bestUci && bestUci !== playedUci && replyUci) {
+      // The engine's own move must leave the pawn alone: where it takes too,
+      // the lesson is which capture, not whether to take.
+      const bb = boardOf(i.fenBefore);
+      let bestMv: Move | null = null;
+      try { bestMv = bb ? bb.move({ from: bestUci.slice(0, 2), to: bestUci.slice(2, 4), promotion: bestUci[4] }) : null; } catch { bestMv = null; }
+      const best = bestMv && !bestMv.captured ? bestMv.san : null;
+      const r = boardOf(fenAfter);
+      let reply: Move | null = null;
+      try { reply = r ? r.move({ from: replyUci.slice(0, 2), to: replyUci.slice(2, 4), promotion: replyUci[4] }) : null; } catch { reply = null; }
+      // "Under fire" is a count on the board: at least two of the student's
+      // pieces hit the squares round their king once the pawn is taken.
+      const atKing = kingZoneAttackers(after, mover).length;
+      if (best && reply && r && r.inCheck() && atKing >= 2) {
+        const d = (x: string, side: Color): string => `${side === 'b' ? '…' : ''}${x}`;
+        out.push({ kind: 'grab-lets-attack', seat: 'student', played: d(mv.san, mover), best: d(best, mover), reply: d(reply.san, other(mover)), gapCp: moverBefore - playedCp, pawn: mv.to, mate: r.isCheckmate() });
+      }
+    }
+  }
   if (!mine && i.after[0]) {
     const t = attackerTrade(i.fenBefore, i.san, i.after[0].moves, i.student);
     if (t) out.push({ kind: 'attacker-traded', seat: 'student', played: `${mover === 'b' ? '…' : ''}${mv.san}`, ...t });
@@ -1888,6 +1926,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'left-loose': return [m.unit.square, m.by.square];
     case 'hurry-shield': return [m.shield.square, m.by.square, m.behind.square];
     case 'attacker-traded': return [m.from, m.aim, m.king];
+    case 'grab-lets-attack': return [m.pawn];
     case 'escape-squares': return [m.to, ...m.bad];
     case 'retreat-or-trade': return [m.from, m.pawn];
     case 'knight-not-rim': return [m.to, m.rim, m.usual];
