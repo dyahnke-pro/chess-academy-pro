@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, Suspense, type ReactNode } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { lazyPage } from './utils/lazyPage';
 import { PageFallback } from './components/ui/PageFallback';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
@@ -52,7 +52,8 @@ import { initBilling, getStableAnalyticsId } from './services/billingService';
 import { useFreeTierStore } from './stores/freeTierStore';
 import { ReviewPrompt } from './components/Feedback/ReviewPrompt';
 import { withWebOrigin } from './utils/webOrigin';
-import { startSessionWatch, launchLanding } from './services/sessionWatch';
+import { startSessionWatch } from './services/sessionWatch';
+import { KilledLaunchLanding } from './components/KilledLaunchLanding';
 
 const AcademyPage = lazyPage('AcademyPage', () => import('./components/Academy/AcademyPage').then((m) => m.AcademyPage));
 const CourseSyllabusPage = lazyPage('CourseSyllabusPage', () => import('./components/Academy/CourseSyllabusPage').then((m) => m.CourseSyllabusPage));
@@ -173,43 +174,6 @@ function CoachActuatorBridge(): null {
     setCoachDifficulty(targetElo >= base + 100 ? 'hard' : targetElo <= base - 100 ? 'easy' : 'medium');
   }), [setCoachDifficulty]);
   return null;
-}
-
-/**
- * 🔒 A KILLED LAUNCH LANDS ON HOME (2026-11-26). iOS reopens a killed web view
- * at the URL it died on; a page that killed it would open and kill it again.
- * Holds the routes for the one meta read that says whether the last session
- * was killed, then sends a killed launch to '/' before any page mounts.
- */
-function KilledLaunchLanding({ children }: { children: ReactNode }): JSX.Element | null {
-  const navigate = useNavigate();
-  // The router hands out a new `navigate` on every route change; the landing
-  // is decided once per launch, so the effect reads it through a ref.
-  const navigateRef = useRef(navigate);
-  navigateRef.current = navigate;
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    const opened = window.location.pathname;
-    void launchLanding(opened)
-      .then((landing) => {
-        if (!alive) return;
-        if (landing) {
-          void logAppAudit({
-            kind: 'launch-landed-home',
-            category: 'app',
-            source: 'App.KilledLaunchLanding',
-            summary: `last session was killed — launch sent home from ${opened}`,
-            details: JSON.stringify({ opened }),
-          });
-          void navigateRef.current(landing, { replace: true });
-        }
-      })
-      .catch(() => undefined)
-      .finally(() => { if (alive) setReady(true); });
-    return () => { alive = false; };
-  }, []);
-  return ready ? <>{children}</> : null;
 }
 
 export function App(): JSX.Element {
