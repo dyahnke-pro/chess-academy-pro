@@ -99,3 +99,17 @@ describe('the piece that moves away was a guard (#180)', () => {
     expect(t.some((x) => /a guard short/.test(x))).toBe(false);
   });
 });
+
+describe('a discovered check that does no harm (#176)', () => {
+  // the pin variation: …Nxc3, and Qxg7 allows the knight to move with check from the bishop on b4.
+  const FEN = 'rnbqk2r/pp1p1ppp/4p3/4P3/1b1N2Q1/2n5/PPP2PPP/R1B1KB1R w KQkq - 0 8';
+  const QXG7: L = { moves: ['g4g7', 'h8f8', 'a2a3', 'd8a5', 'd4b3', 'c3e4', 'a3b4', 'a5b4', 'b3d2', 'e4d2'], cp: 137 };
+  const A3: L = { moves: ['a2a3', 'b4f8', 'b2c3', 'd8c7', 'g4g3', 'a7a6', 'f1e2', 'd7d6', 'c1f4'], cp: 49 };
+  it('Qxg7: the knight can check by stepping away, and none of its squares hits the queen', () => {
+    expect(said(FEN, [QXG7, A3])).toContain("Qxg7 leaves them a discovered check, their knight on c3 stepping off the line of their bishop on b4, but it does no harm: no square the knight can go to with check hits your queen on g7 or takes a piece. The engine's line lets …Ne4+ happen and still has you ahead.");
+  });
+  it('not said when a knight check would hit the queen (queen left on f4 by h3: …Ne2+ and …Nd5+ hit it)', () => {
+    const t = said('rnbqk2r/pp1p1ppp/4p3/4P3/1b1N1Q2/2n5/PPP2PPP/R1B1KB1R w KQkq - 0 8', [{ moves: ['h2h3', 'c3e4', 'c2c3', 'e4f6'], cp: 137 }, { moves: ['a2a3', 'b4f8', 'b2c3'], cp: 49 }]);
+    expect(t.some((x) => /discovered check/.test(x) && /does no harm/.test(x))).toBe(false);
+  });
+});

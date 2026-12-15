@@ -4173,6 +4173,11 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const still = c.still ? ` ${c.still.move} adds a guard, but the count on ${c.left.square} still wins ${c.still.gain === 2 && c.left.piece === 'r' ? 'the exchange' : c.still.gain === 1 ? 'a pawn' : `${c.still.gain} pawns' worth`} for ${t.mover === student ? 'them' : 'you'}.` : '';
       return `${t.name} takes ${whose} ${TRY_PIECE[t.piece]} off ${c.from}, where it guarded ${tryUnit(c.left, student)}: the ${TRY_PIECE[c.left.piece]} is a guard short, so ${c.reply} threatens to win it${cover}.${still}`;
     }
+    case 'discovery-harmless': {
+      const mine = t.mover === student;
+      const f = TRY_PIECE[c.front.piece];
+      return `${t.name} leaves ${mine ? 'them' : 'you'} a discovered check, ${tryUnit(c.front, student)} stepping off the line of ${tryUnit(c.back, student)}, but it does no harm: no square the ${f} can go to with check hits ${mine ? 'your' : 'their'} queen on ${c.queen} or takes a piece. The engine's line lets ${c.check} happen and still has ${mine ? 'you' : 'them'} ahead.`;
+    }
     case 'takes-all-lose': {
       const mine = t.mover === student;
       const lost = tryUnit(c.lost, student);

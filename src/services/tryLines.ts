@@ -223,6 +223,11 @@ export type TryClaim =
   | { kind: 'leaves-guard'; left: TryUnit; from: Square; reply: string; cover: string | null;
     /** the line's next move adds a guard to `left`, yet the exchange on its square still wins `gain` (pawns' worth) */
     still?: { move: string; gain: number } }
+  /** A DISCOVERED CHECK THAT DOES NO HARM (mirror -FRuDd_oXz4 #176): after the try (the engine's move or close to
+   *  it, the mover a pawn or more ahead by the engine) their `front` can step off the line of `back` with check in
+   *  two or more ways; none of those moves takes a piece, mates or hits the mover's queen (`queen`), and the
+   *  engine's line plays one of them (`check`) with the mover still ahead. */
+  | { kind: 'discovery-harmless'; front: TryUnit; back: TryUnit; queen: Square; check: string }
   /** THE COUNT: at the line's quiet end, the unit on the square the line's capture run ended on is attacked
    *  and defended the same number of times (two or more): taking it does not win it (Nd2 #63/#64). */
   | { kind: 'count'; unit: TryUnit; attackers: number; defenders: number; take: string | null };
@@ -1473,6 +1478,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'clears-flight': return [c.square, ...c.danger.map((d) => d.square)];
     case 'check-blocked': return [c.checker.square, c.target.square];
     case 'takes-all-lose': return [c.checker.square, c.lost.square];
+    case 'discovery-harmless': return [c.front.square, c.back.square, c.queen];
     case 'leaves-guard': return [c.left.square, c.from];
     case 'drops-hit': return [c.target.square, c.from];
     case 'forced-give': return [c.forker.square, c.forked[0].square, c.forked[1].square];
@@ -1775,7 +1781,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);
@@ -1940,6 +1946,41 @@ function leavesGuardRead(w: LineWalk): { claim: TryClaim; at: number } | null {
     const left3 = c && c.color === mover && !c.captured ? see(w.boards[3], u.square) : null;
     const still = c && !cover && left3 !== null && left3 >= 2 && w.boards[3].attackers(u.square, mover).includes(c.to) && !b2.attackers(u.square, mover).includes(c.from) ? { move: dotted(c.san, c.color), gain: left3 } : undefined;
     return { claim: { kind: 'leaves-guard', left: u, from: t.from, reply: dotted(r.san, r.color), cover, ...(still ? { still } : {}) }, at: cover || still ? 2 : 1 };
+  }
+  return null;
+}
+
+/** `discovery-harmless`: see the claim. */
+function discoveryHarmlessRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0]; const b1 = w.boards[1];
+  const mover = t.color; const them = other(mover);
+  if (b1.isCheck()) return null;
+  const king = kingOf(b1, mover); const queen = units(b1, mover).find((u) => u.piece === 'q');
+  if (!king || !queen) return null;
+  const byFront = new Map<Square, Array<{ m: Move; back: Square }>>();
+  for (const m of b1.moves({ verbose: true })) {
+    if (!m.san.includes('+') && !m.san.includes('#')) continue;
+    const a = boardOf(b1.fen());
+    if (!a || !play(a, uciOf(m))) continue;
+    const back = a.attackers(king, them).find((s) => s !== m.to);
+    if (!back) continue;
+    byFront.set(m.from, [...(byFront.get(m.from) ?? []), { m, back }]);
+  }
+  for (const [from, list] of byFront) {
+    if (list.length < 2) continue;
+    const harm = list.some(({ m }) => {
+      if (m.san.includes('#') || (m.captured && m.captured !== 'p')) return true;
+      const a = boardOf(b1.fen());
+      return !a || !play(a, uciOf(m)) || a.attackers(queen.square, them).length > b1.attackers(queen.square, them).length;
+    });
+    if (harm) continue;
+    // the engine's line plays one of them, the front piece still on its square
+    const i = w.moves.findIndex((x, n) => n >= 1 && x.color === them && x.from === from && x.san.includes('+') && !w.moves.slice(1, n).some((y) => y.from === from || y.to === from));
+    if (i < 0) continue;
+    const queenThen = units(w.boards[i], mover).find((u) => u.piece === 'q');
+    if (!queenThen || queenThen.square !== queen.square || w.boards[i + 1].attackers(queen.square, them).length > w.boards[i].attackers(queen.square, them).length) continue;
+    const fp = b1.get(from)!; const bp = b1.get(list[0].back)!;
+    return { claim: { kind: 'discovery-harmless', front: { piece: fp.type, square: from, color: them }, back: { piece: bp.type, square: list[0].back, color: them }, queen: queen.square, check: dotted(w.moves[i].san, them) }, at: 0 };
   }
   return null;
 }
