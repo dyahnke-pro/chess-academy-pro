@@ -155,7 +155,7 @@ import { deflectionOn } from './deflection';
 import { frozenTarget } from './frozenTarget';
 import { pictureLedger, pictureCounterplay, pictureTarget, ledgerKey, ledgerText, ledgerSquares, counterplayText, targetText, moveAnswersTarget, planTargetText, moveWorksOnPlan } from './pictureLedger';
 import { centreDuo } from './centreDuo';
-import { noSafeChecks } from './noSafeChecks';
+import { noSafeChecks, checksRunOut } from './noSafeChecks';
 import { promotionWithCheck } from './promotionWithCheck';
 import { kingRace } from './kingRace';
 import { fortress, fortressLine, fortressSquares } from './fortress';
@@ -9240,7 +9240,14 @@ export const BOARD_COMPUTERS = {
     // has only checks that hand the piece over, the other side safe ones.
     read: ({ fen, student }, fact) => safe(() => {
       const n = noSafeChecks(fen, student);
-      if (!n) return null;
+      if (!n) {
+        // The other answer to "can they keep checking?": the safe checks end in a guarded block.
+        const out = checksRunOut(fen, student);
+        if (!out) return null;
+        const k = `checks-run-out:${out.side}`;
+        return fact({ key: k, claims: [k], text: out.text, proof: NO_PROOF.description, squares: [...out.squares], stakes: null,
+          seat: out.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+      }
       const side = n.side;
       // Said once a game for each side: the next board where it still holds
       // is the same lesson again (colle800 Bh6, then Bf6).
