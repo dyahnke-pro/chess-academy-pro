@@ -90,12 +90,17 @@ async function claimRateLimit(now: number): Promise<boolean> {
 }
 
 /** Inspect MP3 bytes the way the iOS player does — names a bad body. */
-function mp3Verdict(buf: ArrayBuffer, contentType: string | null): { ok: boolean; detail: string } {
+/** A real MP3 starts with an ID3 tag or an MPEG frame sync and is served as
+ *  audio. The size floor only rules out a stub: Google's clip for "." is
+ *  2,016 bytes, and the old 2,048 floor (sized for Polly) read the working
+ *  voice as down every hour (2026-12-15: 83 false alerts in 30 days). */
+export const MIN_MP3_BYTES = 512;
+export function mp3Verdict(buf: ArrayBuffer, contentType: string | null): { ok: boolean; detail: string } {
   const head = new Uint8Array(buf.slice(0, 4));
   const isId3 = head[0] === 0x49 && head[1] === 0x44 && head[2] === 0x33;
   const isSync = head[0] === 0xff && (head[1] & 0xe0) === 0xe0;
   const header = isId3 ? 'id3' : isSync ? 'mpeg-sync' : 'INVALID';
-  const ok = (isId3 || isSync) && buf.byteLength >= 2048 && (contentType ?? '').includes('audio');
+  const ok = (isId3 || isSync) && buf.byteLength >= MIN_MP3_BYTES && (contentType ?? '').includes('audio');
   return { ok, detail: `${buf.byteLength}B hdr=${header} ct=${contentType ?? 'none'}` };
 }
 
@@ -201,7 +206,9 @@ async function readState(): Promise<MonitorState> {
   try {
     const { blobs } = await list({ prefix: BLOB_PATH, limit: 1 });
     if (blobs.length > 0) {
-      const res = await fetch(blobs[0].url, { cache: 'no-store' });
+      // The blob's URL is CDN-cached; a stale copy made a failure that was
+      // already reported read as new again (writeState keeps the cache short).
+      const res = await fetch(`${blobs[0].url}?t=${Date.now()}`, { cache: 'no-store' });
       if (res.ok) return { ...fresh, ...((await res.json()) as Partial<MonitorState>) };
     }
   } catch {
@@ -216,6 +223,8 @@ async function writeState(state: MonitorState): Promise<void> {
     contentType: 'application/json',
     addRandomSuffix: false,
     allowOverwrite: true,
+    // Blob URLs cache for a month by default; this file is rewritten hourly.
+    cacheControlMaxAge: 60,
   });
 }
 

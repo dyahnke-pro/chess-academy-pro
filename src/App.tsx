@@ -1,4 +1,4 @@
-import { useState, useEffect, Suspense, type ReactNode } from 'react';
+import { useState, useEffect, useRef, Suspense, type ReactNode } from 'react';
 import { lazyPage } from './utils/lazyPage';
 import { PageFallback } from './components/ui/PageFallback';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
@@ -183,6 +183,10 @@ function CoachActuatorBridge(): null {
  */
 function KilledLaunchLanding({ children }: { children: ReactNode }): JSX.Element | null {
   const navigate = useNavigate();
+  // The router hands out a new `navigate` on every route change; the landing
+  // is decided once per launch, so the effect reads it through a ref.
+  const navigateRef = useRef(navigate);
+  navigateRef.current = navigate;
   const [ready, setReady] = useState(false);
   useEffect(() => {
     let alive = true;
@@ -198,13 +202,13 @@ function KilledLaunchLanding({ children }: { children: ReactNode }): JSX.Element
             summary: `last session was killed — launch sent home from ${opened}`,
             details: JSON.stringify({ opened }),
           });
-          void navigate(landing, { replace: true });
+          void navigateRef.current(landing, { replace: true });
         }
       })
       .catch(() => undefined)
       .finally(() => { if (alive) setReady(true); });
     return () => { alive = false; };
-  }, [navigate]);
+  }, []);
   return ready ? <>{children}</> : null;
 }
 

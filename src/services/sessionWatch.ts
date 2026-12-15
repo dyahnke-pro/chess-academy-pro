@@ -121,10 +121,19 @@ export function landingAfterKill(report: Record<string, unknown> | null, path: s
  *  the `webview_killed` report (analytics starts after the landing). */
 let landedFrom: string | null = null;
 
+/** Whether this launch's landing has been decided. */
+let landingDecided = false;
+
 /** The launch's landing: '/' when the last session was killed off the home
- *  screen (carried on the `webview_killed` report as `landed_home_from`), else null. */
+ *  screen (carried on the `webview_killed` report as `landed_home_from`), else null.
+ *  🔒 ONCE PER LAUNCH (2026-12-15): the answer is used up on the first call.
+ *  It was asked again on every route change, and the killed report never
+ *  cleared, so every tap after a kill went home — 11 phones since Nov 27, up
+ *  to 52 bounces in a sitting, one paying user writing "Cannot access app". */
 export async function launchLanding(path: string): Promise<string | null> {
   if (typeof window === 'undefined') return null;
+  if (landingDecided) return null;
+  landingDecided = true;
   const report = await readPrevious();
   let native = false;
   try { native = Capacitor.isNativePlatform(); } catch { native = false; }
@@ -138,6 +147,7 @@ export function __resetSessionWatchForTests(): void {
   previousRead = null;
   started = false;
   landedFrom = null;
+  landingDecided = false;
   appActive = null;
 }
 

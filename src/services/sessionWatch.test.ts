@@ -100,3 +100,25 @@ describe('the native app state marks the session clean', () => {
     expect(await read()).toBe(false);
   });
 });
+
+describe('launchLanding — decided once per launch (2026-12-15: every tap went home)', () => {
+  it('a killed launch is sent home once, and later route changes are not', async () => {
+    const { vi } = await import('vitest');
+    vi.resetModules();
+    vi.doMock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => true } }));
+    vi.doMock('../db/schema', () => ({
+      db: { meta: {
+        get: async () => ({ value: JSON.stringify({ startedAt: 0, lastBeat: 1000, route: '/openings', clean: false, poolWorkers: 0, analysing: false }) }),
+        put: async () => undefined,
+      } },
+    }));
+    vi.doMock('./analytics', () => ({ captureEvent: () => undefined }));
+    vi.doMock('./foregroundActivity', () => ({ holdBackfills: () => undefined }));
+    const sw = await import('./sessionWatch');
+    sw.__resetSessionWatchForTests();
+    expect(await sw.launchLanding('/openings')).toBe('/');
+    expect(await sw.launchLanding('/openings')).toBeNull();
+    expect(await sw.launchLanding('/coach/home')).toBeNull();
+    vi.doUnmock('@capacitor/core'); vi.doUnmock('../db/schema'); vi.doUnmock('./analytics'); vi.doUnmock('./foregroundActivity');
+  });
+});
