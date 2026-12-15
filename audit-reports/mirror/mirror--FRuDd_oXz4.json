@@ -707,6 +707,158 @@
     "computer": "tryLines",
     "text": "… your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5."
    }
+  },
+  "70": {
+   "ply": 27,
+   "verdict": "missing",
+   "note": "'not ready for f4 yet' — the reason is his …f5 counter (#72)",
+   "rejudge": "v2"
+  },
+  "364": {
+   "ply": 27,
+   "verdict": "whole",
+   "coach": {
+    "ply": 26,
+    "computer": "tryLines",
+    "text": "… your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5."
+   }
+  },
+  "71": {
+   "ply": 28,
+   "verdict": "missing",
+   "note": "habit: after their reply, re-check whether your plan still works and whether a new one opened"
+  },
+  "366": {
+   "ply": 28,
+   "verdict": "missing",
+   "note": "same habit as #71"
+  },
+  "72": {
+   "ply": 28,
+   "verdict": "missing",
+   "note": "f4 exf4 gxf4 is walked, but his refutation …f5 is not; coach even says 'the engine still rates f4 fine'",
+   "rejudge": "v2"
+  },
+  "365": {
+   "ply": 28,
+   "verdict": "missing",
+   "note": "same as #72",
+   "rejudge": "v2"
+  },
+  "74": {
+   "ply": 28,
+   "verdict": "missing",
+   "note": "line f4 exf4 gxf4 …f5: queen x-rays Be3",
+   "rejudge": "v2"
+  },
+  "75": {
+   "ply": 28,
+   "verdict": "missing",
+   "note": "Ne2 is not the fix; the bishop on e3 needs a guard"
+  },
+  "76": {
+   "ply": 28,
+   "verdict": "missing",
+   "note": "guarding Be3 would take the sting out of …f5"
+  },
+  "77": {
+   "ply": 28,
+   "verdict": "missing",
+   "note": "Qd2 …Nc5 then f4 exf4 leaves e4 hanging",
+   "rejudge": "v2"
+  },
+  "237": {
+   "ply": 28,
+   "verdict": "whole",
+   "coach": {
+    "ply": 28,
+    "computer": "purposeIdeas",
+    "text": "…Nd7 is on its way to c5, a central square where no pawn of yours can ever kick their knight away."
+   }
+  },
+  "238": {
+   "ply": 28,
+   "verdict": "whole",
+   "coach": {
+    "ply": 28,
+    "computer": "purposeIdeas",
+    "text": "(same sentence as #237)"
+   }
+  },
+  "239": {
+   "ply": 28,
+   "verdict": "whole",
+   "coach": {
+    "ply": 28,
+    "computer": "namedStructureFormed",
+    "text": "This is the King's Indian pawn chain. …"
+   }
+  },
+  "78": {
+   "ply": 29,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 29,
+    "computer": "planIdeas",
+    "text": "h4, then h5 hits their knight on g6: a fair plan."
+   },
+   "note": "new plan said; 'f4 is shelved' not"
+  },
+  "367": {
+   "ply": 29,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 29,
+    "computer": "planIdeas",
+    "text": "(same)"
+   },
+   "note": "same as #78"
+  },
+  "79": {
+   "ply": 29,
+   "verdict": "missing",
+   "note": "the pawn on g3 backs the h-pawn's advance"
+  },
+  "80": {
+   "ply": 29,
+   "verdict": "missing",
+   "note": "…Nxh4 gxh4 …Qxh4+ Kg2: coach has it only from a different board (after f3)",
+   "rejudge": "v2"
+  },
+  "81": {
+   "ply": 29,
+   "verdict": "missing",
+   "note": "in that line the knight on g1 guards h3",
+   "rejudge": "v2"
+  },
+  "82": {
+   "ply": 29,
+   "verdict": "whole",
+   "coach": {
+    "ply": 29,
+    "computer": "planIdeas",
+    "text": "h4, then h5 hits their knight on g6: a fair plan. …"
+   }
+  },
+  "83": {
+   "ply": 29,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 29,
+    "computer": "squareReads",
+    "text": "h4 clears h3 for your knight on g1, which goes there next."
+   },
+   "note": "h3 no longer a weak pawn; g5 as a post for the bishop not said (coach says it for the knight)"
+  },
+  "85": {
+   "ply": 29,
+   "verdict": "missing",
+   "note": "f4 becomes much less likely once the pawn is on h5"
+  },
+  "86": {
+   "ply": 29,
+   "verdict": "missing",
+   "note": "with h5 in, f4 would badly weaken your own king"
   }
  }
 }
