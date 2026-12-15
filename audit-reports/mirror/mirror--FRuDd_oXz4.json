@@ -178,7 +178,8 @@
    "coach": {
     "ply": 9,
     "computer": "evalReading",
-    "text": "Roughly balanced — your pawns on d5 and e4 give you more space."
+    "text": "Roughly balanced — your pawns on d5 and e4 give you more space. Your bishop on c1 and bishop on f1 haven't moved.",
+    "was": "Roughly balanced — your pawns on d5 and e4 give you more space."
    },
    "note": "space edge said; 'Black keeps winning chances' not"
   },
@@ -249,8 +250,9 @@
    "coach": {
     "ply": null,
     "computer": "tryLines",
-    "text": "After …O-O Nxe5: your plan in the best line: O-O puts your king in safety, after …Nexd5, exd5 takes their knight on d5, then c4 backs your pawn on d5.",
-    "board": "line board after bxc3"
+    "text": "After …Bxc3+ bxc3: their plan in the best line: …d6 backs their pawn on e5, then …O-O puts their king in safety.",
+    "board": "line board after bxc3",
+    "was": "After …O-O Nxe5: your plan in the best line: O-O puts your king in safety, after …Nexd5, exd5 takes their knight on d5, then c4 backs your pawn on d5."
    }
   },
   "16": {
@@ -327,7 +329,7 @@
    "coach": {
     "ply": 16,
     "computer": "situationLesson",
-    "text": "(same sentence as #23)"
+    "text": "The centre is locked, d5 against d6, so nothing opens soon and development need not be rushed. Each move counts for less in a closed centre, so many move orders work: the general plan matters more than each single move. The play comes from a pawn break: c6 for them."
    }
   },
   "201": {
@@ -355,7 +357,8 @@
    "coach": {
     "ply": 17,
     "computer": "tryLines",
-    "text": "After h3 …O-O: In the best line, …Nf4 swings their knight to the kingside, toward your king."
+    "text": "After …b6 Be3: In the best line, …Nf4 swings their knight to the kingside, toward your king.",
+    "was": "After h3 …O-O: In the best line, …Nf4 swings their knight to the kingside, toward your king."
    },
    "note": "strict pass: only the …Nf4 jump is said, not that their pieces stand well"
   },
@@ -365,7 +368,8 @@
    "coach": {
     "ply": 16,
     "computer": "tryLines",
-    "text": "… Improve your pieces, one by one: Nc4 gets more active and centralises on c4."
+    "text": "The plan on this board, starting with Nd2 …b6: Improve your pieces, one by one: Nc4 gets more active and centralises on c4.",
+    "was": "… Improve your pieces, one by one: Nc4 gets more active and centralises on c4."
    },
    "note": "improving moves said for you; 'they have no clear plan' not said"
   },
@@ -398,7 +402,8 @@
    "coach": {
     "ply": 19,
     "computer": "planIdeas",
-    "text": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan."
+    "text": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan. The engine prefers Kh2, a little better.",
+    "was": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan."
    }
   },
   "30": {
@@ -407,7 +412,8 @@
    "coach": {
     "ply": 19,
     "computer": "planIdeas",
-    "text": "(same sentence as #29)"
+    "text": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan. The engine prefers Kh2, a little better.",
+    "was": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan."
    }
   },
   "31": {
@@ -538,7 +544,8 @@
    "coach": {
     "ply": 25,
     "computer": "planOfTheBoard",
-    "text": "Your plan builds to f4: it attacks their pawn on e5 in the centre. If they take, a file opens on the kingside for your rooks …"
+    "text": "Their plan builds to …d6: it attacks your pawn on e5 in the centre. If you take, it opens the d-file for their rooks.",
+    "was": "Your plan builds to f4: it attacks their pawn on e5 in the centre. If they take, a file opens on the kingside for your rooks …"
    }
   },
   "207": {
@@ -547,7 +554,8 @@
    "coach": {
     "ply": 25,
     "computer": "planOfTheBoard",
-    "text": "(same sentence as #50)"
+    "text": "Their plan builds to …d6: it attacks your pawn on e5 in the centre. If you take, it opens the d-file for their rooks.",
+    "was": "Your plan builds to f4: it attacks their pawn on e5 in the centre. If they take, a file opens on the kingside for your rooks …"
    }
   },
   "41": {
@@ -622,7 +630,8 @@
    "coach": {
     "ply": 25,
     "computer": "planOfTheBoard",
-    "text": "Your plan builds to f4: it attacks their pawn on e5 in the centre. If they take, a file opens on the kingside for your rooks …"
+    "text": "Their plan builds to …d6: it attacks your pawn on e5 in the centre. If you take, it opens the d-file for their rooks.",
+    "was": "Your plan builds to f4: it attacks their pawn on e5 in the centre. If they take, a file opens on the kingside for your rooks …"
    }
   },
   "49": {
@@ -711,7 +720,8 @@
    "coach": {
     "ply": 25,
     "computer": "situationLesson",
-    "text": "Look at the squares their knight on h5 can still use: only f6 and f4. …"
+    "text": "Look at the squares their knight on h5 can still use: only f6 and f4. Control f4 and the knight has almost nowhere to go.",
+    "was": "Look at the squares their knight on h5 can still use: only f6 and f4. …"
    }
   },
   "61": {
@@ -720,7 +730,8 @@
    "coach": {
     "ply": 25,
     "computer": "pictureCounterplay",
-    "text": "Their resource is the queen: from d7 it hits your pawn on h3. But your Ng1 stops it."
+    "text": "Their resource is the queen: from d7 it hits your pawn on h3. But your gxh7+ stops it.",
+    "was": "Their resource is the queen: from d7 it hits your pawn on h3. But your Ng1 stops it."
    }
   },
   "62": {
@@ -743,7 +754,8 @@
    "coach": {
     "ply": 25,
     "computer": "pictureCounterplay",
-    "text": "Their resource is the queen: from d7 it hits your pawn on h3. But your Ng1 stops it."
+    "text": "Their resource is the queen: from d7 it hits your pawn on h3. But your gxh7+ stops it.",
+    "was": "Their resource is the queen: from d7 it hits your pawn on h3. But your Ng1 stops it."
    },
    "note": "'both pieces are then tied down' not said"
   },
@@ -820,7 +832,8 @@
    "coach": {
     "ply": 26,
     "computer": "tryLines",
-    "text": "… your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5."
+    "text": "Your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5.",
+    "was": "… your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5."
    }
   },
   "70": {
@@ -839,7 +852,8 @@
    "coach": {
     "ply": 26,
     "computer": "tryLines",
-    "text": "… your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5."
+    "text": "Your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5.",
+    "was": "… your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5."
    },
    "note": "strict pass: the plan is said; that it did not work is not"
   },
@@ -925,7 +939,7 @@
    "coach": {
     "ply": 28,
     "computer": "purposeIdeas",
-    "text": "(same sentence as #237)"
+    "text": "…Nd7 is on its way to c5, a central square where no pawn of yours can ever kick their knight away."
    }
   },
   "239": {
@@ -943,7 +957,8 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "h4, then h5 hits their knight on g6: a fair plan."
+    "text": "h5 hits their knight on g6.",
+    "was": "h4, then h5 hits their knight on g6: a fair plan."
    },
    "note": "new plan said; 'f4 is shelved' not"
   },
@@ -1022,7 +1037,8 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "h4, then h5 hits their knight on g6: a fair plan."
+    "text": "h5 hits their knight on g6.",
+    "was": "h4, then h5 hits their knight on g6: a fair plan."
    }
   },
   "89": {
@@ -1031,7 +1047,8 @@
    "coach": {
     "ply": 31,
     "computer": "habitMoments",
-    "text": "h5 hits their knight on g6, so the next move needs care: Nf4 and Nh8 hold, while Nh4 gives up about a pawn."
+    "text": "Qg4 hits their pawn on g7, so the next move needs care: g6 and Kf8 hold, while g5 gives up about a pawn.",
+    "was": "h5 hits their knight on g6, so the next move needs care: Nf4 and Nh8 hold, while Nh4 gives up about a pawn."
    },
    "note": "he calls …Nh8 forced and later admits he missed …Nf4; the coach says the true thing"
   },
@@ -1056,12 +1073,13 @@
   },
   "243": {
    "ply": 31,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": 31,
     "computer": "tryLines",
     "text": "…Nh8 is the engine's own choice here, and the game stays about level."
-   }
+   },
+   "note": "strict pass: the level verdict is said; that it works because of …f5 is not"
   },
   "244": {
    "ply": 31,
@@ -1079,7 +1097,8 @@
    "coach": {
     "ply": 31,
     "computer": "tryLines",
-    "text": "The plan on this board, starting with …Nh8 f3: a race: … they are on move, so they strike first: …f5 strikes at your pawn on e4."
+    "text": "The plan on this board, starting with …Nh8 f3: a race: they need two moves to finish developing, you need two moves, and they are on move, so they strike first: …f5 strikes at your pawn on e4.",
+    "was": "The plan on this board, starting with …Nh8 f3: a race: … they are on move, so they strike first: …f5 strikes at your pawn on e4."
    }
   },
   "246": {
@@ -1097,7 +1116,7 @@
    "coach": {
     "ply": 31,
     "computer": "tryLines",
-    "text": "(same sentence as #243)"
+    "text": "…Nh8 is the engine's own choice here, and the game stays about level."
    }
   },
   "248": {
@@ -1168,7 +1187,8 @@
    "coach": {
     "ply": 34,
     "computer": "perpetualCheck",
-    "text": "After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check."
+    "text": "After …Bg4 Be2 …f5 Bxg4 …fxg4 f3 …Qh4+ Kg2, their queen goes back and forth checking from g3 and h4, and the engine scores the line as a draw: a perpetual check.",
+    "was": "After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check."
    },
    "note": "the coach's drawing line goes through Qf3 where his goes through Bxc5; same perpetual"
   },
@@ -1189,8 +1209,9 @@
    "coach": {
     "ply": null,
     "computer": "buildDeliberation",
-    "text": "After Kg2, they play exf4, you answer Bxc5 and they play Qg5+ — you win a knight for a pawn.",
-    "board": "line board after Kg2"
+    "text": "After gxf4, they play Qh4+, you answer Kg2 and they play exf4 — you win a knight for a pawn.",
+    "board": "line board after Kg2",
+    "was": "After Kg2, they play exf4, you answer Bxc5 and they play Qg5+ — you win a knight for a pawn."
    }
   },
   "257": {
@@ -1199,7 +1220,8 @@
    "coach": {
     "ply": 34,
     "computer": "perpetualCheck",
-    "text": "After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check."
+    "text": "After …Bg4 Be2 …f5 Bxg4 …fxg4 f3 …Qh4+ Kg2, their queen goes back and forth checking from g3 and h4, and the engine scores the line as a draw: a perpetual check.",
+    "was": "After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check."
    },
    "note": "perpetual said, but not 'if you take on c5 only then'"
   },
@@ -1243,7 +1265,8 @@
    "coach": {
     "ply": 34,
     "computer": "perpetualCheck",
-    "text": "After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check."
+    "text": "After …Bg4 Be2 …f5 Bxg4 …fxg4 f3 …Qh4+ Kg2, their queen goes back and forth checking from g3 and h4, and the engine scores the line as a draw: a perpetual check.",
+    "was": "After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check."
    },
    "note": "the link is missing: taking on c5 first removes the bishop from e3, so the perpetual is gone"
   },
@@ -1532,7 +1555,8 @@
    "coach": {
     "ply": null,
     "computer": "tryLines",
-    "text": "Rfe1 is a real mistake: the engine prefers Be2. The answer is …Re5, and the engine rates Rfe1 about two pawns worse."
+    "text": "Rfe1 is a real mistake: the engine prefers Rfb1. The answer is …Re5, and the engine rates Rfe1 about two pawns worse.",
+    "was": "Rfe1 is a real mistake: the engine prefers Be2. The answer is …Re5, and the engine rates Rfe1 about two pawns worse."
    }
   },
   "288": {
@@ -1541,7 +1565,8 @@
    "coach": {
     "ply": null,
     "computer": "tryLines",
-    "text": "Rfc1 is about as good as Be2, and the game stays about level. Rfc1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes."
+    "text": "Rfc1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes.",
+    "was": "Rfc1 is about as good as Be2, and the game stays about level. Rfc1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes."
    },
    "note": "two adjoining try sentences [depth-18 try reads]"
   },
@@ -1669,12 +1694,13 @@
   },
   "304": {
    "ply": 39,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "Nxe2 is the engine's own choice here, and you stay clearly better."
-   }
+   },
+   "note": "strict pass: the verdict is said; that the check on h3 is no longer mate with the rook on c1 is not"
   },
   "305": {
    "ply": 39,
@@ -1711,12 +1737,13 @@
   },
   "311": {
    "ply": 39,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "…Rxg1+ is the engine's own choice here, and you stay clearly better."
-   }
+   },
+   "note": "strict pass: the verdict is said; the king to e2 with the queen guarding the rook is not"
   },
   "312": {
    "ply": 39,
@@ -1773,7 +1800,8 @@
    "coach": {
     "ply": 40,
     "computer": "whyNotMove",
-    "text": "…f5 fails: you play exf5 and Bxf5 a move later, and they answer Bxf5 — you win the exchange."
+    "text": "…f5 fails: you play exf5, they answer Rxf5, you play Bxf5 and they answer Bxf5 — you win the exchange.",
+    "was": "…f5 fails: you play exf5 and Bxf5 a move later, and they answer Bxf5 — you win the exchange."
    },
    "note": "the sentence is muddled (it skips their …Rxf5 and reads as if bishops recapture twice); his point — …f5 lets the bishops come off — is not said cleanly. FIX the wording at whyNotMove."
   },
@@ -1783,7 +1811,8 @@
    "coach": {
     "ply": 40,
     "computer": "whyNotMove",
-    "text": "…f5 fails: you play exf5 and Bxf5 a move later, and they answer Bxf5 — you win the exchange."
+    "text": "…f5 fails: you play exf5, they answer Rxf5, you play Bxf5 and they answer Bxf5 — you win the exchange.",
+    "was": "…f5 fails: you play exf5 and Bxf5 a move later, and they answer Bxf5 — you win the exchange."
    },
    "note": "same sentence; 'close to the losing mistake' not weighed"
   },
@@ -1830,7 +1859,8 @@
    "coach": {
     "ply": 43,
     "computer": "readTrade",
-    "text": "Bxf5 trades pieces while you're ahead. The catch: taking back brings their rook from f8 to f5, much closer to your king."
+    "text": "Bxf5 trades pieces while you're ahead, and it is right to: every piece that comes off leaves them less to attack with. The catch: taking back brings their rook from f8 to f5, much closer to your king.",
+    "was": "Bxf5 trades pieces while you're ahead. The catch: taking back brings their rook from f8 to f5, much closer to your king."
    }
   },
   "116": {
@@ -2039,7 +2069,8 @@
    "coach": {
     "ply": 52,
     "computer": "situationLesson",
-    "text": "Their king on g8 has almost no pawn cover. Against a weak king, look for tactics first …"
+    "text": "Their king on g8 has almost no pawn cover. Against a weak king, look for tactics first, and start with the captures: Qxf4, Qxh5, Nxf4 or Nxg5.",
+    "was": "Their king on g8 has almost no pawn cover. Against a weak king, look for tactics first …"
    }
   },
   "334": {
@@ -2057,7 +2088,8 @@
    "coach": {
     "ply": 53,
     "computer": "deepFact",
-    "text": "You went for Re6, heading on to g6 a move later, where it gives check to their king."
+    "text": "They went for Rxh5, heading on to g5 a move later, where it gives check to your king.",
+    "was": "You went for Re6, heading on to g6 a move later, where it gives check to their king."
    },
    "note": "the walk HELD this as 'not his idea' — it is his idea"
   },
@@ -2067,7 +2099,8 @@
    "coach": {
     "ply": 53,
     "computer": "deepFact",
-    "text": "You went for Re6, heading on to g6 a move later, where it gives check to their king."
+    "text": "They went for Rxh5, heading on to g5 a move later, where it gives check to your king.",
+    "was": "You went for Re6, heading on to g6 a move later, where it gives check to their king."
    }
   },
   "135": {
@@ -2085,8 +2118,8 @@
    "verdict": "whole",
    "coach": {
     "ply": 53,
-    "computer": "kingInOpen",
-    "text": "(same)"
+    "computer": "computeMoveFundamentals",
+    "text": "You go Re6, which plants your rook on the e6 outpost, deep in their camp where no pawn of theirs can attack it."
    }
   },
   "330": {
@@ -2105,7 +2138,8 @@
    "coach": {
     "ply": 55,
     "computer": "planIdeas",
-    "text": "Qe4 brings more force toward their king, then Qg6+ hits their rook on h5 … : a fair plan. The engine prefers Re8+ …"
+    "text": "Qe4 brings more force toward their king, then Qg6+ hits their rook on h5, brings more force toward their king and adds pressure on their pawn on g5: a fair plan. The engine prefers Re8+, about half a pawn better.",
+    "was": "Qe4 brings more force toward their king, then Qg6+ hits their rook on h5 … : a fair plan. The engine prefers Re8+ …"
    }
   },
   "140": {
@@ -2119,7 +2153,8 @@
    "coach": {
     "ply": 57,
     "computer": "planIdeas",
-    "text": "A good plan for you: after …Kf8, Qe6 brings more force toward their king, then Rxh6 takes their pawn on h6, hits their queen on h4 and puts a rook on the open h-file."
+    "text": "A good plan for you: Rg6 brings more force toward their king, then Rxh6 takes their pawn on h6 and puts a rook on the open h-file.",
+    "was": "A good plan for you: after …Kf8, Qe6 brings more force toward their king, then Rxh6 takes their pawn on h6, hits their queen on h4 and puts a rook on the open h-file."
    }
   },
   "339": {
@@ -2161,7 +2196,8 @@
    "coach": {
     "ply": 59,
     "computer": "situationLesson",
-    "text": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …"
+    "text": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. It is a pattern worth knowing: a check that drives the king into the mating net.",
+    "was": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …"
    }
   },
   "144": {
@@ -2170,7 +2206,8 @@
    "coach": {
     "ply": 59,
     "computer": "situationLesson",
-    "text": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …"
+    "text": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. It is a pattern worth knowing: a check that drives the king into the mating net.",
+    "was": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …"
    }
   },
   "338": {
@@ -2179,7 +2216,8 @@
    "coach": {
     "ply": 59,
     "computer": "situationLesson",
-    "text": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …"
+    "text": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. It is a pattern worth knowing: a check that drives the king into the mating net.",
+    "was": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …"
    }
   },
   "337": {
@@ -2188,7 +2226,8 @@
    "coach": {
     "ply": 59,
     "computer": "situationLesson",
-    "text": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …"
+    "text": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. It is a pattern worth knowing: a check that drives the king into the mating net.",
+    "was": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …"
    },
    "note": "'the only winning move' not said"
   },
@@ -2636,13 +2675,13 @@
   },
   "212": {
    "ply": null,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "Ng5 hits their pawn on h7, and it clears the way for your queen on d1, and it opens the line for your queen on d1 to hit their knight on h5."
    },
-   "note": "his …f4 sub-line is not walked"
+   "note": "strict pass: what Ng5 hits is said; that …f4 fails to the capture on h5 with a mate threat is not"
   },
   "213": {
    "ply": null,
@@ -2785,12 +2824,13 @@
   },
   "232": {
    "ply": null,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "If …Ng4+ hxg4 …Qxe4, they win back your bishop on e4."
-   }
+   },
+   "note": "strict pass: the bishop is won; your queen left out of play is not said"
   },
   "233": {
    "ply": null,
@@ -2799,8 +2839,9 @@
    "coach": {
     "ply": null,
     "computer": "evalWords",
-    "text": "Your position is dire whatever you play: even the best try, Rae1, leaves you clearly worse.",
-    "board": "line board after Qxe4"
+    "text": "Your position is dire whatever you play: even the best try, Qh4, leaves you clearly worse.",
+    "board": "line board after Qxe4",
+    "was": "Your position is dire whatever you play: even the best try, Rae1, leaves you clearly worse."
    }
   },
   "234": {

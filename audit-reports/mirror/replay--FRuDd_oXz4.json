@@ -1,11 +1,11 @@
 {
- "10": {
-  "state": "changed",
-  "verdict": "no-why",
-  "was": "You played d5 — it stakes out the center and grabs space.",
-  "now": "You played e4 — it stakes out the center and grabs space.",
-  "where": "ply 1",
-  "score": 0.83
+ "173": {
+  "state": "gone",
+  "verdict": "whole",
+  "was": "Qg4 forks their knight on e4 and their pawn on g7, and the pawn on g7 falls.",
+  "now": "After …Nxe4 Qg4, the queen is on g4, where it hits their pawn on g7 and their knight on e4.",
+  "where": "line/probe",
+  "score": 0.47
  },
  "11": {
   "state": "changed",
@@ -23,21 +23,21 @@
   "where": "ply 11",
   "score": 0.53
  },
- "20": {
+ "12": {
+  "state": "gone",
+  "verdict": "corrected",
+  "was": "Qg4 forks their knight on e4 and their pawn on g7, and the pawn on g7 falls.",
+  "now": "After …Nxe4 Qg4, the queen is on g4, where it hits their pawn on g7 and their knight on e4.",
+  "where": "line/probe",
+  "score": 0.47
+ },
+ "15": {
   "state": "changed",
   "verdict": "no-why",
-  "was": "Their bishop on g4 could pin your knight on f3 to the queen on d1, but the queen on d1 can step off the line, and the pin costs only a tempo: pins are often less than they look.",
-  "now": "Their rook on c4 could pin your knight on f4 to the rook on g4, but the rook on g4 can step off the line, and the pin costs only a tempo: pins are often less than they look.",
-  "where": "ply 71",
-  "score": 0.79
- },
- "25": {
-  "state": "gone",
-  "verdict": "whole",
-  "was": "(same sentence as #23)",
-  "now": "Masters also play …Nb8 here, with the same idea.",
-  "where": "ply 10",
-  "score": 0.08
+  "was": "After …O-O Nxe5: your plan in the best line: O-O puts your king in safety, after …Nexd5, exd5 takes their knight on d5, then c4 backs your pawn on d5.",
+  "now": "After …Bxc3+ bxc3: their plan in the best line: …d6 backs their pawn on e5, then …O-O puts their king in safety.",
+  "where": "ply 11",
+  "score": 0.55
  },
  "202": {
   "state": "gone",
@@ -51,9 +51,9 @@
   "state": "changed",
   "verdict": "no-why",
   "was": "After h3 …O-O: In the best line, …Nf4 swings their knight to the kingside, toward your king.",
-  "now": "In the best line, …Nf4 swings their knight to the kingside, toward your king.",
-  "where": "line/probe",
-  "score": 0.76
+  "now": "After …b6 Be3: In the best line, …Nf4 swings their knight to the kingside, toward your king.",
+  "where": "ply 17",
+  "score": 0.74
  },
  "204": {
   "state": "changed",
@@ -64,12 +64,12 @@
   "score": 0.59
  },
  "28": {
-  "state": "gone",
+  "state": "changed",
   "verdict": "whole",
   "was": "A good plan for you: c4 backs your pawn on d5, then Be3 develops.",
-  "now": "A good plan for you: a4 stops their pawn coming to b5, their break against your pawn on c4, then Ne2 develops.",
-  "where": "ply 27",
-  "score": 0.48
+  "now": "A good plan for you: Qd4 hits their knight on d5, Bd2 develops, then c4 hits their knight on d5.",
+  "where": "line/probe",
+  "score": 0.53
  },
  "29": {
   "state": "changed",
@@ -80,44 +80,28 @@
   "score": 0.71
  },
  "30": {
-  "state": "gone",
+  "state": "changed",
   "verdict": "whole",
-  "was": "(same sentence as #29)",
-  "now": "Masters also play …Nb8 here, with the same idea.",
-  "where": "ply 10",
-  "score": 0.08
+  "was": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan.",
+  "now": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan. The engine prefers Kh2, a little better.",
+  "where": "ply 19",
+  "score": 0.71
  },
  "32": {
-  "state": "gone",
+  "state": "changed",
   "verdict": "whole",
   "was": "A good plan for you: c4 backs your pawn on d5, then Be3 develops.",
-  "now": "A good plan for you: a4 stops their pawn coming to b5, their break against your pawn on c4, then Ne2 develops.",
-  "where": "ply 27",
-  "score": 0.48
- },
- "33": {
-  "state": "changed",
-  "verdict": "no-why",
-  "was": "Your bishop on g5 could pin their knight on f6 to the queen on d8, but the queen on d8 can step off the line, and the pin costs only a tempo: pins are often less than they look.",
-  "now": "Their rook on c4 could pin your knight on f4 to the rook on g4, but the rook on g4 can step off the line, and the pin costs only a tempo: pins are often less than they look.",
-  "where": "ply 71",
-  "score": 0.64
+  "now": "A good plan for you: Qd4 hits their knight on d5, Bd2 develops, then c4 hits their knight on d5.",
+  "where": "line/probe",
+  "score": 0.53
  },
  "206": {
   "state": "gone",
   "verdict": "no-why",
   "was": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 …, but c5 is held for now … (after today's fix)",
-  "now": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. Theirs is to attack on the kingside with …f5 and a pawn storm.",
-  "where": "line/probe",
-  "score": 0.45
- },
- "36": {
-  "state": "gone",
-  "verdict": "no-why",
-  "was": "… but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. (after today's fix)",
-  "now": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. Theirs is to attack on the kingside with …f5 and a pawn storm.",
-  "where": "line/probe",
-  "score": 0.49
+  "now": "This is the King's Indian pawn chain. Your plan is to open the queenside with c5 against the base on d6. Theirs is to attack on the kingside with …f5 and a pawn storm.",
+  "where": "ply 13",
+  "score": 0.42
  },
  "359": {
   "state": "changed",
@@ -131,25 +115,25 @@
   "state": "changed",
   "verdict": "whole",
   "was": "Your plan builds to f4: it attacks their pawn on e5 in the centre. If they take, a file opens on the kingside for your rooks …",
-  "now": "Your plan builds to e5: it attacks their pawn on d6. If they take, it half-opens the e-file for your rooks. If exd6, they take back with the c-pawn.",
+  "now": "Their plan builds to …d6: it attacks your pawn on e5 in the centre. If you take, it opens the d-file for their rooks.",
   "where": "line/probe",
-  "score": 0.59
+  "score": 0.66
  },
  "207": {
-  "state": "gone",
+  "state": "changed",
   "verdict": "whole",
-  "was": "(same sentence as #50)",
-  "now": "Masters also play …Nb8 here, with the same idea.",
-  "where": "ply 10",
-  "score": 0.08
+  "was": "Your plan builds to f4: it attacks their pawn on e5 in the centre. If they take, a file opens on the kingside for your rooks …",
+  "now": "Their plan builds to …d6: it attacks your pawn on e5 in the centre. If you take, it opens the d-file for their rooks.",
+  "where": "line/probe",
+  "score": 0.66
  },
  "48": {
   "state": "changed",
   "verdict": "whole",
   "was": "Your plan builds to f4: it attacks their pawn on e5 in the centre. If they take, a file opens on the kingside for your rooks …",
-  "now": "Your plan builds to e5: it attacks their pawn on d6. If they take, it half-opens the e-file for your rooks. If exd6, they take back with the c-pawn.",
+  "now": "Their plan builds to …d6: it attacks your pawn on e5 in the centre. If you take, it opens the d-file for their rooks.",
   "where": "line/probe",
-  "score": 0.59
+  "score": 0.66
  },
  "49": {
   "state": "gone",
@@ -166,14 +150,6 @@
   "now": "…Qxe4 forks your pawn on c4 and your pawn on c2.",
   "where": "line/probe",
   "score": 0.36
- },
- "59": {
-  "state": "gone",
-  "verdict": "no-why",
-  "was": "Your plan builds to f4 …",
-  "now": "Their plan builds to …exf4, which half-opens the e-file for their rooks.",
-  "where": "ply 32",
-  "score": 0.18
  },
  "60": {
   "state": "changed",
@@ -247,14 +223,6 @@
   "where": "ply 10",
   "score": 0.11
  },
- "238": {
-  "state": "gone",
-  "verdict": "whole",
-  "was": "(same sentence as #237)",
-  "now": "Masters also play …Nb8 here, with the same idea.",
-  "where": "ply 10",
-  "score": 0.08
- },
  "239": {
   "state": "gone",
   "verdict": "whole",
@@ -287,14 +255,6 @@
   "where": "ply 30",
   "score": 0.5
  },
- "83": {
-  "state": "gone",
-  "verdict": "no-why",
-  "was": "h4 clears h3 for your knight on g1, which goes there next.",
-  "now": "You play Qf3 — it makes h3 safe for your knight on g1: it can develop there next.",
-  "where": "ply 39",
-  "score": 0.4
- },
  "88": {
   "state": "changed",
   "verdict": "whole",
@@ -307,17 +267,9 @@
   "state": "changed",
   "verdict": "whole",
   "was": "h5 hits their knight on g6, so the next move needs care: Nf4 and Nh8 hold, while Nh4 gives up about a pawn.",
-  "now": "Qg4 hits their pawn on g7, so the next move needs care: Kf8 and g6 hold, while Qe7 gives up about a pawn.",
+  "now": "Qg4 hits their pawn on g7, so the next move needs care: g6 and Kf8 hold, while g5 gives up about a pawn.",
   "where": "line/probe",
   "score": 0.67
- },
- "241": {
-  "state": "gone",
-  "verdict": "no-why",
-  "was": "(same)",
-  "now": "Masters also play …Nb8 here, with the same idea.",
-  "where": "ply 10",
-  "score": 0.11
  },
  "245": {
   "state": "changed",
@@ -331,17 +283,9 @@
   "state": "gone",
   "verdict": "whole",
   "was": "(same sentence as #244: after …f5, exf5)",
-  "now": "After Kg2 …f5 exf5 …e4: Next comes development: Ne2.",
+  "now": "After …f5 exf5: they finish development before going after your pawn on f5: …Bb7, then …Ba6 first.",
   "where": "line/probe",
   "score": 0.14
- },
- "247": {
-  "state": "gone",
-  "verdict": "whole",
-  "was": "(same sentence as #243)",
-  "now": "Masters also play …Nb8 here, with the same idea.",
-  "where": "ply 10",
-  "score": 0.08
  },
  "249": {
   "state": "gone",
@@ -350,14 +294,6 @@
   "now": "Your king on h2 has almost no pawn cover. Against a weak king, look for tactics first, and start with the captures: Nxe4 or Nxd3.",
   "where": "ply 31",
   "score": 0.36
- },
- "250": {
-  "state": "gone",
-  "verdict": "no-why",
-  "was": "… starting with …Nh8 f3 …f5 exf5 …Bxf5 Nh3 …Bxh3 Kxh3 …Nf7 …",
-  "now": "Their plan on this board, starting with …f5 exf5 …Bxf5 Nh3 …Bxh3 Kxh3 …Nf7: …e4 hits your bishop on d3 and strikes at your pawn on f3.",
-  "where": "line/probe",
-  "score": 0.38
  },
  "252": {
   "state": "gone",
@@ -371,25 +307,33 @@
   "state": "changed",
   "verdict": "whole",
   "was": "After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check.",
-  "now": "If Kh1, their queen goes back and forth checking from h4 and g5, and the engine scores the line as a draw: a perpetual check.",
+  "now": "After …Bg4 Be2 …f5 Bxg4 …fxg4 f3 …Qh4+ Kg2, their queen goes back and forth checking from g3 and h4, and the engine scores the line as a draw: a perpetual check.",
   "where": "line/probe",
-  "score": 0.7
+  "score": 0.66
+ },
+ "256": {
+  "state": "changed",
+  "verdict": "no-why",
+  "was": "After Kg2, they play exf4, you answer Bxc5 and they play Qg5+ — you win a knight for a pawn.",
+  "now": "After gxf4, they play Qh4+, you answer Kg2 and they play exf4 — you win a knight for a pawn.",
+  "where": "ply 35",
+  "score": 0.76
  },
  "257": {
   "state": "changed",
   "verdict": "no-why",
   "was": "After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check.",
-  "now": "If Kh1, their queen goes back and forth checking from h4 and g5, and the engine scores the line as a draw: a perpetual check.",
+  "now": "After …Bg4 Be2 …f5 Bxg4 …fxg4 f3 …Qh4+ Kg2, their queen goes back and forth checking from g3 and h4, and the engine scores the line as a draw: a perpetual check.",
   "where": "line/probe",
-  "score": 0.7
+  "score": 0.66
  },
  "255": {
   "state": "changed",
   "verdict": "no-why",
   "was": "After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check.",
-  "now": "If Kh1, their queen goes back and forth checking from h4 and g5, and the engine scores the line as a draw: a perpetual check.",
+  "now": "After …Bg4 Be2 …f5 Bxg4 …fxg4 f3 …Qh4+ Kg2, their queen goes back and forth checking from g3 and h4, and the engine scores the line as a draw: a perpetual check.",
   "where": "line/probe",
-  "score": 0.7
+  "score": 0.66
  },
  "261": {
   "state": "gone",
@@ -406,6 +350,22 @@
   "now": "Masters also play …Nb8 here, with the same idea.",
   "where": "ply 10",
   "score": 0.11
+ },
+ "286": {
+  "state": "changed",
+  "verdict": "no-why",
+  "was": "Rfe1 is a real mistake: the engine prefers Be2. The answer is …Re5, and the engine rates Rfe1 about two pawns worse.",
+  "now": "Rfe1 is a real mistake: the engine prefers Rfb1. The answer is …Re5, and the engine rates Rfe1 about two pawns worse.",
+  "where": "line/probe",
+  "score": 0.89
+ },
+ "288": {
+  "state": "changed",
+  "verdict": "whole",
+  "was": "Rfc1 is about as good as Be2, and the game stays about level. Rfc1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes.",
+  "now": "Rfc1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes.",
+  "where": "line/probe",
+  "score": 0.8
  },
  "267": {
   "state": "changed",
@@ -447,14 +407,6 @@
   "where": "ply 10",
   "score": 0.11
  },
- "324": {
-  "state": "changed",
-  "verdict": "no-why",
-  "was": "Rae1 and Rab1 both allow …g5 Rg1, and …g4 forks your queen on f3 and your knight on h3 …",
-  "now": "Rae1 and Rab1 both allow …g5 Rg1, and …g4 forks your queen on f3 and your knight on h3, and the queen on h3 falls.",
-  "where": "ply 46",
-  "score": 0.83
- },
  "127": {
   "state": "gone",
   "verdict": "whole",
@@ -462,14 +414,6 @@
   "now": "Masters also play …Nb8 here, with the same idea.",
   "where": "ply 10",
   "score": 0.11
- },
- "131": {
-  "state": "gone",
-  "verdict": "no-why",
-  "was": "After Kf1 …Rff5: …",
-  "now": "After Kf1 …Bb4: the development plan: Bd2, Be3 or Bg5.",
-  "where": "line/probe",
-  "score": 0.17
  },
  "333": {
   "state": "changed",
@@ -494,14 +438,6 @@
   "now": "They went for Rxh5, heading on to g5 a move later, where it gives check to your king.",
   "where": "ply 46",
   "score": 0.62
- },
- "329": {
-  "state": "gone",
-  "verdict": "whole",
-  "was": "(same)",
-  "now": "Masters also play …Nb8 here, with the same idea.",
-  "where": "ply 10",
-  "score": 0.11
  },
  "138": {
   "state": "changed",
@@ -563,9 +499,9 @@
   "state": "gone",
   "verdict": "whole",
   "was": "You are a piece (for a pawn) up: convert by trading pieces or by attack. …",
-  "now": "You're winning — you're up material: a piece for a pawn.",
-  "where": "line/probe",
-  "score": 0.33
+  "now": "You're clearly better — you're up material: a piece for a pawn.",
+  "where": "ply 40",
+  "score": 0.32
  },
  "347": {
   "state": "gone",
@@ -599,13 +535,13 @@
   "where": "ply 10",
   "score": 0.11
  },
- "354": {
-  "state": "gone",
+ "233": {
+  "state": "changed",
   "verdict": "whole",
-  "was": "After …Ke8 Nxc5+ …Kf8 Ne6+ …Ke8 Ng5+ …Re7 Ne4 …",
-  "now": "After Nxc5+ …Kf8 Ne6+ …Ke8 Ng5+ …Re7: the best move is a retreat: Ne4 drops your knight back from g5.",
-  "where": "ply 74",
-  "score": 0.38
+  "was": "Your position is dire whatever you play: even the best try, Rae1, leaves you clearly worse.",
+  "now": "Your position is dire whatever you play: even the best try, Qh4, leaves you clearly worse.",
+  "where": "line/probe",
+  "score": 0.88
  },
  "358": {
   "state": "changed",
