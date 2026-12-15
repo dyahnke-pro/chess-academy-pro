@@ -1477,7 +1477,7 @@ export function computeMoveFacets(
       add(readBoardAll('pawnCentre', { fen: fenAfter, student: studentColorWB })[0]);
       add(readBoardAll('centreDuo', { fen: fenAfter, student: studentColorWB })[0]);
       if (ctx.evaluation != null) add(readBoardAll('harmlessWeakPawns', { fen: fenAfter, student: studentColorWB, best: { cp: storedMate(ctx.evaluation) == null ? ctx.evaluation : null, mate: storedMate(ctx.evaluation) } })[0]);
-      add(readBoardAll('noSafeChecks', { fen: fenAfter, student: studentColorWB })[0]);
+      add(readBoardAll('noSafeChecks', { fen: fenAfter, student: studentColorWB, best: ctx.evaluation != null ? { cp: storedMate(ctx.evaluation) == null ? ctx.evaluation : null, mate: storedMate(ctx.evaluation) } : null })[0]);
       add(readBoardAll('kingRace', { fen: fenAfter, student: studentColorWB })[0]);
       // BATCH 2 (2026-11-19), on the board after the move with the record's
       // one line there (the played line, its score White's view, unpriced on a

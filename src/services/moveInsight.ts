@@ -978,7 +978,7 @@ function registryReads(fen: string, me: 'w' | 'b', bestLineUci: readonly string[
     ...readBoardAll('conversion', { fen, student: me }),
     // Their safe checks while yours all give the piece away (a threat to
     // answer quietly), and a king race to the passer's escort square.
-    ...readBoardAll('noSafeChecks', { fen, student: me }),
+    ...readBoardAll('noSafeChecks', { fen, student: me, best: null }),
     ...readBoardAll('kingRace', { fen, student: me }),
     // Your king the passive one in an ending (posed by the count: the record's
     // board read keeps no score), and their zugzwang that needs you to lose a

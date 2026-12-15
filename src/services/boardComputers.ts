@@ -1529,7 +1529,7 @@ export interface BoardContexts {
   harmlessWeakPawns: { fen: string; student: Color; best: { cp: number | null; mate: number | null } | null };
   /** The side to move has only checks that give the piece away while the
    *  other side has safe ones. */
-  noSafeChecks: { fen: string; student: Color };
+  noSafeChecks: { fen: string; student: Color; /** REQUIRED: the engine's score of this board, White's seat; null = no read (then no claim that an attack fails). */ best: { cp: number | null; mate: number | null } | null };
   /** Whose king reaches the passer's escort square first. */
   kingRace: { fen: string; student: Color };
   /** The lone king's box shrunk by the move. REQUIRED `namesPlayedMove`: the
@@ -9239,14 +9239,14 @@ export const BOARD_COMPUTERS = {
   noSafeChecks: {
     // "I am all out of meaningful checks": the side to move — either seat —
     // has only checks that hand the piece over, the other side safe ones.
-    read: ({ fen, student }, fact) => safe(() => {
+    read: ({ fen, student, best }, fact) => safe(() => {
       const n = noSafeChecks(fen, student);
       if (!n) {
         // The other answer to "can they keep checking?": the safe checks end in a guarded block.
         const out = checksRunOut(fen, student);
         if (!out) {
           // …or their checks all lose the checker: who covers which square.
-          const shut = noWayIn(fen, student);
+          const shut = noWayIn(fen, student, best);
           if (!shut) return null;
           const sk = `no-way-in:${shut.attacker}`;
           return fact({ key: sk, claims: [sk], text: shut.text, proof: NO_PROOF.description, squares: [...shut.squares], stakes: null,

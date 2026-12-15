@@ -1139,7 +1139,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
           ...readBoardAll('pawnCentre', { fen: after, student }).map((f) => ({ f, idea: 'center' as IdeaKind, weight: 46 })),
           ...readBoardAll('centreDuo', { fen: after, student }).map((f) => ({ f, idea: 'center' as IdeaKind, weight: 48 })),
           ...readBoardAll('harmlessWeakPawns', { fen: after, student, best: top ? { cp: top.evaluation, mate: top.mate ?? null } : null }).map((f) => ({ f, idea: 'weakness' as IdeaKind, weight: 46 })),
-          ...readBoardAll('noSafeChecks', { fen: after, student }).map((f) => ({ f, idea: 'check' as IdeaKind, weight: 58 })),
+          ...readBoardAll('noSafeChecks', { fen: after, student, best: top ? { cp: top.evaluation, mate: top.mate ?? null } : null }).map((f) => ({ f, idea: 'check' as IdeaKind, weight: 58 })),
           ...readBoardAll('kingRace', { fen: after, student }).map((f) => ({ f, idea: 'king-activity' as IdeaKind, weight: 62 })),
           ...readBoardAll('inaccessibleHole', { fenBefore: i.fenBefore, san: i.san, student }).map((f) => ({ f, idea: 'weakness' as IdeaKind, weight: 50 })),
         ];

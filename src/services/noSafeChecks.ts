@@ -151,7 +151,18 @@ const GUARD_ORDER: Record<string, number> = { p: 1, n: 2, b: 3, r: 4, q: 5, k: 6
  * they could check from is covered. Names who covers which square. chess.js only; read for the
  * side that is not to move first (given the move), then for the side to move.
  */
-export function noWayIn(fen: string, student: Color): NoWayIn | null {
+export function noWayIn(fen: string, student: Color,
+  /** REQUIRED: the engine's score of this board, White's seat (null = no read). "No way in" is a claim
+   *  that an attack FAILS, and checks alone cannot prove it: an attack also gets in by a quiet move or a
+   *  mate threat (the locked video, 31.Rg6+ onward: "Your attack has no way in" one move before your
+   *  forced mate). So it is said only where the engine has the attacker no better than level, and never
+   *  with no read. */
+  best: { cp: number | null; mate: number | null } | null): NoWayIn | null {
+  if (!best) return null;
+  const attackerAhead = (attacker: Color): boolean => {
+    if (best.mate !== null) return (best.mate > 0) === (attacker === 'w');
+    return best.cp === null ? true : (attacker === 'w' ? best.cp : -best.cp) > 30;
+  };
   let c: Chess;
   try { c = new Chess(fen); } catch { return null; }
   if (c.inCheck() || c.isGameOver()) return null;
@@ -159,6 +170,7 @@ export function noWayIn(fen: string, student: Color): NoWayIn | null {
     const a = new Chess(attackFen);
     const attacker = a.turn();
     const defender: Color = attacker === 'w' ? 'b' : 'w';
+    if (attackerAhead(attacker)) return null;
     const mine = checks(attackFen);
     if (mine.all.length < 2 || mine.safe.length) return null;
     const froms = new Set(mine.all.map((m) => m.from));

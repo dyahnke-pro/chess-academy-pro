@@ -18,4 +18,9 @@ describe('the reply takes the pawn straight back on another square', () => {
     const t = said('r1bqk2r/pppp1ppp/2n2n2/2b1p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 5', [['d4c5'], ['d4e5', 'f6e4', 'c3e4']]);
     expect(t.some((x) => /straight back/.test(x))).toBe(false);
   });
+  it('not said when the line goes on to win material for the mover anyway (5.Nxe5 …Nxe4 6.Qg4, a pawn up at the end)', () => {
+    const t = said('r1bqk2r/pppp1ppp/2n2n2/4p3/1b1PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 5',
+      [['f3e5', 'f6e4', 'd1g4', 'e4c3', 'g4g7', 'h8f8', 'a2a3', 'c3b5', 'a3b4', 'b5d4']]);
+    expect(t.some((x) => /wins nothing/.test(x))).toBe(false);
+  });
 });

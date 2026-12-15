@@ -756,6 +756,11 @@ function replyRegainsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   if (LEDGER_VALUE[r.captured] !== LEDGER_VALUE[t.captured]) return null;
   const after = w.boards[2];
   if (legalSeeGainFor(after.fen(), r.to as Square, t.color) > 0) return null;
+  // "WINS NOTHING" IS A CLAIM ABOUT THE WHOLE LINE, not the first two moves: where the engine's line
+  // goes on to win material for the mover anyway, the reply regained a pawn and still lost the
+  // exchange of blows (the locked video, 5.Nxe5 …Nxe4 6.Qg4: the engine's best move, a pawn up).
+  const balance = (c: Chess): number => c.board().flat().reduce((n, x) => n + (x ? (x.color === t.color ? 1 : -1) * LEDGER_VALUE[x.type] : 0), 0);
+  if (balance(w.boards[w.boards.length - 1]) > balance(w.boards[0])) return null;
   // A guard of that square that is on the board but may not take: pinned to its king.
   const legal = new Set(after.moves({ verbose: true }).filter((m) => m.to === r.to).map((m) => m.from));
   const stuck = after.inCheck() ? undefined : after.attackers(r.to as Square, t.color).find((sq) => !legal.has(sq) && after.get(sq)?.type !== 'k');

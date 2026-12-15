@@ -559,7 +559,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   pawnCentre: (b) => ({ fen: b.fen, student: b.student }),
   centreDuo: (b) => ({ fen: b.fen, student: b.student }),
   harmlessWeakPawns: (b) => ({ fen: b.fen, student: b.student, best: b.lines[0] ? { cp: b.lines[0].cp, mate: b.lines[0].mate } : null }),
-  noSafeChecks: (b) => ({ fen: b.fen, student: b.student }),
+  noSafeChecks: (b) => ({ fen: b.fen, student: b.student, best: b.lines[0] ? { cp: b.lines[0].cp, mate: b.lines[0].mate } : null }),
   kingRace: (b) => ({ fen: b.fen, student: b.student }),
   kingBox: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student, namesPlayedMove: true } : null; },
   promotionWithCheck: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, reply: replySan(b), student: b.student, namesPlayedMove: true } : null; },
