@@ -110,3 +110,15 @@ describe('a square freed for the king that the line never uses (#124)', () => {
     expect(said(FEN, fan).some((x) => /never uses it/.test(x))).toBe(false);
   });
 });
+
+describe('why the hit is no threat: the count (#58)', () => {
+  const FEN = 'r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13';
+  const FAN: L[] = [{ moves: ['h5f6', 'f3g1', 'f6d7', 'd1h5', 'd7c5', 'e3c5', 'b6c5', 'f2f4'], cp: 0 }, { moves: ['f8e8', 'f3d2', 'h5f6', 'd1f3', 'f6d7', 'a2a4', 'a7a5', 'f3g2'], cp: 45 }, { moves: ['a7a6', 'f3d2', 'h5f6', 'f2f4', 'e5f4', 'g3f4', 'b6b5', 'c4b5'], cp: 63 }, { moves: ['c7c6', 'f3g1', 'h5f6', 'a2a4', 'h7h6', 'a4a5', 'a8b8', 'a1a3'], cp: 78 }];
+  it('…c6 can be left alone: d5 is guarded twice and hit once', () => {
+    expect(said(FEN, FAN)).toContain('If …c6, it hits your pawn on d5 but threatens nothing serious, so you have time for Ng1. Your pawn on d5 is guarded twice and hit once, so it can be left where it is.');
+  });
+  it('no count is given when nothing guards the pawn (your c4 and e4 pawns gone)', () => {
+    const fen = 'r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/8/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13';
+    expect(said(fen, FAN).some((x) => /is guarded (once|twice) and hit/.test(x))).toBe(false);
+  });
+});

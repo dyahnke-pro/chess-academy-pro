@@ -134,7 +134,11 @@ export type TryClaim =
   /** The try newly hits units of theirs, yet nothing it threatens wins a
    *  piece or mates: their line's reply is a quiet move of their own choice
    *  (his "after …Qb6 there is time for b4"). */
-  | { kind: 'no-threat'; hits: TryUnit[]; reply: string }
+  | { kind: 'no-threat'; hits: TryUnit[]; reply: string;
+    /** WHY it is no threat, when the count shows it: the single unit hit stays where it is in the reply and is
+     *  guarded at least as often as it is hit (`guards` ≥ `hitsOn`, both one or more) — else null (mirror #58:
+     *  …c6 can be left alone because d5 is covered twice). */
+    held: { unit: TryUnit; guards: number; hitsOn: number } | null }
   /** The try newly hits `unit`, which nothing of theirs guarded, and the engine's reply is a king step next to it
    *  that guards it — a king that could still castle before the step and cannot after (mirror #186: Qg4 and
    *  …Kf8). The reply is the defence, not a free move. */
@@ -1473,7 +1477,12 @@ function noThreatRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const them = other(m.color);
   const replied = w.boards[2];
   if (replied && hits.some((u) => r.from !== u.square && replied.attackers(u.square, them).length > after.attackers(u.square, them).length)) return null;
-  return { claim: { kind: 'no-threat', hits, reply: dotted(r.san, r.color) }, at: 1 };
+  let held: { unit: TryUnit; guards: number; hitsOn: number } | null = null;
+  if (hits.length === 1 && r.from !== hits[0].square && r.to !== hits[0].square) {
+    const guards = after.attackers(hits[0].square, them).length; const hitsOn = after.attackers(hits[0].square, m.color).length;
+    if (hitsOn >= 1 && guards >= hitsOn) held = { unit: hits[0], guards, hitsOn };
+  }
+  return { claim: { kind: 'no-threat', hits, reply: dotted(r.san, r.color), held }, at: 1 };
 }
 
 /** The try hits a unit nothing guards and the engine guards it with the king, giving up castling. */
