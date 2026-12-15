@@ -70,6 +70,8 @@ export type TryClaim =
   | { kind: 'hits'; targets: TryUnit[]; discovered: { by: TryUnit; target: TryUnit } | null; pins: TryUnit[]; frees: TryUnit | null }
   /** The reply hits the piece the try moved (a quiet move of theirs). */
   | { kind: 'reply-hits'; reply: string; target: TryUnit; /** the reply is a pawn taking back on the try's square, and it hits another piece of the mover's as it does */ takesBack?: boolean }
+  /** The try takes a unit and the reply takes one of the same worth on ANOTHER square, safely: nothing is won. `pinned`: a guard of that square that cannot take back because it is pinned to its king. */
+  | { kind: 'reply-regains'; reply: string; taken: TryUnit; pinned: TryUnit | null }
   /** The try clears a line for the mover's queen toward their king. */
   | { kind: 'frees-queen'; queen: Square; to: Square }
   /** A rook to an open (or half-open) file. */
@@ -730,6 +732,21 @@ function replyPinsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   return pin ? { claim: { kind: 'reply-pins', reply: dotted(r.san, r.color), pinned: pin.pinned, behind: pin.behind }, at: 1 } : null;
 }
 
+/** The try takes something and the reply takes the same worth back on another square, where it cannot be punished. */
+function replyRegainsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0]; const r = w.moves[1];
+  if (!t?.captured || !r?.captured || r.to === t.to || w.boards.length < 3) return null;
+  if (LEDGER_VALUE[r.captured] !== LEDGER_VALUE[t.captured]) return null;
+  const after = w.boards[2];
+  if (legalSeeGainFor(after.fen(), r.to as Square, t.color) > 0) return null;
+  // A guard of that square that is on the board but may not take: pinned to its king.
+  const legal = new Set(after.moves({ verbose: true }).filter((m) => m.to === r.to).map((m) => m.from));
+  const stuck = after.inCheck() ? undefined : after.attackers(r.to as Square, t.color).find((sq) => !legal.has(sq) && after.get(sq)?.type !== 'k');
+  const at = stuck ? after.get(stuck) : null;
+  return { claim: { kind: 'reply-regains', reply: dotted(r.san, r.color), taken: { piece: r.captured, square: r.to as Square, color: t.color },
+    pinned: stuck && at ? { piece: at.type, square: stuck, color: t.color } : null }, at: 1 };
+}
+
 /** The reply, a quiet move, hits the piece the try moved. */
 function replyHitsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const t = w.moves[0]; const r = w.moves[1];
@@ -1253,6 +1270,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'reply-pins': return [c.pinned.square, c.behind.square];
     case 'kicked': return [c.target.square, c.to];
     case 'reply-hits': return [c.target.square];
+    case 'reply-regains': return [c.taken.square, ...(c.pinned ? [c.pinned.square] : [])];
     case 'bad-bishop': return [c.bishop.square, ...c.pawns];
     case 'plan': return planIdeaSquares(c.idea);
     case 'recapture-loses': return [c.lost.square];
@@ -1562,7 +1580,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);
     const rl = lineFacts.find((f) => f.claim.kind === 'recapture-loses');

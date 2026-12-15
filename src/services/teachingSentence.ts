@@ -4122,6 +4122,11 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'safe-grab': return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.`;
     case 'level-ending': return `${lead}, the queens are off and the engine has the ending about level.`;
     case 'reply-pins': return `If ${t.name}, ${c.reply} pins ${tryUnit(c.pinned, student)} to ${tryUnit(c.behind, student).replace(/ on [a-h][1-8]$/, '')}.`;
+    case 'reply-regains': {
+      const what = `${TRY_PIECE[c.taken.piece] === 'pawn' ? 'a pawn' : `the ${TRY_PIECE[c.taken.piece]} on ${c.taken.square}`}`;
+      const why = c.pinned ? `: ${tryUnit(c.pinned, student)}, the guard of ${c.taken.square}, is pinned to ${c.pinned.color === student ? 'your' : 'their'} king and cannot take back` : `, and nothing can punish it on ${c.taken.square}`;
+      return `If ${t.name}, ${c.reply} takes ${what} straight back${why}. So ${t.name} wins nothing.`;
+    }
     case 'reply-hits': return c.takesBack ? `If ${t.name}, ${c.reply} takes back and hits ${tryUnit(c.target, student)} as it does.` : `If ${t.name}, ${c.reply} hits ${tryUnit(c.target, student)}.`;
     case 'kicked': return `${t.name} hits ${tryUnit(c.target, student)}, but ${c.reply} steps it to ${c.to}.`;
     case 'threats': return `${c.moves[0].startsWith('…') === (student === 'b') ? 'Your' : 'Their'} threats here are ${andList(c.moves)}: each wins material against a move that does not meet it.`;
