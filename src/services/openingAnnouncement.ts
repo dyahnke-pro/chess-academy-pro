@@ -236,7 +236,11 @@ export function openingAnnouncement(
     // WITH ITS FAMILY: a bare tail can name another opening outright — after
     // "This game is the Sicilian Defense", "It's the French Variation" was
     // heard as the French (live walk 2026-10-08).
-    return `It's ${tailOfFamily(tailNamed, spokenFamily)}.`;
+    // A BRANCH OF THE VARIATION ALREADY NAMED says where it starts (Danya
+    // build 2, 6si #3: the Nimzowitsch French "begins as the Advance"): the
+    // spoken name's own last part, when the new name only adds to it.
+    const grewFrom = /^\s*,/.test(rest) ? spoken(spokenName).split(/[:,]/).map((x) => x.trim()).filter(Boolean).slice(1).pop() ?? null : null;
+    return `It's ${tailOfFamily(tailNamed, spokenFamily)}.${grewFrom ? ` It begins as the ${grewFrom}.` : ''}`;
   }
   const who = departure.mover === studentColor ? 'You' : 'They';
   // THE LINE IS THE ONE ALREADY NAMED unless the move-order name sharpens it

@@ -34,7 +34,7 @@ describe('openingAnnouncement — name it once, then once more where theory ends
     expect(openingAnnouncement({ name: 'Sicilian Defense: Smith-Morra Gambit Accepted' }, null, 'Sicilian Defense: Smith-Morra Gambit', 'w', null))
       .toBe("It's the Smith-Morra Gambit Accepted of the Sicilian Defense.");
     expect(openingAnnouncement({ name: 'Sicilian Defense: Smith-Morra Gambit Accepted, Danish Variation' }, null, 'Sicilian Defense: Smith-Morra Gambit Accepted', 'w', null))
-      .toBe("It's the Danish Variation of the Sicilian Defense.");
+      .toBe("It's the Danish Variation of the Sicilian Defense. It begins as the Smith-Morra Gambit Accepted.");
   });
   it('a family that grows is said whole, with its own family (review 2026-10-19)', () => {
     expect(openingAnnouncement({ name: "Queen's Gambit Accepted" }, null, "Queen's Gambit", 'w', null)).toBe("It's the Queen's Gambit Accepted.");
@@ -278,5 +278,10 @@ describe('Learn names an opening only when it is news, at once (lead 2026-10-20,
     expect(src).not.toMatch(/openingIdeaCanCome/);
     expect(src).toMatch(/const announce = det && mayName &&/);
   });
+  it('a branch of the variation already named says where it starts (Danya 6si #3)', () => {
+    expect(openingAnnouncement({ name: 'French Defense: Advance Variation, Nimzowitsch System' }, null, 'French Defense: Advance Variation', 'w', null))
+      .toBe("It's the Nimzowitsch System of the French Defense. It begins as the Advance Variation.");
+    // The first variation off the bare family grew from nothing to name.
+    expect(openingAnnouncement({ name: 'Sicilian Defense: Alapin Variation' }, null, 'Sicilian Defense', 'w', null)).toBe("It's the Alapin Variation of the Sicilian Defense.");
+  });
 });
-
