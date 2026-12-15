@@ -1511,7 +1511,7 @@ export function computeMoveFacets(
         && Math.abs(studentPovCp) < 15000 && Math.abs(ctx.preMoveEval) < 15000) {
         add(readBoardAll('statusBand', { fen: fenAfter, student: studentColorWB, studentCp: studentPovCp, prevStudentCp: studentColorWB === 'w' ? ctx.preMoveEval : -ctx.preMoveEval })[0]);
       }
-      add(readBoardAll('frozenTarget', { fen: fenAfter, student: studentColorWB })[0]);
+      add(readBoardAll('frozenTarget', { fen: fenAfter, student: studentColorWB, bestUci: ctx.playedLineUci, studentCp: studentPovCp !== null && Math.abs(studentPovCp) < 15000 ? studentPovCp : null })[0]);
       add(readBoardAll('theirWorstPiece', { fen: fenAfter, student: studentColorWB, bestLine: ctx.playedLineUci.length ? ctx.playedLineUci : null })[0]);
       add(readBoardAll('seventhRankMate', { fen: fenAfter, lines: null, student: studentColorWB })[0]);
       add(readBoardAll('checkCensus', { fen: fenAfter, lines: null, student: studentColorWB })[0]);

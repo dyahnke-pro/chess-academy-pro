@@ -1204,7 +1204,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
             ...readBoardAll('deflection', { fen: after, student, namesMoves: true }).map((f) => ({ f, idea: 'tactic' as IdeaKind, weight: 64 })),
             // Every check leaving the king one square: the mating-square census.
             ...readBoardAll('checkCensus', { fen: after, lines: lines.length ? lines : null, student }).map((f) => ({ f, idea: 'attack-king' as IdeaKind, weight: 58 })),
-            ...readBoardAll('frozenTarget', { fen: after, student }).map((f) => ({ f, idea: 'weakness' as IdeaKind, weight: 52 })),
+            ...readBoardAll('frozenTarget', { fen: after, student, bestUci: lines[0]?.moves ?? [], studentCp: lines[0] && lines[0].mate === null ? (student === 'w' ? lines[0].cp : -lines[0].cp) : null }).map((f) => ({ f, idea: 'weakness' as IdeaKind, weight: 52 })),
             // The siege as the board stands, both kings (the one fact set reads it too).
             ...readBoardAll('kingSiegeNow', { fen: after, student, studentCp: lines[0] && lines[0].mate === null ? (student === 'w' ? lines[0].cp : -lines[0].cp) : null }).map((f) => ({ f, idea: 'attack-king' as IdeaKind, weight: 58 })),
           ];
