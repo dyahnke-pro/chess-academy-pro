@@ -29,14 +29,19 @@ Env for every run: `DANYA_FACTS_DIR=/home/claude/wt-r1/data/danya-build-benchmar
 6. **Merge → `npm run typecheck` (never bare tsc) → tests of touched modules → re-record → read every new sentence on its board → re-mark → `mirror-replay.py` → `mirror-sheet.py` + `mirror-playback.py` → push `HEAD:danya-build-r1`.**
 7. Send David the sheet when it is as good as it can get.
 
-## State of the locked video (-FRuDd_oXz4), updated 2026-12-15 3:30 PM CT
+## State of the locked video (-FRuDd_oXz4), updated 2026-12-15 4:17 PM CT (switch to Opus)
 Count it yourself: `python3 -c "import json,collections;print(collections.Counter(v['verdict'] for v in json.load(open('audit-reports/mirror/mirror--FRuDd_oXz4.json'))['ideas'].values()))"` in wt-r1.
-- 302 board ideas (373 minus 71 set aside). **208 mirrored (192 whole + 16 corrected), every one confirmed word for word against the v4 recording** (`mirror-replay.py` reports them `same`). 62 no-why, 31 missing, 1 unplaced (#195, 25:09: the board on screen is unknown; David was asked).
-- Latest recordings: `walk--FRuDd_oXz4.v4.jsonl`, `probe--FRuDd_oXz4.v4.jsonl`, `walk-lines--FRuDd_oXz4.v4.jsonl`.
-- Builders E (branch `danya-mirror-build6-b1`, wt-b1, list `work-mirror-build-6-engine.json`: ideas the engine does not bear out, to be said correctly) and F (`danya-mirror-build6-b2`, wt-b2, `work-mirror-build-6-rest.json`) were running until 22:10 UTC. If their branches are ahead of `danya-merge-all`, merge them, typecheck, re-record, re-mark.
-- 9 keyed sentences went silent between v3 and v4 with no code change in their computers: the depth-20 engine reads changed the line they leaned on (#173/#12, #79, #279, #287, #291, #113, #133/#335). They are back on the open list; rows carry `was_verdict`.
-- Also open: #216 ("nothing else saves material" needs every legal move read on that board), #85/#86 (h5 and f4).
-- Built by the coordinator today: `planIdeas.planHeld` (the prepared break held back), `moveThoughtFacts.replyBefore` (critical-moment anchor), `noSafeChecks.noWayIn` engine guard, `tryLines.replyRegainsRead` whole-line guard.
+- **The measurement (David 3:32 PM):** ideas said (whole or corrected) / ideas that should be said. Opinion or non-board-verifiable ideas are `set-aside` with `NOT COUNTED` in the reason (19 rows: #11, 19, 59, 96, 121, 128, 171, 185, 204, 206, 209, 211, 219, 251, 254, 277, 314, 315, 332).
+- **209 of 283 = 74%** (193 whole + 16 corrected), all confirmed word for word against the v4 recording. 74 open: 52 no-why, 21 missing, 1 wait-map (#195, 25:09: the board on screen is unknown; David was asked). David 3:42 PM: **all 74 fixed on this pass**, then video 2.
+- Latest recordings: `walk--FRuDd_oXz4.v4.jsonl`, `probe--FRuDd_oXz4.v4.jsonl`, `walk-lines--FRuDd_oXz4.v4.jsonl`. wt-r1 (`danya-merge-all`, pushed as `danya-build-r1`) has builders A–D and F merged; typecheck clean.
+- **Three builders running, all told to stop at 23:20 UTC (5:20 PM CT).** Each commits per row and logs to its progress file. When all three are done: merge into wt-r1 (tryLines.ts / teachingSentence.ts conflicts likely: keep both sides), `npm run typecheck`, tests of touched modules, re-record (v5), read every new sentence on its board, re-mark, `mirror-replay.py`, sheet + playback, push `danya-build-r1`. Whatever stays open goes to the next round of builders.
+  - **E** agent `aead62625c5d90b28`, wt-b1, branch `danya-mirror-build6-b1`, `progress-build-E.txt`, list `work-mirror-build-6-engine.json` (25 engine-corrected rows; 11 done at 22:16 UTC).
+  - **G** agent `a9cc94d0fd28e5407`, wt-b2, branch `danya-mirror-build7-b2`, `progress-build-G.txt`, list `work-mirror-build-7-G.json` (34 rows; 9 done).
+  - **H** agent `a3aee145c8b661d0b`, wt-b4, branch `danya-mirror-build7-b4`, `progress-build-H.txt`, list `work-mirror-build-7-H.json` (12 rows: the 9 depth-20 regressions + #216, #85, #86; 8 done).
+- F's work (merged, not yet recorded): #39, #306, #281, #280, #351, #228/#229, plus three for NOT COUNTED ideas (#121, #254, #332). Check ply 47 for a possible clash between "Only your queen on f3 holds h3" and F's king-guard sentence; check ply 58 that "Your attack has no way in" no longer fires before the student's forced mate.
+- #12's key had carried the fork sentence of another board (the move-5 line). On #12's own line the depth-20 read has Qd4/Qf3 level and Qg4 a clear step down; H is building the true sentence. The row was wrongly counted this morning.
+- Depth-20 reads silenced 9 keyed sentences with no code change: computers that stated a board fact only inside the engine's favourite line. The fix is to read the fact from the board, not the line.
+- Builder C made some new inputs optional; house rule is REQUIRED. Make them required when convenient.
 
 ## Known traps (each cost time today)
 - A new computer's sentence can be TRUE on its test board and false elsewhere. Read every new sentence on real boards. Three false ones were caught today (README: "A claim that something fails needs the engine, and the whole line").
