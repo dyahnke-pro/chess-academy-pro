@@ -87,6 +87,62 @@ export function lineCompare(fenBefore: string, playedSan: string, fan: readonly 
   return { played: played[0], best: bestLine[0], moves: mp.moves, lost, took, gap, ...blockTaken(fenBefore, playedSan, fan[0].moves) };
 }
 
+/** THE TRADE THE BETTER MOVE AVOIDS (mirror -FRuDd_oXz4 #279, his "the same
+ *  plan, but without trading the bishops"): the move played costs a real point,
+ *  the engine's line after it swaps a pair of like pieces within a few moves,
+ *  the best line keeps that piece, and the mover is the attacker (its queen
+ *  stands within two squares of the other king before and after the swap) —
+ *  trades help the defender. A BOARD FACT about the two engine lines: which
+ *  pieces come off. No claim about material (`lineCompare` owns that). */
+export interface TradeCompare { played: string; best: string; mover: 'w' | 'b'; /** The played line in SAN, to the capture that completes the swap. */ moves: string[]; piece: 'n' | 'b' | 'r'; king: string }
+const TRADE_WITHIN_PLIES = 7;
+export function tradeCompare(fenBefore: string, playedSan: string, fan: readonly AnalysisLine[], playedLine: readonly string[] | null, costCp: number | null): TradeCompare | null {
+  if (costCp === null || costCp < LINE_COMPARE_MIN_CP) return null;
+  if (!fan.length || !fan[0].moves.length || !playedLine || playedLine.length < 3) return null;
+  const strip = (x: string): string => x.replace(/[+#]/g, '');
+  const bestLine = uciLineToSan(fenBefore, fan[0].moves);
+  if (!bestLine.length || strip(bestLine[0]) === strip(playedSan)) return null;
+  const start = new Chess(fenBefore);
+  const mover = start.turn();
+  const them = mover === 'w' ? 'b' : 'w';
+  const near = (board: Chess): string | null => {
+    let q: string | null = null; let k: string | null = null;
+    for (const row of board.board()) for (const c of row) { if (!c) continue; if (c.type === 'q' && c.color === mover) q = c.square; if (c.type === 'k' && c.color === them) k = c.square; }
+    if (!q || !k) return null;
+    return Math.max(Math.abs(q.charCodeAt(0) - k.charCodeAt(0)), Math.abs(Number(q[1]) - Number(k[1]))) <= 2 ? k : null;
+  };
+  if (!near(start)) return null;
+  // Walk the played line: the mover's piece taken, and the same kind taken back.
+  const c = new Chess(fenBefore);
+  const sans: string[] = [];
+  const lostAt: Partial<Record<string, number>> = {}; const tookAt: Partial<Record<string, number>> = {};
+  let found: { piece: 'n' | 'b' | 'r'; at: number } | null = null;
+  for (let i = 0; i < playedLine.length && i < TRADE_WITHIN_PLIES; i += 1) {
+    const u = playedLine[i];
+    let m: Move;
+    try { m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] as 'q' | undefined }); } catch { return null; }
+    sans.push(m.san);
+    if (i === 0 && strip(m.san) !== strip(playedSan)) return null;
+    if (!m.captured || m.captured === 'p' || m.captured === 'q') continue;
+    if (m.color === mover) tookAt[m.captured] = i; else lostAt[m.captured] = i;
+    if (lostAt[m.captured] !== undefined && tookAt[m.captured] !== undefined) { found = { piece: m.captured as 'n' | 'b' | 'r', at: i }; break; }
+  }
+  if (!found) return null;
+  const king = near(c);
+  if (!king) return null;
+  // Nothing else may have changed hands on the way: a swap and pawns only.
+  const others = [...Object.keys(lostAt), ...Object.keys(tookAt)].filter((k) => k !== found.piece);
+  if (others.length) return null;
+  // The best line keeps the piece: the mover loses none of that kind along it.
+  const b = new Chess(fenBefore);
+  for (const u of fan[0].moves) {
+    let m: Move;
+    try { m = b.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] as 'q' | undefined }); } catch { break; }
+    if (m.color !== mover && m.captured === found.piece) return null;
+  }
+  return { played: sans[0], best: bestLine[0], mover, moves: sans.slice(0, found.at + 1), piece: found.piece, king };
+}
+
 /** The square the king move played stands on, when the engine's best line has
  *  a piece of the mover's block a check there; `{}` otherwise. Read off the
  *  engine's line, each move legal on its own board. */

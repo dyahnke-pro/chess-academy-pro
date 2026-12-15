@@ -2799,6 +2799,16 @@ export function renderLineCompare(w: { played: string; best: string; moves: read
   return `After ${w.moves.slice(0, 7).join(' ')}, ${w.who} ${verb} ${what}. ${w.best} keeps it.${why}`;
 }
 
+/** THE TRADE THE BETTER MOVE AVOIDS (`choiceTurn.tradeCompare`): the move, the
+ *  pieces that come off along its line, what that does to the attack, and the
+ *  move that keeps them. `mine`: the mover is the student. */
+export function renderTradeCompare(w: { played: string; best: string; mover: 'w' | 'b'; moves: readonly string[]; piece: string; king: string; mine: boolean }): string {
+  const dot = (san: string, i: number): string => ((w.mover === 'b') === (i % 2 === 0) ? `…${san}` : san);
+  const plural = `${PIECE_NAMES[w.piece] ?? 'piece'}s`;
+  const rest = w.moves.slice(1).map((m, i) => dot(m, i + 1)).join(' ');
+  return `${dot(w.played, 0)} trades the ${plural}: after ${rest}, ${w.mine ? 'your' : 'their'} attack on ${w.mine ? 'their' : 'your'} king on ${w.king} has one piece fewer. ${dot(w.best, 0)} keeps the ${plural} on.`;
+}
+
 /** NOT YET, FIRST THIS (`choiceTurn.moveOrder`). */
 export function renderMoveOrder(w: { played: string; first: string; cost: { moves: readonly string[]; lost: readonly string[]; took: readonly string[]; who: 'you' | 'they'; whose: 'your' | 'their' } | null }): string {
   const head = `${w.played} is the right idea in the wrong order: first ${w.first}, then ${w.played}.`;
