@@ -859,6 +859,237 @@
    "ply": 29,
    "verdict": "missing",
    "note": "with h5 in, f4 would badly weaken your own king"
+  },
+  "88": {
+   "ply": 31,
+   "verdict": "whole",
+   "coach": {
+    "ply": 29,
+    "computer": "planIdeas",
+    "text": "h4, then h5 hits their knight on g6: a fair plan."
+   }
+  },
+  "89": {
+   "ply": 31,
+   "verdict": "whole",
+   "coach": {
+    "ply": 31,
+    "computer": "habitMoments",
+    "text": "h5 hits their knight on g6, so the next move needs care: Nf4 and Nh8 hold, while Nh4 gives up about a pawn."
+   },
+   "note": "he calls …Nh8 forced and later admits he missed …Nf4; the coach says the true thing"
+  },
+  "241": {
+   "ply": 31,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 31,
+    "computer": "habitMoments",
+    "text": "(same)"
+   },
+   "note": "his lesson 'I assumed the retreat was forced' — the habit of not assuming is not said"
+  },
+  "242": {
+   "ply": 31,
+   "verdict": "whole",
+   "coach": {
+    "ply": 31,
+    "computer": "tryLines",
+    "text": "…Nh8 is playable, a little below …Nf4, and the game stays about level."
+   }
+  },
+  "243": {
+   "ply": 31,
+   "verdict": "missing",
+   "note": "line …Nh8 f3 …f5: Black is not worse",
+   "rejudge": "v2"
+  },
+  "244": {
+   "ply": 31,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 31,
+    "computer": "tryLines",
+    "text": "Your plan on this board, starting with h5 …Nh8: f3 backs your pawn on e4 and takes g4 from their bishop, then after …f5, exf5 takes their pawn on f5."
+   },
+   "note": "f3 said; 'then g4, a pawn net' not"
+  },
+  "245": {
+   "ply": 31,
+   "verdict": "missing",
+   "note": "…f5 comes first, before your g4",
+   "rejudge": "v2"
+  },
+  "246": {
+   "ply": 31,
+   "verdict": "whole",
+   "coach": {
+    "ply": 31,
+    "computer": "tryLines",
+    "text": "(same sentence as #244: after …f5, exf5)"
+   }
+  },
+  "247": {
+   "ply": 31,
+   "verdict": "missing",
+   "note": "verdict of that line: fine for Black",
+   "rejudge": "v2"
+  },
+  "248": {
+   "ply": 31,
+   "verdict": "whole",
+   "coach": {
+    "ply": 31,
+    "computer": "harmlessWeakPawns",
+    "text": "Your three pawns on the queenside, a2, c2 and c4, stand on only two files because of the doubled c-pawns. Against their three there, pushing them cannot make a passed pawn, so that wing gives you no pawn play."
+   }
+  },
+  "249": {
+   "ply": 31,
+   "verdict": "whole",
+   "coach": {
+    "ply": 31,
+    "computer": "situationLesson",
+    "text": "Your king on h2 has almost no pawn cover. …"
+   }
+  },
+  "250": {
+   "ply": 31,
+   "verdict": "missing",
+   "note": "the h8 knight's route f7–g5 against f3",
+   "rejudge": "v2"
+  },
+  "251": {
+   "ply": 31,
+   "verdict": "missing",
+   "note": "this type of position is not good for White"
+  },
+  "252": {
+   "ply": 31,
+   "verdict": "whole",
+   "coach": {
+    "ply": 31,
+    "computer": "namedStructureFormed",
+    "text": "This is the King's Indian pawn chain. …"
+   }
+  },
+  "253": {
+   "ply": 31,
+   "verdict": "whole",
+   "coach": {
+    "ply": 31,
+    "computer": "harmlessWeakPawns",
+    "text": "Your three pawns on the queenside, a2, c2 and c4, stand on only two files because of the doubled c-pawns. Against their three there, pushing them cannot make a passed pawn, so that wing gives you no pawn play."
+   }
+  },
+  "254": {
+   "ply": 31,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 31,
+    "computer": "harmlessWeakPawns",
+    "text": "Your three pawns on the queenside, a2, c2 and c4, stand on only two files because of the doubled c-pawns. Against their three there, pushing them cannot make a passed pawn, so that wing gives you no pawn play."
+   },
+   "note": "the general lesson (space without a queenside plan suits Black) not drawn"
+  },
+  "91": {
+   "ply": 32,
+   "verdict": "whole",
+   "coach": {
+    "ply": 34,
+    "computer": "perpetualCheck",
+    "text": "After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check."
+   },
+   "note": "the coach's drawing line goes through Qf3 where his goes through Bxc5; same perpetual"
+  },
+  "240": {
+   "ply": 32,
+   "verdict": "whole",
+   "coach": {
+    "ply": 32,
+    "computer": "alsoGood",
+    "text": "…Nf4 and …Nh8 both hold here, and what separates them is that their knight does more on f4, with 8 squares from there against 1 on h8."
+   }
+  },
+  "256": {
+   "ply": 32,
+   "verdict": "missing",
+   "note": "after gxf4 …Qh4+ Kg2 …exf4 the bishop on e3 is hit",
+   "rejudge": "v2"
+  },
+  "257": {
+   "ply": 32,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 34,
+    "computer": "perpetualCheck",
+    "text": "After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check."
+   },
+   "note": "perpetual said, but not 'if you take on c5 only then'"
+  },
+  "259": {
+   "ply": 32,
+   "verdict": "missing",
+   "note": "why …Qg5+ works: the king cannot leave the h-file without being mated",
+   "rejudge": "v2"
+  },
+  "260": {
+   "ply": 32,
+   "verdict": "missing",
+   "note": "blocking on h3 with the knight fails: the square is hit twice",
+   "rejudge": "v2"
+  },
+  "92": {
+   "ply": 33,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 33,
+    "computer": "moveAspects",
+    "text": "You play Bxc5 — it trades the bishop for the knight."
+   },
+   "note": "the point — take on c5 BEFORE taking the knight — not said"
+  },
+  "255": {
+   "ply": 33,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 34,
+    "computer": "perpetualCheck",
+    "text": "After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check."
+   },
+   "note": "the link is missing: taking on c5 first removes the bishop from e3, so the perpetual is gone"
+  },
+  "93": {
+   "ply": 33,
+   "verdict": "whole",
+   "coach": {
+    "ply": 33,
+    "computer": "moveAspects",
+    "text": "You play Bxc5 — it trades the bishop for the knight."
+   }
+  },
+  "261": {
+   "ply": 33,
+   "verdict": "whole",
+   "coach": {
+    "ply": 33,
+    "computer": "moveAspects",
+    "text": "(same)"
+   }
+  },
+  "94": {
+   "ply": 33,
+   "verdict": "whole",
+   "coach": {
+    "ply": 33,
+    "computer": "whyNotMove",
+    "text": "…Qh4+ looks dangerous, but gxh4 just takes the queen."
+   }
+  },
+  "96": {
+   "ply": 34,
+   "verdict": "missing",
+   "note": "habit: sharp positions are calculated move by move"
   }
  }
 }
