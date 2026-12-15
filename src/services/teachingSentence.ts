@@ -4698,10 +4698,13 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     }
     case 'undefended': {
       if (m.how === 'xray' && m.via && m.slider) {
+        const uncover = m.uncover
+          ? ` A capture that uncovers an x-ray is always worth calculating: ${m.uncover.san} takes ${m.uncover.takes === 'p' ? 'a pawn' : `the ${PIECE_NAMES[m.uncover.takes] ?? 'piece'}`} and opens the line. Work it out to the end, and do not stop at the first count of material.`
+          : '';
         return rotateStem([
           `Their ${habitUnitWords(m.target)} is undefended, and your ${habitUnitWords(m.slider)} x-rays it through your ${habitUnitWords(m.via)}: once the ${PIECE_NAMES[m.via.piece as keyof typeof PIECE_NAMES] ?? 'piece'} moves, it hangs. Spot the undefended pieces, above all one in an x-ray.`,
           `Spot the undefended pieces first: their ${habitUnitWords(m.target)} has no guard, and your ${habitUnitWords(m.slider)} lines up on it behind your ${habitUnitWords(m.via)} — an x-ray that strikes when the ${PIECE_NAMES[m.via.piece as keyof typeof PIECE_NAMES] ?? 'piece'} steps off.`,
-        ], stemKeyOf(key));
+        ], stemKeyOf(key)) + uncover;
       }
       const why = m.homeBishop ? ` because their bishop on ${m.homeBishop} has not moved and cuts it off from the other rook` : '';
       // gaps-r5 (J4Wz #48): a check that also hits the loose piece is the double attack a loose piece invites.

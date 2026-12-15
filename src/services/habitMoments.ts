@@ -103,7 +103,7 @@ export type HabitMoment =
   // ── round 4 (games 6–10 habits, 2026-12-08) ──
   | { kind: 'attacked-not-threat'; seat: 'student'; hits: Array<{ unit: Unit; by: Unit[] }>; gaveUp: boolean }
   | { kind: 'king-xray-flight'; mine: boolean; king: string; flight: string; slider: Unit; again: Unit | null }
-  | { kind: 'undefended'; mine: boolean; target: Unit; how: 'hit' | 'xray'; move: string | null; check: boolean; homeBishop: string | null; via: Unit | null; slider: Unit | null }
+  | { kind: 'undefended'; mine: boolean; target: Unit; how: 'hit' | 'xray'; move: string | null; check: boolean; homeBishop: string | null; via: Unit | null; slider: Unit | null; /** mirror build 6 (-FRuD #228/#229): the student's front piece can step off the x-ray WITH A CAPTURE (`san`, Black's with dots), so the capture uncovers the hit. No verdict on the capture: the line has to be worked out. */ uncover: { san: string; takes: PieceSymbol } | null }
   | { kind: 'threat-ignored'; mine: boolean; unit: Unit; by: Unit; best: string; played: boolean; moved: boolean; counter: Unit | null; exposedKing?: string | null }
   | { kind: 'pawn-storm-calm'; seat: 'student'; pawn: string; king: string; cp: number }
   | { kind: 'question-automatic'; mine: boolean; auto: string; gapCp: number }
@@ -1479,7 +1479,21 @@ function roundFour(x: R4): HabitMoment[] {
           if (!fp || !bp || fp.color !== side || fp.type === 'k' || bp.color !== foe || bp.type === 'k' || bp.type === 'p') continue;
           if (after.attackers(back.square as Square, foe).length > 0) continue;
           if (moved && p.square !== moved && front.square !== moved) continue;
-          return { kind: 'undefended', mine: side === i.student, target: back, how: 'xray', move: null, check: false, homeBishop: null, via: front, slider: { square: p.square, piece: p.type } };
+          let uncover: { san: string; takes: PieceSymbol } | null = null;
+          if (side === i.student) {
+            const b = boardOf(asIfToMove(after.fen(), side));
+            const caps = b ? b.moves({ square: front.square as Square, verbose: true }).filter((m) => !!m.captured) : [];
+            caps.sort((x, y) => (MATERIAL_VALUE[y.captured ?? 'p'] ?? 0) - (MATERIAL_VALUE[x.captured ?? 'p'] ?? 0));
+            for (const m of caps) {
+              const d = new Chess(m.before); d.move(m);
+              if (!d.attackers(back.square as Square, side).includes(p.square)) continue;
+              const still = d.get(back.square as Square);
+              if (!still || still.color !== foe || !m.captured) continue;
+              uncover = { san: `${side === 'b' ? '…' : ''}${m.san}`, takes: m.captured };
+              break;
+            }
+          }
+          return { kind: 'undefended', mine: side === i.student, target: back, how: 'xray', move: null, check: false, homeBishop: null, via: front, slider: { square: p.square, piece: p.type }, uncover };
         }
       }
       return null;
@@ -1519,7 +1533,7 @@ function roundFour(x: R4): HabitMoment[] {
           const bishopHome = t.piece === 'r' && t.square[1] === back
             ? (t.square[0] === 'a' ? `c${back}` : t.square[0] === 'h' ? `f${back}` : null) : null;
           const bh = bishopHome && board.get(bishopHome as Square)?.type === 'b' && board.get(bishopHome as Square)?.color === other(studentSide) ? bishopHome : null;
-          found = { kind: 'undefended', mine, target: t, how: 'hit', move: m.san, check: m.san.includes('+'), homeBishop: bh, via: null, slider: null };
+          found = { kind: 'undefended', mine, target: t, how: 'hit', move: m.san, check: m.san.includes('+'), homeBishop: bh, via: null, slider: null, uncover: null };
           break;
         }
       }
