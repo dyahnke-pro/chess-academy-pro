@@ -42,7 +42,7 @@ import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { PlanIdea, StepDoes } from './planIdeas';
 import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead, XrayRead, GuardedCaptureRead, DropShift, ForkAnswered, ShotStopped } from './lineTactics';
 import type { PurposeIdea } from './purposeIdeas';
-import type { TryLine, TryUnit } from './tryLines';
+import type { TryClaim, TryLine, TryUnit } from './tryLines';
 
 /** The board a fact is about, relative to the board on screen. */
 export type FactRelation = 'now' | 'past' | 'line' | 'try';
@@ -4054,13 +4054,8 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
 }
 
 /** One try fact as a sentence, from the student's seat. */
-export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): string {
-  const c = t.claim;
-  const line = t.path.join(' ');
-  const lead = t.path.length > 1 ? `After ${line}` : `After ${t.name}`;
-  switch (c.kind) {
-    case 'verdict': return tryVerdictText(t, student) ?? '';
-    case 'wins': {
+/** The win of a try line, worded (the `wins` claim; the offside queen is added by the caller). */
+function tryWinsText(c: Extract<TryClaim, { kind: 'wins' }>, t: TryLine, student: 'w' | 'b', line: string, stem: number): string {
       const who = tryWho(c.gainer, student);
       const what = tryUnit(c.unit, student);
       const worth = ({ p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 } as Record<string, number>)[c.unit.piece];
@@ -4082,6 +4077,16 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       if (c.net < worth) return `If ${line}, ${who} win ${what} and come out ${up} up.${verdict}`;
       return `${rotateStem([`If ${line}, ${who} win ${what}.`, `${line} wins ${what} for ${c.gainer === student ? 'you' : 'them'}.`], stem)}${verdict}`;
     }
+
+export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): string {
+  const c = t.claim;
+  const line = t.path.join(' ');
+  const lead = t.path.length > 1 ? `After ${line}` : `After ${t.name}`;
+  switch (c.kind) {
+    case 'verdict': return tryVerdictText(t, student) ?? '';
+    case 'wins': {
+      return tryWinsText(c, t, student, line, stem) + (c.offside ? ` ${cap(tryUnit(c.offside, student))} is out of play there: it hits nothing loose of ${c.offside.color === student ? 'theirs' : 'yours'}, and every square it can safely reach is on the ${c.offside.square[0] === 'h' ? 'g- or h-file' : 'a- or b-file'}.` : '');
+    }
     case 'centre': return `${lead}, ${c.side === student ? 'you have' : 'they have'} two pawns side by side in the centre, on ${c.squares[0]} and ${c.squares[1]}: a strong centre.`;
     case 'bishop-pair': {
       if (c.given) {
@@ -4092,6 +4097,12 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       }
       return `${lead}, ${c.side === student ? 'you keep' : 'they keep'} the bishop pair: ${c.capture} takes the bishop with a knight.`;
     }
+    case 'lands-worse': {
+      const own = c.unit.color === student ? 'your' : 'their';
+      const piece = TRY_PIECE[c.unit.piece];
+      return `Next to ${t.bestName}, ${t.name} leaves ${own} ${piece} on ${c.trySq} instead of ${c.bestSq}: after ${c.bestPath.join(' ')} the ${piece} on ${c.bestSq} hits ${tryUnit(c.loose, student)}, which nothing guards, while after ${line} it hits nothing loose.`;
+    }
+    case 'room-unused': return `${t.name} makes room for ${t.mover === 'b' ? '…' : ''}${c.push}, which would hit ${tryUnit(c.target, student)}, but the engine's line never plays it: after ${line} the ${TRY_PIECE[c.piece]} is straight back on ${c.home}.`;
     case 'stuck': return `${lead}, ${tryUnit(c.unit, student)} is stuck there: it has ${c.safe === 0 ? 'no safe square' : 'only one safe square'} to go to.`;
     case 'best-alone': return `Nothing else comes close to ${t.name}: ${c.next}, the next best, is ${habitCpWords(c.gapCp)} worse for ${t.mover === student ? 'you' : 'them'}.`;
     case 'double-hit': {
