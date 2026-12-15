@@ -4744,6 +4744,15 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         `Look at every answer to a check: after ${san}, ${badWords}, while ${andList(m.hold)} ${m.hold.length === 1 ? 'keeps' : 'keep'} the game in hand. Blocking first can set off a cascade of problems.`,
       ], stemKeyOf(key));
     }
+    case 'there-and-back': {
+      const piece = PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+      const mover = m.moverMine ? 'Your' : 'Their';
+      const free = `${m.moverMine ? 'they' : 'you'} got ${m.free}`;
+      return rotateStem([
+        `${mover} ${piece} went from ${m.home} to ${m.away} and is back on ${m.home}: two moves that changed nothing for it, so ${free} in for free. That is a whole tempo gained.`,
+        `${mover} ${piece} is back on ${m.home} after its trip to ${m.away}. Those two moves cancel out, so ${free} in without spending a move: a tempo gained.`,
+      ], stemKeyOf(key));
+    }
     case 'blocks-own-piece': {
       const own = m.mine ? 'your' : 'their';
       return rotateStem([

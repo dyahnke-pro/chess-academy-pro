@@ -117,6 +117,8 @@ export type HabitMoment =
   /** `onGuard`: a block onto a square the checker's side attacks, held there by a guard of its own side (358s #321, Rf3 under the king on g3). */
   | { kind: 'check-answer'; checkedMine: boolean; given: boolean; king: string; hold: string[]; bad: { san: string; gapCp: number; how: CheckAnswer } | null; played: string | null; blocks: string[]; onGuard?: { san: string; square: string; guard: string; guardOn: string } }
   | { kind: 'blocks-own-piece'; mine: boolean; piece: PieceSymbol; shut: string; by: string }
+  /** a piece went to a square and came straight back: two moves for nothing, and the other side's move in between came for free (`free`: that move, a Black move with its dots) */
+  | { kind: 'there-and-back'; moverMine: boolean; piece: string; home: string; away: string; free: string }
   | { kind: 'careful-reply'; replierMine: boolean; target: Unit; hold: string[]; bad: string; gapCp: number; run?: { gapCp: number; exact: boolean } | null; /** the hit unit holds by stepping forward as well as by going back: the forward move (SAN) */ forward?: string }
   | { kind: 'castle-pick'; pickerMine: boolean; king: string; best: string; wing: 'kingside' | 'queenside'; theirs: 'kingside' | 'queenside' | null }
   | { kind: 'win-objective'; seat: 'student'; cp: number; piece: PieceSymbol; to: string; targets: Unit[] }
@@ -1669,6 +1671,26 @@ function roundFour(x: R4): HabitMoment[] {
     }
   }
 
+  // THERE AND BACK (mirror -FRuDd_oXz4 #49, "White has in effect gained a
+  // tempo"): the piece just played returns to the square it left on its
+  // side's previous move, neither move a capture, and the other side's move
+  // in between was not itself a step back to where its piece came from. Two
+  // moves spent for nothing: the move in between came for free.
+  if (i.history.length >= 2 && mv.piece !== 'p' && mv.piece !== 'k' && !mv.captured) {
+    try {
+      const h = new Chess();
+      const played: Array<{ from: string; to: string; piece: string; captured?: string; san: string }> = [];
+      for (const sanH of i.history) { const x = h.move(sanH); played.push({ from: x.from, to: x.to, piece: x.piece, captured: x.captured, san: x.san }); }
+      const prevOwn = played[played.length - 2];
+      const between = played[played.length - 1];
+      const earlier = played[played.length - 3];
+      const backToo = !!earlier && earlier.piece === between.piece && earlier.to === between.from && earlier.from === between.to;
+      if (prevOwn && prevOwn.piece === mv.piece && prevOwn.to === mv.from && prevOwn.from === mv.to && !prevOwn.captured && !between.captured && !backToo) {
+        out.push({ kind: 'there-and-back', moverMine: mine, piece: mv.piece, home: mv.to, away: mv.from, free: `${mover === 'w' ? '…' : ''}${between.san}` });
+      }
+    } catch { /* a history that does not replay from the start: no read */ }
+  }
+
   // CAREFUL FOR A MOVE (his "Black has to be tactically careful for one
   // move"): the move hits a unit that can be won, and only some answers hold.
   if (!after.inCheck() && i.after.length >= 3) {
@@ -1761,6 +1783,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'tempo-not-best': return m.target ? [m.target.square] : [];
     case 'check-answer': return [m.king];
     case 'blocks-own-piece': return [m.shut, m.by];
+    case 'there-and-back': return [m.home, m.away];
     case 'careful-reply': return [m.target.square];
     case 'castle-pick': return [m.king];
     case 'win-objective': return [m.to, ...m.targets.map((u) => u.square)];
