@@ -98,7 +98,7 @@ import { lineCut, guardCut } from './lineCut';
 import { harmlessPin, harmlessPinLine } from './harmlessPin';
 import { queenNet, queenNetLine, queenCornered, pieceCornered } from './queenNet';
 import { bothSaved, bothSavedLine, type ReplyLine } from './bothSaved';
-import { perpetualCheck, perpetualStartedBy, perpetualLine, perpetualOpenedBy, perpetualOpenedLine, perpetualInLine, perpetualEscapes, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
+import { perpetualCheck, perpetualStartedBy, perpetualLine, perpetualInLine, perpetualEscapes, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
 import { minorMatchup } from './minorMatchup';
 import { kingSiege, siegeSpeaks, siegeLine, siegeSquares, thinAttack, backRankWeakness, backRankLine, backRankSquares, loadedDiscovery, discoverySpeaks, discoveryLine, discoverySquares, kingSacrifice, kingSacrificeLine, kingSacrificeSquares, siegeBalance } from './kingSiege';
 import { stalemateTrick, stalemateTraps, stalemateTrapLine, stalemateTrickLine } from './stalemateWatch';
@@ -4900,9 +4900,7 @@ export const BOARD_COMPUTERS = {
       if (!p) return perpetualInLines(fenBefore, san, fenAfter, student, replies, tries ?? [], fact);
       if (winningAnyway(replies, p.side)) return null;
       const mine = p.side === student;
-      // The cause joined to the effect: the move that took the covering piece off its post.
-      const opened = started ? null : perpetualOpenedBy(fenBefore, san, p);
-      const text = `${perpetualLine(p, mine, !!started, fenAfter)}${opened ? ` ${perpetualOpenedLine(opened, san, !mine, mover === 'b')}` : ''}`;
+      const text = perpetualLine(p, mine, !!started, fenAfter);
       const from = started ? fenBefore : fenAfter;
       const proof = legalLineProof(from, p.line, lineSeatAt(from, student), true) ?? NO_PROOF.description;
       const squares = [...p.from.map((f) => f.square), p.king];
