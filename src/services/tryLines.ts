@@ -43,7 +43,7 @@ export type TryClaim =
   /** `given`: a bishop took a knight and a pawn took back — the recapturing
    *  side gets the pair; `doubled`: that recapture doubles its pawns
    *  (`tradeQuality.recaptureDamage`, the one damage read). */
-  | { kind: 'bishop-pair'; side: Color; capture: string; given?: boolean; doubled?: boolean }
+  | { kind: 'bishop-pair'; side: Color; capture: string; given?: boolean; doubled?: boolean; /** the pawn that took back can step on to guard an advanced pawn of its own: the push (bare SAN) and that pawn */ backs?: { push: string; pawn: string } }
   /** At the line's end a piece of `unit.color` has no safe square to go. */
   | { kind: 'stuck'; unit: TryUnit; safe: number }
   /** A move of the line hits two units at once; `guard`: the next move of the
@@ -402,7 +402,18 @@ function bishopPairRead(w: LineWalk): { claim: TryClaim; at: number } | null {
       const side = r.color;
       if (bishops(end, side) === 2 && bishops(end, m.color) < 2) {
         const doubled = recaptureDamage(new Chess(after.fen()), m.to) === 'doubled';
-        return { claim: { kind: 'bishop-pair', side, capture: dotted(m.san, m.color), given: true, doubled }, at: i + 1 };
+        // THE PAWN THAT TOOK BACK HAS A JOB AHEAD (mirror -FRuDd_oXz4 #15):
+        // one step on, it guards a pawn of its own in the other half that
+        // it does not guard now.
+        let backs: { push: string; pawn: string } | undefined;
+        const step = `${r.to[0]}${Number(r.to[1]) + (side === 'w' ? 1 : -1)}` as Square;
+        if (/^[a-h][1-8]$/.test(step) && !end.get(step)) {
+          const row = Number(step[1]) + (side === 'w' ? 1 : -1);
+          const pawn = [step.charCodeAt(0) - 1, step.charCodeAt(0) + 1].filter((f) => f >= 97 && f <= 104).map((f) => `${String.fromCharCode(f)}${row}` as Square)
+            .find((x) => { const u = end.get(x); return !!u && u.type === 'p' && u.color === side && (side === 'w' ? row >= 5 : row <= 4); });
+          if (pawn) backs = { push: step, pawn };
+        }
+        return { claim: { kind: 'bishop-pair', side, capture: dotted(m.san, m.color), given: true, doubled, ...(backs ? { backs } : {}) }, at: i + 1 };
       }
     }
   }

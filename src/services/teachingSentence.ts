@@ -4012,7 +4012,8 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       if (c.given) {
         const own = c.side === student ? 'your' : 'their';
         const get = c.side === student ? 'you get' : 'they get';
-        return c.doubled ? `${lead}, ${own} pawns are doubled, but ${get} the bishop pair.` : `${lead}, ${get} the bishop pair: ${c.capture} gives a bishop for a knight.`;
+        const ahead = c.backs ? ` The pawn that took back can go on to ${c.side === 'b' ? '…' : ''}${c.backs.push}, where it backs ${own} pawn on ${c.backs.pawn}.` : '';
+        return (c.doubled ? `${lead}, ${own} pawns are doubled, but ${get} the bishop pair.` : `${lead}, ${get} the bishop pair: ${c.capture} gives a bishop for a knight.`) + ahead;
       }
       return `${lead}, ${c.side === student ? 'you keep' : 'they keep'} the bishop pair: ${c.capture} takes the bishop with a knight.`;
     }
