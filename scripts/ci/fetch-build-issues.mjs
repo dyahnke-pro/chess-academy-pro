@@ -66,7 +66,8 @@ for (const a of actions.j?.data ?? []) {
 }
 
 async function printLogTails(actionId) {
-  const arts = await api(`/v1/ciBuildActions/${actionId}/artifacts?fields[ciArtifacts]=fileType,fileName,downloadUrl`);
+  const arts = await api(`/v1/ciBuildActions/${actionId}/artifacts`);
+  console.log(`   artifacts: HTTP ${arts.status} count=${(arts.j?.data ?? []).length}${arts.status >= 300 ? ' ' + JSON.stringify(arts.j).slice(0, 300) : ''}`);
   for (const art of arts.j?.data ?? []) {
     const { fileType, fileName, downloadUrl } = art.attributes ?? {};
     console.log(`   artifact: ${fileType} ${fileName}`);
