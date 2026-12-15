@@ -16,8 +16,9 @@
 //     engine does not have that side worse (≥ -HARMLESS_FLOOR_CP for it): the
 //     board itself proves the structure is not costing anything.
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
-import { canBeAimedAt, findWeakPawns } from './positionReadingService';
+import { canBeAimedAt, findWeakPawns, ownsMoreSpace } from './positionReadingService';
 import { seatCp } from './winChance';
+import { materialBalance } from './pieceValues';
 import { andList } from '../utils/andList';
 
 /** The side with the bent structure may be at most this much worse for the structure to "not matter". */
@@ -126,4 +127,24 @@ export function crippledWing(fen: string, student: Color, best: { cp: number | n
     }
   }
   return null;
+}
+
+/** The engine may have the side at most this far from level for "space is no edge here". */
+export const SPACE_NO_EDGE_CP = 50;
+
+/** SPACE WITHOUT A PLAN (mirror build 6, -FRuD #254: the side with less room
+ *  is comfortable when the side with more has no pawn play to use it). Said
+ *  only on the board that proves all three: the side with the crippled wing
+ *  owns more space (`ownsMoreSpace`, the one rule), that wing gives it no
+ *  pawn play (the crippled-wing read itself), the material is level, and the
+ *  engine has the game level. No engine read, no sentence. */
+export function spaceWithoutPlay(fen: string, wing: CrippledWing, student: Color, best: { cp: number | null; mate: number | null } | null): string | null {
+  if (!best || best.mate !== null || best.cp === null) return null;
+  if (Math.abs(best.cp) > SPACE_NO_EDGE_CP) return null;
+  // Level material only: with a piece or a pawn up for either side the level
+  // score has another cause (an attack, a perpetual), and space is not it.
+  if (materialBalance(fen) !== 0) return null;
+  if (!ownsMoreSpace(fen, wing.side)) return null;
+  const who = wing.side === student ? 'You have' : 'They have';
+  return `${who} more space, but it is no edge by itself: with no passed pawn to be made on the ${wing.wing}, the engine has the game level. Space counts only where there is a plan to use it.`;
 }

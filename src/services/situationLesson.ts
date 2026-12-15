@@ -172,6 +172,10 @@ export type SituationLesson =
   /** On the board the move is played from, a square next to a king is hit by the enemy queen and guarded only by
    *  that king's own queen (and the king): the queen is the lone defender, and a queen is easy to distract (OMpu #323). */
   | { id: 'queen-defender'; event: 'stands' | 'begins'; owner: Color; queen: Square; square: Square; hitBy: Square }
+  /** mirror build 6 (-FRuD #121): the king is the guard a piece cannot spare —
+   *  the piece is hit and holds by the count, and every king move that stops
+   *  guarding it loses it. */
+  | { id: 'king-guard'; owner: Color; king: Square; unit: Square; piece: PieceSymbol; hitBy: Square; hitter: PieceSymbol }
   /** No queen of the mover's bears on the enemy king's squares yet; a rook, knight or bishop newly bears on them,
    *  a second attacker there, against a castled king with at most one pawn left in front: build the attack in order
    *  (QJ3Y #108). */
@@ -1543,6 +1547,44 @@ function loneQueenGuard(c: Chess, owner: Color): { queen: Square; square: Square
   }
   return null;
 }
+/** The king of `owner` guards a piece of its own that the other side hits;
+ *  the piece holds by the count now, the king has a move that leaves it, and
+ *  every such move loses the piece. */
+export function kingHoldsPiece(fen: string, owner: Color): { king: Square; unit: Square; piece: PieceSymbol; hitBy: Square; hitter: PieceSymbol } | null {
+  const foe = other(owner);
+  const mine = sideToMoveAs(fen, owner); const theirs = sideToMoveAs(fen, foe);
+  if (!mine || !theirs) return null;
+  const c = new Chess(mine);
+  if (c.inCheck()) return null;
+  const king = pieces(c, owner).find((p) => p.piece === 'k')?.square;
+  if (!king) return null;
+  const near = (a: string, b: string): boolean => Math.max(Math.abs(a.charCodeAt(0) - b.charCodeAt(0)), Math.abs(Number(a[1]) - Number(b[1]))) === 1;
+  for (const u of pieces(c, owner)) {
+    if (u.piece === 'k' || u.piece === 'p' || !near(king, u.square)) continue;
+    const hitters = c.attackers(u.square, foe);
+    if (hitters.length === 0) continue;
+    if (legalSeeGainFor(theirs, u.square, foe) > 0) continue;
+    const away = c.moves({ square: king, verbose: true }).filter((m) => !near(m.to, u.square) && m.to !== u.square);
+    if (away.length === 0) continue;
+    const allLose = away.every((m) => { const d = new Chess(mine); d.move(m); return !d.isGameOver() && legalSeeGainFor(d.fen(), u.square, foe) > 0; });
+    if (!allLose) continue;
+    const hitBy = hitters[0];
+    const h = c.get(hitBy);
+    if (!h) continue;
+    return { king, unit: u.square, piece: u.piece, hitBy, hitter: h.type };
+  }
+  return null;
+}
+function kingGuardLesson(fenBefore: string, c: Chess): SituationLesson | null {
+  // New on the board after the move first; else the standing one the mover faced.
+  for (const owner of ['w', 'b'] as Color[]) {
+    const now = kingHoldsPiece(c.fen(), owner);
+    if (now && !kingHoldsPiece(fenBefore, owner)) return { id: 'king-guard', owner, ...now };
+  }
+  const mover = new Chess(fenBefore).turn();
+  const then = kingHoldsPiece(fenBefore, mover);
+  return then ? { id: 'king-guard', owner: mover, ...then } : null;
+}
 function queenDefenderLesson(fenBefore: string, c: Chess): SituationLesson | null {
   const before = new Chess(fenBefore);
   for (const owner of ['w', 'b'] as Color[]) {
@@ -2557,6 +2599,7 @@ export function situationLessons(fenBefore: string, san: string, history: readon
   add(guard(() => knightsFirstLesson(fenBefore, san)));
   add(guard(() => queenSupportLesson(fenBefore, san, c)));
   add(guard(() => queenDefenderLesson(fenBefore, c)));
+  add(guard(() => kingGuardLesson(fenBefore, c)));
   add(guard(() => attackOrderLesson(fenBefore, san, c)));
   add(guard(() => breakChoiceLesson(fenBefore, san, c)));
   add(guard(() => flankPawnsEarlyLesson(fenBefore, san, c)));
@@ -2649,6 +2692,7 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'knights-first': return [l.piece.square, ...(l.knight ? [l.knight] : [])];
     case 'queen-support': return [l.from, l.queen];
     case 'queen-defender': return [l.queen, l.square, l.hitBy];
+    case 'king-guard': return [l.king, l.unit, l.hitBy];
     case 'attack-order': return [l.piece.square, ...l.attackers.map((p) => p.square), l.king];
     case 'break-choice': return [];
     case 'flank-pawns-early': return [l.pawn, l.king, ...l.home.map((p) => p.square)];

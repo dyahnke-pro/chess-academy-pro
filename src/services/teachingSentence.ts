@@ -4584,6 +4584,16 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       if (m.band === 'complex') return `${andList(m.moves)} all score about the same, but ${countWord(m.captures ?? 0)} captures are on the board for the two sides: a complicated position, worth a long think before you commit.`;
       return `This board deserves your time: only ${m.moves[0]} keeps the score, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
     case 'clock': return renderClockRead(m.read);
+    case 'grab-lets-attack':
+      return `Their ${m.played} takes a pawn, but the engine prefers ${m.best}${m.gapCp >= 500 ? ', by a wide margin' : ` by ${habitCpWords(m.gapCp)}`}: your reply ${m.reply} ${m.mate ? 'is mate' : 'comes with check, so your attack moves first'}. A pawn is not worth a move when the king is under fire.`;
+    case 'attacker-traded': {
+      const piece = PIECE_NAMES[m.piece] ?? 'piece';
+      return `Their ${m.played} lets you trade off an attacker: after ${m.line.join(' ')} their ${piece} from ${m.from} is gone, and from there it was aimed at ${m.aim}, next to your king on ${m.king}. Each attacker traded makes the defence easier.`;
+    }
+    case 'hurry-shield': {
+      const nm = (u: { piece: string }): string => PIECE_NAMES[u.piece] ?? 'piece';
+      return `With ${m.leftSec} seconds left, the quick move here is the wrong one: your ${nm(m.shield)} on ${m.shield.square} is hit by their ${nm(m.by)} on ${m.by.square}, but it is guarded, and it shields your ${nm(m.behind)} on ${m.behind.square}. Move the ${nm(m.shield)} and their ${nm(m.by)} takes the ${nm(m.behind)}.`;
+    }
     case 'won-not-simple': {
       const who = m.mine ? 'you' : 'they';
       return `The engine calls this won for ${m.mine ? 'you' : 'them'}, but only ${m.only} keeps it there: after ${m.next} ${who} would be ${habitCpWords(m.bestCp - m.nextCp)} worse off and no longer clearly winning. Practically it is far from simple.`;
@@ -4692,10 +4702,13 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     }
     case 'undefended': {
       if (m.how === 'xray' && m.via && m.slider) {
+        const uncover = m.uncover
+          ? ` A capture that uncovers an x-ray is always worth calculating: ${m.uncover.san} takes ${m.uncover.takes === 'p' ? 'a pawn' : `the ${PIECE_NAMES[m.uncover.takes] ?? 'piece'}`} and opens the line. Work it out to the end, and do not stop at the first count of material.`
+          : '';
         return rotateStem([
           `Their ${habitUnitWords(m.target)} is undefended, and your ${habitUnitWords(m.slider)} x-rays it through your ${habitUnitWords(m.via)}: once the ${PIECE_NAMES[m.via.piece as keyof typeof PIECE_NAMES] ?? 'piece'} moves, it hangs. Spot the undefended pieces, above all one in an x-ray.`,
           `Spot the undefended pieces first: their ${habitUnitWords(m.target)} has no guard, and your ${habitUnitWords(m.slider)} lines up on it behind your ${habitUnitWords(m.via)} — an x-ray that strikes when the ${PIECE_NAMES[m.via.piece as keyof typeof PIECE_NAMES] ?? 'piece'} steps off.`,
-        ], stemKeyOf(key));
+        ], stemKeyOf(key)) + uncover;
       }
       const why = m.homeBishop ? ` because their bishop on ${m.homeBishop} has not moved and cuts it off from the other rook` : '';
       // gaps-r5 (J4Wz #48): a check that also hits the loose piece is the double attack a loose piece invites.
@@ -6348,6 +6361,12 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `${Poss(l.owner)} queen ${back} ${l.queen}: a queen is often best in a supporting role, working from a distance behind its pieces and kept for the big tasks.`,
         `From ${l.queen}, ${poss(l.owner)} queen backs the pieces up from a distance, in a supporting role. The queen often does most in the shadows, saved for the biggest jobs rather than leading the charge.`,
       ], k);
+    }
+    case 'king-guard': {
+      // -FRuD #121: the king is the guard the piece cannot spare.
+      const foeOf = l.owner === 'w' ? 'b' : 'w';
+      const unit = `${PIECE_WORD[l.piece] ?? 'piece'} on ${l.unit}`;
+      return `${Poss(l.owner)} king on ${l.king} is doing a job where it stands: it guards ${poss(l.owner)} ${unit}, which ${poss(foeOf)} ${PIECE_WORD[l.hitter] ?? 'piece'} on ${l.hitBy} hits. If the king steps away the ${PIECE_WORD[l.piece] ?? 'piece'} is lost, so the king stays next to it for as long as it can.`;
     }
     case 'queen-defender': {
       // OMpu #323: a queen is a poor defender.

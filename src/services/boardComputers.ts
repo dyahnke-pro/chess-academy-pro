@@ -120,7 +120,7 @@ import { selfBlock } from './selfBlock';
 import { mateThreatLever } from './mateThreatLever';
 import { queenlessMate } from './queenlessMate';
 import { inaccessibleHole } from './inaccessibleHole';
-import { harmlessWeakPawns, crippledWing } from './harmlessWeakPawns';
+import { harmlessWeakPawns, crippledWing, spaceWithoutPlay } from './harmlessWeakPawns';
 import { wingWithoutPieces } from './wingWithoutPieces';
 import type { EngineLine } from './engineLineRead';
 import { urgentStrike } from './urgentStrike';
@@ -9224,7 +9224,10 @@ export const BOARD_COMPUTERS = {
       const w = crippledWing(fen, student, best);
       if (w) {
         const mine = w.side === student;
-        const text = renderCrippledWing({ mine, wing: w.wing, pawns: w.pawns, doubled: w.doubled, theirs: w.theirs.length, files: w.files, boardKey: fen });
+        const wingText = renderCrippledWing({ mine, wing: w.wing, pawns: w.pawns, doubled: w.doubled, theirs: w.theirs.length, files: w.files, boardKey: fen });
+        // The lesson the board draws from it, said after the fact it rests on.
+        const lesson = spaceWithoutPlay(fen, w, student, best);
+        const text = lesson ? `${wingText} ${lesson}` : wingText;
         const key = `crippled-wing:${w.side}:${w.wing}`;
         out.push(fact({ key, claims: [key, `weak-pawns:${w.side}:${w.doubled}`], text, proof: squaresProof(text, w.pawns) ?? NO_PROOF.description, squares: [...w.pawns], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));

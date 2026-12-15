@@ -77,6 +77,62 @@ function netOnSquare(fen: string, sans: readonly string[], square: string, winne
   return net;
 }
 
+/** Y (played on `fen`, its mover to move) leaves the square in front of one of
+ *  its own pawns; that pawn can then push to a square from which it attacks an
+ *  enemy pawn, and the push does not lose material by exchange count. */
+function unblockedBreak(fen: string, yUci: string, mover: 'w' | 'b'): { pawn: string; push: string; target: string } | null {
+  try {
+    const c = new Chess(fen);
+    const y = c.move(moveOf(yUci));
+    if (!y || y.piece === 'p') return null;
+    const dir = mover === 'w' ? 1 : -1;
+    const file = y.from[0]; const rank = Number(y.from[1]);
+    const pawnSq = `${file}${rank - dir}` as Square;
+    const pawn = c.get(pawnSq);
+    if (!pawn || pawn.type !== 'p' || pawn.color !== mover) return null;
+    const again = sideToMoveAs(c.fen(), mover);
+    if (!again) return null;
+    const opp: 'w' | 'b' = mover === 'w' ? 'b' : 'w';
+    for (const m of new Chess(again).moves({ square: pawnSq, verbose: true })) {
+      if (m.captured || m.to[0] !== file) continue;
+      const b = new Chess(again); b.move(m);
+      const r = Number(m.to[1]) + dir;
+      for (const df of [-1, 1]) {
+        const f = String.fromCharCode(m.to.charCodeAt(0) + df);
+        if (f < 'a' || f > 'h' || r < 1 || r > 8) continue;
+        const t = b.get(`${f}${r}` as Square);
+        if (!t || t.type !== 'p' || t.color !== opp) continue;
+        if (legalSeeGainFor(b.fen(), m.to, opp) > 0) continue;
+        return { pawn: pawnSq, push: m.san, target: `${f}${r}` };
+      }
+    }
+  } catch { /* no tail */ }
+  return null;
+}
+
+/** `fenAfterX`: the other side to move. The engine's line after X runs R1, Y
+ *  (the king step), R2. With the king NOT moved (the mover passes after R1),
+ *  R2 gives check; in the line itself, after Y, it does not. */
+function kingDodges(fenAfterX: string, xLine: AnalysisLine, yUci: string): { san: string; mate: boolean } | null {
+  const pv = xLine.moves ?? [];
+  if (pv.length < 3 || pv[1] !== yUci) return null;
+  try {
+    const real = new Chess(fenAfterX);
+    real.move(moveOf(pv[0])); real.move(moveOf(pv[1]));
+    const r2 = real.move(moveOf(pv[2]));
+    if (!r2 || real.inCheck()) return null;
+    const stay = new Chess(fenAfterX);
+    const r1 = stay.move(moveOf(pv[0]));
+    if (!r1 || stay.inCheck()) return null;
+    const passed = sideToMoveAs(stay.fen(), r1.color);
+    if (!passed) return null;
+    const b = new Chess(passed);
+    const hit = b.move(moveOf(pv[2]));
+    if (!hit || !b.inCheck()) return null;
+    return { san: hit.san.replace(/[+#]$/, ''), mate: b.isCheckmate() };
+  } catch { return null; }
+}
+
 /** The student's next move in the engine's line after X: `after[0].moves[1]`. */
 export function followUpOf(after: readonly AnalysisLine[]): string | null {
   const pv = after[0]?.moves ?? [];
@@ -124,7 +180,12 @@ export function moveOrder(
       if (followUpUci.slice(0, 2) === x.to) return null;
       // Out of check, every move is impossible until the check is answered:
       // that is the check, not an order.
-      if (new Chess(fenBefore).inCheck()) return null;
+      // …unless X itself stood on the square Y lands on (mirror build 6,
+      // -FRuD #306: the knight blocks the check from g1 and so gives the king
+      // e2): then the check is not what kept Y off the board, X's own piece was.
+      const inCheck = new Chess(fenBefore).inCheck();
+      const vacates = followUpUci.slice(2, 4) === x.from;
+      if (inCheck && !vacates) return null;
       const c = new Chess(fenBefore); c.move(playedSan);
       const pass = sideToMoveAs(c.fen(), x.color);
       let later; try { later = pass ? new Chess(pass).move(moveOf(followUpUci)) : null; } catch { later = null; }
@@ -132,12 +193,41 @@ export function moveOrder(
       const dotx = (san: string, side: 'w' | 'b'): string => (side === 'b' ? `…${san}` : san);
       const X = dotx(x.san, x.color); const Y = dotx(later.san, later.color);
       const held = seat === 'student' && !namesStudentMoves;
+      if (inCheck) {
+        // Y is the mover's next move in the engine's own line after X (the
+        // caller's `followUpUci`), so "comes next" is the engine's word.
+        if (held || (xLine.moves ?? [])[1] !== followUpUci) return null;
+        const whose = seat === 'student' ? 'your' : 'their';
+        const lead = seat === 'student' ? X : `Their ${X}`;
+        const text = `${lead} answers the check and clears ${x.from} for ${whose} ${later.piece === 'k' ? 'king' : NAME[later.piece] ?? 'piece'}: ${Y} comes next in the engine's line.`;
+        return { text, squares: [...new Set([x.to, x.from, later.from])],
+          followUp: { san: later.san, uci: followUpUci }, answer: { san: '', uci: '' }, costCp: 0, about: seat, held: false };
+      }
       const text = held
         ? `${X} first: it clears the way for your ${NAME[later.piece] ?? 'piece'}, which could not go there before.`
         : seat === 'student'
         ? `${X} comes first because it makes ${Y} possible: before it, ${Y} could not be played.`
         : `Their ${X} comes first because it makes ${Y} possible: before it, ${Y} could not be played.`;
-      return { text: ahead ? text.replace('could not be played', 'cannot be played') : text, squares: held ? [x.to, later.from] : [...new Set([x.to, later.from, later.to])],
+      // WHAT Y IS FOR (mirror build 6, -FRuD #39: the king step makes the
+      // knight's retreat possible, and the retreat is what lets the f-pawn
+      // go): Y leaves a square right in front of its own pawn, and that pawn's
+      // push then hits an enemy pawn without losing material. Said only when
+      // Y is named.
+      const freed = held || !pass ? null : unblockedBreak(pass, followUpUci, x.color);
+      const who = seat === 'student' ? ['your', 'their'] : ['their', 'your'];
+      // WHY THE KING NEEDS THE SQUARE (mirror build 6, -FRuD #281: the rook
+      // moves off f1 so the king can leave the g-file before their rook lands
+      // on it): Y is a king step, and the other side's next move in the
+      // engine's own line after X would be check — or mate — with the king
+      // still where it stood, and is no check once Y is played.
+      const dodge = held || freed || later.piece !== 'k' ? null : kingDodges(c.fen(), xLine, followUpUci);
+      const tail = freed
+        ? ` ${Y} in turn unblocks ${who[0]} pawn on ${freed.pawn}, so ${dotx(freed.push, x.color)} can come against ${who[1]} pawn on ${freed.target}.`
+        : dodge
+        ? ` ${Y} in turn takes ${who[0]} king out of the way of ${dotx(dodge.san, x.color === 'w' ? 'b' : 'w')}: with the king still on ${later.from}, that move would be ${dodge.mate ? 'mate' : 'check'}.`
+        : '';
+      const base = ahead ? text.replace('could not be played', 'cannot be played') : text;
+      return { text: base + tail, squares: held ? [x.to, later.from] : [...new Set([x.to, later.from, later.to, ...(freed ? [freed.pawn, freed.push, freed.target] : [])])],
         followUp: { san: later.san, uci: followUpUci }, answer: { san: '', uci: '' }, costCp: 0, about: seat, held };
     }
     yFen = b.fen();

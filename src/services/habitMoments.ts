@@ -103,7 +103,7 @@ export type HabitMoment =
   // ── round 4 (games 6–10 habits, 2026-12-08) ──
   | { kind: 'attacked-not-threat'; seat: 'student'; hits: Array<{ unit: Unit; by: Unit[] }>; gaveUp: boolean }
   | { kind: 'king-xray-flight'; mine: boolean; king: string; flight: string; slider: Unit; again: Unit | null }
-  | { kind: 'undefended'; mine: boolean; target: Unit; how: 'hit' | 'xray'; move: string | null; check: boolean; homeBishop: string | null; via: Unit | null; slider: Unit | null }
+  | { kind: 'undefended'; mine: boolean; target: Unit; how: 'hit' | 'xray'; move: string | null; check: boolean; homeBishop: string | null; via: Unit | null; slider: Unit | null; /** mirror build 6 (-FRuD #228/#229): the student's front piece can step off the x-ray WITH A CAPTURE (`san`, Black's with dots), so the capture uncovers the hit. No verdict on the capture: the line has to be worked out. */ uncover: { san: string; takes: PieceSymbol } | null }
   | { kind: 'threat-ignored'; mine: boolean; unit: Unit; by: Unit; best: string; played: boolean; moved: boolean; counter: Unit | null; exposedKing?: string | null }
   | { kind: 'pawn-storm-calm'; seat: 'student'; pawn: string; king: string; cp: number }
   | { kind: 'question-automatic'; mine: boolean; auto: string; gapCp: number }
@@ -134,6 +134,19 @@ export type HabitMoment =
    *  one move rarely decides — do not fear every one-move threat. */
   | { kind: 'calm-threat'; mine: boolean; piece: PieceSymbol; to: string; aim: string; king: string; gainCp: number }
   | { kind: 'retreat-or-trade'; mine: boolean; stage: 'kick' | 'retreat'; piece: PieceSymbol; from: string; retreat: string; trade: string; pawn: string }
+  /** mirror build 6 (-FRuD #332): low on the clock, a piece of the student's
+   *  is hit but guarded, and it shields a bigger piece behind it on the same
+   *  line: every move it has lets the slider take that piece. The quick move
+   *  is the wrong one. Said only when the student did not move it. */
+  | { kind: 'hurry-shield'; seat: 'student'; leftSec: number; shield: Unit; by: Unit; behind: Unit }
+  /** mirror build 6 (-FRuD #280): their move lets the student trade off one of
+   *  the pieces aimed at the student's king — the engine's own best line makes
+   *  the trade. `line`: the moves up to the capture, Black's with dots. */
+  | { kind: 'attacker-traded'; seat: 'student'; played: string; line: string[]; piece: PieceSymbol; from: string; aim: string; king: string }
+  /** mirror build 6 (-FRuD #351): they grab a pawn, the engine had a better
+   *  move by `gapCp`, and the student's best reply is a check: the attack
+   *  moves first. `played`/`best`/`reply` carry Black's dots. */
+  | { kind: 'grab-lets-attack'; seat: 'student'; played: string; best: string; reply: string; gapCp: number; pawn: string; mate: boolean }
 
 export type CheckAnswer = 'king' | 'block' | 'capture';
 
@@ -470,6 +483,98 @@ function kingZoneAttackers(c: Chess, side: Color): Unit[] {
 }
 
 const fullmoveAt = (fen: string): number => Number(fen.split(' ')[5] ?? 99);
+
+/** Their pawn grab is priced when the engine has a move at least this much better… */
+const GRAB_COST_CP = 50;
+/** …and the student stands at least this well after it. */
+const GRAB_STUDENT_AHEAD_CP = 150;
+
+/** THE ATTACKER TRADED OFF: on `fenAfter` (the student to move) the engine's
+ *  line `uci` has the student take a piece of theirs with a piece worth the
+ *  same and be taken back there (a trade) within its first three moves, and
+ *  that piece, from where it stood on `fenBefore`, hit a square next to the
+ *  student's king. */
+export function attackerTrade(fenBefore: string, san: string, uci: readonly string[], student: Color): { line: string[]; piece: PieceSymbol; from: string; aim: string; king: string } | null {
+  const b0 = boardOf(fenBefore);
+  if (!b0 || b0.turn() === student) return null;
+  const c = boardOf(fenBefore);
+  if (!c) return null;
+  let played: Move; try { played = c.move(san); } catch { return null; }
+  const dot = (s: string, side: Color): string => (side === 'b' ? `…${s}` : s);
+  const sans: string[] = []; const trail: Move[] = [];
+  for (let k = 0; k < Math.min(uci.length, 4); k++) {
+    let m: Move;
+    try { m = c.move({ from: uci[k].slice(0, 2), to: uci[k].slice(2, 4), promotion: uci[k][4] }); } catch { return null; }
+    trail.push(m); sans.push(dot(m.san, m.color));
+    if (m.color !== student || !m.captured || m.captured === 'p') continue;
+    if ((MATERIAL_VALUE[m.captured] ?? 0) !== (MATERIAL_VALUE[m.piece] ?? 0)) return null;
+    const back = uci[k + 1];
+    if (!back || back.slice(2, 4) !== m.to) return null;
+    try { if (!new Chess(c.fen()).move({ from: back.slice(0, 2), to: back.slice(2, 4), promotion: back[4] })) return null; } catch { return null; }
+    // Where the traded piece stood on the board the mover faced.
+    let sq: string = m.to;
+    for (let j = k - 1; j >= 0; j--) if (trail[j].color !== student && trail[j].to === sq) sq = trail[j].from;
+    // They took on that square themselves: taking back is a recapture, not a
+    // trade their move allowed.
+    if (played.to === m.to && played.captured && k === 0) return null;
+    if (played.to === sq) sq = played.from;
+    const at = b0.get(sq as Square);
+    if (!at || at.color === student || at.type !== m.captured) return null;
+    const king = b0.board().flat().find((x) => x && x.type === 'k' && x.color === student)?.square;
+    if (!king) return null;
+    const aim = kingRing(king).find((r) => b0.attackers(r as Square, other(student)).includes(sq as Square));
+    if (!aim) return null;
+    return { line: sans, piece: m.captured, from: sq, aim, king };
+  }
+  return null;
+}
+
+/** A move of the shielding piece within this of the engine's best is no mistake: the lesson is not said. */
+const SHIELD_MOVE_BAD_CP = 100;
+/** A piece of `side` (to move) that a slider hits and its own side guards
+ *  well enough, standing between that slider and a bigger piece of `side`:
+ *  every legal move it has lets the slider take the piece behind for a gain. */
+export function shieldTrap(fen: string, side: Color): { shield: Unit; by: Unit; behind: Unit } | null {
+  const c = boardOf(fen);
+  if (!c || c.turn() !== side) return null;
+  const opp = other(side);
+  const at = (f: number, r: number): Square | null => (f < 0 || f > 7 || r < 1 || r > 8 ? null : (`${String.fromCharCode(97 + f)}${r}` as Square));
+  for (const row of c.board()) for (const s of row) {
+    if (!s || s.color !== opp || (s.type !== 'b' && s.type !== 'r' && s.type !== 'q')) continue;
+    const dirs = [...(s.type !== 'b' ? [[1, 0], [-1, 0], [0, 1], [0, -1]] : []), ...(s.type !== 'r' ? [[1, 1], [1, -1], [-1, 1], [-1, -1]] : [])];
+    const f0 = s.square.charCodeAt(0) - 97; const r0 = Number(s.square[1]);
+    for (const [df, dr] of dirs) {
+      let shield: Unit | null = null; let behind: Unit | null = null;
+      for (let k = 1; k < 8; k++) {
+        const sq = at(f0 + df * k, r0 + dr * k);
+        if (!sq) break;
+        const p = c.get(sq);
+        if (!p) continue;
+        if (p.color !== side) break;
+        if (!shield) { if (p.type === 'p' || p.type === 'k') break; shield = { square: sq, piece: p.type }; continue; }
+        if (p.type !== 'k') behind = { square: sq, piece: p.type };
+        break;
+      }
+      if (!shield || !behind) continue;
+      const back: Unit = behind;
+      if ((MATERIAL_VALUE[behind.piece] ?? 0) <= (MATERIAL_VALUE[shield.piece] ?? 0)) continue;
+      // Guarded where it stands: taking it wins them nothing.
+      const theirs = asIfToMove(fen, opp);
+      if (legalSeeGainFor(theirs, shield.square as Square, opp) > 0) continue;
+      const moves = c.moves({ square: shield.square as Square, verbose: true });
+      if (moves.length === 0) continue;
+      const allLose = moves.every((m) => {
+        const b = new Chess(fen); b.move(m);
+        if (b.isGameOver()) return false;
+        const takes = b.moves({ verbose: true }).some((t) => t.from === s.square && t.to === back.square);
+        return takes && legalSeeGainFor(b.fen(), back.square as Square, opp) > 0;
+      });
+      if (!allLose) continue;
+      return { shield, by: { square: s.square, piece: s.type }, behind };
+    }
+  }
+  return null;
+}
 
 export function habitMoments(i: HabitInput): HabitMoment[] {
   const out: HabitMoment[] = [];
@@ -890,6 +995,52 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // THE CLOCK AND THE OPPONENT (his clock and practical remarks), read off
   // the game record when the surface has one.
   if (i.clock) for (const read of clockReads(i.clock, i.student)) out.push({ kind: 'clock', read });
+  // THEIR PAWN GRAB, YOUR ATTACK FIRST: not a recapture, the engine's read
+  // before and after the move prices it, the student stands clearly better
+  // after it, and the student's best reply gives check.
+  if (!mine && mv.captured === 'p' && moverBefore !== null && i.before[0] && i.after[0]) {
+    const last = i.history[i.history.length - 1] ?? '';
+    const lastTo = (last.match(/[a-h][1-8]/g) ?? []).pop();
+    const recapture = last.includes('x') && lastTo === mv.to;
+    const playedCp = cpFor(i.after[0], mover);
+    const bestUci = i.before[0].moves[0] ?? '';
+    const replyUci = i.after[0].moves[0] ?? '';
+    if (!recapture && playedCp !== null && moverBefore - playedCp >= GRAB_COST_CP && -playedCp >= GRAB_STUDENT_AHEAD_CP && bestUci && bestUci !== playedUci && replyUci) {
+      // The engine's own move must leave the pawn alone: where it takes too,
+      // the lesson is which capture, not whether to take.
+      const bb = boardOf(i.fenBefore);
+      let bestMv: Move | null = null;
+      try { bestMv = bb ? bb.move({ from: bestUci.slice(0, 2), to: bestUci.slice(2, 4), promotion: bestUci[4] }) : null; } catch { bestMv = null; }
+      const best = bestMv && !bestMv.captured ? bestMv.san : null;
+      const r = boardOf(fenAfter);
+      let reply: Move | null = null;
+      try { reply = r ? r.move({ from: replyUci.slice(0, 2), to: replyUci.slice(2, 4), promotion: replyUci[4] }) : null; } catch { reply = null; }
+      // "Under fire" is a count on the board: at least two of the student's
+      // pieces hit the squares round their king once the pawn is taken.
+      const atKing = kingZoneAttackers(after, mover).length;
+      if (best && reply && r && r.inCheck() && atKing >= 2) {
+        const d = (x: string, side: Color): string => `${side === 'b' ? '…' : ''}${x}`;
+        out.push({ kind: 'grab-lets-attack', seat: 'student', played: d(mv.san, mover), best: d(best, mover), reply: d(reply.san, other(mover)), gapCp: moverBefore - playedCp, pawn: mv.to, mate: r.isCheckmate() });
+      }
+    }
+  }
+  if (!mine && i.after[0]) {
+    const t = attackerTrade(i.fenBefore, i.san, i.after[0].moves, i.student);
+    if (t) out.push({ kind: 'attacker-traded', seat: 'student', played: `${mover === 'b' ? '…' : ''}${mv.san}`, ...t });
+  }
+  if (i.clock && mine) {
+    const low = clockReads(i.clock, i.student).find((r) => r.kind === 'clock-low' && r.mine);
+    const trap = low && low.kind === 'clock-low' ? shieldTrap(i.fenBefore, mover) : null;
+    // "The wrong one" is a verdict: it needs the engine's read of the board,
+    // and none of its lines may have a move of that piece at or near the top
+    // (a counter-shot that gives the bigger piece up on purpose).
+    const bestCp = moverBefore;
+    const nearTop = trap !== null && i.before.some((l) => {
+      const v = cpFor(l, mover);
+      return (l.moves[0] ?? '').slice(0, 2) === trap.shield.square && v !== null && bestCp !== null && bestCp - v < SHIELD_MOVE_BAD_CP;
+    });
+    if (low && low.kind === 'clock-low' && trap && bestCp !== null && !nearTop && mv.from !== trap.shield.square) out.push({ kind: 'hurry-shield', seat: 'student', leftSec: low.leftSec, ...trap });
+  }
 
   // WON ON THE ENGINE, NOT SIMPLE IN PRACTICE (his 475 "engine says lost, but
   // practically it is far from simple"): the side to move is winning (three
@@ -1328,7 +1479,21 @@ function roundFour(x: R4): HabitMoment[] {
           if (!fp || !bp || fp.color !== side || fp.type === 'k' || bp.color !== foe || bp.type === 'k' || bp.type === 'p') continue;
           if (after.attackers(back.square as Square, foe).length > 0) continue;
           if (moved && p.square !== moved && front.square !== moved) continue;
-          return { kind: 'undefended', mine: side === i.student, target: back, how: 'xray', move: null, check: false, homeBishop: null, via: front, slider: { square: p.square, piece: p.type } };
+          let uncover: { san: string; takes: PieceSymbol } | null = null;
+          if (side === i.student) {
+            const b = boardOf(asIfToMove(after.fen(), side));
+            const caps = b ? b.moves({ square: front.square as Square, verbose: true }).filter((m) => !!m.captured) : [];
+            caps.sort((x, y) => (MATERIAL_VALUE[y.captured ?? 'p'] ?? 0) - (MATERIAL_VALUE[x.captured ?? 'p'] ?? 0));
+            for (const m of caps) {
+              const d = new Chess(m.before); d.move(m);
+              if (!d.attackers(back.square as Square, side).includes(p.square)) continue;
+              const still = d.get(back.square as Square);
+              if (!still || still.color !== foe || !m.captured) continue;
+              uncover = { san: `${side === 'b' ? '…' : ''}${m.san}`, takes: m.captured };
+              break;
+            }
+          }
+          return { kind: 'undefended', mine: side === i.student, target: back, how: 'xray', move: null, check: false, homeBishop: null, via: front, slider: { square: p.square, piece: p.type }, uncover };
         }
       }
       return null;
@@ -1368,7 +1533,7 @@ function roundFour(x: R4): HabitMoment[] {
           const bishopHome = t.piece === 'r' && t.square[1] === back
             ? (t.square[0] === 'a' ? `c${back}` : t.square[0] === 'h' ? `f${back}` : null) : null;
           const bh = bishopHome && board.get(bishopHome as Square)?.type === 'b' && board.get(bishopHome as Square)?.color === other(studentSide) ? bishopHome : null;
-          found = { kind: 'undefended', mine, target: t, how: 'hit', move: m.san, check: m.san.includes('+'), homeBishop: bh, via: null, slider: null };
+          found = { kind: 'undefended', mine, target: t, how: 'hit', move: m.san, check: m.san.includes('+'), homeBishop: bh, via: null, slider: null, uncover: null };
           break;
         }
       }
@@ -1773,6 +1938,9 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'threat-ignored': return [m.unit.square, m.by.square, ...(m.counter ? [m.counter.square] : [])];
     case 'pawn-storm-calm': return [m.pawn, m.king];
     case 'left-loose': return [m.unit.square, m.by.square];
+    case 'hurry-shield': return [m.shield.square, m.by.square, m.behind.square];
+    case 'attacker-traded': return [m.from, m.aim, m.king];
+    case 'grab-lets-attack': return [m.pawn];
     case 'escape-squares': return [m.to, ...m.bad];
     case 'retreat-or-trade': return [m.from, m.pawn];
     case 'knight-not-rim': return [m.to, m.rim, m.usual];
