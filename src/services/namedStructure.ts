@@ -28,6 +28,8 @@ export interface NamedStructure {
    *  -FRuDd_oXz4 #36, "c5 can never work"): the square, and the pawns of the
    *  other side that cover it while no pawn of the side can back the push. */
   held?: Partial<Record<Color, { square: string; guards: string[] }>>;
+  /** with its plan's break held: the side's break on the other wing, when the pawns give it one — the push and the fixed pawn it hits */
+  instead?: Partial<Record<Color, { square: string; hits: string }>>;
 }
 
 type Pawns = Record<Color, Set<string>>;
@@ -71,6 +73,35 @@ function heldBreak(p: Pawns, side: Color, sq: string): { square: string; guards:
   if (guards.length === 0) return null;
   const backed = [...p[side]].some((x) => adj.includes(x[0]) && behind(Number(x[1]), r - dir));
   return backed ? null : { square: sq, guards: guards.sort() };
+}
+
+/** THE BREAK ON THE OTHER WING (mirror -FRuDd_oXz4 #35, #36): with the plan's
+ *  own break held, a pawn of `side` on the other half of the board (e–h when
+ *  the held square is on a–d, and the reverse) that can step — one square, or
+ *  two from its home rank over an empty square — to where it hits a pawn of
+ *  theirs fixed head to head by a pawn of `side`, and that push is not itself
+ *  held. The pawn nearest the centre first. */
+function otherWingBreak(p: Pawns, side: Color, heldSq: string): { square: string; hits: string } | null {
+  const them: Color = side === 'w' ? 'b' : 'w';
+  const dir = side === 'w' ? 1 : -1;
+  const far = heldSq[0] <= 'd' ? 'efgh' : 'dcba';
+  const any = (sq: string): boolean => p.w.has(sq) || p.b.has(sq);
+  for (const file of far) {
+    for (const pawn of [...p[side]].filter((x) => x[0] === file)) {
+      const r = Number(pawn[1]);
+      const home = side === 'w' ? 2 : 7;
+      const steps = r === home ? [1, 2] : [1];
+      for (const n of steps) {
+        const to = `${file}${r + n * dir}`;
+        if (any(to)) break;
+        const f = file.charCodeAt(0);
+        const hits = [f - 1, f + 1].filter((c) => c >= 97 && c <= 104).map((c) => `${String.fromCharCode(c)}${r + (n + 1) * dir}`)
+          .find((x) => p[them].has(x) && p[side].has(`${x[0]}${Number(x[1]) - dir}`));
+        if (hits && !heldBreak(p, side, to)) return { square: to, hits };
+      }
+    }
+  }
+  return null;
 }
 
 const RULES: readonly Rule[] = [
@@ -137,12 +168,13 @@ function structuresOn(fen: string): NamedStructure[] {
     const m = r.match(p);
     if (!m) continue;
     const held: NamedStructure['held'] = {};
+    const instead: NonNullable<NamedStructure['instead']> = {};
     for (const side of ['w', 'b'] as const) {
       const sq = r.lever?.[side];
       const h = sq ? heldBreak(p, side, sq) : null;
-      if (h) held[side] = h;
+      if (h) { held[side] = h; const o = otherWingBreak(p, side, h.square); if (o) instead[side] = o; }
     }
-    out.push({ name: r.name, title: r.title, owner: m.owner, squares: m.squares, plan: r.plan, ...(Object.keys(held).length ? { held } : {}) });
+    out.push({ name: r.name, title: r.title, owner: m.owner, squares: m.squares, plan: r.plan, ...(Object.keys(held).length ? { held } : {}), ...(Object.keys(instead).length ? { instead } : {}) });
   }
   return out;
 }
@@ -171,10 +203,11 @@ export function namedStructureLine(s: NamedStructure, student: Color, standing =
   const part = (side: Color): string => {
     const mine = side === student;
     const h = s.held?.[side];
+    const o = s.instead?.[side];
     const dot = side === 'b' ? '…' : '';
     if (!h) return `${mine ? 'Your plan is' : 'Theirs is'} to ${s.plan[side]}`;
     const guards = `${mine ? 'their' : 'your'} ${h.guards.length === 1 ? 'pawn' : 'pawns'} on ${and(h.guards)} ${h.guards.length === 1 ? 'covers' : 'cover'} it`;
-    return `${mine ? 'Your plan would be' : 'Theirs would be'} to ${s.plan[side]}, but ${dot}${h.square} is held for now: ${guards} and no pawn of ${mine ? 'yours' : 'theirs'} can back the push`;
+    return `${mine ? 'Your plan would be' : 'Theirs would be'} to ${s.plan[side]}, but ${dot}${h.square} is held for now: ${guards} and no pawn of ${mine ? 'yours' : 'theirs'} can back the push${o ? `. So ${mine ? 'your' : 'their'} break is on the other wing: ${dot}${o.square}, against ${mine ? 'their' : 'your'} pawn on ${o.hits}` : ''}`;
   };
   return `${standing ? 'This is' : 'That makes it'} ${s.title}. ${part(student)}. ${part(them)}`;
 }
