@@ -5558,6 +5558,19 @@ export function renderEntryGuard(v: { mine: boolean; guard: string; guardSq: str
  *  may not be named. */
 export function renderKeepQueens(v: { mine: boolean; king: string; trade: string | null }): string {
   const offer = v.trade ? ` ${v.trade} is on the board.` : '';
+  // A king on the b- or g-file is on the wing, not "in the middle" and not
+  // "never castled": it is said as a king that has lost its pawn cover.
+  if ('bg'.includes(v.king[0])) {
+    return v.mine
+      ? rotateStem([
+        `Trading queens helps you: your king on ${v.king} has lost most of its pawn cover, and with the queens off it is no longer a target.${offer}`,
+        `With your king on ${v.king} short of pawn cover, the queen trade is your friend: it takes their best attacker off the board.${offer}`,
+      ], stemKeyOf(`${v.king}|mine`))
+      : rotateStem([
+        `Keep the queens on: their king on ${v.king} has lost most of its pawn cover, and your queen is your best attacker. An ending may be good too, but go for the king.${offer ? ' Do not rush into the trade.' : ''}`,
+        `Their king on ${v.king} is short of pawn cover. Do not trade queens now: the attack on it needs your queen.`,
+      ], stemKeyOf(`${v.king}|theirs`));
+  }
   return v.mine
     ? rotateStem([
       `Trading queens helps you: your king on ${v.king} is out in the middle, and with the queens off it is no longer a target.${offer}`,
