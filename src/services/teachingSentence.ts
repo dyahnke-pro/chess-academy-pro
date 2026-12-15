@@ -4219,6 +4219,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const keeps = !c.keeps ? '' : c.keeps.mated ? ` ${c.keeps.name} is the one capture that keeps the ${TRY_PIECE[c.lost.piece]} guarded, and the engine has it running into mate.` : ` ${c.keeps.name} is the one capture that keeps the ${TRY_PIECE[c.lost.piece]} guarded.`;
       return head + keeps;
     }
+    case 'other-capture-worse': return `${t.name} is the capture to make, not ${c.other}: ${c.reply ? `after ${c.other} ${c.reply}${c.hits ? `, which hits ${tryUnit(c.hits, student)}` : ''}, ` : ''}the engine rates ${c.other} ${habitCpWords(c.costCp)} worse.`;
+    case 'check-one-way-out': return c.engine
+      ? `If ${t.name}, ${c.check} looks like the end, but it is a check and not mate: ${c.king.color === student ? 'your' : 'their'} king on ${c.king.square} has one square, ${c.to}, and that is enough.`
+      : `After ${t.name}, ${c.check} is a check and not mate: ${c.king.color === student ? 'your' : 'their'} king on ${c.king.square} still has ${c.to}.`;
     case 'check-blocked': return `${t.name} uncovers a check from ${tryUnit(c.checker, student)} and hits ${tryUnit(c.target, student)}, but the ${TRY_PIECE[c.target.piece]} is not lost: ${c.reply} puts the attacked ${TRY_PIECE[c.target.piece]} itself in the way of the check.`;
     case 'back-piece': return `${t.name} goes after the piece at the back: ${tryUnit(c.back, student)} is the one that gives the check when ${tryUnit(c.front, student).replace(/^(your|their) /, 'the ')} moves. ${c.discovery} does uncover that check, but ${c.take} then takes the checking ${TRY_PIECE[c.back.piece]}.`;
     case 'take-opens-line': {
@@ -4623,6 +4627,31 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'clock': return renderClockRead(m.read);
     case 'grab-lets-attack':
       return `Their ${m.played} takes a pawn, but the engine prefers ${m.best}${m.gapCp >= 500 ? ', by a wide margin' : ` by ${habitCpWords(m.gapCp)}`}: your reply ${m.reply} ${m.mate ? 'is mate' : 'comes with check, so your attack moves first'}. A pawn is not worth a move when the king is under fire.`;
+    case 'development-done': {
+      const head = 'Your development is done: every minor piece is out and your king is castled.';
+      if (!m.brk) return `${head} From here each move should serve a plan, not development.`;
+      const dot = m.brk.dot;
+      const where = m.brk.wing === 'centre' ? 'in the centre' : `on the ${m.brk.wing}`;
+      return `${head} So the plan starts now, and it is ${where}: ${m.brk.held ? `${dot}${m.brk.held} is held, so your` : 'your'} pawn break is ${dot}${m.brk.square}, against their pawn on ${m.brk.hits}.`;
+    }
+    case 'pawn-for-initiative': {
+      const upWords = m.up < 1.5 ? 'a pawn' : m.up < 2.5 ? 'two pawns' : 'material';
+      return `${san} leaves you ${upWords} up, but the initiative is theirs: the engine's line goes ${andList(m.moves)}, all on the ${m.wing}, at your king on ${m.king}, and it has them ${habitCpWords(m.cp)} better. Material is not worth it when it hands over the attack.`;
+    }
+    case 'colour-gone':
+      return `${san} hits their pawn on ${m.pawn}, and their ${m.colour}-squared bishop is gone: the engine's defence, ${m.push}, leaves ${andList(m.holes)} with no pawn and no bishop of theirs to cover ${m.holes.length === 1 ? 'it' : 'them'}, and your ${m.colour}-squared bishop has no rival there.`;
+    case 'punish-many':
+      return `Their ${san} can be punished in more than one way: ${andList(m.answers)} ${m.answers.length === 2 ? 'both' : 'all'} leave you a pawn or more ahead by the engine's count. ${m.answers[0]} is the strongest; choose the one you can calculate to the end.`;
+    case 'push-fails-mate':
+      return `After ${san}, their ${m.push} hits your ${habitUnitWords(m.hits)}, but it fails: ${m.take} takes their ${habitUnitWords(m.took)} and threatens mate on ${m.mateOn}. The engine rates ${m.push} ${habitCpWords(m.costCp)} worse than ${m.best}.`;
+    case 'liquidation':
+      return `${m.mine ? 'Your' : 'Their'} ${san} leads to a liquidation on and around ${m.square}: the engine's line is ${m.line.join(' ')}. You give up ${m.off[0]}, they give up ${m.off[1]}, and the game stays level. Before a pawn break, count what comes off.`;
+    case 'blocking-square-taken':
+      return `${m.mine ? 'Your' : 'Their'} ${san} puts the king on the square another piece needed: in the engine's line the king goes ${m.better} and ${m.block} later blocks a check on ${m.square}. Now ${m.check} comes with that square taken, and it costs ${habitCpWords(m.costCp)}. When checks are coming, keep the blocking square free.`;
+    case 'missed-lift':
+      return `${m.mine ? 'Your' : 'Their'} ${san} passes over an attacking idea: ${m.best}. From ${m.from} the rook can lift to ${m.via} and swing across to ${m.to}, where it gives check to ${m.mine ? 'their' : 'your'} king on ${m.king}. The engine rates ${m.best} ${habitCpWords(m.costCp)} better.`;
+    case 'break-too-soon':
+      return `${m.mine ? 'Your' : 'Their'} ${san} is the right break at the wrong moment: it does hit ${m.mine ? 'their' : 'your'} pawn on ${m.target}, but the engine plays ${andList(m.first)} first and only then the same push. Played at once it costs ${habitCpWords(m.costCp)}. A good idea still has to be timed.`;
     case 'attacker-traded': {
       const piece = PIECE_NAMES[m.piece] ?? 'piece';
       return `Their ${m.played} lets you trade off an attacker: after ${m.line.join(' ')} their ${piece} from ${m.from} is gone, and from there it was aimed at ${m.aim}, next to your king on ${m.king}. Each attacker traded makes the defence easier.`;
