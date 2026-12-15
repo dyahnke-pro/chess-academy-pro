@@ -57,6 +57,13 @@ _op = f'{ROOT}/audit-reports/offboard-drop.jsonl'
 if os.path.exists(_op):
     for l in open(_op):
         if l.strip(): x = json.loads(l); offboard[x['id']] = x['reason']
+# THE WHY IS AN ABSOLUTE MUST (David 2026-12-15 09:16): an idea closed as said reopens when the why-audit read the coach's
+# full sentence and found the fact without his reason or consequence (audit-reports/why-audit-*.jsonl, verdict 'fact-without-why').
+whyaudit = {}
+for wp in sorted(glob.glob(f'{ROOT}/audit-reports/why-audit-*.jsonl')):
+    for l in open(wp):
+        if l.strip(): x = json.loads(l); whyaudit[x['id']] = x['verdict']
+SAID_CLOSED = ('said (labelled)', 'built (said on its board, verified whole)', 'said')
 out = {}; tot = collections.Counter()
 for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
     rn = jp.split('-')[-1][:-5]
@@ -78,6 +85,7 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
         # David 2026-12-10 00:42: his judgement calls (kind 'evaluation') are set aside, never open, in this and every audit round
         if k.startswith('OPEN') and kind_of == 'evaluation': k = 'set aside (judgement)'
         if k.startswith('OPEN') and i in offboard: k = 'set aside (off board)'
+        if k in SAID_CLOSED and whyaudit.get(i) == 'fact-without-why': k = 'OPEN (said without its why)'; opn.append(i)
         c[k] += 1; STATUS[i] = (rn, k)
     for j in json.load(open(jp)):
         i = j['id']; k = j.get('kind'); kind_of = k; g = grades.get(i, {}).get('grade')
