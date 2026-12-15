@@ -24,7 +24,16 @@ set -e
 cd "$CI_PRIMARY_REPOSITORY_PATH"
 
 # Node isn't preinstalled on the Xcode Cloud image — install via Homebrew.
-brew install node
+# 🔒 RETRIED (2026-12-15, build 218): one dependency's download from ghcr.io
+# reset mid-transfer; brew retried it and installed node, but still exited 1,
+# and `set -e` failed the whole build. A network blip must not fail a release:
+# up to three tries, then node itself is the check.
+for attempt in 1 2 3; do
+  if brew install node; then break; fi
+  echo "ci_post_clone: brew install node failed (attempt $attempt) — retrying"
+  sleep 15
+done
+command -v node >/dev/null || { echo "ci_post_clone: FATAL — node not installed after 3 tries"; exit 1; }
 node -v
 npm -v
 
