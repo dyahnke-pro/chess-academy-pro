@@ -406,7 +406,7 @@ import { transposedOpening } from './openingPositions';
 import { openingEquivalence } from './openingEquivalence';
 import { preparesBreakClause } from './mastersPlanRead';
 import { storyPlanAfter } from './openingStory';
-import { namedStructureFormed, namedStructureLine } from './namedStructure';
+import { namedStructureFormed, namedStructureLine, namedStructureStanding } from './namedStructure';
 import { stopsBreak } from './moveStops';
 import { pieceRoute } from './pieceRoute';
 import { moveOrder } from './moveOrder';
@@ -7758,9 +7758,10 @@ export const BOARD_COMPUTERS = {
     // THE STRUCTURE BY NAME, WITH ITS PLANS (gap D1): said when the move
     // creates it, from the student's seat.
     read: ({ words: w }, fact) => safe(() => {
-      const formed = namedStructureFormed(w.fenBefore, w.san);
+      const made = namedStructureFormed(w.fenBefore, w.san);
+      const formed = made ?? (rawFiring() ? namedStructureStanding(w.fenBefore, w.san) : null);
       if (!formed) return null;
-      const line = namedStructureLine(formed, (w.moverIsStudent !== false) === (sideToMove(w.fenBefore) === 'w') ? 'w' : 'b');
+      const line = namedStructureLine(formed, (w.moverIsStudent !== false) === (sideToMove(w.fenBefore) === 'w') ? 'w' : 'b', !made);
       return moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'structure', weight: 58, text: line, alsoText: line, squares: formed.squares, extraClaims: [`structure:${formed.name}`] });
     }),
     computer: 'namedStructureFormed',
