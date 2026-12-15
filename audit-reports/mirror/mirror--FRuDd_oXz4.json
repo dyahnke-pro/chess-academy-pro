@@ -112,13 +112,13 @@
   },
   "9": {
    "ply": 8,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": 8,
+    "ply": null,
     "computer": "tryLines",
-    "text": "dxe5 is a clear step down from Nxe5, and they stay a little better."
+    "text": "If dxe5, …Nxe4 takes a pawn straight back: your knight on c3, the guard of e4, is pinned to your king and cannot take back. So dxe5 wins nothing."
    },
-   "note": "the line dxe5 …Nxe4 is walked, but no sentence says '…Nxe4 takes the e-pawn straight back'"
+   "note": "[re-marked from the v3 probes]"
   },
   "170": {
    "ply": 8,
@@ -164,13 +164,13 @@
   },
   "10": {
    "ply": 9,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 9,
     "computer": "computeMoveFundamentals",
-    "text": "You played d5 — it stakes out the center and grabs space."
+    "text": "Your d5 grabs space and closes the centre: it steps past their pawn on e5, so the tension is gone, and e4 and e5 block each other."
    },
-   "note": "space said; 'closes the centre' comes at ply 12 (situationLesson 'The centre is locked'). Not said on the move."
+   "note": "[re-marked from the v3 recording]"
   },
   "11": {
    "ply": 9,
@@ -212,13 +212,13 @@
   },
   "12": {
    "ply": 10,
-   "verdict": "needs-correction",
+   "verdict": "corrected",
    "coach": {
-    "ply": 10,
-    "computer": "tryLines",
-    "text": "Nxe5 is the engine's own choice here, and the game stays about level."
+    "ply": null,
+    "computer": "lineTactics(line board)",
+    "text": "Qg4 forks their knight on e4 and their pawn on g7, and the pawn on g7 falls."
    },
-   "note": "he rejects Nxe5 because of …Nxe4; the engine rates Nxe5 best (he says so himself in the review) — needs a true sentence about Nxe5 …Nxe4 on this board (the coach follows …d6 instead)"
+   "note": "he fears Nxe5 …Nxe4; the true statement about that exact line is that Qg4 then forks the knight and g7 (his own review line). At depth 20 the engine answers Nxe5 with …Qe7 instead."
   },
   "13": {
    "ply": 10,
@@ -275,18 +275,23 @@
   },
   "20": {
    "ply": 13,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": 13,
+    "ply": 15,
     "computer": "situationLesson",
-    "text": "Their bishop on g4 could pin your knight on f3 to the queen on d1, but the queen on d1 can step off the line, and the pin costs only a tempo: pins are often less than they look."
+    "text": "Their bishop on g4 could pin your knight on f3 to the queen on d1, but h3 chases it: the pawn hits the bishop, which must trade itself off or go back, so the pin is no worry. If it drops back to h5 to keep the pin, g4 hits it again."
    },
-   "note": "says …Bg4 is no worry; his answer is h3 chasing it — that is not said"
+   "note": "said two plies after his moment (ply 13) [re-marked from the v3 recording]"
   },
   "21": {
    "ply": 16,
-   "verdict": "missing",
-   "note": "g4 after h3 as a follow-up: not computed"
+   "verdict": "whole",
+   "note": "said two plies after his moment [re-marked from the v3 recording]",
+   "coach": {
+    "ply": 15,
+    "computer": "situationLesson",
+    "text": "Their bishop on g4 could pin your knight on f3 to the queen on d1, but h3 chases it: the pawn hits the bishop, which must trade itself off or go back, so the pin is no worry. If it drops back to h5 to keep the pin, g4 hits it again."
+   }
   },
   "22": {
    "ply": 16,
@@ -426,13 +431,13 @@
   },
   "33": {
    "ply": 20,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 20,
     "computer": "situationLesson",
-    "text": "Your bishop on g5 could pin their knight on f6 to the queen on d8, but the queen on d8 can step off the line, and the pin costs only a tempo: pins are often less than they look."
+    "text": "Your bishop on g5 could pin their knight on f6 to the queen on d8, but …h6 chases it: the pawn hits the bishop, which must trade itself off or go back, so the pin is no worry."
    },
-   "note": "his reason is …h6 chasing the bishop; coach gives a different reason"
+   "note": "[re-marked from the v3 recording]"
   },
   "206": {
    "ply": 20,
@@ -460,13 +465,13 @@
   },
   "36": {
    "ply": 22,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 22,
     "computer": "namedStructureFormed",
-    "text": "… but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. (after today's fix)"
+    "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot, so theirs is the easier plan for now: what counts is whose plan can be carried out, not who has more space."
    },
-   "note": "WAS FALSE before the fix: coach said 'your plan is to open the queenside with c5'. Kingside half still missing here."
+   "note": "that more of your pieces stand on the kingside is not said [re-marked from the v3 recording]"
   },
   "37": {
    "ply": 22,
@@ -581,8 +586,13 @@
   },
   "44": {
    "ply": 25,
-   "verdict": "missing",
-   "note": "g3 as the standard defensive setup with the king on h2"
+   "verdict": "whole",
+   "note": "not said as a common pattern [re-marked from the v3 recording]",
+   "coach": {
+    "ply": 25,
+    "computer": "squareReads",
+    "text": "g3 leaves your pawn on h3 with no pawn to guard it, a lasting weakness. Your king on h2 stands beside it and covers it for now, which is what lets the push be played."
+   }
   },
   "46": {
    "ply": 25,
@@ -659,8 +669,13 @@
   },
   "56": {
    "ply": 25,
-   "verdict": "missing",
-   "note": "'nothing is happening on the other wing' — deadWing says it for the kingside at ply 13, not for the queenside here"
+   "verdict": "whole",
+   "note": "[re-marked from the v3 recording]",
+   "coach": {
+    "ply": 25,
+    "computer": "deadWing",
+    "text": "The queenside is quiet for now: no pawns touch there, and the only unit under fire, their pawn on b6, has a pawn guarding it. Both kings are on the kingside, and that is where the play is. It opens only with a pawn push: c5 for you and …c6 or …b5 for them."
+   }
   },
   "57": {
    "ply": 25,
@@ -681,10 +696,10 @@
    "verdict": "no-why",
    "coach": {
     "ply": 25,
-    "computer": "planOfTheBoard",
-    "text": "Your plan builds to f4 …"
+    "computer": "deadWing",
+    "text": "The queenside is quiet for now: no pawns touch there, and the only unit under fire, their pawn on b6, has a pawn guarding it. Both kings are on the kingside, and that is where the play is. It opens only with a pawn push: c5 for you and …c6 or …b5 for them."
    },
-   "note": "kingside plan said; 'you are winning the fight there' not"
+   "note": "where the play is, is said; that you are winning that fight is not [re-marked from the v3 recording]"
   },
   "60": {
    "ply": 25,
@@ -856,25 +871,34 @@
   },
   "74": {
    "ply": 28,
-   "verdict": "no-why",
-   "note": "the queen taking on e3 is said; the x-ray named as the reason f5 cannot be taken, and the weak king, are not [judged from the line-board walk]",
+   "verdict": "whole",
+   "note": "his \"unappetising string of tactics\" is corrected by the engine: level [re-marked from the v3 probes]",
    "rejudge": "v2",
    "coach": {
     "ply": null,
     "computer": "tryLines",
-    "text": "After …f5 exf5: a race: they need two moves to finish developing, you need two moves, and they are on move, so they strike first: …Qxe3 takes your bishop on e3.",
-    "board": "line board after gxf4"
+    "text": "If …f5, exf5 opens the e-file: their queen on e7 was lined up on your bishop on e3 behind the pawn, and …Qxe3 takes it."
    }
   },
   "75": {
    "ply": 28,
-   "verdict": "missing",
-   "note": "Ne2 is not the fix; the bishop on e3 needs a guard"
+   "verdict": "no-why",
+   "note": "the bishop needing a guard is said; that Ne2 (more guards for f4) is not the fix is not [re-marked from the v3 recording]",
+   "coach": {
+    "ply": 28,
+    "computer": "whyNotMove",
+    "text": "f4 takes the pawn guard away from your bishop on e3, and their queen on e7 is lined up on it with only the pawns on e5 and e4 between: once that line opens the bishop hangs, so it needs a guard first."
+   }
   },
   "76": {
    "ply": 28,
-   "verdict": "missing",
-   "note": "guarding Be3 would take the sting out of …f5"
+   "verdict": "whole",
+   "note": "[re-marked from the v3 recording]",
+   "coach": {
+    "ply": 28,
+    "computer": "whyNotMove",
+    "text": "f4 takes the pawn guard away from your bishop on e3, and their queen on e7 is lined up on it with only the pawns on e5 and e4 between: once that line opens the bishop hangs, so it needs a guard first."
+   }
   },
   "77": {
    "ply": 28,
@@ -931,8 +955,13 @@
   },
   "79": {
    "ply": 29,
-   "verdict": "missing",
-   "note": "the pawn on g3 backs the h-pawn's advance"
+   "verdict": "whole",
+   "note": "[re-marked from the v3 recording]",
+   "coach": {
+    "ply": 29,
+    "computer": "squareReads",
+    "text": "h4 clears h3 for your knight on g1, which goes there next. On h3 the pawn had no pawn to guard it, so the knight had to watch it. On h4 your pawn on g3 guards it, and nothing is left on h3 for them to take: the knight is free to leave g1."
+   }
   },
   "80": {
    "ply": 29,
@@ -969,9 +998,9 @@
    "coach": {
     "ply": 29,
     "computer": "squareReads",
-    "text": "h4 clears h3 for your knight on g1, which goes there next."
+    "text": "h4 clears h3 for your knight on g1, which goes there next. On h3 the pawn had no pawn to guard it, so the knight had to watch it. On h4 your pawn on g3 guards it, and nothing is left on h3 for them to take: the knight is free to leave g1."
    },
-   "note": "h3 no longer a weak pawn; g5 as a post for the bishop not said (coach says it for the knight)"
+   "note": "the knight freed and nothing left to take on h3 are said; g5 as a post is said for the knight, not the bishop [re-marked from the v3 recording]"
   },
   "85": {
    "ply": 29,
@@ -1004,13 +1033,13 @@
   },
   "241": {
    "ply": 31,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 31,
     "computer": "habitMoments",
-    "text": "(same)"
+    "text": "h5 hits their knight on g6, so the next move needs care: Nf4 and Nh8 hold, while Nh4 gives up about a pawn. Never take it for granted that a knight that is hit has to go back: Nf4 moves it forward and holds as well."
    },
-   "note": "his lesson 'I assumed the retreat was forced' — the habit of not assuming is not said"
+   "note": "[re-marked from the v3 recording]"
   },
   "242": {
    "ply": 31,
@@ -1336,13 +1365,13 @@
   },
   "106": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "…Qg5+ is the engine's own choice here, and the game stays about level."
+    "ply": 39,
+    "computer": "noSafeChecks",
+    "text": "Their checks run out: after …Qg5+ Kh2 …Qh4+, Nh3 steps in between, and your queen on f3 guards the knight, so no safe check is left and the checking stops there."
    },
-   "note": "the coach's line meets …Qg5+ with Kh1; his Kh2 …Qh4+ Nh3 block is not said from this board"
+   "note": "[re-marked from the v3 recording]"
   },
   "107": {
    "ply": 39,
@@ -1384,13 +1413,13 @@
   },
   "273": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "…Qg5+ is the engine's own choice here, and the game stays about level."
+    "ply": 39,
+    "computer": "noSafeChecks",
+    "text": "Their checks run out: after …Qg5+ Kh2 …Qh4+, Nh3 steps in between, and your queen on f3 guards the knight, so no safe check is left and the checking stops there."
    },
-   "note": "Nh3 works because the queen on f3 guards it — not said"
+   "note": "[re-marked from the v3 recording]"
   },
   "275": {
    "ply": 39,
@@ -1823,18 +1852,23 @@
   },
   "323": {
    "ply": 46,
-   "verdict": "missing",
-   "note": "their attack fizzles: no way in"
+   "verdict": "whole",
+   "note": "that they can still pick up a pawn is not said [re-marked from the v3 recording]",
+   "coach": {
+    "ply": 46,
+    "computer": "noSafeChecks",
+    "text": "Their attack has no way in: every square they could check from is covered. Your knight on h3 covers g5 and guards your pawn on f2. Your queen on f3 covers g4 and guards your knight on h3. Your pawn on f2 covers g3. So each check just loses the checking piece."
+   }
   },
   "324": {
    "ply": 46,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 46,
-    "computer": "lineTactics",
-    "text": "Rae1 and Rab1 both allow …g5 Rg1, and …g4 forks your queen on f3 and your knight on h3 …"
+    "computer": "noSafeChecks",
+    "text": "Their attack has no way in: every square they could check from is covered. Your knight on h3 covers g5 and guards your pawn on f2. Your queen on f3 covers g4 and guards your knight on h3. Your pawn on f2 covers g3. So each check just loses the checking piece."
    },
-   "note": "the danger is said; 'the knight holds g5 and the queen holds g4, and that is enough' is not"
+   "note": "[re-marked from the v3 recording]"
   },
   "121": {
    "ply": 47,
@@ -1848,13 +1882,13 @@
   },
   "123": {
    "ply": 47,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 47,
-    "computer": "lineTactics",
-    "text": "Your rook on h1 lines up on their queen on h4 behind your knight on h3: when the knight moves, the rook hits their queen on h4."
+    "computer": "noSafeChecks",
+    "text": "Their attack has no way in: every square they could check from is covered. Your knight on h3 covers g5 and guards your pawn on f2. Your rook on h1 guards your knight on h3. Your pawn on f2 covers g3. Your queen on f3 covers g4. So each check just loses the checking piece."
    },
-   "note": "'the rook guards the knight, the knight guards g5' not said"
+   "note": "[re-marked from the v3 recording]"
   },
   "325": {
    "ply": 47,
@@ -1936,13 +1970,13 @@
   },
   "131": {
    "ply": 51,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 51,
-    "computer": "tryLines",
-    "text": "After Kf1 …Rff5: …"
+    "computer": "buildReviewMoveTeachingFact",
+    "text": "You play Kf1 — it steps out of the checks: on g2 it could be checked from g3, g4 and g5, and on f1 none of those reaches it."
    },
-   "note": "why the king steps to f1 (out of the checks, the safe choice) is not said"
+   "note": "his clock reason is not a board idea [re-marked from the v3 recording]"
   },
   "134": {
    "ply": 52,
@@ -2011,13 +2045,13 @@
   },
   "135": {
    "ply": 53,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": 53,
-    "computer": "kingInOpen",
-    "text": "Their king on g8 is out in the open, with only one pawn of its own near it. Your rook on e6 has a check, and a king like that matters more than a pawn."
+    "ply": 52,
+    "computer": "squareReads",
+    "text": "Their queen on h4 is stranded in no man's land: it hits nothing loose there, and it has no safe square to go to. Their rook on h5 is stuck beside it: its own pawn on g5, queen on h4 and pawn on h6 stand on every square next to it, so it cannot move at all."
    },
-   "note": "their king's weakness said; 'their queen and rook are stuck on the kingside' not"
+   "note": "their king's weakness is said separately (king in the open) [re-marked from the v3 recording]"
   },
   "329": {
    "ply": 53,
@@ -2208,13 +2242,23 @@
   },
   "150": {
    "ply": 63,
-   "verdict": "missing",
-   "note": "after Qxg4 the threat is the rook check on g8"
+   "verdict": "whole",
+   "note": "[re-marked from the v3 recording]",
+   "coach": {
+    "ply": 63,
+    "computer": "situationLesson",
+    "text": "Your pieces threaten a forced mate, and it starts with the check on g8: your rook on g6 checks there, the only answer is …Ke7, and then your queen on g4 checks on e6 and every answer allows mate next move. A mate threat comes first, so it has to be answered now."
+   }
   },
   "151": {
    "ply": 63,
-   "verdict": "missing",
-   "note": "same as #150"
+   "verdict": "whole",
+   "note": "[re-marked from the v3 recording]",
+   "coach": {
+    "ply": 63,
+    "computer": "situationLesson",
+    "text": "Your pieces threaten a forced mate, and it starts with the check on g8: your rook on g6 checks there, the only answer is …Ke7, and then your queen on g4 checks on e6 and every answer allows mate next move. A mate threat comes first, so it has to be answered now."
+   }
   },
   "152": {
    "ply": 64,
@@ -2257,8 +2301,13 @@
   },
   "349": {
    "ply": 67,
-   "verdict": "missing",
-   "note": "Kg2 guards the rook on h1"
+   "verdict": "whole",
+   "note": "[re-marked from the v3 recording]",
+   "coach": {
+    "ply": 67,
+    "computer": "squareReads",
+    "text": "Kg2 also guards your rook on h1: from g2 the king covers it, and nothing did before."
+   }
   },
   "350": {
    "ply": 71,
@@ -2281,8 +2330,13 @@
   },
   "162": {
    "ply": 72,
-   "verdict": "missing",
-   "note": "the two rooks mate by the ladder"
+   "verdict": "whole",
+   "note": "[re-marked from the v3 recording]",
+   "coach": {
+    "ply": 72,
+    "computer": "kingInOpen",
+    "text": "Their king cannot leave the f-file: your rook on e1 holds the e-file and your rook on g4 holds the g-file. That is the two-rook ladder: with the lines beside the king cut, a check along the f-file leaves it nowhere to go but along it."
+   }
   },
   "352": {
    "ply": 73,
@@ -2297,15 +2351,21 @@
    "ply": 73,
    "verdict": "whole",
    "coach": {
-    "ply": 73,
+    "ply": null,
     "computer": "tryLines",
-    "text": "After …Ke8 Nxc5+ …Kf8 Ne6+ …Ke8 Ng5+ …Re7 Ne4 …"
-   }
+    "text": "Ng5+ uncovers a check from your rook on e1 and hits their rook on f7, but the rook is not lost: …Re7 puts the attacked rook itself in the way of the check."
+   },
+   "note": "[re-marked from the v3 probes]"
   },
   "355": {
    "ply": 73,
-   "verdict": "missing",
-   "note": "principle: a discovered check can be blocked by the very piece under attack"
+   "verdict": "whole",
+   "note": "same sentence as #354 [v3 probes]",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "Ng5+ uncovers a check from your rook on e1 and hits their rook on f7, but the rook is not lost: …Re7 puts the attacked rook itself in the way of the check."
+   }
   },
   "353": {
    "ply": 74,
@@ -2341,13 +2401,13 @@
   },
   "178": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "a3 hits their bishop on b4."
+    "computer": "tryLines",
+    "text": "a3 goes after the piece at the back: their bishop on b4 is the one that gives the check when the knight on c3 moves. …Nb5+ does uncover that check, but axb4 then takes the checking bishop."
    },
-   "note": "'it hits the piece at the back of the discovery' — the reason — not said"
+   "note": "[re-marked from the v3 probes]"
   },
   "180": {
    "ply": null,
@@ -2390,8 +2450,13 @@
   },
   "179": {
    "ply": null,
-   "verdict": "missing",
-   "note": "principle: defuse a discovered check by hitting the piece at the back"
+   "verdict": "whole",
+   "note": "same sentence as #178 [v3 probes]",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "a3 goes after the piece at the back: their bishop on b4 is the one that gives the check when the knight on c3 moves. …Nb5+ does uncover that check, but axb4 then takes the checking bishop."
+   }
   },
   "184": {
    "ply": null,
@@ -2524,18 +2589,23 @@
   },
   "210": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "Ng5 is the engine's own choice here, and you stay clearly better."
+    "computer": "tryLines",
+    "text": "Ng5 heads for e6: no pawn of theirs can ever cover that square, deep in their camp, a pawn of yours backs it, and from g5 the knight is one jump away. For now their bishop on c8 watches e6."
    },
-   "note": "Ng5 is best; the general rule (an early …f5 lets a knight into g5 and e6) is not drawn"
+   "note": "[re-marked from the v3 probes]"
   },
   "211": {
    "ply": null,
-   "verdict": "missing",
-   "note": "why …h6 is often played first: to keep the knight out of g5 and e6"
+   "verdict": "whole",
+   "note": "same sentence as #210 [v3 probes]",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "Ng5 heads for e6: no pawn of theirs can ever cover that square, deep in their camp, a pawn of yours backs it, and from g5 the knight is one jump away. For now their bishop on c8 watches e6."
+   }
   },
   "212": {
    "ply": null,

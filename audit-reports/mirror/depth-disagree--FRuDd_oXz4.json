@@ -1,0 +1,114 @@
+[
+ {
+  "fen": "5R2/p1p5/3pR2p/2pP2k1/8/8/4rPK1/8 w - - 6 43",
+  "d12": "Kh3",
+  "d20": "Rxe2",
+  "lossCp": 5623,
+  "evalD12": 659,
+  "evalD20": 10000
+ },
+ {
+  "fen": "rnbqkr2/pp1p1pQp/4p3/4P3/1b1N4/P1n5/1PP2PPP/R1B1KB1R b KQq - 0 9",
+  "d12": "Nc6",
+  "d20": "Nb5+",
+  "lossCp": 99,
+  "evalD12": 165,
+  "evalD20": 163
+ },
+ {
+  "fen": "rnbqk2r/pp1p1ppp/4p3/4P3/1b1Nn1Q1/2N5/PPP2PPP/R1B1KB1R b KQkq - 2 7",
+  "d12": "Qa5",
+  "d20": "Nxc3",
+  "lossCp": 76,
+  "evalD12": 110,
+  "evalD20": 196
+ },
+ {
+  "fen": "5rk1/p1p5/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R b - - 1 27",
+  "d12": "Rf7",
+  "d20": "a6",
+  "lossCp": 41,
+  "evalD12": 307,
+  "evalD20": 483
+ },
+ {
+  "fen": "6k1/p1p2r2/3p2Rp/2pP3r/2P1Qppq/7N/P1P2P2/5K1R b - - 1 29",
+  "d12": "Rg7",
+  "d20": "Kf8",
+  "lossCp": 15,
+  "evalD12": 376,
+  "evalD20": 507
+ },
+ {
+  "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2Q1q/3B4/P1P1bP2/R3RKN1 w - - 1 25",
+  "d12": "Rxe2",
+  "d20": "Kxe2",
+  "lossCp": 14,
+  "evalD12": -370,
+  "evalD20": -513
+ },
+ {
+  "fen": "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27",
+  "d12": "Re6",
+  "d20": "Re7",
+  "lossCp": 10,
+  "evalD12": 307,
+  "evalD20": 469
+ },
+ {
+  "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+  "d12": "Kg6",
+  "d20": "Kg6",
+  "lossCp": 0,
+  "evalD12": 592,
+  "evalD20": 10000
+ },
+ {
+  "fen": "8/p1p5/3p2kp/2pP4/5R2/8/r4PK1/4R3 w - - 2 41",
+  "d12": "Rg1",
+  "d20": "Rg1",
+  "lossCp": 0,
+  "evalD12": 520,
+  "evalD20": 775
+ },
+ {
+  "fen": "r1b3k1/p1p2ppp/3p4/2pP2rP/2P1Pp1q/3B1Q2/P1P2P2/R3RKN1 w - - 6 23",
+  "d12": "e5",
+  "d20": "e5",
+  "lossCp": 0,
+  "evalD12": 0,
+  "evalD20": -242
+ },
+ {
+  "fen": "6k1/p1p2r2/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R w - - 2 28",
+  "d12": "Re8+",
+  "d20": "Re8+",
+  "lossCp": 0,
+  "evalD12": 349,
+  "evalD20": 496
+ },
+ {
+  "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2Qbq/3B4/P1P2P2/R3RKN1 b - - 0 24",
+  "d12": "Be2+",
+  "d20": "Be2+",
+  "lossCp": 0,
+  "evalD12": -397,
+  "evalD20": -528
+ },
+ {
+  "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2Q1q/3B4/P1P1bP2/R1R2KN1 w - - 1 25",
+  "d12": "Nxe2",
+  "d20": "Nxe2",
+  "lossCp": 0,
+  "evalD12": 180,
+  "evalD20": 302
+ },
+ {
+  "fen": "6k1/p1p2r2/3pR2p/2pP3r/2P1Qppq/7N/P1P2P2/5K1R w - - 0 29",
+  "d12": "Rg6+",
+  "d20": "Rg6+",
+  "lossCp": 0,
+  "evalD12": 376,
+  "evalD20": 496
+ }
+]
