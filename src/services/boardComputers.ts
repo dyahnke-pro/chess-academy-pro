@@ -98,7 +98,7 @@ import { lineCut, guardCut } from './lineCut';
 import { harmlessPin, harmlessPinLine } from './harmlessPin';
 import { queenNet, queenNetLine, queenCornered, pieceCornered } from './queenNet';
 import { bothSaved, bothSavedLine, type ReplyLine } from './bothSaved';
-import { perpetualCheck, perpetualStartedBy, perpetualLine, perpetualInLine, perpetualEscapes, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
+import { perpetualCheck, perpetualStartedBy, perpetualLine, perpetualOpenedBy, perpetualOpenedLine, perpetualInLine, perpetualEscapes, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
 import { minorMatchup } from './minorMatchup';
 import { kingSiege, siegeSpeaks, siegeLine, siegeSquares, thinAttack, backRankWeakness, backRankLine, backRankSquares, loadedDiscovery, discoverySpeaks, discoveryLine, discoverySquares, kingSacrifice, kingSacrificeLine, kingSacrificeSquares, siegeBalance } from './kingSiege';
 import { stalemateTrick, stalemateTraps, stalemateTrapLine, stalemateTrickLine } from './stalemateWatch';
@@ -160,7 +160,7 @@ import { rookBoxes } from './rookBox';
 import { promotionWithCheck } from './promotionWithCheck';
 import { kingRace } from './kingRace';
 import { fortress, fortressLine, fortressSquares } from './fortress';
-import { itineraryAt, vacatedTargetAt, vacatedTargetLine, itineraryLine } from './reviewPieceItinerary';
+import { itineraryAt, vacatedTargetAt, vacatedTargetLine, itineraryLine, tempoSpentAt, tempoSpentLine, goneBishopAt, goneBishopLine } from './reviewPieceItinerary';
 import { forcedRunAt, FORCED_RUN_LINE } from './reviewForcedSequence';
 import { threatPurpose } from './threatPurpose';
 import { temptingCaptureRead, attackerDefenderCount, countSaid, royalDefenderTarget, rookOnSeventh, badEnemyBishop } from './reviewTeachingPoints';
@@ -4900,7 +4900,9 @@ export const BOARD_COMPUTERS = {
       if (!p) return perpetualInLines(fenBefore, san, fenAfter, student, replies, tries ?? [], fact);
       if (winningAnyway(replies, p.side)) return null;
       const mine = p.side === student;
-      const text = perpetualLine(p, mine, !!started, fenAfter);
+      // The cause joined to the effect: the move that took the covering piece off its post.
+      const opened = started ? null : perpetualOpenedBy(fenBefore, san, p);
+      const text = `${perpetualLine(p, mine, !!started, fenAfter)}${opened ? ` ${perpetualOpenedLine(opened, san, !mine, mover === 'b')}` : ''}`;
       const from = started ? fenBefore : fenAfter;
       const proof = legalLineProof(from, p.line, lineSeatAt(from, student), true) ?? NO_PROOF.description;
       const squares = [...p.from.map((f) => f.square), p.king];
@@ -5562,7 +5564,27 @@ export const BOARD_COMPUTERS = {
       if (!r) {
         // The same reading of the game behind the move, for a pawn capture: the piece it would have hit has gone.
         const v = vacatedTargetAt(fenBefore, history, san);
-        if (!v) return null;
+        if (!v) {
+          // The move after such a capture: the free move it left, spent bringing a piece out.
+          const t = tempoSpentAt(fenBefore, history, san);
+          if (!t) {
+            // A piece that has left the board can no longer do its job: the bishop fork that is not there.
+            const g = goneBishopAt(fenBefore, history, san);
+            if (!g) return null;
+            const gMine = g.mover === student;
+            const gText = goneBishopLine(g, san, gMine);
+            const gAfter = boardAfter(fenBefore, san) ?? fenBefore;
+            return fact({ key: `gone-bishop:${g.square}`, claims: [`gone-bishop:${g.square}`], text: gText,
+              proof: squaresProof(gText, [g.square, g.landed, g.other]) ?? NO_PROOF.description, squares: [g.square, g.landed, g.other], stakes: null,
+              seat: gMine ? 'student' : 'opponent', namesStudentMove: gMine, thread: LOCAL_THREAD, fen: gAfter });
+          }
+          const tMine = t.vacated.mover !== student;
+          const tText = tempoSpentLine(t, san, tMine);
+          const tAfter = boardAfter(fenBefore, san) ?? fenBefore;
+          return fact({ key: `tempo-spent:${t.from}`, claims: [`tempo-spent:${t.from}`], text: tText,
+            proof: squaresProof(tText, [t.from]) ?? NO_PROOF.description, squares: [t.from], stakes: null,
+            seat: tMine ? 'student' : 'opponent', namesStudentMove: tMine, thread: LOCAL_THREAD, fen: tAfter });
+        }
         const vMine = v.mover === student;
         const vText = vacatedTargetLine(v, san, vMine);
         const vAfter = boardAfter(fenBefore, san) ?? fenBefore;

@@ -195,3 +195,127 @@ export function vacatedTargetLine(v: VacatedTarget, san: string, mine: boolean):
   const left = `${v.mover === 'b' ? '' : '…'}${v.left}`;
   return `${name} takes without hitting anything: ${whose} ${PIECE_LABEL[v.piece]} had already left ${v.square} with ${left}, so the pawn that would have attacked it there gains no time.`;
 }
+
+/** THE TEMPO THAT CAPTURE WON, SPENT (mirror -FRuDd_oXz4 #264): the move right after a pawn capture that hit
+ *  nothing because the piece it would have hit had already left by a capture of its own (`vacatedTargetAt`).
+ *  Read for the side whose piece had left: no piece of theirs needs to step away, so the move is free, and this
+ *  move brings a queen, rook or minor piece off its home square for the first time in the game. Read from the
+ *  game behind the move (replayed to `fenBefore`). */
+export interface TempoSpent { vacated: VacatedTarget; capture: string; piece: 'n' | 'b' | 'r' | 'q'; from: string }
+const HOME: Record<'w' | 'b', Record<'n' | 'b' | 'r' | 'q', readonly string[]>> = {
+  w: { n: ['b1', 'g1'], b: ['c1', 'f1'], r: ['a1', 'h1'], q: ['d1'] },
+  b: { n: ['b8', 'g8'], b: ['c8', 'f8'], r: ['a8', 'h8'], q: ['d8'] },
+};
+export function tempoSpentAt(fenBefore: string, history: readonly string[], san: string): TempoSpent | null {
+  if (history.length < 1) return null;
+  const prior = history.slice(0, -1);
+  const capture = history[history.length - 1];
+  const replay = new Chess();
+  const played: Array<ReturnType<Chess['move']>> = [];
+  try { for (const h of prior) played.push(replay.move(h)); } catch { return null; }
+  const vacated = vacatedTargetAt(replay.fen(), prior, capture);
+  if (!vacated) return null;
+  try { replay.move(capture); } catch { return null; }
+  if (replay.fen().split(' ').slice(0, 4).join(' ') !== fenBefore.split(' ').slice(0, 4).join(' ')) return null;
+  const mover = replay.turn();
+  if (mover === vacated.mover) return null;
+  let m: ReturnType<Chess['move']>;
+  try { m = replay.move(san); } catch { return null; }
+  if (m.captured || m.piece === 'p' || m.piece === 'k') return null;
+  const piece = m.piece as TempoSpent['piece'];
+  if (!HOME[mover][piece].includes(m.from)) return null;
+  // First time off that square: no earlier move of the mover's left it or landed on it.
+  if (played.some((p) => p.color === mover && (p.from === m.from || p.to === m.from))) return null;
+  return { vacated, capture: capture.replace(/[+#!?]/g, ''), piece, from: m.from };
+}
+
+/** That reading said from the speaker's seat (`mine`: the move is the student's). */
+export function tempoSpentLine(t: TempoSpent, san: string, mine: boolean): string {
+  const dot = (side: 'w' | 'b', s: string): string => `${side === 'b' ? '…' : ''}${s.replace(/[+#!?]/g, '')}`;
+  const mover = t.vacated.mover === 'w' ? 'b' : 'w';
+  const whose = mine ? 'your' : 'their';
+  return `${dot(mover, t.vacated.left)} first paid off: ${dot(t.vacated.mover, t.capture)} hit nothing, so ${mine ? 'you' : 'they'} had a free move, and ${dot(mover, san)} spends it bringing ${whose} ${PIECE_LABEL[t.piece]} out from ${t.from}.`;
+}
+
+/** THE BISHOP THAT IS NO LONGER THERE TO DO ITS JOB (mirror -FRuDd_oXz4 #322): the mover puts a piece on a square
+ *  where an enemy bishop, from an empty square no pawn of the mover covers, would hit it and another of the
+ *  mover's pieces (a knight or more, never the king) at once — and the other side has no bishop of that colour
+ *  left, because theirs was captured earlier in this game (within the last three moves of each side), from a square one bishop move from that square, and one of the two hit is a queen or a rook; a bishop there would stand (the other side covers that square at least as often as the mover). A piece that has left
+ *  the board can no longer do its job. Read from the game behind the move (replayed to `fenBefore`). */
+export interface GoneBishop { mover: 'w' | 'b'; square: string; landed: string; landedPiece: 'n' | 'b' | 'r' | 'q'; other: string; otherPiece: 'n' | 'b' | 'r' | 'q'; light: boolean; takenBy: string }
+const isLight = (sq: string): boolean => ('abcdefgh'.indexOf(sq[0]) + Number(sq[1])) % 2 === 0;
+/** The square `to` is one bishop move from `from` on this board: same diagonal, nothing between. */
+function oneBishopStep(board: ReturnType<Chess['board']>, from: string, to: string): boolean {
+  const files = 'abcdefgh';
+  const f0 = files.indexOf(from[0]); const r0 = Number(from[1]); const f1 = files.indexOf(to[0]); const r1 = Number(to[1]);
+  if (Math.abs(f1 - f0) !== Math.abs(r1 - r0) || f0 === f1) return false;
+  const df = Math.sign(f1 - f0); const dr = Math.sign(r1 - r0);
+  for (let k = 1; k < Math.abs(f1 - f0); k += 1) if (board[8 - (r0 + dr * k)][f0 + df * k]) return false;
+  return true;
+}
+export function goneBishopAt(fenBefore: string, history: readonly string[], san: string): GoneBishop | null {
+  const replay = new Chess();
+  const played: Array<ReturnType<Chess['move']>> = [];
+  try { for (const h of history) played.push(replay.move(h)); } catch { return null; }
+  if (replay.fen().split(' ').slice(0, 4).join(' ') !== fenBefore.split(' ').slice(0, 4).join(' ')) return null;
+  const mover = replay.turn();
+  const them = mover === 'w' ? 'b' : 'w';
+  let m: ReturnType<Chess['move']>;
+  try { m = replay.move(san); } catch { return null; }
+  if (m.piece === 'p' || m.piece === 'k') return null;
+  const board = replay.board();
+  const at = (f: number, r: number) => board[8 - r][f];
+  const files = 'abcdefgh';
+  const theirBishops = board.flat().filter((x) => x && x.color === them && x.type === 'b').map((x) => isLight(x!.square));
+  // Squares a bishop of theirs would stand on, hitting the landed piece and one more of the mover's.
+  const lf = files.indexOf(m.to[0]); const lr = Number(m.to[1]);
+  for (const [df, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+    for (let k = 1; k < 8; k += 1) {
+      const f = lf + df * k; const r = lr + dr * k;
+      if (f < 0 || f > 7 || r < 1 || r > 8) break;
+      if (at(f, r)) break;
+      const sq = `${files[f]}${r}`;
+      const light = isLight(sq);
+      if (theirBishops.includes(light)) continue;
+      // No pawn of the mover covers the square.
+      const pr = r + (mover === 'w' ? -1 : 1);
+      if ([f - 1, f + 1].some((x) => x >= 0 && x < 8 && pr >= 1 && pr <= 8 && at(x, pr)?.type === 'p' && at(x, pr)?.color === mover)) continue;
+      // From there, the other diagonals: a second piece of the mover's, a knight or more.
+      for (const [ef, er] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+        if (ef === -df && er === -dr) continue;
+        for (let j = 1; j < 8; j += 1) {
+          const g = f + ef * j; const s = r + er * j;
+          if (g < 0 || g > 7 || s < 1 || s > 8) break;
+          const x = at(g, s);
+          if (!x) continue;
+          if (x.color === mover && x.type !== 'p' && x.type !== 'k' && x.square !== m.to) {
+            // Their bishop of that colour was captured in this game, within their last ten moves.
+            if (x.type !== 'q' && x.type !== 'r' && m.piece !== 'q' && m.piece !== 'r') break;
+            let ago = 0; let takenBy: string | null = null; let takenOn: string | null = null;
+            for (let i = played.length - 1; i >= 0 && ago < 6; i -= 1) {
+              ago += 1;
+              const p = played[i];
+              if (p.color === mover && p.captured === 'b' && isLight(p.to) === light) { takenBy = p.san; takenOn = p.to; break; }
+            }
+            if (!takenBy || !takenOn || !oneBishopStep(board, takenOn, sq)) break;
+            // A bishop there would stand: the other side covers the square at least as often as the mover does.
+            const cover = (c: 'w' | 'b'): number => replay.attackers(sq as Parameters<Chess['get']>[0], c).length;
+            if (cover(mover) > 0 && cover(them) < cover(mover)) break;
+            return { mover, square: sq, landed: m.to, landedPiece: m.piece as GoneBishop['landedPiece'], other: x.square, otherPiece: x.type as GoneBishop['otherPiece'], light, takenBy: takenBy.replace(/[+#!?]/g, '') };
+          }
+          break;
+        }
+      }
+    }
+  }
+  return null;
+}
+
+/** That reading said from the speaker's seat (`mine`: the move is the student's). */
+export function goneBishopLine(g: GoneBishop, san: string, mine: boolean): string {
+  const name = `${g.mover === 'b' ? '…' : ''}${san.replace(/[+#!?]/g, '')}`;
+  const bis = `${mine ? 'their' : 'your'} ${g.light ? 'light' : 'dark'}-squared bishop`;
+  const own = mine ? 'your' : 'their';
+  const B = g.mover === 'w' ? '…B' : 'B';
+  return `${name} has nothing to fear from ${B}${g.square}: ${bis} is off the board, so no bishop is left to come to ${g.square} and hit ${own} ${PIECE_LABEL[g.landedPiece]} on ${g.landed} and ${own} ${PIECE_LABEL[g.otherPiece]} on ${g.other} at once.`;
+}
