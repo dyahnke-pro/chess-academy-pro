@@ -189,7 +189,9 @@ export function storedIntentReads(fenBefore: string, san: string, rec: StoredMov
     if (!legalBefore(y)) return [{ uci: y, line: a, xLine: a }];
     const l = fanFirst(y);
     return l ? [{ uci: y, line: l, xLine: a }] : [];
-  }));
+  // one read per follow-up, against the best line that holds it: the same
+  // swap priced against two lines would say two different costs for one order
+  })).filter((m, k, all) => all.findIndex((o) => o.uci === m.uci) === k);
   // The same on the board ahead: the best reply's own follow-up (after[0].moves[2])
   // played first there is a candidate of the next move's fan.
   const y2 = after[0]?.moves[2];

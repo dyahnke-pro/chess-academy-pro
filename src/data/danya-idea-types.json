@@ -314,6 +314,7 @@
   "m blocks it",
   "m does n jobs at once it guards s p on m and develops a p",
   "m gains clearly more than m",
+  "m hits s p on m so the next move needs care",
   "m hits s p on m so the next move needs care m holds while m gives up about a p",
   "m is a fully respected master line",
   "m is a fully respected master line n of master games here choose it the other road beside the main move m n",
@@ -480,6 +481,7 @@
   "m walks into m which forks s p on m",
   "m walks into m which forks s p on m and s p on m",
   "m walks into m which forks s p on m and s p on m and the p on m falls",
+  "m walks into m which pins s p on m to s p on m",
   "m walks into m which traps s p on m",
   "m works because the p on m guards m",
   "ready for a discovered check",
@@ -543,6 +545,7 @@
   "comes first it removes s p on m which would meet m with m",
   "m at once would have met m",
   "m at once would have met m hitting the p with tempo and it has to go back to m",
+  "m before m",
   "m comes first because it makes m possible",
   "m comes first because it makes m possible before it m could not be played",
   "m first it pins s p on m to s p so after it m can no longer be met by m",
@@ -581,6 +584,9 @@
   "threatens to win a p for a p s play m and n moves later s play m",
   "threatens to win a p for a p s play m and s answer m",
   "threatens to win a p for a p s play m s answer m and s play m"
+ ],
+ "namedStructureFormed": [
+  "this is the p s indian p chain"
  ],
  "nextInEveryLine": [
   "m comes next",
@@ -771,6 +777,9 @@
   "though the p is a little passive there",
   "wins the p back"
  ],
+ "planOfTheBoard": [
+  "s plan builds to m it attacks s p on m in the centre"
+ ],
  "planSteps": [
   "s plan from here m m and then the m break"
  ],
@@ -787,6 +796,7 @@
   "m adds a second attacker on s p on m",
   "m and m",
   "m clears m for s p m can follow",
+  "m is on its way to m a central square where no p of s can ever kick s p away",
   "m is on its way to m from there s p hits s p on m",
   "m lines up with s p on m",
   "m lines up with s p on m only s p stands between",
