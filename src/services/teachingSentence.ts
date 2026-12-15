@@ -4114,7 +4114,8 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
         `${lead}, ${tryUnit(c.unit, student)} is attacked ${n(c.attackers)} and defended ${n(c.defenders)}, so it cannot be won by taking.`,
       ], stem);
     }
-    case 'guarded-square': return rotateStem([
+    case 'guarded-square': if (c.second) return `${t.name} does not work: ${tryUnit(c.guard, student)} guards ${c.square}, and so does ${tryUnit(c.second, student)}, so ${c.take} takes the ${TRY_PIECE[t.piece]} at once.`;
+      return rotateStem([
       `${t.name} does not quite work, because ${tryUnit(c.guard, student)} guards ${c.square}: ${c.take} takes it at once.`,
       `The trouble with ${t.name} is that ${tryUnit(c.guard, student)} guards ${c.square}, so ${c.take} comes at once and the idea does not quite work.`,
     ], stem);

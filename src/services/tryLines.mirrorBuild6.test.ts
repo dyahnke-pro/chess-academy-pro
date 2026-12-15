@@ -122,3 +122,15 @@ describe('why the hit is no threat: the count (#58)', () => {
     expect(said(fen, FAN).some((x) => /is guarded (once|twice) and hit/.test(x))).toBe(false);
   });
 });
+
+describe('the king takes, and the home knight guards the square too (#81)', () => {
+  const FEN = 'r1b2rk1/p1pn1ppp/1p1p4/3Pp3/2P1P2q/3BB3/P1P2PK1/R2Q1RN1 b - - 1 17';
+  const FAN: L[] = [{ moves: ['f7f5', 'e4f5', 'e5e4', 'd3e2', 'd7e5', 'f2f4', 'e4f3', 'g1f3', 'h4g4', 'g2f2', 'c8f5'], cp: -94 }, { moves: ['d7c5', 'f2f4', 'c5d3', 'c2d3', 'f7f5', 'd1e1', 'h4h5', 'f4e5'], cp: 17 }, { moves: ['b6b5', 'd1f3', 'b5c4', 'd3e2', 'f7f5', 'e4f5', 'd7b6', 'f3g3', 'h4e4', 'e2f3', 'e4f5'], cp: 106 }, { moves: ['h4h3', 'g2h3', 'f7f5', 'e4f5', 'd7c5', 'h3h2', 'c8f5', 'd3e2'], cp: 727 }];
+  it('…Qh3+: h3 is held by the king and by the knight on g1', () => {
+    expect(said(FEN, FAN)).toContain('…Qh3+ does not work: your king on g2 guards h3, and so does your knight on g1, so Kxh3 takes the queen at once.');
+  });
+  it('not said when no knight stands on g1', () => {
+    const fen = 'r1b2rk1/p1pn1ppp/1p1p4/3Pp3/2P1P2q/3BB3/P1P2PK1/R2Q1R2 b - - 1 17';
+    expect(said(fen, FAN).some((x) => /and so does your knight/.test(x))).toBe(false);
+  });
+});

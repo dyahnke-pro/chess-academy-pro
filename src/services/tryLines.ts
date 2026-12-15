@@ -204,7 +204,10 @@ export type TryClaim =
   /** The try puts a piece on a square an enemy bishop, rook or queen guards from a distance, the line opens with
    *  that guard taking it, and the line comes out worse for the mover: the guard is named (OMpu #144: "the
    *  bishop on b7 guards that square"). */
-  | { kind: 'guarded-square'; square: Square; guard: TryUnit; take: string }
+  | { kind: 'guarded-square'; square: Square; guard: TryUnit; take: string;
+    /** When the king itself takes: a knight of the same side still on its back rank that guards the square too and
+     *  could legally take there — the second guard a player overlooks (mirror #81) — else null. */
+    second: TryUnit | null }
   /** NEARLY TRAPPED: on a board of the line, a piece (not a pawn or king) hit by the other side, with exactly
    *  one square it can go to without being lost (`out`) (MMEL #39: "only h6 open"; Nd2 #78). */
   | { kind: 'nearly-trapped'; unit: TryUnit; out: Square;
@@ -1759,11 +1762,17 @@ function guardedSquareRead(w: LineWalk, read: WeighRead, best: WeighRead): { cla
   // …or a knight still on its own back rank: the guard a player forgets because the piece looks undeveloped
   // (mirror -FRuDd_oXz4 #81/#272: the knight on g1 holds h3 against the check there).
   const homeKnight = t.piece === 'n' && t.from[1] === (t.color === 'w' ? '1' : '8') && !!t.captured;
+  // THE KING TAKES, AND A HOME KNIGHT GUARDS THE SQUARE TOO (#81: …Qh3+ Kxh3 with the knight on g1 also on h3): the
+  // square is held twice over, so the try fails even where the king could not take.
+  if (t.piece === 'k' && t.captured && seatCp(best, a.color) - seatCp(read, a.color) >= 100) {
+    const kn = w.boards[1].moves({ verbose: true }).find((x) => x.piece === 'n' && x.to === a.to && x.from[1] === (t.color === 'w' ? '1' : '8'));
+    if (kn) return { claim: { kind: 'guarded-square', square: a.to as Square, guard: { piece: 'k', square: t.from as Square, color: t.color }, take: dotted(t.san, t.color), second: { piece: 'n', square: kn.from as Square, color: t.color } }, at: 1 };
+  }
   if ((!'bqr'.includes(t.piece) && !homeKnight) || t.piece === a.piece) return null;
   const dist = Math.max(Math.abs(FILES.indexOf(t.from[0]) - FILES.indexOf(t.to[0])), Math.abs(+t.from[1] - +t.to[1]));
   if (dist < 2) return null;
   if (seatCp(best, a.color) - seatCp(read, a.color) < 100) return null;
-  return { claim: { kind: 'guarded-square', square: a.to as Square, guard: { piece: t.piece, square: t.from as Square, color: t.color }, take: dotted(t.san, t.color) }, at: 1 };
+  return { claim: { kind: 'guarded-square', square: a.to as Square, guard: { piece: t.piece, square: t.from as Square, color: t.color }, take: dotted(t.san, t.color), second: null }, at: 1 };
 }
 
 /** The squares a unit can go to safely: the one count, `trappedPiece.safeSquaresOf`. */
