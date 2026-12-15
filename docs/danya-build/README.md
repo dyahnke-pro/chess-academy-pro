@@ -740,6 +740,13 @@ The goal is a coach that teaches like him, not a copy of every sentence he says.
 
 **The WHY is the most important part (David 2026-12-15 09:13: "Is the explanation of why it needs care said?" → "That is the most important part.").** An idea is closed only when the sentence spoken on its board carries the why — the reason or the consequence — not just the fact. Every fire row stores the FULL sentence as the Review walk spoke it (`said`), and the coordinator reads that, never the matching fragment.
 
+## 🔴 THE MIRROR, AND THE WHY IS AN ABSOLUTE MUST (David 2026-12-15 09:16: "If we're not getting the why then this entire build is pointless! That's an absolute must! Our coach needs to speak his entire reasoning! The 37 sample games should almost be a complete mirror of his speed run game. Move for move, word for word (or idea for idea) because we are making our own words. We cannot skip the why!")
+
+- **The target on the 37 training games is a near-complete mirror of his speedrun:** move for move, idea for idea, in our own words (never his sentences), with his ENTIRE reasoning on each move.
+- **A fact without its why is not said.** No idea is closed, in any ledger status, unless the sentence spoken on its board carries the reason or the consequence he gives. "X is a mistake" without what it allows is open. This overrides every earlier "said" label: closed rows are re-read for the why (why-audit), theory videos first.
+- **The tail rule does not excuse a missing why.** Builders may stop building NEW idea kinds at the tail, but a said fact missing its why is a defect fixed at its computer whatever the group size.
+- **The measure is the mirror sheet:** per game, per move — his ideas (our-words gist) beside what the coach says on that move, each marked whole / fact-without-why / missing. That sheet, not a count, is what "done" is read from.
+
 ## The human lines: kept as a pool, 1–2 a game (David 2026-12-15 07:54: "I like those statements because they make coach sound human, but when he says them doesn't need to match exactly. Same with the other statements we are skipping for now. Maybe 1-2 statements per game ish.")
 
 His off-board statements — mindset advice to the student ("trust yourself", "don't play scared"), remarks about people, opponent tendencies, the other set-asides — are NOT built as board ideas and NOT counted toward the bar, but they are not thrown away. The labeller tags each as a **human line** with its kind and the kind of moment it fits (after a mistake, when ahead, under attack, a long think…). Later one small computer says about 1–2 a game, in our own words, rotated, at a moment of the fitting kind — never matched to his exact timing, never a claim about the board, never on top of a teaching line.
