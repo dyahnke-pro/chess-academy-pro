@@ -1949,6 +1949,298 @@
    "ply": 53,
    "verdict": "missing",
    "note": "principle: indirect defence"
+  },
+  "138": {
+   "ply": 55,
+   "verdict": "whole",
+   "coach": {
+    "ply": 55,
+    "computer": "planIdeas",
+    "text": "Qe4 brings more force toward their king, then Qg6+ hits their rook on h5 … : a fair plan. The engine prefers Re8+ …"
+   }
+  },
+  "140": {
+   "ply": 56,
+   "verdict": "missing",
+   "note": "after …g4 there is no forced mate, but now you are the one attacking"
+  },
+  "141": {
+   "ply": 57,
+   "verdict": "whole",
+   "coach": {
+    "ply": 57,
+    "computer": "planIdeas",
+    "text": "A good plan for you: after …Kf8, Qe6 brings more force toward their king, then Rxh6 takes their pawn on h6, hits their queen on h4 and puts a rook on the open h-file."
+   }
+  },
+  "339": {
+   "ply": 58,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 58,
+    "computer": "moveAspects",
+    "text": "They go Kf8, which threatens gxh3 — wins a knight."
+   },
+   "note": "WORDING BUG: the pawn on g4 makes that threat, not …Kf8. His point (you must act because the knight hangs) is half there."
+  },
+  "340": {
+   "ply": 58,
+   "verdict": "whole",
+   "coach": {
+    "ply": 58,
+    "computer": "lineTactics",
+    "text": "Your knight on h3 is pinned to your rook on h1 by the queen on h4: it cannot move without losing the rook, and the pawn on g4 hits it."
+   }
+  },
+  "341": {
+   "ply": 58,
+   "verdict": "missing",
+   "note": "the cost of Kf1 earlier: the rook on h1 lost its guard"
+  },
+  "142": {
+   "ply": 59,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…gxh3 is a real mistake: the engine prefers …Re5. The answer is Qc8+, and …gxh3 loses by force."
+   }
+  },
+  "143": {
+   "ply": 59,
+   "verdict": "whole",
+   "coach": {
+    "ply": 59,
+    "computer": "situationLesson",
+    "text": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …"
+   }
+  },
+  "144": {
+   "ply": 59,
+   "verdict": "whole",
+   "coach": {
+    "ply": 59,
+    "computer": "situationLesson",
+    "text": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …"
+   }
+  },
+  "338": {
+   "ply": 59,
+   "verdict": "whole",
+   "coach": {
+    "ply": 59,
+    "computer": "situationLesson",
+    "text": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …"
+   }
+  },
+  "337": {
+   "ply": 59,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 59,
+    "computer": "situationLesson",
+    "text": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …"
+   },
+   "note": "'the only winning move' not said"
+  },
+  "342": {
+   "ply": 60,
+   "verdict": "whole",
+   "coach": {
+    "ply": 60,
+    "computer": "tryLines",
+    "text": "If Qc8+ …Re8 Qxg4 …Qxg4 Rxg4, you win their pawn on g4. Even so, the engine prefers Rxh6."
+   }
+  },
+  "344": {
+   "ply": 60,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If Rxg4 …Rxe6 Rxh4 …Re4 Rxh6, you come out 2 pawns' worth up."
+   }
+  },
+  "345": {
+   "ply": 60,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If Rxg4 …Rxe6 Rxh4 …Re4 Rxh6, you come out 2 pawns' worth up."
+   }
+  },
+  "147": {
+   "ply": 61,
+   "verdict": "whole",
+   "coach": {
+    "ply": 61,
+    "computer": "tryLines",
+    "text": "If Qc8+ …Re8 Qxg4 …Qxg4 Rxg4, you win their pawn on g4. Even so, the engine prefers Rxh6."
+   }
+  },
+  "149": {
+   "ply": 61,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 61,
+    "computer": "habitMoments",
+    "text": "the straightforward Qc8+ comes with check, yet it gives up about a pawn next to Rxh6. Don't play a move only because it comes with tempo."
+   },
+   "note": "he says the order does not matter; it costs about a pawn"
+  },
+  "343": {
+   "ply": 61,
+   "verdict": "whole",
+   "coach": {
+    "ply": 61,
+    "computer": "habitMoments",
+    "text": "the straightforward Qc8+ comes with check, yet it gives up about a pawn next to Rxh6. Don't play a move only because it comes with tempo."
+   }
+  },
+  "346": {
+   "ply": 61,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 61,
+    "computer": "habitMoments",
+    "text": "the straightforward Qc8+ comes with check, yet it gives up about a pawn next to Rxh6. Don't play a move only because it comes with tempo."
+   },
+   "note": "which square the rook ends on (g4 against h4) is not compared"
+  },
+  "148": {
+   "ply": 63,
+   "verdict": "whole",
+   "coach": {
+    "ply": 44,
+    "computer": "situationLesson",
+    "text": "You are a piece (for a pawn) up: convert by trading pieces or by attack. …"
+   },
+   "note": "said at move 22, not repeated here"
+  },
+  "150": {
+   "ply": 63,
+   "verdict": "missing",
+   "note": "after Qxg4 the threat is the rook check on g8"
+  },
+  "151": {
+   "ply": 63,
+   "verdict": "missing",
+   "note": "same as #150"
+  },
+  "152": {
+   "ply": 64,
+   "verdict": "whole",
+   "coach": {
+    "ply": 61,
+    "computer": "threatPurpose",
+    "text": "Your Qc8+ looks aimed at their pawn on c7, but its real point is trading queens into an ending you win."
+   }
+  },
+  "347": {
+   "ply": 65,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 65,
+    "computer": "harmlessWeakPawns",
+    "text": "Your queenside pawns on a2, c2 and c4 are crippled …"
+   },
+   "note": "'still winning even though those pawns fall' not said"
+  },
+  "158": {
+   "ply": 67,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 67,
+    "computer": "tryLines",
+    "text": "After Kg2 …Rxc4: With the queens off, the plan is activity …"
+   },
+   "note": "said for them; your plan (king in, then rook and knight) not"
+  },
+  "348": {
+   "ply": 67,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 67,
+    "computer": "tryLines",
+    "text": "(same)"
+   },
+   "note": "same as #158"
+  },
+  "349": {
+   "ply": 67,
+   "verdict": "missing",
+   "note": "Kg2 guards the rook on h1"
+  },
+  "350": {
+   "ply": 71,
+   "verdict": "whole",
+   "coach": {
+    "ply": 71,
+    "computer": "kingSiege",
+    "text": "The attacks are not equal: three of your pieces are at their king or one move away (the rook on e1, the rook on g4 and the knight on f4), against two of theirs at yours."
+   }
+  },
+  "351": {
+   "ply": 71,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 71,
+    "computer": "kingSiege",
+    "text": "(same)"
+   },
+   "note": "'they can take pawns but lose more to the attack' not said"
+  },
+  "162": {
+   "ply": 72,
+   "verdict": "missing",
+   "note": "the two rooks mate by the ladder"
+  },
+  "352": {
+   "ply": 73,
+   "verdict": "whole",
+   "coach": {
+    "ply": 73,
+    "computer": "whyNotMove",
+    "text": "…Ke7 runs into Ng5+: a discovered check from your rook on e1. The engine prefers …Ke8."
+   }
+  },
+  "354": {
+   "ply": 73,
+   "verdict": "whole",
+   "coach": {
+    "ply": 73,
+    "computer": "tryLines",
+    "text": "After …Ke8 Nxc5+ …Kf8 Ne6+ …Ke8 Ng5+ …Re7 Ne4 …"
+   }
+  },
+  "355": {
+   "ply": 73,
+   "verdict": "missing",
+   "note": "principle: a discovered check can be blocked by the very piece under attack"
+  },
+  "353": {
+   "ply": 74,
+   "verdict": "whole",
+   "coach": {
+    "ply": 74,
+    "computer": "lineTactics",
+    "text": "…Ke7 walks into Ng5+, which uncovers your rook on e1 onto their king on e7."
+   }
+  },
+  "356": {
+   "ply": 74,
+   "verdict": "missing",
+   "note": "habit: keep the blocking square free (the king has just taken it)"
+  },
+  "163": {
+   "ply": 77,
+   "verdict": "whole",
+   "coach": {
+    "ply": 77,
+    "computer": "moveAspects",
+    "text": "You went for Nxf7, which wins a rook for a knight."
+   }
   }
  }
 }
