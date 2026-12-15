@@ -3064,7 +3064,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
   const opp = (s: string): string => dotted(s, p.side === 'w' ? 'b' : 'w');
   const ownN = (s: string | null): string | null => (s === null ? null : own(s));
   switch (p.kind) {
-    case 'chain-lever': return { ...p, levers: p.levers.map((l) => ({ ...l, move: own(l.move), prep: ownN(l.prep) })), order: p.order ? { ...p.order, first: own(p.order.first), later: own(p.order.later) } : null };
+    case 'chain-lever': return { ...p, ...(p.dead ? { dead: p.dead.map((x) => ({ ...x, move: own(x.move), taken: opp(x.taken) })) } : {}), levers: p.levers.map((l) => ({ ...l, move: own(l.move), prep: ownN(l.prep) })), order: p.order ? { ...p.order, first: own(p.order.first), later: own(p.order.later) } : null };
     case 'pawn-guard': return { ...p, move: own(p.move) };
     case 'pawn-target': return { ...p, hitters: p.hitters.map((h) => ({ ...h, move: own(h.move) })) };
     case 'capture-target': return { ...p, capture: own(p.capture), recapture: opp(p.recapture) };
@@ -3123,7 +3123,10 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
         return `${openSentence(prep)}hits ${their} pawn on ${l.hits}.`;
       });
       const why = p.order ? `${p.order.first} comes first: after ${p.order.later}, ${their} pawn on ${p.order.link} steps on to ${p.order.step} and ${p.order.later} hits nothing.` : null;
-      return [lead, ...steps, ...(why ? [why] : [])].join(' ');
+      // A lever that only loses its pawn is said as what it is.
+      const dead = (p.dead ?? []).map((x) => `${x.move} is no break ${p.levers.length ? 'yet' : 'here'}: ${x.taken} just takes the pawn, and nothing of ${mine ? 'yours' : 'theirs'} can take back.`);
+      if (p.levers.length === 0) return dead.join(' ');
+      return [lead, ...steps, ...(why ? [why] : []), ...dead].join(' ');
     }
     case 'pawn-guard':
       return `${Your} pawn on ${p.pawn} has no pawn guarding it, and ${their} pieces hit it ${p.attackers === 1 ? 'once' : p.attackers === 2 ? 'twice' : `${NUM[p.attackers] ?? p.attackers} times`}. A pawn is the steadiest guard: ${p.blocker ? `once ${your} ${PIECE[p.blocker.piece]} on ${p.blocker.square} moves, ` : ''}${p.move} gives it one.`;

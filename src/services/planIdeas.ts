@@ -54,7 +54,7 @@ const dirOf = (c: Color): number => (c === 'w' ? 1 : -1);
 const isDark = (s: string): boolean => (fileOf(s) + rankOf(s)) % 2 === 1; // a1 (0 + 1) is dark
 
 export type PlanIdea =
-  | { kind: 'chain-lever'; side: Color; levers: Array<{ move: string; hits: string; prep: string | null }>; order: { first: string; later: string; link: string; step: string } | null }
+  | { kind: 'chain-lever'; side: Color; levers: Array<{ move: string; hits: string; prep: string | null }>; order: { first: string; later: string; link: string; step: string } | null; /** a lever that only loses its pawn: the link takes it and nothing can take back */ dead?: Array<{ move: string; hits: string; taken: string }> }
   | { kind: 'pawn-guard'; side: Color; pawn: string; move: string; attackers: number; blocker: { piece: string; square: string } | null }
   | { kind: 'pawn-target'; side: Color; pawn: string; hitters: Array<{ move: string; piece: string }> }
   | { kind: 'capture-target'; side: Color; capture: string; recapture: string; pawn: string }
@@ -206,6 +206,7 @@ function chainLever(c: Chess, fen: string, side: Color): PlanIdea | null {
   if (links.length < 2) return null;
   const moves = movesOf(fen, side).filter((m) => m.piece === 'p' && !m.captured && !m.promotion);
   const out: Array<{ move: string; hits: string; prep: string | null; depth: number }> = [];
+  const dead: Array<{ move: string; hits: string; taken: string }> = [];
   for (const link of links) {
     // A link one of your pawns already hits is tension, not a plan.
     if (pawnAttackers(c, link, side) > 0) continue;
@@ -221,14 +222,24 @@ function chainLever(c: Chess, fen: string, side: Color): PlanIdea | null {
       if (foe > mine) {
         // A pawn move first that guards the lever square.
         const p = moves.find((pm) => pm.from !== m.from && pawnHits(pm.to, side).includes(m.to));
-        if (!p) continue;
+        if (!p) {
+          // THE LEVER THAT ONLY LOSES A PAWN (mirror -FRuDd_oXz4 #58): no
+          // pawn can back it, the link takes it, and nothing takes back.
+          if (mine === 0) {
+            try {
+              const cap = after.move({ from: link, to: m.to });
+              if (cap && after.attackers(m.to as Square, side).length === 0) dead.push({ move: m.san, hits: link, taken: cap.san });
+            } catch { /* the link cannot take: not this case */ }
+          }
+          continue;
+        }
         prep = p.san;
       }
       out.push({ move: m.san, hits: link, prep, depth: Math.abs(rankOf(link) - (them === 'b' ? 8 : 1)) });
       break;
     }
   }
-  if (out.length === 0) return null;
+  if (out.length === 0) return dead.length ? { kind: 'chain-lever', side, levers: [], order: null, dead } : null;
   // The front link (deepest into your half) first.
   out.sort((a, b) => b.depth - a.depth);
   const seen = new Set<string>();
@@ -244,7 +255,7 @@ function chainLever(c: Chess, fen: string, side: Color): PlanIdea | null {
     order = { first: levers[0].move, later: l.move, link: l.hits, step };
     break;
   }
-  return { kind: 'chain-lever', side, levers, order };
+  return { kind: 'chain-lever', side, levers, order, ...(dead.length ? { dead } : {}) };
 }
 
 /** THE CHAIN LEVERS `planIdeas` says for `side` on `fen` (the one owner of
@@ -2293,7 +2304,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     return m ? [m[1]] : [];
   };
   switch (p.kind) {
-    case 'chain-lever': return p.levers.flatMap((l) => [...sqOf(l.move), l.hits]);
+    case 'chain-lever': return [...p.levers.flatMap((l) => [...sqOf(l.move), l.hits]), ...(p.dead ?? []).flatMap((x) => [...sqOf(x.move), x.hits])];
     case 'pawn-guard': return [p.pawn, ...sqOf(p.move)];
     case 'pawn-target': return [p.pawn, ...p.hitters.flatMap((h) => sqOf(h.move))];
     case 'capture-target': return [p.pawn];
