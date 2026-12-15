@@ -253,8 +253,39 @@ function lineThrough(a: Square, c: Square, through: Square): boolean {
 /** What the striker nets over the window after move `i` (its balance after,
  *  less its balance before the move). */
 function gainAfter(w: Walked, i: number, seat: Color): number {
-  const end = Math.min(w.boards.length - 1, i + 1 + GAIN_WINDOW);
+  const end = settledEnd(w, i, Math.min(w.boards.length - 1, i + 1 + GAIN_WINDOW));
   return balance(w.boards[end], seat) - balance(w.boards[i], seat);
+}
+
+/** THE COUNT IS NEVER CUT INSIDE AN EXCHANGE (mirror -FRuDd_oXz4 #173). A fixed
+ *  window can end between a capture and the take-back the same line plays a
+ *  move or two later (Qg4 …d5 Qxg7 …Rf8 Bd3 …Nxc3 | a3 …Be7 bxc3): the count
+ *  then showed a knight lost that the line wins straight back, and a true fork
+ *  went unsaid when the engine's line put one quiet move in between. So where
+ *  a unit that captured inside the window still stands on its capture square
+ *  at the window's end and the walked line takes it there, the count runs on
+ *  to that take-back — for either side, so a gain is not overstated either. */
+function settledEnd(w: Walked, i: number, end: number): number {
+  let e = end;
+  for (let guard = 0; guard < 4; guard += 1) {
+    let next = e;
+    for (let j = i; j < e && j < w.moves.length; j += 1) {
+      const m = w.moves[j];
+      if (!m.captured) continue;
+      const still = w.boards[e].get(m.to);
+      if (!still || still.color !== m.color) continue;
+      // Not moved since: no later move inside the window left that square.
+      if (w.moves.slice(j + 1, e).some((x) => x.from === m.to || x.to === m.to)) continue;
+      for (let k = e; k < w.moves.length; k += 1) {
+        const x = w.moves[k];
+        if (x.from === m.to) break;
+        if (x.captured && x.to === m.to && x.color !== m.color) { next = Math.max(next, k + 1); break; }
+      }
+    }
+    if (next === e) break;
+    e = next;
+  }
+  return e;
 }
 
 /** The best piece the striker takes from move i on, inside the window. */
