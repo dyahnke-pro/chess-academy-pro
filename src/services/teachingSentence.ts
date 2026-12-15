@@ -4580,6 +4580,10 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       if (m.band === 'complex') return `${andList(m.moves)} all score about the same, but ${countWord(m.captures ?? 0)} captures are on the board for the two sides: a complicated position, worth a long think before you commit.`;
       return `This board deserves your time: only ${m.moves[0]} keeps the score, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
     case 'clock': return renderClockRead(m.read);
+    case 'hurry-shield': {
+      const nm = (u: { piece: string }): string => PIECE_NAMES[u.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+      return `With ${m.leftSec} seconds left, the quick move here is the wrong one: your ${nm(m.shield)} on ${m.shield.square} is hit by their ${nm(m.by)} on ${m.by.square}, but it is guarded, and it shields your ${nm(m.behind)} on ${m.behind.square}. Move the ${nm(m.shield)} and their ${nm(m.by)} takes the ${nm(m.behind)}.`;
+    }
     case 'won-not-simple': {
       const who = m.mine ? 'you' : 'they';
       return `The engine calls this won for ${m.mine ? 'you' : 'them'}, but only ${m.only} keeps it there: after ${m.next} ${who} would be ${habitCpWords(m.bestCp - m.nextCp)} worse off and no longer clearly winning. Practically it is far from simple.`;
