@@ -6748,6 +6748,10 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
       const via = orList([...l.via]);
       const hits = andList(l.hits.map((p) => `${poss(foe)} ${piece(p)}`));
       const cover = l.covered.length ? ` For now ${andList(l.covered.map((p) => `the ${piece(p)}`))} ${l.covered.length === 1 ? 'covers' : 'cover'} ${l.to}, so it is not there yet.` : '';
+      if (l.weakPawn) {
+        const one = l.hits.length === 1;
+        return `${Poss(l.owner)} knight on ${l.knight} has a road to ${l.to} through ${via}: no pawn can hit it there, and from ${l.to} it presses on ${poss(foe)} ${one ? 'pawn' : 'pawns'} on ${andList(l.hits.map((p) => p.square))}, which no pawn guards.${cover}`;
+      }
       return rotateStem([
         `${l.to} is a strong square for ${poss(l.owner)} knight on ${l.knight}, though not immediately: via ${via} it gets there in two moves, and from ${l.to} it hits ${hits}, by the king on ${l.king}.${cover}`,
         `${Poss(l.owner)} knight on ${l.knight} has a road to ${l.to} through ${via}: no pawn can hit it there, and it would hit ${hits}, near the king on ${l.king}.${cover}`,
