@@ -19,7 +19,11 @@ const want = new Set(sans.split(',').map((s) => { const c = new Chess(fen); cons
 const all = linesOf(fan.filter((x) => x.uci.length).map((x) => ({ uci: x.uci[0], cp: x.cp, mate: x.mate, pv: x.uci })));
 const white = new Chess(fen).turn() === 'w';
 const ranked = [...all].sort((a, b) => (white ? 1 : -1) * ((b.evaluation ?? 0) - (a.evaluation ?? 0)));
-const reads = [...ranked.slice(0, 3), ...ranked.slice(3).filter((l) => want.has(l.moves[0]))].map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null }));
+// THE APP'S WEIGHING READ HOLDS EVERY LEGAL MOVE, and a claim about "every other
+// move" (`forced-give`, `takes-all-lose`) is said only with all of them. So the
+// probe hands the whole read; PROBE_TOP3=1 keeps the old quick cut (top three
+// plus the try), under which those claims can never be recorded.
+const reads = (process.env.PROBE_TOP3 === '1' ? [...ranked.slice(0, 3), ...ranked.slice(3).filter((l) => want.has(l.moves[0]))] : ranked).map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null }));
 for (const l of reads) console.log('  read', l.moves.slice(0, 8).join(' '), l.evaluation);
 const rx = rxs ? new RegExp(rxs, 'i') : null;
 for (const t of tryLines({ fen, reads, rating: DEFAULT_STUDENT_RATING, played: null })) {
