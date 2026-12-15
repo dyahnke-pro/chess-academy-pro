@@ -108,9 +108,22 @@ function clockOf(fen: string, san: string, video?: string | null): GameClock | n
   return CLOCKS.get(`${key(fen)}|${san}`) ?? null;
 }
 
+const TRY_KEY: Record<string, string[]> | null = process.env.DANYA_TRY_KEY && existsSync(process.env.DANYA_TRY_KEY) ? JSON.parse(readFileSync(process.env.DANYA_TRY_KEY, 'utf8')) as Record<string, string[]> : null;
 function candidates(fen: string, san: string | null): IntentReads['weigh'] {
   // DANYA_NO_TRIES=1: the walk without the all-move try reads (the cheap walk; a ply with them takes minutes).
   if (process.env.DANYA_NO_TRIES) return undefined;
+  // DANYA_TRY_KEY=<json {boardKey: [uci, …]}>: THE KEY PICKS THE TRIES on a mirrored video — the
+  // engine's top three plus the moves he looks at on that board, and nothing else (the full
+  // all-move weighing takes minutes a ply; which lines to explore is fitted later from the keys).
+  if (TRY_KEY) {
+    const t0 = TRIES!.get(key(fen));
+    if (!t0) return undefined;
+    const white = fen.split(' ')[1] === 'w';
+    const ranked = [...linesOf(t0.fan)].sort((a, b) => (white ? 1 : -1) * ((b.evaluation ?? 0) - (a.evaluation ?? 0)));
+    const want = new Set(TRY_KEY[key(fen)] ?? []);
+    const picked = [...ranked.slice(0, 3), ...ranked.slice(3).filter((l) => want.has(l.moves[0]))];
+    return picked.length >= 2 ? picked.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null })) : undefined;
+  }
   const t = TRIES!.get(key(fen));
   if (!t) return undefined;
   const wide = linesOf(t.wide).map((l) => ({ uci: l.moves[0], evaluation: l.evaluation, mate: l.mate }));

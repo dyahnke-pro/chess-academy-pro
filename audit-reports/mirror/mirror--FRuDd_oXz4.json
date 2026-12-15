@@ -53,12 +53,13 @@
   },
   "177": {
    "ply": null,
-   "verdict": "whole",
+   "verdict": "corrected",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "…Ne4+ is a real mistake: the engine prefers …Nb5+. The answer is axb4, and the engine rates …Ne4+ far worse."
-   }
+   },
+   "note": "he answers the knight check with c3; the engine's answer is axb4, taking the bishop"
   },
   "2": {
    "ply": 2,
@@ -335,12 +336,13 @@
   },
   "203": {
    "ply": 16,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": 17,
     "computer": "tryLines",
     "text": "After h3 …O-O: In the best line, …Nf4 swings their knight to the kingside, toward your king."
-   }
+   },
+   "note": "strict pass: only the …Nf4 jump is said, not that their pieces stand well"
   },
   "204": {
    "ply": 16,
@@ -497,22 +499,23 @@
   },
   "40": {
    "ply": 23,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": 23,
     "computer": "moveOrder",
     "text": "Kh2 first — g3 straight away would have run into …Bxh3, and the pawn on h3 would simply have dropped."
    },
-   "note": "with ply 25 pieceCage: g3 takes f4 from the knight"
+   "note": "with ply 25 pieceCage: g3 takes f4 from the knight strict pass: the reply g3 is explained; 'the knight is heading for f4' is not"
   },
   "39": {
    "ply": 24,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": 23,
     "computer": "moveOrder",
     "text": "Kh2 comes first because it makes Ng1 possible: before it, Ng1 could not be played."
-   }
+   },
+   "note": "strict pass: only 'it makes Ng1 possible' is said; that it also answers …Nh5 and starts the g3/f4 plan is not in one place"
   },
   "50": {
    "ply": 23,
@@ -763,13 +766,13 @@
   },
   "67": {
    "ply": null,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "Nd2 is playable, a little below Ng1, and they stay a little better."
    },
-   "note": "plus the line Nd2 …Qd7 g4"
+   "note": "plus the line Nd2 …Qd7 g4 strict pass: the verdict does not name …Qd7, the move it walks into"
   },
   "68": {
    "ply": null,
@@ -801,12 +804,13 @@
   },
   "364": {
    "ply": 27,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": 26,
     "computer": "tryLines",
     "text": "… your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5."
-   }
+   },
+   "note": "strict pass: the plan is said; that it did not work is not"
   },
   "71": {
    "ply": 28,
@@ -1437,21 +1441,18 @@
   },
   "285": {
    "ply": 39,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "After …Bg4, your queen on f3 is almost trapped, with only f4 left to go to."
-   }
+   },
+   "note": "strict pass: the queen's lack of squares is said; that the knight on h3 falls is not"
   },
   "286": {
-   "ply": null,
-   "verdict": "whole",
-   "coach": {
-    "ply": null,
-    "computer": "temptingOnBoard(line board)",
-    "text": "Rfe1 is the obvious try, but …Re5 is the answer. The better move puts your rook on the open b-file. Rfe1 achieves nothing, and gives back part of your edge."
-   }
+   "ply": 39,
+   "verdict": "missing",
+   "note": "COACH FALSE HERE: it says 'the better move puts your rook on the open b-file'. At depth 22 Rfb1 loses (about -1.2) and Rfc1 holds (level) — he is right. The bench reads are depth 12; sharp lines need a deeper read before a verdict is spoken."
   },
   "288": {
    "ply": null,
@@ -1866,8 +1867,8 @@
    "verdict": "whole",
    "coach": {
     "ply": 49,
-    "computer": "principleLine",
-    "text": "Your Rae1 takes the open e-file, where the rook belongs."
+    "computer": "planIdeas",
+    "text": "You are better, but there is no tactic to cash in yet: three quiet moves are about as good, Rhg1 first. Keep piling on the pressure; the tactic grows out of it."
    }
   },
   "127": {
@@ -2310,12 +2311,13 @@
   },
   "178": {
    "ply": null,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "a3 hits their bishop on b4."
-   }
+   },
+   "note": "'it hits the piece at the back of the discovery' — the reason — not said"
   },
   "180": {
    "ply": null,
@@ -2329,12 +2331,13 @@
   },
   "181": {
    "ply": null,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "b4 is a real mistake: the engine prefers Nb3. The answer is …Bb6, and the engine rates b4 far worse."
-   }
+   },
+   "note": "why b4 is wrong (the b-pawn must stay on b2 to take the knight) not said"
   },
   "182": {
    "ply": null,
@@ -2347,12 +2350,13 @@
   },
   "183": {
    "ply": null,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "…Bc7 bxc3 wins their knight on c3 for you. The engine still rates …Bc7 fine: they get enough for it."
-   }
+   },
+   "note": "strict pass: the knight is won; 'then you take on f8 with check and win the exchange' not said"
   },
   "179": {
    "ply": null,
@@ -2409,12 +2413,13 @@
   },
   "190": {
    "ply": null,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "a3 hits their bishop on b4."
-   }
+   },
+   "note": "strict pass: only a3's hit is said, not the rest of his line (take on c6, queen check, queens off)"
   },
   "191": {
    "ply": null,
@@ -2524,12 +2529,13 @@
   },
   "216": {
    "ply": null,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "…Rxf3 is the engine's own choice here, and they stay a little better."
-   }
+   },
+   "note": "strict pass: the verdict is said; why the exchange must be given (nothing else saves material) is not"
   },
   "217": {
    "ply": null,

@@ -1,6 +1,6 @@
 # Mirror sheet — -FRuDd_oXz4
 
-302 board ideas: 154 whole, 9 corrected (his claim not borne out; the true thing is said), 67 part, 67 missing, 4 need a true sentence, 1 unplaced. 71 set aside (history, people, clock).
+302 board ideas: 141 whole, 10 corrected (his claim not borne out; the true thing is said), 78 part, 68 missing, 4 need a true sentence, 1 unplaced. 71 set aside (history, people, clock).
 
 ## Move 1. e4
 
@@ -12,10 +12,12 @@
 - note: 'the discovered check does no harm' not said
 
 **#177** [21:29] _(in the line c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Bb4 e5 Ne4 Qg4 Nxc3 Qxg7 Rf8 a3)_ — If the knight moves back with the discovered check, White just plays c3, blocking the check and attacking the bishop.
-- **WHOLE**: “…Ne4+ is a real mistake: the engine prefers …Nb5+. The answer is axb4, and the engine rates …Ne4+ far worse.”
+- **CORRECTED**: “…Ne4+ is a real mistake: the engine prefers …Nb5+. The answer is axb4, and the engine rates …Ne4+ far worse.”
+- note: he answers the knight check with c3; the engine's answer is axb4, taking the bishop
 
 **#178** [22:00] _(in the line c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Bb4 e5 Ne4 Qg4 Nxc3 Qxg7 Rf8)_ — In the pin variation the one move you have to know is a3, which hits the back end of the discovery: the bishop behind the knight.
-- **WHOLE**: “a3 hits their bishop on b4.”
+- **PART**: “a3 hits their bishop on b4.”
+- note: 'it hits the piece at the back of the discovery' — the reason — not said
 
 **#179** [22:00] — To disarm a discovered-check setup, the instinct is to gang up on the piece that moves; often the way is to attack the piece at the back that would give the check. Then wherever the front piece goes (and here the knight cannot give a check of its own) you take the back piece.
 - **MISSING**
@@ -26,13 +28,15 @@
 - note: Bh6 against the loose rook on f8 not said
 
 **#181** [22:32] _(in the line c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Bb4 e5 Ne4 Qg4 Nxc3 Qxg7 Rf8 a3 Ba5 Bh6 Qe7)_ — The right move is not b4, because that gives up the pawn's attack on the knight: the pawn must stay on b2 so that it can take the knight.
-- **WHOLE**: “b4 is a real mistake: the engine prefers Nb3. The answer is …Bb6, and the engine rates b4 far worse.”
+- **PART**: “b4 is a real mistake: the engine prefers Nb3. The answer is …Bb6, and the engine rates b4 far worse.”
+- note: why b4 is wrong (the b-pawn must stay on b2 to take the knight) not said
 
 **#182** [22:32] _(in the line c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Bb4 e5 Ne4 Qg4 Nxc3 Qxg7 Rf8 a3 Ba5 Bh6 Qe7)_ — The move is Nb3, the same theme again: it hits the bishop, the piece behind the knight.
 - **WHOLE**: “If Nb3 …Bc7 bxc3, you win their knight on c3.”
 
 **#183** [23:03] _(in the line c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Bb4 e5 Ne4 Qg4 Nxc3 Qxg7 Rf8 a3 Ba5 Bh6 Qe7 Nb3)_ — If the bishop moves, White takes the knight with the b-pawn and then at leisure captures on f8 with check, winning the exchange.
-- **WHOLE**: “…Bc7 bxc3 wins their knight on c3 for you. The engine still rates …Bc7 fine: they get enough for it.”
+- **PART**: “…Bc7 bxc3 wins their knight on c3 for you. The engine still rates …Bc7 fine: they get enough for it.”
+- note: strict pass: the knight is won; 'then you take on f8 with check and win the exchange' not said
 
 ## Move 2. Nf3
 
@@ -88,7 +92,8 @@
 - **WHOLE**: “Qg4 would hit their units on d7 and g7 at once.”
 
 **#190** [24:06] _(in the line Nxe5 Nxe4 Qg4 Nxc3 Qxg7 Rf8)_ — White plays it exactly like the pin variation: a3, the bishop retreats to a5, and the best line is to take on c6; after the recapture the same concept again, the queen retreats with check, hitting the bishop and forcing queens off, and the line ends with the simple, very strong Bd2.
-- **WHOLE**: “a3 hits their bishop on b4.”
+- **PART**: “a3 hits their bishop on b4.”
+- note: strict pass: only a3's hit is said, not the rest of his line (take on c6, queen check, queens off)
 
 **#191** [24:06] _(in the line Nxe5 Nxe4 Qg4 Nxc3 Qxg7 Rf8 a3 Ba5 Nxc6 dxc6 Qe5+ Qe7 Qxe7+ Kxe7)_ — Bd2 at the end is simple and very powerful: White wins the knight back.
 - **PART**: “Bd2 is the engine's own choice here, and you stay a little better.”
@@ -215,7 +220,8 @@
 - note: bishop pair said; more space and the doubled c-pawns not said together as the balance
 
 **#203** [26:12] — Black's pieces are very well placed: the knights are nicely gathered on the kingside, the bishop has good prospects, and there is the …Nh5, …Nf4 idea.
-- **WHOLE**: “After h3 …O-O: In the best line, …Nf4 swings their knight to the kingside, toward your king.”
+- **PART**: “After h3 …O-O: In the best line, …Nf4 swings their knight to the kingside, toward your king.”
+- note: strict pass: only the …Nf4 jump is said, not that their pieces stand well
 
 ## Move 9. h3
 
@@ -275,11 +281,12 @@
 ## Move 12. Kh2
 
 **#40** [4:13] — The prophylactic point: …Nh5 is a nasty idea here because the knight is heading for f4, and Kh2 prepares the reply to it.
-- **WHOLE**: “Kh2 first — g3 straight away would have run into …Bxh3, and the pawn on h3 would simply have dropped.”
-- note: with ply 25 pieceCage: g3 takes f4 from the knight
+- **PART**: “Kh2 first — g3 straight away would have run into …Bxh3, and the pawn on h3 would simply have dropped.”
+- note: with ply 25 pieceCage: g3 takes f4 from the knight strict pass: the reply g3 is explained; 'the knight is heading for f4' is not
 
 **#39** [4:13] — Kh2 starts the plan and is both prophylactic and aggressive: it prepares an answer to …Nh5, and it prepares his own kingside play (g3 and later f4).
-- **WHOLE**: “Kh2 comes first because it makes Ng1 possible: before it, Ng1 could not be played.”
+- **PART**: “Kh2 comes first because it makes Ng1 possible: before it, Ng1 could not be played.”
+- note: strict pass: only 'it makes Ng1 possible' is said; that it also answers …Nh5 and starts the g3/f4 plan is not in one place
 
 **#50** [5:37] — Had Black not gone …Nh5, White would probably still have gone g3, knight away, and f4.
 - **WHOLE**: “Your plan builds to f4: it attacks their pawn on e5 in the centre. If they take, a file opens on the kingside for your rooks …”
@@ -398,7 +405,8 @@
 - **WHOLE**: “g4 is a clear step down from Nd2, and they stay a little better.”
 
 **#216** [28:49] _(in the line f5 exf5 Bxf5 Bxf5 Rxf5 g4)_ — Black has a very instructive answer: give up the exchange on f3. It should be obvious, since nothing else saves material (if the rook moves away, the knight is lost); the queen must recapture, and the second rook then arrives on f8 with gain of time.
-- **WHOLE**: “…Rxf3 is the engine's own choice here, and they stay a little better.”
+- **PART**: “…Rxf3 is the engine's own choice here, and they stay a little better.”
+- note: strict pass: the verdict is said; why the exchange must be given (nothing else saves material) is not
 
 **#217** [28:49] _(in the line f5 exf5 Bxf5 Bxf5 Rxf5 g4 Rxf3 Qxf3 Rf8)_ — Why Black has enough for the exchange: first, a monster square for the knight.
 - **MISSING**
@@ -473,8 +481,8 @@
 - **WHOLE**: “If …Nf6, it hits your pawn on d5 and your pawn on e4 but threatens nothing serious, so you have time for Ng1.”
 
 **#67** [8:06] — Care is needed: if the knight goes to d2, White walks into …Qd7.
-- **WHOLE**: “Nd2 is playable, a little below Ng1, and they stay a little better.”
-- note: plus the line Nd2 …Qd7 g4
+- **PART**: “Nd2 is playable, a little below Ng1, and they stay a little better.”
+- note: plus the line Nd2 …Qd7 g4 strict pass: the verdict does not name …Qd7, the move it walks into
 
 **#68** [8:35] _(in the line Nd2 Qd7)_ — Then White can, in fact must, play g4, but that severely weakens the f4 square, and White would never really get the f4 push in.
 - **WHOLE**: “g4 gives up the f4 square for good: no pawn of yours can cover it again, and their knight on g6 can get there. The engine still rates it best, a little ahead of Rh1.”
@@ -489,7 +497,8 @@
 - note: 'not ready for f4' rests on #72 — same as #72
 
 **#364** [42:57] — White retreated the knight to g1 and tried to get f4 in, but that did not work.
-- **WHOLE**: “… your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5.”
+- **PART**: “… your Ng1 frees your pawn on f2: f3 or f4 can come now, and a push hits their pawn on e5.”
+- note: strict pass: the plan is said; that it did not work is not
 
 ## Move 14… Nd7
 
@@ -777,10 +786,12 @@
 - **WHOLE**: “If Nh3 …Bg4 Nxf4 …Bxf3+, they win your queen on f3 and come out 5 pawns' worth up.”
 
 **#285** [34:35] _(in the line Re8 Nh3)_ — With the king on h2 the queen could drop back to g2; here it cannot, and White loses the knight on h3.
-- **WHOLE**: “After …Bg4, your queen on f3 is almost trapped, with only f4 left to go to.”
+- **PART**: “After …Bg4, your queen on f3 is almost trapped, with only f4 left to go to.”
+- note: strict pass: the queen's lack of squares is said; that the knight on h3 falls is not
 
 **#286** [34:35] _(in the line Re8)_ — Rfe1 is a mistake: White evacuates the king to f1 and Black's rook arrives on g5…
-- **WHOLE**: “Rfe1 is the obvious try, but …Re5 is the answer. The better move puts your rook on the open b-file. Rfe1 achieves nothing, and gives back part of your edge.”
+- **MISSING**
+- note: COACH FALSE HERE: it says 'the better move puts your rook on the open b-file'. At depth 22 Rfb1 loses (about -1.2) and Rfc1 holds (level) — he is right. The bench reads are depth 12; sharp lines need a deeper read before a verdict is spoken.
 
 **#288** [35:06] _(in the line Re8)_ — The correct move is the f-rook to c1.
 - **PART**: “After Rfc1 …Re5: their plan in the best line: …Rg5 brings more force toward your king, …Bg4 develops and hits your queen on f3, then …Re8 puts a rook on the half-open e-file and adds pressure on your pawn on e5.”
@@ -967,7 +978,7 @@
 ## Move 25. Rae1
 
 **#126** [16:17] — He plays the a-rook to e1: this is the first moment in the whole sequence when White has the luxury of a general improving move.
-- **WHOLE**: “Your Rae1 takes the open e-file, where the rook belongs.”
+- **WHOLE**: “You are better, but there is no tactic to cash in yet: three quiet moves are about as good, Rhg1 first. Keep piling on the pressure; the tactic grows out of it.”
 
 **#127** [16:34] — Why e1: simply to put a rook on an open file. No deep idea, just improving the position.
 - **WHOLE**: “(same)”
