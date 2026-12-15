@@ -1044,9 +1044,13 @@ function targetShift(prior: { fenBefore: string; san: string }, fen: string): Pl
   const was = weakSet(b, mover); const now = weakSet(a, mover);
   const fresh = [...now].filter((p) => !was.has(p) && p !== m.to);
   if (fresh.length === 0) return null;
-  const pawn = fresh[0];
+  // The pawn in front of the mover's own king first: of two pawns a push leaves
+  // unguardable (f4 with the king on h2: e4 and g3), the king's is the one that
+  // matters most (mirror -FRuDd_oXz4 #86).
   const king = kingOf(a, mover);
-  const shieldsKing = king && Math.abs(fileOf(king) - fileOf(pawn)) <= 1 && Math.abs(rankOf(king) - rankOf(pawn)) <= 2 ? king : null;
+  const shields = (p: string): boolean => !!king && Math.abs(fileOf(king) - fileOf(p)) <= 1 && Math.abs(rankOf(king) - rankOf(p)) <= 2;
+  const pawn = fresh.find(shields) ?? fresh[0];
+  const shieldsKing = king && shields(pawn) ? king : null;
   return { kind: 'target-shift', side: other(mover), move: m.san, pawn, was: [...was].filter((p) => now.has(p)), shieldsKing };
 }
 

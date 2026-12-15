@@ -1196,6 +1196,23 @@ function linePlans(w: LineWalk, read: WeighRead, root: ReadonlySet<string>): Arr
       out.push({ claim: { kind: 'plan', idea: p }, at });
     }
   }
+  // WHAT THE TRY ITSELF COSTS THE STRUCTURE (mirror -FRuDd_oXz4 #85/#86, his
+  // "f4 would weaken your own king"): a pawn try that leaves a pawn of the
+  // mover's with no pawn able to guard it (`target-shift`, read with the try
+  // as the move just played). Said only when that pawn still stands at the
+  // line's quiet end — a pawn traded off along the line is no target.
+  if (w.moves[0].piece === 'p' && w.moves.length >= 2) {
+    const rest = w.moves.slice(1).map(uciOf);
+    const end = w.boards[Math.min(w.boards.length - 1, Math.max(qi, 1) + 1)];
+    for (const p of planIdeas({ fen: w.boards[1].fen(), prior: { fenBefore: w.boards[0].fen(), san: w.moves[0].san }, lines: [{ moves: rest, cp: read.mate === null ? read.evaluation : null, mate: read.mate }] })) {
+      if (p.kind !== 'target-shift') continue;
+      const still = end.get(p.pawn as Square);
+      const k = planKey(p);
+      if (!still || still.type !== 'p' || still.color !== w.moves[0].color || root.has(k) || seen.has(k)) continue;
+      seen.add(k);
+      out.push({ claim: { kind: 'plan', idea: p }, at: 0 });
+    }
+  }
   return out;
 }
 
