@@ -1,1 +1,2 @@
 2026-12-15 09:54 CT mapper started: sources read (373 ideas, 45 chunks, game record); building records next
+2026-12-15 10:12 CT records 0-177 written and replay-checked (0 failures); review part 178-372 in progress (boards rebuilt from his named moves, engine-checked)
