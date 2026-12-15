@@ -4278,6 +4278,22 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
           `${c.better} was the way to go on: ${mate}.`,
         ], stem);
     }
+    case 'settles-ahead': {
+      const up = c.lead >= 9 ? 'a queen' : c.lead >= 5 ? 'a rook' : c.lead >= 3 ? 'a piece' : c.lead === 1 ? 'a pawn' : `${c.lead} pawns`;
+      const who = c.side === student ? 'you are' : 'they are';
+      const tail = c.side !== t.mover ? ` ${t.name} wins nothing back.` : '';
+      return `After ${line}, every capture has been answered, and ${who} still ${up} up, exactly as before.${tail}`;
+    }
+    case 'backs-hole': {
+      const mine = t.mover === student;
+      const guard = c.guard ? ` For now ${tryUnit(c.guard, student)} watches it.` : '';
+      const held = c.pawns.length > 1 ? `${mine ? 'your' : 'their'} pawns on ${andList(c.pawns)} hold it` : `${mine ? 'your' : 'their'} pawn on ${c.pawns[0]} holds it`;
+      return `${t.name} also backs ${c.hole} for ${mine ? 'your' : 'their'} knight on ${c.knight}: no pawn of ${mine ? 'theirs' : 'yours'} can ever cover that square, ${held}, and the knight is one jump away.${guard}`;
+    }
+    case 'shield-mate': {
+      const answer = c.answer ? ` The engine's answer is ${c.answer}${c.answerCaptures ? ', trading there instead' : ''}.` : '';
+      return `${lead}, ${tryUnit(c.shield, student)} cannot move: wherever it goes, ${c.mate.replace('#', '')} is mate.${answer}`;
+    }
     case 'trades-level': return rotateStem([
       `${t.name} leads to equal material: after ${line}, every capture has been answered and nobody is ahead.`,
       `If ${line}, the material is equal again: the trades leave nobody ahead.`,

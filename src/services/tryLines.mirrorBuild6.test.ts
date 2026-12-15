@@ -1,0 +1,58 @@
+// Mirror build 6 (-FRuDd_oXz4), builder E: ideas of his the engine does not bear out as stated, said correctly.
+// #52 …e4 after …f5 exf5: everything comes off and the pawn stays won; #213 exf5 backs e6 for the knight on g5;
+// #276 …Qxh5 Rg1: the bishop on g4 shields g7 from mate.
+import { describe, it, expect } from 'vitest';
+import { Chess } from 'chess.js';
+import { tryLines } from './tryLines';
+import { renderTryLine } from './teachingSentence';
+import { DEFAULT_STUDENT_RATING } from './ratingBands';
+
+type L = { moves: string[]; cp: number };
+const said = (fen: string, lines: L[]): string[] =>
+  tryLines({ fen, reads: lines.map((l) => ({ evaluation: l.cp, mate: null, moves: l.moves, earlier: null })), rating: DEFAULT_STUDENT_RATING, played: null })
+    .map((t) => renderTryLine(t, 'w', 1)).filter((x): x is string => !!x);
+
+describe('the dust settles where it stood (#52)', () => {
+  const FEN = 'r1b2rk1/p1p1q1pp/1p1p2n1/3PpP1n/2P5/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 14';
+  const FAN: L[] = [{ moves: ['c8f5', 'f3g5', 'h5f4', 'g3f4', 'e5f4', 'd1h5', 'h7h6', 'g5e6', 'f5d3', 'c2d3', 'f4e3', 'h5g6', 'e3e2'], cp: 117 }, { moves: ['e5e4', 'f3d4', 'e4d3', 'f5g6', 'h7g6', 'd1d3', 'c8f5', 'd4f5', 'f8f5', 'e3d4', 'e7f7'], cp: 149 }, { moves: ['h5f6', 'f5g6', 'e5e4', 'f3h4', 'e4d3', 'g6h7', 'f6h7', 'c2d3'], cp: 246 }];
+  it('…e4: the pieces come off and you are still the pawn up', () => {
+    expect(said(FEN, FAN)).toContain('After …e4 Nd4 …exd3 fxg6 …hxg6 Qxd3 …Bf5 Nxf5 …Rxf5, every capture has been answered, and you are still a pawn up, exactly as before. …e4 wins nothing back.');
+  });
+  it('not said when the material was level on the board (their pawn back on f7, yours off f5)', () => {
+    // same trades, but nobody was ahead: nothing is "still" up
+    const level = 'r1b2rk1/p1p1q1pp/1p1p2n1/3Pp2n/2P5/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 14';
+    expect(new Chess(level).fen()).toBeTruthy();
+    expect(said(level, [{ moves: ['c8f5', 'f3g5'], cp: 0 }, { moves: ['e5e4', 'f3d4', 'e4d3', 'd1d3', 'c8d7', 'a1e1', 'a8e8'], cp: 300 }]).some((x) => /every capture has been answered/.test(x))).toBe(false);
+  });
+  it('not said when the engine scores the side that is ahead as worse', () => {
+    expect(said(FEN, [FAN[0], { ...FAN[1], cp: -40 }, FAN[2]].map((l, i) => (i === 0 ? { ...l, cp: -60 } : l))).some((x) => /every capture has been answered/.test(x))).toBe(false);
+  });
+});
+
+describe('a pawn try backs a hole the knight is one jump from (#213)', () => {
+  const FEN = 'r1b2rk1/p1p1q1pp/1p1p1nn1/3PppN1/2P1P3/3BB1PP/P1P2P1K/R2Q1R2 w - - 2 15';
+  const FAN: L[] = [{ moves: ['e4f5', 'e5e4', 'f5g6', 'e4d3', 'g6h7', 'f6h7', 'g5h7', 'g8h7', 'c2d3', 'h7g8', 'f1e1', 'e7f6', 'd1h5'], cp: 194 }, { moves: ['g5e6', 'c8e6', 'e4f5', 'f6d5', 'f5g6', 'd5e3', 'g6h7', 'g8h8', 'f2e3', 'e5e4', 'd3e4', 'e6c4', 'e4d3', 'f8f1'], cp: -66 }, { moves: ['f1g1', 'f5f4', 'g3f4', 'g6f4', 'e3f4', 'e5f4', 'd1f3', 'e7e5', 'g5e6', 'c8e6'], cp: -119 }];
+  it('exf5: e6 is held by two pawns, with the bishop that watches it named', () => {
+    expect(said(FEN, FAN)).toContain('exf5 also backs e6 for your knight on g5: no pawn of theirs can ever cover that square, your pawns on d5 and f5 hold it, and the knight is one jump away. For now their bishop on c8 watches it.');
+  });
+  it('not said when a pawn of theirs can still cover the square (their pawn on d7)', () => {
+    const fen = 'r1b2rk1/p1ppq1pp/1p3nn1/3PppN1/2P1P3/3BB1PP/P1P2P1K/R2Q1R2 w - - 2 15';
+    expect(said(fen, FAN).some((x) => /also backs e6/.test(x))).toBe(false);
+  });
+  it('not said when no knight is a jump away (the knight on f3)', () => {
+    const fen = 'r1b2rk1/p1p1q1pp/1p1p1nn1/3Ppp2/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 2 15';
+    expect(said(fen, [{ moves: ['e4f5', 'e5e4'], cp: 194 }, { moves: ['f1g1', 'f5f4'], cp: -119 }]).some((x) => /also backs e6/.test(x))).toBe(false);
+  });
+});
+
+describe('a piece that cannot move because it shields a mate (#276)', () => {
+  const FEN = 'r4rk1/p1p2ppp/3p4/2pP3P/2P1P1bq/3B1pQN/P1P2P1K/R4R2 b - - 1 24';
+  const FAN: L[] = [{ moves: ['h4h5', 'f1g1', 'h5h3', 'g3h3', 'g4h3', 'h2h3', 'a7a5', 'h3g3', 'g7g6', 'g3f3', 'a5a4', 'f3g3', 'a4a3', 'f2f4', 'h7h5'], cp: 335 }, { moves: ['h4g3', 'h2g3', 'g4h5', 'h3f4', 'h5g6', 'g3f3', 'f7f5', 'e4f5', 'g6f5', 'f3g3'], cp: 376 }, { moves: ['h4h3', 'g3h3', 'g4h3', 'h2h3', 'a7a5', 'h3g3', 'a5a4', 'g3f3', 'a4a3'], cp: 398 }];
+  it('…Qxh5 Rg1: the bishop on g4 is tied to g7, and they trade on h3', () => {
+    expect(said(FEN, FAN)).toContain("After …Qxh5 Rg1, their bishop on g4 cannot move: wherever it goes, Qxg7 is mate. The engine's answer is …Qxh3+, trading there instead.");
+  });
+  it('not said when g7 has a second guard (their knight on e6)', () => {
+    const fen = 'r4rk1/p1p2ppp/3pn3/2pP3P/2P1P1bq/3B1pQN/P1P2P1K/R4R2 b - - 1 24';
+    expect(said(fen, FAN).some((x) => /cannot move: wherever it goes/.test(x))).toBe(false);
+  });
+});
