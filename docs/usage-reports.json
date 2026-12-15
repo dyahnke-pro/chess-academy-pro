@@ -1,7 +1,7 @@
 {
-  "_rule": "CLAUDE.md § USAGE REPORTS ARE A CLEAN SLATE. Report ONLY events with timestamp >= watermark. After reporting, append the window to history and move the watermark to the report time. Old windows are reported only when David asks.",
+  "_rule": "CLAUDE.md \u00a7 USAGE REPORTS ARE A CLEAN SLATE. Report ONLY events with timestamp >= watermark. After reporting, append the window to history and move the watermark to the report time. Old windows are reported only when David asks.",
   "exclude": "Every device_id in the Vercel env OWNER_DEVICE_IDS is David, never a user. Exclude them from every count (web and native) before any other filter.",
-  "watermark": "2026-12-06T22:35:39Z",
+  "watermark": "2026-12-15T20:12:01Z",
   "history": [
     {
       "window": [
@@ -32,7 +32,7 @@
       "purchases": 0,
       "paywall_hits": 4,
       "feedback": 1,
-      "pending_owner_check": "920c78d1 Detroit Mac (appstore, 6880 events) — likely David, asked 2026-10-24",
+      "pending_owner_check": "920c78d1 Detroit Mac (appstore, 6880 events) \u2014 likely David, asked 2026-10-24",
       "headline": "5 real users (Mumbai, Sofia, Miami, Accra, Maiden NC); Miami did 12 lessons then hit the 2nd-opening wall 4x and never bought; 3 new users all gone after day 1; Keychain bug (SecureStorage.then) wiped the device id on every fresh install Oct 21-22"
     },
     {
@@ -51,7 +51,7 @@
       "restore_taps": 4,
       "revenuecat": "1 active paid sub = 920c78d1 (David's own Mac, $1.99 monthly, Oct 26); 0 real-user subs or trials",
       "feedback": 0,
-      "headline": "19 real users (13 US; Baghdad, Cork, Tirat Carmel, Belarus, Germany, DR); 17 of 19 used it on one day only; 2 came back (one 7 days, one 3 days); nobody bought — 4 opened the plans, 4 tapped Restore with nothing to restore"
+      "headline": "19 real users (13 US; Baghdad, Cork, Tirat Carmel, Belarus, Germany, DR); 17 of 19 used it on one day only; 2 came back (one 7 days, one 3 days); nobody bought \u2014 4 opened the plans, 4 tapped Restore with nothing to restore"
     },
     {
       "window": [
@@ -89,6 +89,23 @@
       "feedback": 0,
       "last_real_event": "2026-12-06T15:47Z",
       "headline": "First sales: one Miami iPhone user (here since Sept 27) bought four openings at $0.99 on Dec 5 night (Naroditsky Alapin, Gotham Anti-Sicilian, Petrov, Philidor). Tirana opened the $89.99 annual checkout and cancelled in 5s. 20 real devices, 12 new; Learn with Coach (17) and Openings (12) most used; coach chat and game review only 3 users each."
+    },
+    {
+      "window": [
+        "2026-12-06T22:35:39Z",
+        "2026-12-15T20:12:01Z"
+      ],
+      "label": "Dec 6 - Dec 15",
+      "grade": "D",
+      "real_users_native": 8,
+      "real_users_iphone": 6,
+      "mac_running_ios_app": 2,
+      "new_users": 2,
+      "returning_users": 6,
+      "purchases": 1,
+      "revenue_usd": 0.99,
+      "feedback": 2,
+      "headline": "9 phones (Nov 27-Dec 13) were bounced home on every tap after a false 'killed' report; the Miami buyer wrote 'Cannot access app'. Fixed (103479bd), OTA sent Dec 15; each of the 9 got a free opening and an apology. DeepSeek out of credit since ~Dec 10 with no fallback key. Monitor emails were a false alarm (2,016-byte Google clip under a 2,048 floor)."
     }
   ]
 }
