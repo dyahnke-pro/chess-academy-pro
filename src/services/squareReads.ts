@@ -282,7 +282,7 @@ export function knightReroute(fenBefore: string, san: string): RerouteRead | nul
 }
 
 // ───────────── queenAdrift ─────────────
-export interface QueenAdriftRead { side: Color; queen: Square; safe: Square[] }
+export interface QueenAdriftRead { side: Color; queen: Square; safe: Square[]; /** a rook of the same side, out of its camp, that has no move at all: its own men stand on every square next to it */ boxedRook?: { square: Square; by: Array<{ piece: PieceSymbol; square: Square }> } }
 
 /** A queen of `side` deep in the other half that hits nothing loose and has at
  *  most three safe squares. */
@@ -306,7 +306,17 @@ export function queenAdrift(fen: string, side: Color): QueenAdriftRead | null {
     if (c.attackers(mv.to, them).length === 0) safe.push(mv.to);
   }
   if (safe.length > 3) return null;
-  return { side, queen: q.square, safe: safe.sort() };
+  // THE ROOK STUCK BESIDE IT (mirror -FRuDd_oXz4 #135): a rook of the same side past its own
+  // second rank with no move at all, every neighbouring square on its lines held by its own men.
+  let boxedRook: QueenAdriftRead['boxedRook'];
+  for (const r of cells(board).filter((c) => c.type === 'r' && c.color === side && relRank(c.square, side) >= 3)) {
+    if (movesFrom(board, r.square).length) continue;
+    const f = r.square.charCodeAt(0); const rk = Number(r.square[1]);
+    const next = [[f - 1, rk], [f + 1, rk], [f, rk - 1], [f, rk + 1]].filter(([x, y]) => x >= 97 && x <= 104 && y >= 1 && y <= 8).map(([x, y]) => `${String.fromCharCode(x)}${y}` as Square);
+    const by = next.map((sq) => ({ sq, at: board.get(sq) })).filter((x) => x.at && x.at.color === side).map((x) => ({ piece: (x.at as { type: PieceSymbol }).type, square: x.sq }));
+    if (by.length === next.length && by.length >= 2) { boxedRook = { square: r.square, by }; break; }
+  }
+  return { side, queen: q.square, safe: safe.sort(), ...(boxedRook ? { boxedRook } : {}) };
 }
 
 // ───────────── bishopLeft ─────────────

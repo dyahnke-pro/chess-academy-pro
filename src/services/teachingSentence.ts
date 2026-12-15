@@ -3755,9 +3755,13 @@ export function renderKnightReroute(d: { mine: boolean; at: string; next: string
 }
 
 /** A queen deep in the other half with nothing loose to hit and few safe squares. */
-export function renderQueenAdrift(d: { mine: boolean; queen: string; safe: readonly string[] }): string {
+export function renderQueenAdrift(d: { mine: boolean; queen: string; safe: readonly string[]; boxedRook?: { square: string; by: ReadonlyArray<{ piece: string; square: string }> } }): string {
   const back = d.safe.length === 0 ? 'and it has no safe square to go to' : `and only ${andList([...d.safe])} ${d.safe.length === 1 ? 'is' : 'are'} safe for it`;
-  return `${sqOwnerCap(d.mine)} queen on ${d.queen} is stranded in no man's land: it hits nothing loose there, ${back}.`;
+  const NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+  const rook = d.boxedRook
+    ? ` ${sqOwnerCap(d.mine)} rook on ${d.boxedRook.square} is stuck beside it: its own ${andList(d.boxedRook.by.map((b) => `${NAME[b.piece]} on ${b.square}`))} stand on every square next to it, so it cannot move at all.`
+    : '';
+  return `${sqOwnerCap(d.mine)} queen on ${d.queen} is stranded in no man's land: it hits nothing loose there, ${back}.${rook}`;
 }
 
 /** A bishop captured: the colour left unopposed, or the bad bishop left over. */
