@@ -6294,6 +6294,17 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `Moving the queenside pawns this early can backfire in a big way unless there is a strong reason: ${poss(l.owner)} pawn is already on ${l.pawn}, ${poss(l.owner)} king still on ${l.king}.`,
       ], k);
     }
+    case 'exchange-no-files': {
+      // mirror -FRuDd_oXz4 #218/#219: the exchange counts for little while the rooks have no file.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const I = l.owner === student;
+      const where = l.ends.length === 0
+        ? 'every file has a pawn of each side on it'
+        : l.ends.length === 1
+          ? `the ${l.ends[0].file}-file ends on ${poss(foe)} pawn on ${l.ends[0].pawn}, which a pawn guards`
+          : `the ${andList(l.ends.map((e) => `${e.file}-`))}files end on ${poss(foe)} pawns on ${andList(l.ends.map((e) => e.pawn))}, each guarded by a pawn`;
+      return `${I ? 'You are' : 'They are'} the exchange up, but a rook needs an open file and there is none: ${where}. Until a file opens, ${poss(l.owner)} extra rook does no more than a minor piece, which is why giving the exchange can be worth it here.`;
+    }
     case 'open-file-at-king': {
       // OE2p #54/#62/#65: open the file against a king still in the middle.
       const foe = l.owner === 'w' ? 'b' : 'w';
