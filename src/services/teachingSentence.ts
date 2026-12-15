@@ -3049,6 +3049,7 @@ function stepDoesWords(d: StepDoes, your: string, their: string): string {
     case 'activates': return 'gets more active';
     case 'faces': return `faces ${their} ${d.piece === 'k' ? 'king' : 'queen'} on ${d.square} down the file, ready for when it opens`;
     case 'offers-trade': return `offers the trade of ${PIECE[d.piece]}s on ${d.square}`;
+    case 'backed': return `is backed by ${your} pawn on ${d.pawn} against ${unit(d.against.piece, d.against.square)}`;
     case 'presses': return d.pinned ? `piles on ${their} pinned ${PIECE[d.piece] ?? 'pawn'} on ${d.square}${d.behind ? `, lined up behind ${your} piece on ${d.behind}` : ''}` : `adds pressure on ${unit(d.piece, d.square)}`;
   }
 }

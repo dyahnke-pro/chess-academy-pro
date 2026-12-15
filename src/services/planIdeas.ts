@@ -121,7 +121,9 @@ export type StepDoes =
   | { k: 'faces'; piece: string; square: string }
   | { k: 'presses'; piece: string; square: string; pinned: boolean; behind?: string }
   | { k: 'offers-trade'; piece: string; square: string }
-  | { k: 'activates' };
+  | { k: 'activates' }
+  /** a pawn push on to a square their piece attacks, where a pawn of the mover's guards it and no piece of its own would be enough */
+  | { k: 'backed'; pawn: string; against: { piece: string; square: string } };
 /** One move of a sequence plan: the move, the opponent move it needs first
  *  (when it is only legal after their reply), what it does. */
 export interface PlanStep { move: string; after: string | null; does: StepDoes[] }
@@ -1700,6 +1702,19 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
       const k = out.findIndex((d) => d.k === 'hits' && d.square === same.square);
       if (k >= 0) out.splice(k, 1);
       out.push({ k: 'offers-trade', piece: same.type, square: same.square });
+    }
+  }
+  // THE PAWN BEHIND THE PUSH (mirror -FRuDd_oXz4 #79, "the pawn on g3 supports
+  // the h-pawn's advance"): the pawn lands on a square a piece of theirs (no
+  // pawn) attacks, a pawn of its own guards it, and its other guards alone
+  // are fewer than the attackers — the backing pawn is what lets it go there.
+  if (m.piece === 'p' && !m.captured && !m.promotion) {
+    const att = a.attackers(m.to as Square, them);
+    const guards = a.attackers(m.to as Square, side);
+    const pawnGuards = guards.filter((g) => a.get(g)?.type === 'p');
+    if (att.length > 0 && att.every((x) => a.get(x)?.type !== 'p' && a.get(x)?.type !== 'k') && pawnGuards.length > 0 && guards.length - pawnGuards.length < att.length) {
+      const top = [...att].sort((x, y) => VALUE[a.get(y)!.type] - VALUE[a.get(x)!.type])[0];
+      out.push({ k: 'backed', pawn: pawnGuards[0], against: { piece: a.get(top)!.type, square: top } });
     }
   }
   // A piece that drops back out of their half into its own.
