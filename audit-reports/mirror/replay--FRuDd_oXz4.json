@@ -7,14 +7,6 @@
   "where": "line/probe",
   "score": 0.47
  },
- "200": {
-  "state": "changed",
-  "verdict": "corrected",
-  "was": "d5 hits their knight on c6: as good as the engine's Nxe5.",
-  "now": "d5 hits their knight on c6.",
-  "where": "ply 8",
-  "score": 0.5
- },
  "12": {
   "state": "gone",
   "verdict": "corrected",
@@ -22,14 +14,6 @@
   "now": "After …Nxe4 Qg4, the queen is on g4, where it hits their pawn on g7 and their knight on e4.",
   "where": "line/probe",
   "score": 0.47
- },
- "17": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "A good plan for you: h3 takes g4 from their bishop, then O-O puts your king in safety.",
-  "now": "A good plan for you: h3 takes g4 from their knight, Bb5 develops, then O-O puts your king in safety.",
-  "where": "ply 6",
-  "score": 0.81
  },
  "202": {
   "state": "gone",
@@ -55,30 +39,6 @@
   "where": "ply 15",
   "score": 0.54
  },
- "28": {
-  "state": "gone",
-  "verdict": "whole",
-  "was": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan. The engine prefers Kh2, a little better.",
-  "now": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, about half a pawn better.",
-  "where": "ply 9",
-  "score": 0.41
- },
- "29": {
-  "state": "gone",
-  "verdict": "whole",
-  "was": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan. The engine prefers Kh2, a little better.",
-  "now": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, about half a pawn better.",
-  "where": "ply 9",
-  "score": 0.41
- },
- "30": {
-  "state": "gone",
-  "verdict": "whole",
-  "was": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan. The engine prefers Kh2, a little better.",
-  "now": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, about half a pawn better.",
-  "where": "ply 9",
-  "score": 0.41
- },
  "206": {
   "state": "gone",
   "verdict": "no-why",
@@ -87,30 +47,6 @@
   "where": "ply 13",
   "score": 0.42
  },
- "359": {
-  "state": "changed",
-  "verdict": "corrected",
-  "was": "d5 hits their knight on c6: as good as the engine's Nxe5.",
-  "now": "d5 hits their knight on c6.",
-  "where": "ply 8",
-  "score": 0.5
- },
- "66": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "If …Nf6, it hits your pawn on d5 and your pawn on e4 but threatens nothing serious, so you have time for Ng1.",
-  "now": "If …Nf6, it hits your pawn on d5 and your pawn on e4 but threatens nothing serious, so you have time for Qe2.",
-  "where": "ply 25",
-  "score": 0.9
- },
- "76": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "f4 takes the pawn guard away from your bishop on e3, and their queen on e7 is lined up on it with only the pawns on e5 and e4 between: once that line opens the bishop hangs, so it needs a guard first.",
-  "now": "f3 takes the pawn guard away from your bishop on e3, and their queen on e7 is lined up on it with only the pawns on e5 and e4 between: once that line opens the bishop hangs, so it needs a guard first.",
-  "where": "ply 30",
-  "score": 0.94
- },
  "79": {
   "state": "gone",
   "verdict": "whole",
@@ -118,30 +54,6 @@
   "now": "Your knight on g1 has a road to g5 through h3: no pawn can hit it there, and from g5 it presses on their pawn on h7, which no pawn guards. For now the queen on h4 covers g5, so it is not there yet.",
   "where": "ply 41",
   "score": 0.32
- },
- "82": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6: a fair plan. The engine prefers Qh5, about half a pawn better.",
-  "now": "h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6: a fair plan. The engine prefers Rb1, a little better.",
-  "where": "ply 29",
-  "score": 0.83
- },
- "241": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "h5 hits their knight on g6, so the next move needs care: Nf4 and Nh8 hold, while Nh4 gives up about a pawn. Never take it for granted that a knight that is hit has to go back: Nf4 moves it forward and holds as well.",
-  "now": "h5 hits their knight on g6, so the next move needs care: Nf4, Nh8 and Nxd3 hold, while Nh4 gives up about a pawn. Never take it for granted that a knight that is hit has to go back: Nf4 moves it forward and holds as well.",
-  "where": "ply 31",
-  "score": 0.98
- },
- "242": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "…Nh8 is playable, a little below …Nf4, and the game stays about level.",
-  "now": "…Nh8 is playable, a little below …Nc5, and the game stays about level.",
-  "where": "ply 29",
-  "score": 0.86
  },
  "244": {
   "state": "changed",
@@ -158,22 +70,6 @@
   "now": "After f3 …f5: After exf5, …Nxd3 wins the material back.",
   "where": "ply 30",
   "score": 0.14
- },
- "240": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "…Nf4 and …Nh8 both hold here, and what separates them is that their knight does more on f4, with 8 squares from there against 1 on h8.",
-  "now": "…Ne7 and …Nb8 both hold here, and what separates them is that their knight does more on e7, with 5 squares from there against 2 on b8.",
-  "where": "ply 10",
-  "score": 0.61
- },
- "97": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "gxf4 is clearly the best move here. The next best, Rb1, gives up about a pawn.",
-  "now": "gxf4 is clearly the best move here. The next best, Rb1, gives up about a pawn and a half.",
-  "where": "ply 35",
-  "score": 0.88
  },
  "279": {
   "state": "gone",
@@ -223,14 +119,6 @@
   "where": "line/probe",
   "score": 0.37
  },
- "110": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "exf5 takes the pawn, and it is clearly the best move here. The next best, e5, gives up about a pawn and a half.",
-  "now": "…exf4 takes the pawn, and it is clearly the best move here. The next best, …g6, gives up about a pawn and a half.",
-  "where": "ply 38",
-  "score": 0.81
- },
  "113": {
   "state": "changed",
   "verdict": "whole",
@@ -238,22 +126,6 @@
   "now": "You're clearly better, and the direct way works now: Nxf4.",
   "where": "ply 71",
   "score": 0.83
- },
- "116": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "You go Bxf5, which is the only move that holds here — the next best, Ne2, gives up about a piece's worth.",
-  "now": "You go Bxf5, which is the only move that holds here — the next best, Ne2, gives up more than a rook's worth.",
-  "where": "ply 43",
-  "score": 0.79
- },
- "126": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "You are better, but there is no tactic to cash in yet: three quiet moves are about as good, Rhg1 first. Keep piling on the pressure; the tactic grows out of it.",
-  "now": "You are better, but there is no tactic to cash in yet: three quiet moves are about as good, Kh2 first. Keep piling on the pressure; the tactic grows out of it.",
-  "where": "ply 46",
-  "score": 0.93
  },
  "332": {
   "state": "changed",
@@ -278,38 +150,6 @@
   "now": "They went for Qh1+, taking your pawn on h5 a move later, where it gives check to your king.",
   "where": "line/probe",
   "score": 0.67
- },
- "138": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "Qe4 brings more force toward their king, then Qg6+ hits their rook on h5, brings more force toward their king and adds pressure on their pawn on g5: a fair plan. The engine prefers Re8+, about half a pawn better.",
-  "now": "Kg2 brings your king toward the centre, then Kf3 hits their rook on e4 and brings your king toward the centre: a fair plan. The engine prefers Ng1, about half a pawn better.",
-  "where": "ply 67",
-  "score": 0.54
- },
- "141": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "A good plan for you: Rg6 brings more force toward their king, then Rxh6 takes their pawn on h6 and puts a rook on the open h-file.",
-  "now": "A good plan for you: Rf7 brings more force toward their king, Rxc7 takes their pawn on c7 and puts a rook on the half-open c-file, then Rg7+ puts a rook on the open g-file and brings more force toward their king.",
-  "where": "ply 83",
-  "score": 0.67
- },
- "149": {
-  "state": "changed",
-  "verdict": "corrected",
-  "was": "the straightforward Qc8+ comes with check, yet it gives up about a pawn next to Rxh6. Don't play a move only because it comes with tempo.",
-  "now": "the straightforward Qc8+ comes with check, yet it gives up about two pawns next to Rxh6. Don't play a move only because it comes with tempo.",
-  "where": "ply 61",
-  "score": 0.88
- },
- "343": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "the straightforward Qc8+ comes with check, yet it gives up about a pawn next to Rxh6. Don't play a move only because it comes with tempo.",
-  "now": "the straightforward Qc8+ comes with check, yet it gives up about two pawns next to Rxh6. Don't play a move only because it comes with tempo.",
-  "where": "ply 61",
-  "score": 0.88
  },
  "346": {
   "state": "changed",
@@ -342,13 +182,5 @@
   "now": "Masters also play …Nb8 here, with the same idea.",
   "where": "ply 10",
   "score": 0.11
- },
- "358": {
-  "state": "changed",
-  "verdict": "corrected",
-  "was": "d5 hits their knight on c6: as good as the engine's Nxe5.",
-  "now": "d5 hits their knight on c6.",
-  "where": "ply 8",
-  "score": 0.5
  }
 }

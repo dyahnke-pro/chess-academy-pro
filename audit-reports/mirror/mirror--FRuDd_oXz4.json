@@ -150,12 +150,14 @@
   },
   "173": {
    "ply": null,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "lineTactics(line board)",
     "text": "Qg4 forks their knight on e4 and their pawn on g7, and the pawn on g7 falls."
-   }
+   },
+   "was_verdict": "whole",
+   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
   },
   "174": {
    "ply": 8,
@@ -204,17 +206,17 @@
   },
   "200": {
    "ply": 9,
-   "verdict": "corrected",
+   "verdict": "whole",
    "coach": {
     "ply": 9,
     "computer": "planIdeas",
-    "text": "d5 hits their knight on c6: as good as the engine's Nxe5."
+    "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, about half a pawn better."
    },
-   "note": "he says Nxe5 is best and d5 is not; at depth 20 the engine has Nxe5 first and d5 close behind (about 0.4), so the coach names Nxe5 as the engine's move and calls d5 as good [v3]"
+   "note": "the engine's preference for Nxe5 over d5 is said [v4]"
   },
   "12": {
    "ply": 10,
-   "verdict": "corrected",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "lineTactics(line board)",
@@ -224,7 +226,8 @@
      "Nxe4"
     ]
    },
-   "note": "he fears Nxe5 …Nxe4; the true statement about that exact line is that Qg4 then forks the knight and g7 (his own review line). At depth 20 the engine answers Nxe5 with …Qe7 instead."
+   "note": "he fears Nxe5 …Nxe4; the true statement about that exact line is that Qg4 then forks the knight and g7 (his own review line). At depth 20 the engine answers Nxe5 with …Qe7 instead. | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild",
+   "was_verdict": "corrected"
   },
   "13": {
    "ply": 10,
@@ -270,8 +273,8 @@
    "verdict": "whole",
    "coach": {
     "ply": 12,
-    "computer": "planIdeas",
-    "text": "A good plan for you: h3 takes g4 from their bishop, then O-O puts your king in safety."
+    "computer": "tryLines",
+    "text": "After …O-O Nxe5 …Nexd5 exd5 …Re8 O-O …Rxe5 Bd2: your plan in the best line: h3 takes g4 from their bishop and is backed by your pawn on g2 against their bishop on c8, then a3 takes b4 from their bishop."
    },
    "note": "GOLD ERROR: the bishop is the one on c8 (heading for g4), not b4"
   },
@@ -394,7 +397,7 @@
    "coach": {
     "ply": 19,
     "computer": "planIdeas",
-    "text": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan. The engine prefers Kh2, a little better."
+    "text": "c4 backs your pawn on d5: as good as the engine's Kh2."
    },
    "note": "said on the move c4 itself, one move after he announces it [v3]"
   },
@@ -404,8 +407,7 @@
    "coach": {
     "ply": 19,
     "computer": "planIdeas",
-    "text": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan. The engine prefers Kh2, a little better.",
-    "was": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan."
+    "text": "c4 backs your pawn on d5: as good as the engine's Kh2."
    }
   },
   "30": {
@@ -414,8 +416,7 @@
    "coach": {
     "ply": 19,
     "computer": "planIdeas",
-    "text": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan. The engine prefers Kh2, a little better.",
-    "was": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan."
+    "text": "c4 backs your pawn on d5: as good as the engine's Kh2."
    }
   },
   "31": {
@@ -497,9 +498,9 @@
    "coach": {
     "ply": 9,
     "computer": "planIdeas",
-    "text": "d5 hits their knight on c6: as good as the engine's Nxe5."
+    "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, about half a pawn better."
    },
-   "note": "he calls d5 possibly a serious inaccuracy; the engine has it close to Nxe5 [v3]"
+   "note": "he calls d5 possibly a serious inaccuracy; the engine has it about half a pawn below Nxe5: a fair plan [v4]"
   },
   "360": {
    "ply": 22,
@@ -783,7 +784,8 @@
    "coach": {
     "ply": 25,
     "computer": "tryLines",
-    "text": "If …Nf6, it hits your pawn on d5 and your pawn on e4 but threatens nothing serious, so you have time for Ng1."
+    "text": "If …Nf6, it hits your pawn on d5 and your pawn on e4 but threatens nothing serious, so you have time for Qe2.",
+    "was": "If …Nf6, it hits your pawn on d5 and your pawn on e4 but threatens nothing serious, so you have time for Ng1."
    }
   },
   "208": {
@@ -932,7 +934,7 @@
    "coach": {
     "ply": 28,
     "computer": "whyNotMove",
-    "text": "f4 takes the pawn guard away from your bishop on e3, and their queen on e7 is lined up on it with only the pawns on e5 and e4 between: once that line opens the bishop hangs, so it needs a guard first."
+    "text": "f4 takes the pawn guard away from your bishop on e3, and their queen on e7 is lined up on it with only the pawns on e5 and e4 between: once that line opens the bishop hangs. The line opens with …exf4 gxf4 and then …f5: if you take with exf5, …Qxe3 takes the bishop, but fxg6 takes their knight on g6 in return, so it comes to a trade of pieces and not a lost bishop."
    }
   },
   "77": {
@@ -990,13 +992,14 @@
   },
   "79": {
    "ply": 29,
-   "verdict": "whole",
-   "note": "[re-marked from the v3 recording]",
+   "verdict": "no-why",
+   "note": "[re-marked from the v3 recording] | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild",
    "coach": {
     "ply": 29,
     "computer": "squareReads",
     "text": "h4 clears h3 for your knight on g1, which goes there next. On h3 the pawn had no pawn to guard it, so the knight had to watch it. On h4 your pawn on g3 guards it, and nothing is left on h3 for them to take: the knight is free to leave g1."
-   }
+   },
+   "was_verdict": "whole"
   },
   "80": {
    "ply": 29,
@@ -1024,7 +1027,8 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6: a fair plan. The engine prefers Qh5, about half a pawn better."
+    "text": "h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6: a fair plan. The engine prefers Rb1, a little better.",
+    "was": "h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6: a fair plan. The engine prefers Qh5, about half a pawn better."
    }
   },
   "83": {
@@ -1074,7 +1078,8 @@
    "coach": {
     "ply": 31,
     "computer": "habitMoments",
-    "text": "h5 hits their knight on g6, so the next move needs care: Nf4 and Nh8 hold, while Nh4 gives up about a pawn. Never take it for granted that a knight that is hit has to go back: Nf4 moves it forward and holds as well."
+    "text": "h5 hits their knight on g6, so the next move needs care: Nf4, Nh8 and Nxd3 hold, while Nh4 gives up about a pawn. Never take it for granted that a knight that is hit has to go back: Nf4 moves it forward and holds as well.",
+    "was": "h5 hits their knight on g6, so the next move needs care: Nf4 and Nh8 hold, while Nh4 gives up about a pawn. Never take it for granted that a knight that is hit has to go back: Nf4 moves it forward and holds as well."
    },
    "note": "[re-marked from the v3 recording]"
   },
@@ -1084,7 +1089,8 @@
    "coach": {
     "ply": 31,
     "computer": "tryLines",
-    "text": "…Nh8 is playable, a little below …Nf4, and the game stays about level."
+    "text": "…Nxd3 is playable, a little below …Nf4, and the game stays about level.",
+    "was": "…Nh8 is playable, a little below …Nf4, and the game stays about level."
    }
   },
   "243": {
@@ -1215,7 +1221,7 @@
    "coach": {
     "ply": 32,
     "computer": "alsoGood",
-    "text": "…Nf4 and …Nh8 both hold here, and what separates them is that their knight does more on f4, with 8 squares from there against 1 on h8."
+    "text": "…Nf4 and …Nxd3 both hold here, and what separates them is that …Nf4 steps their knight off g6, and …Nxd3 leaves it hanging."
    }
   },
   "256": {
@@ -1332,7 +1338,8 @@
    "coach": {
     "ply": 35,
     "computer": "evalWords",
-    "text": "gxf4 is clearly the best move here. The next best, Rb1, gives up about a pawn."
+    "text": "gxf4 is clearly the best move here. The next best, Rb1, gives up about a pawn and a half.",
+    "was": "gxf4 is clearly the best move here. The next best, Rb1, gives up about a pawn."
    }
   },
   "98": {
@@ -1505,13 +1512,14 @@
   },
   "279": {
    "ply": 39,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": 40,
     "computer": "lineCompare",
     "text": "After f5 exf5 Rxf5 Bxf5 Bxf5, they give up a rook for a bishop. Re8 keeps it."
    },
-   "note": "plus the probe's plan: …Re5 heads for g5"
+   "note": "plus the probe's plan: …Re5 heads for g5 | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild",
+   "was_verdict": "whole"
   },
   "280": {
    "ply": 39,
@@ -1586,12 +1594,14 @@
   },
   "287": {
    "ply": 39,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "If Ke2 …Bg4 Qxg4 …Rxg4, they win your queen on g4 and come out 6 pawns' worth up."
-   }
+   },
+   "was_verdict": "whole",
+   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
   },
   "289": {
    "ply": 39,
@@ -1605,12 +1615,14 @@
   },
   "291": {
    "ply": 39,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "If e5 …Bg4 Qxf4 …Re8 Ke1 …dxe5 Qg3 …Qxh5, they win back your pawn on h5. The engine still rates e5 fine: you get enough for it."
-   }
+   },
+   "was_verdict": "whole",
+   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
   },
   "292": {
    "ply": 39,
@@ -1855,17 +1867,20 @@
    "coach": {
     "ply": 41,
     "computer": "evalWords",
-    "text": "exf5 takes the pawn, and it is clearly the best move here. The next best, e5, gives up about a pawn and a half."
+    "text": "exf5 takes the pawn, and it is clearly the best move here. The next best, e5, gives up about two pawns.",
+    "was": "exf5 takes the pawn, and it is clearly the best move here. The next best, e5, gives up about a pawn and a half."
    }
   },
   "113": {
    "ply": 41,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": 41,
     "computer": "pictureVerdict",
     "text": "You're clearly better, and the direct way works now: exf5."
-   }
+   },
+   "was_verdict": "whole",
+   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
   },
   "115": {
    "ply": 43,
@@ -1883,7 +1898,8 @@
    "coach": {
     "ply": 43,
     "computer": "onlyMove",
-    "text": "You go Bxf5, which is the only move that holds here — the next best, Ne2, gives up about a piece's worth."
+    "text": "You go Bxf5, which is the only move that holds here — the next best, Ne2, gives up more than a rook's worth.",
+    "was": "You go Bxf5, which is the only move that holds here — the next best, Ne2, gives up about a piece's worth."
    },
    "note": "said as the only move that holds [v3]"
   },
@@ -2007,9 +2023,10 @@
    "ply": 49,
    "verdict": "whole",
    "coach": {
-    "ply": 49,
+    "ply": 50,
     "computer": "planIdeas",
-    "text": "You are better, but there is no tactic to cash in yet: three quiet moves are about as good, Rhg1 first. Keep piling on the pressure; the tactic grows out of it."
+    "text": "You are better, but there is no tactic to cash in yet: four quiet moves are about as good, Kf1 first. Keep piling on the pressure; the tactic grows out of it.",
+    "was": "You are better, but there is no tactic to cash in yet: three quiet moves are about as good, Rhg1 first. Keep piling on the pressure; the tactic grows out of it."
    }
   },
   "127": {
@@ -2104,24 +2121,27 @@
   },
   "133": {
    "ply": 53,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": 53,
     "computer": "deepFact",
     "text": "They went for Rxh5, heading on to g5 a move later, where it gives check to your king.",
     "was": "You went for Re6, heading on to g6 a move later, where it gives check to their king."
    },
-   "note": "the walk HELD this as 'not his idea' — it is his idea"
+   "note": "the walk HELD this as 'not his idea' — it is his idea | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild",
+   "was_verdict": "whole"
   },
   "335": {
    "ply": 53,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": 53,
     "computer": "deepFact",
     "text": "They went for Rxh5, heading on to g5 a move later, where it gives check to your king.",
     "was": "You went for Re6, heading on to g6 a move later, where it gives check to their king."
-   }
+   },
+   "was_verdict": "whole",
+   "note": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
   },
   "135": {
    "ply": 53,
@@ -2167,9 +2187,8 @@
    "verdict": "whole",
    "coach": {
     "ply": 55,
-    "computer": "planIdeas",
-    "text": "Qe4 brings more force toward their king, then Qg6+ hits their rook on h5, brings more force toward their king and adds pressure on their pawn on g5: a fair plan. The engine prefers Re8+, about half a pawn better.",
-    "was": "Qe4 brings more force toward their king, then Qg6+ hits their rook on h5 … : a fair plan. The engine prefers Re8+ …"
+    "computer": "moveAspects",
+    "text": "You play Qe4: it threatens Qg6+ — forks the king, rook on f7 and rook on h5."
    }
   },
   "140": {
@@ -2188,8 +2207,7 @@
    "coach": {
     "ply": 57,
     "computer": "planIdeas",
-    "text": "A good plan for you: Rg6 brings more force toward their king, then Rxh6 takes their pawn on h6 and puts a rook on the open h-file.",
-    "was": "A good plan for you: after …Kf8, Qe6 brings more force toward their king, then Rxh6 takes their pawn on h6, hits their queen on h4 and puts a rook on the open h-file."
+    "text": "Your plan in the best line: after …Kf8, Qe6 brings more force toward their king, then Rxh6 takes their pawn on h6, hits their queen on h4 and puts a rook on the open h-file."
    }
   },
   "339": {
@@ -2307,7 +2325,8 @@
    "coach": {
     "ply": 61,
     "computer": "habitMoments",
-    "text": "the straightforward Qc8+ comes with check, yet it gives up about a pawn next to Rxh6. Don't play a move only because it comes with tempo."
+    "text": "the straightforward Qc8+ comes with check, yet it gives up about two pawns next to Rxh6. Don't play a move only because it comes with tempo.",
+    "was": "the straightforward Qc8+ comes with check, yet it gives up about a pawn next to Rxh6. Don't play a move only because it comes with tempo."
    },
    "note": "he says the order does not matter; it costs about a pawn"
   },
@@ -2317,7 +2336,8 @@
    "coach": {
     "ply": 61,
     "computer": "habitMoments",
-    "text": "the straightforward Qc8+ comes with check, yet it gives up about a pawn next to Rxh6. Don't play a move only because it comes with tempo."
+    "text": "the straightforward Qc8+ comes with check, yet it gives up about two pawns next to Rxh6. Don't play a move only because it comes with tempo.",
+    "was": "the straightforward Qc8+ comes with check, yet it gives up about a pawn next to Rxh6. Don't play a move only because it comes with tempo."
    }
   },
   "346": {
@@ -2888,9 +2908,9 @@
    "coach": {
     "ply": 9,
     "computer": "planIdeas",
-    "text": "d5 hits their knight on c6: as good as the engine's Nxe5."
+    "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, about half a pawn better."
    },
-   "note": "he calls d5 possibly a serious inaccuracy; the engine has it close to Nxe5 [v3]"
+   "note": "he calls d5 possibly a serious inaccuracy; the engine has it about half a pawn below Nxe5: a fair plan [v4]"
   },
   "73": {
    "ply": null,
