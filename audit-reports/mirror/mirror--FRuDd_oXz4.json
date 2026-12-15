@@ -1,0 +1,366 @@
+{
+ "video": "-FRuDd_oXz4",
+ "note": "One record per idea of his. verdict: whole | no-why | missing | set-aside | wait-map. coach = the computed sentence that carries it (ply, computer). Judged by reading, coordinator.",
+ "ideas": {
+  "0": {
+   "ply": 0,
+   "verdict": "set-aside",
+   "why": "about the session, not the board"
+  },
+  "1": {
+   "ply": 0,
+   "verdict": "set-aside",
+   "why": "his history"
+  },
+  "167": {
+   "ply": 0,
+   "verdict": "set-aside",
+   "why": "post-game accuracy numbers"
+  },
+  "168": {
+   "ply": 0,
+   "verdict": "set-aside",
+   "why": "his history"
+  },
+  "169": {
+   "ply": 9,
+   "verdict": "whole",
+   "coach": {
+    "ply": 9,
+    "computer": "habitMoments",
+    "text": "d5 is a fully respected master line: 21% of master games here choose it, the other road beside the main move Nxe5 (74%)."
+   },
+   "note": "gold put it on ply 0; it is about d5"
+  },
+  "175": {
+   "ply": null,
+   "verdict": "wait-map",
+   "note": "Sicilian pin-variation line; gold board wrong"
+  },
+  "176": {
+   "ply": null,
+   "verdict": "wait-map"
+  },
+  "177": {
+   "ply": null,
+   "verdict": "wait-map"
+  },
+  "2": {
+   "ply": 2,
+   "verdict": "whole",
+   "coach": {
+    "ply": 7,
+    "computer": "openingAnnouncementForGame",
+    "text": "It's the Scotch Variation of the Four Knights Game."
+   },
+   "note": "he names where he is heading at move 2; the board shows it at move 4, and the coach names it there"
+  },
+  "3": {
+   "ply": 5,
+   "verdict": "whole",
+   "coach": {
+    "ply": 4,
+    "computer": "planIdeas",
+    "text": "A good plan for you: Nc3 develops, d4 strikes at their pawn on e5 and takes c5 from their bishop, then after …exd4, Nxd4 takes their pawn on d4."
+   }
+  },
+  "4": {
+   "ply": 5,
+   "verdict": "set-aside",
+   "why": "his history"
+  },
+  "5": {
+   "ply": 7,
+   "verdict": "set-aside",
+   "why": "about players"
+  },
+  "6": {
+   "ply": 7,
+   "verdict": "set-aside",
+   "why": "his history"
+  },
+  "7": {
+   "ply": 7,
+   "verdict": "set-aside",
+   "why": "another game"
+  },
+  "8": {
+   "ply": 8,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 8,
+    "computer": "habitMoments",
+    "text": "exd4 is the usual move here (91% of master games); Bb4 is played in 9%, acceptable but less common."
+   },
+   "note": "sideline said; 'White slightly better' not said: engine calls it level"
+  },
+  "9": {
+   "ply": 8,
+   "verdict": "wait-map",
+   "note": "which pawn reply? likely dxe5 (…Nxe4). Coach has no dxe5 …Nxe4 sentence at ply 8."
+  },
+  "170": {
+   "ply": 8,
+   "verdict": "whole",
+   "coach": {
+    "ply": 9,
+    "computer": "habitMoments",
+    "text": "d5 is a fully respected master line: 21% of master games here choose it, the other road beside the main move Nxe5 (74%)."
+   }
+  },
+  "171": {
+   "ply": 8,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 8,
+    "computer": "habitMoments",
+    "text": "exd4 is the usual move here (91% of master games); Bb4 is played in 9%, acceptable but less common."
+   },
+   "note": "'slips past experienced players' is a remark; strength not said"
+  },
+  "172": {
+   "ply": 8,
+   "verdict": "whole",
+   "coach": {
+    "ply": 8,
+    "computer": "tryLines",
+    "text": "Nxe5 is the engine's own choice here, and the game stays about level."
+   }
+  },
+  "173": {
+   "ply": 8,
+   "verdict": "wait-map"
+  },
+  "174": {
+   "ply": 8,
+   "verdict": "set-aside",
+   "why": "history of another opening"
+  },
+  "10": {
+   "ply": 9,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 9,
+    "computer": "computeMoveFundamentals",
+    "text": "You played d5 — it stakes out the center and grabs space."
+   },
+   "note": "space said; 'closes the centre' comes at ply 12 (situationLesson 'The centre is locked'). Not said on the move."
+  },
+  "11": {
+   "ply": 9,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 9,
+    "computer": "evalReading",
+    "text": "Roughly balanced — your pawns on d5 and e4 give you more space."
+   },
+   "note": "space edge said; 'Black keeps winning chances' not"
+  },
+  "198": {
+   "ply": 9,
+   "verdict": "wait-map"
+  },
+  "199": {
+   "ply": 9,
+   "verdict": "wait-map"
+  },
+  "200": {
+   "ply": 9,
+   "verdict": "whole",
+   "coach": {
+    "ply": 9,
+    "computer": "planIdeas",
+    "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, a little better."
+   }
+  },
+  "12": {
+   "ply": 10,
+   "verdict": "wait-map",
+   "note": "which move goes for c5?"
+  },
+  "13": {
+   "ply": 10,
+   "verdict": "whole",
+   "coach": {
+    "ply": 11,
+    "computer": "habitMoments",
+    "text": "Bd3 does two jobs at once: it guards your pawn on e4 and develops a bishop. Look for moves like this — a move that does two things is worth more than one that does one."
+   }
+  },
+  "14": {
+   "ply": 11,
+   "verdict": "whole",
+   "coach": {
+    "ply": 11,
+    "computer": "tryLines",
+    "text": "After …Bxc3+ bxc3, your pawns are doubled, but you get the bishop pair."
+   }
+  },
+  "15": {
+   "ply": 12,
+   "verdict": "missing",
+   "note": "'c4 backs your pawn on d5' is computed only inside a line after …O-O Na4 at ply 13, not as an option on this board"
+  },
+  "16": {
+   "ply": 12,
+   "verdict": "whole",
+   "coach": {
+    "ply": 13,
+    "computer": "evalWords",
+    "text": "Castling is the natural move here: O-O gets your king safe."
+   }
+  },
+  "17": {
+   "ply": 12,
+   "verdict": "whole",
+   "coach": {
+    "ply": 12,
+    "computer": "planIdeas",
+    "text": "A good plan for you: h3 takes g4 from their bishop, then O-O puts your king in safety."
+   },
+   "note": "GOLD ERROR: the bishop is the one on c8 (heading for g4), not b4"
+  },
+  "19": {
+   "ply": 13,
+   "verdict": "missing",
+   "note": "'Black is rather passive in this structure' — nothing computed says it"
+  },
+  "20": {
+   "ply": 13,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 13,
+    "computer": "situationLesson",
+    "text": "Their bishop on g4 could pin your knight on f3 to the queen on d1, but the queen on d1 can step off the line, and the pin costs only a tempo: pins are often less than they look."
+   },
+   "note": "says …Bg4 is no worry; his answer is h3 chasing it — that is not said"
+  },
+  "21": {
+   "ply": 16,
+   "verdict": "missing",
+   "note": "g4 after h3 as a follow-up: not computed"
+  },
+  "22": {
+   "ply": 16,
+   "verdict": "whole",
+   "coach": {
+    "ply": 16,
+    "computer": "buildReviewMoveTeachingFact",
+    "text": "They go Ng6, which bears down on f4, keeping your bishop off it."
+   },
+   "note": "plus moveJob: second guard on e5"
+  },
+  "23": {
+   "ply": 16,
+   "verdict": "whole",
+   "coach": {
+    "ply": 16,
+    "computer": "situationLesson",
+    "text": "The centre is locked, d5 against d6, so nothing opens soon and development need not be rushed. Each move counts for less in a closed centre, so many move orders work: the general plan matters more than each single move. The play comes from a pawn break: c6 for them."
+   }
+  },
+  "24": {
+   "ply": 16,
+   "verdict": "set-aside",
+   "why": "his history"
+  },
+  "25": {
+   "ply": 16,
+   "verdict": "whole",
+   "coach": {
+    "ply": 16,
+    "computer": "situationLesson",
+    "text": "(same sentence as #23)"
+   }
+  },
+  "201": {
+   "ply": 16,
+   "verdict": "whole",
+   "coach": {
+    "ply": 16,
+    "computer": "tryLines",
+    "text": "…Ng6 is the engine's own choice here, and the game stays about level."
+   }
+  },
+  "202": {
+   "ply": 16,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 16,
+    "computer": "boardPlanFacts",
+    "text": "The plan from here is to make your bishop pair count. …"
+   },
+   "note": "bishop pair said; more space and the doubled c-pawns not said together as the balance"
+  },
+  "203": {
+   "ply": 16,
+   "verdict": "whole",
+   "coach": {
+    "ply": 17,
+    "computer": "tryLines",
+    "text": "After h3 …O-O: In the best line, …Nf4 swings their knight to the kingside, toward your king."
+   }
+  },
+  "204": {
+   "ply": 16,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 16,
+    "computer": "tryLines",
+    "text": "… Improve your pieces, one by one: Nc4 gets more active and centralises on c4."
+   },
+   "note": "improving moves said for you; 'they have no clear plan' not said"
+  },
+  "26": {
+   "ply": 17,
+   "verdict": "whole",
+   "coach": {
+    "ply": 17,
+    "computer": "moveStops",
+    "text": "Your h3 stops …Bg4, which would pin your knight against your queen."
+   }
+  },
+  "27": {
+   "ply": 17,
+   "verdict": "set-aside",
+   "why": "names no move"
+  },
+  "28": {
+   "ply": 18,
+   "verdict": "whole",
+   "coach": {
+    "ply": 18,
+    "computer": "planIdeas",
+    "text": "A good plan for you: c4 backs your pawn on d5, then Be3 develops."
+   }
+  },
+  "29": {
+   "ply": 18,
+   "verdict": "whole",
+   "coach": {
+    "ply": 19,
+    "computer": "planIdeas",
+    "text": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan."
+   }
+  },
+  "30": {
+   "ply": 19,
+   "verdict": "whole",
+   "coach": {
+    "ply": 19,
+    "computer": "planIdeas",
+    "text": "(same sentence as #29)"
+   }
+  },
+  "31": {
+   "ply": 19,
+   "verdict": "set-aside",
+   "why": "about the opponent"
+  },
+  "205": {
+   "ply": 19,
+   "verdict": "missing",
+   "note": "'…b6 stops c5'. Coach says '…b6 takes c5 from your bishop' — the wrong piece: the point is your c-pawn's break. Fix at stepDoes/moveStops."
+  }
+ }
+}
