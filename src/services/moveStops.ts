@@ -241,9 +241,22 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
           const nb = new Chess(fa); nb.move({ from: x.from, to: x.to });
           stopped = legalSeeGainFor(nb.fen(), x.to as Square, me) > 0;
         } catch { stopped = true; }
-        if (!stopped) continue;
+        // …or it still lands, but the unit is no longer to be won there,
+        // because the piece that moved now guards it (his "if the knight goes
+        // to d2, White walks into …Qd7": Ng1 is the move that covers h3).
+        let guardedBy: string | null = null;
+        if (!stopped) {
+          try {
+            const nb = new Chess(fa); nb.move({ from: x.from, to: x.to });
+            const still = mustDefendPieces(nb.fen(), me).some((h2) => h2.square === hit.square);
+            const guards = nb.attackers(hit.square as Square, me).includes(moved.to as Square);
+            const did = new Chess(fb).attackers(hit.square as Square, me).includes(moved.from as Square);
+            if (!still && guards && !did) guardedBy = NAME[nb.get(moved.to as Square)?.type ?? ''] ?? null;
+          } catch { guardedBy = null; }
+        }
+        if (!stopped && !guardedBy) continue;
         const would = `would hit ${own} ${NAME[hit.piece] ?? 'piece'} on ${hit.square}`;
-        out.push({ kind: 'attack', san: dot(x.san), would, clause: `stops ${dot(x.san)}, which ${would}`, squares: [x.to, hit.square] });
+        out.push({ kind: 'attack', san: dot(x.san), would, clause: guardedBy ? `stops ${dot(x.san)}, which ${would}: from ${moved.to} ${own} ${guardedBy} guards it` : `stops ${dot(x.san)}, which ${would}`, squares: guardedBy ? [x.to, hit.square, moved.to] : [x.to, hit.square] });
         break;
       }
     }
