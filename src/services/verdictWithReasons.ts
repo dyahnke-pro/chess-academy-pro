@@ -44,7 +44,11 @@ import { renderStandingReason } from './teachingSentence';
 export type ReasonKind =
   | 'material' | 'king-shelter' | 'king-centre' | 'king-attack' | 'activity' | 'initiative'
   | 'passer' | 'bishop-pair' | 'space' | 'minor' | 'weak-pawn' | 'guarded-pawn'
-  | 'tempo' | 'clamp' | 'trapped' | 'mating-net' | 'unstoppable' | 'even' | 'line-wins';
+  | 'tempo' | 'clamp' | 'trapped' | 'mating-net' | 'unstoppable' | 'even' | 'line-wins'
+  /** the other side's doubled pawns: a lasting structural plus (a level board's counterweight) */
+  | 'structure'
+  /** the bishop pair on a board locked shut: a plus that waits, said only beside the balance of a level board */
+  | 'bishop-pair-shut';
 
 /** A SOFT reason is a quiet plus the engine weighs in tenths of a pawn; a
  *  concrete one (material, a passer, the kings, a pawn falling, the
@@ -54,7 +58,7 @@ const SOFT_REASON: Record<ReasonKind, boolean> = {
   passer: false, 'weak-pawn': false,
   activity: true, 'bishop-pair': true, space: true, minor: true, 'guarded-pawn': true,
   trapped: false, 'mating-net': false, unstoppable: false, 'line-wins': false,
-  tempo: true, clamp: true, even: true,
+  tempo: true, clamp: true, even: true, structure: true, 'bishop-pair-shut': true,
 };
 
 export interface VerdictReason {
@@ -203,8 +207,22 @@ export function boardReasons(fen: string, student: Color, lines: readonly Initia
       out.push({ kind: 'bishop-pair', side: x, weight: 45, clause, sentence: `${cap(clause)}, on a board with room for both.`, squares: board.findPiece({ type: 'b', color: x }) });
     }
 
+    // The pair on a board locked shut is a plus that waits: the bishops have
+    // no open lines yet (mirror -FRuDd_oXz4 #202, said only in a level balance).
+    if (bishopPair(fen, x) && lockedPawnPairs(board).length >= 2) {
+      const clause = `${WHO(x, student)} have the bishop pair, which waits for the locked centre to open`;
+      out.push({ kind: 'bishop-pair-shut', side: x, weight: 20, clause, sentence: `${cap(clause)}.`, squares: board.findPiece({ type: 'b', color: x }) });
+    }
+
     // ── A WEAK PAWN UNDER FIRE ── (the legal exchange wins it)
     const weak = findWeakPawns(fen, y);
+    // ── THEIR DAMAGED STRUCTURE ── (y's doubled pawns: x's lasting plus)
+    if (weak.doubled.length > 0) {
+      const files = [...new Set(weak.doubled.map((sq) => sq[0]))].sort();
+      const lone = weak.isolated.filter((sq) => !files.includes(sq[0])).sort();
+      const clause = `${foe} pawns are doubled on the ${andList(files.map((f) => `${f}-file`))}${lone.length ? ` and ${foe} pawn${lone.length > 1 ? 's' : ''} on ${andList(lone)} ${lone.length > 1 ? 'stand' : 'stands'} alone` : ''}, a damaged structure`;
+      out.push({ kind: 'structure', side: x, weight: 35, clause, sentence: `${cap(clause)}.`, squares: [...weak.doubled, ...lone] });
+    }
     const kinds: Array<[Square, string]> = [
       ...weak.isolated.map((s): [Square, string] => [s, 'isolated']),
       ...weak.backward.map((s): [Square, string] => [s, 'backward']),
@@ -648,7 +666,7 @@ export function verdictWithReasons(input: {
   const byWeight = (a: VerdictReason, b: VerdictReason): number => b.weight - a.weight;
   let picked: VerdictReason[] = [];
   if (favoured) {
-    const fit = sayable.filter((r) => r.side === favoured).sort(byWeight);
+    const fit = sayable.filter((r) => r.side === favoured && r.kind !== 'bishop-pair-shut').sort(byWeight);
     const main = fit.filter((r) => r.kind !== 'guarded-pawn');
     if (main.length === 0) return null;
     picked = [main[0]];
@@ -675,9 +693,16 @@ export function verdictWithReasons(input: {
       picked = [ini];
     } else {
       // Material a line wins is no plus on a level board: it is given back.
-      const plus = (c: Color): VerdictReason | undefined => sayable.filter((r) => r.side === c && r.kind !== 'guarded-pawn' && r.kind !== 'line-wins').sort(byWeight)[0];
+      const plusses = (c: Color): VerdictReason[] => sayable.filter((r) => r.side === c && r.kind !== 'guarded-pawn' && r.kind !== 'line-wins').sort(byWeight);
+      const plus = (c: Color): VerdictReason | undefined => plusses(c)[0];
+      // THE WHOLE BALANCE (mirror -FRuDd_oXz4 #202): the lasting plusses of a
+      // side — its space, its bishop pair, the other side's damaged pawns —
+      // are said together beside its first plus, so a level board is weighed
+      // in full: the pair and the space against the structure.
+      const LASTING: ReadonlySet<ReasonKind> = new Set<ReasonKind>(['space', 'bishop-pair', 'bishop-pair-shut', 'structure']);
       const a = plus(input.student); const b = plus(other(input.student));
-      if (a && b) picked = [a, b];
+      const rest = (c: Color, first: VerdictReason): VerdictReason[] => plusses(c).filter((r) => r !== first && LASTING.has(r.kind));
+      if (a && b) picked = [a, ...rest(input.student, a), b, ...rest(other(input.student), b)];
     }
     // WHY A LEVEL BOARD IS LEVEL, said with its count (the standing is never
     // bare): the same material, so many pawns each, both kings covered.
