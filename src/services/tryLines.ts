@@ -1614,7 +1614,7 @@ function flightUnusedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 /** A second capture left in reserve after a line that already won material. */
 function alsoHangsRead(w: LineWalk, wins: { claim: TryClaim; at: number }, moverCp: number): { claim: TryClaim; at: number } | null {
   if (wins.claim.kind !== 'wins' || wins.claim.back) return null;
-  const g = wins.claim.gainer; const at = wins.at;
+  const g = wins.claim.gainer; const at = wins.at; const winsSquare = wins.claim.unit.square;
   const reply = w.moves[at + 1]; const first = w.moves[at + 2];
   const b = w.boards[at + 2]; const later = w.boards[at + 4];
   if (!reply || reply.captured || !first || !b || !later || b.turn() !== g || b.inCheck()) return null;
@@ -1628,7 +1628,7 @@ function alsoHangsRead(w: LineWalk, wins: { claim: TryClaim; at: number }, mover
     c.move({ from: x.from, to: x.to, promotion: x.promotion });
     return V[x.captured as PieceSymbol] - Math.max(0, legalSeeGainFor(c.fen(), x.to as Square, other(g)));
   };
-  const cap = b.moves({ verbose: true }).filter((x) => x.captured && x.to !== wins.claim.unit.square).map((x) => ({ x, gain: gainOf(b, x) })).filter((c) => c.gain >= 2).sort((p, q2) => q2.gain - p.gain)[0];
+  const cap = b.moves({ verbose: true }).filter((x) => x.captured && x.to !== winsSquare).map((x) => ({ x, gain: gainOf(b, x) })).filter((c) => c.gain >= 2).sort((p, q2) => q2.gain - p.gain)[0];
   if (!cap || (first.from === cap.x.from && first.to === cap.x.to)) return null;
   // Still there two moves later in the line (the same capture, the same unit, a gain of two or more).
   const still = later.turn() === g && later.moves({ verbose: true }).some((x) => x.from === cap.x.from && x.to === cap.x.to && x.captured === cap.x.captured && gainOf(later, x) >= 2);
