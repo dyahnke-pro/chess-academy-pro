@@ -6349,6 +6349,12 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `From ${l.queen}, ${poss(l.owner)} queen backs the pieces up from a distance, in a supporting role. The queen often does most in the shadows, saved for the biggest jobs rather than leading the charge.`,
       ], k);
     }
+    case 'king-guard': {
+      // -FRuD #121: the king is the guard the piece cannot spare.
+      const foeOf = l.owner === 'w' ? 'b' : 'w';
+      const unit = `${PIECE_WORD[l.piece] ?? 'piece'} on ${l.unit}`;
+      return `${Poss(l.owner)} king on ${l.king} is doing a job where it stands: it guards ${poss(l.owner)} ${unit}, which ${poss(foeOf)} ${PIECE_WORD[l.hitter] ?? 'piece'} on ${l.hitBy} hits. If the king steps away the ${PIECE_WORD[l.piece] ?? 'piece'} is lost, so the king stays next to it for as long as it can.`;
+    }
     case 'queen-defender': {
       // OMpu #323: a queen is a poor defender.
       const foe = l.owner === 'w' ? 'b' : 'w';
