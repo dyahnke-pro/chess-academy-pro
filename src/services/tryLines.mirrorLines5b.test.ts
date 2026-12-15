@@ -85,3 +85,17 @@ describe('a pawn push that leaves its hit on a piece (#181)', () => {
     expect(t.some((x) => /has to stay there/.test(x))).toBe(false);
   });
 });
+
+describe('the piece that moves away was a guard (#180)', () => {
+  const FEN = 'rnbqkr2/pp1p1pQp/4p3/4P3/1b1N4/P1n5/1PP2PPP/R1B1KB1R b KQq - 0 9';
+  const NB5: L = { moves: ['c3b5', 'a3b4', 'b5d4', 'c1g5', 'd8b6', 'g5h6', 'b6b4', 'c2c3', 'd4f5'], cp: 173 };
+  const NC6: L = { moves: ['b8c6', 'a3b4', 'c6d4', 'b2c3', 'd4f5', 'g7f6', 'd8c7', 'c1d2', 'f8g8'], cp: 226 };
+  const BA5: L = { moves: ['b4a5', 'c1h6', 'd8e7', 'd4b3', 'a5c7', 'b2c3', 'b8c6', 'f2f4', 'd7d6'], cp: 281 };
+  it('…Ba5 leaves the rook on f8 a guard short, and Bh6 threatens it', () => {
+    expect(said(FEN, [NB5, NC6, BA5])).toContain('…Ba5 takes their bishop off b4, where it guarded their rook on f8: the rook is a guard short, so Bh6 threatens to win it. …Qe7 adds a guard, but the count on f8 still wins the exchange for you.');
+  });
+  it('not said for …Be7: the bishop still guards f8 from e7', () => {
+    const t = said(FEN, [NB5, NC6, { moves: ['b4e7', 'c1h6', 'a7a6'], cp: 265 }]);
+    expect(t.some((x) => /a guard short/.test(x))).toBe(false);
+  });
+});

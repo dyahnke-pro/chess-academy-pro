@@ -4167,6 +4167,12 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const mine = t.mover === student;
       return `${t.name} takes ${mine ? 'your' : 'their'} pawn off ${c.from}, the square it hits ${tryUnit(c.target, student)} from: the pawn has to stay there to take the ${TRY_PIECE[c.target.piece]}. The engine's line is ${t.bestName} first, and then ${c.take}.`;
     }
+    case 'leaves-guard': {
+      const whose = t.mover === student ? 'your' : 'their';
+      const cover = c.cover ? `, and ${c.cover} has to cover it` : '';
+      const still = c.still ? ` ${c.still.move} adds a guard, but the count on ${c.left.square} still wins ${c.still.gain === 2 && c.left.piece === 'r' ? 'the exchange' : c.still.gain === 1 ? 'a pawn' : `${c.still.gain} pawns' worth`} for ${t.mover === student ? 'them' : 'you'}.` : '';
+      return `${t.name} takes ${whose} ${TRY_PIECE[t.piece]} off ${c.from}, where it guarded ${tryUnit(c.left, student)}: the ${TRY_PIECE[c.left.piece]} is a guard short, so ${c.reply} threatens to win it${cover}.${still}`;
+    }
     case 'takes-all-lose': {
       const mine = t.mover === student;
       const lost = tryUnit(c.lost, student);
