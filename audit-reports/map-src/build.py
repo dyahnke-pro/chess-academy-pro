@@ -129,6 +129,7 @@ def build(rec):
     if proved: ev.append('checked by code: '+'; '.join(proved))
     if rec['note']: ev.append(rec['note'])
     if rec['inf']: out['inferredMoves']=rec['inf']
+    if rec['facts']: out['checks']=rec['facts'].split()
     out['evidence']='. '.join(ev)
     if rec['cont'] is not None: out['continues']=rec['cont']
     if st=='m':
