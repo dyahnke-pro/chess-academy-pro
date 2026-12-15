@@ -3971,7 +3971,14 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
     case 'viable': return `${t.name} is a viable alternative to ${t.bestName}: a little less${tail}.`;
     case 'decides': return `${t.name} decides the game as surely as ${t.bestName}${tail}.`;
     case 'worse': return `${t.name} is a clear step down from ${t.bestName}${tail}.`;
-    case 'bad': return `${t.name} is a real mistake: the engine prefers ${t.bestName}.`;
+    case 'bad': {
+      // The verdict carries its answer and its price (never a bare "the engine
+      // prefers X"): what goes wrong in the line is said by the try's own facts.
+      const c = t.costCp;
+      const price = c >= 900 ? `${t.name} loses by force` : c >= 250 ? `the engine rates ${t.name} far worse` : `the engine rates ${t.name} ${c < 75 ? 'about half a pawn' : c < 125 ? 'about a pawn' : c < 175 ? 'about a pawn and a half' : 'about two pawns'} worse`;
+      const why = t.claim.reply ? ` The answer is ${t.claim.reply}, and ${price}.` : '';
+      return `${t.name} is a real mistake: the engine prefers ${t.bestName}.${why}`;
+    }
   }
   return null;
 }

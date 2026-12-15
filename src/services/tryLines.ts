@@ -90,7 +90,7 @@ export type TryClaim =
   | { kind: 'harmless-hole'; hole: Square; by: TryUnit }
   /** The engine's word on the try beside its best, and who stands better
    *  after it (White's seat, cp). */
-  | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad'; cp: number | null; mate: number | null }
+  | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad'; cp: number | null; mate: number | null; reply?: string }
   /** The reply pins the piece the try moved (to their king or queen). */
   | { kind: 'reply-pins'; reply: string; pinned: TryUnit; behind: TryUnit }
   /** A pawn try hits a piece, and the line's reply steps it to `to`. */
@@ -1581,7 +1581,14 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     const bestCp = seatCp(best, mover);
     const decided = tryCp >= DECIDED_FLOOR_CP && bestCp >= DECIDED_FLOOR_CP && wcGap(bestCp, tryCp) < DECIDED_GAP;
     const sameStanding = decided || (!!ts && !!bs && ts.ahead && bs.ahead && ts.band === bs.band && ts.band !== 'level');
-    if (own.length || lineFacts.length || cost < PLAYABLE_CP) push(m, { kind: 'verdict', band: verdictBand(cost, isBest, sameStanding, decided), cp: read.mate === null ? read.evaluation : null, mate: read.mate }, null, 0, read);
+    if (own.length || lineFacts.length || cost < PLAYABLE_CP) {
+      // THE WHY OF A BAD TRY starts with its answer: the engine's reply in the
+      // try's own line, named so the verdict is never a bare "the engine
+      // prefers X" (David 2026-12-15: the why is an absolute must).
+      const band = verdictBand(cost, isBest, sameStanding, decided);
+      const rep = band === 'bad' && w.moves[1] ? dotted(w.moves[1].san, w.moves[1].color) : undefined;
+      push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}) }, null, 0, read);
+    }
     // THE HOLE THAT DOES NOT MATTER: the engine's own pawn try (or one a
     // fifth of a pawn off it), the mover winning, gives up a square for good
     // that a minor of theirs can take at once.
