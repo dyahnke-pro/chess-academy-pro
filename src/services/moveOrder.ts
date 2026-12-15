@@ -196,7 +196,7 @@ export function moveOrder(
       if (inCheck) {
         // Y is the mover's next move in the engine's own line after X (the
         // caller's `followUpUci`), so "comes next" is the engine's word.
-        if (held) return null;
+        if (held || (xLine.moves ?? [])[1] !== followUpUci) return null;
         const whose = seat === 'student' ? 'your' : 'their';
         const lead = seat === 'student' ? X : `Their ${X}`;
         const text = `${lead} answers the check and clears ${x.from} for ${whose} ${later.piece === 'k' ? 'king' : NAME[later.piece] ?? 'piece'}: ${Y} comes next in the engine's line.`;

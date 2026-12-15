@@ -29,16 +29,21 @@ describe('moveOrder — what the enabled move is for', () => {
 
 describe('moveOrder — answering a check from the square the next move needs', () => {
   const fen = 'r5k1/p1p2ppp/3p4/2pPP1rP/2P2Q2/3B4/P1P1NP2/R1R2K1q w - - 1 26';
+  // The engine's line after Ng1: …Rxg1+ Ke2.
+  const after: AnalysisLine = { rank: 1, evaluation: 500, mate: null, moves: ['g5g1', 'f1e2'] };
+  it('control: the follow-up is not the engine\'s own next move — not said', () => {
+    expect(moveOrder(fen, 'Ng1', 'f1e2', none, none, 'student', true)).toBeNull();
+  });
   it('Ng1 blocks the check and gives the king e2 (-FRuD #306)', () => {
-    const out = moveOrder(fen, 'Ng1', 'f1e2', none, none, 'student', true);
+    const out = moveOrder(fen, 'Ng1', 'f1e2', after, none, 'student', true);
     expect(out?.text).toBe("Ng1 answers the check and clears e2 for your king: Ke2 comes next in the engine's line.");
     expect(out?.squares).toEqual(expect.arrayContaining(['e2', 'g1', 'f1']));
   });
   it('control: in check, a follow-up that does not use the vacated square is the check, not an order', () => {
-    expect(moveOrder(fen, 'Ng1', 'f4g5', none, none, 'student', true)).toBeNull();
+    expect(moveOrder(fen, 'Ng1', 'f4g5', { ...after, moves: ['g5g1', 'f4g5'] }, none, 'student', true)).toBeNull();
   });
   it('control: held (Learn) names no follow-up', () => {
-    expect(moveOrder(fen, 'Ng1', 'f1e2', none, none, 'student', false)).toBeNull();
+    expect(moveOrder(fen, 'Ng1', 'f1e2', after, none, 'student', false)).toBeNull();
   });
 });
 
