@@ -1,0 +1,320 @@
+[
+ {
+  "id": 173,
+  "t": 1258.1,
+  "kind": "tactic-found",
+  "verdict": "no-why",
+  "ply": null,
+  "board": {
+   "kind": "line",
+   "fen": "r1bqk2r/pppp1ppp/8/4P3/1b2n3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+   "move": "Qg4",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 8,
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/1b1PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 5"
+   },
+   "line": [
+    "Nxe5",
+    "Nxe5",
+    "dxe5",
+    "Nxe4"
+   ],
+   "sideToMove": "white"
+  },
+  "gist": "If Black takes the knight and, after the pawn recaptures, grabs on e4, White has a very powerful move: the queen to g4, hitting the knight and the g7 pawn at once.",
+  "coachNow": "Qg4 forks their knight on e4 and their pawn on g7, and the pawn on g7 falls.",
+  "gap": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
+ },
+ {
+  "id": 12,
+  "t": 106.5,
+  "kind": "why-not-move",
+  "verdict": "no-why",
+  "ply": 10,
+  "board": {
+   "kind": "game",
+   "fen": "r1bqk2r/ppppnppp/5n2/3Pp3/1b2P3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+   "move": "Nxe5",
+   "moveIsGameMove": false,
+   "then": [
+    "Nxe4"
+   ],
+   "ply": 10,
+   "fenPly": 10,
+   "from": {
+    "ply": 10,
+    "fen": "r1bqk2r/ppppnppp/5n2/3Pp3/1b2P3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 6"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "gist": "White does not want to grab the e5 pawn with the knight, because Black replies …Nxe4 with pressure on the knight on c3.",
+  "coachNow": "Qg4 forks their knight on e4 and their pawn on g7, and the pawn on g7 falls.",
+  "gap": "he fears Nxe5 …Nxe4; the true statement about that exact line is that Qg4 then forks the knight and g7 (his own review line). At depth 20 the engine answers Nxe5 with …Qe7 instead. | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
+ },
+ {
+  "id": 79,
+  "t": 625.8,
+  "kind": "move-purpose",
+  "verdict": "no-why",
+  "ply": 29,
+  "board": {
+   "kind": "game",
+   "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+   "move": "h4",
+   "moveIsGameMove": true,
+   "ply": 29,
+   "fenPly": 28,
+   "from": {
+    "ply": 28,
+    "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "gist": "h4 does not come from nowhere: the pawn on g3 supports the h-pawn's advance.",
+  "coachNow": "h4 clears h3 for your knight on g1, which goes there next. On h3 the pawn had no pawn to guard it, so the knight had to watch it. On h4 your pawn on g3 guards it, and nothing is left on h3 for them to take: the knight is free to leave g1.",
+  "gap": "[re-marked from the v3 recording] | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
+ },
+ {
+  "id": 85,
+  "t": 674.8,
+  "kind": "plan-change",
+  "verdict": "missing",
+  "ply": 29,
+  "board": {
+   "kind": "game",
+   "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 15",
+   "ply": 29,
+   "fenPly": 29,
+   "from": {
+    "ply": 29,
+    "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 15"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "gist": "The f4 idea is not given up for good, but it becomes much less likely once the pawn stands on h5.",
+  "coachNow": null,
+  "gap": "f4 becomes much less likely once the pawn is on h5"
+ },
+ {
+  "id": 86,
+  "t": 695.2,
+  "kind": "why-not-move",
+  "verdict": "missing",
+  "ply": 29,
+  "board": {
+   "kind": "game",
+   "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 15",
+   "ply": 29,
+   "fenPly": 29,
+   "from": {
+    "ply": 29,
+    "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 15"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "gist": "Because once h5 is in, pushing f4 would severely weaken White's own king; it would only be played if circumstances were just right.",
+  "coachNow": null,
+  "gap": "with h5 in, f4 would badly weaken your own king"
+ },
+ {
+  "id": 279,
+  "t": 2043.7,
+  "kind": "plan",
+  "verdict": "no-why",
+  "ply": 39,
+  "board": {
+   "kind": "game",
+   "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+   "move": "Re8",
+   "moveIsGameMove": false,
+   "ply": 39,
+   "fenPly": 39,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "gist": "The correct idea was …Re8: the same plan, bringing a rook into the attack, but without trading the bishops.",
+  "coachNow": "After f5 exf5 Rxf5 Bxf5 Bxf5, they give up a rook for a bishop. Re8 keeps it.",
+  "gap": "plus the probe's plan: …Re5 heads for g5 | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
+ },
+ {
+  "id": 287,
+  "t": 2106.5,
+  "kind": "why-not-move",
+  "verdict": "no-why",
+  "ply": 39,
+  "board": {
+   "kind": "line",
+   "fen": "r1b3k1/p1p2ppp/3p4/2pP2rP/2P1Pp1q/3B1Q2/P1P2P2/R3RKN1 w - - 6 23",
+   "move": "Ke2",
+   "moveIsGameMove": false,
+   "then": [
+    "Bg4"
+   ],
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Re8",
+    "Rfe1",
+    "Re5",
+    "Kf1",
+    "Rg5"
+   ],
+   "sideToMove": "white"
+  },
+  "gist": "…and the king cannot go on to e2 because it gets pinned, so it is stuck on f1, where it will be massacred.",
+  "coachNow": "If Ke2 …Bg4 Qxg4 …Rxg4, they win your queen on g4 and come out 6 pawns' worth up.",
+  "gap": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
+ },
+ {
+  "id": 291,
+  "t": 2106.5,
+  "kind": "plan",
+  "verdict": "no-why",
+  "ply": 39,
+  "board": {
+   "kind": "line",
+   "fen": "r1b3k1/p1p2ppp/3p4/2pP2rP/2P1Pp1q/3B1Q2/P1P2P2/R1R2KN1 w - - 6 23",
+   "move": "e5",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Re8",
+    "Rfc1",
+    "Re5",
+    "Kf1",
+    "Rg5"
+   ],
+   "sideToMove": "white"
+  },
+  "gist": "The correct move is the pawn push e5.",
+  "coachNow": "If e5 …Bg4 Qxf4 …Re8 Ke1 …dxe5 Qg3 …Qxh5, they win back your pawn on h5. The engine still rates e5 fine: you get enough for it.",
+  "gap": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
+ },
+ {
+  "id": 113,
+  "t": 895.9,
+  "kind": "decision-weight",
+  "verdict": "no-why",
+  "ply": 41,
+  "board": {
+   "kind": "game",
+   "fen": "r1b2rk1/p1p3pp/3p4/2pP1p1P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 21",
+   "move": "exf5",
+   "moveIsGameMove": true,
+   "ply": 41,
+   "fenPly": 40,
+   "from": {
+    "ply": 40,
+    "fen": "r1b2rk1/p1p3pp/3p4/2pP1p1P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 21"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "gist": "He concludes White has to take.",
+  "coachNow": "You're clearly better, and the direct way works now: exf5.",
+  "gap": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
+ },
+ {
+  "id": 133,
+  "t": 1033.5,
+  "kind": "plan",
+  "verdict": "no-why",
+  "ply": 53,
+  "board": {
+   "kind": "game",
+   "fen": "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27",
+   "move": "Re6",
+   "moveIsGameMove": true,
+   "then": [
+    "g4",
+    "Rg6+"
+   ],
+   "ply": 53,
+   "fenPly": 52,
+   "from": {
+    "ply": 52,
+    "fen": "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "gist": "His idea is Re6: now if Black pushes …g4, White gives a check on g6 and picks up that pawn. White is defending by tactics.",
+  "coachNow": "They went for Rxh5, heading on to g5 a move later, where it gives check to your king.",
+  "gap": "the walk HELD this as 'not his idea' — it is his idea | NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
+ },
+ {
+  "id": 335,
+  "t": 2389.3,
+  "kind": "plan",
+  "verdict": "no-why",
+  "ply": 53,
+  "board": {
+   "kind": "game",
+   "fen": "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27",
+   "move": "Re6",
+   "moveIsGameMove": true,
+   "then": [
+    "g4",
+    "Rg6+"
+   ],
+   "ply": 53,
+   "fenPly": 52,
+   "from": {
+    "ply": 52,
+    "fen": "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "gist": "So the idea of Re6 comes to him: the g6 square is now within reach of a rook, and with check.",
+  "coachNow": "They went for Rxh5, heading on to g5 a move later, where it gives check to your king.",
+  "gap": "| NOT CONFIRMED in the v4 recording: the keyed sentence is no longer said word for word; re-find or rebuild"
+ },
+ {
+  "id": 216,
+  "t": 1729.4,
+  "kind": "tactic-found",
+  "verdict": "no-why",
+  "ply": null,
+  "board": {
+   "kind": "line",
+   "fen": "r5k1/p1p1q1pp/1p1p2n1/3Ppr1n/2P3P1/4BN1P/P1P2P1K/R2Q1R2 b - - 0 16",
+   "move": "Rxf3",
+   "moveIsGameMove": false,
+   "then": [
+    "Qxf3",
+    "Rf8"
+   ],
+   "from": {
+    "ply": 25,
+    "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13"
+   },
+   "line": [
+    "f5",
+    "exf5",
+    "Bxf5",
+    "Bxf5",
+    "Rxf5",
+    "g4"
+   ],
+   "sideToMove": "black"
+  },
+  "gist": "Black has a very instructive answer: give up the exchange on f3. It should be obvious, since nothing else saves material (if the rook moves away, the knight is lost); the queen must recapture, and the second rook then arrives on f8 with gain of time.",
+  "coachNow": "…Rxf3 is the engine's own choice here, and they stay a little better.",
+  "gap": "strict pass: the verdict is said; why the exchange must be given (nothing else saves material) is not"
+ }
+]
