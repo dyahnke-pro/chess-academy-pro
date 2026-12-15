@@ -2599,8 +2599,8 @@
   },
   "211": {
    "ply": null,
-   "verdict": "whole",
-   "note": "same sentence as #210 [v3 probes]",
+   "verdict": "no-why",
+   "note": "Ng5 heading for e6 is said; that the early …f5 is what allows it, and that …h6 would cover g5, are not",
    "coach": {
     "ply": null,
     "computer": "tryLines",

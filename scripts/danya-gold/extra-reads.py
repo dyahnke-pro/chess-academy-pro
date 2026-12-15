@@ -81,11 +81,14 @@ def do_tries(fens):
     eng = engine()
     with open(os.path.join(BENCH, 'try-reads-extra.jsonl'), 'a') as f:
         for n, fen in enumerate(fens):
-            if key(fen) in done: continue
+            # TRY_DEPTH=<n>: a DEEPER re-read of boards already read (a sharp line where depth 12
+            # picks the wrong move); the later row wins in the loader.
+            deep = int(os.environ.get('TRY_DEPTH', '0'))
+            if key(fen) in done and not deep: continue
             b = chess.Board(fen)
             if b.is_game_over() or b.legal_moves.count() < 2: continue
             k = b.legal_moves.count()
-            f.write(json.dumps({'fen': fen, 'wide': lines(eng, b, 10, k), 'fan': lines(eng, b, 12, k)}) + '\n'); f.flush()
+            f.write(json.dumps({'fen': fen, 'wide': lines(eng, b, 10, k), 'fan': lines(eng, b, deep or 12, k)}) + '\n'); f.flush()
             done.add(key(fen))
             print('tries', n + 1, '/', len(fens), flush=True)
     eng.quit()
