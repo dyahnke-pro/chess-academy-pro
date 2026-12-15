@@ -180,7 +180,11 @@ export type TryClaim =
   /** STEP ASIDE, THEN RUN (mirror -FRuDd_oXz4 #313): the try moves a piece off `square`, a square next to its own
    *  king, and the king steps there later in the line (`kingMove`) with enemy pieces (`danger`) bearing on the
    *  squares round it. `inCheck`: the try answers a check, the king had no square, and `square` is one now (#306). */
-  | { kind: 'clears-flight'; square: Square; piece: PieceSymbol; kingMove: string | null; between: string[]; danger: TryUnit[]; inCheck: boolean; blocks: boolean }
+  | { kind: 'clears-flight'; square: Square; piece: PieceSymbol; kingMove: string | null; between: string[]; danger: TryUnit[]; inCheck: boolean; blocks: boolean;
+    /** THE SAME IDEA ON THE WRONG SQUARE (mirror -FRuDd_oXz4 #286/#302/#312): the piece lands on `square`, next to the
+     *  square the king runs to, so it takes that square from the king; another try (`better`) steps the same piece off
+     *  the same square to one that is not next to it, and the engine has this try `gapCp` (a pawn or more) below it. */
+    takesNext?: { square: Square; better: string; gapCp: number } }
   /** A knight try lands one jump from `hole`: an empty square deep in their camp (their first three ranks, the
    *  c- to f-files) that no pawn of theirs can ever cover, that a pawn of the mover's backs, and that the knight did not eye before (mirror #210:
    *  after …f5, Ng5 heads for e6). `guard`: a piece of theirs that covers the hole. */
@@ -1875,6 +1879,16 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
   // The queens are gone and the engine has the ending level.
   if (!units(b, 'w').some((u) => u.piece === 'q') && !units(b, 'b').some((u) => u.piece === 'q') && best.mate === null && Math.abs(best.evaluation) < 40) {
     push(bestMove, { kind: 'ending-level' }, null, 0, best);
+  }
+  // The same step aside, to a square next to the king's new one, beside one that is not.
+  const flights = out.filter((x) => x.claim.kind === 'clears-flight' && !x.claim.inCheck && x.claim.kingMove);
+  for (const x of flights) {
+    if (x.claim.kind !== 'clears-flight') continue;
+    const to = x.uci.slice(2, 4) as Square;
+    if (!nextTo(to, x.claim.square)) continue;
+    const sq0 = x.claim.square;
+    const better = flights.filter((y) => y !== x && y.claim.kind === 'clears-flight' && y.claim.square === sq0 && y.uci.slice(0, 2) === x.uci.slice(0, 2) && !nextTo(y.uci.slice(2, 4) as Square, sq0) && x.costCp - y.costCp >= 100).sort((p, q) => p.costCp - q.costCp)[0];
+    if (better) x.claim.takesNext = { square: to, better: better.name, gapCp: x.costCp - better.costCp };
   }
   // If a pawn falls: the square it alone held.
   for (const o of outpostIfFalls(args.fen)) {

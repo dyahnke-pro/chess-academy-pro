@@ -55,3 +55,19 @@ describe('the guard is a knight still on its home square (#272)', () => {
     expect(t.some((x) => /guards h3/.test(x))).toBe(false);
   });
 });
+
+describe('the same step aside on the wrong square (#286/#302/#312)', () => {
+  // 20…Re8: the rook leaves f1 so the king can run there; on e1 it stands on the king's next square.
+  const FEN = 'r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21';
+  const BE2: L = { moves: ['d3e2', 'e8e4', 'f3e4', 'h4g5', 'g2h2', 'g5h4'], cp: 0 };
+  const RFC1: L = { moves: ['f1c1', 'e8e5', 'g2f1', 'e5g5', 'e4e5', 'h4h2', 'e5e6', 'h2g1', 'f1e2', 'g1g4'], cp: -21 };
+  const RFE1: L = { moves: ['f1e1', 'e8e5', 'g2f1', 'e5g5', 'e4e5', 'c8g4', 'f3g2', 'h4h5', 'd3e4', 'g4h3'], cp: -239 };
+  it('Rfe1 clears f1 too, but takes e1 from the king: about two pawns below Rfc1', () => {
+    const t = said(FEN, [BE2, RFC1, RFE1]);
+    expect(t).toContain('Rfe1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes. But from e1 the rook takes e1 away from your king once it stands on f1: the engine rates Rfe1 about two pawns below Rfc1, which leaves that square free.');
+    expect(t.some((x) => /^Rfc1 steps the rook off f1.*then the king goes\.$/.test(x))).toBe(true);
+  });
+  it('no comparison when Rfc1 is not read', () => {
+    expect(said(FEN, [BE2, { ...RFC1, moves: ['a1c1', 'e8e5'] }, RFE1]).some((x) => /takes e1 away/.test(x))).toBe(false);
+  });
+});

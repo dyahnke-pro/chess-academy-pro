@@ -4147,7 +4147,9 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       if (c.inCheck) return `${t.name} ${c.blocks ? 'blocks the check' : 'answers the check'} and frees ${c.square} for ${whose} king, which had no square to go to.`;
       const from = c.danger.length ? `, away from ${andList(c.danger.map((d) => tryUnit(d, student)))}` : '';
       const after = c.between.length ? `after ${c.between.join(' ')}, ` : '';
-      return `${t.name} steps the ${piece} off ${c.square} so that ${whose} king can run there: ${after}${c.kingMove} takes it${from}. The ${piece} steps aside first, then the king goes.`;
+      const g = c.takesNext?.gapCp ?? 0;
+      const wrong = c.takesNext ? ` But from ${c.takesNext.square} the ${piece} takes ${c.takesNext.square} away from ${whose} king once it stands on ${c.square}: the engine rates ${t.name} ${g < 125 ? 'about a pawn' : g < 175 ? 'about a pawn and a half' : g < 250 ? 'about two pawns' : 'far'} below ${c.takesNext.better}, which leaves that square free.` : '';
+      return `${t.name} steps the ${piece} off ${c.square} so that ${whose} king can run there: ${after}${c.kingMove} takes it${from}. The ${piece} steps aside first, then the king goes.${wrong}`;
     }
     case 'forced-give': {
       const mine = t.mover === student;
