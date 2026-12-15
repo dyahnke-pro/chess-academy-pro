@@ -5769,6 +5769,12 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
     }
     case 'mate-in-two-threat': {
       const chk = `${poss(l.attacker)} ${PIECE_WORD[l.checker.piece]} on ${l.checker.square}`;
+      if (l.lead) {
+        // A check with one answer first, then the net: the whole chain is forced, so the first check is the threat.
+        const foe = l.attacker === 'w' ? 'b' : 'w';
+        const first = `${poss(l.attacker)} ${PIECE_WORD[l.lead.checker.piece]} on ${l.lead.checker.square}`;
+        return `${Poss(l.attacker)} pieces threaten a forced mate, and it starts with the check on ${l.lead.checkOn}: ${first} checks there, the only answer is ${dotted(l.lead.only, foe)}, and then ${chk} checks on ${l.checkOn} and every answer allows mate next move. A mate threat comes first, so it has to be answered now.`;
+      }
       return rotateStem([
         `${Poss(l.attacker)} pieces threaten mate in two: ${chk} checks on ${l.checkOn}, and every answer allows mate next move. After ${dotted(l.reply, l.attacker === 'w' ? 'b' : 'w')}, the ${PIECE_WORD[l.mater.piece]} on ${l.mater.square} mates on ${l.mateOn}. It is a pattern worth knowing: a check that drives the king into the mating net.`,
         `A mating pattern: ${chk} can check on ${l.checkOn}, and every answer runs into mate next move: after ${dotted(l.reply, l.attacker === 'w' ? 'b' : 'w')}, the ${PIECE_WORD[l.mater.piece]} mates on ${l.mateOn}. A mate threat comes first, so it has to be answered now.`,

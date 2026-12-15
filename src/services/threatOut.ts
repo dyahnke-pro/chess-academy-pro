@@ -139,6 +139,40 @@ export function checkThenMateAgainst(fen: string, target: 'w' | 'b'): { fen: str
 }
 
 /**
+ * One step deeper than checkThenMateAgainst: a check with exactly ONE legal answer, after which the
+ * attacker has a check that mates next move whatever the answer. A chain of checks the defender
+ * cannot leave, so it is a threat that must be met now. Null when a shorter mate threat stands.
+ */
+export function checkChainMateAgainst(fen: string, target: 'w' | 'b'): { fen: string; first: { san: string; from: string; to: string }; only: string; two: NonNullable<ReturnType<typeof checkThenMateAgainst>> } | null {
+  const attacker = target === 'w' ? 'b' : 'w';
+  let probeFen = fen;
+  try {
+    let c = new Chess(fen);
+    if (c.turn() === target) {
+      const flipped = flipSideToMove(fen);
+      if (!flipped) return null;
+      probeFen = flipped;
+      c = new Chess(probeFen);
+    }
+    if (c.turn() !== attacker || c.inCheck()) return null;
+    if (mateScan(probeFen, target, true).moves.length || checkThenMateAgainst(probeFen, target)) return null;
+    for (const m of c.moves({ verbose: true })) {
+      if (!/\+$/.test(m.san)) continue;
+      c.move(m);
+      const replies = c.moves({ verbose: true });
+      if (replies.length === 1) {
+        c.move(replies[0]);
+        const two = checkThenMateAgainst(c.fen(), target);
+        c.undo();
+        if (two) { c.undo(); return { fen: probeFen, first: { san: m.san, from: m.from, to: m.to }, only: replies[0].san, two }; }
+      }
+      c.undo();
+    }
+  } catch { return null; }
+  return null;
+}
+
+/**
  * The immediate must-defend for `subjectColor` at `fen`: what the OTHER side
  * wins on its next move. Turn-aware, so it is correct whoever is to move — the
  * subject need not be the side to move (a post-move narration reads the position
