@@ -216,7 +216,11 @@
    "coach": {
     "ply": null,
     "computer": "lineTactics(line board)",
-    "text": "Qg4 forks their knight on e4 and their pawn on g7, and the pawn on g7 falls."
+    "text": "Qg4 forks their knight on e4 and their pawn on g7, and the pawn on g7 falls.",
+    "line": [
+     "Nxe5",
+     "Nxe4"
+    ]
    },
    "note": "he fears Nxe5 …Nxe4; the true statement about that exact line is that Qg4 then forks the knight and g7 (his own review line). At depth 20 the engine answers Nxe5 with …Qe7 instead."
   },
