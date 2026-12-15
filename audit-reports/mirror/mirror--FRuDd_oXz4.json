@@ -34,16 +34,31 @@
   },
   "175": {
    "ply": null,
-   "verdict": "wait-map",
-   "note": "Sicilian pin-variation line; gold board wrong"
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If e5 …Nd5, Qg4 hits their units on g7 and e6 at once."
+   }
   },
   "176": {
    "ply": null,
-   "verdict": "wait-map"
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Qxg7 is the engine's own choice here, and you stay clearly better."
+   },
+   "note": "'the discovered check does no harm' not said"
   },
   "177": {
    "ply": null,
-   "verdict": "wait-map"
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Ne4+ is a real mistake: the engine prefers …Nb5+. The answer is axb4, and the engine rates …Ne4+ far worse."
+   }
   },
   "2": {
    "ply": 2,
@@ -133,8 +148,13 @@
    }
   },
   "173": {
-   "ply": 8,
-   "verdict": "wait-map"
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "lineTactics(line board)",
+    "text": "Qg4 forks their knight on e4 and their pawn on g7, and the pawn on g7 falls."
+   }
   },
   "174": {
    "ply": 8,
@@ -162,12 +182,23 @@
    "note": "space edge said; 'Black keeps winning chances' not"
   },
   "198": {
-   "ply": 9,
-   "verdict": "wait-map"
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "After …d6 f3: With the kings on opposite wings, your attacking plan is a pawn storm at their king on g8: g4, h4 and f4."
+   }
   },
   "199": {
-   "ply": 9,
-   "verdict": "wait-map"
+   "ply": null,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Bxc3 is the engine's own choice here, and you stay a little better."
+   },
+   "note": "the line's end (a pawn up, bishop pair, better structure) is not summed up"
   },
   "200": {
    "ply": 9,
@@ -597,13 +628,19 @@
    "why": "another opening's history"
   },
   "54": {
-   "ply": 25,
-   "verdict": "wait-map",
-   "note": "line after taking on h5"
+   "ply": null,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If …exd3 gxh7+ …Kxh7, they win back your bishop on d3. Even so, the engine prefers …Rxf3."
+   },
+   "note": "the material count at the end of his line is not said"
   },
   "55": {
    "ply": 25,
-   "verdict": "wait-map"
+   "verdict": "set-aside",
+   "why": "his judgement of how hard Black's choice is"
   },
   "56": {
    "ply": 25,
@@ -725,12 +762,23 @@
    "note": "their plan named; 'the easier plan' not"
   },
   "67": {
-   "ply": 26,
-   "verdict": "wait-map"
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Nd2 is playable, a little below Ng1, and they stay a little better."
+   },
+   "note": "plus the line Nd2 …Qd7 g4"
   },
   "68": {
-   "ply": 26,
-   "verdict": "wait-map"
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "whyNotMove(line board)",
+    "text": "g4 gives up the f4 square for good: no pawn of yours can cover it again, and their knight on g6 can get there. The engine still rates it best, a little ahead of Rh1."
+   }
   },
   "69": {
    "ply": 26,
@@ -1397,14 +1445,23 @@
    }
   },
   "286": {
-   "ply": 39,
-   "verdict": "wait-map",
-   "note": "probe returned nothing I have read yet"
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "temptingOnBoard(line board)",
+    "text": "Rfe1 is the obvious try, but …Re5 is the answer. The better move puts your rook on the open b-file. Rfe1 achieves nothing, and gives back part of your edge."
+   }
   },
   "288": {
-   "ply": 39,
-   "verdict": "wait-map",
-   "note": "same"
+   "ply": null,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "After Rfc1 …Re5: their plan in the best line: …Rg5 brings more force toward your king, …Bg4 develops and hits your queen on f3, then …Re8 puts a rook on the half-open e-file and adds pressure on your pawn on e5."
+   },
+   "note": "no verdict on Rfc1 itself, and no reason"
   },
   "287": {
    "ply": 39,
@@ -2253,28 +2310,49 @@
   },
   "178": {
    "ply": null,
-   "verdict": "wait-map",
-   "note": "Sicilian detour: no engine read of that board yet"
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "a3 hits their bishop on b4."
+   }
   },
   "180": {
    "ply": null,
-   "verdict": "wait-map",
-   "note": "Sicilian detour: no engine read of that board yet"
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Ba5 is a clear step down from …Nb5+, and you stay clearly better."
+   },
+   "note": "Bh6 against the loose rook on f8 not said"
   },
   "181": {
    "ply": null,
-   "verdict": "wait-map",
-   "note": "Sicilian detour: no engine read of that board yet"
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "b4 is a real mistake: the engine prefers Nb3. The answer is …Bb6, and the engine rates b4 far worse."
+   }
   },
   "182": {
    "ply": null,
-   "verdict": "wait-map",
-   "note": "Sicilian detour: no engine read of that board yet"
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If Nb3 …Bc7 bxc3, you win their knight on c3."
+   }
   },
   "183": {
    "ply": null,
-   "verdict": "wait-map",
-   "note": "Sicilian detour: no engine read of that board yet"
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Bc7 bxc3 wins their knight on c3 for you. The engine still rates …Bc7 fine: they get enough for it."
+   }
   },
   "179": {
    "ply": null,
@@ -2621,9 +2699,14 @@
    "why": "mapper: remark (analogy; the board half, keep the king on g2, is #12"
   },
   "124": {
-   "ply": 48,
-   "verdict": "wait-map",
-   "note": "board certain, either rook to g1; to judge"
+   "ply": null,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 48,
+    "computer": "tryLines",
+    "text": "Rhg1 puts the rook on the half-open g-file."
+   },
+   "note": "'so the king gets a way out' not said"
   },
   "125": {
    "ply": null,
