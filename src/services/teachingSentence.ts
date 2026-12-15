@@ -5635,6 +5635,19 @@ export function renderDeadWing(t: { mine: boolean; wing: 'queenside' | 'kingside
   return `The ${t.wing} is closed and quiet${king}: every file is blocked, no pawns touch and nothing there is attacked. The play is ${andList(zones)}, where ${t.mine ? 'your' : 'their'} targets are ${andList([...t.action])}.`;
 }
 
+/** The quiet wing (`wingWithoutPieces.quietWing`): what really stands there, and the pushes that would open it. */
+export function renderQuietWing(t: { wing: 'queenside' | 'kingside'; student: 'w' | 'b'; held: ReadonlyArray<{ square: string; color: 'w' | 'b' }>; pushes: { w: readonly string[]; b: readonly string[] } }): string {
+  const other = t.wing === 'queenside' ? 'kingside' : 'queenside';
+  const whose = (c: 'w' | 'b'): string => (c === t.student ? 'your' : 'their');
+  const fire = t.held.length === 0 ? 'nothing there is attacked'
+    : t.held.length === 1 ? `the only unit under fire, ${whose(t.held[0].color)} pawn on ${t.held[0].square}, has a pawn guarding it`
+      : `the only units under fire, the pawns on ${andList(t.held.map((h) => h.square))}, each have a pawn guarding them`;
+  const named = (c: 'w' | 'b'): string | null => (t.pushes[c].length ? `${orList(t.pushes[c].map((m) => `${c === 'b' ? '…' : ''}${m}`))} for ${c === t.student ? 'you' : 'them'}` : null);
+  const pushes = [named(t.student), named(t.student === 'w' ? 'b' : 'w')].filter((x): x is string => !!x);
+  const opens = pushes.length ? ` It opens only with a pawn push: ${andList(pushes)}.` : ' No pawn push can open it for now.';
+  return `The ${t.wing} is quiet for now: no pawns touch there, and ${fire}. Both kings are on the ${other}, and that is where the play is.${opens}`;
+}
+
 /** 475QvJRimkI#83: the sideline's practical frame, once a game. */
 export function renderOffMainRoad(t: { mine: boolean; san: string; moveNo: number; pct: number; mainSan: string; games: number }): string {
   const share = t.pct < 1 ? 'under one in a hundred' : `about ${Math.round(t.pct)}%`;

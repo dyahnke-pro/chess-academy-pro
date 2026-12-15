@@ -163,3 +163,58 @@ export function deadWingAfter(fenBefore: string, san: string): DeadWing | null {
   const old = new Set(before.action);
   return now.action.some((s) => !old.has(s)) ? now : null;
 }
+
+// ── THE QUIET WING (mirror -FRuDd_oXz4 #56, corrected) ───────────────────────
+// A wing neither king stands on, said as it really stands: no pawns touch
+// there, the only units under fire are pawns a pawn guards, and both kings
+// live on the other wing. It is not dead: the pawn pushes that would open it
+// are named, each side's own.
+export interface QuietWing {
+  wing: 'queenside' | 'kingside';
+  /** Pawns on the wing that are attacked and guarded by a pawn (nothing else there is attacked). */
+  held: Array<{ square: Square; color: Color }>;
+  /** One-move pawn pushes on the wing that would touch an enemy pawn, per side (SAN, bare). */
+  pushes: { w: string[]; b: string[] };
+}
+
+export function quietWing(fen: string): QuietWing | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const units = c.board().flat().filter((p): p is NonNullable<typeof p> => !!p);
+  const kings = units.filter((u) => u.type === 'k');
+  for (const wing of ['queenside', 'kingside'] as const) {
+    const files = WING_OF[wing];
+    const otherFiles = WING_OF[wing === 'queenside' ? 'kingside' : 'queenside'];
+    if (kings.length !== 2 || !kings.every((k) => otherFiles.includes(k.square[0]))) continue;
+    const on = units.filter((u) => files.includes(u.square[0]));
+    const foeOf = (col: Color): Color => (col === 'w' ? 'b' : 'w');
+    const contact = on.some((u) => u.type === 'p' && c.attackers(u.square, foeOf(u.color)).some((a) => c.get(a)?.type === 'p'));
+    if (contact) continue;
+    const hit = on.filter((u) => c.attackers(u.square, foeOf(u.color)).length > 0);
+    if (hit.some((u) => u.type !== 'p' || !c.attackers(u.square, u.color).some((g) => c.get(g)?.type === 'p'))) continue;
+    const pushes: QuietWing['pushes'] = { w: [], b: [] };
+    for (const side of ['w', 'b'] as const) {
+      const parts = fen.split(' '); parts[1] = side; parts[3] = '-';
+      let b: Chess;
+      try { b = new Chess(parts.join(' ')); } catch { continue; }
+      for (const m of b.moves({ verbose: true })) {
+        if (m.piece !== 'p' || m.captured || m.promotion || !files.includes(m.to[0])) continue;
+        const r = Number(m.to[1]) + (side === 'w' ? 1 : -1);
+        const touches = [m.to.charCodeAt(0) - 1, m.to.charCodeAt(0) + 1].some((f) => { const p = f >= 97 && f <= 104 ? c.get(`${String.fromCharCode(f)}${r}` as Square) : null; return !!p && p.type === 'p' && p.color !== side; });
+        if (touches) pushes[side].push(m.san);
+      }
+    }
+    return { wing, held: hit.map((u) => ({ square: u.square, color: u.color })), pushes };
+  }
+  return null;
+}
+
+/** The quiet wing on the board after `san`, when the move changed the
+ *  structure (a pawn move or a capture) and the wing is not the dead one. */
+export function quietWingAfter(fenBefore: string, san: string): QuietWing | null {
+  let c: Chess;
+  let changed: boolean;
+  try { c = new Chess(fenBefore); const m = c.move(san); if (!m) return null; changed = m.piece === 'p' || !!m.captured; } catch { return null; }
+  if (!changed && !rawFiring()) return null;
+  return quietWing(c.fen());
+}

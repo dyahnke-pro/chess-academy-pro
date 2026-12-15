@@ -240,7 +240,7 @@ import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
 import { pinStrain, pinComingAfter, frozenPins } from './pinPressure';
 import { situationLessons, lessonSquares } from './situationLesson';
-import { deadWingAfter } from './wingWithoutPieces';
+import { deadWingAfter, quietWingAfter } from './wingWithoutPieces';
 import { offMainRoad } from './openingTheory';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
@@ -389,7 +389,7 @@ import { habitMoments, habitRoundFourSquares } from './habitMoments';
  *  said behind the sideline line on c3, one move before). */
 const BOOK_HABITS: ReadonlySet<string> = new Set(['book-standing', 'book-compare', 'club-practice']);
 import { renderHabitMoment } from './teachingSentence';
-import { renderEngineJudgement, renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderSquareSatOn, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget, renderStandingColour } from './teachingSentence';
+import { renderEngineJudgement, renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderSquareSatOn, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderQuietWing, renderOpeningRoads, renderFileTarget, renderStandingColour } from './teachingSentence';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
 import { BOOK_JOB_IDEA, FUNDAMENTAL_IDEA } from './ideaKind';
 import { computeMoveFundamentals } from './moveFundamentals';
@@ -9477,7 +9477,17 @@ export const BOARD_COMPUTERS = {
   deadWing: {
     read: ({ fenBefore, san, student }, fact) => safe(() => {
       const d = deadWingAfter(fenBefore, san);
-      if (!d) return null;
+      if (!d) {
+        // No dead wing: a wing neither king stands on, quiet but not closed, is said as it stands.
+        const q = quietWingAfter(fenBefore, san);
+        if (!q) return null;
+        const qAfter = boardAfter(fenBefore, san) ?? fenBefore;
+        const qText = renderQuietWing({ wing: q.wing, student, held: q.held, pushes: q.pushes });
+        const qSquares = q.held.map((h) => h.square);
+        const qKey = `quiet-wing:${q.wing}`;
+        return fact({ key: qKey, claims: [qKey], text: qText, proof: squaresProof(qText, qSquares) ?? NO_PROOF.description, squares: qSquares, stakes: null,
+          seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: qAfter });
+      }
       const after = boardAfter(fenBefore, san) ?? fenBefore;
       const board = new Chess(after);
       const kings = d.kings.map((k) => ({ square: k, mine: board.get(k)?.color === student }));
