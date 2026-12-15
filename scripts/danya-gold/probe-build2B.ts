@@ -13,7 +13,8 @@ for (const r of rows) {
   const spoken = { live: [] as any[], review: [] as any[] };
   const held = { live: [] as Array<{ fact: any; why: string }>, review: [] as Array<{ fact: any; why: string }> };
   let facts: any[] = []; let err: string | null = null;
-  try { facts = factsOn(r.fen, r.san, r.student, { video: process.env.PROBE_NO_GAME ? null : r.id.split('#')[0], spoken, held }); } catch (e) { err = String(e); }
+  // PROBE_FACTS_ONLY: what is computed (the game's history, no walk): fast discovery.
+  try { facts = factsOn(r.fen, r.san, r.student, process.env.PROBE_FACTS_ONLY ? { video: r.id.split('#')[0] } : { video: process.env.PROBE_NO_GAME ? null : r.id.split('#')[0], spoken, held }); } catch (e) { err = String(e); }
   const u = (xs: string[]): string[] => [...new Set(xs)];
   appendFileSync(out, JSON.stringify({ id: r.id, fen: r.fen, san: r.san, err,
     said: u(spoken.review.map((f) => `${f.computer}: ${f.text}`)),

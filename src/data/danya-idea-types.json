@@ -341,6 +341,7 @@
   "needs care",
   "once the idea is clear commit to the move",
   "only m keeps s score",
+  "p s indian defense a dynamic opening its play is double edged",
   "pick the safest simplest n",
   "pick the side",
   "pick the side quickly",
@@ -441,8 +442,12 @@
   "after m m m m s lose a p m keeps it",
   "after m m s give up a p for a p"
  ],
+ "lineCut": [
+  "cuts s p off from s p on m"
+ ],
  "lineTactics": [
   "after m if m m m and m forks",
+  "after m if m m m m",
   "after m m and m both run into m which forks s p on m and s p on m",
   "after m m forks s p on m and s p on m and the p on m falls",
   "after m m forks s p on m s p on m and s p on m",
@@ -506,6 +511,7 @@
   "s play m it lands a battery",
   "s play m it trades p",
   "s play m it trades the p for the p",
+  "threatens m forks the p and p on m",
   "trades the p for the p",
   "which trades p",
   "wins a p and nothing can take back",
@@ -597,12 +603,21 @@
   "leave s m p and play m"
  ],
  "openingAnnouncementForGame": [
+  "after m the game heads for the p s indian defense or the gr nfeld defense",
   "alekhine defense modern variation larsen variation",
+  "by a different move order the game has transposed into the n p game",
   "is an anti sicilian s does not open the centre with an early m",
   "moscow variation",
+  "s the exchange variation of the ruy lopez",
+  "s the fianchetto variation of the p s indian defense",
+  "s the n p attack of the alekhine defense",
   "s the nimzowitsch system of the french defense",
   "the pirc is a sister of the modern defense",
+  "this game is the blackmar diemer gambit",
+  "this game is the italian game",
+  "this game is the modern defense",
   "this game is the philidor defense",
+  "this game is the scandinavian defense",
   "this game is the sicilian defense bowdler attack"
  ],
  "openingEquivalence": [
@@ -1114,7 +1129,7 @@
   "s p on m can jump to m an outpost s p on m backs it up and no p of s can ever kick it nothing of s covers m yet",
   "s p on m cannot use m where s own p stands",
   "s p on m keeps watch on m",
-  "s p on m takes m from s p on m and m from s p on m",
+  "s p on m takes m from s p on m and takes m from s p on m",
   "so it is overextended m hits it at once"
  ],
  "standingColour": [
@@ -1305,6 +1320,7 @@
   "m leaves s p on m to be taken m wins it",
   "m leaves s p on m with no p to guard it",
   "m only chases the p m steps it to m",
+  "m opens the c file in front of s p on m",
   "m runs into m a check that also hits s p on m",
   "m simply removes the p",
   "m walks into a pin s p on m pins s p on m to s p on m",
@@ -1312,6 +1328,7 @@
   "no need to rush it",
   "on m m hits it at once",
   "on m m hits it at once and m is covered by s p on m",
+  "runs into m which hits s p on m and s p on m at once",
   "the engine still rates it best"
  ]
 }

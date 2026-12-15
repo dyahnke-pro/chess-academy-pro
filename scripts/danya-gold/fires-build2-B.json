@@ -9,7 +9,7 @@
   "computer": "openingAnnouncementForGame",
   "claim": "It's the Nimzowitsch System of the French Defense",
   "round": "r1",
-  "pending": true
+  "said": "openingAnnouncementForGame: It's the Nimzowitsch System of the French Defense."
  },
  {
   "video": "6si_sctYAS0",
@@ -21,7 +21,8 @@
   "computer": "planIdeas",
   "claim": "Two ways to meet the pressure on your pawn on d4: c3 keeps a pawn behind it, while Bd3 develops and lets …cxd4 take the base of your chain",
   "round": "r1",
-  "pending": true
+  "pending": true,
+  "why_pending": "HELD: already-said"
  },
  {
   "video": "6si_sctYAS0",
@@ -33,7 +34,8 @@
   "computer": "planIdeas",
   "claim": "If they castle short, your bishop on d3 is already aimed at h7",
   "round": "r1",
-  "pending": true
+  "pending": true,
+  "why_pending": "HELD: already-said"
  },
  {
   "video": "6si_sctYAS0",
@@ -45,7 +47,8 @@
   "computer": "planIdeas",
   "claim": "Next comes development: O-O, the king to safety and a rook toward the centre",
   "round": "r1",
-  "pending": true
+  "pending": true,
+  "why_pending": "HELD: already-said"
  },
  {
   "video": "6si_sctYAS0",
@@ -57,7 +60,7 @@
   "computer": "lineTactics",
   "claim": "their queen on d8 guards their rook on a8, so a4 no longer wins it",
   "round": "r1",
-  "pending": true
+  "said": "lineTactics: After …Bb7, their queen on d8 guards their rook on a8, so a4 no longer wins it: after …a6 axb5 …axb5, Rxa8 is taken back."
  },
  {
   "video": "6si_sctYAS0",
@@ -69,7 +72,8 @@
   "computer": "boardPlanFacts",
   "claim": "The plan from here is to win their weak pawn on e6",
   "round": "r1",
-  "pending": true
+  "pending": true,
+  "why_pending": "HELD: already-said"
  },
  {
   "video": "6si_sctYAS0",
@@ -81,7 +85,8 @@
   "computer": "boardPlanFacts",
   "claim": "The plan from here is to win their weak pawn on e6",
   "round": "r1",
-  "pending": true
+  "pending": true,
+  "why_pending": "HELD: already-said"
  },
  {
   "video": "6si_sctYAS0",
@@ -93,7 +98,7 @@
   "computer": "lineTactics",
   "claim": "Qe2 forks their pawn on e6 and their pawn on c4",
   "round": "r1",
-  "pending": true
+  "said": "lineTactics: Qe2 forks their pawn on e6 and their pawn on c4, and the pawn on c4 falls."
  },
  {
   "video": "6si_sctYAS0",
@@ -105,7 +110,7 @@
   "computer": "lineTactics",
   "claim": "walks into Rxe6+, which gives check, but the pin is the point",
   "round": "r1",
-  "pending": true
+  "said": "lineTactics: …Ke7 walks into Rxe6+, which gives check, but the pin is the point: it pins their knight on c6 to their queen on b6."
  },
  {
   "video": "6si_sctYAS0",
@@ -115,9 +120,10 @@
   "san": "Bd3",
   "student": "w",
   "computer": "squareReads",
-  "claim": "Your pawn on e5 takes d6 from their bishop on f8 and f6 from their knight on g8",
+  "claim": "Your pawn on e5 takes d6 from their bishop on f8 and takes f6 from their knight on g8",
   "round": "r1",
-  "pending": true
+  "pending": true,
+  "why_pending": "NOT-COMPUTED"
  },
  {
   "video": "6si_sctYAS0",
@@ -129,7 +135,7 @@
   "computer": "planIdeas",
   "claim": "Their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win",
   "round": "r1",
-  "pending": true
+  "said": "tryLines: After c3 …fxe5: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it, and Qa4, Qe2 or Ra4 adds another attacker."
  },
  {
   "video": "6si_sctYAS0",
@@ -141,7 +147,7 @@
   "computer": "planIdeas",
   "claim": "changes the plan: their pawn on e6 has no pawn left that can guard it, so it is a new target, next to c4",
   "round": "r1",
-  "pending": true
+  "said": "planIdeas: Their …f6 changes the plan: their pawn on e6 has no pawn left that can guard it, so it is a new target, next to c4. It is also the pawn in front of their king on e8."
  },
  {
   "video": "6si_sctYAS0",
@@ -153,7 +159,7 @@
   "computer": "planIdeas",
   "claim": "That makes it a target to surround and win",
   "round": "r1",
-  "pending": true
+  "said": "tryLines: The plan on this board, starting with …Nb4 Nc3: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Qe2 adds another attacker."
  },
  {
   "video": "6si_sctYAS0",
@@ -165,7 +171,8 @@
   "computer": "tryLines",
   "claim": "Qe2 is a viable alternative to Ne4",
   "round": "r1",
-  "pending": true
+  "pending": true,
+  "why_pending": "computed-not-in-walk"
  },
  {
   "video": "6si_sctYAS0",
@@ -177,7 +184,8 @@
   "computer": "planIdeas",
   "claim": "Finish development before going after their pawn on c4",
   "round": "r1",
-  "pending": true
+  "pending": true,
+  "why_pending": "HELD: already-said"
  },
  {
   "video": "25w0mYsx_Lk",
@@ -333,6 +341,102 @@
   "computer": "lineCut",
   "claim": "cuts their queen off from your pawn on d5",
   "round": "r4",
+  "pending": true
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#7",
+  "idea": "Bc4 threatens Bxf7+ followed by Nxe5",
+  "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+  "san": "Nxe5",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "After Bc4, if …b5, Bxf7+ …Kxf7 Nxe5+",
+  "round": "r1",
+  "pending": true
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#56",
+  "idea": "Knight on c4 hits the d6 bishop and e5",
+  "fen": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP1N2PP/R3Q1K1 w q - 5 13",
+  "san": "Bd3",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "runs into Nc4, which hits their bishop on d6 and their pawn on e5 at once",
+  "round": "r1",
+  "pending": true
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#111",
+  "idea": "Rather than provoke ...f6 with Raf1, consider pulling the bishop off g5",
+  "fen": "2k1rrn1/ppqn1ppp/2pb4/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 w - - 11 16",
+  "san": "Raf1",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If Raf1, …f6 strikes in the centre and hits your bishop on g5",
+  "round": "r1",
+  "pending": true
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#152",
+  "idea": "Rd3 or Qd6 instead was clearly winning; he missed it",
+  "fen": "4k3/1p1nnNrp/1qp1Q1p1/p3P3/1PB5/2P2R2/P5P1/7K w - - 0 32",
+  "san": "bxa5",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Qd6 is about as good as Rd3, and you stay winning",
+  "round": "r1",
+  "pending": true
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#243",
+  "idea": "Both underestimated ...exd4 cxd4 ...Qb6 hitting the centre",
+  "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+  "san": "Qc7",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "If …exd4 cxd4, …Qb6 hits your units on d4 and b2 at once",
+  "round": "r1",
+  "pending": true
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#248",
+  "idea": "The Rxf6 and Nd6+ idea essentially won the game",
+  "fen": "2k1r3/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K w - - 2 24",
+  "san": "Rxf6",
+  "student": "w",
+  "computer": "moveAspects",
+  "claim": "it threatens Nd6+ — forks the king and rook on e8",
+  "round": "r1",
+  "pending": true
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#271",
+  "idea": "Qh7 or Qg7 were viable too, but Qe6 caught the eye",
+  "fen": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
+  "san": "Qe6",
+  "student": "w",
+  "computer": "tryLines",
+  "claim": "Qxh7 is a viable alternative to Qe6",
+  "round": "r1",
+  "pending": true
+ },
+ {
+  "video": "2Mys0GRUgM4",
+  "id": "2Mys0GRUgM4#35",
+  "idea": "cxb5 would open the c-file, which only Black benefits from",
+  "fen": "r2q1rk1/p2b1pbp/2np1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
+  "san": "Nxb5",
+  "student": "w",
+  "computer": "whyNotMove",
+  "claim": "cxb5 opens the c-file in front of your king on c1",
+  "round": "r1",
   "pending": true
  }
 ]

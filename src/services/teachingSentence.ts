@@ -3764,8 +3764,11 @@ export function renderGuardLost(d: { mine: boolean; pawn: string; left: string; 
 /** An advanced pawn that takes two development squares from their minors. */
 export function renderPawnClamp(d: { mine: boolean; pawn: string; taken: Array<{ square: string; piece: string; from: string }> }): string {
   const whose = d.mine ? 'their' : 'your';
-  const parts = d.taken.map((t) => `${t.square} from ${whose} ${PIECE_NAMES[t.piece] ?? 'piece'} on ${t.from}`);
-  return `${d.mine ? 'Your' : 'Their'} pawn on ${d.pawn} takes ${andList(parts)}: it clamps ${whose} development.`;
+  // "takes" is said for each square: the board grader read "their bishop on
+  // f8 and f6 from …" as a bishop on f6 and refused the whole sentence, so
+  // the clamp was never spoken (Danya build 2, 6si #91).
+  const parts = d.taken.map((t) => `takes ${t.square} from ${whose} ${PIECE_NAMES[t.piece] ?? 'piece'} on ${t.from}`);
+  return `${d.mine ? 'Your' : 'Their'} pawn on ${d.pawn} ${andList(parts)}: it clamps ${whose} development.`;
 }
 
 /** A knight one hop from an outpost its pawn backs and no enemy pawn can
