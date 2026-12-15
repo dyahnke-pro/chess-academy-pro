@@ -4763,9 +4763,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
           ` Don't run with the ${piece}: that gives up ${cost}, so answer the attack by attacking.`,
         ], stemKeyOf(`${key}|run`))
         : '';
+      // The habit: a piece that is hit does not have to go back.
+      const fwd = m.forward ? ` Never take it for granted that a ${piece} that is hit has to go back: ${m.forward} moves it forward and holds as well.` : '';
       return rotateStem([
-        `${san} hits ${who} ${habitUnitWords(m.target)}, so the next move needs care: ${andList(m.hold)} ${m.hold.length === 1 ? 'holds' : 'hold'}, while ${m.bad} gives up ${habitCpWords(m.gapCp)}.${run}`,
-        `After ${san} the next move needs care, since ${who} ${habitUnitWords(m.target)} is under attack: ${m.bad} would cost ${habitCpWords(m.gapCp)}, ${andList(m.hold)} ${m.hold.length === 1 ? 'does' : 'do'} not.${run}`,
+        `${san} hits ${who} ${habitUnitWords(m.target)}, so the next move needs care: ${andList(m.hold)} ${m.hold.length === 1 ? 'holds' : 'hold'}, while ${m.bad} gives up ${habitCpWords(m.gapCp)}.${run}${fwd}`,
+        `After ${san} the next move needs care, since ${who} ${habitUnitWords(m.target)} is under attack: ${m.bad} would cost ${habitCpWords(m.gapCp)}, ${andList(m.hold)} ${m.hold.length === 1 ? 'does' : 'do'} not.${run}${fwd}`,
       ], stemKeyOf(key));
     }
     case 'castle-pick': {

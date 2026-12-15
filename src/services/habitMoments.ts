@@ -117,7 +117,7 @@ export type HabitMoment =
   /** `onGuard`: a block onto a square the checker's side attacks, held there by a guard of its own side (358s #321, Rf3 under the king on g3). */
   | { kind: 'check-answer'; checkedMine: boolean; given: boolean; king: string; hold: string[]; bad: { san: string; gapCp: number; how: CheckAnswer } | null; played: string | null; blocks: string[]; onGuard?: { san: string; square: string; guard: string; guardOn: string } }
   | { kind: 'blocks-own-piece'; mine: boolean; piece: PieceSymbol; shut: string; by: string }
-  | { kind: 'careful-reply'; replierMine: boolean; target: Unit; hold: string[]; bad: string; gapCp: number; run?: { gapCp: number; exact: boolean } | null }
+  | { kind: 'careful-reply'; replierMine: boolean; target: Unit; hold: string[]; bad: string; gapCp: number; run?: { gapCp: number; exact: boolean } | null; /** the hit unit holds by stepping forward as well as by going back: the forward move (SAN) */ forward?: string }
   | { kind: 'castle-pick'; pickerMine: boolean; king: string; best: string; wing: 'kingside' | 'queenside'; theirs: 'kingside' | 'queenside' | null }
   | { kind: 'win-objective'; seat: 'student'; cp: number; piece: PieceSymbol; to: string; targets: Unit[] }
   /** A minor kicked by a pawn can trade itself off or step back, and stepping back is as good (KwbA #66/#71). */
@@ -1698,7 +1698,17 @@ function roundFour(x: R4): HabitMoment[] {
           const legalRun = (boardOf(fenAfter)?.moves({ square: target.square as Square, verbose: true }) ?? []).length > 0;
           if (hitsBack && legalRun && runCp != null && ls[0].cp - runCp >= 150) run = { gapCp: ls[0].cp - runCp, exact: runs.length > 0 };
         }
-        if (bad && hold.length >= 1) out.push({ kind: 'careful-reply', replierMine: them === i.student, target, hold, bad: bad.san, gapCp: ls[0].cp - bad.cp, run });
+        // NOT ONLY BACK (mirror -FRuDd_oXz4 #241): among the answers that
+        // hold, the hit unit has one that goes back and one that goes forward.
+        let forward: string | undefined;
+        {
+          const rel = (sq: string): number => (them === 'w' ? Number(sq[1]) : 9 - Number(sq[1]));
+          const own = i.after.filter((l) => { const cp = cpFor(l, them); return cp != null && ls[0].cp - cp <= 30 && l.moves[0]?.slice(0, 2) === target.square; });
+          const fwd = own.find((l) => rel(l.moves[0].slice(2, 4)) > rel(target.square));
+          const back = own.find((l) => rel(l.moves[0].slice(2, 4)) < rel(target.square));
+          if (fwd && back) forward = sanOf(fenAfter, fwd.moves[0]) ?? undefined;
+        }
+        if (bad && hold.length >= 1) out.push({ kind: 'careful-reply', replierMine: them === i.student, target, hold, bad: bad.san, gapCp: ls[0].cp - bad.cp, run, ...(forward ? { forward } : {}) });
       }
     }
   }
