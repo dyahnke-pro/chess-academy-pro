@@ -3990,7 +3990,14 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
     case 'viable': return `${t.name} is a viable alternative to ${t.bestName}: a little less${tail}.`;
     case 'decides': return `${t.name} decides the game as surely as ${t.bestName}${tail}.`;
     case 'worse': return `${t.name} is a clear step down from ${t.bestName}${tail}.`;
-    case 'bad': return `${t.name} is a real mistake: the engine prefers ${t.bestName}.`;
+    case 'bad': {
+      // The verdict carries its answer and its price (never a bare "the engine
+      // prefers X"): what goes wrong in the line is said by the try's own facts.
+      const c = t.costCp;
+      const price = c >= 900 ? `${t.name} loses by force` : c >= 250 ? `the engine rates ${t.name} far worse` : `the engine rates ${t.name} ${c < 75 ? 'about half a pawn' : c < 125 ? 'about a pawn' : c < 175 ? 'about a pawn and a half' : 'about two pawns'} worse`;
+      const why = t.claim.reply ? ` The answer is ${t.claim.reply}, and ${price}.` : '';
+      return `${t.name} is a real mistake: the engine prefers ${t.bestName}.${why}`;
+    }
   }
   return null;
 }
@@ -6891,8 +6898,11 @@ export function rookJoinsWhy(from: string, to: string, you: boolean): string {
  *  the trade helps the count and still costs something. */
 export function renderTradeAheadRookJoins(subject: string, you: boolean, why: string): string {
   return rotateStem([
-    `${subject} trades pieces while ${you ? "you're" : "they're"} ahead, which helps, but ${why}, so the attack is not over.`,
-    `${subject} trades pieces while ${you ? "you're" : "they're"} ahead. The catch: ${why}.`,
+    // THE VERDICT COMES WITH THE CATCH (David 2026-12-15: "So was the trade
+    // good or bad?"): this branch is reached only when the engine finds the
+    // trade sound, so the sentence says so before it names the cost.
+    `${subject} trades pieces while ${you ? "you're" : "they're"} ahead, and it is a sound trade: every piece that comes off leaves ${you ? 'them' : 'you'} less to attack with. The catch: ${why}, so the attack is not over.`,
+    `${subject} trades pieces while ${you ? "you're" : "they're"} ahead, and it is right to: every piece that comes off leaves ${you ? 'them' : 'you'} less to attack with. The catch: ${why}.`,
   ], stemKeyOf(`${subject}|${why}`));
 }
 
