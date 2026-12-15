@@ -1529,7 +1529,10 @@ function trappedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 function guardedSquareRead(w: LineWalk, read: WeighRead, best: WeighRead): { claim: TryClaim; at: number } | null {
   const a = w.moves[0]; const t = w.moves[1];
   if (!a || !t || a.captured || a.piece === 'p' || a.piece === 'k' || t.to !== a.to) return null;
-  if (!'bqr'.includes(t.piece) || t.piece === a.piece) return null;
+  // …or a knight still on its own back rank: the guard a player forgets because the piece looks undeveloped
+  // (mirror -FRuDd_oXz4 #81/#272: the knight on g1 holds h3 against the check there).
+  const homeKnight = t.piece === 'n' && t.from[1] === (t.color === 'w' ? '1' : '8') && !!t.captured;
+  if ((!'bqr'.includes(t.piece) && !homeKnight) || t.piece === a.piece) return null;
   const dist = Math.max(Math.abs(FILES.indexOf(t.from[0]) - FILES.indexOf(t.to[0])), Math.abs(+t.from[1] - +t.to[1]));
   if (dist < 2) return null;
   if (seatCp(best, a.color) - seatCp(read, a.color) < 100) return null;
@@ -1824,12 +1827,11 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     const read = uniq.find((r) => r.moves[0] === uciOf(g.guard));
     if (!read) continue;
     // THE GUARD MOVE'S OWN LINE DECIDES (mirror -FRuDd_oXz4 #216 board: "…Rf6 guards f5, and then …e4 holds"
-    // while …Rf6 itself drops the knight on h5 to gxh5): a guard the engine has a pawn or more below its best,
-    // or whose own line loses a unit for good, holds nothing.
-    if (seatCp(best, mover) - seatCp(read, mover) >= 100) continue;
+    // while …Rf6 itself drops the knight on h5 to gxh5): a guard whose own engine line loses the exchange or more
+    // for good holds nothing. (A guard that costs a pawn still guards: 6si_sctYAS0, …Bb7 then …a6.)
     const gw = walk(args.fen, read.moves, TRY_PLIES);
     const gl = gw ? winsRead(gw, mover) : null;
-    if (gl && gl.claim.kind === 'wins' && gl.claim.gainer !== mover && !gl.claim.back) continue;
+    if (gl && gl.claim.kind === 'wins' && gl.claim.gainer !== mover && !gl.claim.back && gl.claim.net >= 2) continue;
     push(g.guard, g.claim, null, 0, read);
   }
   // Their threats: the replies that win something against the mover's

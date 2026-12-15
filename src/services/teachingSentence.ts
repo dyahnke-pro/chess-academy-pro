@@ -6348,7 +6348,8 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         : l.ends.length === 1
           ? `the ${l.ends[0].file}-file ends on ${poss(foe)} pawn on ${l.ends[0].pawn}, which a pawn guards`
           : `the ${andList(l.ends.map((e) => `${e.file}-`))}files end on ${poss(foe)} pawns on ${andList(l.ends.map((e) => e.pawn))}, each guarded by a pawn`;
-      return `${I ? 'You are' : 'They are'} the exchange up, but a rook needs an open file and there is none: ${where}. Until a file opens, ${poss(l.owner)} extra rook does no more than a minor piece, which is why giving the exchange can be worth it here.`;
+      const post = l.outpost ? ` ${Poss(foe)} knight ${l.outpost.there ? `sits on ${l.outpost.square}` : `has ${l.outpost.square} as well`}, backed by ${poss(foe)} pawn on ${l.outpost.pawn}: a square no pawn of ${l.owner === student ? 'yours' : 'theirs'} can ever kick it from.` : '';
+      return `${I ? 'You are' : 'They are'} the exchange up, but a rook needs an open file and there is none: ${where}. Until a file opens, ${poss(l.owner)} extra rook does no more than a minor piece, which is why giving the exchange can be worth it here.${post}`;
     }
     case 'open-file-at-king': {
       // OE2p #54/#62/#65: open the file against a king still in the middle.

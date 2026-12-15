@@ -38,3 +38,20 @@ describe('pinned against a loose piece (#191)', () => {
     expect(t.some((x) => /pins their knight on c3 against/.test(x))).toBe(false);
   });
 });
+
+describe('the guard is a knight still on its home square (#272)', () => {
+  // …Qg5+ Kh2 …Qh4+ Kg2 …Bg4 Qxf4: the check on h3 is met by the knight that never left g1.
+  const FEN = 'r4rk1/p1p2ppp/3p4/2pP3P/2P1PQbq/3B4/P1P2PK1/R4RN1 b - - 0 21';
+  const BEST: L[] = [
+    { moves: ['f7f5', 'f4g3', 'h4g5', 'e4f5', 'g5h5', 'a1e1', 'f8f7', 'e1e6'], cp: 347 },
+    { moves: ['h4h5', 'f2f3', 'g4c8', 'f4h2', 'h5g6', 'h2g3', 'g6g3', 'g2g3'], cp: 359 },
+  ];
+  it('…Bh3+ fails to the knight on g1, named as the guard of h3', () => {
+    const t = said(FEN, [...BEST, { moves: ['g4h3', 'g1h3', 'h4h5', 'f1g1', 'f7f5', 'f4g3', 'f5f4', 'h3f4'], cp: 652 }]);
+    expect(t.some((x) => /…Bh3\+.*your knight on g1 guards h3.*Nxh3/.test(x))).toBe(true);
+  });
+  it('not said when the knight has left its home rank (on f2 it is a developed piece like any other)', () => {
+    const t = said('r4rk1/p1p2ppp/3p4/2pP3P/2P1PQbq/3B4/P1P2NK1/R4R2 b - - 0 21', [...BEST.map((l) => ({ ...l, moves: l.moves.slice(0, 1) })), { moves: ['g4h3', 'f2h3', 'h4h5'], cp: 652 }]);
+    expect(t.some((x) => /guards h3/.test(x))).toBe(false);
+  });
+});
