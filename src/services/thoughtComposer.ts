@@ -605,6 +605,11 @@ export function capTries(facts: readonly ThoughtFact[], moveSquares: ReadonlySet
     if (!t || !f.candidateWhy || (!t.startsWith('fact:') && played(t))) continue;
     groups.set(t, [...(groups.get(t) ?? []), f]);
   }
+  // The cap is a firing rule (how many tries, which ones): with the rules off
+  // (`DANYA_RAW_FIRING`, the build's recall measure) every try is handed on and
+  // the fit sets the rule. David 2026-12-15: "our cap is wrong" — measured: he
+  // does not pick lines by closeness in eval (scripts/danya-fit/TRIES-FINDINGS.md).
+  if (rawFiring()) return { facts: [...facts], held: [] };
   if (groups.size <= 1) return { facts: [...facts], held: [] };
   const rankOf = (g: ThoughtFact[]): number => Math.min(...g.map((f) => WHY_RANK[f.candidateWhy!]));
   const valOf = (g: ThoughtFact[]): number | null => { const v = g.map((f) => stakeValue(f.stakes)).filter((x): x is number => x != null); return v.length ? Math.max(...v) : null; };
