@@ -8873,7 +8873,7 @@ export const BOARD_COMPUTERS = {
       const r = lineCompare(fenBefore, san, fan, lineAfter ? [uci, ...lineAfter] : null, costCp);
       if (!r) return null;
       const mine = new Chess(fenBefore).turn() === student;
-      const text = renderLineCompare({ played: r.played, best: r.best, moves: r.moves, lost: r.lost, took: r.took, who: mine ? 'you' : 'they', whose: mine ? 'your' : 'their' });
+      const text = renderLineCompare({ played: r.played, best: r.best, moves: r.moves, lost: r.lost, took: r.took, who: mine ? 'you' : 'they', whose: mine ? 'your' : 'their', ...(r.block ? { block: r.block } : {}) });
       if (!text) return null;
       const key = `line-compare:${r.played}:${r.best}`;
       // One claim with the move's own "it lets them play X" (`allows:` the

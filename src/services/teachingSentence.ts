@@ -2789,12 +2789,14 @@ export function renderTradeRunHabit(): string {
 
 /** THE LINES COMPARED (`choiceTurn.lineCompare`): the move played, the line
  *  that refutes it, what it costs — and the better move. */
-export function renderLineCompare(w: { played: string; best: string; moves: readonly string[]; lost: readonly string[]; took: readonly string[]; who: 'you' | 'they'; whose: 'your' | 'their' }): string | null {
+export function renderLineCompare(w: { played: string; best: string; moves: readonly string[]; lost: readonly string[]; took: readonly string[]; who: 'you' | 'they'; whose: 'your' | 'their'; block?: { square: string; piece: string; check: string; by: string } }): string | null {
   const raw = tradeWords(w.lost, w.took);
   if (!raw) return null;
   const what = raw.replace(/^the queen/, `${w.whose} queen`);
   const verb = /\bfor\b/.test(what) ? 'give up' : 'lose';
-  return `After ${w.moves.slice(0, 7).join(' ')}, ${w.who} ${verb} ${what}. ${w.best} keeps it.`;
+  // The better king move leaves a square free: the piece that blocks there.
+  const why = w.block ? ` On ${w.block.square} the king stands on the square ${w.whose} ${PIECE_NAMES[w.block.piece] ?? 'piece'} needs: after ${w.best}, the check ${w.block.check} is blocked with ${w.block.by}.` : '';
+  return `After ${w.moves.slice(0, 7).join(' ')}, ${w.who} ${verb} ${what}. ${w.best} keeps it.${why}`;
 }
 
 /** NOT YET, FIRST THIS (`choiceTurn.moveOrder`). */

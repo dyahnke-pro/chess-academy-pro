@@ -5,7 +5,7 @@
 // reads them for each candidate on the same board and keeps what one move does
 // that the other does not. Nothing here computes chess of its own: the
 // candidates and their lines are the engine's, the facts are the computers'.
-import { Chess } from 'chess.js';
+import { Chess, type Move } from 'chess.js';
 import type { AnalysisLine } from '../types';
 import { proofCut } from './exchangeLedger';
 
@@ -47,6 +47,10 @@ export interface LineCompare {
   took: string[];
   /** Pawns the played line loses against the best line. */
   gap: number;
+  /** WHY THE BETTER KING MOVE KEEPS IT: the king move played stands on the
+   *  square one of the mover's own pieces steps to, in the engine's best line,
+   *  to block a check (his "a square must be left open for that piece"). */
+  block?: { square: string; piece: string; check: string; by: string };
 }
 
 /** The cost a move must carry before its line is compared (centipawns). */
@@ -80,7 +84,26 @@ export function lineCompare(fenBefore: string, playedSan: string, fan: readonly 
   const lost = [...mp.lost]; const took = [...mp.took];
   for (let k = lost.length - 1; k >= 0; k--) { const j = took.indexOf(lost[k]); if (j >= 0) { took.splice(j, 1); lost.splice(k, 1); } }
   if (!lost.length) return null;
-  return { played: played[0], best: bestLine[0], moves: mp.moves, lost, took, gap };
+  return { played: played[0], best: bestLine[0], moves: mp.moves, lost, took, gap, ...blockTaken(fenBefore, playedSan, fan[0].moves) };
+}
+
+/** The square the king move played stands on, when the engine's best line has
+ *  a piece of the mover's block a check there; `{}` otherwise. Read off the
+ *  engine's line, each move legal on its own board. */
+function blockTaken(fenBefore: string, playedSan: string, bestUci: readonly string[]): { block?: NonNullable<LineCompare['block']> } {
+  let to: string;
+  try { const m = new Chess(fenBefore).move(playedSan); if (m.piece !== 'k') return {}; to = m.to; } catch { return {}; }
+  const c = new Chess(fenBefore);
+  const mover = c.turn();
+  let check: string | null = null;
+  for (const u of bestUci) {
+    let m: Move;
+    try { m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] as 'q' | undefined }); } catch { break; }
+    if (m.color !== mover) { check = m.san.includes('+') ? m.san : null; continue; }
+    if (check && m.piece !== 'k' && !m.captured && m.to === to) return { block: { square: to, piece: m.piece, check, by: m.san } };
+    check = null;
+  }
+  return {};
 }
 
 /** NOT YET, FIRST THIS (his "take on c3 first — c4 right away drops the pawn
