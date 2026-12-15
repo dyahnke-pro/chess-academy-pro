@@ -121,7 +121,7 @@ export type TryClaim =
   | { kind: 'plan'; idea: PlanIdea }
   /** The reply captures, and taking back the natural way (`recapture`)
    *  leaves `lost` to `punish`. */
-  | { kind: 'recapture-loses'; reply: string; recapture: string; punish: string; lost: TryUnit; discovered?: boolean; then?: { recapture: string; punish: string }; mate?: boolean; mateUci?: string[] }
+  | { kind: 'recapture-loses'; reply: string; recapture: string; punish: string; lost: TryUnit; discovered?: boolean; then?: { recapture: string; punish: string }; mate?: boolean; mateUci?: string[]; /** the piece that takes back on the very square the recapture took a piece of its side, where it stands guarding that square (mirror #311: the queen guards the rook's square); null for a discovery, a trapped grab, a mate, or a loss elsewhere */ guard: TryUnit | null }
   /** The try gives an unguarded unit of the mover's a guard: the moved piece
    *  itself, or a piece whose line the try clears (`uncovered`). */
   | { kind: 'new-guard'; guard: TryUnit; guarded: TryUnit; uncovered: boolean;
@@ -1429,9 +1429,9 @@ function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null
       const mateIn1 = c.moves({ verbose: true }).find((y) => { const t = new Chess(c.fen()); t.move(y.san); return t.isCheckmate(); });
       if (mateIn1) {
         const reply = w.moves.slice(1, i + 1).map((m) => dotted(m.san, m.color)).join(' ');
-        return { claim: { kind: 'recapture-loses', reply, recapture: dotted(x.san, x.color), punish: dotted(mateIn1.san, other(mover)), lost: { piece: 'k', square: c.findPiece({ type: 'k', color: x.color })[0] ?? x.to, color: x.color }, mate: true, mateUci: [...w.moves.slice(0, i + 1).map(uciOf), uciOf(x), uciOf(mateIn1)] }, at: i };
+        return { claim: { kind: 'recapture-loses', reply, recapture: dotted(x.san, x.color), punish: dotted(mateIn1.san, other(mover)), lost: { piece: 'k', square: c.findPiece({ type: 'k', color: x.color })[0] ?? x.to, color: x.color }, mate: true, mateUci: [...w.moves.slice(0, i + 1).map(uciOf), uciOf(x), uciOf(mateIn1)], guard: null }, at: i };
       }
-      let best: { san: string; gain: number; unit: TryUnit; discovered: boolean } | null = null;
+      let best: { san: string; gain: number; unit: TryUnit; discovered: boolean; guard?: TryUnit } | null = null;
       for (const y of c.moves({ verbose: true })) {
         if (!y.captured || y.captured === 'p' || y.captured === 'k') continue;
         const gain = legalSeeGainFor(c.fen(), y.to, other(mover));
@@ -1439,7 +1439,7 @@ function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null
         // a piece dropped (mirror -FRuDd_oXz4 #251's board: "exf5 …Bxf5, taking back with Bxf5 drops your bishop
         // on f5 to …Rxf5" — bishop for bishop).
         if (gain - V[x.captured as PieceSymbol] < 2) continue;
-        if (gain >= 2 && (!best || gain > best.gain)) best = { san: y.san, gain, unit: { piece: y.captured as PieceSymbol, square: y.to, color: mover }, discovered: false };
+        if (gain >= 2 && (!best || gain > best.gain)) best = { san: y.san, gain, unit: { piece: y.captured as PieceSymbol, square: y.to, color: mover }, discovered: false, ...(y.to === x.to ? { guard: { piece: y.piece, square: y.from, color: other(mover) } } : {}) };
       }
       if (!best) best = discoveryPunish(c, x.to, other(mover));
       let then: { recapture: string; punish: string } | undefined;
@@ -1450,7 +1450,7 @@ function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null
       // Only a unit the board before the try did not already leave hanging.
       if (best && legalSeeGainFor(w.boards[0].fen(), best.unit.square, other(mover)) < 2) {
         const reply = w.moves.slice(1, i + 1).map((m) => dotted(m.san, m.color)).join(' ');
-        return { claim: { kind: 'recapture-loses', reply, recapture: dotted(x.san, x.color), punish: dotted(best.san, other(mover)), lost: best.unit, discovered: best.discovered, ...(then ? { then } : {}) }, at: i };
+        return { claim: { kind: 'recapture-loses', reply, recapture: dotted(x.san, x.color), punish: dotted(best.san, other(mover)), lost: best.unit, discovered: best.discovered, ...(then ? { then } : {}), guard: best.guard ?? null }, at: i };
       }
     }
   }
