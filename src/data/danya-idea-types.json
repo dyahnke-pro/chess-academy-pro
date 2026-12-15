@@ -545,7 +545,6 @@
   "comes first it removes s p on m which would meet m with m",
   "m at once would have met m",
   "m at once would have met m hitting the p with tempo and it has to go back to m",
-  "m before m",
   "m comes first because it makes m possible",
   "m comes first because it makes m possible before it m could not be played",
   "m first it pins s p on m to s p so after it m can no longer be met by m",
@@ -584,9 +583,6 @@
   "threatens to win a p for a p s play m and n moves later s play m",
   "threatens to win a p for a p s play m and s answer m",
   "threatens to win a p for a p s play m s answer m and s play m"
- ],
- "namedStructureFormed": [
-  "this is the p s indian p chain"
  ],
  "nextInEveryLine": [
   "m comes next",

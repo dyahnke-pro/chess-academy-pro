@@ -1461,7 +1461,7 @@
 },
 {
 "id": "-FRuDd_oXz4#70",
-"why-not-built": "probed in the Review walk: nearest said fact carries part of his idea, not the whole; needs its own read for this one board (no group of 5 found)"
+"why-not-built": "checked in the walk after the moveOrder record fix: on Ng1 the walk says \"Ng1 before a4\" and \"Ng1 comes first because it makes Qh5 possible\", not \"before f4\" (f4 is not the engine follow-up there)"
 },
 {
 "id": "-FRuDd_oXz4#72",
@@ -5094,5 +5094,9 @@
 {
 "id": "OMpuTbOzyoc#334",
 "why-not-built": "not probed: the session ended at the theory video (each board costs a whole-game Review walk, ~9 min a video plus ~25 s a board); group unknown"
+},
+{
+"id": "-FRuDd_oXz4#239",
+"why-not-built": "structure computer fires on his board now, but the walk's say-once (last 6 plies) holds it there because it stands on every move; needs the fitted once-a-game rule"
 }
 ]

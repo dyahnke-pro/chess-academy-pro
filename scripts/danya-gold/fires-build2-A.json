@@ -7,7 +7,9 @@
   "san": "Nd7",
   "student": "w",
   "computer": "namedStructureFormed",
-  "claim": "This is the King's Indian pawn chain"
+  "claim": "This is the King's Indian pawn chain",
+  "status": "not-built",
+  "why": "The named structure now fires while it stands (rules off) and says \"This is the King's Indian pawn chain\" on this board, but the Review walk holds it as already-said: standing on every move, it was said within the last 6 plies. Said in the game, not on his board; the once-a-game rule for a standing structure is a firing-rule fit, not a build."
  },
  {
   "video": "-FRuDd_oXz4",
@@ -68,15 +70,5 @@
   "student": "w",
   "computer": "purposeIdeas",
   "claim": "…Nd7 is on its way to c5, a central square where no pawn of yours can ever kick their knight away"
- },
- {
-  "video": "-FRuDd_oXz4",
-  "id": "-FRuDd_oXz4#70",
-  "idea": "White is not ready to play f4 yet, so the knight goes to g1 first.",
-  "fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 1 14",
-  "san": "Ng1",
-  "student": "w",
-  "computer": "moveOrder",
-  "claim": "Ng1 before f4"
  }
 ]
