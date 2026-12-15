@@ -4089,6 +4089,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       return `${lead}, ${c.side === student ? 'you keep' : 'they keep'} the bishop pair: ${c.capture} takes the bishop with a knight.`;
     }
     case 'stuck': return `${lead}, ${tryUnit(c.unit, student)} is stuck there: it has ${c.safe === 0 ? 'no safe square' : 'only one safe square'} to go to.`;
+    case 'best-alone': return `Nothing else comes close to ${t.name}: ${c.next}, the next best, is ${habitCpWords(c.gapCp)} worse for ${t.mover === student ? 'you' : 'them'}.`;
     case 'double-hit': {
       const targets = c.targets.map((u) => `${u.square}`).join(' and ');
       const owner = c.targets[0].color === student ? 'your' : 'their';

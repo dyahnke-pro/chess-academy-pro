@@ -97,6 +97,11 @@ export type TryClaim =
   /** The engine's word on the try beside its best, and who stands better
    *  after it (White's seat, cp). */
   | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad'; cp: number | null; mate: number | null; reply?: string }
+  /** THE BEST MOVE STANDS ALONE (mirror -FRuDd_oXz4 #291, his "the correct move
+   *  is e5"): the try is the engine's first choice and the second-ranked read is
+   *  a real point (100 cp) or more behind. Read off the two reads; nothing
+   *  about a line. Its own claim, so the verdict's sentence stays as it is. */
+  | { kind: 'best-alone'; next: string; gapCp: number }
   /** The reply pins the piece the try moved (to their king or queen). */
   | { kind: 'reply-pins'; reply: string; pinned: TryUnit; behind: TryUnit }
   /** A pawn try hits a piece, and the line's reply steps it to `to`. */
@@ -1454,6 +1459,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'centre': return [...c.squares];
     case 'stuck': return [c.unit.square];
     case 'double-hit': return c.targets.map((t) => t.square);
+    case 'best-alone': return [];
     case 'unpin': return [c.pinned.square];
     case 'pawn-guard': return [c.guarded.square];
     case 'readies-lever': return [c.push, c.target.square];
@@ -1850,7 +1856,11 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       // prefers X" (David 2026-12-15: the why is an absolute must).
       const band = verdictBand(cost, isBest, sameStanding, decided);
       const rep = band === 'bad' && w.moves[1] ? dotted(w.moves[1].san, w.moves[1].color) : undefined;
-      push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}) }, null, 0, read);
+push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}) }, null, 0, read);
+      const second = isBest && band === 'best' && ranked.length >= 3 && best.mate === null && ranked[1].mate === null ? ranked[1] : null;
+      const secondMove = second ? legal.get(second.moves[0]) : null;
+      const aloneGap = second ? Math.round(seatCp(best, mover) - seatCp(second, mover)) : 0;
+      if (second && secondMove && aloneGap >= 100) push(m, { kind: 'best-alone', next: dotted(secondMove.san, mover), gapCp: aloneGap }, null, 0, read);
     }
     // THE HOLE THAT DOES NOT MATTER: the engine's own pawn try (or one a
     // fifth of a pawn off it), the mover winning, gives up a square for good
