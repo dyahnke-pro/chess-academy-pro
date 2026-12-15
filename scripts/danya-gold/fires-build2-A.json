@@ -19,7 +19,8 @@
   "san": "g3",
   "student": "w",
   "computer": "planOfTheBoard",
-  "claim": "Your plan builds to f4: it attacks their pawn on e5 in the centre"
+  "claim": "Your plan builds to f4: it attacks their pawn on e5 in the centre",
+  "said": "Your plan builds to f4: it attacks their pawn on e5 in the centre. If they take, a file opens on the kingside for your rooks whichever way you take back: the f-file after Bxf4, the g-file after gxf4 or the f-file after Rxf4. The pieces join the attack, not just the pawns. If fxe5, they take back with the d-pawn."
  },
  {
   "video": "-FRuDd_oXz4",
@@ -29,7 +30,8 @@
   "san": "f5",
   "student": "w",
   "computer": "tryLines",
-  "claim": "…f5 is a real mistake: the engine prefers …Nf6"
+  "claim": "…f5 is a real mistake: the engine prefers …Nf6",
+  "said": "…f5 is a real mistake: the engine prefers …Nf6."
  },
  {
   "video": "-FRuDd_oXz4",
@@ -39,7 +41,8 @@
   "san": "g4",
   "student": "w",
   "computer": "whyNotMove",
-  "claim": "g4 leaves your pawn on g4 to be taken: …fxg4 wins it"
+  "claim": "g4 leaves your pawn on g4 to be taken: …fxg4 wins it",
+  "said": "g4 leaves your pawn on g4 to be taken: …fxg4 wins it."
  },
  {
   "video": "-FRuDd_oXz4",
@@ -49,7 +52,8 @@
   "san": "h5",
   "student": "w",
   "computer": "habitMoments",
-  "claim": "h5 hits their knight on g6, so the next move needs care"
+  "claim": "h5 hits their knight on g6, so the next move needs care",
+  "said": "h5 hits their knight on g6, so the next move needs care: Nf4 and Nh8 hold, while Nh4 gives up about a pawn."
  },
  {
   "video": "-FRuDd_oXz4",
@@ -59,7 +63,8 @@
   "san": "Bg4",
   "student": "w",
   "computer": "lineTactics",
-  "claim": "…Bg4 walks into Qxf4, which pins their bishop on g4 to their queen on h4"
+  "claim": "…Bg4 walks into Qxf4, which pins their bishop on g4 to their queen on h4",
+  "said": "…Bg4 walks into Qxf4, which pins their bishop on g4 to their queen on h4."
  },
  {
   "video": "-FRuDd_oXz4",
@@ -69,6 +74,7 @@
   "san": "Nd7",
   "student": "w",
   "computer": "purposeIdeas",
-  "claim": "…Nd7 is on its way to c5, a central square where no pawn of yours can ever kick their knight away"
+  "claim": "…Nd7 is on its way to c5, a central square where no pawn of yours can ever kick their knight away",
+  "said": "…Nd7 is on its way to c5, a central square where no pawn of yours can ever kick their knight away."
  }
 ]
