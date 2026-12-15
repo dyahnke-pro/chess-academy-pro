@@ -3651,6 +3651,11 @@ export function renderWhyNot(d: WhyNotData): string {
       ], d.stem);
       break;
     case 'pawn-loose':
+      if (r.piece) {
+        const pawns = r.piece.through.length === 1 ? `the pawn on ${r.piece.through[0]}` : `the pawns on ${andList([...r.piece.through])}`;
+        first = `${d.name} takes the pawn guard away from ${own} ${r.piece.piece} on ${r.square}, and ${opp} ${r.piece.by.piece} on ${r.piece.by.square} is lined up on it with only ${pawns} between${r.piece.loose ? `: once that line opens the ${r.piece.piece} hangs, so it needs a guard first` : ''}`;
+        break;
+      }
       first = `${d.name} leaves ${own} pawn on ${r.square} with no pawn to guard it${r.open ? `, on a file open to ${opp} rooks` : r.hitBy ? `, and after ${r.hitBy} it is under fire` : ''}`;
       break;
     case 'hangs':
