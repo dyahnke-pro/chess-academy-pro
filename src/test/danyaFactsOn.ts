@@ -109,6 +109,8 @@ function clockOf(fen: string, san: string, video?: string | null): GameClock | n
 }
 
 function candidates(fen: string, san: string | null): IntentReads['weigh'] {
+  // DANYA_NO_TRIES=1: the walk without the all-move try reads (the cheap walk; a ply with them takes minutes).
+  if (process.env.DANYA_NO_TRIES) return undefined;
   const t = TRIES!.get(key(fen));
   if (!t) return undefined;
   const wide = linesOf(t.wide).map((l) => ({ uci: l.moves[0], evaluation: l.evaluation, mate: l.mate }));
