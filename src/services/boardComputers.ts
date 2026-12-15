@@ -389,7 +389,7 @@ import { habitMoments, habitRoundFourSquares } from './habitMoments';
  *  said behind the sideline line on c3, one move before). */
 const BOOK_HABITS: ReadonlySet<string> = new Set(['book-standing', 'book-compare', 'club-practice']);
 import { renderHabitMoment } from './teachingSentence';
-import { renderEngineJudgement, renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderSquareSatOn, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderQuietWing, renderOpeningRoads, renderFileTarget, renderStandingColour } from './teachingSentence';
+import { renderEngineJudgement, renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderSquareSatOn, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderKingGuard, renderQuietWing, renderOpeningRoads, renderFileTarget, renderStandingColour } from './teachingSentence';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
 import { BOOK_JOB_IDEA, FUNDAMENTAL_IDEA } from './ideaKind';
 import { computeMoveFundamentals } from './moveFundamentals';
@@ -8115,6 +8115,8 @@ export const BOARD_COMPUTERS = {
       if (b) moveFact('does', b.kind === 'bad' ? 'weakness' : 'diagonal', 54, renderBishopLeft({ kind: b.kind, loserIsStudent: b.loser === student, light: b.light, bishop: b.bishop, squares: b.squares }), [b.bishop, ...b.squares], `bishop:${b.kind}:${b.bishop}`);
       const gl = sr.guardLost;
       if (gl) moveFact('does', 'weakness', 52, renderGuardLost({ mine, pawn: gl.pawn, left: gl.left, piece: gl.piece, queenTo: gl.queenTo ?? null, ...(gl.king ? { king: gl.king } : {}), ...(gl.xray ? { xray: gl.xray } : {}) }, subject), [gl.left], `guard-lost:${gl.left}`);
+      const kg = sr.kingGuard;
+      if (kg) moveFact('does', kg.loses.length ? 'weakness' : 'guard', 50, renderKingGuard({ mine, to: kg.to, gains: kg.gains, loses: kg.loses }, subject), [kg.to, ...kg.gains.map((x) => x.square), ...kg.loses.map((x) => x.square)], `king-guard:${kg.to}`);
       const ox = sr.overextended;
       if (ox) moveFact('does', 'weakness', 52, renderOverextended({ mine, pawn: ox.pawn, hitFrom: ox.hitFrom }, subject), [ox.pawn], `overextended:${ox.pawn}`);
       const ft = sr.fileTarget;

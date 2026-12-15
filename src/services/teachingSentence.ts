@@ -3782,6 +3782,19 @@ export function renderGuardLost(d: { mine: boolean; pawn: string; left: string; 
   return `${subject} leaves ${sqOwner(d.mine)} pawn on ${d.left} with no pawn to guard it, a lasting weakness.${king}`;
 }
 
+/** A king move's guard duty: the pieces it now guards, the pieces it leaves without a guard. */
+export function renderKingGuard(d: { mine: boolean; to: string; gains: ReadonlyArray<{ square: string; piece: string }>; loses: ReadonlyArray<{ square: string; piece: string; cut?: { square: string; piece: string } }> }, subject: string): string {
+  const own = sqOwner(d.mine);
+  const list = (xs: ReadonlyArray<{ square: string; piece: string }>): string => andList(xs.map((x, i) => `${i === 0 ? `${own} ` : ''}${PIECE_NAMES[x.piece] ?? 'piece'} on ${x.square}`));
+  const out: string[] = [];
+  if (d.gains.length) out.push(`${subject} also guards ${list(d.gains)}: from ${d.to} the king covers ${d.gains.length === 1 ? 'it' : 'them'}, and nothing did before.`);
+  if (d.loses.length) {
+    const cuts = d.loses.filter((x) => x.cut).map((x) => ` On ${d.to} the king also stands between ${own} ${PIECE_NAMES[x.cut!.piece] ?? 'piece'} on ${x.cut!.square} and ${x.square}.`).join('');
+    out.push(`${d.gains.length ? 'It' : subject} takes the king away from ${list(d.loses)}, which the king guarded: ${d.loses.length === 1 ? 'it has' : 'they have'} no guard now.${cuts}`);
+  }
+  return out.join(' ');
+}
+
 /** An advanced pawn that takes two development squares from their minors. */
 export function renderPawnClamp(d: { mine: boolean; pawn: string; taken: Array<{ square: string; piece: string; from: string }> }): string {
   const whose = d.mine ? 'their' : 'your';

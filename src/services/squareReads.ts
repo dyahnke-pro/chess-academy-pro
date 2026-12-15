@@ -437,6 +437,33 @@ function linedUpOn(board: Chess, target: Square, by: Color): { from: Square; pie
   return null;
 }
 
+// ───────────── kingGuard: what a king move guards, and what it leaves ─────────────
+/** A KING MOVE AND ITS GUARD DUTY (mirror -FRuDd_oXz4 #349 "Kg2: the rook on
+ *  h1 is now protected", #341 "the downside of Kf1: the rook on h1 gave up
+ *  its defender"). `gains`: pieces of the mover's (no pawns) that nothing
+ *  guarded and the king now guards; `loses`: pieces the king guarded that have
+ *  no guard now (`cut`: another guard whose line the king now blocks). Castling is not read. */
+export interface KingGuardRead { mover: Color; from: Square; to: Square; gains: Array<{ square: Square; piece: PieceSymbol }>; loses: Array<{ square: Square; piece: PieceSymbol; /** another guard the king's new square now stands in the way of */ cut?: { square: Square; piece: PieceSymbol } }> }
+export function kingGuard(fenBefore: string, san: string): KingGuardRead | null {
+  const p = played(fenBefore, san);
+  if (!p) return null;
+  const { before, after, m } = p;
+  if (m.piece !== 'k' || m.flags.includes('k') || m.flags.includes('q')) return null;
+  const me = m.color;
+  const gains: KingGuardRead['gains'] = []; const loses: KingGuardRead['loses'] = [];
+  for (const c of cells(after)) {
+    if (c.color !== me || c.type === 'p' || c.type === 'k') continue;
+    const was = before.attackers(c.square, me); const now = after.attackers(c.square, me);
+    if (was.length === 0 && now.length === 1 && now[0] === m.to) gains.push({ square: c.square, piece: c.type });
+    if (was.includes(m.from as Square) && now.length === 0) {
+      const blocked = was.find((g) => g !== m.from);
+      const bp = blocked ? after.get(blocked) : null;
+      loses.push({ square: c.square, piece: c.type, ...(blocked && bp ? { cut: { square: blocked, piece: bp.type } } : {}) });
+    }
+  }
+  return gains.length || loses.length ? { mover: me, from: m.from as Square, to: m.to as Square, gains, loses } : null;
+}
+
 export interface OverextendedRead { mover: Color; pawn: Square; hitFrom: string }
 
 export function overextended(fenBefore: string, san: string): OverextendedRead | null {
@@ -664,7 +691,7 @@ export function pawnClamp(fen: string, side: Color): PawnClampRead | null {
 export function squareReads(fenBefore: string, san: string, line: readonly string[] | null): {
   guards: SquareGuardsRead | null; taken: OwnSquareTakenRead | null; vacated: VacatedRead | null; rim: RimSquareRead | null;
   reroute: RerouteRead | null; bishop: BishopLeftRead | null; guardLost: GuardLostRead | null; overextended: OverextendedRead | null;
-  fileTarget: FileTargetRead | null; relief: ChainReliefRead | null;
+  fileTarget: FileTargetRead | null; relief: ChainReliefRead | null; kingGuard: KingGuardRead | null;
   board: { adrift: QueenAdriftRead[]; stuck: KingStuckRead[]; luft: LuftRead | null; clamp: PawnClampRead[]; outpost: OutpostWatchRead[]; shorn: CastleShornRead[]; satOn: SquareSatOnRead[] } | null;
 } {
   let fenAfter: string | null = null;
@@ -674,7 +701,7 @@ export function squareReads(fenBefore: string, san: string, line: readonly strin
     guards: squareGuards(fenBefore, san), taken: ownSquareTaken(fenBefore, san), vacated: vacatedFor(fenBefore, san, line),
     rim: rimSquare(fenBefore, san), reroute: knightReroute(fenBefore, san), bishop: bishopLeft(fenBefore, san),
     guardLost: guardLost(fenBefore, san), overextended: overextended(fenBefore, san), fileTarget: fileTarget(fenBefore, san),
-    relief: chainRelief(fenBefore, san),
+    relief: chainRelief(fenBefore, san), kingGuard: kingGuard(fenBefore, san),
     board: fenAfter ? {
       adrift: sides.map((s) => queenAdrift(fenAfter as string, s)).filter((x): x is QueenAdriftRead => !!x),
       stuck: sides.map((s) => kingStuck(fenAfter as string, s)).filter((x): x is KingStuckRead => !!x),
