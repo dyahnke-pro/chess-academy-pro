@@ -213,7 +213,7 @@ export function moveOrder(
       // go): Y leaves a square right in front of its own pawn, and that pawn's
       // push then hits an enemy pawn without losing material. Said only when
       // Y is named.
-      const freed = held ? null : unblockedBreak(pass!, followUpUci, x.color);
+      const freed = held || !pass ? null : unblockedBreak(pass, followUpUci, x.color);
       const who = seat === 'student' ? ['your', 'their'] : ['their', 'your'];
       // WHY THE KING NEEDS THE SQUARE (mirror build 6, -FRuD #281: the rook
       // moves off f1 so the king can leave the g-file before their rook lands

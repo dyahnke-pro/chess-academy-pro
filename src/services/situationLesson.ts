@@ -1556,22 +1556,22 @@ export function kingHoldsPiece(fen: string, owner: Color): { king: Square; unit:
   if (!mine || !theirs) return null;
   const c = new Chess(mine);
   if (c.inCheck()) return null;
-  const king = pieces(c, owner).find((p) => p.piece === 'k')?.square as Square | undefined;
+  const king = pieces(c, owner).find((p) => p.piece === 'k')?.square;
   if (!king) return null;
   const near = (a: string, b: string): boolean => Math.max(Math.abs(a.charCodeAt(0) - b.charCodeAt(0)), Math.abs(Number(a[1]) - Number(b[1]))) === 1;
   for (const u of pieces(c, owner)) {
     if (u.piece === 'k' || u.piece === 'p' || !near(king, u.square)) continue;
-    const hitters = c.attackers(u.square as Square, foe);
+    const hitters = c.attackers(u.square, foe);
     if (hitters.length === 0) continue;
-    if (legalSeeGainFor(theirs, u.square as Square, foe) > 0) continue;
+    if (legalSeeGainFor(theirs, u.square, foe) > 0) continue;
     const away = c.moves({ square: king, verbose: true }).filter((m) => !near(m.to, u.square) && m.to !== u.square);
     if (away.length === 0) continue;
-    const allLose = away.every((m) => { const d = new Chess(mine); d.move(m); return !d.isGameOver() && legalSeeGainFor(d.fen(), u.square as Square, foe) > 0; });
+    const allLose = away.every((m) => { const d = new Chess(mine); d.move(m); return !d.isGameOver() && legalSeeGainFor(d.fen(), u.square, foe) > 0; });
     if (!allLose) continue;
     const hitBy = hitters[0];
     const h = c.get(hitBy);
     if (!h) continue;
-    return { king, unit: u.square as Square, piece: u.piece, hitBy, hitter: h.type };
+    return { king, unit: u.square, piece: u.piece, hitBy, hitter: h.type };
   }
   return null;
 }

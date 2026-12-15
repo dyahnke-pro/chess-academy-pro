@@ -503,6 +503,7 @@ export function shieldTrap(fen: string, side: Color): { shield: Unit; by: Unit; 
         break;
       }
       if (!shield || !behind) continue;
+      const back: Unit = behind;
       if ((MATERIAL_VALUE[behind.piece] ?? 0) <= (MATERIAL_VALUE[shield.piece] ?? 0)) continue;
       // Guarded where it stands: taking it wins them nothing.
       const theirs = asIfToMove(fen, opp);
@@ -512,8 +513,8 @@ export function shieldTrap(fen: string, side: Color): { shield: Unit; by: Unit; 
       const allLose = moves.every((m) => {
         const b = new Chess(fen); b.move(m);
         if (b.isGameOver()) return false;
-        const takes = b.moves({ verbose: true }).some((t) => t.from === s.square && t.to === behind!.square);
-        return takes && legalSeeGainFor(b.fen(), behind!.square as Square, opp) > 0;
+        const takes = b.moves({ verbose: true }).some((t) => t.from === s.square && t.to === back.square);
+        return takes && legalSeeGainFor(b.fen(), back.square as Square, opp) > 0;
       });
       if (!allLose) continue;
       return { shield, by: { square: s.square, piece: s.type }, behind };
