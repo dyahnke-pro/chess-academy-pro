@@ -1464,11 +1464,11 @@ function noThreatRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const old = new Set(hitsFrom(before, m.from).map((u) => u.square));
   const hits = hitsFrom(after, m.to).filter((u) => u.piece !== 'k' && !old.has(u.square));
   if (hits.length === 0 || seriousThreat(after, m.color)) return null;
-  // "They have time" is false when the reply is the answer to the hit: it moves a hit unit or adds a guard to one
+  // "They have time" is false when the reply is the answer to the hit: it adds a guard to a hit unit
   // (mirror -FRuDd_oXz4 #186: Qg4 hits g7 and …Kf8 guards it with the king — a forced defence, not a free move).
   const them = other(m.color);
   const replied = w.boards[2];
-  if (replied && hits.some((u) => r.from === u.square || replied.attackers(u.square, them).length > after.attackers(u.square, them).length)) return null;
+  if (replied && hits.some((u) => r.from !== u.square && replied.attackers(u.square, them).length > after.attackers(u.square, them).length)) return null;
   return { claim: { kind: 'no-threat', hits, reply: dotted(r.san, r.color) }, at: 1 };
 }
 
