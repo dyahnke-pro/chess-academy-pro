@@ -1,0 +1,77 @@
+[
+ {
+  "ply": 25,
+  "verdict": "missing",
+  "note": "his \u2026f5 line (\u2026f5 exf5 \u2026 g4 forks rook and knight): the coach never tries \u2026f5 here \u2014 its tries come from the engine's top five, and \u2026f5 is not among them",
+  "id": 51
+ },
+ {
+  "ply": 61,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 61,
+   "computer": "habitMoments",
+   "text": "the straightforward Qc8+ comes with check, yet it gives up about a pawn next to Rxh6. Don't play a move only because it comes with tempo."
+  },
+  "note": "which square the rook ends on (g4 against h4) is not compared",
+  "id": 346
+ },
+ {
+  "ply": null,
+  "verdict": "no-why",
+  "coach": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "If \u2026Ng4+ hxg4 \u2026Qxe4, they win back your bishop on e4."
+  },
+  "note": "strict pass: the bishop is won; your queen left out of play is not said",
+  "id": 232
+ },
+ {
+  "ply": 32,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 34,
+   "computer": "perpetualCheck",
+   "text": "After \u2026Bg4 Be2 \u2026f5 Bxg4 \u2026fxg4 f3 \u2026Qh4+ Kg2, their queen goes back and forth checking from g3 and h4, and the engine scores the line as a draw: a perpetual check.",
+   "was": "After gxf4 \u2026Qh4+ Kg2 \u2026exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check."
+  },
+  "note": "perpetual said, but not 'if you take on c5 only then'",
+  "id": 257
+ },
+ {
+  "ply": 45,
+  "verdict": "missing",
+  "note": "with the bishops off and the knight on h3 there is no \u2026Bg4 any more",
+  "id": 322
+ },
+ {
+  "ply": 39,
+  "verdict": "no-why",
+  "coach": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "\u2026Rxg1+ is the engine's own choice here, and you stay clearly better."
+  },
+  "note": "strict pass: the verdict is said; the king to e2 with the queen guarding the rook is not",
+  "id": 311
+ },
+ {
+  "ply": null,
+  "verdict": "no-why",
+  "note": "structure and (separately) the kingside majority are said; the safe king on f2 and their loose pieces are not [judged from the line-board walk]",
+  "coach": {
+   "ply": null,
+   "computer": "boardJudgements",
+   "text": "Their pawn structure is ruined: doubled c-pawns and isolated pawns on f7 and h7, while yours has no real weakness. In an ending every one of those pawns is a target.",
+   "board": "line board after Bd2"
+  },
+  "id": 194
+ },
+ {
+  "ply": 39,
+  "verdict": "missing",
+  "note": "taking on c5 first won a tempo, used to bring the queen out",
+  "id": 264
+ }
+]
