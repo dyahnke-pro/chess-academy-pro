@@ -4161,7 +4161,11 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     ], stem);
     case 'open-file': return `${t.name} puts the rook on the ${c.open ? 'open' : 'half-open'} ${c.file}-file.`;
     case 'break-reply': return `If ${t.name}, ${c.reply} strikes in the centre and hits ${tryUnit(c.target, student)}.`;
-    case 'safe-grab': return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.`;
+    case 'safe-grab': {
+      const pg = c.pinnedGuard;
+      const why = pg ? ` ${openSentence(tryUnit(pg.guard, student))} guards ${c.unit.square} but is pinned to ${pg.guard.color === student ? 'your' : 'their'} king by ${tryUnit(pg.pinner, student)}, so it cannot take.` : '';
+      return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.${why}`;
+    }
     case 'level-ending': return `${lead}, the queens are off and the engine has the ending about level.`;
     case 'reply-pins': return `If ${t.name}, ${c.reply} pins ${tryUnit(c.pinned, student)} to ${tryUnit(c.behind, student).replace(/ on [a-h][1-8]$/, '')}.`;
     case 'reply-regains': {

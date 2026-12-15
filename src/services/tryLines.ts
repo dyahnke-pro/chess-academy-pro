@@ -83,7 +83,11 @@ export type TryClaim =
   /** The line's first reply is a pawn break in the centre. */
   | { kind: 'break-reply'; reply: string; target: TryUnit }
   /** A capture whose line gives nothing back: no fork, nothing won back. */
-  | { kind: 'safe-grab'; unit: TryUnit }
+  | { kind: 'safe-grab'; unit: TryUnit;
+      /** WHY NOTHING TAKES BACK (mirror -FRuDd_oXz4 #12, his "…Nxe4 with pressure
+       *  on the knight on c3"): a unit of theirs stands guard over the square
+       *  but is pinned to its king, so the capture is not a legal move. */
+      pinnedGuard?: { guard: TryUnit; pinner: TryUnit } }
   /** The queens come off in the line and it ends level. */
   | { kind: 'level-ending' }
   /** If the pawn on `pawn` falls, `square` is a square no pawn of its side
@@ -1052,7 +1056,11 @@ function safeGrabRead(w: LineWalk, mover: Color): TryClaim | null {
   if (w.moves.slice(1, q + 1).some((x) => x.color !== mover && x.to === m.to && x.captured)) return null;
   const net = material(w.boards[q + 1], mover) - material(w.boards[q + 1], other(mover)) - (material(w.boards[0], mover) - material(w.boards[0], other(mover)));
   if (net < V[m.captured as PieceSymbol]) return null;
-  return { kind: 'safe-grab', unit: { piece: m.captured as PieceSymbol, square: (m.flags.includes('e') ? `${m.to[0]}${m.from[1]}` : m.to) as Square, color: other(mover) } };
+  // A guard of the square that cannot take: pinned to its king on the board the grab leaves.
+  const after = w.boards[1];
+  const legalBack = new Set(after.moves({ verbose: true }).filter((x) => x.to === m.to).map((x) => x.from as string));
+  const pin = pinsOn(after, mover).find((p) => p.behind.piece === 'k' && after.attackers(m.to as Square, other(mover)).includes(p.pinned.square) && !legalBack.has(p.pinned.square));
+  return { kind: 'safe-grab', unit: { piece: m.captured as PieceSymbol, square: (m.flags.includes('e') ? `${m.to[0]}${m.from[1]}` : m.to) as Square, color: other(mover) }, ...(pin ? { pinnedGuard: { guard: pin.pinned, pinner: pin.pinner } } : {}) };
 }
 
 function levelEndingRead(w: LineWalk, read: WeighRead): { claim: TryClaim; at: number } | null {
