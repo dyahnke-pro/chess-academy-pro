@@ -640,7 +640,7 @@
    "coach": {
     "ply": 25,
     "computer": "planOfTheBoard",
-    "text": "Your plan builds to f4 …"
+    "text": "Your plan builds to f4: it attacks their pawn on e5 in the centre. If they take, a file opens on the kingside for your rooks whichever way you take back: the f-file after Bxf4, the g-file after gxf4 or the f-file after Rxf4. The pieces join the attack, not just the pawns. If fxe5, they take back with the d-pawn."
    },
    "note": "'with tempo' not said"
   },
@@ -695,9 +695,10 @@
    "verdict": "whole",
    "coach": {
     "ply": 19,
-    "computer": "planIdeas",
-    "text": "c4 backs your pawn on d5 …"
-   }
+    "computer": "moveJob",
+    "text": "Your c4 adds a second guard to your pawn on d5, which their knight on f6 attacks."
+   },
+   "note": "the second guard of d5 is said on the move c4 [v3]"
   },
   "58": {
    "ply": 25,
@@ -750,24 +751,23 @@
   },
   "64": {
    "ply": 25,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 25,
     "computer": "pictureCounterplay",
-    "text": "Their resource is the queen: from d7 it hits your pawn on h3. But your gxh7+ stops it.",
-    "was": "Their resource is the queen: from d7 it hits your pawn on h3. But your Ng1 stops it."
+    "text": "Their resource is the queen: from d7 it hits your pawn on h3. But your Ng1 stops it. If the queen comes to d7 anyway, both pieces are tied: your knight must stay on g1 to guard h3, and their queen must stay on d7 to keep it there. Once the queen leaves, the knight is free again."
    },
-   "note": "'both pieces are then tied down' not said"
+   "note": "the two-sided tie is said in full [v3]"
   },
   "65": {
    "ply": 26,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 25,
     "computer": "pictureCounterplay",
-    "text": "(same)"
+    "text": "Their resource is the queen: from d7 it hits your pawn on h3. But your Ng1 stops it. If the queen comes to d7 anyway, both pieces are tied: your knight must stay on g1 to guard h3, and their queen must stay on d7 to keep it there. Once the queen leaves, the knight is free again."
    },
-   "note": "same idea as #64"
+   "note": "the two-sided tie is said in full [v3]"
   },
   "66": {
    "ply": 25,
@@ -948,7 +948,7 @@
    "coach": {
     "ply": 28,
     "computer": "namedStructureFormed",
-    "text": "This is the King's Indian pawn chain. …"
+    "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot, so theirs is the easier plan for now: what counts is whose plan can be carried out, not who has more space."
    }
   },
   "78": {
@@ -1008,7 +1008,7 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "h4, then h5 hits their knight on g6: a fair plan. …"
+    "text": "h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6: a fair plan. The engine prefers Qh5, about half a pawn better."
    }
   },
   "83": {
@@ -1103,12 +1103,13 @@
   },
   "246": {
    "ply": 31,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": 31,
     "computer": "tryLines",
     "text": "(same sentence as #244: after …f5, exf5)"
-   }
+   },
+   "note": "the capture on f5 is named inside a plan line; the trades that follow on f5 are not said"
   },
   "247": {
    "ply": 31,
@@ -1134,7 +1135,7 @@
    "coach": {
     "ply": 31,
     "computer": "situationLesson",
-    "text": "Your king on h2 has almost no pawn cover. …"
+    "text": "Your king on h2 has almost no pawn cover. Against a weak king, look for tactics first, and start with the captures: Nxe4 or Nxd3."
    }
   },
   "250": {
@@ -1159,7 +1160,7 @@
    "coach": {
     "ply": 31,
     "computer": "namedStructureFormed",
-    "text": "This is the King's Indian pawn chain. …"
+    "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot, so theirs is the easier plan for now: what counts is whose plan can be carried out, not who has more space."
    }
   },
   "253": {
@@ -1285,7 +1286,7 @@
    "coach": {
     "ply": 33,
     "computer": "moveAspects",
-    "text": "(same)"
+    "text": "You play Bxc5 — it trades the bishop for the knight."
    }
   },
   "94": {
@@ -1504,7 +1505,7 @@
    "coach": {
     "ply": 40,
     "computer": "lineCompare",
-    "text": "(same)"
+    "text": "After f5 exf5 Rxf5 Bxf5 Bxf5, they give up a rook for a bishop. Re8 keeps it."
    },
    "note": "'keep the bishop, it is a main attacker' not said"
   },
@@ -1831,7 +1832,7 @@
    "coach": {
     "ply": 40,
     "computer": "kingSiege",
-    "text": "(same)"
+    "text": "With their rook on f8 behind it, the pawn on f5 aims at e4: the point is to rip open the f-file in front of your king."
    },
    "note": "right idea said; 'wrong way to do it' not joined to it"
   },
@@ -1868,9 +1869,10 @@
    "verdict": "whole",
    "coach": {
     "ply": 43,
-    "computer": "readTrade",
-    "text": "(same)"
-   }
+    "computer": "onlyMove",
+    "text": "You go Bxf5, which is the only move that holds here — the next best, Ne2, gives up about a piece's worth."
+   },
+   "note": "said as the only move that holds [v3]"
   },
   "117": {
    "ply": 44,
@@ -1997,8 +1999,8 @@
    "verdict": "whole",
    "coach": {
     "ply": 49,
-    "computer": "principleLine",
-    "text": "(same)"
+    "computer": "computeMoveFundamentals",
+    "text": "You go Rae1, which takes the open e-file, where the rook belongs."
    }
   },
   "128": {
@@ -2302,7 +2304,7 @@
    "coach": {
     "ply": 44,
     "computer": "situationLesson",
-    "text": "You are a piece (for a pawn) up: convert by trading pieces or by attack. …"
+    "text": "You are a piece (for a pawn) up: convert by trading pieces or by attack. Every trade of their queen on h4, rook on a8 and rook on f5 brings the win closer and takes the risk out. Trading is not the only way, though: the extra piece can also join the attack on their king. And traded down to that piece and pawns, it has the pawns for target practice."
    },
    "note": "said at move 22, not repeated here"
   },
@@ -2390,7 +2392,7 @@
    "coach": {
     "ply": 71,
     "computer": "kingSiege",
-    "text": "(same)"
+    "text": "The attacks are not equal: three of your pieces are at their king or one move away (the rook on e1, the rook on g4 and the knight on f4), against two of theirs at yours."
    },
    "note": "'they can take pawns but lose more to the attack' not said"
   },
