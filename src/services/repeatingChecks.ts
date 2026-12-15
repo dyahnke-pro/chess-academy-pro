@@ -273,6 +273,40 @@ export function winningAnyway(replies: readonly ReplyLine[], side: Color): boole
 /** Said from the seat of the side with the checks (`mine`: the student's).
  *  `started`: the move just played was the first check. Names the piece and
  *  its squares; rotated on the board. */
+/** WHY THE KING CANNOT GET OUT (mirror -FRuDd_oXz4 #259, #260): along the
+ *  checks of `p` from `fen`, every other legal answer to a check that fails at
+ *  once — a king step the checking side mates in one, or a block on a square
+ *  the checking side attacks twice or more. Each named once, SAN bare. */
+export interface CheckEscape { san: string; black: boolean; why: 'mate' | 'block-hit'; mate?: string; square?: Square; hits?: number }
+export function perpetualEscapes(fen: string, p: Perpetual): CheckEscape[] {
+  const out: CheckEscape[] = [];
+  const seen = new Set<string>();
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return out; }
+  for (let i = 0; i < p.line.length; i += 1) {
+    const u = p.line[i];
+    if (c.turn() !== p.side) {
+      const key = posKey(c);
+      for (const alt of c.moves({ verbose: true })) {
+        if (uci(alt) === u || seen.has(`${key}|${alt.san}`)) continue;
+        seen.add(`${key}|${alt.san}`);
+        const n = new Chess(c.fen());
+        n.move(alt.san);
+        if (alt.piece === 'k') {
+          const mate = n.moves({ verbose: true }).find((m) => m.san.endsWith('#'));
+          if (mate && !out.some((o) => o.san === alt.san)) out.push({ san: alt.san, black: alt.color === 'b', why: 'mate', mate: mate.san });
+        } else if (!alt.captured) {
+          const hits = n.attackers(alt.to as Square, p.side).length;
+          const guards = n.attackers(alt.to as Square, alt.color).filter((g) => n.get(g)?.type !== 'k').length;
+          if (hits >= 2 && hits > guards && !out.some((o) => o.san === alt.san)) out.push({ san: alt.san, black: alt.color === 'b', why: 'block-hit', square: alt.to as Square, hits });
+        }
+      }
+    }
+    try { c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { break; }
+  }
+  return out;
+}
+
 export function perpetualLine(p: Perpetual, mine: boolean, started: boolean, fen: string): string {
   const own = mine ? 'your' : 'their';
   const other = mine ? 'their' : 'your';

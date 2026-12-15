@@ -98,7 +98,7 @@ import { lineCut, guardCut } from './lineCut';
 import { harmlessPin, harmlessPinLine } from './harmlessPin';
 import { queenNet, queenNetLine, queenCornered, pieceCornered } from './queenNet';
 import { bothSaved, bothSavedLine, type ReplyLine } from './bothSaved';
-import { perpetualCheck, perpetualStartedBy, perpetualLine, perpetualInLine, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
+import { perpetualCheck, perpetualStartedBy, perpetualLine, perpetualInLine, perpetualEscapes, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
 import { minorMatchup } from './minorMatchup';
 import { kingSiege, siegeSpeaks, siegeLine, siegeSquares, thinAttack, backRankWeakness, backRankLine, backRankSquares, loadedDiscovery, discoverySpeaks, discoveryLine, discoverySquares, kingSacrifice, kingSacrificeLine, kingSacrificeSquares, siegeBalance } from './kingSiege';
 import { stalemateTrick, stalemateTraps, stalemateTrapLine, stalemateTrickLine } from './stalemateWatch';
@@ -10764,7 +10764,7 @@ function perpetualInLines(fenBefore: string, san: string, fenAfter: string, stud
     const pieces = new Set(r.p.from.map((f) => f.piece));
     const mine = r.p.side === student;
     const text = renderLinePerpetual({ mine, isTry, path, piece: pieces.size === 1 ? PIECE_NAMES[r.p.from[0].piece] : null,
-      squares: r.p.from.map((f) => f.square), king: r.p.king, forced: r.forced, boardKey: `${from}|${l.moves.join('')}` });
+      squares: r.p.from.map((f) => f.square), king: r.p.king, forced: r.forced, boardKey: `${from}|${l.moves.join('')}`, escapes: perpetualEscapes(r.fen, r.p) });
     const proof = legalLineProof(r.fen, r.p.line, lineSeatAt(r.fen, student), true) ?? NO_PROOF.description;
     const key = `perpetual-line:${k}`;
     out.push(fact({ key, claims: [key, `perpetual:${r.p.side}`], text, proof, squares: [...r.p.from.map((f) => f.square), r.p.king], stakes: null,

@@ -6809,7 +6809,7 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
  *  moves before the checks (`path`, already dotted, the first one the try
  *  when `isTry`), who checks, from where, and whether the checks-only search
  *  proved it (`forced`) or the engine's line shows the checks coming back. */
-export function renderLinePerpetual(t: { mine: boolean; isTry: boolean; path: readonly string[]; piece: string | null; squares: readonly string[]; king: string; forced: boolean; boardKey: string }): string {
+export function renderLinePerpetual(t: { mine: boolean; isTry: boolean; path: readonly string[]; piece: string | null; squares: readonly string[]; king: string; forced: boolean; boardKey: string; escapes?: ReadonlyArray<{ san: string; black: boolean; why: 'mate' | 'block-hit'; mate?: string; square?: string; hits?: number }> }): string {
   const own = t.mine ? 'your' : 'their';
   const other = t.mine ? 'their' : 'your';
   const who = t.piece ? `${own} ${t.piece}` : `${own} pieces`;
@@ -6824,7 +6824,14 @@ export function renderLinePerpetual(t: { mine: boolean; isTry: boolean; path: re
       `${who} keeps checking from ${from}, and the engine's line ends in a draw by repeated checks.`,
       `${who} goes back and forth checking from ${from}, and the engine scores the line as a draw: a perpetual check.`,
     ], stemKeyOf(t.boardKey));
-  return `${lead}, ${tail}`;
+  // Why the king cannot get out of the checks: each way out that fails at once.
+  const dot = (san: string, black: boolean): string => `${black ? '…' : ''}${san}`;
+  const mates = (t.escapes ?? []).filter((e) => e.why === 'mate');
+  const blocks = (t.escapes ?? []).filter((e) => e.why === 'block-hit');
+  const out: string[] = [];
+  if (mates.length) out.push(`The king cannot run: ${andList(mates.map((e) => `${dot(e.san, e.black)} is met by ${dot(e.mate ?? '', !e.black)}`))}.`);
+  if (blocks.length) out.push(`Blocking fails too: ${andList(blocks.map((e) => `${dot(e.san, e.black)} puts a piece on ${e.square}, which is attacked ${e.hits === 2 ? 'twice' : `${e.hits} times`}`))}.`);
+  return `${lead}, ${tail}${out.length ? ` ${out.join(' ')}` : ''}`;
 }
 
 /** A KNIGHT FORK ALREADY STANDING (`latentFork.standingKnightFork`): the
