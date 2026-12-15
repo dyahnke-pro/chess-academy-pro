@@ -1,6 +1,31 @@
 {
  "video": "-FRuDd_oXz4",
+ "title": "Mastering the Four Knights Game (theory speedrun)",
+ "seat": "white",
  "ideas": 373,
+ "generatedAt": "2026-12-15 10:20 CT",
+ "counts": {
+  "mapped": 302,
+  "set-aside": 68,
+  "unmapped": 3,
+  "setAsideBy": {
+   "not-chess": 5,
+   "remark": 40,
+   "judgement": 15,
+   "off-board: clock": 6,
+   "off-board: opponent-tendency": 1,
+   "off-board: people": 1
+  }
+ },
+ "how": {
+  "fen": "board.fen is the position BEFORE board.move when a move is given, otherwise the position the idea describes; board.then are the moves he goes on to name after board.move; board.from + board.line replay to board.fen",
+  "evidenceKind": {
+   "screen+words": "live game (t <= 1179.5s): the board on screen is known per time from the chunks",
+   "words+replay": "post-game review: no screen read exists, the board is rebuilt from the moves he names and replayed; moves he implies but does not name are listed in inferredMoves"
+  },
+  "checks": "tokens verified by code on the board: wNf3 piece on square before the move; pwNf3 after the move; -f4 empty; N:x legal for the side not to move (a threat); V:a,b variation legal after the line; U:a,b variation legal from the idea board; X:w:h3:2 side attacks square at least n times",
+  "selfCheck": "audit-reports/map-src/selfcheck.py replays every record from the game record alone; audit-reports/map-src/qg.py is the six-word guard against his captions"
+ },
  "records": [
   {
    "id": 0,
@@ -9,7 +34,9 @@
    "gist": "Stream note: a 10+0 game at about 2050, so moves come faster and most explaining waits until after the game.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
@@ -29,7 +56,7 @@
    "id": 1,
    "t": 36.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=36",
-   "gist": "He has not met 1\u2026e5 for a long time in the speedrun.",
+   "gist": "He has not met 1…e5 for a long time in the speedrun.",
    "kind": "history",
    "board": {
     "kind": "game",
@@ -66,7 +93,7 @@
    "id": 2,
    "t": 50.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=50",
-   "gist": "Against 1\u2026e5 he alternates two systems, the Vienna and the Four Knights Scotch; Nf3 chooses the Four Knights Scotch, to test how it holds at this level.",
+   "gist": "Against 1…e5 he alternates two systems, the Vienna and the Four Knights Scotch; Nf3 chooses the Four Knights Scotch, to test how it holds at this level.",
    "kind": "opening-name",
    "board": {
     "kind": "game",
@@ -84,7 +111,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c000 \u2014 the board on screen at 49.0s (entry i=1) is the game after ply 3. checked by code: Nf3 is legal on the board and is the game move (ply 3). He names the opening as Nf3 goes on the board (chunk c000, i=1, t=49); the Four Knights itself arises two moves later (#3)",
+   "evidence": "live game; chunk c000 — the board on screen at 49.0s (entry i=1) is the game after ply 3. checked by code: Nf3 is legal on the board and is the game move (ply 3). He names the opening as Nf3 goes on the board (chunk c000, i=1, t=49); the Four Knights itself arises two moves later (#3)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -125,7 +152,7 @@
     "wNc3",
     "bNc6"
    ],
-   "evidence": "live game; chunk c000 \u2014 the board on screen at 52.5s (entry i=2) is the game after ply 5. checked by code: the continuation Nf6 d4 is what was played in the game; White knight on f3; White knight on c3; Black knight on c6",
+   "evidence": "live game; chunk c000 — the board on screen at 52.5s (entry i=2) is the game after ply 5. checked by code: the continuation Nf6 d4 is what was played in the game; White knight on f3; White knight on c3; Black knight on c6",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -157,7 +184,7 @@
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c000 \u2014 the board on screen at 52.5s (entry i=2) is the game after ply 5",
+   "evidence": "live game; chunk c000 — the board on screen at 52.5s (entry i=2) is the game after ply 5",
    "status": "set-aside",
    "why": "remark (his own results, not a claim about the board)",
    "confidence": "proven",
@@ -194,7 +221,7 @@
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c000 \u2014 the board on screen at 62.5s (entry i=3) is the game after ply 7",
+   "evidence": "live game; chunk c000 — the board on screen at 62.5s (entry i=3) is the game after ply 7",
    "status": "set-aside",
    "why": "remark (about the opponents, not the board)",
    "confidence": "proven",
@@ -210,7 +237,7 @@
    "id": 6,
    "t": 68.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=68",
-   "gist": "He has never once met the main line here; this opponent plays \u2026Bb4 instead.",
+   "gist": "He has never once met the main line here; this opponent plays …Bb4 instead.",
    "kind": "history",
    "board": {
     "kind": "game",
@@ -228,7 +255,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c000 \u2014 the board on screen at 65.5s (entry i=4) is the game after ply 8. checked by code: Bb4 is legal on the board and is the game move (ply 8)",
+   "evidence": "live game; chunk c000 — the board on screen at 65.5s (entry i=4) is the game after ply 8. checked by code: Bb4 is legal on the board and is the game move (ply 8)",
    "status": "set-aside",
    "why": "remark (personal history; the board half, what the main line is, is idea #7)",
    "confidence": "proven",
@@ -244,7 +271,7 @@
    "id": 7,
    "t": 75.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=75",
-   "gist": "The main line after 4.d4 is \u2026exd4, Nxd4 and only then \u2026Bb4; his opponents in the speedrun have chosen other moves (he recalls \u2026d6 after the exchange on d4).",
+   "gist": "The main line after 4.d4 is …exd4, Nxd4 and only then …Bb4; his opponents in the speedrun have chosen other moves (he recalls …d6 after the exchange on d4).",
    "kind": "other-game",
    "board": {
     "kind": "game",
@@ -265,7 +292,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c001 \u2014 the board on screen at 70.5s (entry i=5) is the game after ply 7. checked by code: the continuation exd4 Nxd4 Bb4 is legal move by move. The gold text ('faced Edie') is a caption garble of the moves; the line he names is replayed. He rewinds the screen to the position after 4.d4 at t=70.5 (chunk c000/c001 i=5)",
+   "evidence": "live game; chunk c001 — the board on screen at 70.5s (entry i=5) is the game after ply 7. checked by code: the continuation exd4 Nxd4 Bb4 is legal move by move. The gold text ('faced Edie') is a caption garble of the moves; the line he names is replayed. He rewinds the screen to the position after 4.d4 at t=70.5 (chunk c000/c001 i=5)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -281,7 +308,7 @@
    "id": 8,
    "t": 85.2,
    "link": "https://youtu.be/-FRuDd_oXz4?t=85",
-   "gist": "\u2026Bb4 is a decent sideline, an acceptable move, and White is slightly better.",
+   "gist": "…Bb4 is a decent sideline, an acceptable move, and White is slightly better.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -299,7 +326,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c001 \u2014 the board on screen at 79.5s (entry i=6) is the game after ply 8. checked by code: Bb4 is legal on the board and is the game move (ply 8)",
+   "evidence": "live game; chunk c001 — the board on screen at 79.5s (entry i=6) is the game after ply 8. checked by code: Bb4 is legal on the board and is the game move (ply 8)",
    "status": "set-aside",
    "why": "judgement (verdict with no board reason given)",
    "confidence": "proven",
@@ -315,7 +342,7 @@
    "id": 9,
    "t": 85.2,
    "link": "https://youtu.be/-FRuDd_oXz4?t=85",
-   "gist": "White should not answer \u2026Bb4 by taking on e5, because that allows Black's knight to take on e4.",
+   "gist": "White should not answer …Bb4 by taking on e5, because that allows Black's knight to take on e4.",
    "kind": "why-not-move",
    "board": {
     "kind": "game",
@@ -342,7 +369,7 @@
     "bNf6",
     "wPe4"
    ],
-   "evidence": "live game; chunk c001 \u2014 the board on screen at 79.5s (entry i=6) is the game after ply 8. checked by code: dxe5 is legal on the board; the continuation Nxe4 is legal move by move; White pawn on d4; Black pawn on e5; Black knight on f6; White pawn on e4",
+   "evidence": "live game; chunk c001 — the board on screen at 79.5s (entry i=6) is the game after ply 8. checked by code: dxe5 is legal on the board; the continuation Nxe4 is legal move by move; White pawn on d4; Black pawn on e5; Black knight on f6; White pawn on e4",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -379,7 +406,7 @@
    "checks": [
     "wPd4"
    ],
-   "evidence": "live game; chunk c001 \u2014 the board on screen at 91.0s (entry i=7) is the game after ply 9. checked by code: d5 is legal on the board and is the game move (ply 9); White pawn on d4",
+   "evidence": "live game; chunk c001 — the board on screen at 91.0s (entry i=7) is the game after ply 9. checked by code: d5 is legal on the board and is the game move (ply 9); White pawn on d4",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -416,7 +443,7 @@
     "wPe4",
     "bPe5"
    ],
-   "evidence": "live game; chunk c001 \u2014 the board on screen at 99.5s (entry i=8) is the game after ply 10. checked by code: White pawn on d5; White pawn on e4; Black pawn on e5. Said as \u2026Ne7 appears (t=99.5); it is about the line and the closed centre after d5, not about \u2026Ne7 (the gold text tied it to \u2026Ne7)",
+   "evidence": "live game; chunk c001 — the board on screen at 99.5s (entry i=8) is the game after ply 10. checked by code: White pawn on d5; White pawn on e4; Black pawn on e5. Said as …Ne7 appears (t=99.5); it is about the line and the closed centre after d5, not about …Ne7 (the gold text tied it to …Ne7)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -432,7 +459,7 @@
    "id": 12,
    "t": 106.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=106",
-   "gist": "White does not want to grab the e5 pawn with the knight, because Black replies \u2026Nxe4 with pressure on the knight on c3.",
+   "gist": "White does not want to grab the e5 pawn with the knight, because Black replies …Nxe4 with pressure on the knight on c3.",
    "kind": "why-not-move",
    "board": {
     "kind": "game",
@@ -460,7 +487,7 @@
     "bBb4",
     "bNf6"
    ],
-   "evidence": "live game; chunk c001 \u2014 the board on screen at 99.5s (entry i=8) is the game after ply 10. checked by code: Nxe5 is legal on the board; the continuation Nxe4 is legal move by move; White knight on f3; Black pawn on e5; White knight on c3; Black bishop on b4; Black knight on f6. Caption reads 'knight takes c5'; no knight can take on c5 on any board near t (c5 is empty), and the reason he gives, \u2026Nxe4 hitting c3, fits Nxe5 on the board on screen (after \u2026Ne7, e5 has lost its defender). Gold text ('going for the c5 square') was wrong",
+   "evidence": "live game; chunk c001 — the board on screen at 99.5s (entry i=8) is the game after ply 10. checked by code: Nxe5 is legal on the board; the continuation Nxe4 is legal move by move; White knight on f3; Black pawn on e5; White knight on c3; Black bishop on b4; Black knight on f6. Caption reads 'knight takes c5'; no knight can take on c5 on any board near t (c5 is empty), and the reason he gives, …Nxe4 hitting c3, fits Nxe5 on the board on screen (after …Ne7, e5 has lost its defender). Gold text ('going for the c5 square') was wrong",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -476,7 +503,7 @@
    "id": 13,
    "t": 120.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=120",
-   "gist": "Instead White develops the bishop to d3, protecting the e4 pawn and taking the sting out of \u2026Nxe4.",
+   "gist": "Instead White develops the bishop to d3, protecting the e4 pawn and taking the sting out of …Nxe4.",
    "kind": "move-purpose",
    "board": {
     "kind": "game",
@@ -498,7 +525,7 @@
     "wPe4",
     "pwBd3"
    ],
-   "evidence": "live game; chunk c001 \u2014 the board on screen at 113.5s (entry i=9) is the game after ply 11. checked by code: Bd3 is legal on the board and is the game move (ply 11); White pawn on e4; after the move: White bishop on d3. Caption 'protect the d3 pawn' is e4: on this board the pawn the bishop newly protects from d3 is e4",
+   "evidence": "live game; chunk c001 — the board on screen at 113.5s (entry i=9) is the game after ply 11. checked by code: Bd3 is legal on the board and is the game move (ply 11); White pawn on e4; after the move: White bishop on d3. Caption 'protect the d3 pawn' is e4: on this board the pawn the bishop newly protects from d3 is e4",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -514,7 +541,7 @@
    "id": 14,
    "t": 120.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=120",
-   "gist": "White is not afraid of \u2026Bxc3: the pawns get damaged, but in return White has the bishop pair and can support the centre with c4.",
+   "gist": "White is not afraid of …Bxc3: the pawns get damaged, but in return White has the bishop pair and can support the centre with c4.",
    "kind": "trade",
    "board": {
     "kind": "game",
@@ -539,7 +566,7 @@
     "bBb4",
     "wNc3"
    ],
-   "evidence": "live game; chunk c001 \u2014 the board on screen at 113.5s (entry i=9) is the game after ply 11. checked by code: Bxc3+ is legal on the board; the continuation bxc3 is legal move by move; Black bishop on b4; White knight on c3",
+   "evidence": "live game; chunk c001 — the board on screen at 113.5s (entry i=9) is the game after ply 11. checked by code: Bxc3+ is legal on the board; the continuation bxc3 is legal move by move; Black bishop on b4; White knight on c3",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -555,7 +582,7 @@
    "id": 15,
    "t": 133.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=133",
-   "gist": "After \u2026Bxc3 bxc3 the c-pawn can go to c4 to support the centre.",
+   "gist": "After …Bxc3 bxc3 the c-pawn can go to c4 to support the centre.",
    "kind": "plan",
    "board": {
     "kind": "line",
@@ -577,7 +604,7 @@
     "wPd5",
     "-c4"
    ],
-   "evidence": "live game; chunk c001 \u2014 the board on screen at 126.5s (entry i=10) is the game after ply 12. checked by code: White pawn on c3; White pawn on d5; c4 is empty. Gold put this on the game board after \u2026d6, where c2-c4 is not legal (the knight stands on c3); in his sentence c4 is the follow-up to the recapture bxc3",
+   "evidence": "live game; chunk c001 — the board on screen at 126.5s (entry i=10) is the game after ply 12. checked by code: White pawn on c3; White pawn on d5; c4 is empty. Gold put this on the game board after …d6, where c2-c4 is not legal (the knight stands on c3); in his sentence c4 is the follow-up to the recapture bxc3",
    "continues": 14,
    "status": "mapped",
    "confidence": "proven",
@@ -612,7 +639,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c001 \u2014 the board on screen at 126.5s (entry i=10) is the game after ply 12. checked by code: O-O is legal on the board and is the game move (ply 13). He gives no reason ('obviously')",
+   "evidence": "live game; chunk c001 — the board on screen at 126.5s (entry i=10) is the game after ply 12. checked by code: O-O is legal on the board and is the game move (ply 13). He gives no reason ('obviously')",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -628,7 +655,7 @@
    "id": 17,
    "t": 133.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=133",
-   "gist": "h3 is also possible, to limit the development of Black's light-squared bishop (it stops \u2026Bg4).",
+   "gist": "h3 is also possible, to limit the development of Black's light-squared bishop (it stops …Bg4).",
    "kind": "plan",
    "board": {
     "kind": "game",
@@ -650,7 +677,7 @@
     "bBc8",
     "-g4"
    ],
-   "evidence": "live game; chunk c001 \u2014 the board on screen at 126.5s (entry i=10) is the game after ply 12. checked by code: h3 is legal on the board; Black bishop on c8; g4 is empty. Gold named the bishop on b4; 'this bishop' is the c8 bishop, since the square he goes on to discuss is g4",
+   "evidence": "live game; chunk c001 — the board on screen at 126.5s (entry i=10) is the game after ply 12. checked by code: h3 is legal on the board; Black bishop on c8; g4 is empty. Gold named the bishop on b4; 'this bishop' is the c8 bishop, since the square he goes on to discuss is g4",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -666,7 +693,7 @@
    "id": 18,
    "t": 133.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=133",
-   "gist": "\u2026Bg4 is not really worrying in a structure like this, since Black's game is passive.",
+   "gist": "…Bg4 is not really worrying in a structure like this, since Black's game is passive.",
    "kind": "why-not-move",
    "board": {
     "kind": "game",
@@ -687,7 +714,7 @@
    "checks": [
     "bBc8"
    ],
-   "evidence": "live game; chunk c001 \u2014 the board on screen at 126.5s (entry i=10) is the game after ply 12. checked by code: Bg4 is legal on the board; Black bishop on c8",
+   "evidence": "live game; chunk c001 — the board on screen at 126.5s (entry i=10) is the game after ply 12. checked by code: Bg4 is legal on the board; Black bishop on c8",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -703,7 +730,7 @@
    "id": 19,
    "t": 145.2,
    "link": "https://youtu.be/-FRuDd_oXz4?t=145",
-   "gist": "The reason \u2026Bg4 does not worry him: Black's setup here is passive.",
+   "gist": "The reason …Bg4 does not worry him: Black's setup here is passive.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -721,7 +748,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c002 \u2014 the board on screen at 141.0s (entry i=11) is the game after ply 13. checked by code: Bg4 is legal on the board. Same sentence as #18; the gold split off the 'passive' half",
+   "evidence": "live game; chunk c002 — the board on screen at 141.0s (entry i=11) is the game after ply 13. checked by code: Bg4 is legal on the board. Same sentence as #18; the gold split off the 'passive' half",
    "continues": 18,
    "status": "mapped",
    "confidence": "proven",
@@ -738,7 +765,7 @@
    "id": 20,
    "t": 145.2,
    "link": "https://youtu.be/-FRuDd_oXz4?t=145",
-   "gist": "Against \u2026Bg4 White can answer h3 and chase the bishop back.",
+   "gist": "Against …Bg4 White can answer h3 and chase the bishop back.",
    "kind": "plan",
    "board": {
     "kind": "game",
@@ -759,7 +786,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c002 \u2014 the board on screen at 141.0s (entry i=11) is the game after ply 13. checked by code: Bg4 is legal on the board; the continuation h3 is legal move by move",
+   "evidence": "live game; chunk c002 — the board on screen at 141.0s (entry i=11) is the game after ply 13. checked by code: Bg4 is legal on the board; the continuation h3 is legal move by move",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -775,7 +802,7 @@
    "id": 21,
    "t": 151.2,
    "link": "https://youtu.be/-FRuDd_oXz4?t=151",
-   "gist": "\u2026and once the bishop has retreated White could even follow with g4.",
+   "gist": "…and once the bishop has retreated White could even follow with g4.",
    "kind": "plan",
    "board": {
     "kind": "game",
@@ -799,7 +826,7 @@
    "checks": [
     "wPg2"
    ],
-   "evidence": "live game; chunk c002 \u2014 the board on screen at 150.5s (entry i=13) is the game after ply 15. checked by code: Bg4 is legal on the board; the continuation h3 is legal move by move; White pawn on g2. He does not say where the bishop retreats; g4 is the follow-up to h3. Gold put it on the board after \u2026Ng6. Said at t=150 while he is clicking \u2026Bxc3 bxc3 (he talks behind his clicks)",
+   "evidence": "live game; chunk c002 — the board on screen at 150.5s (entry i=13) is the game after ply 15. checked by code: Bg4 is legal on the board; the continuation h3 is legal move by move; White pawn on g2. He does not say where the bishop retreats; g4 is the follow-up to h3. Gold put it on the board after …Ng6. Said at t=150 while he is clicking …Bxc3 bxc3 (he talks behind his clicks)",
    "continues": 20,
    "status": "mapped",
    "confidence": "proven",
@@ -816,7 +843,7 @@
    "id": 22,
    "t": 161.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=161",
-   "gist": "The opponent knows what he is doing: \u2026Ng6 is the right setup for Black here.",
+   "gist": "The opponent knows what he is doing: …Ng6 is the right setup for Black here.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -834,7 +861,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c002 \u2014 the board on screen at 152.0s (entry i=14) is the game after ply 16. checked by code: Ng6 is legal on the board and is the game move (ply 16). No reason at this point; his reasons come in the review (#203: the knights gather on the kingside with the \u2026Nh5\u2013f4 idea)",
+   "evidence": "live game; chunk c002 — the board on screen at 152.0s (entry i=14) is the game after ply 16. checked by code: Ng6 is legal on the board and is the game move (ply 16). No reason at this point; his reasons come in the review (#203: the knights gather on the kingside with the …Nh5–f4 idea)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -873,7 +900,7 @@
     "bPe5",
     "bPd6"
    ],
-   "evidence": "live game; chunk c002 \u2014 the board on screen at 152.0s (entry i=14) is the game after ply 16. checked by code: White pawn on d5; White pawn on e4; Black pawn on e5; Black pawn on d6",
+   "evidence": "live game; chunk c002 — the board on screen at 152.0s (entry i=14) is the game after ply 16. checked by code: White pawn on d5; White pawn on e4; Black pawn on e5; Black pawn on d6",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -905,7 +932,7 @@
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c002 \u2014 the board on screen at 152.0s (entry i=14) is the game after ply 16",
+   "evidence": "live game; chunk c002 — the board on screen at 152.0s (entry i=14) is the game after ply 16",
    "status": "set-aside",
    "why": "remark (personal history)",
    "confidence": "proven",
@@ -938,7 +965,7 @@
    },
    "whose": "both",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c002 \u2014 the board on screen at 152.0s (entry i=14) is the game after ply 16",
+   "evidence": "live game; chunk c002 — the board on screen at 152.0s (entry i=14) is the game after ply 16",
    "continues": 23,
    "status": "mapped",
    "confidence": "proven",
@@ -977,7 +1004,7 @@
     "bBc8",
     "-g4"
    ],
-   "evidence": "live game; chunk c002 \u2014 the board on screen at 191.0s (entry i=15) is the game after ply 17. checked by code: h3 is legal on the board and is the game move (ply 17); Black bishop on c8; g4 is empty",
+   "evidence": "live game; chunk c002 — the board on screen at 191.0s (entry i=15) is the game after ply 17. checked by code: h3 is legal on the board and is the game move (ply 17); Black bishop on c8; g4 is empty",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -1011,7 +1038,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c002 \u2014 the board on screen at 191.0s (entry i=15) is the game after ply 17. checked by code: c4 is legal on the board and is the game move (ply 19). Said at t=194\u2013199 as \u2026O-O appears; c4 is then played",
+   "evidence": "live game; chunk c002 — the board on screen at 191.0s (entry i=15) is the game after ply 17. checked by code: c4 is legal on the board and is the game move (ply 19). Said at t=194–199 as …O-O appears; c4 is then played",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -1045,7 +1072,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c003 \u2014 the board on screen at 197.5s (entry i=16) is the game after ply 18. checked by code: c4 is legal on the board and is the game move (ply 19)",
+   "evidence": "live game; chunk c003 — the board on screen at 197.5s (entry i=16) is the game after ply 18. checked by code: c4 is legal on the board and is the game move (ply 19)",
    "continues": 27,
    "status": "mapped",
    "confidence": "proven",
@@ -1084,7 +1111,7 @@
     "wPd5",
     "pwPc4"
    ],
-   "evidence": "live game; chunk c003 \u2014 the board on screen at 199.5s (entry i=17) is the game after ply 19. checked by code: c4 is legal on the board and is the game move (ply 19); White pawn on d5; after the move: White pawn on c4",
+   "evidence": "live game; chunk c003 — the board on screen at 199.5s (entry i=17) is the game after ply 19. checked by code: c4 is legal on the board and is the game move (ply 19); White pawn on d5; after the move: White pawn on c4",
    "continues": 27,
    "status": "mapped",
    "confidence": "proven",
@@ -1121,7 +1148,7 @@
     "wPc4",
     "-c5"
    ],
-   "evidence": "live game; chunk c003 \u2014 the board on screen at 199.5s (entry i=17) is the game after ply 19. checked by code: White pawn on c4; c5 is empty",
+   "evidence": "live game; chunk c003 — the board on screen at 199.5s (entry i=17) is the game after ply 19. checked by code: White pawn on c4; c5 is empty",
    "continues": 29,
    "status": "mapped",
    "confidence": "proven",
@@ -1156,7 +1183,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c003 \u2014 the board on screen at 204.0s (entry i=18) is the game after ply 20. checked by code: b6 is legal on the board and is the game move (ply 20)",
+   "evidence": "live game; chunk c003 — the board on screen at 204.0s (entry i=18) is the game after ply 20. checked by code: b6 is legal on the board and is the game move (ply 20)",
    "status": "set-aside",
    "why": "remark (praise of the opponent; no board reason)",
    "confidence": "proven",
@@ -1195,7 +1222,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c003 \u2014 the board on screen at 204.0s (entry i=18) is the game after ply 20. checked by code: Be3 is legal on the board and is the game move (ply 21)",
+   "evidence": "live game; chunk c003 — the board on screen at 204.0s (entry i=18) is the game after ply 20. checked by code: Be3 is legal on the board and is the game move (ply 21)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -1211,7 +1238,7 @@
    "id": 33,
    "t": 210.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=210",
-   "gist": "Bg5 catches the eye, but Black answers \u2026h6 and chases the bishop away anyway.",
+   "gist": "Bg5 catches the eye, but Black answers …h6 and chases the bishop away anyway.",
    "kind": "why-not-move",
    "board": {
     "kind": "game",
@@ -1236,7 +1263,7 @@
     "-g5",
     "bPh7"
    ],
-   "evidence": "live game; chunk c003 \u2014 the board on screen at 204.0s (entry i=18) is the game after ply 20. checked by code: Bg5 is legal on the board; the continuation h6 is legal move by move; g5 is empty; Black pawn on h7",
+   "evidence": "live game; chunk c003 — the board on screen at 204.0s (entry i=18) is the game after ply 20. checked by code: Bg5 is legal on the board; the continuation h6 is legal move by move; g5 is empty; Black pawn on h7",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -1270,7 +1297,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c003 \u2014 the board on screen at 217.5s (entry i=19) is the game after ply 21. checked by code: Be3 is legal on the board and is the game move (ply 21). Gold text ('already away from the queenside') was a caption garble of 'chase our bishop away anyway'",
+   "evidence": "live game; chunk c003 — the board on screen at 217.5s (entry i=19) is the game after ply 21. checked by code: Be3 is legal on the board and is the game move (ply 21). Gold text ('already away from the queenside') was a caption garble of 'chase our bishop away anyway'",
    "continues": 33,
    "status": "mapped",
    "confidence": "proven",
@@ -1308,7 +1335,7 @@
     "wBd3",
     "wNf3"
    ],
-   "evidence": "live game; chunk c003 \u2014 the board on screen at 222.0s (entry i=20) is the game after ply 22. checked by code: White bishop on e3; White bishop on d3; White knight on f3",
+   "evidence": "live game; chunk c003 — the board on screen at 222.0s (entry i=20) is the game after ply 22. checked by code: White bishop on e3; White bishop on d3; White knight on f3",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -1345,7 +1372,7 @@
     "bPd6",
     "wPc4"
    ],
-   "evidence": "live game; chunk c003 \u2014 the board on screen at 222.0s (entry i=20) is the game after ply 22. checked by code: Black pawn on b6; Black pawn on d6; White pawn on c4",
+   "evidence": "live game; chunk c003 — the board on screen at 222.0s (entry i=20) is the game after ply 22. checked by code: Black pawn on b6; Black pawn on d6; White pawn on c4",
    "continues": 35,
    "status": "mapped",
    "confidence": "proven",
@@ -1365,11 +1392,13 @@
    "gist": "He will carry out a plan quickly now and break it down after the game.",
    "kind": "plan",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c003 \u2014 the board on screen at 222.0s (entry i=20) is the game after ply 22",
+   "evidence": "live game; chunk c003 — the board on screen at 222.0s (entry i=20) is the game after ply 22",
    "status": "set-aside",
    "why": "not-chess (stream note)",
    "confidence": "proven",
@@ -1388,11 +1417,13 @@
    "gist": "He promises a step-by-step breakdown after the game.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c003 \u2014 the board on screen at 242.5s (entry i=21) is the game after ply 23",
+   "evidence": "live game; chunk c003 — the board on screen at 242.5s (entry i=21) is the game after ply 23",
    "status": "set-aside",
    "why": "not-chess (stream note)",
    "confidence": "proven",
@@ -1408,7 +1439,7 @@
    "id": 39,
    "t": 253.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=253",
-   "gist": "Kh2 starts the plan and is both prophylactic and aggressive: it prepares an answer to \u2026Nh5, and it prepares his own kingside play (g3 and later f4).",
+   "gist": "Kh2 starts the plan and is both prophylactic and aggressive: it prepares an answer to …Nh5, and it prepares his own kingside play (g3 and later f4).",
    "kind": "move-purpose",
    "board": {
     "kind": "game",
@@ -1429,7 +1460,7 @@
    "checks": [
     "wKg1"
    ],
-   "evidence": "live game; chunk c004 \u2014 the board on screen at 245.0s (entry i=22) is the game after ply 24. checked by code: Kh2 is legal on the board and is the game move (ply 23); White king on g1. The aggressive half is spelled out a moment later (the plan he says he had when he played Kh2: g3, knight away, f4; see #49, #50)",
+   "evidence": "live game; chunk c004 — the board on screen at 245.0s (entry i=22) is the game after ply 24. checked by code: Kh2 is legal on the board and is the game move (ply 23); White king on g1. The aggressive half is spelled out a moment later (the plan he says he had when he played Kh2: g3, knight away, f4; see #49, #50)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -1445,7 +1476,7 @@
    "id": 40,
    "t": 253.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=253",
-   "gist": "The prophylactic point: \u2026Nh5 is a nasty idea here because the knight is heading for f4, and Kh2 prepares the reply to it.",
+   "gist": "The prophylactic point: …Nh5 is a nasty idea here because the knight is heading for f4, and Kh2 prepares the reply to it.",
    "kind": "threat-answered",
    "board": {
     "kind": "game",
@@ -1468,7 +1499,7 @@
     "-h5",
     "-f4"
    ],
-   "evidence": "live game; chunk c004 \u2014 the board on screen at 245.0s (entry i=22) is the game after ply 24. checked by code: Kh2 is legal on the board and is the game move (ply 23); Black knight on f6; h5 is empty; f4 is empty",
+   "evidence": "live game; chunk c004 — the board on screen at 245.0s (entry i=22) is the game after ply 24. checked by code: Kh2 is legal on the board and is the game move (ply 23); Black knight on f6; h5 is empty; f4 is empty",
    "continues": 39,
    "status": "mapped",
    "confidence": "proven",
@@ -1485,7 +1516,7 @@
    "id": 41,
    "t": 274.4,
    "link": "https://youtu.be/-FRuDd_oXz4?t=274",
-   "gist": "With the knight coming to f4 White wants g3, and that is only possible because the king is on h2: otherwise g3 would walk into \u2026Bxh3.",
+   "gist": "With the knight coming to f4 White wants g3, and that is only possible because the king is on h2: otherwise g3 would walk into …Bxh3.",
    "kind": "threat-answered",
    "board": {
     "kind": "game",
@@ -1509,7 +1540,7 @@
     "bBc8",
     "bNh5"
    ],
-   "evidence": "live game; chunk c004 \u2014 the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: g3 is legal on the board and is the game move (ply 25); White king on h2; White pawn on h3; Black bishop on c8; Black knight on h5. Checked: with the king on h2 the h3 pawn is defended after g3; g3 takes f4 from the knight",
+   "evidence": "live game; chunk c004 — the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: g3 is legal on the board and is the game move (ply 25); White king on h2; White pawn on h3; Black bishop on c8; Black knight on h5. Checked: with the king on h2 the h3 pawn is defended after g3; g3 takes f4 from the knight",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -1525,7 +1556,7 @@
    "id": 42,
    "t": 274.4,
    "link": "https://youtu.be/-FRuDd_oXz4?t=274",
-   "gist": "Why else \u2026Nh5? Presumably Black wants \u2026f5, but tactically that fails.",
+   "gist": "Why else …Nh5? Presumably Black wants …f5, but tactically that fails.",
    "kind": "why-not-move",
    "board": {
     "kind": "game",
@@ -1547,11 +1578,11 @@
     "bPf7",
     "bNh5"
    ],
-   "evidence": "live game; chunk c004 \u2014 the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: f5 is legal on the board; Black pawn on f7; Black knight on h5. Gold read 'Nf5'; it is the pawn push \u2026f5 (no knight can reach f5)",
+   "evidence": "live game; chunk c004 — the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: f5 is legal on the board; Black pawn on f7; Black knight on h5. Gold read 'Nf5'; it is the pawn push …f5 (no knight can reach f5)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
-   "checkerFlag": "In the review he corrects this: after exf5 and the trades, g4 is met by the exchange sacrifice on f3 (#215\u2013#216); engine d18 on that g4 board: about -0.8 for White. The right answer to \u2026f5 is Ng5 (#224)",
+   "checkerFlag": "In the review he corrects this: after exf5 and the trades, g4 is met by the exchange sacrifice on f3 (#215–#216); engine d18 on that g4 board: about -0.8 for White. The right answer to …f5 is Ng5 (#224)",
    "goldBoardWas": {
     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
     "boardKind": "game",
@@ -1564,7 +1595,7 @@
    "id": 43,
    "t": 274.4,
    "link": "https://youtu.be/-FRuDd_oXz4?t=274",
-   "gist": "If \u2026f5: White takes, Black takes back with the bishop, White takes again, the rook recaptures, and g4 at the end forks the rook and the knight.",
+   "gist": "If …f5: White takes, Black takes back with the bishop, White takes again, the rook recaptures, and g4 at the end forks the rook and the knight.",
    "kind": "tactic-found",
    "board": {
     "kind": "line",
@@ -1591,11 +1622,11 @@
     "bRf5",
     "bNh5"
    ],
-   "evidence": "live game; chunk c004 \u2014 the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: g4 is legal on the board; after the move: White pawn on g4; Black rook on f5; Black knight on h5",
+   "evidence": "live game; chunk c004 — the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: g4 is legal on the board; after the move: White pawn on g4; Black rook on f5; Black knight on h5",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
-   "checkerFlag": "His own review: g4 is answered by \u2026Rxf3 and \u2026Rf8 and Black is not worse (#215\u2013#217); engine d18 -0.83",
+   "checkerFlag": "His own review: g4 is answered by …Rxf3 and …Rf8 and Black is not worse (#215–#217); engine d18 -0.83",
    "goldBoardWas": {
     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
     "boardKind": "game",
@@ -1627,7 +1658,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c004 \u2014 the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: g3 is legal on the board and is the game move (ply 25)",
+   "evidence": "live game; chunk c004 — the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: g3 is legal on the board and is the game move (ply 25)",
    "continues": 41,
    "status": "mapped",
    "confidence": "proven",
@@ -1666,7 +1697,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c005 \u2014 the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: g4 is legal on the board",
+   "evidence": "live game; chunk c005 — the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: g4 is legal on the board",
    "continues": 43,
    "status": "mapped",
    "confidence": "proven",
@@ -1706,7 +1737,7 @@
     "-e2",
     "-g4"
    ],
-   "evidence": "live game; chunk c005 \u2014 the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: White queen on d1; White knight on f3; Black knight on h5; e2 is empty; g4 is empty",
+   "evidence": "live game; chunk c005 — the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: White queen on d1; White knight on f3; Black knight on h5; e2 is empty; g4 is empty",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -1742,7 +1773,7 @@
     "wNf3",
     "bNh5"
    ],
-   "evidence": "live game; chunk c005 \u2014 the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: White knight on f3; Black knight on h5",
+   "evidence": "live game; chunk c005 — the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: White knight on f3; Black knight on h5",
    "continues": 46,
    "status": "mapped",
    "confidence": "proven",
@@ -1779,7 +1810,7 @@
     "wPf2",
     "-f4"
    ],
-   "evidence": "live game; chunk c005 \u2014 the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: White pawn on f2; f4 is empty",
+   "evidence": "live game; chunk c005 — the board on screen at 262.5s (entry i=25) is the game after ply 25. checked by code: White pawn on f2; f4 is empty",
    "continues": 47,
    "status": "mapped",
    "confidence": "proven",
@@ -1812,7 +1843,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c005 \u2014 the board on screen at 262.5s (entry i=25) is the game after ply 25",
+   "evidence": "live game; chunk c005 — the board on screen at 262.5s (entry i=25) is the game after ply 25",
    "continues": 47,
    "status": "mapped",
    "confidence": "proven",
@@ -1829,7 +1860,7 @@
    "id": 50,
    "t": 337.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=337",
-   "gist": "Had Black not gone \u2026Nh5, White would probably still have gone g3, knight away, and f4.",
+   "gist": "Had Black not gone …Nh5, White would probably still have gone g3, knight away, and f4.",
    "kind": "plan",
    "board": {
     "kind": "game",
@@ -1850,7 +1881,7 @@
     "wPf2",
     "wNf3"
    ],
-   "evidence": "live game; chunk c005 \u2014 the board on screen at 334.0s (entry i=26) is the game after ply 23. checked by code: White pawn on g2; White pawn on f2; White knight on f3. The screen is rewound to the position after Kh2 at t=334 (chunk c005, i=26)",
+   "evidence": "live game; chunk c005 — the board on screen at 334.0s (entry i=26) is the game after ply 23. checked by code: White pawn on g2; White pawn on f2; White knight on f3. The screen is rewound to the position after Kh2 at t=334 (chunk c005, i=26)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -1866,7 +1897,7 @@
    "id": 51,
    "t": 354.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=354",
-   "gist": "So unless Black can make \u2026f5 work tactically, \u2026Nh5 only pours oil on the fire.",
+   "gist": "So unless Black can make …f5 work tactically, …Nh5 only pours oil on the fire.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -1887,7 +1918,7 @@
    "checks": [
     "bNf6"
    ],
-   "evidence": "live game; chunk c006 \u2014 the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: Nh5 is legal on the board and is the game move (ply 24); Black knight on f6",
+   "evidence": "live game; chunk c006 — the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: Nh5 is legal on the board and is the game move (ply 24); Black knight on f6",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -1903,7 +1934,7 @@
    "id": 52,
    "t": 354.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=354",
-   "gist": "After \u2026f5 and exf5 Black has the tactical shot \u2026e4; White just takes the knight on g6, and when the dust settles Black is probably a pawn down, the lesser evil.",
+   "gist": "After …f5 and exf5 Black has the tactical shot …e4; White just takes the knight on g6, and when the dust settles Black is probably a pawn down, the lesser evil.",
    "kind": "tactic-found",
    "board": {
     "kind": "line",
@@ -1931,7 +1962,7 @@
     "wNf3",
     "bNg6"
    ],
-   "evidence": "live game; chunk c006 \u2014 the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: e4 is legal on the board; the continuation fxg6 is legal move by move; Black pawn on e5; White bishop on d3; White knight on f3; Black knight on g6. \u2026e4 forks the bishop on d3 and the knight on f3; fxg6 is the pawn capture of the g6 knight",
+   "evidence": "live game; chunk c006 — the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: e4 is legal on the board; the continuation fxg6 is legal move by move; Black pawn on e5; White bishop on d3; White knight on f3; Black knight on g6. …e4 forks the bishop on d3 and the knight on f3; fxg6 is the pawn capture of the g6 knight",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -1947,14 +1978,16 @@
    "id": 53,
    "t": 354.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=354",
-   "gist": "The \u2026e4 fork idea is a known pattern, e.g. from an old, not very good line of the Marshall in the Ruy Lopez.",
+   "gist": "The …e4 fork idea is a known pattern, e.g. from an old, not very good line of the Marshall in the Ruy Lopez.",
    "kind": "history",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c006 \u2014 the board on screen at 341.5s (entry i=31) is the game after ply 25",
+   "evidence": "live game; chunk c006 — the board on screen at 341.5s (entry i=31) is the game after ply 25",
    "status": "set-aside",
    "why": "remark (reference to another opening; he shows no board for it)",
    "confidence": "proven",
@@ -1996,7 +2029,7 @@
     "U:exd3,cxd3",
     "U:exd3,Qxd3"
    ],
-   "evidence": "live game; chunk c006 \u2014 the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: exd3 is legal on the board; from the board after the line: gxh7+ is legal; from the idea board: exd3 cxd3 is legal; from the idea board: exd3 Qxd3 is legal. Gold text ('taking the knight on h5') was wrong: the knight taken is on g6 (fxg6), which is why h7 hangs",
+   "evidence": "live game; chunk c006 — the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: exd3 is legal on the board; from the board after the line: gxh7+ is legal; from the idea board: exd3 cxd3 is legal; from the idea board: exd3 Qxd3 is legal. Gold text ('taking the knight on h5') was wrong: the knight taken is on g6 (fxg6), which is why h7 hangs",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2028,7 +2061,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c006 \u2014 the board on screen at 341.5s (entry i=31) is the game after ply 25",
+   "evidence": "live game; chunk c006 — the board on screen at 341.5s (entry i=31) is the game after ply 25",
    "status": "set-aside",
    "why": "judgement (verdict; its board content is #52 and #54)",
    "confidence": "proven",
@@ -2066,7 +2099,7 @@
     "bPb6",
     "bPd6"
    ],
-   "evidence": "live game; chunk c006 \u2014 the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: White pawn on c4; White pawn on d5; Black pawn on b6; Black pawn on d6. His reason is the next idea (#57): the c4 pawn has shut the queenside down",
+   "evidence": "live game; chunk c006 — the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: White pawn on c4; White pawn on d5; Black pawn on b6; Black pawn on d6. His reason is the next idea (#57): the c4 pawn has shut the queenside down",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2103,7 +2136,7 @@
     "wPd5",
     "wPe4"
    ],
-   "evidence": "live game; chunk c006 \u2014 the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: White pawn on c4; White pawn on d5; White pawn on e4",
+   "evidence": "live game; chunk c006 — the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: White pawn on c4; White pawn on d5; White pawn on e4",
    "continues": 56,
    "status": "mapped",
    "confidence": "proven",
@@ -2120,7 +2153,7 @@
    "id": 58,
    "t": 406.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=406",
-   "gist": "If Black ever plays \u2026c6, White can more or less ignore it, because d5 is so well protected.",
+   "gist": "If Black ever plays …c6, White can more or less ignore it, because d5 is so well protected.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -2144,7 +2177,7 @@
     "wPe4",
     "wPd5"
    ],
-   "evidence": "live game; chunk c007 \u2014 the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: c6 is legal on the board; Black pawn on c7; White pawn on c4; White pawn on e4; White pawn on d5",
+   "evidence": "live game; chunk c007 — the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: c6 is legal on the board; Black pawn on c7; White pawn on c4; White pawn on e4; White pawn on d5",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2176,7 +2209,7 @@
    },
    "whose": "both",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c007 \u2014 the board on screen at 341.5s (entry i=31) is the game after ply 25",
+   "evidence": "live game; chunk c007 — the board on screen at 341.5s (entry i=31) is the game after ply 25",
    "status": "set-aside",
    "why": "off-board: clock (his evidence is the opponent's thinking time; the board half, play is on the kingside, is #35/#36)",
    "confidence": "proven",
@@ -2215,7 +2248,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c007 \u2014 the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: Nf6 is legal on the board and is the game move (ply 26). Said before the move is played; he says he does not really know what Black should do",
+   "evidence": "live game; chunk c007 — the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: Nf6 is legal on the board and is the game move (ply 26). Said before the move is played; he says he does not really know what Black should do",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -2231,7 +2264,7 @@
    "id": 61,
    "t": 406.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=406",
-   "gist": "Some may worry about \u2026Qd7 hitting h3, but it is nothing to fear: White's knight simply retreats to g1.",
+   "gist": "Some may worry about …Qd7 hitting h3, but it is nothing to fear: White's knight simply retreats to g1.",
    "kind": "threat-answered",
    "board": {
     "kind": "game",
@@ -2258,7 +2291,7 @@
     "wPh3",
     "wNf3"
    ],
-   "evidence": "live game; chunk c007 \u2014 the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: Qd7 is legal on the board; the continuation Ng1 is legal move by move; Black queen on e7; Black bishop on c8; White pawn on h3; White knight on f3. Checked: after \u2026Qd7 the queen attacks h3 with the c8 bishop behind it on the same diagonal, and the pawn is defended only by the king; Ng1 adds a defender",
+   "evidence": "live game; chunk c007 — the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: Qd7 is legal on the board; the continuation Ng1 is legal move by move; Black queen on e7; Black bishop on c8; White pawn on h3; White knight on f3. Checked: after …Qd7 the queen attacks h3 with the c8 bishop behind it on the same diagonal, and the pawn is defended only by the king; Ng1 adds a defender",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2292,7 +2325,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c007 \u2014 the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: Ng1 is legal on the board",
+   "evidence": "live game; chunk c007 — the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: Ng1 is legal on the board",
    "continues": 61,
    "status": "mapped",
    "confidence": "proven",
@@ -2331,7 +2364,7 @@
     "wPh3",
     "bQd7"
    ],
-   "evidence": "live game; chunk c007 \u2014 the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: White knight on g1; White pawn on h3; Black queen on d7",
+   "evidence": "live game; chunk c007 — the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: White knight on g1; White pawn on h3; Black queen on d7",
    "continues": 62,
    "status": "mapped",
    "confidence": "proven",
@@ -2371,7 +2404,7 @@
     "bQd7",
     "bBc8"
    ],
-   "evidence": "live game; chunk c008 \u2014 the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: White knight on g1; White pawn on h3; Black queen on d7; Black bishop on c8",
+   "evidence": "live game; chunk c008 — the board on screen at 341.5s (entry i=31) is the game after ply 25. checked by code: White knight on g1; White pawn on h3; Black queen on d7; Black bishop on c8",
    "continues": 63,
    "status": "mapped",
    "confidence": "proven",
@@ -2405,7 +2438,7 @@
    },
    "whose": "both",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c008 \u2014 the board on screen at 471.5s (entry i=33) is the game after ply 26",
+   "evidence": "live game; chunk c008 — the board on screen at 471.5s (entry i=33) is the game after ply 26",
    "continues": 64,
    "status": "mapped",
    "confidence": "proven",
@@ -2440,7 +2473,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c008 \u2014 the board on screen at 471.5s (entry i=33) is the game after ply 26. checked by code: Nf6 is legal on the board and is the game move (ply 26)",
+   "evidence": "live game; chunk c008 — the board on screen at 471.5s (entry i=33) is the game after ply 26. checked by code: Nf6 is legal on the board and is the game move (ply 26)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2456,7 +2489,7 @@
    "id": 67,
    "t": 486.2,
    "link": "https://youtu.be/-FRuDd_oXz4?t=486",
-   "gist": "Care is needed: if the knight goes to d2, White walks into \u2026Qd7.",
+   "gist": "Care is needed: if the knight goes to d2, White walks into …Qd7.",
    "kind": "why-not-move",
    "board": {
     "kind": "game",
@@ -2482,7 +2515,7 @@
     "bQe7",
     "wPh3"
    ],
-   "evidence": "live game; chunk c008 \u2014 the board on screen at 471.5s (entry i=33) is the game after ply 26. checked by code: Nd2 is legal on the board; the continuation Qd7 is legal move by move; White knight on f3; Black queen on e7; White pawn on h3",
+   "evidence": "live game; chunk c008 — the board on screen at 471.5s (entry i=33) is the game after ply 26. checked by code: Nd2 is legal on the board; the continuation Qd7 is legal move by move; White knight on f3; Black queen on e7; White pawn on h3",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2523,7 +2556,7 @@
     "bBc8",
     "pwPg4"
    ],
-   "evidence": "live game; chunk c008 \u2014 the board on screen at 471.5s (entry i=33) is the game after ply 26. checked by code: g4 is legal on the board; White pawn on h3; Black queen on d7; Black bishop on c8; after the move: White pawn on g4. Checked: after Nd2 Qd7 the h3 pawn is attacked by the queen with the bishop behind it and defended only by the king, and the knight on d2 can no longer reach g1",
+   "evidence": "live game; chunk c008 — the board on screen at 471.5s (entry i=33) is the game after ply 26. checked by code: g4 is legal on the board; White pawn on h3; Black queen on d7; Black bishop on c8; after the move: White pawn on g4. Checked: after Nd2 Qd7 the h3 pawn is attacked by the queen with the bishop behind it and defended only by the king, and the knight on d2 can no longer reach g1",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2562,7 +2595,7 @@
     "wPf2",
     "pwNg1"
    ],
-   "evidence": "live game; chunk c008 \u2014 the board on screen at 471.5s (entry i=33) is the game after ply 26. checked by code: Ng1 is legal on the board and is the game move (ply 27); White pawn on h3; White pawn on f2; after the move: White knight on g1",
+   "evidence": "live game; chunk c008 — the board on screen at 471.5s (entry i=33) is the game after ply 26. checked by code: Ng1 is legal on the board and is the game move (ply 27); White pawn on h3; White pawn on f2; after the move: White knight on g1",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2594,7 +2627,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c008 \u2014 the board on screen at 530.5s (entry i=34) is the game after ply 27. Cut off by Black's move; the reason follows in #72 and #74 (\u2026exf4, gxf4, \u2026f5 with the e3 bishop in the queen's x-ray)",
+   "evidence": "live game; chunk c008 — the board on screen at 530.5s (entry i=34) is the game after ply 27. Cut off by Black's move; the reason follows in #72 and #74 (…exf4, gxf4, …f5 with the e3 bishop in the queen's x-ray)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -2627,7 +2660,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c009 \u2014 the board on screen at 532.0s (entry i=37) is the game after ply 28",
+   "evidence": "live game; chunk c009 — the board on screen at 532.0s (entry i=37) is the game after ply 28",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2643,7 +2676,7 @@
    "id": 72,
    "t": 545.6,
    "link": "https://youtu.be/-FRuDd_oXz4?t=545",
-   "gist": "f4 has a severe tactical flaw: after \u2026exf4 gxf4 Black counter-strikes in the centre with \u2026f5.",
+   "gist": "f4 has a severe tactical flaw: after …exf4 gxf4 Black counter-strikes in the centre with …f5.",
    "kind": "why-not-move",
    "board": {
     "kind": "game",
@@ -2671,7 +2704,7 @@
     "bPe5",
     "bPf7"
    ],
-   "evidence": "live game; chunk c009 \u2014 the board on screen at 532.0s (entry i=37) is the game after ply 28. checked by code: f4 is legal on the board; the continuation exf4 gxf4 f5 is legal move by move; White pawn on f2; Black pawn on e5; Black pawn on f7",
+   "evidence": "live game; chunk c009 — the board on screen at 532.0s (entry i=37) is the game after ply 28. checked by code: f4 is legal on the board; the continuation exf4 gxf4 f5 is legal move by move; White pawn on f2; Black pawn on e5; Black pawn on f7",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2687,7 +2720,7 @@
    "id": 73,
    "t": 545.6,
    "link": "https://youtu.be/-FRuDd_oXz4?t=545",
-   "gist": "The opponent would not have seen \u2026Qd7: he more or less pre-moved this knight move.",
+   "gist": "The opponent would not have seen …Qd7: he more or less pre-moved this knight move.",
    "kind": "move-purpose",
    "board": {
     "kind": "game",
@@ -2705,7 +2738,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c009 \u2014 the board on screen at 532.0s (entry i=37) is the game after ply 28. checked by code: Nd7 is legal on the board and is the game move (ply 28)",
+   "evidence": "live game; chunk c009 — the board on screen at 532.0s (entry i=37) is the game after ply 28. checked by code: Nd7 is legal on the board and is the game move (ply 28)",
    "status": "set-aside",
    "why": "off-board: opponent-tendency (a guess about what the opponent saw and how fast he moved)",
    "confidence": "proven",
@@ -2750,7 +2783,7 @@
     "wPe4",
     "V:Qxe3"
    ],
-   "evidence": "live game; chunk c009 \u2014 the board on screen at 532.0s (entry i=37) is the game after ply 28. checked by code: f5 is legal on the board; the continuation exf5 is legal move by move; Black queen on e7; White bishop on e3; White pawn on e4; from the board after the line: Qxe3 is legal. Checked: after exf5 the e-file opens and \u2026Qxe3 is legal",
+   "evidence": "live game; chunk c009 — the board on screen at 532.0s (entry i=37) is the game after ply 28. checked by code: f5 is legal on the board; the continuation exf5 is legal move by move; Black queen on e7; White bishop on e3; White pawn on e4; from the board after the line: Qxe3 is legal. Checked: after exf5 the e-file opens and …Qxe3 is legal",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2788,7 +2821,7 @@
     "wNg1",
     "wBe3"
    ],
-   "evidence": "live game; chunk c009 \u2014 the board on screen at 532.0s (entry i=37) is the game after ply 28. checked by code: Ne2 is legal on the board; White knight on g1; White bishop on e3",
+   "evidence": "live game; chunk c009 — the board on screen at 532.0s (entry i=37) is the game after ply 28. checked by code: Ne2 is legal on the board; White knight on g1; White bishop on e3",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2804,7 +2837,7 @@
    "id": 76,
    "t": 572.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=572",
-   "gist": "Protecting that bishop would make the later \u2026f5 harmless.",
+   "gist": "Protecting that bishop would make the later …f5 harmless.",
    "kind": "plan",
    "board": {
     "kind": "game",
@@ -2824,7 +2857,7 @@
     "wBe3",
     "bQe7"
    ],
-   "evidence": "live game; chunk c009 \u2014 the board on screen at 532.0s (entry i=37) is the game after ply 28. checked by code: White bishop on e3; Black queen on e7",
+   "evidence": "live game; chunk c009 — the board on screen at 532.0s (entry i=37) is the game after ply 28. checked by code: White bishop on e3; Black queen on e7",
    "continues": 75,
    "status": "mapped",
    "confidence": "proven",
@@ -2868,7 +2901,7 @@
     "bNd7",
     "wPe4"
    ],
-   "evidence": "live game; chunk c010 \u2014 the board on screen at 532.0s (entry i=37) is the game after ply 28. checked by code: Qd2 is legal on the board; the continuation Nc5 f4 exf4 is legal move by move; Black knight on d7; White pawn on e4. Checked on the board after Qd2 Nc5 f4 exf4: e4 is attacked by the knight on c5 and the queen on e7 and defended only by the bishop on d3",
+   "evidence": "live game; chunk c010 — the board on screen at 532.0s (entry i=37) is the game after ply 28. checked by code: Qd2 is legal on the board; the continuation Nc5 f4 exf4 is legal move by move; Black knight on d7; White pawn on e4. Checked on the board after Qd2 Nc5 f4 exf4: e4 is attacked by the knight on c5 and the queen on e7 and defended only by the bishop on d3",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2902,7 +2935,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c010 \u2014 the board on screen at 532.0s (entry i=37) is the game after ply 28. checked by code: h4 is legal on the board and is the game move (ply 29)",
+   "evidence": "live game; chunk c010 — the board on screen at 532.0s (entry i=37) is the game after ply 28. checked by code: h4 is legal on the board and is the game move (ply 29)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2940,7 +2973,7 @@
     "wPg3",
     "wPh3"
    ],
-   "evidence": "live game; chunk c010 \u2014 the board on screen at 613.5s (entry i=40) is the game after ply 29. checked by code: h4 is legal on the board and is the game move (ply 29); White pawn on g3; White pawn on h3",
+   "evidence": "live game; chunk c010 — the board on screen at 613.5s (entry i=40) is the game after ply 29. checked by code: h4 is legal on the board and is the game move (ply 29); White pawn on g3; White pawn on h3",
    "continues": 78,
    "status": "mapped",
    "confidence": "proven",
@@ -2984,7 +3017,7 @@
     "bNg6",
     "pbNh4"
    ],
-   "evidence": "live game; chunk c010 \u2014 the board on screen at 613.5s (entry i=40) is the game after ply 29. checked by code: Nxh4 is legal on the board; the continuation gxh4 Qxh4+ Kg2 is legal move by move; Black knight on g6; after the move: Black knight on h4",
+   "evidence": "live game; chunk c010 — the board on screen at 613.5s (entry i=40) is the game after ply 29. checked by code: Nxh4 is legal on the board; the continuation gxh4 Qxh4+ Kg2 is legal move by move; Black knight on g6; after the move: Black knight on h4",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -3025,7 +3058,7 @@
     "bBc8",
     "-h3"
    ],
-   "evidence": "live game; chunk c010 \u2014 the board on screen at 613.5s (entry i=40) is the game after ply 29. checked by code: White knight on g1; Black knight on d7; Black bishop on c8; h3 is empty",
+   "evidence": "live game; chunk c010 — the board on screen at 613.5s (entry i=40) is the game after ply 29. checked by code: White knight on g1; Black knight on d7; Black bishop on c8; h3 is empty",
    "continues": 80,
    "status": "mapped",
    "confidence": "proven",
@@ -3063,7 +3096,7 @@
     "bNg6",
     "-h8"
    ],
-   "evidence": "live game; chunk c011 \u2014 the board on screen at 613.5s (entry i=40) is the game after ply 29. checked by code: White pawn on h4; Black knight on g6; h8 is empty",
+   "evidence": "live game; chunk c011 — the board on screen at 613.5s (entry i=40) is the game after ply 29. checked by code: White pawn on h4; Black knight on g6; h8 is empty",
    "continues": 78,
    "status": "mapped",
    "confidence": "proven",
@@ -3102,7 +3135,7 @@
     "wBe3",
     "-g5"
    ],
-   "evidence": "live game; chunk c011 \u2014 the board on screen at 613.5s (entry i=40) is the game after ply 29. checked by code: White knight on g1; h3 is empty; White bishop on e3; g5 is empty",
+   "evidence": "live game; chunk c011 — the board on screen at 613.5s (entry i=40) is the game after ply 29. checked by code: White knight on g1; h3 is empty; White bishop on e3; g5 is empty",
    "continues": 82,
    "status": "mapped",
    "confidence": "proven",
@@ -3135,7 +3168,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c011 \u2014 the board on screen at 613.5s (entry i=40) is the game after ply 29",
+   "evidence": "live game; chunk c011 — the board on screen at 613.5s (entry i=40) is the game after ply 29",
    "status": "set-aside",
    "why": "judgement (summary verdict; the reasons are #79, #82, #83)",
    "confidence": "proven",
@@ -3171,7 +3204,7 @@
     "wPh4",
     "wPf2"
    ],
-   "evidence": "live game; chunk c011 \u2014 the board on screen at 613.5s (entry i=40) is the game after ply 29. checked by code: White pawn on h4; White pawn on f2",
+   "evidence": "live game; chunk c011 — the board on screen at 613.5s (entry i=40) is the game after ply 29. checked by code: White pawn on h4; White pawn on f2",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -3203,7 +3236,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c011 \u2014 the board on screen at 687.0s (entry i=41) is the game after ply 30",
+   "evidence": "live game; chunk c011 — the board on screen at 687.0s (entry i=41) is the game after ply 30",
    "continues": 85,
    "status": "mapped",
    "confidence": "proven",
@@ -3238,7 +3271,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c011 \u2014 the board on screen at 687.0s (entry i=41) is the game after ply 30. checked by code: Nc5 is legal on the board and is the game move (ply 30)",
+   "evidence": "live game; chunk c011 — the board on screen at 687.0s (entry i=41) is the game after ply 30. checked by code: Nc5 is legal on the board and is the game move (ply 30)",
    "status": "set-aside",
    "why": "remark (praise of the opponent; no board reason)",
    "confidence": "proven",
@@ -3277,7 +3310,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c011 \u2014 the board on screen at 687.0s (entry i=41) is the game after ply 30. checked by code: h5 is legal on the board and is the game move (ply 31)",
+   "evidence": "live game; chunk c011 — the board on screen at 687.0s (entry i=41) is the game after ply 30. checked by code: h5 is legal on the board and is the game move (ply 31)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -3293,7 +3326,7 @@
    "id": 89,
    "t": 711.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=711",
-   "gist": "h5 hits the knight, and he thinks \u2026Nh8 is basically forced.",
+   "gist": "h5 hits the knight, and he thinks …Nh8 is basically forced.",
    "kind": "threat-made",
    "board": {
     "kind": "game",
@@ -3317,11 +3350,11 @@
    "checks": [
     "bNg6"
    ],
-   "evidence": "live game; chunk c011 \u2014 the board on screen at 703.5s (entry i=42) is the game after ply 31. checked by code: h5 is legal on the board and is the game move (ply 31); the continuation Nh8 is legal move by move; Black knight on g6",
+   "evidence": "live game; chunk c011 — the board on screen at 703.5s (entry i=42) is the game after ply 31. checked by code: h5 is legal on the board and is the game move (ply 31); the continuation Nh8 is legal move by move; Black knight on g6",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
-   "checkerFlag": "It was not forced: Black played \u2026Nf4, which he admits he missed (#91); in the review he calls \u2026Nf4 Black's best (#240)",
+   "checkerFlag": "It was not forced: Black played …Nf4, which he admits he missed (#91); in the review he calls …Nf4 Black's best (#240)",
    "goldBoardWas": {
     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp2P/2P1P3/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 16",
     "boardKind": "game",
@@ -3337,11 +3370,13 @@
    "gist": "He is already thinking about what to do after the knight retreats.",
    "kind": "plan",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c011 \u2014 the board on screen at 703.5s (entry i=42) is the game after ply 31",
+   "evidence": "live game; chunk c011 — the board on screen at 703.5s (entry i=42) is the game after ply 31",
    "status": "set-aside",
    "why": "not-chess (thinking aloud, no content)",
    "confidence": "proven",
@@ -3357,7 +3392,7 @@
    "id": 91,
    "t": 734.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=734",
-   "gist": "He admits he completely missed \u2026Nf4. Calculating: take the knight, queen check on h4, king to g2, pawn takes f4, bishop takes c5, and Black has the queen check on g5, a draw. So it works tactically for Black but does not win.",
+   "gist": "He admits he completely missed …Nf4. Calculating: take the knight, queen check on h4, king to g2, pawn takes f4, bishop takes c5, and Black has the queen check on g5, a draw. So it works tactically for Black but does not win.",
    "kind": "tactic-missed",
    "board": {
     "kind": "game",
@@ -3387,7 +3422,7 @@
     "bNg6",
     "pbNf4"
    ],
-   "evidence": "live game; chunk c012 \u2014 the board on screen at 718.5s (entry i=44) is the game after ply 32. checked by code: Nf4 is legal on the board and is the game move (ply 32); the continuation gxf4 Qh4+ Kg2 exf4 Bxc5 Qg5+ is legal move by move; Black knight on g6; after the move: Black knight on f4. His calculation is spoken as fragments ('takes, check, here\u2026 bishop c5\u2026 queen g5 check, so that's a draw'); the same line is spelled out move by move in the review (#256, #257, #259)",
+   "evidence": "live game; chunk c012 — the board on screen at 718.5s (entry i=44) is the game after ply 32. checked by code: Nf4 is legal on the board and is the game move (ply 32); the continuation gxf4 Qh4+ Kg2 exf4 Bxc5 Qg5+ is legal move by move; Black knight on g6; after the move: Black knight on f4. His calculation is spoken as fragments ('takes, check, here… bishop c5… queen g5 check, so that's a draw'); the same line is spelled out move by move in the review (#256, #257, #259)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -3425,7 +3460,7 @@
     "wBe3",
     "bNc5"
    ],
-   "evidence": "live game; chunk c012 \u2014 the board on screen at 718.5s (entry i=44) is the game after ply 32. checked by code: Bxc5 is legal on the board and is the game move (ply 33); White bishop on e3; Black knight on c5. Gold named the d3 bishop; the piece that takes on c5 is the e3 bishop",
+   "evidence": "live game; chunk c012 — the board on screen at 718.5s (entry i=44) is the game after ply 32. checked by code: Bxc5 is legal on the board and is the game move (ply 33); White bishop on e3; Black knight on c5. Gold named the d3 bishop; the piece that takes on c5 is the e3 bishop",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -3459,7 +3494,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c012 \u2014 the board on screen at 718.5s (entry i=44) is the game after ply 32. checked by code: Bxc5 is legal on the board and is the game move (ply 33)",
+   "evidence": "live game; chunk c012 — the board on screen at 718.5s (entry i=44) is the game after ply 32. checked by code: Bxc5 is legal on the board and is the game move (ply 33)",
    "continues": 92,
    "status": "mapped",
    "confidence": "proven",
@@ -3501,7 +3536,7 @@
     "wPg3",
     "bQe7"
    ],
-   "evidence": "live game; chunk c012 \u2014 the board on screen at 782.5s (entry i=45) is the game after ply 33. checked by code: Qh4+ is legal on the board; the continuation gxh4 is legal move by move; White pawn on g3; Black queen on e7. Engine d16: gxh4 wins for White",
+   "evidence": "live game; chunk c012 — the board on screen at 782.5s (entry i=45) is the game after ply 33. checked by code: Qh4+ is legal on the board; the continuation gxh4 is legal move by move; White pawn on g3; Black queen on e7. Engine d16: gxh4 wins for White",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -3535,7 +3570,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c012 \u2014 the board on screen at 789.0s (entry i=46) is the game after ply 34. checked by code: gxf4 is legal on the board and is the game move (ply 35). He does not give the reason here; it comes in the review (#255\u2013#257, #263: after gxf4, \u2026Qh4+, Kg2, \u2026exf4 the e3 bishop would be attacked, and Bxc5 then allows a perpetual)",
+   "evidence": "live game; chunk c012 — the board on screen at 789.0s (entry i=46) is the game after ply 34. checked by code: gxf4 is legal on the board and is the game move (ply 35). He does not give the reason here; it comes in the review (#255–#257, #263: after gxf4, …Qh4+, Kg2, …exf4 the e3 bishop would be attacked, and Bxc5 then allows a perpetual)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -3568,7 +3603,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c012 \u2014 the board on screen at 789.0s (entry i=46) is the game after ply 34",
+   "evidence": "live game; chunk c012 — the board on screen at 789.0s (entry i=46) is the game after ply 34",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -3602,7 +3637,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c012 \u2014 the board on screen at 789.0s (entry i=46) is the game after ply 34. checked by code: gxf4 is legal on the board and is the game move (ply 35)",
+   "evidence": "live game; chunk c012 — the board on screen at 789.0s (entry i=46) is the game after ply 34. checked by code: gxf4 is legal on the board and is the game move (ply 35)",
    "continues": 95,
    "status": "mapped",
    "confidence": "proven",
@@ -3637,7 +3672,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c012 \u2014 the board on screen at 808.5s (entry i=47) is the game after ply 35. checked by code: gxf4 is legal on the board and is the game move (ply 35)",
+   "evidence": "live game; chunk c012 — the board on screen at 808.5s (entry i=47) is the game after ply 35. checked by code: gxf4 is legal on the board and is the game move (ply 35)",
    "continues": 95,
    "status": "mapped",
    "confidence": "proven",
@@ -3657,13 +3692,15 @@
    "gist": "Caption fragment of him calling out the moves (queen check, king to g2); the gold text read it as a joke about cheating.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c012 \u2014 the board on screen at 810.0s (entry i=48) is the game after ply 36",
+   "evidence": "live game; chunk c012 — the board on screen at 810.0s (entry i=48) is the game after ply 36",
    "status": "set-aside",
-   "why": "not-chess (caption artefact: the words are the moves \u2026Qh4+ Kg2 being called out, not an idea)",
+   "why": "not-chess (caption artefact: the words are the moves …Qh4+ Kg2 being called out, not an idea)",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B4/P1P2PK1/R2Q1RN1 w - - 0 20",
@@ -3695,7 +3732,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c013 \u2014 the board on screen at 811.0s (entry i=50) is the game after ply 37. checked by code: Qf3 is legal on the board and is the game move (ply 39). Reason given only in the review (#264: taking on c5 first won the tempo to bring the queen in)",
+   "evidence": "live game; chunk c013 — the board on screen at 811.0s (entry i=50) is the game after ply 37. checked by code: Qf3 is legal on the board and is the game move (ply 39). Reason given only in the review (#264: taking on c5 first won the tempo to bring the queen in)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -3729,7 +3766,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c013 \u2014 the board on screen at 814.6s (entry i=55) is the game after ply 39. checked by code: Qf3 is legal on the board and is the game move (ply 39)",
+   "evidence": "live game; chunk c013 — the board on screen at 814.6s (entry i=55) is the game after ply 39. checked by code: Qf3 is legal on the board and is the game move (ply 39)",
    "status": "set-aside",
    "why": "judgement (his feeling about the position; no board reason)",
    "confidence": "proven",
@@ -3766,7 +3803,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c013 \u2014 the board on screen at 814.6s (entry i=55) is the game after ply 39",
+   "evidence": "live game; chunk c013 — the board on screen at 814.6s (entry i=55) is the game after ply 39",
    "status": "set-aside",
    "why": "remark (doubt about his own calculation)",
    "confidence": "proven",
@@ -3790,11 +3827,13 @@
    "gist": "The last few games of the speedrun have been very tough.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c013 \u2014 the board on screen at 814.6s (entry i=55) is the game after ply 39",
+   "evidence": "live game; chunk c013 — the board on screen at 814.6s (entry i=55) is the game after ply 39",
    "status": "set-aside",
    "why": "remark (personal)",
    "confidence": "proven",
@@ -3810,7 +3849,7 @@
    "id": 104,
    "t": 826.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=826",
-   "gist": "Many calculated details stand behind these decisions. One: if Black plays \u2026Bg4 now, the queen takes the f4 pawn, and \u2026Bh3+ looks as if it wins the queen, but the knight comes round, takes the bishop and protects the queen at the same time.",
+   "gist": "Many calculated details stand behind these decisions. One: if Black plays …Bg4 now, the queen takes the f4 pawn, and …Bh3+ looks as if it wins the queen, but the knight comes round, takes the bishop and protects the queen at the same time.",
    "kind": "decision-weight",
    "board": {
     "kind": "game",
@@ -3839,7 +3878,7 @@
     "bPf4",
     "wNg1"
    ],
-   "evidence": "live game; chunk c013 \u2014 the board on screen at 814.6s (entry i=55) is the game after ply 39. checked by code: Bg4 is legal on the board; the continuation Qxf4 Bh3+ Nxh3 is legal move by move; Black bishop on c8; White queen on f3; Black pawn on f4; White knight on g1",
+   "evidence": "live game; chunk c013 — the board on screen at 814.6s (entry i=55) is the game after ply 39. checked by code: Bg4 is legal on the board; the continuation Qxf4 Bh3+ Nxh3 is legal move by move; Black bishop on c8; White queen on f3; Black pawn on f4; White knight on g1",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -3855,7 +3894,7 @@
    "id": 105,
    "t": 848.7,
    "link": "https://youtu.be/-FRuDd_oXz4?t=848",
-   "gist": "\u2026Bh3+ only seems to win the queen: the knight takes the bishop and guards the queen on f4.",
+   "gist": "…Bh3+ only seems to win the queen: the knight takes the bishop and guards the queen on f4.",
    "kind": "threat-answered",
    "board": {
     "kind": "line",
@@ -3880,7 +3919,7 @@
    "checks": [
     "V:Qxf4,Nxf4"
    ],
-   "evidence": "live game; chunk c013 \u2014 the board on screen at 814.6s (entry i=55) is the game after ply 39. checked by code: Bh3+ is legal on the board; the continuation Nxh3 is legal move by move; from the board after the line: Qxf4 Nxf4 is legal",
+   "evidence": "live game; chunk c013 — the board on screen at 814.6s (entry i=55) is the game after ply 39. checked by code: Bh3+ is legal on the board; the continuation Nxh3 is legal move by move; from the board after the line: Qxf4 Nxf4 is legal",
    "continues": 104,
    "status": "mapped",
    "confidence": "proven",
@@ -3924,7 +3963,7 @@
     "wNg1",
     "-h3"
    ],
-   "evidence": "live game; chunk c013 \u2014 the board on screen at 814.6s (entry i=55) is the game after ply 39. checked by code: Qg5+ is legal on the board; the continuation Kh2 Qh4+ Nh3 is legal move by move; White knight on g1; h3 is empty",
+   "evidence": "live game; chunk c013 — the board on screen at 814.6s (entry i=55) is the game after ply 39. checked by code: Qg5+ is legal on the board; the continuation Kh2 Qh4+ Nh3 is legal move by move; White knight on g1; h3 is empty",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -3967,7 +4006,7 @@
    "checks": [
     "pbBg4"
    ],
-   "evidence": "live game; chunk c013 \u2014 the board on screen at 814.6s (entry i=55) is the game after ply 39. checked by code: Bg4 is legal on the board; the continuation Qg2 is legal move by move; after the move: Black bishop on g4",
+   "evidence": "live game; chunk c013 — the board on screen at 814.6s (entry i=55) is the game after ply 39. checked by code: Bg4 is legal on the board; the continuation Qg2 is legal move by move; after the move: Black bishop on g4",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -3999,9 +4038,9 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c013 \u2014 the board on screen at 814.6s (entry i=55) is the game after ply 39",
+   "evidence": "live game; chunk c013 — the board on screen at 814.6s (entry i=55) is the game after ply 39",
    "status": "set-aside",
-   "why": "judgement (summary verdict; its lines are #104\u2013#107)",
+   "why": "judgement (summary verdict; its lines are #104–#107)",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
@@ -4015,7 +4054,7 @@
    "id": 109,
    "t": 848.7,
    "link": "https://youtu.be/-FRuDd_oXz4?t=848",
-   "gist": "The queen capture of the f4 pawn is the point of the \u2026Bg4 line.",
+   "gist": "The queen capture of the f4 pawn is the point of the …Bg4 line.",
    "kind": "threat-made",
    "board": {
     "kind": "line",
@@ -4033,7 +4072,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c013 \u2014 the board on screen at 814.6s (entry i=55) is the game after ply 39. checked by code: Qxf4 is legal on the board. Gold text was a fragment ('queen takes pawn')",
+   "evidence": "live game; chunk c013 — the board on screen at 814.6s (entry i=55) is the game after ply 39. checked by code: Qxf4 is legal on the board. Gold text was a fragment ('queen takes pawn')",
    "continues": 104,
    "status": "mapped",
    "confidence": "proven",
@@ -4050,7 +4089,7 @@
    "id": 110,
    "t": 895.9,
    "link": "https://youtu.be/-FRuDd_oXz4?t=895",
-   "gist": "\u2026f5 does not look that scary, because White can simply take the pawn.",
+   "gist": "…f5 does not look that scary, because White can simply take the pawn.",
    "kind": "threat-answered",
    "board": {
     "kind": "game",
@@ -4072,7 +4111,7 @@
     "bPf5",
     "wPe4"
    ],
-   "evidence": "live game; chunk c014 \u2014 the board on screen at 882.7s (entry i=56) is the game after ply 40. checked by code: exf5 is legal on the board and is the game move (ply 41); Black pawn on f5; White pawn on e4",
+   "evidence": "live game; chunk c014 — the board on screen at 882.7s (entry i=56) is the game after ply 40. checked by code: exf5 is legal on the board and is the game move (ply 41); Black pawn on f5; White pawn on e4",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -4109,7 +4148,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c014 \u2014 the board on screen at 882.7s (entry i=56) is the game after ply 40. checked by code: Qh3 is legal on the board; the continuation Qg5+ is legal move by move. Engine d16 after Qh3 Qg5+: about -3.6 for White",
+   "evidence": "live game; chunk c014 — the board on screen at 882.7s (entry i=56) is the game after ply 40. checked by code: Qh3 is legal on the board; the continuation Qg5+ is legal move by move. Engine d16 after Qh3 Qg5+: about -3.6 for White",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -4141,7 +4180,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c014 \u2014 the board on screen at 882.7s (entry i=56) is the game after ply 40",
+   "evidence": "live game; chunk c014 — the board on screen at 882.7s (entry i=56) is the game after ply 40",
    "status": "set-aside",
    "why": "judgement (verdict, no board reason)",
    "confidence": "proven",
@@ -4175,7 +4214,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c014 \u2014 the board on screen at 882.7s (entry i=56) is the game after ply 40. checked by code: exf5 is legal on the board and is the game move (ply 41)",
+   "evidence": "live game; chunk c014 — the board on screen at 882.7s (entry i=56) is the game after ply 40. checked by code: exf5 is legal on the board and is the game move (ply 41)",
    "continues": 110,
    "status": "mapped",
    "confidence": "proven",
@@ -4214,7 +4253,7 @@
     "wRa1",
     "-e1"
    ],
-   "evidence": "live game; chunk c014 \u2014 the board on screen at 909.1s (entry i=57) is the game after ply 41. checked by code: Rae1 is legal on the board; White rook on a1; e1 is empty. Board settled by timing and tense: he says 'we also could have played' as exf5 goes on the board (t=909.1) and 'I like the prospect of trading the bishops' BEFORE Black's \u2026Bxf5 appears (t=912.4), so the alternative is to exf5 on this board, not to Bxf5 one move later (gold had it after \u2026Bxf5). Engine d18 on this board: exf5 +2.1, Rae1 not among the top four (below -2)",
+   "evidence": "live game; chunk c014 — the board on screen at 909.1s (entry i=57) is the game after ply 41. checked by code: Rae1 is legal on the board; White rook on a1; e1 is empty. Board settled by timing and tense: he says 'we also could have played' as exf5 goes on the board (t=909.1) and 'I like the prospect of trading the bishops' BEFORE Black's …Bxf5 appears (t=912.4), so the alternative is to exf5 on this board, not to Bxf5 one move later (gold had it after …Bxf5). Engine d18 on this board: exf5 +2.1, Rae1 not among the top four (below -2)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -4253,7 +4292,7 @@
     "wBd3",
     "bRf8"
    ],
-   "evidence": "live game; chunk c014 \u2014 the board on screen at 912.4s (entry i=58) is the game after ply 42. checked by code: Bxf5 is legal on the board and is the game move (ply 43); Black bishop on f5; White bishop on d3; Black rook on f8",
+   "evidence": "live game; chunk c014 — the board on screen at 912.4s (entry i=58) is the game after ply 42. checked by code: Bxf5 is legal on the board and is the game move (ply 43); Black bishop on f5; White bishop on d3; Black rook on f8",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -4287,7 +4326,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c014 \u2014 the board on screen at 912.4s (entry i=58) is the game after ply 42. checked by code: Bxf5 is legal on the board and is the game move (ply 43)",
+   "evidence": "live game; chunk c014 — the board on screen at 912.4s (entry i=58) is the game after ply 42. checked by code: Bxf5 is legal on the board and is the game move (ply 43)",
    "continues": 115,
    "status": "mapped",
    "confidence": "proven",
@@ -4326,11 +4365,11 @@
     "wKg2",
     "N:Rg5+"
    ],
-   "evidence": "live game; chunk c014 \u2014 the board on screen at 926.9s (entry i=60) is the game after ply 44. checked by code: Black rook on f5; Black queen on h4; White king on g2; if it were the other side's move, Rg5+ is legal and is check",
+   "evidence": "live game; chunk c014 — the board on screen at 926.9s (entry i=60) is the game after ply 44. checked by code: Black rook on f5; Black queen on h4; White king on g2; if it were the other side's move, Rg5+ is legal and is check",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
-   "checkerFlag": "Checked: after \u2026Rg5+ the king has no square and White's only replies are to give up the queen on g4 or g3, so it is mate in a few moves rather than mate on the spot",
+   "checkerFlag": "Checked: after …Rg5+ the king has no square and White's only replies are to give up the queen on g4 or g3, so it is mate in a few moves rather than mate on the spot",
    "goldBoardWas": {
     "fen": "r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q2/P1P2PK1/R4RN1 w - - 0 23",
     "boardKind": "game",
@@ -4366,7 +4405,7 @@
     "pwNh3",
     "X:w:g5:1"
    ],
-   "evidence": "live game; chunk c014 \u2014 the board on screen at 926.9s (entry i=60) is the game after ply 44. checked by code: Nh3 is legal on the board and is the game move (ply 45); White knight on g1; after the move: White knight on h3; White attacks g5 1 time(s) on the board after the line",
+   "evidence": "live game; chunk c014 — the board on screen at 926.9s (entry i=60) is the game after ply 44. checked by code: Nh3 is legal on the board and is the game move (ply 45); White knight on g1; after the move: White knight on h3; White attacks g5 1 time(s) on the board after the line",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -4382,7 +4421,7 @@
    "id": 119,
    "t": 941.4,
    "link": "https://youtu.be/-FRuDd_oXz4?t=941",
-   "gist": "He thinks Nh3 was the only move. White did have Rfe1, meeting the rook check on g5 by ducking to f1, but the problem was \u2026Qh2 at the end of that line, which looked scary too.",
+   "gist": "He thinks Nh3 was the only move. White did have Rfe1, meeting the rook check on g5 by ducking to f1, but the problem was …Qh2 at the end of that line, which looked scary too.",
    "kind": "decision-weight",
    "board": {
     "kind": "game",
@@ -4408,7 +4447,7 @@
    "checks": [
     "wRf1"
    ],
-   "evidence": "live game; chunk c014 \u2014 the board on screen at 931.8s (entry i=61) is the game after ply 45. checked by code: Rfe1 is legal on the board; the continuation Rg5+ Kf1 Qh2 is legal move by move; White rook on f1. Engine d16 at the end of that line: 0.00",
+   "evidence": "live game; chunk c014 — the board on screen at 931.8s (entry i=61) is the game after ply 45. checked by code: Rfe1 is legal on the board; the continuation Rg5+ Kf1 Qh2 is legal move by move; White rook on f1. Engine d16 at the end of that line: 0.00",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -4427,11 +4466,13 @@
    "gist": "He likens the king to the captain of a sinking liner who stays aboard.",
    "kind": "other",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c014 \u2014 the board on screen at 931.8s (entry i=61) is the game after ply 45",
+   "evidence": "live game; chunk c014 — the board on screen at 931.8s (entry i=61) is the game after ply 45",
    "status": "set-aside",
    "why": "remark (analogy; the board half, keep the king on g2, is #121)",
    "confidence": "proven",
@@ -4473,7 +4514,7 @@
    "checks": [
     "wKg2"
    ],
-   "evidence": "live game; chunk c015 \u2014 the board on screen at 951.0s (entry i=62) is the game after ply 46. checked by code: Rh1 is legal on the board and is the game move (ply 47); White king on g2. His reason is the next idea (#122): the king is surrounded by its own pieces",
+   "evidence": "live game; chunk c015 — the board on screen at 951.0s (entry i=62) is the game after ply 46. checked by code: Rh1 is legal on the board and is the game move (ply 47); White king on g2. His reason is the next idea (#122): the king is surrounded by its own pieces",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -4512,7 +4553,7 @@
     "wRh1",
     "wPf2"
    ],
-   "evidence": "live game; chunk c015 \u2014 the board on screen at 956.7s (entry i=63) is the game after ply 47. checked by code: White king on g2; White queen on f3; White knight on h3; White rook on h1; White pawn on f2",
+   "evidence": "live game; chunk c015 — the board on screen at 956.7s (entry i=63) is the game after ply 47. checked by code: White king on g2; White queen on f3; White knight on h3; White rook on h1; White pawn on f2",
    "continues": 121,
    "status": "mapped",
    "confidence": "proven",
@@ -4551,7 +4592,7 @@
     "X:w:h3:2",
     "X:w:g5:1"
    ],
-   "evidence": "live game; chunk c015 \u2014 the board on screen at 956.7s (entry i=63) is the game after ply 47. checked by code: White rook on h1; White knight on h3; White attacks h3 3 time(s) on the board after the line; White attacks g5 1 time(s) on the board after the line",
+   "evidence": "live game; chunk c015 — the board on screen at 956.7s (entry i=63) is the game after ply 47. checked by code: White rook on h1; White knight on h3; White attacks h3 3 time(s) on the board after the line; White attacks g5 1 time(s) on the board after the line",
    "continues": 122,
    "status": "mapped",
    "confidence": "proven",
@@ -4584,7 +4625,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c015 \u2014 the board on screen at 968.1s (entry i=64) is the game after ply 48. Board itself is certain (game after 24\u2026Rf8, on screen at t=968.1); only the move is ambiguous. Rhg1 is the one that vacates a square next to the king (h1)",
+   "evidence": "live game; chunk c015 — the board on screen at 968.1s (entry i=64) is the game after ply 48. Board itself is certain (game after 24…Rf8, on screen at t=968.1); only the move is ambiguous. Rhg1 is the one that vacates a square next to the king (h1)",
    "status": "unmapped",
    "reason": "two rooks can go to g1 on this board (Rag1 and Rhg1) and he does not say which; the engine (d18) rates them the same (+1.6)",
    "wouldSettle": "a frame of the video at 16:17 showing which rook he hovers or draws, otherwise nothing: his words do not decide it",
@@ -4617,7 +4658,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c015 \u2014 the board on screen at 968.1s (entry i=64) is the game after ply 48",
+   "evidence": "live game; chunk c015 — the board on screen at 968.1s (entry i=64) is the game after ply 48",
    "status": "set-aside",
    "why": "remark (a fragment: no move is named, so there is no claim to place on the board)",
    "confidence": "proven",
@@ -4654,7 +4695,7 @@
    "checks": [
     "wRa1"
    ],
-   "evidence": "live game; chunk c015 \u2014 the board on screen at 968.1s (entry i=64) is the game after ply 48. checked by code: Rae1 is legal on the board and is the game move (ply 49); White rook on a1. Gold text ('first time he has a real plan') was wrong",
+   "evidence": "live game; chunk c015 — the board on screen at 968.1s (entry i=64) is the game after ply 48. checked by code: Rae1 is legal on the board and is the game move (ply 49); White rook on a1. Gold text ('first time he has a real plan') was wrong",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -4697,7 +4738,7 @@
     "-e7",
     "-e8"
    ],
-   "evidence": "live game; chunk c015 \u2014 the board on screen at 987.0s (entry i=65) is the game after ply 49. checked by code: Rae1 is legal on the board and is the game move (ply 49); e2 is empty; e3 is empty; e4 is empty; e5 is empty; e6 is empty; e7 is empty; e8 is empty",
+   "evidence": "live game; chunk c015 — the board on screen at 987.0s (entry i=65) is the game after ply 49. checked by code: Rae1 is legal on the board and is the game move (ply 49); e2 is empty; e3 is empty; e4 is empty; e5 is empty; e6 is empty; e7 is empty; e8 is empty",
    "continues": 126,
    "status": "mapped",
    "confidence": "proven",
@@ -4732,7 +4773,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c015 \u2014 the board on screen at 1002.3s (entry i=66) is the game after ply 50. checked by code: Rae1 is legal on the board and is the game move (ply 49). Gold attached this to Black's \u2026h6; in his sentence it is the purpose of his own improving move",
+   "evidence": "live game; chunk c015 — the board on screen at 1002.3s (entry i=66) is the game after ply 50. checked by code: Rae1 is legal on the board and is the game move (ply 49). Gold attached this to Black's …h6; in his sentence it is the purpose of his own improving move",
    "continues": 127,
    "status": "mapped",
    "confidence": "proven",
@@ -4774,7 +4815,7 @@
     "bRh5",
     "bQh4"
    ],
-   "evidence": "live game; chunk c015 \u2014 the board on screen at 1002.3s (entry i=66) is the game after ply 50. checked by code: Re6 is legal on the board; White rook on e1; White rook on h1; White knight on h3; Black rook on h5; Black queen on h4. Checked: with the rook gone from the first rank the h1 rook is defended only by the king, and the h3 knight is all that stands between it and the queen and rook on the h-file",
+   "evidence": "live game; chunk c015 — the board on screen at 1002.3s (entry i=66) is the game after ply 50. checked by code: Re6 is legal on the board; White rook on e1; White rook on h1; White knight on h3; Black rook on h5; Black queen on h4. Checked: with the rook gone from the first rank the h1 rook is defended only by the king, and the h3 knight is all that stands between it and the queen and rook on the h-file",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -4790,7 +4831,7 @@
    "id": 130,
    "t": 1013.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1013",
-   "gist": "Re4 is interesting, but then comes \u2026g5.",
+   "gist": "Re4 is interesting, but then comes …g5.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -4814,7 +4855,7 @@
    "checks": [
     "bPg7"
    ],
-   "evidence": "live game; chunk c015 \u2014 the board on screen at 1002.3s (entry i=66) is the game after ply 50. checked by code: Re4 is legal on the board; the continuation g5 is legal move by move; Black pawn on g7. Gold read 'Rg5'; on this board no black rook can reach g5 in one move and he plays \u2026g5 with the pawn a move later, so it is the pawn push",
+   "evidence": "live game; chunk c015 — the board on screen at 1002.3s (entry i=66) is the game after ply 50. checked by code: Re4 is legal on the board; the continuation g5 is legal move by move; Black pawn on g7. Gold read 'Rg5'; on this board no black rook can reach g5 in one move and he plays …g5 with the pawn a move later, so it is the pawn push",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -4851,7 +4892,7 @@
    "checks": [
     "wKg2"
    ],
-   "evidence": "live game; chunk c016 \u2014 the board on screen at 1024.8s (entry i=67) is the game after ply 51. checked by code: Kf1 is legal on the board and is the game move (ply 51); White king on g2",
+   "evidence": "live game; chunk c016 — the board on screen at 1024.8s (entry i=67) is the game after ply 51. checked by code: Kf1 is legal on the board and is the game move (ply 51); White king on g2",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -4870,11 +4911,13 @@
    "gist": "He is entering time pressure again; the game was started late at 10+0.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c016 \u2014 the board on screen at 1024.8s (entry i=67) is the game after ply 51",
+   "evidence": "live game; chunk c016 — the board on screen at 1024.8s (entry i=67) is the game after ply 51",
    "status": "set-aside",
    "why": "off-board: clock",
    "confidence": "proven",
@@ -4895,7 +4938,7 @@
    "id": 133,
    "t": 1033.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1033",
-   "gist": "His idea is Re6: now if Black pushes \u2026g4, White gives a check on g6 and picks up that pawn. White is defending by tactics.",
+   "gist": "His idea is Re6: now if Black pushes …g4, White gives a check on g6 and picks up that pawn. White is defending by tactics.",
    "kind": "plan",
    "board": {
     "kind": "game",
@@ -4923,7 +4966,7 @@
     "wNh3",
     "V:Kh7,Rxg4"
    ],
-   "evidence": "live game; chunk c016 \u2014 the board on screen at 1024.8s (entry i=67) is the game after ply 51. checked by code: Re6 is legal on the board and is the game move (ply 53); the continuation g4 Rg6+ is legal move by move; Black pawn on g5; g6 is empty; White knight on h3; from the board after the line: Kh7 Rxg4 is legal",
+   "evidence": "live game; chunk c016 — the board on screen at 1024.8s (entry i=67) is the game after ply 51. checked by code: Re6 is legal on the board and is the game move (ply 53); the continuation g4 Rg6+ is legal move by move; Black pawn on g5; g6 is empty; White knight on h3; from the board after the line: Kh7 Rxg4 is legal",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -4958,7 +5001,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c016 \u2014 the board on screen at 1042.3s (entry i=68) is the game after ply 52. checked by code: Rg6+ is legal on the board",
+   "evidence": "live game; chunk c016 — the board on screen at 1042.3s (entry i=68) is the game after ply 52. checked by code: Rg6+ is legal on the board",
    "continues": 133,
    "status": "mapped",
    "confidence": "proven",
@@ -4997,7 +5040,7 @@
     "bKg8",
     "bPg5"
    ],
-   "evidence": "live game; chunk c016 \u2014 the board on screen at 1043.5s (entry i=69) is the game after ply 53. checked by code: Black queen on h4; Black rook on h5; Black king on g8; Black pawn on g5",
+   "evidence": "live game; chunk c016 — the board on screen at 1043.5s (entry i=69) is the game after ply 53. checked by code: Black queen on h4; Black rook on h5; Black king on g8; Black pawn on g5",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -5032,7 +5075,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c016 \u2014 the board on screen at 1043.5s (entry i=69) is the game after ply 53. checked by code: Rg6+ is legal on the board. Gold said the g5 pawn; the pawn that falls is the one that has advanced to g4",
+   "evidence": "live game; chunk c016 — the board on screen at 1043.5s (entry i=69) is the game after ply 53. checked by code: Rg6+ is legal on the board. Gold said the g5 pawn; the pawn that falls is the one that has advanced to g4",
    "continues": 133,
    "status": "mapped",
    "confidence": "proven",
@@ -5052,11 +5095,13 @@
    "gist": "But White must keep playing accurately.",
    "kind": "habit",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c016 \u2014 the board on screen at 1043.5s (entry i=69) is the game after ply 53",
+   "evidence": "live game; chunk c016 — the board on screen at 1043.5s (entry i=69) is the game after ply 53",
    "status": "set-aside",
    "why": "remark (reminder to himself, no board claim)",
    "confidence": "proven",
@@ -5095,7 +5140,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c016 \u2014 the board on screen at 1057.9s (entry i=70) is the game after ply 54. checked by code: Qe4 is legal on the board and is the game move (ply 55). His stated reason is intuition, not a board fact",
+   "evidence": "live game; chunk c016 — the board on screen at 1057.9s (entry i=70) is the game after ply 54. checked by code: Qe4 is legal on the board and is the game move (ply 55). His stated reason is intuition, not a board fact",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -5114,11 +5159,13 @@
    "gist": "He may need to be very accurate here.",
    "kind": "habit",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c016 \u2014 the board on screen at 1063.7s (entry i=71) is the game after ply 55",
+   "evidence": "live game; chunk c016 — the board on screen at 1063.7s (entry i=71) is the game after ply 55",
    "status": "set-aside",
    "why": "remark (reminder to himself)",
    "confidence": "proven",
@@ -5134,7 +5181,7 @@
    "id": 140,
    "t": 1075.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1075",
-   "gist": "If Black plays \u2026g4, he sees no forced mate, but a very promising idea: suddenly White is the one attacking.",
+   "gist": "If Black plays …g4, he sees no forced mate, but a very promising idea: suddenly White is the one attacking.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -5155,7 +5202,7 @@
    "checks": [
     "bPg5"
    ],
-   "evidence": "live game; chunk c016 \u2014 the board on screen at 1063.7s (entry i=71) is the game after ply 55. checked by code: g4 is legal on the board and is the game move (ply 56); Black pawn on g5",
+   "evidence": "live game; chunk c016 — the board on screen at 1063.7s (entry i=71) is the game after ply 55. checked by code: g4 is legal on the board and is the game move (ply 56); Black pawn on g5",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -5197,7 +5244,7 @@
     "wRe6",
     "wQe4"
    ],
-   "evidence": "live game; chunk c016 \u2014 the board on screen at 1063.7s (entry i=71) is the game after ply 55. checked by code: Rg6+ is legal on the board and is the game move (ply 57); the continuation Kf8 Qe6 is what was played in the game; White rook on e6; White queen on e4",
+   "evidence": "live game; chunk c016 — the board on screen at 1063.7s (entry i=71) is the game after ply 55. checked by code: Rg6+ is legal on the board and is the game move (ply 57); the continuation Kf8 Qe6 is what was played in the game; White rook on e6; White queen on e4",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -5242,7 +5289,7 @@
     "wQe6",
     "wRg6"
    ],
-   "evidence": "live game; chunk c016 \u2014 the board on screen at 1087.2s (entry i=72) is the game after ply 56. checked by code: gxh3 is legal on the board; the continuation Qc8+ Ke7 Re6# is legal move by move; Black pawn on g4; White knight on h3; White queen on e6; White rook on g6",
+   "evidence": "live game; chunk c016 — the board on screen at 1087.2s (entry i=72) is the game after ply 56. checked by code: gxh3 is legal on the board; the continuation Qc8+ Ke7 Re6# is legal move by move; Black pawn on g4; White knight on h3; White queen on e6; White rook on g6",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -5280,7 +5327,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c017 \u2014 the board on screen at 1090.8s (entry i=74) is the game after ply 58. checked by code: Qc8+ is legal on the board; the continuation Ke7 Re6# is legal move by move",
+   "evidence": "live game; chunk c017 — the board on screen at 1090.8s (entry i=74) is the game after ply 58. checked by code: Qc8+ is legal on the board; the continuation Ke7 Re6# is legal move by move",
    "continues": 142,
    "status": "mapped",
    "confidence": "proven",
@@ -5317,7 +5364,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c017 \u2014 the board on screen at 1092.6s (entry i=75) is the game after ply 59. checked by code: Re6# is legal on the board. Gold text 'rookie six mate' is the caption of this move, rook to e6 mate",
+   "evidence": "live game; chunk c017 — the board on screen at 1092.6s (entry i=75) is the game after ply 59. checked by code: Re6# is legal on the board. Gold text 'rookie six mate' is the caption of this move, rook to e6 mate",
    "continues": 142,
    "status": "mapped",
    "confidence": "proven",
@@ -5337,11 +5384,13 @@
    "gist": "He starts to say it is a mating pattern worth knowing, then drops the thought.",
    "kind": "habit",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c017 \u2014 the board on screen at 1092.6s (entry i=75) is the game after ply 59",
+   "evidence": "live game; chunk c017 — the board on screen at 1092.6s (entry i=75) is the game after ply 59",
    "status": "set-aside",
    "why": "remark (he withdraws the sentence himself)",
    "confidence": "proven",
@@ -5360,11 +5409,13 @@
    "gist": "48 seconds left on the clock.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c017 \u2014 the board on screen at 1092.6s (entry i=75) is the game after ply 59",
+   "evidence": "live game; chunk c017 — the board on screen at 1092.6s (entry i=75) is the game after ply 59",
    "status": "set-aside",
    "why": "off-board: clock",
    "confidence": "proven",
@@ -5410,7 +5461,7 @@
    "checks": [
     "bPg4"
    ],
-   "evidence": "live game; chunk c017 \u2014 the board on screen at 1106.1s (entry i=76) is the game after ply 60. checked by code: Qc8+ is legal on the board and is the game move (ply 61); the continuation Re8 Qxg4 is what was played in the game; Black pawn on g4",
+   "evidence": "live game; chunk c017 — the board on screen at 1106.1s (entry i=76) is the game after ply 60. checked by code: Qc8+ is legal on the board and is the game move (ply 61); the continuation Re8 Qxg4 is what was played in the game; Black pawn on g4",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -5445,7 +5496,7 @@
    "checks": [
     "wNh3"
    ],
-   "evidence": "live game; chunk c017 \u2014 the board on screen at 1106.1s (entry i=76) is the game after ply 60. checked by code: White knight on h3. Counted by code on this board: White has queen, two rooks and a knight against queen and two rooks",
+   "evidence": "live game; chunk c017 — the board on screen at 1106.1s (entry i=76) is the game after ply 60. checked by code: White knight on h3. Counted by code on this board: queen, two rooks and a knight against queen and two rooks; Black has one pawn more (five against six)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -5479,7 +5530,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c017 \u2014 the board on screen at 1106.1s (entry i=76) is the game after ply 60. checked by code: Qc8+ is legal on the board and is the game move (ply 61)",
+   "evidence": "live game; chunk c017 — the board on screen at 1106.1s (entry i=76) is the game after ply 60. checked by code: Qc8+ is legal on the board and is the game move (ply 61)",
    "continues": 147,
    "status": "mapped",
    "confidence": "proven",
@@ -5518,7 +5569,7 @@
     "wQg4",
     "N:Rg8+"
    ],
-   "evidence": "live game; chunk c017 \u2014 the board on screen at 1124.2s (entry i=77) is the game after ply 61. checked by code: White rook on g6; White queen on g4; if it were the other side's move, Rg8+ is legal and is check. Gold tied the threat to the queen on c8; he says it as he plays Qc8+ Re8 Qxg4 in quick succession, and the check on g8 exists only once the queen stands on g4 behind the rook (checked: Rg8+ is legal and protected there). Screen at t=1125 is the board after \u2026Re8, one ply earlier",
+   "evidence": "live game; chunk c017 — the board on screen at 1124.2s (entry i=77) is the game after ply 61. checked by code: White rook on g6; White queen on g4; if it were the other side's move, Rg8+ is legal and is check. Gold tied the threat to the queen on c8; he says it as he plays Qc8+ Re8 Qxg4 in quick succession, and the check on g8 exists only once the queen stands on g4 behind the rook (checked: Rg8+ is legal and protected there). Screen at t=1125 is the board after …Re8, one ply earlier",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -5550,7 +5601,7 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c017 \u2014 the board on screen at 1125.0s (entry i=78) is the game after ply 62",
+   "evidence": "live game; chunk c017 — the board on screen at 1125.0s (entry i=78) is the game after ply 62",
    "continues": 150,
    "status": "mapped",
    "confidence": "proven",
@@ -5589,7 +5640,7 @@
     "bQh4",
     "wQg4"
    ],
-   "evidence": "live game; chunk c018 \u2014 the board on screen at 1126.0s (entry i=79) is the game after ply 63. checked by code: Qxg4 is legal on the board and is the game move (ply 64); Black queen on h4; White queen on g4",
+   "evidence": "live game; chunk c018 — the board on screen at 1126.0s (entry i=79) is the game after ply 63. checked by code: Qxg4 is legal on the board and is the game move (ply 64); Black queen on h4; White queen on g4",
    "continues": 150,
    "status": "mapped",
    "confidence": "proven",
@@ -5609,11 +5660,13 @@
    "gist": "Once the queens are off White can finally breathe.",
    "kind": "evaluation",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c018 \u2014 the board on screen at 1126.0s (entry i=79) is the game after ply 63",
+   "evidence": "live game; chunk c018 — the board on screen at 1126.0s (entry i=79) is the game after ply 63",
    "status": "set-aside",
    "why": "judgement (relief; no board reason beyond the trade in #152)",
    "confidence": "proven",
@@ -5637,11 +5690,13 @@
    "gist": "He still has to play quickly.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c018 \u2014 the board on screen at 1126.0s (entry i=79) is the game after ply 63",
+   "evidence": "live game; chunk c018 — the board on screen at 1126.0s (entry i=79) is the game after ply 63",
    "status": "set-aside",
    "why": "off-board: clock",
    "confidence": "proven",
@@ -5665,11 +5720,13 @@
    "gist": "Another great move by the opponent; from here it is a matter of converting.",
    "kind": "evaluation",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c018 \u2014 the board on screen at 1126.0s (entry i=79) is the game after ply 63",
+   "evidence": "live game; chunk c018 — the board on screen at 1126.0s (entry i=79) is the game after ply 63",
    "status": "set-aside",
    "why": "remark (praise of the opponent plus a verdict)",
    "confidence": "proven",
@@ -5688,11 +5745,13 @@
    "gist": "It is a matter of technique now.",
    "kind": "evaluation",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c018 \u2014 the board on screen at 1140.6s (entry i=81) is the game after ply 65",
+   "evidence": "live game; chunk c018 — the board on screen at 1140.6s (entry i=81) is the game after ply 65",
    "status": "set-aside",
    "why": "judgement",
    "confidence": "proven",
@@ -5711,11 +5770,13 @@
    "gist": "White is no longer at risk of being mated.",
    "kind": "evaluation",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c018 \u2014 the board on screen at 1141.8s (entry i=82) is the game after ply 66",
+   "evidence": "live game; chunk c018 — the board on screen at 1141.8s (entry i=82) is the game after ply 66",
    "status": "set-aside",
    "why": "judgement (follows from the queen trade, #152)",
    "confidence": "proven",
@@ -5757,7 +5818,7 @@
     "wRh1",
     "wNh3"
    ],
-   "evidence": "live game; chunk c018 \u2014 the board on screen at 1141.8s (entry i=82) is the game after ply 66. checked by code: Kg2 is legal on the board and is the game move (ply 67); the continuation Rxc4 Re1 is what was played in the game; White rook on h1; White knight on h3. Rook and knight come in with Re1 and Nxf4 over the next moves",
+   "evidence": "live game; chunk c018 — the board on screen at 1141.8s (entry i=82) is the game after ply 66. checked by code: Kg2 is legal on the board and is the game move (ply 67); the continuation Rxc4 Re1 is what was played in the game; White rook on h1; White knight on h3. Rook and knight come in with Re1 and Nxf4 over the next moves",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -5776,11 +5837,13 @@
    "gist": "He is trying to play accurately.",
    "kind": "habit",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c018 \u2014 the board on screen at 1155.1s (entry i=83) is the game after ply 67",
+   "evidence": "live game; chunk c018 — the board on screen at 1155.1s (entry i=83) is the game after ply 67",
    "status": "set-aside",
    "why": "remark (reminder to himself)",
    "confidence": "proven",
@@ -5799,11 +5862,13 @@
    "gist": "He is trying not to lose on time.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c018 \u2014 the board on screen at 1156.0s (entry i=84) is the game after ply 68",
+   "evidence": "live game; chunk c018 — the board on screen at 1156.0s (entry i=84) is the game after ply 68",
    "status": "set-aside",
    "why": "off-board: clock",
    "confidence": "proven",
@@ -5840,9 +5905,9 @@
    },
    "whose": "student",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c019 \u2014 the board on screen at 1157.3s (entry i=85) is the game after ply 69. Candidate boards: game after ply 69 or 70",
+   "evidence": "live game; chunk c019 — the board on screen at 1157.3s (entry i=85) is the game after ply 69. Candidate boards: game after ply 69 or 70",
    "status": "unmapped",
-   "reason": "a two-word fragment in the time scramble ('a knight g5'); on the boards on screen at t=1157\u20131158 (after 35.Re1 and after 35\u2026Rxc2) the knight can go to g5 but is simply taken by the h6 pawn, and he plays Nxf4 instead, so it is unclear whether he means Ng5 now or the later route Nf4\u2013e6\u2013g5 that was played",
+   "reason": "a two-word fragment in the time scramble ('a knight g5'); on the boards on screen at t=1157–1158 (after 35.Re1 and after 35…Rxc2) the knight can go to g5 but is simply taken by the h6 pawn, and he plays Nxf4 instead, so it is unclear whether he means Ng5 now or the later route Nf4–e6–g5 that was played",
    "wouldSettle": "nothing in the sources; the sentence is not finished",
    "confidence": "unsure",
    "goldBoardWas": {
@@ -5877,7 +5942,7 @@
     "wRg4",
     "wRe1"
    ],
-   "evidence": "live game; chunk c019 \u2014 the board on screen at 1160.7s (entry i=88) is the game after ply 72. checked by code: White rook on g4; White rook on e1. Said at t=1159\u20131161 as Nxf4 and \u2026Rxa2 are played; the mate itself did not come on the board",
+   "evidence": "live game; chunk c019 — the board on screen at 1160.7s (entry i=88) is the game after ply 72. checked by code: White rook on g4; White rook on e1. Said at t=1159–1161 as Nxf4 and …Rxa2 are played; the mate itself did not come on the board",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -5915,7 +5980,7 @@
     "wNg5",
     "bRf7"
    ],
-   "evidence": "live game; chunk c020 \u2014 the board on screen at 1166.6s (entry i=91) is the game after ply 75. checked by code: Nxf7 is legal on the board and is the game move (ply 77); White knight on g5; Black rook on f7. Said at t=1166.6 as Ng5+ is played; the capture follows next move",
+   "evidence": "live game; chunk c020 — the board on screen at 1166.6s (entry i=91) is the game after ply 75. checked by code: Nxf7 is legal on the board and is the game move (ply 77); White knight on g5; Black rook on f7. Said at t=1166.6 as Ng5+ is played; the capture follows next move",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -5934,11 +5999,13 @@
    "gist": "It turned out to be a really interesting game despite the shorter time control.",
    "kind": "other",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c021 \u2014 the board on screen at 1171.4s (entry i=97) is the game after ply 81",
+   "evidence": "live game; chunk c021 — the board on screen at 1171.4s (entry i=97) is the game after ply 81",
    "status": "set-aside",
    "why": "remark",
    "confidence": "proven",
@@ -5957,11 +6024,13 @@
    "gist": "The shortened time control.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c021 \u2014 the board on screen at 1173.1s (entry i=99) is the game after ply 83",
+   "evidence": "live game; chunk c021 — the board on screen at 1173.1s (entry i=99) is the game after ply 83",
    "status": "set-aside",
    "why": "off-board: clock",
    "confidence": "proven",
@@ -5980,11 +6049,13 @@
    "gist": "That was nerve-wracking.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "screen+words",
-   "evidence": "live game; chunk c021 \u2014 the board on screen at 1177.6s (entry i=100) is the game after ply 84",
+   "evidence": "live game; chunk c021 — the board on screen at 1177.6s (entry i=100) is the game after ply 84",
    "status": "set-aside",
    "why": "remark (feeling)",
    "confidence": "proven",
@@ -6008,7 +6079,9 @@
    "gist": "There were mistakes in the tactical part of the game; the accuracy scores were 89.4 against 79.7.",
    "kind": "evaluation",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -6028,10 +6101,12 @@
    "id": 168,
    "t": 1195.2,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1195",
-   "gist": "He has never really faced this \u2026Bb4 line with White and has only played it casually as Black.",
+   "gist": "He has never really faced this …Bb4 line with White and has only played it casually as Black.",
    "kind": "other",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -6054,7 +6129,9 @@
    "gist": "So he is not sure of the theoretical recommendation for White; he knows d5 is well regarded.",
    "kind": "other",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -6108,7 +6185,7 @@
    "id": 171,
    "t": 1226.6,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1226",
-   "gist": "For 1\u2026e5 players \u2026Bb4 is an excellent choice: even seasoned Four Knights Scotch players are often not ready for it.",
+   "gist": "For 1…e5 players …Bb4 is an excellent choice: even seasoned Four Knights Scotch players are often not ready for it.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -6229,7 +6306,7 @@
    "id": 174,
    "t": 1258.1,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1258",
-   "gist": "The same idea appears in other openings, for example the pin variation of the Sicilian (\u2026Nf6, Nc3, \u2026Bb4), a line now out of fashion.",
+   "gist": "The same idea appears in other openings, for example the pin variation of the Sicilian (…Nf6, Nc3, …Bb4), a line now out of fashion.",
    "kind": "history",
    "board": {
     "kind": "line",
@@ -6386,7 +6463,7 @@
     "bBb4",
     "wKe1"
    ],
-   "evidence": "post-game review, chunk c022; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Qxg7 is legal on the board; the continuation Rf8 is legal move by move; Black knight on c3; Black bishop on b4; White king on e1. \u2026Nxc3 is implied by the discovered check he talks about (a knight on c3 in front of the b4 bishop); \u2026Rf8 is implied by 'the rook is poorly defended' and the later capture on f8 (#180, #183), and is the only way to save the h8 rook",
+   "evidence": "post-game review, chunk c022; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Qxg7 is legal on the board; the continuation Rf8 is legal move by move; Black knight on c3; Black bishop on b4; White king on e1. …Nxc3 is implied by the discovered check he talks about (a knight on c3 in front of the b4 bishop); …Rf8 is implied by 'the rook is poorly defended' and the later capture on f8 (#180, #183), and is the only way to save the h8 rook",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -6453,7 +6530,7 @@
    "checks": [
     "U:Nd5+,c3"
    ],
-   "evidence": "post-game review, chunk c022; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Ne4+ is legal on the board; the continuation c3 is legal move by move; from the idea board: Nd5+ c3 is legal. He says only 'if the knight moves back'; both retreats (\u2026Ne4+ and \u2026Nd5+) are checked: c3 is legal and attacks the b4 bishop after either. Placed after a3, the first board on which it is Black's turn in the construction; a3 itself is his next idea (#178)",
+   "evidence": "post-game review, chunk c022; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Ne4+ is legal on the board; the continuation c3 is legal move by move; from the idea board: Nd5+ c3 is legal. He says only 'if the knight moves back'; both retreats (…Ne4+ and …Nd5+) are checked: c3 is legal and attacks the b4 bishop after either. Placed after a3, the first board on which it is Black's turn in the construction; a3 itself is his next idea (#178)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -6600,7 +6677,7 @@
    "id": 180,
    "t": 1352.3,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1352",
-   "gist": "Once the bishop steps away, the rook on f8 is poorly defended and White plays Bh6; Black defends with \u2026Qe7.",
+   "gist": "Once the bishop steps away, the rook on f8 is poorly defended and White plays Bh6; Black defends with …Qe7.",
    "kind": "tactic-found",
    "board": {
     "kind": "line",
@@ -6652,7 +6729,7 @@
     "bRf8",
     "wQg7"
    ],
-   "evidence": "post-game review, chunk c023; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Ba5 is legal on the board; the continuation Bh6 Qe7 is legal move by move; Black rook on f8; White queen on g7. Caption runs the sentences together; read as: first the bishop steps away and Bh6 follows because the rook is short of defenders; then, after \u2026Qe7, the same theme is repeated (#182)",
+   "evidence": "post-game review, chunk c023; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Ba5 is legal on the board; the continuation Bh6 Qe7 is legal move by move; Black rook on f8; White queen on g7. Caption runs the sentences together; read as: first the bishop steps away and Bh6 follows because the rook is short of defenders; then, after …Qe7, the same theme is repeated (#182)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -6860,7 +6937,7 @@
     "U:Bb6,bxc3",
     "U:Bd8,bxc3"
    ],
-   "evidence": "post-game review, chunk c024; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Bc7 is legal on the board; the continuation bxc3 is legal move by move; if it were the other side's move, Qxf8+ is legal and is check; from the idea board: Bb6 bxc3 is legal; from the idea board: Bd8 bxc3 is legal. He does not say where the bishop goes; all three retreats are checked (bxc3 is legal after each). \u2026Bc7 is the engine's choice (d18, +2.6 for White)",
+   "evidence": "post-game review, chunk c024; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Bc7 is legal on the board; the continuation bxc3 is legal move by move; if it were the other side's move, Qxf8+ is legal and is check; from the idea board: Bb6 bxc3 is legal; from the idea board: Bd8 bxc3 is legal. He does not say where the bishop goes; all three retreats are checked (bxc3 is legal after each). …Bc7 is the engine's choice (d18, +2.6 for White)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -6910,7 +6987,7 @@
     "bBb4",
     "bNc3"
    ],
-   "evidence": "post-game review, chunk c024; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Qxb4 is legal on the board; the continuation Nd5 Qg4 is legal move by move; Black bishop on b4; Black knight on c3. He does not name the knight's square; \u2026Nd5 (hitting the queen) is the engine's first choice and the reason the queen 'swings back'",
+   "evidence": "post-game review, chunk c024; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Qxb4 is legal on the board; the continuation Nd5 Qg4 is legal move by move; Black bishop on b4; Black knight on c3. He does not name the knight's square; …Nd5 (hitting the queen) is the engine's first choice and the reason the queen 'swings back'",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -6969,7 +7046,7 @@
    "id": 186,
    "t": 1415.2,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1415",
-   "gist": "With the queen back on g4 Black is in big trouble: Bh6 is in the air, and if Black plays \u2026g6 the bishop just comes out anyway.",
+   "gist": "With the queen back on g4 Black is in big trouble: Bh6 is in the air, and if Black plays …g6 the bishop just comes out anyway.",
    "kind": "plan",
    "board": {
     "kind": "line",
@@ -7074,7 +7151,7 @@
    "id": 188,
    "t": 1415.2,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1415",
-   "gist": "That is why the knight capture on e5 is good: Black cannot take back on e5 and has to play the immediate \u2026Nxe4.",
+   "gist": "That is why the knight capture on e5 is good: Black cannot take back on e5 and has to play the immediate …Nxe4.",
    "kind": "plan",
    "board": {
     "kind": "line",
@@ -7095,7 +7172,7 @@
    "checks": [
     "wNe5"
    ],
-   "evidence": "post-game review, chunk c024; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Nxe4 is legal on the board; White knight on e5. He also mentions, without a gold idea of its own, that in the \u2026Nxe5 line Black's \u2026d5 is met by the queen taking g7 (checked: 5.Nxe5 Nxe5 6.dxe5 Nxe4 7.Qg4 d5 8.Qxg7 is legal; engine d18 +1.7)",
+   "evidence": "post-game review, chunk c024; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Nxe4 is legal on the board; White knight on e5. He also mentions, without a gold idea of its own, that in the …Nxe5 line Black's …d5 is met by the queen taking g7 (checked: 5.Nxe5 Nxe5 6.dxe5 Nxe4 7.Qg4 d5 8.Qxg7 is legal; engine d18 +1.7)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -7114,7 +7191,7 @@
    "id": 189,
    "t": 1446.6,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1446",
-   "gist": "After the immediate \u2026Nxe4 things get very tactical, and White still plays the queen to g4: knight takes c3, queen takes g7, rook f8.",
+   "gist": "After the immediate …Nxe4 things get very tactical, and White still plays the queen to g4: knight takes c3, queen takes g7, rook f8.",
    "kind": "tactic-found",
    "board": {
     "kind": "line",
@@ -7207,7 +7284,7 @@
     "bBb4",
     "bNc3"
    ],
-   "evidence": "post-game review, chunk c025; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: a3 is legal on the board; the continuation Ba5 Nxc6 dxc6 Qe5+ Qe7 Qxe7+ Kxe7 Bd2 is legal move by move; Black bishop on b4; Black knight on c3. He names a3, \u2026Ba5, Nxc6, \u2026dxc6, a queen retreat that hits the bishop and forces queens off and Bd2. Qe5+ is the queen retreat that attacks the a5 bishop and forces the trade on e7 (engine d18 first choice, +0.95); the other retreat that hits a5, Qg5, would leave Black's king on e8, which contradicts his later remark about a discovery by the black king on the e-file (#195)",
+   "evidence": "post-game review, chunk c025; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: a3 is legal on the board; the continuation Ba5 Nxc6 dxc6 Qe5+ Qe7 Qxe7+ Kxe7 Bd2 is legal move by move; Black bishop on b4; Black knight on c3. He names a3, …Ba5, Nxc6, …dxc6, a queen retreat that hits the bishop and forces queens off and Bd2. Qe5+ is the queen retreat that attacks the a5 bishop and forces the trade on e7 (engine d18 first choice, +0.95); the other retreat that hits a5, Qg5, would leave Black's king on e8, which contradicts his later remark about a discovery by the black king on the e-file (#195)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -7334,7 +7411,7 @@
     "bNc3",
     "wPb2"
    ],
-   "evidence": "post-game review, chunk c025; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Black knight on c3; White pawn on b2. He is looking a move or two past Bd2 (the engine line he follows is not named); the claims are placed on the last board he names. Engine d18 after Bd2: +0.9, main line \u2026Bf5, bxc3, \u2026Bxc2 with level material",
+   "evidence": "post-game review, chunk c025; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Black knight on c3; White pawn on b2. He is looking a move or two past Bd2 (the engine line he follows is not named); the claims are placed on the last board he names. Engine d18 after Bd2: +0.9, main line …Bf5, bxc3, …Bxc2 with level material",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -7391,7 +7468,7 @@
     "wRh1",
     "N:h4"
    ],
-   "evidence": "post-game review, chunk c025; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: White pawn on h2; White rook on h1; if it were the other side's move, h4 is legal. 'In this position the computer move is h4' is said on a board one or two moves past Bd2 that he does not name; the plan (h-pawn up, rook h1\u2013h3\u2013e3) is checked as available on the Bd2 board. Engine d20 after the likely continuation \u2026Bf5 bxc3 Bxc2 does give h4 as its first move",
+   "evidence": "post-game review, chunk c025; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: White pawn on h2; White rook on h1; if it were the other side's move, h4 is legal. 'In this position the computer move is h4' is said on a board one or two moves past Bd2 that he does not name; the plan (h-pawn up, rook h1–h3–e3) is checked as available on the Bd2 board. Engine d20 after the likely continuation …Bf5 bxc3 Bxc2 does give h4 as its first move",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -7505,9 +7582,9 @@
     "Qxe7+",
     "Kxe7"
    ],
-   "evidence": "post-game review, chunk c026; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. What is certain: Black king on e7 and White king on e1 on the same file, so a rook on e8 sets up a discovered check and f3 gives the king f2. Best guess for the board: line to Bd2, then \u2026Bf5 bxc3 Bxc2 (engine d20), White to move",
+   "evidence": "post-game review, chunk c026; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. What is certain: Black king on e7 and White king on e1 on the same file, so a rook on e8 sets up a discovered check and f3 gives the king f2. Best guess for the board: line to Bd2, then …Bf5 bxc3 Bxc2 (engine d20), White to move",
    "status": "unmapped",
-   "reason": "the rook move he names (a-rook to e8) is not legal on the last board he names (after Bd2 the c8 bishop is still at home), so he is on a later board of the engine line that he does not spell out (after \u2026Bf5 and the captures on c3 and c2 it becomes legal); more than one such board fits",
+   "reason": "the rook move he names (a-rook to e8) is not legal on the last board he names (after Bd2 the c8 bishop is still at home), so he is on a later board of the engine line that he does not spell out (after …Bf5 and the captures on c3 and c2 it becomes legal); more than one such board fits",
    "wouldSettle": "a frame of the video at about 25:10 showing the board when he says it",
    "confidence": "unsure",
    "goldBoardWas": {
@@ -7526,7 +7603,7 @@
    "id": 196,
    "t": 1509.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1509",
-   "gist": "Black's main move is \u2026Qe7; White lifts the queen to d3 to defend.",
+   "gist": "Black's main move is …Qe7; White lifts the queen to d3 to defend.",
    "kind": "plan",
    "board": {
     "kind": "line",
@@ -7618,7 +7695,7 @@
    "id": 198,
    "t": 1540.9,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1540",
-   "gist": "If Black plays \u2026d6, White plays f3 to reinforce the e4 pawn and then starts the kingside attack with g4 and g5.",
+   "gist": "If Black plays …d6, White plays f3 to reinforce the e4 pawn and then starts the kingside attack with g4 and g5.",
    "kind": "plan",
    "board": {
     "kind": "line",
@@ -7706,7 +7783,7 @@
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
-   "checkerFlag": "The end of the line is not named. Engine d20 after \u2026Qxe4: Qg3 (threatening mate on g7) Qg6, Qxc7, +1.5, wins the c7 pawn; the direct route to g7 (Qxe4 Nxe4 Bxg7) loses a piece (-4.4). So which pawn falls is doubtful; the board of the try itself is certain",
+   "checkerFlag": "The end of the line is not named. Engine d20 after …Qxe4: Qg3 (threatening mate on g7) Qg6, Qxc7, +1.5, wins the c7 pawn; the direct route to g7 (Qxe4 Nxe4 Bxg7) loses a piece (-4.4). So which pawn falls is doubtful; the board of the try itself is certain",
    "goldBoardWas": {
     "fen": "r1bqk2r/pppp1ppp/2n2n2/3Pp3/1b2P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 5",
     "boardKind": "game",
@@ -7772,7 +7849,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review, chunk c027; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed",
    "status": "set-aside",
-   "why": "judgement (verdict; its reasons are #202\u2013#204, which are mapped)",
+   "why": "judgement (verdict; its reasons are #202–#204, which are mapped)",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 w kq - 1 9",
@@ -7826,7 +7903,7 @@
    "id": 203,
    "t": 1572.3,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1572",
-   "gist": "Black's pieces are very well placed: the knights are nicely gathered on the kingside, the bishop has good prospects, and there is the \u2026Nh5, \u2026Nf4 idea.",
+   "gist": "Black's pieces are very well placed: the knights are nicely gathered on the kingside, the bishop has good prospects, and there is the …Nh5, …Nf4 idea.",
    "kind": "plan",
    "board": {
     "kind": "game",
@@ -7897,7 +7974,7 @@
    "id": 205,
    "t": 1603.7,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1603",
-   "gist": "\u2026b6 is instructive: the opponent simply prevents the idea of c5.",
+   "gist": "…b6 is instructive: the opponent simply prevents the idea of c5.",
    "kind": "principle",
    "board": {
     "kind": "game",
@@ -7936,7 +8013,7 @@
    "id": 206,
    "t": 1603.7,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1603",
-   "gist": "You might object that c5 just loses a pawn: it does at the moment, but in other circumstances, with a weaker e5 pawn, White could well play it and open the floodgates on the queenside. That is why he likes \u2026b6.",
+   "gist": "You might object that c5 just loses a pawn: it does at the moment, but in other circumstances, with a weaker e5 pawn, White could well play it and open the floodgates on the queenside. That is why he likes …b6.",
    "kind": "plan",
    "board": {
     "kind": "game",
@@ -7980,7 +8057,7 @@
    "id": 207,
    "t": 1635.1,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1635",
-   "gist": "\u2026Qe7 is a neutral move and so is Kh2, except that with Kh2 he was already preparing g3.",
+   "gist": "…Qe7 is a neutral move and so is Kh2, except that with Kh2 he was already preparing g3.",
    "kind": "plan",
    "board": {
     "kind": "game",
@@ -8018,7 +8095,7 @@
    "id": 208,
    "t": 1635.1,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1635",
-   "gist": "If Black plays \u2026f5 here, White has several options.",
+   "gist": "If Black plays …f5 here, White has several options.",
    "kind": "history",
    "board": {
     "kind": "game",
@@ -8036,7 +8113,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "words+replay",
-   "evidence": "post-game review, chunk c028; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: f5 is legal on the board. Leads into the King's Indian idea (#210\u2013#212)",
+   "evidence": "post-game review, chunk c028; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: f5 is legal on the board. Leads into the King's Indian idea (#210–#212)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -8092,7 +8169,7 @@
    "id": 210,
    "t": 1666.6,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1666",
-   "gist": "King's Indian players of either colour should know this: when \u2026f5 is played too early, it often allows a very nasty knight jump to g5 and on to e6.",
+   "gist": "King's Indian players of either colour should know this: when …f5 is played too early, it often allows a very nasty knight jump to g5 and on to e6.",
    "kind": "principle",
    "board": {
     "kind": "general",
@@ -8133,7 +8210,7 @@
    "id": 211,
    "t": 1666.6,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1666",
-   "gist": "That is why King's Indian players sometimes play \u2026h6, to cover that square; and since Black usually does not want to give up the light-squared bishop there, the knight must not be allowed into e6.",
+   "gist": "That is why King's Indian players sometimes play …h6, to cover that square; and since Black usually does not want to give up the light-squared bishop there, the knight must not be allowed into e6.",
    "kind": "principle",
    "board": {
     "kind": "general",
@@ -8176,7 +8253,7 @@
    "id": 212,
    "t": 1698.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1698",
-   "gist": "Carried over to this position: Ng5 is very strong, since it attacks the h5 knight. \u2026f4 may look scary, but tactically it fails: White just takes the knight and threatens mate.",
+   "gist": "Carried over to this position: Ng5 is very strong, since it attacks the h5 knight. …f4 may look scary, but tactically it fails: White just takes the knight and threatens mate.",
    "kind": "tactic-found",
    "board": {
     "kind": "line",
@@ -8203,7 +8280,7 @@
     "wQd1",
     "N:Qxh7#"
    ],
-   "evidence": "post-game review, chunk c029; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Ng5 is legal on the board; the continuation f4 Qxh5 is legal move by move; Black knight on h5; White queen on d1; if it were the other side's move, Qxh7# is legal and is mate. Gold line (f5 Ng5 Nf6 exf5 Nh5 Nf3) was not his line. Checked: Ng5 uncovers the queen on h5, and after \u2026f4 Qxh5 the threat is Qxh7 mate",
+   "evidence": "post-game review, chunk c029; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Ng5 is legal on the board; the continuation f4 Qxh5 is legal move by move; Black knight on h5; White queen on d1; if it were the other side's move, Qxh7# is legal and is mate. Gold line (f5 Ng5 Nf6 exf5 Nh5 Nf3) was not his line. Checked: Ng5 uncovers the queen on h5, and after …f4 Qxh5 the threat is Qxh7 mate",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -8319,7 +8396,7 @@
    "id": 215,
    "t": 1729.4,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1729",
-   "gist": "The line he had in mind during the game (take on f5, trade bishops, then g4) is, according to the engine, not worse for Black: there are better ways to punish \u2026f5.",
+   "gist": "The line he had in mind during the game (take on f5, trade bishops, then g4) is, according to the engine, not worse for Black: there are better ways to punish …f5.",
    "kind": "evaluation",
    "board": {
     "kind": "line",
@@ -8548,7 +8625,7 @@
    "id": 220,
    "t": 1760.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1760",
-   "gist": "\u2026Qh4 is coming next.",
+   "gist": "…Qh4 is coming next.",
    "kind": "plan",
    "board": {
     "kind": "line",
@@ -8640,7 +8717,7 @@
    "id": 222,
    "t": 1760.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1760",
-   "gist": "White's rooks have nothing to do: if White tries a4, Black can afford to shut the queenside with \u2026a5 and keep the rook confined.",
+   "gist": "White's rooks have nothing to do: if White tries a4, Black can afford to shut the queenside with …a5 and keep the rook confined.",
    "kind": "plan",
    "board": {
     "kind": "line",
@@ -8729,7 +8806,7 @@
    "id": 224,
    "t": 1792.3,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1792",
-   "gist": "The correct answer to \u2026f5 is not to take on f5 but Ng5.",
+   "gist": "The correct answer to …f5 is not to take on f5 but Ng5.",
    "kind": "why-not-move",
    "board": {
     "kind": "line",
@@ -8747,7 +8824,7 @@
    },
    "whose": "student",
    "evidenceKind": "words+replay",
-   "evidence": "post-game review, chunk c030; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Ng5 is legal on the board. Engine d18 on the board after \u2026f5: Ng5 +2.0, exf5 +1.25. Gold board (f5 Nxe5 Nxe5 Qxh5) was wrong for this idea",
+   "evidence": "post-game review, chunk c030; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Ng5 is legal on the board. Engine d18 on the board after …f5: Ng5 +2.0, exf5 +1.25. Gold board (f5 Nxe5 Nxe5 Qxh5) was wrong for this idea",
    "continues": 212,
    "status": "mapped",
    "confidence": "proven",
@@ -8769,7 +8846,7 @@
    "id": 225,
    "t": 1792.3,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1792",
-   "gist": "So he is glad the opponent did not play \u2026f5.",
+   "gist": "So he is glad the opponent did not play …f5.",
    "kind": "why-not-move",
    "board": {
     "kind": "game",
@@ -8824,7 +8901,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review, chunk c030; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Nf6 is legal on the board and is the game move (ply 26)",
    "status": "set-aside",
-   "why": "judgement (verdict on \u2026Nf6 with no reason given; the move itself is mapped at #60 and #66)",
+   "why": "judgement (verdict on …Nf6 with no reason given; the move itself is mapped at #60 and #66)",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r1b2rk1/p1p1q1pp/1p1p2n1/3PNp1n/2P1P3/3BB1PP/P1P2P1K/R2Q1R2 b - - 0 14",
@@ -8869,7 +8946,7 @@
     "bNh5",
     "wQd1"
    ],
-   "evidence": "post-game review, chunk c030; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Nxe5 is legal on the board; the continuation Nxe5 Qxh5 is legal move by move; White knight on f3; Black pawn on e5; Black knight on h5; White queen on d1. Caption 'knight take c5' is knight takes e5 (he goes on to talk about Black's 'monster knight on e5'; nothing can be taken on c5). Board: the \u2026f5 line he has just been analysing. Three boards were tested with the engine (d18): on the game board before g3 the capture is simply good for White (+0.7) and on the game board after \u2026Nf6 it loses a piece; only in the \u2026f5 line does it win a pawn and then go wrong (-2.0), which is what he describes",
+   "evidence": "post-game review, chunk c030; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Nxe5 is legal on the board; the continuation Nxe5 Qxh5 is legal move by move; White knight on f3; Black pawn on e5; Black knight on h5; White queen on d1. Caption 'knight take c5' is knight takes e5 (he goes on to talk about Black's 'monster knight on e5'; nothing can be taken on c5). Board: the …f5 line he has just been analysing. Three boards were tested with the engine (d18): on the game board before g3 the capture is simply good for White (+0.7) and on the game board after …Nf6 it loses a piece; only in the …f5 line does it win a pawn and then go wrong (-2.0), which is what he describes",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -9098,7 +9175,7 @@
     "wBe4",
     "wQh5"
    ],
-   "evidence": "post-game review, chunk c031; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Ng4+ is legal on the board; the continuation hxg4 Qxe4 is legal move by move; Black knight on e5; White bishop on e4; White queen on h5. He does not name \u2026fxe4 Bxe4. They are inferred: on the last board he names (after Qxh5) the knight check simply loses a piece (engine d16: +4.5 for White after hxg4), while the engine's best line there is \u2026fxe4, Bxe4, \u2026Ng4+, hxg4, \u2026Qxe4 (-2.0), in which the check does exactly what he says: it wins the bishop and leaves the queen stranded on h5",
+   "evidence": "post-game review, chunk c031; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Ng4+ is legal on the board; the continuation hxg4 Qxe4 is legal move by move; Black knight on e5; White bishop on e4; White queen on h5. He does not name …fxe4 Bxe4. They are inferred: on the last board he names (after Qxh5) the knight check simply loses a piece (engine d16: +4.5 for White after hxg4), while the engine's best line there is …fxe4, Bxe4, …Ng4+, hxg4, …Qxe4 (-2.0), in which the check does exactly what he says: it wins the bishop and leaves the queen stranded on h5",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -9145,7 +9222,7 @@
     "fxe4",
     "Bxe4"
    ],
-   "evidence": "post-game review, chunk c031; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. Gold put this on the game board after \u2026Nd7 and read 'whole' as 'holes'",
+   "evidence": "post-game review, chunk c031; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. Gold put this on the game board after …Nd7 and read 'whole' as 'holes'",
    "continues": 232,
    "status": "mapped",
    "confidence": "proven",
@@ -9162,7 +9239,7 @@
    "id": 234,
    "t": 1823.7,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1823",
-   "gist": "So the capture shows a good tactical eye\u2026",
+   "gist": "So the capture shows a good tactical eye…",
    "kind": "evaluation",
    "board": {
     "kind": "line",
@@ -9197,7 +9274,7 @@
    "id": 235,
    "t": 1823.7,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1823",
-   "gist": "\u2026but it gives Black a massive initiative on the kingside.",
+   "gist": "…but it gives Black a massive initiative on the kingside.",
    "kind": "evaluation",
    "board": {
     "kind": "line",
@@ -9270,7 +9347,7 @@
    "id": 237,
    "t": 1823.7,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1823",
-   "gist": "\u2026Nd7 is another great move: the knight is being transferred to c5.",
+   "gist": "…Nd7 is another great move: the knight is being transferred to c5.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -9387,7 +9464,7 @@
    "id": 240,
    "t": 1855.1,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1855",
-   "gist": "\u2026Nf4 was Black's best move, and he gives full credit: he had assumed the retreat to h8 was forced.",
+   "gist": "…Nf4 was Black's best move, and he gives full credit: he had assumed the retreat to h8 was forced.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -9442,7 +9519,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "words+replay",
-   "evidence": "post-game review, chunk c031; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Nh8 is legal on the board. Gold placed this and #242\u2013#251 on a line board with f3 already played; the sentence is about the choice on the game board",
+   "evidence": "post-game review, chunk c031; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Nh8 is legal on the board. Gold placed this and #242–#251 on a line board with f3 already played; the sentence is about the choice on the game board",
    "continues": 240,
    "status": "mapped",
    "confidence": "proven",
@@ -9500,7 +9577,7 @@
    "id": 243,
    "t": 1855.1,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1855",
-   "gist": "Because Black can combine it with \u2026f5, and he does not think Black is worse.",
+   "gist": "Because Black can combine it with …f5, and he does not think Black is worse.",
    "kind": "evaluation",
    "board": {
     "kind": "line",
@@ -9580,7 +9657,7 @@
    "id": 245,
    "t": 1886.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1886",
-   "gist": "But Black beats White to the punch with \u2026f5.",
+   "gist": "But Black beats White to the punch with …f5.",
    "kind": "move-purpose",
    "board": {
     "kind": "line",
@@ -9641,7 +9718,7 @@
     "bPf5",
     "wPe4"
    ],
-   "evidence": "post-game review, chunk c032; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Black pawn on f5; White pawn on e4. He plays some captures on f5 on screen without naming them; the ideas that follow (#247\u2013#254) are placed on the last named board, where the things he points at are already true",
+   "evidence": "post-game review, chunk c032; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Black pawn on f5; White pawn on e4. He plays some captures on f5 on screen without naming them; the ideas that follow (#247–#254) are placed on the last named board, where the things he points at are already true",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -9678,7 +9755,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "words+replay",
-   "evidence": "post-game review, chunk c032; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. His reasons are #248\u2013#250",
+   "evidence": "post-game review, chunk c032; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. His reasons are #248–#250",
    "continues": 246,
    "status": "mapped",
    "confidence": "proven",
@@ -9851,7 +9928,7 @@
    },
    "whose": "student",
    "evidenceKind": "words+replay",
-   "evidence": "post-game review, chunk c032; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. His reason is #252\u2013#253",
+   "evidence": "post-game review, chunk c032; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. His reason is #252–#253",
    "continues": 247,
    "status": "mapped",
    "confidence": "proven",
@@ -9871,7 +9948,7 @@
    "id": 252,
    "t": 1918.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1918",
-   "gist": "It is like a King's Indian\u2026",
+   "gist": "It is like a King's Indian…",
    "kind": "opening-name",
    "board": {
     "kind": "general",
@@ -9890,7 +9967,7 @@
    },
    "whose": "both",
    "evidenceKind": "words+replay",
-   "evidence": "post-game review, chunk c032; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. Gold put #252\u2013#258 on the board after gxf4 Qh4+ Kg2 exf4, which he reaches only later",
+   "evidence": "post-game review, chunk c032; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. Gold put #252–#258 on the board after gxf4 Qh4+ Kg2 exf4, which he reaches only later",
    "continues": 251,
    "status": "mapped",
    "confidence": "proven",
@@ -9912,7 +9989,7 @@
    "id": 253,
    "t": 1918.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1918",
-   "gist": "\u2026in which White cannot attack on the queenside since its pawn structure is crippled.",
+   "gist": "…in which White cannot attack on the queenside since its pawn structure is crippled.",
    "kind": "weakness",
    "board": {
     "kind": "general",
@@ -10000,7 +10077,7 @@
    "id": 255,
    "t": 1918.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1918",
-   "gist": "Why he took on c5 first instead of taking the knight at once: after gxf4, the queen check and \u2026exf4 the e3 bishop is attacked, and if White only then takes on c5 Black has a perpetual check.",
+   "gist": "Why he took on c5 first instead of taking the knight at once: after gxf4, the queen check and …exf4 the e3 bishop is attacked, and if White only then takes on c5 Black has a perpetual check.",
    "kind": "move-purpose",
    "board": {
     "kind": "game",
@@ -10043,7 +10120,7 @@
    "id": 256,
    "t": 1918.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1918",
-   "gist": "After gxf4, \u2026Qh4+, Kg2 and \u2026exf4 the bishop on e3 is attacked.",
+   "gist": "After gxf4, …Qh4+, Kg2 and …exf4 the bishop on e3 is attacked.",
    "kind": "threat-made",
    "board": {
     "kind": "line",
@@ -10118,7 +10195,7 @@
    },
    "whose": "student",
    "evidenceKind": "words+replay",
-   "evidence": "post-game review, chunk c032; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Bxc5 is legal on the board; the continuation Qg5+ Kh2 Qh4+ Kg2 Qg5+ is legal move by move. Engine d16 on the board after \u2026Qg5+: 0.00 (Kh2 Qh4+ Kg2 Qg5+)",
+   "evidence": "post-game review, chunk c032; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Bxc5 is legal on the board; the continuation Qg5+ Kh2 Qh4+ Kg2 Qg5+ is legal move by move. Engine d16 on the board after …Qg5+: 0.00 (Kh2 Qh4+ Kg2 Qg5+)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -10142,7 +10219,9 @@
    "gist": "He missed this at first.",
    "kind": "tactic-missed",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -10338,7 +10417,7 @@
    "id": 263,
    "t": 1949.4,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1949",
-   "gist": "Now when Black plays \u2026exf4, as happened in the game, no bishop is hanging any more.",
+   "gist": "Now when Black plays …exf4, as happened in the game, no bishop is hanging any more.",
    "kind": "threat-answered",
    "board": {
     "kind": "game",
@@ -10359,7 +10438,7 @@
    "checks": [
     "-e3"
    ],
-   "evidence": "post-game review, chunk c033; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: exf4 is legal on the board and is the game move (ply 38); e3 is empty. Checked: the e3 bishop has already left the board (traded on c5), so \u2026exf4 attacks nothing",
+   "evidence": "post-game review, chunk c033; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: exf4 is legal on the board and is the game move (ply 38); e3 is empty. Checked: the e3 bishop has already left the board (traded on c5), so …exf4 attacks nothing",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -10460,7 +10539,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "words+replay",
-   "evidence": "post-game review, chunk c033; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. He shows the idea later: \u2026Re8 and the rook lift (#279, #281)",
+   "evidence": "post-game review, chunk c033; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. He shows the idea later: …Re8 and the rook lift (#279, #281)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -10476,7 +10555,7 @@
    "id": 267,
    "t": 1980.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1980",
-   "gist": "\u2026f5 was the biggest culprit, nearly the decisive mistake, since it invites the bishops to be traded.",
+   "gist": "…f5 was the biggest culprit, nearly the decisive mistake, since it invites the bishops to be traded.",
    "kind": "why-not-move",
    "board": {
     "kind": "game",
@@ -10499,7 +10578,7 @@
     "wBd3",
     "bPf7"
    ],
-   "evidence": "post-game review, chunk c033; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: f5 is legal on the board and is the game move (ply 40); Black bishop on c8; White bishop on d3; Black pawn on f7. Engine d18: +2.1 for White after \u2026f5 exf5; before it the position is level (best \u2026Re8)",
+   "evidence": "post-game review, chunk c033; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: f5 is legal on the board and is the game move (ply 40); Black bishop on c8; White bishop on d3; Black pawn on f7. Engine d18: +2.1 for White after …f5 exf5; before it the position is level (best …Re8)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -10588,7 +10667,7 @@
    "id": 270,
    "t": 1980.8,
    "link": "https://youtu.be/-FRuDd_oXz4?t=1980",
-   "gist": "Again: \u2026Bg4 answered by the queen capture on f4 is a key tactical point.",
+   "gist": "Again: …Bg4 answered by the queen capture on f4 is a key tactical point.",
    "kind": "tactic-found",
    "board": {
     "kind": "game",
@@ -10658,7 +10737,7 @@
     "wQf4",
     "wNg1"
    ],
-   "evidence": "post-game review, chunk c034; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Bh3+ is legal on the board; the continuation Nxh3 is legal move by move; Black queen on h4; Black bishop on g4; White queen on f4; White knight on g1. Gold board (after \u2026Qg5+) was wrong; the x-ray he describes exists only after \u2026Bg4 Qxf4 (queens on h4 and f4 with the bishop between). Caption 'knight takes h3' is White's capture",
+   "evidence": "post-game review, chunk c034; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Bh3+ is legal on the board; the continuation Nxh3 is legal move by move; Black queen on h4; Black bishop on g4; White queen on f4; White knight on g1. Gold board (after …Qg5+) was wrong; the x-ray he describes exists only after …Bg4 Qxf4 (queens on h4 and f4 with the bishop between). Caption 'knight takes h3' is White's capture",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -10765,7 +10844,7 @@
    "id": 274,
    "t": 2012.2,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2012",
-   "gist": "\u2026Bg4 there had to be calculated: White's queen retreats to g2 and the position holds.",
+   "gist": "…Bg4 there had to be calculated: White's queen retreats to g2 and the position holds.",
    "kind": "tactic-found",
    "board": {
     "kind": "line",
@@ -10811,7 +10890,7 @@
    "id": 275,
    "t": 2012.2,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2012",
-   "gist": "If Black pushes \u2026f3, the queen goes to g3 and White is comfortable.",
+   "gist": "If Black pushes …f3, the queen goes to g3 and White is comfortable.",
    "kind": "plan",
    "board": {
     "kind": "line",
@@ -10888,7 +10967,7 @@
     "V:Bxh3,Qxg7#",
     "V:Qxh3+,Qxh3,Bxh3"
    ],
-   "evidence": "post-game review, chunk c034; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Qxh5 is legal on the board; the continuation Rg1 is legal move by move; from the board after the line: Bxh3 Qxg7# is legal and ends in mate; from the board after the line: Qxh3+ Qxh3 Bxh3 is legal. Checked: the g4 bishop is all that blocks the g-file, so \u2026Bxh3 allows Qxg7 mate, and Black has to give the queen on h3 instead. Engine d16 on the board after Rg1: +3.5, best \u2026Qxh3+",
+   "evidence": "post-game review, chunk c034; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Qxh5 is legal on the board; the continuation Rg1 is legal move by move; from the board after the line: Bxh3 Qxg7# is legal and ends in mate; from the board after the line: Qxh3+ Qxh3 Bxh3 is legal. Checked: the g4 bishop is all that blocks the g-file, so …Bxh3 allows Qxg7 mate, and Black has to give the queen on h3 instead. Engine d16 on the board after Rg1: +3.5, best …Qxh3+",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -10941,7 +11020,7 @@
    "id": 278,
    "t": 2043.7,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2043",
-   "gist": "And if Black plays \u2026Bg4 first (before the second check), White can go Nh3 anyway, counter-attacking the queen.",
+   "gist": "And if Black plays …Bg4 first (before the second check), White can go Nh3 anyway, counter-attacking the queen.",
    "kind": "tactic-found",
    "board": {
     "kind": "line",
@@ -10970,7 +11049,7 @@
    "checks": [
     "X:w:g5:1"
    ],
-   "evidence": "post-game review, chunk c034; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Bg4 is legal on the board; the continuation Nh3 is legal move by move; White attacks g5 1 time(s) on the board after the line. He names only \u2026Bg4 and Nh3. The board is fixed by what he says the knight does: from h3 a knight attacks a black queen only on g5 (or f4/f2/g1), and on the game board itself Nh3 would simply lose the queen to \u2026Bxf3+; so this is the check line he has just shown with \u2026Bg4 played one move earlier. Gold board (after \u2026Re8) was wrong: there Nh3 attacks nothing and loses (#284)",
+   "evidence": "post-game review, chunk c034; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Bg4 is legal on the board; the continuation Nh3 is legal move by move; White attacks g5 1 time(s) on the board after the line. He names only …Bg4 and Nh3. The board is fixed by what he says the knight does: from h3 a knight attacks a black queen only on g5 (or f4/f2/g1), and on the game board itself Nh3 would simply lose the queen to …Bxf3+; so this is the check line he has just shown with …Bg4 played one move earlier. Gold board (after …Re8) was wrong: there Nh3 attacks nothing and loses (#284)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -10988,7 +11067,7 @@
    "id": 279,
    "t": 2043.7,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2043",
-   "gist": "The correct idea was \u2026Re8: the same plan, bringing a rook into the attack, but without trading the bishops.",
+   "gist": "The correct idea was …Re8: the same plan, bringing a rook into the attack, but without trading the bishops.",
    "kind": "plan",
    "board": {
     "kind": "game",
@@ -11112,7 +11191,9 @@
    "gist": "Viewers are invited to pause and work out how White gets the king out.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -11153,7 +11234,7 @@
    "checks": [
     "wKg2"
    ],
-   "evidence": "post-game review, chunk c035; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: White king on g2. Gold board (after \u2026Re8 Nh3 Bg4) belongs to the next idea",
+   "evidence": "post-game review, chunk c035; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: White king on g2. Gold board (after …Re8 Nh3 Bg4) belongs to the next idea",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -11173,7 +11254,7 @@
    "id": 284,
    "t": 2075.1,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2075",
-   "gist": "Nh3 is wrong here, because it walks into \u2026Bg4.",
+   "gist": "Nh3 is wrong here, because it walks into …Bg4.",
    "kind": "why-not-move",
    "board": {
     "kind": "line",
@@ -11262,7 +11343,7 @@
    "id": 286,
    "t": 2075.1,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2075",
-   "gist": "Rfe1 is a mistake: White evacuates the king to f1 and Black's rook arrives on g5\u2026",
+   "gist": "Rfe1 is a mistake: White evacuates the king to f1 and Black's rook arrives on g5…",
    "kind": "why-not-move",
    "board": {
     "kind": "line",
@@ -11310,7 +11391,7 @@
    "id": 287,
    "t": 2106.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2106",
-   "gist": "\u2026and the king cannot go on to e2 because it gets pinned, so it is stuck on f1, where it will be massacred.",
+   "gist": "…and the king cannot go on to e2 because it gets pinned, so it is stuck on f1, where it will be massacred.",
    "kind": "why-not-move",
    "board": {
     "kind": "line",
@@ -11339,7 +11420,7 @@
     "wKf1",
     "wQf3"
    ],
-   "evidence": "post-game review, chunk c035; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Ke2 is legal on the board; the continuation Bg4 is legal move by move; White king on f1; White queen on f3. Gold text ('Kf1 is bad') was wrong: the move that fails is Ke2, to \u2026Bg4 pinning the queen to the king (engine d16 -4.8)",
+   "evidence": "post-game review, chunk c035; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Ke2 is legal on the board; the continuation Bg4 is legal move by move; White king on f1; White queen on f3. Gold text ('Kf1 is bad') was wrong: the move that fails is Ke2, to …Bg4 pinning the queen to the king (engine d16 -4.8)",
    "continues": 286,
    "status": "mapped",
    "confidence": "proven",
@@ -11380,7 +11461,7 @@
    "checks": [
     "wRf1"
    ],
-   "evidence": "post-game review, chunk c035; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Rfc1 is legal on the board; White rook on f1. His reason unfolds over #291\u2013#311. Engine d18 on this board: Be2 0.00, Rfc1 -0.3, Rfb1 -1.1 (so the engine here prefers Be2; Danya follows his engine's Rfc1)",
+   "evidence": "post-game review, chunk c035; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Rfc1 is legal on the board; White rook on f1. His reason unfolds over #291–#311. Engine d18 on this board: Be2 0.00, Rfc1 -0.3, Rfb1 -1.1 (so the engine here prefers Be2; Danya follows his engine's Rfc1)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": false,
@@ -11546,7 +11627,7 @@
    "id": 292,
    "t": 2106.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2106",
-   "gist": "With the rook on e1, e5 is answered by \u2026Bg4.",
+   "gist": "With the rook on e1, e5 is answered by …Bg4.",
    "kind": "move-purpose",
    "board": {
     "kind": "line",
@@ -11647,7 +11728,7 @@
    "id": 294,
    "t": 2137.9,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2137",
-   "gist": "With the rook on c1, after e5 and \u2026Bg4 White has the queen capture on f4.",
+   "gist": "With the rook on c1, after e5 and …Bg4 White has the queen capture on f4.",
    "kind": "tactic-found",
    "board": {
     "kind": "line",
@@ -11731,7 +11812,7 @@
    "checks": [
     "wRe1"
    ],
-   "evidence": "post-game review, chunk c036; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Qxf4 is legal on the board; the continuation Be2+ is legal move by move; White rook on e1. Engine d18 after Qxf4 with the rook on e1: -4.6 (\u2026Be2+)",
+   "evidence": "post-game review, chunk c036; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Qxf4 is legal on the board; the continuation Be2+ is legal move by move; White rook on e1. Engine d18 after Qxf4 with the rook on e1: -4.6 (…Be2+)",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -11867,7 +11948,9 @@
    "gist": "He poses it to the viewers as a puzzle: Black to play and win.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -11976,7 +12059,7 @@
     "V:Rxe2,Qxf4",
     "V:Bxe2,Qxf4"
    ],
-   "evidence": "post-game review, chunk c036; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: from the board after the line: Kxe2 Qxf4 is legal; from the board after the line: Rxe2 Qxf4 is legal; from the board after the line: Bxe2 Qxf4 is legal. Checked: the bishop leaving g4 opens the fourth rank between the queens, and after each of the three captures \u2026Qxf4 is legal",
+   "evidence": "post-game review, chunk c036; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: from the board after the line: Kxe2 Qxf4 is legal; from the board after the line: Rxe2 Qxf4 is legal; from the board after the line: Bxe2 Qxf4 is legal. Checked: the bishop leaving g4 opens the fourth rank between the queens, and after each of the three captures …Qxf4 is legal",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -12120,7 +12203,9 @@
    "gist": "Tactical chess at its finest.",
    "kind": "evaluation",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -12235,7 +12320,7 @@
    },
    "whose": "opponent",
    "evidenceKind": "words+replay",
-   "evidence": "post-game review, chunk c037; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Qh1+ is legal on the board; the continuation Ng1 is legal move by move. Engine d18 after \u2026Qh1+ Ng1 with the rook on c1: +3.0 for White",
+   "evidence": "post-game review, chunk c037; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Qh1+ is legal on the board; the continuation Ng1 is legal move by move. Engine d18 after …Qh1+ Ng1 with the rook on c1: +3.0 for White",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -12343,7 +12428,7 @@
    "checks": [
     "wRb1"
    ],
-   "evidence": "post-game review, chunk c037; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Rxg1+ is legal on the board; the continuation Ke2 Rxb1 is legal move by move; White rook on b1. He names the loss on b1; the moves that get there (\u2026Rxg1+, Ke2) are the same ones he names for the c1 version (#311). Engine d18 with the rook on b1: -1.0 after \u2026Rxg1+ Ke2 Rxb1",
+   "evidence": "post-game review, chunk c037; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Rxg1+ is legal on the board; the continuation Ke2 Rxb1 is legal move by move; White rook on b1. He names the loss on b1; the moves that get there (…Rxg1+, Ke2) are the same ones he names for the c1 version (#311). Engine d18 with the rook on b1: -1.0 after …Rxg1+ Ke2 Rxb1",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -12422,7 +12507,9 @@
    "gist": "One of the most beautiful concepts he has seen in a while.",
    "kind": "evaluation",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -12447,7 +12534,9 @@
    "gist": "He says there is no way he would have seen any of that.",
    "kind": "tactic-missed",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -12509,7 +12598,7 @@
    "inferredMoves": [
     "Rxg1+"
    ],
-   "evidence": "post-game review, chunk c037; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Rxg1+ is legal on the board; the continuation Ke2 is legal move by move. Engine d18 on the board before \u2026Rxg1+: +3.0",
+   "evidence": "post-game review, chunk c037; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Rxg1+ is legal on the board; the continuation Ke2 is legal move by move. Engine d18 on the board before …Rxg1+: +3.0",
    "continues": 308,
    "status": "mapped",
    "confidence": "proven",
@@ -12688,7 +12777,9 @@
    "gist": "This would be a grandmaster-level problem.",
    "kind": "evaluation",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -12713,7 +12804,9 @@
    "gist": "His coach would give him an hour to choose between the three rook moves (to e1, c1 or b1).",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -12743,7 +12836,9 @@
    "gist": "A good example of what grandmasters solve in training.",
    "kind": "other",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -12768,7 +12863,9 @@
    "gist": "He would have thirty minutes to choose between the three moves.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -12793,7 +12890,9 @@
    "gist": "You do not have to learn something from every variation; it is fine just to enjoy an engine line now and then.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -12820,7 +12919,7 @@
    "id": 321,
    "t": 2295.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2295",
-   "gist": "\u2026f5 was the right idea with the wrong execution.",
+   "gist": "…f5 was the right idea with the wrong execution.",
    "kind": "why-not-move",
    "board": {
     "kind": "game",
@@ -12857,7 +12956,7 @@
    "id": 322,
    "t": 2295.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2295",
-   "gist": "Since with the bishops gone and the knight is on h3, there is no \u2026Bg4 any more.",
+   "gist": "Since with the bishops gone and the knight is on h3, there is no …Bg4 any more.",
    "kind": "why-not-move",
    "board": {
     "kind": "game",
@@ -12973,7 +13072,7 @@
    "id": 325,
    "t": 2326.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2326",
-   "gist": "If Black plays \u2026g5, there is Nxf4, a lovely tactic he had to see.",
+   "gist": "If Black plays …g5, there is Nxf4, a lovely tactic he had to see.",
    "kind": "tactic-found",
    "board": {
     "kind": "game",
@@ -13017,7 +13116,7 @@
    "id": 326,
    "t": 2326.5,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2326",
-   "gist": "Because otherwise \u2026g4 comes, and it comes hard.",
+   "gist": "Because otherwise …g4 comes, and it comes hard.",
    "kind": "threat-made",
    "board": {
     "kind": "game",
@@ -13199,7 +13298,7 @@
    "checks": [
     "V:g4,Rg6+"
    ],
-   "evidence": "post-game review, chunk c039; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Re6 is legal on the board and is the game move (ply 53); from the board after the line: g4 Rg6+ is legal. The threat it meets indirectly is \u2026g4 against the pinned knight; the answer is the rook check on g6 (#335)",
+   "evidence": "post-game review, chunk c039; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Re6 is legal on the board and is the game move (ply 53); from the board after the line: g4 Rg6+ is legal. The threat it meets indirectly is …g4 against the pinned knight; the answer is the rook check on g6 (#335)",
    "continues": 329,
    "status": "mapped",
    "confidence": "proven",
@@ -13216,7 +13315,7 @@
    "id": 331,
    "t": 2357.9,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2357",
-   "gist": "Remember that there is such a thing as indirect defence: you see a threat and start to panic, but it can be met by a counter-blow instead of a retreat.",
+   "gist": "Remember that indirect defence exists: when a threat makes you start to panic, the attacked piece does not always have to be defended or moved.",
    "kind": "principle",
    "board": {
     "kind": "general",
@@ -13292,7 +13391,7 @@
    "id": 333,
    "t": 2357.9,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2357",
-   "gist": "\u2026g5 weakens Black's king severely.",
+   "gist": "…g5 weakens Black's king severely.",
    "kind": "weakness",
    "board": {
     "kind": "game",
@@ -13407,7 +13506,7 @@
    "id": 336,
    "t": 2389.3,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2389",
-   "gist": "Recap: \u2026Rf7, Qe4, after which the game plays itself.",
+   "gist": "Recap: …Rf7, Qe4, after which the game plays itself.",
    "kind": "plan",
    "board": {
     "kind": "game",
@@ -13615,7 +13714,7 @@
     "wKf1",
     "wRh1"
    ],
-   "evidence": "post-game review, chunk c040; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: White king on f1; White rook on h1. Checked: with the king on f1 and the other rook on g6, nothing defends h1",
+   "evidence": "post-game review, chunk c040; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: White king on f1; White rook on h1. Checked: with the king on f1 the h1 rook has lost the king's protection and is covered only by the queen on e4, so a knight move still costs a rook after the captures on h1",
    "continues": 340,
    "status": "mapped",
    "confidence": "proven",
@@ -13632,7 +13731,7 @@
    "id": 342,
    "t": 2420.7,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2420",
-   "gist": "After Qe6 and \u2026Re5: the check on c8, then the capture on g4 decides the game.",
+   "gist": "After Qe6 and …Re5: the check on c8, then the capture on g4 decides the game.",
    "kind": "tactic-found",
    "board": {
     "kind": "game",
@@ -13734,7 +13833,7 @@
     "wRg6",
     "bPg4"
    ],
-   "evidence": "post-game review, chunk c040; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Rxg4 is legal on the board; the continuation Rxe6 Rxh4 is legal move by move; White rook on g6; Black pawn on g4. Our engine (d18) puts Rxh6 slightly ahead of Rxg4 (+4.9 against +4.0); both leave the rook on h4 after \u2026Rxe6",
+   "evidence": "post-game review, chunk c040; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Rxg4 is legal on the board; the continuation Rxe6 Rxh4 is legal move by move; White rook on g6; Black pawn on g4. Our engine (d18) puts Rxh6 slightly ahead of Rxg4 (+4.9 against +4.0); both leave the rook on h4 after …Rxe6",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -13776,7 +13875,7 @@
     "X:w:h6:1",
     "bPh6"
    ],
-   "evidence": "post-game review, chunk c041; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Rxg4 is legal on the board; the continuation Rxe6 Rxh4 is legal move by move; White attacks h6 1 time(s) on the board after the line; Black pawn on h6. Gold put this on the game board after \u2026Re4, where no rook touches h6",
+   "evidence": "post-game review, chunk c041; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: Rxg4 is legal on the board; the continuation Rxe6 Rxh4 is legal move by move; White attacks h6 1 time(s) on the board after the line; Black pawn on h6. Gold put this on the game board after …Re4, where no rook touches h6",
    "continues": 344,
    "status": "mapped",
    "confidence": "proven",
@@ -14023,7 +14122,7 @@
    "id": 352,
    "t": 2483.6,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2483",
-   "gist": "\u2026Ke8 would have let the opponent resist longer; he would probably have just taken a pawn and converted in a rather boring way.",
+   "gist": "…Ke8 would have let the opponent resist longer; he would probably have just taken a pawn and converted in a rather boring way.",
    "kind": "plan",
    "board": {
     "kind": "game",
@@ -14061,7 +14160,7 @@
    "id": 353,
    "t": 2483.6,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2483",
-   "gist": "Instead he helped by giving up the rook: after \u2026Ke7 the knight check on g5 hits the rook.",
+   "gist": "Instead he helped by giving up the rook: after …Ke7 the knight check on g5 hits the rook.",
    "kind": "threat-made",
    "board": {
     "kind": "game",
@@ -14103,7 +14202,7 @@
    "id": 354,
    "t": 2515.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2515",
-   "gist": "After \u2026Ke8 the same knight check would allow \u2026Re7.",
+   "gist": "After …Ke8 the same knight check would allow …Re7.",
    "kind": "tactic-found",
    "board": {
     "kind": "line",
@@ -14222,10 +14321,12 @@
    "id": 357,
    "t": 2515.0,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2515",
-   "gist": "That finished the game: \u2026Ke7, Ng5+ and the rest is history.",
+   "gist": "That finished the game: …Ke7, Ng5+ and the rest is history.",
    "kind": "evaluation",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -14320,7 +14421,9 @@
    "gist": "In the opening phase the opponent played very well and showed how hard these positions are to play.",
    "kind": "evaluation",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -14378,7 +14481,7 @@
    "id": 362,
    "t": 2546.4,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2546",
-   "gist": "Here the side with the easier plan was Black, with the \u2026f7\u2013f5 idea.",
+   "gist": "Here the side with the easier plan was Black, with the …f7–f5 idea.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -14485,7 +14588,7 @@
    "id": 365,
    "t": 2577.9,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2577",
-   "gist": "The reason f4 was not played: takes, takes, and \u2026f5.",
+   "gist": "The reason f4 was not played: takes, takes, and …f5.",
    "kind": "why-not-move",
    "board": {
     "kind": "game",
@@ -14508,7 +14611,7 @@
    },
    "whose": "student",
    "evidenceKind": "words+replay",
-   "evidence": "post-game review, chunk c043; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: f4 is legal on the board; the continuation exf4 gxf4 f5 is legal move by move. Gold text ('the capture on f5') was a garble of the line \u2026exf4 gxf4 \u2026f5",
+   "evidence": "post-game review, chunk c043; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed. checked by code: f4 is legal on the board; the continuation exf4 gxf4 f5 is legal move by move. Gold text ('the capture on f5') was a garble of the line …exf4 gxf4 …f5",
    "continues": 72,
    "status": "mapped",
    "confidence": "proven",
@@ -14594,16 +14697,18 @@
    "id": 368,
    "t": 2577.9,
    "link": "https://youtu.be/-FRuDd_oXz4?t=2577",
-   "gist": "Kudos again to the opponent for \u2026Nf4, after which came incredible complications.",
+   "gist": "Kudos again to the opponent for …Nf4, after which came incredible complications.",
    "kind": "evaluation",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
    "evidence": "post-game review, chunk c043; no screen read exists for the review (bank-boards.json covers the live game only), so the board is rebuilt from the moves he names and replayed",
    "status": "set-aside",
-   "why": "remark (praise; the board claim, \u2026Nf4 was best, is #240)",
+   "why": "remark (praise; the board claim, …Nf4 was best, is #240)",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 15",
@@ -14620,7 +14725,9 @@
    "gist": "Relying on calculation is indispensable at this level; many of these games come down to pure calculation and tactics.",
    "kind": "principle",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -14648,7 +14755,9 @@
    "gist": "Positional knowledge is great, it gets you good positions.",
    "kind": "principle",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -14671,7 +14780,9 @@
    "gist": "But many games will, like it or not, boil down to spotting a tactical finesse.",
    "kind": "principle",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",
@@ -14699,7 +14810,9 @@
    "gist": "Which is why he keeps hammering on constant puzzle solving and building pattern recognition.",
    "kind": "practical",
    "board": {
-    "kind": "none"
+    "kind": "general",
+    "fen": null,
+    "noBoard": true
    },
    "whose": "n/a",
    "evidenceKind": "words+replay",

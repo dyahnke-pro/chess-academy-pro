@@ -55,7 +55,7 @@ r(144,'59|gxh3 Qc8+ Ke7||Re6#',"Then the rook mates on e6; White is winning in s
 r(145,None,"He starts to say it is a mating pattern worth knowing, then drops the thought.",'n','sa:remark (he withdraws the sentence himself)')
 r(146,None,"48 seconds left on the clock.",'n','sa:off-board: clock',hl=('clock','time trouble',"Under a minute left."))
 r(147,'60||Qc8+|Re8 Qxg4',"He gives the check on c8 first and then takes on g4, removing that pesky pawn, which wins the game.",'s',facts='bPg4')
-r(148,'63',"White is now a full piece up.",'s',facts='wNh3',note="Counted by code on this board: White has queen, two rooks and a knight against queen and two rooks")
+r(148,'63',"White is now a full piece up.",'s',facts='wNh3',note="Counted by code on this board: queen, two rooks and a knight against queen and two rooks; Black has one pawn more (five against six)")
 r(149,'60||Qc8+',"He says the order of the moves does not really matter here.",'s',cont=147,flag="Engine d18 on this board: Rxh6 +4.9, Rxg4 +4.0, Qc8+ +2.6; in the review he himself calls Qc8+ an unnecessary finesse (#343)")
 r(150,'63',"After taking on g4 White threatens a devastating rook check on g8.",'s',facts='wRg6 wQg4 N:Rg8+',note="Gold tied the threat to the queen on c8; he says it as he plays Qc8+ Re8 Qxg4 in quick succession, and the check on g8 exists only once the queen stands on g4 behind the rook (checked: Rg8+ is legal and protected there). Screen at t=1125 is the board after …Re8, one ply earlier")
 r(151,'63',"That check on g8 would be devastating.",'s',cont=150)

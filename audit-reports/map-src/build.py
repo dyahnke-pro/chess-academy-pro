@@ -62,7 +62,7 @@ def build(rec):
     B=rec['B']; general=False
     st=rec['st']
     if B is None:
-        board={'kind':'general' if st=='m' else 'none'}
+        board={'kind':'general','fen':None,'noBoard':True}
         pre=post=None
     else:
         if B.startswith('G:'): general=True; B=B[2:]

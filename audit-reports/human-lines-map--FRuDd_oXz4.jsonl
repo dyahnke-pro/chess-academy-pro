@@ -1,0 +1,24 @@
+{"id": "-FRuDd_oXz4#1", "t": 36.8, "kind": "personal-history", "moment": "opening / start of game", "gist": "Haven't had this reply in a while.", "setAside": "remark (personal history, not a claim about the board)"}
+{"id": "-FRuDd_oXz4#4", "t": 57.5, "kind": "personal-history", "moment": "opening / start of game", "gist": "This setup has done well for us lately.", "setAside": "remark (his own results, not a claim about the board)"}
+{"id": "-FRuDd_oXz4#31", "t": 210.8, "kind": "opponent-praise", "moment": "opponent plays a good move", "gist": "Credit to the opponent, he is playing this well.", "setAside": "remark (praise of the opponent; no board reason)"}
+{"id": "-FRuDd_oXz4#59", "t": 406.5, "kind": "opponent-clock", "moment": "the opponent is in a long think", "gist": "A long think from the opponent usually means the position is uncomfortable.", "setAside": "off-board: clock (his evidence is the opponent's thinking time; the board half, play is on the kingside, is #35/#36)"}
+{"id": "-FRuDd_oXz4#87", "t": 695.2, "kind": "opponent-praise", "moment": "opponent plays a good move", "gist": "The opponent keeps finding good moves.", "setAside": "remark (praise of the opponent; no board reason)"}
+{"id": "-FRuDd_oXz4#101", "t": 826.0, "kind": "nerves", "moment": "under attack", "gist": "This is scary to play, but calculated move by move it holds.", "setAside": "judgement (his feeling about the position; no board reason)"}
+{"id": "-FRuDd_oXz4#102", "t": 826.0, "kind": "nerves", "moment": "under attack", "gist": "There may be something I'm missing, but I don't see it.", "setAside": "remark (doubt about his own calculation)"}
+{"id": "-FRuDd_oXz4#120", "t": 941.4, "kind": "analogy", "moment": "under attack", "gist": "The king stays with the ship.", "setAside": "remark (analogy; the board half, keep the king on g2, is #121)"}
+{"id": "-FRuDd_oXz4#132", "t": 1033.5, "kind": "clock", "moment": "time trouble", "gist": "Time pressure again in a ten-minute game.", "setAside": "off-board: clock"}
+{"id": "-FRuDd_oXz4#137", "t": 1050.7, "kind": "focus", "moment": "after surviving an attack", "gist": "Not over yet: keep playing accurately.", "setAside": "remark (reminder to himself, no board claim)"}
+{"id": "-FRuDd_oXz4#146", "t": 1099.3, "kind": "clock", "moment": "time trouble", "gist": "Under a minute left.", "setAside": "off-board: clock"}
+{"id": "-FRuDd_oXz4#153", "t": 1132.8, "kind": "relief", "moment": "after surviving an attack", "gist": "Queens are off: now we can breathe.", "setAside": "judgement (relief; no board reason beyond the trade in #152)"}
+{"id": "-FRuDd_oXz4#154", "t": 1132.8, "kind": "clock", "moment": "time trouble", "gist": "Still have to move fast.", "setAside": "off-board: clock"}
+{"id": "-FRuDd_oXz4#160", "t": 1156.7, "kind": "clock", "moment": "time trouble", "gist": "Just don't lose on time.", "setAside": "off-board: clock"}
+{"id": "-FRuDd_oXz4#166", "t": 1178.5, "kind": "nerves", "moment": "after surviving an attack", "gist": "That was nerve-wracking.", "setAside": "remark (feeling)"}
+{"id": "-FRuDd_oXz4#171", "t": 1226.6, "kind": "people", "moment": "opening / start of game", "gist": "This sideline catches even experienced players unprepared.", "setAside": "off-board: people (what opponents tend to know; no board reason)"}
+{"id": "-FRuDd_oXz4#258", "t": 1918.0, "kind": "admits-miss", "moment": "after a mistake or near-miss", "gist": "I missed that at first.", "setAside": "remark (about his own calculation)"}
+{"id": "-FRuDd_oXz4#310", "t": 2232.2, "kind": "humility", "moment": "after a deep engine line", "gist": "No way I'd have found that over the board.", "setAside": "remark (about himself)"}
+{"id": "-FRuDd_oXz4#317", "t": 2263.6, "kind": "training-anecdote", "moment": "after a deep engine line", "gist": "This is the kind of position a coach sets as an hour-long exercise.", "setAside": "remark (training anecdote)"}
+{"id": "-FRuDd_oXz4#320", "t": 2295.0, "kind": "mindset", "moment": "after a deep engine line", "gist": "Not every line is a lesson; some are just fun to look at.", "setAside": "remark (advice to the viewer, not a board claim)"}
+{"id": "-FRuDd_oXz4#360", "t": 2546.4, "kind": "opponent-praise", "moment": "end of game", "gist": "The opponent played the first phase very well.", "setAside": "remark (praise of the opponent)"}
+{"id": "-FRuDd_oXz4#369", "t": 2577.9, "kind": "study-advice", "moment": "end of game", "gist": "At this level a lot of games are decided by calculation.", "setAside": "remark (study advice, not a claim about a board)"}
+{"id": "-FRuDd_oXz4#371", "t": 2609.3, "kind": "study-advice", "moment": "end of game", "gist": "Good positions still have to be converted with tactics.", "setAside": "remark (study advice)"}
+{"id": "-FRuDd_oXz4#372", "t": 2609.3, "kind": "study-advice", "moment": "end of game", "gist": "Keep solving puzzles; pattern recognition is what spots these details.", "setAside": "remark (study advice)"}

@@ -29,7 +29,7 @@ for r in recs:
     if b.get('kind') in ('none',):
         if r['status']=='mapped': F(i,'mapped without a board')
         continue
-    if 'fen' not in b:
+    if not b.get('fen'):
         if r['status']=='mapped' and b.get('kind')!='general': F(i,'mapped without fen')
         continue
     fr=b['from']
