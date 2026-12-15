@@ -39,6 +39,9 @@ See the last commit message on `danya-build-r1` and the counts printed by `pytho
 - The machine clock and agent clocks drift; use `date -u`.
 - The his-idea gate matches a claim as a contiguous substring: add wording AFTER an existing claim.
 
+## The switch to the next model (David 2026-12-15 1:50 PM: "I want the same work continued. Ok to keep on branch for now")
+The work stays on the build branch (`danya-build-r1`) at the switch; the same work continues: finish the locked video, then the videos in `MIRROR-ORDER.md`, in order. Nothing goes to main until the gates below are met and David says.
+
 ## Gates before main (none met yet)
 1. The locked video mirrored and David has the sheet.
 2. `src/services/moveThoughtFacts.test.ts`: 46/46 on main, 11 fail on the build. Cause: the lesson is handed everything (bar 0). Fix: talking rules rebuilt from the keys. Plus 8 old failures (pictureLedger 4, verdictTurnGrade 2, groundedAnswer 1, planIdeas.sequence 1). No test edited to pass.
