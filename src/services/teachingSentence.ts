@@ -3651,6 +3651,11 @@ export function renderWhyNot(d: WhyNotData): string {
       ], d.stem);
       break;
     case 'pawn-loose':
+      if (r.piece) {
+        const pawns = r.piece.through.length === 1 ? `the pawn on ${r.piece.through[0]}` : `the pawns on ${andList([...r.piece.through])}`;
+        first = `${d.name} takes the pawn guard away from ${own} ${r.piece.piece} on ${r.square}, and ${opp} ${r.piece.by.piece} on ${r.piece.by.square} is lined up on it with only ${pawns} between${r.piece.loose ? `: once that line opens the ${r.piece.piece} hangs, so it needs a guard first` : ''}`;
+        break;
+      }
       first = `${d.name} leaves ${own} pawn on ${r.square} with no pawn to guard it${r.open ? `, on a file open to ${opp} rooks` : r.hitBy ? `, and after ${r.hitBy} it is under fire` : ''}`;
       break;
     case 'hangs':
@@ -3767,9 +3772,27 @@ export function renderBishopLeft(d: { kind: 'unopposed' | 'bad'; loserIsStudent:
 }
 
 /** A pawn move leaves an own pawn with no pawn to guard it. */
-export function renderGuardLost(d: { mine: boolean; pawn: string; left: string; piece?: string; queenTo?: string | null }, subject: string): string {
+export function renderGuardLost(d: { mine: boolean; pawn: string; left: string; piece?: string; queenTo?: string | null; king?: string; xray?: { from: string; piece: string; through: readonly string[]; loose: boolean } }, subject: string): string {
+  if (d.piece && d.piece !== 'p' && d.xray) {
+    const pawns = d.xray.through.length === 1 ? `the pawn on ${d.xray.through[0]}` : `the pawns on ${andList([...d.xray.through])}`;
+    return `${subject} takes the pawn guard away from ${sqOwner(d.mine)} ${PIECE_NAMES[d.piece] ?? 'piece'} on ${d.left}, and ${d.mine ? 'their' : 'your'} ${PIECE_NAMES[d.xray.piece] ?? 'piece'} on ${d.xray.from} is lined up on it with only ${pawns} between. ${d.xray.loose ? `If that line opens, the ${PIECE_NAMES[d.piece] ?? 'piece'} hangs, so it needs a guard first.` : `If that line opens, only pieces hold the ${PIECE_NAMES[d.piece] ?? 'piece'}.`}`;
+  }
   if (d.piece && d.piece !== 'p') return `${subject} takes the pawn guard away from ${sqOwner(d.mine)} ${PIECE_NAMES[d.piece] ?? 'piece'} on ${d.left}, ${d.queenTo ? `and ${d.mine ? 'their' : 'your'} queen can hit it from ${d.queenTo}` : `where ${d.mine ? 'they' : 'you'} already hit it`}.`;
-  return `${subject} leaves ${sqOwner(d.mine)} pawn on ${d.left} with no pawn to guard it, a lasting weakness.`;
+  const king = d.king ? ` ${d.mine ? 'Your' : 'Their'} king on ${d.king} stands beside it and covers it for now, which is what lets the push be played.` : '';
+  return `${subject} leaves ${sqOwner(d.mine)} pawn on ${d.left} with no pawn to guard it, a lasting weakness.${king}`;
+}
+
+/** A king move's guard duty: the pieces it now guards, the pieces it leaves without a guard. */
+export function renderKingGuard(d: { mine: boolean; to: string; gains: ReadonlyArray<{ square: string; piece: string }>; loses: ReadonlyArray<{ square: string; piece: string; cut?: { square: string; piece: string } }> }, subject: string): string {
+  const own = sqOwner(d.mine);
+  const list = (xs: ReadonlyArray<{ square: string; piece: string }>): string => andList(xs.map((x, i) => `${i === 0 ? `${own} ` : ''}${PIECE_NAMES[x.piece] ?? 'piece'} on ${x.square}`));
+  const out: string[] = [];
+  if (d.gains.length) out.push(`${subject} also guards ${list(d.gains)}: from ${d.to} the king covers ${d.gains.length === 1 ? 'it' : 'them'}, and nothing did before.`);
+  if (d.loses.length) {
+    const cuts = d.loses.filter((x) => x.cut).map((x) => ` On ${d.to} the king also stands between ${own} ${PIECE_NAMES[x.cut!.piece] ?? 'piece'} on ${x.cut!.square} and ${x.square}.`).join('');
+    out.push(`${d.gains.length ? 'It' : subject} takes the king away from ${list(d.loses)}, which the king guarded: ${d.loses.length === 1 ? 'it has' : 'they have'} no guard now.${cuts}`);
+  }
+  return out.join(' ');
 }
 
 /** An advanced pawn that takes two development squares from their minors. */
@@ -4019,7 +4042,8 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       if (c.given) {
         const own = c.side === student ? 'your' : 'their';
         const get = c.side === student ? 'you get' : 'they get';
-        return c.doubled ? `${lead}, ${own} pawns are doubled, but ${get} the bishop pair.` : `${lead}, ${get} the bishop pair: ${c.capture} gives a bishop for a knight.`;
+        const ahead = c.backs ? ` The pawn that took back can go on to ${c.side === 'b' ? '…' : ''}${c.backs.push}, where it backs ${own} pawn on ${c.backs.pawn}.` : '';
+        return (c.doubled ? `${lead}, ${own} pawns are doubled, but ${get} the bishop pair.` : `${lead}, ${get} the bishop pair: ${c.capture} gives a bishop for a knight.`) + ahead;
       }
       return `${lead}, ${c.side === student ? 'you keep' : 'they keep'} the bishop pair: ${c.capture} takes the bishop with a knight.`;
     }
@@ -4098,7 +4122,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'safe-grab': return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.`;
     case 'level-ending': return `${lead}, the queens are off and the engine has the ending about level.`;
     case 'reply-pins': return `If ${t.name}, ${c.reply} pins ${tryUnit(c.pinned, student)} to ${tryUnit(c.behind, student).replace(/ on [a-h][1-8]$/, '')}.`;
-    case 'reply-hits': return `If ${t.name}, ${c.reply} hits ${tryUnit(c.target, student)}.`;
+    case 'reply-hits': return c.takesBack ? `If ${t.name}, ${c.reply} takes back and hits ${tryUnit(c.target, student)} as it does.` : `If ${t.name}, ${c.reply} hits ${tryUnit(c.target, student)}.`;
     case 'kicked': return `${t.name} hits ${tryUnit(c.target, student)}, but ${c.reply} steps it to ${c.to}.`;
     case 'threats': return `${c.moves[0].startsWith('…') === (student === 'b') ? 'Your' : 'Their'} threats here are ${andList(c.moves)}: each wins material against a move that does not meet it.`;
     case 'bad-bishop': return `${lead}, ${tryUnit(c.bishop, student)} is a bad bishop: ${c.bishop.color === student ? 'your' : 'their'} own pawns on ${andList(c.pawns)} stand on its colour and block it.`;
@@ -4750,6 +4774,15 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         `Look at every answer to a check: after ${san}, ${badWords}, while ${andList(m.hold)} ${m.hold.length === 1 ? 'keeps' : 'keep'} the game in hand. Blocking first can set off a cascade of problems.`,
       ], stemKeyOf(key));
     }
+    case 'there-and-back': {
+      const piece = PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+      const mover = m.moverMine ? 'Your' : 'Their';
+      const free = `${m.moverMine ? 'they' : 'you'} got ${m.free}`;
+      return rotateStem([
+        `${mover} ${piece} went from ${m.home} to ${m.away} and is back on ${m.home}: two moves that changed nothing for it, so ${free} in for free. That is a whole tempo gained.`,
+        `${mover} ${piece} is back on ${m.home} after its trip to ${m.away}. Those two moves cancel out, so ${free} in without spending a move: a tempo gained.`,
+      ], stemKeyOf(key));
+    }
     case 'blocks-own-piece': {
       const own = m.mine ? 'your' : 'their';
       return rotateStem([
@@ -4769,9 +4802,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
           ` Don't run with the ${piece}: that gives up ${cost}, so answer the attack by attacking.`,
         ], stemKeyOf(`${key}|run`))
         : '';
+      // The habit: a piece that is hit does not have to go back.
+      const fwd = m.forward ? ` Never take it for granted that a ${piece} that is hit has to go back: ${m.forward} moves it forward and holds as well.` : '';
       return rotateStem([
-        `${san} hits ${who} ${habitUnitWords(m.target)}, so the next move needs care: ${andList(m.hold)} ${m.hold.length === 1 ? 'holds' : 'hold'}, while ${m.bad} gives up ${habitCpWords(m.gapCp)}.${run}`,
-        `After ${san} the next move needs care, since ${who} ${habitUnitWords(m.target)} is under attack: ${m.bad} would cost ${habitCpWords(m.gapCp)}, ${andList(m.hold)} ${m.hold.length === 1 ? 'does' : 'do'} not.${run}`,
+        `${san} hits ${who} ${habitUnitWords(m.target)}, so the next move needs care: ${andList(m.hold)} ${m.hold.length === 1 ? 'holds' : 'hold'}, while ${m.bad} gives up ${habitCpWords(m.gapCp)}.${run}${fwd}`,
+        `After ${san} the next move needs care, since ${who} ${habitUnitWords(m.target)} is under attack: ${m.bad} would cost ${habitCpWords(m.gapCp)}, ${andList(m.hold)} ${m.hold.length === 1 ? 'does' : 'do'} not.${run}${fwd}`,
       ], stemKeyOf(key));
     }
     case 'castle-pick': {
@@ -5781,9 +5816,10 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       if (l.kick) {
         const pw = PIECE_WORD[l.pinner.piece];
         const kick = `${l.pinnerSide === 'w' ? '…' : ''}${l.kick.san}`;
+        const again = l.kick.again ? ` If it drops back to ${l.kick.again.retreat} to keep the pin, ${l.pinnerSide === 'w' ? '…' : ''}${l.kick.again.san} hits it again.` : '';
         return rotateStem([
-          `${pinner[0].toUpperCase()}${pinner.slice(1)} ${verb} ${pinned} to ${behind}, but ${kick} chases it: the pawn hits the ${pw}, which must trade itself off or go back, so the pin is no worry.${duty}`,
-          `A pin can often be chased away: ${pinner} ${verb} ${pinned} to ${behind}, yet ${kick} hits the ${pw} with a pawn, and it must trade itself off or go back.${duty}`,
+          `${pinner[0].toUpperCase()}${pinner.slice(1)} ${verb} ${pinned} to ${behind}, but ${kick} chases it: the pawn hits the ${pw}, which must trade itself off or go back, so the pin is no worry.${again}${duty}`,
+          `A pin can often be chased away: ${pinner} ${verb} ${pinned} to ${behind}, yet ${kick} hits the ${pw} with a pawn, and it must trade itself off or go back.${again}${duty}`,
         ], k);
       }
       return rotateStem([
@@ -6732,6 +6768,10 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
       const via = orList([...l.via]);
       const hits = andList(l.hits.map((p) => `${poss(foe)} ${piece(p)}`));
       const cover = l.covered.length ? ` For now ${andList(l.covered.map((p) => `the ${piece(p)}`))} ${l.covered.length === 1 ? 'covers' : 'cover'} ${l.to}, so it is not there yet.` : '';
+      if (l.weakPawn) {
+        const one = l.hits.length === 1;
+        return `${Poss(l.owner)} knight on ${l.knight} has a road to ${l.to} through ${via}: no pawn can hit it there, and from ${l.to} it presses on ${poss(foe)} ${one ? 'pawn' : 'pawns'} on ${andList(l.hits.map((p) => p.square))}, which no pawn guards.${cover}`;
+      }
       return rotateStem([
         `${l.to} is a strong square for ${poss(l.owner)} knight on ${l.knight}, though not immediately: via ${via} it gets there in two moves, and from ${l.to} it hits ${hits}, by the king on ${l.king}.${cover}`,
         `${Poss(l.owner)} knight on ${l.knight} has a road to ${l.to} through ${via}: no pawn can hit it there, and it would hit ${hits}, near the king on ${l.king}.${cover}`,
@@ -6793,7 +6833,7 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
  *  moves before the checks (`path`, already dotted, the first one the try
  *  when `isTry`), who checks, from where, and whether the checks-only search
  *  proved it (`forced`) or the engine's line shows the checks coming back. */
-export function renderLinePerpetual(t: { mine: boolean; isTry: boolean; path: readonly string[]; piece: string | null; squares: readonly string[]; king: string; forced: boolean; boardKey: string }): string {
+export function renderLinePerpetual(t: { mine: boolean; isTry: boolean; path: readonly string[]; piece: string | null; squares: readonly string[]; king: string; forced: boolean; boardKey: string; escapes?: ReadonlyArray<{ san: string; black: boolean; why: 'mate' | 'block-hit'; mate?: string; square?: string; hits?: number }> }): string {
   const own = t.mine ? 'your' : 'their';
   const other = t.mine ? 'their' : 'your';
   const who = t.piece ? `${own} ${t.piece}` : `${own} pieces`;
@@ -6808,7 +6848,14 @@ export function renderLinePerpetual(t: { mine: boolean; isTry: boolean; path: re
       `${who} keeps checking from ${from}, and the engine's line ends in a draw by repeated checks.`,
       `${who} goes back and forth checking from ${from}, and the engine scores the line as a draw: a perpetual check.`,
     ], stemKeyOf(t.boardKey));
-  return `${lead}, ${tail}`;
+  // Why the king cannot get out of the checks: each way out that fails at once.
+  const dot = (san: string, black: boolean): string => `${black ? '…' : ''}${san}`;
+  const mates = (t.escapes ?? []).filter((e) => e.why === 'mate');
+  const blocks = (t.escapes ?? []).filter((e) => e.why === 'block-hit');
+  const out: string[] = [];
+  if (mates.length) out.push(`The king cannot run: ${andList(mates.map((e) => `${dot(e.san, e.black)} is met by ${dot(e.mate ?? '', !e.black)}`))}.`);
+  if (blocks.length) out.push(`Blocking fails too: ${andList(blocks.map((e) => `${dot(e.san, e.black)} puts a piece on ${e.square}, which is attacked ${e.hits === 2 ? 'twice' : `${e.hits} times`}`))}.`);
+  return `${lead}, ${tail}${out.length ? ` ${out.join(' ')}` : ''}`;
 }
 
 /** A KNIGHT FORK ALREADY STANDING (`latentFork.standingKnightFork`): the

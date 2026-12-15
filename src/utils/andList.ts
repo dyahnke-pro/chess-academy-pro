@@ -178,7 +178,23 @@ export function lineShapePlies(sans: readonly string[], fen: string | null, winn
   if (n <= 0) return [];
   if (n <= LINE_SAID_IN_FULL) return Array.from({ length: n }, (_, i) => i);
   const won = winningMove(sans, fen, winner);
-  return won === null ? [0, n - 1] : [0, won, n - 1];
+  const said = [...new Set(won === null ? [0, n - 1] : [0, won, n - 1])].sort((a, b) => a - b);
+  // A TAKE-BACK LEFT OUT BETWEEN TWO SAID MOVES IS SAID TOO (-FRuDd_oXz4
+  // 20…f5: "you play exf5 and Bxf5 a move later, and they answer Bxf5" skipped
+  // their …Rxf5, so it read as bishops taking twice on one square). The one
+  // move left out is a capture on the very square the said move before it
+  // went to: without it the captures that follow there make no sense. A reply
+  // elsewhere on the board is still left out.
+  const dest = (san: string): string | null => /([a-h][1-8])(?:=[QRBN])?[+#]?$/.exec(san)?.[1] ?? null;
+  const out: number[] = [];
+  said.forEach((i, k) => {
+    if (k > 0 && i - said[k - 1] === 2) {
+      const mid = sans[i - 1];
+      if (mid.includes('x') && dest(mid) !== null && dest(mid) === dest(sans[i - 2])) out.push(i - 1);
+    }
+    out.push(i);
+  });
+  return out;
 }
 
 /**
@@ -199,6 +215,7 @@ export function lineShape(sans: readonly string[], first: LineSeat, fen: string 
   // said "e7? Then the moves that follow — …", a line no student can picture).
   // Full moves, not plies.
   const said = lineShapePlies(sans, fen, winner);
+  if (said.length === sans.length) return seatedLine(sans, first);
   const seatOf = (i: number): LineSeat => (i % 2 === 0 ? first : OTHER_SEAT[first]);
   const gap = (from: number, to: number): string => {
     const later = Math.ceil((to - from) / 2);

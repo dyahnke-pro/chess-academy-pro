@@ -59,7 +59,7 @@ export type SituationLesson =
   | { id: 'loose-pieces'; loose: Array<PieceAt & { color: Color }>; weakKing: { owner: Color; king: Square } | null }
   /** A pin (on the board, or one move away) that the pinned side can break for a tempo. */
   /** `duty`: the pinned piece's own units it guards that the pinner's side attacks — the pressure the pin adds there. */
-  | { id: 'pin-breakable'; pinnerSide: Color; pinner: PieceAt; pinned: PieceAt; behind: PieceAt; how: 'castle' | 'step-off' | 'block'; threat: boolean; via: Square | null; duty?: Square[]; atFen?: string; /** a pawn push of the pinned side that hits the pinner and cannot be taken for nothing: the pinner must trade itself or go back */ kick?: { san: string; to: Square } }
+  | { id: 'pin-breakable'; pinnerSide: Color; pinner: PieceAt; pinned: PieceAt; behind: PieceAt; how: 'castle' | 'step-off' | 'block'; threat: boolean; via: Square | null; duty?: Square[]; atFen?: string; /** a pawn push of the pinned side that hits the pinner and cannot be taken for nothing: the pinner must trade itself or go back */ kick?: { san: string; to: Square; /** the pinner steps back along the line and a second pawn push hits it there too */ again?: { retreat: Square; san: string } } }
   /** The king, with castling rights, in check on a line or walking: a king move gives castling up. */
   | { id: 'king-walk'; owner: Color; king: Square; to: Square | null; line: 'file' | 'rank' | 'diagonal' | null; lineName: string | null; blocks: Square[]; checker: PieceAt | null }
   /** The bishop pair against fewer bishops, with the centre files open. */
@@ -563,7 +563,23 @@ function pinLesson(c: Chess): SituationLesson | null {
     // ties it, so those units lose a guard that cannot move without the
     // piece behind (26ZX #4: …Bg4 pins Nf3, which guards d4 against …Nc6).
     const duty = pieces(on, b.color).filter((u) => u.piece !== 'k' && u.square !== sq[2] && on.attackers(u.square, b.color).includes(sq[1]) && on.attackers(u.square, side).length > 0).map((u) => u.square);
-    const kick = pinKick(on.fen(), other(side), sq[0]);
+    const kick0 = pinKick(on.fen(), other(side), sq[0]);
+    // …AND AGAIN (mirror -FRuDd_oXz4 #21): the pinner drops back along the
+    // line to keep the pin, and a second pawn push hits it on that square too.
+    let kick: typeof kick0 & { again?: { retreat: Square; san: string } } | null = kick0;
+    if (kick0) {
+      try {
+        const asOwner = sideToMoveAs(on.fen(), other(side));
+        const k1 = new Chess(asOwner as string); k1.move(kick0.san);
+        for (const r of k1.moves({ square: sq[0], verbose: true })) {
+          if (r.captured) continue;
+          const k2 = new Chess(k1.fen()); k2.move(r.san);
+          if (!PINS(k2.fen()).some((p) => p.sq[0] === r.to && p.sq[1] === sq[1])) continue;
+          const second = pinKick(k2.fen(), other(side), r.to as Square);
+          if (second) { kick = { ...kick0, again: { retreat: r.to as Square, san: second.san } }; break; }
+        }
+      } catch { kick = kick0; }
+    }
     return { id: 'pin-breakable', pinnerSide: side, pinner: { square: sq[0], piece: a.type }, pinned: { square: sq[1], piece: b.type }, behind: { square: sq[2], piece: k.type }, how: br.how, threat, via: br.via, ...(duty.length ? { duty } : {}), ...(threat ? { atFen: on.fen() } : {}), ...(kick ? { kick } : {}) };
   };
   for (const p of PINS(fen)) { const l = make(p.side, p.sq, false, c); if (l) return l; }

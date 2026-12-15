@@ -30,6 +30,8 @@ export interface NamedStructure {
   held?: Partial<Record<Color, { square: string; guards: string[] }>>;
   /** with its plan's break held: the side's break on the other wing, when the pawns give it one — the push and the fixed pawn it hits */
   instead?: Partial<Record<Color, { square: string; hits: string }>>;
+  /** one side's planned break is held and the other's can still be played (a pawn of its own stands behind the square, and the break is not held): that other side */
+  freer?: Color;
 }
 
 type Pawns = Record<Color, Set<string>>;
@@ -174,7 +176,16 @@ function structuresOn(fen: string): NamedStructure[] {
       const h = sq ? heldBreak(p, side, sq) : null;
       if (h) { held[side] = h; const o = otherWingBreak(p, side, h.square); if (o) instead[side] = o; }
     }
-    out.push({ name: r.name, title: r.title, owner: m.owner, squares: m.squares, plan: r.plan, ...(Object.keys(held).length ? { held } : {}), ...(Object.keys(instead).length ? { instead } : {}) });
+    // WHOSE PLAN IS EASIER (mirror -FRuDd_oXz4 #361, #362): one break held, the other free to come.
+    let freer: Color | undefined;
+    for (const side of ['w', 'b'] as const) {
+      const o: Color = side === 'w' ? 'b' : 'w';
+      const sq = r.lever?.[side];
+      if (!sq || !held[o] || held[side] || p[side].has(sq)) continue;
+      const lim = Number(sq[1]);
+      if ([...p[side]].some((x) => x[0] === sq[0] && (side === 'w' ? Number(x[1]) < lim : Number(x[1]) > lim))) freer = side;
+    }
+    out.push({ name: r.name, title: r.title, owner: m.owner, squares: m.squares, plan: r.plan, ...(freer ? { freer } : {}), ...(Object.keys(held).length ? { held } : {}), ...(Object.keys(instead).length ? { instead } : {}) });
   }
   return out;
 }
@@ -209,5 +220,8 @@ export function namedStructureLine(s: NamedStructure, student: Color, standing =
     const guards = `${mine ? 'their' : 'your'} ${h.guards.length === 1 ? 'pawn' : 'pawns'} on ${and(h.guards)} ${h.guards.length === 1 ? 'covers' : 'cover'} it`;
     return `${mine ? 'Your plan would be' : 'Theirs would be'} to ${s.plan[side]}, but ${dot}${h.square} is held for now: ${guards} and no pawn of ${mine ? 'yours' : 'theirs'} can back the push${o ? `. So ${mine ? 'your' : 'their'} break is on the other wing: ${dot}${o.square}, against ${mine ? 'their' : 'your'} pawn on ${o.hits}` : ''}`;
   };
-  return `${standing ? 'This is' : 'That makes it'} ${s.title}. ${part(student)}. ${part(them)}`;
+  const heldSide: Color | null = s.freer ? (s.freer === 'w' ? 'b' : 'w') : null;
+  const heldName = heldSide && s.held?.[heldSide] ? `${heldSide === 'b' ? '…' : ''}${s.held[heldSide]!.square}` : '';
+  const easier = s.freer ? `. ${s.freer === student ? `Your break can still be played and their ${heldName} cannot, so yours` : `Their break can still be played and your ${heldName} cannot, so theirs`} is the easier plan for now: what counts is whose plan can be carried out, not who has more space` : '';
+  return `${standing ? 'This is' : 'That makes it'} ${s.title}. ${part(student)}. ${part(them)}${easier}`;
 }

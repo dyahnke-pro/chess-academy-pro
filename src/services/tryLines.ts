@@ -43,7 +43,7 @@ export type TryClaim =
   /** `given`: a bishop took a knight and a pawn took back — the recapturing
    *  side gets the pair; `doubled`: that recapture doubles its pawns
    *  (`tradeQuality.recaptureDamage`, the one damage read). */
-  | { kind: 'bishop-pair'; side: Color; capture: string; given?: boolean; doubled?: boolean }
+  | { kind: 'bishop-pair'; side: Color; capture: string; given?: boolean; doubled?: boolean; /** the pawn that took back can step on to guard an advanced pawn of its own: the push (bare SAN) and that pawn */ backs?: { push: string; pawn: string } }
   /** At the line's end a piece of `unit.color` has no safe square to go. */
   | { kind: 'stuck'; unit: TryUnit; safe: number }
   /** A move of the line hits two units at once; `guard`: the next move of the
@@ -69,7 +69,7 @@ export type TryClaim =
    *  mover's hits once the try clears its line. */
   | { kind: 'hits'; targets: TryUnit[]; discovered: { by: TryUnit; target: TryUnit } | null; pins: TryUnit[]; frees: TryUnit | null }
   /** The reply hits the piece the try moved (a quiet move of theirs). */
-  | { kind: 'reply-hits'; reply: string; target: TryUnit }
+  | { kind: 'reply-hits'; reply: string; target: TryUnit; /** the reply is a pawn taking back on the try's square, and it hits another piece of the mover's as it does */ takesBack?: boolean }
   /** The try clears a line for the mover's queen toward their king. */
   | { kind: 'frees-queen'; queen: Square; to: Square }
   /** A rook to an open (or half-open) file. */
@@ -324,7 +324,13 @@ function winsRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number } | 
       if (after.turn() !== gainer) {
         const fen = after.fen();
         const regain = after.moves({ verbose: true }).filter((m) => m.captured).reduce((best, m) => Math.max(best, legalSeeGainFor(fen, m.to as Square, after.turn())), 0);
-        if (!back && regain >= endFor) continue;
+        // …counted against what the gainer HOLDS right after that capture,
+        // not against the line's end: the end already has the other side's
+        // later captures in the line taken off (mirror -FRuDd_oXz4 #80:
+        // …Nxh4 gxh4 …Qxh4+ — the knight is won for two pawns, and …Qxh4+,
+        // a move of the line itself, was read as taking it "straight back").
+        const held = diffAt(at) * sign;
+        if (!back && regain >= Math.max(endFor, held)) continue;
         if (back && regain > endFor && regain >= 2) continue;
       }
     }
@@ -402,7 +408,18 @@ function bishopPairRead(w: LineWalk): { claim: TryClaim; at: number } | null {
       const side = r.color;
       if (bishops(end, side) === 2 && bishops(end, m.color) < 2) {
         const doubled = recaptureDamage(new Chess(after.fen()), m.to) === 'doubled';
-        return { claim: { kind: 'bishop-pair', side, capture: dotted(m.san, m.color), given: true, doubled }, at: i + 1 };
+        // THE PAWN THAT TOOK BACK HAS A JOB AHEAD (mirror -FRuDd_oXz4 #15):
+        // one step on, it guards a pawn of its own in the other half that
+        // it does not guard now.
+        let backs: { push: string; pawn: string } | undefined;
+        const step = `${r.to[0]}${Number(r.to[1]) + (side === 'w' ? 1 : -1)}` as Square;
+        if (/^[a-h][1-8]$/.test(step) && !end.get(step)) {
+          const row = Number(step[1]) + (side === 'w' ? 1 : -1);
+          const pawn = [step.charCodeAt(0) - 1, step.charCodeAt(0) + 1].filter((f) => f >= 97 && f <= 104).map((f) => `${String.fromCharCode(f)}${row}` as Square)
+            .find((x) => { const u = end.get(x); return !!u && u.type === 'p' && u.color === side && (side === 'w' ? row >= 5 : row <= 4); });
+          if (pawn) backs = { push: step, pawn };
+        }
+        return { claim: { kind: 'bishop-pair', side, capture: dotted(m.san, m.color), given: true, doubled, ...(backs ? { backs } : {}) }, at: i + 1 };
       }
     }
   }
@@ -716,6 +733,12 @@ function replyPinsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 /** The reply, a quiet move, hits the piece the try moved. */
 function replyHitsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const t = w.moves[0]; const r = w.moves[1];
+  // THE RECAPTURE THAT HITS A PIECE (mirror -FRuDd_oXz4 #256): a pawn takes
+  // back on the try's square and, from there, hits a piece of the mover's.
+  if (r && r.captured && r.piece === 'p' && t.captured && r.to === t.to) {
+    const piece = hitsFrom(w.boards[2], r.to).find((u) => u.color === t.color && u.piece !== 'p' && u.piece !== 'k');
+    return piece ? { claim: { kind: 'reply-hits', reply: dotted(r.san, r.color), target: piece, takesBack: true }, at: 1 } : null;
+  }
   if (!r || r.captured || t.piece === 'p' || t.piece === 'k' || r.piece === 'k') return null;
   const hit = hitsFrom(w.boards[2], r.to).find((u) => u.square === t.to);
   if (!hit || w.boards[1].attackers(t.to, r.color).includes(r.from)) return null;

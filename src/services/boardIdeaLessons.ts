@@ -60,7 +60,7 @@ export type BoardIdeaLesson =
   | { id: 'allows-mate'; event: 'two'; owner: Color; check: string; checkFrom: Square; reply: string; mate: string; mateOn: Square }
   /** A knight still on its own back two ranks with a two-move road to a square in the other half by the other
    *  king that no enemy pawn hits: the road, what it hits there, and what covers the square for now (QJ3Y #15/#16). */
-  | { id: 'knight-road'; event: 'road'; owner: Color; knight: Square; via: Square[]; to: Square; hits: IdeaPiece[]; covered: IdeaPiece[]; king: Square }
+  | { id: 'knight-road'; event: 'road'; owner: Color; knight: Square; via: Square[]; to: Square; hits: IdeaPiece[]; covered: IdeaPiece[]; king: Square; /** the road ends on a pawn no pawn guards, not by the king (`hits` are those pawns only) */ weakPawn?: boolean }
   /** Read from the moves before (b19 r3): a capture made earlier took the guard of a square, so the other
    *  capture could follow (QJ3Y #65/#66). */
   | { id: 'past-guard'; event: 'past'; owner: Color; first: string; then: string; guard: IdeaPiece; square: Square; answer: string }
@@ -553,7 +553,7 @@ function allowsMateLesson(c: Chess): BoardIdeaLesson | null {
 
 // ── knight-road ──
 
-function knightRoadFor(c: Chess, owner: Color): BoardIdeaLesson | null {
+function knightRoadFor(c: Chess, owner: Color, weakPawn = false): BoardIdeaLesson | null {
   const foe = other(owner);
   const king = kingAt(c, foe);
   if (!king) return null;
@@ -566,20 +566,24 @@ function knightRoadFor(c: Chess, owner: Color): BoardIdeaLesson | null {
       const at1 = c.get(i);
       if ((at1 && at1.color === owner) || pawnHit(i)) continue;
       for (const t of knightFrom(i)) {
-        if (t === n.square || one.has(t) || relRank(owner, t) < 4 || dist(t, king) > 3) continue;
+        if (t === n.square || one.has(t) || relRank(owner, t) < (weakPawn ? 3 : 4) || (!weakPawn && dist(t, king) > 3)) continue;
         const at2 = c.get(t);
         if ((at2 && at2.color === owner) || pawnHit(t)) continue;
         roads.set(t, [...(roads.get(t) ?? []), i]);
       }
     }
     for (const [t, via] of roads) {
-      const hits = knightFrom(t).flatMap((h) => { const p = c.get(h); return p && p.color === foe && p.type !== 'k' ? [{ square: h, piece: p.type }] : []; });
+      const allHits = knightFrom(t).flatMap((h) => { const p = c.get(h); return p && p.color === foe && p.type !== 'k' ? [{ square: h, piece: p.type }] : []; });
+      // THE ROAD TO A WEAK PAWN (mirror -FRuDd_oXz4 #250): read for the side
+      // not to move, it counts only the pawns no pawn of theirs guards.
+      const hits = weakPawn ? allHits.filter((h) => h.piece === 'p' && !c.attackers(h.square, foe).some((g) => c.get(g)?.type === 'p')) : allHits;
+      if (weakPawn && hits.length === 0) continue;
       const covered = c.attackers(t, foe).flatMap((q) => { const p = at(c, q); return p && p.piece !== 'p' ? [p] : []; });
       const score = hits.length * 2 + (dist(t, king) <= 1 ? 1 : 0);
       // It must reach the king: at least one unit it hits stands beside their king.
-      if (!hits.some((h) => dist(h.square, king) === 1) || score <= bestScore) continue;
+      if ((!weakPawn && !hits.some((h) => dist(h.square, king) === 1)) || score <= bestScore) continue;
       bestScore = score;
-      best = { id: 'knight-road', event: 'road', owner, knight: n.square, via, to: t, hits, covered, king };
+      best = { id: 'knight-road', event: 'road', owner, knight: n.square, via, to: t, hits, covered, king, ...(weakPawn ? { weakPawn: true } : {}) };
     }
   }
   return best;
@@ -836,6 +840,11 @@ function knightRoadLesson(c: Chess): BoardIdeaLesson | null {
   if (fullMove(c.fen()) < 6) return null;
   return knightRoadFor(c, c.turn());
 }
+/** The side that just moved: its home-rank knight's road to a pawn no pawn guards. */
+function knightRoadToWeakPawnLesson(c: Chess): BoardIdeaLesson | null {
+  if (fullMove(c.fen()) < 6) return null;
+  return knightRoadFor(c, other(c.turn()), true);
+}
 
 // ── lessons read from the moves before (history) ──
 
@@ -935,6 +944,7 @@ export function boardIdeaLessons(fenBefore: string, san: string, c: Chess, histo
   add(guard(() => passiveSideLesson(c)));
   add(guard(() => allowsMateLesson(c)));
   add(guard(() => knightRoadLesson(c)));
+  add(guard(() => knightRoadToWeakPawnLesson(c)));
   add(guard(() => knightOutpostLesson(fenBefore)));
   add(guard(() => castledTrickLesson(c)));
   add(guard(() => homePieceBlocksLesson(new Chess(fenBefore))));

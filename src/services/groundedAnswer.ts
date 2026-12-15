@@ -7637,6 +7637,26 @@ export function detectNewThreat(
     // noise (the repetition class).
     const prior = findBest(fenBefore);
     if (prior && prior.san === threat.san) return null;
+    // …AND A CAPTURE THAT ALREADY STOOD (mirror -FRuDd_oXz4, 29…Kf8: "which
+    // threatens gxh3" — the pawn on g4 hit the knight on h3 before the king
+    // stepped out of check, where the scan above cannot look). The same
+    // capturer already attacked the same unit, the move brought no new
+    // attacker and took no defender away: the move did not make the threat.
+    if (threat.kind === 'capture') {
+      try {
+        const before = new Chess(fenBefore);
+        const a = after.get(threat.from as Square); const b = before.get(threat.from as Square);
+        const va = after.get(threat.landing as Square); const vb = before.get(threat.landing as Square);
+        const same = !!a && !!b && a.type === b.type && a.color === b.color && !!va && !!vb && va.type === vb.type && va.color === vb.color;
+        if (same && before.attackers(threat.landing as Square, moverWB).includes(threat.from as Square)) {
+          const wasAtk = new Set(before.attackers(threat.landing as Square, moverWB));
+          const newAttacker = after.attackers(threat.landing as Square, moverWB).some((x) => !wasAtk.has(x));
+          const nowDef = new Set(after.attackers(threat.landing as Square, enemyWB));
+          const lostDefender = before.attackers(threat.landing as Square, enemyWB).some((x) => !nowDef.has(x));
+          if (!newAttacker && !lostDefender) return null;
+        }
+      } catch { /* the scan's own verdict stands */ }
+    }
     return threat;
   } catch {
     return null;

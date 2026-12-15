@@ -98,7 +98,7 @@ import { lineCut, guardCut } from './lineCut';
 import { harmlessPin, harmlessPinLine } from './harmlessPin';
 import { queenNet, queenNetLine, queenCornered, pieceCornered } from './queenNet';
 import { bothSaved, bothSavedLine, type ReplyLine } from './bothSaved';
-import { perpetualCheck, perpetualStartedBy, perpetualLine, perpetualInLine, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
+import { perpetualCheck, perpetualStartedBy, perpetualLine, perpetualInLine, perpetualEscapes, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
 import { minorMatchup } from './minorMatchup';
 import { kingSiege, siegeSpeaks, siegeLine, siegeSquares, thinAttack, backRankWeakness, backRankLine, backRankSquares, loadedDiscovery, discoverySpeaks, discoveryLine, discoverySquares, kingSacrifice, kingSacrificeLine, kingSacrificeSquares, siegeBalance } from './kingSiege';
 import { stalemateTrick, stalemateTraps, stalemateTrapLine, stalemateTrickLine } from './stalemateWatch';
@@ -389,7 +389,7 @@ import { habitMoments, habitRoundFourSquares } from './habitMoments';
  *  said behind the sideline line on c3, one move before). */
 const BOOK_HABITS: ReadonlySet<string> = new Set(['book-standing', 'book-compare', 'club-practice']);
 import { renderHabitMoment } from './teachingSentence';
-import { renderEngineJudgement, renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderSquareSatOn, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderQuietWing, renderOpeningRoads, renderFileTarget, renderStandingColour } from './teachingSentence';
+import { renderEngineJudgement, renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderSquareSatOn, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderKingGuard, renderQuietWing, renderOpeningRoads, renderFileTarget, renderStandingColour } from './teachingSentence';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
 import { BOOK_JOB_IDEA, FUNDAMENTAL_IDEA } from './ideaKind';
 import { computeMoveFundamentals } from './moveFundamentals';
@@ -8114,7 +8114,9 @@ export const BOARD_COMPUTERS = {
       const b = sr.bishop;
       if (b) moveFact('does', b.kind === 'bad' ? 'weakness' : 'diagonal', 54, renderBishopLeft({ kind: b.kind, loserIsStudent: b.loser === student, light: b.light, bishop: b.bishop, squares: b.squares }), [b.bishop, ...b.squares], `bishop:${b.kind}:${b.bishop}`);
       const gl = sr.guardLost;
-      if (gl) moveFact('does', 'weakness', 52, renderGuardLost({ mine, pawn: gl.pawn, left: gl.left, piece: gl.piece, queenTo: gl.queenTo ?? null }, subject), [gl.left], `guard-lost:${gl.left}`);
+      if (gl) moveFact('does', 'weakness', 52, renderGuardLost({ mine, pawn: gl.pawn, left: gl.left, piece: gl.piece, queenTo: gl.queenTo ?? null, ...(gl.king ? { king: gl.king } : {}), ...(gl.xray ? { xray: gl.xray } : {}) }, subject), [gl.left], `guard-lost:${gl.left}`);
+      const kg = sr.kingGuard;
+      if (kg) moveFact('does', kg.loses.length ? 'weakness' : 'guard', 50, renderKingGuard({ mine, to: kg.to, gains: kg.gains, loses: kg.loses }, subject), [kg.to, ...kg.gains.map((x) => x.square), ...kg.loses.map((x) => x.square)], `king-guard:${kg.to}`);
       const ox = sr.overextended;
       if (ox) moveFact('does', 'weakness', 52, renderOverextended({ mine, pawn: ox.pawn, hitFrom: ox.hitFrom }, subject), [ox.pawn], `overextended:${ox.pawn}`);
       const ft = sr.fileTarget;
@@ -10764,7 +10766,7 @@ function perpetualInLines(fenBefore: string, san: string, fenAfter: string, stud
     const pieces = new Set(r.p.from.map((f) => f.piece));
     const mine = r.p.side === student;
     const text = renderLinePerpetual({ mine, isTry, path, piece: pieces.size === 1 ? PIECE_NAMES[r.p.from[0].piece] : null,
-      squares: r.p.from.map((f) => f.square), king: r.p.king, forced: r.forced, boardKey: `${from}|${l.moves.join('')}` });
+      squares: r.p.from.map((f) => f.square), king: r.p.king, forced: r.forced, boardKey: `${from}|${l.moves.join('')}`, escapes: perpetualEscapes(r.fen, r.p) });
     const proof = legalLineProof(r.fen, r.p.line, lineSeatAt(r.fen, student), true) ?? NO_PROOF.description;
     const key = `perpetual-line:${k}`;
     out.push(fact({ key, claims: [key, `perpetual:${r.p.side}`], text, proof, squares: [...r.p.from.map((f) => f.square), r.p.king], stakes: null,

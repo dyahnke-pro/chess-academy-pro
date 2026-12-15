@@ -15,6 +15,7 @@
 // shapes are their tries, and a try that attacks a piece is said with its
 // answer ("If …h6, Bh4: …"). Data only: `teachingSentence.renderWhyNot`
 // writes the sentence.
+import { guardLost } from './squareReads';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { eyeRead, CANDIDATE_BAR, refutationOf, candidateMoves, temptingRefuted, temptingOnBoard, squareChoiceSiblings, type WeighRead } from './weighedMoves';
 import { seatCp } from './winChance';
@@ -106,7 +107,7 @@ export type WhyNotReason =
   | { kind: 'hands-square'; reply: string; piece: string; from: string; square: string; landing: ActiveLanding }
   /** A pawn move leaves another pawn of the mover's with no pawn to guard it
    *  (`open`: on a file with no pawn of theirs, open to their rooks). */
-  | { kind: 'pawn-loose'; square: string; open: boolean; hitBy?: string }
+  | { kind: 'pawn-loose'; square: string; open: boolean; hitBy?: string; /** instead of a pawn: a knight or bishop that loses its pawn guard with a line piece of theirs lined up on it through pawns only (`squareReads.guardLost` xray) */ piece?: { piece: string; by: { piece: string; square: string }; through: string[]; loose: boolean } }
   /** A check met by a block that develops a piece off its home square. */
   | { kind: 'block-develops'; reply: string; piece: string }
   /** A check the king simply steps out of (not a discovery). */
@@ -1207,6 +1208,15 @@ export function pawnLooseReason(fen: string, m: Move, line: readonly string[] = 
   const after = boardOf(fen);
   if (!before || !after || !play(after, uciOf(m))) return null;
   const them = other(m.color);
+  // A PIECE FIRST (mirror -FRuDd_oXz4 #72–#76): the push takes the pawn guard
+  // from a knight or bishop their line piece is lined up on. One read with
+  // the played-move sentence (`squareReads.guardLost`).
+  {
+    const gl = guardLost(fen, m.san);
+    if (gl && gl.piece !== 'p' && gl.xray) {
+      return { kind: 'pawn-loose', square: gl.left, open: false, piece: { piece: name(gl.piece), by: { piece: name(gl.xray.piece), square: gl.xray.from }, through: [...gl.xray.through], loose: gl.xray.loose } };
+    }
+  }
   const pawnGuards = (b: Chess, sq: Square): number => b.attackers(sq, m.color).filter((s2) => b.get(s2)?.type === 'p').length;
   for (const row of before.board()) for (const p of row) {
     if (!p || p.type !== 'p' || p.color !== m.color || p.square === m.from) continue;
