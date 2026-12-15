@@ -453,7 +453,29 @@ function linedUpOn(board: Chess, target: Square, by: Color): { from: Square; pie
  *  its defender"). `gains`: pieces of the mover's (no pawns) that nothing
  *  guarded and the king now guards; `loses`: pieces the king guarded that have
  *  no guard now (`cut`: another guard whose line the king now blocks). Castling is not read. */
-export interface KingGuardRead { mover: Color; from: Square; to: Square; gains: Array<{ square: Square; piece: PieceSymbol }>; loses: Array<{ square: Square; piece: PieceSymbol; /** another guard the king's new square now stands in the way of */ cut?: { square: Square; piece: PieceSymbol } }> }
+/** A piece the king guarded that is left with exactly ONE guard, while an enemy queen, rook or bishop looks at it
+ *  through a single unit in between (mirror -FRuDd_oXz4 #341: after Kf1 the rook on h1 is held by the queen alone,
+ *  with their queen behind the knight on h3). */
+export interface KingGuardThin { square: Square; piece: PieceSymbol; guard: { square: Square; piece: PieceSymbol }; eyed: { square: Square; piece: PieceSymbol }; through: { square: Square; piece: PieceSymbol; mine: boolean } }
+/** An enemy slider aimed at `target` with exactly one unit in between. */
+function eyedThrough(b: Chess, target: Square, by: Color): { eyed: { square: Square; piece: PieceSymbol }; through: { square: Square; piece: PieceSymbol; color: Color } } | null {
+  const F = 'abcdefgh'; const f0 = F.indexOf(target[0]); const r0 = Number(target[1]);
+  for (const [df, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+    let mid: { square: Square; piece: PieceSymbol; color: Color } | null = null;
+    for (let k = 1; k < 8; k += 1) {
+      const f = f0 + df * k; const r = r0 + dr * k;
+      if (f < 0 || f > 7 || r < 1 || r > 8) break;
+      const s2 = `${F[f]}${r}` as Square; const x = b.get(s2);
+      if (!x) continue;
+      if (!mid) { if (x.type === 'k') break; mid = { square: s2, piece: x.type, color: x.color }; continue; }
+      const fits = x.type === 'q' || (x.type === 'r' && (df === 0 || dr === 0)) || (x.type === 'b' && df !== 0 && dr !== 0);
+      if (x.color === by && fits) return { eyed: { square: s2, piece: x.type }, through: mid };
+      break;
+    }
+  }
+  return null;
+}
+export interface KingGuardRead { mover: Color; from: Square; to: Square; gains: Array<{ square: Square; piece: PieceSymbol }>; loses: Array<{ square: Square; piece: PieceSymbol; /** another guard the king's new square now stands in the way of */ cut?: { square: Square; piece: PieceSymbol } }>; thins: KingGuardThin[] }
 export function kingGuard(fenBefore: string, san: string): KingGuardRead | null {
   const p = played(fenBefore, san);
   if (!p) return null;
@@ -471,7 +493,18 @@ export function kingGuard(fenBefore: string, san: string): KingGuardRead | null 
       loses.push({ square: c.square, piece: c.type, ...(blocked && bp ? { cut: { square: blocked, piece: bp.type } } : {}) });
     }
   }
-  return gains.length || loses.length ? { mover: me, from: m.from as Square, to: m.to as Square, gains, loses } : null;
+  const thins: KingGuardThin[] = [];
+  for (const c of cells(after)) {
+    if (c.color !== me || c.type === 'p' || c.type === 'k') continue;
+    const was = before.attackers(c.square, me); const now = after.attackers(c.square, me);
+    if (!was.includes(m.from as Square) || was.length < 2 || now.length !== 1) continue;
+    const g = after.get(now[0]); const e = eyedThrough(after, c.square, other(me));
+    // The unit in between must be a piece: a pawn on the line is a wall, not a screen that steps aside or is taken
+    // (read in the firing sample: "looks at it through the pawn on d6" was true and said nothing).
+    if (!g || !e || e.through.piece === 'p') continue;
+    thins.push({ square: c.square, piece: c.type, guard: { square: now[0], piece: g.type }, eyed: e.eyed, through: { square: e.through.square, piece: e.through.piece, mine: e.through.color === me } });
+  }
+  return gains.length || loses.length || thins.length ? { mover: me, from: m.from as Square, to: m.to as Square, gains, loses, thins } : null;
 }
 
 export interface OverextendedRead { mover: Color; pawn: Square; hitFrom: string }

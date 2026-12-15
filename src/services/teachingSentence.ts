@@ -3799,7 +3799,7 @@ export function renderGuardLost(d: { mine: boolean; pawn: string; left: string; 
 }
 
 /** A king move's guard duty: the pieces it now guards, the pieces it leaves without a guard. */
-export function renderKingGuard(d: { mine: boolean; to: string; gains: ReadonlyArray<{ square: string; piece: string }>; loses: ReadonlyArray<{ square: string; piece: string; cut?: { square: string; piece: string } }> }, subject: string): string {
+export function renderKingGuard(d: { mine: boolean; to: string; gains: ReadonlyArray<{ square: string; piece: string }>; loses: ReadonlyArray<{ square: string; piece: string; cut?: { square: string; piece: string } }>; thins: ReadonlyArray<{ square: string; piece: string; guard: { square: string; piece: string }; eyed: { square: string; piece: string }; through: { square: string; piece: string; mine: boolean } }> }, subject: string): string {
   const own = sqOwner(d.mine);
   const list = (xs: ReadonlyArray<{ square: string; piece: string }>): string => andList(xs.map((x, i) => `${i === 0 ? `${own} ` : ''}${PIECE_NAMES[x.piece] ?? 'piece'} on ${x.square}`));
   const out: string[] = [];
@@ -3807,6 +3807,10 @@ export function renderKingGuard(d: { mine: boolean; to: string; gains: ReadonlyA
   if (d.loses.length) {
     const cuts = d.loses.filter((x) => x.cut).map((x) => ` On ${d.to} the king also stands between ${own} ${PIECE_NAMES[x.cut!.piece] ?? 'piece'} on ${x.cut!.square} and ${x.square}.`).join('');
     out.push(`${d.gains.length ? 'It' : subject} takes the king away from ${list(d.loses)}, which the king guarded: ${d.loses.length === 1 ? 'it has' : 'they have'} no guard now.${cuts}`);
+  }
+  for (const x of d.thins) {
+    const theirs = d.mine ? 'their' : 'your';
+    out.push(`${out.length ? 'It also' : subject} leaves ${own} ${PIECE_NAMES[x.piece] ?? 'piece'} on ${x.square} with one guard, the ${PIECE_NAMES[x.guard.piece] ?? 'piece'} on ${x.guard.square}: the king covered it from where it stood, and ${theirs} ${PIECE_NAMES[x.eyed.piece] ?? 'piece'} on ${x.eyed.square} looks at it through the ${PIECE_NAMES[x.through.piece] ?? 'piece'} on ${x.through.square}.`);
   }
   return out.join(' ');
 }

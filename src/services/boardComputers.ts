@@ -8120,7 +8120,7 @@ export const BOARD_COMPUTERS = {
       const gl = sr.guardLost;
       if (gl) moveFact('does', 'weakness', 52, renderGuardLost({ mine, pawn: gl.pawn, left: gl.left, piece: gl.piece, queenTo: gl.queenTo ?? null, ...(gl.king ? { king: gl.king } : {}), ...(gl.xray ? { xray: gl.xray } : {}) }, subject), [gl.left], `guard-lost:${gl.left}`);
       const kg = sr.kingGuard;
-      if (kg) moveFact('does', kg.loses.length ? 'weakness' : 'guard', 50, renderKingGuard({ mine, to: kg.to, gains: kg.gains, loses: kg.loses }, subject), [kg.to, ...kg.gains.map((x) => x.square), ...kg.loses.map((x) => x.square)], `king-guard:${kg.to}`);
+      if (kg) moveFact('does', kg.loses.length || kg.thins.length ? 'weakness' : 'guard', 50, renderKingGuard({ mine, to: kg.to, gains: kg.gains, loses: kg.loses, thins: kg.thins }, subject), [kg.to, ...kg.gains.map((x) => x.square), ...kg.loses.map((x) => x.square), ...kg.thins.map((x) => x.square)], `king-guard:${kg.to}`);
       const ox = sr.overextended;
       if (ox) moveFact('does', 'weakness', 52, renderOverextended({ mine, pawn: ox.pawn, hitFrom: ox.hitFrom }, subject), [ox.pawn], `overextended:${ox.pawn}`);
       const ft = sr.fileTarget;
