@@ -621,7 +621,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   checkCensus: (b) => ({ fen: b.fen, lines: b.lines.length ? b.lines : null, student: b.student }),
   attackLeader: (b) => ({ fen: b.fen, lines: b.lines, student: b.student, namesMoves: true }),
   defenderArrival: (b) => ({ fen: b.fen, lines: b.lines, student: b.student }),
-  frozenTarget: (b) => ({ fen: b.fen, student: b.student }),
+  frozenTarget: (b) => ({ fen: b.fen, student: b.student, bestUci: bestLine(b), studentCp: studentCp(b) }),
   // The conclusions read every other computer's facts on the bundle (`baseFacts`).
   pictureLedger: (b) => ({ fen: b.fen, student: b.student, lines: b.lines, facts: baseFacts(b) }),
   pictureCounterplay: (b) => ({ fen: b.fen, student: b.student, lines: b.lines, facts: baseFacts(b) }),

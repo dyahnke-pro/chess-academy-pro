@@ -1658,7 +1658,7 @@ export interface BoardContexts {
   deflection: { fen: string; student: Color; namesMoves: boolean };
   /** A weak pawn that cannot move, no pawn able to come to its aid, and more
    *  pieces able to reach it than to guard it within two moves. */
-  frozenTarget: { fen: string; student: Color };
+  frozenTarget: { fen: string; student: Color; bestUci?: readonly string[]; studentCp?: number | null };
   /** THE PICTURE'S CONCLUSIONS (WO-PICTURE-01 P3): read off the facts every
    *  computer produced on `fen` (the picture) and the engine's lines there,
    *  best first, White's seat. */
@@ -10450,7 +10450,7 @@ export const BOARD_COMPUTERS = {
   // Both seats; the record files the student's own frozen pawn.
   frozenTarget: {
     read: (ctx, fact) => safe(() => {
-      const r = frozenTarget(ctx.fen, ctx.student);
+      const r = frozenTarget(ctx.fen, ctx.student, ctx.bestUci ? { bestUci: ctx.bestUci, studentCp: ctx.studentCp ?? null } : undefined);
       if (!r) return null;
       const key = `frozen-target:${r.pawn}`;
       const mine = r.side === ctx.student;
