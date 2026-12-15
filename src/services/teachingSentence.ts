@@ -5748,6 +5748,15 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const how = l.how === 'castle' ? 'castling breaks it' : l.how === 'step-off' ? `${behind} can step off the line` : `a piece can come in between${l.via ? ` on ${l.via}` : ''}`;
       const verb = l.threat ? 'could pin' : 'pins';
       const duty = l.duty?.length ? ` The ${PIECE_WORD[l.pinned.piece]} guards ${andList([...l.duty])}, which ${poss(l.pinnerSide)} pieces attack, so the pin ${l.threat ? 'would add' : 'adds'} pressure on ${andList([...l.duty])}.` : '';
+      // The pawn that chases the pinner leads the reason: it is the answer played on the board.
+      if (l.kick) {
+        const pw = PIECE_WORD[l.pinner.piece];
+        const kick = `${l.pinnerSide === 'w' ? '…' : ''}${l.kick.san}`;
+        return rotateStem([
+          `${pinner[0].toUpperCase()}${pinner.slice(1)} ${verb} ${pinned} to ${behind}, but ${kick} chases it: the pawn hits the ${pw}, which must trade itself off or go back, so the pin is no worry.${duty}`,
+          `A pin can often be chased away: ${pinner} ${verb} ${pinned} to ${behind}, yet ${kick} hits the ${pw} with a pawn, and it must trade itself off or go back.${duty}`,
+        ], k);
+      }
       return rotateStem([
         `${pinner[0].toUpperCase()}${pinner.slice(1)} ${verb} ${pinned} to ${behind}, but ${how}, and the pin costs only a tempo: pins are often less than they look.${duty}`,
         `A pin can often be broken: ${pinner} ${verb} ${pinned} to ${behind}, yet ${how} for the price of one tempo.${duty}`,
