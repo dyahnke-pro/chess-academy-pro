@@ -177,6 +177,10 @@ export type TryClaim =
    *  king, and the king steps there later in the line (`kingMove`) with enemy pieces (`danger`) bearing on the
    *  squares round it. `inCheck`: the try answers a check, the king had no square, and `square` is one now (#306). */
   | { kind: 'clears-flight'; square: Square; piece: PieceSymbol; kingMove: string | null; between: string[]; danger: TryUnit[]; inCheck: boolean; blocks: boolean }
+  /** A knight try lands one jump from `hole`: an empty square deep in their camp (their first three ranks, the
+   *  c- to f-files) that no pawn of theirs can ever cover, that a pawn of the mover's backs, and that the knight did not eye before (mirror #210:
+   *  after …f5, Ng5 heads for e6). `guard`: a piece of theirs that covers the hole. */
+  | { kind: 'eyes-hole'; hole: Square; guard: TryUnit | null }
   /** A discovered check whose moved piece hits `target`, and the reply is `target` itself stepping into the line
    *  of the check (mirror #355). */
   | { kind: 'check-blocked'; checker: TryUnit; target: TryUnit; reply: string }
@@ -777,6 +781,22 @@ function around(s: Square): Square[] {
   const out: Square[] = [];
   for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) { const x = df || dr ? sq(f + df, r + dr) : null; if (x) out.push(x); }
   return out;
+}
+
+/** A knight try that comes within one jump of a hole deep in their camp. */
+function eyesHoleRead(fen: string, m: Move): TryClaim | null {
+  if (m.piece !== 'n') return null;
+  const before = boardOf(fen); const after = boardOf(fen);
+  if (!before || !after || !play(after, uciOf(m))) return null;
+  const deep = (s: Square): boolean => (m.color === 'w' ? Number(s[1]) >= 6 : Number(s[1]) <= 3) && 'cdef'.includes(s[0]);
+  const was = new Set(knightSquares(m.from));
+  // an outpost proper: a pawn of the mover's backs the square
+  const backed = (s: Square): boolean => after.attackers(s, m.color).some((x) => after.get(x)?.type === 'p');
+  const hole = knightSquares(m.to).find((s) => deep(s) && !was.has(s) && backed(s) && isHole(after, s, m.color) && isHole(before, s, m.color));
+  if (!hole) return null;
+  const them = other(m.color);
+  const g = after.attackers(hole, them).map((s) => ({ s, p: after.get(s) })).find((x) => x.p && x.p.type !== 'k');
+  return { kind: 'eyes-hole', hole, guard: g && g.p ? { piece: g.p.type, square: g.s, color: g.p.color } : null };
 }
 
 /** STEP ASIDE, THEN RUN: a piece leaves a square next to its own king and the king goes there in the line, away
@@ -1386,6 +1406,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'guarded-square': return [c.square, c.guard.square];
     case 'nearly-trapped': return [c.unit.square, c.out];
     case 'count': return c.take ? [c.unit.square] : [c.unit.square, c.unit.square];
+    case 'eyes-hole': return [c.hole];
     case 'clears-flight': return [c.square, ...c.danger.map((d) => d.square)];
     case 'check-blocked': return [c.checker.square, c.target.square];
     case 'back-piece': return [c.back.square, c.front.square];
@@ -1702,7 +1723,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (wins && wins.claim.kind === 'wins' && wins.claim.gainer !== mover && !wins.claim.back) {
       lossTries.push({ name: dotted(m.san, m.color), uci, lost: wins.claim.unit, line: read.moves.slice(0, wins.at + 1) });
     }
-    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w)].filter((x): x is TryClaim => !!x);
+    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
     const named = openingAtPosition(w.boards[1].fen());
     if (named && named.name !== rootOpening) push(m, { kind: 'opening', name: named.name }, null, 0, read);

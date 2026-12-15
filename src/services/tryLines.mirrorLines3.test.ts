@@ -76,3 +76,15 @@ describe('a capture that opens the line', () => {
     expect(t.some((x) => /opens the e-file/.test(x))).toBe(false);
   });
 });
+
+describe('a knight one jump from a hole deep in their camp', () => {
+  const READS: Array<[number, string[]]> = [[181, ['f3g5', 'h5f6', 'e4f5', 'e5e4']], [121, ['e4f5', 'c8f5', 'f3g5']], [18, ['e3g5', 'e7f7']]];
+  it('after …f5, Ng5 heads for e6', () => {
+    const t = said('r1b2rk1/p1p1q1pp/1p1p2n1/3Ppp1n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 0 14', READS);
+    expect(t).toContain('Ng5 heads for e6: no pawn of theirs can ever cover that square, deep in their camp, a pawn of yours backs it, and from g5 the knight is one jump away. For now their bishop on c8 watches e6.');
+  });
+  it('with their pawn still on f7, e6 is no hole and nothing is said', () => {
+    const t = said('r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 0 14', [[50, ['f3g5', 'h5f6']], [40, ['d1d2', 'h5f6']], [18, ['e3g5', 'e7e8']]]);
+    expect(t.some((x) => /heads for e6/.test(x))).toBe(false);
+  });
+});

@@ -4124,6 +4124,11 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'reply-pins': return `If ${t.name}, ${c.reply} pins ${tryUnit(c.pinned, student)} to ${tryUnit(c.behind, student).replace(/ on [a-h][1-8]$/, '')}.`;
     case 'reply-hits': return c.takesBack ? `If ${t.name}, ${c.reply} takes back and hits ${tryUnit(c.target, student)} as it does.` : `If ${t.name}, ${c.reply} hits ${tryUnit(c.target, student)}.`;
     case 'kicked': return `${t.name} hits ${tryUnit(c.target, student)}, but ${c.reply} steps it to ${c.to}.`;
+    case 'eyes-hole': {
+      const their = t.mover === student ? 'their' : 'your';
+      const guard = c.guard ? ` For now ${tryUnit(c.guard, student)} watches ${c.hole}.` : '';
+      return `${t.name} heads for ${c.hole}: no pawn of ${their === 'their' ? 'theirs' : 'yours'} can ever cover that square, deep in ${their} camp, a pawn of ${t.mover === student ? 'yours' : 'theirs'} backs it, and from ${t.uci.slice(2, 4)} the knight is one jump away.${guard}`;
+    }
     case 'clears-flight': {
       const whose = t.mover === student ? 'your' : 'their';
       const piece = TRY_PIECE[c.piece];
