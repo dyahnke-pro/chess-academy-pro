@@ -3767,9 +3767,10 @@ export function renderBishopLeft(d: { kind: 'unopposed' | 'bad'; loserIsStudent:
 }
 
 /** A pawn move leaves an own pawn with no pawn to guard it. */
-export function renderGuardLost(d: { mine: boolean; pawn: string; left: string; piece?: string; queenTo?: string | null }, subject: string): string {
+export function renderGuardLost(d: { mine: boolean; pawn: string; left: string; piece?: string; queenTo?: string | null; king?: string }, subject: string): string {
   if (d.piece && d.piece !== 'p') return `${subject} takes the pawn guard away from ${sqOwner(d.mine)} ${PIECE_NAMES[d.piece] ?? 'piece'} on ${d.left}, ${d.queenTo ? `and ${d.mine ? 'their' : 'your'} queen can hit it from ${d.queenTo}` : `where ${d.mine ? 'they' : 'you'} already hit it`}.`;
-  return `${subject} leaves ${sqOwner(d.mine)} pawn on ${d.left} with no pawn to guard it, a lasting weakness.`;
+  const king = d.king ? ` ${d.mine ? 'Your' : 'Their'} king on ${d.king} stands beside it and covers it for now, which is what lets the push be played.` : '';
+  return `${subject} leaves ${sqOwner(d.mine)} pawn on ${d.left} with no pawn to guard it, a lasting weakness.${king}`;
 }
 
 /** An advanced pawn that takes two development squares from their minors. */

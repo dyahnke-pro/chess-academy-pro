@@ -364,7 +364,7 @@ export function bishopLeft(fenBefore: string, san: string): BishopLeftRead | nul
 }
 
 // ───────────── pawn moves: guardLost, overextended, chainRelief ─────────────
-export interface GuardLostRead { mover: Color; pawn: Square; left: Square; piece: PieceSymbol; queenTo?: Square | null }
+export interface GuardLostRead { mover: Color; pawn: Square; left: Square; piece: PieceSymbol; queenTo?: Square | null; /** the mover's king stands next to the pawn left behind and guards it */ king?: Square }
 
 export function guardLost(fenBefore: string, san: string): GuardLostRead | null {
   const p = played(fenBefore, san);
@@ -377,7 +377,10 @@ export function guardLost(fenBefore: string, san: string): GuardLostRead | null 
     if (!pawnGuards(before, c.square, me).includes(m.from as Square) || pawnGuards(after, c.square, me).length > 0) continue;
     const openFile = !cells(after).some((x) => x.color === them && x.type === 'p' && x.square[0] === c.square[0]);
     if (!openFile && after.attackers(c.square, them).length === 0) continue;
-    return { mover: me, pawn: m.to as Square, left: c.square, piece: 'p' };
+    // THE KING DOES THE PAWN'S JOB (mirror -FRuDd_oXz4 #44): the mover's own
+    // king guards the pawn left behind.
+    const king = after.attackers(c.square, me).find((g) => after.get(g)?.type === 'k');
+    return { mover: me, pawn: m.to as Square, left: c.square, piece: 'p', ...(king ? { king } : {}) };
   }
   // …or a knight or bishop that leaned on it (his "drawback of b6: the c6
   // knight loses its pawn guard"), one their pieces already hit.
