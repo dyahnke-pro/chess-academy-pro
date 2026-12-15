@@ -43,7 +43,7 @@ import { openingAtPosition, openingPositionsLoaded } from './openingPositions';
 import type { IdeaKind } from './ideaKind';
 import { materialBalance } from './pieceValues';
 import { findPins } from './pinGeometry';
-import { findXrays, pressureCount } from './positionReadingService';
+import { findXrays, legalSeeGainFor, pressureCount } from './positionReadingService';
 
 const FILES = 'abcdefgh';
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
@@ -64,7 +64,7 @@ export type PlanIdea =
   | { kind: 'storm-slow'; side: Color; pawn: string; contact: string; hook: string; pushes: number; piece: string; storm: { king: string; moves: readonly string[]; hope?: boolean } | null }
   | { kind: 'majority-push'; side: Color; wing: 'queenside' | 'kingside'; count: number; against: number; pawn: string; support: string | null; push: string }
   | { kind: 'rooks-centre'; side: Color; open: { file: string; move: string; presses?: { piece: string; square: string; pinned: boolean; behind?: string } } | null; behind: { pawn: string; move: string } | null }
-  | { kind: 'develop-next'; side: Color; moves: string[]; then?: string; blocked?: string }
+  | { kind: 'develop-next'; side: Color; moves: string[]; then?: string; blocked?: string; groups?: string[][] }
   | { kind: 'swing'; side: Color; move: string; piece: string; king: string; gain: number; first: boolean; best: boolean }
   | { kind: 'castle-signal'; side: Color; move: string; king: string }
   | { kind: 'pawn-freed'; side: Color; move: string; pawn: string; pushes: string[]; hits: string }
@@ -116,7 +116,7 @@ export type StepDoes =
   | { k: 'shield'; square: string }
   | { k: 'guards'; square: string }
   | { k: 'heads'; square: string }
-  | { k: 'denies'; square: string; piece: string }
+  | { k: 'denies'; square: string; piece: string; lever?: string }
   | { k: 'retreats' }
   | { k: 'faces'; piece: string; square: string }
   | { k: 'presses'; piece: string; square: string; pinned: boolean; behind?: string }
@@ -855,34 +855,42 @@ function fianchettoBlocker(board: string | undefined, m: { piece: string; to: st
 }
 
 /** RAW FIRING (`firingSwitch`): the develop plan when the best line's first
- *  move is not a developing one. ONE square a piece: the square an engine
- *  line sends that home minor to, where no enemy pawn hits it. A piece no
- *  line develops is not named — listing every square a bishop could reach
- *  ("Be2 first, then Bd3, Bc4 and Bb5") is no plan (mirror of -FRuDd_oXz4,
- *  2026-12-15), and with no lines there is nothing to say. */
+ *  move is not a developing one — the squares each home minor can come out
+ *  to, as CHOICES per piece (`groups`), never a sequence, and never the
+ *  obviously bad ones (David 2026-12-15: no cap per piece; "can we not name
+ *  the obvious bad choices?"). Obviously bad, each read off the board:
+ *   - a square an enemy pawn hits, or where the piece is simply lost;
+ *   - a knight on the rim (a- or h-file);
+ *   - a bishop in front of its own unmoved centre pawn (it shuts in d2/e2);
+ *   - a move an engine line on this board rates clearly below its best. */
 function developHome(fen: string, side: Color, lines: readonly EngineLine[]): PlanIdea | null {
   const c = load(fen);
-  if (!c || !minorsHome(c, side) || lines.length === 0) return null;
+  if (!c || !minorsHome(c, side)) return null;
   const backRank = side === 'w' ? '1' : '8';
+  const pawnRank = side === 'w' ? '2' : '7';
+  const blockRank = side === 'w' ? '3' : '6';
   const them = other(side);
-  const start = c.turn() === side ? 0 : 1;
-  const out: string[] = []; const seen = new Set<string>();
-  for (const l of sortedLines(lines, c.turn())) {
-    const { moves } = playLine(fen, l.moves, 6 + start);
-    for (let i = start; i < moves.length; i += 2) {
-      const m = moves[i];
-      if ((m.piece !== 'n' && m.piece !== 'b') || m.from[1] !== backRank || m.captured || seen.has(m.from)) continue;
-      const here = c.get(m.from as Square);
-      if (!here || here.type !== m.piece || here.color !== side) continue;
-      const t = load(withMover(fen, side) ?? '');
-      if (!t) continue;
-      try { t.move({ from: m.from, to: m.to }); } catch { continue; }
-      if (t.attackers(m.to as Square, them).some((x) => t.get(x)?.type === 'p')) continue;
-      if (!legalAfterOwn(fen, side, out, m.san)) continue;
-      seen.add(m.from); out.push(m.san);
+  const ls = c.turn() === side ? sortedLines(lines, side) : [];
+  const top = ls.length ? lineScore(ls[0], side) : 0;
+  const poor = new Set(ls.filter((l) => top - lineScore(l, side) > GOOD_CP).map((l) => l.moves[0]?.slice(0, 4)));
+  const groups = new Map<string, string[]>();
+  for (const m of movesOf(fen, side)) {
+    if ((m.piece !== 'n' && m.piece !== 'b') || m.from[1] !== backRank || m.captured) continue;
+    if (m.piece === 'n' && (m.to[0] === 'a' || m.to[0] === 'h')) continue;
+    if (m.piece === 'b' && m.to[1] === blockRank && (m.to[0] === 'd' || m.to[0] === 'e')) {
+      const own = c.get(`${m.to[0]}${pawnRank}` as Square);
+      if (own && own.type === 'p' && own.color === side) continue;
     }
+    if (poor.has(`${m.from}${m.to}`)) continue;
+    const t = load(withMover(fen, side) ?? '');
+    if (!t) continue;
+    try { t.move({ from: m.from, to: m.to }); } catch { continue; }
+    if (t.attackers(m.to as Square, them).some((x) => t.get(x)?.type === 'p')) continue;
+    if (legalSeeGainFor(t.fen(), m.to as Square, them) > 0) continue;
+    groups.set(m.from, [...(groups.get(m.from) ?? []), m.san]);
   }
-  return out.length ? { kind: 'develop-next', side, moves: out } : null;
+  const gs = [...groups.values()];
+  return gs.length ? { kind: 'develop-next', side, moves: gs.flat(), groups: gs } : null;
 }
 
 /** THE DEVELOPING MOVES `planIdeas` says for `side` on `fen` (develop-next,
@@ -1613,7 +1621,14 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
     const them2 = other(side);
     const before2 = (() => { const f = withMover(beforeFen, them2); if (!f) return [] as Move[]; try { return new Chess(f).moves({ verbose: true }); } catch { return [] as Move[]; } })();
     const newHit = pawnHits(m.to, side).filter((h) => !pawnHits(m.from, side).includes(h));
-    const lost = before2.find((x) => (x.piece === 'n' || x.piece === 'b') && !x.captured && newHit.includes(x.to as Square))
+    // THEIR BREAK FIRST (mirror of -FRuDd_oXz4 #205, "…b6 stops c5"): a push
+    // of their pawn on to a square the pawn now hits, where it would hit a
+    // pawn of ours — the lever. It outranks a minor piece that could also use
+    // the square ("takes c5 from your bishop" named the wrong unit).
+    const leverOf = (x: Move): string | undefined => pawnHits(x.to, them2).find((h) => { const u = a.get(h); return !!u && u.color === side && u.type === 'p' && h !== m.to; });
+    const brk = before2.find((x) => x.piece === 'p' && !x.captured && newHit.includes(x.to as Square) && !!leverOf(x));
+    if (brk) out.push({ k: 'denies', square: brk.to, piece: 'p', lever: leverOf(brk) });
+    const lost = brk ? undefined : before2.find((x) => (x.piece === 'n' || x.piece === 'b') && !x.captured && newHit.includes(x.to as Square))
       // …or a push of their pawn on to a square the pawn now hits (a4 stops …b5).
       // (only a push that would kick a piece of ours: the point of stopping it).
       ?? before2.find((x) => x.piece === 'p' && !x.captured && newHit.includes(x.to as Square)
@@ -2154,6 +2169,8 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
       push(guard(() => fianchettoTrade(input.fen, side, input.lines), null));
       push(developNext(input.fen, side, input.lines));
       push(swing(input.fen, side, input.lines));
+    } else if (rawFiring()) {
+      push(developHome(input.fen, side, []));
     }
   }
   if (input.lines.length) {

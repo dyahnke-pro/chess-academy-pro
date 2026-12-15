@@ -3044,7 +3044,7 @@ function stepDoesWords(d: StepDoes, your: string, their: string): string {
     case 'shield': return `aims at ${their} pawn on ${d.square} in front of ${their} king`;
     case 'guards': return `backs ${your} pawn on ${d.square}`;
     case 'heads': return `heads for ${d.square}`;
-    case 'denies': return d.piece === 'p' ? `stops ${their} pawn coming to ${d.square}` : `takes ${d.square} from ${their} ${PIECE[d.piece]}`;
+    case 'denies': return d.piece === 'p' ? `stops ${their} pawn coming to ${d.square}${d.lever ? `, ${their} break against ${your} pawn on ${d.lever}` : ''}` : `takes ${d.square} from ${their} ${PIECE[d.piece]}`;
     case 'retreats': return 'drops back';
     case 'activates': return 'gets more active';
     case 'faces': return `faces ${their} ${d.piece === 'k' ? 'king' : 'queen'} on ${d.square} down the file, ready for when it opens`;
@@ -3173,7 +3173,9 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       if (p.then) return `${mine ? 'Finish development' : 'They finish development'} before going after ${their} pawn on ${p.then}: ${p.moves.length === 1 ? p.moves[0] : `${p.moves[0]}, then ${andList(p.moves.slice(1))}`}${p.moves.length === 1 ? castleWords(p.moves[0]) : ''} first.`;
       return p.moves.length === 1
         ? (mine ? `Next comes development: ${p.moves[0]}${castleWords(p.moves[0])}${p.blocked ? `, though the bishop is a little passive there: ${your} own pawn on ${p.blocked} blocks its long diagonal` : ''}.` : `Their plan is development: ${p.moves[0]}${castleWords(p.moves[0])}${p.blocked ? `, though the bishop is a little passive there: ${your} own pawn on ${p.blocked} blocks its long diagonal` : ''}.`)
-        : `${openSentence(mine ? 'the development plan' : 'their development plan')}: ${p.moves[0]} first, then ${andList(p.moves.slice(1))}.`;
+        : p.groups
+          ? `${openSentence(mine ? 'the development plan' : 'their development plan')}: ${andList(p.groups.map((g) => orList(g)))}.`
+          : `${openSentence(mine ? 'the development plan' : 'their development plan')}: ${p.moves[0]} first, then ${andList(p.moves.slice(1))}.`;
     case 'swing':
       return `${p.first ? '' : p.best ? 'In the best line, ' : 'A good option: '}${p.move} swings ${your} ${PIECE[p.piece] ?? 'piece'} to the kingside, toward ${their} king.`;
     case 'castle-signal':
