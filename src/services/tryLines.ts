@@ -173,6 +173,19 @@ export type TryClaim =
   /** NEARLY TRAPPED: on a board of the line, a piece (not a pawn or king) hit by the other side, with exactly
    *  one square it can go to without being lost (`out`) (MMEL #39: "only h6 open"; Nd2 #78). */
   | { kind: 'nearly-trapped'; unit: TryUnit; out: Square }
+  /** STEP ASIDE, THEN RUN (mirror -FRuDd_oXz4 #313): the try moves a piece off `square`, a square next to its own
+   *  king, and the king steps there later in the line (`kingMove`) with enemy pieces (`danger`) bearing on the
+   *  squares round it. `inCheck`: the try answers a check, the king had no square, and `square` is one now (#306). */
+  | { kind: 'clears-flight'; square: Square; piece: PieceSymbol; kingMove: string | null; between: string[]; danger: TryUnit[]; inCheck: boolean; blocks: boolean }
+  /** A discovered check whose moved piece hits `target`, and the reply is `target` itself stepping into the line
+   *  of the check (mirror #355). */
+  | { kind: 'check-blocked'; checker: TryUnit; target: TryUnit; reply: string }
+  /** The try hits `back`, the piece that gives the check once `front` steps off its line to the mover's king; in
+   *  the line `front` does move with that check (`discovery`) and the try's piece takes `back` (`take`) (#179). */
+  | { kind: 'back-piece'; front: TryUnit; back: TryUnit; discovery: string; take: string }
+  /** The reply is a capture that leaves the line between `slider` (the mover's) and `target` (the replier's), and
+   *  the slider takes it next (`take`): taking opened the line (mirror #74). */
+  | { kind: 'take-opens-line'; reply: string; slider: TryUnit; target: TryUnit; take: string; line: 'file' | 'rank' | 'diagonal'; by: PieceSymbol }
   /** THE COUNT: at the line's quiet end, the unit on the square the line's capture run ended on is attacked
    *  and defended the same number of times (two or more): taking it does not win it (Nd2 #63/#64). */
   | { kind: 'count'; unit: TryUnit; attackers: number; defenders: number; take: string | null };
@@ -745,6 +758,110 @@ function replyHitsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   return { claim: { kind: 'reply-hits', reply: dotted(r.san, r.color), target: hit }, at: 1 };
 }
 
+/** The squares strictly between two squares on one file, rank or diagonal; null when they share no line. */
+function betweenSquares(a: Square, b: Square): Square[] | null {
+  const af = FILES.indexOf(a[0]); const ar = Number(a[1]); const bf = FILES.indexOf(b[0]); const br = Number(b[1]);
+  const df = bf - af; const dr = br - ar;
+  if ((df === 0 && dr === 0) || !(df === 0 || dr === 0 || Math.abs(df) === Math.abs(dr))) return null;
+  const sf = Math.sign(df); const sr = Math.sign(dr);
+  const out: Square[] = [];
+  for (let f = af + sf, r = ar + sr; f !== bf || r !== br; f += sf, r += sr) { const s = sq(f, r); if (s) out.push(s); }
+  return out;
+}
+function kingOf(b: Chess, c: Color): Square | null { return units(b, c).find((u) => u.piece === 'k')?.square ?? null; }
+function nextTo(a: Square, b: Square): boolean {
+  return a !== b && Math.abs(FILES.indexOf(a[0]) - FILES.indexOf(b[0])) <= 1 && Math.abs(Number(a[1]) - Number(b[1])) <= 1;
+}
+function around(s: Square): Square[] {
+  const f = FILES.indexOf(s[0]); const r = Number(s[1]);
+  const out: Square[] = [];
+  for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) { const x = df || dr ? sq(f + df, r + dr) : null; if (x) out.push(x); }
+  return out;
+}
+
+/** STEP ASIDE, THEN RUN: a piece leaves a square next to its own king and the king goes there in the line, away
+ *  from the pieces bearing on it; or, answering a check with no king move at hand, the try leaves the king a square. */
+function clearsFlightRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0];
+  if (t.piece === 'k' || t.piece === 'p') return null;
+  const king = kingOf(w.boards[0], t.color);
+  if (!king || !nextTo(king, t.from)) return null;
+  const them = other(t.color);
+  if (w.boards[0].isCheck()) {
+    const hadMove = w.boards[0].moves({ verbose: true }).some((m) => m.piece === 'k');
+    if (hadMove || w.boards[1].attackers(t.from, them).length > 0) return null;
+    return { claim: { kind: 'clears-flight', square: t.from, piece: t.piece, kingMove: null, between: [], danger: [], inCheck: true, blocks: !t.captured }, at: 0 };
+  }
+  for (const i of [2, 4]) {
+    const k = w.moves[i];
+    if (!k || k.piece !== 'k' || k.color !== t.color || k.to !== t.from || k.captured) continue;
+    const b = w.boards[i];
+    if (b.isCheck()) return null;
+    const zone = [k.from, ...around(k.from)];
+    const danger = units(b, them).filter((u) => u.piece !== 'p' && u.piece !== 'k' && zone.some((s) => b.attackers(s, them).includes(u.square)));
+    if (!(danger.some((u) => u.piece === 'q') || danger.length >= 2)) return null;
+    // the king is safer there: fewer of their pieces bear on its new squares
+    const after = w.boards[i + 1];
+    const zone2 = [k.to, ...around(k.to)];
+    const still = units(after, them).filter((u) => u.piece !== 'p' && u.piece !== 'k' && zone2.some((s) => after.attackers(s, them).includes(u.square)));
+    if (still.length >= danger.length) return null;
+    return { claim: { kind: 'clears-flight', square: t.from, piece: t.piece, kingMove: dotted(k.san, k.color), between: w.moves.slice(1, i).map((m) => dotted(m.san, m.color)), danger, inCheck: false, blocks: false }, at: i };
+  }
+  return null;
+}
+
+/** A discovered check that also hits a piece, answered by that piece stepping into the line of the check. */
+function checkBlockedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0]; const r = w.moves[1];
+  if (!r || r.captured || r.piece === 'k' || r.piece === 'p' || !w.boards[1].isCheck()) return null;
+  const king = kingOf(w.boards[1], r.color);
+  if (!king) return null;
+  const checkers = w.boards[1].attackers(king, t.color);
+  if (checkers.length !== 1 || checkers[0] === t.to) return null;
+  const line = betweenSquares(checkers[0], king);
+  if (!line || !line.includes(r.to)) return null;
+  const target = hitsFrom(w.boards[1], t.to).find((u) => u.square === r.from);
+  const cp = w.boards[1].get(checkers[0]);
+  if (!target || !cp || !inDanger(w.boards[1], target, V[t.piece])) return null;
+  return { claim: { kind: 'check-blocked', checker: { piece: cp.type, square: checkers[0], color: cp.color }, target, reply: dotted(r.san, r.color) }, at: 1 };
+}
+
+/** The try hits the piece at the back of a discovered check on the mover's own king, and when the front piece
+ *  moves with that check the try's piece takes the checker. */
+function backPieceRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0]; const r = w.moves[1]; const x = w.moves[2];
+  if (!r || !x || !x.captured || x.from !== t.to) return null;
+  const king = kingOf(w.boards[1], t.color);
+  if (!king) return null;
+  const back = hitsFrom(w.boards[1], t.to).find((u) => u.square === x.to && (u.piece === 'b' || u.piece === 'r' || u.piece === 'q'));
+  if (!back || w.boards[0].attackers(back.square, t.color).includes(t.from)) return null;
+  const line = betweenSquares(back.square, king);
+  if (!line) return null;
+  const diag = back.square[0] !== king[0] && back.square[1] !== king[1];
+  if ((back.piece === 'b' && !diag) || (back.piece === 'r' && diag)) return null;
+  const blockers = line.filter((s) => !!w.boards[1].get(s));
+  if (blockers.length !== 1 || blockers[0] !== r.from) return null;
+  const fp = w.boards[1].get(r.from);
+  if (!fp || fp.color !== back.color || !w.boards[2].isCheck()) return null;
+  if (!w.boards[2].attackers(king, back.color).includes(back.square)) return null;
+  return { claim: { kind: 'back-piece', front: { piece: fp.type, square: r.from, color: fp.color }, back, discovery: dotted(r.san, r.color), take: dotted(x.san, x.color) }, at: 2 };
+}
+
+/** The reply takes, and the capturing piece leaves the line between the mover's bishop, rook or queen and a
+ *  piece of the replier's, which is taken next: the capture opened the line. */
+function takeOpensLineRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0]; const r = w.moves[1]; const x = w.moves[2];
+  if (!r || !x || !r.captured || !x.captured || x.color !== t.color || x.to === r.to) return null;
+  if (x.piece !== 'b' && x.piece !== 'r' && x.piece !== 'q') return null;
+  const line = betweenSquares(x.from, x.to);
+  if (!line || !line.includes(r.from) || x.from === t.to) return null;
+  if (line.filter((s) => !!w.boards[1].get(s)).length !== 1) return null;
+  const tp = w.boards[2].get(x.to);
+  if (!tp || tp.type === 'p' || tp.type === 'k' || tp.color === t.color) return null;
+  const kind = x.from[0] === x.to[0] ? 'file' : x.from[1] === x.to[1] ? 'rank' : 'diagonal';
+  return { claim: { kind: 'take-opens-line', reply: dotted(r.san, r.color), slider: { piece: x.piece, square: x.from, color: x.color }, target: { piece: tp.type, square: x.to, color: tp.color }, take: dotted(x.san, x.color), line: kind, by: r.piece }, at: 2 };
+}
+
 /** A pawn try hits a piece and the reply steps it away. */
 function kickedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const t = w.moves[0]; const r = w.moves[1];
@@ -1269,6 +1386,10 @@ function squaresOf(c: TryClaim): string[] {
     case 'guarded-square': return [c.square, c.guard.square];
     case 'nearly-trapped': return [c.unit.square, c.out];
     case 'count': return c.take ? [c.unit.square] : [c.unit.square, c.unit.square];
+    case 'clears-flight': return [c.square, ...c.danger.map((d) => d.square)];
+    case 'check-blocked': return [c.checker.square, c.target.square];
+    case 'back-piece': return [c.back.square, c.front.square];
+    case 'take-opens-line': return [c.slider.square, c.target.square];
     case 'compare': return c.mode === 'max-back' && c.lost ? [c.lost.square] : [];
     default: return [];
   }
@@ -1562,7 +1683,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), takeOpensLineRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);
     const rl = lineFacts.find((f) => f.claim.kind === 'recapture-loses');

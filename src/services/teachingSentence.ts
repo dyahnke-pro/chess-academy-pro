@@ -4124,6 +4124,20 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'reply-pins': return `If ${t.name}, ${c.reply} pins ${tryUnit(c.pinned, student)} to ${tryUnit(c.behind, student).replace(/ on [a-h][1-8]$/, '')}.`;
     case 'reply-hits': return c.takesBack ? `If ${t.name}, ${c.reply} takes back and hits ${tryUnit(c.target, student)} as it does.` : `If ${t.name}, ${c.reply} hits ${tryUnit(c.target, student)}.`;
     case 'kicked': return `${t.name} hits ${tryUnit(c.target, student)}, but ${c.reply} steps it to ${c.to}.`;
+    case 'clears-flight': {
+      const whose = t.mover === student ? 'your' : 'their';
+      const piece = TRY_PIECE[c.piece];
+      if (c.inCheck) return `${t.name} ${c.blocks ? 'blocks the check' : 'answers the check'} and frees ${c.square} for ${whose} king, which had no square to go to.`;
+      const from = c.danger.length ? `, away from ${andList(c.danger.map((d) => tryUnit(d, student)))}` : '';
+      const after = c.between.length ? `after ${c.between.join(' ')}, ` : '';
+      return `${t.name} steps the ${piece} off ${c.square} so that ${whose} king can run there: ${after}${c.kingMove} takes it${from}. The ${piece} steps aside first, then the king goes.`;
+    }
+    case 'check-blocked': return `${t.name} uncovers a check from ${tryUnit(c.checker, student)} and hits ${tryUnit(c.target, student)}, but the ${TRY_PIECE[c.target.piece]} is not lost: ${c.reply} puts the attacked ${TRY_PIECE[c.target.piece]} itself in the way of the check.`;
+    case 'back-piece': return `${t.name} goes after the piece at the back: ${tryUnit(c.back, student)} is the one that gives the check when ${tryUnit(c.front, student).replace(/^(your|their) /, 'the ')} moves. ${c.discovery} does uncover that check, but ${c.take} then takes the checking ${TRY_PIECE[c.back.piece]}.`;
+    case 'take-opens-line': {
+      const lineName = c.line === 'diagonal' ? 'the diagonal' : c.line === 'file' ? `the ${c.slider.square[0]}-file` : `the ${c.slider.square[1]}${c.slider.square[1] === '1' ? 'st' : c.slider.square[1] === '2' ? 'nd' : c.slider.square[1] === '3' ? 'rd' : 'th'} rank`;
+      return `If ${t.name}, ${c.reply} opens ${lineName}: ${tryUnit(c.slider, student)} was lined up on ${tryUnit(c.target, student)} behind the ${TRY_PIECE[c.by]}, and ${c.take} takes it.`;
+    }
     case 'threats': return `${c.moves[0].startsWith('…') === (student === 'b') ? 'Your' : 'Their'} threats here are ${andList(c.moves)}: each wins material against a move that does not meet it.`;
     case 'bad-bishop': return `${lead}, ${tryUnit(c.bishop, student)} is a bad bishop: ${c.bishop.color === student ? 'your' : 'their'} own pawns on ${andList(c.pawns)} stand on its colour and block it.`;
     case 'plan': {
