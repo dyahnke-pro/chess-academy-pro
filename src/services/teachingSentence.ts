@@ -4133,6 +4133,25 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     }
     case 'reply-hits': return c.takesBack ? `If ${t.name}, ${c.reply} takes back and hits ${tryUnit(c.target, student)} as it does.` : `If ${t.name}, ${c.reply} hits ${tryUnit(c.target, student)}.`;
     case 'kicked': return `${t.name} hits ${tryUnit(c.target, student)}, but ${c.reply} steps it to ${c.to}.`;
+    case 'eyes-hole': {
+      const their = t.mover === student ? 'their' : 'your';
+      const guard = c.guard ? ` For now ${tryUnit(c.guard, student)} watches ${c.hole}.` : '';
+      return `${t.name} heads for ${c.hole}: no pawn of ${their === 'their' ? 'theirs' : 'yours'} can ever cover that square, deep in ${their} camp, a pawn of ${t.mover === student ? 'yours' : 'theirs'} backs it, and from ${t.uci.slice(2, 4)} the knight is one jump away.${guard}`;
+    }
+    case 'clears-flight': {
+      const whose = t.mover === student ? 'your' : 'their';
+      const piece = TRY_PIECE[c.piece];
+      if (c.inCheck) return `${t.name} ${c.blocks ? 'blocks the check' : 'answers the check'} and frees ${c.square} for ${whose} king, which had no square to go to.`;
+      const from = c.danger.length ? `, away from ${andList(c.danger.map((d) => tryUnit(d, student)))}` : '';
+      const after = c.between.length ? `after ${c.between.join(' ')}, ` : '';
+      return `${t.name} steps the ${piece} off ${c.square} so that ${whose} king can run there: ${after}${c.kingMove} takes it${from}. The ${piece} steps aside first, then the king goes.`;
+    }
+    case 'check-blocked': return `${t.name} uncovers a check from ${tryUnit(c.checker, student)} and hits ${tryUnit(c.target, student)}, but the ${TRY_PIECE[c.target.piece]} is not lost: ${c.reply} puts the attacked ${TRY_PIECE[c.target.piece]} itself in the way of the check.`;
+    case 'back-piece': return `${t.name} goes after the piece at the back: ${tryUnit(c.back, student)} is the one that gives the check when ${tryUnit(c.front, student).replace(/^(your|their) /, 'the ')} moves. ${c.discovery} does uncover that check, but ${c.take} then takes the checking ${TRY_PIECE[c.back.piece]}.`;
+    case 'take-opens-line': {
+      const lineName = c.line === 'diagonal' ? 'the diagonal' : c.line === 'file' ? `the ${c.slider.square[0]}-file` : `the ${c.slider.square[1]}${c.slider.square[1] === '1' ? 'st' : c.slider.square[1] === '2' ? 'nd' : c.slider.square[1] === '3' ? 'rd' : 'th'} rank`;
+      return `If ${t.name}, ${c.reply} opens ${lineName}: ${tryUnit(c.slider, student)} was lined up on ${tryUnit(c.target, student)} behind the ${TRY_PIECE[c.by]}, and ${c.take} takes it.`;
+    }
     case 'threats': return `${c.moves[0].startsWith('…') === (student === 'b') ? 'Your' : 'Their'} threats here are ${andList(c.moves)}: each wins material against a move that does not meet it.`;
     case 'bad-bishop': return `${lead}, ${tryUnit(c.bishop, student)} is a bad bishop: ${c.bishop.color === student ? 'your' : 'their'} own pawns on ${andList(c.pawns)} stand on its colour and block it.`;
     case 'plan': {
@@ -6294,6 +6313,17 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         `${Poss(l.owner)} pawn on ${l.pawn} has run far up the queenside while ${poss(l.owner)} king is still on ${l.king} and ${named(l.owner, l.home)} ${l.home.length === 1 ? 'sits' : 'sit'} at home: pawn moves like that can backfire badly without a compelling reason.`,
         `Moving the queenside pawns this early can backfire in a big way unless there is a strong reason: ${poss(l.owner)} pawn is already on ${l.pawn}, ${poss(l.owner)} king still on ${l.king}.`,
       ], k);
+    }
+    case 'exchange-no-files': {
+      // mirror -FRuDd_oXz4 #218/#219: the exchange counts for little while the rooks have no file.
+      const foe = l.owner === 'w' ? 'b' : 'w';
+      const I = l.owner === student;
+      const where = l.ends.length === 0
+        ? 'every file has a pawn of each side on it'
+        : l.ends.length === 1
+          ? `the ${l.ends[0].file}-file ends on ${poss(foe)} pawn on ${l.ends[0].pawn}, which a pawn guards`
+          : `the ${andList(l.ends.map((e) => `${e.file}-`))}files end on ${poss(foe)} pawns on ${andList(l.ends.map((e) => e.pawn))}, each guarded by a pawn`;
+      return `${I ? 'You are' : 'They are'} the exchange up, but a rook needs an open file and there is none: ${where}. Until a file opens, ${poss(l.owner)} extra rook does no more than a minor piece, which is why giving the exchange can be worth it here.`;
     }
     case 'open-file-at-king': {
       // OE2p #54/#62/#65: open the file against a king still in the middle.

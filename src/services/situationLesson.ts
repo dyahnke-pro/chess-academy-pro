@@ -186,6 +186,10 @@ export type SituationLesson =
   /** A king still on e1/e8 and the other side, not behind in development, has a pawn capture after which its
    *  file has no pawns: opening a file against a king in the middle (OE2p #54/#62/#65). */
   | { id: 'open-file-at-king'; event: 'begins'; owner: Color; capture: string; file: string; king: Square }
+  /** THE EXCHANGE WITH NO FILE (mirror -FRuDd_oXz4 #218/#219): `owner` is the exchange up (a rook for a minor
+   *  piece), no file is open, and every file half-open for the owner ends on an enemy pawn a pawn guards
+   *  (`ends`): the rooks have nothing to work on. */
+  | { id: 'exchange-no-files'; owner: Color; ends: Array<{ file: string; pawn: Square }> }
   /** The moved pawn lands, in front of its own castled king, on a square an enemy bishop sees: a bishop staring
    *  at a pawn by the king is a tactical alarm (OMpu #79). */
   | { id: 'bishop-stares'; event: 'begins'; owner: Color; pawn: Square; bishop: Square; king: Square }
@@ -1645,6 +1649,31 @@ function flankPawnsEarlyLesson(fenBefore: string, san: string, c: Chess): Situat
 /** A king still on e1/e8, queens on, move ≤ 20; the other side, not behind in
  *  development, has a pawn capture that leaves its file (d or e) with no pawns
  *  at all: a file opened against a king in the middle. */
+/** The exchange up with no file for the rooks: no file without pawns, and each file free of the owner's own
+ *  pawns ends on an enemy pawn that a pawn guards. */
+function exchangeNoFilesLesson(c: Chess): SituationLesson | null {
+  for (const owner of ['w', 'b'] as Color[]) {
+    const foe = other(owner);
+    const a = count(c, owner); const b = count(c, foe);
+    if (a.r - b.r !== 1 || (b.n + b.b) - (a.n + a.b) !== 1 || a.q !== b.q) continue;
+    const mine = pieces(c, owner).filter((p) => p.piece === 'p'); const theirs = pieces(c, foe).filter((p) => p.piece === 'p');
+    const ends: Array<{ file: string; pawn: Square }> = [];
+    let dead = true;
+    for (const f of 'abcdefgh') {
+      const own = mine.filter((p) => p.square[0] === f); const opp = theirs.filter((p) => p.square[0] === f);
+      if (own.length) continue;
+      if (!opp.length) { dead = false; break; }
+      // the pawn a rook of the owner's coming up the file meets first
+      const first = [...opp].sort((x, y) => (owner === 'w' ? Number(x.square[1]) - Number(y.square[1]) : Number(y.square[1]) - Number(x.square[1])))[0];
+      const guarded = c.attackers(first.square, foe).some((s) => c.get(s)?.type === 'p');
+      if (!guarded) { dead = false; break; }
+      ends.push({ file: f, pawn: first.square });
+    }
+    if (dead) return { id: 'exchange-no-files', owner, ends };
+  }
+  return null;
+}
+
 function openFileAtKingLesson(c: Chess): SituationLesson | null {
   const move = Number(c.fen().split(' ')[5] ?? 99);
   if (move > 20 || queensOff(c)) return null;
@@ -2518,6 +2547,7 @@ export function situationLessons(fenBefore: string, san: string, history: readon
   add(guard(() => breakChoiceLesson(fenBefore, san, c)));
   add(guard(() => flankPawnsEarlyLesson(fenBefore, san, c)));
   add(guard(() => openFileAtKingLesson(c)));
+  add(guard(() => exchangeNoFilesLesson(c)));
   add(guard(() => bishopStaresLesson(fenBefore, san, c)));
   add(guard(() => dangerSourcesLesson(fenBefore, c, san)));
   add(guard(() => d3ThenD4Lesson(fenBefore, san, c)));
@@ -2609,6 +2639,7 @@ export function lessonSquares(l: SituationLesson): Square[] {
     case 'break-choice': return [];
     case 'flank-pawns-early': return [l.pawn, l.king, ...l.home.map((p) => p.square)];
     case 'open-file-at-king': return [l.king];
+    case 'exchange-no-files': return l.ends.map((e) => e.pawn);
     case 'bishop-stares': return [l.pawn, l.bishop, l.king];
     case 'danger-sources': return [l.king, ...l.attackers.map((p) => p.square)];
     case 'd3-then-d4': return [l.from, l.to, l.ePawn];
