@@ -92,7 +92,7 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
                 else: st = 'OPEN (built: not yet verified)'
             elif rows[i][0] == 'board-doubt':
                 v = reboard.get(i)
-                st = 'closed (re-boarded: claim false / not a board idea)' if v in ('false', 'not-on-board') else 'OPEN (re-boarded: build on his board)' if v == 'reboarded' else 'OPEN (wrong board: his board not found)' if v == 'not-found' else 'OPEN (wrong board, not yet resolved)'
+                st = 'closed (re-boarded: claim false / not a board idea)' if v in ('false', 'not-on-board') else 'OPEN (re-boarded: build on his board)' if v == 'reboarded' else 'OPEN (wrong board: his board not found)' if v in ('not-found', 'unsure') else 'OPEN (wrong board, not yet resolved)'
             elif rows[i][0] in ('excluded', 'depth-dependent') and i in bannedWhy:
                 st = 'OPEN (excluded for a reason the rules do not allow: build it)'
             elif rows[i][0] in ('excluded', 'depth-dependent') and stcheck.get(i) in ('wrong', 'unclear'):
@@ -115,7 +115,7 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
             elif lab == 'board-doubt':
                 v = reboard.get(i)
                 if v in ('false', 'not-on-board'): inc('closed (re-boarded: claim false / not a board idea)')
-                else: inc('OPEN (re-boarded: build on his board)' if v == 'reboarded' else 'OPEN (wrong board: his board not found)' if v == 'not-found' else 'OPEN (wrong board, not yet resolved)'); opn.append(i)
+                else: inc('OPEN (re-boarded: build on his board)' if v == 'reboarded' else 'OPEN (wrong board: his board not found)' if v in ('not-found', 'unsure') else 'OPEN (wrong board, not yet resolved)'); opn.append(i)
             elif lab == 'not-chess': inc('label:' + lab)
             else: inc('said (labelled)')
         elif g in ('exact', 'match'): inc('OPEN (word-graded ' + g + ', not labelled)'); opn.append(i)

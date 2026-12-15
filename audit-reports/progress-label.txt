@@ -1,13 +1,15 @@
 LABELLER (danya-label2) progress — times US Central
-2026-12-15 08:06 AM CT
+2026-12-15 08:19 AM CT
 Baseline ledger: 4,509 open of 9,266.
-JOB 1 off-board drop: DONE first pass. 142 set aside (clock 58, people 33, mindset 27, opponent 10, study advice 9, personal choice the engine disagrees with 5 — depth-18 numbers in each reason). Every one also has a row in audit-reports/human-lines.jsonl (David 07:54 CT).
+JOB 1 off-board drop: DONE first pass. 140 set aside (clock 58, people 33, mindset 27, opponent 10, study advice 9, personal choice the engine disagrees with 3 — depth-18 numbers in each reason). Every one also has a row in audit-reports/human-lines.jsonl (David 07:54 CT).
   How: the four theory videos read in full; other videos: every practical/principle/habit idea read + every idea carrying a clock/people/opponent/preference word. 156 stated preferences engine-checked at depth 18 (206 boards).
 JOB 2:
-  228 wrong boards: DONE. 96 re-boarded (35 by hand replay, 61 checked matches), 132 not found, each with its reason (audit-reports/danya-reboard-w8.json; new ledger status "OPEN (wrong board: his board not found)").
+  228 wrong boards, AFTER THE COORDINATOR'S RECHECK (rules a/b/c) AND THE ANALYSED-LINE RETRY: 63 re-boarded (23 on an analysed line, line moves stored), 29 unsure, 136 not found — each with its reason (audit-reports/danya-reboard-w8.json). The first pass said 96; 33 failed the recheck (token-only matches such as the "queen sacrifice on e6" boarded to a pawn move, moves too far from the board the video is on, "rook to c1" with two rooks able to go). The retry (game boards within 2 plies of the video's board, up to 2 free plies, then his named moves in order, his pieces on their squares) placed 0 new ideas: 8 fit more than one board (unsure), the rest fit none or name no move.
   568 not graded + 204 lesson (round 8): facts read running (450 boards, ~5 a minute, log /tmp/label-grade-r8.log); labels start when PmStO-m1Eu4 is read.
 DECISIONS ONLY DAVID CAN MAKE (I continued with the stated choice):
 1. "Most players play X here" / "common at lower levels" (a move's popularity) is KEPT OPEN, not dropped as an opponent tendency: the club database computes it.
 2. Study/training advice with no board claim is set aside (human-lines kind "other").
 3. Mindset advice to the player being coached is set aside as psychology (human-lines kind "mindset").
 4. A personal choice is dropped only when it is a plain preference AND the engine's best move is 50cp+ better in a position that is not already decided (5 ideas). Preferences inside a won position, or with a board reason the engine agrees with, stay open.
+PERSONAL CHOICES RE-CHECKED (David 08:11): 2 of the 5 were what-if lines he describes, not moves he recommends (3XUh57mV8a8#51, #212: the pawn grab he calls too brazen) — put back OPEN. 3 stay set aside (1rcEbI44WqE#43, #45 Kf2; J4WzTSR3hmo#147 Nxe5).
+WHOSE LINE (David 08:13): audit-reports/line-side-w8.jsonl, 3,859 line/try ideas over the 37 videos: student 1,354, opponent 1,214, both 177, unsure 1,114 (names no move that can be placed, or no line on the record).

@@ -3,248 +3,278 @@
 "id": "1671V8LrEwk#2",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
 "san": "Nf6",
 "ply": 6,
 "line": [],
-"check": "by hand: the idea and the game/analysis line replayed; Nf6 is legal on this board"
+"analysedLine": false,
+"verdict": "reboarded",
+"lineBase": null,
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Nf6 on the board after ply 5 of the game"
 },
 {
 "id": "1671V8LrEwk#29",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11",
 "san": "Bxc3",
 "ply": 22,
 "line": [],
-"check": "by hand: the idea and the game/analysis line replayed; Bxc3 is legal on this board"
+"analysedLine": false,
+"verdict": "reboarded",
+"lineBase": null,
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Bxc3 on the board after ply 21 of the game"
 },
 {
 "id": "26ZXZEiudhA#131",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "r5k1/4p3/1p3bpp/2pR1b2/1r4P1/1NP2P1P/PK6/4R3 b - - 2 25",
 "san": "c4",
 "ply": 50,
 "line": [],
-"check": "the only time the named move is played in the video's games: c4 at ply 50"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "c4 was played at ply 50 of the game, 0 plies from the board the video is on; (a) token only"
 },
 {
 "id": "26ZXZEiudhA#178",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "r2r2k1/2pb2pp/ppn1pp1q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 w - - 0 19",
 "san": "Re4",
 "ply": null,
 "line": [
 "f6"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Re4 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Re4 on the board after the line f6"
 },
 {
 "id": "26ZXZEiudhA#179",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "r1bq2k1/ppp1prb1/2n3pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R w KQ - 2 11",
 "san": "Bf4",
 "ply": 21,
 "line": [],
-"check": "the only time the named move is played in the video's games: Bf4 at ply 21"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Bf4 was played at ply 21 of the game, 1 plies from the board the video is on; (a) he names Bf4"
 },
 {
 "id": "26ZXZEiudhA#181",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
-"readFen": "r5k1/4p3/1p3bpp/2pR1b2/5r2/p1P2P1P/PP1N2P1/2K1R3 w - - 0 23",
-"san": "g4",
-"ply": 45,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: g4 at ply 45"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is g4 at ply 45, but a piece is named with the square, but the move is a pawn move: not his move (t=1198.5s, live)"
 },
 {
 "id": "26ZXZEiudhA#69",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
-"readFen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
-"san": "Qd6",
-"ply": 6,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: Qd6 at ply 6"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "Qd6 was played at ply 6 and fits his words, but the video is on ply 61: too far from that move to be sure it is the board he means (t=531.9s, live)"
 },
 {
 "id": "26ZXZEiudhA#83",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
 "san": "Nxd7",
 "ply": null,
 "line": [
 "b6"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Nxd7 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r2r2k1/1ppb1ppp/p1n1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 7 17",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Nxd7 on the board after the line b6"
 },
 {
 "id": "26ZXZEiudhA#99",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
 "san": "f5",
 "ply": 44,
 "line": [],
-"check": "checked by hand against the game: f5 at ply 44"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "f5 was played at ply 44 of the game, 5 plies from the board the video is on; (a) token only"
 },
 {
 "id": "2Mys0GRUgM4#3",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
 "san": "Nc3",
 "ply": 5,
 "line": [],
-"check": "checked by hand against the game: Nc3 at ply 5"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Nc3 was played at ply 5 of the game, 1 plies from the board the video is on; (a) he names Nc3"
 },
 {
 "id": "2Mys0GRUgM4#6",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5",
 "san": "e5",
 "ply": 9,
 "line": [],
-"check": "by hand: the idea and the game/analysis line replayed; e5 is legal on this board"
+"analysedLine": false,
+"verdict": "reboarded",
+"lineBase": null,
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: e5 on the board after ply 8 of the game"
 },
 {
 "id": "2Mys0GRUgM4#70",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "2rr2k1/5p1p/1q4p1/p5b1/2PpP3/P2B1P2/1PQ3PP/2KR2NR w - - 2 21",
 "san": "Kb1",
 "ply": 41,
 "line": [],
-"check": "checked by hand against the game: Kb1 at ply 41"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Kb1 was played at ply 41 of the game, 2 plies from the board the video is on; (a) he names Kb1"
 },
 {
 "id": "475QvJRimkI#166",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/2P2N2/PP4PP/RNBQKB1R b KQkq - 0 6",
 "san": "Nd7",
 "ply": null,
 "line": [
 "c3"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Nd7 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Nd7 on the board after the line c3"
 },
 {
 "id": "475QvJRimkI#171",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "r2qkb1r/pp1n1ppp/2p2n2/4p1Bb/2BPP3/2P2N2/PP4PP/RN1Q1RK1 b kq - 2 9",
 "san": "Be7",
 "ply": null,
 "line": [
 "Bg5"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Be7 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Be7 on the board after the line Bg5"
 },
 {
 "id": "475QvJRimkI#287",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
 "san": "Qb3",
 "ply": 17,
 "line": [],
-"check": "by hand: the idea and the game/analysis line replayed; Qb3 is legal on this board"
+"analysedLine": false,
+"verdict": "reboarded",
+"lineBase": null,
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Qb3 on the board after ply 16 of the game"
 },
 {
 "id": "475QvJRimkI#288",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "r2qkb1r/pp1n1ppp/2p2n2/4p1Bb/2BPP3/2P2N2/PP4PP/RN1Q1RK1 b kq - 2 9",
 "san": "Qb6",
 "ply": null,
 "line": [
 "Bg5"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Qb6 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Qb6 on the board after the line Bg5"
 },
 {
 "id": "475QvJRimkI#42",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
-"readFen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
-"san": "O-O",
-"ply": 22,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "by hand: the idea and the game/analysis line replayed; O-O is legal on this board"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "which board: he predicts Black's next move before White has moved; \u2026O-O is legal only after a White move he does not name (t=550.0s, live)"
 },
 {
 "id": "475QvJRimkI#5",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "rnbqkbnr/pp3ppp/2p5/4p3/3PP3/5N2/PPP3PP/RNBQKB1R b KQkq - 1 5",
 "san": "Bg4",
 "ply": 10,
 "line": [],
-"check": "checked by hand against the game: Bg4 at ply 10"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Bg4 was played at ply 10 of the game, 2 plies from the board the video is on; (a) he names Bg4"
 },
 {
 "id": "475QvJRimkI#80",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 b - - 1 17",
 "san": "f6",
 "ply": 34,
 "line": [],
-"check": "checked by hand against the game: f6 at ply 34"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "f6 was played at ply 34 of the game, 1 plies from the board the video is on; (a) token only"
 },
 {
 "id": "475QvJRimkI#91",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17",
 "san": "Raf1",
 "ply": 33,
 "line": [],
-"check": "checked by hand against the game: Raf1 at ply 33"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Raf1 was played at ply 33 of the game, 2 plies from the board the video is on; (a) he names Raf1"
 },
 {
 "id": "6si_sctYAS0#0",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
 "san": "e6",
 "ply": 2,
 "line": [],
-"check": "by hand: the idea and the game/analysis line replayed; e6 is legal on this board"
+"analysedLine": false,
+"verdict": "reboarded",
+"lineBase": null,
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: e6 on the board after ply 1 of the game"
 },
 {
 "id": "6si_sctYAS0#107",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
 "san": "Bb5",
 "ply": null,
@@ -253,116 +283,132 @@
 "O-O",
 "f6"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Bb5 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Bb5 on the board after the line cxd4 O-O f6"
 },
 {
 "id": "6si_sctYAS0#131",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
-"readFen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
-"san": "b3",
-"ply": 13,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: b3 at ply 13"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is b3 at ply 13, but a piece is named with the square, but the move is a pawn move: not his move (t=1875.8s, review)"
 },
 {
 "id": "6si_sctYAS0#83",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
 "san": "Nf3",
 "ply": 7,
 "line": [],
-"check": "checked by hand against the game: Nf3 at ply 7"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Nf3 was played at ply 7 of the game, 2 plies from the board the video is on; (a) he names Nf3"
 },
 {
 "id": "6si_sctYAS0#88",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
 "san": "Qxd4",
 "ply": null,
 "line": [
 "cxd4"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Qxd4 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Qxd4 on the board after the line cxd4"
 },
 {
 "id": "6si_sctYAS0#89",
 "round": "r1",
 "file": "danya-board-labels-r1-w7.json",
-"verdict": "reboarded",
 "readFen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
 "san": "Bd3",
 "ply": null,
 "line": [
 "cxd4"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Bd3 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Bd3 on the board after the line cxd4"
 },
 {
 "id": "8O4UG9NtUoM#103",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "reboarded",
 "readFen": "2b2rk1/5pp1/1Q5p/8/1BpP4/b2q1N2/P4PPP/R4RK1 b - - 2 20",
 "san": "Bxb4",
 "ply": 40,
 "line": [],
-"check": "checked by hand against the game: Bxb4 at ply 40"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Bxb4 was played at ply 40 of the game, 3 plies from the board the video is on; (a) he says bishop \u2026 b4"
 },
 {
 "id": "8O4UG9NtUoM#126",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "not-found",
-"readFen": null,
-"san": null,
+"readFen": "r1b2rk1/pp1n1pp1/3b1q1p/8/3p4/2P2N2/PPB2PPP/R1BQ1RK1 w - - 0 12",
+"san": "Qd3",
 "ply": null,
-"line": [],
-"check": "names g5, Qd3, Nxf6; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played Qd3); not enough to pick one; needs the screen at t=992.2s (live)"
+"line": [
+"cxd4"
+],
+"analysedLine": true,
+"verdict": "reboarded",
+"check": "Qd3 was played in the recorded analysis line; (a) he names Qd3"
 },
 {
 "id": "8O4UG9NtUoM#61",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "reboarded",
 "readFen": "r1b2rk1/p4pp1/1n1b1q1p/8/2pP4/2P2N2/P1B1QPPP/R1B2RK1 w - - 2 15",
 "san": "Qe4",
 "ply": 29,
 "line": [],
-"check": "checked by hand against the game: Qe4 at ply 29"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Qe4 was played at ply 29 of the game, 2 plies from the board the video is on; (a) he says queen \u2026 e4"
 },
 {
 "id": "8O4UG9NtUoM#81",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "reboarded",
 "readFen": "r1b2rk1/p4pp1/1n1b2qp/8/2pPQ3/2P2N2/P1B2PPP/R1B2RK1 w - - 4 16",
 "san": "Qxa8",
 "ply": 31,
 "line": [],
-"check": "by hand: the idea and the game/analysis line replayed; Qxa8 is legal on this board"
+"analysedLine": false,
+"verdict": "reboarded",
+"lineBase": null,
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Qxa8 on the board after ply 30 of the game"
 },
 {
 "id": "91lZ8sfu-XU#0",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "reboarded",
 "readFen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
 "san": "Nf6",
 "ply": 2,
 "line": [],
-"check": "checked by hand against the game: Nf6 at ply 2"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Nf6 was played at ply 2 of the game, 2 plies from the board the video is on; (a) he says knight \u2026 f6"
 },
 {
 "id": "91lZ8sfu-XU#113",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "reboarded",
 "readFen": "r5k1/ppb2ppp/2p1r3/2Pp1pn1/3P2n1/1P2PNPq/PBQ2P1P/3RNRK1 w - - 9 21",
 "san": "Qxf5",
 "ply": null,
@@ -370,147 +416,163 @@
 "Nge1",
 "Re6"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Qxf5 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2PNP/3R1RK1 w - - 7 20",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Qxf5 on the board after the line Nge1 Re6"
 },
 {
 "id": "91lZ8sfu-XU#121",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "reboarded",
 "readFen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/2P1P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
 "san": "Bf5",
 "ply": 6,
 "line": [],
-"check": "checked by hand against the game: Bf5 at ply 6"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Bf5 was played at ply 6 of the game, 2 plies from the board the video is on; (a) he says bishop \u2026 f5"
 },
 {
 "id": "D7sbbap9lIc#169",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names c6, Rg1; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try c6); not enough to pick one; needs the screen at t=1064.8s (review)"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "retry: the moves he names (Rg1) fit 3 boards within 0 free plies of the game boards near ply 24; nothing settles which (t=1064.8s, review)"
 },
 {
 "id": "D7sbbap9lIc#171",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Ng3, Nf5, c3; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try Nf5); not enough to pick one; needs the screen at t=1100.1s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Ng3, Nf5, c3; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 27), with up to 2 free plies, the moves he names do not play in his order with the pieces he places (or he names one bare square, too little to pick a board) (t=1100.1s, review)"
 },
 {
 "id": "D7sbbap9lIc#172",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "reboarded",
-"readFen": "4rrnk/ppp2pp1/3p3p/6P1/8/2NPQ3/PP5P/2KR3R w - - 1 23",
-"san": "Qh3",
-"ply": 45,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "by hand: the idea and the game/analysis line replayed; Qh3 is legal on this board"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "review talk with no board on the record; Qh3 was played at ply 45 but he presents it as one approach among others, and nothing ties his words to that moment (t=1100.1s, review)"
 },
 {
 "id": "D7sbbap9lIc#173",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bd4, Ne2, e2; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try Bd4); not enough to pick one; needs the screen at t=1100.1s (review)"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "retry: the moves he names (Bd4) fit 2 boards within 0 free plies of the game boards near ply 27; nothing settles which (t=1100.1s, review)"
 },
 {
 "id": "D7sbbap9lIc#183",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "reboarded",
-"readFen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
-"san": "f5",
-"ply": 33,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "by hand: the idea and the game/analysis line replayed; f5 is legal on this board"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "review talk with no board on the record; f5 after a knight move fits ply 32-33 but nothing ties his words to that moment (t=1206.2s, review)"
 },
 {
 "id": "D7sbbap9lIc#184",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names f6, Bxf6, h4; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try f6); not enough to pick one; needs the screen at t=1206.2s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names f6, Bxf6, h4; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 31), with up to 2 free plies, the moves he names do not play in his order with the pieces he places (or he names one bare square, too little to pick a board) (t=1206.2s, review)"
 },
 {
 "id": "D7sbbap9lIc#190",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bg5, Nxg5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try Bg5); not enough to pick one; needs the screen at t=1276.9s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Bg5, Nxg5; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1276.9s, review)"
 },
 {
 "id": "D7sbbap9lIc#193",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "reboarded",
-"readFen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
-"san": "Qd2",
-"ply": 17,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: Qd2 at ply 17"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "Qd2 was played at ply 17 and fits his words, but the video is on a board with no game ply: too far from that move to be sure it is the board he means (t=1312.3s, review)"
 },
 {
 "id": "D7sbbap9lIc#85",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "reboarded",
 "readFen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
 "san": "Nxe3",
 "ply": 34,
 "line": [],
-"check": "by hand: the idea and the game/analysis line replayed; Nxe3 is legal on this board"
+"analysedLine": false,
+"verdict": "reboarded",
+"lineBase": null,
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Nxe3 on the board after ply 33 of the game"
 },
 {
 "id": "D7sbbap9lIc#86",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "reboarded",
 "readFen": "r4rn1/ppp2ppk/3pb1qp/5PP1/4P3/2N1n3/PPP1B1QP/2KR3R w - - 0 18",
 "san": "fxg6+",
 "ply": null,
 "line": [
 "Nxe3"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; fxg6+ is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: fxg6+ on the board after the line Nxe3"
 },
 {
 "id": "DqBi8Zt412s#117",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "reboarded",
-"readFen": "r3k1nr/pp3p1p/4b3/3p1P2/3p1n2/3B1N2/PPP3PP/R1BKR3 w kq - 1 16",
-"san": "Bxf4",
-"ply": 31,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: Bxf4 at ply 31"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is Bxf4 at ply 31, but he says knight \u2026 f4: not his move (t=720.3s, review)"
 },
 {
 "id": "DqBi8Zt412s#129",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "reboarded",
 "readFen": "r1bqkb1r/pppp1ppp/5nn1/4P3/5P2/2N5/PPP3PP/R1BQKBNR b KQkq - 0 6",
 "san": "Ng8",
 "ply": null,
@@ -520,105 +582,111 @@
 "Ng6",
 "e5"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Ng8 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r1bqkbnr/pppp1ppp/8/4n3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 4",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Ng8 on the board after the line Nf6 f4 Ng6 e5"
 },
 {
 "id": "Mre1JH64oWs#1",
 "round": "r2",
 "file": "danya-board-labels-r2-w4.json",
-"verdict": "reboarded",
 "readFen": "rnbqkbnr/pppppppp/8/8/8/4P3/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
 "san": "d5",
 "ply": 2,
 "line": [],
-"check": "checked by hand against the game: d5 at ply 2"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "d5 was played at ply 2 of the game, 1 plies from the board the video is on; (a) token only"
 },
 {
 "id": "-FRuDd_oXz4#152",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names g8; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1132.8s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names g8; retry: from the game boards within 2 plies of the video's board (ply 66), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=1132.8s, live)"
 },
 {
 "id": "-FRuDd_oXz4#163",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "5k2/p1p2r2/3p3p/2pP2N1/6R1/8/r4PK1/4R3 w - - 4 39",
-"san": "Nxf7",
-"ply": 77,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: Nxf7 at ply 77"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is Nxf7 at ply 77, but he says rook \u2026 f7: not his move (t=1167.2s, live)"
 },
 {
 "id": "-FRuDd_oXz4#177",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names c3; the named move fits more than one board of the video's games (nearest: try c3); not enough to pick one; needs the screen at t=1289.5s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names c3; retry: from the game boards within 2 plies of the video's board (ply 1), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=1289.5s, review)"
 },
 {
 "id": "-FRuDd_oXz4#184",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1383.8s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment (t=1383.8s, review)"
 },
 {
 "id": "-FRuDd_oXz4#216",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Rf3, Qxf3, Rf8, f8; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played Rf8); not enough to pick one; needs the screen at t=1729.4s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Rf3, Qxf3, Rf8, f8; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 25), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=1729.4s, review)"
 },
 {
 "id": "-FRuDd_oXz4#288",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
-"san": "Rfc1",
+"readFen": null,
+"san": null,
 "ply": null,
-"line": [
-"Re8"
-],
-"check": "by hand: the idea and the game/analysis line replayed; Rfc1 is legal on this board"
+"line": [],
+"analysedLine": false,
+"verdict": "unsure",
+"check": "he says only \"the rook to c1\"; both rooks can reach c1 on the board after \u2026Re8 and neither the game nor the recorded line settles which (t=2106.5s, review)"
 },
 {
 "id": "-FRuDd_oXz4#290",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
-"san": "Rfc1",
+"readFen": null,
+"san": null,
 "ply": null,
-"line": [
-"Re8"
-],
-"check": "by hand: the idea and the game/analysis line replayed; Rfc1 is legal on this board"
+"line": [],
+"analysedLine": false,
+"verdict": "unsure",
+"check": "the c1-or-e1 comparison does not say which rook; both can reach c1 on the board after \u2026Re8 (t=2106.5s, review)"
 },
 {
 "id": "-FRuDd_oXz4#293",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2pbq/3B1Q2/P1P2P2/R3RKN1 w - - 1 24",
 "san": "Rec1",
 "ply": null,
@@ -631,13 +699,15 @@
 "e5",
 "Bg4"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Rec1 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Rec1 on the board after the line Re8 Rfe1 Re5 Kf1 Rg5 e5 Bg4"
 },
 {
 "id": "-FRuDd_oXz4#296",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2pbq/3B1Q2/P1P2P2/R3RKN1 w - - 1 24",
 "san": "Rec1",
 "ply": null,
@@ -650,13 +720,15 @@
 "e5",
 "Bg4"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Rec1 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Rec1 on the board after the line Re8 Rfe1 Re5 Kf1 Rg5 e5 Bg4"
 },
 {
 "id": "-FRuDd_oXz4#301",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2Qbq/3B4/P1P2P2/R3RKN1 b - - 0 24",
 "san": "Be2+",
 "ply": null,
@@ -670,35 +742,40 @@
 "Bg4",
 "Qxf4"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Be2+ is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: \u2026Be2+ Nxe2 \u2026Qh3 is mate on this board (replayed); Be2+ on the board after the line Re8 Rfe1 Re5 Kf1 Rg5 e5 Bg4 Qxf4"
 },
 {
 "id": "-FRuDd_oXz4#46",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PPK/R2Q1R2 b - - 3 12",
 "san": "Nh5",
 "ply": 24,
 "line": [],
-"check": "by hand: the idea and the game/analysis line replayed; Nh5 is legal on this board"
+"analysedLine": false,
+"verdict": "reboarded",
+"lineBase": null,
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Nh5 on the board after ply 23 of the game"
 },
 {
 "id": "-FRuDd_oXz4#57",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "r1bq1rk1/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N1P/P1P2PP1/R1BQ1RK1 w - - 1 10",
 "san": "c4",
 "ply": 19,
 "line": [],
-"check": "checked by hand against the game: c4 at ply 19"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "c4 was played at ply 19 of the game, 6 plies from the board the video is on; (a) he says pawn \u2026 c4"
 },
 {
 "id": "-Y5bZoD6TM0#124",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "r1bqkb1r/pp1npppp/3p1n2/1B6/3NP3/2N5/PPP2PPP/R1BQK2R b KQkq - 2 6",
 "san": "a6",
 "ply": null,
@@ -709,24 +786,27 @@
 "Nf6",
 "Nc3"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; a6 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: a6 on the board after the line d4 cxd4 Nxd4 Nf6 Nc3"
 },
 {
 "id": "-Y5bZoD6TM0#125",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names e4, e5, b5; an analysis line; the recorded line does not contain the named move in a way that fixes one board; the named move fits more than one board of the video's games (nearest: try e5); not enough to pick one; needs the screen at t=906.3s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names e4, e5, b5; retry: from the game boards within 2 plies of the video's board (ply 6), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=906.3s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#126",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "r1bqkb1r/1p1npppp/p2p1n2/1B6/3NP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
 "san": "Ba4",
 "ply": null,
@@ -738,13 +818,15 @@
 "Nc3",
 "a6"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Ba4 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Ba4 on the board after the line d4 cxd4 Nxd4 Nf6 Nc3 a6"
 },
 {
 "id": "-Y5bZoD6TM0#127",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "r1bqkb1r/1p1npppp/p2p1n2/8/B2NP3/2N5/PPP2PPP/R1BQK2R b KQkq - 1 7",
 "san": "b5",
 "ply": null,
@@ -757,222 +839,243 @@
 "a6",
 "Ba4"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; b5 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: b5 on the board after the line d4 cxd4 Nxd4 Nf6 Nc3 a6 Ba4"
 },
 {
 "id": "-Y5bZoD6TM0#129",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names b5, Bb7; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try b5); not enough to pick one; needs the screen at t=939.6s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names b5, Bb7; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 6), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=939.6s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#133",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names c4; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played c4); not enough to pick one; needs the screen at t=972.8s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names c4; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=972.8s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#134",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Nf6, f6; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played Nf6); not enough to pick one; needs the screen at t=972.8s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Nf6, f6; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=972.8s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#137",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Rc8, c8; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try Rc8); not enough to pick one; needs the screen at t=1006.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Rc8, c8; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1006.0s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#140",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 4 5",
-"san": "d3",
-"ply": 9,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: d3 at ply 9"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is d3 at ply 9, but he says queen \u2026 d3: not his move (t=1006.0s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#147",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 0 5",
-"san": "e6",
-"ply": 10,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: e6 at ply 10"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "e6 was played at ply 10 and fits his words, but the video is on a board with no game ply: too far from that move to be sure it is the board he means (t=1072.5s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#153",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names b5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try b5); not enough to pick one; needs the screen at t=1105.7s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names b5; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1105.7s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#154",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names b3, b5, c4; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played c4); not enough to pick one; needs the screen at t=1105.7s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names b3, b5, c4; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1105.7s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#158",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Nc6; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try Nc6); not enough to pick one; needs the screen at t=1138.9s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Nc6; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1138.9s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#159",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bg5, e6, Qd2; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played Bg5); not enough to pick one; needs the screen at t=1138.9s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Bg5, e6, Qd2; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1138.9s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#163",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names e5, d4; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played e5); not enough to pick one; needs the screen at t=1205.3s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names e5, d4; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1205.3s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#164",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names e5, d5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played e5); not enough to pick one; needs the screen at t=1205.3s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names e5, d5; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1205.3s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#165",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 4 5",
-"san": "d3",
-"ply": 9,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: d3 at ply 9"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "d3 was played at ply 9 and fits his words, but the video is on a board with no game ply: too far from that move to be sure it is the board he means (t=1205.3s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#166",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Nf6; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played Nf6); not enough to pick one; needs the screen at t=1238.6s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Nf6; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1238.6s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#167",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bg5, Bxf6, f6, d5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played Bg5); not enough to pick one; needs the screen at t=1238.6s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Bg5, Bxf6, f6, d5; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1238.6s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#175",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Nd5, d5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try Nd5); not enough to pick one; needs the screen at t=1305.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Nd5, d5; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1305.0s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#179",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names b4, Bxf6, f6; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try b4); not enough to pick one; needs the screen at t=1338.2s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names b4, Bxf6, f6; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1338.2s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#181",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
 "san": "Bb5",
 "ply": 5,
 "line": [],
-"check": "the only time the named move is played in the video's games: Bb5 at ply 5"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Bb5 was played at ply 5 of the game, 1 plies from the board the video is on; (a) he says bishop \u2026 b5"
 },
 {
 "id": "-Y5bZoD6TM0#183",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
 "san": "Bb5",
 "ply": 5,
 "line": [],
-"check": "the only time the named move is played in the video's games: Bb5 at ply 5"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Bb5 was played at ply 5 of the game, 1 plies from the board the video is on; (a) he names Bb5"
 },
 {
 "id": "-Y5bZoD6TM0#201",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "r1bqkbnr/1p1npppp/p2p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
 "san": "Ba4",
 "ply": null,
@@ -980,1614 +1083,1773 @@
 "O-O",
 "a6"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Ba4 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Ba4 on the board after the line O-O a6"
 },
 {
 "id": "-Y5bZoD6TM0#220",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 0 5",
 "san": "e6",
 "ply": 10,
 "line": [],
-"check": "by hand: the idea and the game/analysis line replayed; e6 is legal on this board"
+"analysedLine": false,
+"verdict": "reboarded",
+"lineBase": null,
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: e6 on the board after ply 9 of the game"
 },
 {
 "id": "-Y5bZoD6TM0#257",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names c8; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2035.9s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names c8; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 24), with up to 2 free plies, the moves he names do not play in his order with the pieces he places (or he names one bare square, too little to pick a board) (t=2035.9s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#258",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2035.9s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment (t=2035.9s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#259",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
-"san": "Bb5",
-"ply": 5,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: Bb5 at ply 5"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "Bb5 was played at ply 5 and fits his words, but the video is on a board with no game ply: too far from that move to be sure it is the board he means (t=2069.1s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#263",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2069.1s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2069.1s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#270",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2168.8s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2168.8s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#271",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 0 5",
-"san": "e6",
-"ply": 10,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: e6 at ply 10"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is e6 at ply 10, but he says queen \u2026 e6: not his move (t=2168.8s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#272",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2168.8s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2168.8s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#274",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names e5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played e5); not enough to pick one; needs the screen at t=2202.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names e5; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2202.0s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#276",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2202.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2202.0s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#278",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names c5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played c5); not enough to pick one; needs the screen at t=2202.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names c5; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2202.0s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#280",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names b2; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2235.2s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names b2; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2235.2s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#283",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/4P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 0 5",
-"san": "e6",
-"ply": 10,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: e6 at ply 10"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is e6 at ply 10, but he says queen \u2026 e6: not his move (t=2268.4s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#286",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2268.4s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2268.4s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#287",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2301.7s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment (t=2301.7s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#289",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names b2; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2301.7s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names b2; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 24), with up to 2 free plies, the moves he names do not play in his order with the pieces he places (or he names one bare square, too little to pick a board) (t=2301.7s, review)"
 },
 {
 "id": "-Y5bZoD6TM0#55",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bc4, c4; the named move fits more than one board of the video's games (nearest: played c4); not enough to pick one; needs the screen at t=412.9s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Bc4, c4; retry: from the game boards within 2 plies of the video's board (ply 21), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=412.9s, live)"
 },
 {
 "id": "-Y5bZoD6TM0#56",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bxc4, c4; the named move fits more than one board of the video's games (nearest: played c4); not enough to pick one; needs the screen at t=412.9s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Bxc4, c4; retry: from the game boards within 2 plies of the video's board (ply 21), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=412.9s, live)"
 },
 {
 "id": "-Y5bZoD6TM0#98",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
 "san": "Bd7",
 "ply": 6,
 "line": [],
-"check": "by hand: the idea and the game/analysis line replayed; Bd7 is legal on this board"
+"analysedLine": false,
+"verdict": "reboarded",
+"lineBase": null,
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Bd7 on the board after ply 5 of the game"
 },
 {
 "id": "0ipLPOAN_m8#133",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Nc3, e5, e4; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played Nc3); not enough to pick one; needs the screen at t=1033.2s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Nc3, e5, e4; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1033.2s, review)"
 },
 {
 "id": "0ipLPOAN_m8#142",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Nf3, Bf5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played Nf3); not enough to pick one; needs the screen at t=1165.3s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Nf3, Bf5; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1165.3s, review)"
 },
 {
 "id": "0ipLPOAN_m8#148",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r1bq1rk1/ppp1ppb1/3p1npp/8/2PP4/2N2NP1/PP2PPBP/R2Q1RK1 b - - 1 9",
-"san": "c5",
-"ply": 18,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: c5 at ply 18"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "c5 was played at ply 18 and fits his words, but the video is on a board with no game ply: too far from that move to be sure it is the board he means (t=1231.4s, review)"
 },
 {
 "id": "0ipLPOAN_m8#149",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r1bq1rk1/pp2ppb1/3p1npp/2pP4/2P5/2N2NP1/PP2PPBP/R2Q1RK1 b - - 0 10",
-"san": "Bf5",
-"ply": 20,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: Bf5 at ply 20"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "Bf5 was played at ply 20 and fits his words, but the video is on a board with no game ply: too far from that move to be sure it is the board he means (t=1231.4s, review)"
 },
 {
 "id": "0ipLPOAN_m8#172",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Qd4; the named move fits more than one board of the video's games (nearest: try Qd4); not enough to pick one; needs the screen at t=1495.5s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Qd4; retry: from the game boards within 2 plies of the video's board (ply 52), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=1495.5s, review)"
 },
 {
 "id": "0ipLPOAN_m8#191",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "rnbqk2r/pp2p1bp/2p2np1/3p4/3P4/2N1BP2/PPPQ2PP/R3KBNR w KQkq - 0 9",
 "san": "Bh6",
 "ply": 17,
 "line": [],
-"check": "by hand: the idea and the game/analysis line replayed; Bh6 is legal on this board"
+"analysedLine": false,
+"verdict": "reboarded",
+"lineBase": null,
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Bh6 on the board after ply 16 of the game"
 },
 {
 "id": "0ipLPOAN_m8#254",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names h1; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2166.2s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names h1; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 40), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=2166.2s, review)"
 },
 {
 "id": "0ipLPOAN_m8#255",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names e7, d6, c7; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try d6); not enough to pick one; needs the screen at t=2166.2s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names e7, d6, c7; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 40), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=2166.2s, review)"
 },
 {
 "id": "0ipLPOAN_m8#256",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r1bq1rn1/3np2Q/2pk2p1/p2p2P1/Np1P4/5P2/PPP5/1K2RBNR w - - 3 21",
-"san": "Qh2",
-"ply": 41,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: Qh2 at ply 41"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "Qh2 was played at ply 41 and fits his words, but the video is on a board with no game ply: too far from that move to be sure it is the board he means (t=2201.2s, review)"
 },
 {
 "id": "0ipLPOAN_m8#258",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Qf7, h5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played h5); not enough to pick one; needs the screen at t=2201.2s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Qf7, h5; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2201.2s, review)"
 },
 {
 "id": "0ipLPOAN_m8#262",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names g4; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played g4); not enough to pick one; needs the screen at t=2236.2s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names g4; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2236.2s, review)"
 },
 {
 "id": "0ipLPOAN_m8#263",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names g4, Rf8; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played g4); not enough to pick one; needs the screen at t=2236.2s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names g4, Rf8; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2236.2s, review)"
 },
 {
 "id": "0ipLPOAN_m8#282",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "hand replay failed (IllegalMoveError: illegal san: 'dxc5' in rnbqk2r/pp1nppbp/6p1/2PpP3/8/2N1BP2/P); needs the screen at t=2376.1s"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "hand replay failed: illegal san: 'dxc5' in rnbqk2r/pp1nppbp/6p1/2PpP3/8/2N1BP2/PPPQ2PP/R3K (t=2376.1s, review)"
 },
 {
 "id": "0ipLPOAN_m8#288",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names h5, c5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played h5); not enough to pick one; needs the screen at t=2446.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names h5, c5; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 19), with up to 2 free plies, the moves he names do not play in his order with the pieces he places (or he names one bare square, too little to pick a board) (t=2446.0s, review)"
 },
 {
 "id": "0ipLPOAN_m8#289",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Ng3, Rh3; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try Ng3); not enough to pick one; needs the screen at t=2446.0s (review)"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "retry: the moves he names (Ng3 Rh3) fit 6 boards within 2 free plies of the game boards near ply 19; nothing settles which (t=2446.0s, review)"
 },
 {
 "id": "0ipLPOAN_m8#290",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r1bq1rk1/3np1bp/2p2npB/p2p4/Np1P2P1/5P2/PPPQ4/1K1R1BNR w - - 1 16",
-"san": "Bxg7",
-"ply": 31,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: Bxg7 at ply 31"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "Bxg7 was played at ply 31 and fits his words, but the video is on ply 19: too far from that move to be sure it is the board he means (t=2446.0s, review)"
 },
 {
 "id": "0ipLPOAN_m8#291",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Kg8, Bd3, Bxg6; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try Kg8); not enough to pick one; needs the screen at t=2481.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Kg8, Bd3, Bxg6; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2481.0s, review)"
 },
 {
 "id": "0ipLPOAN_m8#293",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names g5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played g5); not enough to pick one; needs the screen at t=2481.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names g5; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2481.0s, review)"
 },
 {
 "id": "0ipLPOAN_m8#294",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names g2; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2481.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names g2; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2481.0s, review)"
 },
 {
 "id": "0ipLPOAN_m8#295",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bd3, Rh5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try Bd3); not enough to pick one; needs the screen at t=2516.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Bd3, Rh5; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2516.0s, review)"
 },
 {
 "id": "0ipLPOAN_m8#296",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bxg6; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2516.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Bxg6; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2516.0s, review)"
 },
 {
 "id": "0ipLPOAN_m8#297",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names g6, Rxh7, f6; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played g6); not enough to pick one; needs the screen at t=2516.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names g6, Rxh7, f6; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2516.0s, review)"
 },
 {
 "id": "0ipLPOAN_m8#298",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names g6, h5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played g6); not enough to pick one; needs the screen at t=2516.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names g6, h5; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2516.0s, review)"
 },
 {
 "id": "0ipLPOAN_m8#301",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bh3, Rf5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try Bh3); not enough to pick one; needs the screen at t=2551.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Bh3, Rf5; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2551.0s, review)"
 },
 {
 "id": "0ipLPOAN_m8#302",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Qxg6; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try Qxg6); not enough to pick one; needs the screen at t=2551.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Qxg6; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2551.0s, review)"
 },
 {
 "id": "0ipLPOAN_m8#303",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r1bq1rn1/3n4/2pk2p1/p2pp1P1/Np1P4/5P2/PPP4Q/1K2RBNR w - - 0 22",
-"san": "Rxe5",
-"ply": 43,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: Rxe5 at ply 43"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "Rxe5 was played at ply 43 and fits his words, but the video is on a board with no game ply: too far from that move to be sure it is the board he means (t=2551.0s, review)"
 },
 {
 "id": "0ipLPOAN_m8#308",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Nxe6, e6; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: try e6); not enough to pick one; needs the screen at t=2585.9s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Nxe6, e6; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 0), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=2585.9s, review)"
 },
 {
 "id": "0ipLPOAN_m8#311",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Ne8, Nc5, c5; the named move fits more than one board of the video's games (nearest: played c5); not enough to pick one; needs the screen at t=2620.9s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Ne8, Nc5, c5; retry: from the game boards within 2 plies of the video's board (ply 0), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=2620.9s, live)"
 },
 {
 "id": "0ipLPOAN_m8#401",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "6k1/7p/1p2R1p1/3p4/p2P2P1/3KP3/1r5P/8 b - - 0 41",
 "san": "a3",
 "ply": 82,
 "line": [],
-"check": "the only time the named move is played in the video's games: a3 at ply 82"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "a3 was played at ply 82 of the game, 2 plies from the board the video is on; (a) he says pawn \u2026 a3"
 },
 {
 "id": "0ipLPOAN_m8#432",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names c6, d5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played c6); not enough to pick one; needs the screen at t=3260.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names c6, d5; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 10), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=3260.0s, review)"
 },
 {
 "id": "0ipLPOAN_m8#439",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Nxc3, bxc3, Bf5, c3; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played Nxc3); not enough to pick one; needs the screen at t=3294.4s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Nxc3, bxc3, Bf5, c3; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=3294.4s, review)"
 },
 {
 "id": "0ipLPOAN_m8#440",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r1bq1rk1/pp2ppbp/2n3p1/3p4/3Pn3/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 3 10",
-"san": "e3",
-"ply": 19,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: e3 at ply 19"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "e3 was played at ply 19 and fits his words, but the video is on a board with no game ply: too far from that move to be sure it is the board he means (t=3294.4s, review)"
 },
 {
 "id": "0ipLPOAN_m8#441",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=3328.9s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=3328.9s, review)"
 },
 {
 "id": "0ipLPOAN_m8#445",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names e4, d5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played e4); not enough to pick one; needs the screen at t=3328.9s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names e4, d5; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 67), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=3328.9s, review)"
 },
 {
 "id": "0ipLPOAN_m8#67",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "r2q1rk1/4pp2/3p2pp/1bpPb3/1p2P1P1/7P/PP1QNPB1/R3R1K1 b - - 3 20",
 "san": "Bg7",
 "ply": 40,
 "line": [],
-"check": "checked by hand against the game: Bg7 at ply 40"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Bg7 was played at ply 40 of the game, 1 plies from the board the video is on; (a) he names Bg7"
 },
 {
 "id": "1AMYr01rkHE#122",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=714.4s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=714.4s, review)"
 },
 {
 "id": "1AMYr01rkHE#137",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Nc4, c4; an analysis line; the recorded line does not contain the named move in a way that fixes one board; the named move fits more than one board of the video's games (nearest: try c4); not enough to pick one; needs the screen at t=898.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Nc4, c4; retry: from the game boards within 2 plies of the video's board (ply 13), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=898.0s, review)"
 },
 {
 "id": "1AMYr01rkHE#182",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
 "readFen": "3r1bk1/3r1n1p/p1p1q1p1/Pb2p3/2p1P3/1pP1BNNP/1P1R1PPK/R1Q5 w - - 0 28",
 "san": "Bb6",
 "ply": 55,
 "line": [],
-"check": "checked by hand against the game: Bb6 at ply 55"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Bb6 was played at ply 55 of the game, 2 plies from the board the video is on; (a) he names Bb6"
 },
 {
 "id": "1AMYr01rkHE#189",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "5bk1/5n2/pB2q1p1/Pbp1p2p/2p1P3/1pPr1PNP/1P4PK/R3QN2 b - - 1 34",
-"san": "Qd6",
-"ply": 68,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: Qd6 at ply 68"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "Qd6 was played at ply 68 and fits his words, but the video is on ply 52: too far from that move to be sure it is the board he means (t=1356.9s, review)"
 },
 {
 "id": "1AMYr01rkHE#234",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "8/8/p7/P1N1p1k1/4Pp1p/1P2nP2/3K2P1/8 b - - 0 59",
-"san": "Nxg2",
-"ply": 118,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: Nxg2 at ply 118"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is Nxg2 at ply 118, but token only: not his move (t=1632.3s, review)"
 },
 {
 "id": "1AMYr01rkHE#244",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r4rk1/p2qn1bp/bpp2pp1/P1p1p3/2N1P3/2PP1N1P/1P3PP1/R1BQR1K1 b - - 0 13",
-"san": "b5",
-"ply": 26,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: b5 at ply 26"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "b5 was played at ply 26 and fits his words, but the video is on ply 87: too far from that move to be sure it is the board he means (t=1724.1s, review)"
 },
 {
 "id": "1AMYr01rkHE#5",
 "round": "r3",
 "file": "danya-board-labels-r3-w4.json",
-"verdict": "reboarded",
-"readFen": "r1bqkbnr/pp1ppp1p/2B3p1/2p5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4",
-"san": "dxc6",
-"ply": 8,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: dxc6 at ply 8"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is dxc6 at ply 8, but token only: not his move (t=49.8s, live)"
 },
 {
 "id": "25w0mYsx_Lk#129",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bf2; an analysis line; the recorded line does not contain the named move in a way that fixes one board; the named move fits more than one board of the video's games (nearest: try Bf2); not enough to pick one; needs the screen at t=1016.3s (review)"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "retry: the moves he names (Bf2) fit 2 boards within 0 free plies of the game boards near ply 26; nothing settles which (t=1016.3s, review)"
 },
 {
 "id": "25w0mYsx_Lk#152",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; an analysis line; the recorded line does not contain the named move in a way that fixes one board; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1270.6s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=1270.6s, review)"
 },
 {
 "id": "25w0mYsx_Lk#49",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=344.4s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=344.4s, live)"
 },
 {
 "id": "25w0mYsx_Lk#57",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=393.1s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=393.1s, live)"
 },
 {
 "id": "358seoKegqA#172",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "reboarded",
-"readFen": "3r2k1/pp2q1p1/4p2p/8/2PpR1n1/6P1/PP4KP/R3Q3 b - - 0 25",
-"san": "Ne3+",
-"ply": 50,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: Ne3+ at ply 50"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "Ne3+ was played at ply 50 and fits his words, but the video is on ply 62: too far from that move to be sure it is the board he means (t=1172.8s, live)"
 },
 {
 "id": "358seoKegqA#219",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "reboarded",
-"readFen": "8/pp3kp1/7p/8/2P1R1P1/1P4K1/r6P/8 w - - 1 42",
-"san": "c5",
-"ply": 83,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: c5 at ply 83"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "c5 was played at ply 83 and fits his words, but the video is on ply 92: too far from that move to be sure it is the board he means (t=1639.5s, live)"
 },
 {
 "id": "358seoKegqA#330",
 "round": "r4",
 "file": "fires-b1-queue.json",
-"verdict": "reboarded",
-"readFen": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/2r5/8 b - - 5 47",
-"san": "Rb2",
-"ply": 94,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: Rb2 at ply 94"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "Rb2 was played at ply 94 and fits his words, but the video is on ply 131: too far from that move to be sure it is the board he means (t=2790.7s, review)"
 },
 {
 "id": "358seoKegqA#74",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "reboarded",
 "readFen": "r2q1rk1/pp1bb1pp/2n1pn2/2p5/2P2B2/2N2N2/PP2BPPP/R2Q1RK1 b - - 7 12",
 "san": "Ne4",
 "ply": null,
 "line": [
 "Bf4"
 ],
-"check": "by hand: the idea and the game/analysis line replayed; Ne4 is legal on this board"
+"analysedLine": true,
+"verdict": "reboarded",
+"lineBase": "r2q1rk1/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 w - - 6 12",
+"check": "by hand, checked against (a) the piece and action he names, (b) the board the video is on, (c) no ambiguity: Ne4 on the board after the line Bf4"
 },
 {
 "id": "3XUh57mV8a8#176",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bd3, d3; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played Bd3); not enough to pick one; needs the screen at t=940.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Bd3, d3; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 24), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=940.0s, review)"
 },
 {
 "id": "3XUh57mV8a8#199",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names g3; an analysis line; the recorded line does not contain the named move in a way that fixes one board; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1154.8s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names g3; retry: from the game boards within 2 plies of the video's board (ply 29), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=1154.8s, review)"
 },
 {
 "id": "3XUh57mV8a8#212",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1246.9s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1246.9s, review)"
 },
 {
 "id": "3XUh57mV8a8#218",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1308.3s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1308.3s, review)"
 },
 {
 "id": "3XUh57mV8a8#220",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names g3; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1339.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names g3; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=1339.0s, review)"
 },
 {
 "id": "3nyxVHwDCTY#174",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bxd7+, Bxd7, d7; an analysis line; the recorded line does not contain the named move in a way that fixes one board; the named move fits more than one board of the video's games (nearest: played Bxd7+); not enough to pick one; needs the screen at t=1230.4s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Bxd7+, Bxd7, d7; retry: from the game boards within 2 plies of the video's board (ply 2), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=1230.4s, review)"
 },
 {
 "id": "3nyxVHwDCTY#184",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "reboarded",
 "readFen": "r3kb1r/1bqn1ppp/p3pn2/2pp4/Pp2P3/1B1P1N2/1PPBNPPP/R2QK2R w KQkq - 0 12",
 "san": "Bf4",
 "ply": 23,
 "line": [],
-"check": "the only time the named move is played in the video's games: Bf4 at ply 23"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Bf4 was played at ply 23 of the game, 2 plies from the board the video is on; (a) he says bishop \u2026 f4"
 },
 {
 "id": "3nyxVHwDCTY#2",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names e4; the named move fits more than one board of the video's games (nearest: played e4); not enough to pick one; needs the screen at t=19.6s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names e4; retry: from the game boards within 2 plies of the video's board (ply 1), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=19.6s, live)"
 },
 {
 "id": "3nyxVHwDCTY#280",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names e7; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2195.9s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names e7; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2195.9s, review)"
 },
 {
 "id": "3nyxVHwDCTY#284",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2256.9s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment; no neighbouring idea within 45 s is on a game board, so the board the video is on is unknown (t=2256.9s, review)"
 },
 {
 "id": "3nyxVHwDCTY#40",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names b4, c3; the named move fits more than one board of the video's games (nearest: played b4); not enough to pick one; needs the screen at t=239.5s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names b4, c3; retry: from the game boards within 2 plies of the video's board (ply 11), with up to 2 free plies, the moves he names do not play in his order with the pieces he places (or he names one bare square, too little to pick a board) (t=239.5s, live)"
 },
 {
 "id": "3nyxVHwDCTY#403",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names e5, e6; an analysis line; the recorded line does not contain the named move in a way that fixes one board; the named move fits more than one board of the video's games (nearest: played e5); not enough to pick one; needs the screen at t=3115.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names e5, e6; retry: from the game boards within 2 plies of the video's board (ply 13), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=3115.0s, review)"
 },
 {
 "id": "3nyxVHwDCTY#422",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names c6; an analysis line; the recorded line does not contain the named move in a way that fixes one board; the named move fits more than one board of the video's games (nearest: played c6); not enough to pick one; needs the screen at t=3175.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is c6 at ply None, but token only: not his move (t=3175.0s, review)"
 },
 {
 "id": "3nyxVHwDCTY#441",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; an analysis line; the recorded line does not contain the named move in a way that fixes one board; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=3295.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=3295.0s, review)"
 },
 {
 "id": "3nyxVHwDCTY#449",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names b2; an analysis line; the recorded line does not contain the named move in a way that fixes one board; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=3325.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names b2; retry: from the game boards within 2 plies of the video's board (ply 30), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=3325.0s, review)"
 },
 {
 "id": "3nyxVHwDCTY#457",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=3355.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=3355.0s, review)"
 },
 {
 "id": "3nyxVHwDCTY#461",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=3385.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment (t=3385.0s, review)"
 },
 {
 "id": "3nyxVHwDCTY#485",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=3505.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment (t=3505.0s, review)"
 },
 {
 "id": "3nyxVHwDCTY#57",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bb7, b7; the named move fits more than one board of the video's games (nearest: played Bb7); not enough to pick one; needs the screen at t=331.9s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Bb7, b7; retry: from the game boards within 2 plies of the video's board (ply 18), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=331.9s, live)"
 },
 {
 "id": "AtNlFBWBWPw#251",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bh6, f8; the named move fits more than one board of the video's games (nearest: played Bh6); not enough to pick one; needs the screen at t=2104.7s (review)"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "retry: the moves he names (Bh6) fit 5 boards within 0 free plies of the game boards near ply 14; nothing settles which (t=2104.7s, review)"
 },
 {
 "id": "AtNlFBWBWPw#4",
 "round": "r4",
 "file": "danya-board-labels-r4-w7.json",
-"verdict": "reboarded",
 "readFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
 "san": "g6",
 "ply": 2,
 "line": [],
-"check": "checked by hand against the game: g6 at ply 2"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "g6 was played at ply 2 of the game, 2 plies from the board the video is on; (a) token only"
 },
 {
 "id": "Dj_hLEdDpAg#204",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names d5; the gold record has no board read for this moment; the named move fits more than one board of the video's games (nearest: played d5); not enough to pick one; needs the screen at t=1236.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names d5; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 6), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=1236.0s, review)"
 },
 {
 "id": "Dj_hLEdDpAg#206",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Qxd1+, Kxd1, d1; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1242.2s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Qxd1+, Kxd1, d1; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 6), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=1242.2s, review)"
 },
 {
 "id": "Dj_hLEdDpAg#243",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1496.0s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move; the gold record has no board read for this moment (t=1496.0s, review)"
 },
 {
 "id": "Dj_hLEdDpAg#284",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names e5; the named move fits more than one board of the video's games (nearest: played e5); not enough to pick one; needs the screen at t=1907.9s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names e5; retry: from the game boards within 2 plies of the video's board (ply 58), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=1907.9s, review)"
 },
 {
 "id": "Dj_hLEdDpAg#312",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names d3, Qa4, c5, d4; the named move fits more than one board of the video's games (nearest: played c5); not enough to pick one; needs the screen at t=2216.9s (review)"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "retry: the moves he names (Qa4) fit 2 boards within 0 free plies of the game boards near ply 30; nothing settles which (t=2216.9s, review)"
 },
 {
 "id": "HvrXmUORIcQ#14",
 "round": "r5",
 "file": "fires-b1-queue.json",
-"verdict": "reboarded",
-"readFen": "rnbq1b1r/ppp1kp1p/4pnp1/3pN3/2PP4/2N1P3/PP3PPP/R1BQKB1R b KQ - 1 6",
-"san": "Bg7",
-"ply": 12,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: Bg7 at ply 12"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is Bg7 at ply 12, but token only: not his move (t=121.8s, live)"
 },
 {
 "id": "HvrXmUORIcQ#4",
 "round": "r5",
 "file": "fires-b1-queue.json",
-"verdict": "reboarded",
 "readFen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
 "san": "e6",
 "ply": 4,
 "line": [],
-"check": "checked by hand against the game: e6 at ply 4"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "e6 was played at ply 4 of the game, 2 plies from the board the video is on; (a) token only"
 },
 {
 "id": "HvrXmUORIcQ#5",
 "round": "r5",
 "file": "fires-b1-queue.json",
-"verdict": "reboarded",
 "readFen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
 "san": "Ke7",
 "ply": 6,
 "line": [],
-"check": "checked by hand against the game: Ke7 at ply 6"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Ke7 was played at ply 6 of the game, 2 plies from the board the video is on; (a) he says king \u2026 e7"
 },
 {
 "id": "INCkZzSMk98#1",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names e4; the named move fits more than one board of the video's games (nearest: played e4); not enough to pick one; needs the screen at t=15.8s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names e4; retry: from the game boards within 2 plies of the video's board (ply 0), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=15.8s, live)"
 },
 {
 "id": "INCkZzSMk98#149",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=736.0s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=736.0s, live)"
 },
 {
 "id": "INCkZzSMk98#150",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=738.0s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=738.0s, live)"
 },
 {
 "id": "INCkZzSMk98#217",
 "round": "r5",
 "file": "fires-b1-queue.json",
-"verdict": "not-found",
-"readFen": null,
-"san": null,
+"readFen": "r2qkb1r/pp3ppp/2n1bn2/2p5/3P4/5N2/PPP1BPPP/RNBQK2R w KQkq - 2 8",
+"san": "c3",
 "ply": null,
-"line": [],
-"check": "names c3; the named move fits more than one board of the video's games (nearest: played c3); not enough to pick one; needs the screen at t=1066.5s (review)"
+"line": [
+"c5",
+"Nf3",
+"Nc6"
+],
+"analysedLine": true,
+"verdict": "reboarded",
+"check": "c3 was played in the recorded analysis line; (a) token only"
 },
 {
 "id": "INCkZzSMk98#256",
 "round": "r5",
 "file": "fires-b1-queue.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Nxb7, f5, b7; the gold record has no board read for this moment; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1424.8s (review)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Nxb7, f5, b7; the gold record has no board read for this moment; retry: from the game boards within 2 plies of the video's board (ply 26), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=1424.8s, review)"
 },
 {
 "id": "INCkZzSMk98#5",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "reboarded",
 "readFen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
 "san": "Bb5+",
 "ply": 5,
 "line": [],
-"check": "checked by hand against the game: Bb5+ at ply 5"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Bb5+ was played at ply 5 of the game, 1 plies from the board the video is on; (a) he names Bb5+"
 },
 {
 "id": "INCkZzSMk98#65",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "reboarded",
-"readFen": "5rk1/pppq1ppp/2nb3r/7b/3P2P1/2P2N1P/PP1N1P2/R2QRBK1 b - - 0 16",
-"san": "Bxg4",
-"ply": 32,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: Bxg4 at ply 32"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is Bxg4 at ply 32, but token only: not his move (t=359.2s, live)"
 },
 {
 "id": "INCkZzSMk98#68",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "reboarded",
 "readFen": "5rk1/pppq1ppp/2nb3r/8/3P2P1/2P2N2/PP1N1P2/R2QRBK1 b - - 0 17",
 "san": "Qxg4+",
 "ply": 34,
 "line": [],
-"check": "checked by hand against the game: Qxg4+ at ply 34"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Qxg4+ was played at ply 34 of the game, 1 plies from the board the video is on; (a) he says queen \u2026 g4"
 },
 {
 "id": "INCkZzSMk98#7",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "reboarded",
-"readFen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
-"san": "Bb5+",
-"ply": 5,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "checked by hand against the game: Bb5+ at ply 5"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is Bb5+ at ply 5, but token only: not his move (t=56.2s, live)"
 },
 {
 "id": "INCkZzSMk98#75",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "reboarded",
 "readFen": "5rk1/ppp2ppp/2nb3r/8/3P2q1/2P2N2/PP1N1PB1/R2QR1K1 b - - 1 18",
 "san": "Rg6",
 "ply": 36,
 "line": [],
-"check": "checked by hand against the game: Rg6 at ply 36"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Rg6 was played at ply 36 of the game, 3 plies from the board the video is on; (a) he says rook \u2026 g6"
 },
 {
 "id": "J4WzTSR3hmo#20",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "reboarded",
 "readFen": "r1bqkb1r/ppp2pp1/2nppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
 "san": "O-O",
 "ply": 11,
 "line": [],
-"check": "checked by hand against the game: O-O at ply 11"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "O-O was played at ply 11 of the game, 1 plies from the board the video is on; (a) castling"
 },
 {
 "id": "JzGMXud3GWE#102",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2055.2s (unknown)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=2055.2s, unknown)"
 },
 {
 "id": "JzGMXud3GWE#12",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1129.1s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=1129.1s, live)"
 },
 {
 "id": "JzGMXud3GWE#123",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; an analysis line; the recorded line does not contain the named move in a way that fixes one board; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2518.4s (unknown)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=2518.4s, unknown)"
 },
 {
 "id": "JzGMXud3GWE#145",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=2981.7s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=2981.7s, live)"
 },
 {
 "id": "JzGMXud3GWE#15",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1129.2s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=1129.2s, live)"
 },
 {
 "id": "JzGMXud3GWE#186",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=3722.9s (unknown)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=3722.9s, unknown)"
 },
 {
 "id": "JzGMXud3GWE#208",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names a4, a5; the named move fits more than one board of the video's games (nearest: try a4); not enough to pick one; needs the screen at t=4186.2s (unknown)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names a4, a5; retry: from the game boards within 2 plies of the video's board (ply 104), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=4186.2s, unknown)"
 },
 {
 "id": "JzGMXud3GWE#209",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=4278.8s (unknown)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=4278.8s, unknown)"
 },
 {
 "id": "JzGMXud3GWE#21",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1129.4s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=1129.4s, live)"
 },
 {
 "id": "JzGMXud3GWE#240",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=5298.0s (unknown)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=5298.0s, unknown)"
 },
 {
 "id": "JzGMXud3GWE#247",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; an analysis line; the recorded line does not contain the named move in a way that fixes one board; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=5483.3s (unknown)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=5483.3s, unknown)"
 },
 {
 "id": "JzGMXud3GWE#25",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1129.6s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=1129.6s, live)"
 },
 {
 "id": "JzGMXud3GWE#259",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names g4; the named move fits more than one board of the video's games (nearest: try g4); not enough to pick one; needs the screen at t=5853.9s (unknown)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names g4; retry: from the game boards within 2 plies of the video's board (ply 1), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=5853.9s, unknown)"
 },
 {
 "id": "JzGMXud3GWE#26",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1129.6s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=1129.6s, live)"
 },
 {
 "id": "JzGMXud3GWE#34",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1129.9s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=1129.9s, live)"
 },
 {
 "id": "JzGMXud3GWE#48",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1130.2s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=1130.2s, live)"
 },
 {
 "id": "JzGMXud3GWE#58",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1130.4s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=1130.4s, live)"
 },
 {
 "id": "JzGMXud3GWE#81",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1684.6s (unknown)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=1684.6s, unknown)"
 },
 {
 "id": "JzGMXud3GWE#87",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1777.2s (unknown)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=1777.2s, unknown)"
 },
 {
 "id": "JzGMXud3GWE#88",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Rc5, Bb5, c5, b5; the named move fits more than one board of the video's games (nearest: try Rc5); not enough to pick one; needs the screen at t=1777.2s (unknown)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names Rc5, Bb5, c5, b5; retry: from the game boards within 2 plies of the video's board (ply 63), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=1777.2s, unknown)"
 },
 {
 "id": "JzGMXud3GWE#89",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1777.2s (unknown)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=1777.2s, unknown)"
 },
 {
 "id": "JzGMXud3GWE#93",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1869.9s (unknown)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=1869.9s, unknown)"
 },
 {
 "id": "JzGMXud3GWE#99",
 "round": "r5",
 "file": "danya-board-labels-r5-w7.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "the idea names no move; the named move is not legal on any board of the game or the recorded lines near this moment; needs the screen at t=1962.5s (unknown)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the idea names no move (t=1962.5s, unknown)"
 },
 {
 "id": "KAH-POAsnyE#123",
 "round": "r6",
 "file": "fires-b1-queue.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names e4; the named move fits more than one board of the video's games (nearest: played e4); not enough to pick one; needs the screen at t=818.7s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names e4; retry: from the game boards within 2 plies of the video's board (ply 1), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=818.7s, live)"
 },
 {
 "id": "KAH-POAsnyE#139",
 "round": "r6",
 "file": "fires-b1-queue.json",
-"verdict": "reboarded",
-"readFen": "rnbqkb1r/pp3ppp/2p5/2npP3/2B5/2N5/PPP1QPPP/R1B1K1NR w KQkq d6 0 7",
-"san": "exd6",
-"ply": 13,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: exd6 at ply 13"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is exd6 at ply 13, but he says king \u2026 d6: not his move (t=971.3s, live)"
 },
 {
 "id": "KAH-POAsnyE#140",
 "round": "r6",
 "file": "fires-b1-queue.json",
-"verdict": "reboarded",
-"readFen": "rnbqkb1r/pp3ppp/2p5/2npP3/2B5/2N5/PPP1QPPP/R1B1K1NR w KQkq d6 0 7",
-"san": "exd6",
-"ply": 13,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: exd6 at ply 13"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is exd6 at ply 13, but token only: not his move (t=971.3s, live)"
 },
 {
 "id": "KAH-POAsnyE#98",
 "round": "r6",
 "file": "fires-b1-queue.json",
-"verdict": "not-found",
-"readFen": null,
-"san": null,
+"readFen": "rnbqkbnr/ppp1pppp/8/8/3Pp3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+"san": "f3",
 "ply": null,
 "line": [],
-"check": "names f3; an analysis line; the recorded line does not contain the named move in a way that fixes one board; the named move fits more than one board of the video's games (nearest: played f3); not enough to pick one; needs the screen at t=559.9s (review)"
+"analysedLine": true,
+"verdict": "reboarded",
+"check": "f3 was played in the recorded analysis line; (a) token only"
 },
 {
 "id": "Lkxw7bVvnHs#0",
 "round": "r6",
 "file": "fires-b1-queue.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names e4; the named move fits more than one board of the video's games (nearest: played e4); not enough to pick one; needs the screen at t=11.2s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names e4; retry: from the game boards within 2 plies of the video's board (ply 1), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=11.2s, live)"
 },
 {
 "id": "MMELgpZ4CeQ#249",
 "round": "r6",
 "file": "fires-b1-queue.json",
-"verdict": "reboarded",
-"readFen": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
-"san": "d5",
-"ply": 25,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: d5 at ply 25"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is d5 at ply 25, but token only: not his move (t=1936.3s, review)"
 },
 {
 "id": "MMELgpZ4CeQ#250",
 "round": "r6",
 "file": "fires-b1-queue.json",
-"verdict": "reboarded",
-"readFen": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
-"san": "d5",
-"ply": 25,
+"readFen": null,
+"san": null,
+"ply": null,
 "line": [],
-"check": "the only time the named move is played in the video's games: d5 at ply 25"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "the only same-name move in the game is d5 at ply 25, but token only: not his move (t=1967.2s, review)"
 },
 {
 "id": "Nd2NeAbF3k8#71",
 "round": "r6",
 "file": "fires-b1-queue.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Bc4, b6; the named move fits more than one board of the video's games (nearest: try Bc4); not enough to pick one; needs the screen at t=380.8s (live)"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "retry: the moves he names (Bc4) fit more than 40 boards within 2 free plies of the game boards near ply 23; nothing settles which (t=380.8s, live)"
 },
 {
 "id": "Nd2NeAbF3k8#83",
 "round": "r6",
 "file": "fires-b1-queue.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names d6; the named move fits more than one board of the video's games (nearest: played d6); not enough to pick one; needs the screen at t=450.5s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names d6; retry: from the game boards within 2 plies of the video's board (ply 23), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=450.5s, live)"
 },
 {
 "id": "OMpuTbOzyoc#114",
 "round": "r7",
 "file": "fires-b1-queue.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names g5; the named move fits more than one board of the video's games (nearest: try g5); not enough to pick one; needs the screen at t=526.8s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names g5; retry: from the game boards within 2 plies of the video's board (ply 35), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=526.8s, live)"
 },
 {
 "id": "OMpuTbOzyoc#153",
 "round": "r7",
 "file": "fires-b29.json",
-"verdict": "reboarded",
 "readFen": "3qrnk1/1br2p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 w - - 1 23",
 "san": "Be4",
 "ply": 45,
 "line": [],
-"check": "checked by hand against the game: Be4 at ply 45"
+"analysedLine": false,
+"verdict": "reboarded",
+"check": "Be4 was played at ply 45 of the game, 2 plies from the board the video is on; (a) he names Be4"
 },
 {
 "id": "QVw89_6fh2Y#112",
 "round": "r7",
 "file": "fires-b29.json",
-"verdict": "not-found",
-"readFen": null,
-"san": null,
+"readFen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/1P2PN2/PB3PPP/RN1QKB1R b KQ - 1 6",
+"san": "e5",
 "ply": null,
-"line": [],
-"check": "names e5; an analysis line; the recorded line does not contain the named move in a way that fixes one board; the named move fits more than one board of the video's games (nearest: played e5); not enough to pick one; needs the screen at t=676.9s (review)"
+"line": [
+"Nf3"
+],
+"analysedLine": true,
+"verdict": "reboarded",
+"check": "e5 was played in the recorded analysis line; (a) token only"
 },
 {
 "id": "QVw89_6fh2Y#197",
 "round": "r7",
 "file": "fires-b1-queue.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names f3; the named move fits more than one board of the video's games (nearest: try f3); not enough to pick one; needs the screen at t=1244.1s (live)"
+"analysedLine": false,
+"verdict": "not-found",
+"check": "names f3; retry: from the game boards within 2 plies of the video's board (ply 32), with up to 2 free plies, the moves he names do not play in his order (or he names one bare square, too little to pick a board) (t=1244.1s, live)"
 },
 {
 "id": "QVw89_6fh2Y#212",
 "round": "r7",
 "file": "fires-b1-queue.json",
-"verdict": "not-found",
 "readFen": null,
 "san": null,
 "ply": null,
 "line": [],
-"check": "names Rxd5; the named move fits more than one board of the video's games (nearest: try Rxd5); not enough to pick one; needs the screen at t=1298.3s (live)"
+"analysedLine": false,
+"verdict": "unsure",
+"check": "retry: the moves he names (Rxd5) fit 2 boards within 0 free plies of the game boards near ply 40; nothing settles which (t=1298.3s, live)"
 }
 ]
