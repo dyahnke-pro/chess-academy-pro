@@ -4149,6 +4149,18 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const after = c.between.length ? `after ${c.between.join(' ')}, ` : '';
       return `${t.name} steps the ${piece} off ${c.square} so that ${whose} king can run there: ${after}${c.kingMove} takes it${from}. The ${piece} steps aside first, then the king goes.`;
     }
+    case 'forced-give': {
+      const mine = t.mover === student;
+      const worse = c.gapCp >= 300 ? 'three pawns' : c.gapCp >= 200 ? 'two pawns' : 'a pawn and a half';
+      const [x, y] = c.forked;
+      return `${t.name} gives up the ${TRY_PIECE[c.gives.piece]} for ${tryUnit(c.for, student)}, and nothing else saves material: ${tryUnit(c.forker, student)} hits ${tryUnit(x, student)} and ${tryUnit(y, student)} at once, and no move saves both. The engine rates every other move at least ${worse} worse for ${mine ? 'you' : 'them'}, ${c.next} the next best.`;
+    }
+    case 'pin-loose': {
+      const whose = t.mover === student ? 'your' : 'their';
+      const p = TRY_PIECE[c.pinned.piece]; const q = TRY_PIECE[c.behind.piece];
+      const end = `${t.mover === student ? 'You win' : 'They win'} ${c.back ? `the ${TRY_PIECE[c.taken.piece]} back` : `the ${TRY_PIECE[c.taken.piece]}`}`;
+      return `${end} with ${t.name}: it pins ${tryUnit(c.pinned, student)} against ${tryUnit(c.behind, student)}, which nothing guards. The ${p} is now hit ${c.attackers === 2 ? 'twice' : `${c.attackers} times`} and guarded ${c.defenders === 0 ? 'by nothing' : c.defenders === 1 ? 'once' : `${c.defenders} times`}, and if it moves away ${whose} ${TRY_PIECE[t.piece]} takes the ${q} behind it.`;
+    }
     case 'takes-all-lose': {
       const mine = t.mover === student;
       const lost = tryUnit(c.lost, student);

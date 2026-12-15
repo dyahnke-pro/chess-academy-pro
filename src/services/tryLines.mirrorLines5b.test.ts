@@ -1,0 +1,40 @@
+// Mirror build 5 (-FRuDd_oXz4), second pass: #216 nothing saves both forked pieces, so the exchange is given;
+// the guard that "holds" must hold in its own engine line; #191 a pin against a loose piece wins the knight back.
+import { describe, it, expect } from 'vitest';
+import { tryLines } from './tryLines';
+import { renderTryLine } from './teachingSentence';
+import { DEFAULT_STUDENT_RATING } from './ratingBands';
+
+type L = { moves: string[]; cp: number };
+const said = (fen: string, lines: L[]): string[] =>
+  tryLines({ fen, reads: lines.map((l) => ({ evaluation: l.cp, mate: null, moves: l.moves, earlier: null })), rating: DEFAULT_STUDENT_RATING, played: null })
+    .map((t) => renderTryLine(t, 'w', 1)).filter((x): x is string => !!x);
+
+// …f5 exf5 …Bxf5 Bxf5 …Rxf5 g4: the pawn forks rook and knight. Every legal move, the bench's depth-12 fan.
+const F216 = 'r5k1/p1p1q1pp/1p1p2n1/3Ppr1n/2P3P1/4BN1P/P1P2P1K/R2Q1R2 b - - 0 16';
+const FAN216: L[] = [{"moves": ["f5f3", "d1f3", "a8f8", "f3e4", "h5f6", "e4f5", "f6d5", "e3g5", "e7e8"], "cp": -69}, {"moves": ["e5e4", "g4f5", "e4f3", "d1f3", "e7e5", "h2g1", "g6f4", "e3f4", "e5f5"], "cp": 164}, {"moves": ["f5f7", "g4h5", "g6f4", "f1g1", "h7h6", "f3d2", "a8f8", "d2e4", "g8h8"], "cp": 295}, {"moves": ["f5f6", "g4h5", "e5e4", "f3d4", "g6e5", "e3g5", "h7h6", "g5f6", "e7f6"], "cp": 303}, {"moves": ["a8f8", "g4f5", "f8f5", "f1g1", "g6f4", "f3d2", "f4h3", "d1g4", "h3f4"], "cp": 317}, {"moves": ["f5f4", "g4h5", "a8f8", "e3f4", "g6f4", "f3g1", "f8f5", "a2a4", "f5h5"], "cp": 335}, {"moves": ["f5f8", "g4h5", "g6f4", "h5h6", "f8f5", "f1g1", "g7g6", "f3d2", "a8f8"], "cp": 344}, {"moves": ["e7f6", "g4f5", "f6f5", "f3d2", "h5f6", "f1g1", "a8f8", "g1g5", "f5d7"], "cp": 364}, {"moves": ["e7d7", "g4f5", "d7f5", "f3d2", "h5f6", "d1f3", "f5c2", "f1c1", "c2a4"], "cp": 366}, {"moves": ["e7f8", "g4f5", "f8f5", "f3d2", "h5f4", "d1g4", "f5c2", "f1g1", "a8f8"], "cp": 367}, {"moves": ["e7f7", "g4f5", "f7f5", "f3d2", "h5f6", "f1g1", "a8f8", "d1e2", "g6f4"], "cp": 378}, {"moves": ["g6f4", "g4f5", "e7f6", "f3d2", "f6f5", "d1f3", "f5c2", "a2a4", "a7a5"], "cp": 380}, {"moves": ["b6b5", "g4f5", "g6f4", "f1g1", "a8f8", "f3g5", "f8f5", "d1g4", "g7g6"], "cp": 417}, {"moves": ["g8h8", "g4f5", "g6f4", "f1g1", "a8f8", "f3g5", "f8f5", "g5e4", "g7g6"], "cp": 419}, {"moves": ["h5f4", "g4f5", "e7d7", "f3g5", "d7f5", "d1g4", "a8f8", "g4f5", "f8f5"], "cp": 420}, {"moves": ["a8c8", "g4f5", "g6f4", "f1g1", "c8f8", "f3g5", "f8f5", "d1g4", "g7g6"], "cp": 423}, {"moves": ["h7h6", "g4f5", "g6f4", "f3d2", "e7d7", "f1g1", "a8f8", "e3f4", "h5f4"], "cp": 426}, {"moves": ["h5g3", "f2g3", "f5f8", "h2g2", "e5e4", "f3d2", "f8f1", "d1f1", "g6e5"], "cp": 432}, {"moves": ["a7a5", "g4f5", "g6f4", "f1g1", "a8f8", "f3g5", "f8f5"], "cp": 433}, {"moves": ["a8b8", "g4f5", "g6f4", "f3d2", "b8f8", "d1g4"], "cp": 438}, {"moves": ["a7a6", "g4f5", "g6f4", "f1g1", "a8f8", "f3d2", "e7d7", "d1g4", "f8f5"], "cp": 439}, {"moves": ["c7c6", "g4f5", "g6f4", "f3d2", "c6d5", "d1g4", "d5c4", "f1g1", "a8f8"], "cp": 445}, {"moves": ["a8e8", "g4f5", "g6f4", "f3d2", "e5e4", "d1g4", "e7e5", "h2h1", "e8f8"], "cp": 453}, {"moves": ["g6h4", "f3h4", "f5f7", "h4f5", "e7f6", "f5h6", "g7h6", "g4h5", "a8f8"], "cp": 456}, {"moves": ["a8d8", "g4f5", "g6f4", "f3d2", "e7d7", "f1g1", "d7f5", "d1g4", "f5c2"], "cp": 459}, {"moves": ["c7c5", "g4f5", "g6f4", "f3d2", "a8f8", "f1g1", "f8f5", "d1g4", "e7f7"], "cp": 479}, {"moves": ["e7d8", "g4f5", "g6f4", "f3d2", "d8f6", "d1g4"], "cp": 481}, {"moves": ["f5g5", "e3g5", "h5f6", "f3h4", "g6h4", "g5h4", "a8f8", "h2h1", "e7f7"], "cp": 508}, {"moves": ["e7e8", "g4f5", "g6e7", "f3h4", "e8f7", "d1g4", "a8f8", "f1g1", "e7f5"], "cp": 509}, {"moves": ["h5f6", "g4f5", "e5e4", "f5g6", "e4f3", "d1f3", "h7g6", "h2g1", "a8f8"], "cp": 512}, {"moves": ["g8f7", "g4f5", "g6f4", "f1g1", "f7g8", "f3g5", "a8f8"], "cp": 514}, {"moves": ["g6h8", "g4f5", "a8f8", "f3g5", "h7h6", "d1h5", "h6g5", "h5g4", "e7d7"], "cp": 518}, {"moves": ["g8f8", "g4f5", "g6f4", "f1g1", "f8g8", "f3g5", "a8f8", "g5e6", "f4e6"], "cp": 531}, {"moves": ["g6f8", "g4f5", "e7f6", "f1g1", "h5f4", "e3f4", "a8e8", "f4e3"], "cp": 551}, {"moves": ["e7h4", "f3h4", "g6h4", "g4f5", "h5f6", "f1g1", "a8f8"], "cp": 663}, {"moves": ["e7g5", "e3g5", "f5f3", "d1f3", "h5f6", "f1g1", "g6f4", "f3e3", "a8f8"], "cp": 703}, {"moves": ["e7e6", "d5e6", "f5f3", "d1f3", "a8f8", "f3b7", "h5f4", "b7c7", "f4e6"], "cp": 779}];
+// …Kxe7 at the end of his pin-variation line: they are a knight up, Bd2 pins it against the loose bishop on a5.
+const F191 = 'r1b2r2/ppp1kp1p/2p5/b7/3P4/P1n5/1PP2PPP/R1B1KB1R w KQ - 0 12';
+const FAN191: L[] = [{"moves": ["c1d2", "c8f5", "f2f3", "f8e8", "d2c3", "a5c3", "b2c3", "f5c2"], "cp": 48}, {"moves": ["c1g5", "e7d7", "g5e3", "c3d5", "b2b4", "a5b6", "f1d3", "a7a5", "e1g1"], "cp": -222}, {"moves": ["f1d3", "c3d5", "e1f1", "b7b5", "d3h7", "f8h8", "h7e4", "a5b6", "c2c3"], "cp": -232}, {"moves": ["h2h4", "f8e8", "f1d3", "c3b5", "c2c3", "b5d4", "e1g1", "d4e6", "f1e1"], "cp": -271}, {"moves": ["c1e3", "c3d5", "b2b4", "a5b6", "c2c4", "d5e3", "f2e3", "a7a5", "c4c5"], "cp": -285}, {"moves": ["f1c4", "c3d5", "c2c3", "b7b5", "c4d3", "f8g8", "e1f1", "h7h5"], "cp": -291}];
+
+describe('nothing saves both forked pieces (#216)', () => {
+  it('…Rxf3 gives the exchange, with the fork as the reason and the engine gap as the proof', () => {
+    expect(said(F216, FAN216)).toContain("…Rxf3 gives up the rook for your knight on f3, and nothing else saves material: your pawn on g4 hits their rook on f5 and their knight on h5 at once, and no move saves both. The engine rates every other move at least two pawns worse for them, …e4 the next best.");
+  });
+  it('not said when only some of the legal moves are read (no proof that every other move is worse)', () => {
+    expect(said(F216, FAN216.slice(0, 5)).some((x) => /nothing else saves material/.test(x))).toBe(false);
+  });
+  it('a guard move that itself loses the knight is never said to make …e4 hold', () => {
+    expect(said(F216, FAN216).some((x) => /guards f5, and then …e4 holds/.test(x))).toBe(false);
+  });
+});
+
+describe('pinned against a loose piece (#191)', () => {
+  it('Bd2 wins the knight back, and why', () => {
+    expect(said(F191, FAN191)).toContain('You win the knight back with Bd2: it pins their knight on c3 against their bishop on a5, which nothing guards. The knight is now hit twice and guarded once, and if it moves away your bishop takes the bishop behind it.');
+  });
+  it('not said when the bishop behind is guarded (their pawn on b6)', () => {
+    const t = said('r1b2r2/p1p1kp1p/1pp5/b7/3P4/P1n5/1PP2PPP/R1B1KB1R w KQ - 0 12', FAN191);
+    expect(t.some((x) => /pins their knight on c3 against/.test(x))).toBe(false);
+  });
+});

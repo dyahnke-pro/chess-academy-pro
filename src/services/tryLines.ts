@@ -199,6 +199,15 @@ export type TryClaim =
    *  the same capture (`reply`) that wins `lost` for good in the engine's line. `keeps`: a capture of the
    *  checker whose piece guards `lost` from its new square (`mated`: the engine has that capture mated). */
   | { kind: 'takes-all-lose'; checker: TryUnit; takes: string[]; by: PieceSymbol[]; reply: string; lost: TryUnit; keeps: { name: string; mated: boolean } | null }
+  /** NOTHING SAVES BOTH (mirror -FRuDd_oXz4 #216): one unit of theirs (`forker`) hits two pieces of the mover's,
+   *  each worth more than it; every legal move is read, the engine's best is one of the two (`gives`) taking a
+   *  lesser unit (`for`) that is taken back at once, and every other move is at least `gapCp` worse. */
+  | { kind: 'forced-give'; forker: TryUnit; forked: [TryUnit, TryUnit]; gives: TryUnit; for: TryUnit; next: string; gapCp: number }
+  /** PINNED TO A LOOSE PIECE (mirror -FRuDd_oXz4 #191): the try's bishop, rook or queen hits `pinned` with `behind`
+   *  on the same line right behind it, `behind` guarded by nothing; `pinned` is hit `attackers` times and guarded
+   *  `defenders` times (fewer); the engine's line for the try takes one of the two (`taken`) and ends with that
+   *  material in hand. `back`: the mover stood that much behind on the board, so it is won back. */
+  | { kind: 'pin-loose'; pinned: TryUnit; behind: TryUnit; attackers: number; defenders: number; taken: TryUnit; back: boolean }
   /** THE COUNT: at the line's quiet end, the unit on the square the line's capture run ended on is attacked
    *  and defended the same number of times (two or more): taking it does not win it (Nd2 #63/#64). */
   | { kind: 'count'; unit: TryUnit; attackers: number; defenders: number; take: string | null };
@@ -1449,6 +1458,8 @@ function squaresOf(c: TryClaim): string[] {
     case 'clears-flight': return [c.square, ...c.danger.map((d) => d.square)];
     case 'check-blocked': return [c.checker.square, c.target.square];
     case 'takes-all-lose': return [c.checker.square, c.lost.square];
+    case 'forced-give': return [c.forker.square, c.forked[0].square, c.forked[1].square];
+    case 'pin-loose': return [c.pinned.square, c.behind.square];
     case 'back-piece': return [c.back.square, c.front.square];
     case 'take-opens-line': return [c.slider.square, c.target.square];
     case 'compare': return c.mode === 'max-back' && c.lost ? [c.lost.square] : [];
@@ -1744,7 +1755,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), takeOpensLineRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);
@@ -1804,13 +1815,22 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     }
   }
   for (const tl of takesAllLose(args.fen, uniq, legal, mover)) push(tl.move, tl.claim, null, 0, tl.read);
+  { const fg = forcedGive(args.fen, ranked, legal, mover); if (fg) push(bestMove, fg, null, 0, best); }
   // A guard that turns their losing try into one that holds: for the side to
   // move, their own tries that lose a unit, and the guards among the picks.
   // Any move of the mover's may be the guard (the defence he names).
   const pickMoves = [...legal.values()];
   for (const g of guardKillsReads(args.fen, lossTries, pickMoves)) {
     const read = uniq.find((r) => r.moves[0] === uciOf(g.guard));
-    if (read) push(g.guard, g.claim, null, 0, read);
+    if (!read) continue;
+    // THE GUARD MOVE'S OWN LINE DECIDES (mirror -FRuDd_oXz4 #216 board: "…Rf6 guards f5, and then …e4 holds"
+    // while …Rf6 itself drops the knight on h5 to gxh5): a guard the engine has a pawn or more below its best,
+    // or whose own line loses a unit for good, holds nothing.
+    if (seatCp(best, mover) - seatCp(read, mover) >= 100) continue;
+    const gw = walk(args.fen, read.moves, TRY_PLIES);
+    const gl = gw ? winsRead(gw, mover) : null;
+    if (gl && gl.claim.kind === 'wins' && gl.claim.gainer !== mover && !gl.claim.back) continue;
+    push(g.guard, g.claim, null, 0, read);
   }
   // Their threats: the replies that win something against the mover's
   // tries, when two different ones stand (whatever the mover plays, one lands).
@@ -1861,6 +1881,62 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (read) push(o.capture, o.claim, null, 0, read);
   }
   return out;
+}
+
+/** `forced-give`: see the claim. Said only when EVERY legal move has a read (the app's weighing read). */
+function forcedGive(fen: string, ranked: readonly WeighRead[], legal: Map<string, Move>, mover: Color): TryClaim | null {
+  const b = boardOf(fen);
+  if (!b || b.isCheck() || ranked.length < legal.size || ranked.length < 2) return null;
+  const best = legal.get(ranked[0].moves[0]);
+  if (!best || !best.captured) return null;
+  const gap = Math.round(seatCp(ranked[0], mover) - seatCp(ranked[1], mover));
+  if (gap < 150) return null;
+  const w = walk(fen, ranked[0].moves, 2);
+  const back = w?.moves[1];
+  if (!back || !back.captured || back.to !== best.to || V[best.piece] - V[best.captured] < 1) return null;
+  for (const f of units(b, other(mover))) {
+    if (f.piece === 'k') continue;
+    const hit = hitsFrom(asTurn(b, other(mover)) ?? b, f.square).filter((u) => u.color === mover && u.piece !== 'k' && u.piece !== 'p' && V[u.piece] > V[f.piece]);
+    if (hit.length !== 2 || !hit.some((u) => u.square === best.from)) continue;
+    const second = legal.get(ranked[1].moves[0]);
+    if (!second) return null;
+    const gives = hit.find((u) => u.square === best.from)!;
+    const rest = hit.find((u) => u.square !== best.from)!;
+    return { kind: 'forced-give', forker: f, forked: [gives, rest], gives, for: { piece: best.captured, square: best.to, color: other(mover) }, next: dotted(second.san, mover), gapCp: gap };
+  }
+  return null;
+}
+
+/** `pin-loose`: see the claim. */
+function pinLooseRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0];
+  if (!['b', 'r', 'q'].includes(t.piece) || t.captured) return null;
+  const mover = t.color; const them = other(mover);
+  const after = w.boards[1];
+  const FI = (s: Square): number => FILES.indexOf(s[0]);
+  for (const pinned of hitsFrom(asTurn(after, mover) ?? after, t.to)) {
+    if (pinned.color !== them || pinned.piece === 'k' || pinned.piece === 'p') continue;
+    const df = Math.sign(FI(pinned.square) - FI(t.to)); const dr = Math.sign(Number(pinned.square[1]) - Number(t.to[1]));
+    let behind: TryUnit | null = null;
+    for (let f = FI(pinned.square) + df, r = Number(pinned.square[1]) + dr, s = sq(f, r); s; f += df, r += dr, s = sq(f, r)) {
+      const p = after.get(s);
+      if (p) { if (p.color === them && p.type !== 'k' && p.type !== 'p') behind = { piece: p.type, square: s, color: them }; break; }
+    }
+    if (!behind || after.attackers(behind.square, them).length > 0) continue;
+    const attackers = after.attackers(pinned.square, mover).length;
+    const defenders = after.attackers(pinned.square, them).length;
+    if (attackers < 2 || defenders >= attackers) continue;
+    // the engine's line takes one of the two and ends with it in hand
+    const start = material(w.boards[0], mover) - material(w.boards[0], them);
+    const i = w.moves.findIndex((m) => m.color === mover && m.captured && (m.to === pinned.square || m.to === behind!.square));
+    if (i < 0) continue;
+    const taken = w.moves[i].to === pinned.square ? pinned : behind;
+    const last = w.boards[w.boards.length - 1];
+    if (last.turn() !== mover && last.moves({ verbose: true }).some((m) => m.captured && V[m.captured] >= 3 && legalSeeGainFor(last.fen(), m.to as Square, last.turn()) >= 2)) continue;
+    if (material(last, mover) - material(last, them) - start < V[taken.piece] - 1) continue;
+    return { claim: { kind: 'pin-loose', pinned, behind, attackers, defenders, taken, back: start <= -(V[taken.piece] - 1) }, at: 0 };
+  }
+  return null;
 }
 
 /** `takes-all-lose`: in check from one piece, two or more ways to take it, and the same capture of the same
