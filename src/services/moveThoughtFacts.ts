@@ -7,6 +7,7 @@
 // The Danya bench (2026-10-30) found the lesson picking the wrong one of these
 // (1…h3: "it makes luft" where his note and two other computers said "it keeps
 // their bishop off g4") and stacking two that said one thing.
+import { rawFiring } from './firingSwitch';
 import { linkFacts } from './factLinks';
 import type { GameClock } from './timeTroubleDetector';
 import { plyOfFen } from '../utils/plyOfFen';
@@ -1356,7 +1357,11 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // to it, and it IS the line's plan: the steps read after the move are
     // the same line, so they are said only when the board's plan is not.
     const bestHere = i.reads?.before[0];
-    const boardPlan = i.tense === 'now' && bestHere?.moves[0] && bestHere.moves[0].slice(0, 4) === `${from}${to}`
+    // Review reads it too with the WHEN rules lifted (Danya build2-A,
+    // -FRuDd #48: he names the board's plan — "the f4 break is what all this
+    // prepares" — on moves Review walks in the past tense; the board's plan
+    // was held to the lesson's shown move and Review never read it).
+    const boardPlan = (i.tense === 'now' || rawFiring()) && bestHere?.moves[0] && bestHere.moves[0].slice(0, 4) === `${from}${to}`
       ? readBoardAll('planOfTheBoard', { fen: i.fenBefore, lines: i.reads?.before ?? [], student, namesMoves: true })
       : [];
     for (const f of boardPlan) facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'plan', weight: 53 });

@@ -122,9 +122,17 @@ export function namedStructureFormed(fenBefore: string, san: string): NamedStruc
   return structuresOn(fenAfter).find((s) => !had.has(s.name)) ?? null;
 }
 
+/** The named structure standing on the board after the move (formed earlier
+ *  or now): he names a structure on later boards too ("this structure belongs
+ *  to the King's Indian", -FRuDd #239, nine moves after it formed). Read only
+ *  with the WHEN rules lifted; the once-a-game rule is fitted later. */
+export function namedStructureStanding(fenBefore: string, san: string): NamedStructure | null {
+  try { const c = new Chess(fenBefore); c.move(san); return structuresOn(c.fen())[0] ?? null; } catch { return null; }
+}
+
 /** The sentence, from the student's seat: "This is the Carlsbad structure:
  *  your plan is …; theirs is …". */
-export function namedStructureLine(s: NamedStructure, student: Color): string {
+export function namedStructureLine(s: NamedStructure, student: Color, standing = false): string {
   const them: Color = student === 'w' ? 'b' : 'w';
-  return `That makes it ${s.title}. Your plan is to ${s.plan[student]}. Theirs is to ${s.plan[them]}`;
+  return `${standing ? 'This is' : 'That makes it'} ${s.title}. Your plan is to ${s.plan[student]}. Theirs is to ${s.plan[them]}`;
 }
