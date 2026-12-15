@@ -760,6 +760,7 @@ export function computeMoveFundamentals(
     // claim at all (review walk 2026-10-01: …c4 in a queenside pawn chain was
     // "stakes out the center and grabs space").
     const flankNoCore = !contact && mv.to[0] !== 'd' && mv.to[0] !== 'e' && coreHitBy(mv.to, mover).length === 0;
+    const closes = !contact && !mv.captured ? closesCentre(fenBefore, after, mv.from, mover) : null;
     if (!flankNoCore) out.push(contact ? {
       id: 'center',
       weight: 66,
@@ -784,6 +785,17 @@ export function computeMoveFundamentals(
       pointer: `fight for ${andList(coreHitBy(mv.to, mover))} from the side with a pawn`,
       reason: 'a flank pawn that trades itself for a center pawn leaves you two center pawns against their one',
       squares: [mv.to, ...coreHitBy(mv.to, mover)],
+    } : closes ? {
+      // THE PUSH THAT CLOSES THE CENTRE (mirror -FRuDd_oXz4 #10): the pawn was
+      // in contact with their pawn and steps past it; no centre pawn can take
+      // another now and a pair stands blocked, so the centre is closed.
+      id: 'center',
+      weight: 66,
+      led: `grabs space and closes the centre: it steps past their pawn on ${andList(closes.past)}, so the tension is gone, and ${closes.pair[0]} and ${closes.pair[1]} block each other`,
+      selfContained: `closes the centre with the pawn to ${mv.to}, past their pawn on ${andList(closes.past)}`,
+      imperative: `grab space and close the centre with the pawn to ${mv.to}`,
+      pointer: `close the centre with your ${mv.from[0]}-pawn`,
+      squares: [mv.to, ...closes.past, ...closes.pair],
     } : {
       id: 'center',
       weight: 66,
@@ -2363,6 +2375,34 @@ function tempoTarget(
 }
 
 /** The core center squares (d4 e4 d5 e5) a pawn on `sq` attacks. */
+/** Does a pawn push CLOSE the centre? Before it, the pawn on `from` attacked a
+ *  pawn of theirs (the tension). After it, no pawn of either side attacks a
+ *  pawn where either stands on the d- or e-file, and a d- or e-file pawn of
+ *  the mover stands head to head with one of theirs. */
+export function closesCentre(fenBefore: string, after: Chess, from: string, mover: 'w' | 'b'): { past: string[]; pair: [string, string] } | null {
+  let before: Chess;
+  try { before = new Chess(fenBefore); } catch { return null; }
+  const them = mover === 'w' ? 'b' : 'w';
+  const hits = (sq: string, color: 'w' | 'b'): string[] => {
+    const f = sq.charCodeAt(0); const r = Number(sq[1]) + (color === 'w' ? 1 : -1);
+    return [f - 1, f + 1].filter((x) => x >= 97 && x <= 104 && r >= 1 && r <= 8).map((x) => `${String.fromCharCode(x)}${r}`);
+  };
+  const pawnAt = (b: Chess, sq: string, color: 'w' | 'b'): boolean => { const p = b.get(sq as Square); return !!p && p.type === 'p' && p.color === color; };
+  const past = hits(from, mover).filter((t) => pawnAt(before, t, them));
+  if (!past.length) return null;
+  let pair: [string, string] | null = null;
+  for (const row of after.board()) for (const p of row) {
+    if (!p || p.type !== 'p') continue;
+    const foe = p.color === 'w' ? 'b' : 'w';
+    for (const t of hits(p.square, p.color)) if (pawnAt(after, t, foe) && ('de'.includes(t[0]) || 'de'.includes(p.square[0]))) return null;
+    if (p.color === mover && 'de'.includes(p.square[0])) {
+      const ahead = `${p.square[0]}${Number(p.square[1]) + (mover === 'w' ? 1 : -1)}`;
+      if (pawnAt(after, ahead, them)) pair ??= [p.square, ahead];
+    }
+  }
+  return pair ? { past, pair } : null;
+}
+
 function coreHitBy(sq: string, color: 'w' | 'b'): string[] {
   const f = sq.charCodeAt(0); const r = Number(sq[1]) + (color === 'w' ? 1 : -1);
   return [f - 1, f + 1].map((x) => `${String.fromCharCode(x)}${r}`).filter((t) => ['d4', 'e4', 'd5', 'e5'].includes(t));

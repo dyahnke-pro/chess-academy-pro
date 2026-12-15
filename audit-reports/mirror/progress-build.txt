@@ -1,3 +1,4 @@
 2026-12-15 10:57 AM CT START builder b1: read plan + 62 rows; mapping the computers
 10:59 AM CT row 20 FIXED (situationLesson.pinKick + teachingSentence pin-breakable): "Their bishop on g4 could pin your knight on f3 to the queen on d1, but h3 chases it: the pawn hits the bishop, which must trade itself off or go back, so the pin is no worry."
 10:59 AM CT row 33 FIXED (same root): "Your bishop on g5 could pin their knight on f6 to the queen on d8, but …h6 chases it: the pawn hits the bishop, which must trade itself off or go back, so the pin is no worry."
+11:01 AM CT row 10 FIXED (moveFundamentals.closesCentre): "You played d5 — it grabs space and closes the centre: it steps past their pawn on e5, so the tension is gone, and e4 and e5 block each other." NOTE: positionFacts.moveWhy.test.ts has 2 failures that predate this change (checked on a stash).
