@@ -36,7 +36,9 @@ export interface TryUnit { piece: PieceSymbol; square: Square; color: Color }
 export type TryClaim =
   /** The line wins a unit for `gainer` (net, at its quiet end); `back`: the
    *  gainer had been behind in the line and the capture levels it. */
-  | { kind: 'wins'; gainer: Color; unit: TryUnit; back: boolean; net: number; named: boolean }
+  | { kind: 'wins'; gainer: Color; unit: TryUnit; back: boolean; net: number; named: boolean;
+    /** The engine's score of the try, the mover's seat (cp; a mate is ±MATE_CP): "gets enough for it" is said only when the mover is not left clearly worse. */
+    moverCp?: number }
   /** The line gives `side` two centre pawns side by side it did not have. */
   | { kind: 'centre'; side: Color; squares: [Square, Square] }
   /** A knight takes a bishop and `side` keeps the only two bishops. */
@@ -67,7 +69,7 @@ export type TryClaim =
   | { kind: 'route'; piece: PieceSymbol; to: Square; hits: TryUnit[]; frees: TryUnit | null; eyes: Square[]; atKing: boolean }
   /** What the try itself hits; `discovered`: a unit of theirs a piece of the
    *  mover's hits once the try clears its line. */
-  | { kind: 'hits'; targets: TryUnit[]; discovered: { by: TryUnit; target: TryUnit } | null; pins: TryUnit[]; frees: TryUnit | null }
+  | { kind: 'hits'; targets: TryUnit[]; discovered: { by: TryUnit; target: TryUnit } | null; pins: TryUnit[]; frees: TryUnit | null; /** the try is a pawn capture: the unit it took */ took?: TryUnit }
   /** The reply hits the piece the try moved (a quiet move of theirs). */
   | { kind: 'reply-hits'; reply: string; target: TryUnit; /** the reply is a pawn taking back on the try's square, and it hits another piece of the mover's as it does */ takesBack?: boolean }
   /** The try takes a unit and the reply takes one of the same worth on ANOTHER square, safely: nothing is won. `pinned`: a guard of that square that cannot take back because it is pinned to its king. */
@@ -192,6 +194,11 @@ export type TryClaim =
   /** The reply is a capture that leaves the line between `slider` (the mover's) and `target` (the replier's), and
    *  the slider takes it next (`take`): taking opened the line (mirror #74). */
   | { kind: 'take-opens-line'; reply: string; slider: TryUnit; target: TryUnit; take: string; line: 'file' | 'rank' | 'diagonal'; by: PieceSymbol }
+  /** EVERY TAKE LOSES THE SAME PIECE (mirror -FRuDd_oXz4 #300): the mover is in check from one piece (`checker`)
+   *  that can be taken in several ways; two or more of those captures (`takes`, by `by`) are each answered by
+   *  the same capture (`reply`) that wins `lost` for good in the engine's line. `keeps`: a capture of the
+   *  checker whose piece guards `lost` from its new square (`mated`: the engine has that capture mated). */
+  | { kind: 'takes-all-lose'; checker: TryUnit; takes: string[]; by: PieceSymbol[]; reply: string; lost: TryUnit; keeps: { name: string; mated: boolean } | null }
   /** THE COUNT: at the line's quiet end, the unit on the square the line's capture run ended on is attacked
    *  and defended the same number of times (two or more): taking it does not win it (Nd2 #63/#64). */
   | { kind: 'count'; unit: TryUnit; attackers: number; defenders: number; take: string | null };
@@ -712,7 +719,16 @@ function freedBy(before: Chess, after: Chess, from: Square, to: Square, color: C
  *  it makes, and a line it opens for a piece behind. */
 function hitsRead(fen: string, m: Move): TryClaim | null {
   const b = boardOf(fen); const after = boardOf(fen);
-  if (!b || !after || !play(after, uciOf(m)) || m.captured) return null;
+  if (!b || !after || !play(after, uciOf(m))) return null;
+  if (m.captured) {
+    // A PAWN THAT TAKES AND HITS A PIECE AS IT LANDS (mirror -FRuDd_oXz4 #256: …exf4 takes the pawn and hits
+    // the bishop on e3). Pawn captures only (a pawn's hit on a piece is always a threat), never en passant,
+    // and only a piece the pawn did not hit before.
+    if (m.piece !== 'p' || m.flags.includes('e')) return null;
+    const was = hitsFrom(b, m.from).map((u) => u.square);
+    const t = hitsFrom(after, m.to).filter((u) => u.piece !== 'p' && u.piece !== 'k' && !was.includes(u.square));
+    return t.length ? { kind: 'hits', targets: t, discovered: null, pins: [], frees: null, took: { piece: m.captured, square: m.to, color: other(m.color) } } : null;
+  }
   if (m.piece === 'p') {
     const t = hitsFrom(after, m.to).filter((u) => u.piece !== 'p' && u.piece !== 'k');
     // the pawn step can also open a piece of the mover's onto a unit (Nd2 #223: "after d5 the bishop on e3 attacks the knight on b6")
@@ -1432,6 +1448,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'eyes-hole': return [c.hole];
     case 'clears-flight': return [c.square, ...c.danger.map((d) => d.square)];
     case 'check-blocked': return [c.checker.square, c.target.square];
+    case 'takes-all-lose': return [c.checker.square, c.lost.square];
     case 'back-piece': return [c.back.square, c.front.square];
     case 'take-opens-line': return [c.slider.square, c.target.square];
     case 'compare': return c.mode === 'max-back' && c.lost ? [c.lost.square] : [];
@@ -1728,6 +1745,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
     const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), takeOpensLineRead(w)].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);
     const rl = lineFacts.find((f) => f.claim.kind === 'recapture-loses');
@@ -1785,6 +1803,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       if (hh) push(m, hh, null, 0, read);
     }
   }
+  for (const tl of takesAllLose(args.fen, uniq, legal, mover)) push(tl.move, tl.claim, null, 0, tl.read);
   // A guard that turns their losing try into one that holds: for the side to
   // move, their own tries that lose a unit, and the guards among the picks.
   // Any move of the mover's may be the guard (the defence he names).
@@ -1842,6 +1861,59 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (read) push(o.capture, o.claim, null, 0, read);
   }
   return out;
+}
+
+/** `takes-all-lose`: in check from one piece, two or more ways to take it, and the same capture of the same
+ *  unit (a piece, worth more than the checker) answers each and wins it for good by the line's quiet end. */
+function takesAllLose(fen: string, reads: readonly WeighRead[], legal: Map<string, Move>, mover: Color): Array<{ move: Move; read: WeighRead; claim: TryClaim }> {
+  const b = boardOf(fen);
+  if (!b || !b.isCheck()) return [];
+  const king = kingOf(b, mover);
+  const checkers = king ? b.attackers(king, other(mover)) : [];
+  if (checkers.length !== 1) return [];
+  const cp = b.get(checkers[0]);
+  if (!cp) return [];
+  const checker: TryUnit = { piece: cp.type, square: checkers[0], color: cp.color };
+  const takes = [...legal.values()].filter((m) => m.captured && m.to === checker.square && !m.flags.includes('e'));
+  if (takes.length < 2) return [];
+  const losing: Array<{ m: Move; read: WeighRead; reply: Move; unit: TryUnit }> = [];
+  for (const m of takes) {
+    const read = reads.find((r) => r.moves[0] === uciOf(m));
+    const w = read ? walk(fen, read.moves, TRY_PLIES) : null;
+    const reply = w?.moves[1];
+    if (!read || !w || !reply?.captured) continue;
+    const unit: TryUnit = { piece: reply.captured as PieceSymbol, square: reply.to, color: mover };
+    const need = V[unit.piece] - V[checker.piece];
+    if (need < 2) continue;
+    const win = winsRead(w, mover);
+    if (win) {
+      if (win.claim.kind !== 'wins' || win.claim.gainer === mover || win.claim.back || win.claim.unit.square !== reply.to || win.claim.net < need) continue;
+    } else {
+      // The line never goes quiet (captures to its last move): counted at its last board, six plies or more in,
+      // the mover is still down what the unit is worth beyond the checker, give or take a pawn.
+      const last = w.boards[w.boards.length - 1];
+      const start = material(w.boards[0], mover) - material(w.boards[0], other(mover));
+      if (quietIndex(w) >= 0 || w.moves.length < 6 || material(last, mover) - material(last, other(mover)) - start > -(need - 1)) continue;
+    }
+    // …and nothing of the mover's guards the unit once the checker is taken (the sentence says so).
+    if (w.boards[1].attackers(reply.to, mover).length > 0) continue;
+    losing.push({ m, read, reply, unit });
+  }
+  if (losing.length < 2) return [];
+  const first = losing[0];
+  const same = losing.filter((l) => l.reply.san === first.reply.san && l.unit.square === first.unit.square);
+  if (same.length < 2) return [];
+  // The capture that keeps the unit guarded: its piece covers the unit's square from the checker's square.
+  let keeps: { name: string; mated: boolean } | null = null;
+  for (const m of takes) {
+    if (same.some((l) => l.m === m)) continue;
+    const after = boardOf(fen);
+    const read = reads.find((r) => r.moves[0] === uciOf(m));
+    if (!after || !read || !play(after, uciOf(m)) || !after.attackers(first.unit.square, mover).includes(m.to)) continue;
+    keeps = { name: dotted(m.san, mover), mated: read.mate !== null && seatCp(read, mover) < 0 };
+    break;
+  }
+  return [{ move: first.m, read: first.read, claim: { kind: 'takes-all-lose', checker, takes: same.map((l) => dotted(l.m.san, mover)), by: same.map((l) => l.m.piece), reply: dotted(first.reply.san, other(mover)), lost: first.unit, keeps } }];
 }
 
 /** The square a pawn try leaves for good (`harmless-hole`): on a file beside

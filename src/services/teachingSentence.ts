@@ -4031,6 +4031,9 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const what = tryUnit(c.unit, student);
       const worth = ({ p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 } as Record<string, number>)[c.unit.piece];
       const verdict = c.gainer === t.mover && t.costCp >= 60 ? ` Even so, the engine prefers ${t.bestName}.`
+        // "Enough for it" only when the mover is not left clearly worse (mirror -FRuDd_oXz4 #183: …Bc7 loses the
+        // knight and the mover stays clearly worse — it is the best there is, not compensation).
+        : c.gainer !== t.mover && t.costCp < 60 && c.moverCp !== undefined && c.moverCp <= -80 ? ` ${t.name} is still ${t.bestName ? 'about ' : ''}the best ${tryWho(t.mover, student)} have: the engine rates no other move ${t.bestName ? 'clearly ' : ''}better.`
         : c.gainer !== t.mover && t.costCp < 60 ? ` The engine still rates ${t.name} fine: ${tryWho(t.mover, student)} get enough for it.` : '';
       // (The engine's own move too: a best move that gives material back has
       // its compensation said — Nd2NeAbF3k8 c5 …Qxd4 … …Nxa1 "they come out
@@ -4073,7 +4076,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     }
     case 'hits': {
       const parts: string[] = [];
-      if (c.targets.length) parts.push(`${t.name} hits ${andList(c.targets.map((h) => tryUnit(h, student)))}`);
+      if (c.targets.length) parts.push(`${t.name} ${c.took ? `takes ${tryUnit(c.took, student)} and ` : ''}hits ${andList(c.targets.map((h) => tryUnit(h, student)))}`);
       if (c.frees) parts.push(`${parts.length ? 'and it' : t.name} clears the way for ${tryUnit(c.frees, student)}`);
       if (c.pins.length) parts.push(`${c.targets.length ? 'and it' : t.name} pins ${andList(c.pins.map((h) => tryUnit(h, student)))} to the king`);
       if (c.discovered) parts.push(`${c.targets.length ? 'and it' : t.name} opens the line for ${tryUnit(c.discovered.by, student)} to hit ${tryUnit(c.discovered.target, student)}`);
@@ -4145,6 +4148,16 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const from = c.danger.length ? `, away from ${andList(c.danger.map((d) => tryUnit(d, student)))}` : '';
       const after = c.between.length ? `after ${c.between.join(' ')}, ` : '';
       return `${t.name} steps the ${piece} off ${c.square} so that ${whose} king can run there: ${after}${c.kingMove} takes it${from}. The ${piece} steps aside first, then the king goes.`;
+    }
+    case 'takes-all-lose': {
+      const mine = t.mover === student;
+      const lost = tryUnit(c.lost, student);
+      const ways = orList(c.by.map((x) => `the ${TRY_PIECE[x]}`));
+      const head = mine
+        ? `Take ${tryUnit(c.checker, student)} with ${ways} and ${c.reply} wins ${lost} each time: once the ${TRY_PIECE[c.checker.piece]} is taken, nothing of yours guards the ${TRY_PIECE[c.lost.piece]}.`
+        : `If they take ${tryUnit(c.checker, student)} with ${ways}, ${c.reply} wins ${lost} each time: once the ${TRY_PIECE[c.checker.piece]} is taken, nothing of theirs guards the ${TRY_PIECE[c.lost.piece]}.`;
+      const keeps = !c.keeps ? '' : c.keeps.mated ? ` ${c.keeps.name} is the one capture that keeps the ${TRY_PIECE[c.lost.piece]} guarded, and the engine has it running into mate.` : ` ${c.keeps.name} is the one capture that keeps the ${TRY_PIECE[c.lost.piece]} guarded.`;
+      return head + keeps;
     }
     case 'check-blocked': return `${t.name} uncovers a check from ${tryUnit(c.checker, student)} and hits ${tryUnit(c.target, student)}, but the ${TRY_PIECE[c.target.piece]} is not lost: ${c.reply} puts the attacked ${TRY_PIECE[c.target.piece]} itself in the way of the check.`;
     case 'back-piece': return `${t.name} goes after the piece at the back: ${tryUnit(c.back, student)} is the one that gives the check when ${tryUnit(c.front, student).replace(/^(your|their) /, 'the ')} moves. ${c.discovery} does uncover that check, but ${c.take} then takes the checking ${TRY_PIECE[c.back.piece]}.`;
