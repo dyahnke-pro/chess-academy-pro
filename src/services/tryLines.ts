@@ -795,11 +795,14 @@ function hitsRead(fen: string, m: Move): TryClaim | null {
   return { kind: 'hits', targets, discovered, pins, frees: freedBy(b, after, m.from, m.to, m.color, m.piece === 'q' ? 1 : 2) };
 }
 
-/** The line's reply pins the piece the try moved. */
+/** The line's reply pins the piece the try moved — or pins another piece TO
+ *  the piece the try moved (Ke2 steps the king behind its own queen on the
+ *  diagonal, and …Bg4 pins the queen to it: mirror -FRuDd_oXz4 #287). */
 function replyPinsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const t = w.moves[0]; const r = w.moves[1];
   if (!r || r.captured || t.piece === 'p') return null;
-  const pin = pinsOn(w.boards[2], r.color).find((p) => p.pinner.square === r.to && p.pinned.square === t.to);
+  const pins = pinsOn(w.boards[2], r.color).filter((p) => p.pinner.square === r.to);
+  const pin = pins.find((p) => p.pinned.square === t.to) ?? pins.find((p) => p.behind.square === t.to && p.pinned.piece !== 'p');
   return pin ? { claim: { kind: 'reply-pins', reply: dotted(r.san, r.color), pinned: pin.pinned, behind: pin.behind }, at: 1 } : null;
 }
 
