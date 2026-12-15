@@ -725,6 +725,8 @@ The goal is a coach that teaches like him, not a copy of every sentence he says.
 3. Apply the off-board drop (clock, remarks about people, opponent tendencies, his choices the engine disagrees with) across every open bucket.
 4. Check the ~400 never-seen-firing rows nobody looked at (sample: ~7 in 10 already said); trace the 2 game-move ideas still dropped with no named reason (OE2p#75 tryLines, #54 habitMoments).
 5. Wire Review to say ideas on his analysed lines when it plays that line out.
+   **Order changed 2026-12-15 (David: "I don't think we need a run until we have built what we need"):** no measuring run before the build. Off-board drop + labelling + build first (theory videos -FRuDd_oXz4, 358seoKegqA, 6si_sctYAS0, PmStO-m1Eu4 first; KNwKz9Ssi8c stays held out), then ONE run, then fix what it shows built-but-not-said.
+   **The run carries a TRUTH CHECK (David 2026-12-15, asked for Lean-style proof):** every sentence said on those boards has its board claims verified exactly (chess.js) and its material/win claims verified by the engine (depth 18); every failure is listed. Lean itself is not used: exact claims are already certain by calculation, and engine verdicts are evidence, not provable.
 6. Build what is left on the board (est. 15–30 computers, mostly extensions); fix the partly-said (1,130 + 95) that a computer can carry.
 7. Tests + ship-check on r1.
 8. Feature table across all 40 videos (per move: each computer's output + swing, best-move gap, check, capture, phase, material; which of his ideas he said).
