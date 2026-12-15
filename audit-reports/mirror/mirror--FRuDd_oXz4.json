@@ -240,8 +240,14 @@
   },
   "15": {
    "ply": 12,
-   "verdict": "missing",
-   "note": "'c4 backs your pawn on d5' is computed only inside a line after …O-O Na4 at ply 13, not as an option on this board"
+   "verdict": "no-why",
+   "note": "c4 backing the centre is said only inside another line, not as the point of the recapture [judged from the line-board walk]",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "After …O-O Nxe5: your plan in the best line: O-O puts your king in safety, after …Nexd5, exd5 takes their knight on d5, then c4 backs your pawn on d5.",
+    "board": "line board after bxc3"
+   }
   },
   "16": {
    "ply": 12,
@@ -622,8 +628,14 @@
   },
   "52": {
    "ply": 25,
-   "verdict": "missing",
-   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them"
+   "verdict": "no-why",
+   "note": "the …e4 shot is said; that you just take on g6 and they end a pawn down is not [judged from the line-board walk]",
+   "coach": {
+    "ply": null,
+    "computer": "planIdeas",
+    "text": "A good plan for them: …e4 hits your bishop on d3, …Bxf5 takes your pawn on f5, then after Ng5, …h6 hits your knight on g5 and is backed by their pawn on g7 against your queen on h5.",
+    "board": "line board after exf5"
+   }
   },
   "53": {
    "ply": 25,
@@ -844,9 +856,15 @@
   },
   "74": {
    "ply": 28,
-   "verdict": "missing",
-   "note": "line f4 exf4 gxf4 …f5: queen x-rays Be3",
-   "rejudge": "v2"
+   "verdict": "no-why",
+   "note": "the queen taking on e3 is said; the x-ray named as the reason f5 cannot be taken, and the weak king, are not [judged from the line-board walk]",
+   "rejudge": "v2",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "After …f5 exf5: a race: they need two moves to finish developing, you need two moves, and they are on move, so they strike first: …Qxe3 takes your bishop on e3.",
+    "board": "line board after gxf4"
+   }
   },
   "75": {
    "ply": 28,
@@ -1131,9 +1149,15 @@
   },
   "256": {
    "ply": 32,
-   "verdict": "missing",
-   "note": "after gxf4 …Qh4+ Kg2 …exf4 the bishop on e3 is hit",
-   "rejudge": "v2"
+   "verdict": "no-why",
+   "note": "the line is said; that …exf4 hits the bishop on e3 is not said in words [judged from the line-board walk]",
+   "rejudge": "v2",
+   "coach": {
+    "ply": null,
+    "computer": "buildDeliberation",
+    "text": "After Kg2, they play exf4, you answer Bxc5 and they play Qg5+ — you win a knight for a pawn.",
+    "board": "line board after Kg2"
+   }
   },
   "257": {
    "ply": 32,
@@ -1147,9 +1171,15 @@
   },
   "259": {
    "ply": 32,
-   "verdict": "missing",
-   "note": "why …Qg5+ works: the king cannot leave the h-file without being mated",
-   "rejudge": "v2"
+   "verdict": "no-why",
+   "note": "the perpetual is said; why the king cannot run (it gets mated) is not [judged from the line-board walk]",
+   "rejudge": "v2",
+   "coach": {
+    "ply": null,
+    "computer": "perpetualCheck",
+    "text": "If Bc1 …Qg5+ Kh1 …Bg4 f3, their queen checks from h4, h3 and g3 and your king on h1 cannot get away: a perpetual.",
+    "board": "line board after Bxc5"
+   }
   },
   "260": {
    "ply": 32,
@@ -1452,7 +1482,7 @@
   "286": {
    "ply": 39,
    "verdict": "missing",
-   "note": "COACH FALSE HERE: it says 'the better move puts your rook on the open b-file'. At depth 22 Rfb1 loses (about -1.2) and Rfc1 holds (level) — he is right. The bench reads are depth 12; sharp lines need a deeper read before a verdict is spoken."
+   "note": "COACH FALSE HERE: it says 'the better move puts your rook on the open b-file'. At depth 22 Rfb1 loses (about -1.2) and Rfc1 holds (level) — he is right. The bench reads are depth 12; sharp lines need a deeper read before a verdict is spoken. On the line board the coach does say the rook swings to g5 after Rfe1."
   },
   "288": {
    "ply": null,
@@ -2389,8 +2419,14 @@
   },
   "187": {
    "ply": null,
-   "verdict": "missing",
-   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+   "verdict": "no-why",
+   "note": "g7 under fire is said; poor development and the lost dark-squared bishop are not [judged from the line-board walk]",
+   "coach": {
+    "ply": null,
+    "computer": "moveJob",
+    "text": "You play Qg4 — it attacks their pawn on g7.",
+    "board": "line board after Qg4"
+   }
   },
   "188": {
    "ply": null,
@@ -2433,8 +2469,14 @@
   },
   "192": {
    "ply": null,
-   "verdict": "missing",
-   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+   "verdict": "no-why",
+   "note": "winning the knight back is said; the better endgame is said separately (#194), not tied to it [judged from the line-board walk]",
+   "coach": {
+    "ply": null,
+    "computer": "buildDeliberation",
+    "text": "After Bd2, they play Bf5, you answer bxc3 and they play Bxc2 — you win a knight for a pawn.",
+    "board": "line board after Bd2"
+   }
   },
   "193": {
    "ply": null,
@@ -2443,8 +2485,14 @@
   },
   "194": {
    "ply": null,
-   "verdict": "missing",
-   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+   "verdict": "no-why",
+   "note": "structure and (separately) the kingside majority are said; the safe king on f2 and their loose pieces are not [judged from the line-board walk]",
+   "coach": {
+    "ply": null,
+    "computer": "boardJudgements",
+    "text": "Their pawn structure is ruined: doubled c-pawns and isolated pawns on f7 and h7, while yours has no real weakness. In an ending every one of those pawns is a target.",
+    "board": "line board after Bd2"
+   }
   },
   "196": {
    "ply": null,
@@ -2539,13 +2587,25 @@
   },
   "217": {
    "ply": null,
-   "verdict": "missing",
-   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+   "verdict": "no-why",
+   "note": "the knight square is said; that it is what pays for the exchange is not [judged from the line-board walk]",
+   "coach": {
+    "ply": null,
+    "computer": "planIdeas",
+    "text": "Their knight has a central square to go to: …Nhf4, where no pawn of yours hits it. Put the pieces on central squares first.",
+    "board": "line board after Rf8"
+   }
   },
   "218": {
    "ply": null,
-   "verdict": "missing",
-   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+   "verdict": "no-why",
+   "note": "the closed centre is said; that it leaves your rooks nothing to do is not [judged from the line-board walk]",
+   "coach": {
+    "ply": null,
+    "computer": "situationLesson",
+    "text": "With d5 against d6 the centre is locked: the position stays closed, and there is time to bring the pieces out. Each move counts for less in a closed centre, so many move orders work: the general plan matters more than each single move. The play comes from a pawn break: c5 for you and c6 for them.",
+    "board": "line board after Rf8"
+   }
   },
   "219": {
    "ply": null,
@@ -2559,8 +2619,14 @@
   },
   "221": {
    "ply": null,
-   "verdict": "missing",
-   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+   "verdict": "whole",
+   "note": "[judged from the line-board walk]",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "After Qd1 …Nhf4, the knight is on f4, where it hits your pawn on d5 and eyes g2 and e2, holes no pawn can cover.",
+    "board": "line board after Rf8"
+   }
   },
   "222": {
    "ply": null,
@@ -2631,8 +2697,14 @@
   },
   "233": {
    "ply": null,
-   "verdict": "missing",
-   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+   "verdict": "whole",
+   "note": "[judged from the line-board walk]",
+   "coach": {
+    "ply": null,
+    "computer": "evalWords",
+    "text": "Your position is dire whatever you play: even the best try, Rae1, leaves you clearly worse.",
+    "board": "line board after Qxe4"
+   }
   },
   "234": {
    "ply": null,

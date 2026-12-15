@@ -234,6 +234,22 @@ function landedOf(fenBefore: string, san: string): string | null {
  *  one ply back, or further back past a waypoint name that is never said. It
  *  read the board TWO plies back, so a name made on one move was said again
  *  on the next (the Center Attack on d4 and again on …exd4). */
+/** THE REPLY THAT MADE THIS BOARD — the last move of the history, with the
+ *  board it was played on. The critical-moment count is about the board
+ *  BEFORE the move weighed, so its anchor is the move before it, never the
+ *  move itself (the locked video, 30.Qe6: "After their queen to e6, exactly
+ *  one move keeps the win" — the student's own queen, called theirs). Null on
+ *  the first move or a history that does not replay. */
+export function replyBefore(history: readonly string[]): { san: string; fenBefore: string } | null {
+  if (history.length === 0) return null;
+  try {
+    const c = new Chess();
+    for (const s of history.slice(0, -1)) c.move(s);
+    const fenBefore = c.fen();
+    return { san: c.move(history[history.length - 1]).san, fenBefore };
+  } catch { return null; }
+}
+
 export function lastSaidOpening(history: readonly string[]): string | null {
   const fens: string[] = [];
   try { const c = new Chess(); for (const s of history) { c.move(s); fens.push(c.fen()); } } catch { return null; }
@@ -479,7 +495,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     if (beforeLines.length > 0) {
       for (const f of readBoardAll('criticalMoment', {
         fen: i.fenBefore, topLines: beforeLines as never, mover: sideOf(i.fenBefore),
-        studentToMove: mine, ply: i.history.length, anchor: { san: i.san, fenBefore: i.fenBefore }, critical: true, rating: DEFAULT_STUDENT_RATING,
+        studentToMove: mine, ply: i.history.length, anchor: replyBefore(i.history), critical: true, rating: DEFAULT_STUDENT_RATING,
       })) {
         facts.push({ ...f, source: 'boardDepth', idea: 'choice', weight: 70,
           claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, i.fenBefore)] });
