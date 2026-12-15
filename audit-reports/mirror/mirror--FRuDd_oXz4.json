@@ -204,12 +204,13 @@
   },
   "200": {
    "ply": 9,
-   "verdict": "whole",
+   "verdict": "corrected",
    "coach": {
     "ply": 9,
     "computer": "planIdeas",
-    "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, a little better."
-   }
+    "text": "d5 hits their knight on c6: as good as the engine's Nxe5."
+   },
+   "note": "he says Nxe5 is best and d5 is not; at depth 20 the engine has Nxe5 first and d5 close behind (about 0.4), so the coach names Nxe5 as the engine's move and calls d5 as good [v3]"
   },
   "12": {
    "ply": 10,
@@ -391,10 +392,11 @@
    "ply": 18,
    "verdict": "whole",
    "coach": {
-    "ply": 18,
+    "ply": 19,
     "computer": "planIdeas",
-    "text": "A good plan for you: c4 backs your pawn on d5, then Be3 develops."
-   }
+    "text": "c4 backs your pawn on d5, then c5 strikes at their pawn on d6: a fair plan. The engine prefers Kh2, a little better."
+   },
+   "note": "said on the move c4 itself, one move after he announces it [v3]"
   },
   "29": {
    "ply": 18,
@@ -434,10 +436,11 @@
    "ply": 20,
    "verdict": "whole",
    "coach": {
-    "ply": 18,
+    "ply": 17,
     "computer": "planIdeas",
-    "text": "A good plan for you: c4 backs your pawn on d5, then Be3 develops."
-   }
+    "text": "Next comes development: Be3."
+   },
+   "note": "[v3]"
   },
   "33": {
    "ply": 20,
@@ -490,13 +493,13 @@
   },
   "359": {
    "ply": 9,
-   "verdict": "whole",
+   "verdict": "corrected",
    "coach": {
     "ply": 9,
     "computer": "planIdeas",
-    "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, a little better."
+    "text": "d5 hits their knight on c6: as good as the engine's Nxe5."
    },
-   "note": "review remark about move 5"
+   "note": "he calls d5 possibly a serious inaccuracy; the engine has it close to Nxe5 [v3]"
   },
   "360": {
    "ply": 22,
@@ -2857,9 +2860,9 @@
    "coach": {
     "ply": 9,
     "computer": "planIdeas",
-    "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, a little better."
+    "text": "d5 hits their knight on c6: as good as the engine's Nxe5."
    },
-   "note": "he calls d5 possibly a serious inaccuracy; the engine has it a little worse"
+   "note": "he calls d5 possibly a serious inaccuracy; the engine has it close to Nxe5 [v3]"
   },
   "73": {
    "ply": null,
