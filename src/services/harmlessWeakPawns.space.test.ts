@@ -30,6 +30,14 @@ describe('spaceWithoutPlay', () => {
     expect(spaceWithoutPlay(FEN, w, 'w', { cp: 140, mate: null })).toBeNull();
     expect(spaceWithoutPlay(FEN, w, 'w', { cp: -140, mate: null })).toBeNull();
   });
+  it('control: a piece up for one side (level only by the attack) — not said', () => {
+    // The game board at move 20: White is a knight up and the engine reads 0.00.
+    const fen = 'r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1P2/P1P3K1/R2Q1RN1 b - - 0 20';
+    const best = { cp: 0, mate: null };
+    const w = crippledWing(fen, 'w', best);
+    expect(w).not.toBeNull();
+    expect(spaceWithoutPlay(fen, w!, 'w', best)).toBeNull();
+  });
   it('control: the crippled side does not own more space — not said', () => {
     // The same queenside, White's centre pawns back on d3/e3: no space lead.
     const fen = 'r1b2rkn/p1p1q1pp/1p1p4/2n1pp2/2P5/3PPPP1/P1P4K/R2Q1RN1 w - - 0 18';
