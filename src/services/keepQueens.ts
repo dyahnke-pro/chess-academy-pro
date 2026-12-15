@@ -31,6 +31,14 @@ export function keepQueens(fen: string): KeepQueens | null {
   for (const k of pieces.filter((p) => p.type === 'k')) {
     const back = k.color === 'w' ? '1' : '8';
     if (k.square[1] !== back && 'bcdefg'.includes(k.square[0])) {
+      // A KING ON THE WING, ONE STEP UP (Kg2, Kb7) is not "in the middle": it
+      // is exposed only when its pawns are gone, at most one of its own left
+      // beside it. A king tucked behind two pawns there is at home.
+      if ('bg'.includes(k.square[0])) {
+        const near = pieces.filter((p) => p.type === 'p' && p.color === k.color
+          && Math.abs(p.square.charCodeAt(0) - k.square.charCodeAt(0)) <= 1 && Math.abs(Number(p.square[1]) - Number(k.square[1])) <= 1).length;
+        if (near > 1) continue;
+      }
       if (exposed) return null; // both kings out: no one side's attack
       exposed = { color: k.color, square: k.square };
     }

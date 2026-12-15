@@ -330,7 +330,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   latentDanger: (b) => ({ fen: b.fen, student: b.student }),
   tradeDanger: (b) => ({ fen: b.fen, student: b.student }),
   latentFork: (b) => ({ fen: b.fen, student: b.student }),
-  centralKingDanger: (b) => ({ fen: b.fen, student: b.student, namesMoves: true }),
+  centralKingDanger: (b) => ({ fen: b.fen, student: b.student, namesMoves: true, lines: b.lines.length ? b.lines : null }),
   conversion: (b) => ({ fen: b.fen, student: b.student }),
   opponentIntent: (b) => ({ fen: b.fen, topLines: analysisOf(b), student: b.student }),
   criticalMoment: (b) => (b.lines.length > 0 ? { fen: b.fen, topLines: analysisOf(b), mover: toMove(b.fen), studentToMove: toMove(b.fen) === b.student, ply: plyOf(b), anchor: b.priorMove, critical: false, rating: b.rating } : null),
@@ -621,7 +621,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   checkCensus: (b) => ({ fen: b.fen, lines: b.lines.length ? b.lines : null, student: b.student }),
   attackLeader: (b) => ({ fen: b.fen, lines: b.lines, student: b.student, namesMoves: true }),
   defenderArrival: (b) => ({ fen: b.fen, lines: b.lines, student: b.student }),
-  frozenTarget: (b) => ({ fen: b.fen, student: b.student }),
+  frozenTarget: (b) => ({ fen: b.fen, student: b.student, bestUci: bestLine(b), studentCp: studentCp(b) }),
   // The conclusions read every other computer's facts on the bundle (`baseFacts`).
   pictureLedger: (b) => ({ fen: b.fen, student: b.student, lines: b.lines, facts: baseFacts(b) }),
   pictureCounterplay: (b) => ({ fen: b.fen, student: b.student, lines: b.lines, facts: baseFacts(b) }),

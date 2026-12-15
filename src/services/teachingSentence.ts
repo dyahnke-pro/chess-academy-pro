@@ -2789,12 +2789,14 @@ export function renderTradeRunHabit(): string {
 
 /** THE LINES COMPARED (`choiceTurn.lineCompare`): the move played, the line
  *  that refutes it, what it costs — and the better move. */
-export function renderLineCompare(w: { played: string; best: string; moves: readonly string[]; lost: readonly string[]; took: readonly string[]; who: 'you' | 'they'; whose: 'your' | 'their' }): string | null {
+export function renderLineCompare(w: { played: string; best: string; moves: readonly string[]; lost: readonly string[]; took: readonly string[]; who: 'you' | 'they'; whose: 'your' | 'their'; block?: { square: string; piece: string; check: string; by: string } }): string | null {
   const raw = tradeWords(w.lost, w.took);
   if (!raw) return null;
   const what = raw.replace(/^the queen/, `${w.whose} queen`);
   const verb = /\bfor\b/.test(what) ? 'give up' : 'lose';
-  return `After ${w.moves.slice(0, 7).join(' ')}, ${w.who} ${verb} ${what}. ${w.best} keeps it.`;
+  // The better king move leaves a square free: the piece that blocks there.
+  const why = w.block ? ` On ${w.block.square} the king stands on the square ${w.whose} ${PIECE_NAMES[w.block.piece] ?? 'piece'} needs: after ${w.best}, the check ${w.block.check} is blocked with ${w.block.by}.` : '';
+  return `After ${w.moves.slice(0, 7).join(' ')}, ${w.who} ${verb} ${what}. ${w.best} keeps it.${why}`;
 }
 
 /** NOT YET, FIRST THIS (`choiceTurn.moveOrder`). */
@@ -3654,6 +3656,16 @@ export function renderWhyNot(d: WhyNotData): string {
       if (r.piece) {
         const pawns = r.piece.through.length === 1 ? `the pawn on ${r.piece.through[0]}` : `the pawns on ${andList([...r.piece.through])}`;
         first = `${d.name} takes the pawn guard away from ${own} ${r.piece.piece} on ${r.square}, and ${opp} ${r.piece.by.piece} on ${r.piece.by.square} is lined up on it with only ${pawns} between${r.piece.loose ? `: once that line opens the ${r.piece.piece} hangs, so it needs a guard first` : ''}`;
+        // How it opens, move by move (`whyNotMove.lineOpens`): the proof of
+        // the claim, and what the mover gets back when the line is a trade.
+        if (r.piece.loose && r.piece.opens) {
+          const o = r.piece.opens;
+          const run = o.moves.length > 1 ? `${o.moves.slice(0, -1).join(' ')} and then ${o.moves[o.moves.length - 1]}` : o.moves[0];
+          // A piece comes back for it: the line is a trade, so "it needs a
+          // guard first" (a verdict the board does not bear out) is not said.
+          if (o.back) first = first.replace(', so it needs a guard first', '');
+          first += `. The line opens with ${run}: if ${d.mine ? 'you take' : 'they take'} with ${o.take}, ${o.wins} takes the ${r.piece.piece}${o.back ? `, but ${o.back.san} takes ${opp} ${o.back.piece} on ${o.back.square} in return, so it comes to a trade of pieces and not a lost ${r.piece.piece}` : ''}`;
+        }
         break;
       }
       first = `${d.name} leaves ${own} pawn on ${r.square} with no pawn to guard it${r.open ? `, on a file open to ${opp} rooks` : r.hitBy ? `, and after ${r.hitBy} it is under fire` : ''}`;
@@ -5546,6 +5558,19 @@ export function renderEntryGuard(v: { mine: boolean; guard: string; guardSq: str
  *  may not be named. */
 export function renderKeepQueens(v: { mine: boolean; king: string; trade: string | null }): string {
   const offer = v.trade ? ` ${v.trade} is on the board.` : '';
+  // A king on the b- or g-file is on the wing, not "in the middle" and not
+  // "never castled": it is said as a king that has lost its pawn cover.
+  if ('bg'.includes(v.king[0])) {
+    return v.mine
+      ? rotateStem([
+        `Trading queens helps you: your king on ${v.king} has lost most of its pawn cover, and with the queens off it is no longer a target.${offer}`,
+        `With your king on ${v.king} short of pawn cover, the queen trade is your friend: it takes their best attacker off the board.${offer}`,
+      ], stemKeyOf(`${v.king}|mine`))
+      : rotateStem([
+        `Keep the queens on: their king on ${v.king} has lost most of its pawn cover, and your queen is your best attacker. An ending may be good too, but go for the king.${offer ? ' Do not rush into the trade.' : ''}`,
+        `Their king on ${v.king} is short of pawn cover. Do not trade queens now: the attack on it needs your queen.`,
+      ], stemKeyOf(`${v.king}|theirs`));
+  }
   return v.mine
     ? rotateStem([
       `Trading queens helps you: your king on ${v.king} is out in the middle, and with the queens off it is no longer a target.${offer}`,
@@ -7033,7 +7058,7 @@ export function renderEngineJudgement(j: import('./engineJudgements').EngineJudg
     }
     case 'under-control': return rotateStem([
       `${Who(j.side)} have things under control: ${j.mate ? 'there is a forced mate' : 'the position is winning'}, and with no queen left ${j.side === student ? 'they have' : 'you have'} nothing to strike back with.`,
-      `Everything is under control for ${who(j.side)}: ${j.mate ? 'a forced mate is on the board' : 'it is winning'}, and no queen is left on the other side to cause trouble.`,
+      `Everything is under control for ${j.side === student ? 'you' : 'them'}: ${j.mate ? 'a forced mate is on the board' : 'it is winning'}, and no queen is left on the other side to cause trouble.`,
     ], k);
     case 'attack-no-mate': {
       return rotateStem([
@@ -7044,7 +7069,7 @@ export function renderEngineJudgement(j: import('./engineJudgements').EngineJudg
     case 'choice': {
       const list = andList(j.moves.slice(0, 4));
       if (j.verdict === 'many-good') return rotateStem([
-        `There are many good moves in this position: ${list} all keep ${who(j.side)} clearly ahead.`,
+        `There are many good moves in this position: ${list} all keep ${j.side === student ? 'you' : 'them'} clearly ahead.`,
         `${Who(j.side)} have many good moves here: ${list} all keep ${who(j.side) === 'you' ? 'you' : 'them'} clearly better.`,
       ], k);
       if (j.verdict === 'both-captures') return rotateStem([
@@ -7053,7 +7078,7 @@ export function renderEngineJudgement(j: import('./engineJudgements').EngineJudg
       ], k);
       if (j.verdict === 'dicey') return rotateStem([
         `${Who(j.side)} are in a dicey spot, though it is still only something for ${j.side === student ? 'them' : 'you'}: only ${j.moves[0]} keeps it close.`,
-        `It is dicey for ${who(j.side)}: ${j.moves[0]} is the one move that keeps it close, though it is still only something for ${j.side === student ? 'them' : 'you'}.`,
+        `It is dicey for ${j.side === student ? 'you' : 'them'}: ${j.moves[0]} is the one move that keeps it close, though it is still only something for ${j.side === student ? 'them' : 'you'}.`,
       ], k);
       if (j.verdict === 'straightforward') return rotateStem([
         `The way is straightforward: ${j.moves[0]} wins clearly, and nothing else does.`,

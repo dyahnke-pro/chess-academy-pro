@@ -30,7 +30,8 @@ import { masterMovesCachedSync } from './masterPlayLookup';
 import { afterCaptureSan, afterCaptureSanForms } from '../utils/captureWords';
 import type { MoveFundamentalId } from './moveFundamentals';
 import { openSentence } from '../utils/openSentence';
-import { andList } from '../utils/andList';
+import { andList, orList } from '../utils/andList';
+import { noPawnCanChallenge } from './outpost';
 import { checkAnswers } from './checkAnswers';
 import { guardOnPaper } from './pinnedCaptures';
 
@@ -806,7 +807,7 @@ export function whatItAsks(fenAfter: string, target: string, mover: Color, w: Se
  *  pawn move newly guards a square in their half, empty, that no pawn of
  *  theirs hits, and a knight or bishop of the mover's can land on it next
  *  move. Null otherwise. */
-export function anchorSquare(before: Chess, mv: { piece: string; to: string; board: Chess }, mover: Color): { square: Square; piece: 'n' | 'b'; from: Square } | null {
+export function anchorSquare(before: Chess, mv: { piece: string; to: string; board: Chess }, mover: Color): { square: Square; piece: 'n' | 'b'; from: Square; chasers: string[] } | null {
   if (mv.piece !== 'p') return null;
   // Past the opening only: an opening pawn's square for a piece is the book's
   // business (his anchor was 22.b4, in the ending).
@@ -830,7 +831,18 @@ export function anchorSquare(before: Chess, mv: { piece: string; to: string; boa
     try { m = new Chess(fenM.join(' ')); } catch { continue; }
     const lands = m.moves({ verbose: true }).find((x) => x.to === sq && (x.piece === 'n' || x.piece === 'b'));
     if (!lands) continue;
-    return { square: sq, piece: lands.piece === 'n' ? 'n' : 'b', from: lands.from };
+    // The pawn pushes of theirs that would hit the square next move: with one
+    // on the board the square is held for now, never for good.
+    const fenT = mv.board.fen().split(' ');
+    fenT[1] = them; fenT[3] = '-';
+    let t: Chess | null;
+    try { t = new Chess(fenT.join(' ')); } catch { t = null; }
+    const chasers: string[] = [];
+    for (const push of t ? t.moves({ verbose: true }).filter((x) => x.piece === 'p' && !x.captured && !x.promotion) : []) {
+      const hitsIt = Math.abs(push.to.charCodeAt(0) - sq.charCodeAt(0)) === 1 && Number(push.to[1]) - Number(sq[1]) === ahead;
+      if (hitsIt) chasers.push(`${them === 'b' ? '…' : ''}${push.san}`);
+    }
+    return { square: sq, piece: lands.piece === 'n' ? 'n' : 'b', from: lands.from, chasers };
   }
   return null;
 }
@@ -926,7 +938,14 @@ function rankedMoveJob(fen: string, san: string, mv: NonNullable<ReturnType<type
   // THE ANCHOR rides with the pawn's other job ("…, and gives your bishop an
   // anchor on c5"), or is the job.
   const anc = anchorSquare(before, mv, mover);
-  const anchorClause = anc ? `it gives ${w.own} ${NAME[anc.piece]} an anchor on ${anc.square}, a square no pawn of ${w.other === 'your' ? 'yours' : 'theirs'} can hit` : null;
+  // "No pawn can hit it" is said only when none ever can (the one hole test);
+  // a square a pawn push still reaches is a post for now, and the push is named.
+  const ancForGood = anc ? noPawnCanChallenge(mv.board, anc.square, mover) : false;
+  const ancPawns = w.other === 'your' ? 'yours' : 'theirs';
+  const anchorClause = !anc ? null
+    : ancForGood ? `it gives ${w.own} ${NAME[anc.piece]} an anchor on ${anc.square}, a square no pawn of ${ancPawns} can hit`
+      : anc.chasers.length ? `it gives ${w.own} ${NAME[anc.piece]} a post on ${anc.square}, backed by the pawn: no pawn of ${ancPawns} hits it yet, but ${orList(anc.chasers)} would chase a piece off it, so it is a post for now and not for good`
+        : `it gives ${w.own} ${NAME[anc.piece]} a post on ${anc.square}, backed by the pawn, which no pawn of ${ancPawns} hits yet`;
   const lead = attack ?? rescue ?? guard;
   if (lead && anc && anchorClause) return { ...lead, squares: [...lead.squares, anc.square], clause: andThen(lead.clause, anchorClause), ...(lead.forms ? { forms: lead.forms.map((f) => andThen(f, anchorClause)) } : {}), };
   if (!lead && anc && anchorClause) return { kind: 'prepares', squares: [anc.square, anc.from], clause: anchorClause };

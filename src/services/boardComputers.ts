@@ -230,7 +230,7 @@ import { knightVsKnight } from './knightVsKnight';
 import { complexMoot } from './complexMoot';
 import { rookBlocked, fileOpener, fileLocked } from './fileReads';
 import { breakWaits } from './breakWaits';
-import { goodForBad } from './goodForBad';
+import { goodForBad, captureIsNoBargain } from './goodForBad';
 import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
@@ -745,7 +745,7 @@ export interface BoardContexts {
   /** A castled king with a broken shelter under real fire. */
   /** An uncastled central king with the file about to open. REQUIRED
    *  `namesMoves`: may the line say how to get castled? */
-  centralKingDanger: { fen: string; student: Color; namesMoves: boolean };
+  centralKingDanger: { fen: string; student: Color; namesMoves: boolean; /** the engine's top moves on `fen`; a verdict on a trade is said only with them */ lines?: readonly EngineLine[] | null };
   /** The conversion step this won board is on (the student a piece up). */
   conversion: { fen: string; student: Color };
   /** Who's better and why, at the turn of the game. `heard`: the say-once
@@ -1658,7 +1658,7 @@ export interface BoardContexts {
   deflection: { fen: string; student: Color; namesMoves: boolean };
   /** A weak pawn that cannot move, no pawn able to come to its aid, and more
    *  pieces able to reach it than to guard it within two moves. */
-  frozenTarget: { fen: string; student: Color };
+  frozenTarget: { fen: string; student: Color; bestUci?: readonly string[]; studentCp?: number | null };
   /** THE PICTURE'S CONCLUSIONS (WO-PICTURE-01 P3): read off the facts every
    *  computer produced on `fen` (the picture) and the engine's lines there,
    *  best first, White's seat. */
@@ -3451,7 +3451,7 @@ export const BOARD_COMPUTERS = {
     surfaces: FACT_SET_SURFACES,
   },
   centralKingDanger: {
-    read: ({ fen, student, namesMoves: names }, fact) => safe(() => {
+    read: ({ fen, student, namesMoves: names, lines: ckdLines }, fact) => safe(() => {
       const out: CoachFact[] = [];
       const d = detectCentralKingDanger(fen, student);
       if (d) {
@@ -3584,8 +3584,11 @@ export const BOARD_COMPUTERS = {
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
       }
       // THE GOOD KNIGHT FOR THE BAD BISHOP (his "no need for Nxd7").
+      // A verdict on the trade ("no need for it"): only with the engine's read,
+      // and never when the capture is its own choice (it said "No need for
+      // …Nxd3" where the engine's best move was …Nxd3).
       const gb = goodForBad(fen);
-      if (gb && (gb.side !== student || names)) {
+      if (gb && (gb.side !== student || names) && ckdLines && captureIsNoBargain(fen, { from: gb.knight, to: gb.bishop }, ckdLines)) {
         const mine = gb.side === student;
         const text = renderGoodForBad({ mine, capture: gb.side === 'b' ? `…${gb.capture}` : gb.capture, knight: gb.knight, bishop: gb.bishop, pawns: gb.pawns });
         const key = `good-for-bad:${gb.knight}:${gb.bishop}`;
@@ -8873,7 +8876,7 @@ export const BOARD_COMPUTERS = {
       const r = lineCompare(fenBefore, san, fan, lineAfter ? [uci, ...lineAfter] : null, costCp);
       if (!r) return null;
       const mine = new Chess(fenBefore).turn() === student;
-      const text = renderLineCompare({ played: r.played, best: r.best, moves: r.moves, lost: r.lost, took: r.took, who: mine ? 'you' : 'they', whose: mine ? 'your' : 'their' });
+      const text = renderLineCompare({ played: r.played, best: r.best, moves: r.moves, lost: r.lost, took: r.took, who: mine ? 'you' : 'they', whose: mine ? 'your' : 'their', ...(r.block ? { block: r.block } : {}) });
       if (!text) return null;
       const key = `line-compare:${r.played}:${r.best}`;
       // One claim with the move's own "it lets them play X" (`allows:` the
@@ -10450,7 +10453,7 @@ export const BOARD_COMPUTERS = {
   // Both seats; the record files the student's own frozen pawn.
   frozenTarget: {
     read: (ctx, fact) => safe(() => {
-      const r = frozenTarget(ctx.fen, ctx.student);
+      const r = frozenTarget(ctx.fen, ctx.student, ctx.bestUci ? { bestUci: ctx.bestUci, studentCp: ctx.studentCp ?? null } : undefined);
       if (!r) return null;
       const key = `frozen-target:${r.pawn}`;
       const mine = r.side === ctx.student;

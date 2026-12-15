@@ -16,7 +16,7 @@
 // A square is SAFE for a piece when the other side cannot win material taking
 // it there (the legal exchange, `legalSeeGainOn`); a king's moves are its
 // legal moves. The claim is the count, never the engine's verdict.
-import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
+import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { findWeakPawns, legalSeeGainOn } from './positionReadingService';
 import { sideToMoveAs } from './threatOut';
 import { liteMoves, makeLite, undoLite } from './liteMoves';
@@ -25,6 +25,28 @@ import { andList, countWord } from '../utils/andList';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { openSentence } from '../utils/openSentence';
 import { piecesSaid } from './pieceRef';
+import { evalBand, evalBandWords } from './evalBand';
+
+/** The engine's read of the board: its best line (UCI) and its score from the
+ *  student's seat. With it, a pawn of the student's that falls IN that line
+ *  while the score stays clearly in their favour is said as affordable. */
+export interface FrozenTargetRead { bestUci: readonly string[]; studentCp: number | null }
+
+/** The capture of the pawn on `pawn` inside the engine's line, as it is said
+ *  ("…Rxc4"); null when the line never takes it or the pawn has moved first. */
+function fallsInLine(fen: string, pawn: Square, victim: Color, uci: readonly string[]): string | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  for (const u of uci) {
+    const on = c.get(pawn);
+    if (!on || on.type !== 'p' || on.color !== victim) return null;
+    const mover = c.turn();
+    let m: Move;
+    try { m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; }
+    if (m.to === pawn && mover !== victim && m.captured === 'p') return `${mover === 'b' ? '…' : ''}${m.san}`;
+  }
+  return null;
+}
 
 export interface Reacher { square: Square; type: PieceSymbol; moves: 0 | 1 | 2 }
 
@@ -36,6 +58,8 @@ export interface FrozenTarget {
   defenders: Reacher[];
   text: string;
   squares: Square[];
+  /** The capture in the engine's line the student can afford, when said. */
+  affordable: string | null;
 }
 
 /** Does the piece now on `at` (on `c`) hit `target`? */
@@ -135,10 +159,15 @@ function frozen(c: Chess, sq: Square, color: Color): boolean {
 
 /** The weak pawn that falls on the board, either side's, from the student's
  *  seat; null when none. */
-export function frozenTarget(fen: string, student: Color): FrozenTarget | null {
+export function frozenTarget(fen: string, student: Color, read?: FrozenTargetRead): FrozenTarget | null {
   let c: Chess;
   try { c = new Chess(fen); } catch { return null; }
   if (c.isGameOver()) return null;
+  // The count hands each side the move in turn; with the side to move in
+  // check the other side cannot be handed it, so its pieces would all read as
+  // unable to guard (a king beside its own pawn counted as no guard). No count,
+  // no claim.
+  if (c.isCheck()) return null;
   const toMove = c.turn();
   // The side to move's chance first: it moves first in the count.
   for (const side of [toMove, toMove === 'w' ? 'b' : 'w'] as Color[]) {
@@ -171,10 +200,21 @@ export function frozenTarget(fen: string, student: Color): FrozenTarget | null {
         'It cannot move, and no pawn can come to its aid.',
         'It is frozen in place, and no pawn can step up to guard it.',
       ], key + 1);
-      const close = mine ? 'Bring them all to bear on it.' : 'Bring a guard to it, or find play elsewhere before it drops.';
+      // The student's own pawn, and the engine's best line lets it go while
+      // the score stays clearly theirs: the loss is affordable, said with the
+      // capture and the standing after it (the line's own score).
+      const cp = read?.studentCp ?? null;
+      const band = cp !== null && cp > 0 ? evalBand(cp) : null;
+      const taken = !mine && read && (band === 'clearly' || band === 'decisive') ? fallsInLine(fen, pawn, victim, read.bestUci) : null;
+      const affordable = taken && band ? taken : null;
+      const close = mine
+        ? 'Bring them all to bear on it.'
+        : affordable && band
+          ? `You can afford to let it go: the engine's best line gives it up to ${affordable}, and you are still ${evalBandWords(band, 'better')} after it.`
+          : 'Bring a guard to it, or find play elsewhere before it drops.';
       const text = `${lead} ${count} ${freeze} ${close}`;
       const squares: Square[] = [pawn, ...attackers.map((a) => a.square), ...defenders.map((d) => d.square)];
-      return { side, pawn, attackers, defenders, text, squares: [...new Set(squares)] };
+      return { side, pawn, attackers, defenders, text, squares: [...new Set(squares)], affordable };
     }
   }
   return null;
