@@ -1219,8 +1219,22 @@ function kickTry(c: Chess, fen: string): PlanIdea | null {
  *  reached it, and one move of the side to move and a reply of the other side
  *  land on a named book position of the same move count — the same opening
  *  reached by another order. An engine move is preferred for the first move. */
+const MOVE_ORDER_MEMO = new Map<string, PlanIdea | null>();
 function moveOrder(c: Chess, fen: string, lines: readonly EngineLine[], prior: { fenBefore: string; san: string } | null): PlanIdea | null {
-  if (!prior || !openingPositionsLoaded() || openingAtPosition(fen)) return null;
+  if (!prior || !openingPositionsLoaded()) return null;
+  // Pure on the board and the engine's first moves; the line walkers ask it of
+  // the same boards again and again (a ply of the Review walk spent minutes
+  // here once every try had a read), so the answer is kept.
+  const memoKey = `${fen}|${lines.map((l) => l.moves[0]?.slice(0, 4)).join(',')}`;
+  const kept = MOVE_ORDER_MEMO.get(memoKey);
+  if (kept !== undefined) return kept;
+  if (MOVE_ORDER_MEMO.size > 20000) MOVE_ORDER_MEMO.clear();
+  const found = moveOrderRead(c, fen, lines);
+  MOVE_ORDER_MEMO.set(memoKey, found);
+  return found;
+}
+function moveOrderRead(c: Chess, fen: string, lines: readonly EngineLine[]): PlanIdea | null {
+  if (openingAtPosition(fen)) return null;
   const ply = (Number(fen.split(' ')[5]) - 1) * 2 + (c.turn() === 'b' ? 1 : 0);
   if (ply > 24) return null;
   const engine = new Set(lines.map((l) => l.moves[0]?.slice(0, 4)));

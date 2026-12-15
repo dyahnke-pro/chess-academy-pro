@@ -3,7 +3,9 @@
 import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { factsOn } from '../../src/test/danyaFactsOn';
 import type { ThoughtFact } from '../../src/services/thoughtComposer';
-const [video, out] = process.argv.slice(2);
+const [video, out, only] = process.argv.slice(2);
+// optional third arg: the plies to walk ("25,26,28") — the rest are kept from the cached dump
+const ONLY = only ? new Set(only.split(',').map(Number)) : null;
 const dir = process.env.DANYA_FACTS_DIR!;
 const seat = (JSON.parse(readFileSync(`${dir}/seats.json`, 'utf8')) as Record<string, 'w' | 'b'>)[video];
 const games = (JSON.parse(readFileSync(`${dir}/clocks.json`, 'utf8')) as Record<string, Array<{ moves: Array<{ ply: number; fen: string; san: string | null }> }>>)[video] ?? [];
@@ -11,6 +13,7 @@ writeFileSync(out, '');
 games.forEach((g, gi) => {
   for (let k = 0; k + 1 < g.moves.length; k += 1) {
     const fen = g.moves[k].fen; const san = g.moves[k + 1].san; if (!san) continue;
+    if (ONLY && !ONLY.has(k + 1)) continue;
     const spoken = { live: [] as ThoughtFact[], review: [] as ThoughtFact[] };
     const held = { live: [] as Array<{ fact: ThoughtFact; why: string }>, review: [] as Array<{ fact: ThoughtFact; why: string }> };
     let err: string | null = null;
@@ -20,7 +23,7 @@ games.forEach((g, gi) => {
       all: all.map((f) => ({ computer: f.computer, text: f.text })),
       said: spoken.review.map((f) => ({ computer: f.computer, text: f.text })),
       held: held.review.map((h) => ({ why: h.why, computer: h.fact.computer, text: h.fact.text })) }) + '\n');
-    if (k % 5 === 0) console.log(`game ${gi} ply ${k + 1}/${g.moves.length - 1}`);
+    if (ONLY || k % 5 === 0) console.log(`game ${gi} ply ${k + 1}/${g.moves.length - 1}`);
   }
 });
 console.log('DONE');
