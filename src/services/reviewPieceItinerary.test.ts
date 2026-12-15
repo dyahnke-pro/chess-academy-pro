@@ -107,3 +107,26 @@ describe('detectPieceItineraries — a capture ends the journey', () => {
     expect(routes.some((it) => it.route[0] === 'g1')).toBe(false);
   });
 });
+
+import { vacatedTargetAt, vacatedTargetLine } from './reviewPieceItinerary';
+import { Chess as ChessV } from 'chess.js';
+describe('the target that had already gone (mirror -FRuDd_oXz4 #263)', () => {
+  const GAME = 'e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 d5 Ne7 Bd3 d6 O-O Bxc3 bxc3 Ng6 h3 O-O c4 b6 Be3 Qe7 Kh2 Nh5 g3 Nf6 Ng1 Nd7 h4 Nc5 h5 Nf4 Bxc5 bxc5 gxf4 Qh4+ Kg2'.split(' ');
+  const fenOf = (sans: string[]): string => { const c = new ChessV(); for (const x of sans) c.move(x); return c.fen(); };
+  it('…exf4: the bishop left e3 when it took on c5, so the pawn hits nothing', () => {
+    const v = vacatedTargetAt(fenOf(GAME), GAME, 'exf4');
+    expect(v).not.toBeNull();
+    expect(vacatedTargetLine(v!, 'exf4', false)).toBe('…exf4 takes without hitting anything: your bishop had already left e3 with Bxc5, so the pawn that would have attacked it there gains no time.');
+  });
+  it('not said when the bishop simply stepped away without a capture (Bd2 in place of Bxc5)', () => {
+    const g = [...GAME.slice(0, 32), 'Bd2', 'Nfxd3', 'cxd3', 'Qh4+', 'Kg2'];
+    let fen: string | null = null; try { fen = fenOf(g); } catch { fen = null; }
+    if (fen) expect(vacatedTargetAt(fen, g, 'exd4')).toBeNull();
+    // and on the real game one move too late in the count (the piece left four of their moves ago) it is silent
+    const late = [...GAME, 'Qg5+', 'Kh2', 'Qh4+', 'Kg2', 'Qg5+', 'Kh2', 'Qh4+', 'Kg2'];
+    expect(vacatedTargetAt(fenOf(late), late, 'exf4')).toBeNull();
+  });
+  it('not said when the history does not lead to the board', () => {
+    expect(vacatedTargetAt(fenOf(GAME), GAME.slice(0, 10), 'exf4')).toBeNull();
+  });
+});

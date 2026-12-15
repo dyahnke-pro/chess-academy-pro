@@ -149,3 +149,49 @@ export function itineraryLine(it: PieceItinerary, mine: boolean): string {
     ? it.text
     : `Their ${label} came to ${to} by way of ${via}. It took the long road instead of settling for its first square.`;
 }
+
+
+/** THE TARGET THAT HAD ALREADY GONE (mirror -FRuDd_oXz4 #263: "…exf4, and no bishop hangs any more"): a pawn
+ *  capture lands where the pawn attacks a square a piece of the other side stood on a few moves ago — while this
+ *  same pawn already stood on the square it captures from — and that piece left by a capture of its own. The
+ *  pawn now hits no unit at all: the capture would have come with a hit on that piece and comes with none.
+ *  Read from the game behind the move (replayed to `fenBefore`), within that side's last three moves. */
+export interface VacatedTarget { mover: 'w' | 'b'; piece: 'n' | 'b' | 'r' | 'q'; square: string; left: string; movesAgo: number }
+export function vacatedTargetAt(fenBefore: string, history: readonly string[], san: string): VacatedTarget | null {
+  const replay = new Chess();
+  const boards: string[] = [replay.fen()];
+  const played: Array<ReturnType<Chess['move']>> = [];
+  try { for (const h of history) { played.push(replay.move(h)); boards.push(replay.fen()); } } catch { return null; }
+  if (replay.fen().split(' ').slice(0, 4).join(' ') !== fenBefore.split(' ').slice(0, 4).join(' ')) return null;
+  const mover = replay.turn();
+  let m: ReturnType<Chess['move']>;
+  try { m = replay.move(san); } catch { return null; }
+  if (m.piece !== 'p' || !m.captured) return null;
+  const them = mover === 'w' ? 'b' : 'w';
+  const files = 'abcdefgh'; const f = files.indexOf(m.to[0]); const r = Number(m.to[1]) + (mover === 'w' ? 1 : -1);
+  const hit = [f - 1, f + 1].filter((x) => x >= 0 && x < 8 && r >= 1 && r <= 8).map((x) => `${files[x]}${r}`);
+  // The pawn hits nothing where it lands.
+  if (hit.some((sq) => { const x = replay.get(sq as Parameters<Chess['get']>[0]); return !!x && x.color === them; })) return null;
+  // Their last three moves, newest first: one that took a piece off a square the pawn now attacks, by a capture.
+  let ago = 0;
+  for (let i = history.length - 1; i >= 0 && ago < 3; i -= 1) {
+    const h = played[i];
+    if (h.color !== them) continue;
+    ago += 1;
+    if (h.piece === 'p' || h.piece === 'k' || !h.captured || !hit.includes(h.from)) continue;
+    // This pawn already stood where it captures from, and its capture square is not the one the piece went to.
+    const then = new Chess(boards[i]);
+    const pawn = then.get(m.from as Parameters<Chess['get']>[0]);
+    if (!pawn || pawn.type !== 'p' || pawn.color !== mover) continue;
+    return { mover, piece: h.piece as VacatedTarget['piece'], square: h.from, left: h.san.replace(/[+#]/g, ''), movesAgo: ago };
+  }
+  return null;
+}
+
+/** That reading said from the speaker's seat (`mine`: the pawn capture is the student's). */
+export function vacatedTargetLine(v: VacatedTarget, san: string, mine: boolean): string {
+  const name = `${v.mover === 'b' ? '…' : ''}${san.replace(/[+#!?]/g, '')}`;
+  const whose = mine ? 'their' : 'your';
+  const left = `${v.mover === 'b' ? '' : '…'}${v.left}`;
+  return `${name} takes without hitting anything: ${whose} ${PIECE_LABEL[v.piece]} had already left ${v.square} with ${left}, so the pawn that would have attacked it there gains no time.`;
+}
