@@ -157,7 +157,12 @@ export function moveOrder(
       if (followUpUci.slice(0, 2) === x.to) return null;
       // Out of check, every move is impossible until the check is answered:
       // that is the check, not an order.
-      if (new Chess(fenBefore).inCheck()) return null;
+      // …unless X itself stood on the square Y lands on (mirror build 6,
+      // -FRuD #306: the knight blocks the check from g1 and so gives the king
+      // e2): then the check is not what kept Y off the board, X's own piece was.
+      const inCheck = new Chess(fenBefore).inCheck();
+      const vacates = followUpUci.slice(2, 4) === x.from;
+      if (inCheck && !vacates) return null;
       const c = new Chess(fenBefore); c.move(playedSan);
       const pass = sideToMoveAs(c.fen(), x.color);
       let later; try { later = pass ? new Chess(pass).move(moveOf(followUpUci)) : null; } catch { later = null; }
@@ -165,6 +170,16 @@ export function moveOrder(
       const dotx = (san: string, side: 'w' | 'b'): string => (side === 'b' ? `…${san}` : san);
       const X = dotx(x.san, x.color); const Y = dotx(later.san, later.color);
       const held = seat === 'student' && !namesStudentMoves;
+      if (inCheck) {
+        // Y is the mover's next move in the engine's own line after X (the
+        // caller's `followUpUci`), so "comes next" is the engine's word.
+        if (held) return null;
+        const whose = seat === 'student' ? 'your' : 'their';
+        const lead = seat === 'student' ? X : `Their ${X}`;
+        const text = `${lead} answers the check and clears ${x.from} for ${whose} ${later.piece === 'k' ? 'king' : NAME[later.piece] ?? 'piece'}: ${Y} comes next in the engine's line.`;
+        return { text, squares: [...new Set([x.to, x.from, later.from])],
+          followUp: { san: later.san, uci: followUpUci }, answer: { san: '', uci: '' }, costCp: 0, about: seat, held: false };
+      }
       const text = held
         ? `${X} first: it clears the way for your ${NAME[later.piece] ?? 'piece'}, which could not go there before.`
         : seat === 'student'
