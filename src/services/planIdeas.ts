@@ -68,6 +68,10 @@ export type PlanIdea =
   | { kind: 'swing'; side: Color; move: string; piece: string; king: string; gain: number; first: boolean; best: boolean }
   | { kind: 'castle-signal'; side: Color; move: string; king: string }
   | { kind: 'pawn-freed'; side: Color; move: string; pawn: string; pushes: string[]; hits: string }
+  /** THE PREPARED BREAK, HELD BACK (mirror -FRuDd_oXz4 #78, #364, #367): the mover's move before last freed a
+   *  pawn for a break (`pawn-freed`), the break is still there to be played, and the mover plays a different
+   *  pawn move instead. `held` is the break (the freed push that hits a pawn), `by` the move that freed it. */
+  | { kind: 'plan-held'; side: Color; move: string; held: string; by: string; pawn: string; hits: string }
   | { kind: 'base-choice'; side: Color; base: string; hold: string; develop: string; capture: string; costCp: number; played: boolean }
   | { kind: 'material-open'; side: Color; move: string; ahead: number; file: string }
   | { kind: 'line-regain'; side: Color; after: string; regain: string; pawns: number }
@@ -138,6 +142,9 @@ export interface PlanIdeasInput {
   /** The engine's lines on the board before `prior` (White's seat), where the
    *  surface has them: what the mover could have played instead. */
   priorLines?: readonly EngineLine[];
+  /** The mover's own move BEFORE `prior` (two plies earlier), with its board, where the surface has the
+   *  game: what that move prepared, and whether `prior` followed it up. */
+  ownBefore?: { fenBefore: string; san: string } | null;
 }
 
 function load(fen: string): Chess | null { try { return new Chess(fen); } catch { return null; } }
@@ -988,6 +995,38 @@ function pawnFreed(prior: { fenBefore: string; san: string }, fen: string): Plan
     .flatMap((x) => pawnHits(x.to, mover).filter((h) => { const q = a.get(h); return !!q && q.type === 'p' && q.color !== mover; }));
   if (hit.length === 0) return null;
   return { kind: 'pawn-freed', side: mover, move: m.san, pawn: pawnSq, pushes, hits: hit[0] };
+}
+
+/** The mover's own move before the last one: the third move from the end of the game, with its board.
+ *  Null with fewer than three moves or a history that does not replay. */
+export function ownBeforeOf(history: readonly string[]): { fenBefore: string; san: string } | null {
+  if (history.length < 3) return null;
+  try {
+    const c = new Chess();
+    for (const s of history.slice(0, -3)) c.move(s);
+    const fenBefore = c.fen();
+    return { fenBefore, san: c.move(history[history.length - 3]).san };
+  } catch { return null; }
+}
+
+/** The break the mover prepared a move ago and did not play now. Board facts only: no verdict on the choice. */
+export function planHeld(ownBefore: { fenBefore: string; san: string }, prior: { fenBefore: string; san: string }): PlanIdea | null {
+  let before: Chess; let m: Move; let own: Move;
+  try { const o = new Chess(ownBefore.fenBefore); own = o.move(ownBefore.san); before = new Chess(prior.fenBefore); m = new Chess(prior.fenBefore).move(prior.san); } catch { return null; }
+  if (own.color !== m.color || m.piece !== 'p' || m.captured) return null;
+  // What the earlier move freed, read on the board right after it.
+  const afterOwn = new Chess(ownBefore.fenBefore); afterOwn.move(ownBefore.san);
+  const freed = pawnFreed(ownBefore, afterOwn.fen());
+  if (!freed || freed.kind !== 'pawn-freed' || m.from === freed.pawn) return null;
+  // The break is still on: the freed pawn stands where it stood, and a push of it still hits their pawn.
+  const mover = m.color;
+  const still = movesOf(prior.fenBefore, mover).filter((x) => x.from === freed.pawn && !x.captured)
+    .filter((x) => pawnHits(x.to, mover).some((h) => { const q = before.get(h as Square); return !!q && q.type === 'p' && q.color !== mover; }));
+  if (still.length === 0) return null;
+  // Same wing only: a pawn move on the other side of the board is not a change of this plan.
+  if ((fileOf(m.from) <= 3) !== (fileOf(freed.pawn) <= 3)) return null;
+  const hit = pawnHits(still[0].to, mover).find((h) => { const q = before.get(h as Square); return !!q && q.type === 'p' && q.color !== mover; });
+  return hit ? { kind: 'plan-held', side: mover, move: m.san, held: still[0].san, by: own.san, pawn: freed.pawn, hits: hit } : null;
 }
 
 function weakSet(c: Chess, color: Color): Set<string> {
@@ -2233,7 +2272,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     if (t && t.kind === 'pawn-target') p.then = t.pawn;
   }
   if (input.prior) {
-    for (const p of [guard(() => targetGone(input.prior!, input.fen), null), castleSignal(input.prior, input.fen), pawnFreed(input.prior, input.fen), targetShift(input.prior, input.fen)]) if (p) out.push(p);
+    for (const p of [guard(() => targetGone(input.prior!, input.fen), null), castleSignal(input.prior, input.fen), pawnFreed(input.prior, input.fen), targetShift(input.prior, input.fen), input.ownBefore ? guard(() => planHeld(input.ownBefore!, input.prior!), null) : null]) if (p) out.push(p);
   }
   if (!input.prior || rawFiring()) return out;
   // What stood before the move: the plans on the board before it, read off its
@@ -2255,7 +2294,7 @@ export const DECISION_KINDS: ReadonlySet<PlanIdea['kind']> = new Set<PlanIdea['k
 /** Kinds read off the move that reached the board, or gated as new already:
  *  each is new by construction. */
 const EVENT_KINDS: ReadonlySet<PlanIdea['kind']> = new Set<PlanIdea['kind']>([
-  'if-kicked', 'tension-gone', 'move-order', 'pawn-freed', 'castle-signal', 'target-gone', 'target-shift', 'material-open',
+  'if-kicked', 'tension-gone', 'move-order', 'pawn-freed', 'plan-held', 'castle-signal', 'target-gone', 'target-shift', 'material-open',
   'grab-or-develop', 'practical-move', 'central-squares', 'storm-slow', 'line-regain', 'regain-later', 'base-choice', 'recapture-choice',
 ]);
 
@@ -2318,6 +2357,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'swing': return [...sqOf(p.move), p.king];
     case 'castle-signal': return [p.king];
     case 'pawn-freed': return [p.pawn, p.hits];
+    case 'plan-held': return [p.pawn, p.hits];
     case 'target-shift': return [p.pawn];
     case 'greek-gift-setup': return [p.bishop, p.knight, p.king];
     case 'route': return p.moves.flatMap(sqOf);
@@ -2356,7 +2396,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
 const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'chain-lever': 'structure', 'pawn-guard': 'guard', 'pawn-target': 'weakness', 'capture-target': 'weakness',
   'fianchetto-attack': 'attack-king', 'fianchetto-trade': 'king-safety', 'storm-slow': 'attack-king', 'central-squares': 'center', 'majority-push': 'passed-pawn', 'rooks-centre': 'file',
-  'develop-next': 'develop', swing: 'attack-king', 'castle-signal': 'king-safety', 'pawn-freed': 'prepare', 'target-shift': 'weakness',
+  'develop-next': 'develop', swing: 'attack-king', 'castle-signal': 'king-safety', 'pawn-freed': 'prepare', 'plan-held': 'plan', 'target-shift': 'weakness',
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
   route: 'route', 'pawn-offer': 'choice', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
   'greek-gift-setup': 'attack-king', 'outpost-trade': 'outpost', 'if-kicked': 'attack-king', 'tension-gone': 'tempo', 'move-order': 'order',

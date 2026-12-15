@@ -7,6 +7,7 @@
 // The Danya bench (2026-10-30) found the lesson picking the wrong one of these
 // (1…h3: "it makes luft" where his note and two other computers said "it keeps
 // their bishop off g4") and stacking two that said one thing.
+import { ownBeforeOf } from './planIdeas';
 import { rawFiring } from './firingSwitch';
 import { linkFacts } from './factLinks';
 import type { GameClock } from './timeTroubleDetector';
@@ -1253,7 +1254,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
             // to the centre, development next, the swing to the king, and
             // what this move changed (a king going long, a pawn freed, a new
             // target). Both seats; the engine's lines veto and order.
-            ...readBoardAll('planIdeas', { fen: after, prior: { fenBefore: i.fenBefore, san: i.san }, lines, priorLines: (i.reads?.before ?? []).map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })), student }).map((f) => ({ f, idea: planIdeaKind(f.claims[0] ?? ''), weight: 50 })),
+            ...readBoardAll('planIdeas', { fen: after, ownBefore: ownBeforeOf([...i.history, i.san]), prior: { fenBefore: i.fenBefore, san: i.san }, lines, priorLines: (i.reads?.before ?? []).map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })), student }).map((f) => ({ f, idea: planIdeaKind(f.claims[0] ?? ''), weight: 50 })),
             // The decision in front of the mover (his "then White can regain
             // the pawn", "if …Na5, the bishop drops to d3"): the plan kinds
             // read off the mover's own lines on the board before the move,
@@ -1261,7 +1262,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
             ...((): Array<{ f: CoachFact; idea: IdeaKind; weight: number }> => {
               const before = i.reads?.before ?? [];
               if (!before.length) return [];
-              return readBoardAll('planIdeas', { fen: i.fenBefore, prior: null, lines: before.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })), student, decisionFor: i.san })
+              return readBoardAll('planIdeas', { fen: i.fenBefore, ownBefore: null, prior: null, lines: before.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })), student, decisionFor: i.san })
                 .map((f) => ({ f, idea: planIdeaKind(f.claims[0] ?? ''), weight: 50 }));
             })(),
             // The tactic in the line (transcript gold, tactic-found/missed):

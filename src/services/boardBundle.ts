@@ -28,6 +28,7 @@ import { computeMustDefend } from './threatOut';
 import { detectSetUpChance } from './setUpChance';
 import { INACCURACY_CP, MISTAKE_CP } from './engineConstants';
 import { consideredTries } from './tryCandidates';
+import { ownBeforeOf } from './planIdeas';
 
 export interface BoardBundle {
   /** The board read. */
@@ -589,7 +590,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   pieceTempo: (b) => ({ fen: b.fen, lines: b.lines.length ? b.lines : null, student: b.student }),
   tensionKept: (b) => (b.lines.length > 0 ? { fen: b.fen, lines: b.lines, student: b.student } : null),
   secondFront: (b) => ({ fen: b.fen, lines: b.lines, student: b.student }),
-  planIdeas: (b) => ({ fen: b.fen, prior: b.priorMove, lines: b.lines, priorLines: b.priorLines ?? [], student: b.student }),
+  planIdeas: (b) => ({ fen: b.fen, prior: b.priorMove, lines: b.lines, priorLines: b.priorLines ?? [], student: b.student, ownBefore: ownBeforeOf(b.history) }),
   lineTactics: (b) => (b.lines.length > 0 ? { fen: b.fen, prior: b.priorMove, priorLines: b.priorLines, lines: b.lines, tries: null, student: b.student } : null),
   lateralRookDefence: (b) => ({ fen: b.fen, lines: b.lines, student: b.student }),
   squareForPiece: (b) => ({ fen: b.fen, lines: b.lines, student: b.student }),

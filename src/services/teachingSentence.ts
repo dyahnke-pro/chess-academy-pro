@@ -3077,8 +3077,8 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'majority-push': return { ...p, support: ownN(p.support), push: own(p.push) };
     case 'rooks-centre': return { ...p, open: p.open ? { ...p.open, move: own(p.open.move) } : null, behind: p.behind ? { ...p.behind, move: own(p.behind.move) } : null };
     case 'develop-next': return { ...p, moves: p.moves.map(own) };
-    case 'swing': case 'castle-signal': case 'pawn-freed': case 'material-open': case 'rook-behind': case 'outpost-trade':
-      return p.kind === 'pawn-freed' ? { ...p, move: own(p.move), pushes: p.pushes.map(own) } : { ...p, move: own(p.move) };
+    case 'swing': case 'castle-signal': case 'pawn-freed': case 'plan-held': case 'material-open': case 'rook-behind': case 'outpost-trade':
+      return p.kind === 'pawn-freed' ? { ...p, move: own(p.move), pushes: p.pushes.map(own) } : p.kind === 'plan-held' ? { ...p, move: own(p.move), held: own(p.held), by: own(p.by) } : { ...p, move: own(p.move) };
     case 'base-choice': return { ...p, hold: own(p.hold), develop: own(p.develop), capture: opp(p.capture) };
     case 'line-regain': return { ...p, after: opp(p.after), regain: own(p.regain) };
     case 'route': return { ...p, moves: p.moves.map(own) };
@@ -3186,6 +3186,10 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       return `${p.first ? '' : p.best ? 'In the best line, ' : 'A good option: '}${p.move} swings ${your} ${PIECE[p.piece] ?? 'piece'} to the kingside, toward ${their} king.`;
     case 'castle-signal':
       return `${Your} ${p.move} gives up castling short, so ${your} king on ${p.king} will go long.`;
+    case 'plan-held':
+      // The prepared break held back: a board fact (it was prepared, it is still there, another pawn moved), and
+      // the habit it shows. No verdict on the choice: that is the engine's sentence, said beside it.
+      return `${Your} ${p.by} made ${p.held} possible, and ${mine ? 'you hold' : 'they hold'} it back: ${p.move} comes first. The break against ${their} pawn on ${p.hits} is still there for later. A move made with one plan in mind does not bind ${mine ? 'you' : 'them'} to it: the plan can change with the reply.`;
     case 'pawn-freed':
       return `${Your} ${p.move} frees ${your} pawn on ${p.pawn}: ${orList(p.pushes)} can come now, and a push hits ${their} pawn on ${p.hits}.`;
     case 'base-choice': {
