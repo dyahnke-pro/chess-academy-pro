@@ -734,6 +734,10 @@ The goal is a coach that teaches like him, not a copy of every sentence he says.
 9. Fit on training videos, test on held-out videos only: the decider (does he say it here) and the composer (his order), against the bar above.
 10. Write the fitted weights in as the firing rules; muted prod audit; main only when David says.
 
+## The human lines: kept as a pool, 1–2 a game (David 2026-12-15 07:54: "I like those statements because they make coach sound human, but when he says them doesn't need to match exactly. Same with the other statements we are skipping for now. Maybe 1-2 statements per game ish.")
+
+His off-board statements — mindset advice to the student ("trust yourself", "don't play scared"), remarks about people, opponent tendencies, the other set-asides — are NOT built as board ideas and NOT counted toward the bar, but they are not thrown away. The labeller tags each as a **human line** with its kind and the kind of moment it fits (after a mistake, when ahead, under attack, a long think…). Later one small computer says about 1–2 a game, in our own words, rotated, at a moment of the fitting kind — never matched to his exact timing, never a claim about the board, never on top of a teaching line.
+
 ## His judgement calls are set aside (David 2026-12-10 00:42: "Exclude judgment for this list entirely even during next audit rounds. I don't want to hear about them anymore. The others need to get fixed")
 
 Every open idea of kind `evaluation` (his assessments: "very solid", "passive", "too slow", "high-risk", "White is better") is set aside: not open, not built, not reported, in this round and every later audit round. The ledger counts them as `set aside (judgement)`. A judgement idea already said stays closed. Everything else open still gets fixed.
