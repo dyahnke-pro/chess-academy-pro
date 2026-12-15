@@ -740,6 +740,13 @@ The goal is a coach that teaches like him, not a copy of every sentence he says.
 
 **The WHY is the most important part (David 2026-12-15 09:13: "Is the explanation of why it needs care said?" → "That is the most important part.").** An idea is closed only when the sentence spoken on its board carries the why — the reason or the consequence — not just the fact. Every fire row stores the FULL sentence as the Review walk spoke it (`said`), and the coordinator reads that, never the matching fragment.
 
+## 🔒 ONE VIDEO, LOCKED IN: -FRuDd_oXz4 (David 2026-12-15 09:29–09:30: "We need to go move by move, idea by idea, and not count anything done until that video is mirrored. Stop the agents." → "Pick one video. Make it a theory speed run. This is the one we lock in.")
+
+- **The video:** -FRuDd_oXz4 — "Mastering the Four Knights Game | An Aggressive Approach | GM Naroditsky's Theory Speed Run" (373 ideas; 111 set aside; 262 count). Picked because its mirror sheet, board checks and video links already exist (audit-reports/mirror--FRuDd_oXz4.md on danya-label2) and both app gaps found on 12-15 were found on it.
+- **Nothing else is worked and nothing is counted done until this video is mirrored:** move by move, idea by idea, each said IN FULL with its why, on the board confirmed against the video. The other 36 videos wait.
+- **State when locked (first sheet, coach column not yet the real Review walk):** whole 39 (generous: 2 of 7 sampled were verdicts without a why), fact-without-why 3, missing 220, boards not confirmed 19.
+- **All agents stopped 09:29.** Work in progress saved on danya-build2-B, danya-build2-C, danya-label2; danya-build-r1 holds the merged state (2ed7eb73).
+
 ## 🔴 THE MIRROR, AND THE WHY IS AN ABSOLUTE MUST (David 2026-12-15 09:16: "If we're not getting the why then this entire build is pointless! That's an absolute must! Our coach needs to speak his entire reasoning! The 37 sample games should almost be a complete mirror of his speed run game. Move for move, word for word (or idea for idea) because we are making our own words. We cannot skip the why!")
 
 - **The target on the 37 training games is a near-complete mirror of his speedrun:** move for move, idea for idea, in our own words (never his sentences), with his ENTIRE reasoning on each move.
