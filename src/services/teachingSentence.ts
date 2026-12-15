@@ -4043,10 +4043,17 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const what = tryUnit(c.unit, student);
       const worth = ({ p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 } as Record<string, number>)[c.unit.piece];
       const verdict = c.gainer === t.mover && t.costCp >= 60 ? ` Even so, the engine prefers ${t.bestName}.`
+        // "Enough for it" only when the mover is not left clearly worse (mirror -FRuDd_oXz4 #183: …Bc7 loses the
+        // knight and the mover stays clearly worse — it is the best there is, not compensation).
+        // (A win BACK is a recapture: the mover gave nothing up, so there is nothing to have got enough for — #15's
+        // board: "…Bxc3+ bxc3, you win back their bishop … they get enough for it" was a plain trade.)
+        : c.back && c.gainer !== t.mover ? ''
+        : c.gainer !== t.mover && t.costCp < 60 && c.moverCp !== undefined && c.moverCp <= -80 ? ` ${t.name} is still ${t.bestName ? 'about ' : ''}the best ${tryWho(t.mover, student)} have: the engine rates no other move ${t.bestName ? 'clearly ' : ''}better.`
         : c.gainer !== t.mover && t.costCp < 60 ? ` The engine still rates ${t.name} fine: ${tryWho(t.mover, student)} get enough for it.` : '';
       // (The engine's own move too: a best move that gives material back has
       // its compensation said — Nd2NeAbF3k8 c5 …Qxd4 … …Nxa1 "they come out
       // 2 pawns' worth up" with the knight on a1 trapped, the engine level.)
+      if (c.back && c.stillBehind !== undefined) return `If ${line}, ${who} win back ${what}, but that does not level the material: when the line settles ${who} are still ${c.stillBehind === -1 ? 'a pawn' : `${-c.stillBehind} pawns' worth`} down.${verdict}`;
       if (c.back) return `If ${line}, ${who} win back ${what}.${verdict}`;
       const up = c.net === 1 ? 'a pawn' : `${c.net} pawns' worth`;
       if (!c.named) return `If ${line}, ${who} come out ${up} up.${verdict}`;
@@ -4085,17 +4092,17 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     }
     case 'hits': {
       const parts: string[] = [];
-      if (c.targets.length) parts.push(`${t.name} hits ${andList(c.targets.map((h) => tryUnit(h, student)))}`);
+      if (c.targets.length) parts.push(`${t.name} ${c.took ? `takes ${tryUnit(c.took, student)} and ` : ''}hits ${andList(c.targets.map((h) => tryUnit(h, student)))}`);
       if (c.frees) parts.push(`${parts.length ? 'and it' : t.name} clears the way for ${tryUnit(c.frees, student)}`);
       if (c.pins.length) parts.push(`${c.targets.length ? 'and it' : t.name} pins ${andList(c.pins.map((h) => tryUnit(h, student)))} to the king`);
-      if (c.discovered) parts.push(`${c.targets.length ? 'and it' : t.name} opens the line for ${tryUnit(c.discovered.by, student)} to hit ${tryUnit(c.discovered.target, student)}`);
+      if (c.discovered) parts.push(`${parts.length ? 'and it' : t.name} opens the line for ${tryUnit(c.discovered.by, student)} to hit ${tryUnit(c.discovered.target, student)}`);
       return closeSentence(parts.join(', '));
     }
     case 'frees-queen': return `${t.name} clears the way for ${t.mover === student ? 'your' : 'their'} queen on ${c.queen} to swing over to ${c.to}, toward ${t.mover === student ? 'their' : 'your'} king.`;
     case 'nearly-trapped': return rotateStem([
       `${lead}, ${tryUnit(c.unit, student)} is nearly trapped: only ${c.out} is open.`,
       `${lead}, ${tryUnit(c.unit, student)} is almost trapped, with only ${c.out} left to go to.`,
-    ], stem);
+    ], stem) + (c.kingOn ? ` ${c.unit.color === student ? 'Your' : 'Their'} own king stands on ${c.kingOn}, the square the ${TRY_PIECE[c.unit.piece]} would otherwise drop back to.` : '');
     case 'count': {
       const n = (x: number): string => (x === 1 ? 'once' : x === 2 ? 'twice' : x === 3 ? 'three times' : `${x} times`);
       if (c.take) return rotateStem([
@@ -4156,7 +4163,52 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       if (c.inCheck) return `${t.name} ${c.blocks ? 'blocks the check' : 'answers the check'} and frees ${c.square} for ${whose} king, which had no square to go to.`;
       const from = c.danger.length ? `, away from ${andList(c.danger.map((d) => tryUnit(d, student)))}` : '';
       const after = c.between.length ? `after ${c.between.join(' ')}, ` : '';
-      return `${t.name} steps the ${piece} off ${c.square} so that ${whose} king can run there: ${after}${c.kingMove} takes it${from}. The ${piece} steps aside first, then the king goes.`;
+      const g = c.takesNext?.gapCp ?? 0;
+      const wrong = c.takesNext ? ` But from ${c.takesNext.square} the ${piece} takes ${c.takesNext.square} away from ${whose} king once it stands on ${c.square}: the engine rates ${t.name} ${g < 125 ? 'about a pawn' : g < 175 ? 'about a pawn and a half' : g < 250 ? 'about two pawns' : 'far'} below ${c.takesNext.better}, which leaves that square free.` : '';
+      return `${t.name} steps the ${piece} off ${c.square} so that ${whose} king can run there: ${after}${c.kingMove} takes it${from}. The ${piece} steps aside first, then the king goes.${wrong}`;
+    }
+    case 'forced-give': {
+      const mine = t.mover === student;
+      const worse = c.gapCp >= 300 ? 'three pawns' : c.gapCp >= 200 ? 'two pawns' : 'a pawn and a half';
+      const [x, y] = c.forked;
+      return `${t.name} gives up the ${TRY_PIECE[c.gives.piece]} for ${tryUnit(c.for, student)}, and nothing else saves material: ${tryUnit(c.forker, student)} hits ${tryUnit(x, student)} and ${tryUnit(y, student)} at once, and no move saves both. The engine rates every other move at least ${worse} worse for ${mine ? 'you' : 'them'}, ${c.next} the next best.`;
+    }
+    case 'pin-loose': {
+      const whose = t.mover === student ? 'your' : 'their';
+      const p = TRY_PIECE[c.pinned.piece]; const q = TRY_PIECE[c.behind.piece];
+      const end = `${t.mover === student ? 'You win' : 'They win'} ${c.back ? `the ${TRY_PIECE[c.taken.piece]} back` : `the ${TRY_PIECE[c.taken.piece]}`}`;
+      return `${end} with ${t.name}: it pins ${tryUnit(c.pinned, student)} against ${tryUnit(c.behind, student)}, which nothing guards. The ${p} is now hit ${c.attackers === 2 ? 'twice' : `${c.attackers} times`} and guarded ${c.defenders === 0 ? 'by nothing' : c.defenders === 1 ? 'once' : `${c.defenders} times`}, and if it moves away ${whose} ${TRY_PIECE[t.piece]} takes the ${q} behind it.`;
+    }
+    case 'drops-hit': {
+      const mine = t.mover === student;
+      return `${t.name} takes ${mine ? 'your' : 'their'} pawn off ${c.from}, the square it hits ${tryUnit(c.target, student)} from: the pawn has to stay there to take the ${TRY_PIECE[c.target.piece]}. The engine's line is ${t.bestName} first, and then ${c.take}.`;
+    }
+    case 'leaves-guard': {
+      const whose = t.mover === student ? 'your' : 'their';
+      const cover = c.cover ? `, and ${c.cover} has to cover it` : '';
+      const still = c.still ? ` ${c.still.move} adds a guard, but the count on ${c.left.square} still wins ${c.still.gain === 2 && c.left.piece === 'r' ? 'the exchange' : c.still.gain === 1 ? 'a pawn' : `${c.still.gain} pawns' worth`} for ${t.mover === student ? 'them' : 'you'}.` : '';
+      return `${t.name} takes ${whose} ${TRY_PIECE[t.piece]} off ${c.from}, where it guarded ${tryUnit(c.left, student)}: the ${TRY_PIECE[c.left.piece]} is a guard short, so ${c.reply} threatens to win it${cover}.${still}`;
+    }
+    case 'discovery-harmless': {
+      const mine = t.mover === student;
+      const f = TRY_PIECE[c.front.piece];
+      return `${t.name} leaves ${mine ? 'them' : 'you'} a discovered check, ${tryUnit(c.front, student)} stepping off the line of ${tryUnit(c.back, student)}, but it does no harm: no square the ${f} can go to with check hits ${mine ? 'your' : 'their'} queen on ${c.queen} or takes a piece. The engine's line lets ${c.check} happen and still has ${mine ? 'you' : 'them'} ahead.`;
+    }
+    case 'tied-guard': {
+      const mine = t.mover === student;
+      const g = TRY_PIECE[t.piece]; const a2 = TRY_PIECE[c.attacker.piece];
+      const to = t.uci.slice(2, 4);
+      return `${t.name} gives ${tryUnit(c.guarded, student)} the guard it needs: without the ${g}, ${c.take} wins it. So the ${g} is tied to ${to} for as long as ${tryUnit(c.attacker, student)} aims at ${c.guarded.square}. The tie runs both ways: the moment the ${a2} leaves that line, ${mine ? 'your' : 'their'} ${g} is free again.`;
+    }
+    case 'takes-all-lose': {
+      const mine = t.mover === student;
+      const lost = tryUnit(c.lost, student);
+      const ways = orList(c.by.map((x) => `the ${TRY_PIECE[x]}`));
+      const head = mine
+        ? `Take ${tryUnit(c.checker, student)} with ${ways} and ${c.reply} wins ${lost} each time: once the ${TRY_PIECE[c.checker.piece]} is taken, nothing of yours guards the ${TRY_PIECE[c.lost.piece]}.`
+        : `If they take ${tryUnit(c.checker, student)} with ${ways}, ${c.reply} wins ${lost} each time: once the ${TRY_PIECE[c.checker.piece]} is taken, nothing of theirs guards the ${TRY_PIECE[c.lost.piece]}.`;
+      const keeps = !c.keeps ? '' : c.keeps.mated ? ` ${c.keeps.name} is the one capture that keeps the ${TRY_PIECE[c.lost.piece]} guarded, and the engine has it running into mate.` : ` ${c.keeps.name} is the one capture that keeps the ${TRY_PIECE[c.lost.piece]} guarded.`;
+      return head + keeps;
     }
     case 'check-blocked': return `${t.name} uncovers a check from ${tryUnit(c.checker, student)} and hits ${tryUnit(c.target, student)}, but the ${TRY_PIECE[c.target.piece]} is not lost: ${c.reply} puts the attacked ${TRY_PIECE[c.target.piece]} itself in the way of the check.`;
     case 'back-piece': return `${t.name} goes after the piece at the back: ${tryUnit(c.back, student)} is the one that gives the check when ${tryUnit(c.front, student).replace(/^(your|their) /, 'the ')} moves. ${c.discovery} does uncover that check, but ${c.take} then takes the checking ${TRY_PIECE[c.back.piece]}.`;
@@ -6348,7 +6400,8 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         : l.ends.length === 1
           ? `the ${l.ends[0].file}-file ends on ${poss(foe)} pawn on ${l.ends[0].pawn}, which a pawn guards`
           : `the ${andList(l.ends.map((e) => `${e.file}-`))}files end on ${poss(foe)} pawns on ${andList(l.ends.map((e) => e.pawn))}, each guarded by a pawn`;
-      return `${I ? 'You are' : 'They are'} the exchange up, but a rook needs an open file and there is none: ${where}. Until a file opens, ${poss(l.owner)} extra rook does no more than a minor piece, which is why giving the exchange can be worth it here.`;
+      const post = l.outpost ? ` ${Poss(foe)} knight ${l.outpost.there ? `sits on ${l.outpost.square}` : `has ${l.outpost.square} as well`}, backed by ${poss(foe)} pawn on ${l.outpost.pawn}: a square no pawn of ${l.owner === student ? 'yours' : 'theirs'} can ever kick it from.` : '';
+      return `${I ? 'You are' : 'They are'} the exchange up, but a rook needs an open file and there is none: ${where}. Until a file opens, ${poss(l.owner)} extra rook does no more than a minor piece, which is why giving the exchange can be worth it here.${post}`;
     }
     case 'open-file-at-king': {
       // OE2p #54/#62/#65: open the file against a king still in the middle.

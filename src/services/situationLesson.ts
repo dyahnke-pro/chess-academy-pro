@@ -189,7 +189,9 @@ export type SituationLesson =
   /** THE EXCHANGE WITH NO FILE (mirror -FRuDd_oXz4 #218/#219): `owner` is the exchange up (a rook for a minor
    *  piece), no file is open, and every file half-open for the owner ends on an enemy pawn a pawn guards
    *  (`ends`): the rooks have nothing to work on. */
-  | { id: 'exchange-no-files'; owner: Color; ends: Array<{ file: string; pawn: Square }> }
+  | { id: 'exchange-no-files'; owner: Color; ends: Array<{ file: string; pawn: Square }>;
+    /** The other side's knight has a square (it stands there or reaches it in one move) in the owner's half or on the middle rank next to it, backed by a pawn of its own, that no pawn of the owner's can ever hit (mirror -FRuDd_oXz4 #217). */
+    outpost?: { square: Square; pawn: Square; there: boolean } }
   /** The moved pawn lands, in front of its own castled king, on a square an enemy bishop sees: a bishop staring
    *  at a pawn by the king is a tactical alarm (OMpu #79). */
   | { id: 'bishop-stares'; event: 'begins'; owner: Color; pawn: Square; bishop: Square; king: Square }
@@ -1669,7 +1671,19 @@ function exchangeNoFilesLesson(c: Chess): SituationLesson | null {
       if (!guarded) { dead = false; break; }
       ends.push({ file: f, pawn: first.square });
     }
-    if (dead) return { id: 'exchange-no-files', owner, ends };
+    if (!dead) continue;
+    let outpost: { square: Square; pawn: Square; there: boolean } | undefined;
+    const asFoe = c.turn() === foe ? c : (() => { try { const f = c.fen().split(' '); f[1] = foe; f[3] = '-'; return new Chess(f.join(' ')); } catch { return null; } })();
+    for (const n of pieces(c, foe).filter((p) => p.piece === 'n')) {
+      const reach: Array<{ sq: Square; there: boolean }> = [{ sq: n.square, there: true }, ...(asFoe ? asFoe.moves({ square: n.square, verbose: true }).filter((m) => !m.captured).map((m) => ({ sq: m.to, there: false })) : [])];
+      for (const r of reach) {
+        if (relRank(foe, r.sq) < 4 || !noPawnCanChallenge(c, r.sq, foe)) continue;
+        const pawn = c.attackers(r.sq, foe).find((x) => c.get(x)?.type === 'p');
+        if (!pawn) continue;
+        if (!outpost || (r.there && !outpost.there)) outpost = { square: r.sq, pawn, there: r.there };
+      }
+    }
+    return { id: 'exchange-no-files', owner, ends, ...(outpost ? { outpost } : {}) };
   }
   return null;
 }
